@@ -13,6 +13,8 @@ import TauCeti.Analysis.Meromorphic.Conj
 import TauCeti.Analysis.Meromorphic.Counting.Jensen
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.ContinuousAngle
 
+set_option doc.verso true
+
 /-!
 # Backlund's horizontal argument bound
 
@@ -22,10 +24,11 @@ horizontal segment.
 
 ## References
 
-* R. J. Backlund, *Über die Nullstellen der Riemannschen Zetafunktion*, Acta Math. 41 (1918).
-* Axiom Math, `ZetaZerosV2`,
+* R. J. Backlund, _Über die Nullstellen der Riemannschen Zetafunktion_, Acta Math. 41 (1918).
+* Axiom Math, ZetaZerosV2,
   [`ArgumentVariation.lean`](https://github.com/AxiomMath/ZetaZerosV2/blob/1d7edeb4e67096f9da1b37cd4b763e8b73886655/ZetaZeros/ZeroCount/ArgumentVariation.lean#L148-L224)
-  and [`Backlund.lean`](https://github.com/AxiomMath/ZetaZerosV2/blob/1d7edeb4e67096f9da1b37cd4b763e8b73886655/ZetaZeros/ZeroCount/Backlund.lean#L168-L304)
+  and
+  [`Backlund.lean`](https://github.com/AxiomMath/ZetaZerosV2/blob/1d7edeb4e67096f9da1b37cd4b763e8b73886655/ZetaZeros/ZeroCount/Backlund.lean#L168-L304)
   (prior formalization of the sign-change count and its zeta application).
 -/
 
@@ -68,8 +71,8 @@ private theorem norm_reflectedRealPart_le {a T R M : ℝ} {f : ℂ → ℂ}
   rw [Complex.norm_conj]
   linarith
 
-/-- Backlund's argument bound on a horizontal segment. The input `θ` is any continuous
-argument on the segment. `M` is any upper bound for the boundary modulus. -/
+/-- Backlund's argument bound on a horizontal segment. The input {lean}`θ` is any continuous
+argument on the segment. {lean}`M` is any upper bound for the boundary modulus. -/
 theorem abs_sub_continuousArgument_le_backlund {a b T R M : ℝ}
     {f : ℂ → ℂ} {θ : ℝ → ℝ}
     (hab : b < a) (hR : a - b < R)

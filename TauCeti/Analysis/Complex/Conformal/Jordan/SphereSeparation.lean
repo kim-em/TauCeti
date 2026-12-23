@@ -10,25 +10,29 @@ public import TauCeti.Topology.JordanCurve.Sides
 import TauCeti.AlgebraicTopology.Sphere.CircleEmbedding
 import TauCeti.Analysis.Complex.Conformal.Jordan.Schoenflies
 import TauCeti.Analysis.InnerProductSpace.Hemisphere.Sides
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The 2-sphere has Jordan separation
 
-The unit sphere `S²` of a three-dimensional real inner product space has Jordan separation
-(`TauCeti.hasJordanSeparation_sphere`). A Jordan curve `C ⊆ S²` misses some point `v`, and by the
-Schoenflies theorem on the sphere a homeomorphism of `S²` carries the great circle orthogonal to `v`
-onto `C`. The two open hemispheres cut out by the great circle are a pair of sides of it
-(`TauCeti.isSidePair_setOf_inner_eq_zero`), and their images are a pair of sides of `C`.
+The unit sphere $`S^2` of a three-dimensional real inner product space has Jordan separation
+({forward}`TauCeti.hasJordanSeparation_sphere`). A Jordan curve $`C \subseteq S^2` misses some point
+$`v`, and by the Schoenflies theorem on the sphere a homeomorphism of $`S^2` carries the great
+circle orthogonal to $`v` onto $`C`. The two open hemispheres cut out by the great circle are a pair
+of sides of it ({name}`TauCeti.isSidePair_setOf_inner_eq_zero`), and their images are a pair of
+sides of $`C`.
 
-With `TauCeti.HasJordanSeparation.of_isOpenEmbedding` it follows that every space admitting an open
-embedding into `S²` has Jordan separation, such as an open subset of the sphere.
+With {name}`TauCeti.HasJordanSeparation.of_isOpenEmbedding` it follows that every space admitting an
+open embedding into $`S^2` has Jordan separation, such as an open subset of the sphere.
 
 ## Main results
 
-* `TauCeti.hasJordanSeparation_sphere`: the unit sphere of a three-dimensional real inner product
-  space has Jordan separation.
-* `TauCeti.instHasJordanSeparationSphere`: the unit sphere of
-  `EuclideanSpace ℝ (Fin 3)` has Jordan separation.
+* {forward}`TauCeti.hasJordanSeparation_sphere`: the unit sphere of a three-dimensional real inner
+  product space has Jordan separation.
+* {forward}`TauCeti.instHasJordanSeparationSphere`: the unit sphere of
+  {lean}`EuclideanSpace ℝ (Fin 3)` has Jordan separation.
 -/
 
 public section
@@ -38,7 +42,7 @@ open scoped RealInnerProductSpace
 
 namespace TauCeti
 
-/-- **The 2-sphere has Jordan separation.** Every Jordan curve in the unit sphere of a
+/-- *The 2-sphere has Jordan separation.* Every Jordan curve in the unit sphere of a
 three-dimensional real inner product space has a pair of sides. -/
 theorem hasJordanSeparation_sphere {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [Fact (finrank ℝ E = 3)] : HasJordanSeparation (sphere (0 : E) 1) where
@@ -54,7 +58,7 @@ theorem hasJordanSeparation_sphere {E : Type*} [NormedAddCommGroup E] [InnerProd
     exact ⟨_, _, IsSidePair.preimage H.symm.isOpenEmbedding
       (by rw [hG]; exact isSidePair_setOf_inner_eq_zero v)⟩
 
-/-- The unit sphere of `EuclideanSpace ℝ (Fin 3)` has Jordan separation. -/
+/-- The unit sphere of {lean}`EuclideanSpace ℝ (Fin 3)` has Jordan separation. -/
 instance instHasJordanSeparationSphere :
     HasJordanSeparation (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
   have : Fact (finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3) := ⟨finrank_euclideanSpace_fin⟩

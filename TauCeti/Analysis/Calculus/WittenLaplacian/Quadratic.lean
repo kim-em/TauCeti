@@ -11,6 +11,9 @@ public import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Basic
 import Mathlib.Algebra.BigOperators.Field
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Pi.Oscillator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The harmonic-oscillator model of the Witten Laplacian
@@ -19,93 +22,96 @@ Near a nondegenerate critical point a Morse function is, in suitable coordinates
 quadratic function, and the Witten Laplacian of a diagonal quadratic function is a sum of
 harmonic oscillators. This file computes that local model exactly.
 
-Let `f = ∑ᵢ aᵢ xᵢ² / 2` on `ℝ^ι` (`TauCeti.diagonalQuadratic`), whose Hessian is diagonal with
-eigenvalues `aᵢ`. It has a nondegenerate critical point at the origin exactly when every `aᵢ` is
-nonzero, and then its Morse index is the number of negative `aᵢ`
-(`TauCeti.isNondegenerateCriticalPoint_diagonalQuadratic_zero_iff`,
-`TauCeti.morseIndex_diagonalQuadratic`). By the frame formula
-`TauCeti.euclideanWittenLaplacian_apply`, the Witten Laplacian acts on the coefficient of
-`dx^s` as the operator
+Let $`f = \sum_i a_i x_i^2 / 2` on $`\mathbb{R}^{\iota}` ({name}`TauCeti.diagonalQuadratic`), whose
+Hessian is diagonal with eigenvalues $`a_i`. It has a nondegenerate critical point at the origin
+exactly when every $`a_i` is nonzero, and then its Morse index is the number of negative $`a_i`
+({name (scope := "TauCeti.Analysis.Calculus.Morse.Pi")}`TauCeti.isNondegenerateCriticalPoint_diagonalQuadratic_zero_iff`,
+{name (scope := "TauCeti.Analysis.Calculus.Morse.Pi")}`TauCeti.morseIndex_diagonalQuadratic`). By
+the frame formula {name}`TauCeti.euclideanWittenLaplacian_apply`, the Witten Laplacian acts on the
+coefficient of $`dx^s` as the operator
 
-`∑ᵢ (-∂ᵢ² + t² aᵢ² xᵢ²) + t ∑ᵢ ±aᵢ`,
+$`\sum_i (-\partial_i^2 + t^2 a_i^2 x_i^2) + t \sum_i \pm a_i`,
 
-with `+aᵢ` when `i ∈ s` and `-aᵢ` otherwise
-(`TauCeti.euclideanWittenLaplacian_diagonalQuadratic_apply`):
-a sum of one-dimensional harmonic oscillators of frequencies `ωᵢ = t |aᵢ|`, shifted by a constant
-that depends on the degree of the form. For `f = x²` on the line (`a = 2`) the coefficient of a
-function is acted on by `-∂² + 4t² x² - 2t` and that of `dx` by `-∂² + 4t² x² + 2t`.
+with $`+a_i` when $`i \in s` and $`-a_i` otherwise
+({forward}`TauCeti.euclideanWittenLaplacian_diagonalQuadratic_apply`): a sum of one-dimensional
+harmonic oscillators of frequencies $`\omega_i = t |a_i|`, shifted by a constant that depends on the
+degree of the form. For $`f = x^2` on the line ($`a = 2`) the coefficient of a function is acted on
+by $`-\partial^2 + 4t^2 x^2 - 2t` and that of $`dx` by $`-\partial^2 + 4t^2 x^2 + 2t`.
 
-For `ω ≥ 0` the functions `ψₖ(√ω x)`, with `ψₖ` the Hermite functions, satisfy
-`-g'' + ω² x² g = ω (2k + 1) g`; for `ω > 0` they are the eigenfunctions of the oscillator
-`-∂² + ω² x²` on `L²(ℝ)`. Hence for `t ≥ 0`, every multi-index `k : ι → ℕ` and every index set
-`s`, the form
+For $`\omega \ge 0` the functions $`\psi_k(\sqrt{\omega} x)`, with $`\psi_k` the Hermite functions,
+satisfy $`-g'' + \omega^2 x^2 g = \omega (2k + 1) g`; for $`\omega > 0` they are the eigenfunctions
+of the oscillator $`-\partial^2 + \omega^2 x^2` on $`L^2(\mathbb{R})`. Hence for $`t \ge 0`, every
+multi-index $`k : \iota \to \mathbb{N}` and every index set $`s`, the form
 
-`Ψ_{k,s}(x) = ∏ᵢ ψ_{kᵢ}(√(t |aᵢ|) xᵢ) dx^s`
+$`\Psi_{k,s}(x) = \prod_i \psi_{k_i}(\sqrt{t |a_i|} x_i) dx^s`
 
-(`TauCeti.diagonalQuadraticWittenEigenform`) satisfies the differential identity
-`Δ_t Ψ_{k,s} = μ(k, s) Ψ_{k,s}`
-(`TauCeti.euclideanWittenLaplacian_diagonalQuadraticWittenEigenform`), with
+({forward}`TauCeti.diagonalQuadraticWittenEigenform`) satisfies the differential identity
+$`\Delta_t \Psi_{k,s} = \mu(k, s) \Psi_{k,s}`
+({forward}`TauCeti.euclideanWittenLaplacian_diagonalQuadraticWittenEigenform`), with
 
-`μ(k, s) = t ∑ᵢ (|aᵢ| (2kᵢ + 1) ± aᵢ)` (`TauCeti.diagonalQuadraticWittenEigenvalue`).
+$`\mu(k, s) = t \sum_i (|a_i| (2k_i + 1) \pm a_i)`
+({forward}`TauCeti.diagonalQuadraticWittenEigenvalue`).
 
-When `t > 0` and every `aᵢ` is nonzero, `Ψ_{k,s}` is a nonzero square-integrable form, so this is a
-genuine `L²` eigenform with eigenvalue `μ(k, s)`. If `t = 0` or some `aᵢ = 0`, a factor is the
-constant `ψ_{kᵢ}(0)`, which vanishes for odd `kᵢ` and is not square-integrable otherwise, so the
-identity is then only a formal one.
+When $`t > 0` and every $`a_i` is nonzero, $`\Psi_{k,s}` is a nonzero square-integrable form, so
+this is a genuine $`L^2` eigenform with eigenvalue $`\mu(k, s)`. If $`t = 0` or some $`a_i = 0`, a
+factor is the constant $`\psi_{k_i}(0)`, which vanishes for odd $`k_i` and is not square-integrable
+otherwise, so the identity is then only a formal one.
 
-Each summand `|aᵢ| (2kᵢ + 1) ± aᵢ` is `0` or at least `2 |aᵢ|`. So `μ ≥ 0`, and when every `aᵢ` is
-nonzero and `t > 0`, `μ(k, s) = 0` exactly when `k = 0` and `s` is the set of indices with
-`aᵢ < 0` (`TauCeti.diagonalQuadraticWittenEigenvalue_eq_zero_iff`): the ground state is a
-multiple of the Gaussian `e^{-t ∑ᵢ |aᵢ| xᵢ² / 2} dx^s`
-(`TauCeti.diagonalQuadraticWittenEigenform_zero_apply`), a form whose degree is the Morse index.
-Its pointwise squared norm is `π^{-n/2} e^{-t ∑ᵢ |aᵢ| xᵢ²}`
-(`TauCeti.sum_sq_diagonalQuadraticWittenEigenform_zero_apply`), and translated to a point `p` it is
-annihilated by the Witten Laplacian of the translated model `y ↦ b + ∑ᵢ aᵢ (yᵢ - pᵢ)² / 2`
-(`TauCeti.euclideanWittenLaplacian_diagonalQuadraticWittenEigenform_zero_filter_neg_comp_sub`).
-Every other Hermite eigenform has `μ(k, s)` at least `2t minᵢ |aᵢ|`
-(`TauCeti.two_mul_mul_le_diagonalQuadraticWittenEigenvalue`), a gap growing linearly in `t`. For
-the standard model `f = -|x⁻|² + |x⁺|²` all `|aᵢ|` are `2`, the ground state is a multiple of
-`e^{-t |x|²} dx^{I⁻}` and the gap is `4t`.
+Each summand $`|a_i| (2k_i + 1) \pm a_i` is $`0` or at least $`2 |a_i|`. So $`\mu \ge 0`, and when
+every $`a_i` is nonzero and $`t > 0`, $`\mu(k, s) = 0` exactly when $`k = 0` and $`s` is the set of
+indices with $`a_i < 0` ({forward}`TauCeti.diagonalQuadraticWittenEigenvalue_eq_zero_iff`): the
+ground state is a multiple of the Gaussian $`e^{-t \sum_i |a_i| x_i^2 / 2} dx^s`
+({forward}`TauCeti.diagonalQuadraticWittenEigenform_zero_apply`), a form whose degree is the Morse
+index. Its pointwise squared norm is $`\pi^{-n/2} e^{-t \sum_i |a_i| x_i^2}`
+({forward}`TauCeti.sum_sq_diagonalQuadraticWittenEigenform_zero_apply`), and translated to a point
+$`p` it is annihilated by the Witten Laplacian of the translated model
+$`y \mapsto b + \sum_i a_i (y_i - p_i)^2 / 2`
+({forward}`TauCeti.euclideanWittenLaplacian_diagonalQuadraticWittenEigenform_zero_filter_neg_comp_sub`).
+Every other Hermite eigenform has $`\mu(k, s)` at least $`2t \min_i |a_i|`
+({forward}`TauCeti.two_mul_mul_le_diagonalQuadraticWittenEigenvalue`), a gap growing linearly in
+$`t`. For the standard model $`f = -|x^-|^2 + |x^+|^2` all $`|a_i|` are $`2`, the ground state is a
+multiple of $`e^{-t |x|^2} dx^{I^-}` and the gap is $`4t`.
 
-When `t > 0` and every `aᵢ` is nonzero, in each degree `s` the coefficients of the Hermite
-eigenforms are, after the invertible dilation `xᵢ ↦ √(t |aᵢ|) xᵢ`, the multi-index Hermite
-functions, which form the Hilbert basis
-`TauCeti.hermiteFunctionPiBasis` of `L²(ℝ^ι)`. This is the computation behind Witten's proof of
-the Morse inequalities, in which the low-lying spectrum of `Δ_t` is modelled near each critical
-point by the ground state of this oscillator. The diagonal quadratic function, the normal form of
-the Morse lemma, and its derivatives are in `TauCeti.Analysis.Calculus.FDeriv.DiagonalQuadratic`.
+When $`t > 0` and every $`a_i` is nonzero, in each degree $`s` the coefficients of the Hermite
+eigenforms are, after the invertible dilation $`x_i \mapsto \sqrt{t |a_i|} x_i`, the multi-index
+Hermite functions, which form the Hilbert basis
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Hermite.Function.Pi.Basis")}`TauCeti.hermiteFunctionPiBasis`
+of $`L^2(\mathbb{R}^{\iota})`. This is the computation behind Witten's proof of the Morse
+inequalities, in which the low-lying spectrum of $`\Delta_t` is modelled near each critical point by
+the ground state of this oscillator. The diagonal quadratic function, the normal form of the Morse
+lemma, and its derivatives are in {module}`TauCeti.Analysis.Calculus.FDeriv.DiagonalQuadratic`.
 
 ## Main definitions
 
-* `TauCeti.diagonalQuadraticWittenEigenform`: the Hermite eigenforms `Ψ_{k,s}` of its Witten
-  Laplacian.
-* `TauCeti.diagonalQuadraticWittenEigenvalue`: their eigenvalues `μ(k, s)`.
+* {forward}`TauCeti.diagonalQuadraticWittenEigenform`: the Hermite eigenforms $`\Psi_{k,s}` of its
+  Witten Laplacian.
+* {forward}`TauCeti.diagonalQuadraticWittenEigenvalue`: their eigenvalues $`\mu(k, s)`.
 
 ## Main results
 
-* `TauCeti.euclideanWittenLaplacian_diagonalQuadratic_apply`: the Witten Laplacian of a diagonal
-  quadratic function is a sum of shifted harmonic oscillators.
-* `TauCeti.contDiff_diagonalQuadraticWittenEigenform`: the Hermite eigenforms are smooth.
-* `TauCeti.euclideanWittenLaplacian_diagonalQuadraticWittenEigenform`: the Hermite eigenforms
-  satisfy `Δ_t Ψ_{k,s} = μ(k, s) Ψ_{k,s}`.
-* `TauCeti.diagonalQuadraticWittenEigenvalue_zero`: the eigenvalue of the ground state in each
-  degree.
-* `TauCeti.diagonalQuadraticWittenEigenvalue_nonneg`,
-  `TauCeti.diagonalQuadraticWittenEigenvalue_eq_zero_iff`,
-  `TauCeti.two_mul_mul_le_diagonalQuadraticWittenEigenvalue`: the eigenvalues are nonnegative,
-  vanish exactly at the Gaussian ground state in the degree of the Morse index, and are otherwise
-  bounded below by `2t minᵢ |aᵢ|`.
-* `TauCeti.diagonalQuadraticWittenEigenform_zero_apply`,
-  `TauCeti.sum_sq_diagonalQuadraticWittenEigenform_zero_apply`: the ground state is a Gaussian, and
-  its pointwise squared norm.
-* `TauCeti.euclideanWittenLaplacian_diagonalQuadraticWittenEigenform_zero_filter_neg_comp_sub`: the
-  translated model annihilates the translated ground state.
+* {forward}`TauCeti.euclideanWittenLaplacian_diagonalQuadratic_apply`: the Witten Laplacian of a
+  diagonal quadratic function is a sum of shifted harmonic oscillators.
+* {forward}`TauCeti.contDiff_diagonalQuadraticWittenEigenform`: the Hermite eigenforms are smooth.
+* {forward}`TauCeti.euclideanWittenLaplacian_diagonalQuadraticWittenEigenform`: the Hermite
+  eigenforms satisfy $`\Delta_t \Psi_{k,s} = \mu(k, s) \Psi_{k,s}`.
+* {forward}`TauCeti.diagonalQuadraticWittenEigenvalue_zero`: the eigenvalue of the ground state in
+  each degree.
+* {forward}`TauCeti.diagonalQuadraticWittenEigenvalue_nonneg`,
+  {forward}`TauCeti.diagonalQuadraticWittenEigenvalue_eq_zero_iff`,
+  {forward}`TauCeti.two_mul_mul_le_diagonalQuadraticWittenEigenvalue`: the eigenvalues are
+  nonnegative, vanish exactly at the Gaussian ground state in the degree of the Morse index, and are
+  otherwise bounded below by $`2t \min_i |a_i|`.
+* {forward}`TauCeti.diagonalQuadraticWittenEigenform_zero_apply`,
+  {forward}`TauCeti.sum_sq_diagonalQuadraticWittenEigenform_zero_apply`: the ground state is a
+  Gaussian, and its pointwise squared norm.
+* {forward}`TauCeti.euclideanWittenLaplacian_diagonalQuadraticWittenEigenform_zero_filter_neg_comp_sub`:
+  the translated model annihilates the translated ground state.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692, §2.
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692, §2.
 * B. Helffer and J. Sjöstrand, *Puits multiples en mécanique semi-classique IV: étude du
-  complexe de Witten*, Comm. Partial Differential Equations **10** (1985), 245–340, §2.
+  complexe de Witten*, Comm. Partial Differential Equations *10* (1985), 245–340, §2.
 -/
 
 public section
@@ -122,9 +128,9 @@ section Model
 
 variable {a : ι → ℝ} {φ : (ι → ℝ) → Finset ι → ℝ}
 
-/-- **The Witten Laplacian of a diagonal quadratic function** acts on the coefficient of `dx^s` as
-the sum of harmonic oscillators `∑ᵢ (-∂ᵢ² + t² aᵢ² xᵢ²)` shifted by `t ∑ᵢ ±aᵢ`, with `+aᵢ` when
-`i ∈ s` and `-aᵢ` otherwise. -/
+/-- *The Witten Laplacian of a diagonal quadratic function* acts on the coefficient of $`dx^s` as
+the sum of harmonic oscillators $`\sum_i (-\partial_i^2 + t^2 a_i^2 x_i^2)` shifted by
+$`t \sum_i \pm a_i`, with $`+a_i` when $`i \in s` and $`-a_i` otherwise. -/
 theorem euclideanWittenLaplacian_diagonalQuadratic_apply {x : ι → ℝ} (hφ : ContDiffAt ℝ 2 φ x)
     (t : ℝ) (s : Finset ι) :
     euclideanWittenLaplacian (diagonalQuadratic a) t φ x s =
@@ -144,10 +150,11 @@ theorem euclideanWittenLaplacian_diagonalQuadratic_apply {x : ι → ℝ} (hφ :
     refine Finset.sum_congr rfl fun i _ ↦ ?_
     split_ifs <;> ring
 
-/-- The **Hermite eigenforms** of the Witten Laplacian of `∑ᵢ aᵢ xᵢ² / 2`: for a multi-index
-`k : ι → ℕ` and an index set `s`, the form `∏ᵢ ψ_{kᵢ}(√(t |aᵢ|) xᵢ) dx^s`, with `ψₖ` the Hermite
-functions. For `t ≥ 0` they satisfy the eigenform equation as a differential identity, and they
-are nonzero `L²` eigenforms when moreover `t > 0` and every `aᵢ` is nonzero. -/
+/-- The *Hermite eigenforms* of the Witten Laplacian of $`\sum_i a_i x_i^2 / 2`: for a multi-index
+$`k : \iota \to \mathbb{N}` and an index set {lean}`s`, the form
+$`\prod_i \psi_{k_i}(\sqrt{t |a_i|} x_i) dx^s`, with $`\psi_k` the Hermite functions. For $`t \ge 0`
+they satisfy the eigenform equation as a differential identity, and they are nonzero $`L^2`
+eigenforms when moreover $`t > 0` and every $`a_i` is nonzero. -/
 def diagonalQuadraticWittenEigenform (a : ι → ℝ) (t : ℝ) (k : ι → ℕ) (s : Finset ι) :
     (ι → ℝ) → Finset ι → ℝ :=
   fun x ↦ (∏ i, hermiteFunction (k i) (√(t * |a i|) * x i)) • Pi.single s 1
@@ -158,8 +165,8 @@ theorem diagonalQuadraticWittenEigenform_apply (a : ι → ℝ) (t : ℝ) (k : �
       (∏ i, hermiteFunction (k i) (√(t * |a i|) * x i)) • Pi.single s 1 :=
   (rfl)
 
-/-- The eigenvalue `t ∑ᵢ (|aᵢ| (2kᵢ + 1) ± aᵢ)` of the Hermite eigenform `Ψ_{k,s}`, with `+aᵢ`
-when `i ∈ s` and `-aᵢ` otherwise. -/
+/-- The eigenvalue $`t \sum_i (|a_i| (2k_i + 1) \pm a_i)` of the Hermite eigenform $`\Psi_{k,s}`,
+with $`+a_i` when $`i \in s` and $`-a_i` otherwise. -/
 def diagonalQuadraticWittenEigenvalue (a : ι → ℝ) (t : ℝ) (k : ι → ℕ) (s : Finset ι) : ℝ :=
   t * ∑ i, (|a i| * (2 * k i + 1) + if i ∈ s then a i else -a i)
 
@@ -173,10 +180,10 @@ theorem contDiff_diagonalQuadraticWittenEigenform (a : ι → ℝ) (t : ℝ) (k 
     {n : WithTop ℕ∞} : ContDiff ℝ n (diagonalQuadraticWittenEigenform a t k s) :=
   (contDiff_prod_hermiteFunction_comp_mul _ k).smul contDiff_const
 
-/-- **The eigenform equation for the Hermite eigenforms.** For `t ≥ 0`, the Witten Laplacian of
-`∑ᵢ aᵢ xᵢ² / 2` maps the form `∏ᵢ ψ_{kᵢ}(√(t |aᵢ|) xᵢ) dx^s` to its multiple by
-`t ∑ᵢ (|aᵢ| (2kᵢ + 1) ± aᵢ)`. This is an identity of differential operators; the form is a nonzero
-`L²` eigenform when moreover `t > 0` and every `aᵢ` is nonzero. -/
+/-- *The eigenform equation for the Hermite eigenforms.* For $`t \ge 0`, the Witten Laplacian of
+$`\sum_i a_i x_i^2 / 2` maps the form $`\prod_i \psi_{k_i}(\sqrt{t |a_i|} x_i) dx^s` to its multiple
+by $`t \sum_i (|a_i| (2k_i + 1) \pm a_i)`. This is an identity of differential operators; the form
+is a nonzero $`L^2` eigenform when moreover $`t > 0` and every $`a_i` is nonzero. -/
 theorem euclideanWittenLaplacian_diagonalQuadraticWittenEigenform (a : ι → ℝ) {t : ℝ} (ht : 0 ≤ t)
     (k : ι → ℕ) (s : Finset ι) :
     euclideanWittenLaplacian (diagonalQuadratic a) t (diagonalQuadraticWittenEigenform a t k s) =
@@ -205,8 +212,8 @@ section Eigenvalue
 
 /-! ### The eigenvalues
 
-Each summand `|aᵢ| (2kᵢ + 1) ± aᵢ` of an eigenvalue equals `2kᵢ |aᵢ| + (|aᵢ| ± aᵢ)`, and
-`|aᵢ| ± aᵢ` is `0` or `2 |aᵢ|`. -/
+Each summand $`|a_i| (2k_i + 1) \pm a_i` of an eigenvalue equals $`2k_i |a_i| + (|a_i| \pm a_i)`,
+and $`|a_i| \pm a_i` is $`0` or $`2 |a_i|`. -/
 
 omit [Fintype ι] [LinearOrder ι] in
 private theorem hermiteSummand_eq (x : ℝ) (n : ℕ) (b : Prop) [Decidable b] :
@@ -250,15 +257,15 @@ theorem diagonalQuadraticWittenEigenvalue_nonneg (a : ι → ℝ) {t : ℝ} (ht 
     0 ≤ diagonalQuadraticWittenEigenvalue a t k s :=
   mul_nonneg ht (Finset.sum_nonneg fun _ _ ↦ hermiteSummand_nonneg _ _ _)
 
-/-- The eigenvalue of the ground state `k = 0` in degree `s` is the ground state energy
-`t ∑ᵢ |aᵢ|` of the oscillators plus the degree shift `t ∑ᵢ ±aᵢ`. -/
+/-- The eigenvalue of the ground state $`k = 0` in degree {lean}`s` is the ground state energy
+$`t \sum_i |a_i|` of the oscillators plus the degree shift $`t \sum_i \pm a_i`. -/
 theorem diagonalQuadraticWittenEigenvalue_zero (a : ι → ℝ) (t : ℝ) (s : Finset ι) :
     diagonalQuadraticWittenEigenvalue a t 0 s =
       ∑ i, t * |a i| + t * ∑ i, if i ∈ s then a i else -a i := by
   simp only [diagonalQuadraticWittenEigenvalue_def, Pi.zero_apply, CharP.cast_eq_zero, mul_zero,
     zero_add, mul_one, Finset.sum_add_distrib, mul_add, Finset.mul_sum]
 
-/-- The ground state `k = 0` in the degree `s = {i | aᵢ < 0}` has eigenvalue zero. -/
+/-- The ground state $`k = 0` in the degree {forward_lean}`s = {i | aᵢ < 0}` has eigenvalue zero. -/
 @[simp]
 theorem diagonalQuadraticWittenEigenvalue_zero_filter_neg (a : ι → ℝ) (t : ℝ) :
     diagonalQuadraticWittenEigenvalue a t 0 (Finset.univ.filter fun i ↦ a i < 0) = 0 := by
@@ -267,9 +274,9 @@ theorem diagonalQuadraticWittenEigenvalue_zero_filter_neg (a : ι → ℝ) (t : 
   · simp [h, abs_of_neg h]
   · simp [not_lt.2 h, abs_of_nonneg h]
 
-/-- **The kernel of the harmonic-oscillator model.** If every `aᵢ` is nonzero and `t > 0`, the
-eigenvalue of `Ψ_{k,s}` vanishes exactly for the Gaussian ground state `k = 0` in the degree
-`s = {i | aᵢ < 0}`, whose cardinality is the Morse index. -/
+/-- *The kernel of the harmonic-oscillator model.* If every $`a_i` is nonzero and $`t > 0`, the
+eigenvalue of $`\Psi_{k,s}` vanishes exactly for the Gaussian ground state $`k = 0` in the degree
+{forward_lean}`s = {i | aᵢ < 0}`, whose cardinality is the Morse index. -/
 theorem diagonalQuadraticWittenEigenvalue_eq_zero_iff {a : ι → ℝ} (ha : ∀ i, a i ≠ 0) {t : ℝ}
     (ht : 0 < t) (k : ι → ℕ) (s : Finset ι) :
     diagonalQuadraticWittenEigenvalue a t k s = 0 ↔
@@ -279,8 +286,8 @@ theorem diagonalQuadraticWittenEigenvalue_eq_zero_iff {a : ι → ℝ} (ha : ∀
   simp only [Finset.mem_univ, true_implies, hermiteSummand_eq_zero_iff (ha _), forall_and,
     funext_iff, Pi.zero_apply, Finset.ext_iff, Finset.mem_filter, true_and]
 
-/-- **The spectral gap of the harmonic-oscillator model.** If `c ≤ |aᵢ|` for every `i`, every
-Hermite eigenform other than the ground state has eigenvalue at least `2 t c`. -/
+/-- *The spectral gap of the harmonic-oscillator model.* If $`c \le |a_i|` for every $`i`, every
+Hermite eigenform other than the ground state has eigenvalue at least {lean}`2 * t * c`. -/
 theorem two_mul_mul_le_diagonalQuadraticWittenEigenvalue {a : ι → ℝ} {t : ℝ} (ht : 0 ≤ t) {c : ℝ}
     (hc : ∀ i, c ≤ |a i|) {k : ι → ℕ} {s : Finset ι}
     (hks : ¬(k = 0 ∧ s = Finset.univ.filter fun i ↦ a i < 0)) :
@@ -298,8 +305,8 @@ theorem two_mul_mul_le_diagonalQuadraticWittenEigenvalue {a : ι → ℝ} {t : �
         mul_le_mul_of_nonneg_left (Finset.single_le_sum (fun j _ ↦ hermiteSummand_nonneg _ _ _)
           (Finset.mem_univ i)) ht
 
-/-- **The ground state is a Gaussian**: for `t ≥ 0`, the Hermite eigenform with `k = 0` is
-`π^{-n/4} e^{-t ∑ᵢ |aᵢ| xᵢ² / 2} dx^s`, with `n` the dimension. -/
+/-- *The ground state is a Gaussian*: for $`t \ge 0`, the Hermite eigenform with $`k = 0` is
+$`\pi^{-n/4} e^{-t \sum_i |a_i| x_i^2 / 2} dx^s`, with $`n` the dimension. -/
 theorem diagonalQuadraticWittenEigenform_zero_apply (a : ι → ℝ) {t : ℝ} (ht : 0 ≤ t) (s : Finset ι)
     (x : ι → ℝ) :
     diagonalQuadraticWittenEigenform a t 0 s x =
@@ -315,8 +322,8 @@ theorem diagonalQuadraticWittenEigenform_zero_apply (a : ι → ℝ) {t : ℝ} (
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   ring
 
-/-- The pointwise squared norm of the ground state is `π^{-n/2} e^{-t ∑ᵢ |aᵢ| xᵢ²}`, for `t ≥ 0`
-and `n` the dimension. -/
+/-- The pointwise squared norm of the ground state is $`\pi^{-n/2} e^{-t \sum_i |a_i| x_i^2}`, for
+$`t \ge 0` and $`n` the dimension. -/
 theorem sum_sq_diagonalQuadraticWittenEigenform_zero_apply (a : ι → ℝ) {t : ℝ} (ht : 0 ≤ t)
     (s : Finset ι) (x : ι → ℝ) :
     ∑ s', diagonalQuadraticWittenEigenform a t 0 s x s' ^ 2 =
@@ -330,9 +337,9 @@ theorem sum_sq_diagonalQuadraticWittenEigenform_zero_apply (a : ι → ℝ) {t :
   rw [diagonalQuadraticWittenEigenform_zero_apply a ht, ← h]
   simp [Pi.single_apply]
 
-/-- **The translated ground state.** For `t ≥ 0`, the Witten Laplacian of the model
-`y ↦ b + ∑ᵢ aᵢ (yᵢ - pᵢ)² / 2` annihilates the translated ground state `Ψ_{0,s₀}(· - p)` in the
-degree `s₀ = {i | aᵢ < 0}`. -/
+/-- *The translated ground state.* For $`t \ge 0`, the Witten Laplacian of the model
+$`y \mapsto b + \sum_i a_i (y_i - p_i)^2 / 2` annihilates the translated ground state
+$`\Psi_{0,s_0}(\cdot - p)` in the degree {forward_lean}`s₀ = {i | aᵢ < 0}`. -/
 theorem euclideanWittenLaplacian_diagonalQuadraticWittenEigenform_zero_filter_neg_comp_sub
     (a p : ι → ℝ) (b : ℝ) {t : ℝ} (ht : 0 ≤ t) :
     euclideanWittenLaplacian (fun y ↦ b + diagonalQuadratic a (y - p)) t

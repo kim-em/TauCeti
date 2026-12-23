@@ -9,51 +9,63 @@ public import TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.Basic
 public import TauCeti.Analysis.Sobolev.Local.Multiplication
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.Sobolev.WeakDeriv.Symmetry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The differentiated Cauchy–Riemann system with Sobolev coefficients
 
-Write `z = s + i t` on `ℂ` and consider the operator `ξ ↦ ∂_s ξ + J ∂_t ξ + S ξ` for coefficient
-fields `J, S : ℂ → (V →L[ℝ] V)` on a finite-dimensional real normed space `V`, where, for a weak
-derivative `Dξ` of `ξ`, `∂_s ξ = Dξ(·) 1` and `∂_t ξ = Dξ(·) I`. Interior regularity for this
-operator is proved by induction on the order (McDuff–Salamon, Proposition B.4.9, Steps 2 and 3):
-the pair `Ξ = (∂_s ξ, ∂_t ξ)` solves a system of the same shape,
+Write $`z = s + i t` on $`\mathbb{C}` and consider the operator
+$`\xi \mapsto \partial_s \xi + J \partial_t \xi + S \xi` for coefficient fields $`J, S` mapping
+$`\mathbb{C}` to continuous $`\mathbb{R}`-linear endomorphisms of $`V` on a finite-dimensional real
+normed space $`V`, where, for a weak derivative $`D\xi` of $`\xi`,
+$`\partial_s \xi = D\xi(\cdot)(1)` and $`\partial_t \xi = D\xi(\cdot)(I)`. Interior regularity for
+this operator is proved by induction on the order (McDuff–Salamon, Proposition B.4.9, Steps 2 and
+3): the pair $`\Xi = (\partial_s \xi, \partial_t \xi)` solves a system of the same shape,
 
-`∂_s Ξ + J₂ ∂_t Ξ + S₂ Ξ = (∂_s η - (∂_s S) ξ, ∂_t η - (∂_t S) ξ)`,
+$`\partial_s \Xi + J_2 \partial_t \Xi + S_2 \Xi = (\partial_s \eta - (\partial_s S) \xi, \partial_t \eta - (\partial_t S) \xi)`,
 
-with `J₂ = diag(J, J)` and `S₂ = [[S, ∂_s J], [0, S + ∂_t J]]`. The classical computation for
-`C²` maps is `TauCeti.crOperator_differentiated_system`. This file proves the strong form for
-Sobolev data: for `p > 2`, `1 < q ≤ p`, `J, S ∈ W^{1,p}_loc`, `ξ ∈ W^{2,q}_loc` and
-`η ∈ W^{1,q}_loc` with `∂_s ξ + J ∂_t ξ + S ξ = η` almost everywhere on an open `Ω`, the pair `Ξ`
-is in `W^{1,q}_loc` and every weak derivative of `Ξ` satisfies the differentiated system almost
-everywhere on `Ω`. The products `J ∂_t ξ` and `S ξ` are differentiated by the weak Leibniz rule
-for mixed exponents, and the mixed second weak derivatives of `ξ` commute.
-Regularity of `ξ` beyond `W^{2,q}_loc` is not needed for the identity, so this covers every
-order `k ≥ 2` of the induction.
+with $`J_2 = \operatorname{diag}(J, J)` and
+$`S_2 = \begin{pmatrix} S & \partial_s J \\ 0 & S + \partial_t J \end{pmatrix}`. The classical
+computation for $`C^2` maps is
+{name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.Examples")}`TauCeti.crOperator_differentiated_system`.
+This file proves the strong form for Sobolev data: for $`p > 2`, $`1 < q \le p`,
+$`J, S \in W^{1,p}_{\mathrm{loc}}`, $`\xi \in W^{2,q}_{\mathrm{loc}}` and
+$`\eta \in W^{1,q}_{\mathrm{loc}}` with $`\partial_s \xi + J \partial_t \xi + S \xi = \eta` almost
+everywhere on an open $`\Omega`, the pair $`\Xi` is in $`W^{1,q}_{\mathrm{loc}}` and every weak
+derivative of $`\Xi` satisfies the differentiated system almost everywhere on $`\Omega`. The
+products $`J \partial_t \xi` and $`S \xi` are differentiated by the weak Leibniz rule for mixed
+exponents, and the mixed second weak derivatives of $`\xi` commute. Regularity of $`\xi` beyond
+$`W^{2,q}_{\mathrm{loc}}` is not needed for the identity, so this covers every order $`k \ge 2` of
+the induction.
 
-The coefficients of the new system inherit the regularity the induction needs: `J₂` has the
-regularity of `J`, and `S₂` is in `W^{k,p}_loc` as soon as `S ∈ W^{k,p}_loc` and
-`J ∈ W^{k+1,p}_loc`. The right side is locally `L^q`. Its higher regularity is a question about
-mixed-exponent products of higher order and is not addressed here.
+The coefficients of the new system inherit the regularity the induction needs: $`J_2` has the
+regularity of $`J`, and $`S_2` is in $`W^{k,p}_{\mathrm{loc}}` as soon as
+$`S \in W^{k,p}_{\mathrm{loc}}` and $`J \in W^{k+1,p}_{\mathrm{loc}}`. The right side is locally
+$`L^q`. Its higher regularity is a question about mixed-exponent products of higher order and is not
+addressed here.
 
 ## Main declarations
 
-* `TauCeti.MemWkpLoc.memWkpLoc_partials_of_hasWeakFDerivOn`: `Ξ = (∂_s ξ, ∂_t ξ) ∈ W^{k,q}_loc`
-  for `ξ ∈ W^{k+1,q}_loc`.
-* `TauCeti.ae_differentiated_cauchyRiemann`: the differentiated system, almost everywhere.
-* `TauCeti.MemWkpLoc.differentiatedCRCoefficient`: the regularity of `S₂`.
-* `TauCeti.memLpLoc_differentiatedCR_rightSide`: the right side is locally `L^q`.
-* `TauCeti.ae_differentiated_cauchyRiemann_const`: for a constant coefficient `J` and `S = 0`,
-  the system is the original operator applied to each component of `Ξ`.
+* {forward}`TauCeti.MemWkpLoc.memWkpLoc_partials_of_hasWeakFDerivOn`:
+  $`\Xi = (\partial_s \xi, \partial_t \xi) \in W^{k,q}_{\mathrm{loc}}` for
+  $`\xi \in W^{k+1,q}_{\mathrm{loc}}`.
+* {forward}`TauCeti.ae_differentiated_cauchyRiemann`: the differentiated system, almost everywhere.
+* {forward}`TauCeti.MemWkpLoc.differentiatedCRCoefficient`: the regularity of $`S_2`.
+* {forward}`TauCeti.memLpLoc_differentiatedCR_rightSide`: the right side is locally $`L^q`.
+* {forward}`TauCeti.ae_differentiated_cauchyRiemann_const`: for a constant coefficient $`J` and
+  $`S = 0`, the system is the original operator applied to each component of $`\Xi`.
 
-The coefficient `S₂` is `TauCeti.differentiatedCRCoefficient`, and
-`TauCeti.differentiatedCRCoefficient_ne_prodMap` shows `S₂ ≠ diag(S, S)` as soon as `∂_s J ≠ 0`.
-The regularity of `J₂` is `TauCeti.MemWkpLoc.prodMap`, and `J₂² = -1` whenever `J² = -1` is
-`TauCeti.prodMap_mul_self_eq_neg_one`.
+The coefficient $`S_2` is {name}`TauCeti.differentiatedCRCoefficient`, and
+{name}`TauCeti.differentiatedCRCoefficient_ne_prodMap` shows $`S_2 \ne \operatorname{diag}(S, S)` as
+soon as $`\partial_s J \ne 0`. The regularity of $`J_2` is {name}`TauCeti.MemWkpLoc.prodMap`, and
+$`J_2^2 = -1` whenever $`J^2 = -1` is
+{name (scope := "TauCeti.Analysis.Normed.Operator.Basic")}`TauCeti.prodMap_mul_self_eq_neg_one`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Proposition B.4.9.
 -/
 
@@ -68,8 +80,10 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 variable {Ω : Opens ℂ} {k : ℕ}
 
-/-- **The partial derivatives of a `W^{k+1,q}_loc` map.** For a weak derivative `Dξ` of
-`ξ ∈ W^{k+1,q}_loc`, the pair `Ξ = (∂_s ξ, ∂_t ξ) = (Dξ(·) 1, Dξ(·) I)` is in `W^{k,q}_loc`. -/
+/-- *The partial derivatives of a $`W^{k+1,q}_{\mathrm{loc}}` map.* For a weak derivative {lean}`Dξ`
+of $`\xi \in W^{k+1,q}_{\mathrm{loc}}`, the pair
+$`\Xi = (\partial_s \xi, \partial_t \xi) = (D\xi(\cdot)(1), D\xi(\cdot)(I))` is in
+$`W^{k,q}_{\mathrm{loc}}`. -/
 theorem MemWkpLoc.memWkpLoc_partials_of_hasWeakFDerivOn {q : ℝ≥0∞} {ξ : ℂ → V}
     {Dξ : ℂ → ℂ →L[ℝ] V} (hξ : MemWkpLoc q Ω (k + 1) ξ) (hDξ : HasWeakFDerivOn volume Ω ξ Dξ) :
     MemWkpLoc q Ω k (fun z => (Dξ z 1, Dξ z I)) := by
@@ -78,13 +92,16 @@ theorem MemWkpLoc.memWkpLoc_partials_of_hasWeakFDerivOn {q : ℝ≥0∞} {ξ : �
   exact (h.clm_comp (ContinuousLinearMap.apply ℝ V 1)).prodMk
     (h.clm_comp (ContinuousLinearMap.apply ℝ V I))
 
-/-- **The differentiated system.** Let `p > 2` and `1 < q ≤ p`. Let `J, S ∈ W^{1,p}_loc(Ω)` have
-weak derivatives `DJ`, `DS`, let `ξ ∈ W^{2,q}_loc(Ω)` have weak derivative `Dξ`, and let `η` have
-weak derivative `Dη`. If `∂_s ξ + J ∂_t ξ + S ξ = η` almost everywhere on `Ω`, then every weak
-derivative `DΞ` of `Ξ = (∂_s ξ, ∂_t ξ)` satisfies, almost everywhere on `Ω`,
-`∂_s Ξ + J₂ ∂_t Ξ + S₂ Ξ = (∂_s η - (∂_s S) ξ, ∂_t η - (∂_t S) ξ)`,
-with `J₂ = diag(J, J)` and `S₂ = TauCeti.differentiatedCRCoefficient S DJ`.
-Such a `DΞ` exists by `TauCeti.MemWkpLoc.memWkpLoc_partials_of_hasWeakFDerivOn`. -/
+/-- *The differentiated system.* Let $`p > 2` and $`1 < q \le p`. Let
+$`J, S \in W^{1,p}_{\mathrm{loc}}(\Omega)` have weak derivatives {lean}`DJ`, {lean}`DS`, let
+$`\xi \in W^{2,q}_{\mathrm{loc}}(\Omega)` have weak derivative {lean}`Dξ`, and let {lean}`η` have
+weak derivative {lean}`Dη`. If $`\partial_s \xi + J \partial_t \xi + S \xi = \eta` almost everywhere
+on {lean}`Ω`, then every weak derivative {lean}`DΞ` of $`\Xi = (\partial_s \xi, \partial_t \xi)`
+satisfies, almost everywhere on {lean}`Ω`,
+$`\partial_s \Xi + J_2 \partial_t \Xi + S_2 \Xi = (\partial_s \eta - (\partial_s S) \xi, \partial_t \eta - (\partial_t S) \xi)`,
+with $`J_2 = \operatorname{diag}(J, J)` and $`S_2` the function
+{lean}`fun z => TauCeti.differentiatedCRCoefficient (S z) (DJ z)`. Such a {lean}`DΞ` exists by
+{name}`TauCeti.MemWkpLoc.memWkpLoc_partials_of_hasWeakFDerivOn`. -/
 theorem ae_differentiated_cauchyRiemann [FiniteDimensional ℝ V] {p q : ℝ≥0} (hp : 2 < p)
     (hq : 1 < q) (hqp : q ≤ p)
     {J S : ℂ → V →L[ℝ] V} {DJ DS : ℂ → ℂ →L[ℝ] V →L[ℝ] V} {ξ η : ℂ → V}
@@ -149,10 +166,12 @@ theorem ae_differentiated_cauchyRiemann [FiniteDimensional ℝ V] {p q : ℝ≥0
     rw [← eI]
     abel
 
-/-- **Regularity of `S₂`.** If `S ∈ W^{k,p}_loc(Ω)` and `J ∈ W^{k+1,p}_loc(Ω)` with weak
-derivative `DJ`, then `S₂ = [[S, ∂_s J], [0, S + ∂_t J]]` is in `W^{k,p}_loc(Ω)`. For
-`S ∈ W^{m,p}_loc` and `J ∈ W^{ℓ,p}_loc` this gives `S₂ ∈ W^{min(m, ℓ - 1),p}_loc` after lowering the
-orders with `TauCeti.MemWkpLoc.of_le`. -/
+/-- *Regularity of $`S_2`.* If $`S \in W^{k,p}_{\mathrm{loc}}(\Omega)` and
+$`J \in W^{k+1,p}_{\mathrm{loc}}(\Omega)` with weak derivative {lean}`DJ`, then
+$`S_2 = \begin{pmatrix} S & \partial_s J \\ 0 & S + \partial_t J \end{pmatrix}` is in
+$`W^{k,p}_{\mathrm{loc}}(\Omega)`. For $`S \in W^{m,p}_{\mathrm{loc}}` and
+$`J \in W^{\ell,p}_{\mathrm{loc}}` this gives $`S_2 \in W^{\min(m, \ell - 1),p}_{\mathrm{loc}}`
+after lowering the orders with {name}`TauCeti.MemWkpLoc.of_le`. -/
 theorem MemWkpLoc.differentiatedCRCoefficient [CompleteSpace V] {p : ℝ≥0∞} {J S : ℂ → V →L[ℝ] V}
     {DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V} (hS : MemWkpLoc p Ω k S) (hJ : MemWkpLoc p Ω (k + 1) J)
     (hDJ : HasWeakFDerivOn volume Ω J DJ) :
@@ -160,9 +179,11 @@ theorem MemWkpLoc.differentiatedCRCoefficient [CompleteSpace V] {p : ℝ≥0∞}
   simpa using (hS.prodMk (hJ.memWkpLoc_of_hasWeakFDerivOn hDJ)).clm_comp
     differentiatedCRCoefficientL
 
-/-- **The right side of the differentiated system is locally `L^q`.** For `p > 2`, `1 ≤ q ≤ p`,
-`S ∈ W^{1,p}_loc(Ω)` with weak derivative `DS` and `ξ, η ∈ W^{1,q}_loc(Ω)` with `η` having weak
-derivative `Dη`, the map `(∂_s η - (∂_s S) ξ, ∂_t η - (∂_t S) ξ)` is in `L^q_loc(Ω)`. -/
+/-- *The right side of the differentiated system is locally $`L^q`.* For $`p > 2`, $`1 \le q \le p`,
+$`S \in W^{1,p}_{\mathrm{loc}}(\Omega)` with weak derivative {lean}`DS` and
+$`\xi, \eta \in W^{1,q}_{\mathrm{loc}}(\Omega)` with {lean}`η` having weak derivative {lean}`Dη`,
+the map $`(\partial_s \eta - (\partial_s S) \xi, \partial_t \eta - (\partial_t S) \xi)` is in
+$`L^q_{\mathrm{loc}}(\Omega)`. -/
 theorem memLpLoc_differentiatedCR_rightSide [FiniteDimensional ℝ V] {p q : ℝ≥0} (hp : 2 < p)
     (hq : 1 ≤ q) (hqp : q ≤ p)
     {S : ℂ → V →L[ℝ] V} {DS : ℂ → ℂ →L[ℝ] V →L[ℝ] V} {ξ η : ℂ → V} {Dη : ℂ → ℂ →L[ℝ] V}
@@ -179,10 +200,11 @@ theorem memLpLoc_differentiatedCR_rightSide [FiniteDimensional ℝ V] {p q : ℝ
   exact memWkpLoc_zero_iff.1
     ((memWkpLoc_zero_iff.2 (hcomp 1)).prodMk (memWkpLoc_zero_iff.2 (hcomp I)))
 
-/-- **Check: the constant case.** For a constant structure `J = A` and `S = 0`, the differentiated
-system is the original operator `∂_s + A ∂_t` applied to each component of `Ξ = (∂_s ξ, ∂_t ξ)`:
-every weak derivative `DΞ` of `Ξ` satisfies `∂_s Ξ + diag(A, A) ∂_t Ξ = (∂_s η, ∂_t η)` almost
-everywhere on `Ω`. -/
+/-- *Check: the constant case.* For a constant structure $`J = A` and $`S = 0`, the differentiated
+system is the original operator $`\partial_s + A \partial_t` applied to each component of
+$`\Xi = (\partial_s \xi, \partial_t \xi)`: every weak derivative {lean}`DΞ` of $`\Xi` satisfies
+$`\partial_s \Xi + \operatorname{diag}(A, A) \partial_t \Xi = (\partial_s \eta, \partial_t \eta)`
+almost everywhere on {lean}`Ω`. -/
 theorem ae_differentiated_cauchyRiemann_const {q : ℝ≥0∞}
     (A : V →L[ℝ] V) {ξ η : ℂ → V} {Dξ Dη : ℂ → ℂ →L[ℝ] V} {DΞ : ℂ → ℂ →L[ℝ] V × V}
     (hξ : MemWkpLoc q Ω 2 ξ) (hDξ : HasWeakFDerivOn volume Ω ξ Dξ)

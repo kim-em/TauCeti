@@ -16,76 +16,82 @@ import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Complex.CauchyRiemann.Similarity
 import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.MeasureTheory.Function.RankOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hartman–Wintner expansion at a zero
 
-Let `X` be a finite-dimensional real normed space and `u : ℂ → X` a `C²` map on an open set
-`Ω ⊆ ℂ` satisfying the differential inequality
+Let $`X` be a finite-dimensional real normed space and $`u : \mathbb{C} \to X` a $`C^2` map on an
+open set $`\Omega \subseteq \mathbb{C}` satisfying the differential inequality
 
-`‖Δu‖ ≤ K (‖u‖ + ‖Du‖)`
+$`\|\Delta u\| \le K (\|u\| + \|Du\|)`
 
-on `Ω`. Hartman and Wintner proved that at a zero `z₀ ∈ Ω` of `u` either `u` vanishes near `z₀`,
-or `u` has a nonzero homogeneous harmonic leading polynomial: there are `k ≥ 1` and a nonzero
-`c` in the complexification `X_ℂ` of `X` with
+on $`\Omega`. Hartman and Wintner proved that at a zero $`z_0 \in \Omega` of $`u` either $`u`
+vanishes near $`z_0`, or $`u` has a nonzero homogeneous harmonic leading polynomial: there are
+$`k \ge 1` and a nonzero $`c` in the complexification $`X_{\mathbb{C}}` of $`X` with
 
-`u z = Re ((z - z₀) ^ k • c) + o(‖z - z₀‖ ^ k)`,
-`Du z = D (Re ((· - z₀) ^ k • c)) z + o(‖z - z₀‖ ^ (k - 1))`
+$`u z = \operatorname{Re} ((z - z_0)^k \cdot c) + o(\|z - z_0\|^k)`,
+$`Du(z) = D(\operatorname{Re}((\cdot - z_0)^k \cdot c))(z) + o(\|z - z_0\|^{k - 1})`
 
-(`TauCeti.eventually_eq_zero_or_exists_isLittleO_sub_re_pow_smul`). The real homogeneous harmonic
-polynomials of degree `k` on the plane with values in `X` are exactly the maps
-`z ↦ Re (z ^ k • c)`, so this is the statement that the leading term is a nonzero homogeneous
-polynomial of degree `k`, together with its derivative asymptotic. On a connected open set the
-first alternative propagates: `u` then vanishes on all of `Ω`
-(`TauCeti.eqOn_zero_or_exists_isLittleO_sub_re_pow_smul`). This finite-order expansion is the
-analytic input to the Micallef–White normal form of a pseudoholomorphic curve near a point.
+({forward}`TauCeti.eventually_eq_zero_or_exists_isLittleO_sub_re_pow_smul`). The real homogeneous
+harmonic polynomials of degree $`k` on the plane with values in $`X` are exactly the maps
+$`z \mapsto \operatorname{Re} (z^k \cdot c)`, so this is the statement that the leading term is a
+nonzero homogeneous polynomial of degree $`k`, together with its derivative asymptotic. On a
+connected open set the first alternative propagates: $`u` then vanishes on all of $`\Omega`
+({forward}`TauCeti.eqOn_zero_or_exists_isLittleO_sub_re_pow_smul`). This finite-order expansion is
+the analytic input to the Micallef–White normal form of a pseudoholomorphic curve near a point.
 Isothermal coordinates flatten a variable elliptic principal part to a multiple of the Laplacian,
 which extends the expansion to such operators
-(`TauCeti.eventually_eq_zero_or_exists_isLittleO_sub_re_pow_smul_of_elliptic`).
+({name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.HartmanWintner.Elliptic")}`TauCeti.eventually_eq_zero_or_exists_isLittleO_sub_re_pow_smul_of_elliptic`).
 
 ## The proof
 
-Write `ψ = ∂ₛu - i ∂ₜu`, twice the Wirtinger derivative `∂u`, with values in `X_ℂ`
-(`TauCeti.Complexification`). For real `u` one has `∂ₛu + i ∂ₜu = conj ψ` and
-`∂ₛψ + i ∂ₜψ = Δu`, by the symmetry of the second derivative. So the pair `ξ = (u, ψ)` solves the
-first-order system
+Write $`\psi = \partial_s u - i \partial_t u`, twice the Wirtinger derivative $`\partial u`, with
+values in $`X_{\mathbb{C}}` ({name}`TauCeti.Complexification`). For real $`u` one has
+$`\partial_s u + i \partial_t u = \overline{\psi}` and
+$`\partial_s \psi + i \partial_t \psi = \Delta u`, by the symmetry of the second derivative. So the
+pair $`\xi = (u, \psi)` solves the first-order system
 
-`∂ₛξ + i ∂ₜξ = (conj ψ, Δu)`,
+$`\partial_s \xi + i \partial_t \xi = (\overline{\psi}, \Delta u)`,
 
-whose right-hand side is bounded by a constant times `‖ξ‖` because of the differential
-inequality. As in Carleman's argument, the second component is a real-linear coefficient applied
-to `ξ`: the rank-one map `v ↦ ‖ξ‖⁻² ⟪ξ, v⟫ Δu` (`TauCeti.rankOneDivNormSq`, for an auxiliary
-Euclidean structure) is bounded and measurable and sends `ξ` to `Δu`. The similarity principle
-for classical solutions (`TauCeti.exists_similarity_of_contDiffOn`) then writes `ξ = Φ σ` near
-`z₀`, with `Φ` continuous, complex-linear and invertible and `σ` holomorphic. Either `σ`
-vanishes near `z₀`, or it has a finite order `m` there, and then
-`ξ z = (z - z₀) ^ m • c + o(‖z - z₀‖ ^ m)` with `c ≠ 0`
-(`TauCeti.eventually_eq_zero_or_exists_isLittleO_sub_pow_smul_of_eventually_eq_clm_apply`).
+whose right-hand side is bounded by a constant times $`\|\xi\|` because of the differential
+inequality. As in Carleman's argument, the second component is a real-linear coefficient applied to
+$`\xi`: the rank-one map $`v \mapsto \|\xi\|^{-2} \langle \xi, v \rangle \Delta u`
+({name}`TauCeti.rankOneDivNormSq`, for an auxiliary Euclidean structure) is bounded and measurable
+and sends $`\xi` to $`\Delta u`. The similarity principle for classical solutions
+({name}`TauCeti.exists_similarity_of_contDiffOn`) then writes $`\xi = \Phi \sigma` near $`z_0`, with
+$`\Phi` continuous, complex-linear and invertible and $`\sigma` holomorphic. Either $`\sigma`
+vanishes near $`z_0`, or it has a finite order $`m` there, and then
+$`\xi z = (z - z_0)^m \cdot c + o(\|z - z_0\|^m)` with $`c \ne 0`
+({name}`TauCeti.eventually_eq_zero_or_exists_isLittleO_sub_pow_smul_of_eventually_eq_clm_apply`).
 
-In the second case `Du = O(‖z - z₀‖ ^ m)`, so `u = O(‖z - z₀‖ ^ (m + 1))` since `u z₀ = 0`, and the
-first component of `c` vanishes. Its second component `c₂` is therefore nonzero and
-`ψ z = (z - z₀) ^ m • c₂ + o(‖z - z₀‖ ^ m)`. Since `Du z h = Re (h • ψ z)`, the derivative of `u`
-is that of `Re ((· - z₀) ^ (m + 1) • c₂ / (m + 1))` up to `o(‖z - z₀‖ ^ m)`, and integrating along
-segments from `z₀` (`TauCeti.sub_isLittleO_norm_rpow_add_one_of_fderiv`) gives the expansion of
-`u` with `k = m + 1`.
+In the second case $`Du = O(\|z - z_0\|^m)`, so $`u = O(\|z - z_0\|^{m + 1})` since $`u z_0 = 0`,
+and the first component of $`c` vanishes. Its second component $`c_2` is therefore nonzero and
+$`\psi z = (z - z_0)^m \cdot c_2 + o(\|z - z_0\|^m)`. Since
+$`Du(z)(h) = \operatorname{Re}(h \cdot \psi(z))`, the derivative of $`u` is that of
+$`\operatorname{Re} ((\cdot - z_0)^{m + 1} \cdot c_2 / (m + 1))` up to $`o(\|z - z_0\|^m)`, and
+integrating along segments from $`z_0` ({name}`TauCeti.sub_isLittleO_norm_rpow_add_one_of_fderiv`)
+gives the expansion of $`u` with $`k = m + 1`.
 
 ## Main results
 
-* `TauCeti.eventually_eq_zero_or_exists_isLittleO_sub_re_pow_smul`: the Hartman–Wintner
-  alternative at a zero of `u`.
-* `TauCeti.eqOn_zero_or_exists_isLittleO_sub_re_pow_smul`: its global form on a connected open
-  set.
-* `TauCeti.hasFDerivAt_re_sub_pow_smul`, `TauCeti.fderiv_re_sub_pow_smul_apply`: the derivative
-  of the leading polynomial `w ↦ Re ((w - z₀) ^ k • c)`.
+* {forward}`TauCeti.eventually_eq_zero_or_exists_isLittleO_sub_re_pow_smul`: the Hartman–Wintner
+  alternative at a zero of $`u`.
+* {forward}`TauCeti.eqOn_zero_or_exists_isLittleO_sub_re_pow_smul`: its global form on a connected
+  open set.
+* {forward}`TauCeti.hasFDerivAt_re_sub_pow_smul`, {forward}`TauCeti.fderiv_re_sub_pow_smul_apply`:
+  the derivative of the leading polynomial $`w \mapsto \operatorname{Re} ((w - z_0)^k \cdot c)`.
 
 ## References
 
 * P. Hartman and A. Wintner, *On the local behavior of solutions of non-parabolic partial
-  differential equations*, Amer. J. Math. **75** (1953), 449–476.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+  differential equations*, Amer. J. Math. *75* (1953), 449–476.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem 2.3.5 (the similarity principle) and Appendix E (the Micallef–White theorem).
 * M. J. Micallef and B. White, *The structure of branch points in minimal surfaces and in
-  pseudoholomorphic curves*, Ann. of Math. **141** (1995), 35–85.
+  pseudoholomorphic curves*, Ann. of Math. *141* (1995), 35–85.
 -/
 
 public section
@@ -103,8 +109,8 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 open Complexification
 
-/-- The complexified derivative `ψ = ∂ₛu - i ∂ₜu` of a map `u : ℂ → X`, twice its Wirtinger
-derivative `∂u`. -/
+/-- The complexified derivative $`\psi = \partial_s u - i \partial_t u` of a map
+$`u : \mathbb{C} \to X`, twice its Wirtinger derivative $`\partial u`. -/
 private noncomputable def cxDeriv (u : ℂ → X) (z : ℂ) : Complexification X :=
   ofReal (fderiv ℝ u z 1) - Complex.I • ofReal (fderiv ℝ u z Complex.I)
 
@@ -115,7 +121,8 @@ private theorem cxDeriv_im (u : ℂ → X) (z : ℂ) :
     (cxDeriv u z).im = -fderiv ℝ u z Complex.I := by
   simp [cxDeriv, smul_im]
 
-/-- The derivative of `u` is the real part of the product with `ψ`: `Du z h = Re (h • ψ z)`. -/
+/-- The derivative of {lean}`u` is the real part of the product with $`\psi`:
+$`Du(z)(h) = \operatorname{Re}(h \cdot \psi(z))`. -/
 private theorem fderiv_apply_eq_re_smul_cxDeriv (u : ℂ → X) (z h : ℂ) :
     fderiv ℝ u z h = (h • cxDeriv u z).re := by
   have hh : h = h.re • (1 : ℂ) + h.im • Complex.I := by
@@ -129,7 +136,7 @@ private theorem norm_fderiv_le_norm_cxDeriv (u : ℂ → X) (z : ℂ) :
     rw [fderiv_apply_eq_re_smul_cxDeriv, mul_comm, ← norm_smul]
     exact norm_re_le _
 
-/-- `∂ₛu + i ∂ₜu = conj ψ` for the complexification of `u`. -/
+/-- $`\partial_s u + i \partial_t u = \overline{\psi}` for the complexification of {lean}`u`. -/
 private theorem fderiv_ofReal_comp_one_add_I_smul {u : ℂ → X} {z : ℂ}
     (hu : DifferentiableAt ℝ u z) :
     fderiv ℝ (fun w ↦ ofReal (u w)) z 1 +
@@ -143,7 +150,8 @@ private theorem fderiv_ofReal_comp_one_add_I_smul {u : ℂ → X} {z : ℂ}
   rw [h.fderiv]
   ext <;> simp [smul_re, smul_im, cxDeriv_re, cxDeriv_im]
 
-/-- `∂ₛψ + i ∂ₜψ = Δu`, the identity `Δ = 4 ∂ bar∂` for real maps. -/
+/-- $`\partial_s \psi + i \partial_t \psi = \Delta u`, the identity
+$`\Delta = 4 \partial \bar{\partial}` for real maps. -/
 private theorem fderiv_cxDeriv_one_add_I_smul {u : ℂ → X} {z : ℂ} (hu : ContDiffAt ℝ 2 u z) :
     fderiv ℝ (cxDeriv u) z 1 + Complex.I • fderiv ℝ (cxDeriv u) z Complex.I = ofReal (Δ u z) := by
   have hd : DifferentiableAt ℝ (fderiv ℝ u) z :=
@@ -170,12 +178,13 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 open Complexification
 
-/-- The space `X_ℂ × X_ℂ` in which the pair `ξ = (u, ψ)` takes its values. -/
+/-- The space $`X_{\mathbb{C}} \times X_{\mathbb{C}}` in which the pair $`\xi = (u, \psi)` takes its
+values. -/
 private abbrev CPair (X : Type*) :=
   Complexification X × Complexification X
 
-/-- The pair `ξ = (u, ψ)` of a map and its complexified derivative, which solves a first-order
-Cauchy–Riemann system when `u` satisfies the Hartman–Wintner inequality. -/
+/-- The pair $`\xi = (u, \psi)` of a map and its complexified derivative, which solves a first-order
+Cauchy–Riemann system when {lean}`u` satisfies the Hartman–Wintner inequality. -/
 private noncomputable def hwPair (u : ℂ → X) (z : ℂ) : CPair X :=
   (ofReal (u z), cxDeriv u z)
 
@@ -193,7 +202,8 @@ private theorem contDiffOn_hwPair {Ω : Set ℂ} (hΩ : IsOpen Ω) {u : ℂ → 
     simpa [Function.comp_def] using this
   exact hU.prodMk ((hline 1).sub ((hline Complex.I).const_smul Complex.I))
 
-/-- `∂ₛξ + i ∂ₜξ = (conj ψ, Δu)` for the pair `ξ = (u, ψ)`. -/
+/-- $`\partial_s \xi + i \partial_t \xi = (\overline{\psi}, \Delta u)` for the pair
+$`\xi = (u, \psi)`. -/
 private theorem fderiv_hwPair_one_add_I_smul {u : ℂ → X} {z : ℂ} (hu : ContDiffAt ℝ 2 u z)
     (hξ : DifferentiableAt ℝ (hwPair u) z) :
     fderiv ℝ (hwPair u) z 1 + Complex.I • fderiv ℝ (hwPair u) z Complex.I =
@@ -206,14 +216,16 @@ private theorem fderiv_hwPair_one_add_I_smul {u : ℂ → X} {z : ℂ} (hu : Con
   · simpa using fderiv_ofReal_comp_one_add_I_smul (hu.differentiableAt (by norm_num))
   · simpa using fderiv_cxDeriv_one_add_I_smul hu
 
-/-- The conjugation part `v ↦ (conj v.2, 0)` of the coefficient of the first-order system. -/
+/-- The conjugation part $`v \mapsto (\overline{v_2}, 0)` of the coefficient of the first-order
+system. -/
 private noncomputable def hwConjPart : CPair X →L[ℝ] CPair X :=
   (ContinuousLinearMap.inl ℝ (Complexification X) (Complexification X)).comp
     ((conjCLM X).comp (ContinuousLinearMap.snd ℝ (Complexification X) (Complexification X)))
 
-/-- The coefficient `C` of the first-order system `∂ₛξ + i ∂ₜξ + C ξ = 0` solved by `ξ = (u, ψ)`:
-`C v = -(conj v.2, ‖T ξ‖⁻² ⟪T ξ, T v⟫ Δu)`, for an injective map `T` into an inner product space,
-which only serves to make the rank-one part measurable. -/
+/-- The coefficient $`C` of the first-order system $`\partial_s \xi + i \partial_t \xi + C \xi = 0`
+solved by $`\xi = (u, \psi)`:
+$`C v = -(\overline{v_2}, \|T \xi\|^{-2} \langle T \xi, T v \rangle \Delta u)`, for an injective map
+{lean}`T` into an inner product space, which only serves to make the rank-one part measurable. -/
 private noncomputable def hwCoeff {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     (T : CPair X →L[ℝ] E) (u : ℂ → X) (z : ℂ) : CPair X →L[ℝ] CPair X :=
   -(hwConjPart + (ContinuousLinearMap.inr ℝ (Complexification X) (Complexification X)).comp
@@ -235,7 +247,7 @@ private theorem aestronglyMeasurable_hwCoeff {Ω : Set ℂ} (hΩ : IsOpen Ω) {u
     (continuous_id.clm_comp continuous_const))).neg.comp_aestronglyMeasurable
       ((hc.aestronglyMeasurable hΩ.measurableSet).rankOneDivNormSq (𝕜 := ℝ) hx)
 
-/-- Under the Hartman–Wintner inequality, `‖Δu‖ ≤ 2 |K| ‖ξ‖`. -/
+/-- Under the Hartman–Wintner inequality, $`\|\Delta u\| \le 2 |K| \|\xi\|`. -/
 private theorem norm_laplacian_le_norm_hwPair {u : ℂ → X} {K : ℝ} {z : ℂ}
     (hK : ‖Δ u z‖ ≤ K * (‖u z‖ + ‖fderiv ℝ u z‖)) : ‖Δ u z‖ ≤ 2 * |K| * ‖hwPair u z‖ := by
   have h1 : ‖u z‖ ≤ ‖hwPair u z‖ := by simp [hwPair]
@@ -274,8 +286,9 @@ private theorem norm_hwCoeff_le {u : ℂ → X} {K : ℝ} {z : ℂ}
   exact (ContinuousLinearMap.opNorm_comp_le _ _).trans
     (mul_le_mul_of_nonneg_right hR (norm_nonneg _))
 
-/-- The pair `ξ = (u, ψ)` of a `C²` solution of `‖Δu‖ ≤ K (‖u‖ + ‖Du‖)` solves the linear
-Cauchy–Riemann equation `∂ₛξ + i ∂ₜξ + C ξ = 0` for the coefficient `C = hwCoeff T u`. -/
+/-- The pair $`\xi = (u, \psi)` of a $`C^2` solution of $`\|\Delta u\| \le K (\|u\| + \|Du\|)`
+solves the linear Cauchy–Riemann equation $`\partial_s \xi + i \partial_t \xi + C \xi = 0` for the
+coefficient $`C = \operatorname{hwCoeff}(T, u)`. -/
 private theorem hwPair_equation {Ω : Set ℂ} (hΩ : IsOpen Ω) {u : ℂ → X} (hu : ContDiffOn ℝ 2 u Ω)
     {K : ℝ} (hK : ∀ z ∈ Ω, ‖Δ u z‖ ≤ K * (‖u z‖ + ‖fderiv ℝ u z‖))
     {T : CPair X →L[ℝ] E} (hT : Function.Injective T) {z : ℂ}
@@ -296,9 +309,10 @@ private theorem hwPair_equation {Ω : Set ℂ} (hΩ : IsOpen Ω) {u : ℂ → X}
     · simp [hwCoeff, hwConjPart, hwPair]
     · simp [hwCoeff, hwConjPart, rankOneDivNormSq_apply_self _ he]
 
-/-- The pair `ξ = (u, ψ)` of a `C²` solution of `‖Δu‖ ≤ K (‖u‖ + ‖Du‖)` solves a linear
-Cauchy–Riemann equation `∂ₛξ + i ∂ₜξ + C ξ = 0` with a measurable, locally bounded real-linear
-coefficient `C`: the hypotheses of the similarity principle. -/
+/-- The pair $`\xi = (u, \psi)` of a $`C^2` solution of $`\|\Delta u\| \le K (\|u\| + \|Du\|)`
+solves a linear Cauchy–Riemann equation $`\partial_s \xi + i \partial_t \xi + C \xi = 0` with a
+measurable, locally bounded real-linear coefficient $`C`: the hypotheses of the similarity
+principle. -/
 private theorem exists_coeff_hwPair [FiniteDimensional ℝ X] {Ω : Set ℂ} (hΩ : IsOpen Ω)
     {u : ℂ → X} (hu : ContDiffOn ℝ 2 u Ω) {K : ℝ}
     (hK : ∀ z ∈ Ω, ‖Δ u z‖ ≤ K * (‖u z‖ + ‖fderiv ℝ u z‖)) :
@@ -326,7 +340,8 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 open Complexification
 
-/-- The derivative of the homogeneous harmonic polynomial `w ↦ Re ((w - z₀) ^ k • c)`. -/
+/-- The derivative of the homogeneous harmonic polynomial
+$`w \mapsto \operatorname{Re} ((w - z_0)^k \cdot c)`. -/
 theorem hasFDerivAt_re_sub_pow_smul (k : ℕ) (c : Complexification X) (z₀ z : ℂ) :
     HasFDerivAt (fun w ↦ ((w - z₀) ^ k • c).re)
       ((reCLM X).comp ((ContinuousLinearMap.toSpanSingleton ℂ
@@ -337,18 +352,18 @@ theorem hasFDerivAt_re_sub_pow_smul (k : ℕ) (c : Complexification X) (z₀ z :
   funext w
   simp
 
-/-- The derivative of `w ↦ Re ((w - z₀) ^ k • c)` at `z` in the direction `h` is
-`Re (h • k (z - z₀) ^ (k - 1) • c)`. -/
+/-- The derivative of $`w \mapsto \operatorname{Re} ((w - z_0)^k \cdot c)` at {lean}`z` in the
+direction {lean}`h` is $`\operatorname{Re} (h \cdot k (z - z_0)^{k - 1} \cdot c)`. -/
 theorem fderiv_re_sub_pow_smul_apply (k : ℕ) (c : Complexification X) (z₀ z h : ℂ) :
     fderiv ℝ (fun w ↦ ((w - z₀) ^ k • c).re) z h =
       (h • (((k : ℂ) * (z - z₀) ^ (k - 1)) • c)).re := by
   rw [(hasFDerivAt_re_sub_pow_smul k c z₀ z).fderiv]
   simp
 
-/-- **From the leading term of `ψ` to the leading polynomial of `u`.** If `u z₀ = 0`, `u` is
-differentiable near `z₀` and `ψ z = (z - z₀) ^ m • c + o(‖z - z₀‖ ^ m)` with `c ≠ 0`, then `u` is
-`Re ((z - z₀) ^ (m + 1) • c / (m + 1))` up to `o(‖z - z₀‖ ^ (m + 1))`, with the corresponding
-derivative estimate. -/
+/-- *From the leading term of $`\psi` to the leading polynomial of {lean}`u`.* If {lean}`u z₀ = 0`,
+{lean}`u` is differentiable near {lean}`z₀` and $`\psi z = (z - z_0)^m \cdot c + o(\|z - z_0\|^m)`
+with $`c \ne 0`, then {lean}`u` is $`\operatorname{Re} ((z - z_0)^{m + 1} \cdot c / (m + 1))` up to
+$`o(\|z - z_0\|^{m + 1})`, with the corresponding derivative estimate. -/
 private theorem exists_isLittleO_sub_re_pow_smul_of_isLittleO_cxDeriv {u : ℂ → X} {z₀ : ℂ}
     (hu₀ : u z₀ = 0) (hdiff : ∀ᶠ z in 𝓝 z₀, DifferentiableAt ℝ u z) {m : ℕ}
     {c : Complexification X} (hc : c ≠ 0)
@@ -386,9 +401,10 @@ private theorem exists_isLittleO_sub_re_pow_smul_of_isLittleO_cxDeriv {u : ℂ �
   exact (h.congr_right fun z ↦ by rw [← Nat.cast_add_one, Real.rpow_natCast]).congr_left
     fun z ↦ by simp [hu₀]
 
-/-- **The leading term of `ξ` is carried by `ψ`.** If `u z₀ = 0`, `u` is differentiable near `z₀`
-and `ξ z = (z - z₀) ^ m • c + o(‖z - z₀‖ ^ m)` with `c ≠ 0`, then the first component of `c`
-vanishes, because `u = O(‖z - z₀‖ ^ (m + 1))`, so the second one does not. -/
+/-- *The leading term of $`\xi` is carried by $`\psi`.* If {lean}`u z₀ = 0`, {lean}`u` is
+differentiable near {lean}`z₀` and $`\xi z = (z - z_0)^m \cdot c + o(\|z - z_0\|^m)` with
+$`c \ne 0`, then the first component of {lean}`c` vanishes, because $`u = O(\|z - z_0\|^{m + 1})`,
+so the second one does not. -/
 private theorem isLittleO_cxDeriv_of_isLittleO_hwPair {u : ℂ → X} {z₀ : ℂ} (hu₀ : u z₀ = 0)
     (hdiff : ∀ᶠ z in 𝓝 z₀, DifferentiableAt ℝ u z) {m : ℕ}
     {c : CPair X} (hc : c ≠ 0)
@@ -429,12 +445,13 @@ private theorem isLittleO_cxDeriv_of_isLittleO_hwPair {u : ℂ → X} {z₀ : �
 
 variable [FiniteDimensional ℝ X]
 
-/-- **The Hartman–Wintner expansion.** Let `u : ℂ → X` be a `C²` map, into a finite-dimensional
-real normed space, on an open set `Ω`, satisfying `‖Δu‖ ≤ K (‖u‖ + ‖Du‖)` on `Ω`, and let
-`z₀ ∈ Ω` be a zero of `u`. Then either `u` vanishes near `z₀`, or there are `k ≥ 1` and a nonzero
-`c` in the complexification of `X` such that `u` is the homogeneous harmonic polynomial
-`Re ((z - z₀) ^ k • c)` up to `o(‖z - z₀‖ ^ k)`, and its derivative is the derivative of that
-polynomial up to `o(‖z - z₀‖ ^ (k - 1))`. -/
+/-- *The Hartman–Wintner expansion.* Let $`u : \mathbb{C} \to X` be a $`C^2` map, into a
+finite-dimensional real normed space, on an open set {lean}`Ω`, satisfying
+$`\|\Delta u\| \le K (\|u\| + \|Du\|)` on {lean}`Ω`, and let $`z_0 \in \Omega` be a zero of
+{lean}`u`. Then either {lean}`u` vanishes near {lean}`z₀`, or there are $`k \ge 1` and a nonzero
+$`c` in the complexification of {lean}`X` such that {lean}`u` is the homogeneous harmonic polynomial
+$`\operatorname{Re} ((z - z_0)^k \cdot c)` up to $`o(\|z - z_0\|^k)`, and its derivative is the
+derivative of that polynomial up to $`o(\|z - z_0\|^{k - 1})`. -/
 theorem eventually_eq_zero_or_exists_isLittleO_sub_re_pow_smul {Ω : Set ℂ} (hΩ : IsOpen Ω)
     {u : ℂ → X} (hu : ContDiffOn ℝ 2 u Ω) {K : ℝ}
     (hK : ∀ z ∈ Ω, ‖Δ u z‖ ≤ K * (‖u z‖ + ‖fderiv ℝ u z‖)) {z₀ : ℂ} (hz₀ : z₀ ∈ Ω)
@@ -461,12 +478,13 @@ theorem eventually_eq_zero_or_exists_isLittleO_sub_re_pow_smul {Ω : Set ℂ} (h
   obtain ⟨hc₂, hlo₂⟩ := isLittleO_cxDeriv_of_isLittleO_hwPair hu₀ hdiff hc hlo
   exact .inr (exists_isLittleO_sub_re_pow_smul_of_isLittleO_cxDeriv hu₀ hdiff hc₂ hlo₂)
 
-/-- **The Hartman–Wintner alternative** on a connected open set. Let `u : ℂ → X` be a `C²` map,
-into a finite-dimensional real normed space, on a connected open set `Ω`, satisfying
-`‖Δu‖ ≤ K (‖u‖ + ‖Du‖)` on `Ω`, and let `z₀ ∈ Ω` be a zero of `u`. Then either `u` vanishes
-identically on `Ω`, or at `z₀` it has a nonzero homogeneous harmonic leading polynomial
-`Re ((z - z₀) ^ k • c)` with `k ≥ 1`, in the sense of
-`TauCeti.eventually_eq_zero_or_exists_isLittleO_sub_re_pow_smul`. -/
+/-- *The Hartman–Wintner alternative* on a connected open set. Let $`u : \mathbb{C} \to X` be a
+$`C^2` map, into a finite-dimensional real normed space, on a connected open set {lean}`Ω`,
+satisfying $`\|\Delta u\| \le K (\|u\| + \|Du\|)` on {lean}`Ω`, and let $`z_0 \in \Omega` be a zero
+of {lean}`u`. Then either {lean}`u` vanishes identically on {lean}`Ω`, or at {lean}`z₀` it has a
+nonzero homogeneous harmonic leading polynomial $`\operatorname{Re} ((z - z_0)^k \cdot c)` with
+$`k \ge 1`, in the sense of {name}`TauCeti.eventually_eq_zero_or_exists_isLittleO_sub_re_pow_smul`.
+-/
 theorem eqOn_zero_or_exists_isLittleO_sub_re_pow_smul {Ω : Set ℂ} (hΩ : IsOpen Ω)
     (hΩc : IsPreconnected Ω) {u : ℂ → X} (hu : ContDiffOn ℝ 2 u Ω) {K : ℝ}
     (hK : ∀ z ∈ Ω, ‖Δ u z‖ ≤ K * (‖u z‖ + ‖fderiv ℝ u z‖)) {z₀ : ℂ} (hz₀ : z₀ ∈ Ω)

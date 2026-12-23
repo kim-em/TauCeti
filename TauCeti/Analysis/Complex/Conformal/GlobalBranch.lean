@@ -8,64 +8,70 @@ module
 public import TauCeti.Analysis.Complex.Conformal.UniversalCoverBranch
 public import TauCeti.Topology.Homotopy.Path
 import Mathlib.Topology.MetricSpace.Thickening
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The global branch of a germ on a simply connected domain
 
-`Monodromy.lean` proves that analytic continuation along a path depends on the path only through
-its homotopy class. This file draws the conclusion that makes monodromy usable: **on a simply
-connected domain, a germ that continues along every path is the germ of a single holomorphic
-function on the whole domain**. Equivalently, on such a domain continuation creates no new
-branches, so "multi-valued analytic function" is a phenomenon of the topology of the domain and
-not of the germ.
+{module}`TauCeti.Analysis.Complex.Conformal.Monodromy` proves that analytic continuation along a
+path depends on the path only through its homotopy class. This file draws the conclusion that makes
+monodromy usable: *on a simply connected domain, a germ that continues along every path is the germ
+of a single holomorphic function on the whole domain*. Equivalently, on such a domain continuation
+creates no new branches, so "multi-valued analytic function" is a phenomenon of the topology of the
+domain and not of the germ.
 
-The hypothesis is `TauCeti.ContinuesInside f₀ U z₀` from `Conformal/Continuation/Basic.lean`:
-the germ of `f₀` at `z₀` continues along *every* path in `U` issuing from `z₀`. It is exactly what a
-holomorphic function on `U` supplies (`TauCeti.ContinuesInside.of_differentiableOn`), and by the
-two-way form below it is supplied by nothing else once `U` is simply connected.
+The hypothesis is {lean}`fun (f₀ : ℂ → ℂ) (U : Set ℂ) (z₀ : ℂ) => TauCeti.ContinuesInside f₀ U z₀`
+from {module}`TauCeti.Analysis.Complex.Conformal.Continuation.Basic`: the germ of $`f_0` at $`z_0`
+continues along _every_ path in $`U` issuing from $`z_0`. It is exactly what a holomorphic function
+on $`U` supplies ({name}`TauCeti.ContinuesInside.of_differentiableOn`), and by the two-way form
+below it is supplied by nothing else once $`U` is simply connected.
 
 ## Main results
 
-* `TauCeti.ContinuesInside.eventuallyEq_at_one` — **path independence**: on a simply connected `U`,
-  two continuations of one germ along two paths in `U` with the same endpoints end at the same
-  germ.
-* `TauCeti.ContinuesInside.exists_analyticOnNhd` — **the monodromy theorem for a simply connected
-  domain**: a germ that continues along every path of a simply connected open `U` is the germ of
-  a function analytic on all of `U`.
-* `TauCeti.continuesInside_iff_exists_analyticOnNhd` — the two-way form on a simply connected open
-  set: continuable along every path inside `U` ⟺ the germ of a function analytic on `U`.
+* {forward}`TauCeti.ContinuesInside.eventuallyEq_at_one` — *path independence*: on a simply
+  connected $`U`, two continuations of one germ along two paths in $`U` with the same endpoints end
+  at the same germ.
+* {forward}`TauCeti.ContinuesInside.exists_analyticOnNhd` — *the monodromy theorem for a simply
+  connected domain*: a germ that continues along every path of a simply connected open $`U` is the
+  germ of a function analytic on all of $`U`.
+* {forward}`TauCeti.continuesInside_iff_exists_analyticOnNhd` — the two-way form on a simply
+  connected open set: continuable along every path inside $`U` ⟺ the germ of a function analytic on
+  $`U`.
 
-The branch produced is unique as soon as `U` is preconnected, by the identity principle
-(`AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`); no uniqueness statement is added here.
+The branch produced is unique as soon as $`U` is preconnected, by the identity principle
+({name (scope := "Mathlib.Analysis.Analytic.Uniqueness")}`AnalyticOnNhd.eqOn_of_preconnected_of_eventuallyEq`);
+no uniqueness statement is added here.
 
 ## The construction
 
-Path independence is monodromy plus simple connectivity: two paths in `U` with the same endpoints
-are joined by a homotopy whose every intermediate path is again inside `U`
-(`Path.exists_homotopy_forall_mem_of_isSimplyConnected`), which lifts into `↥U` so
-`TauCeti.ContinuesInside.eventuallyEq_of_homotopic` applies directly.
+Path independence is monodromy plus simple connectivity: two paths in $`U` with the same endpoints
+are joined by a homotopy whose every intermediate path is again inside $`U`
+({name}`Path.exists_homotopy_forall_mem_of_isSimplyConnected`), which lifts into the subtype of $`U`
+so {name}`TauCeti.ContinuesInside.eventuallyEq_of_homotopic` applies directly.
 
-The global branch is `F w = (value at w of the terminal germ of a continuation to w)`, chosen once
-per point of `U` by path connectedness; path independence says the choice does not matter. The
-work is in showing `F` analytic, that is, in comparing the terminal germs at two *different*
-points. The comparison uses the metric stability of continuation
-(`TauCeti.IsAnalyticContinuationAlong.exists_isAnalyticContinuationAlong_of_dist_lt`): a
-continuation along a path `δ` ending at `z` is carried by a family that continues along *every*
-path uniformly `ρ`-close to `δ`, so the sheared path `x ↦ δ x + x • (w - z)`, which ends at a
-nearby `w`, is continued by that same family. The shear leaves `δ` by less than `ρ`, and by less
-than the distance from the compact set `δ '' I` to the complement of `U`, so it stays inside `U`
-and path independence applies to it. Hence `F` agrees near `z` with a fixed analytic
-representative of the terminal germ at `z`, which is what analyticity at `z` needs. The same
-identification at `z₀`, applied to the constant path, is what gives `F` the prescribed germ
-there.
+The global branch is $`F(w)` = (the value at $`w` of the terminal germ of a continuation to $`w`),
+chosen once per point of $`U` by path connectedness; path independence says the choice does not
+matter. The work is in showing $`F` analytic, that is, in comparing the terminal germs at two
+_different_ points. The comparison uses the metric stability of continuation
+({name}`TauCeti.IsAnalyticContinuationAlong.exists_isAnalyticContinuationAlong_of_dist_lt`): a
+continuation along a path $`\delta` ending at $`z` is carried by a family that continues along
+_every_ path uniformly $`\rho`-close to $`\delta`, so the sheared path
+$`x \mapsto \delta x + x \cdot (w - z)`, which ends at a nearby $`w`, is continued by that same
+family. The shear leaves $`\delta` by less than $`\rho`, and by less than the distance from the
+compact set $`\delta '' I` to the complement of $`U`, so it stays inside $`U` and path independence
+applies to it. Hence $`F` agrees near $`z` with a fixed analytic representative of the terminal germ
+at $`z`, which is what analyticity at $`z` needs. The same identification at $`z_0`, applied to the
+constant path, is what gives $`F` the prescribed germ there.
 
 ## Generality
 
-The germ carried is the germ of a map `ℂ → E` into a complex Banach space, as in
-`Continuation/Basic.lean`, where the choice is discussed; the conformal-mapping consumers
-instantiate `E = ℂ`. The domain `U` is a subset of `ℂ` throughout: it is the topology of `U` that
-the theorem is about, and the shear that moves the endpoint of a path is a statement about paths
-in `ℂ`.
+The germ carried is the germ of a map $`\mathbb{C} \to E` into a complex Banach space, as in
+{module}`TauCeti.Analysis.Complex.Conformal.Continuation.Basic`, where the choice is discussed; the
+conformal-mapping consumers instantiate $`E = \mathbb{C}`. The domain $`U` is a subset of
+$`\mathbb{C}` throughout: it is the topology of $`U` that the theorem is about, and the shear that
+moves the endpoint of a path is a statement about paths in $`\mathbb{C}`.
 
 ## Use
 
@@ -75,23 +81,23 @@ domain, which is what reflection and analytic continuation hand to their consume
 
 ## Relation to Mathlib
 
-Mathlib has the abstract monodromy statement `IsLocalHomeomorph.monodromy_theorem` and the lifting
-criterion `IsCoveringMap.existsUnique_continuousMap_lifts` for a simply connected base
-(`Mathlib/Topology/Homotopy/Lifting.lean`), but consuming them for germs of holomorphic functions
+Mathlib has the abstract monodromy statement {name}`IsLocalHomeomorph.monodromy_theorem` and the
+lifting criterion {name}`IsCoveringMap.existsUnique_continuousMap_lifts` for a simply connected base
+({module}`Mathlib.Topology.Homotopy.Lifting`), but consuming them for germs of holomorphic functions
 require the étale space of those germs as a topological space, which Mathlib does not have;
-`TauCeti/Analysis/Complex/HolomorphicSheaf.lean` builds it and `Conformal/Continuation/Etale.lean`
-supplies the continuation/lift correspondence needed to apply the abstract theorem to it.
-Mathlib's simple-connectivity and path
-homotopy APIs are consumed rather than restated: `IsSimplyConnected.isPathConnected` here, and
-`SimplyConnectedSpace.paths_homotopic` with `Path.Homotopy.map` through
-`Path.exists_homotopy_forall_mem_of_isSimplyConnected`. So is its metric thickening of a compact
-set.
+{module -checked}`TauCeti.Analysis.Complex.HolomorphicSheaf` builds it and
+{module -checked}`TauCeti.Analysis.Complex.Conformal.Continuation.Etale` supplies the
+continuation/lift correspondence needed to apply the abstract theorem to it. Mathlib's
+simple-connectivity and path homotopy APIs are consumed rather than restated:
+{name}`IsSimplyConnected.isPathConnected` here, and {name}`SimplyConnectedSpace.paths_homotopic`
+with {name}`Path.Homotopy.map` through {name}`Path.exists_homotopy_forall_mem_of_isSimplyConnected`.
+So is its metric thickening of a compact set.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 8 §1.3.
-* J. B. Conway, *Functions of One Complex Variable I* (GTM 11), Ch. IX §3.
-* W. Rudin, *Real and Complex Analysis*, Ch. 16 (the monodromy theorem).
+* L. Ahlfors, _Complex Analysis_, Ch. 8 §1.3.
+* J. B. Conway, _Functions of One Complex Variable I_ (GTM 11), Ch. IX §3.
+* W. Rudin, _Real and Complex Analysis_, Ch. 16 (the monodromy theorem).
 -/
 
 public section
@@ -107,9 +113,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 namespace ContinuesInside
 
-/-- **Path independence of continuation on a simply connected domain.** Two continuations of one
-germ, along two paths in `U` that start at `z₀` and share their endpoint, carry the same germ at
-the endpoint. -/
+/-- *Path independence of continuation on a simply connected domain.* Two continuations of one germ,
+along two paths in {lean}`U` that start at {lean}`z₀` and share their endpoint, carry the same germ
+at the endpoint. -/
 theorem eventuallyEq_at_one (hUc : IsSimplyConnected U) (H : ContinuesInside f₀ U z₀)
     (hγ : Continuous γ) (hγU : ∀ x, γ x ∈ U) (hγ0 : γ 0 = z₀)
     (hδ : Continuous δ) (hδU : ∀ x, δ x ∈ U) (hδ0 : δ 0 = z₀) (hend : δ 1 = γ 1)
@@ -136,13 +142,13 @@ theorem eventuallyEq_at_one (hUc : IsSimplyConnected U) (H : ContinuesInside f�
     prop' := fun t x hx => by rcases hx with rfl | rfl <;> exact Subtype.ext (by simp [P', hγ0]) }⟩
   exact H.eventuallyEq_of_homotopic hPQ hf hf0 hg hg0
 
-/-- **A nearby path with a prescribed endpoint.** Given a point `w` within `r` of the endpoint of a
-path, there is a continuous path with the same start, ending at `w`, staying everywhere within `r`
-of the original.
+/-- *A nearby path with a prescribed endpoint.* Given a point {lean}`w` within {lean}`r` of the
+endpoint of a path, there is a continuous path with the same start, ending at {lean}`w`, staying
+everywhere within {lean}`r` of the original.
 
-The witness is the shear `x ↦ δ x + x • (w - δ 1)`, which moves each point by at most
-`dist w (δ 1)`. Purely a statement about paths in `ℂ`: no analytic continuation, and no reference
-to `U`. -/
+The witness is the shear $`x \mapsto \delta x + x \cdot (w - \delta 1)`, which moves each point by
+at most {lean}`dist w (δ 1)`. Purely a statement about paths in $`\mathbb{C}`: no analytic
+continuation, and no reference to $`U`. -/
 private lemma exists_continuous_path_dist_lt {w : ℂ} {r : ℝ} (hδ : Continuous δ)
     (hw : dist w (δ 1) < r) :
     ∃ δ' : I → ℂ, Continuous δ' ∧ (∀ x, dist (δ' x) (δ x) < r) ∧ δ' 0 = δ 0 ∧ δ' 1 = w := by
@@ -155,10 +161,10 @@ private lemma exists_continuous_path_dist_lt {w : ℂ} {r : ℝ} (hδ : Continuo
     mul_le_of_le_one_left dist_nonneg hx
   linarith [hd ▸ hle]
 
-/-- **The key step behind the monodromy theorem.** Given, for each `w ∈ U`, a chosen path `γ w`
-from `z₀` to `w` and a continuation `f w` along it, the candidate branch `w ↦ f w 1 w` agrees near
-the endpoint of *any* continuation `g` along *any* path `δ` that starts at `z₀` and stays in `U`,
-with that continuation's terminal germ.
+/-- *The key step behind the monodromy theorem.* Given, for each $`w \in U`, a chosen path
+$`\gamma w` from {lean}`z₀` to $`w` and a continuation $`f(w)` along it, the candidate branch
+$`w \mapsto f w 1 w` agrees near the endpoint of _any_ continuation {lean}`g` along _any_ path
+{lean}`δ` that starts at {lean}`z₀` and stays in {lean}`U`, with that continuation's terminal germ.
 
 This is what makes the branch well defined: it says the value produced by the chosen paths does not
 depend on the choice. -/
@@ -194,9 +200,9 @@ private theorem eventuallyEq_terminal_germ [CompleteSpace E] (hUo : IsOpen U)
   rw [hγ1 w hwU] at hval
   exact hval.trans hwG
 
-/-- **The monodromy theorem for a simply connected domain.** A germ that continues along every
-path of a simply connected open set `U` issuing from `z₀` is the germ at `z₀` of a single function
-analytic on all of `U`.
+/-- *The monodromy theorem for a simply connected domain.* A germ that continues along every path of
+a simply connected open set {lean}`U` issuing from {lean}`z₀` is the germ at {lean}`z₀` of a single
+function analytic on all of {lean}`U`.
 
 So on a simply connected domain analytic continuation produces no new branches, and a
 "multi-valued analytic function" there is single-valued after all. -/
@@ -229,11 +235,11 @@ theorem exists_analyticOnNhd [CompleteSpace E] (hUo : IsOpen U) (hUc : IsSimplyC
 
 end ContinuesInside
 
-/-- **The monodromy theorem, in two-way form.** On a simply connected open set `U`, a germ at a
-point `z₀ ∈ U` continues along every path in `U` from `z₀` if and only if it is the germ of a
-function analytic on all of `U`.
+/-- *The monodromy theorem, in two-way form.* On a simply connected open set {lean}`U`, a germ at a
+point $`z_0 \in U` continues along every path in {lean}`U` from {lean}`z₀` if and only if it is the
+germ of a function analytic on all of {lean}`U`.
 
-The forward direction is `TauCeti.ContinuesInside.exists_analyticOnNhd`; the reverse is the
+The forward direction is {name}`TauCeti.ContinuesInside.exists_analyticOnNhd`; the reverse is the
 observation that a holomorphic function is its own continuation. -/
 theorem continuesInside_iff_exists_analyticOnNhd [CompleteSpace E] (hUo : IsOpen U)
     (hUc : IsSimplyConnected U) (hz₀ : z₀ ∈ U) :

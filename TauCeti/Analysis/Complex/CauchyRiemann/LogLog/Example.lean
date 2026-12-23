@@ -13,50 +13,56 @@ import Mathlib.Analysis.SpecialFunctions.Log.NegMulLog
 import TauCeti.Analysis.Calculus.ContDiff.Puncture
 import TauCeti.Analysis.Complex.Wirtinger.Radial
 import TauCeti.Analysis.SpecialFunctions.Log.InvLog
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `log log` example: a `W^{1,∞}` pseudoholomorphic graph that is not `W^{2,∞}`
+# The $`\log \log` example: a $`W^{1,\infty}` pseudoholomorphic graph that is not $`W^{2,\infty}`
 
 Elliptic bootstrapping for pseudoholomorphic curves gains a derivative for every finite exponent
-`p > 2`: a `W^{1,p}` solution for a `C^ℓ` structure is `W^{ℓ+1,p}`. This file records the
-classical example showing that the endpoint `p = ∞` fails. Let
+$`p > 2`: a $`W^{1,p}` solution for a $`C^{\mathcal{l}}` structure is $`W^{\mathcal{l}+1,p}`. This
+file records the classical example showing that the endpoint $`p = \infty` fails. Let
 
-`f(z) = z² log log (1 / ‖z‖)`
+$`f(z) = z^2 \log \log (1 / \|z\|)`
 
-on the unit disc (`TauCeti.logLogExample`, equal to `0` at the origin). Writing `r = ‖z‖`:
+on the unit disc ({forward}`TauCeti.logLogExample`, equal to $`0` at the origin). Writing
+$`r = \|z\|`:
 
-* `f` is `C¹` on the unit disc (`TauCeti.contDiffOn_logLogExample`), so it is `W^{1,∞}` on every
-  smaller disc;
-* `\bar∂f(z) = z³ / (2 r² log r)` (`TauCeti.conjWirtingerDeriv_logLogExample_apply_one`), of size
-  `r / (2 |log r|)` with first derivatives of size `1 / |log r|`, so `\bar∂f` is `C¹` on the unit
-  disc (`TauCeti.contDiffOn_conjWirtingerDeriv_logLogExample`);
-* the second derivative of `f` contains the term `2 log log (1 / r)` and is unbounded near the
-  origin (`TauCeti.not_isBoundedUnder_norm_fderiv_fderiv_logLogExample`), so `f` is not `C²` at
-  the origin (`TauCeti.not_contDiffAt_two_logLogExample`) and not `W^{2,∞}` near it.
+* $`f` is $`C^1` on the unit disc ({forward}`TauCeti.contDiffOn_logLogExample`), so it is
+  $`W^{1,\infty}` on every smaller disc;
+* $`\bar\partial f(z) = z^3 / (2 r^2 \log r)`
+  ({forward}`TauCeti.conjWirtingerDeriv_logLogExample_apply_one`), of size $`r / (2 |\log r|)` with
+  first derivatives of size $`1 / |\log r|`, so $`\bar\partial f` is $`C^1` on the unit disc
+  ({forward}`TauCeti.contDiffOn_conjWirtingerDeriv_logLogExample`);
+* the second derivative of $`f` contains the term $`2 \log \log (1 / r)` and is unbounded near the
+  origin ({forward}`TauCeti.not_isBoundedUnder_norm_fderiv_fderiv_logLogExample`), so $`f` is not
+  $`C^2` at the origin ({forward}`TauCeti.not_contDiffAt_two_logLogExample`) and not $`W^{2,\infty}`
+  near it.
 
-For a real-differentiable `g : ℂ → ℂ`, the graph `z ↦ (z, g z)` is pseudoholomorphic for the
-graph structure
+For a real-differentiable $`g : \mathbb{C} \to \mathbb{C}`, the graph $`z \mapsto (z, g z)` is
+pseudoholomorphic for the graph structure
 
-`J_g(z, w)(v, a) = (i v, i a - 2 i \bar∂g(z) conj v)`
+$`J_g(z, w)(v, a) = (i v, i a - 2 i \bar\partial g(z) \operatorname{conj}(v))`
 
-on `ℂ × ℂ` (`TauCeti.conjWirtingerGraphStructure`), which is as regular as `\bar∂g`. For `g = f`
-the structure `J_f` is `C¹` over the unit disc
-(`TauCeti.contDiffOn_conjWirtingerGraphStructure_logLogExample`) and the graph of `f` is
-`J_f`-holomorphic there (`TauCeti.isJHolomorphicOn_graph_logLogExample`): a solution for a `C¹`
-structure that is `W^{1,∞}` on every disc of radius less than `1` but not `W^{2,∞}` on any
-neighbourhood of the origin.
+on $`\mathbb{C} \times \mathbb{C}` ({name}`TauCeti.conjWirtingerGraphStructure`), which is as
+regular as $`\bar\partial g`. For $`g = f` the structure $`J_f` is $`C^1` over the unit disc
+({forward}`TauCeti.contDiffOn_conjWirtingerGraphStructure_logLogExample`) and the graph of $`f` is
+$`J_f`-holomorphic there ({forward}`TauCeti.isJHolomorphicOn_graph_logLogExample`): a solution for a
+$`C^1` structure that is $`W^{1,\infty}` on every disc of radius less than $`1` but not
+$`W^{2,\infty}` on any neighbourhood of the origin.
 
 ## Implementation notes
 
-The statements use classical derivatives: off the origin `f` is smooth, so its weak and classical
+The statements use classical derivatives: off the origin $`f` is smooth, so its weak and classical
 derivatives agree there, and unboundedness of the continuous classical second derivative on the
-punctured disc is the failure of `W^{2,∞}`. The function `log log (1 / ‖z‖)` is handled as the
-profile `s ↦ log (-(log s) / 2)` evaluated at `s = ‖z‖²`, so that all derivatives are computed by
-the chain rule through the smooth map `z ↦ ‖z‖²`.
+punctured disc is the failure of $`W^{2,\infty}`. The function $`\log \log (1 / \|z\|)` is handled
+as the profile $`s \mapsto \log (-(\log s) / 2)` evaluated at $`s = \|z\|^2`, so that all
+derivatives are computed by the chain rule through the smooth map $`z \mapsto \|z\|^2`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, 2nd ed., Appendix B.4
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, 2nd ed., Appendix B.4
   (elliptic bootstrapping).
 -/
 
@@ -66,26 +72,28 @@ open Complex ComplexConjugate Filter Metric Set Topology
 
 namespace TauCeti
 
-/-- The function `f(z) = z² log log (1 / ‖z‖)`. On the unit disc it is `C¹` with `C¹` conjugate
-Wirtinger derivative but unbounded second derivative near the origin. At the origin the formula
-evaluates to `0`; on the unit circle it is singular, and it is only studied on the unit disc. -/
+/-- The function $`f(z) = z^2 \log \log (1 / \|z\|)`. On the unit disc it is $`C^1` with $`C^1`
+conjugate Wirtinger derivative but unbounded second derivative near the origin. At the origin the
+formula evaluates to $`0`; on the unit circle it is singular, and it is only studied on the unit
+disc. -/
 noncomputable def logLogExample (z : ℂ) : ℂ :=
   z ^ 2 * (Real.log (Real.log ‖z‖⁻¹) : ℂ)
 
-/-- The defining formula `f(z) = z² log log (1 / ‖z‖)`. -/
+/-- The defining formula $`f(z) = z^2 \log \log (1 / \|z\|)`. -/
 theorem logLogExample_def (z : ℂ) :
     logLogExample z = z ^ 2 * (Real.log (Real.log ‖z‖⁻¹) : ℂ) :=
   (rfl)
 
 section Profiles
 
-/-- The profile `s ↦ log (-(log s) / 2)`, so that `log log (1 / ‖z‖)` is its value at `‖z‖²`. -/
+/-- The profile $`s \mapsto \log (-(\log s) / 2)`, so that $`\log \log (1 / \|z\|)` is its value at
+$`\|z\|^2`. -/
 private noncomputable def profile (s : ℝ) : ℝ := Real.log (-Real.log s / 2)
 
-/-- The function `s ↦ (s log s)⁻¹`, the derivative of `profile` on `(0, 1)`. -/
+/-- The function $`s \mapsto (s \log s)^{-1}`, the derivative of {name}`profile` on $`(0, 1)`. -/
 private noncomputable def profileDeriv (s : ℝ) : ℝ := (s * Real.log s)⁻¹
 
-/-- `log log (1 / ‖z‖)` is the profile evaluated at `‖z‖²`. -/
+/-- $`\log \log (1 / \|z\|)` is the profile evaluated at $`\|z\|^2`. -/
 private theorem profile_norm_sq (z : ℂ) : profile (‖z‖ ^ 2) = Real.log (Real.log ‖z‖⁻¹) := by
   simp only [profile, Real.log_inv, Real.log_pow]
   congr 1
@@ -98,7 +106,7 @@ private theorem logLogExample_eq :
   funext z
   rw [logLogExample_def, profile_norm_sq]
 
-/-- `‖z‖² |(s log s)⁻¹| = |(log s)⁻¹|` at `s = ‖z‖²`, including at the origin. -/
+/-- $`\|z\|^2 |(s \log s)^{-1}| = |(\log s)^{-1}|` at $`s = \|z\|^2`, including at the origin. -/
 private theorem norm_sq_mul_abs_profileDeriv (z : ℂ) :
     ‖z‖ ^ 2 * |profileDeriv (‖z‖ ^ 2)| = |(Real.log (‖z‖ ^ 2))⁻¹| := by
   rcases eq_or_ne z 0 with rfl | hz
@@ -107,20 +115,20 @@ private theorem norm_sq_mul_abs_profileDeriv (z : ℂ) :
   rw [profileDeriv, abs_inv, abs_mul, abs_of_pos (by positivity : 0 < ‖z‖ ^ 2), abs_inv]
   field_simp
 
-/-- The profile is smooth on `(0, 1)`. -/
+/-- The profile is smooth on $`(0, 1)`. -/
 private theorem contDiffAt_profile {m : WithTop ℕ∞} {s : ℝ} (hs : 0 < s) (hs1 : s < 1) :
     ContDiffAt ℝ m profile s := by
   have hlog : Real.log s < 0 := Real.log_neg hs hs1
   exact (Real.contDiffAt_log.2 (by linarith)).comp s
     ((Real.contDiffAt_log.2 hs.ne').neg.div_const 2)
 
-/-- The derivative of the profile is smooth on `(0, 1)`. -/
+/-- The derivative of the profile is smooth on $`(0, 1)`. -/
 private theorem contDiffAt_profileDeriv {m : WithTop ℕ∞} {s : ℝ} (hs : 0 < s) (hs1 : s < 1) :
     ContDiffAt ℝ m profileDeriv s := by
   have hlog : Real.log s < 0 := Real.log_neg hs hs1
   exact (contDiffAt_id.mul (Real.contDiffAt_log.2 hs.ne')).inv (mul_ne_zero hs.ne' hlog.ne)
 
-/-- The derivative of `s ↦ log (-(log s) / 2)` is `(s log s)⁻¹` on `(0, 1)`. -/
+/-- The derivative of $`s \mapsto \log (-(\log s) / 2)` is $`(s \log s)^{-1}` on $`(0, 1)`. -/
 private theorem hasDerivAt_profile {s : ℝ} (hs : 0 < s) (hs1 : s < 1) :
     HasDerivAt profile (profileDeriv s) s := by
   have hlog : Real.log s < 0 := Real.log_neg hs hs1
@@ -132,7 +140,8 @@ private theorem hasDerivAt_profile {s : ℝ} (hs : 0 < s) (hs1 : s < 1) :
   simp only [profileDeriv]
   field_simp
 
-/-- The derivative of `s ↦ (s log s)⁻¹` is `-(log s + 1) / (s log s)²` on `(0, 1)`. -/
+/-- The derivative of $`s \mapsto (s \log s)^{-1}` is $`-(\log s + 1) / (s \log s)^2` on $`(0, 1)`.
+-/
 private theorem hasDerivAt_profileDeriv {s : ℝ} (hs : 0 < s) (hs1 : s < 1) :
     HasDerivAt profileDeriv (-(Real.log s + 1) / (s * Real.log s) ^ 2) s := by
   have hlog : Real.log s < 0 := Real.log_neg hs hs1
@@ -142,8 +151,8 @@ end Profiles
 
 section Limits
 
-/-- A function on the unit disc that is `C¹` off the origin, has derivative `0` at the origin, and
-whose derivative tends to `0` at the origin, is `C¹` on the disc. -/
+/-- A function on the unit disc that is $`C^1` off the origin, has derivative $`0` at the origin,
+and whose derivative tends to $`0` at the origin, is $`C^1` on the disc. -/
 private theorem contDiffOn_one_ball_of_tendsto_fderiv {g : ℂ → ℂ}
     (hg : ∀ z ∈ ball (0 : ℂ) 1, z ≠ 0 → ContDiffAt ℝ 1 g z)
     (h0 : HasFDerivAt g (0 : ℂ →L[ℝ] ℂ) 0)
@@ -156,7 +165,7 @@ private theorem contDiffOn_one_ball_of_tendsto_fderiv {g : ℂ → ℂ}
       with y hy0 hy using hg y hy hy0
   · exact (hg z hz hz0).contDiffWithinAt
 
-/-- On the punctured unit disc, `‖z‖²` lies in `(0, 1)`. -/
+/-- On the punctured unit disc, $`\|z\|^2` lies in $`(0, 1)`. -/
 private theorem norm_sq_mem {z : ℂ} (hz0 : z ≠ 0) (hz1 : ‖z‖ < 1) :
     0 < ‖z‖ ^ 2 ∧ ‖z‖ ^ 2 < 1 :=
   ⟨pow_pos (norm_pos_iff.2 hz0) 2, pow_lt_one₀ (norm_nonneg z) hz1 two_ne_zero⟩
@@ -173,7 +182,7 @@ private theorem contDiffAt_logLogExample {m : WithTop ℕ∞} {z : ℂ} (hz0 : z
   rw [logLogExample_eq]
   exact contDiffAt_pow_mul_ofReal_comp_norm_sq 2 (contDiffAt_profile hs0 hs1)
 
-/-- The example has derivative `0` at the origin. -/
+/-- The example has derivative $`0` at the origin. -/
 private theorem hasFDerivAt_logLogExample_zero :
     HasFDerivAt logLogExample (0 : ℂ →L[ℝ] ℂ) 0 := by
   have hk : Tendsto (fun z : ℂ ↦ z * (Real.log (Real.log ‖z‖⁻¹) : ℂ)) (𝓝 0) (𝓝 0) := by
@@ -195,8 +204,8 @@ private theorem hasFDerivAt_logLogExample_zero :
     mul_zero, sub_zero, zero_apply]
   ring
 
-/-- The derivative of the example tends to `0` at the origin: it has size
-`2 r / |log r²| + 2 r |log log (1 / r)|`. -/
+/-- The derivative of the example tends to $`0` at the origin: it has size
+$`2 r / |\log r^2| + 2 r |\log \log (1 / r)|`. -/
 private theorem tendsto_fderiv_logLogExample :
     Tendsto (fderiv ℝ logLogExample) (𝓝[≠] 0) (𝓝 0) := by
   have hu : Tendsto (fun z : ℂ ↦ (Real.log (‖z‖ ^ 2))⁻¹) (𝓝 0) (𝓝 0) := by
@@ -232,7 +241,7 @@ private theorem tendsto_fderiv_logLogExample :
   rw [h1]
   exact add_le_add le_rfl h2
 
-/-- `\bar∂f = z³ (‖z‖² log ‖z‖²)⁻¹` on the unit disc. -/
+/-- $`\bar\partial f = z^3 (\|z\|^2 \log \|z\|^2)^{-1}` on the unit disc. -/
 private theorem conjWirtingerDeriv_logLogExample_apply_one_eq {z : ℂ} (hz1 : ‖z‖ < 1) :
     conjWirtingerDeriv logLogExample z 1 = z ^ 3 * (profileDeriv (‖z‖ ^ 2) : ℂ) := by
   rcases eq_or_ne z 0 with rfl | hz0
@@ -242,7 +251,8 @@ private theorem conjWirtingerDeriv_logLogExample_apply_one_eq {z : ℂ} (hz1 : �
     conjWirtingerDeriv_pow_mul_ofReal_comp_norm_sq_apply_one 2 (hasDerivAt_profile hs0 hs1)]
   ring
 
-/-- The radial term in the derivative of `\bar∂f`, rewritten in terms of `(log ‖z‖²)⁻¹`. -/
+/-- The radial term in the derivative of $`\bar\partial f`, rewritten in terms of
+$`(\log \|z\|^2)^{-1}`. -/
 private theorem abs_profileDeriv_deriv_eq {z : ℂ} (hz0 : z ≠ 0) (hz1 : ‖z‖ < 1) :
     ‖z‖ ^ 3 * (2 * |-(Real.log (‖z‖ ^ 2) + 1) / (‖z‖ ^ 2 * Real.log (‖z‖ ^ 2)) ^ 2| * ‖z‖) =
       2 * |(Real.log (‖z‖ ^ 2))⁻¹ + ((Real.log (‖z‖ ^ 2))⁻¹) ^ 2| := by
@@ -259,8 +269,8 @@ private theorem abs_profileDeriv_deriv_eq {z : ℂ} (hz0 : z ≠ 0) (hz1 : ‖z�
     _ = 2 * |(Real.log s)⁻¹ + ((Real.log s)⁻¹) ^ 2| := by
       rw [h4, div_self (pow_pos hs0 2).ne', mul_one]
 
-/-- `z ↦ z³ (‖z‖² log ‖z‖²)⁻¹` is `C¹` on the unit disc: its derivative has size
-`2 |u + u²| + 3 |u|` with `u = (log ‖z‖²)⁻¹ → 0`. -/
+/-- $`z \mapsto z^3 (\|z\|^2 \log \|z\|^2)^{-1}` is $`C^1` on the unit disc: its derivative has size
+$`2 |u + u^2| + 3 |u|` with $`u = (\log \|z\|^2)^{-1} \to 0`. -/
 private theorem contDiffOn_pow_mul_profileDeriv :
     ContDiffOn ℝ 1 (fun z : ℂ ↦ z ^ 3 * (profileDeriv (‖z‖ ^ 2) : ℂ)) (ball 0 1) := by
   have hu : Tendsto (fun z : ℂ ↦ (Real.log (‖z‖ ^ 2))⁻¹) (𝓝 0) (𝓝 0) := by
@@ -295,18 +305,19 @@ private theorem contDiffOn_pow_mul_profileDeriv :
     push_cast
     ring
 
-/-- **The example is `C¹` on the unit disc**, hence `W^{1,∞}` on every smaller disc. -/
+/-- *The example is $`C^1` on the unit disc*, hence $`W^{1,\infty}` on every smaller disc. -/
 theorem contDiffOn_logLogExample : ContDiffOn ℝ 1 logLogExample (ball 0 1) :=
   contDiffOn_one_ball_of_tendsto_fderiv
     (fun _ hz hz0 ↦ contDiffAt_logLogExample hz0 (by simpa using hz))
     hasFDerivAt_logLogExample_zero tendsto_fderiv_logLogExample
 
-/-- The profile at `x²` for real `x ≥ 0`. -/
+/-- The profile at $`x^2` for real $`x \ge 0`. -/
 private theorem profile_sq {x : ℝ} (hx : 0 ≤ x) : profile (x ^ 2) = Real.log (Real.log x⁻¹) := by
   simpa [abs_of_nonneg hx] using profile_norm_sq (x : ℂ)
 
-/-- Along the positive real axis, `Re (Df(x) 1) = 2 x (log x²)⁻¹ + 2 x log log (1 / x)`, written in
-terms of the profiles. -/
+/-- Along the positive real axis,
+$`\operatorname{Re}(Df(x)(1)) = 2 x (\log x^2)^{-1} + 2 x \log \log (1 / x)`, written in terms of
+the profiles. -/
 private theorem re_fderiv_logLogExample_ofReal_apply_one {x : ℝ} (hx0 : 0 < x) (hx1 : x < 1) :
     (fderiv ℝ logLogExample (x : ℂ) 1).re =
       2 * x * (x ^ 2 * profileDeriv (x ^ 2)) + 2 * x * profile (x ^ 2) := by
@@ -326,10 +337,11 @@ private theorem re_fderiv_logLogExample_ofReal_apply_one {x : ℝ} (hx0 : 0 < x)
   rw [← ofReal_pow, ofReal_re]
   ring
 
-/-- **The second derivative of the example is unbounded near the origin.** Along the positive real
-axis `Re (Df(x) 1) = 2 x log log (1 / x) + 2 x / log x²`, so a bound `‖D²f‖ ≤ M` on a punctured
-disc would give `Re (Df(x) 1) ≤ M x` by the mean value theorem, contradicting
-`log log (1 / x) → ∞`. Since `f` is smooth off the origin, this is the failure of `W^{2,∞}`. -/
+/-- *The second derivative of the example is unbounded near the origin.* Along the positive real
+axis $`\operatorname{Re}(Df(x)(1)) = 2 x \log \log (1 / x) + 2 x / \log x^2`, so a bound
+$`\|D^2f\| \le M` on a punctured disc would give $`\operatorname{Re}(Df(x)(1)) \le M x` by the mean
+value theorem, contradicting $`\log \log (1 / x) \to \infty`. Since $`f` is smooth off the origin,
+this is the failure of $`W^{2,\infty}`. -/
 theorem not_isBoundedUnder_norm_fderiv_fderiv_logLogExample :
     ¬ IsBoundedUnder (· ≤ ·) (𝓝[≠] 0) (fun z ↦ ‖fderiv ℝ (fderiv ℝ logLogExample) z‖) := by
   rintro ⟨M, hM⟩
@@ -403,7 +415,7 @@ theorem not_isBoundedUnder_norm_fderiv_fderiv_logLogExample :
   have := le_of_mul_le_mul_left this (by positivity)
   linarith
 
-/-- **The example is not `C²` at the origin.** -/
+/-- *The example is not $`C^2` at the origin.* -/
 theorem not_contDiffAt_two_logLogExample : ¬ ContDiffAt ℝ 2 logLogExample 0 := by
   intro h
   have h2 : ContDiffAt ℝ 0 (fderiv ℝ (fderiv ℝ logLogExample)) 0 :=
@@ -413,15 +425,15 @@ theorem not_contDiffAt_two_logLogExample : ¬ ContDiffAt ℝ 2 logLogExample 0 :
   exact not_isBoundedUnder_norm_fderiv_fderiv_logLogExample
     (hc.tendsto.mono_left nhdsWithin_le_nhds).isBoundedUnder_le
 
-/-- **`\bar∂f = z³ / (2 ‖z‖² log ‖z‖)` on the unit disc**, of size `‖z‖ / (2 |log ‖z‖|)`. At the
-origin both sides vanish. -/
+/-- *$`\bar\partial f = z^3 / (2 \|z\|^2 \log \|z\|)` on the unit disc*, of size
+$`\|z\| / (2 |\log \|z\||)`. At the origin both sides vanish. -/
 theorem conjWirtingerDeriv_logLogExample_apply_one {z : ℂ} (hz : ‖z‖ < 1) :
     conjWirtingerDeriv logLogExample z 1 = z ^ 3 / (2 * ‖z‖ ^ 2 * Real.log ‖z‖) := by
   rw [conjWirtingerDeriv_logLogExample_apply_one_eq hz, profileDeriv, Real.log_pow]
   push_cast
   ring
 
-/-- **`\bar∂f` is `C¹` on the unit disc.** -/
+/-- *$`\bar\partial f` is $`C^1` on the unit disc.* -/
 theorem contDiffOn_conjWirtingerDeriv_logLogExample :
     ContDiffOn ℝ 1 (fun z ↦ conjWirtingerDeriv logLogExample z 1) (ball 0 1) :=
   contDiffOn_pow_mul_profileDeriv.congr fun _ hz ↦
@@ -431,17 +443,17 @@ end Example
 
 section Graph
 
-/-- **The graph structure of the example is `C¹`** over the unit disc. -/
+/-- *The graph structure of the example is $`C^1`* over the unit disc. -/
 theorem contDiffOn_conjWirtingerGraphStructure_logLogExample :
     ContDiffOn ℝ 1 (conjWirtingerGraphStructure logLogExample)
       (WithLp.ofLp ⁻¹' (ball 0 1 ×ˢ univ)) :=
   contDiffOn_conjWirtingerGraphStructure contDiffOn_conjWirtingerDeriv_logLogExample
 
-/-- **The graph of the example is pseudoholomorphic** for its `C¹` graph structure on the unit
-disc. Together with `TauCeti.contDiffOn_logLogExample` and
-`TauCeti.not_isBoundedUnder_norm_fderiv_fderiv_logLogExample`, it is a solution for a `C¹`
-structure that is `W^{1,∞}` on every disc of radius less than `1` but not `W^{2,∞}` on any
-neighbourhood of the origin. -/
+/-- *The graph of the example is pseudoholomorphic* for its $`C^1` graph structure on the unit disc.
+Together with {name}`TauCeti.contDiffOn_logLogExample` and
+{name}`TauCeti.not_isBoundedUnder_norm_fderiv_fderiv_logLogExample`, it is a solution for a $`C^1`
+structure that is $`W^{1,\infty}` on every disc of radius less than $`1` but not $`W^{2,\infty}` on
+any neighbourhood of the origin. -/
 theorem isJHolomorphicOn_graph_logLogExample :
     IsJHolomorphicOn (fun _ ↦ AlmostComplexStructure.ofComplexModule ℂ)
       (conjWirtingerGraphAlmostComplex logLogExample)

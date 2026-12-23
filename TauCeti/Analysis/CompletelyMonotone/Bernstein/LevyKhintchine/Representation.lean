@@ -11,6 +11,9 @@ import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.MeasureTheory.Integral.Prod.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Levy--Khintchine representation of Bernstein functions
@@ -18,23 +21,23 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 This file proves the existence part of the converse Levy--Khintchine representation: every
 Bernstein function is the sum of a nonnegative killing term, a nonnegative linear drift, and the
 jump exponent of a Bernstein Levy measure. Uniqueness of the three parameters is proved in
-`TauCeti.Analysis.CompletelyMonotone.Bernstein.LevyKhintchine.Uniqueness`.
+{module -checked}`TauCeti.Analysis.CompletelyMonotone.Bernstein.LevyKhintchine.Uniqueness`.
 
-The proof represents the completely monotone derivative by a measure `sigma`. The atom of
-`sigma` at zero is the drift coefficient, while weighting `sigma` by `x⁻¹` away from zero gives
-the Levy measure. Continuity of the Bernstein function at zero is exactly what makes the
+The proof represents the completely monotone derivative by a measure $`\sigma`. The atom of
+$`\sigma` at zero is the drift coefficient, while weighting $`\sigma` by $`x^{-1}` away from zero
+gives the Levy measure. Continuity of the Bernstein function at zero is exactly what makes the
 truncated coordinate integrable against this weighted measure.
 
 ## Main declaration
 
-* `TauCeti.IsBernsteinFunction.exists_eqOn_bernsteinLevyKhintchineExponent`: existence of a
+* {forward}`TauCeti.IsBernsteinFunction.exists_eqOn_bernsteinLevyKhintchineExponent`: existence of a
   Levy--Khintchine triplet for a Bernstein function.
-* `TauCeti.isBernsteinFunction_iff_exists_bernsteinLevyKhintchineExponent`: the resulting
+* {forward}`TauCeti.isBernsteinFunction_iff_exists_bernsteinLevyKhintchineExponent`: the resulting
   characterization of Bernstein functions.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondracek, *Bernstein Functions: Theory and Applications*
+* R. Schilling, R. Song, Z. Vondracek, _Bernstein Functions: Theory and Applications_
   (de Gruyter, 2nd ed. 2012), Theorem 3.2.
 -/
 
@@ -47,7 +50,8 @@ open scoped ENNReal NNReal Topology
 
 namespace TauCeti
 
-/-- `integratedLaplaceKernel a b x` is the integral of `exp (-t * x)` from `a` to `b`. -/
+/-- {lean}`integratedLaplaceKernel a b x` is the integral of $`\exp (-t \cdot x)` from {lean}`a` to
+{lean}`b`. -/
 private noncomputable def integratedLaplaceKernel (a b : ℝ) (x : ℝ≥0) : ℝ :=
   ∫ t in a..b, Real.exp (-(t * (x : ℝ)))
 
@@ -142,7 +146,7 @@ private lemma integratedLaplaceKernel_self_add_one_eq_exp_mul (a : ℝ) (x : ℝ
         ∫ t in 0..1, Real.exp (-(t * (x : ℝ))) :=
       intervalIntegral.integral_const_mul _ _
 
-/-- A positive sequence `1 / (n + 1)` used to approach the endpoint zero. -/
+/-- A positive sequence $`1 / (n + 1)` used to approach the endpoint zero. -/
 private noncomputable def levyApproximationParameter (n : ℕ) : ℝ :=
   1 / ((n : ℝ) + 1)
 
@@ -285,7 +289,7 @@ private lemma coe_inv_mul_min_le_exp_mul_integratedLaplaceKernel (x : ℝ≥0) :
   simp only [hx, ↓reduceIte, div_eq_mul_inv]
   exact min_one_mul_inv_le_exp_mul_one_sub_exp_neg_mul_inv x.coe_nonneg
 
-/-- Weight a Laplace representing measure by `x⁻¹` to obtain its Bernstein Levy measure. -/
+/-- Weight a Laplace representing measure by $`x^{-1}` to obtain its Bernstein Levy measure. -/
 private noncomputable def bernsteinLevyMeasureOfLaplaceMeasure
     (σ : Measure ℝ≥0) : Measure ℝ≥0 :=
   σ.withDensity fun x => ((x⁻¹ : ℝ≥0) : ℝ≥0∞)

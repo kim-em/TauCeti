@@ -10,58 +10,65 @@ public import TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.HalfPlane
 import TauCeti.Data.ENNReal.Holder
 import TauCeti.Analysis.Complex.Wirtinger.RealBoundary.Reflection
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Estimates up to the real axis for rough Cauchy–Riemann equations
 
-Let `Ω ⊆ ℂ` be an open set invariant under complex conjugation, write `z = s + i t`, let `V` be a
-finite-dimensional real inner product space with an isometric involution `R` whose fixed vectors
-lie in the boundary subspace `Λ`, and let `ξ` be a weak solution up to the real axis of
-`∂_s ξ + J ∂_t ξ + S ξ = η` on `Ω ∩ {0 ≤ t}`, in the sense of `TauCeti.IsWeakCRSolutionHalf`.
-This file proves the order-zero estimate up to the boundary (McDuff–Salamon, Lemma B.4.6 with a
-totally real boundary condition): for every `U` with compact closure in `Ω`,
+Let $`\Omega \subseteq \mathbb{C}` be an open set invariant under complex conjugation, write
+$`z = s + i t`, let $`V` be a finite-dimensional real inner product space with an isometric
+involution $`R` whose fixed vectors lie in the boundary subspace $`\Lambda`, and let $`\xi` be a
+weak solution up to the real axis of $`\partial_s \xi + J \partial_t \xi + S \xi = \eta` on
+$`\Omega \cap \{0 \le t\}`, in the sense of {name}`TauCeti.IsWeakCRSolutionHalf`. This file proves
+the order-zero estimate up to the boundary (McDuff–Salamon, Lemma B.4.6 with a totally real boundary
+condition): for every $`U` with compact closure in $`\Omega`,
 
-`‖ξ‖_{W^{1,r}(U ∩ {0 ≤ t})} ≤ C (‖η‖_{Lʳ(Ω ∩ {0 ≤ t})} + ‖ξ‖_{L^q(Ω ∩ {0 ≤ t})})`,
+$`\|\xi\|_{W^{1,r}(U \cap \{0 \le t\})} \le C (\|\eta\|_{L^r(\Omega \cap \{0 \le t\})} + \|\xi\|_{L^q(\Omega \cap \{0 \le t\})})`,
 
-with `C` depending only on the exponents, `U`, `Ω`, `V` and a bound `M` for the norms of the
-reflected coefficients `TauCeti.crReflectionCoeff R J` in `W^{1,p}(Ω)` and
-`TauCeti.crReflectionZeroth R S` in `Lᵖ(Ω)`, which are assumed to be Sobolev coefficients on `Ω`.
+with $`C` depending only on the exponents, $`U`, $`\Omega`, $`V` and a bound $`M` for the norms of
+the reflected coefficients {name}`TauCeti.crReflectionCoeff` of $`R` and $`J` in $`W^{1,p}(\Omega)`
+and $`\operatorname{crReflectionZeroth}(R, S)` in $`L^p(\Omega)`, which are assumed to be Sobolev
+coefficients on $`\Omega`.
 
-The proof reflects: the twisted reflection of `ξ` solves the reflected equation on `Ω`
-(`TauCeti.IsWeakCRSolutionHalf.isWeakCRSolution_crReflection`), so the interior estimates
-`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolution` and
-`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolution_of_le` apply on `Ω`. The left side
-restricts to `U ∩ {0 ≤ t}`, where the reflection is `ξ` off the null axis, and the twisted
-reflection by the isometry `R` at most doubles `Lᵖ` norms
-(`TauCeti.eLpNorm_twistedReflection_le`), so the right side is at most twice the half-plane norms.
+The proof reflects: the twisted reflection of $`\xi` solves the reflected equation on $`\Omega`
+({name}`TauCeti.IsWeakCRSolutionHalf.isWeakCRSolution_crReflection`), so the interior estimates
+{name}`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolution` and
+{name}`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolution_of_le` apply on $`\Omega`. The left side
+restricts to $`U \cap \{0 \le t\}`, where the reflection is $`\xi` off the null axis, and the
+twisted reflection by the isometry $`R` at most doubles $`L^p` norms
+({name}`TauCeti.eLpNorm_twistedReflection_le`), so the right side is at most twice the half-plane
+norms.
 
 ## Main results
 
-* `TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolutionHalf`: the order-zero estimate up to the
-  real axis for `1/p + 1/q ≤ 1/r`.
-* `TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolutionHalf_of_le`: the `W^{1,r}` estimate up to
-  the real axis for every `1 < r ≤ p` from a solution in `L^q_loc`, `1/p + 1/q < 1`.
+* {forward}`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolutionHalf`: the order-zero estimate up to
+  the real axis for $`1/p + 1/q \le 1/r`.
+* {forward}`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolutionHalf_of_le`: the $`W^{1,r}` estimate
+  up to the real axis for every $`1 < r \le p` from a solution in $`L^q_{\mathrm{loc}}`,
+  $`1/p + 1/q < 1`.
 
-Both constants are uniform over coefficients whose reflections are bounded by `M`.
+Both constants are uniform over coefficients whose reflections are bounded by $`M`.
 
-* `TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolutionHalf_of_hasWeakFDerivOn` and
-  `TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolutionHalf_of_le_of_hasWeakFDerivOn`: the same
-  estimates with hypotheses on the half-plane coefficients in place of the hypothesis that the
-  reflected coefficients are Sobolev coefficients: `J` continuous up to the axis with weak
-  derivative `DJ`, anticommuting with `R` on the axis (the totally real boundary condition), and
-  `DJ`, `S` locally `Lᵖ` up to the axis (`TauCeti.isSobolevCRCoefficients_crReflection`), and with
-  the uniformity bound `M` on the norms of `J` in `W^{1,p}(Ω ∩ {0 ≤ t})` and of `S` in
-  `Lᵖ(Ω ∩ {0 ≤ t})`.
-* `TauCeti.eLpNormWkp_inter_le_of_twistedReflection`: an estimate for twisted reflections on the
-  doubled domain gives the estimate up to the real axis.
-* `TauCeti.eLpNormWkp_crReflectionCoeff_le`: under the totally real boundary condition, the
-  reflection of `J` has at most twice the `W^{1,p}` norm of `J` up to the axis, and
-  `TauCeti.isSobolevCRCoefficients_crReflection_of_le` combines it with
-  `TauCeti.isSobolevCRCoefficients_crReflection`.
+* {forward}`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolutionHalf_of_hasWeakFDerivOn` and
+  {forward}`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolutionHalf_of_le_of_hasWeakFDerivOn`: the
+  same estimates with hypotheses on the half-plane coefficients in place of the hypothesis that the
+  reflected coefficients are Sobolev coefficients: $`J` continuous up to the axis with weak
+  derivative $`DJ`, anticommuting with $`R` on the axis (the totally real boundary condition), and
+  $`DJ`, $`S` locally $`L^p` up to the axis ({name}`TauCeti.isSobolevCRCoefficients_crReflection`),
+  and with the uniformity bound $`M` on the norms of $`J` in $`W^{1,p}(\Omega \cap \{0 \le t\})` and
+  of $`S` in $`L^p(\Omega \cap \{0 \le t\})`.
+* {forward}`TauCeti.eLpNormWkp_inter_le_of_twistedReflection`: an estimate for twisted reflections
+  on the doubled domain gives the estimate up to the real axis.
+* {forward}`TauCeti.eLpNormWkp_crReflectionCoeff_le`: under the totally real boundary condition, the
+  reflection of $`J` has at most twice the $`W^{1,p}` norm of $`J` up to the axis, and
+  {forward}`TauCeti.isSobolevCRCoefficients_crReflection_of_le` combines it with
+  {name}`TauCeti.isSobolevCRCoefficients_crReflection`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4, Lemma B.4.6.
 -/
 
@@ -76,11 +83,12 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteS
   {Ω : Opens ℂ} {Λ : Submodule ℝ V} {p q r : ℝ≥0∞} {R : V ≃ₗᵢ[ℝ] V} {U : Set ℂ}
 
 omit [CompleteSpace V] in
-/-- **The `W^{1,p}` bound for the reflected leading coefficient.** Let `Ω` be invariant under
-conjugation, `1 ≤ p`, and `R` an isometry. Let `J` be continuous on `Ω ∩ {0 ≤ t}` with weak
-derivative `DJ` on the open upper part, locally integrable up to the axis, and let `J(s)`
-anticommute with `R` for `s ∈ Ω ∩ ℝ`. Then the reflection of `J` has at most twice the
-`W^{1,p}` norm of `J` on `Ω ∩ {0 ≤ t}`. -/
+/-- *The $`W^{1,p}` bound for the reflected leading coefficient.* Let {lean}`Ω` be invariant under
+conjugation, $`1 \le p`, and {lean}`R` an isometry. Let {lean}`J` be continuous on
+$`\Omega \cap \{0 \le t\}` with weak derivative {lean}`DJ` on the open upper part, locally
+integrable up to the axis, and let $`J(s)` anticommute with {lean}`R` for
+$`s \in \Omega \cap \mathbb{R}`. Then the reflection of {lean}`J` has at most twice the $`W^{1,p}`
+norm of {lean}`J` on $`\Omega \cap \{0 \le t\}`. -/
 theorem eLpNormWkp_crReflectionCoeff_le {J : ℂ → V →L[ℝ] V} {DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V}
     (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (hp : 1 ≤ p)
     (hJW : HasWeakFDerivOn volume (Opens.interior ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im})) J DJ)
@@ -97,11 +105,12 @@ theorem eLpNormWkp_crReflectionCoeff_le {J : ℂ → V →L[ℝ] V} {DJ : ℂ �
   exact add_le_add (eLpNorm_crReflectionCoeff_le hΩ hp J) (eLpNorm_crReflectionDeriv_le hΩ hp DJ)
 
 omit [CompleteSpace V] in
-/-- **The reflected coefficients are Sobolev coefficients with norms at most `2 M`.** Under the
-hypotheses of `TauCeti.isSobolevCRCoefficients_crReflection` for an isometry `R`, if
-`‖J‖_{W^{1,p}(Ω ∩ {0 ≤ t})} ≤ M` and `‖S‖_{Lᵖ(Ω ∩ {0 ≤ t})} ≤ M`, then the reflected coefficients
-are Sobolev coefficients on `Ω` whose norms `‖crReflectionCoeff R J‖_{W^{1,p}(Ω)}` and
-`‖crReflectionZeroth R S‖_{Lᵖ(Ω)}` are at most `2 M`. -/
+/-- *The reflected coefficients are Sobolev coefficients with norms at most $`2 M`.* Under the
+hypotheses of {name}`TauCeti.isSobolevCRCoefficients_crReflection` for an isometry {lean}`R`, if
+$`\|J\|_{W^{1,p}(\Omega \cap \{0 \le t\})} \le M` and $`\|S\|_{L^p(\Omega \cap \{0 \le t\})} \le M`,
+then the reflected coefficients are Sobolev coefficients on {lean}`Ω` whose norms
+$`\|\operatorname{crReflectionCoeff}(R, J)\|_{W^{1,p}(\Omega)}` and
+$`\|\operatorname{crReflectionZeroth}(R, S)\|_{L^p(\Omega)}` are at most $`2 M`. -/
 theorem isSobolevCRCoefficients_crReflection_of_le {J S : ℂ → V →L[ℝ] V}
     {DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V} {M : ℝ≥0} (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (hp : 1 ≤ p)
     (hJW : HasWeakFDerivOn volume (Opens.interior ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im})) J DJ)
@@ -123,12 +132,13 @@ theorem isSobolevCRCoefficients_crReflection_of_le {J S : ℂ → V →L[ℝ] V}
     (eLpNorm_crReflectionZeroth_le hΩ hp S).trans (by push_cast; gcongr)⟩
 
 omit [CompleteSpace V] in
-/-- **From the doubled domain to the half-plane.** Let `Ω` be invariant under conjugation and `R`
-an isometry, and write `ξ'`, `η'` for the twisted reflections of `ξ`, `η` by `R`. An estimate
-`‖ξ'‖_{W^{1,r}(U)} ≤ C (‖η'‖_{Lʳ(Ω)} + ‖ξ'‖_{L^q(Ω)})` gives
-`‖ξ‖_{W^{1,r}(U ∩ {0 ≤ t})} ≤ 2 C (‖η‖_{Lʳ(Ω ∩ {0 ≤ t})} + ‖ξ‖_{L^q(Ω ∩ {0 ≤ t})})`: on
-`U ∩ {0 ≤ t}` the reflection is `ξ` off the null axis, and the reflection at most doubles the
-norms on the right side. -/
+/-- *From the doubled domain to the half-plane.* Let {lean}`Ω` be invariant under conjugation and
+{lean}`R` an isometry, and write $`\xi'`, $`\eta'` for the twisted reflections of {lean}`ξ`,
+{lean}`η` by {lean}`R`. An estimate
+$`\|\xi'\|_{W^{1,r}(U)} \le C (\|\eta'\|_{L^r(\Omega)} + \|\xi'\|_{L^q(\Omega)})` gives
+$`\|\xi\|_{W^{1,r}(U \cap \{0 \le t\})} \le 2 C (\|\eta\|_{L^r(\Omega \cap \{0 \le t\})} + \|\xi\|_{L^q(\Omega \cap \{0 \le t\})})`:
+on $`U \cap \{0 \le t\}` the reflection is {lean}`ξ` off the null axis, and the reflection at most
+doubles the norms on the right side. -/
 theorem eLpNormWkp_inter_le_of_twistedReflection (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (hq : 1 ≤ q) (hr : 1 ≤ r) {C : ℝ≥0} {ξ η : ℂ → V}
     (h : eLpNormWkp r U 1 (twistedReflection (R : V →L[ℝ] V) ξ) ≤
@@ -154,7 +164,7 @@ variable [FiniteDimensional ℝ V] (hR : Function.Involutive R)
 include hR
 
 omit [FiniteDimensional ℝ V] in
-/-- An interior estimate on `Ω`, applied to the reflected solution and coefficients, gives the
+/-- An interior estimate on {lean}`Ω`, applied to the reflected solution and coefficients, gives the
 estimate up to the real axis with the constant doubled. -/
 private theorem eLpNormWkp_inter_le_of_interior (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (hΛ : ∀ v, R v = v → v ∈ Λ) (hpq : p⁻¹ + q⁻¹ ≤ 1) (hr : 1 ≤ r) {C M : ℝ≥0}
@@ -184,15 +194,19 @@ private theorem eLpNormWkp_inter_le_of_interior (hΩ : MapsTo (starRingEnd ℂ) 
     ((memLpLoc_crReflectionDeriv_iff hΩ).1 hc.memLpLoc_deriv)
     ((memLpLoc_crReflectionZeroth_iff hΩ).1 hc.memLpLoc_zeroth) hpq
 
-/-- **The order-zero estimate up to the real axis** (McDuff–Salamon, Lemma B.4.6 with a totally
-real boundary condition). Let `Ω` be invariant under conjugation, `R` an isometric involution of
-the finite-dimensional space `V` whose fixed vectors lie in `Λ`, `p > 2`, `1 < r < ∞` and
-`1/p + 1/q ≤ 1/r`, let `U` have compact closure in `Ω`, and let `M ≥ 0`. There is a constant `C`
-such that for all coefficients `J`, `S` with `J² = -1` almost everywhere on `Ω ∩ {0 ≤ t}` whose
-reflections are Sobolev coefficients on `Ω` with `‖crReflectionCoeff R J‖_{W^{1,p}(Ω)} ≤ M` and
-`‖crReflectionZeroth R S‖_{Lᵖ(Ω)} ≤ M`, every weak solution `ξ ∈ L^q_loc` up to the real axis of
-`∂_s ξ + J ∂_t ξ + S ξ = η` with boundary subspace `Λ` and `η ∈ Lʳ_loc` up to the axis satisfies
-`‖ξ‖_{W^{1,r}(U ∩ {0 ≤ t})} ≤ C (‖η‖_{Lʳ(Ω ∩ {0 ≤ t})} + ‖ξ‖_{L^q(Ω ∩ {0 ≤ t})})`. -/
+/-- *The order-zero estimate up to the real axis* (McDuff–Salamon, Lemma B.4.6 with a totally real
+boundary condition). Let {lean}`Ω` be invariant under conjugation, {lean}`R` an isometric involution
+of the finite-dimensional space {lean}`V` whose fixed vectors lie in {lean}`Λ`, $`p > 2`,
+$`1 < r < \infty` and $`1/p + 1/q \le 1/r`, let {lean}`U` have compact closure in {lean}`Ω`, and let
+$`M \ge 0`. There is a constant $`C` such that for all coefficients $`J`, $`S` with $`J^2 = -1`
+almost everywhere on $`\Omega \cap \{0 \le t\}` whose reflections are Sobolev coefficients on
+{lean}`Ω` with $`\|\operatorname{crReflectionCoeff}(R, J)\|_{W^{1,p}(\Omega)} \le M` and
+$`\|\operatorname{crReflectionZeroth}(R, S)\|_{L^p(\Omega)} \le M`, every weak solution
+$`\xi \in L^q_{\mathrm{loc}}` up to the real axis of
+$`\partial_s \xi + J \partial_t \xi + S \xi = \eta` with boundary subspace {lean}`Λ` and
+$`\eta \in L^r_{\mathrm{loc}}` up to the axis satisfies
+$`\|\xi\|_{W^{1,r}(U \cap \{0 \le t\})} \le C (\|\eta\|_{L^r(\Omega \cap \{0 \le t\})} + \|\xi\|_{L^q(\Omega \cap \{0 \le t\})})`.
+-/
 theorem exists_eLpNormWkp_one_le_of_isWeakCRSolutionHalf (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (hΛ : ∀ v, R v = v → v ∈ Λ) (hp : 2 < p) (hpqr : p⁻¹ + q⁻¹ ≤ r⁻¹) (hr : 1 < r)
     (hr_top : r ≠ ⊤) (hUc : IsCompact (closure U)) (hUΩ : closure U ⊆ Ω) (M : ℝ≥0) :
@@ -213,12 +227,14 @@ theorem exists_eLpNormWkp_one_le_of_isWeakCRSolutionHalf (hΩ : MapsTo (starRing
   exact ⟨2 * C, fun J S DJ ξ η => eLpNormWkp_inter_le_of_interior hR hΩ hΛ
     (hpqr.trans (ENNReal.inv_le_one.2 hr.le)) hr.le hC⟩
 
-/-- **The `W^{1,r}` estimate up to the real axis** (McDuff–Salamon, Lemmas B.4.4 and B.4.6 with a
+/-- *The $`W^{1,r}` estimate up to the real axis* (McDuff–Salamon, Lemmas B.4.4 and B.4.6 with a
 totally real boundary condition). Under the hypotheses of
-`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolutionHalf`, with `1/p + 1/q < 1` and `r ≤ p` in
-place of `1/p + 1/q ≤ 1/r`, there is a constant `C`, uniform over coefficients whose reflections
-are bounded by `M`, such that every weak solution `ξ ∈ L^q_loc` up to the real axis satisfies
-`‖ξ‖_{W^{1,r}(U ∩ {0 ≤ t})} ≤ C (‖η‖_{Lʳ(Ω ∩ {0 ≤ t})} + ‖ξ‖_{L^q(Ω ∩ {0 ≤ t})})`. -/
+{name}`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolutionHalf`, with $`1/p + 1/q < 1` and
+$`r \le p` in place of $`1/p + 1/q \le 1/r`, there is a constant $`C`, uniform over coefficients
+whose reflections are bounded by {lean}`M`, such that every weak solution
+$`\xi \in L^q_{\mathrm{loc}}` up to the real axis satisfies
+$`\|\xi\|_{W^{1,r}(U \cap \{0 \le t\})} \le C (\|\eta\|_{L^r(\Omega \cap \{0 \le t\})} + \|\xi\|_{L^q(\Omega \cap \{0 \le t\})})`.
+-/
 theorem exists_eLpNormWkp_one_le_of_isWeakCRSolutionHalf_of_le (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (hΛ : ∀ v, R v = v → v ∈ Λ) (hp : 2 < p) (hpq : p⁻¹ + q⁻¹ < 1) (hr : 1 < r)
     (hr_top : r ≠ ⊤) (hrp : r ≤ p) (hUc : IsCompact (closure U)) (hUΩ : closure U ⊆ Ω)
@@ -239,15 +255,16 @@ theorem exists_eLpNormWkp_one_le_of_isWeakCRSolutionHalf_of_le (hΩ : MapsTo (st
     hrp hUc hUΩ M
   exact ⟨2 * C, fun J S DJ ξ η => eLpNormWkp_inter_le_of_interior hR hΩ hΛ hpq.le hr.le hC⟩
 
-/-- **The order-zero estimate up to the real axis for Sobolev coefficients** (McDuff–Salamon,
-Lemma B.4.6 with a totally real boundary condition). Under the hypotheses of
-`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolutionHalf`, the constant `C` applies to all
-coefficients `J`, `S` such that `J` is continuous on `Ω ∩ {0 ≤ t}` with weak derivative `DJ` on
-the open upper part and anticommutes with `R` on `Ω ∩ ℝ`, `DJ`, `S` are locally `Lᵖ` up to the
-axis, `‖J‖_{W^{1,p}(Ω ∩ {0 ≤ t})} ≤ M` and `‖S‖_{Lᵖ(Ω ∩ {0 ≤ t})} ≤ M`. Then the reflected
-coefficients are Sobolev coefficients on `Ω` (`TauCeti.isSobolevCRCoefficients_crReflection`) with
-norms at most `2 M` (`TauCeti.eLpNormWkp_crReflectionCoeff_le`,
-`TauCeti.eLpNorm_crReflectionZeroth_le`). -/
+/-- *The order-zero estimate up to the real axis for Sobolev coefficients* (McDuff–Salamon, Lemma
+B.4.6 with a totally real boundary condition). Under the hypotheses of
+{name}`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolutionHalf`, the constant $`C` applies to all
+coefficients $`J`, $`S` such that $`J` is continuous on $`\Omega \cap \{0 \le t\}` with weak
+derivative $`DJ` on the open upper part and anticommutes with {lean}`R` on
+$`\Omega \cap \mathbb{R}`, $`DJ`, $`S` are locally $`L^p` up to the axis,
+$`\|J\|_{W^{1,p}(\Omega \cap \{0 \le t\})} \le M` and $`\|S\|_{L^p(\Omega \cap \{0 \le t\})} \le M`.
+Then the reflected coefficients are Sobolev coefficients on {lean}`Ω`
+({name}`TauCeti.isSobolevCRCoefficients_crReflection`) with norms at most $`2 M`
+({name}`TauCeti.eLpNormWkp_crReflectionCoeff_le`, {name}`TauCeti.eLpNorm_crReflectionZeroth_le`). -/
 theorem exists_eLpNormWkp_one_le_of_isWeakCRSolutionHalf_of_hasWeakFDerivOn
     (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (hΛ : ∀ v, R v = v → v ∈ Λ) (hp : 2 < p)
     (hpqr : p⁻¹ + q⁻¹ ≤ r⁻¹) (hr : 1 < r) (hr_top : r ≠ ⊤) (hUc : IsCompact (closure U))
@@ -273,12 +290,14 @@ theorem exists_eLpNormWkp_one_le_of_isWeakCRSolutionHalf_of_hasWeakFDerivOn
     (one_le_two.trans hp.le) hJW hJc hJR hDJ hS hJM hSM
   exact hC J S DJ ξ η h hc hJ2 hJM' hSM'
 
-/-- **The `W^{1,r}` estimate up to the real axis for Sobolev coefficients** (McDuff–Salamon,
-Lemmas B.4.4 and B.4.6 with a totally real boundary condition). Under the hypotheses of
-`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolutionHalf_of_le`, the constant `C` applies to all
-coefficients `J`, `S` such that `J` is continuous on `Ω ∩ {0 ≤ t}` with weak derivative `DJ` on
-the open upper part and anticommutes with `R` on `Ω ∩ ℝ`, `DJ`, `S` are locally `Lᵖ` up to the
-axis, `‖J‖_{W^{1,p}(Ω ∩ {0 ≤ t})} ≤ M` and `‖S‖_{Lᵖ(Ω ∩ {0 ≤ t})} ≤ M`. -/
+/-- *The $`W^{1,r}` estimate up to the real axis for Sobolev coefficients* (McDuff–Salamon, Lemmas
+B.4.4 and B.4.6 with a totally real boundary condition). Under the hypotheses of
+{name}`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolutionHalf_of_le`, the constant $`C` applies to
+all coefficients $`J`, $`S` such that $`J` is continuous on $`\Omega \cap \{0 \le t\}` with weak
+derivative $`DJ` on the open upper part and anticommutes with {lean}`R` on
+$`\Omega \cap \mathbb{R}`, $`DJ`, $`S` are locally $`L^p` up to the axis,
+$`\|J\|_{W^{1,p}(\Omega \cap \{0 \le t\})} \le M` and $`\|S\|_{L^p(\Omega \cap \{0 \le t\})} \le M`.
+-/
 theorem exists_eLpNormWkp_one_le_of_isWeakCRSolutionHalf_of_le_of_hasWeakFDerivOn
     (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (hΛ : ∀ v, R v = v → v ∈ Λ) (hp : 2 < p)
     (hpq : p⁻¹ + q⁻¹ < 1) (hr : 1 < r) (hr_top : r ≠ ⊤) (hrp : r ≤ p)

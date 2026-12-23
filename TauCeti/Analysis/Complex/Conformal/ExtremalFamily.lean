@@ -13,49 +13,55 @@ import TauCeti.Analysis.Complex.HolomorphicFunctions.Montel.Basic
 import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Topology.Order.IsLUB
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The extremal problem of the Riemann mapping theorem
 
 The Riemann mapping theorem is proved by solving an extremal problem: among all holomorphic
-injections of a domain `Ω` into the unit disc that send a chosen base point `z₀` to the origin,
-maximize `‖deriv · z₀‖`. This file introduces that competing family and shows the maximum is
-**attained**.
+injections of a domain $`\Omega` into the unit disc that send a chosen base point $`z_0` to the
+origin, maximize $`\|\operatorname{deriv}(\cdot, z_0)\|`. This file introduces that competing family
+and shows the maximum is *attained*.
 
-The sibling file `DiscInjection.lean` supplies the family's nonemptiness; this file supplies
-compactness. Together they set up the Koebe square-root argument, which shows that a maximizer
-cannot omit a value — that step is not in this file.
+The sibling file {module}`TauCeti.Analysis.Complex.Conformal.DiscInjection` supplies the family's
+nonemptiness; this file supplies compactness. Together they set up the Koebe square-root argument,
+which shows that a maximizer cannot omit a value — that step is not in this file.
 
 ## The argument
 
-Cauchy's estimate on a closed ball inside `Ω` bounds `‖deriv f z₀‖` by `1 / r` uniformly over the
-family, so the supremum `M` is finite; it is positive because the family is nonempty and an
-injective holomorphic map has nonvanishing derivative. Along a maximizing sequence, Montel's
-selection theorem extracts a locally uniformly convergent subsequence. Its limit `g` inherits every
-defining property:
+Cauchy's estimate on a closed ball inside $`\Omega` bounds $`\|\operatorname{deriv}(f, z_0)\|` by
+$`1 / r` uniformly over the family, so the supremum $`M` is finite; it is positive because the
+family is nonempty and an injective holomorphic map has nonvanishing derivative. Along a maximizing
+sequence, Montel's selection theorem extracts a locally uniformly convergent subsequence. Its limit
+$`g` inherits every defining property:
 
 * holomorphy, from Montel;
-* `g z₀ = 0` and `‖deriv g z₀‖ = M`, by passing to the limit pointwise — the derivatives converge
-  locally uniformly too, by the Weierstrass convergence theorem;
-* injectivity, from Hurwitz's theorem for injectivity (`TauCeti.hurwitz_injOn`); the competing
-  alternative, that `g` is constant, is excluded because `‖deriv g z₀‖ = M > 0`;
-* mapping into the **open** disc. This is the one property that does not pass to the limit for
-  free: a locally uniform limit of maps into `ball 0 1` a priori only lands in `closedBall 0 1`.
-  A boundary value would make `‖g‖` attain an interior maximum, so the maximum modulus principle
-  would force `‖g‖ ≡ 1` on `Ω`, contradicting `g z₀ = 0`.
+* $`g z_0 = 0` and $`\|\operatorname{deriv}(g, z_0)\| = M`, by passing to the limit pointwise — the
+  derivatives converge locally uniformly too, by the Weierstrass convergence theorem;
+* injectivity, from Hurwitz's theorem for injectivity ({name}`TauCeti.hurwitz_injOn`); the competing
+  alternative, that $`g` is constant, is excluded because
+  $`\|\operatorname{deriv}(g, z_0)\| = M > 0`;
+* mapping into the *open* disc. This is the one property that does not pass to the limit for free: a
+  locally uniform limit of maps into $`\operatorname{ball}(0, 1)` a priori only lands in
+  $`\operatorname{closedBall}(0, 1)`. A boundary value would make $`\|g\|` attain an interior
+  maximum, so the maximum modulus principle would force $`\|g\| \equiv 1` on $`\Omega`,
+  contradicting $`g z_0 = 0`.
 
 ## Main statements
 
-* `TauCeti.IsPointedDiscInjectionOn` — membership in the competing family.
-* `TauCeti.exists_isPointedDiscInjectionOn` — the family is nonempty.
-* `TauCeti.exists_isMaxOn_norm_deriv` — the extremal problem has a solution, given one competitor.
-* `TauCeti.exists_isMaxOn_norm_deriv_of_hasHolomorphicSquareRoots` — the form used by the Riemann
-  mapping theorem, where holomorphic square roots supply that competitor.
+* {forward}`TauCeti.IsPointedDiscInjectionOn` — membership in the competing family.
+* {forward}`TauCeti.exists_isPointedDiscInjectionOn` — the family is nonempty.
+* {forward}`TauCeti.exists_isMaxOn_norm_deriv` — the extremal problem has a solution, given one
+  competitor.
+* {forward}`TauCeti.exists_isMaxOn_norm_deriv_of_hasHolomorphicSquareRoots` — the form used by the
+  Riemann mapping theorem, where holomorphic square roots supply that competitor.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6 §1.
-* J. B. Conway, *Functions of One Complex Variable I* (GTM 11), Ch. VII §4.
+* L. Ahlfors, _Complex Analysis_, Ch. 6 §1.
+* J. B. Conway, _Functions of One Complex Variable I_ (GTM 11), Ch. VII §4.
 -/
 
 public section
@@ -66,44 +72,47 @@ open Complex Set Metric Filter Topology
 
 variable {Ω : Set ℂ} {f g : ℂ → ℂ} {z₀ : ℂ}
 
-/-- A **pointed disc injection** on `Ω` at the base point `z₀`: a holomorphic injection of `Ω`
-into the open unit disc sending `z₀` to the origin. It is the pointed form of the maps produced by
-`TauCeti.exists_differentiableOn_injOn_mapsTo_unitBall` in `DiscInjection.lean`.
+/-- A *pointed disc injection* on {lean}`Ω` at the base point {lean}`z₀`: a holomorphic injection of
+{lean}`Ω` into the open unit disc sending {lean}`z₀` to the origin. It is the pointed form of the
+maps produced by {name}`TauCeti.exists_differentiableOn_injOn_mapsTo_unitBall` in
+{module}`TauCeti.Analysis.Complex.Conformal.DiscInjection`.
 
-Such maps are classically called *schlicht*, the traditional name for an injective holomorphic map;
-the name here deliberately avoids *normalized*, which conventionally demands the further
-normalization `deriv f z₀ = 1` that this predicate does not impose.
+Such maps are classically called _schlicht_, the traditional name for an injective holomorphic map;
+the name here deliberately avoids _normalized_, which conventionally demands the further
+normalization {lean}`deriv f z₀ = 1` that this predicate does not impose.
 
 This is the competing family of the Riemann mapping theorem's extremal problem: the theorem is
-proved by maximizing `‖deriv f z₀‖` over all such `f`. -/
+proved by maximizing {lean}`‖deriv f z₀‖` over all such {lean}`f`. -/
 structure IsPointedDiscInjectionOn (f : ℂ → ℂ) (Ω : Set ℂ) (z₀ : ℂ) : Prop where
-  /-- A pointed disc injection is holomorphic on `Ω`. -/
+  /-- A pointed disc injection is holomorphic on {lean}`Ω`. -/
   differentiableOn : DifferentiableOn ℂ f Ω
-  /-- A pointed disc injection takes `Ω` into the open unit disc. -/
+  /-- A pointed disc injection takes {lean}`Ω` into the open unit disc. -/
   mapsTo : MapsTo f Ω (ball (0 : ℂ) 1)
-  /-- A pointed disc injection is injective on `Ω`. -/
+  /-- A pointed disc injection is injective on {lean}`Ω`. -/
   injOn : InjOn f Ω
   /-- A pointed disc injection sends the base point to the origin. -/
   map_base : f z₀ = 0
 
 namespace IsPointedDiscInjectionOn
 
-/-- A pointed disc injection is bounded by `1`, since it lands in the unit disc. -/
+/-- A pointed disc injection is bounded by $`1`, since it lands in the unit disc. -/
 theorem norm_le_one (hf : IsPointedDiscInjectionOn f Ω z₀) {z : ℂ} (hz : z ∈ Ω) : ‖f z‖ ≤ 1 :=
   (mem_ball_zero_iff.mp (hf.mapsTo hz)).le
 
-/-- A pointed disc injection has nonvanishing derivative throughout `Ω`: it is injective on a
-neighbourhood of each point, which by the local injectivity criterion forces `deriv f z ≠ 0`. -/
+/-- A pointed disc injection has nonvanishing derivative throughout {lean}`Ω`: it is injective on a
+neighbourhood of each point, which by the local injectivity criterion forces {lean}`deriv f z ≠ 0`.
+-/
 theorem deriv_ne_zero (hf : IsPointedDiscInjectionOn f Ω z₀) (hΩo : IsOpen Ω) {z : ℂ} (hz : z ∈ Ω) :
     deriv f z ≠ 0 :=
   deriv_ne_zero_of_injOn hf.differentiableOn hΩo hf.injOn hz
 
 end IsPointedDiscInjectionOn
 
-/-- **The competing family is nonempty.** Every base point of an open, proper subset of `ℂ` with
-holomorphic square roots — for instance a simply connected one — admits a pointed disc injection.
+/-- *The competing family is nonempty.* Every base point of an open, proper subset of $`\mathbb{C}`
+with holomorphic square roots — for instance a simply connected one — admits a pointed disc
+injection.
 
-This repackages `TauCeti.exists_differentiableOn_injOn_mapsTo_unitBall_apply_eq_zero`. -/
+This repackages {name}`TauCeti.exists_differentiableOn_injOn_mapsTo_unitBall_apply_eq_zero`. -/
 theorem exists_isPointedDiscInjectionOn (hΩs : HasHolomorphicSquareRoots Ω) (hΩo : IsOpen Ω)
     (hΩne : Ω ≠ univ) (hz₀ : z₀ ∈ Ω) :
     ∃ f : ℂ → ℂ, IsPointedDiscInjectionOn f Ω z₀ := by
@@ -112,8 +121,8 @@ theorem exists_isPointedDiscInjectionOn (hΩs : HasHolomorphicSquareRoots Ω) (h
   exact ⟨f, hfd, hfm, hfi, hf₀⟩
 
 /-- Cauchy's estimate bounds the derivatives at the base point uniformly over the family: on a
-closed ball of radius `r` inside `Ω`, every member is bounded by `1`, hence its derivative at the
-centre is bounded by `1 / r`. -/
+closed ball of radius $`r` inside {lean}`Ω`, every member is bounded by $`1`, hence its derivative
+at the centre is bounded by $`1 / r`. -/
 private theorem bddAbove_norm_deriv (hΩo : IsOpen Ω) (hz₀ : z₀ ∈ Ω) :
     BddAbove ((fun f : ℂ → ℂ => ‖deriv f z₀‖) '' {f | IsPointedDiscInjectionOn f Ω z₀}) := by
   obtain ⟨ε, hε, hball⟩ := Metric.isOpen_iff.mp hΩo z₀ hz₀
@@ -130,9 +139,9 @@ private theorem deriv_eq_zero_of_forall_eq (hΩo : IsOpen Ω) {v z : ℂ} (hz : 
   have hev : g =ᶠ[𝓝 z] fun _ => v := eventually_nhds_iff.mpr ⟨Ω, h, hΩo, hz⟩
   rw [hev.deriv_eq, deriv_const]
 
-/-- A holomorphic map bounded by `1` on a preconnected open set, vanishing somewhere, maps into the
-**open** unit disc. A boundary value would be an interior maximum of `‖g‖`, and the maximum modulus
-principle would then force `‖g‖` to be constantly `1`, contradicting the vanishing. -/
+/-- A holomorphic map bounded by $`1` on a preconnected open set, vanishing somewhere, maps into the
+*open* unit disc. A boundary value would be an interior maximum of $`\|g\|`, and the maximum modulus
+principle would then force $`\|g\|` to be constantly $`1`, contradicting the vanishing. -/
 private theorem mapsTo_ball_of_forall_norm_le_one (hΩo : IsOpen Ω) (hconn : IsPreconnected Ω)
     (hgd : DifferentiableOn ℂ g Ω) (hle : ∀ z ∈ Ω, ‖g z‖ ≤ 1) (hz₀ : z₀ ∈ Ω) (hg₀ : g z₀ = 0) :
     MapsTo g Ω (ball (0 : ℂ) 1) := by
@@ -148,8 +157,8 @@ private theorem mapsTo_ball_of_forall_norm_le_one (hΩo : IsOpen Ω) (hconn : Is
     exact one_ne_zero (heq.symm.trans hconst.symm)
 
 /-- A locally uniform limit attains the limit of the derivative norms: differentiation preserves
-local uniform convergence, so `‖deriv g z₀‖` is the limit of the sequence `u` the family was
-chosen to approach. -/
+local uniform convergence, so {lean}`‖deriv g z₀‖` is the limit of the sequence {lean}`u` the family
+was chosen to approach. -/
 private theorem norm_deriv_eq_of_tendstoLocallyUniformlyOn (hΩo : IsOpen Ω) (hz₀ : z₀ ∈ Ω)
     {F : ℕ → ℂ → ℂ} (hFd : ∀ᶠ n in atTop, DifferentiableOn ℂ (F n) Ω) {g : ℂ → ℂ} {M : ℝ}
     {u : ℕ → ℝ} (hconv : TendstoLocallyUniformlyOn F g atTop Ω) (hu : Tendsto u atTop (𝓝 M))
@@ -182,17 +191,17 @@ private theorem isPointedDiscInjectionOn_of_tendstoLocallyUniformlyOn (hΩo : Is
   · exact hinj
   · exact absurd (deriv_eq_zero_of_forall_eq hΩo hz₀ hv) hderiv
 
-/-- **The extremal problem has a solution.** If the competing family at a base point `z₀` of an
-open preconnected set `Ω` is nonempty, then some member maximizes `‖deriv · z₀‖` over the whole
-family.
+/-- *The extremal problem has a solution.* If the competing family at a base point {lean}`z₀` of an
+open preconnected set {lean}`Ω` is nonempty, then some member maximizes
+$`\|\operatorname{deriv}(\cdot, z_0)\|` over the whole family.
 
 The compactness argument needs nothing beyond these hypotheses: preconnectedness for the maximum
 modulus principle and for Hurwitz's theorem, and one competitor to make the supremum positive.
 Holomorphic square roots enter only through
-`TauCeti.exists_isPointedDiscInjectionOn`, which supplies that competitor; see the corollary
-`TauCeti.exists_isMaxOn_norm_deriv_of_hasHolomorphicSquareRoots`.
+{name}`TauCeti.exists_isPointedDiscInjectionOn`, which supplies that competitor; see the corollary
+{forward}`TauCeti.exists_isMaxOn_norm_deriv_of_hasHolomorphicSquareRoots`.
 
-This is the compactness half of the Riemann mapping theorem. It does **not** assert that the
+This is the compactness half of the Riemann mapping theorem. It does *not* assert that the
 maximizer is surjective; that is the Koebe square-root argument, proved elsewhere. -/
 theorem exists_isMaxOn_norm_deriv (hΩo : IsOpen Ω) (hconn : IsPreconnected Ω) (hz₀ : z₀ ∈ Ω)
     (hne : ∃ f : ℂ → ℂ, IsPointedDiscInjectionOn f Ω z₀) :
@@ -225,14 +234,14 @@ theorem exists_isMaxOn_norm_deriv (hΩo : IsOpen Ω) (hconn : IsPreconnected Ω)
       (by rw [← norm_ne_zero_iff, hMg]; exact hM₀.ne')
   exact ⟨g, hg, fun f hf => hMg ▸ le_csSup hbdd ⟨f, hf, rfl⟩⟩
 
-/-- **The extremal problem has a solution on a proper subdomain with holomorphic square roots.**
-This is the form the Riemann mapping theorem uses: on an open, preconnected, proper subset `Ω` of
-`ℂ` with holomorphic square roots and base point `z₀`, some pointed disc injection maximizes
-`‖deriv · z₀‖`. A simply connected open set has holomorphic square roots
-(`IsSimplyConnected.hasHolomorphicSquareRoots`).
+/-- *The extremal problem has a solution on a proper subdomain with holomorphic square roots.* This
+is the form the Riemann mapping theorem uses: on an open, preconnected, proper subset {lean}`Ω` of
+$`\mathbb{C}` with holomorphic square roots and base point {lean}`z₀`, some pointed disc injection
+maximizes $`\|\operatorname{deriv}(\cdot, z_0)\|`. A simply connected open set has holomorphic
+square roots ({name}`IsSimplyConnected.hasHolomorphicSquareRoots`).
 
 The square roots and properness serve only to produce one competitor; the compactness argument
-itself is `TauCeti.exists_isMaxOn_norm_deriv`. -/
+itself is {name}`TauCeti.exists_isMaxOn_norm_deriv`. -/
 theorem exists_isMaxOn_norm_deriv_of_hasHolomorphicSquareRoots (hΩs : HasHolomorphicSquareRoots Ω)
     (hΩo : IsOpen Ω) (hΩc : IsPreconnected Ω) (hΩne : Ω ≠ univ) (hz₀ : z₀ ∈ Ω) :
     ∃ g : ℂ → ℂ, IsPointedDiscInjectionOn g Ω z₀ ∧

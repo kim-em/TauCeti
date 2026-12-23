@@ -9,80 +9,92 @@ public import TauCeti.Analysis.Complex.Conformal.Poincare.Isometry.Equiv
 public import TauCeti.Analysis.Complex.Conformal.SchwarzPick.Isometry
 import TauCeti.Analysis.Complex.Isometry
 public import TauCeti.Analysis.Complex.UnitDisc.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isometries of the Poincaré disc are the disc automorphisms and their conjugates
 
-For the hyperbolic (Poincaré) metric on `𝔻` and the disc automorphism group
-`Aut(𝔻) = {e^{iθ}(z−a)/(1−āz)}`, `Conformal/Poincare/MetricSpace.lean` records the one implication
+For the hyperbolic (Poincaré) metric on $`\mathbb{D}` and the disc automorphism group
+$`\operatorname{Aut}(\mathbb{D}) = \{e^{i\theta}(z-a)/(1-\bar{a}z)\}`,
+{module}`TauCeti.Analysis.Complex.Conformal.Poincare.MetricSpace` records the one implication
 relating them: every standard automorphism is a Poincaré isometry. This file proves the converse,
-which is what makes `Aut(𝔻)` the *right* group for that metric:
+which is what makes $`\operatorname{Aut}(\mathbb{D})` the _right_ group for that metric:
 
-> a map of the open unit disc into itself that preserves the hyperbolic distance is
-> `z ↦ u * (z - b) / (1 - conj b * z)` or `z ↦ u * (conj z - b) / (1 - conj b * conj z)`,
-> for a single `u` on the unit circle and a single `b` in the disc.
+> a map of the open unit disc into itself that preserves the hyperbolic distance is >
+$`z \mapsto u \cdot (z - b) / (1 - \operatorname{conj}(b) \cdot z)` or
+$`z \mapsto u \cdot (\operatorname{conj}(z) - b) / (1 - \operatorname{conj}(b) \cdot \operatorname{conj}(z))`,
+> for a single $`u` on the unit circle and a single $`b` in the disc.
 
-So the isometry group of the Poincaré disc is `Aut(𝔻)` together with its coset under conjugation,
-the second alternative being the orientation-reversing half. Two hypotheses one might expect are
-absent, and their absence is part of the statement: no holomorphy, and no surjectivity. Dropping
-holomorphy is what separates this from the Schwarz--Pick rigidity of
-`Conformal/SchwarzPick/Rigidity.lean`, whose
-`exists_forall_unitDisc_eq_unitDiscStandardAutomorphismEquiv_of_hyperbolicDist_map_eq` assumes
-`DifferentiableOn ℂ` and so can only ever reach the holomorphic half of the group; here `conj` is
-admitted, and it is genuinely reached, conjugation being a hyperbolic isometry. Dropping
-surjectivity is a conclusion rather than an omission: an isometric self-embedding of the Poincaré
-disc is automatically onto (`TauCeti.bijOn_ball_of_hyperbolicDist_map_eq`,
-`TauCeti.PoincareDisc.bijective_of_isometry`), the hyperbolic plane admitting no proper isometric
-copy of itself.
+So the isometry group of the Poincaré disc is $`\operatorname{Aut}(\mathbb{D})` together with its
+coset under conjugation, the second alternative being the orientation-reversing half. Two hypotheses
+one might expect are absent, and their absence is part of the statement: no holomorphy, and no
+surjectivity. Dropping holomorphy is what separates this from the Schwarz--Pick rigidity of
+{module -checked}`TauCeti.Analysis.Complex.Conformal.SchwarzPick.Rigidity`, whose
+{name (scope := "TauCeti.Analysis.Complex.Conformal.SchwarzPick.Rigidity")}`TauCeti.exists_forall_unitDisc_eq_unitDiscStandardAutomorphismEquiv_of_hyperbolicDist_map_eq`
+assumes {name}`DifferentiableOn` over $`\mathbb{C}` and so can only ever reach the holomorphic half
+of the group; here $`\operatorname{conj}` is admitted, and it is genuinely reached, conjugation
+being a hyperbolic isometry. Dropping surjectivity is a conclusion rather than an omission: an
+isometric self-embedding
+of the Poincaré disc is automatically onto ({forward}`TauCeti.bijOn_ball_of_hyperbolicDist_map_eq`,
+{forward}`TauCeti.PoincareDisc.bijective_of_isometry`), the hyperbolic plane admitting no proper
+isometric copy of itself.
 
 ## The proof
 
 Everything is elementary once the problem is moved to the origin. Post-composing with the Moebius
-factor that sends `g 0` to `0` — a hyperbolic isometry by
-`TauCeti.pseudoHyperbolicExpr_unitDiscMoebiusFormula_of_norm_lt_one` — reduces to an isometry `h`
-fixing `0`, and there the hyperbolic metric collapses to the Euclidean one:
+factor that sends $`g(0)` to $`0` — a hyperbolic isometry by
+{name}`TauCeti.pseudoHyperbolicExpr_unitDiscMoebiusFormula_of_norm_lt_one` — reduces to an isometry
+$`h` fixing $`0`, and there the hyperbolic metric collapses to the Euclidean one:
 
-* `‖h z‖ = ‖z‖`, because `pseudoHyperbolicExpr z 0` is `‖z‖`;
-* `‖h z - h w‖ = ‖z - w‖` (`TauCeti.norm_sub_eq_of_pseudoHyperbolicExpr_eq`). This is the one
-  computation with content. Writing `A = ‖z - w‖ ^ 2` and `B = ‖1 - conj w * z‖ ^ 2`, the Poincaré
-  defect identity `TauCeti.norm_sq_one_sub_conj_mul_sub_norm_sq_sub` says `B = A + c` with
-  `c = (1 - ‖z‖ ^ 2) * (1 - ‖w‖ ^ 2)`; since `c` depends only on the two norms, which `h`
-  preserves, equality of the quotients `A / B` forces equality of the numerators.
+* $`\|h z\| = \|z\|`, because {forward_lean (ns := TauCeti.PoincareDisc)}`pseudoHyperbolicExpr z 0`
+  is $`\|z\|`;
+* $`\|h z - h w\| = \|z - w\|` ({name}`TauCeti.norm_sub_eq_of_pseudoHyperbolicExpr_eq`). This is the
+  one computation with content. Writing $`A = \|z - w\|^2` and
+  $`B = \|1 - \operatorname{conj}(w) \cdot z\|^2`, the Poincaré defect identity
+  {name}`TauCeti.norm_sq_one_sub_conj_mul_sub_norm_sq_sub` says $`B = A + c` with
+  $`c = (1 - \|z\|^2) \cdot (1 - \|w\|^2)`; since $`c` depends only on the two norms, which $`h`
+  preserves, equality of the quotients $`A / B` forces equality of the numerators.
 
-That leaves a Euclidean isometry of the disc fixing `0`, and nothing hyperbolic remains in the
-problem: `TauCeti/Analysis/Complex/Isometry.lean` classifies those maps as the rotations and the
-rotated conjugations, so `h z = u * z` or `h z = u * conj z` for a single unit `u` — with the
-alternative fixed once and for all, not chosen per point. Undoing the Moebius factor turns `u`
-into the rotation and `g 0` into the centre `b`, by an explicit algebraic identity rather than by
-an appeal to the group law. The polarisation step of that Euclidean classification is also
-recorded here in hyperbolic language, as
-`TauCeti.real_inner_map_map_of_pseudoHyperbolicExpr_map_eq`; the inner product in question is
-Mathlib's own, `ℂ` carrying the `InnerProductSpace ℝ ℂ` instance with `⟪w, z⟫_ℝ = (z * conj w).re`
-(`Complex.inner`), so nothing about the Euclidean plane is re-encoded here.
+That leaves a Euclidean isometry of the disc fixing $`0`, and nothing hyperbolic remains in the
+problem: {module}`TauCeti.Analysis.Complex.Isometry` classifies those maps as the rotations and the
+rotated conjugations, so $`h(z) = u \cdot z` or $`h(z) = u \cdot \operatorname{conj}(z)` for a
+single unit $`u` — with the alternative fixed once and for all, not chosen per point. Undoing the
+Moebius factor turns $`u` into the rotation and $`g(0)` into the centre $`b`, by an explicit
+algebraic identity rather than by an appeal to the group law. The polarisation step of that
+Euclidean classification is also recorded here in hyperbolic language, as
+{forward}`TauCeti.real_inner_map_map_of_pseudoHyperbolicExpr_map_eq`; the inner product in question
+is Mathlib's own, $`\mathbb{C}` carrying the {lean}`InnerProductSpace ℝ ℂ` instance with
+$`\langle w, z\rangle_{\mathbb{R}} = \operatorname{re}(z \cdot \operatorname{conj}(w))`
+({name}`Complex.inner`), so nothing about the Euclidean plane is re-encoded here.
 
 ## Main results
 
-* `TauCeti.real_inner_map_map_of_pseudoHyperbolicExpr_map_eq` — an isometry fixing the origin
-  preserves the real inner product.
-* `TauCeti.exists_norm_eq_one_eqOn_ball_const_mul_or_const_mul_conj` — the classification for an
-  isometry fixing the origin: it is a rotation or a rotated conjugation.
-* `TauCeti.exists_eqOn_ball_unitDiscStandardAutomorphismFormula_or_conj_of_hyperbolicDist_map_eq`
-  and its pseudo-hyperbolic companion — **the classification**.
-* `TauCeti.PoincareDisc.exists_eq_unitDiscStandardAutomorphismIsometryEquiv_or_comp_star` — the
-  same statement for the bundled metric space `PoincareDisc` and the bundled automorphisms
-  `PoincareDisc.unitDiscStandardAutomorphismIsometryEquiv`; its `Isometry`-iff form
-  `PoincareDisc.isometry_iff_exists_eq_unitDiscStandardAutomorphismIsometryEquiv_or_comp_star`
-  describes the isometry group itself, the conjugation entering its second alternative being
-  bundled as `PoincareDisc.starIsometryEquiv` in `Isometry/Equiv.lean`.
-* `TauCeti.bijOn_ball_of_forall_pseudoHyperbolicExpr_map_eq`,
-  `TauCeti.bijOn_ball_of_hyperbolicDist_map_eq` and
-  `TauCeti.PoincareDisc.bijective_of_isometry` — an isometric self-embedding of the Poincaré disc
-  is a bijection.
+* {forward}`TauCeti.real_inner_map_map_of_pseudoHyperbolicExpr_map_eq` — an isometry fixing the
+  origin preserves the real inner product.
+* {forward}`TauCeti.exists_norm_eq_one_eqOn_ball_const_mul_or_const_mul_conj` — the classification
+  for an isometry fixing the origin: it is a rotation or a rotated conjugation.
+* {forward}`TauCeti.exists_eqOn_ball_unitDiscStandardAutomorphismFormula_or_conj_of_hyperbolicDist_map_eq`
+  and its pseudo-hyperbolic companion — *the classification*.
+* {forward}`TauCeti.PoincareDisc.exists_eq_unitDiscStandardAutomorphismIsometryEquiv_or_comp_star` —
+  the same statement for the bundled metric space
+  {forward_lean (ns := TauCeti.PoincareDisc)}`PoincareDisc` and the bundled automorphisms
+  {name (full := TauCeti.PoincareDisc.unitDiscStandardAutomorphismIsometryEquiv)}`PoincareDisc.unitDiscStandardAutomorphismIsometryEquiv`;
+  its {name}`Isometry`-iff form
+  {forward (full := TauCeti.PoincareDisc.isometry_iff_exists_eq_unitDiscStandardAutomorphismIsometryEquiv_or_comp_star)}`PoincareDisc.isometry_iff_exists_eq_unitDiscStandardAutomorphismIsometryEquiv_or_comp_star`
+  describes the isometry group itself, the conjugation entering its second alternative being bundled
+  as {name (full := TauCeti.PoincareDisc.starIsometryEquiv)}`PoincareDisc.starIsometryEquiv` in
+  {module}`TauCeti.Analysis.Complex.Conformal.Poincare.Isometry.Equiv`.
+* {forward}`TauCeti.bijOn_ball_of_forall_pseudoHyperbolicExpr_map_eq`,
+  {forward}`TauCeti.bijOn_ball_of_hyperbolicDist_map_eq` and
+  {forward}`TauCeti.PoincareDisc.bijective_of_isometry` — an isometric self-embedding of the
+  Poincaré disc is a bijection.
 
 ## References
 
-* L. V. Ahlfors, *Conformal Invariants: Topics in Geometric Function Theory*, Ch. 1.
-* A. F. Beardon, *The Geometry of Discrete Groups*, §7.4 (the isometries of the hyperbolic plane).
+* L. V. Ahlfors, _Conformal Invariants: Topics in Geometric Function Theory_, Ch. 1.
+* A. F. Beardon, _The Geometry of Discrete Groups_, §7.4 (the isometries of the hyperbolic plane).
 -/
 
 public section
@@ -103,8 +115,8 @@ variable (hg : ∀ z ∈ ball (0 : ℂ) 1, ∀ w ∈ ball (0 : ℂ) 1,
 
 include hg
 
-/-- **An isometry fixing the origin preserves norms.** A self-map of the open unit disc that
-preserves the pseudo-hyperbolic expression and fixes `0` preserves the norm. -/
+/-- *An isometry fixing the origin preserves norms.* A self-map of the open unit disc that
+preserves the pseudo-hyperbolic expression and fixes $`0` preserves the norm. -/
 theorem norm_map_of_pseudoHyperbolicExpr_map_eq (h0 : g 0 = 0)
     {z : ℂ} (hz : z ∈ ball (0 : ℂ) 1) :
     ‖g z‖ = ‖z‖ := by
@@ -112,7 +124,7 @@ theorem norm_map_of_pseudoHyperbolicExpr_map_eq (h0 : g 0 = 0)
   have := hg z hz 0 (mem_ball_self one_pos)
   rwa [h0, pseudoHyperbolicExpr_zero_right, pseudoHyperbolicExpr_zero_right] at this
 
-/-- **An isometry fixing the origin is a Euclidean isometry.** It preserves the Euclidean
+/-- *An isometry fixing the origin is a Euclidean isometry.* It preserves the Euclidean
 distance between any two points of the open unit disc. -/
 theorem norm_sub_map_of_pseudoHyperbolicExpr_map_eq (h0 : g 0 = 0)
     {z w : ℂ} (hz : z ∈ ball (0 : ℂ) 1) (hw : w ∈ ball (0 : ℂ) 1) :
@@ -123,14 +135,14 @@ theorem norm_sub_map_of_pseudoHyperbolicExpr_map_eq (h0 : g 0 = 0)
     (norm_map_of_pseudoHyperbolicExpr_map_eq hg h0 hz)
     (norm_map_of_pseudoHyperbolicExpr_map_eq hg h0 hw) (hg z hz w hw)
 
-/-- The metric restatement of `TauCeti.norm_sub_map_of_pseudoHyperbolicExpr_map_eq`, which is the
-shape in which the Euclidean results of `TauCeti/Analysis/Complex/Isometry.lean` take their
+/-- The metric restatement of {name}`TauCeti.norm_sub_map_of_pseudoHyperbolicExpr_map_eq`, which is
+the shape in which the Euclidean results of {module}`TauCeti.Analysis.Complex.Isometry` take their
 hypothesis. -/
 private theorem dist_map_of_pseudoHyperbolicExpr_map_eq (h0 : g 0 = 0) :
     ∀ z ∈ ball (0 : ℂ) 1, ∀ w ∈ ball (0 : ℂ) 1, dist (g z) (g w) = dist z w := fun _ hz _ hw => by
   simpa only [dist_eq_norm] using norm_sub_map_of_pseudoHyperbolicExpr_map_eq hg h0 hz hw
 
-/-- **An isometry fixing the origin preserves the real inner product.** -/
+/-- *An isometry fixing the origin preserves the real inner product.* -/
 theorem real_inner_map_map_of_pseudoHyperbolicExpr_map_eq (h0 : g 0 = 0)
     {z w : ℂ} (hz : z ∈ ball (0 : ℂ) 1) (hw : w ∈ ball (0 : ℂ) 1) :
     ⟪g z, g w⟫_ℝ = ⟪z, w⟫_ℝ :=
@@ -140,14 +152,15 @@ theorem real_inner_map_map_of_pseudoHyperbolicExpr_map_eq (h0 : g 0 = 0)
 
 end FixZero
 
-/-- **Isometries fixing the origin are rotations and rotated conjugations.** A self-map of the
-open unit disc that preserves the pseudo-hyperbolic expression and fixes `0` is `z ↦ u * z` or
-`z ↦ u * conj z` for a single unit `u`.
+/-- *Isometries fixing the origin are rotations and rotated conjugations.* A self-map of the open
+unit disc that preserves the pseudo-hyperbolic expression and fixes $`0` is $`z \mapsto u \cdot z`
+or $`z \mapsto u \cdot \operatorname{conj}(z)` for a single unit $`u`.
 
 The hyperbolic hypothesis has already done its work at
-`TauCeti.norm_sub_map_of_pseudoHyperbolicExpr_map_eq`: what is left is a Euclidean isometry of the
-disc fixing its centre, which
-`TauCeti.exists_norm_eq_one_eqOn_ball_const_mul_or_const_mul_conj_of_dist_map_eq` classifies. -/
+{name}`TauCeti.norm_sub_map_of_pseudoHyperbolicExpr_map_eq`: what is left is a Euclidean isometry of
+the disc fixing its centre, which
+{name}`TauCeti.exists_norm_eq_one_eqOn_ball_const_mul_or_const_mul_conj_of_dist_map_eq` classifies.
+-/
 theorem exists_norm_eq_one_eqOn_ball_const_mul_or_const_mul_conj
     (hg : ∀ z ∈ ball (0 : ℂ) 1, ∀ w ∈ ball (0 : ℂ) 1,
       pseudoHyperbolicExpr (g z) (g w) = pseudoHyperbolicExpr z w)
@@ -160,9 +173,9 @@ theorem exists_norm_eq_one_eqOn_ball_const_mul_or_const_mul_conj
 
 /-! ## The classification -/
 
-/-- Undoing the normalising Moebius factor: for a unit `u`, the map
-`w ↦ (u * w + a) / (1 + conj a * (u * w))` is the standard automorphism with rotation `u` and
-centre `-a * conj u`. -/
+/-- Undoing the normalising Moebius factor: for a unit {lean}`u`, the map
+{lean}`fun w ↦ (u * w + a) / (1 + conj a * (u * w))` is the standard automorphism with rotation
+{lean}`u` and centre {lean}`-a * conj u`. -/
 private lemma const_mul_add_div_eq_unitDiscStandardAutomorphismFormula {a u : ℂ} (hu : ‖u‖ = 1)
     (w : ℂ) :
     (u * w + a) / (1 + conj a * (u * w))
@@ -175,10 +188,10 @@ private lemma const_mul_add_div_eq_unitDiscStandardAutomorphismFormula {a u : �
     rw [h, hmul, mul_one]
   rw [hden, ← mul_div_assoc, hnum]
 
-/-- **The isometries of the Poincaré disc, pseudo-hyperbolic form.** A self-map of the open unit
-disc preserving the pseudo-hyperbolic expression is a standard disc automorphism
-`z ↦ u * (z - b) / (1 - conj b * z)` or the conjugate of one. Neither holomorphy nor surjectivity
-is assumed. -/
+/-- *The isometries of the Poincaré disc, pseudo-hyperbolic form.* A self-map of the open unit disc
+preserving the pseudo-hyperbolic expression is a standard disc automorphism
+$`z \mapsto u \cdot (z - b) / (1 - \operatorname{conj}(b) \cdot z)` or the conjugate of one. Neither
+holomorphy nor surjectivity is assumed. -/
 theorem exists_eqOn_ball_unitDiscStandardAutomorphismFormula_or_conj_of_pseudoHyperbolicExpr_map_eq
     (hmaps : MapsTo g (ball (0 : ℂ) 1) (ball (0 : ℂ) 1))
     (hg : ∀ z ∈ ball (0 : ℂ) 1, ∀ w ∈ ball (0 : ℂ) 1,
@@ -214,9 +227,10 @@ theorem exists_eqOn_ball_unitDiscStandardAutomorphismFormula_or_conj_of_pseudoHy
     exact hcase.imp (fun hcase z hz => key z z hz (hcase hz))
       fun hcase z hz => key z (conj z) hz (hcase hz)
 
-/-- **The isometries of the Poincaré disc.** A self-map of the open unit disc preserving the
-hyperbolic distance is a standard disc automorphism `z ↦ u * (z - b) / (1 - conj b * z)` or the
-conjugate of one: the isometry group of the Poincaré metric is `Aut(𝔻)` together with its
+/-- *The isometries of the Poincaré disc.* A self-map of the open unit disc preserving the
+hyperbolic distance is a standard disc automorphism
+$`z \mapsto u \cdot (z - b) / (1 - \operatorname{conj}(b) \cdot z)` or the conjugate of one: the
+isometry group of the Poincaré metric is $`\operatorname{Aut}(\mathbb{D})` together with its
 orientation-reversing coset. -/
 theorem exists_eqOn_ball_unitDiscStandardAutomorphismFormula_or_conj_of_hyperbolicDist_map_eq
     (hmaps : MapsTo g (ball (0 : ℂ) 1) (ball (0 : ℂ) 1))
@@ -233,7 +247,7 @@ theorem exists_eqOn_ball_unitDiscStandardAutomorphismFormula_or_conj_of_hyperbol
 /-! ## Isometric self-embeddings are onto -/
 
 /-- A standard disc automorphism maps the open unit disc onto itself: it is the scalar formula of
-the bundled equivalence `TauCeti.unitDiscStandardAutomorphismEquiv`. -/
+the bundled equivalence {name}`TauCeti.unitDiscStandardAutomorphismEquiv`. -/
 private lemma surjOn_ball_unitDiscStandardAutomorphismFormula {u b : ℂ} (hu : ‖u‖ = 1)
     (hb : ‖b‖ < 1) :
     SurjOn (fun z : ℂ => u * ((z - b) / (1 - conj b * z))) (ball (0 : ℂ) 1) (ball (0 : ℂ) 1) := by
@@ -244,11 +258,12 @@ private lemma surjOn_ball_unitDiscStandardAutomorphismFormula {u b : ℂ} (hu : 
     (unitDiscStandardAutomorphismEquiv c (Complex.UnitDisc.mk b hb)) fun z => ?_).surjOn
   rw [coe_unitDiscStandardAutomorphismEquiv_apply, Complex.UnitDisc.coe_mk, hc]
 
-/-- **An isometric self-embedding of the Poincaré disc is onto, pseudo-hyperbolic form.** A
-self-map of the open unit disc preserving the pseudo-hyperbolic expression is a bijection of the
-disc onto itself: the hyperbolic plane contains no proper isometric copy of itself. The companion
-statement for a holomorphic self-map of the disc preserving it at a single pair of *distinct*
-points is `TauCeti.bijOn_ball_of_pseudoHyperbolicExpr_map_eq`, from Schwarz--Pick rigidity. -/
+/-- *An isometric self-embedding of the Poincaré disc is onto, pseudo-hyperbolic form.* A self-map
+of the open unit disc preserving the pseudo-hyperbolic expression is a bijection of the disc onto
+itself: the hyperbolic plane contains no proper isometric copy of itself. The companion statement
+for a holomorphic self-map of the disc preserving it at a single pair of _distinct_ points is
+{name (scope := "TauCeti.Analysis.Complex.Conformal.SchwarzPick.Rigidity")}`TauCeti.bijOn_ball_of_pseudoHyperbolicExpr_map_eq`,
+from Schwarz--Pick rigidity. -/
 theorem bijOn_ball_of_forall_pseudoHyperbolicExpr_map_eq
     (hmaps : MapsTo g (ball (0 : ℂ) 1) (ball (0 : ℂ) 1))
     (hg : ∀ z ∈ ball (0 : ℂ) 1, ∀ w ∈ ball (0 : ℂ) 1,
@@ -275,7 +290,7 @@ theorem bijOn_ball_of_forall_pseudoHyperbolicExpr_map_eq
     rw [hcase hcz]
     simpa only [Complex.conj_conj] using hzy
 
-/-- **An isometric self-embedding of the Poincaré disc is onto.** A self-map of the open unit disc
+/-- *An isometric self-embedding of the Poincaré disc is onto.* A self-map of the open unit disc
 preserving the hyperbolic distance is a bijection of the disc onto itself. -/
 theorem bijOn_ball_of_hyperbolicDist_map_eq
     (hmaps : MapsTo g (ball (0 : ℂ) 1) (ball (0 : ℂ) 1))
@@ -288,9 +303,9 @@ theorem bijOn_ball_of_hyperbolicDist_map_eq
 
 namespace PoincareDisc
 
-/-- **The scalar representative of an isometry of the Poincaré disc.** Every isometry `f` of
-`PoincareDisc` is carried by a self-map `F` of the open unit ball that preserves the hyperbolic
-distance on the ball and represents `f` in the coordinate `toUnitDisc`. -/
+/-- *The scalar representative of an isometry of the Poincaré disc.* Every isometry {lean}`f` of
+{name}`PoincareDisc` is carried by a self-map $`F` of the open unit ball that preserves the
+hyperbolic distance on the ball and represents {lean}`f` in the coordinate {name}`toUnitDisc`. -/
 private lemma exists_mapsTo_ball_and_hyperbolicDist_map_eq_of_isometry
     {f : PoincareDisc → PoincareDisc} (hf : Isometry f) :
     ∃ F : ℂ → ℂ, MapsTo F (ball (0 : ℂ) 1) (ball (0 : ℂ) 1) ∧
@@ -318,11 +333,13 @@ private lemma exists_mapsTo_ball_and_hyperbolicDist_map_eq_of_isometry
     dsimp only
     rw [dite_eq_left (toUnitDisc z).norm_lt_one, Complex.UnitDisc.mk_coe, toPoincare_toUnitDisc]
 
-/-- **The isometries of the Poincaré disc, bundled form.** Every isometry of the metric space
-`PoincareDisc` is a standard disc automorphism `unitDiscStandardAutomorphismIsometryEquiv u a`,
-or that automorphism precomposed with the conjugation `starIsometryEquiv`: the isometry group of
-`PoincareDisc` is `Aut(𝔻)` together with its orientation-reversing coset. The converse is
-`PoincareDisc.isometry_iff_exists_eq_unitDiscStandardAutomorphismIsometryEquiv_or_comp_star`. -/
+/-- *The isometries of the Poincaré disc, bundled form.* Every isometry of the metric space
+{name}`PoincareDisc` is a standard disc automorphism
+{forward_lean}`unitDiscStandardAutomorphismIsometryEquiv u a`, or that automorphism precomposed with
+the conjugation {name}`starIsometryEquiv`: the isometry group of {name}`PoincareDisc` is
+$`\operatorname{Aut}(\mathbb{D})` together with its orientation-reversing coset. The converse is
+{forward}`PoincareDisc.isometry_iff_exists_eq_unitDiscStandardAutomorphismIsometryEquiv_or_comp_star`.
+-/
 theorem exists_eq_unitDiscStandardAutomorphismIsometryEquiv_or_comp_star
     {f : PoincareDisc → PoincareDisc} (hf : Isometry f) :
     ∃ (u : Circle) (a : Complex.UnitDisc),
@@ -347,11 +364,12 @@ theorem exists_eq_unitDiscStandardAutomorphismIsometryEquiv_or_comp_star
       Complex.UnitDisc.coe_mk, hc, toUnitDisc_toPoincare, Complex.UnitDisc.coe_star, ← hFz z]
     exact hcase (coe_mem_ball z)
 
-/-- **The isometry group of the Poincaré disc.** A self-map of `PoincareDisc` is an isometry if
-and only if it is a standard disc automorphism `unitDiscStandardAutomorphismIsometryEquiv u a` or
-that automorphism precomposed with the conjugation `starIsometryEquiv`. The forward direction is
-the classification `exists_eq_unitDiscStandardAutomorphismIsometryEquiv_or_comp_star`; the
-converse holds because both factors are isometric equivalences. -/
+/-- *The isometry group of the Poincaré disc.* A self-map of {name}`PoincareDisc` is an isometry if
+and only if it is a standard disc automorphism
+{forward_lean}`unitDiscStandardAutomorphismIsometryEquiv u a` or that automorphism precomposed with
+the conjugation {name}`starIsometryEquiv`. The forward direction is the classification
+{name}`exists_eq_unitDiscStandardAutomorphismIsometryEquiv_or_comp_star`; the converse holds because
+both factors are isometric equivalences. -/
 theorem isometry_iff_exists_eq_unitDiscStandardAutomorphismIsometryEquiv_or_comp_star
     {f : PoincareDisc → PoincareDisc} :
     Isometry f ↔ ∃ (u : Circle) (a : Complex.UnitDisc),
@@ -363,9 +381,9 @@ theorem isometry_iff_exists_eq_unitDiscStandardAutomorphismIsometryEquiv_or_comp
   · exact funext hcase ▸
       (unitDiscStandardAutomorphismIsometryEquiv u a).isometry.comp starIsometryEquiv.isometry
 
-/-- **Every isometry of the Poincaré disc is a bijection.** Injectivity comes with any `Isometry`;
-surjectivity is the content, and it is read off the classification: both a standard automorphism
-and the conjugation are bijections. -/
+/-- *Every isometry of the Poincaré disc is a bijection.* Injectivity comes with any
+{name}`Isometry`; surjectivity is the content, and it is read off the classification: both a
+standard automorphism and the conjugation are bijections. -/
 theorem bijective_of_isometry {f : PoincareDisc → PoincareDisc} (hf : Isometry f) :
     Function.Bijective f := by
   obtain ⟨u, a, hcase | hcase⟩ :=

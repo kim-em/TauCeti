@@ -10,79 +10,88 @@ public import TauCeti.Analysis.Complex.Conformal.Jordan.UpperHalfPlane
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Log
 import TauCeti.Analysis.Complex.Conformal.Strip.Automorphism
 import TauCeti.Analysis.Complex.Conformal.Strip.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conformal maps of the strip onto a Jordan domain with two marked boundary points
 
-Let `Ω` be a bounded domain of `ℂ` whose frontier is a Jordan curve, and let `x ≠ y` be two points
-of that frontier. They cut the frontier into two arcs, and `Ω` is a *bigon* with corners `x` and
-`y`. This file shows that `Ω` is the image of the strip `ℝ × (0, 1) = {z | 0 < z.im < 1}` under a
-holomorphic bijection `u` which extends continuously and injectively to the closed strip, carries
-the two boundary lines `ℝ` and `ℝ + i` onto `frontier Ω \ {x, y}`, and tends to `x` at the negative
-end and to `y` at the positive end of the strip. Two such maps whose lower boundary lines have
-images that meet differ by a translation of the strip in the real direction.
+Let $`\Omega` be a bounded domain of $`\mathbb{C}` whose frontier is a Jordan curve, and let
+$`x \ne y` be two points of that frontier. They cut the frontier into two arcs, and $`\Omega` is a
+_bigon_ with corners $`x` and $`y`. This file shows that $`\Omega` is the image of the strip
+$`\mathbb{R} \times (0, 1) = \{z \mid 0 < \operatorname{Im}(z) < 1\}` under a holomorphic bijection
+$`u` which extends continuously and injectively to the closed strip, carries the two boundary lines
+$`\mathbb{R}` and $`\mathbb{R} + i` onto $`\operatorname{frontier}(\Omega) \setminus \{x, y\}`, and
+tends to $`x` at the negative end and to $`y` at the positive end of the strip. Two such maps whose
+lower boundary lines have images that meet differ by a translation of the strip in the real
+direction.
 
 These are the holomorphic strips of Lagrangian Floer theory and of Heegaard Floer homology in their
-simplest local model: a strip `u : ℝ × [0, 1] → Σ` with `u(s, 0)` on one curve and `u(s, 1)` on
-another, running from the corner `x` to the corner `y`, whose domain is an embedded bigon. The
-results here say that such strips exist, and that two of them whose lower boundary lines run along
-the same arc are related by the translation action of `ℝ`.
+simplest local model: a strip $`u : \mathbb{R} \times [0, 1] \to \Sigma` with $`u(s, 0)` on one
+curve and $`u(s, 1)` on another, running from the corner $`x` to the corner $`y`, whose domain is an
+embedded bigon. The results here say that such strips exist, and that two of them whose lower
+boundary lines run along the same arc are related by the translation action of $`\mathbb{R}`.
 
 ## Main results
 
-* `TauCeti.exists_continuousOn_bijOn_strip_of_isJordanCurve_frontier`: **existence**. There is a
-  holomorphic bijection of the open strip onto `Ω`, continuous on the closed strip, which maps the
-  closed strip bijectively onto `closure Ω \ {x, y}` and its two boundary lines onto
-  `frontier Ω \ {x, y}`, and tends to `x` as `re z → -∞` and to `y` as `re z → ∞`.
-* `TauCeti.eqOn_add_of_tendsto_of_bijOn_strip`: **uniqueness up to translation**. Two holomorphic
-  bijections `u` and `v` of the open strip onto `Ω` with the same limits at the two ends which have
-  the same boundary limit at the points `s` and `t` of the lower boundary line satisfy
-  `u z = v (z + (t - s))` on the strip.
-* `TauCeti.exists_eqOn_add_of_continuousOn_strip`: hence two such maps which are continuous on the
-  closed strip, and whose lower boundary lines have intersecting images, differ by a translation on
-  the closed strip.
-* `TauCeti.exists_continuousOn_bijOn_strip_image_setOf_im_eq_zero_eq_frontier_diff`: **the boundary
-  arcs**. If closed sets `A` and `B` cover `frontier Ω` and meet on it exactly at `x` and `y`, there
-  is such a map carrying the lower line onto the arc `frontier Ω \ B` and the upper line onto the
-  arc `frontier Ω \ A`, running from `x` to `y` or from `y` to `x`.
-* `TauCeti.image_setOf_im_eq_zero_ne_of_tendsto`: two such maps running in opposite directions have
-  different lower arcs, so the direction in the previous statement is decided by `Ω`, `A` and `B`.
+* {forward}`TauCeti.exists_continuousOn_bijOn_strip_of_isJordanCurve_frontier`: *existence*. There
+  is a holomorphic bijection of the open strip onto $`\Omega`, continuous on the closed strip, which
+  maps the closed strip bijectively onto $`\operatorname{closure}(\Omega) \setminus \{x, y\}` and
+  its two boundary lines onto $`\operatorname{frontier}(\Omega) \setminus \{x, y\}`, and tends to
+  $`x` as $`re z \to -\infty` and to $`y` as $`re z \to \infty`.
+* {forward}`TauCeti.eqOn_add_of_tendsto_of_bijOn_strip`: *uniqueness up to translation*. Two
+  holomorphic bijections $`u` and $`v` of the open strip onto $`\Omega` with the same limits at the
+  two ends which have the same boundary limit at the points $`s` and $`t` of the lower boundary line
+  satisfy $`u(z) = v(z + (t - s))` on the strip.
+* {forward}`TauCeti.exists_eqOn_add_of_continuousOn_strip`: hence two such maps which are continuous
+  on the closed strip, and whose lower boundary lines have intersecting images, differ by a
+  translation on the closed strip.
+* {forward}`TauCeti.exists_continuousOn_bijOn_strip_image_setOf_im_eq_zero_eq_frontier_diff`: *the
+  boundary arcs*. If closed sets $`A` and $`B` cover $`\operatorname{frontier}(\Omega)` and meet on
+  it exactly at $`x` and $`y`, there is such a map carrying the lower line onto the arc
+  $`\operatorname{frontier}(\Omega) \setminus B` and the upper line onto the arc
+  $`\operatorname{frontier}(\Omega) \setminus A`, running from $`x` to $`y` or from $`y` to $`x`.
+* {forward}`TauCeti.image_setOf_im_eq_zero_ne_of_tendsto`: two such maps running in opposite
+  directions have different lower arcs, so the direction in the previous statement is decided by
+  $`\Omega`, $`A` and $`B`.
 
-The exponential `z ↦ exp (π z)` maps the open strip onto the upper half-plane, the closed strip onto
-the closed upper half-plane with `0` removed, the union of the two boundary lines onto the real line
-with `0` removed, and the two ends to `0` and `∞` (`TauCeti.bijOn_exp_pi_mul_add_strip` and its
-companions). Existence follows from Carathéodory's theorem on the closed upper half-plane,
-`TauCeti.exists_continuousOn_bijOn_upperHalfPlaneSet_of_isJordanCurve_frontier`, with `∞` sent to
-`y`, after translating a preimage of `x` to `0`. For uniqueness, the real Möbius transformation
-`w ↦ (w - 1) / w` and the logarithm give a holomorphic bijection of the upper half-plane onto the
-strip (`TauCeti.bijOn_log_sub_div_sub_div_pi` and its companions) sending the real points `1`, `0`
-and `-1` to the negative end, the positive end and the point `log 2 / π` of the lower boundary line.
-Composed with it, two strip maps with the same limits at the ends and at that point become conformal
-maps of the upper half-plane onto `Ω` with the same limits at three real points, which coincide by
-the three-point normalization
-`TauCeti.eqOn_upperHalfPlaneSet_of_tendsto_of_bijOn`.
+The exponential $`z \mapsto \exp(\pi z)` maps the open strip onto the upper half-plane, the closed
+strip onto the closed upper half-plane with $`0` removed, the union of the two boundary lines onto
+the real line with $`0` removed, and the two ends to $`0` and $`\infty`
+({name}`TauCeti.bijOn_exp_pi_mul_add_strip` and its companions). Existence follows from
+Carathéodory's theorem on the closed upper half-plane,
+{name}`TauCeti.exists_continuousOn_bijOn_upperHalfPlaneSet_of_isJordanCurve_frontier`, with
+$`\infty` sent to $`y`, after translating a preimage of $`x` to $`0`. For uniqueness, the real
+Möbius transformation $`w \mapsto (w - 1) / w` and the logarithm give a holomorphic bijection of the
+upper half-plane onto the strip ({name}`TauCeti.bijOn_log_sub_div_sub_div_pi` and its companions)
+sending the real points $`1`, $`0` and $`-1` to the negative end, the positive end and the point
+$`\log 2 / \pi` of the lower boundary line. Composed with it, two strip maps with the same limits at
+the ends and at that point become conformal maps of the upper half-plane onto $`\Omega` with the
+same limits at three real points, which coincide by the three-point normalization
+{name}`TauCeti.eqOn_upperHalfPlaneSet_of_tendsto_of_bijOn`.
 
-The uniqueness statements here assume that the two maps meet on their lower boundary lines. For
-maps which, like those of the existence statement, extend continuously to the closed strip without
-taking the values `x` and `y` there, `TauCeti.exists_eqOn_add_of_bijOn_of_notMem_image` removes
+The uniqueness statements here assume that the two maps meet on their lower boundary lines. For maps
+which, like those of the existence statement, extend continuously to the closed strip without taking
+the values $`x` and $`y` there, {name}`TauCeti.exists_eqOn_add_of_bijOn_of_notMem_image` removes
 that assumption: a holomorphic automorphism of the strip fixing both ends is a translation
-(`TauCeti.exists_eqOn_add_of_bijOn_strip`), so it preserves each boundary line.
+({name}`TauCeti.exists_eqOn_add_of_bijOn_strip`), so it preserves each boundary line.
 
 The first existence statement does not say which of the two arcs carries the lower boundary line.
 Each boundary line is connected, so its image lies in one of the two arcs, and the two lines share
-out the two arcs between them (`TauCeti.image_setOf_im_eq_zero_eq_diff_or`). The reflection
-`z ↦ i - z` of the strip exchanges both the two lines and the two ends
-(`TauCeti.bijOn_I_sub_closedStrip`, `TauCeti.image_I_sub_setOf_im_eq`), which gives a strip map
-with the lower line on a prescribed arc, running in one of the two directions. Since a strip map
-running from `y` to `x`, composed with this reflection, is a translate of any strip map running
-from `x` to `y`, two strip maps running in opposite directions have their lower lines on different
-arcs. In a Heegaard diagram with the `α`-arc and the `β`-arc of a bigon as the two arcs, this is
-the orientation of the bigon: the holomorphic strips with the lower line on `α` run in only one
-direction.
+out the two arcs between them ({forward}`TauCeti.image_setOf_im_eq_zero_eq_diff_or`). The reflection
+$`z \mapsto i - z` of the strip exchanges both the two lines and the two ends
+({name}`TauCeti.bijOn_I_sub_closedStrip`, {name}`TauCeti.image_I_sub_setOf_im_eq`), which gives a
+strip map with the lower line on a prescribed arc, running in one of the two directions. Since a
+strip map running from $`y` to $`x`, composed with this reflection, is a translate of any strip map
+running from $`x` to $`y`, two strip maps running in opposite directions have their lower lines on
+different arcs. In a Heegaard diagram with the $`\alpha`-arc and the $`\beta`-arc of a bigon as the
+two arcs, this is the orientation of the bigon: the holomorphic strips with the lower line on
+$`\alpha` run in only one direction.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Sections 1--2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Sections 1--2.
 * C. Carathéodory, Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung,
   Math. Ann. 73 (1913).
 * P. Ozsváth and Z. Szabó, *Holomorphic disks and topological invariants for closed
@@ -98,12 +107,13 @@ namespace TauCeti
 
 /-! ### Existence -/
 
-/-- **A Jordan bigon is the conformal image of a strip.** Let `Ω` be a bounded, connected open
-subset of `ℂ` whose frontier is a Jordan curve, and let `x ≠ y` be points of that frontier. Then
-there is a map `u`, holomorphic on the open strip `0 < z.im < 1` and continuous on the closed strip,
-which maps the open strip bijectively onto `Ω`, the closed strip bijectively onto
-`closure Ω \ {x, y}` and its two boundary lines bijectively onto `frontier Ω \ {x, y}`, and which
-tends to `x` as `re z → -∞` and to `y` as `re z → ∞` within the closed strip. -/
+/-- *A Jordan bigon is the conformal image of a strip.* Let {lean}`Ω` be a bounded, connected open
+subset of $`\mathbb{C}` whose frontier is a Jordan curve, and let $`x \ne y` be points of that
+frontier. Then there is a map $`u`, holomorphic on the open strip $`0 < \operatorname{Im}(z) < 1`
+and continuous on the closed strip, which maps the open strip bijectively onto {lean}`Ω`, the closed
+strip bijectively onto {lean}`closure Ω \ {x, y}` and its two boundary lines bijectively onto
+{lean}`frontier Ω \ {x, y}`, and which tends to {lean}`x` as $`re z \to -\infty` and to {lean}`y` as
+$`re z \to \infty` within the closed strip. -/
 theorem exists_continuousOn_bijOn_strip_of_isJordanCurve_frontier {Ω : Set ℂ} (hΩo : IsOpen Ω)
     (hΩc : IsConnected Ω) (hΩb : IsBounded Ω) (hΩJ : IsJordanCurve (frontier Ω)) {x y : ℂ}
     (hx : x ∈ frontier Ω) (hy : y ∈ frontier Ω) (hxy : x ≠ y) :
@@ -147,7 +157,8 @@ theorem exists_continuousOn_bijOn_strip_of_isJordanCurve_frontier {Ω : Set ℂ}
 
 /-! ### Uniqueness up to translation -/
 
-/-- Uniqueness of strip maps normalized at the point `log 2 / π` of the lower boundary line. -/
+/-- Uniqueness of strip maps normalized at the point {lean}`log 2 / π` of the lower boundary line.
+-/
 private theorem eqOn_of_tendsto_log_two_div_pi {Ω : Set ℂ} (hΩb : IsBounded Ω)
     (hΩJ : IsJordanCurve (frontier Ω)) {u v : ℂ → ℂ}
     (hu : DifferentiableOn ℂ u {z | z.im ∈ Ioo 0 1})
@@ -176,8 +187,8 @@ private theorem eqOn_of_tendsto_log_two_div_pi {Ω : Set ℂ} (hΩb : IsBounded 
   obtain ⟨w', hw', rfl⟩ := hL.surjOn hz
   exact hEq hw'
 
-/-- Translating a strip map by a real number `c` keeps it a holomorphic bijection onto `Ω` with the
-same limits at the two ends. -/
+/-- Translating a strip map by a real number {lean}`c` keeps it a holomorphic bijection onto
+{lean}`Ω` with the same limits at the two ends. -/
 private theorem translate_strip {Ω : Set ℂ} {u : ℂ → ℂ} (c : ℝ)
     (hu : DifferentiableOn ℂ u {z | z.im ∈ Ioo 0 1}) (huΩ : BijOn u {z | z.im ∈ Ioo 0 1} Ω)
     {x y : ℂ} (hux : Tendsto u (comap re atBot ⊓ 𝓟 {z | z.im ∈ Ioo 0 1}) (𝓝 x))
@@ -194,11 +205,12 @@ private theorem translate_strip {Ω : Set ℂ} {u : ℂ → ℂ} (c : ℝ)
     huy.comp (tendsto_comap_re_inf_principal hre hT.mapsTo
       (tendsto_atTop_add_const_right _ _ tendsto_id))⟩
 
-/-- **Uniqueness of strip maps up to translation.** Let `Ω` be a bounded domain whose frontier is a
-Jordan curve, and let `u` and `v` be holomorphic bijections of the open strip `0 < z.im < 1` onto
-`Ω` which have the same limit `x` as `re z → -∞` and the same limit `y` as `re z → ∞`. If `u` has
-the same limit along the strip at the point `s` of the lower boundary line as `v` has at the point
-`t`, then `u z = v (z + (t - s))` throughout the strip. -/
+/-- *Uniqueness of strip maps up to translation.* Let {lean}`Ω` be a bounded domain whose frontier
+is a Jordan curve, and let {lean}`u` and {lean}`v` be holomorphic bijections of the open strip
+$`0 < \operatorname{Im}(z) < 1` onto {lean}`Ω` which have the same limit {lean}`x` as
+$`re z \to -\infty` and the same limit {lean}`y` as $`re z \to \infty`. If {lean}`u` has the same
+limit along the strip at the point {lean}`s` of the lower boundary line as {lean}`v` has at the
+point {lean}`t`, then $`u(z) = v(z + (t - s))` throughout the strip. -/
 theorem eqOn_add_of_tendsto_of_bijOn_strip {Ω : Set ℂ} (hΩb : IsBounded Ω)
     (hΩJ : IsJordanCurve (frontier Ω)) {u v : ℂ → ℂ}
     (hu : DifferentiableOn ℂ u {z | z.im ∈ Ioo 0 1})
@@ -230,11 +242,12 @@ theorem eqOn_add_of_tendsto_of_bijOn_strip {Ω : Set ℂ} (hΩb : IsBounded Ω)
   simp only at this
   convert this using 2 <;> push_cast <;> ring
 
-/-- **Strip maps continuous up to the boundary are unique up to translation.** Let `Ω` be a bounded
-domain whose frontier is a Jordan curve, and let `u` and `v` be holomorphic bijections of the open
-strip `0 < z.im < 1` onto `Ω`, continuous on the closed strip, which have the same limit `x` as
-`re z → -∞` and the same limit `y` as `re z → ∞`. If the images of the lower boundary line under
-`u` and `v` meet, then `u` and `v` differ by a real translation on the closed strip. -/
+/-- *Strip maps continuous up to the boundary are unique up to translation.* Let {lean}`Ω` be a
+bounded domain whose frontier is a Jordan curve, and let {lean}`u` and {lean}`v` be holomorphic
+bijections of the open strip $`0 < \operatorname{Im}(z) < 1` onto {lean}`Ω`, continuous on the
+closed strip, which have the same limit {lean}`x` as $`re z \to -\infty` and the same limit
+{lean}`y` as $`re z \to \infty`. If the images of the lower boundary line under {lean}`u` and
+{lean}`v` meet, then {lean}`u` and {lean}`v` differ by a real translation on the closed strip. -/
 theorem exists_eqOn_add_of_continuousOn_strip {Ω : Set ℂ} (hΩb : IsBounded Ω)
     (hΩJ : IsJordanCurve (frontier Ω)) {u v : ℂ → ℂ}
     (huc : ContinuousOn u {z | z.im ∈ Icc 0 1}) (hvc : ContinuousOn v {z | z.im ∈ Icc 0 1})
@@ -264,12 +277,13 @@ theorem exists_eqOn_add_of_continuousOn_strip {Ω : Set ℂ} (hΩb : IsBounded �
 
 /-! ### The two boundary arcs -/
 
-/-- **The boundary lines of a strip map run along the two arcs of a bigon.** Let `A` and `B` be
-closed sets covering a set `F`, meeting on it exactly at `x` and `y`, neither of which contains it,
-such as the `α`- and `β`-curves along the two sides `F` of a bigon of a Heegaard diagram. If `u` is
-continuous on the two boundary lines of the strip and maps them bijectively onto `F \ {x, y}`, then
-`u` maps the lower line `ℝ` onto the arc `F \ B` and the upper line `ℝ + i` onto the arc `F \ A`,
-or the other way round. -/
+/-- *The boundary lines of a strip map run along the two arcs of a bigon.* Let {lean}`A` and
+{lean}`B` be closed sets covering a set {lean}`F`, meeting on it exactly at {lean}`x` and {lean}`y`,
+neither of which contains it, such as the $`\alpha`- and $`\beta`-curves along the two sides
+{lean}`F` of a bigon of a Heegaard diagram. If {lean}`u` is continuous on the two boundary lines of
+the strip and maps them bijectively onto {lean}`F \ {x, y}`, then {lean}`u` maps the lower line
+$`\mathbb{R}` onto the arc {lean}`F \ B` and the upper line $`\mathbb{R} + i` onto the arc
+{lean}`F \ A`, or the other way round. -/
 theorem image_setOf_im_eq_zero_eq_diff_or {F A B : Set ℂ} {x y : ℂ} {u : ℂ → ℂ}
     (hu : ContinuousOn u {z | z.im = 0 ∨ z.im = 1})
     (hub : BijOn u {z | z.im = 0 ∨ z.im = 1} (F \ {x, y})) (hA : IsClosed A) (hB : IsClosed B)
@@ -321,15 +335,16 @@ theorem image_setOf_im_eq_zero_eq_diff_or {F A B : Set ℂ} {x y : ℂ} {u : ℂ
     rcases hcover _ (.inl hw) with hw' | hw'
     exacts [(hdisj w (h₀ hw') hw).elim, (hdisj w (h₁ hw') hw).elim]
 
-/-- **A Jordan bigon is the conformal image of a strip with prescribed boundary arcs.** Let `Ω` be
-a bounded domain whose frontier is a Jordan curve, and let `A` and `B` be closed sets covering
-`frontier Ω`, meeting on it exactly at the two points `x ≠ y`, neither of which contains it. Then
-there is a holomorphic bijection `u` of the open strip onto `Ω`, continuous on the closed strip,
-which maps the closed strip bijectively onto `closure Ω \ {x, y}`, the lower line `ℝ` onto the
-arc `frontier Ω \ B` and the upper line `ℝ + i` onto the arc `frontier Ω \ A`, and which runs
-either from `x` at the negative end of the strip to `y` at the positive end, or from `y` to `x`.
-Which of the two happens is decided by `Ω`, `A` and `B`
-(`TauCeti.image_setOf_im_eq_zero_ne_of_tendsto`). -/
+/-- *A Jordan bigon is the conformal image of a strip with prescribed boundary arcs.* Let {lean}`Ω`
+be a bounded domain whose frontier is a Jordan curve, and let {lean}`A` and {lean}`B` be closed sets
+covering {lean}`frontier Ω`, meeting on it exactly at the two points $`x \ne y`, neither of which
+contains it. Then there is a holomorphic bijection $`u` of the open strip onto {lean}`Ω`, continuous
+on the closed strip, which maps the closed strip bijectively onto {lean}`closure Ω \ {x, y}`, the
+lower line $`\mathbb{R}` onto the arc {lean}`frontier Ω \ B` and the upper line $`\mathbb{R} + i`
+onto the arc {lean}`frontier Ω \ A`, and which runs either from {lean}`x` at the negative end of the
+strip to {lean}`y` at the positive end, or from {lean}`y` to {lean}`x`. Which of the two happens is
+decided by {lean}`Ω`, {lean}`A` and {lean}`B`
+({forward}`TauCeti.image_setOf_im_eq_zero_ne_of_tendsto`). -/
 theorem exists_continuousOn_bijOn_strip_image_setOf_im_eq_zero_eq_frontier_diff {Ω A B : Set ℂ}
     (hΩo : IsOpen Ω) (hΩc : IsConnected Ω) (hΩb : IsBounded Ω) (hΩJ : IsJordanCurve (frontier Ω))
     {x y : ℂ} (hne : x ≠ y) (hA : IsClosed A) (hB : IsClosed B) (hAB : frontier Ω ⊆ A ∪ B)
@@ -361,12 +376,13 @@ theorem exists_continuousOn_bijOn_strip_image_setOf_im_eq_zero_eq_frontier_diff 
   · rw [image_comp, image_I_sub_setOf_im_eq, sub_zero, h.2]
   · rw [image_comp, image_I_sub_setOf_im_eq, sub_self, h.1]
 
-/-- **The lower arc of a strip map decides its direction.** Let `u` and `v` be holomorphic
-bijections of the open strip onto a domain `Ω`, continuous on the closed strip, where `u` runs from
-`x` at the negative end to `y` at the positive end, while `v` runs from `y` to `x` and maps the
-closed strip bijectively onto `closure Ω \ {x, y}`. Then their lower boundary lines have different
-images. So, in `TauCeti.exists_continuousOn_bijOn_strip_image_setOf_im_eq_zero_eq_frontier_diff`,
-exactly one of the two directions occurs. -/
+/-- *The lower arc of a strip map decides its direction.* Let {lean}`u` and {lean}`v` be holomorphic
+bijections of the open strip onto a domain {lean}`Ω`, continuous on the closed strip, where
+{lean}`u` runs from {lean}`x` at the negative end to {lean}`y` at the positive end, while {lean}`v`
+runs from {lean}`y` to {lean}`x` and maps the closed strip bijectively onto
+{lean}`closure Ω \ {x, y}`. Then their lower boundary lines have different images. So, in
+{name}`TauCeti.exists_continuousOn_bijOn_strip_image_setOf_im_eq_zero_eq_frontier_diff`, exactly one
+of the two directions occurs. -/
 theorem image_setOf_im_eq_zero_ne_of_tendsto {Ω : Set ℂ} {u v : ℂ → ℂ}
     (huc : ContinuousOn u {z | z.im ∈ Icc 0 1}) (hvc : ContinuousOn v {z | z.im ∈ Icc 0 1})
     (hu : DifferentiableOn ℂ u {z | z.im ∈ Ioo 0 1})

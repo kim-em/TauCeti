@@ -7,54 +7,60 @@ module
 
 public import TauCeti.Analysis.CompletelyMonotone.Bernstein.Basic
 public import TauCeti.Analysis.CompletelyMonotone.OpenClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composing completely monotone and Bernstein functions
 
-This file proves the composition closure property of completely monotone functions: if `g` is
-completely monotone and `f` is a Bernstein function, then `g ∘ f` is again completely monotone. Two
-companions come out of the same argument: Bernstein functions are closed under composition, and the
-prototype `t ↦ e^{-x f(t)}` is completely monotone for every `x ≥ 0` and every Bernstein `f`.
+This file proves the composition closure property of completely monotone functions: if $`g` is
+completely monotone and $`f` is a Bernstein function, then $`g \circ f` is again completely
+monotone. Two companions come out of the same argument: Bernstein functions are closed under
+composition, and the prototype $`t \mapsto e^{-x f(t)}` is completely monotone for every $`x \ge 0`
+and every Bernstein $`f`.
 
 ## The induction
 
-Writing `F = g ∘ f`, the chain and product rules give `F' = -\,[(-g') ∘ f] \cdot f'`, in which
-both `-g'` and `f'` are completely monotone. Iterating this substitution never returns to a
-composition alone, but always to a *product* of a composition with a completely monotone factor.
-The workhorse `TauCeti.IsCompletelyMonotoneOnIoi.comp_isBernsteinFunction_mul` therefore carries
-that product along: for completely monotone `g` and `h`, `t ↦ g (f t) · h t` is completely
-monotone, that is,
-`0 ≤ (-1)ⁿ dⁿ/dtⁿ [g(f t) · h t]` on `(0, ∞)`, proved by induction on `n` from the identity
+Writing $`F = g \circ f`, the chain and product rules give $`F' = -\,[(-g') \circ f] \cdot f'`, in
+which both $`-g'` and $`f'` are completely monotone. Iterating this substitution never returns to a
+composition alone, but always to a _product_ of a composition with a completely monotone factor. The
+workhorse {forward}`TauCeti.IsCompletelyMonotoneOnIoi.comp_isBernsteinFunction_mul` therefore
+carries that product along: for completely monotone $`g` and $`h`, $`t \mapsto g(f(t)) \cdot h(t)`
+is completely monotone, that is, $`0 \le (-1)^n d^n/dt^n [g(f t) \cdot h t]` on $`(0, \infty)`,
+proved by induction on $`n` from the identity
 
-`d/dt [g(f t) · h t] = -\,[(-g')(f t) · (f' t · h t)] - [g(f t) · (-h' t)]`,
+$`d/dt\, [g(f(t)) \cdot h(t)] = -\,[(-g')(f(t)) \cdot (f'(t) \cdot h(t))] - [g(f(t)) \cdot (-h'(t))]`,
 
-whose two bracketed terms are again of the same shape, with `(-g', f' · h)` and `(g, -h')` in
-place of `(g, h)`. Taking `h = 1` gives the composition theorem.
+whose two bracketed terms are again of the same shape, with $`(-g', f' \cdot h)` and $`(g, -h')` in
+place of $`(g, h)`. Taking $`h = 1` gives the composition theorem.
 
-The argument runs on the *open* half-line, where a Bernstein function is smooth and where its
-values are positive, so that the derivatives of `g` at `f t` are honest two-sided derivatives.
-That positivity is not automatic — a Bernstein function may vanish — but the failure is total:
-`TauCeti.IsBernsteinFunction.eq_zero_of_eq_zero` shows that a Bernstein function vanishing at one
-positive point vanishes on all of `[0, ∞)`, because it is nonnegative, nondecreasing and concave.
-In that degenerate case the composition is the constant `g 0`, and the theorems are immediate.
+The argument runs on the _open_ half-line, where a Bernstein function is smooth and where its values
+are positive, so that the derivatives of $`g` at $`f(t)` are honest two-sided derivatives. That
+positivity is not automatic — a Bernstein function may vanish — but the failure is total:
+{forward}`TauCeti.IsBernsteinFunction.eq_zero_of_eq_zero` shows that a Bernstein function vanishing
+at one positive point vanishes on all of $`[0, \infty)`, because it is nonnegative, nondecreasing
+and concave. In that degenerate case the composition is the constant $`g(0)`, and the theorems are
+immediate.
 
 ## Main declarations
 
-* `TauCeti.IsBernsteinFunction.eq_zero_of_eq_zero`: a Bernstein function with a zero on `(0, ∞)`
-  vanishes identically on `[0, ∞)`.
-* `TauCeti.IsCompletelyMonotoneOnIoi.comp_isBernsteinFunction_mul`: the product form
-  `t ↦ g (f t) · h t` that the induction proves.
-* `TauCeti.IsCompletelyMonotoneOnIoi.comp_isBernsteinFunction`: the open-half-line composition
-  theorem, under the positivity hypothesis on the inner function.
-* `TauCeti.IsContinuousCompletelyMonotoneOnIoi.comp_isBernsteinFunction`: **a completely monotone
-  function composed with a Bernstein function is completely monotone** on the closed half-line.
-* `TauCeti.IsBernsteinFunction.comp`: Bernstein functions are closed under composition.
-* `TauCeti.IsBernsteinFunction.isContinuousCompletelyMonotoneOnIoi_exp_neg_mul`: the prototype
-  `t ↦ e^{-x f(t)}` is completely monotone.
+* {forward}`TauCeti.IsBernsteinFunction.eq_zero_of_eq_zero`: a Bernstein function with a zero on
+  $`(0, \infty)` vanishes identically on $`[0, \infty)`.
+* {forward}`TauCeti.IsCompletelyMonotoneOnIoi.comp_isBernsteinFunction_mul`: the product form
+  $`t \mapsto g(f(t)) \cdot h(t)` that the induction proves.
+* {forward}`TauCeti.IsCompletelyMonotoneOnIoi.comp_isBernsteinFunction`: the open-half-line
+  composition theorem, under the positivity hypothesis on the inner function.
+* {forward}`TauCeti.IsContinuousCompletelyMonotoneOnIoi.comp_isBernsteinFunction`: *a completely
+  monotone function composed with a Bernstein function is completely monotone* on the closed
+  half-line.
+* {forward}`TauCeti.IsBernsteinFunction.comp`: Bernstein functions are closed under composition.
+* {forward}`TauCeti.IsBernsteinFunction.isContinuousCompletelyMonotoneOnIoi_exp_neg_mul`: the
+  prototype $`t \mapsto e^{-x f(t)}` is completely monotone.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_
   (de Gruyter, 2nd ed. 2012), Theorem 3.7 and Corollary 3.8.
 -/
 
@@ -70,7 +76,7 @@ variable {f g h : ℝ → ℝ}
 /-! ### Bernstein functions with a zero -/
 
 /-- A Bernstein function that vanishes at one positive point vanishes on the whole closed
-half-line. Monotonicity pushes the value at the origin down to `0`, and concavity then traps the
+half-line. Monotonicity pushes the value at the origin down to $`0`, and concavity then traps the
 graph between the chord through the two zeros and the horizontal axis. -/
 theorem IsBernsteinFunction.eq_zero_of_eq_zero (hf : IsBernsteinFunction f) {t₀ : ℝ}
     (ht₀ : 0 < t₀) (h₀ : f t₀ = 0) {t : ℝ} (ht : 0 ≤ t) : f t = 0 := by
@@ -92,7 +98,7 @@ theorem IsBernsteinFunction.eq_zero_of_eq_zero (hf : IsBernsteinFunction f) {t�
 
 /-- A Bernstein function with no zero on the open half-line is positive there: this is the
 dichotomy that lets the composition theorems split into a degenerate constant case and the main
-case, where the inner function stays inside `(0, ∞)`. -/
+case, where the inner function stays inside $`(0, \infty)`. -/
 theorem IsBernsteinFunction.pos_of_forall_ne_zero (hf : IsBernsteinFunction f)
     (hne : ¬∃ t₀ : ℝ, 0 < t₀ ∧ f t₀ = 0) {t : ℝ} (ht : 0 < t) : 0 < f t := by
   rcases (hf.nonneg ht.le).lt_or_eq with hlt | heq
@@ -101,8 +107,9 @@ theorem IsBernsteinFunction.pos_of_forall_ne_zero (hf : IsBernsteinFunction f)
 
 /-! ### The composition induction -/
 
-/-- The first derivative of the product `t ↦ g (f t) · h t` at a point of `(0, ∞)`, written as the
-negation of the sum of the two products the induction hypothesis is applied to. -/
+/-- The first derivative of the product $`t \mapsto g(f(t)) \cdot h(t)` at a point of
+$`(0, \infty)`, written as the negation of the sum of the two products the induction hypothesis is
+applied to. -/
 private theorem deriv_comp_mul_eq (hf : IsBernsteinFunction f) (hg : IsCompletelyMonotoneOnIoi g)
     (hh : IsCompletelyMonotoneOnIoi h) (hpos : ∀ t : ℝ, 0 < t → 0 < f t) {u : ℝ}
     (hu : u ∈ Ioi (0 : ℝ)) :
@@ -123,13 +130,13 @@ private theorem deriv_comp_mul_eq (hf : IsBernsteinFunction f) (hg : IsCompletel
   rw [hprod.deriv]
   ring
 
-/-- The induction behind the composition theorem: for a Bernstein function `f` that is positive
-on `(0, ∞)` and completely monotone `g` and `h`, every alternating derivative of the product
-`t ↦ g (f t) · h t` is nonnegative on `(0, ∞)`.
+/-- The induction behind the composition theorem: for a Bernstein function {lean}`f` that is
+positive on $`(0, \infty)` and completely monotone {lean}`g` and {lean}`h`, every alternating
+derivative of the product $`t \mapsto g(f(t)) \cdot h(t)` is nonnegative on $`(0, \infty)`.
 
-The functions `g` and `h` are quantified inside the statement because the induction step feeds
-the hypothesis two *different* pairs; `IsCompletelyMonotoneOnIoi.comp_isBernsteinFunction_mul`
-is the usable form. -/
+The functions {lean}`g` and {lean}`h` are quantified inside the statement because the induction step
+feeds the hypothesis two _different_ pairs;
+{forward}`IsCompletelyMonotoneOnIoi.comp_isBernsteinFunction_mul` is the usable form. -/
 private theorem neg_one_pow_mul_iteratedDeriv_comp_mul_nonneg (hf : IsBernsteinFunction f)
     (hpos : ∀ t : ℝ, 0 < t → 0 < f t) (n : ℕ) :
     ∀ g h : ℝ → ℝ, IsCompletelyMonotoneOnIoi g → IsCompletelyMonotoneOnIoi h →
@@ -179,12 +186,13 @@ private theorem neg_one_pow_mul_iteratedDeriv_comp_mul_nonneg (hf : IsBernsteinF
 
 /-! ### Composition theorems -/
 
-/-- **The product form of the open-half-line composition theorem.** For completely monotone `g`
-and `h` and a Bernstein function `f` that is positive on `(0, ∞)`, the product `t ↦ g (f t) · h t`
-is completely monotone on `(0, ∞)`.
+/-- *The product form of the open-half-line composition theorem.* For completely monotone {lean}`g`
+and {lean}`h` and a Bernstein function {lean}`f` that is positive on $`(0, \infty)`, the product
+$`t \mapsto g(f(t)) \cdot h(t)` is completely monotone on $`(0, \infty)`.
 
-The extra factor `h` is what makes the induction close: differentiating once turns the pair
-`(g, h)` into the two pairs `(-g', f' · h)` and `(g, -h')`, both again completely monotone. -/
+The extra factor {lean}`h` is what makes the induction close: differentiating once turns the pair
+$`(g, h)` into the two pairs $`(-g', f' \cdot h)` and $`(g, -h')`, both again completely monotone.
+-/
 theorem IsCompletelyMonotoneOnIoi.comp_isBernsteinFunction_mul (hg : IsCompletelyMonotoneOnIoi g)
     (hh : IsCompletelyMonotoneOnIoi h) (hf : IsBernsteinFunction f)
     (hpos : ∀ t : ℝ, 0 < t → 0 < f t) :
@@ -192,10 +200,11 @@ theorem IsCompletelyMonotoneOnIoi.comp_isBernsteinFunction_mul (hg : IsCompletel
   ⟨(hg.contDiffOn.comp hf.contDiffOn fun u hu => mem_Ioi.2 (hpos u hu)).mul hh.contDiffOn,
     fun n t ht => neg_one_pow_mul_iteratedDeriv_comp_mul_nonneg hf hpos n g h hg hh t ht⟩
 
-/-- **Composition on the open half-line.** If `g` is completely monotone on `(0, ∞)` and `f` is a
-Bernstein function that is positive on `(0, ∞)`, then `g ∘ f` is completely monotone on `(0, ∞)`.
-The positivity hypothesis is what keeps `f t` inside the open half-line, where `g` is smooth; it
-is removed in `TauCeti.IsContinuousCompletelyMonotoneOnIoi.comp_isBernsteinFunction`. -/
+/-- *Composition on the open half-line.* If {lean}`g` is completely monotone on $`(0, \infty)` and
+{lean}`f` is a Bernstein function that is positive on $`(0, \infty)`, then $`g \circ f` is
+completely monotone on $`(0, \infty)`. The positivity hypothesis is what keeps $`f(t)` inside the
+open half-line, where {lean}`g` is smooth; it is removed in
+{forward}`TauCeti.IsContinuousCompletelyMonotoneOnIoi.comp_isBernsteinFunction`. -/
 theorem IsCompletelyMonotoneOnIoi.comp_isBernsteinFunction (hg : IsCompletelyMonotoneOnIoi g)
     (hf : IsBernsteinFunction f) (hpos : ∀ t : ℝ, 0 < t → 0 < f t) :
     IsCompletelyMonotoneOnIoi (g ∘ f) := by
@@ -204,12 +213,12 @@ theorem IsCompletelyMonotoneOnIoi.comp_isBernsteinFunction (hg : IsCompletelyMon
   refine (hg.comp_isBernsteinFunction_mul hone hf hpos).congr fun u _ => ?_
   simp [Function.comp_apply]
 
-/-- **A completely monotone function composed with a Bernstein function is completely
-monotone.**
+/-- *A completely monotone function composed with a Bernstein function is completely
+monotone.*
 
-The conclusion is the closed-half-line predicate `IsContinuousCompletelyMonotoneOnIoi`, not the
-stronger `IsCompletelyMonotone`: a Bernstein function such as `t ↦ √t` has no finite right
-derivative at the origin, so the composition need not have one. -/
+The conclusion is the closed-half-line predicate {name}`IsContinuousCompletelyMonotoneOnIoi`, not
+the stronger {name}`IsCompletelyMonotone`: a Bernstein function such as $`t \mapsto \sqrt{t}` has no
+finite right derivative at the origin, so the composition need not have one. -/
 theorem IsContinuousCompletelyMonotoneOnIoi.comp_isBernsteinFunction
     (hg : IsContinuousCompletelyMonotoneOnIoi g)
     (hf : IsBernsteinFunction f) : IsContinuousCompletelyMonotoneOnIoi (g ∘ f) := by
@@ -223,8 +232,8 @@ theorem IsContinuousCompletelyMonotoneOnIoi.comp_isBernsteinFunction
   · exact hg.isCompletelyMonotoneOnIoi.comp_isBernsteinFunction hf
       fun t ht => hf.pos_of_forall_ne_zero hvanish ht
 
-/-- **Bernstein functions are closed under composition.** The derivative of `g ∘ f` is
-`(g' ∘ f) · f'`, a product of the composition theorem's output with a completely monotone
+/-- *Bernstein functions are closed under composition.* The derivative of $`g \circ f` is
+$`(g' \circ f) \cdot f'`, a product of the composition theorem's output with a completely monotone
 factor. -/
 theorem IsBernsteinFunction.comp (hg : IsBernsteinFunction g) (hf : IsBernsteinFunction f) :
     IsBernsteinFunction (g ∘ f) := by
@@ -249,9 +258,9 @@ theorem IsBernsteinFunction.comp (hg : IsBernsteinFunction g) (hf : IsBernsteinF
         (isOpen_Ioi.mem_nhds (mem_Ioi.2 (hpos u hu)))).hasDerivAt
     exact (HasDerivAt.comp u hdg hdf).deriv
 
-/-- The prototype completely monotone functions attached to a Bernstein function: for `x ≥ 0`,
-the composition `t ↦ e^{-x f(t)}` is completely monotone on the closed half-line. These are the
-Laplace transforms of the one-parameter convolution semigroup subordinate to `f`. -/
+/-- The prototype completely monotone functions attached to a Bernstein function: for $`x \ge 0`,
+the composition $`t \mapsto e^{-x f(t)}` is completely monotone on the closed half-line. These are
+the Laplace transforms of the one-parameter convolution semigroup subordinate to {lean}`f`. -/
 theorem IsBernsteinFunction.isContinuousCompletelyMonotoneOnIoi_exp_neg_mul
     (hf : IsBernsteinFunction f) {x : ℝ} (hx : 0 ≤ x) :
     IsContinuousCompletelyMonotoneOnIoi fun t => Real.exp (-x * f t) :=

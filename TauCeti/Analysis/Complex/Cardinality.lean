@@ -8,13 +8,16 @@ module
 public import Mathlib.Analysis.Real.Cardinality
 public import Mathlib.Basic.Complex.Basic
 
+set_option doc.verso true
+
 /-!
 # The complex numbers are uncountable
 
-Mathlib computes `#ℂ = 𝔠` (`Cardinal.mk_complex`) and registers `Uncountable ℝ`, but provides no
-`Uncountable ℂ` instance. Results stated over an uncountable algebraically closed field, such as
-Schur's lemma for irreducible smooth representations of countable dimension, need it to apply to
-complex representations.
+Mathlib computes $`\#\mathbb{C} = \mathfrak{c}`
+({name (scope := "Mathlib.Analysis.Complex.Cardinality")}`Cardinal.mk_complex`) and registers
+{lean}`Uncountable ℝ`, but provides no {lean}`Uncountable ℂ` instance. Results stated over an
+uncountable algebraically closed field, such as Schur's lemma for irreducible smooth representations
+of countable dimension, need it to apply to complex representations.
 -/
 
 public section

@@ -10,42 +10,49 @@ public import TauCeti.Analysis.Complex.Beltrami.Linear
 public import TauCeti.Analysis.Complex.Pompeiu.Basic
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv
 import TauCeti.Analysis.Calculus.InverseFunctionTheorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Planar `J`-holomorphic charts from the Beltrami equation
+# Planar $`J`-holomorphic charts from the Beltrami equation
 
-Let `J` be a tame almost complex structure on the plane, varying with the point, and let
-`μ_J = (coefficientEquiv ⟨J, hJ⟩).val` be its scalar Beltrami coefficient. A real-linear map
-`A : ℂ →L[ℝ] ℂ` intertwines `J` with multiplication by `i` exactly when its Wirtinger parts
-satisfy `\bar∂A = μ_J ∂A`: the affine normalizer `z ↦ z + μ_J conj z` intertwines `J` with `i`
-(`TauCeti.Beltrami.linearMap_intertwines`), and every such `A` is a complex multiple of it.
+Let $`J` be a tame almost complex structure on the plane, varying with the point, and let $`\mu_J`,
+the value of {name}`TauCeti.Beltrami.coefficientEquiv` at $`\langle J, hJ\rangle` be its scalar
+Beltrami coefficient. A real-linear map $`A` in {lean}`ℂ →L[ℝ] ℂ` intertwines $`J` with
+multiplication by $`i` exactly when its Wirtinger parts satisfy
+$`\bar\partial A = \mu_J \partial A`: the affine normalizer
+$`z \mapsto z + \mu_J \operatorname{conj}(z)` intertwines $`J` with $`i`
+({name}`TauCeti.Beltrami.linearMap_intertwines`), and every such $`A` is a complex multiple of it.
 
-Consequently a solution `ψ = z + T h` of the Beltrami equation `\bar∂ψ = μ ∂ψ` with small
-Hölder coefficient `μ` (`TauCeti.exists_conjWirtingerDeriv_eq_mul_wirtingerDeriv`), where `μ`
-agrees with `μ_J` on a closed disc, has a `J`-complex-linear differential on that disc. Its
-holomorphic derivative at the centre is nonzero, and after subtracting `ψ(c)` and dividing by
-`∂ψ(c)` it is a local homeomorphism near `c` with value `0` and holomorphic derivative `1` at the
-centre, in which `J` becomes the standard structure. This is the planar chart step in the
-construction of isothermal coordinates.
+Consequently a solution $`\psi = z + T h` of the Beltrami equation
+$`\bar\partial\psi = \mu \partial\psi` with small Hölder coefficient $`\mu`
+({name}`TauCeti.exists_conjWirtingerDeriv_eq_mul_wirtingerDeriv`), where $`\mu` agrees with $`\mu_J`
+on a closed disc, has a $`J`-complex-linear differential on that disc. Its holomorphic derivative at
+the centre is nonzero, and after subtracting $`\psi(c)` and dividing by $`\partial\psi(c)` it is a
+local homeomorphism near $`c` with value $`0` and holomorphic derivative $`1` at the centre, in
+which $`J` becomes the standard structure. This is the planar chart step in the construction of
+isothermal coordinates.
 
-The pointwise statements are `TauCeti.Beltrami.isComplexLinear_iff_conjWirtingerDeriv_eq` and
-`TauCeti.Beltrami.coefficientEquiv_eq_zero_iff`.
+The pointwise statements are {name}`TauCeti.Beltrami.isComplexLinear_iff_conjWirtingerDeriv_eq` and
+{name}`TauCeti.Beltrami.coefficientEquiv_eq_zero_iff`.
 
 ## Main results
 
-* `TauCeti.Beltrami.wirtingerDeriv_normalizedChart_self`: normalizing at `c` gives holomorphic
-  derivative `1` at `c` whenever `∂ψ(c) ≠ 0`.
-* `TauCeti.Beltrami.exists_isComplexLinear_chart`: the normalized Beltrami solution is a
-  `C¹` local chart at `c`, `J`-holomorphic on its source, with value `0` and holomorphic derivative
-  `1` at `c`.
-* `TauCeti.Beltrami.cauchySolution_zero`, `TauCeti.Beltrami.normalizedChart_id`: for `μ = 0` the
-  source `h = 0` gives `ψ = z`, and its normalized chart at `0` is the identity.
+* {forward}`TauCeti.Beltrami.wirtingerDeriv_normalizedChart_self`: normalizing at $`c` gives
+  holomorphic derivative $`1` at $`c` whenever $`\partial\psi(c) \ne 0`.
+* {forward}`TauCeti.Beltrami.exists_isComplexLinear_chart`: the normalized Beltrami solution is a
+  $`C^1` local chart at $`c`, $`J`-holomorphic on its source, with value $`0` and holomorphic
+  derivative $`1` at $`c`.
+* {forward}`TauCeti.Beltrami.cauchySolution_zero`, {forward}`TauCeti.Beltrami.normalizedChart_id`:
+  for $`\mu = 0` the source $`h = 0` gives $`\psi = z`, and its normalized chart at $`0` is the
+  identity.
 
 ## References
 
-* L. V. Ahlfors, *Lectures on Quasiconformal Mappings*, 2nd ed., AMS University Lecture Series
-  **38**, 2006, Chapter V.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* L. V. Ahlfors, _Lectures on Quasiconformal Mappings_, 2nd ed., AMS University Lecture Series
+  *38*, 2006, Chapter V.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix E.
 -/
 
@@ -56,21 +63,22 @@ open scoped ComplexConjugate NNReal
 
 namespace TauCeti.Beltrami
 
-/-- The function `w ↦ w + T h(w)` built from a source `h` through the Cauchy transform `T`. -/
+/-- The function $`w \mapsto w + T h(w)` built from a source {lean}`h` through the Cauchy transform
+$`T`. -/
 def cauchySolution (h : ℂ → ℂ) : ℂ → ℂ :=
   fun w ↦ w + cauchyTransform h w
 
-/-- The normalization of `ψ` at `c`: subtract `ψ(c)` and divide by the holomorphic derivative
-`∂ψ(c)`. -/
+/-- The normalization of {lean}`ψ` at {lean}`c`: subtract $`\psi(c)` and divide by the holomorphic
+derivative $`\partial\psi(c)`. -/
 def normalizedChart (ψ : ℂ → ℂ) (c : ℂ) : ℂ → ℂ :=
   fun w ↦ (wirtingerDeriv ψ c 1)⁻¹ • (ψ w - ψ c)
 
-/-- Unfolding lemma for `cauchySolution`. -/
+/-- Unfolding lemma for {name}`cauchySolution`. -/
 theorem cauchySolution_apply (h : ℂ → ℂ) (w : ℂ) :
     cauchySolution h w = w + cauchyTransform h w :=
   (rfl)
 
-/-- Unfolding lemma for `normalizedChart`. -/
+/-- Unfolding lemma for {name}`normalizedChart`. -/
 theorem normalizedChart_apply (ψ : ℂ → ℂ) (c w : ℂ) :
     normalizedChart ψ c w = (wirtingerDeriv ψ c 1)⁻¹ • (ψ w - ψ c) :=
   (rfl)
@@ -92,7 +100,7 @@ theorem normalizedChart_id (c : ℂ) : normalizedChart id c = fun w ↦ w - c :=
   ext w
   simp [normalizedChart]
 
-/-- **Check for `μ = 0`.** The zero source solves the Beltrami equation with zero coefficient, the
+/-- *Check for `μ = 0`.* The zero source solves the Beltrami equation with zero coefficient, the
 resulting `ψ` is the identity, and its normalized chart at `0` is the identity. -/
 example :
     cauchySolution 0 = id ∧
@@ -104,47 +112,51 @@ example :
     ext w
     simp
 
-/-- The real derivative of the normalized chart is that of `ψ` divided by `∂ψ(c)`. -/
+/-- The real derivative of the normalized chart is that of {lean}`ψ` divided by $`\partial\psi(c)`.
+-/
 theorem hasFDerivAt_normalizedChart {ψ : ℂ → ℂ} {c z : ℂ} {L : ℂ →L[ℝ] ℂ}
     (hψ : HasFDerivAt ψ L z) :
     HasFDerivAt (normalizedChart ψ c) ((wirtingerDeriv ψ c 1)⁻¹ • L) z :=
   (hψ.sub_const (ψ c)).const_smul (wirtingerDeriv ψ c 1)⁻¹
 
-/-- The real differential of the normalized chart is that of `ψ` divided by `∂ψ(c)`. -/
+/-- The real differential of the normalized chart is that of {lean}`ψ` divided by
+$`\partial\psi(c)`. -/
 theorem fderiv_normalizedChart {ψ : ℂ → ℂ} {c z : ℂ} :
     fderiv ℝ (normalizedChart ψ c) z = (wirtingerDeriv ψ c 1)⁻¹ • fderiv ℝ ψ z := by
   have hφ : normalizedChart ψ c = (wirtingerDeriv ψ c 1)⁻¹ • fun w ↦ ψ w - ψ c := rfl
   rw [hφ, fderiv_const_smul_field, Pi.smul_apply, fderiv_sub_const]
 
-/-- The holomorphic derivative of the normalized chart is that of `ψ` divided by `∂ψ(c)`. -/
+/-- The holomorphic derivative of the normalized chart is that of {lean}`ψ` divided by
+$`\partial\psi(c)`. -/
 theorem wirtingerDeriv_normalizedChart {ψ : ℂ → ℂ} {c z : ℂ} :
     wirtingerDeriv (normalizedChart ψ c) z 1 = (wirtingerDeriv ψ c 1)⁻¹ * wirtingerDeriv ψ z 1 := by
   simp only [wirtingerDeriv_apply, fderiv_normalizedChart, smul_apply, smul_eq_mul]
   ring
 
-/-- **Normalization at the centre.** If `∂ψ(c) ≠ 0`, the normalized chart has holomorphic
-derivative `1` at `c`. -/
+/-- *Normalization at the centre.* If $`\partial\psi(c) \ne 0`, the normalized chart has holomorphic
+derivative $`1` at {lean}`c`. -/
 @[simp]
 theorem wirtingerDeriv_normalizedChart_self {ψ : ℂ → ℂ} {c : ℂ} (hc : wirtingerDeriv ψ c 1 ≠ 0) :
     wirtingerDeriv (normalizedChart ψ c) c 1 = 1 := by
   rw [wirtingerDeriv_normalizedChart, inv_mul_cancel₀ hc]
 
-/-- **The planar Beltrami chart.** Let `0 < α < 1` and `0 < r`. There are `δ > 0` and `C` such
-that the following holds. Let `J` be a field of almost complex structures on the plane, tame on
-`closedBall c r`, and let `μ` be an `α`-Hölder function vanishing off that disc, equal there to the
-scalar coefficient `μ_J` and with `‖μ‖ < δ`. Then there is a source `h`, vanishing off the disc
-with `‖h‖ ≤ 2 ‖μ‖`, such that `ψ = z + T h`
+/-- *The planar Beltrami chart.* Let $`0 < \alpha < 1` and $`0 < r`. There are $`\delta > 0` and
+$`C` such that the following holds. Let $`J` be a field of almost complex structures on the plane,
+tame on {lean}`closedBall c r`, and let $`\mu` be an {lean}`α`-Hölder function vanishing off that
+disc, equal there to the scalar coefficient $`\mu_J` and with $`\|\mu\| < \delta`. Then there is a
+source $`h`, vanishing off the disc with $`\|h\| \le 2 \|\mu\|`, such that $`\psi = z + T h`
 
-* is `C¹` on `ball c (r + 1)` and solves `\bar∂ψ = μ ∂ψ` there;
-* has real derivative within `C ‖μ‖` of the identity on the disc, `α`-Hölder with constant
-  `C ‖μ‖` there;
+* is $`C^1` on {lean}`ball c (r + 1)` and solves $`\bar\partial\psi = \mu \partial\psi` there;
+* has real derivative within $`C \|\mu\|` of the identity on the disc, {lean}`α`-Hölder with
+  constant $`C \|\mu\|` there;
 * has an invertible strict derivative at every point of the disc;
-* has a differential that is complex linear from `J` to `i` at every point of the disc;
-* has nonzero holomorphic derivative `∂ψ(c)`;
+* has a differential that is complex linear from $`J` to $`i` at every point of the disc;
+* has nonzero holomorphic derivative $`\partial\psi(c)`;
 
-and the normalized map `φ = (ψ - ψ(c)) / ∂ψ(c)` is `C¹` on `ball c (r + 1)`, has `φ(c) = 0` and
-`∂φ(c) = 1`, has a differential complex linear from `J` to `i` at every point of the disc, and is
-an open partial homeomorphism on a neighbourhood of `c` inside `ball c r`, with `C¹` inverse. -/
+and the normalized map $`\varphi = (\psi - \psi(c)) / \partial\psi(c)` is $`C^1` on
+{lean}`ball c (r + 1)`, has $`\varphi(c) = 0` and $`\partial\varphi(c) = 1`, has a differential
+complex linear from $`J` to $`i` at every point of the disc, and is an open partial homeomorphism on
+a neighbourhood of {lean}`c` inside {lean}`ball c r`, with $`C^1` inverse. -/
 theorem exists_isComplexLinear_chart {α : ℝ≥0} {r : ℝ} (hα : 0 < α) (hα1 : α < 1) (c : ℂ)
     (hr : 0 < r) :
     ∃ δ > 0, ∃ C : ℝ≥0, ∀ (J : ℂ → AlmostComplexStructure ℂ)

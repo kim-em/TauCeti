@@ -10,116 +10,127 @@ public import TauCeti.Analysis.Complex.Conformal.LengthArea
 import TauCeti.Analysis.Complex.Conformal.Crosscut.Endpoints
 import TauCeti.MeasureTheory.Integral.DominatedIncrement
 import TauCeti.Topology.Circle.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An image crosscut of finite length ends in two points
 
-`Conformal/Crosscut/Image.lean` identifies the boundary piece a circular crosscut clings to as the
-union of the *cluster sets* of the map at the crosscut's two endpoints, and shows each of them to be
-a continuum. Nothing there says those continua are single points; in its own words, the
-identification is "with a union of cluster sets, not with a connected subset of `∂Ω` running
-between them". This file supplies the missing degeneration, from the one hypothesis that the
-length–area method already produces: **an image crosscut of finite length has an honest limit at
-each of its two ends**, so its closure is the crosscut together with two points.
+{module}`TauCeti.Analysis.Complex.Conformal.Crosscut.Image` identifies the boundary piece a circular
+crosscut clings to as the union of the _cluster sets_ of the map at the crosscut's two endpoints,
+and shows each of them to be a continuum. Nothing there says those continua are single points; in
+its own words, the identification is "with a union of cluster sets, not with a connected subset of
+$`\partial\Omega` running between them". This file supplies the missing degeneration, from the one
+hypothesis that the length–area method already produces: *an image crosscut of finite length has an
+honest limit at each of its two ends*, so its closure is the crosscut together with two points.
 
 That this can be had at all, and without circularity, is the point. The end of an image crosscut is
-a boundary cluster set, and the boundary cluster sets of the map on the *disc* degenerating to
+a boundary cluster set, and the boundary cluster sets of the map on the _disc_ degenerating to
 points is exactly the content of Carathéodory's theorem. The ends here degenerate for a different
-and much cheaper reason: the arc `ball c r ∩ sphere ζ ρ` is one-dimensional, and the length of its
-image is a *finite* number, so the images of its angles satisfy a Cauchy criterion as the angle runs
-to an end of the arc. No boundary behaviour of the map on the disc is used, and none is proved.
+and much cheaper reason: the arc
+$`\operatorname{ball}(c, r) \cap \operatorname{sphere}(\zeta, \rho)` is one-dimensional, and the
+length of its image is a _finite_ number, so the images of its angles satisfy a Cauchy criterion as
+the angle runs to an end of the arc. No boundary behaviour of the map on the disc is used, and none
+is proved.
 
 ## The estimate
 
-The engine is the chord bound of `Conformal/LengthArea.lean` in its primitive, set-free form
-`TauCeti.ofReal_dist_le_mul_lintegral_Ioc`: the images of the endpoints of an arc of angles are at
-distance at most `|ρ|` times the angular integral of `‖deriv f‖` over *that* arc. Applied to a
-sub-arc, it says that the oscillation of `f` along a piece of the circle is controlled by the length
-carried by that piece alone — in the vocabulary of
-`TauCeti/MeasureTheory/Integral/DominatedIncrement.lean`, that the increments of
-`f ∘ circleMap ζ ρ` are *dominated* by the angular length density
-`θ ↦ |ρ| * ‖deriv f (circleMap ζ ρ θ)‖ₑ`. Neither of the two conclusions drawn from that
-domination sees the circle: a map on an order-connected subset of `ℝ` whose increments are
-dominated by a density of finite total integral has bounded image and is uniformly continuous, the
-latter by absolute continuity of the integral. Both are proved there, at that generality, and the
-two statements below are their instances at the arc —
-`TauCeti.exists_pos_forall_dist_le_of_lintegral_ne_top`, a modulus of continuity for `f` along the
-arc in the angular parameter, and
-`TauCeti.isBounded_image_circleMap_image_Ioo_of_lintegral_ne_top`.
+The engine is the chord bound of {module}`TauCeti.Analysis.Complex.Conformal.LengthArea` in its
+primitive, set-free form {name}`TauCeti.ofReal_dist_le_mul_lintegral_Ioc`: the images of the
+endpoints of an arc of angles are at distance at most $`|\rho|` times the angular integral of
+$`\|\operatorname{deriv} f\|` over _that_ arc. Applied to a sub-arc, it says that the oscillation of
+$`f` along a piece of the circle is controlled by the length carried by that piece alone — in the
+vocabulary of {module}`TauCeti.MeasureTheory.Integral.DominatedIncrement`, that the increments of
+{forward_lean}`f ∘ circleMap ζ ρ` are _dominated_ by the angular length density
+$`\theta \mapsto |\rho| \cdot \|\operatorname{deriv} f(\operatorname{circleMap}(\zeta, \rho, \theta))\|_e`.
+Neither of the two conclusions drawn from that domination sees the circle: a map on an
+order-connected subset of $`\mathbb{R}` whose increments are dominated by a density of finite total
+integral has bounded image and is uniformly continuous, the latter by absolute continuity of the
+integral. Both are proved there, at that generality, and the two statements below are their
+instances at the arc — {forward}`TauCeti.exists_pos_forall_dist_le_of_lintegral_ne_top`, a modulus
+of continuity for $`f` along the arc in the angular parameter, and
+{forward}`TauCeti.isBounded_image_circleMap_image_Ioo_of_lintegral_ne_top`.
 
 Turning the angular modulus into a statement about the plane needs the chord formula
-`TauCeti.dist_circleMap_eq_two_mul_sin_abs`: on an arc of angular width below a full turn the chord
-`2 * |ρ| * sin (|θ - θ'| / 2)` stays away from zero as long as the angular gap does, so points of
-the arc close in the plane are close in angle — this and nothing more is what the arc not wrapping
-around the circle buys. With that, `TauCeti.subsingleton_clusterSetOn_circleMap_image_Ioo` reads the
-modulus as the Cauchy criterion `TauCeti.subsingleton_clusterSetOn_of_forall_exists` of
-`Topology/ClusterSet.lean` and concludes at *every* point of the closed arc, its two endpoints
-included.
+{name}`TauCeti.dist_circleMap_eq_two_mul_sin_abs`: on an arc of angular width below a full turn the
+chord $`2 \cdot |\rho| \cdot \sin (|\theta - \theta'| / 2)` stays away from zero as long as the
+angular gap does, so points of the arc close in the plane are close in angle — this and nothing more
+is what the arc not wrapping around the circle buys. With that,
+{forward}`TauCeti.subsingleton_clusterSetOn_circleMap_image_Ioo` reads the modulus as the Cauchy
+criterion {name}`TauCeti.subsingleton_clusterSetOn_of_forall_exists` of
+{module}`TauCeti.Topology.ClusterSet` and concludes at _every_ point of the closed arc, its two
+endpoints included.
 
 The same chord bound, applied with the whole arc rather than a sub-arc, bounds the image
-(`TauCeti.isBounded_image_circleMap_image_Ioo_of_lintegral_ne_top`), which is what turns that
-subsingleton cluster set into an honest limit:
-`TauCeti.exists_tendsto_nhdsWithin_circleMap_image_Ioo`, with cluster-set form
-`TauCeti.exists_clusterSetOn_circleMap_image_Ioo_eq_singleton`. All of this is about an arc of
-angles and asks nothing of a crosscut.
+({forward}`TauCeti.isBounded_image_circleMap_image_Ioo_of_lintegral_ne_top`), which is what turns
+that subsingleton cluster set into an honest limit:
+{forward}`TauCeti.exists_tendsto_nhdsWithin_circleMap_image_Ioo`, with cluster-set form
+{forward}`TauCeti.exists_clusterSetOn_circleMap_image_Ioo_eq_singleton`. All of this is about an arc
+of angles and asks nothing of a crosscut.
 
 ## The crosscut
 
 The crosscut statements are those arc statements at the arc description of
-`Conformal/Crosscut/Endpoints.lean`:
-`ball c r ∩ sphere ζ ρ` is the open arc of angles within `arccos (ρ / (2 * r))` of `arg (c - ζ)`,
-and `closedBall c r ∩ sphere ζ ρ` is the closed one, of angular width `2 * arccos (ρ / (2 * r))`,
-which is below `π` — and so, with room to spare, below the full turn the arc statements ask for —
-exactly because `ρ` is positive. Finiteness of the angular integral over the arc
-is finiteness of `TauCeti.circleImageLength f (ball c r) ζ ρ`, the quantity Wolff's lemma makes
-small: a crosscut short enough for the length–area estimates is in particular of finite length, so
-the hypothesis costs a consumer nothing it has not already paid for.
+{module}`TauCeti.Analysis.Complex.Conformal.Crosscut.Endpoints`:
+$`\operatorname{ball}(c, r) \cap \operatorname{sphere}(\zeta, \rho)` is the open arc of angles
+within $`\operatorname{arccos}(\rho / (2 \cdot r))` of $`\arg (c - \zeta)`, and
+$`\operatorname{closedBall}(c, r) \cap \operatorname{sphere}(\zeta, \rho)` is the closed one, of
+angular width $`2 \cdot \operatorname{arccos}(\rho / (2 \cdot r))`, which is below $`\pi` — and so,
+with room to spare, below the full turn the arc statements ask for — exactly because $`\rho` is
+positive. Finiteness of the angular integral over the arc is finiteness of
+{forward_lean (ns := TauCeti)}`TauCeti.circleImageLength f (Metric.ball c r) ζ ρ`, the quantity
+Wolff's lemma makes small: a crosscut short enough for the length–area estimates is in particular of
+finite length, so the hypothesis costs a consumer nothing it has not already paid for.
 
-The conclusion, `TauCeti.exists_closure_image_ball_inter_sphere_eq_insert`, is that the closure of
-the image crosscut is the image crosscut together with two points. Which two points, and whether
-they are distinct, is not addressed: an image crosscut may well close up. What Carathéodory's
-argument needs is only that the two ends are points on `∂Ω`, so that the small arc of a locally
-connected `∂Ω` joining them can be named.
+The conclusion, {forward}`TauCeti.exists_closure_image_ball_inter_sphere_eq_insert`, is that the
+closure of the image crosscut is the image crosscut together with two points. Which two points, and
+whether they are distinct, is not addressed: an image crosscut may well close up. What
+Carathéodory's argument needs is only that the two ends are points on $`\partial\Omega`, so that the
+small arc of a locally connected $`\partial\Omega` joining them can be named.
 
 ## Main results
 
-* `TauCeti.exists_pos_forall_dist_le_of_lintegral_ne_top` — a modulus of continuity along an arc of
-  finite image length, in the angular parameter.
-* `TauCeti.isBounded_image_circleMap_image_Ioo_of_lintegral_ne_top` — an arc of finite image length
-  has bounded image.
-* `TauCeti.subsingleton_clusterSetOn_circleMap_image_Ioo` — at every point of an arc of angular
-  width below a full turn and of finite image length, the cluster set of the map along the arc has
-  at most one element.
-* `TauCeti.exists_tendsto_nhdsWithin_circleMap_image_Ioo` and
-  `TauCeti.exists_clusterSetOn_circleMap_image_Ioo_eq_singleton` — hence such an arc carries a limit
-  at each point of its closure, its two endpoints included, and when the arc is nonempty its
-  cluster set there is a single point.
-* `TauCeti.subsingleton_clusterSetOn_ball_inter_sphere`,
-  `TauCeti.exists_tendsto_nhdsWithin_ball_inter_sphere` and
-  `TauCeti.exists_clusterSetOn_ball_inter_sphere_eq_singleton` — the three arc statements at the arc
-  of a circular crosscut, the last of them the form `Conformal/Crosscut/Image.lean` indexes over.
-* `TauCeti.exists_biUnion_clusterSetOn_ball_inter_sphere_eq_pair` — hence the union of the cluster
-  sets at the two endpoints, the term `Conformal/Crosscut/Image.lean` adjoins to the image crosscut
-  to close it, is a pair of points. (That file also identifies the union with the boundary piece the
-  image crosscut clings to, but only for injective `f`.)
-* `TauCeti.exists_closure_image_ball_inter_sphere_eq_insert` — hence the closure of an image
-  crosscut of finite length is the image crosscut together with two points.
+* {forward}`TauCeti.exists_pos_forall_dist_le_of_lintegral_ne_top` — a modulus of continuity along
+  an arc of finite image length, in the angular parameter.
+* {forward}`TauCeti.isBounded_image_circleMap_image_Ioo_of_lintegral_ne_top` — an arc of finite
+  image length has bounded image.
+* {forward}`TauCeti.subsingleton_clusterSetOn_circleMap_image_Ioo` — at every point of an arc of
+  angular width below a full turn and of finite image length, the cluster set of the map along the
+  arc has at most one element.
+* {forward}`TauCeti.exists_tendsto_nhdsWithin_circleMap_image_Ioo` and
+  {forward}`TauCeti.exists_clusterSetOn_circleMap_image_Ioo_eq_singleton` — hence such an arc
+  carries a limit at each point of its closure, its two endpoints included, and when the arc is
+  nonempty its cluster set there is a single point.
+* {forward}`TauCeti.subsingleton_clusterSetOn_ball_inter_sphere`,
+  {forward}`TauCeti.exists_tendsto_nhdsWithin_ball_inter_sphere` and
+  {forward}`TauCeti.exists_clusterSetOn_ball_inter_sphere_eq_singleton` — the three arc statements
+  at the arc of a circular crosscut, the last of them the form
+  {module}`TauCeti.Analysis.Complex.Conformal.Crosscut.Image` indexes over.
+* {forward}`TauCeti.exists_biUnion_clusterSetOn_ball_inter_sphere_eq_pair` — hence the union of the
+  cluster sets at the two endpoints, the term
+  {module}`TauCeti.Analysis.Complex.Conformal.Crosscut.Image` adjoins to the image crosscut to close
+  it, is a pair of points. (That file also identifies the union with the boundary piece the image
+  crosscut clings to, but only for injective $`f`.)
+* {forward}`TauCeti.exists_closure_image_ball_inter_sphere_eq_insert` — hence the closure of an
+  image crosscut of finite length is the image crosscut together with two points.
 
 ## Generality
 
-Everything below is stated for maps of `ℂ`. The arc statements ask nothing of the ambient disc —
-only that `f` be holomorphic on an open set containing the arc — so they apply to any circle in any
-domain, the crosscut being one instance; neither injectivity of `f` nor any hypothesis on its image
-is used anywhere in the file. They ask nothing of the sign of the radius either, a negative `ρ`
-tracing the same circle in the other sense and `ρ = 0` collapsing the arc to the point `ζ`, where
-the estimates are trivial. The crosscut statements do ask `0 < ρ < 2 * r`, which is what makes
-`ball c r ∩ sphere ζ ρ` a genuine crosscut.
+Everything below is stated for maps of $`\mathbb{C}`. The arc statements ask nothing of the ambient
+disc — only that $`f` be holomorphic on an open set containing the arc — so they apply to any circle
+in any domain, the crosscut being one instance; neither injectivity of $`f` nor any hypothesis on
+its image is used anywhere in the file. They ask nothing of the sign of the radius either, a
+negative $`\rho` tracing the same circle in the other sense and $`\rho = 0` collapsing the arc to
+the point $`\zeta`, where the estimates are trivial. The crosscut statements do ask
+$`0 < \rho < 2 \cdot r`, which is what makes
+$`\operatorname{ball}(c, r) \cap \operatorname{sphere}(\zeta, \rho)` a genuine crosscut.
 
 ## References
 
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, §2.2 (crosscuts and the length–area
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, §2.2 (crosscuts and the length–area
   method).
-* J. B. Conway, *Functions of One Complex Variable I* (GTM 11), Ch. IX.
+* J. B. Conway, _Functions of One Complex Variable I_ (GTM 11), Ch. IX.
 -/
 
 public section
@@ -133,8 +144,8 @@ variable {U : Set ℂ} {f : ℂ → ℂ} {c ζ : ℂ} {r ρ : ℝ}
 
 /-! ## A modulus of continuity along an arc of finite image length -/
 
-/-- The chord bound `TauCeti.ofReal_dist_le_mul_lintegral_Ioc` for two angles of an open arc on
-which `f` is holomorphic: the closed interval they span stays inside the open one. -/
+/-- The chord bound {name}`TauCeti.ofReal_dist_le_mul_lintegral_Ioc` for two angles of an open arc
+on which {lean}`f` is holomorphic: the closed interval they span stays inside the open one. -/
 private lemma ofReal_dist_le_mul_lintegral_Ioc_of_mem_Ioo (hUo : IsOpen U)
     (hf : DifferentiableOn ℂ f U) (ζ : ℂ) {ρ : ℝ} {a b θ₁ θ₂ : ℝ}
     (hmemU : ∀ θ ∈ Ioo a b, circleMap ζ ρ θ ∈ U) (h₁ : θ₁ ∈ Ioo a b) (h₂ : θ₂ ∈ Ioo a b)
@@ -145,11 +156,12 @@ private lemma ofReal_dist_le_mul_lintegral_Ioc_of_mem_Ioo (hUo : IsOpen U)
     hmemU _ ⟨h₁.1.trans_le hθ.1, hθ.2.trans_lt h₂.2⟩
 
 /-- The chord bound in the form the increment estimates of
-`TauCeti/MeasureTheory/Integral/DominatedIncrement.lean` consume: along an arc of angles on which
-`f` is holomorphic, the increments of `f ∘ circleMap ζ ρ` are dominated by the *angular length
-density* `θ ↦ |ρ| * ‖deriv f (circleMap ζ ρ θ)‖ₑ`, whose integral over a sub-arc is the length of
-the image of that sub-arc. Moving the constant `|ρ|` inside the integral is all that separates the
-two forms. -/
+{module}`TauCeti.MeasureTheory.Integral.DominatedIncrement` consume: along an arc of angles on which
+{lean}`f` is holomorphic, the increments of {lean}`f ∘ circleMap ζ ρ` are dominated by the *angular
+length density*
+$`\theta \mapsto |\rho| \cdot \|\operatorname{deriv} f(\operatorname{circleMap}(\zeta, \rho, \theta))\|_e`,
+whose integral over a sub-arc is the length of the image of that sub-arc. Moving the constant
+$`|\rho|` inside the integral is all that separates the two forms. -/
 private lemma edist_le_setLIntegral_enorm_deriv_circleMap (hUo : IsOpen U)
     (hf : DifferentiableOn ℂ f U) (ζ : ℂ) {ρ : ℝ} {a b : ℝ}
     (hmemU : ∀ θ ∈ Ioo a b, circleMap ζ ρ θ ∈ U) :
@@ -161,31 +173,33 @@ private lemma edist_le_setLIntegral_enorm_deriv_circleMap (hUo : IsOpen U)
   exact ofReal_dist_le_mul_lintegral_Ioc_of_mem_Ioo hUo hf ζ hmemU h₁ h₂ hle
 
 /-- An arc of finite image length carries a finite integral of the angular length density: the two
-differ by the finite factor `|ρ|`. -/
+differ by the finite factor $`|\rho|`. -/
 private lemma setLIntegral_enorm_deriv_circleMap_ne_top {ρ : ℝ} {a b : ℝ}
     (hfin : ∫⁻ θ in Ioo a b, ‖deriv f (circleMap ζ ρ θ)‖ₑ ≠ ⊤) :
     (∫⁻ θ in Ioo a b, ENNReal.ofReal |ρ| * ‖deriv f (circleMap ζ ρ θ)‖ₑ) ≠ ⊤ := by
   rw [lintegral_const_mul' _ _ ENNReal.ofReal_ne_top]
   exact ENNReal.mul_ne_top ENNReal.ofReal_ne_top hfin
 
-/-- **A modulus of continuity along an arc of finite image length.** If `f` is holomorphic on an
-open set containing the piece of the circle of radius `ρ` about `ζ` cut out by the angles `Ioo a b`,
-and the angular integral of `‖deriv f‖` over that arc is finite, then for every tolerance `ε > 0`
-there is an angular gap `η > 0` within which the images of two angles of the arc stay `ε` apart.
+/-- *A modulus of continuity along an arc of finite image length.* If {lean}`f` is holomorphic on an
+open set containing the piece of the circle of radius {lean}`ρ` about {lean}`ζ` cut out by the
+angles {lean}`Ioo a b`, and the angular integral of $`\|\operatorname{deriv} f\|` over that arc is
+finite, then for every tolerance $`\varepsilon > 0` there is an angular gap $`\eta > 0` within which
+the images of two angles of the arc stay {lean}`ε` apart.
 
 The gap is uniform over the arc, and in particular does not shrink as an end of the arc is
-approached: that is the whole content. A short sub-arc carries little length, and by the chord
-bound `TauCeti.ofReal_dist_le_mul_lintegral_Ioc` the length a sub-arc carries bounds the distance
+approached: that is the whole content. A short sub-arc carries little length, and by the chord bound
+{name}`TauCeti.ofReal_dist_le_mul_lintegral_Ioc` the length a sub-arc carries bounds the distance
 between the images of its two ends; that is the domination hypothesis of
-`Set.OrdConnected.uniformContinuousOn_of_edist_le_setLIntegral`, which draws the modulus from the
-absolute continuity of the integral and knows nothing of circles.
+{name}`Set.OrdConnected.uniformContinuousOn_of_edist_le_setLIntegral`, which draws the modulus from
+the absolute continuity of the integral and knows nothing of circles.
 
-Uniform continuity in the angle is *not* uniform continuity of `f` on the arc as a subset of the
-plane, but on an arc of angular width below a full turn the two agree, which is what
-`TauCeti.subsingleton_clusterSetOn_circleMap_image_Ioo` exploits.
+Uniform continuity in the angle is _not_ uniform continuity of {lean}`f` on the arc as a subset of
+the plane, but on an arc of angular width below a full turn the two agree, which is what
+{forward}`TauCeti.subsingleton_clusterSetOn_circleMap_image_Ioo` exploits.
 
-Nothing is assumed of the sign of the radius: a negative `ρ` traces the same circle in the other
-sense, and at `ρ = 0` the circle is the single point `ζ`, where there is nothing to estimate. -/
+Nothing is assumed of the sign of the radius: a negative {lean}`ρ` traces the same circle in the
+other sense, and at $`\rho = 0` the circle is the single point {lean}`ζ`, where there is nothing to
+estimate. -/
 theorem exists_pos_forall_dist_le_of_lintegral_ne_top (hUo : IsOpen U)
     (hf : DifferentiableOn ℂ f U) (ζ : ℂ) {ρ : ℝ} {a b : ℝ}
     (hmemU : ∀ θ ∈ Ioo a b, circleMap ζ ρ θ ∈ U)
@@ -199,13 +213,14 @@ theorem exists_pos_forall_dist_le_of_lintegral_ne_top (hUo : IsOpen U)
   obtain ⟨η, hη, hmod⟩ := Metric.uniformContinuousOn_iff_le.1 huc ε hε
   exact ⟨η, hη, fun θ₁ h₁ θ₂ h₂ habs => hmod θ₁ h₁ θ₂ h₂ (by rwa [Real.dist_eq])⟩
 
-/-- **An arc of finite image length has bounded image.** The chord bound applied to the whole
-arc rather than to a sub-arc: by `Set.OrdConnected.isBounded_image_of_edist_le_setLIntegral`
-any two of its points have images at distance at most `|ρ| * ∫⁻ θ in Ioo a b, ‖deriv f
-(circleMap ζ ρ θ)‖ₑ`, a finite number.
+/-- *An arc of finite image length has bounded image.* The chord bound applied to the whole arc
+rather than to a sub-arc: by {name}`Set.OrdConnected.isBounded_image_of_edist_le_setLIntegral` any
+two of its points have images at distance at most
+$`|\rho| \cdot \int_{\theta \in (a, b)} \|\operatorname{deriv} f(\operatorname{circleMap}(\zeta, \rho, \theta))\|_e`,
+a finite number.
 
 This is what makes a subsingleton cluster set along the arc an honest limit, the compactness input
-of `TauCeti.exists_tendsto_of_clusterSetOn_subsingleton`. -/
+of {name}`TauCeti.exists_tendsto_of_clusterSetOn_subsingleton`. -/
 theorem isBounded_image_circleMap_image_Ioo_of_lintegral_ne_top (hUo : IsOpen U)
     (hf : DifferentiableOn ℂ f U) (ζ : ℂ) {ρ : ℝ} {a b : ℝ}
     (hmemU : ∀ θ ∈ Ioo a b, circleMap ζ ρ θ ∈ U)
@@ -218,8 +233,8 @@ theorem isBounded_image_circleMap_image_Ioo_of_lintegral_ne_top (hUo : IsOpen U)
 
 /-! ## The cluster sets of an arc of finite image length -/
 
-/-- The case of an angle `θ₀` of the closed arc `Icc a b` of
-`TauCeti.subsingleton_clusterSetOn_circleMap_image_Ioo`. -/
+/-- The case of an angle {lean}`θ₀` of the closed arc {lean}`Icc a b` of
+{forward}`TauCeti.subsingleton_clusterSetOn_circleMap_image_Ioo`. -/
 private theorem subsingleton_clusterSetOn_circleMap_image_Ioo_of_mem_Icc (hUo : IsOpen U)
     (hf : DifferentiableOn ℂ f U) (ζ : ℂ) {ρ : ℝ} {a b θ₀ : ℝ}
     (hab2π : b - a < 2 * π) (hθ₀ : θ₀ ∈ Icc a b)
@@ -261,24 +276,26 @@ private theorem subsingleton_clusterSetOn_circleMap_image_Ioo_of_mem_Icc (hUo : 
   have hmη : m ≤ η / 2 := min_le_left _ _
   linarith
 
-/-- **An arc of finite image length has at most one cluster value at each of its points.** For `f`
-holomorphic on an open set containing the open arc `circleMap ζ ρ '' Ioo a b`, of angular width
-below a full turn and of finite image length, and for any angle `θ₀`, `f` has at most one cluster
-value along the arc at the point `circleMap ζ ρ θ₀`. At a point outside the closure of the arc, and
-for a degenerate arc `a = b`, the cluster set is empty. This is the case of an angle `θ₀` of the
-*closed* arc `Icc a b`, to which the other case reduces.
+/-- *An arc of finite image length has at most one cluster value at each of its points.* For
+{lean}`f` holomorphic on an open set containing the open arc {lean}`circleMap ζ ρ '' Ioo a b`, of
+angular width below a full turn and of finite image length, and for any angle {lean}`θ₀`, {lean}`f`
+has at most one cluster value along the arc at the point {lean}`circleMap ζ ρ θ₀`. At a point
+outside the closure of the arc, and for a degenerate arc $`a = b`, the cluster set is empty. This is
+the case of an angle {lean}`θ₀` of the _closed_ arc {lean}`Icc a b`, to which the other case
+reduces.
 
-The two endpoints `θ₀ = a` and `θ₀ = b` are the case with content; at an interior angle the
-statement is continuity. The angular width restriction is what makes closeness in the plane the same
-as closeness in angle, and it is exactly the requirement that the arc not wrap around the circle: by
-the chord formula `TauCeti.dist_circleMap_eq_two_mul_sin_abs` the chord is
-`2 * |ρ| * sin (|θ - θ₀| / 2)`, which over the angular gaps between `m` and the width `b - a` of the
-arc stays at least its value at one of those two ends, so a point of the arc within
-`2 * |ρ| * min (sin (m / 2)) (sin ((b - a) / 2))` of `circleMap ζ ρ θ₀` is within `m` of `θ₀` in
-angle. Feeding that to the modulus `TauCeti.exists_pos_forall_dist_le_of_lintegral_ne_top` gives the
-Cauchy criterion `TauCeti.subsingleton_clusterSetOn_of_forall_exists`. A radius of either sign
-traces the same circle; at `ρ = 0` the arc is the single point `ζ` and the criterion is immediate,
-no angular control being needed. -/
+The two endpoints $`\theta_0 = a` and $`\theta_0 = b` are the case with content; at an interior
+angle the statement is continuity. The angular width restriction is what makes closeness in the
+plane the same as closeness in angle, and it is exactly the requirement that the arc not wrap around
+the circle: by the chord formula {name}`TauCeti.dist_circleMap_eq_two_mul_sin_abs` the chord is
+$`2 \cdot |\rho| \cdot \sin (|\theta - \theta_0| / 2)`, which over the angular gaps between $`m` and
+the width $`b - a` of the arc stays at least its value at one of those two ends, so a point of the
+arc within {forward_lean}`2 * |ρ| * min (Real.sin (m / 2)) (Real.sin ((b - a) / 2))` of
+{lean}`circleMap ζ ρ θ₀` is within $`m` of {lean}`θ₀` in angle. Feeding that to the modulus
+{name}`TauCeti.exists_pos_forall_dist_le_of_lintegral_ne_top` gives the Cauchy criterion
+{name}`TauCeti.subsingleton_clusterSetOn_of_forall_exists`. A radius of either sign traces the same
+circle; at $`\rho = 0` the arc is the single point {lean}`ζ` and the criterion is immediate, no
+angular control being needed. -/
 theorem subsingleton_clusterSetOn_circleMap_image_Ioo (hUo : IsOpen U)
     (hf : DifferentiableOn ℂ f U) (ζ : ℂ) {ρ : ℝ} {a b θ₀ : ℝ}
     (hab2π : b - a < 2 * π)
@@ -298,29 +315,30 @@ theorem subsingleton_clusterSetOn_circleMap_image_Ioo (hUo : IsOpen U)
     rw [clusterSetOn_eq_iInter, hx]
     exact Set.iInter₂_subset_of_subset ∅ Filter.mem_bot (by simp)
 
-/-- Every angle of the *closed* arc names a point of the closure of the open one: the closure of
-`Ioo a b` is `Icc a b`, and `circleMap ζ ρ` is continuous. -/
+/-- Every angle of the _closed_ arc names a point of the closure of the open one: the closure of
+{lean}`Ioo a b` is {lean}`Icc a b`, and {lean}`circleMap ζ ρ` is continuous. -/
 private lemma circleMap_mem_closure_image_Ioo (ζ : ℂ) (ρ : ℝ) {a b θ₀ : ℝ} (hab : a < b)
     (hθ₀ : θ₀ ∈ Icc a b) : circleMap ζ ρ θ₀ ∈ closure (circleMap ζ ρ '' Ioo a b) :=
   mem_closure_image (continuous_circleMap ζ ρ).continuousAt (by rwa [closure_Ioo hab.ne])
 
-/-- **An arc of finite image length has a limit at each point of its closure.** For every angle
-`θ₀`, `f` converges along the image of the arc `Ioo a b` at `circleMap ζ ρ θ₀`: at a point outside
-the closure of the arc the filter `𝓝[circleMap ζ ρ '' Ioo a b]` is `⊥` and every `v` is a limit, and
-a point of the closure is the image of an angle of `[a, b]`.
+/-- *An arc of finite image length has a limit at each point of its closure.* For every angle
+{lean}`θ₀`, {lean}`f` converges along the image of the arc {lean}`Ioo a b` at
+{lean}`circleMap ζ ρ θ₀`: at a point outside the closure of the arc the filter
+{lean}`𝓝[circleMap ζ ρ '' Ioo a b] (circleMap ζ ρ θ₀)` is {lean}`(⊥ : Filter ℂ)` and every $`v` is a
+limit, and a point of the closure is the image of an angle of $`[a, b]`.
 
-When `a < b` and `circleMap ζ ρ θ₀` lies in the closure of the image of the arc, this is a
+When $`a < b` and {lean}`circleMap ζ ρ θ₀` lies in the closure of the image of the arc, this is a
 genuine limit. The cluster set along the arc is a subsingleton by
-`TauCeti.subsingleton_clusterSetOn_circleMap_image_Ioo`, and it is nonempty because the image of
-the arc is bounded,
-`TauCeti.isBounded_image_circleMap_image_Ioo_of_lintegral_ne_top` — so the map is confined along
-the arc to a compact set, which is the hypothesis of
-`TauCeti.exists_tendsto_of_clusterSetOn_subsingleton`. The two endpoints `θ₀ = a` and `θ₀ = b` are
-the case with content: there the arc is a curve with an honest end. When `a < b` but
-`circleMap ζ ρ θ₀` lies outside that closure, the filter is `⊥` and the convergence is vacuous.
+{name}`TauCeti.subsingleton_clusterSetOn_circleMap_image_Ioo`, and it is nonempty because the image
+of the arc is bounded, {name}`TauCeti.isBounded_image_circleMap_image_Ioo_of_lintegral_ne_top` — so
+the map is confined along the arc to a compact set, which is the hypothesis of
+{name}`TauCeti.exists_tendsto_of_clusterSetOn_subsingleton`. The two endpoints $`\theta_0 = a` and
+$`\theta_0 = b` are the case with content: there the arc is a curve with an honest end. When
+$`a < b` but {lean}`circleMap ζ ρ θ₀` lies outside that closure, the filter is
+{lean}`(⊥ : Filter ℂ)` and the convergence is vacuous.
 
-When `a = b` the arc is empty, the filter `𝓝[∅] (circleMap ζ ρ θ₀)` is `⊥`, and the convergence
-is vacuous: every `v` is a limit. -/
+When $`a = b` the arc is empty, the filter {lean}`𝓝[∅] (circleMap ζ ρ θ₀)` is
+{lean}`(⊥ : Filter ℂ)`, and the convergence is vacuous: every $`v` is a limit. -/
 theorem exists_tendsto_nhdsWithin_circleMap_image_Ioo (hUo : IsOpen U)
     (hf : DifferentiableOn ℂ f U) (ζ : ℂ) {ρ : ℝ} {a b θ₀ : ℝ}
     (hab2π : b - a < 2 * π)
@@ -347,10 +365,10 @@ theorem exists_tendsto_nhdsWithin_circleMap_image_Ioo (hUo : IsOpen U)
   · simp [Ioo_eq_empty_of_le (le_of_not_gt hab)]
 
 
-/-- **The cluster set of an arc of finite image length is a single point.** For a nonempty arc,
-`a < b`, the genuine limit of `TauCeti.exists_tendsto_nhdsWithin_circleMap_image_Ioo` written as a
-cluster set, which is the form a boundary piece described as a union of cluster sets is indexed
-over. The hypothesis `a < b` is needed: for `a = b` the cluster set is empty. -/
+/-- *The cluster set of an arc of finite image length is a single point.* For a nonempty arc,
+$`a < b`, the genuine limit of {name}`TauCeti.exists_tendsto_nhdsWithin_circleMap_image_Ioo` written
+as a cluster set, which is the form a boundary piece described as a union of cluster sets is indexed
+over. The hypothesis $`a < b` is needed: for $`a = b` the cluster set is empty. -/
 theorem exists_clusterSetOn_circleMap_image_Ioo_eq_singleton (hUo : IsOpen U)
     (hf : DifferentiableOn ℂ f U) (ζ : ℂ) {ρ : ℝ} {a b θ₀ : ℝ} (hab : a < b)
     (hab2π : b - a < 2 * π) (hθ₀ : θ₀ ∈ Icc a b)
@@ -364,7 +382,7 @@ theorem exists_clusterSetOn_circleMap_image_Ioo_eq_singleton (hUo : IsOpen U)
 /-! ## The two ends of a circular crosscut -/
 
 /-- The open arc of angles of a genuine circular crosscut lies in the disc: by
-`TauCeti.ball_inter_sphere_eq_circleMap_image_Ioo` it parametrises the crosscut itself. -/
+{name}`TauCeti.ball_inter_sphere_eq_circleMap_image_Ioo` it parametrises the crosscut itself. -/
 private lemma circleMap_mem_ball_of_mem_Ioo (hζ : dist ζ c = r) (hρ : 0 < ρ) (hρr : ρ < 2 * r)
     {θ : ℝ} (hθ : θ ∈ Ioo ((c - ζ).arg - Real.arccos (ρ / (2 * r)))
       ((c - ζ).arg + Real.arccos (ρ / (2 * r)))) :
@@ -374,10 +392,10 @@ private lemma circleMap_mem_ball_of_mem_Ioo (hζ : dist ζ c = r) (hρ : 0 < ρ)
     exact ⟨θ, hθ, rfl⟩
   exact hmem.1
 
-/-- The angular integral of the length density over the arc of a genuine circular crosscut is
-finite as soon as `TauCeti.circleImageLength f (ball c r) ζ ρ` is: the crosscut lies in `ball c r`,
-so the indicator in the definition of the latter is inert along it, and the crosscut spans less
-than a full period. -/
+/-- The angular integral of the length density over the arc of a genuine circular crosscut is finite
+as soon as {lean}`TauCeti.circleImageLength f (ball c r) ζ ρ` is: the crosscut lies in
+{lean}`ball c r`, so the indicator in the definition of the latter is inert along it, and the
+crosscut spans less than a full period. -/
 private lemma lintegral_enorm_deriv_circleMap_ne_top (hζ : dist ζ c = r) (hρ : 0 < ρ)
     (hρr : ρ < 2 * r) (hfin : circleImageLength f (ball c r) ζ ρ ≠ ⊤) :
     ∫⁻ θ in Ioo ((c - ζ).arg - Real.arccos (ρ / (2 * r)))
@@ -411,15 +429,15 @@ private lemma lintegral_enorm_deriv_circleMap_ne_top (hζ : dist ζ c = r) (hρ 
     ((c - ζ).arg - Real.arccos (ρ / (2 * r))), hbig,
     ENNReal.mul_top (ENNReal.ofReal_pos.mpr hρ).ne']
 
-/-- **A circular crosscut of finite image length has at most one cluster value at each point.**
-This is `TauCeti.subsingleton_clusterSetOn_circleMap_image_Ioo` at the arc description of
-`Conformal/Crosscut/Endpoints.lean`: a genuine circular crosscut is the open arc of angles within
-`arccos (ρ / (2 * r))` of `arg (c - ζ)`, of angular width below `π`, and its closure adds exactly
-the two angles at the ends. At a point outside that closure, and for an empty crosscut, the
-cluster set is empty.
+/-- *A circular crosscut of finite image length has at most one cluster value at each point.* This
+is {name}`TauCeti.subsingleton_clusterSetOn_circleMap_image_Ioo` at the arc description of
+{module}`TauCeti.Analysis.Complex.Conformal.Crosscut.Endpoints`: a genuine circular crosscut is the
+open arc of angles within $`\operatorname{arccos}(\rho / (2 \cdot r))` of {lean}`arg (c - ζ)`, of
+angular width below $`\pi`, and its closure adds exactly the two angles at the ends. At a point
+outside that closure, and for an empty crosscut, the cluster set is empty.
 
-The two endpoints, where `e ∈ sphere c r ∩ sphere ζ ρ`, are the case with content. Neither
-injectivity of `f` nor any hypothesis on its image is used. -/
+The two endpoints, where {lean}`e ∈ sphere c r ∩ sphere ζ ρ`, are the case with content. Neither
+injectivity of {lean}`f` nor any hypothesis on its image is used. -/
 theorem subsingleton_clusterSetOn_ball_inter_sphere (hζ : dist ζ c = r)
     (hf : DifferentiableOn ℂ f (ball c r))
     (hfin : circleImageLength f (ball c r) ζ ρ ≠ ⊤) {e : ℂ} :
@@ -450,14 +468,14 @@ theorem subsingleton_clusterSetOn_ball_inter_sphere (hζ : dist ζ c = r)
     rw [clusterSetOn_eq_iInter, hcl]
     exact Set.iInter₂_subset_of_subset ∅ Filter.mem_bot (by simp)
 
-/-- **A circular crosscut of finite image length has a limit at each point.** This is
-`TauCeti.exists_tendsto_nhdsWithin_circleMap_image_Ioo` at the arc description of
-`Conformal/Crosscut/Endpoints.lean`. For an empty crosscut, or at a point outside the closure of the
-crosscut, the filter `𝓝[ball c r ∩ sphere ζ ρ] e` is `⊥` and the convergence is vacuous: every `v`
-is a limit.
+/-- *A circular crosscut of finite image length has a limit at each point.* This is
+{name}`TauCeti.exists_tendsto_nhdsWithin_circleMap_image_Ioo` at the arc description of
+{module}`TauCeti.Analysis.Complex.Conformal.Crosscut.Endpoints`. For an empty crosscut, or at a
+point outside the closure of the crosscut, the filter {lean}`𝓝[ball c r ∩ sphere ζ ρ] e` is
+{lean}`(⊥ : Filter ℂ)` and the convergence is vacuous: every $`v` is a limit.
 
-At the two endpoints of a nonempty crosscut, where `e ∈ sphere c r ∩ sphere ζ ρ` and `0 < ρ`,
-this is the statement that the image crosscut is a curve with two honest ends. -/
+At the two endpoints of a nonempty crosscut, where {lean}`e ∈ sphere c r ∩ sphere ζ ρ` and
+$`0 < \rho`, this is the statement that the image crosscut is a curve with two honest ends. -/
 theorem exists_tendsto_nhdsWithin_ball_inter_sphere (hζ : dist ζ c = r)
     (hf : DifferentiableOn ℂ f (ball c r))
     (hfin : circleImageLength f (ball c r) ζ ρ ≠ ⊤) {e : ℂ} :
@@ -484,11 +502,11 @@ theorem exists_tendsto_nhdsWithin_ball_inter_sphere (hζ : dist ζ c = r)
     (by linarith [Real.pi_pos]) (fun _ hθ => circleMap_mem_ball_of_mem_Ioo hζ hρ hρr hθ)
     (lintegral_enorm_deriv_circleMap_ne_top hζ hρ hρr hfin)
 
-/-- **The end of a circular crosscut of finite image length is a single point.** This is
-`TauCeti.exists_clusterSetOn_circleMap_image_Ioo_eq_singleton` at the arc description of
-`Conformal/Crosscut/Endpoints.lean`, and it is the form
-`TauCeti.frontier_inter_closure_image_inter_sphere_eq_biUnion_clusterSetOn` of
-`Conformal/Crosscut/Image.lean` indexes the boundary piece over. -/
+/-- *The end of a circular crosscut of finite image length is a single point.* This is
+{name}`TauCeti.exists_clusterSetOn_circleMap_image_Ioo_eq_singleton` at the arc description of
+{module}`TauCeti.Analysis.Complex.Conformal.Crosscut.Endpoints`, and it is the form
+{name}`TauCeti.frontier_inter_closure_image_inter_sphere_eq_biUnion_clusterSetOn` of
+{module}`TauCeti.Analysis.Complex.Conformal.Crosscut.Image` indexes the boundary piece over. -/
 theorem exists_clusterSetOn_ball_inter_sphere_eq_singleton (hζ : dist ζ c = r) (hρ : 0 < ρ)
     (hρr : ρ < 2 * r) (hf : DifferentiableOn ℂ f (ball c r))
     (hfin : circleImageLength f (ball c r) ζ ρ ≠ ⊤) {e : ℂ}
@@ -503,17 +521,17 @@ theorem exists_clusterSetOn_ball_inter_sphere_eq_singleton (hζ : dist ζ c = r)
     (by linarith [Real.pi_pos]) hθ₀ (fun _ hθ => circleMap_mem_ball_of_mem_Ioo hζ hρ hρr hθ)
     (lintegral_enorm_deriv_circleMap_ne_top hζ hρ hρr hfin)
 
-/-- **The two ends of a circular crosscut of finite image length are two points.** The union of the
-cluster sets of `f` at the two endpoints of the crosscut is a pair. That union is the term
-`Conformal/Crosscut/Image.lean` adjoins to the image crosscut to write
-`closure (f '' (ball c r ∩ sphere ζ ρ))`, under exactly the hypotheses assumed here; that
+/-- *The two ends of a circular crosscut of finite image length are two points.* The union of the
+cluster sets of {lean}`f` at the two endpoints of the crosscut is a pair. That union is the term
+{module}`TauCeti.Analysis.Complex.Conformal.Crosscut.Image` adjoins to the image crosscut to write
+{lean}`closure (f '' (ball c r ∩ sphere ζ ρ))`, under exactly the hypotheses assumed here; that
 decomposition is a union, not a disjoint one, so nothing here says the pair misses the image
 crosscut. The other description of the union in that file, as the piece of
-`frontier (f '' ball c r)` the image crosscut clings to, is *not* available here: it asks `f` to be
-injective on `ball c r`, which makes `f '' ball c r` open and hence disjoint from its own
-frontier. Adding that hypothesis is
-`TauCeti.exists_frontier_inter_closure_image_ball_inter_sphere_eq_pair` of
-`Conformal/Crosscut/BoundaryEnds.lean`.
+{lean}`frontier (f '' ball c r)` the image crosscut clings to, is _not_ available here: it asks
+{lean}`f` to be injective on {lean}`ball c r`, which makes {lean}`f '' ball c r` open and hence
+disjoint from its own frontier. Adding that hypothesis is
+{name (scope := "TauCeti.Analysis.Complex.Conformal.Crosscut.BoundaryEnds")}`TauCeti.exists_frontier_inter_closure_image_ball_inter_sphere_eq_pair`
+of {module -checked}`TauCeti.Analysis.Complex.Conformal.Crosscut.BoundaryEnds`.
 
 Nothing is claimed about the two points: they may coincide, an image crosscut being free to close
 up. What a boundary-correspondence argument needs of them is that they are points at all, so that
@@ -538,15 +556,16 @@ theorem exists_biUnion_clusterSetOn_ball_inter_sphere_eq_pair (hζ : dist ζ c =
     exists_clusterSetOn_ball_inter_sphere_eq_singleton hζ hρ hρr hf hfin (hsub _ hq)
   exact ⟨u, v, by rw [hpair, biUnion_pair, hu, hv, singleton_union]⟩
 
-/-- **The closure of an image crosscut of finite length is the image crosscut together with two
-points.** `Conformal/Crosscut/Image.lean` writes that closure as the image crosscut together with
-the cluster sets at the two endpoints, and
-`TauCeti.exists_biUnion_clusterSetOn_ball_inter_sphere_eq_pair` collapses those to a pair.
+/-- *The closure of an image crosscut of finite length is the image crosscut together with two
+points.* {module}`TauCeti.Analysis.Complex.Conformal.Crosscut.Image` writes that closure as the
+image crosscut together with the cluster sets at the two endpoints, and
+{name}`TauCeti.exists_biUnion_clusterSetOn_ball_inter_sphere_eq_pair` collapses those to a pair.
 
 Which two points they are is not recorded here; the sharper statement that they are exactly the
-points where the closed image crosscut meets `frontier (f '' ball c r)` is
-`TauCeti.exists_frontier_inter_closure_image_ball_inter_sphere_eq_pair` in
-`Conformal/Crosscut/BoundaryEnds.lean`, which asks injectivity of `f` in addition. -/
+points where the closed image crosscut meets {lean}`frontier (f '' ball c r)` is
+{name (scope := "TauCeti.Analysis.Complex.Conformal.Crosscut.BoundaryEnds")}`TauCeti.exists_frontier_inter_closure_image_ball_inter_sphere_eq_pair`
+in {module -checked}`TauCeti.Analysis.Complex.Conformal.Crosscut.BoundaryEnds`, which asks
+injectivity of {lean}`f` in addition. -/
 theorem exists_closure_image_ball_inter_sphere_eq_insert (hζ : dist ζ c = r) (hρ : 0 < ρ)
     (hρr : ρ < 2 * r) (hf : DifferentiableOn ℂ f (ball c r))
     (hfin : circleImageLength f (ball c r) ζ ρ ≠ ⊤) :

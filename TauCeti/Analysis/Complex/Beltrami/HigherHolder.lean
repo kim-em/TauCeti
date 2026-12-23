@@ -14,44 +14,51 @@ import TauCeti.Analysis.Calculus.ApproximatesLinearOn.Basic
 import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
 import TauCeti.Analysis.Complex.Pompeiu.Pointwise
 import TauCeti.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Beltrami equation with small `C^{k,α}` coefficient
+# The Beltrami equation with small $`C^{k,\alpha}` coefficient
 
-Let `k : ℕ`, `0 < α < 1`, and let `μ` be a bounded `C^{k,α}` function on `ℂ` vanishing off the
-closed disc `closedBall c r`. This file solves the Beltrami equation `\bar∂ψ = μ ∂ψ` when the
-`C^{k,α}` norm of `μ` is small, with a solution `ψ` of class `C^{k+1,α}` on the disc that is
-`C^{k+1}`-close to the identity there.
+Let $`k : \mathbb{N}`, $`0 < \alpha < 1`, and let $`\mu` be a bounded $`C^{k,\alpha}` function on
+$`\mathbb{C}` vanishing off the closed disc $`\operatorname{closedBall}(c, r)`. This file solves the
+Beltrami equation $`\bar\partial\psi = \mu\, \partial\psi` when the $`C^{k,\alpha}` norm of $`\mu`
+is small, with a solution $`\psi` of class $`C^{k+1,\alpha}` on the disc that is $`C^{k+1}`-close to
+the identity there.
 
-The solution is `ψ = z + T h`, where `T` is the Cauchy transform and the source `h` is the fixed
-point of `h = μ (1 + B h)`, with `B = ∂ T` the Beurling operator. The contraction runs on the Banach
-space of `C^{k,α}` data supported in the disc (`TauCeti.isClosed_supportedCkHolderSubmodule`).
-The Beurling operator `TauCeti.beurlingCkCLM` takes such data to the `C^{k,α}` fields of `B h`
-on a larger disc. Multiplying by a fixed smooth cutoff turns them into an element of the global
-space `CkHolderSpace k α ℂ ℂ`, and multiplying by `μ` with `ContinuousLinearMap.compCkHolder₂`
-gives the linear part `h ↦ μ χ B h` of the fixed-point map, whose operator norm is a fixed multiple
-of `‖μ‖`. The Neumann series (`ContinuousLinearMap.exists_add_apply_eq_of_norm_lt_one`) then gives
-the source. The cutoff and the linear part are private to this file: they depend on a cutoff
-chosen for this proof.
+The solution is $`\psi = z + T h`, where $`T` is the Cauchy transform and the source $`h` is the
+fixed point of $`h = \mu (1 + B h)`, with $`B = \partial T` the Beurling operator. The contraction
+runs on the Banach space of $`C^{k,\alpha}` data supported in the disc
+({name}`TauCeti.isClosed_supportedCkHolderSubmodule`). The Beurling operator
+{name}`TauCeti.beurlingCkCLM` takes such data to the $`C^{k,\alpha}` fields of $`B h` on a larger
+disc. Multiplying by a fixed smooth cutoff turns them into an element of the global space
+{forward_lean (ns := TauCeti.Beltrami)}`CkHolderSpace k α ℂ ℂ`, and multiplying by $`\mu` with
+{name}`ContinuousLinearMap.compCkHolder₂` gives the linear part $`h \mapsto \mu \chi B h` of the
+fixed-point map, whose operator norm is a fixed multiple of $`\|\mu\|`. The Neumann series
+({name}`ContinuousLinearMap.exists_add_apply_eq_of_norm_lt_one`) then gives the source. The cutoff
+and the linear part are private to this file: they depend on a cutoff chosen for this proof.
 
 ## Main results
 
-* `TauCeti.exists_ckHolder_conjWirtingerDeriv_eq_mul_wirtingerDeriv`: for `‖μ‖` below a threshold
-  depending only on `k`, `α`, `c` and `r`, there is a supported source `h` with `‖h‖ ≤ 2 ‖μ‖`
-  such that `ψ = z + T h` is globally `C^{k+1}`, solves `\bar∂ψ = μ ∂ψ` on `ℂ`, has derivatives of
-  `T h` through order `k + 1` bounded by `C ‖μ‖` on the disc, has `D^{k+1} ψ` `α`-Hölder with
-  constant `C ‖μ‖` there, and has an invertible strict derivative at every point of the disc.
-* `TauCeti.exists_pos_lipschitzOnWith_ckHolder_beltrami_source`: on a fixed small ball of supported
-  coefficients `μ`, there are sources `h μ` with `‖h μ‖ ≤ 2 ‖μ‖` such that `ψ = z + T (h μ)` is
-  `C^{k+1}` and solves `\bar∂ψ = h μ` and the Beltrami equation `\bar∂ψ = μ ∂ψ` on `ℂ`. The
-  sources and the chart corrections `T (h μ)` depend Lipschitz continuously on `μ`, including the
-  derivative and top-order Hölder bounds for differences on the closed disc.
+* {forward}`TauCeti.exists_ckHolder_conjWirtingerDeriv_eq_mul_wirtingerDeriv`: for $`\|\mu\|` below
+  a threshold depending only on $`k`, $`\alpha`, $`c` and $`r`, there is a supported source $`h`
+  with $`\|h\| \le 2 \|\mu\|` such that $`\psi = z + T h` is globally $`C^{k+1}`, solves
+  $`\bar\partial\psi = \mu\, \partial\psi` on $`\mathbb{C}`, has derivatives of $`T h` through order
+  $`k + 1` bounded by $`C \|\mu\|` on the disc, has $`D^{k+1} \psi` $`\alpha`-Hölder with constant
+  $`C \|\mu\|` there, and has an invertible strict derivative at every point of the disc.
+* {forward}`TauCeti.exists_pos_lipschitzOnWith_ckHolder_beltrami_source`: on a fixed small ball of
+  supported coefficients $`\mu`, there are sources $`h \mu` with $`\|h \mu\| \le 2 \|\mu\|` such
+  that $`\psi = z + T (h \mu)` is $`C^{k+1}` and solves $`\bar\partial\psi = h \mu` and the Beltrami
+  equation $`\bar\partial\psi = \mu\, \partial\psi` on $`\mathbb{C}`. The sources and the chart
+  corrections $`T (h \mu)` depend Lipschitz continuously on $`\mu`, including the derivative and
+  top-order Hölder bounds for differences on the closed disc.
 
 ## References
 
-* L. V. Ahlfors, *Lectures on Quasiconformal Mappings*, 2nd ed., AMS University Lecture Series
-  **38**, 2006, Chapter V.
-* I. N. Vekua, *Generalized Analytic Functions*, Pergamon, 1962, Chapters I–II.
+* L. V. Ahlfors, _Lectures on Quasiconformal Mappings_, 2nd ed., AMS University Lecture Series
+  *38*, 2006, Chapter V.
+* I. N. Vekua, _Generalized Analytic Functions_, Pergamon, 1962, Chapters I–II.
 -/
 
 public noncomputable section
@@ -61,14 +68,14 @@ open scoped NNReal ContDiff BoundedContinuousFunction
 
 namespace TauCeti
 
-/-- Shortcut instance for bounded continuous fields of `n`-multilinear maps on `ℂ`, as in
-`TauCeti.beurlingCkCLM`. It is local, and no public statement mentions it. -/
+/-- Shortcut instance for bounded continuous fields of {lean}`n`-multilinear maps on $`\mathbb{C}`,
+as in {name}`TauCeti.beurlingCkCLM`. It is local, and no public statement mentions it. -/
 private local instance instNormedAddCommGroupBoundedContinuousFunction {X : Type*}
     [TopologicalSpace X] (n : ℕ) : NormedAddCommGroup (X →ᵇ (ℂ [×n]→L[ℝ] ℂ)) :=
   inferInstance
 
-/-- Shortcut instance for bounded continuous fields of `n`-multilinear maps on `ℂ`. It is local
-for the same reason. -/
+/-- Shortcut instance for bounded continuous fields of {lean}`n`-multilinear maps on $`\mathbb{C}`.
+It is local for the same reason. -/
 private local instance instNormedSpaceBoundedContinuousFunction {X : Type*} [TopologicalSpace X]
     (n : ℕ) : NormedSpace ℝ (X →ᵇ (ℂ [×n]→L[ℝ] ℂ)) :=
   inferInstance
@@ -77,8 +84,8 @@ namespace Beltrami
 
 variable {k : ℕ} {α : ℝ≥0} {c : ℂ} {r : ℝ}
 
-/-- The fixed cutoff: a smooth bump equal to one on `closedBall c (r + 1)` and vanishing off
-`ball c (r + 2)`. -/
+/-- The fixed cutoff: a smooth bump equal to one on {lean}`closedBall c (r + 1)` and vanishing off
+{lean}`ball c (r + 2)`. -/
 private def bump (c : ℂ) (hr : 0 ≤ r) : ContDiffBump c :=
   ⟨r + 1, r + 2, by linarith, by linarith⟩
 
@@ -88,7 +95,7 @@ private theorem exists_bound_bump (c : ℂ) (hr : 0 ≤ r) (n : ℕ) :
     (bump c hr).hasCompactSupport.exists_bound_iteratedFDeriv (bump c hr).contDiff n
   exact ⟨⟨C, hC0⟩, hC⟩
 
-/-- A common bound for the derivatives of the cutoff through order `n`. -/
+/-- A common bound for the derivatives of the cutoff through order {lean}`n`. -/
 private def bumpBound (c : ℂ) (hr : 0 ≤ r) (n : ℕ) : ℝ≥0 :=
   (exists_bound_bump c hr n).choose
 
@@ -180,10 +187,11 @@ private theorem cutoffBeurling_apply_of_notMem
     simp only [bump, mem_closedBall, not_le] at hx ⊢
     linarith), zero_smul]
 
-/-- **The cut-off Beurling operator on supported `C^{k,α}` data.** For `0 < α < 1` and `0 ≤ r`,
-it sends `C^{k,α}` data `h` supported in `closedBall c r` to `χ B h ∈ C^{k,α}(ℂ)`, where
-`B h = ∂ (T h)` is the Beurling transform and `χ` is a fixed smooth cutoff, equal to one on
-`closedBall c (r + 1)` and vanishing off `ball c (r + 2)`. It is real linear and bounded. -/
+/-- *The cut-off Beurling operator on supported $`C^{k,\alpha}` data.* For $`0 < \alpha < 1` and
+$`0 \le r`, it sends $`C^{k,\alpha}` data $`h` supported in {lean}`closedBall c r` to
+$`\chi B h \in C^{k,\alpha}(\mathbb{C})`, where $`B h = \partial (T h)` is the Beurling transform
+and $`\chi` is a fixed smooth cutoff, equal to one on {lean}`closedBall c (r + 1)` and vanishing off
+{lean}`ball c (r + 2)`. It is real linear and bounded. -/
 private def cutoffBeurlingCkCLM (k : ℕ) (hα : 0 < α) (hα1 : α < 1) (hr : 0 ≤ r) :
     supportedCkHolderSubmodule (E := ℂ) (F := ℂ) k α (closedBall c r) →L[ℝ]
       CkHolderSpace k α ℂ ℂ :=
@@ -208,7 +216,7 @@ private theorem cutoffBeurlingCkCLM_apply'
     cutoffBeurlingCkCLM k hα hα1 hr h = cutoffBeurling hα hα1 hr h :=
   LinearMap.mkContinuous_apply _ _ _ h
 
-/-- On `closedBall c (r + 1)` the cut-off Beurling operator is the Beurling transform. -/
+/-- On {lean}`closedBall c (r + 1)` the cut-off Beurling operator is the Beurling transform. -/
 private theorem cutoffBeurlingCkCLM_apply_of_mem
     (h : supportedCkHolderSubmodule (E := ℂ) (F := ℂ) k α (closedBall c r)) {z : ℂ}
     (hz : z ∈ closedBall c (r + 1)) :
@@ -217,10 +225,10 @@ private theorem cutoffBeurlingCkCLM_apply_of_mem
   rw [cutoffBeurlingCkCLM_apply', cutoffBeurling_apply, (bump c hr).one_of_mem_closedBall hz,
     one_smul]
 
-/-- **The linear part of the Beltrami fixed-point map on `C^{k,α}` data.** For a coefficient
-`μ` in the supported space, it is `h ↦ μ χ B h`, the product of `μ` with the cut-off Beurling
-operator `TauCeti.Beltrami.cutoffBeurlingCkCLM`. It stays in the space of data supported in
-`closedBall c r` because `μ` vanishes off that disc. -/
+/-- *The linear part of the Beltrami fixed-point map on $`C^{k,\alpha}` data.* For a coefficient
+{lean}`μ` in the supported space, it is $`h \mapsto \mu \chi B h`, the product of {lean}`μ` with the
+cut-off Beurling operator {name}`TauCeti.Beltrami.cutoffBeurlingCkCLM`. It stays in the space of
+data supported in {lean}`closedBall c r` because {lean}`μ` vanishes off that disc. -/
 private def beltramiCkOperator (k : ℕ) (hα : 0 < α) (hα1 : α < 1) (hr : 0 ≤ r)
     (μ : supportedCkHolderSubmodule (E := ℂ) (F := ℂ) k α (closedBall c r)) :
     supportedCkHolderSubmodule (E := ℂ) (F := ℂ) k α (closedBall c r) →L[ℝ]
@@ -231,8 +239,8 @@ private def beltramiCkOperator (k : ℕ) (hα : 0 < α) (hα1 : α < 1) (hr : 0 
       intro x hx
       simp [mem_supportedCkHolderSubmodule_iff.mp μ.property x hx]
 
-/-- The Beltrami operator is pointwise `μ ∂ (T h)`: on `closedBall c r` the cutoff is one, and
-off it `μ` vanishes. -/
+/-- The Beltrami operator is pointwise $`\mu \partial (T h)`: on {lean}`closedBall c r` the cutoff
+is one, and off it {lean}`μ` vanishes. -/
 private theorem beltramiCkOperator_apply
     (μ h : supportedCkHolderSubmodule (E := ℂ) (F := ℂ) k α (closedBall c r)) (z : ℂ) :
     (beltramiCkOperator k hα hα1 hr μ h : CkHolderSpace k α ℂ ℂ) z =
@@ -246,7 +254,7 @@ private theorem beltramiCkOperator_apply
       (closedBall_subset_closedBall (by linarith) hz)]
   · rw [hμh, mem_supportedCkHolderSubmodule_iff.mp μ.property z hz, zero_mul, zero_mul]
 
-/-- The operator norm of the Beltrami operator is at most a fixed multiple of `‖μ‖`. -/
+/-- The operator norm of the Beltrami operator is at most a fixed multiple of $`\|\mu\|`. -/
 private theorem norm_beltramiCkOperator_le
     (μ : supportedCkHolderSubmodule (E := ℂ) (F := ℂ) k α (closedBall c r)) :
     ‖beltramiCkOperator k hα hα1 hr μ‖ ≤
@@ -280,8 +288,9 @@ end Beltrami
 
 variable {k : ℕ} {α : ℝ≥0} {c : ℂ} {r : ℝ}
 
-/-- The source of the Beltrami solution: a supported `h` with `‖h‖ ≤ 2 ‖μ‖` and
-`h = μ (1 + ∂ (T h))` on `ℂ`, when the Beltrami operator of `μ` has norm at most `1 / 4`. -/
+/-- The source of the Beltrami solution: a supported $`h` with $`\|h\| \le 2 \|\mu\|` and
+$`h = \mu (1 + \partial (T h))` on $`\mathbb{C}`, when the Beltrami operator of {lean}`μ` has norm
+at most $`1 / 4`. -/
 private theorem exists_source (hα : 0 < α) (hα1 : α < 1) (hr : 0 ≤ r)
     (μ : supportedCkHolderSubmodule (E := ℂ) (F := ℂ) k α (closedBall c r))
     (hA : ‖Beltrami.beltramiCkOperator k hα hα1 hr μ‖ ≤ 4⁻¹) :
@@ -333,9 +342,10 @@ private theorem norm_sub_beltrami_sources_le (hα : 0 < α) (hα1 : α < 1) (hr 
   rw [← hsub] at h
   linarith
 
-/-- Regularity of `T h` for a supported `C^{k,α}` source: it is globally `C^{k+1}` with
-`\bar∂ T h = h`, and on the disc its derivatives through order `k + 1` and the Hölder constant of
-its derivative of order `k + 1` are bounded by the norm of `TauCeti.cauchyTransformCkCLM h`. -/
+/-- Regularity of $`T h` for a supported $`C^{k,\alpha}` source: it is globally $`C^{k+1}` with
+$`\bar\partial T h = h`, and on the disc its derivatives through order $`k + 1` and the Hölder
+constant of its derivative of order $`k + 1` are bounded by the norm of
+{lean}`TauCeti.cauchyTransformCkCLM (F := ℂ) (c := c) k hα hα1 hr hr h`. -/
 private theorem cauchyTransform_regularity (hα : 0 < α) (hα1 : α < 1) (hr : 0 ≤ r)
     (h : supportedCkHolderSubmodule (E := ℂ) (F := ℂ) k α (closedBall c r)) :
     let T := cauchyTransform (h : CkHolderSpace k α ℂ ℂ)
@@ -429,8 +439,8 @@ private theorem cauchyTransform_sub_regularity (hα : 0 < α) (hα1 : α < 1) (h
       (hsupp g)] at hjet hholder
   exact ⟨hjet, hholder⟩
 
-/-- A ball of coefficients on which the Beltrami contraction has constant at most `1 / 4` and the
-Cauchy corrections of the sources are at most `1 / 2`. -/
+/-- A ball of coefficients on which the Beltrami contraction has constant at most $`1 / 4` and the
+Cauchy corrections of the sources are at most $`1 / 2`. -/
 private theorem exists_pos_small_coefficient (hα : 0 < α) (hα1 : α < 1) (hr : 0 ≤ r) :
     ∃ δ > 0, ∀ μ ∈ ball (0 : supportedCkHolderSubmodule (E := ℂ) (F := ℂ) k α (closedBall c r)) δ,
       (k + 7) * 2 ^ k * ‖Beltrami.cutoffBeurlingCkCLM (c := c) k hα hα1 hr‖ * ‖μ‖ ≤ 4⁻¹ ∧
@@ -446,13 +456,14 @@ private theorem exists_pos_small_coefficient (hα : 0 < α) (hα1 : α < 1) (hr 
   have h2 := mul_nonneg D.opNorm_nonneg (norm_nonneg μ)
   exact ⟨by nlinarith [norm_nonneg μ], by nlinarith [norm_nonneg μ]⟩
 
-/-- **Lipschitz dependence for the Beltrami contraction.** On a small ball of `C^{k,α}`
-coefficients `μ` supported in a fixed closed disc, there are sources `h μ`, supported in the disc
-with `‖h μ‖ ≤ 2 ‖μ‖`, such that `ψ = z + T (h μ)`, with `T` the Cauchy transform, is globally
-`C^{k+1}` and satisfies `\bar∂ψ = h μ` and the Beltrami equation `\bar∂ψ = μ ∂ψ` on `ℂ`.
-The map `μ ↦ h μ` has Lipschitz constant `2`. On the disc the corrections `T (h μ)` have uniform
-derivative and top-order Hölder bounds through order `k + 1`, both individually and for
-differences, and the solutions `ψ` are injective with invertible strict derivatives there. -/
+/-- *Lipschitz dependence for the Beltrami contraction.* On a small ball of $`C^{k,\alpha}`
+coefficients $`\mu` supported in a fixed closed disc, there are sources $`h \mu`, supported in the
+disc with $`\|h \mu\| \le 2 \|\mu\|`, such that $`\psi = z + T (h \mu)`, with $`T` the Cauchy
+transform, is globally $`C^{k+1}` and satisfies $`\bar\partial\psi = h \mu` and the Beltrami
+equation $`\bar\partial\psi = \mu\, \partial\psi` on $`\mathbb{C}`. The map $`\mu \mapsto h \mu` has
+Lipschitz constant $`2`. On the disc the corrections $`T (h \mu)` have uniform derivative and
+top-order Hölder bounds through order $`k + 1`, both individually and for differences, and the
+solutions $`\psi` are injective with invertible strict derivatives there. -/
 theorem exists_pos_lipschitzOnWith_ckHolder_beltrami_source
     (k : ℕ) (hα : 0 < α) (hα1 : α < 1) (c : ℂ) (r : ℝ) :
     let S := supportedCkHolderSubmodule (E := ℂ) (F := ℂ) k α (closedBall c r)
@@ -526,20 +537,23 @@ theorem exists_pos_lipschitzOnWith_ckHolder_beltrami_source
       push_cast
       exact hbound
 
-/-- **The Beltrami equation with small `C^{k,α}` coefficient.** Let `k : ℕ` and `0 < α < 1`.
-There are `δ > 0` and `C` such that every bounded `C^{k,α}` function `μ` vanishing off
-`closedBall c r` with `‖μ‖ < δ` admits a source `h`, `C^{k,α}` and vanishing off the disc with
-`‖h‖ ≤ 2 ‖μ‖`, for which `ψ(w) = w + T h(w)`, with `T` the Cauchy transform,
+/-- *The Beltrami equation with small $`C^{k,\alpha}` coefficient.* Let $`k : \mathbb{N}` and
+$`0 < \alpha < 1`. There are $`\delta > 0` and $`C` such that every bounded $`C^{k,\alpha}` function
+$`\mu` vanishing off {lean}`closedBall c r` with $`\|\mu\| < \delta` admits a source $`h`,
+$`C^{k,\alpha}` and vanishing off the disc with $`\|h\| \le 2 \|\mu\|`, for which
+$`\psi(w) = w + T h(w)`, with $`T` the Cauchy transform,
 
-* is globally `C^{k+1}`, with `\bar∂ψ = h`;
-* solves the Beltrami equation `\bar∂ψ = μ ∂ψ` on `ℂ`;
-* differs from the identity by `T h`, whose derivatives of orders through `k + 1` are bounded by
-  `C ‖μ‖` on the disc; in particular its real derivative is within `C ‖μ‖` of the identity there;
-* has `α`-Hölder derivative of order `k + 1` on the disc, with constant `C ‖μ‖`;
+* is globally $`C^{k+1}`, with $`\bar\partial\psi = h`;
+* solves the Beltrami equation $`\bar\partial\psi = \mu\, \partial\psi` on $`\mathbb{C}`;
+* differs from the identity by $`T h`, whose derivatives of orders through $`k + 1` are bounded by
+  $`C \|\mu\|` on the disc; in particular its real derivative is within $`C \|\mu\|` of the identity
+  there;
+* has {lean}`α`-Hölder derivative of order $`k + 1` on the disc, with constant $`C \|\mu\|`;
 * has an invertible strict derivative at every point of the disc.
 
-The case `k = 0`, stated on the bounded Hölder space `HolderSpace α ℂ ℂ`, is
-`TauCeti.exists_conjWirtingerDeriv_eq_mul_wirtingerDeriv`. -/
+The case $`k = 0`, stated on the bounded Hölder space {lean}`HolderSpace α ℂ ℂ`, is
+{name (scope := "TauCeti.Analysis.Complex.Beltrami.Holder")}`TauCeti.exists_conjWirtingerDeriv_eq_mul_wirtingerDeriv`.
+-/
 theorem exists_ckHolder_conjWirtingerDeriv_eq_mul_wirtingerDeriv (k : ℕ) (hα : 0 < α)
     (hα1 : α < 1) (c : ℂ) (r : ℝ) :
     ∃ δ > 0, ∃ C : ℝ≥0, ∀ μ ∈ supportedCkHolderSubmodule (E := ℂ) (F := ℂ) k α (closedBall c r),

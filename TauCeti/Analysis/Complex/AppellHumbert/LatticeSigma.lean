@@ -14,75 +14,92 @@ import TauCeti.Algebra.Ring.Periodic
 import TauCeti.Analysis.Complex.AppellHumbert.BasePoints
 import TauCeti.Analysis.Complex.AppellHumbert.Frobenius
 import TauCeti.Analysis.SpecialFunctions.Elliptic.Period.Pair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Theta functions of one variable and the sigma function of a lattice
 
-Let `Λ ⊂ ℂ` be a lattice with Hermitian form `H` and Riemann form `E = Im H`
-(`ZLattice.hermitianForm`), and let `χ` be an Appell–Humbert multiplier for `H`. The theta
-functions of degree `m` for `χ` are the elements of `Th_m(Λ, χ)`, the theta space of the datum
-`m • ZLattice.appellHumbertData Λ χ hχ`.
+Let $`\Lambda \subset \mathbb{C}` be a lattice with Hermitian form $`H` and Riemann form
+$`E = \operatorname{Im} H` ({name}`ZLattice.hermitianForm`), and let $`\chi` be an Appell–Humbert
+multiplier for $`H`. The theta functions of degree $`m` for $`\chi` are the elements of
+$`\operatorname{Th}_m(\Lambda, \chi)`, the theta space of the datum $`m \cdot`
+{name}`ZLattice.appellHumbertData` of Λ, χ and the proof hχ.
 
-* **Dimension.** The lattice is its own dual for `E`
-  (`ZLattice.mem_of_forall_im_hermitianForm_eq_intCast`), so the dual of `Λ` for `m E` is
-  `m⁻¹ Λ` (`ZLattice.mem_dualSubmodule_riemannForm_nsmul_appellHumbertData_iff`), of index `m²`.
-  Frobenius' dimension formula then gives `dim Th_m(Λ, χ) = m` for `m ≥ 1`
-  (`ZLattice.finrank_thetaSpace_nsmul_appellHumbertData`).
-* **Zeros.** For a period pair `L` with lattice `Λ` and a nonzero `f ∈ Th_1(Λ, χ)` with
-  `f (0) = 0`, the function `℘ f²`, extended to `Λ` by `f′ (l)²` (`PeriodPair.weierstrassPMulSq`),
-  is entire and lies in `Th_2(Λ, χ)`; with `f²` it spans that space of dimension two
-  (`PeriodPair.thetaSpace_two_eq_span_weierstrassPMulSq`). Since `Th_2(Λ, χ)` has no base
-  point, the zeros of `f` are exactly the points of `Λ`
-  (`ZLattice.apply_eq_zero_iff_mem_of_mem_thetaSpace`) and they are simple
-  (`ZLattice.deriv_ne_zero_of_mem_thetaSpace`).
-* **The sigma function.** The sigma function `σ_Λ` of the lattice is the reduced sigma function
-  `PeriodPair.reducedSigma`, an element of `Th_1(Λ, ε)` with derivative `1` at `0`
-  (`PeriodPair.reducedSigma_mem_thetaSpace_sigmaSignData`, `PeriodPair.deriv_reducedSigma_zero`).
-  As `Th_1(Λ, ε)` is a line (`ZLattice.finrank_thetaSpace_sigmaSignData`), every element of it is
-  a multiple of `σ_Λ` (`PeriodPair.eq_deriv_smul_reducedSigma_of_mem_thetaSpace_sigmaSignData`),
-  so `σ_Λ` is the only element with derivative `1` at `0`
-  (`PeriodPair.eq_reducedSigma_of_mem_thetaSpace_sigmaSignData`), and every element is odd
-  (`ZLattice.apply_neg_of_mem_thetaSpace_sigmaSignData`). The addition and duplication formulas
-  of `σ_Λ` are `PeriodPair.reducedSigma_add_mul_reducedSigma_sub` and
-  `PeriodPair.reducedSigma_two_mul`.
+* *Dimension.* The lattice is its own dual for $`E`
+  ({name}`ZLattice.mem_of_forall_im_hermitianForm_eq_intCast`), so the dual of $`\Lambda` for $`m E`
+  is $`m^{-1} \Lambda`
+  ({forward}`ZLattice.mem_dualSubmodule_riemannForm_nsmul_appellHumbertData_iff`), of index $`m^2`.
+  Frobenius' dimension formula then gives $`\dim \operatorname{Th}_m(\Lambda, \chi) = m` for
+  $`m \ge 1` ({forward}`ZLattice.finrank_thetaSpace_nsmul_appellHumbertData`).
+* *Zeros.* For a period pair $`L` with lattice $`\Lambda` and a nonzero
+  $`f \in \operatorname{Th}_1(\Lambda, \chi)` with $`f(0) = 0`, the function $`\mathcal{P} f^2`,
+  extended to $`\Lambda` by $`f' (l)^2` ({forward}`PeriodPair.weierstrassPMulSq`), is entire and
+  lies in $`\operatorname{Th}_2(\Lambda, \chi)`; with $`f^2` it spans that space of dimension two
+  ({forward}`PeriodPair.thetaSpace_two_eq_span_weierstrassPMulSq`). Since
+  $`\operatorname{Th}_2(\Lambda, \chi)` has no base point, the zeros of $`f` are exactly the points
+  of $`\Lambda` ({forward}`ZLattice.apply_eq_zero_iff_mem_of_mem_thetaSpace`) and they are simple
+  ({forward}`ZLattice.deriv_ne_zero_of_mem_thetaSpace`).
+* *The sigma function.* The sigma function $`\sigma_{\Lambda}` of the lattice is the reduced sigma
+  function {name}`PeriodPair.reducedSigma`, an element of
+  $`\operatorname{Th}_1(\Lambda, \varepsilon)` with derivative $`1` at $`0`
+  ({name}`PeriodPair.reducedSigma_mem_thetaSpace_sigmaSignData`,
+  {name}`PeriodPair.deriv_reducedSigma_zero`). As $`\operatorname{Th}_1(\Lambda, \varepsilon)` is a
+  line ({forward}`ZLattice.finrank_thetaSpace_sigmaSignData`), every element of it is a multiple of
+  $`\sigma_{\Lambda}`
+  ({forward}`PeriodPair.eq_deriv_smul_reducedSigma_of_mem_thetaSpace_sigmaSignData`), so
+  $`\sigma_{\Lambda}` is the only element with derivative $`1` at $`0`
+  ({forward}`PeriodPair.eq_reducedSigma_of_mem_thetaSpace_sigmaSignData`), and every element is odd
+  ({forward}`ZLattice.apply_neg_of_mem_thetaSpace_sigmaSignData`). The addition and duplication
+  formulas of $`\sigma_{\Lambda}` are {name}`PeriodPair.reducedSigma_add_mul_reducedSigma_sub` and
+  {name}`PeriodPair.reducedSigma_two_mul`.
 
 ## Main results
 
-* `ZLattice.finrank_thetaSpace_nsmul_appellHumbertData`: `dim Th_m(Λ, χ) = m` for `m ≠ 0`.
-* `PeriodPair.weierstrassPMulSq_mem_thetaSpace`,
-  `PeriodPair.thetaSpace_two_eq_span_weierstrassPMulSq`: `Th_2(Λ, χ)` is spanned by `℘ f²`
-  and `f²`.
-* `ZLattice.apply_eq_zero_iff_mem_of_mem_thetaSpace`,
-  `ZLattice.deriv_ne_zero_of_mem_thetaSpace`: the zeros of `f` are the points of `Λ`, all simple.
-* `PeriodPair.eq_reducedSigma_of_mem_thetaSpace_sigmaSignData`,
-  `ZLattice.exists_mem_thetaSpace_sigmaSignData_deriv_eq_one`,
-  `ZLattice.eq_of_mem_thetaSpace_sigmaSignData_of_deriv_eq_one`,
-  `ZLattice.apply_neg_of_mem_thetaSpace_sigmaSignData`: the sigma function is the only
-  normalised element of `Th_1(Λ, ε)`, and every element of `Th_1(Λ, ε)` is odd.
-* `PeriodPair.eq_deriv_smul_weierstrassSigma`: an entire function with the quasi-periodicity of
-  the Weierstrass `σ` function at both periods of a period pair is `F′(0) σ`.
+* {forward}`ZLattice.finrank_thetaSpace_nsmul_appellHumbertData`:
+  $`\dim \operatorname{Th}_m(\Lambda, \chi) = m` for $`m \ne 0`.
+* {forward}`PeriodPair.weierstrassPMulSq_mem_thetaSpace`,
+  {forward}`PeriodPair.thetaSpace_two_eq_span_weierstrassPMulSq`:
+  $`\operatorname{Th}_2(\Lambda, \chi)` is spanned by $`\mathcal{P} f^2` and $`f^2`.
+* {forward}`ZLattice.apply_eq_zero_iff_mem_of_mem_thetaSpace`,
+  {forward}`ZLattice.deriv_ne_zero_of_mem_thetaSpace`: the zeros of $`f` are the points of
+  $`\Lambda`, all simple.
+* {forward}`PeriodPair.eq_reducedSigma_of_mem_thetaSpace_sigmaSignData`,
+  {forward}`ZLattice.exists_mem_thetaSpace_sigmaSignData_deriv_eq_one`,
+  {forward}`ZLattice.eq_of_mem_thetaSpace_sigmaSignData_of_deriv_eq_one`,
+  {forward}`ZLattice.apply_neg_of_mem_thetaSpace_sigmaSignData`: the sigma function is the only
+  normalised element of $`\operatorname{Th}_1(\Lambda, \varepsilon)`, and every element of
+  $`\operatorname{Th}_1(\Lambda, \varepsilon)` is odd.
+* {forward}`PeriodPair.eq_deriv_smul_weierstrassSigma`: an entire function with the
+  quasi-periodicity of the Weierstrass $`\sigma` function at both periods of a period pair is
+  $`F'(0) \sigma`.
 
 ## Provenance
 
-Adapted from `New.addSubgroupOf_dualLattice_nsmul_eq_range`,
-`New.IsAppellHumbert.finrank_thetaSpace_nsmul`, `PeriodPair.weierstrassPMulSq`,
-`New.differentiable_weierstrassPMulSq`, `New.weierstrassPMulSq_mem_thetaSpace`,
-`New.linearIndependent_sq_weierstrassPMulSq`, `New.IsAppellHumbert.thetaSpace_two_eq_span_pair`,
-`New.IsAppellHumbert.theta_eq_zero_iff_mem_lattice`, `New.IsAppellHumbert.deriv_theta_ne_zero`
-and `New.exists_odd_mem_thetaSpace_deriv_eq_one` (file `src/Lib/CM/Sigma/Basic.lean`) in
-grh-lean (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026
-Anthropic, PBC). There the sigma function is a chosen odd normalised theta function; here it is
-Tau Ceti's reduced sigma function, the data are the Appell–Humbert data of
-`TauCeti.AppellHumbertData`, the dimension formula comes from Tau Ceti's
-`TauCeti.AppellHumbertData.IsPositive.finrank_thetaSpace_sq` and the absence of base points from
-`TauCeti.AppellHumbertData.exists_mem_thetaSpace_nsmul_apply_ne_zero`.
+Adapted from the source's lemma on the dual lattice of a multiple, its dimension formula for the
+theta spaces of multiples, {forward}`PeriodPair.weierstrassPMulSq`, its lemma that
+$`\mathcal{P} f^2` is entire, its lemma that $`\mathcal{P} f^2` is a theta function,
+[`New.linearIndependent_sq_weierstrassPMulSq`][Basic-322], its spanning pair of the theta space
+of degree two, its lemma locating the zeros of a theta function on the lattice, its lemma that
+these zeros are simple and its existence of an odd normalised theta function (file
+[src/Lib/CM/Sigma/Basic.lean][Basic]) in grh-lean (https://github.com/lsernau/grh-lean, commit
+[72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic, PBC). There the sigma function is
+a chosen odd normalised theta function; here it is Tau Ceti's reduced sigma function, the data are
+the Appell–Humbert data of {name}`TauCeti.AppellHumbertData`, the dimension formula comes from Tau
+Ceti's {name}`TauCeti.AppellHumbertData.IsPositive.finrank_thetaSpace_sq` and the absence of base
+points from {name}`TauCeti.AppellHumbertData.exists_mem_thetaSpace_nsmul_apply_ne_zero`.
 
 ## References
 
-* A. Weil, *Elliptic Functions according to Eisenstein and Kronecker*, Springer, 1976.
-* J. H. Silverman, *The Arithmetic of Elliptic Curves*, 2nd ed., GTM 106, Springer, 2009, VI;
-  *Advanced Topics in the Arithmetic of Elliptic Curves*, GTM 151, Springer, 1994, I.5.
-* C. Birkenhake, H. Lange, *Complex Abelian Varieties*, 2nd ed., Springer, 2004, Chapter 3.
+* A. Weil, _Elliptic Functions according to Eisenstein and Kronecker_, Springer, 1976.
+* J. H. Silverman, _The Arithmetic of Elliptic Curves_, 2nd ed., GTM 106, Springer, 2009, VI;
+  _Advanced Topics in the Arithmetic of Elliptic Curves_, GTM 151, Springer, 1994, I.5.
+* C. Birkenhake, H. Lange, _Complex Abelian Varieties_, 2nd ed., Springer, 2004, Chapter 3.
+
+[Basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Sigma/Basic.lean
+[Basic-322]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Sigma/Basic.lean#L322
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -98,15 +115,16 @@ variable {χ : Λ → Circle} (hχ : IsAppellHumbertMultiplier Λ χ)
 
 /-! ### The dimension of the theta spaces -/
 
-/-- The Riemann form of `m • (H, χ)` is `E (m x, y)`. -/
+/-- The Riemann form of $`m \cdot (H, \chi)` is $`E(m x, y)`. -/
 private theorem riemannForm_nsmul_appellHumbertData (m : ℕ) (x y : ℂ) :
     (m • appellHumbertData Λ χ hχ).riemannForm x y = (hermitianForm Λ ((m : ℂ) * x) y).im := by
   rw [map_nsmul, LinearMap.smul_apply, LinearMap.smul_apply,
     riemannForm_appellHumbertData_apply, im_hermitianForm]
   simp [mul_assoc, mul_div_assoc]
 
-/-- **The dual lattice of degree `m`**: the dual of `Λ` for the Riemann form of `m • (H, χ)` is
-`{x | m x ∈ Λ}`, that is `m⁻¹ Λ` for `m ≠ 0`. -/
+/-- *The dual lattice of degree {lean}`m`*: the dual of {lean}`Λ` for the Riemann form of
+$`m \cdot (H, \chi)` is {lean}`{x : ℂ | (m : ℂ) * x ∈ Λ}`, that is $`m^{-1} \Lambda` for $`m \ne 0`.
+-/
 theorem mem_dualSubmodule_riemannForm_nsmul_appellHumbertData_iff {m : ℕ} {x : ℂ} :
     x ∈ (m • appellHumbertData Λ χ hχ).riemannForm.dualSubmodule Λ ↔ (m : ℂ) * x ∈ Λ := by
   simp only [LinearMap.BilinForm.mem_dualSubmodule, Submodule.mem_one,
@@ -117,9 +135,10 @@ theorem mem_dualSubmodule_riemannForm_nsmul_appellHumbertData_iff {m : ℕ} {x :
   · obtain ⟨n, hn⟩ := exists_im_hermitianForm_eq_intCast Λ ⟨_, h⟩ ⟨l, hl⟩
     exact ⟨n, hn.symm⟩
 
-/-- **The dimension of the theta spaces in one variable**: for `m ≠ 0`, the theta functions of
-degree `m` for an Appell–Humbert multiplier `χ` form a space of dimension `m`. This is Frobenius'
-dimension formula `(dim Θ)² = [Λ^⊥ : Λ]` for `m • (H, χ)`, whose dual lattice is `m⁻¹ Λ`. -/
+/-- *The dimension of the theta spaces in one variable*: for $`m \ne 0`, the theta functions of
+degree {lean}`m` for an Appell–Humbert multiplier {lean}`χ` form a space of dimension {lean}`m`.
+This is Frobenius' dimension formula $`(\dim \Theta)^2 = [\Lambda^\perp : \Lambda]` for
+$`m \cdot (H, \chi)`, whose dual lattice is $`m^{-1} \Lambda`. -/
 theorem finrank_thetaSpace_nsmul_appellHumbertData {m : ℕ} (hm : m ≠ 0) :
     finrank ℂ (m • appellHumbertData Λ χ hχ).thetaSpace = m := by
   set D := m • appellHumbertData Λ χ hχ
@@ -161,7 +180,7 @@ theorem finrank_thetaSpace_nsmul_appellHumbertData {m : ℕ} (hm : m ≠ 0) :
     exact hidx
 
 variable (Λ) in
-/-- The theta functions of degree one for the sign `ε` form a line. -/
+/-- The theta functions of degree one for the sign $`\varepsilon` form a line. -/
 theorem finrank_thetaSpace_sigmaSignData : finrank ℂ (sigmaSignData Λ).thetaSpace = 1 := by
   have := finrank_thetaSpace_nsmul_appellHumbertData
     (isAppellHumbertMultiplier_sigmaSign Λ) one_ne_zero
@@ -173,29 +192,29 @@ namespace PeriodPair
 
 variable (L : PeriodPair)
 
-/-! ### The function `℘ f²` -/
+/-! ### The function $`\mathcal{P} f^2` -/
 
 open Classical in
-/-- The function `℘ f²` for the lattice of `L`, extended to the lattice by the value `f′ (l)²`.
-For an entire `f` vanishing on the lattice it is entire
-(`PeriodPair.differentiable_weierstrassPMulSq`). -/
+/-- The function $`\mathcal{P} f^2` for the lattice of {lean}`L`, extended to the lattice by the
+value $`f' (l)^2`. For an entire {lean}`f` vanishing on the lattice it is entire
+({forward}`PeriodPair.differentiable_weierstrassPMulSq`). -/
 noncomputable def weierstrassPMulSq (f : ℂ → ℂ) (z : ℂ) : ℂ :=
   if z ∈ L.lattice then deriv f z ^ 2 else ℘[L] z * f z ^ 2
 
 variable {L}
 
-/-- On the lattice, `℘ f²` takes the value `f′ (l)²`. -/
+/-- On the lattice, $`\mathcal{P} f^2` takes the value $`f' (l)^2`. -/
 theorem weierstrassPMulSq_of_mem {f : ℂ → ℂ} {z : ℂ} (hz : z ∈ L.lattice) :
     L.weierstrassPMulSq f z = deriv f z ^ 2 := by
   simp [weierstrassPMulSq, hz]
 
-/-- Off the lattice, `℘ f²` is the product of `℘` and `f²`. -/
+/-- Off the lattice, $`\mathcal{P} f^2` is the product of {forward_lean}`℘` and $`f^2`. -/
 theorem weierstrassPMulSq_of_notMem {f : ℂ → ℂ} {z : ℂ} (hz : z ∉ L.lattice) :
     L.weierstrassPMulSq f z = ℘[L] z * f z ^ 2 := by
   simp [weierstrassPMulSq, hz]
 
-/-- For an entire `f` vanishing on the lattice, `℘ f²`, extended to the lattice by `f′ (l)²`, is
-entire. -/
+/-- For an entire {lean}`f` vanishing on the lattice, $`\mathcal{P} f^2`, extended to the lattice by
+$`f' (l)^2`, is entire. -/
 theorem differentiable_weierstrassPMulSq {f : ℂ → ℂ} (hf : Differentiable ℂ f)
     (h_zero : ∀ l ∈ L.lattice, f l = 0) : Differentiable ℂ (L.weierstrassPMulSq f) := by
   intro z
@@ -233,9 +252,11 @@ theorem differentiable_weierstrassPMulSq {f : ℂ → ℂ} (hf : Differentiable 
 
 variable {χ : L.lattice → Circle} {hχ : IsAppellHumbertMultiplier L.lattice χ} {f : ℂ → ℂ}
 
-/-- **`℘ f²` is a theta function of degree two**: for a theta function `f` of an Appell–Humbert
-datum `D` on the lattice with `f (0) = 0`, the function `℘ f²`, extended to the lattice by
-`f′ (l)²`, is a theta function of `2 • D`. In particular `f ∈ Th_1(Λ, χ)` gives `℘ f² ∈ Th_2(Λ, χ)`.
+/-- *$`\mathcal{P} f^2` is a theta function of degree two*: for a theta function {lean}`f` of an
+Appell–Humbert datum {lean}`D` on the lattice with {lean}`f (0) = 0`, the function
+$`\mathcal{P} f^2`, extended to the lattice by $`f' (l)^2`, is a theta function of $`2 \cdot D`. In
+particular $`f \in \operatorname{Th}_1(\Lambda, \chi)` gives
+$`\mathcal{P} f^2 \in \operatorname{Th}_2(\Lambda, \chi)`.
 -/
 theorem weierstrassPMulSq_mem_thetaSpace {D : AppellHumbertData L.lattice}
     (hf : f ∈ D.thetaSpace) (hf0 : f 0 = 0) :
@@ -258,8 +279,8 @@ theorem weierstrassPMulSq_mem_thetaSpace {D : AppellHumbertData L.lattice}
     AppellHumbertData.apply_add_of_mem_thetaSpace hf, AppellHumbertData.factor_nsmul]
   ring
 
-/-- For an entire `f ≠ 0`, the functions `f²` and `℘ f²` (extended to the lattice by `f′ (l)²`)
-are linearly independent. -/
+/-- For an entire $`f \ne 0`, the functions $`f^2` and $`\mathcal{P} f^2` (extended to the lattice
+by $`f' (l)^2`) are linearly independent. -/
 theorem linearIndependent_sq_weierstrassPMulSq (hf : Differentiable ℂ f) (hf_ne : f ≠ 0) :
     LinearIndependent ℂ ![f ^ 2, L.weierstrassPMulSq f] := by
   -- If `℘ f² = c f²`, then `f` vanishes off the lattice wherever `℘ ≠ c`, so near the pole `0`;
@@ -280,8 +301,10 @@ theorem linearIndependent_sq_weierstrassPMulSq (hf : Differentiable ℂ f) (hf_n
   exact hf_ne ((Differentiable.contDiff hf).analyticOnNhd.eq_of_frequently_eq analyticOnNhd_const
     frequently_zero)
 
-/-- **The theta functions of degree two**: for a nonzero `f ∈ Th_1(Λ, χ)` with `f (0) = 0`,
-`Th_2(Λ, χ)` is spanned by `℘ f²` (extended to the lattice by `f′ (l)²`) and `f²`. -/
+/-- *The theta functions of degree two*: for a nonzero $`f \in \operatorname{Th}_1(\Lambda, \chi)`
+with {lean}`f (0) = 0`, $`\operatorname{Th}_2(\Lambda, \chi)` is spanned by $`\mathcal{P} f^2`
+(extended to the lattice by $`f' (l)^2`) and $`f^2`.
+-/
 theorem thetaSpace_two_eq_span_weierstrassPMulSq
     (hf : f ∈ (appellHumbertData L.lattice χ hχ).thetaSpace) (hf_ne : f ≠ 0) (hf0 : f 0 = 0) :
     (2 • appellHumbertData L.lattice χ hχ).thetaSpace = span ℂ {L.weierstrassPMulSq f, f ^ 2} := by
@@ -299,7 +322,8 @@ theorem thetaSpace_two_eq_span_weierstrassPMulSq
       finrank_span_eq_card h_ind, Fintype.card_fin]
   exact (eq_of_le_of_finrank_le h_le (by omega)).symm
 
-/-- `℘ f²` (extended to the lattice by `f′ (l)²`) does not vanish where `f` does. -/
+/-- $`\mathcal{P} f^2` (extended to the lattice by $`f' (l)^2`) does not vanish where {lean}`f`
+does. -/
 private theorem weierstrassPMulSq_ne_zero (hf : f ∈ (appellHumbertData L.lattice χ hχ).thetaSpace)
     (hf_ne : f ≠ 0) (hf0 : f 0 = 0) {z : ℂ} (hz : f z = 0) : L.weierstrassPMulSq f z ≠ 0 := by
   -- `Th_2(Λ, χ)` has no base point: some `a ℘ f² + b f²` does not vanish at `z`.
@@ -311,9 +335,10 @@ private theorem weierstrassPMulSq_ne_zero (hf : f ∈ (appellHumbertData L.latti
 
 /-! ### The sigma function of a lattice -/
 
-/-- **Theta functions of `(H, ε)` are multiples of the sigma function**: every
-`f ∈ Th_1(Λ, ε)` is `f′ (0) σ_Λ`, as `Th_1(Λ, ε)` is a line containing the reduced sigma function
-`σ_Λ`, whose derivative at `0` is `1`. -/
+/-- *Theta functions of $`(H, \varepsilon)` are multiples of the sigma function*: every
+$`f \in \operatorname{Th}_1(\Lambda, \varepsilon)` is $`f' (0) \sigma_{\Lambda}`, as
+$`\operatorname{Th}_1(\Lambda, \varepsilon)` is a line containing the reduced sigma function
+$`\sigma_{\Lambda}`, whose derivative at $`0` is $`1`. -/
 theorem eq_deriv_smul_reducedSigma_of_mem_thetaSpace_sigmaSignData
     (hf : f ∈ (sigmaSignData L.lattice).thetaSpace) : f = deriv f 0 • L.reducedSigma := by
   have hσ_ne : (⟨L.reducedSigma, L.reducedSigma_mem_thetaSpace_sigmaSignData⟩ :
@@ -327,17 +352,17 @@ theorem eq_deriv_smul_reducedSigma_of_mem_thetaSpace_sigmaSignData
     rw [hc', deriv_const_smul_field, L.deriv_reducedSigma_zero, smul_eq_mul, mul_one]
   rwa [hc1]
 
-/-- **The sigma function is the only normalised theta function of `(H, ε)`**: an element of
-`Th_1(Λ, ε)` with derivative `1` at `0` is the reduced sigma function. So the reduced sigma
-function is the sigma function `σ_Λ` of the lattice, characterised as the normalised odd theta
-function of degree one for `(H, ε)`. -/
+/-- *The sigma function is the only normalised theta function of $`(H, \varepsilon)`*: an element of
+$`\operatorname{Th}_1(\Lambda, \varepsilon)` with derivative $`1` at $`0` is the reduced sigma
+function. So the reduced sigma function is the sigma function $`\sigma_{\Lambda}` of the lattice,
+characterised as the normalised odd theta function of degree one for $`(H, \varepsilon)`. -/
 theorem eq_reducedSigma_of_mem_thetaSpace_sigmaSignData
     (hf : f ∈ (sigmaSignData L.lattice).thetaSpace) (hf1 : deriv f 0 = 1) :
     f = L.reducedSigma := by
   simpa [hf1] using PeriodPair.eq_deriv_smul_reducedSigma_of_mem_thetaSpace_sigmaSignData hf
 
-/-- If `F` has the quasi-periodicity factor of the Weierstrass `σ` function at a period `l` with
-`l / 2 ∉ Λ`, then `F / σ` is periodic with period `l`. -/
+/-- If {lean}`F` has the quasi-periodicity factor of the Weierstrass $`\sigma` function at a period
+{lean}`l` with $`l / 2 \notin \Lambda`, then $`F / \sigma` is periodic with period {lean}`l`. -/
 private theorem periodic_div_weierstrassSigma {F : ℂ → ℂ} {l : L.lattice}
     (hl : (l : ℂ) / 2 ∉ L.lattice)
     (hF : ∀ z, F (z + l) = -exp (L.quasiPeriod l * (z + l / 2)) * F z) :
@@ -346,9 +371,10 @@ private theorem periodic_div_weierstrassSigma {F : ℂ → ℂ} {l : L.lattice}
   exact mul_div_mul_left _ _ (neg_ne_zero.mpr (exp_ne_zero _))
 
 open scoped Topology in
-/-- If `F` is entire and `F / σ` is `Λ`-periodic, then `e^{-s₂ z² / 2} F(z)` lies in
-`Th_1(Λ, ε)`: off the lattice it is `(F / σ) σ_Λ`, so it has the factor of automorphy of `σ_Λ`
-there, and by continuity everywhere. -/
+/-- If {lean}`F` is entire and $`F / \sigma` is $`\Lambda`-periodic, then $`e^{-s_2 z^2 / 2} F(z)`
+lies in $`\operatorname{Th}_1(\Lambda, \varepsilon)`: off the lattice it is
+$`(F / \sigma) \sigma_{\Lambda}`, so it has the factor of automorphy of $`\sigma_{\Lambda}` there,
+and by continuity everywhere. -/
 private theorem exp_mul_mem_thetaSpace_sigmaSignData {F : ℂ → ℂ} (hF : Differentiable ℂ F)
     (hper : ∀ l ∈ L.lattice, Function.Periodic (F / L.weierstrassSigma) l) :
     (fun z ↦ exp (-(L.sigmaCorrection * z ^ 2 / 2)) * F z) ∈
@@ -377,9 +403,10 @@ private theorem exp_mul_mem_thetaSpace_sigmaSignData {F : ℂ → ℂ} (hF : Dif
     hcont.continuousAt).mp hev |>.eq_of_nhds
 
 variable (L) in
-/-- **The Weierstrass `σ` function is characterised by its quasi-periodicity.** An entire
-function `F` with `F(z + ωᵢ) = -exp(η(ωᵢ) (z + ωᵢ / 2)) F(z)` for both periods `ω₁`, `ω₂` is
-`F′(0) σ`. In particular such an `F` vanishes on the lattice. -/
+/-- *The Weierstrass $`\sigma` function is characterised by its quasi-periodicity.* An entire
+function {lean}`F` with $`F(z + \omega_i) = -\exp(\eta(\omega_i) (z + \omega_i / 2)) F(z)` for both
+periods {name}`ω₁`, {name}`ω₂` is $`F'(0) \sigma`. In particular such an {lean}`F` vanishes on the
+lattice. -/
 theorem eq_deriv_smul_weierstrassSigma {F : ℂ → ℂ} (hF : Differentiable ℂ F)
     (h₁ : ∀ z, F (z + L.ω₁) =
       -exp (L.quasiPeriod ⟨L.ω₁, L.ω₁_mem_lattice⟩ * (z + L.ω₁ / 2)) * F z)
@@ -410,8 +437,8 @@ variable {Λ : Submodule ℤ ℂ} [DiscreteTopology Λ] [IsZLattice ℝ Λ]
 
 /-! ### The zeros of theta functions of degree one -/
 
-/-- **The zeros of a theta function**: a nonzero `f ∈ Th_1(Λ, χ)` with `f (0) = 0` vanishes
-exactly on the lattice. -/
+/-- *The zeros of a theta function*: a nonzero $`f \in \operatorname{Th}_1(\Lambda, \chi)` with
+{lean}`f (0) = 0` vanishes exactly on the lattice. -/
 theorem apply_eq_zero_iff_mem_of_mem_thetaSpace
     (hf : f ∈ (appellHumbertData Λ χ hχ).thetaSpace) (hf_ne : f ≠ 0) (hf0 : f 0 = 0)
     {z : ℂ} : f z = 0 ↔ z ∈ Λ := by
@@ -421,8 +448,8 @@ theorem apply_eq_zero_iff_mem_of_mem_thetaSpace
   exact PeriodPair.weierstrassPMulSq_ne_zero hf hf_ne hf0 hz
     (by simp [PeriodPair.weierstrassPMulSq_of_notMem hz', hz])
 
-/-- **The zeros are simple**: a nonzero `f ∈ Th_1(Λ, χ)` with `f (0) = 0` has nonzero
-derivative at every point of the lattice. -/
+/-- *The zeros are simple*: a nonzero $`f \in \operatorname{Th}_1(\Lambda, \chi)` with
+{lean}`f (0) = 0` has nonzero derivative at every point of the lattice. -/
 theorem deriv_ne_zero_of_mem_thetaSpace (hf : f ∈ (appellHumbertData Λ χ hχ).thetaSpace)
     (hf_ne : f ≠ 0) (hf0 : f 0 = 0) {z : ℂ} (hz : z ∈ Λ) : deriv f z ≠ 0 := by
   obtain ⟨L, rfl⟩ := Submodule.exists_periodPair_lattice_eq_of_isZLattice Λ
@@ -432,29 +459,31 @@ theorem deriv_ne_zero_of_mem_thetaSpace (hf : f ∈ (appellHumbertData Λ χ hχ
 
 /-! ### Oddness, existence and uniqueness of the sigma function -/
 
-/-- **Theta functions of `(H, ε)` are odd**: every `f ∈ Th_1(Λ, ε)` satisfies
-`f (-z) = -f (z)`, as it is a multiple of the odd sigma function. -/
+/-- *Theta functions of $`(H, \varepsilon)` are odd*: every
+$`f \in \operatorname{Th}_1(\Lambda, \varepsilon)` satisfies {lean}`f (-z) = -f (z)`, as it is a
+multiple of the odd sigma function. -/
 theorem apply_neg_of_mem_thetaSpace_sigmaSignData (hf : f ∈ (sigmaSignData Λ).thetaSpace)
     (z : ℂ) : f (-z) = -f z := by
   obtain ⟨L, rfl⟩ := Submodule.exists_periodPair_lattice_eq_of_isZLattice Λ
   rw [PeriodPair.eq_deriv_smul_reducedSigma_of_mem_thetaSpace_sigmaSignData hf]
   simp [L.reducedSigma_neg]
 
-/-- Every `f ∈ Th_1(Λ, ε)` vanishes at `0`, as it is odd. -/
+/-- Every $`f \in \operatorname{Th}_1(\Lambda, \varepsilon)` vanishes at $`0`, as it is odd. -/
 theorem apply_zero_of_mem_thetaSpace_sigmaSignData (hf : f ∈ (sigmaSignData Λ).thetaSpace) :
     f 0 = 0 :=
   self_eq_neg.mp (by simpa using apply_neg_of_mem_thetaSpace_sigmaSignData hf 0)
 
 variable (Λ) in
-/-- **Existence of the sigma function**: some theta function of degree one for `(H, ε)` has
-derivative `1` at `0`, namely the reduced sigma function of any period pair with lattice `Λ`. -/
+/-- *Existence of the sigma function*: some theta function of degree one for $`(H, \varepsilon)` has
+derivative $`1` at $`0`, namely the reduced sigma function of any period pair with lattice
+{lean}`Λ`. -/
 theorem exists_mem_thetaSpace_sigmaSignData_deriv_eq_one :
     ∃ f ∈ (sigmaSignData Λ).thetaSpace, deriv f 0 = 1 := by
   obtain ⟨L, rfl⟩ := Submodule.exists_periodPair_lattice_eq_of_isZLattice Λ
   exact ⟨L.reducedSigma, L.reducedSigma_mem_thetaSpace_sigmaSignData, L.deriv_reducedSigma_zero⟩
 
-/-- **Uniqueness of the sigma function**: two theta functions of degree one for `(H, ε)` with
-derivative `1` at `0` are equal; both are the sigma function `σ_Λ`. -/
+/-- *Uniqueness of the sigma function*: two theta functions of degree one for $`(H, \varepsilon)`
+with derivative $`1` at $`0` are equal; both are the sigma function $`\sigma_{\Lambda}`. -/
 theorem eq_of_mem_thetaSpace_sigmaSignData_of_deriv_eq_one {g : ℂ → ℂ}
     (hf : f ∈ (sigmaSignData Λ).thetaSpace) (hg : g ∈ (sigmaSignData Λ).thetaSpace)
     (hf1 : deriv f 0 = 1) (hg1 : deriv g 0 = 1) : f = g := by

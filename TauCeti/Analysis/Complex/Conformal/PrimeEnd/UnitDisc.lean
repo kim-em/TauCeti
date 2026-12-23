@@ -11,43 +11,50 @@ import Mathlib.Analysis.InnerProductSpace.Continuous
 import TauCeti.Analysis.Complex.Inner
 import TauCeti.Analysis.InnerProductSpace.HalfSpace
 import TauCeti.Analysis.Normed.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prime ends of the unit disc are the points of the circle
 
-Every point `ζ` of the unit circle determines a prime end of the unit disc. Cut the disc by the
-chords perpendicular to `ζ` at the levels `t = 1 - 1 / (n + 2)`: the chord at level `t` is the
-segment between the two points of the circle whose real inner product with `ζ` is `t`. These
-chords form a null chain of the disc, whose domains are the caps `{z | t < ⟪ζ, z⟫_ℝ}` of the
-disc beyond them. Caps at distinct points of the circle are eventually disjoint, so distinct
-points give distinct prime ends: the circle embeds into the prime ends of the disc.
+Every point $`\zeta` of the unit circle determines a prime end of the unit disc. Cut the disc by the
+chords perpendicular to $`\zeta` at the levels $`t = 1 - 1 / (n + 2)`: the chord at level $`t` is
+the segment between the two points of the circle whose real inner product with $`\zeta` is $`t`.
+These chords form a null chain of the disc, whose domains are the caps
+$`\{z \mid t < \langle \zeta, z\rangle_{\mathbb{R}}\}` of the disc beyond them. Caps at distinct
+points of the circle are eventually disjoint, so distinct points give distinct prime ends: the
+circle embeds into the prime ends of the disc.
 
 Conversely every null chain of the disc is equivalent to a radial chain, so every prime end of
 the disc arises in this way: the prime ends of the disc are exactly the points of the circle.
 This is the disc case of Carathéodory's prime-end theorem. The crosscuts of a null chain shrink
 to points of the circle, and so do the domains they cut off: the part of the disc away from a
 short crosscut is convex, misses it, and contains points of the first crosscut, so it does not
-lie in the domain. The closures of the domains then have a common point `ζ` on the circle, and
-the chain is equivalent to the radial chain at `ζ`. The argument needs neither the Jordan curve
+lie in the domain. The closures of the domains then have a common point $`\zeta` on the circle, and
+the chain is equivalent to the radial chain at $`\zeta`. The argument needs neither the Jordan curve
 theorem nor the fact that a crosscut cuts the disc into exactly two pieces.
 
 ## Main declarations
 
-* `TauCeti.isNullChain_unitDiscRadialChain` -- the chords at levels `1 - 1 / (n + 2)` form a
-  null chain.
-* `TauCeti.nullChainDomain_unitDiscRadialChain` -- its domains are the caps beyond its chords.
-* `TauCeti.unitDiscPrimeEnd_injective` -- distinct points of the circle give distinct prime ends.
-* `TauCeti.IsNullChain.exists_nullChainEquivalent_unitDiscRadialChain` -- every null chain of the
-  disc is equivalent to a radial chain.
-* `TauCeti.impression_unitDiscPrimeEnd` -- the impression at `ζ` is exactly `{ζ}`.
-* `TauCeti.unitDiscPrimeEnd_surjective`, `TauCeti.unitDiscPrimeEnd_bijective` -- every prime end
-  of the disc is the prime end at a point of the circle.
-* `TauCeti.domainFilter_unitDiscPrimeEnd` -- the filter of the prime end at `ζ` is the filter of
-  neighbourhoods of `ζ` within the disc.
+* {forward}`TauCeti.isNullChain_unitDiscRadialChain` -- the chords at levels $`1 - 1 / (n + 2)` form
+  a null chain.
+* {forward}`TauCeti.nullChainDomain_unitDiscRadialChain` -- its domains are the caps beyond its
+  chords.
+* {forward}`TauCeti.unitDiscPrimeEnd_injective` -- distinct points of the circle give distinct prime
+  ends.
+* {forward}`TauCeti.IsNullChain.exists_nullChainEquivalent_unitDiscRadialChain` -- every null chain
+  of the disc is equivalent to a radial chain.
+* {forward}`TauCeti.impression_unitDiscPrimeEnd` -- the impression at $`\zeta` is exactly
+  $`\{\zeta\}`.
+* {forward}`TauCeti.unitDiscPrimeEnd_surjective`, {forward}`TauCeti.unitDiscPrimeEnd_bijective` --
+  every prime end of the disc is the prime end at a point of the circle.
+* {forward}`TauCeti.domainFilter_unitDiscPrimeEnd` -- the filter of the prime end at $`\zeta` is the
+  filter of neighbourhoods of $`\zeta` within the disc.
 
 ## References
 
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Section 2.4.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Section 2.4.
 -/
 
 public section
@@ -60,13 +67,14 @@ namespace TauCeti
 
 variable {ζ : ℂ} {t : ℝ}
 
-/-- A point of the closed unit disc at level at least `t` is within `√(2 (1 - t))` of `ζ`. -/
+/-- A point of the closed unit disc at level at least {lean}`t` is within $`\sqrt{2(1 - t)}` of
+{lean}`ζ`. -/
 private lemma norm_sub_sq_le (hζ : ‖ζ‖ = 1) {z : ℂ} (hz : ‖z‖ ≤ 1) (hzt : t ≤ inner ℝ ζ z) :
     ‖z - ζ‖ ^ 2 ≤ 2 * (1 - t) := by
   rw [norm_sub_sq_real, hζ, real_inner_comm]
   nlinarith [norm_nonneg z]
 
-/-- The chords of the unit disc perpendicular to `ζ` at the levels `1 - 1 / (n + 2)`. -/
+/-- The chords of the unit disc perpendicular to {lean}`ζ` at the levels $`1 - 1 / (n + 2)`. -/
 def unitDiscRadialChain (ζ : ℂ) (n : ℕ) : Set ℂ :=
   unitDiscChord ζ (1 - 1 / ((n : ℝ) + 2))
 
@@ -88,7 +96,8 @@ private lemma abs_level_lt_one (n : ℕ) : |1 - 1 / ((n : ℝ) + 2)| < 1 := by
   rw [abs_of_pos (level_pos n)]
   exact level_lt_one n
 
-/-- Eventually the level `1 - 1 / (n + 2)` is close enough to `1` that `8 (1 - t) < ε ^ 2`. -/
+/-- Eventually the level $`1 - 1 / (n + 2)` is close enough to $`1` that
+$`8 (1 - t) < \varepsilon^2`. -/
 private lemma eventually_eight_mul_lt {ε : ℝ} (hε : 0 < ε) :
     ∀ᶠ n : ℕ in atTop, 8 * (1 / ((n : ℝ) + 2)) < ε ^ 2 := by
   obtain ⟨N, hN⟩ := exists_nat_gt (8 / ε ^ 2)
@@ -107,7 +116,7 @@ private lemma level_strictMono : StrictMono fun n : ℕ => 1 - 1 / ((n : ℝ) + 
   simp only
   linarith
 
-/-- The domains cut off by the radial chain at `ζ` are the caps beyond its chords. -/
+/-- The domains cut off by the radial chain at {lean}`ζ` are the caps beyond its chords. -/
 theorem nullChainDomain_unitDiscRadialChain (hζ : ‖ζ‖ = 1) (n : ℕ) :
     nullChainDomain (ball 0 1) (unitDiscRadialChain ζ) n =
       ball (0 : ℂ) 1 ∩ {z | 1 - 1 / ((n : ℝ) + 2) < inner ℝ ζ z} := by
@@ -130,8 +139,9 @@ theorem nullChainDomain_unitDiscRadialChain (hζ : ‖ζ‖ = 1) (n : ℕ) :
     refine ⟨ζ * t', mem_unitDiscChord_of_mem_ball hζ hmid hmidt, ?_⟩
     rwa [connectedComponentIn_ball_sdiff_unitDiscChord hζ ⟨hmid, lt_of_lt_of_eq htt' hmidt.symm⟩]
 
-/-- **The radial chain is a null chain.** For a point `ζ` of the unit circle, the chords of the
-unit disc perpendicular to `ζ` at the levels `1 - 1 / (n + 2)` form a null chain of the disc. -/
+/-- *The radial chain is a null chain.* For a point {lean}`ζ` of the unit circle, the chords of the
+unit disc perpendicular to {lean}`ζ` at the levels $`1 - 1 / (n + 2)` form a null chain of the disc.
+-/
 theorem isNullChain_unitDiscRadialChain (hζ : ‖ζ‖ = 1) :
     IsNullChain (ball 0 1) (unitDiscRadialChain ζ) where
   exists_isCrosscut n := exists_isCrosscut_unitDiscChord hζ (abs_level_lt_one n)
@@ -156,19 +166,19 @@ theorem isNullChain_unitDiscRadialChain (hζ : ‖ζ‖ = 1) :
       lt_of_pow_lt_pow_left₀ 2 hε.le (by linarith [norm_sub_sq_le_two_mul z w ζ])
     exact (chordalDist_le_norm_sub z w).trans_lt hzw
 
-/-- The prime end of the unit disc at a point `ζ` of the unit circle, represented by the radial
-chain of chords perpendicular to `ζ`. -/
+/-- The prime end of the unit disc at a point {lean}`ζ` of the unit circle, represented by the
+radial chain of chords perpendicular to {lean}`ζ`. -/
 def unitDiscPrimeEnd (ζ : sphere (0 : ℂ) 1) : PrimeEnd (ball 0 1) :=
   PrimeEnd.mk (unitDiscRadialChain ζ)
     (isNullChain_unitDiscRadialChain (mem_sphere_zero_iff_norm.mp ζ.property))
 
-/-- The prime end of the unit disc at `ζ` is the class of the radial chain at `ζ`. -/
+/-- The prime end of the unit disc at {lean}`ζ` is the class of the radial chain at {lean}`ζ`. -/
 theorem unitDiscPrimeEnd_def (ζ : sphere (0 : ℂ) 1) :
     unitDiscPrimeEnd ζ = PrimeEnd.mk (unitDiscRadialChain ζ)
       (isNullChain_unitDiscRadialChain (mem_sphere_zero_iff_norm.mp ζ.property)) :=
   (rfl)
 
-/-- **Distinct points of the circle give distinct prime ends of the disc.** -/
+/-- *Distinct points of the circle give distinct prime ends of the disc.* -/
 theorem unitDiscPrimeEnd_injective : Function.Injective unitDiscPrimeEnd := by
   rintro ⟨ζ, hζ⟩ ⟨ζ', hζ'⟩ h
   rw [unitDiscPrimeEnd_def, unitDiscPrimeEnd_def] at h
@@ -210,8 +220,8 @@ section Surjective
 
 variable {C : ℕ → Set ℂ} {k : ℕ}
 
-/-- **The domains of a null chain of the disc shrink to the circle.** Eventually the domain cut
-off by the `n`-th crosscut lies within `√(2δ)` of an endpoint `x` of that crosscut. -/
+/-- *The domains of a null chain of the disc shrink to the circle.* Eventually the domain cut
+off by the $`n`-th crosscut lies within $`\sqrt{2\delta}` of an endpoint $`x` of that crosscut. -/
 private lemma IsNullChain.eventually_exists_norm_sub_sq_le (hC : IsNullChain (ball 0 1) C)
     {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ n in atTop, ∃ x ∈ C n, ‖x‖ = 1 ∧
@@ -249,9 +259,9 @@ private lemma IsNullChain.eventually_exists_norm_sub_sq_le (hC : IsNullChain (ba
         norm_sub_sq_le hx (mem_ball_zero_iff.mp hzU).le hlevel
     _ ≤ 2 * δ := by linarith [min_le_left δ ((1 - ‖p‖) / 2)]
 
-/-- If a point `ζ` of the circle adheres to the domain cut off by a crosscut of a null chain of
-the disc but does not lie on the crosscut, that domain contains a cap of the radial chain at
-`ζ`. -/
+/-- If a point {lean}`ζ` of the circle adheres to the domain cut off by a crosscut of a null chain
+of the disc but does not lie on the crosscut, that domain contains a cap of the radial chain at
+{lean}`ζ`. -/
 private lemma IsNullChain.exists_cap_subset_nullChainDomain (hC : IsNullChain (ball 0 1) C)
     (hζ : ‖ζ‖ = 1) (hζD : ζ ∈ closure (nullChainDomain (ball 0 1) C k)) (hζC : ζ ∉ C k) :
     ∃ n, nullChainDomain (ball 0 1) (unitDiscRadialChain ζ) n ⊆
@@ -279,9 +289,9 @@ private lemma IsNullChain.exists_cap_subset_nullChainDomain (hC : IsNullChain (b
     obtain ⟨q, hqt, hqD⟩ := _root_.mem_closure_iff.mp hζD _ hopen hζt
     exact ⟨q, ⟨(nullChainDomain_subset hqD).1, hqt⟩, hqD⟩
 
-/-- **Every null chain of the disc is equivalent to a radial chain.** For a null chain `C` of the
-unit disc there is a point `ζ` of the unit circle such that `C` is equivalent to the chain of
-chords perpendicular to `ζ`. -/
+/-- *Every null chain of the disc is equivalent to a radial chain.* For a null chain {lean}`C` of
+the unit disc there is a point $`\zeta` of the unit circle such that {lean}`C` is equivalent to the
+chain of chords perpendicular to $`\zeta`. -/
 theorem IsNullChain.exists_nullChainEquivalent_unitDiscRadialChain
     (hC : IsNullChain (ball 0 1) C) :
     ∃ ζ : ℂ, ‖ζ‖ = 1 ∧ NullChainEquivalent (ball 0 1) C (unitDiscRadialChain ζ) := by
@@ -328,7 +338,7 @@ theorem IsNullChain.exists_nullChainEquivalent_unitDiscRadialChain
     simp only [mem_ofPred_eq]
     linarith
 
-/-- **Every prime end of the disc is radial.** Every prime end of the unit disc is the prime end
+/-- *Every prime end of the disc is radial.* Every prime end of the unit disc is the prime end
 at some point of the unit circle. -/
 theorem unitDiscPrimeEnd_surjective : Function.Surjective unitDiscPrimeEnd := by
   intro p
@@ -337,7 +347,7 @@ theorem unitDiscPrimeEnd_surjective : Function.Surjective unitDiscPrimeEnd := by
     obtain ⟨ζ, hζ, hequiv⟩ := hC.exists_nullChainEquivalent_unitDiscRadialChain
     exact ⟨⟨ζ, mem_sphere_zero_iff_norm.mpr hζ⟩, PrimeEnd.mk_eq_mk_iff.mpr hequiv.symm⟩
 
-/-- **The prime ends of the disc are the points of the circle.** The map sending a point of the
+/-- *The prime ends of the disc are the points of the circle.* The map sending a point of the
 unit circle to its radial prime end is a bijection onto the prime ends of the unit disc. -/
 theorem unitDiscPrimeEnd_bijective : Function.Bijective unitDiscPrimeEnd :=
   ⟨unitDiscPrimeEnd_injective, unitDiscPrimeEnd_surjective⟩
@@ -366,8 +376,9 @@ theorem impression_unitDiscPrimeEnd (ζ : sphere (0 : ℂ) 1) :
   have hden : 0 < (n : ℝ) + 2 := by positivity
   nlinarith [one_div_pos.mpr hden]
 
-/-- **The filter of the prime end at a circle point is the neighbourhood filter of that point
-within the disc**: the caps of the radial chain at `ζ` form a basis of `𝓝[ball 0 1] ζ`. -/
+/-- *The filter of the prime end at a circle point is the neighbourhood filter of that point within
+the disc*: the caps of the radial chain at {lean}`ζ` form a basis of {forward_lean}`𝓝[ball 0 1] ζ`.
+-/
 @[simp]
 theorem domainFilter_unitDiscPrimeEnd (ζ : sphere (0 : ℂ) 1) :
     (unitDiscPrimeEnd ζ).domainFilter = 𝓝[ball 0 1] (ζ : ℂ) := by

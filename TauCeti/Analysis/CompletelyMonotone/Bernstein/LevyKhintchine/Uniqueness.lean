@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.CompletelyMonotone.Bernstein.LevyKhintchine.Representation
 import TauCeti.Analysis.CompletelyMonotone.Bernstein.OpenHalfLine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of the Levy--Khintchine representation
@@ -17,22 +20,22 @@ is the value of the exponent at zero, which agreement on the positive half-line 
 because the exponent is continuous at that endpoint. For the other two parameters,
 differentiating on the positive half-line gives the Laplace transform of
 
-`b delta_0 + x mu(dx)`.
+$`b \delta_0 + x \mu(dx)`.
 
 Uniqueness of open-half-line Laplace representations identifies these derivative measures. Their
-mass at zero recovers the drift `b`; after cancelling that atom, multiplication by `x` is
-invertible away from zero, and the Levy condition `mu {0} = 0` recovers `mu`.
+mass at zero recovers the drift $`b`; after cancelling that atom, multiplication by $`x` is
+invertible away from zero, and the Levy condition $`\mu\{0\} = 0` recovers $`\mu`.
 
 ## Main declarations
 
-* `TauCeti.eq_of_eqOn_bernsteinLevyKhintchineExponent`: two Levy--Khintchine triplets defining
-  the same function on `(0, infinity)` are equal.
-* `TauCeti.IsBernsteinFunction.existsUnique_eqOn_bernsteinLevyKhintchineExponent`: every
+* {forward}`TauCeti.eq_of_eqOn_bernsteinLevyKhintchineExponent`: two Levy--Khintchine triplets
+  defining the same function on $`(0, \infty)` are equal.
+* {forward}`TauCeti.IsBernsteinFunction.existsUnique_eqOn_bernsteinLevyKhintchineExponent`: every
   Bernstein function has a unique Levy--Khintchine triplet.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondracek, *Bernstein Functions: Theory and Applications*
+* R. Schilling, R. Song, Z. Vondracek, _Bernstein Functions: Theory and Applications_
   (de Gruyter, 2nd ed. 2012), Theorem 3.2.
 -/
 
@@ -78,7 +81,7 @@ private lemma continuousOn_bernsteinLevyKhintchineExponent {μ : Measure ℝ≥0
   exact (Continuous.continuousOn (by fun_prop)).add
     (continuousOn_bernsteinLevyJumpExponent hμ)
 
-/-- **Uniqueness of Levy--Khintchine triplets.** If two triplets give the same function on the
+/-- *Uniqueness of Levy--Khintchine triplets.* If two triplets give the same function on the
 positive half-line, then their killing coefficients, drift coefficients, and Levy measures
 are respectively equal. -/
 theorem eq_of_eqOn_bernsteinLevyKhintchineExponent
@@ -129,7 +132,7 @@ theorem eq_of_eqOn_bernsteinLevyKhintchineExponent
       _ = ν := withDensity_inv_bernsteinLevyDerivativeMeasure hν.measure_singleton_zero
   exact ⟨ha, hb_eq, hmeasure⟩
 
-/-- **Every Bernstein function has a unique Levy--Khintchine triplet.** The components of the
+/-- *Every Bernstein function has a unique Levy--Khintchine triplet.* The components of the
 triple are respectively the killing coefficient, drift coefficient, and Levy measure. -/
 theorem IsBernsteinFunction.existsUnique_eqOn_bernsteinLevyKhintchineExponent
     {f : ℝ → ℝ} (hf : IsBernsteinFunction f) :

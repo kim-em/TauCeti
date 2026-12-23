@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.HalfPlane.Reflection
 public import TauCeti.Analysis.Sobolev.Local.Trace.OddReflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recovery of the real-axis boundary trace from the reflected equation
 
-If the twisted reflection of a map by an involution lies in local `W^{1,r}`, its upper-half
+If the twisted reflection of a map by an involution lies in local $`W^{1,r}`, its upper-half
 restriction has real-axis trace in every closed subspace containing the fixed vectors of the
 involution. A continuous linear functional vanishing on that subspace turns the reflected map
 into an odd scalar Sobolev function.
 
 Applied to the reflection of a weak Cauchy–Riemann solution and interior regularity, this
-recovers the boundary condition at every finite exponent `1 < r ≤ p`, where `p > 2` is the
+recovers the boundary condition at every finite exponent $`1 < r \le p`, where $`p > 2` is the
 Sobolev exponent of the coefficients. This includes exponents for which Sobolev regularity does
 not imply continuity.
 
 ## Main declarations
 
-* `TauCeti.hasRealAxisTraceIn_of_memWkpLoc_twistedReflection`: trace recovery from local Sobolev
-  membership of the twisted reflection.
-* `TauCeti.IsWeakCRSolutionHalf.hasRealAxisTraceIn`: trace recovery for weak solutions under the
-  hypotheses of `TauCeti.IsWeakCRSolutionHalf.memWkpLoc_one`.
+* {forward}`TauCeti.hasRealAxisTraceIn_of_memWkpLoc_twistedReflection`: trace recovery from local
+  Sobolev membership of the twisted reflection.
+* {forward}`TauCeti.IsWeakCRSolutionHalf.hasRealAxisTraceIn`: trace recovery for weak solutions
+  under the hypotheses of {name}`TauCeti.IsWeakCRSolutionHalf.memWkpLoc_one`.
 -/
 
 public noncomputable section
@@ -58,10 +61,10 @@ theorem hasRealAxisTraceIn_of_memWkpLoc_twistedReflection {V : Type*} [NormedAdd
     ae_restrict_of_ae_restrict_of_subset inter_subset_right (twistedReflection_ae_eq_restrict R ξ)
   exact htr.congr_ae (hξae.fun_comp ℓ)
 
-/-- **Real-axis trace of a weak solution up to the boundary.** An isometric involution whose fixed
+/-- *Real-axis trace of a weak solution up to the boundary.* An isometric involution whose fixed
 vectors lie in the test subspace gives a twisted reflection. Under the Sobolev-coefficient and
 integrability hypotheses for first-order regularity of the reflected equation, the solution has
-trace in the test subspace for the finite exponent `r`. -/
+trace in the test subspace for the finite exponent {lean}`r`. -/
 theorem IsWeakCRSolutionHalf.hasRealAxisTraceIn {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {p q r : ℝ≥0∞} [Fact (1 ≤ r)]
     {Ω : Opens ℂ} {Λ : ClosedSubmodule ℝ V} {R : V ≃ₗᵢ[ℝ] V}

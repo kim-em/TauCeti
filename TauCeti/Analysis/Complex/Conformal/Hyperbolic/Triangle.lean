@@ -8,82 +8,105 @@ module
 public import TauCeti.Analysis.Complex.Conformal.Hyperbolic.Distance
 public import TauCeti.Analysis.Complex.Conformal.Moebius
 public import TauCeti.Analysis.SpecialFunctions.Artanh
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The triangle inequality for the hyperbolic distance on the unit disc
 
-This file proves the **triangle inequality** for the hyperbolic (Poincaré) distance
-`hyperbolicDist` on the complex open unit disc.
+This file proves the *triangle inequality* for the hyperbolic (Poincaré) distance
+{forward_lean (ns := TauCeti)}`hyperbolicDist` on the complex open unit disc.
 
-The core analytic input is the *strong* triangle-type inequality for the pseudo-hyperbolic
-expression `pseudoHyperbolicExpr z w = ‖(z - w) / (1 - conj w * z)‖`, taken here in its
-origin-centred form
-`pseudoHyperbolicExpr z w ≤ (‖z‖ + ‖w‖) / (1 + ‖z‖ * ‖w‖)`
-(`pseudoHyperbolicExpr_le_add_div_one_add_mul_of_norm_lt_one`). Squaring, this rests on the
-factorisation
-`((‖z‖ + ‖w‖) ‖1 - conj w z‖) ^ 2 - (‖z - w‖ (1 + ‖z‖ ‖w‖)) ^ 2`
-`  = 2 (1 - ‖z‖ ^ 2)(1 - ‖w‖ ^ 2)(‖z‖ ‖w‖ + (z conj w).re)`,
-each factor of which is nonnegative on the disc.
+The core analytic input is the _strong_ triangle-type inequality for the pseudo-hyperbolic
+expression
+$`\operatorname{pseudoHyperbolicExpr}(z, w) = \left\|\frac{z - w}{1 - \overline{w} z}\right\|`,
+taken here in its origin-centred form
+{forward_lean (ns := TauCeti)}`pseudoHyperbolicExpr z w ≤ (‖z‖ + ‖w‖) / (1 + ‖z‖ * ‖w‖)`
+({forward (full := TauCeti.pseudoHyperbolicExpr_le_add_div_one_add_mul_of_norm_lt_one)}`pseudoHyperbolicExpr_le_add_div_one_add_mul_of_norm_lt_one`).
+Squaring, this rests on the factorisation
+$`\left((\|z\| + \|w\|) \|1 - \overline{w} z\|\right)^2 - \left(\|z - w\| (1 + \|z\| \|w\|)\right)^2`
+$`= 2 (1 - \|z\|^2)(1 - \|w\|^2)(\|z\| \|w\| + \operatorname{Re}(z \overline{w}))`, each factor of
+which is nonnegative on the disc.
 
-The same factorisation, read as an equation rather than as a sign, says *when* the inequality is
+The same factorisation, read as an equation rather than as a sign, says _when_ the inequality is
 tight: the first two factors are strictly positive on the disc, so equality holds exactly when
-`(z * conj w).re = -(‖z‖ * ‖w‖)`, that is exactly when `z` and `w` point in opposite directions.
-Flipping the sign of the difference `‖z‖ - ‖w‖` throughout gives the mirror statements — the
-*reverse* triangle inequality `|‖z‖ - ‖w‖| / (1 - ‖z‖ * ‖w‖) ≤ pseudoHyperbolicExpr z w` and its
-own equality case `(z * conj w).re = ‖z‖ * ‖w‖`, that is `z` and `w` pointing in the same
-direction. These two equality cases are what identify the degenerate hyperbolic triangles, and
-hence the hyperbolic geodesics, in `Conformal/Poincare/Betweenness.lean`.
+$`\operatorname{Re}(z \overline{w}) = -(\|z\| \|w\|)`, that is exactly when $`z` and $`w` point in
+opposite directions. Flipping the sign of the difference $`\|z\| - \|w\|` throughout gives the
+mirror statements — the _reverse_ triangle inequality
+{forward_lean (ns := TauCeti)}`|‖z‖ - ‖w‖| / (1 - ‖z‖ * ‖w‖) ≤ pseudoHyperbolicExpr z w` and its own
+equality case $`\operatorname{Re}(z \overline{w}) = \|z\| \|w\|`, that is $`z` and $`w` pointing in
+the same direction. These two equality cases are what identify the degenerate hyperbolic triangles,
+and hence the hyperbolic geodesics, in
+{module -checked}`TauCeti.Analysis.Complex.Conformal.Poincare.Betweenness`.
 
-Passing to the hyperbolic distance `hyperbolicDist = artanh ∘ pseudoHyperbolicExpr` uses the
-addition formula for the inverse hyperbolic tangent,
-`Real.artanh a + Real.artanh b = Real.artanh ((a + b) / (1 + a * b))` (`Real.artanh_add`, proved
-in `TauCeti/Analysis/SpecialFunctions/Artanh.lean`), together with the isometry invariance of
-`hyperbolicDist` under the disc Moebius factors (`hyperbolicDist_unitDiscMoebius`): the general
-triangle inequality is reduced to the origin case by sending the middle point to `0`.
+Passing to the hyperbolic distance
+$`\operatorname{hyperbolicDist} = \operatorname{artanh} \circ \operatorname{pseudoHyperbolicExpr}`
+uses the addition formula for the inverse hyperbolic tangent,
+{forward_lean}`Real.artanh a + Real.artanh b = Real.artanh ((a + b) / (1 + a * b))`
+({name}`Real.artanh_add`, proved in {module}`TauCeti.Analysis.SpecialFunctions.Artanh`), together
+with the isometry invariance of {forward_lean (ns := TauCeti)}`hyperbolicDist` under the disc
+Moebius factors
+({name (full := TauCeti.hyperbolicDist_unitDiscMoebius)}`hyperbolicDist_unitDiscMoebius`): the
+general triangle inequality is reduced to the origin case by sending the middle point to $`0`.
 
 Main results:
 
-* `pseudoHyperbolicExpr_le_add_div_one_add_mul_of_norm_lt_one` — the strong pseudo-hyperbolic
-  triangle inequality against the origin, and
-  `pseudoHyperbolicExpr_eq_add_div_one_add_mul_iff_of_norm_lt_one` — its equality case;
-* `abs_sub_div_one_sub_mul_le_pseudoHyperbolicExpr_of_norm_lt_one` — the reverse
-  pseudo-hyperbolic triangle inequality against the origin, and
-  `pseudoHyperbolicExpr_eq_abs_sub_div_one_sub_mul_iff_of_norm_lt_one` — its equality case;
-* `hyperbolicDist_triangle_zero` — the hyperbolic triangle inequality with the origin as the
-  middle point;
-* `hyperbolicDist_triangle` / `hyperbolicDist_triangle_unitDisc` — the full hyperbolic triangle
-  inequality `hyperbolicDist z w ≤ hyperbolicDist z u + hyperbolicDist u w`, in ball and
-  bundled `Complex.UnitDisc` form;
-* `pseudoHyperbolicExpr_le_add_div_one_add_mul` and
-  `abs_sub_div_one_sub_mul_le_pseudoHyperbolicExpr` — the same two pseudo-hyperbolic inequalities
-  with an *arbitrary* middle point `u` in place of the origin, with their equality cases
-  `pseudoHyperbolicExpr_eq_add_div_one_add_mul_iff` and
-  `pseudoHyperbolicExpr_eq_abs_sub_div_one_sub_mul_iff`;
-* `pseudoHyperbolicExpr_triangle` — the plain triangle inequality
-  `pseudoHyperbolicExpr z w ≤ pseudoHyperbolicExpr z u + pseudoHyperbolicExpr u w`, so that the
-  pseudo-hyperbolic expression is itself a metric on the disc and not merely a
-  monotone reparametrisation of one.
+* {forward (full := TauCeti.pseudoHyperbolicExpr_le_add_div_one_add_mul_of_norm_lt_one)}`pseudoHyperbolicExpr_le_add_div_one_add_mul_of_norm_lt_one`
+  — the strong pseudo-hyperbolic triangle inequality against the origin, and
+  {forward (full := TauCeti.pseudoHyperbolicExpr_eq_add_div_one_add_mul_iff_of_norm_lt_one)}`pseudoHyperbolicExpr_eq_add_div_one_add_mul_iff_of_norm_lt_one`
+  — its equality case;
+* {forward (full := TauCeti.abs_sub_div_one_sub_mul_le_pseudoHyperbolicExpr_of_norm_lt_one)}`abs_sub_div_one_sub_mul_le_pseudoHyperbolicExpr_of_norm_lt_one`
+  — the reverse pseudo-hyperbolic triangle inequality against the origin, and
+  {forward (full := TauCeti.pseudoHyperbolicExpr_eq_abs_sub_div_one_sub_mul_iff_of_norm_lt_one)}`pseudoHyperbolicExpr_eq_abs_sub_div_one_sub_mul_iff_of_norm_lt_one`
+  — its equality case;
+* {forward (full := TauCeti.hyperbolicDist_triangle_zero)}`hyperbolicDist_triangle_zero` — the
+  hyperbolic triangle inequality with the origin as the middle point;
+* {forward (full := TauCeti.hyperbolicDist_triangle)}`hyperbolicDist_triangle` /
+  {forward (full := TauCeti.hyperbolicDist_triangle_unitDisc)}`hyperbolicDist_triangle_unitDisc` —
+  the full hyperbolic triangle inequality
+  {forward_lean (ns := TauCeti)}`hyperbolicDist z w ≤ hyperbolicDist z u + hyperbolicDist u w`, in
+  ball and bundled {name}`Complex.UnitDisc` form;
+* {forward (full := TauCeti.pseudoHyperbolicExpr_le_add_div_one_add_mul)}`pseudoHyperbolicExpr_le_add_div_one_add_mul`
+  and
+  {forward (full := TauCeti.abs_sub_div_one_sub_mul_le_pseudoHyperbolicExpr)}`abs_sub_div_one_sub_mul_le_pseudoHyperbolicExpr`
+  — the same two pseudo-hyperbolic inequalities with an _arbitrary_ middle point $`u` in place of
+  the origin, with their equality cases
+  {forward (full := TauCeti.pseudoHyperbolicExpr_eq_add_div_one_add_mul_iff)}`pseudoHyperbolicExpr_eq_add_div_one_add_mul_iff`
+  and
+  {forward (full := TauCeti.pseudoHyperbolicExpr_eq_abs_sub_div_one_sub_mul_iff)}`pseudoHyperbolicExpr_eq_abs_sub_div_one_sub_mul_iff`;
+* {forward (full := TauCeti.pseudoHyperbolicExpr_triangle)}`pseudoHyperbolicExpr_triangle` — the
+  plain triangle inequality
+  {forward_lean (ns := TauCeti)}`pseudoHyperbolicExpr z w ≤ pseudoHyperbolicExpr z u + pseudoHyperbolicExpr u w`,
+  so that the pseudo-hyperbolic expression is itself a metric on the disc and not merely a monotone
+  reparametrisation of one.
 
-Each of those five carries a hypothesis-free `Complex.UnitDisc` form, named by the suffix
-`_unitDisc`.
+Each of those five carries a hypothesis-free {name}`Complex.UnitDisc` form, named by the suffix
+{lit}`_unitDisc`.
 
 Together with the symmetry, nonnegativity and vanishing-on-the-diagonal lemmas already in
-`Hyperbolic/Distance.lean`, these give the metric-space axioms for `hyperbolicDist` on the open
-unit disc. A `MetricSpace` *instance* is deliberately not registered on `Complex.UnitDisc`,
-which already carries the Euclidean subspace metric; the Poincaré metric is recorded as an
-instance on the type synonym `PoincareDisc` in `Poincare/MetricSpace.lean`.
+{module}`TauCeti.Analysis.Complex.Conformal.Hyperbolic.Distance`, these give the metric-space axioms
+for {forward_lean (ns := TauCeti)}`hyperbolicDist` on the open unit disc. A {name}`MetricSpace`
+_instance_ is deliberately not registered on {name}`Complex.UnitDisc`, which already carries the
+Euclidean subspace metric; the Poincaré metric is recorded as an instance on the type synonym
+{name (scope := "TauCeti.Analysis.Complex.Conformal.Poincare.MetricSpace")}`TauCeti.PoincareDisc` in
+{module -checked}`TauCeti.Analysis.Complex.Conformal.Poincare.MetricSpace`.
 
 The origin plays no role in the pseudo-hyperbolic statements: the whole point of
-`pseudoHyperbolicExpr` is that it is invariant under the disc Moebius factors
-(`pseudoHyperbolicExpr_unitDiscMoebiusFormula_of_norm_lt_one`), which act transitively. The
-last group of results above therefore removes it, and does so without repeating the transport
-argument: since `hyperbolicDist = artanh ∘ pseudoHyperbolicExpr` and `artanh` is a strictly
-monotone bijection `(-1, 1) ≃ ℝ`, an inequality between pseudo-hyperbolic expressions is
-*equivalent* to the corresponding inequality between hyperbolic distances, and the addition
-formula `Real.artanh_add` is exactly the dictionary translating the additive law
-`d(z, u) + d(u, w)` into the Moebius law `(a + b) / (1 + a b)`. So the general forms are read
-off `hyperbolicDist_triangle` — which is where the transport already happened — and their
-equality cases off the injectivity of `artanh`.
+{forward_lean (ns := TauCeti)}`pseudoHyperbolicExpr` is that it is invariant under the disc Moebius
+factors
+({name (full := TauCeti.pseudoHyperbolicExpr_unitDiscMoebiusFormula_of_norm_lt_one)}`pseudoHyperbolicExpr_unitDiscMoebiusFormula_of_norm_lt_one`),
+which act transitively. The last group of results above therefore removes it, and does so without
+repeating the transport argument: since
+$`\operatorname{hyperbolicDist} = \operatorname{artanh} \circ \operatorname{pseudoHyperbolicExpr}`
+and {name (full := Real.artanh)}`artanh` is a strictly monotone bijection
+$`(-1, 1) \simeq \mathbb{R}`, an inequality between pseudo-hyperbolic expressions is _equivalent_ to
+the corresponding inequality between hyperbolic distances, and the addition formula
+{name}`Real.artanh_add` is exactly the dictionary translating the additive law $`d(z, u) + d(u, w)`
+into the Moebius law $`\frac{a + b}{1 + a b}`. So the general forms are read off
+{forward (full := TauCeti.hyperbolicDist_triangle)}`hyperbolicDist_triangle` — which is where the
+transport already happened — and their equality cases off the injectivity of
+{name (full := Real.artanh)}`artanh`.
 
 This file reuses Tau Ceti's pseudo-hyperbolic, Moebius and Schwarz--Pick API.
 -/
@@ -95,10 +118,10 @@ namespace TauCeti
 open _root_.Complex Metric Set
 open scoped ComplexConjugate
 
-/-- **Poincaré defect identity.** The factorisation behind the strong pseudo-hyperbolic triangle
+/-- *Poincaré defect identity.* The factorisation behind the strong pseudo-hyperbolic triangle
 inequality against the origin: the difference of the squared cross-multiplied sides of
-`pseudoHyperbolicExpr z w ≤ (‖z‖ + ‖w‖) / (1 + ‖z‖ * ‖w‖)` is
-`2 (1 - ‖z‖ ^ 2)(1 - ‖w‖ ^ 2)(‖z‖ ‖w‖ + (z conj w).re)`.
+{lean}`pseudoHyperbolicExpr z w ≤ (‖z‖ + ‖w‖) / (1 + ‖z‖ * ‖w‖)` is
+{lean}`2 * ((1 - ‖z‖ ^ 2) * (1 - ‖w‖ ^ 2) * (‖z‖ * ‖w‖ + (z * conj w).re))`.
 
 Kept private: it is a bookkeeping step shared by that inequality and its equality case, and only
 the two named consequences below are meant to be used. -/
@@ -114,10 +137,10 @@ private lemma sq_sub_sq_triangle (z w : ℂ) :
     linear_combination norm_sq_one_sub_conj_mul_sub_norm_sq_sub z w + hN2
   rw [mul_pow, mul_pow, hD2, hN2]; ring
 
-/-- **Strong pseudo-hyperbolic triangle inequality (origin form).** For two points of the open
-unit disc, `pseudoHyperbolicExpr z w ≤ (‖z‖ + ‖w‖) / (1 + ‖z‖ * ‖w‖)`. This is the
-`ρ(z, w) ≤ (ρ(z, 0) + ρ(0, w)) / (1 + ρ(z, 0) ρ(0, w))` form of the pseudo-hyperbolic triangle
-inequality. -/
+/-- *Strong pseudo-hyperbolic triangle inequality (origin form).* For two points of the open unit
+disc, {lean}`pseudoHyperbolicExpr z w ≤ (‖z‖ + ‖w‖) / (1 + ‖z‖ * ‖w‖)`. This is the
+$`\rho(z, w) \le (\rho(z, 0) + \rho(0, w)) / (1 + \rho(z, 0) \rho(0, w))` form of the
+pseudo-hyperbolic triangle inequality. -/
 theorem pseudoHyperbolicExpr_le_add_div_one_add_mul_of_norm_lt_one {z w : ℂ}
     (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
     pseudoHyperbolicExpr z w ≤ (‖z‖ + ‖w‖) / (1 + ‖z‖ * ‖w‖) := by
@@ -148,10 +171,10 @@ theorem pseudoHyperbolicExpr_le_add_div_one_add_mul_of_norm_lt_one {z w : ℂ}
   rw [pseudoHyperbolicExpr_def, norm_div, div_le_div_iff₀ hDpos hABpos]
   exact hcore
 
-/-- **Poincaré defect identity, reverse form.** The mirror of `sq_sub_sq_triangle`, obtained from
-it by replacing the sum `‖z‖ + ‖w‖` by the difference `|‖z‖ - ‖w‖|` and the denominator
-`1 + ‖z‖ * ‖w‖` by
-`1 - ‖z‖ * ‖w‖`; the effect on the right-hand side is to flip the sign of `(z * conj w).re`.
+/-- *Poincaré defect identity, reverse form.* The mirror of {name}`sq_sub_sq_triangle`, obtained
+from it by replacing the sum $`\|z\| + \|w\|` by the difference $`|\|z\| - \|w\||` and the
+denominator $`1 + \|z\| \cdot \|w\|` by $`1 - \|z\| \cdot \|w\|`; the effect on the right-hand side
+is to flip the sign of {lean}`(z * conj w).re`.
 
 Kept private: it is a bookkeeping step shared by the reverse inequality and its equality case, and
 only the two named consequences below are meant to be used. -/
@@ -167,16 +190,16 @@ private lemma sq_sub_sq_reverse_triangle (z w : ℂ) :
     linear_combination norm_sq_one_sub_conj_mul_sub_norm_sq_sub z w + hN2
   rw [mul_pow, mul_pow, sq_abs, hD2, hN2]; ring
 
-/-- **Equality in the strong pseudo-hyperbolic triangle inequality against the origin.** For two
-points of the open unit disc, `pseudoHyperbolicExpr z w = (‖z‖ + ‖w‖) / (1 + ‖z‖ * ‖w‖)` holds
-exactly when `(z * conj w).re = -(‖z‖ * ‖w‖)`, that is (by the equality case of
-`Complex.abs_re_le_norm`) exactly when `z` and `w` point in opposite directions.
+/-- *Equality in the strong pseudo-hyperbolic triangle inequality against the origin.* For two
+points of the open unit disc, {lean}`pseudoHyperbolicExpr z w = (‖z‖ + ‖w‖) / (1 + ‖z‖ * ‖w‖)` holds
+exactly when {lean}`(z * conj w).re = -(‖z‖ * ‖w‖)`, that is (by the equality case of
+{name}`Complex.abs_re_le_norm`) exactly when {lean}`z` and {lean}`w` point in opposite directions.
 
 The two sides of the inequality are quotients of nonnegative reals with positive denominators, so
 they agree exactly when the cross-multiplied products do, hence exactly when the squares of those
 products do; and the shared defect identity displays that difference of squares as
-`2 (1 - ‖z‖ ^ 2)(1 - ‖w‖ ^ 2)(‖z‖ ‖w‖ + (z conj w).re)`, whose first two factors are positive on
-the disc. -/
+{lean}`2 * ((1 - ‖z‖ ^ 2) * (1 - ‖w‖ ^ 2) * (‖z‖ * ‖w‖ + (z * conj w).re))`, whose first two factors
+are positive on the disc. -/
 theorem pseudoHyperbolicExpr_eq_add_div_one_add_mul_iff_of_norm_lt_one {z w : ℂ}
     (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
     pseudoHyperbolicExpr z w = (‖z‖ + ‖w‖) / (1 + ‖z‖ * ‖w‖) ↔
@@ -204,13 +227,13 @@ theorem pseudoHyperbolicExpr_eq_add_div_one_add_mul_iff_of_norm_lt_one {z w : �
     have := congrArg Real.sqrt hsq
     rwa [Real.sqrt_sq hL, Real.sqrt_sq hR] at this
 
-/-- **Reverse strong pseudo-hyperbolic triangle inequality (origin form).** For two points of the
-open unit disc, `|‖z‖ - ‖w‖| / (1 - ‖z‖ * ‖w‖) ≤ pseudoHyperbolicExpr z w`. This is the
-pseudo-hyperbolic form of `|d(z, 0) - d(0, w)| ≤ d(z, w)`, the reverse triangle inequality against
-the origin, and it rests on the mirror factorisation
-`(‖z - w‖ (1 - ‖z‖ ‖w‖)) ^ 2 - (|‖z‖ - ‖w‖| ‖1 - conj w z‖) ^ 2`
-`  = 2 (1 - ‖z‖ ^ 2)(1 - ‖w‖ ^ 2)(‖z‖ ‖w‖ - (z conj w).re)`
-of the one behind `pseudoHyperbolicExpr_le_add_div_one_add_mul_of_norm_lt_one`. -/
+/-- *Reverse strong pseudo-hyperbolic triangle inequality (origin form).* For two points of the open
+unit disc, {lean}`|‖z‖ - ‖w‖| / (1 - ‖z‖ * ‖w‖) ≤ pseudoHyperbolicExpr z w`. This is the
+pseudo-hyperbolic form of $`|d(z, 0) - d(0, w)| \le d(z, w)`, the reverse triangle inequality
+against the origin, and it rests on the mirror factorisation
+$`\left(\|z - w\| (1 - \|z\| \|w\|)\right)^2 - \left(|\|z\| - \|w\|| \, \|1 - \overline{w} z\|\right)^2`
+$`= 2 (1 - \|z\|^2)(1 - \|w\|^2)(\|z\| \|w\| - \operatorname{Re}(z \overline{w}))` of the one behind
+{name}`pseudoHyperbolicExpr_le_add_div_one_add_mul_of_norm_lt_one`. -/
 theorem abs_sub_div_one_sub_mul_le_pseudoHyperbolicExpr_of_norm_lt_one {z w : ℂ}
     (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
     |‖z‖ - ‖w‖| / (1 - ‖z‖ * ‖w‖) ≤ pseudoHyperbolicExpr z w := by
@@ -241,12 +264,12 @@ theorem abs_sub_div_one_sub_mul_le_pseudoHyperbolicExpr_of_norm_lt_one {z w : �
   rw [pseudoHyperbolicExpr_def, norm_div, div_le_div_iff₀ hABpos hDpos]
   exact hle
 
-/-- **Equality in the reverse pseudo-hyperbolic triangle inequality against the origin.** For two
-points of the open unit disc, `pseudoHyperbolicExpr z w = |‖z‖ - ‖w‖| / (1 - ‖z‖ * ‖w‖)` holds
-exactly when `(z * conj w).re = ‖z‖ * ‖w‖`, that is exactly when `z` and `w` point in the same
-direction. Together with
-`TauCeti.pseudoHyperbolicExpr_eq_add_div_one_add_mul_iff_of_norm_lt_one` this pins down the two
-degenerate positions of a hyperbolic triangle with a vertex at the origin. -/
+/-- *Equality in the reverse pseudo-hyperbolic triangle inequality against the origin.* For two
+points of the open unit disc, {lean}`pseudoHyperbolicExpr z w = |‖z‖ - ‖w‖| / (1 - ‖z‖ * ‖w‖)` holds
+exactly when {lean}`(z * conj w).re = ‖z‖ * ‖w‖`, that is exactly when {lean}`z` and {lean}`w` point
+in the same direction. Together with
+{name}`TauCeti.pseudoHyperbolicExpr_eq_add_div_one_add_mul_iff_of_norm_lt_one` this pins down the
+two degenerate positions of a hyperbolic triangle with a vertex at the origin. -/
 theorem pseudoHyperbolicExpr_eq_abs_sub_div_one_sub_mul_iff_of_norm_lt_one {z w : ℂ}
     (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
     pseudoHyperbolicExpr z w = |‖z‖ - ‖w‖| / (1 - ‖z‖ * ‖w‖) ↔
@@ -275,8 +298,8 @@ theorem pseudoHyperbolicExpr_eq_abs_sub_div_one_sub_mul_iff_of_norm_lt_one {z w 
     have := congrArg Real.sqrt hsq'
     rwa [Real.sqrt_sq hL, Real.sqrt_sq hR] at this
 
-/-- **Hyperbolic triangle inequality against the origin.** For two points of the open unit
-disc, `hyperbolicDist z w ≤ hyperbolicDist z 0 + hyperbolicDist 0 w`. -/
+/-- *Hyperbolic triangle inequality against the origin.* For two points of the open unit
+disc, {lean}`hyperbolicDist z w ≤ hyperbolicDist z 0 + hyperbolicDist 0 w`. -/
 theorem hyperbolicDist_triangle_zero {z w : ℂ}
     (hz : z ∈ ball (0 : ℂ) 1) (hw : w ∈ ball (0 : ℂ) 1) :
     hyperbolicDist z w ≤ hyperbolicDist z 0 + hyperbolicDist 0 w := by
@@ -293,9 +316,9 @@ theorem hyperbolicDist_triangle_zero {z w : ℂ}
     nlinarith [mul_pos (sub_pos.mpr hzn) (sub_pos.mpr hwn)]
   · exact pseudoHyperbolicExpr_le_add_div_one_add_mul_of_norm_lt_one hzn hwn
 
-/-- **Hyperbolic triangle inequality (bundled unit-disc form).**
-`hyperbolicDist z w ≤ hyperbolicDist z u + hyperbolicDist u w`, proved by sending the middle
-point `u` to the origin with the Moebius isometry `unitDiscMoebius u`. -/
+/-- *Hyperbolic triangle inequality (bundled unit-disc form).*
+{lean}`hyperbolicDist z w ≤ hyperbolicDist z u + hyperbolicDist u w`, proved by sending the middle
+point {lean}`u` to the origin with the Moebius isometry {lean}`unitDiscMoebius u`. -/
 theorem hyperbolicDist_triangle_unitDisc (u z w : Complex.UnitDisc) :
     hyperbolicDist (z : ℂ) (w : ℂ)
       ≤ hyperbolicDist (z : ℂ) (u : ℂ) + hyperbolicDist (u : ℂ) (w : ℂ) := by
@@ -312,8 +335,8 @@ theorem hyperbolicDist_triangle_unitDisc (u z w : Complex.UnitDisc) :
   rw [hinv z w, hinv z u, hinv u w] at hbase
   exact hbase
 
-/-- **Hyperbolic triangle inequality.** The hyperbolic (Poincaré) distance on the complex open
-unit disc satisfies `hyperbolicDist z w ≤ hyperbolicDist z u + hyperbolicDist u w`. -/
+/-- *Hyperbolic triangle inequality.* The hyperbolic (Poincaré) distance on the complex open
+unit disc satisfies {lean}`hyperbolicDist z w ≤ hyperbolicDist z u + hyperbolicDist u w`. -/
 theorem hyperbolicDist_triangle {z w u : ℂ}
     (hz : z ∈ ball (0 : ℂ) 1) (hw : w ∈ ball (0 : ℂ) 1) (hu : u ∈ ball (0 : ℂ) 1) :
     hyperbolicDist z w ≤ hyperbolicDist z u + hyperbolicDist u w := by
@@ -324,18 +347,19 @@ theorem hyperbolicDist_triangle {z w u : ℂ}
     hyperbolicDist_triangle_unitDisc (Complex.UnitDisc.mk u hun)
       (Complex.UnitDisc.mk z hzn) (Complex.UnitDisc.mk w hwn)
 
-/-! ### The pseudo-hyperbolic inequalities at an arbitrary middle point -/
+/-! ## The pseudo-hyperbolic inequalities at an arbitrary middle point -/
 
-/-- **The strong pseudo-hyperbolic triangle inequality.** For three points of the open unit disc,
-`ρ(z, w) ≤ (ρ(z, u) + ρ(u, w)) / (1 + ρ(z, u) ρ(u, w))`, where `ρ = pseudoHyperbolicExpr`. This is
-`TauCeti.pseudoHyperbolicExpr_le_add_div_one_add_mul_of_norm_lt_one` with the middle point freed
-from the origin: taking `u = 0` and rewriting `ρ(z, 0) = ‖z‖`, `ρ(0, w) = ‖w‖`
-(`TauCeti.pseudoHyperbolicExpr_zero_right`, `TauCeti.pseudoHyperbolicExpr_zero_left`) returns that
-statement.
+/-- *The strong pseudo-hyperbolic triangle inequality.* For three points of the open unit disc,
+$`\rho(z, w) \le (\rho(z, u) + \rho(u, w)) / (1 + \rho(z, u) \rho(u, w))`, where
+{forward_lean}`ρ = pseudoHyperbolicExpr`. This is
+{name}`TauCeti.pseudoHyperbolicExpr_le_add_div_one_add_mul_of_norm_lt_one` with the middle point
+freed from the origin: taking $`u = 0` and rewriting $`\rho(z, 0) = \|z\|`, $`\rho(0, w) = \|w\|`
+({name}`TauCeti.pseudoHyperbolicExpr_zero_right`, {name}`TauCeti.pseudoHyperbolicExpr_zero_left`)
+returns that statement.
 
-The right-hand side is the Moebius sum of `ρ(z, u)` and `ρ(u, w)`, the operation under which
-`artanh` carries ordinary addition. It is the sharp bound;
-`TauCeti.pseudoHyperbolicExpr_triangle` below is the weaker plain form. -/
+The right-hand side is the Moebius sum of $`\rho(z, u)` and $`\rho(u, w)`, the operation under which
+{name (full := Real.artanh)}`artanh` carries ordinary addition. It is the sharp bound;
+{forward}`TauCeti.pseudoHyperbolicExpr_triangle` below is the weaker plain form. -/
 theorem pseudoHyperbolicExpr_le_add_div_one_add_mul {z w u : ℂ}
     (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) (hu : ‖u‖ < 1) :
     pseudoHyperbolicExpr z w ≤
@@ -351,19 +375,20 @@ theorem pseudoHyperbolicExpr_le_add_div_one_add_mul {z w u : ℂ}
     Real.artanh_add hzu huw] at hd
   exact (Real.artanh_le_artanh_iff hzw (Real.add_div_one_add_mul_mem_Ioo hzu huw)).mp hd
 
-/-- **The strong pseudo-hyperbolic triangle inequality (bundled unit-disc form).** The
-hypothesis-free form of `TauCeti.pseudoHyperbolicExpr_le_add_div_one_add_mul` for points of
-`Complex.UnitDisc`. -/
+/-- *The strong pseudo-hyperbolic triangle inequality (bundled unit-disc form).* The
+hypothesis-free form of {name}`TauCeti.pseudoHyperbolicExpr_le_add_div_one_add_mul` for points of
+{name}`Complex.UnitDisc`. -/
 theorem pseudoHyperbolicExpr_le_add_div_one_add_mul_unitDisc (z w u : Complex.UnitDisc) :
     pseudoHyperbolicExpr (z : ℂ) (w : ℂ) ≤
       (pseudoHyperbolicExpr (z : ℂ) (u : ℂ) + pseudoHyperbolicExpr (u : ℂ) (w : ℂ)) /
         (1 + pseudoHyperbolicExpr (z : ℂ) (u : ℂ) * pseudoHyperbolicExpr (u : ℂ) (w : ℂ)) :=
   pseudoHyperbolicExpr_le_add_div_one_add_mul z.norm_lt_one w.norm_lt_one u.norm_lt_one
 
-/-- **Equality in the strong pseudo-hyperbolic triangle inequality.** The bound of
-`TauCeti.pseudoHyperbolicExpr_le_add_div_one_add_mul` is attained exactly on the degenerate
-hyperbolic triangles, those with `hyperbolicDist z w = hyperbolicDist z u + hyperbolicDist u w`,
-that is exactly when `u` lies on the hyperbolic geodesic segment from `z` to `w`. -/
+/-- *Equality in the strong pseudo-hyperbolic triangle inequality.* The bound of
+{name}`TauCeti.pseudoHyperbolicExpr_le_add_div_one_add_mul` is attained exactly on the degenerate
+hyperbolic triangles, those with
+{lean}`hyperbolicDist z w = hyperbolicDist z u + hyperbolicDist u w`, that is exactly when {lean}`u`
+lies on the hyperbolic geodesic segment from {lean}`z` to {lean}`w`. -/
 theorem pseudoHyperbolicExpr_eq_add_div_one_add_mul_iff {z w u : ℂ}
     (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) (hu : ‖u‖ < 1) :
     pseudoHyperbolicExpr z w =
@@ -378,9 +403,9 @@ theorem pseudoHyperbolicExpr_eq_add_div_one_add_mul_iff {z w u : ℂ}
   refine ⟨fun h => by rw [h],
     fun h => Real.artanh_injOn hzw (Real.add_div_one_add_mul_mem_Ioo hzu huw) h⟩
 
-/-- **Equality in the strong pseudo-hyperbolic triangle inequality (bundled unit-disc form).**
-The hypothesis-free form of `TauCeti.pseudoHyperbolicExpr_eq_add_div_one_add_mul_iff` for points
-of `Complex.UnitDisc`. -/
+/-- *Equality in the strong pseudo-hyperbolic triangle inequality (bundled unit-disc form).* The
+hypothesis-free form of {name}`TauCeti.pseudoHyperbolicExpr_eq_add_div_one_add_mul_iff` for points
+of {name}`Complex.UnitDisc`. -/
 theorem pseudoHyperbolicExpr_eq_add_div_one_add_mul_iff_unitDisc (z w u : Complex.UnitDisc) :
     pseudoHyperbolicExpr (z : ℂ) (w : ℂ) =
         (pseudoHyperbolicExpr (z : ℂ) (u : ℂ) + pseudoHyperbolicExpr (u : ℂ) (w : ℂ)) /
@@ -389,17 +414,16 @@ theorem pseudoHyperbolicExpr_eq_add_div_one_add_mul_iff_unitDisc (z w u : Comple
         = hyperbolicDist (z : ℂ) (u : ℂ) + hyperbolicDist (u : ℂ) (w : ℂ) :=
   pseudoHyperbolicExpr_eq_add_div_one_add_mul_iff z.norm_lt_one w.norm_lt_one u.norm_lt_one
 
-/-- **The pseudo-hyperbolic triangle inequality.** For three points of the open unit disc,
-`ρ(z, w) ≤ ρ(z, u) + ρ(u, w)`: the Moebius sum bounding `ρ(z, w)` in
-`TauCeti.pseudoHyperbolicExpr_le_add_div_one_add_mul` has denominator at least `1`, so it is at
-most the ordinary sum.
+/-- *The pseudo-hyperbolic triangle inequality.* For three points of the open unit disc,
+$`\rho(z, w) \le \rho(z, u) + \rho(u, w)`: the Moebius sum bounding $`\rho(z, w)` in
+{name}`TauCeti.pseudoHyperbolicExpr_le_add_div_one_add_mul` has denominator at least $`1`, so it is
+at most the ordinary sum.
 
-With `TauCeti.pseudoHyperbolicExpr_comm`, `TauCeti.pseudoHyperbolicExpr_self` and
-`TauCeti.pseudoHyperbolicExpr_eq_zero_iff_of_norm_le_one_of_norm_lt_one` this makes
-`pseudoHyperbolicExpr` a metric on the open unit disc in its own right, and not only a monotone
-reparametrisation of one.
-The Moebius sum is the sharp bound, so this weaker form is the one to quote when the denominator
-is a nuisance and the sharpness is not needed. -/
+With {name}`TauCeti.pseudoHyperbolicExpr_comm`, {name}`TauCeti.pseudoHyperbolicExpr_self` and
+{name}`TauCeti.pseudoHyperbolicExpr_eq_zero_iff_of_norm_le_one_of_norm_lt_one` this makes
+{name}`pseudoHyperbolicExpr` a metric on the open unit disc in its own right, and not only a
+monotone reparametrisation of one. The Moebius sum is the sharp bound, so this weaker form is the
+one to quote when the denominator is a nuisance and the sharpness is not needed. -/
 theorem pseudoHyperbolicExpr_triangle {z w u : ℂ}
     (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) (hu : ‖u‖ < 1) :
     pseudoHyperbolicExpr z w ≤ pseudoHyperbolicExpr z u + pseudoHyperbolicExpr u w :=
@@ -408,21 +432,21 @@ theorem pseudoHyperbolicExpr_triangle {z w u : ℂ}
       (le_add_of_nonneg_right
         (mul_nonneg (pseudoHyperbolicExpr_nonneg z u) (pseudoHyperbolicExpr_nonneg u w)))
 
-/-- **The pseudo-hyperbolic triangle inequality (bundled unit-disc form).** The hypothesis-free
-form of `TauCeti.pseudoHyperbolicExpr_triangle` for points of `Complex.UnitDisc`, which together
-with `TauCeti.pseudoHyperbolicExpr_comm`, `TauCeti.pseudoHyperbolicExpr_self` and
-`TauCeti.pseudoHyperbolicExpr_eq_zero_iff_unitDisc` gives the metric axioms for
-`pseudoHyperbolicExpr` on that type. -/
+/-- *The pseudo-hyperbolic triangle inequality (bundled unit-disc form).* The hypothesis-free form
+of {name}`TauCeti.pseudoHyperbolicExpr_triangle` for points of {name}`Complex.UnitDisc`, which
+together with {name}`TauCeti.pseudoHyperbolicExpr_comm`, {name}`TauCeti.pseudoHyperbolicExpr_self`
+and {name}`TauCeti.pseudoHyperbolicExpr_eq_zero_iff_unitDisc` gives the metric axioms for
+{name}`pseudoHyperbolicExpr` on that type. -/
 theorem pseudoHyperbolicExpr_triangle_unitDisc (z w u : Complex.UnitDisc) :
     pseudoHyperbolicExpr (z : ℂ) (w : ℂ)
       ≤ pseudoHyperbolicExpr (z : ℂ) (u : ℂ) + pseudoHyperbolicExpr (u : ℂ) (w : ℂ) :=
   pseudoHyperbolicExpr_triangle z.norm_lt_one w.norm_lt_one u.norm_lt_one
 
-/-- **The reverse strong pseudo-hyperbolic triangle inequality.** For three points of the open
-unit disc, `|ρ(z, u) - ρ(u, w)| / (1 - ρ(z, u) ρ(u, w)) ≤ ρ(z, w)`. This is
-`TauCeti.abs_sub_div_one_sub_mul_le_pseudoHyperbolicExpr_of_norm_lt_one` with the middle point
+/-- *The reverse strong pseudo-hyperbolic triangle inequality.* For three points of the open
+unit disc, $`|\rho(z, u) - \rho(u, w)| / (1 - \rho(z, u) \rho(u, w)) \le \rho(z, w)`. This is
+{name}`TauCeti.abs_sub_div_one_sub_mul_le_pseudoHyperbolicExpr_of_norm_lt_one` with the middle point
 freed from the origin, in the same sense as
-`TauCeti.pseudoHyperbolicExpr_le_add_div_one_add_mul`. -/
+{name}`TauCeti.pseudoHyperbolicExpr_le_add_div_one_add_mul`. -/
 theorem abs_sub_div_one_sub_mul_le_pseudoHyperbolicExpr {z w u : ℂ}
     (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) (hu : ‖u‖ < 1) :
     |pseudoHyperbolicExpr z u - pseudoHyperbolicExpr u w| /
@@ -450,20 +474,20 @@ theorem abs_sub_div_one_sub_mul_le_pseudoHyperbolicExpr {z w u : ℂ}
   rw [div_le_iff₀ hden]
   exact abs_le.mpr ⟨by nlinarith, by nlinarith⟩
 
-/-- **The reverse strong pseudo-hyperbolic triangle inequality (bundled unit-disc form).** The
-hypothesis-free form of `TauCeti.abs_sub_div_one_sub_mul_le_pseudoHyperbolicExpr` for points of
-`Complex.UnitDisc`. -/
+/-- *The reverse strong pseudo-hyperbolic triangle inequality (bundled unit-disc form).* The
+hypothesis-free form of {name}`TauCeti.abs_sub_div_one_sub_mul_le_pseudoHyperbolicExpr` for points
+of {name}`Complex.UnitDisc`. -/
 theorem abs_sub_div_one_sub_mul_le_pseudoHyperbolicExpr_unitDisc (z w u : Complex.UnitDisc) :
     |pseudoHyperbolicExpr (z : ℂ) (u : ℂ) - pseudoHyperbolicExpr (u : ℂ) (w : ℂ)| /
         (1 - pseudoHyperbolicExpr (z : ℂ) (u : ℂ) * pseudoHyperbolicExpr (u : ℂ) (w : ℂ))
       ≤ pseudoHyperbolicExpr (z : ℂ) (w : ℂ) :=
   abs_sub_div_one_sub_mul_le_pseudoHyperbolicExpr z.norm_lt_one w.norm_lt_one u.norm_lt_one
 
-/-- **Equality in the reverse strong pseudo-hyperbolic triangle inequality.** The bound of
-`TauCeti.abs_sub_div_one_sub_mul_le_pseudoHyperbolicExpr` is attained exactly when one of `z`,
-`w` lies on the hyperbolic geodesic segment joining `u` to the other — the two degenerate
-positions in which the triangle collapses with `u` outside, rather than inside, the segment
-`[z, w]`. -/
+/-- *Equality in the reverse strong pseudo-hyperbolic triangle inequality.* The bound of
+{name}`TauCeti.abs_sub_div_one_sub_mul_le_pseudoHyperbolicExpr` is attained exactly when one of
+{lean}`z`, {lean}`w` lies on the hyperbolic geodesic segment joining {lean}`u` to the other — the
+two degenerate positions in which the triangle collapses with {lean}`u` outside, rather than inside,
+the segment $`[z, w]`. -/
 theorem pseudoHyperbolicExpr_eq_abs_sub_div_one_sub_mul_iff {z w u : ℂ}
     (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) (hu : ‖u‖ < 1) :
     pseudoHyperbolicExpr z w =
@@ -499,10 +523,10 @@ theorem pseudoHyperbolicExpr_eq_abs_sub_div_one_sub_mul_iff {z w u : ℂ}
     · exact Or.inl (by linear_combination h)
     · exact Or.inr (by linear_combination -h)
 
-/-- **Equality in the reverse strong pseudo-hyperbolic triangle inequality (bundled unit-disc
-form).** The hypothesis-free form of
-`TauCeti.pseudoHyperbolicExpr_eq_abs_sub_div_one_sub_mul_iff` for points of
-`Complex.UnitDisc`. -/
+/-- *Equality in the reverse strong pseudo-hyperbolic triangle inequality (bundled unit-disc
+form).* The hypothesis-free form of
+{name}`TauCeti.pseudoHyperbolicExpr_eq_abs_sub_div_one_sub_mul_iff` for points of
+{name}`Complex.UnitDisc`. -/
 theorem pseudoHyperbolicExpr_eq_abs_sub_div_one_sub_mul_iff_unitDisc (z w u : Complex.UnitDisc) :
     pseudoHyperbolicExpr (z : ℂ) (w : ℂ) =
         |pseudoHyperbolicExpr (z : ℂ) (u : ℂ) - pseudoHyperbolicExpr (u : ℂ) (w : ℂ)| /

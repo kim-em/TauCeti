@@ -18,62 +18,73 @@ import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic
 import TauCeti.Topology.MetricSpace.Thickening
 import Mathlib.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weak solutions of `∂_s ξ + J ∂_t ξ + S ξ = η` solve a divergence-form Laplace equation
+# Weak solutions of $`\partial_s \xi + J \partial_t \xi + S \xi = \eta` solve a divergence-form
+Laplace equation
 
-Let `Ω ⊆ ℂ` be open, write `z = s + i t`, and let `V` be a finite-dimensional real inner product
-space. Let `J, S : ℂ → (V →L[ℝ] V)` be coefficient fields with `J ∈ W^{1,p}_loc`, `S ∈ Lᵖ_loc`,
-`J` locally bounded and `J² = -1` almost everywhere, and let `ξ ∈ L^q_loc` be a weak solution of
+Let $`\Omega \subseteq \mathbb{C}` be open, write $`z = s + i t`, and let $`V` be a
+finite-dimensional real inner product space. Let $`J, S`, maps from $`\mathbb{C}` to the continuous
+$`\mathbb{R}`-linear endomorphisms of $`V`, be coefficient fields with
+$`J \in W^{1,p}_{\mathrm{loc}}`, $`S \in L^p_{\mathrm{loc}}`, $`J` locally bounded and $`J^2 = -1`
+almost everywhere, and let $`\xi \in L^q_{\mathrm{loc}}` be a weak solution of
 
-`∂_s ξ + J ∂_t ξ + S ξ = η`
+$`\partial_s \xi + J \partial_t \xi + S \xi = \eta`
 
-in the sense of `TauCeti.IsWeakCRSolution`, for `1/p + 1/q ≤ 1`. Applying the operator
-`∂_s - J ∂_t` formally to the equation, and using `J² = -1`, gives
+in the sense of {name}`TauCeti.IsWeakCRSolution`, for $`1/p + 1/q \le 1`. Applying the operator
+$`\partial_s - J \partial_t` formally to the equation, and using $`J^2 = -1`, gives
 
-`Δ ξ = ∂_s F + ∂_t G`, with `F = η + (∂_t J) ξ - S ξ` and
-`G = -J F - (∂_s J) ξ - (∂_t J) (J ξ)`.
+$`\Delta \xi = \partial_s F + \partial_t G`, with $`F = \eta + (\partial_t J) \xi - S \xi` and
+$`G = -J F - (\partial_s J) \xi - (\partial_t J) (J \xi)`.
 
 This file proves that this holds weakly
-(`TauCeti.IsWeakCRSolution.integral_laplacian_smul_eq`): for every real test function `ψ`,
+({forward}`TauCeti.IsWeakCRSolution.integral_laplacian_smul_eq`): for every real test function
+$`\psi`,
 
-`∫ Δψ • ξ = -∫ (∂_s ψ • F + ∂_t ψ • G)`.
+$`\int \Delta\psi \cdot \xi = -\int (\partial_s \psi \cdot F + \partial_t \psi \cdot G)`.
 
-Since `F` and `G` contain no derivative of `ξ`, the divergence-form Laplace regularity of
-`TauCeti.memWkpLoc_one_of_forall_integral_laplacian_smul_eq` then puts `ξ` in `W^{1,r}_loc` as soon
-as `F` and `G` are locally `Lʳ` for some `1 < r < ∞`. With the Hölder exponent
-`1/r = 1/p + 1/q` and `η ∈ Lʳ_loc` they are, so a weak solution in `L^q_loc` gains a derivative in
-`Lʳ_loc` (`TauCeti.IsWeakCRSolution.memWkpLoc_one_of_memLpLoc_top`). This is the order-zero step
-of the interior regularity theory of real Cauchy–Riemann operators with Sobolev coefficients
-(McDuff–Salamon, Lemma B.4.6); for `p > 2` the coefficient `J` is continuous, hence locally
-bounded, by Morrey's embedding. Here only the local boundedness of `J` is assumed; the form with
-`p > 2` and `1/p + 1/q ≤ 1/r` is `TauCeti.IsWeakCRSolution.memWkpLoc_one`.
+Since $`F` and $`G` contain no derivative of $`\xi`, the divergence-form Laplace regularity of
+{name}`TauCeti.memWkpLoc_one_of_forall_integral_laplacian_smul_eq` then puts $`\xi` in
+$`W^{1,r}_{\mathrm{loc}}` as soon as $`F` and $`G` are locally $`L^r` for some $`1 < r < \infty`.
+With the Hölder exponent $`1/r = 1/p + 1/q` and $`\eta \in L^r_{\mathrm{loc}}` they are, so a weak
+solution in $`L^q_{\mathrm{loc}}` gains a derivative in $`L^r_{\mathrm{loc}}`
+({forward}`TauCeti.IsWeakCRSolution.memWkpLoc_one_of_memLpLoc_top`). This is the order-zero step of
+the interior regularity theory of real Cauchy–Riemann operators with Sobolev coefficients
+(McDuff–Salamon, Lemma B.4.6); for $`p > 2` the coefficient $`J` is continuous, hence locally
+bounded, by Morrey's embedding. Here only the local boundedness of $`J` is assumed; the form with
+$`p > 2` and $`1/p + 1/q \le 1/r` is
+{name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.OrderZero")}`TauCeti.IsWeakCRSolution.memWkpLoc_one`.
 
 ## The argument
 
-The identity comes from testing the weak equation against `φ = -(∂_s ψ) v + (∂_t ψ) Jᵀ v` for a
-vector `v`. This is not a test function, since `J` is only weakly differentiable. The two parts
-are treated separately. The first, `(∂_s ψ) v`, is a test function. For the second, `J` is
-replaced by its mollifications `J_n`, which are smooth, so that `(∂_t ψ) J_nᵀ v` is a test
-function. The weak equation tested against it is an identity between pairings of fixed functions
-with `J_n` and with its derivative. As the mollifier shrinks, `J_n` converges to `J` against
-integrable functions, since `J` is locally bounded, and the derivative of `J_n`, which is the
-mollification of the weak derivative of `J`, converges to it against functions in the conjugate
-exponent of `p` (`ContinuousLinearMap.tendsto_integral_bilin_normed_convolution`). In the limit the
-pairings with `J` and its weak derivative remain, and adding the identity for the first part, with
-`Jᵀ Jᵀ = -1`, gives the divergence-form equation.
+The identity comes from testing the weak equation against
+$`\varphi = -(\partial_s \psi) v + (\partial_t \psi) J^T v` for a vector $`v`. This is not a test
+function, since $`J` is only weakly differentiable. The two parts are treated separately. The first,
+$`(\partial_s \psi) v`, is a test function. For the second, $`J` is replaced by its mollifications
+$`J_n`, which are smooth, so that $`(\partial_t \psi) J_n^T v` is a test function. The weak equation
+tested against it is an identity between pairings of fixed functions with $`J_n` and with its
+derivative. As the mollifier shrinks, $`J_n` converges to $`J` against integrable functions, since
+$`J` is locally bounded, and the derivative of $`J_n`, which is the mollification of the weak
+derivative of $`J`, converges to it against functions in the conjugate exponent of $`p`
+({name}`ContinuousLinearMap.tendsto_integral_bilin_normed_convolution`). In the limit the pairings
+with $`J` and its weak derivative remain, and adding the identity for the first part, with
+$`J^T J^T = -1`, gives the divergence-form equation.
 
 ## Main results
 
-* `TauCeti.IsWeakCRSolution.integral_laplacian_smul_eq`: a weak solution satisfies
-  `Δ ξ = ∂_s F + ∂_t G` weakly.
-* `TauCeti.IsWeakCRSolution.memWkpLoc_one_of_memLpLoc_top`: for a locally bounded coefficient `J`,
-  a weak solution in `L^q_loc` with right-hand side in `Lʳ_loc`, `1/r = 1/p + 1/q` and
-  `1 < r < ∞`, lies in `W^{1,r}_loc`.
+* {forward}`TauCeti.IsWeakCRSolution.integral_laplacian_smul_eq`: a weak solution satisfies
+  $`\Delta \xi = \partial_s F + \partial_t G` weakly.
+* {forward}`TauCeti.IsWeakCRSolution.memWkpLoc_one_of_memLpLoc_top`: for a locally bounded
+  coefficient $`J`, a weak solution in $`L^q_{\mathrm{loc}}` with right-hand side in
+  $`L^r_{\mathrm{loc}}`, $`1/r = 1/p + 1/q` and $`1 < r < \infty`, lies in
+  $`W^{1,r}_{\mathrm{loc}}`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4, Lemma B.4.6 and its proof.
 -/
 
@@ -90,7 +101,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 /-! ### Preliminaries -/
 
-/-- The pairing `w ↦ A ↦ ⟪v, A w⟫`. -/
+/-- The pairing $`w \mapsto A \mapsto \langle v, A w \rangle`. -/
 private noncomputable def crPairing (v : V) : V →L[ℝ] (V →L[ℝ] V) →L[ℝ] ℝ :=
   ContinuousLinearMap.compL ℝ (V →L[ℝ] V) V ℝ (innerSL ℝ v) ∘L
     (ContinuousLinearMap.id ℝ (V →L[ℝ] V)).flip
@@ -106,21 +117,22 @@ private theorem smul_eq_zero_of_notMem_tsupport (χ : 𝓓(Ω, ℝ)) (w : ℂ �
   simp [image_eq_zero_of_notMem_tsupport hz]
 
 omit [FiniteDimensional ℝ V] in
-/-- The field `a = ∂_s χ ξ + ∂_t χ J ξ + χ (η + (∂_t J) ξ - S ξ)` vanishes off the support
-of `χ`. -/
+/-- The field
+$`a = \partial_s \chi\, \xi + \partial_t \chi\, J \xi + \chi (\eta + (\partial_t J) \xi - S \xi)`
+vanishes off the support of {lean}`χ`. -/
 private theorem crPairingField_eq_zero_of_notMem_tsupport (χ : 𝓓(Ω, ℝ)) {z : ℂ}
     (hz : z ∉ tsupport (χ : ℂ → ℝ)) : fderiv ℝ χ z 1 • ξ z + fderiv ℝ χ z I • J z (ξ z) +
       χ z • (η z + DJ z I (ξ z) - S z (ξ z)) = 0 := by
   simp [image_eq_zero_of_notMem_tsupport hz, fderiv_of_notMem_tsupport ℝ hz]
 
 omit [FiniteDimensional ℝ V] in
-/-- A test function times a locally `Lˢ` function on `Ω` is in `Lˢ` of the plane. -/
+/-- A test function times a locally $`L^s` function on {lean}`Ω` is in $`L^s` of the plane. -/
 private theorem memLp_testFunction_smul {s : ℝ≥0∞} {W : ℂ → V} (c : 𝓓(Ω, ℝ))
     (hW : MemLpLoc s Ω W) : MemLp (fun z => c z • W z) s volume :=
   hW.memLp_smul_of_hasCompactSupport c.continuous c.hasCompactSupport c.tsupport_subset
 
-/-- The field `F = η + (∂_t J) ξ - S ξ` is locally `Lˢ` when `η` is, for a Hölder triple
-`1/p + 1/q = 1/t` with `s ≤ t`. -/
+/-- The field $`F = \eta + (\partial_t J) \xi - S \xi` is locally $`L^s` when {lean}`η` is, for a
+Hölder triple $`1/p + 1/q = 1/t` with $`s \le t`. -/
 theorem IsWeakCRSolution.memLpLoc_divergenceForm_fst {s t : ℝ≥0∞}
     [ENNReal.HolderTriple p q t] (h : IsWeakCRSolution q Ω J DJ S ξ η)
     (hc : IsSobolevCRCoefficients p Ω J DJ S) (hst : s ≤ t) (hη : MemLpLoc s Ω η) :
@@ -128,8 +140,9 @@ theorem IsWeakCRSolution.memLpLoc_divergenceForm_fst {s t : ℝ≥0∞}
   (hη.add (((hc.memLpLoc_deriv_apply I).clm_apply h.memLpLoc).mono_exponent hst)).sub
     ((hc.memLpLoc_zeroth.clm_apply h.memLpLoc).mono_exponent hst)
 
-/-- The field `G = -J F - (∂_s J) ξ - (∂_t J) (J ξ)` is locally `Lˢ` when `η` is and `J` is
-locally bounded, for a Hölder triple `1/p + 1/q = 1/t` with `s ≤ t`. -/
+/-- The field $`G = -J F - (\partial_s J) \xi - (\partial_t J) (J \xi)` is locally $`L^s` when
+{lean}`η` is and {lean}`J` is locally bounded, for a Hölder triple $`1/p + 1/q = 1/t` with
+$`s \le t`. -/
 theorem IsWeakCRSolution.memLpLoc_divergenceForm_snd {s t : ℝ≥0∞}
     [ENNReal.HolderTriple p q t] (h : IsWeakCRSolution q Ω J DJ S ξ η)
     (hc : IsSobolevCRCoefficients p Ω J DJ S) (hJ : MemLpLoc ⊤ Ω J) (hst : s ≤ t)
@@ -140,10 +153,11 @@ theorem IsWeakCRSolution.memLpLoc_divergenceForm_snd {s t : ℝ≥0∞}
     (((hc.memLpLoc_deriv_apply 1).clm_apply h.memLpLoc).mono_exponent hst)).sub
     (((hc.memLpLoc_deriv_apply I).clm_apply (hJ.clm_apply (r := q) h.memLpLoc)).mono_exponent hst)
 
-/-! ### Testing the weak equation against `χ Aᵀ v` -/
+/-! ### Testing the weak equation against $`\chi A^T v` -/
 
-/-- The field `a = ∂_s χ ξ + ∂_t χ J ξ + χ (η + (∂_t J) ξ - S ξ)` paired with the coefficient is
-integrable. -/
+/-- The field
+$`a = \partial_s \chi\, \xi + \partial_t \chi\, J \xi + \chi (\eta + (\partial_t J) \xi - S \xi)`
+paired with the coefficient is integrable. -/
 private theorem IsWeakCRSolution.integrable_crPairingField
     (h : IsWeakCRSolution q Ω J DJ S ξ η) (hc : IsSobolevCRCoefficients p Ω J DJ S)
     (hpq : p⁻¹ + q⁻¹ ≤ 1) (χ : 𝓓(Ω, ℝ)) :
@@ -161,10 +175,13 @@ private theorem IsWeakCRSolution.integrable_crPairingField
   rw [TestFunction.coe_lineDerivOp_eq_fderiv] at h1 h2
   exact memLp_one_iff_integrable.1 ((h1.add h2).add h3)
 
-/-- **The test function `χ Aᵀ v`.** For a smooth field `A` of operators, a test function `χ` and a
-vector `v`, the function `χ Aᵀ v` is a test function `Φ`, and pointwise
-`⟪D* Φ, ξ⟫ - ⟪Φ, η⟫ = -(⟪v, A a⟫ + ⟪v, A' 1 (χ ξ)⟫ + ⟪v, A' I (χ J ξ)⟫)`, where `A'` is the
-derivative of `A` and `a = ∂_s χ ξ + ∂_t χ J ξ + χ (η + (∂_t J) ξ - S ξ)`. -/
+/-- *The test function $`\chi A^T v`.* For a smooth field {lean}`A` of operators, a test function
+{lean}`χ` and a vector {lean}`v`, the function $`\chi A^T v` is a test function $`\Phi`, and
+pointwise
+$`\langle D^* \Phi, \xi \rangle - \langle \Phi, \eta \rangle = -(\langle v, A a \rangle + \langle v, A'(1)(\chi \xi) \rangle + \langle v, A'(I)(\chi J \xi) \rangle)`,
+where $`A'` is the derivative of {lean}`A` and
+$`a = \partial_s \chi\, \xi + \partial_t \chi\, J \xi + \chi (\eta + (\partial_t J) \xi - S \xi)`.
+-/
 private theorem exists_testFunction_inner_crFormalAdjoint_sub_inner (χ : 𝓓(Ω, ℝ)) (v : V)
     {A : ℂ → V →L[ℝ] V} (hA : ContDiff ℝ ∞ A) :
     ∃ Φ : 𝓓(Ω, V), ∀ z, ⟪crFormalAdjoint J DJ S Φ z, ξ z⟫_ℝ - ⟪(Φ : ℂ → V) z, η z⟫_ℝ =
@@ -192,10 +209,13 @@ private theorem exists_testFunction_inner_crFormalAdjoint_sub_inner (χ : 𝓓(�
     inner_add_left, real_inner_smul_left, ContinuousLinearMap.adjoint_inner_left]
   ring
 
-/-- **The weak equation tested against `χ Aᵀ v`.** For a smooth field `A` of operators, a test
-function `χ` and a vector `v`, the function `χ Aᵀ v` is a test function, and the weak equation
-tested against it reads `∫ ⟪v, A a⟫ + ∫ ⟪v, A' 1 (χ ξ)⟫ + ∫ ⟪v, A' I (χ J ξ)⟫ = 0`, where `A'`
-is the derivative of `A` and `a = ∂_s χ ξ + ∂_t χ J ξ + χ (η + (∂_t J) ξ - S ξ)`. -/
+/-- *The weak equation tested against $`\chi A^T v`.* For a smooth field {lean}`A` of operators, a
+test function {lean}`χ` and a vector {lean}`v`, the function $`\chi A^T v` is a test function, and
+the weak equation tested against it reads
+$`\int \langle v, A a \rangle + \int \langle v, A'(1)(\chi \xi) \rangle + \int \langle v, A'(I)(\chi J \xi) \rangle = 0`,
+where $`A'` is the derivative of {lean}`A` and
+$`a = \partial_s \chi\, \xi + \partial_t \chi\, J \xi + \chi (\eta + (\partial_t J) \xi - S \xi)`.
+-/
 private theorem IsWeakCRSolution.integral_crPairing_of_contDiff
     (h : IsWeakCRSolution q Ω J DJ S ξ η) (hc : IsSobolevCRCoefficients p Ω J DJ S)
     (hpq : p⁻¹ + q⁻¹ ≤ 1) (χ : 𝓓(Ω, ℝ)) (v : V) {A : ℂ → V →L[ℝ] V} (hA : ContDiff ℝ ∞ A) :
@@ -237,11 +257,12 @@ private theorem IsWeakCRSolution.integral_crPairing_of_contDiff
   · exact h0
   · exact hP.add hQ₁
 
-/-! ### Passing to the coefficient `J` by mollification -/
+/-! ### Passing to the coefficient $`J` by mollification -/
 
-/-- **Passing to the limit in the pairings.** If the pairings of fixed fields `a ∈ L¹` and
-`b₁, b₂ ∈ Lᵖ'` with the mollifications of `g ∈ L^∞` and `g₁, g₂ ∈ Lᵖ` add up to zero along a
-sequence of shrinking bumps, then so do their pairings with `g`, `g₁` and `g₂`. -/
+/-- *Passing to the limit in the pairings.* If the pairings of fixed fields $`a \in L^1` and
+$`b_1, b_2 \in L^{p'}` with the mollifications of $`g \in L^{\infty}` and $`g_1, g_2 \in L^p` add up
+to zero along a sequence of shrinking bumps, then so do their pairings with {lean}`g`, {lean}`g₁`
+and {lean}`g₂`. -/
 private theorem integral_add_eq_zero_of_forall_normed_convolution [Fact (1 ≤ p)]
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F]
     [NormedSpace ℝ F] [CompleteSpace F] (B : E →L[ℝ] F →L[ℝ] ℝ) {a b₁ b₂ : ℂ → E}
@@ -258,9 +279,9 @@ private theorem integral_add_eq_zero_of_forall_normed_convolution [Fact (1 ≤ p
   have T3 := B.tendsto_integral_bilin_normed_convolution hφ hb₂ hg₂
   exact tendsto_nhds_unique ((T1.add T2).add T3) (tendsto_const_nhds.congr fun n => (hn n).symm)
 
-/-- The identity of `IsWeakCRSolution.integral_crPairing_of_contDiff` for the mollification of
-the zero extension of `J` off a neighbourhood `U` of the support of `χ`, whose derivative on the
-support is the mollification of the zero extension of `DJ`. -/
+/-- The identity of {name}`IsWeakCRSolution.integral_crPairing_of_contDiff` for the mollification of
+the zero extension of {lean}`J` off a neighbourhood {lean}`U` of the support of {lean}`χ`, whose
+derivative on the support is the mollification of the zero extension of {lean}`DJ`. -/
 private theorem IsWeakCRSolution.integral_crPairing_normed_convolution
     (h : IsWeakCRSolution q Ω J DJ S ξ η) (hc : IsSobolevCRCoefficients p Ω J DJ S)
     (hpq : p⁻¹ + q⁻¹ ≤ 1) (χ : 𝓓(Ω, ℝ)) (v : V) {U : Opens ℂ}
@@ -290,8 +311,8 @@ private theorem IsWeakCRSolution.integral_crPairing_normed_convolution
   rwa [e 1 _ fun z hz => smul_eq_zero_of_notMem_tsupport χ ξ hz,
     e I _ fun z hz => smul_eq_zero_of_notMem_tsupport χ (fun z => J z (ξ z)) hz] at h0
 
-/-- The fields `χ ξ` and `χ J ξ` paired with the derivative of `J` lie in the conjugate exponent
-of `p`, when `J` is locally bounded and `1/p + 1/q ≤ 1`. -/
+/-- The fields $`\chi \xi` and $`\chi J \xi` paired with the derivative of {lean}`J` lie in the
+conjugate exponent of {lean}`p`, when {lean}`J` is locally bounded and $`1/p + 1/q \le 1`. -/
 private theorem IsWeakCRSolution.memLp_conjExponent_smul (h : IsWeakCRSolution q Ω J DJ S ξ η)
     (hJ : MemLpLoc ⊤ Ω J) (hpq : p⁻¹ + q⁻¹ ≤ 1) (χ : 𝓓(Ω, ℝ)) :
     MemLp (fun z => χ z • ξ z) p.conjExponent volume ∧
@@ -300,9 +321,9 @@ private theorem IsWeakCRSolution.memLp_conjExponent_smul (h : IsWeakCRSolution q
   exact ⟨memLp_testFunction_smul χ (h.memLpLoc.mono_exponent hp'q),
     memLp_testFunction_smul χ ((hJ.clm_apply h.memLpLoc).mono_exponent hp'q)⟩
 
-/-- **The weak equation tested against `χ Jᵀ v`.** The identity of
-`IsWeakCRSolution.integral_crPairing_of_contDiff` also holds for the coefficient `J` itself, paired
-with its weak derivative `DJ`, when `J` is locally bounded. -/
+/-- *The weak equation tested against $`\chi J^T v`.* The identity of
+{name}`IsWeakCRSolution.integral_crPairing_of_contDiff` also holds for the coefficient {lean}`J`
+itself, paired with its weak derivative {lean}`DJ`, when {lean}`J` is locally bounded. -/
 private theorem IsWeakCRSolution.integral_crPairing_coeff
     (h : IsWeakCRSolution q Ω J DJ S ξ η) (hc : IsSobolevCRCoefficients p Ω J DJ S)
     (hJ : MemLpLoc ⊤ Ω J) (hpq : p⁻¹ + q⁻¹ ≤ 1) (χ : 𝓓(Ω, ℝ)) (v : V) :
@@ -367,9 +388,10 @@ private theorem IsWeakCRSolution.integral_crPairing_coeff
 /-! ### The divergence-form equation -/
 
 omit [FiniteDimensional ℝ V] in
-/-- The pointwise identity behind the divergence form, at a point where `J² = -1` if it lies in
-`Ω`: the pairing of `v` with `Δψ ξ + ∂_s ψ F + ∂_t ψ G` is the pairing for the test function
-`(∂_s ψ) v` minus the pairings for `(∂_t ψ) Jᵀ v`. -/
+/-- The pointwise identity behind the divergence form, at a point where $`J^2 = -1` if it lies in
+{lean}`Ω`: the pairing of {lean}`v` with
+$`\Delta\psi\, \xi + \partial_s \psi\, F + \partial_t \psi\, G` is the pairing for the test function
+$`(\partial_s \psi) v` minus the pairings for $`(\partial_t \psi) J^T v`. -/
 private theorem inner_divergenceForm_eq (v : V) (ψ : 𝓓(Ω, ℝ)) (z : ℂ)
     (hJJ : z ∈ Ω → J z * J z = -1) :
     ⟪v, Δ (ψ : ℂ → ℝ) z • ξ z⟫_ℝ + ⟪v, fderiv ℝ (ψ : ℂ → ℝ) z 1 • (η z + DJ z I (ξ z) - S z (ξ z)) +
@@ -409,16 +431,18 @@ private theorem inner_divergenceForm_eq (v : V) (ψ : 𝓓(Ω, ℝ)) (z : ℂ)
     inner_neg_right, real_inner_smul_right, add_smul]
   linear_combination (-⟪v, J z (ξ z)⟫_ℝ) * hsymm + hJJξ
 
-/-- **Weak solutions solve a divergence-form Laplace equation.** Let `DJ` be a weak derivative of
-the coefficient `J` on `Ω`, with `J` locally bounded, `J² = -1` almost everywhere on `Ω`, and `J`,
-`DJ`, `S` locally `Lᵖ`, and let `1/p + 1/q ≤ 1`. If `ξ ∈ L^q_loc` is a weak solution of
-`∂_s ξ + J ∂_t ξ + S ξ = η` on `Ω`, then `Δ ξ = ∂_s F + ∂_t G` weakly on `Ω`, where
-`F = η + (∂_t J) ξ - S ξ` and `G = -J F - (∂_s J) ξ - (∂_t J) (J ξ)`: for every real test
-function `ψ`,
+/-- *Weak solutions solve a divergence-form Laplace equation.* Let {lean}`DJ` be a weak derivative
+of the coefficient {lean}`J` on {lean}`Ω`, with {lean}`J` locally bounded, $`J^2 = -1` almost
+everywhere on {lean}`Ω`, and {lean}`J`, {lean}`DJ`, {lean}`S` locally $`L^p`, and let
+$`1/p + 1/q \le 1`. If $`\xi \in L^q_{\mathrm{loc}}` is a weak solution of
+$`\partial_s \xi + J \partial_t \xi + S \xi = \eta` on {lean}`Ω`, then
+$`\Delta \xi = \partial_s F + \partial_t G` weakly on {lean}`Ω`, where
+$`F = \eta + (\partial_t J) \xi - S \xi` and
+$`G = -J F - (\partial_s J) \xi - (\partial_t J) (J \xi)`: for every real test function {lean}`ψ`,
 
-`∫ Δψ • ξ = -∫ (∂_s ψ • F + ∂_t ψ • G)`.
+$`\int \Delta\psi \cdot \xi = -\int (\partial_s \psi \cdot F + \partial_t \psi \cdot G)`.
 
-This is the weak form of applying `∂_s - J ∂_t` to the equation. -/
+This is the weak form of applying $`\partial_s - J \partial_t` to the equation. -/
 theorem IsWeakCRSolution.integral_laplacian_smul_eq (h : IsWeakCRSolution q Ω J DJ S ξ η)
     (hc : IsSobolevCRCoefficients p Ω J DJ S) (hJ : MemLpLoc ⊤ Ω J)
     (hJJ : ∀ᵐ z ∂volume.restrict Ω, J z * J z = -1) (hpq : p⁻¹ + q⁻¹ ≤ 1) (ψ : 𝓓(Ω, ℝ)) :
@@ -459,10 +483,12 @@ theorem IsWeakCRSolution.integral_laplacian_smul_eq (h : IsWeakCRSolution q Ω J
   · exact hP₂.add hQ₁
   · exact (hP₂.add hQ₁).add hQ₂
 
-/-- **Order-zero regularity of weak solutions** (McDuff–Salamon, Lemma B.4.6). Let `DJ` be a weak
-derivative of the coefficient `J` on `Ω`, with `J` locally bounded, `J² = -1` almost everywhere on
-`Ω`, and `J`, `DJ`, `S` locally `Lᵖ`. Let `1/p + 1/q = 1/r` with `1 < r < ∞`. If `ξ ∈ L^q_loc` is a
-weak solution of `∂_s ξ + J ∂_t ξ + S ξ = η` on `Ω` with `η ∈ Lʳ_loc`, then `ξ ∈ W^{1,r}_loc`. -/
+/-- *Order-zero regularity of weak solutions* (McDuff–Salamon, Lemma B.4.6). Let {lean}`DJ` be a
+weak derivative of the coefficient {lean}`J` on {lean}`Ω`, with {lean}`J` locally bounded,
+$`J^2 = -1` almost everywhere on {lean}`Ω`, and {lean}`J`, {lean}`DJ`, {lean}`S` locally $`L^p`. Let
+$`1/p + 1/q = 1/r` with $`1 < r < \infty`. If $`\xi \in L^q_{\mathrm{loc}}` is a weak solution of
+$`\partial_s \xi + J \partial_t \xi + S \xi = \eta` on {lean}`Ω` with
+$`\eta \in L^r_{\mathrm{loc}}`, then $`\xi \in W^{1,r}_{\mathrm{loc}}`. -/
 theorem IsWeakCRSolution.memWkpLoc_one_of_memLpLoc_top (h : IsWeakCRSolution q Ω J DJ S ξ η)
     (hc : IsSobolevCRCoefficients p Ω J DJ S) (hJ : MemLpLoc ⊤ Ω J)
     (hJJ : ∀ᵐ z ∂volume.restrict Ω, J z * J z = -1) [ENNReal.HolderTriple p q r] (hr : 1 < r)

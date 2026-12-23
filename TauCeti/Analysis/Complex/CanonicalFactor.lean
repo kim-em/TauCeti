@@ -7,15 +7,18 @@ module
 
 public import Mathlib.Analysis.Calculus.LogDeriv
 public import Mathlib.Analysis.Complex.CanonicalDecomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Numerator bounds for canonical factors
 
-Mathlib's `Complex.canonicalFactor R a` has numerator `R² - conj a * z`.
-After division by `R`, this entire function has the same boundary norm as `z - a`,
-is nonzero on the outer closed disc for interior parameters, and has a controlled logarithmic
-derivative on smaller discs. These estimates allow finite canonical products to remove zeros
-in Landau's local logarithmic-derivative estimate at arbitrary nested radii.
+Mathlib's {forward_lean}`Complex.canonicalFactor R a` has numerator
+$`R^2 - \operatorname{conj}(a) \cdot z`. After division by $`R`, this entire function has the same
+boundary norm as $`z - a`, is nonzero on the outer closed disc for interior parameters, and has a
+controlled logarithmic derivative on smaller discs. These estimates allow finite canonical products
+to remove zeros in Landau's local logarithmic-derivative estimate at arbitrary nested radii.
 -/
 
 public section
@@ -25,8 +28,8 @@ namespace Complex
 open scoped ComplexConjugate
 open Metric
 
-/-- The normalized numerator of `canonicalFactor R a`. Unlike the canonical factor,
-this affine function has no pole at `a`. -/
+/-- The normalized numerator of {lean}`canonicalFactor R a`. Unlike the canonical factor,
+this affine function has no pole at {lean}`a`. -/
 noncomputable def canonicalFactorNumerator (R : ℝ) (a : ℂ) : ℂ → ℂ :=
   fun w ↦ ((R : ℂ) ^ 2 - conj a * w) / (R : ℂ)
 
@@ -35,14 +38,14 @@ noncomputable def canonicalFactorNumerator (R : ℝ) (a : ℂ) : ℂ → ℂ :=
     canonicalFactorNumerator R a w = ((R : ℂ) ^ 2 - conj a * w) / (R : ℂ) := by
   rfl
 
-/-- A normalized canonical-factor numerator is entire, even when `R = 0`. -/
+/-- A normalized canonical-factor numerator is entire, even when $`R = 0`. -/
 lemma differentiable_canonicalFactorNumerator (R : ℝ) (a : ℂ) :
     Differentiable ℂ (canonicalFactorNumerator R a) := by
   unfold canonicalFactorNumerator
   fun_prop
 
 /-- The uniform lower bound for a canonical-factor numerator is positive on the outer disc,
-including negative inner bounds `r`. -/
+including negative inner bounds {lean}`r`. -/
 lemma sq_sub_mul_norm_pos {R r : ℝ} {t : ℂ} (hR : 0 < R) (hrR : r < R)
     (ht : ‖t‖ ≤ R) : 0 < R ^ 2 - r * ‖t‖ := by
   by_cases hr : 0 ≤ r
@@ -64,8 +67,8 @@ lemma norm_canonicalFactorNumerator_eval_circle {R : ℝ} {a w : ℂ}
     abs_of_nonneg (norm_nonneg w)]
   exact mul_div_cancel_left₀ _ (by rwa [hw])
 
-/-- A lower bound for the norm of `R² - conj a * t`, uniform over parameters
-in the closed disc of radius `r`. No division by `R` is involved. -/
+/-- A lower bound for the norm of $`R^2 - \operatorname{conj}(a) \cdot t`, uniform over parameters
+in the closed disc of radius {lean}`r`. No division by {lean}`R` is involved. -/
 lemma sq_sub_mul_norm_le_norm_sq_sub_conj_mul {R r : ℝ} {a t : ℂ}
     (ha : ‖a‖ ≤ r) :
     R ^ 2 - r * ‖t‖ ≤ ‖(R : ℂ) ^ 2 - conj a * t‖ := by
@@ -75,8 +78,8 @@ lemma sq_sub_mul_norm_le_norm_sq_sub_conj_mul {R r : ℝ} {a t : ℂ}
     norm_mul, norm_conj] at hsub
   linarith
 
-/-- The expression `R² - conj a * t` has positive norm throughout the outer closed disc when
-its parameter lies in the open outer disc. -/
+/-- The expression $`R^2 - \operatorname{conj}(a) \cdot t` has positive norm throughout the outer
+closed disc when its parameter lies in the open outer disc. -/
 lemma norm_sq_sub_conj_mul_pos {R : ℝ} {a t : ℂ}
     (ha : ‖a‖ < R) (ht : ‖t‖ ≤ R) :
     0 < ‖(R : ℂ) ^ 2 - conj a * t‖ := by

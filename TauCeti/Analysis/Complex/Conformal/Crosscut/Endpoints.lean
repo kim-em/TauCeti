@@ -10,66 +10,74 @@ import Mathlib.Geometry.Euclidean.Basic
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Arccos
 import TauCeti.Topology.Circle.Metric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The endpoints of a circular crosscut
 
-For a point `ζ` on `sphere c r` and a radius `ρ` with `0 < ρ < 2 * r`, the circle
-`sphere ζ ρ` cuts the disc `ball c r` in one open arc. This file identifies that arc, its closed
-companion, and its two endpoints exactly. If
+For a point $`\zeta` on $`\operatorname{sphere}(c, r)` and a radius $`\rho` with
+$`0 < \rho < 2 \cdot r`, the circle $`\operatorname{sphere}(\zeta, \rho)` cuts the disc
+$`\operatorname{ball}(c, r)` in one open arc. This file identifies that arc, its closed companion,
+and its two endpoints exactly. If
 
-* `α = arg (c - ζ)` is the direction from `ζ` to the centre, and
-* `φ = arccos (ρ / (2 * r))` is the half-angle of the crosscut,
+* $`\alpha = \arg (c - \zeta)` is the direction from $`\zeta` to the centre, and
+* $`\varphi = \operatorname{arccos}(\rho / (2 \cdot r))` is the half-angle of the crosscut,
 
-then the open and closed arcs are the images under `circleMap ζ ρ` of `(α - φ, α + φ)` and
-`[α - φ, α + φ]`, while the two bounding circles meet at the images of the endpoints. Since
-`φ < π / 2`, a crosscut spans less than a half turn, and the chord length along it is therefore
-unimodal about any one of its points; that is what makes a crosscut *locally connected at its own
-endpoints*, the last statement below.
+then the open and closed arcs are the images under {forward_lean}`circleMap ζ ρ` of
+$`(\alpha - \varphi, \alpha + \varphi)` and $`[\alpha - \varphi, \alpha + \varphi]`, while the two
+bounding circles meet at the images of the endpoints. Since $`\varphi < \pi / 2`, a crosscut spans
+less than a half turn, and the chord length along it is therefore unimodal about any one of its
+points; that is what makes a crosscut *locally connected at its own endpoints*, the last statement
+below.
 
 This is the source-side endpoint interface needed by the Jordan-domain case of the Carathéodory
-boundary correspondence. `Conformal/ShortCrosscut.lean` makes the image of the *open* arc
-arbitrarily short, and `Conformal/CutDiameter.lean` asks local connectedness of the image boundary
-to join the two ends by a small boundary set. The results here name those two ends and package the
-open arc together with its closure; they do not assert the continuous boundary extension itself.
+boundary correspondence. {module -checked}`TauCeti.Analysis.Complex.Conformal.ShortCrosscut` makes
+the image of the _open_ arc arbitrarily short, and
+{module -checked}`TauCeti.Analysis.Complex.Conformal.CutDiameter` asks local connectedness of the
+image boundary to join the two ends by a small boundary set. The results here name those two ends
+and package the open arc together with its closure; they do not assert the continuous boundary
+extension itself.
 
 ## Main results
 
-* `TauCeti.arccos_div_two_mul_pos` and `TauCeti.arccos_div_two_mul_lt_pi_div_two` bound the
-  half-angle: it is positive, and below `π / 2`. These two facts are the standing hypotheses of
-  almost every argument along a crosscut — they are what make the angular window nondegenerate and
-  shorter than a period — and every crosscut file routes through them rather than re-deriving them
-  from `Real.arccos_pos` and `Real.arccos_lt_pi_div_two`.
-* `TauCeti.ball_inter_sphere_eq_circleMap_image_Ioo` and
-  `TauCeti.closedBall_inter_sphere_eq_circleMap_image_Icc` identify the open and closed crosscut
-  arcs.
-* `TauCeti.sphere_inter_sphere_eq_pair_circleMap` identifies their two distinct endpoints.
-* `TauCeti.isPathConnected_ball_inter_sphere` and
-  `TauCeti.closure_ball_inter_sphere` give the corresponding topological packaging, and
-  `TauCeti.nonempty_frontier_ball_inter_closure_ball_inter_sphere` records that a crosscut reaches
-  the frontier of the disc.
-* `TauCeti.isPreconnected_ball_inter_sphere_inter_ball` — a ball centred at a point of the closed
-  crosscut meets the crosscut in a subarc: a crosscut spans less than a half turn, so along it the
-  chord distance to a fixed one of its points falls and then rises, and the angles it keeps below a
-  threshold form an interval. That last step is
-  `TauCeti.ordConnected_inter_setOf_dist_circleMap_lt` and the chord length it runs on is measured
-  by `TauCeti.dist_circleMap_eq_two_mul_abs_sin`; both live in
-  `TauCeti/Topology/Circle/Metric.lean`, since neither mentions the disc. This is the
-  local connectedness of a crosscut at its own endpoints,
-  which `Conformal/Crosscut/Image.lean` spends to make the cluster set of a conformal map at an end
-  of an image crosscut a continuum.
+* {forward}`TauCeti.arccos_div_two_mul_pos` and {forward}`TauCeti.arccos_div_two_mul_lt_pi_div_two`
+  bound the half-angle: it is positive, and below $`\pi / 2`. These two facts are the standing
+  hypotheses of almost every argument along a crosscut — they are what make the angular window
+  nondegenerate and shorter than a period — and every crosscut file routes through them rather than
+  re-deriving them from {name}`Real.arccos_pos` and {name}`Real.arccos_lt_pi_div_two`.
+* {forward}`TauCeti.ball_inter_sphere_eq_circleMap_image_Ioo` and
+  {forward}`TauCeti.closedBall_inter_sphere_eq_circleMap_image_Icc` identify the open and closed
+  crosscut arcs.
+* {forward}`TauCeti.sphere_inter_sphere_eq_pair_circleMap` identifies their two distinct endpoints.
+* {forward}`TauCeti.isPathConnected_ball_inter_sphere` and
+  {forward}`TauCeti.closure_ball_inter_sphere` give the corresponding topological packaging, and
+  {forward}`TauCeti.nonempty_frontier_ball_inter_closure_ball_inter_sphere` records that a crosscut
+  reaches the frontier of the disc.
+* {forward}`TauCeti.isPreconnected_ball_inter_sphere_inter_ball` — a ball centred at a point of the
+  closed crosscut meets the crosscut in a subarc: a crosscut spans less than a half turn, so along
+  it the chord distance to a fixed one of its points falls and then rises, and the angles it keeps
+  below a threshold form an interval. That last step is
+  {name}`TauCeti.ordConnected_inter_setOf_dist_circleMap_lt` and the chord length it runs on is
+  measured by {name}`TauCeti.dist_circleMap_eq_two_mul_abs_sin`; both live in
+  {module}`TauCeti.Topology.Circle.Metric`, since neither mentions the disc. This is the local
+  connectedness of a crosscut at its own endpoints, which
+  {module -checked}`TauCeti.Analysis.Complex.Conformal.Crosscut.Image` spends to make the cluster
+  set of a conformal map at an end of an image crosscut a continuum.
 
-The half-width `arccos (ρ / (2 * r))` is read off the cosine criterion of
-`TauCeti/Topology/Circle/Metric.lean` through `Real.lt_cos_iff_mem_Ioo` and
-`Real.le_cos_iff_mem_Icc`, the arccosine description of the angles at which the cosine exceeds a
-threshold, in `TauCeti/Analysis/SpecialFunctions/Trigonometric/Arccos.lean`. The remaining inputs
-are Mathlib's: `circleMap` with its periodicity and injectivity on one period, the inverse
-trigonometric functions, and the fact that two circles in the plane meet in at most two points.
+The half-width $`\operatorname{arccos}(\rho / (2 \cdot r))` is read off the cosine criterion of
+{module}`TauCeti.Topology.Circle.Metric` through {name}`Real.lt_cos_iff_mem_Ioo` and
+{name}`Real.le_cos_iff_mem_Icc`, the arccosine description of the angles at which the cosine exceeds
+a threshold, in {module}`TauCeti.Analysis.SpecialFunctions.Trigonometric.Arccos`. The remaining
+inputs are Mathlib's: {name}`circleMap` with its periodicity and injectivity on one period, the
+inverse trigonometric functions, and the fact that two circles in the plane meet in at most two
+points.
 
 ## References
 
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Ch. 2.
-* P. L. Duren, *Univalent Functions*, Ch. 3.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Ch. 2.
+* P. L. Duren, _Univalent Functions_, Ch. 3.
 -/
 
 public section
@@ -83,33 +91,34 @@ variable {c ζ : ℂ} {r ρ : ℝ}
 
 /-! ## The half-angle -/
 
-/-- **The half-angle of a genuine circular crosscut is positive**, so the crosscut occupies a
-nondegenerate arc of angles. This is `Real.arccos_pos` at `ρ / (2 * r)`, the argument being below
-`1` exactly because `ρ < 2 * r`. -/
+/-- *The half-angle of a genuine circular crosscut is positive*, so the crosscut occupies a
+nondegenerate arc of angles. This is {name}`Real.arccos_pos` at $`\rho / (2 \cdot r)`, the argument
+being below $`1` exactly because $`\rho < 2 \cdot r`. -/
 theorem arccos_div_two_mul_pos (hr : 0 < r) (hρr : ρ < 2 * r) :
     0 < Real.arccos (ρ / (2 * r)) :=
   Real.arccos_pos.mpr ((div_lt_one (by linarith)).mpr hρr)
 
-/-- **A genuine circular crosscut spans less than a half turn**: its half-angle is below `π / 2`.
-This is `Real.arccos_lt_pi_div_two` at `ρ / (2 * r)`, the argument being positive exactly because
-`0 < ρ`.
+/-- *A genuine circular crosscut spans less than a half turn*: its half-angle is below $`\pi / 2`.
+This is {name}`Real.arccos_lt_pi_div_two` at $`\rho / (2 \cdot r)`, the argument being positive
+exactly because $`0 < \rho`.
 
 The bound is what makes the chord distance along a crosscut unimodal
-(`TauCeti.isPreconnected_ball_inter_sphere_inter_ball`) and what keeps the closed arc of angles
-inside one period, so that `TauCeti.circleMap` is injective on it. -/
+({forward}`TauCeti.isPreconnected_ball_inter_sphere_inter_ball`) and what keeps the closed arc of
+angles inside one period, so that $`\operatorname{circleMap}` is injective on it. -/
 theorem arccos_div_two_mul_lt_pi_div_two (hρ : 0 < ρ) (hr : 0 < r) :
     Real.arccos (ρ / (2 * r)) < π / 2 :=
   Real.arccos_lt_pi_div_two.mpr (div_pos hρ (by linarith))
 
 /-! ## Metric and angular descriptions -/
 
-/-- A point of `sphere ζ ρ`, in angular coordinates, lies in `closedBall c r` exactly when its
-angle satisfies the weak cosine inequality complementary to
-`TauCeti.circleMap_mem_ball_iff`.
+/-- A point of {lean}`sphere ζ ρ`, in angular coordinates, lies in {lean}`closedBall c r` exactly
+when its angle satisfies the weak cosine inequality complementary to
+{name}`TauCeti.circleMap_mem_ball_iff`.
 
-This is the general criterion `TauCeti.circleMap_mem_closedBall_iff_sq` at `dist ζ c = r`, where
-the two squared radii cancel and the surviving condition
-`ρ ^ 2 ≤ 2 * ρ * r * cos (θ - arg (c - ζ))` may be divided by `ρ > 0`. -/
+This is the general criterion {name}`TauCeti.circleMap_mem_closedBall_iff_sq` at
+{lean}`dist ζ c = r`, where the two squared radii cancel and the surviving condition
+$`\rho^2 \le 2 \cdot \rho \cdot r \cdot \cos (\theta - \arg (c - \zeta))` may be divided by
+$`\rho > 0`. -/
 theorem circleMap_mem_closedBall_iff (hζ : dist ζ c = r) (hρ : 0 < ρ) (θ : ℝ) :
     circleMap ζ ρ θ ∈ closedBall c r ↔
       ρ ≤ 2 * r * Real.cos (θ - (c - ζ).arg) := by
@@ -118,22 +127,22 @@ theorem circleMap_mem_closedBall_iff (hζ : dist ζ c = r) (hρ : 0 < ρ) (θ : 
   · intro h; nlinarith
   · intro h; nlinarith
 
-/-- The `simp`-normal form of `TauCeti.circleMap_mem_closedBall_iff`. -/
+/-- The {tactic}`simp`-normal form of {name}`TauCeti.circleMap_mem_closedBall_iff`. -/
 @[simp]
 theorem dist_circleMap_le_iff (hζ : dist ζ c = r) (hρ : 0 < ρ) (θ : ℝ) :
     dist (circleMap ζ ρ θ) c ≤ r ↔
       ρ ≤ 2 * r * Real.cos (θ - (c - ζ).arg) :=
   circleMap_mem_closedBall_iff hζ hρ θ
 
-/-- A point of `sphere ζ ρ`, in angular coordinates, lies on `sphere c r` exactly when its angle
-satisfies the corresponding cosine equality. -/
+/-- A point of {lean}`sphere ζ ρ`, in angular coordinates, lies on {lean}`sphere c r` exactly when
+its angle satisfies the corresponding cosine equality. -/
 theorem circleMap_mem_sphere_iff (hζ : dist ζ c = r) (hρ : 0 < ρ) (θ : ℝ) :
     circleMap ζ ρ θ ∈ sphere c r ↔
       ρ = 2 * r * Real.cos (θ - (c - ζ).arg) := by
   rw [mem_sphere, eq_iff_le_not_lt, dist_circleMap_le_iff hζ hρ,
     dist_circleMap_lt_iff hζ hρ, eq_iff_le_not_lt]
 
-/-- The `simp`-normal form of `TauCeti.circleMap_mem_sphere_iff`. -/
+/-- The {tactic}`simp`-normal form of {name}`TauCeti.circleMap_mem_sphere_iff`. -/
 @[simp]
 theorem dist_circleMap_eq_iff (hζ : dist ζ c = r) (hρ : 0 < ρ) (θ : ℝ) :
     dist (circleMap ζ ρ θ) c = r ↔
@@ -171,9 +180,8 @@ theorem ball_inter_sphere_eq_circleMap_image_Ioo (hζ : dist ζ c = r) (hρ : 0 
       ⟨by linarith [hθ.1], by linarith [hθ.2]⟩
     simpa only [mul_comm] using ((div_lt_iff₀ (by positivity)).mp hcos)
 
-/-- The closure-side companion of
-`TauCeti.ball_inter_sphere_eq_circleMap_image_Ioo`: a genuine circular crosscut together with its
-two endpoints is one closed angular arc. -/
+/-- The closure-side companion of {name}`TauCeti.ball_inter_sphere_eq_circleMap_image_Ioo`: a
+genuine circular crosscut together with its two endpoints is one closed angular arc. -/
 theorem closedBall_inter_sphere_eq_circleMap_image_Icc (hζ : dist ζ c = r) (hρ : 0 < ρ)
     (hρr : ρ < 2 * r) :
     closedBall c r ∩ sphere ζ ρ =
@@ -293,13 +301,13 @@ theorem closure_ball_inter_sphere (hζ : dist ζ c = r) (hρ : 0 < ρ) (hρr : �
     exact mem_closure_image (continuous_circleMap ζ ρ).continuousAt
       (by rwa [closure_Ioo hab.ne])
 
-/-- **A circular crosscut of a disc reaches the boundary of the disc.** A crosscut spanning less
-than a half turn has two endpoints (`TauCeti.sphere_inter_sphere_eq_pair_circleMap`), and either of
-them lies on `sphere c r`, the frontier of the disc, and in the closure of the crosscut
-(`TauCeti.closure_ball_inter_sphere`).
+/-- *A circular crosscut of a disc reaches the boundary of the disc.* A crosscut spanning less than
+a half turn has two endpoints ({name}`TauCeti.sphere_inter_sphere_eq_pair_circleMap`), and either of
+them lies on {lean}`sphere c r`, the frontier of the disc, and in the closure of the crosscut
+({name}`TauCeti.closure_ball_inter_sphere`).
 
-This is the form in which `Conformal/Crosscut/Image.lean`, whose statements are about an arbitrary
-domain, asks a cut to leave the domain at all. -/
+This is the form in which {module -checked}`TauCeti.Analysis.Complex.Conformal.Crosscut.Image`,
+whose statements are about an arbitrary domain, asks a cut to leave the domain at all. -/
 theorem nonempty_frontier_ball_inter_closure_ball_inter_sphere (hζ : dist ζ c = r) (hρ : 0 < ρ)
     (hρr : ρ < 2 * r) :
     (frontier (ball c r) ∩ closure (ball c r ∩ sphere ζ ρ)).Nonempty := by
@@ -314,15 +322,16 @@ theorem nonempty_frontier_ball_inter_closure_ball_inter_sphere (hζ : dist ζ c 
   · rw [closure_ball_inter_sphere hζ hρ hρr]
     exact ⟨sphere_subset_closedBall hmem.1, hmem.2⟩
 
-/-- **A ball centred at a point of the closed crosscut meets the crosscut in a subarc.** A genuine
-circular crosscut spans an angle `2 * arccos (ρ / (2 * r)) < π`, so along it the chord distance to
-a fixed one of its points is unimodal; the part of the crosscut inside any ball centred at such a
-point is therefore the image of an interval of angles, and in particular preconnected.
+/-- *A ball centred at a point of the closed crosscut meets the crosscut in a subarc.* A genuine
+circular crosscut spans an angle $`2 \cdot \operatorname{arccos}(\rho / (2 \cdot r)) < \pi`, so
+along it the chord distance to a fixed one of its points is unimodal; the part of the crosscut
+inside any ball centred at such a point is therefore the image of an interval of angles, and in
+particular preconnected.
 
-This is the local connectedness of a crosscut *at its own endpoints*, which is what the cluster set
+This is the local connectedness of a crosscut _at its own endpoints_, which is what the cluster set
 of a map along a crosscut needs in order to be a continuum
-(`TauCeti.isConnected_clusterSetOn`). The radius `δ` is arbitrary: for large `δ` the trace is the
-whole crosscut. -/
+({name}`TauCeti.isConnected_clusterSetOn`). The radius {lean}`δ` is arbitrary: for large {lean}`δ`
+the trace is the whole crosscut. -/
 theorem isPreconnected_ball_inter_sphere_inter_ball (hζ : dist ζ c = r)
     {e : ℂ} (he : e ∈ closedBall c r ∩ sphere ζ ρ) (δ : ℝ) :
     IsPreconnected (ball c r ∩ sphere ζ ρ ∩ ball e δ) := by

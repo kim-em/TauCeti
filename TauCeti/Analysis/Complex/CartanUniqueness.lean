@@ -15,58 +15,65 @@ import TauCeti.Analysis.Asymptotics.Lemmas
 import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Analysis.Normed.Module.Multilinear.Asymptotics
 import TauCeti.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # H. Cartan's uniqueness theorem
 
-Let `U` be a bounded connected neighbourhood of a point `p` in a complex normed space. **Cartan's
-uniqueness theorem** says that a holomorphic self-map `f` of `U` which fixes `p` and has derivative
-the identity at `p` is the identity on `U`.
+Let $`U` be a bounded connected neighbourhood of a point $`p` in a complex normed space. *Cartan's
+uniqueness theorem* says that a holomorphic self-map $`f` of $`U` which fixes $`p` and has
+derivative the identity at $`p` is the identity on $`U`.
 
-Two consequences follow. A biholomorphism of a bounded connected neighbourhood `U` of `0` which is
-circular (stable under multiplication by complex numbers of modulus one) and which fixes `0` is the
-restriction of its derivative at `0`: it commutes with the rotations, by the uniqueness theorem, and
-a holomorphic map commuting with the rotations has no homogeneous terms of degree other than one.
-For the open ball, a continuous linear map sending `ball 0 r` into itself has operator norm at most
-one (`ContinuousLinearMap.opNorm_le_one_of_mapsTo_ball`), so two mutually inverse such maps are
-isometries, and a biholomorphism of a ball fixing its centre `0` is the restriction of a linear
-isometric equivalence. On the unit ball of `EuclideanSpace ℂ (Fin n)` these are the unitary maps.
-Combined with a group of biholomorphisms acting transitively on the ball, such as the fractional
-linear maps of `U(1, n)`, this is the step towards describing every biholomorphism of the ball.
+Two consequences follow. A biholomorphism of a bounded connected neighbourhood $`U` of $`0` which is
+circular (stable under multiplication by complex numbers of modulus one) and which fixes $`0` is the
+restriction of its derivative at $`0`: it commutes with the rotations, by the uniqueness theorem,
+and a holomorphic map commuting with the rotations has no homogeneous terms of degree other than
+one. For the open ball, a continuous linear map sending $`\operatorname{ball}(0, r)` into itself has
+operator norm at most one ({name}`ContinuousLinearMap.opNorm_le_one_of_mapsTo_ball`), so two
+mutually inverse such maps are isometries, and a biholomorphism of a ball fixing its centre $`0` is
+the restriction of a linear isometric equivalence. On the unit ball of
+{forward_lean}`EuclideanSpace ℂ (Fin n)` these are the unitary maps. Combined with a group of
+biholomorphisms acting transitively on the ball, such as the fractional linear maps of $`U(1, n)`,
+this is the step towards describing every biholomorphism of the ball.
 
 ## Main results
 
-* `AnalyticOnNhd.eqOn_id_of_fderiv_eq_id`: **Cartan's uniqueness theorem.**
-* `AnalyticAt.eventuallyEq_fderiv_of_map_smul`: a holomorphic map fixing `0` and commuting with
-  the rotations `z ↦ a • z`, `‖a‖ = 1`, agrees near `0` with its derivative at `0`.
-* `AnalyticOnNhd.eqOn_fderiv_of_invOn`: **Cartan's linearity theorem.** A biholomorphism of a
-  bounded circular domain fixing `0` agrees with its derivative at `0`.
-* `AnalyticOnNhd.exists_linearIsometryEquiv_eqOn_ball`: a biholomorphism of `ball 0 r` fixing `0`
-  is the restriction of a linear isometric equivalence.
+* {forward}`AnalyticOnNhd.eqOn_id_of_fderiv_eq_id`: *Cartan's uniqueness theorem.*
+* {forward}`AnalyticAt.eventuallyEq_fderiv_of_map_smul`: a holomorphic map fixing $`0` and commuting
+  with the rotations $`z \mapsto a \cdot z`, $`\|a\| = 1`, agrees near $`0` with its derivative at
+  $`0`.
+* {forward}`AnalyticOnNhd.eqOn_fderiv_of_invOn`: *Cartan's linearity theorem.* A biholomorphism of a
+  bounded circular domain fixing $`0` agrees with its derivative at $`0`.
+* {forward}`AnalyticOnNhd.exists_linearIsometryEquiv_eqOn_ball`: a biholomorphism of
+  $`\operatorname{ball}(0, r)` fixing $`0` is the restriction of a linear isometric equivalence.
 
 Holomorphy is stated as analyticity, which in finite dimension follows from complex
-differentiability on an open set by Tau Ceti's `DifferentiableOn.analyticOnNhd_of_finiteDimensional`
-(in `TauCeti.Analysis.Complex.CauchyIntegralPolydisc`).
+differentiability on an open set by Tau Ceti's
+{name (scope := "TauCeti.Analysis.Complex.CauchyIntegralPolydisc")}`DifferentiableOn.analyticOnNhd_of_finiteDimensional`
+(in {module -checked}`TauCeti.Analysis.Complex.CauchyIntegralPolydisc`).
 
 ## The argument
 
-Write `f (p + y) = p + y + P y + O(‖y‖ ^ (k + 1))`, where `P` is the first nonzero homogeneous term
-of `f - id` at `p`, of degree `k ≥ 2`. Then the `j`-th iterate satisfies
-`f^[j] (p + y) = p + y + j • P y + O(‖y‖ ^ (k + 1))`. The iterates map `U` into itself, so
-`f^[j] - id` is bounded on a ball `ball p r` by a constant independent of `j`, and it vanishes to
-order `k` at `p`; the higher-order Schwarz lemma
-(`Complex.dist_le_mul_div_pow_of_mapsTo_ball_of_isLittleO`) bounds it by a constant multiple of
-`‖y‖ ^ k`, uniformly in `j`. Comparing with `j • P y` along a line through `p` gives
-`j * ‖P v‖ ≤ C` for all `j`, so `P = 0`. Hence all homogeneous terms of `f - id` vanish,
-`f = id` near `p`, and by the identity theorem on all of `U`.
+Write $`f (p + y) = p + y + P y + O(\|y\|^{k + 1})`, where $`P` is the first nonzero homogeneous
+term of $`f - \operatorname{id}` at $`p`, of degree $`k \ge 2`. Then the $`j`-th iterate satisfies
+$`f^j (p + y) = p + y + j \cdot P y + O(\|y\|^{k + 1})`. The iterates map $`U` into itself, so
+$`f^j - id` is bounded on a ball $`\operatorname{ball}(p, r)` by a constant independent of $`j`, and
+it vanishes to order $`k` at $`p`; the higher-order Schwarz lemma
+({name}`Complex.dist_le_mul_div_pow_of_mapsTo_ball_of_isLittleO`) bounds it by a constant multiple
+of $`\|y\|^k`, uniformly in $`j`. Comparing with $`j \cdot P y` along a line through $`p` gives
+$`j \cdot \|P(v)\| \le C` for all $`j`, so $`P = 0`. Hence all homogeneous terms of
+$`f - \operatorname{id}` vanish, $`f = \operatorname{id}` near $`p`, and by the identity theorem on
+all of $`U`.
 
 ## References
 
-* H. Cartan, *Sur les groupes de transformations analytiques*, Actualités scientifiques et
+* H. Cartan, _Sur les groupes de transformations analytiques_, Actualités scientifiques et
   industrielles 198, Hermann, Paris, 1935.
-* W. Rudin, *Function Theory in the Unit Ball of `ℂⁿ`*, Grundlehren 241, Springer, 1980,
+* W. Rudin, _Function Theory in the Unit Ball of $`\mathbb{C}^n`_, Grundlehren 241, Springer, 1980,
   Section 2.1.
-* W. M. Goldman, *Complex Hyperbolic Geometry*, Oxford University Press, 1999, Chapter 3.
+* W. M. Goldman, _Complex Hyperbolic Geometry_, Oxford University Press, 1999, Chapter 3.
 -/
 
 public section
@@ -78,8 +85,8 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedAddComm
 
 namespace TauCeti.CartanUniqueness
 
-/-- If `f (p + y) = p + y + P y + O(‖y‖ ^ (k + 1))` with `P` homogeneous of degree `k ≥ 2` and
-`f p = p`, then `f^[j] (p + y) = p + y + j • P y + O(‖y‖ ^ (k + 1))`. -/
+/-- If $`f (p + y) = p + y + P y + O(\|y\|^{k + 1})` with $`P` homogeneous of degree $`k \ge 2` and
+{lean}`f p = p`, then $`f^j (p + y) = p + y + j \cdot P y + O(\|y\|^{k + 1})`. -/
 private lemma isBigO_iterate_sub {f : E → E} {p : E} {k : ℕ} (hk : 2 ≤ k)
     (q : ContinuousMultilinearMap ℂ (fun _ : Fin k => E) E)
     (hf : (fun y => f (p + y) - (p + y) - q fun _ => y) =O[𝓝 0] fun y => ‖y‖ ^ (k + 1))
@@ -107,9 +114,10 @@ private lemma isBigO_iterate_sub {f : E → E} {p : E} {k : ℕ} (hk : 2 ≤ k)
     exact (((hf.comp_tendsto hw0).trans (hw1.norm_left.pow (k + 1))).add ih).add
       (q.isBigO_apply_const_sub hk hwy)
 
-/-- **Schwarz's lemma for the iterates.** Under the hypotheses of `isBigO_iterate_sub`, if
-`f` is a holomorphic self-map of `U` with `ball p r ⊆ U ⊆ closedBall p R`, then
-`‖f^[j] z - z‖ ≤ (R + r) * (‖z - p‖ / r) ^ k` on `ball p r`, for every `j`. -/
+/-- *Schwarz's lemma for the iterates.* Under the hypotheses of {name}`isBigO_iterate_sub`, if
+{lean}`f` is a holomorphic self-map of {lean}`U` with
+$`\operatorname{ball}(p, r) \subseteq U \subseteq \operatorname{closedBall}(p, R)`, then
+{lean}`‖f^[j] z - z‖ ≤ (R + r) * (‖z - p‖ / r) ^ k` on {lean}`ball p r`, for every {lean}`j`. -/
 private lemma norm_iterate_sub_le {f : E → E} {U : Set E} {p : E} {k : ℕ} (hk : 2 ≤ k)
     (q : ContinuousMultilinearMap ℂ (fun _ : Fin k => E) E) (hfd : DifferentiableOn ℂ f U)
     (hmaps : MapsTo f U U) (hfp : f p = p)
@@ -137,9 +145,10 @@ private lemma norm_iterate_sub_le {f : E → E} {U : Set E} {p : E} {k : ℕ} (h
   simpa [Function.iterate_fixed hfp, dist_eq_norm, Nat.sub_add_cancel (by omega : 1 ≤ k)]
     using this
 
-/-- A holomorphic self-map `f` of a bounded neighbourhood `U` of `p` with `f p = p` and
-`f (p + y) = p + y + P y + O(‖y‖ ^ (k + 1))`, for `P` homogeneous of degree `k ≥ 2`, has `P = 0`:
-by `norm_iterate_sub_le`, `j * ‖P v‖` is bounded independently of `j`. -/
+/-- A holomorphic self-map {lean}`f` of a bounded neighbourhood {lean}`U` of {lean}`p` with
+{lean}`f p = p` and $`f (p + y) = p + y + P y + O(\|y\|^{k + 1})`, for $`P` homogeneous of degree
+$`k \ge 2`, has $`P = 0`: by {name}`norm_iterate_sub_le`, $`j \cdot \|P(v)\|` is bounded
+independently of $`j`. -/
 private lemma apply_eq_zero_of_isBigO {f : E → E} {U : Set E} {p : E} {k : ℕ} (hk : 2 ≤ k)
     (q : ContinuousMultilinearMap ℂ (fun _ : Fin k => E) E) (hfd : DifferentiableOn ℂ f U)
     (hU : U ∈ 𝓝 p) (hUb : IsBounded U) (hmaps : MapsTo f U U) (hfp : f p = p)
@@ -189,9 +198,9 @@ end TauCeti.CartanUniqueness
 
 open TauCeti.CartanUniqueness
 
-/-- **H. Cartan's uniqueness theorem.** Let `U` be a bounded connected neighbourhood of `p` in a
-complex normed space. A holomorphic map `f` sending `U` into itself, fixing `p` and with derivative
-the identity at `p`, is the identity on `U`. -/
+/-- *H. Cartan's uniqueness theorem.* Let {lean}`U` be a bounded connected neighbourhood of
+{lean}`p` in a complex normed space. A holomorphic map {lean}`f` sending {lean}`U` into itself,
+fixing {lean}`p` and with derivative the identity at {lean}`p`, is the identity on {lean}`U`. -/
 theorem AnalyticOnNhd.eqOn_id_of_fderiv_eq_id {f : E → E} {U : Set E} {p : E}
     (hf : AnalyticOnNhd ℂ f U) (hU : U ∈ 𝓝 p) (hUc : IsPreconnected U) (hUb : IsBounded U)
     (hmaps : MapsTo f U U) (hfp : f p = p) (hDf : fderiv ℂ f p = ContinuousLinearMap.id ℂ E) :
@@ -223,8 +232,8 @@ theorem AnalyticOnNhd.eqOn_id_of_fderiv_eq_id {f : E → E} {U : Set E} {p : E}
     simp only [hsum] at hO
     exact apply_eq_zero_of_isBigO (by omega) (q (k + 2)) hf.differentiableOn hU hUb hmaps hfp hO
 
-/-- A holomorphic map near `0` fixing `0` and commuting with the rotations `z ↦ a • z`, `‖a‖ = 1`,
-agrees near `0` with its derivative at `0`. -/
+/-- A holomorphic map near $`0` fixing $`0` and commuting with the rotations $`z \mapsto a \cdot z`,
+$`\|a\| = 1`, agrees near $`0` with its derivative at $`0`. -/
 theorem AnalyticAt.eventuallyEq_fderiv_of_map_smul {f : E → F} (hf : AnalyticAt ℂ f 0)
     (hf0 : f 0 = 0)
     (h : ∀ a : ℂ, ‖a‖ = 1 → ∀ᶠ z in 𝓝 0, f (a • z) = a • f z) :
@@ -271,8 +280,8 @@ theorem AnalyticAt.eventuallyEq_fderiv_of_map_smul {f : E → F} (hf : AnalyticA
 
 namespace TauCeti.CartanUniqueness
 
-/-- If `g` is a left inverse of `f` on a neighbourhood `U` of `0` and `f 0 = 0`, the derivatives
-satisfy `Dg(0) ∘ Df(0) = id`. -/
+/-- If {lean}`g` is a left inverse of {lean}`f` on a neighbourhood {lean}`U` of $`0` and
+{lean}`f 0 = 0`, the derivatives satisfy $`Dg(0) \circ Df(0) = \operatorname{id}`. -/
 private lemma fderiv_comp_fderiv_eq_id {f g : E → E} {U : Set E} (hf : AnalyticOnNhd ℂ f U)
     (hg : AnalyticOnNhd ℂ g U) (hU : U ∈ 𝓝 0) (hinv : LeftInvOn g f U) (hf0 : f 0 = 0) :
     (fderiv ℂ g 0).comp (fderiv ℂ f 0) = ContinuousLinearMap.id ℂ E := by
@@ -281,9 +290,10 @@ private lemma fderiv_comp_fderiv_eq_id {f g : E → E} {U : Set E} (hf : Analyti
     (hf 0 h0).differentiableAt (by rw [hf0]; exact (hg 0 h0).differentiableAt) hinv.eqOn h0
   rwa [hf0] at this
 
-/-- A biholomorphism `f` of a bounded connected circular neighbourhood `U` of `0` fixing `0`
-commutes with the rotations: `g ∘ (a⁻¹ • ·) ∘ f ∘ (a • ·)` fixes `0` with derivative the identity,
-so it is the identity on `U` by Cartan's uniqueness theorem. -/
+/-- A biholomorphism {lean}`f` of a bounded connected circular neighbourhood {lean}`U` of $`0`
+fixing $`0` commutes with the rotations:
+$`g \circ (a^{-1} \cdot \cdot) \circ f \circ (a \cdot \cdot)` fixes $`0` with derivative the
+identity, so it is the identity on {lean}`U` by Cartan's uniqueness theorem. -/
 private lemma map_smul_of_invOn {f g : E → E} {U : Set E} (hf : AnalyticOnNhd ℂ f U)
     (hg : AnalyticOnNhd ℂ g U) (hU : U ∈ 𝓝 0) (hUc : IsPreconnected U) (hUb : IsBounded U)
     (hcirc : ∀ a : ℂ, ‖a‖ = 1 → MapsTo (a • ·) U U) (hfU : MapsTo f U U) (hgU : MapsTo g U U)
@@ -328,9 +338,10 @@ private lemma map_smul_of_invOn {f g : E → E} {U : Set E} (hf : AnalyticOnNhd 
 
 end TauCeti.CartanUniqueness
 
-/-- **H. Cartan's linearity theorem.** Let `U` be a bounded connected neighbourhood of `0` in a
-complex normed space which is circular: `a • z ∈ U` for `z ∈ U` and `‖a‖ = 1`. A biholomorphism `f`
-of `U` with inverse `g` and `f 0 = 0` agrees on `U` with its derivative at `0`. -/
+/-- *H. Cartan's linearity theorem.* Let {lean}`U` be a bounded connected neighbourhood of $`0` in a
+complex normed space which is circular: $`a \cdot z \in U` for $`z \in U` and $`\|a\| = 1`. A
+biholomorphism {lean}`f` of {lean}`U` with inverse {lean}`g` and {lean}`f 0 = 0` agrees on {lean}`U`
+with its derivative at $`0`. -/
 theorem AnalyticOnNhd.eqOn_fderiv_of_invOn {f g : E → E} {U : Set E} (hf : AnalyticOnNhd ℂ f U)
     (hg : AnalyticOnNhd ℂ g U) (hU : U ∈ 𝓝 0) (hUc : IsPreconnected U) (hUb : IsBounded U)
     (hcirc : ∀ a : ℂ, ‖a‖ = 1 → MapsTo (a • ·) U U) (hfU : MapsTo f U U) (hgU : MapsTo g U U)
@@ -340,9 +351,9 @@ theorem AnalyticOnNhd.eqOn_fderiv_of_invOn {f g : E → E} {U : Set E} (hf : Ana
       eventually_of_mem hU fun _z hz =>
         map_smul_of_invOn hf hg hU hUc hUb hcirc hfU hgU hinv hf0 ha hz)
 
-/-- A biholomorphism of a ball `ball 0 r` in a complex normed space fixing `0` is the restriction
-of a linear isometric equivalence. For the unit ball of `EuclideanSpace ℂ (Fin n)` these are the
-unitary maps. -/
+/-- A biholomorphism of a ball {lean}`ball 0 r` in a complex normed space fixing $`0` is the
+restriction of a linear isometric equivalence. For the unit ball of
+{forward_lean}`EuclideanSpace ℂ (Fin n)` these are the unitary maps. -/
 theorem AnalyticOnNhd.exists_linearIsometryEquiv_eqOn_ball {f g : E → E} {r : ℝ}
     (hf : AnalyticOnNhd ℂ f (ball 0 r)) (hg : AnalyticOnNhd ℂ g (ball 0 r))
     (hfU : MapsTo f (ball 0 r) (ball 0 r)) (hgU : MapsTo g (ball 0 r) (ball 0 r))

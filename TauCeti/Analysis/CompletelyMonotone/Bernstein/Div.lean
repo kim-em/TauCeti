@@ -7,41 +7,46 @@ module
 
 public import TauCeti.Analysis.CompletelyMonotone.Bernstein.Basic
 import TauCeti.Analysis.Calculus.Taylor.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Bernstein function divided by its parameter is completely monotone
 
-If `f` is a Bernstein function, then `t ↦ f(t) / t` is completely monotone on `(0, ∞)`. This is
-one of the standard correspondences between Bernstein and completely monotone functions, next to
-`t ↦ e^{-x f(t)}` (`TauCeti.IsBernsteinFunction.isContinuousCompletelyMonotoneOnIoi_exp_neg_mul`)
+If $`f` is a Bernstein function, then $`t \mapsto f(t) / t` is completely monotone on
+$`(0, \infty)`. This is one of the standard correspondences between Bernstein and completely
+monotone functions, next to $`t \mapsto e^{-x f(t)}`
+({name (scope := "TauCeti.Analysis.CompletelyMonotone.Composition")}`TauCeti.IsBernsteinFunction.isContinuousCompletelyMonotoneOnIoi_exp_neg_mul`)
 and the primitive of a completely monotone function
-(`TauCeti.IsCompletelyMonotoneOnIoi.isBernsteinFunction_integral`). For a *complete* Bernstein
-function the quotient is even a Stieltjes function
-(`TauCeti.IsCompleteBernsteinFunction.isStieltjesFunction_div`); for a general Bernstein function
-complete monotonicity is the most one can say.
+({name (scope := "TauCeti.Analysis.CompletelyMonotone.Bernstein.Integral")}`TauCeti.IsCompletelyMonotoneOnIoi.isBernsteinFunction_integral`).
+For a _complete_ Bernstein function the quotient is even a Stieltjes function
+({name (scope := "TauCeti.Analysis.CompletelyMonotone.Stieltjes.CompleteBernstein")}`TauCeti.IsCompleteBernsteinFunction.isStieltjesFunction_div`);
+for a general Bernstein function complete monotonicity is the most one can say.
 
-For a Bernstein function with `f(0) > 0`, continuity at zero makes the quotient unbounded near the
-origin. Continuity of `f` at `0` is not needed for the general theorem, only its nonnegativity and
-differentiability on `(0, ∞)` and the complete monotonicity of `f'` there, so the theorem is stated
-under exactly those hypotheses and specialized to Bernstein functions afterwards.
+For a Bernstein function with $`f(0) > 0`, continuity at zero makes the quotient unbounded near the
+origin. Continuity of $`f` at $`0` is not needed for the general theorem, only its nonnegativity and
+differentiability on $`(0, \infty)` and the complete monotonicity of $`f'` there, so the theorem is
+stated under exactly those hypotheses and specialized to Bernstein functions afterwards.
 
-The sign of `dⁿ/dtⁿ (f(t) / t)` is that of `(-1)ⁿ T(0)`, where `T` is the Taylor polynomial of
-order `n` of `f` expanded at `t` (`TauCeti.iteratedDeriv_div_id`). Since `(-1)ⁿ f⁽ⁿ⁺¹⁾ ≥ 0`,
-the Taylor remainder has a sign on every `[ε, t]` with `ε > 0`, giving `T(ε) ≥ f(ε) ≥ 0`
-(`TauCeti.le_taylorWithinEval_of_neg_one_pow_mul_iteratedDerivWithin_nonneg`), and `T(0) ≥ 0`
-follows by letting `ε → 0`.
+The sign of $`d^n/dt^n (f(t) / t)` is that of $`(-1)^n T(0)`, where $`T` is the Taylor polynomial of
+order $`n` of $`f` expanded at $`t` ({name}`TauCeti.iteratedDeriv_div_id`). Since
+$`(-1)^n f^{(n+1)} \ge 0`, the Taylor remainder has a sign on every $`[\varepsilon, t]` with
+$`\varepsilon > 0`, giving $`T(\varepsilon) \ge f(\varepsilon) \ge 0`
+({name}`TauCeti.le_taylorWithinEval_of_neg_one_pow_mul_iteratedDerivWithin_nonneg`), and
+$`T(0) \ge 0` follows by letting $`\varepsilon \to 0`.
 
 ## Main declarations
 
-* `TauCeti.isCompletelyMonotoneOnIoi_div_of_isCompletelyMonotoneOnIoi_deriv`: if `f` is
-  differentiable and nonnegative on `(0, ∞)` with completely monotone derivative there, then
-  `t ↦ f(t) / t` is completely monotone on `(0, ∞)`.
-* `TauCeti.IsBernsteinFunction.isCompletelyMonotoneOnIoi_div`: a Bernstein function divided by
-  its parameter is completely monotone on `(0, ∞)`.
+* {forward}`TauCeti.isCompletelyMonotoneOnIoi_div_of_isCompletelyMonotoneOnIoi_deriv`: if $`f` is
+  differentiable and nonnegative on $`(0, \infty)` with completely monotone derivative there, then
+  $`t \mapsto f(t) / t` is completely monotone on $`(0, \infty)`.
+* {forward}`TauCeti.IsBernsteinFunction.isCompletelyMonotoneOnIoi_div`: a Bernstein function divided
+  by its parameter is completely monotone on $`(0, \infty)`.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_
   (de Gruyter, 2nd ed. 2012), Chapter 3.
 -/
 
@@ -54,8 +59,8 @@ namespace TauCeti
 
 variable {f : ℝ → ℝ}
 
-/-- If `f` is differentiable and nonnegative on `(0, ∞)` and its derivative is completely monotone
-there, then `t ↦ f(t) / t` is completely monotone on `(0, ∞)`. -/
+/-- If {lean}`f` is differentiable and nonnegative on $`(0, \infty)` and its derivative is
+completely monotone there, then $`t \mapsto f(t) / t` is completely monotone on $`(0, \infty)`. -/
 theorem isCompletelyMonotoneOnIoi_div_of_isCompletelyMonotoneOnIoi_deriv
     (hf : DifferentiableOn ℝ f (Ioi 0)) (hnonneg : ∀ t, 0 < t → 0 ≤ f t)
     (hf' : IsCompletelyMonotoneOnIoi (deriv f)) :
@@ -85,7 +90,7 @@ theorem isCompletelyMonotoneOnIoi_div_of_isCompletelyMonotoneOnIoi_deriv
     ← mul_assoc, ← mul_assoc, ← mul_assoc, hsq, one_mul]
   positivity
 
-/-- **A Bernstein function divided by its parameter is completely monotone** on `(0, ∞)`. -/
+/-- *A Bernstein function divided by its parameter is completely monotone* on $`(0, \infty)`. -/
 theorem IsBernsteinFunction.isCompletelyMonotoneOnIoi_div (hf : IsBernsteinFunction f) :
     IsCompletelyMonotoneOnIoi (fun t => f t / t) :=
   isCompletelyMonotoneOnIoi_div_of_isCompletelyMonotoneOnIoi_deriv hf.differentiableOn

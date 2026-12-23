@@ -7,21 +7,24 @@ module
 
 public import TauCeti.Analysis.Complex.Wirtinger.LinearDistortion
 import Mathlib.RingTheory.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise Beltrami coefficients under complex coordinate changes
 
-The real derivative of `φ ∘ f ∘ ψ` is obtained by composing the real derivative of `f`
-with complex multiplications on the source and target. With positive real Jacobian and
-nonzero coordinate derivatives, the source coordinate change multiplies the Beltrami
-coefficient by a complex unit, and the target coordinate change leaves it invariant.
+The real derivative of $`\varphi \circ f \circ \psi` is obtained by composing the real derivative of
+$`f` with complex multiplications on the source and target. With positive real Jacobian and nonzero
+coordinate derivatives, the source coordinate change multiplies the Beltrami coefficient by a
+complex unit, and the target coordinate change leaves it invariant.
 
 ## Main declarations
 
-* `HasFDerivAt.toLinearMap_fderiv_comp_hasDerivAt`: the chain rule in real linear maps.
-* `HasFDerivAt.det_fderiv_comp_hasDerivAt_pos`: positivity of the recharted Jacobian.
-* `HasFDerivAt.coe_beltramiCoeff_comp_hasDerivAt`: the coefficient transformation law.
-* `HasFDerivAt.norm_coe_beltramiCoeff_comp_hasDerivAt`: invariance of the coefficient
+* {forward}`HasFDerivAt.toLinearMap_fderiv_comp_hasDerivAt`: the chain rule in real linear maps.
+* {forward}`HasFDerivAt.det_fderiv_comp_hasDerivAt_pos`: positivity of the recharted Jacobian.
+* {forward}`HasFDerivAt.coe_beltramiCoeff_comp_hasDerivAt`: the coefficient transformation law.
+* {forward}`HasFDerivAt.norm_coe_beltramiCoeff_comp_hasDerivAt`: invariance of the coefficient
   norm.
 -/
 
@@ -29,8 +32,9 @@ public section
 
 open scoped ComplexConjugate
 
-/-- The real derivative of `φ ∘ f ∘ ψ` is the real derivative of `f` composed on each side with
-multiplication by the corresponding complex derivative. This holds also for zero derivatives. -/
+/-- The real derivative of $`\varphi \circ f \circ \psi` is the real derivative of {lean}`f`
+composed on each side with multiplication by the corresponding complex derivative. This holds also
+for zero derivatives. -/
 theorem HasFDerivAt.toLinearMap_fderiv_comp_hasDerivAt
     {f φ ψ : ℂ → ℂ} {z a b : ℂ} {F : ℂ →L[ℝ] ℂ} (hf : HasFDerivAt f F (ψ z))
     (hψ : HasDerivAt ψ a z) (hφ : HasDerivAt φ b (f (ψ z))) :
@@ -42,8 +46,8 @@ theorem HasFDerivAt.toLinearMap_fderiv_comp_hasDerivAt
   ext v
   simp [mul_comm]
 
-/-- The real Jacobian of `φ ∘ f ∘ ψ` is positive when that of `f` is positive
-and both complex coordinate derivatives are nonzero. -/
+/-- The real Jacobian of $`\varphi \circ f \circ \psi` is positive when that of {lean}`f` is
+positive and both complex coordinate derivatives are nonzero. -/
 theorem HasFDerivAt.det_fderiv_comp_hasDerivAt_pos
     {f φ ψ : ℂ → ℂ} {z a b : ℂ} {F : ℂ →L[ℝ] ℂ} (hf : HasFDerivAt f F (ψ z))
     (hψ : HasDerivAt ψ a z) (hφ : HasDerivAt φ b (f (ψ z)))
@@ -56,8 +60,8 @@ theorem HasFDerivAt.det_fderiv_comp_hasDerivAt_pos
   exact (LinearMap.mul ℝ ℂ b).det_comp_pos _ (hmul b hb)
     (F.toLinearMap.det_comp_pos _ hF (hmul a ha))
 
-/-- The pointwise Beltrami coefficient of `φ ∘ f ∘ ψ` differs from the
-coefficient of `f` by the source phase `conj a / a`. -/
+/-- The pointwise Beltrami coefficient of $`\varphi \circ f \circ \psi` differs from the
+coefficient of {lean}`f` by the source phase {lean}`conj a / a`. -/
 theorem HasFDerivAt.coe_beltramiCoeff_comp_hasDerivAt
     {f φ ψ : ℂ → ℂ} {z a b : ℂ} {F : ℂ →L[ℝ] ℂ} (hf : HasFDerivAt f F (ψ z))
     (hψ : HasDerivAt ψ a z) (hφ : HasDerivAt φ b (f (ψ z)))

@@ -10,43 +10,47 @@ public import TauCeti.Topology.UniformlyLocallyConnected
 import TauCeti.Analysis.Complex.Conformal.Crosscut.Path
 import TauCeti.Analysis.Complex.Conformal.Crosscut.Image
 import TauCeti.Topology.Path.Puncture
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small enclosing sets through image crosscuts
 
-Let `f` be a conformal map of a disc onto a domain whose frontier is uniformly locally connected.
-The length--area method supplies, at every point `ζ` of the source circle, arbitrarily small
+Let $`f` be a conformal map of a disc onto a domain whose frontier is uniformly locally connected.
+The length--area method supplies, at every point $`\zeta` of the source circle, arbitrarily small
 circular crosscuts with short images. This file closes such an image crosscut up along the frontier
-of the image domain into a small compact set `K` which stays preconnected when any point of the
+of the image domain into a small compact set $`K` which stays preconnected when any point of the
 open image crosscut is removed.
 
-The closed image crosscut is the range of a path `γ` from `u` to `v`, both on the image frontier,
-whose interior values are the values of `f` on the crosscut
-(`TauCeti.exists_path_range_eq_closure_image_ball_inter_sphere_of_injOn`). The ends `u` and `v` are
-close, so uniform local connectedness joins them by a small connected subset `C` of the frontier,
-and `K` is `range γ ∪ closure C`. Removing an interior point `γ t` of the crosscut leaves the two
-preconnected pieces of the path before and after `t`, one through `u` and one through `v`, and the
-connected set `closure C` through both; so `K \ {γ t}` is preconnected by
-`Path.isPreconnected_range_union_sdiff_singleton`.
+The closed image crosscut is the range of a path $`\gamma` from $`u` to $`v`, both on the image
+frontier, whose interior values are the values of $`f` on the crosscut
+({name}`TauCeti.exists_path_range_eq_closure_image_ball_inter_sphere_of_injOn`). The ends $`u` and
+$`v` are close, so uniform local connectedness joins them by a small connected subset $`C` of the
+frontier, and $`K` is $`\operatorname{range}(\gamma) \cup \operatorname{closure}(C)`. Removing an
+interior point $`\gamma t` of the crosscut leaves the two preconnected pieces of the path before and
+after $`t`, one through $`u` and one through $`v`, and the connected set
+$`\operatorname{closure}(C)` through both; so $`K \setminus \{\gamma(t)\}` is preconnected by
+{name}`Path.isPreconnected_range_union_sdiff_singleton`.
 
 That puncture property is exactly what the enclosure theorem
-`TauCeti.image_inter_ball_subset_filledHull_of_diam_lt_of_isPreconnected_sdiff_singleton` needs to
-trap the near side of the crosscut inside the filled hull of `K`. No Jordan curve is formed, and
-the ends `u` and `v` may coincide; this is what lets Carathéodory's continuity theorem run on any
-locally connected boundary rather than on a Jordan curve only.
+{forward}`TauCeti.image_inter_ball_subset_filledHull_of_diam_lt_of_isPreconnected_sdiff_singleton`
+needs to trap the near side of the crosscut inside the filled hull of $`K`. No Jordan curve is
+formed, and the ends $`u` and $`v` may coincide; this is what lets Carathéodory's continuity theorem
+run on any locally connected boundary rather than on a Jordan curve only.
 
 ## Main result
 
-* `TauCeti.exists_isCompact_superset_image_ball_inter_sphere_diam_le` -- below every prescribed
-  radius, a short image crosscut lies in an arbitrarily small compact set, contained in the closed
-  image crosscut and the image frontier, that stays preconnected when any point of the image
-  crosscut is removed.
+* {forward}`TauCeti.exists_isCompact_superset_image_ball_inter_sphere_diam_le` -- below every
+  prescribed radius, a short image crosscut lies in an arbitrarily small compact set, contained in
+  the closed image crosscut and the image frontier, that stays preconnected when any point of the
+  image crosscut is removed.
 
 ## References
 
-* C. Carathéodory, *Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung*,
-  Math. Ann. **73** (1913).
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Theorem 2.1 and Sections 2.2--2.3.
+* C. Carathéodory, _Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung_,
+  Math. Ann. *73* (1913).
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Theorem 2.1 and Sections 2.2--2.3.
 -/
 
 public section
@@ -57,16 +61,17 @@ open Bornology Complex MeasureTheory Metric Set
 
 variable {f : ℂ → ℂ} {c ζ : ℂ} {r : ℝ}
 
-/-- **A short image crosscut lies in a small enclosing set.** Let `f` be holomorphic and injective
-on `ball c r`, with finite Dirichlet integral and uniformly locally connected image frontier. For
-every `ε > 0`, every boundary point `ζ` of the disc, and every radius bound `R > 0`, there is a
-genuine circular crosscut of radius `ρ < R` whose image is contained in a compact set `K` with
+/-- *A short image crosscut lies in a small enclosing set.* Let {lean}`f` be holomorphic and
+injective on {lean}`ball c r`, with finite Dirichlet integral and uniformly locally connected image
+frontier. For every $`\varepsilon > 0`, every boundary point {lean}`ζ` of the disc, and every radius
+bound $`R > 0`, there is a genuine circular crosscut of radius $`\rho < R` whose image is contained
+in a compact set $`K` with
 
-* `K ⊆ closure (f '' (ball c r ∩ sphere ζ ρ)) ∪ frontier (f '' ball c r)`,
-* `K \ {f z}` preconnected for every point `z` of the crosscut, and
-* `Metric.diam K ≤ ε`.
+* $`K \subseteq \operatorname{closure}(f '' (\operatorname{ball}(c, r) \cap \operatorname{sphere}(\zeta, \rho))) \cup \operatorname{frontier}(f '' \operatorname{ball}(c, r))`,
+* $`K \setminus \{f(z)\}` preconnected for every point $`z` of the crosscut, and
+* {name}`Metric.diam` of $`K` is at most {lean}`ε`.
 
-The set `K` is the closed image crosscut together with a small connected piece of the image
+The set $`K` is the closed image crosscut together with a small connected piece of the image
 frontier joining its two ends. -/
 theorem exists_isCompact_superset_image_ball_inter_sphere_diam_le
     (hζ : dist ζ c = r) (hr : 0 < r) (hf : DifferentiableOn ℂ f (ball c r))

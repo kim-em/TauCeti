@@ -18,52 +18,59 @@ public import TauCeti.Analysis.Complex.Conformal.Crosscut.Image
 import TauCeti.Analysis.Complex.Conformal.Inverse.Function
 import TauCeti.Analysis.Contour.Winding.Separation
 import TauCeti.Topology.MetricSpace.Cut
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # One image piece of a crosscut lies inside a compact enclosing set
 
-For a holomorphic injection of an open set `U`, one of the two image pieces — the near
-side `U ∩ ball ζ ρ` or the far side `U \ closedBall ζ ρ` — lies in the filled hull of a
-closed bounded set `K` through the image crosscut. The hypotheses are:
+For a holomorphic injection of an open set $`U`, one of the two image pieces — the near side
+$`U \cap \operatorname{ball}(\zeta, \rho)` or the far side
+$`U \setminus \operatorname{closedBall}(\zeta, \rho)` — lies in the filled hull of a closed bounded
+set $`K` through the image crosscut. The hypotheses are:
 
-* `K` contains the image crosscut and is contained in its closure union `frontier (f '' U)`.
-* `K \ {f z₀}` is preconnected at a chosen crosscut point `z₀`.
-* The two image pieces are preconnected (`hAc`, `hBc`). For `U = ball c r` these follow from the
-  ball geometry (`isConnected_ball_inter_ball`, `isConnected_ball_diff_closedBall`).
+* $`K` contains the image crosscut and is contained in its closure union
+  $`\operatorname{frontier}(f '' U)`.
+* $`K \setminus \{f(z_0)\}` is preconnected at a chosen crosscut point $`z_0`.
+* The two image pieces are preconnected (hAc, hBc). For $`U = \operatorname{ball}(c, r)` these
+  follow from the ball geometry
+  ({name (full := TauCeti.isConnected_ball_inter_ball)}`isConnected_ball_inter_ball`,
+  {name (full := TauCeti.isConnected_ball_diff_closedBall)}`isConnected_ball_diff_closedBall`).
 
-The transversal segment through a point of the crosscut has the near side on one side and the
-far side on the other; the winding-number two-sidedness theorem
-(`Contour.mem_filledHull_or_mem_filledHull_of_isPreconnected_sdiff_singleton`) puts one end in the
-filled hull. No Jordan curve theorem is used.
+The transversal segment through a point of the crosscut has the near side on one side and the far
+side on the other; the winding-number two-sidedness theorem
+({name (full := TauCeti.Contour.mem_filledHull_or_mem_filledHull_of_isPreconnected_sdiff_singleton)}`Contour.mem_filledHull_or_mem_filledHull_of_isPreconnected_sdiff_singleton`)
+puts one end in the filled hull. No Jordan curve theorem is used.
 
 This is the planar-separation step of Carathéodory's boundary correspondence: it decides which of
 the two pieces cut off by a short image crosscut is enclosed.
 
 ## Main results
 
-* `TauCeti.exists_pos_forall_mem_image_inter_ball_and_image_sdiff_closedBall` — **the transversal
-  segment through a point of the image crosscut, with near side and far side on opposite sides.**
-* `TauCeti.mem_closure_image_inter_sphere_inter_setOf_im_pos_and_mem_closure_inter_setOf_im_neg`
-  — **the image crosscut is
-  adherent to each of its points from both sides of the transversal.**
-* `TauCeti.image_inter_ball_subset_filledHull_or_image_sdiff_closedBall_subset_filledHull` —
-  **one of the two image pieces lies in the filled hull of a closed bounded set through the image
-  crosscut.** Requires `K \ {f z₀}` preconnected.
-* `TauCeti.image_inter_ball_subset_filledHull_of_diam_lt_of_isPreconnected_sdiff_singleton`
+* {forward}`TauCeti.exists_pos_forall_mem_image_inter_ball_and_image_sdiff_closedBall` — *the
+  transversal segment through a point of the image crosscut, with near side and far side on opposite
+  sides.*
+* {forward}`TauCeti.mem_closure_image_inter_sphere_inter_setOf_im_pos_and_mem_closure_inter_setOf_im_neg`
+  — *the image crosscut is adherent to each of its points from both sides of the transversal.*
+* {forward}`TauCeti.image_inter_ball_subset_filledHull_or_image_sdiff_closedBall_subset_filledHull`
+  — *one of the two image pieces lies in the filled hull of a closed bounded set through the image
+  crosscut.* Requires $`K \setminus \{f(z_0)\}` preconnected.
+* {forward}`TauCeti.image_inter_ball_subset_filledHull_of_diam_lt_of_isPreconnected_sdiff_singleton`
   — diameter selection: when the enclosing set is narrower than the far side, the near side is
-  enclosed.
-  Consumes the disjunction above; in the intended application the enclosing set of
-  `TauCeti.exists_isCompact_superset_image_ball_inter_sphere_diam_le` satisfies the
-  preconnectedness hypothesis.
-* `TauCeti.image_inter_ball_subset_filledHull_of_frontier_subset` — the enclosure hypothesis is
-  implied by the boundary-piece hypothesis of `Conformal/CutDiameter.lean`.
+  enclosed. Consumes the disjunction above; in the intended application the enclosing set of
+  {name (scope := "TauCeti.Analysis.Complex.Conformal.Crosscut.SmallEnclosure")}`TauCeti.exists_isCompact_superset_image_ball_inter_sphere_diam_le`
+  satisfies the preconnectedness hypothesis.
+* {forward}`TauCeti.image_inter_ball_subset_filledHull_of_frontier_subset` — the enclosure
+  hypothesis is implied by the boundary-piece hypothesis of
+  {module}`TauCeti.Analysis.Complex.Conformal.CutDiameter`.
 
 ## References
 
-* C. Carathéodory, *Über die Begrenzung einfach zusammenhängender Gebiete*, Math. Ann. 73, 1913.
-* P. L. Duren, *Univalent Functions*, Chapter 3.
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Section 2.3.
-* J. B. Garnett and D. E. Marshall, *Harmonic Measure*, Theorem I.3.1.
+* C. Carathéodory, _Über die Begrenzung einfach zusammenhängender Gebiete_, Math. Ann. 73, 1913.
+* P. L. Duren, _Univalent Functions_, Chapter 3.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Section 2.3.
+* J. B. Garnett and D. E. Marshall, _Harmonic Measure_, Theorem I.3.1.
 -/
 
 public section
@@ -76,9 +83,10 @@ namespace TauCeti
 
 variable {f : ℂ → ℂ} {c ζ z₀ : ℂ} {r ρ : ℝ}
 
-/-- First-order tangent-line estimate for the squared distance along a path `φ` through `z₀` with
-velocity `z₀ - ζ`, where `‖z₀ - ζ‖ = ρ > 0`: near `0` the squared distance `‖φ t - ζ‖ ^ 2` stays
-within `ρ ^ 2 * |t|` of its tangent line `ρ ^ 2 + t * (2 * ρ ^ 2)`. -/
+/-- First-order tangent-line estimate for the squared distance along a path {lean}`φ` through
+{lean}`z₀` with velocity $`z_0 - \zeta`, where $`\|z_0 - \zeta\| = \rho > 0`: near $`0` the squared
+distance $`\|\varphi t - \zeta\|^2` stays within $`\rho^2 \cdot |t|` of its tangent line
+$`\rho^2 + t \cdot (2 \cdot \rho^2)`. -/
 private theorem eventually_abs_norm_sub_sq_sub_sub_mul_le {φ : ℝ → ℂ}
     (hφ : HasDerivAt φ (z₀ - ζ) 0) (hφ0 : φ 0 = z₀) (hρ : 0 < ρ) (hnorm : ‖z₀ - ζ‖ = ρ) :
     ∀ᶠ t : ℝ in 𝓝 0, |‖φ t - ζ‖ ^ 2 - ρ ^ 2 - t * (2 * ρ ^ 2)| ≤ ρ ^ 2 * |t| := by
@@ -89,9 +97,11 @@ private theorem eventually_abs_norm_sub_sq_sub_sub_mul_le {φ : ℝ → ℂ}
   have := (hasDerivAt_iff_isLittleO.mp hψ).def (sq_pos_of_pos hρ)
   simpa [hφ0, hnorm] using this
 
-/-- If `f` has derivative `f' ≠ 0` at the point `z₀ = circleMap ζ ρ θ₀ ≠ ζ` of a circle, then the
-imaginary coordinate `θ ↦ Im ((f (circleMap ζ ρ θ) - f z₀) / (f' * (z₀ - ζ)))` of the normalised
-increment along the circle has derivative `1` at `θ₀`. -/
+/-- If {lean}`f` has derivative $`f' \ne 0` at the point
+$`z_0 = \operatorname{circleMap}(\zeta, \rho, \theta_0) \ne \zeta` of a circle, then the imaginary
+coordinate
+$`\theta \mapsto \operatorname{Im}\left(\frac{f(\operatorname{circleMap}(\zeta, \rho, \theta)) - f(z_0)}{f' \cdot (z_0 - \zeta)}\right)`
+of the normalised increment along the circle has derivative $`1` at {lean}`θ₀`. -/
 private theorem hasDerivAt_im_div_comp_circleMap {f' : ℂ} (hfz : HasDerivAt f f' z₀) (hd0 : f' ≠ 0)
     (hzζ : z₀ - ζ ≠ 0) {θ₀ : ℝ} (hθ₀ : circleMap ζ ρ θ₀ = z₀) :
     HasDerivAt (fun θ => ((f (circleMap ζ ρ θ) - f z₀) / (f' * (z₀ - ζ))).im) 1 θ₀ := by
@@ -110,8 +120,8 @@ private theorem hasDerivAt_im_div_comp_circleMap {f' : ℂ} (hfz : HasDerivAt f 
   rw [hcm, h6, Complex.I_im] at h5
   exact h5
 
-/-- **The transversal segment through a point of the image crosscut.** For small negative `t` the
-segment lies in the image of the near side, and for small positive `t` in the far side. -/
+/-- *The transversal segment through a point of the image crosscut.* For small negative $`t` the
+segment lies in the image of the near side, and for small positive $`t` in the far side. -/
 theorem exists_pos_forall_mem_image_inter_ball_and_image_sdiff_closedBall {U : Set ℂ}
     (hf : DifferentiableOn ℂ f U) (hU : IsOpen U) (hinj : InjOn f U)
     (hz₀ : z₀ ∈ U ∩ sphere ζ ρ) (hρ : 0 < ρ) :
@@ -170,8 +180,8 @@ theorem exists_pos_forall_mem_image_inter_ball_and_image_sdiff_closedBall {U : S
       sq_le_sq' (by linarith [norm_nonneg (g (v * ↑t + f z₀) - ζ)]) hcb
     linarith
 
-/-- **The image crosscut is adherent from both sides of the transversal segment.** In the
-transversal coordinate the crosscut has velocity `i` at the crossing point. -/
+/-- *The image crosscut is adherent from both sides of the transversal segment.* In the
+transversal coordinate the crosscut has velocity $`i` at the crossing point. -/
 theorem mem_closure_image_inter_sphere_inter_setOf_im_pos_and_mem_closure_inter_setOf_im_neg
     {U : Set ℂ}
     (hf : DifferentiableOn ℂ f U) (hU : IsOpen U)
@@ -232,11 +242,12 @@ theorem mem_closure_image_inter_sphere_inter_setOf_im_pos_and_mem_closure_inter_
       ((((hclose ε hε).and hball).filter_mono nhdsWithin_le_nhds).and hneg).exists
     exact ⟨_, ⟨hmemγ t ht2, ht3⟩, by rw [dist_comm]; exact ht1⟩
 
-/-- **An image side that meets the inside of such a curve lies inside it.** The side is
-preconnected as a continuous image of a preconnected set and disjoint from `K` by
-`TauCeti.disjoint_image_of_subset_closure_image_inter_sphere_union_frontier_image`, so
-`IsPreconnected.subset_filledHull` traps it in the bounded component of `Kᶜ` it meets. Instantiate
-`V` at `U ∩ ball ζ ρ` for the near side and at `U \ closedBall ζ ρ` for the far side. -/
+/-- *An image side that meets the inside of such a curve lies inside it.* The side is preconnected
+as a continuous image of a preconnected set and disjoint from {lean}`K` by
+{name}`TauCeti.disjoint_image_of_subset_closure_image_inter_sphere_union_frontier_image`, so
+{name}`IsPreconnected.subset_filledHull` traps it in the bounded component of $`K^c` it meets.
+Instantiate {lean}`V` at {lean}`U ∩ ball ζ ρ` for the near side and at {lean}`U \ closedBall ζ ρ`
+for the far side. -/
 private theorem image_subset_filledHull_of_disjoint_inter_sphere {U V K : Set ℂ} (hUo : IsOpen U)
     (hd : DifferentiableOn ℂ f U) (hinj : InjOn f U) (hVU : V ⊆ U)
     (hV : Disjoint V (U ∩ sphere ζ ρ)) (hVc : IsPreconnected V)
@@ -246,11 +257,11 @@ private theorem image_subset_filledHull_of_disjoint_inter_sphere {U V K : Set �
     (disjoint_image_of_subset_closure_image_inter_sphere_union_frontier_image
       hUo hd hinj hVU hV hK) hne
 
-/-- **One of the two image pieces lies in the filled hull of a closed bounded set through the image
-crosscut.** The transversal segment meets the set only at the crossing point, and the set minus that
+/-- *One of the two image pieces lies in the filled hull of a closed bounded set through the image
+crosscut.* The transversal segment meets the set only at the crossing point, and the set minus that
 point is preconnected, so the winding-number two-sidedness theorem applies. The preconnectedness
-hypothesis `hKp` is required only at the selected crossing point `z₀`, not at every crosscut
-point. -/
+hypothesis {lean}`hKp` is required only at the selected crossing point {lean}`z₀`, not at every
+crosscut point. -/
 theorem image_inter_ball_subset_filledHull_or_image_sdiff_closedBall_subset_filledHull {U : Set ℂ}
     (hUo : IsOpen U) (hρ : 0 < ρ)
     (hf : DifferentiableOn ℂ f U)
@@ -303,14 +314,15 @@ theorem image_inter_ball_subset_filledHull_or_image_sdiff_closedBall_subset_fill
       disjoint_sdiff_closedBall_inter_sphere hBc hKsub
       ⟨_, hfar (η / 2) ⟨by linarith, by linarith⟩, hy⟩
 
-/-- **Diameter selection: when the enclosing set is narrower than the far side, the near side is
-enclosed.** This consumes the disjunction
-`TauCeti.image_inter_ball_subset_filledHull_or_image_sdiff_closedBall_subset_filledHull` by
-excluding the far-side case: trapping the far side inside `K` gives
-`diam (f '' (U \ closedBall ζ ρ)) ≤ diam K`, contradicting the hypothesis. The plane-separation
-input `p ∈ closure (filledHull K \ K)` is replaced by preconnectedness of `K \ {f z₀}`, which the
-enclosing set of `TauCeti.exists_isCompact_superset_image_ball_inter_sphere_diam_le` satisfies in
-the intended application. -/
+/-- *Diameter selection: when the enclosing set is narrower than the far side, the near side is
+enclosed.* This consumes the disjunction
+{name}`TauCeti.image_inter_ball_subset_filledHull_or_image_sdiff_closedBall_subset_filledHull` by
+excluding the far-side case: trapping the far side inside {lean}`K` gives
+{lean}`diam (f '' (U \ closedBall ζ ρ)) ≤ diam K`, contradicting the hypothesis. The
+plane-separation input $`p \in \operatorname{closure}(\operatorname{filledHull}(K) \setminus K)` is
+replaced by preconnectedness of {lean}`K \ {f z₀}`, which the enclosing set of
+{name (scope := "TauCeti.Analysis.Complex.Conformal.Crosscut.SmallEnclosure")}`TauCeti.exists_isCompact_superset_image_ball_inter_sphere_diam_le`
+satisfies in the intended application. -/
 theorem
     image_inter_ball_subset_filledHull_of_diam_lt_of_isPreconnected_sdiff_singleton
     {U : Set ℂ}
@@ -338,15 +350,15 @@ variable {U K V : Set ℂ} {p : ℂ}
 
 open Topology
 
-/-- **A boundary piece enclosing what the near side clings to encloses the near side.** If every
-boundary point of the image domain on the frontier of the near image side lies in `E`, then the
-frontier of that side lies in `f '' (U ∩ sphere ζ ρ) ∪ E` by
-`TauCeti.frontier_image_inter_ball_subset`, so `TauCeti.subset_filledHull_of_frontier_subset`
-encloses the side.
+/-- *A boundary piece enclosing what the near side clings to encloses the near side.* If every
+boundary point of the image domain on the frontier of the near image side lies in {lean}`E`, then
+the frontier of that side lies in {lean}`f '' (U ∩ sphere ζ ρ) ∪ E` by
+{name}`TauCeti.frontier_image_inter_ball_subset`, so
+{name}`TauCeti.subset_filledHull_of_frontier_subset` encloses the side.
 
 Thus the frontier route supplies the same filled-hull inclusion as the enclosure route, with the
-same `E`; either inclusion becomes a width bound on the near side by
-`TauCeti.diam_le_diam_of_subset_filledHull`. -/
+same {lean}`E`; either inclusion becomes a width bound on the near side by
+{name}`TauCeti.diam_le_diam_of_subset_filledHull`. -/
 theorem image_inter_ball_subset_filledHull_of_frontier_subset (hUo : IsOpen U)
     (hd : DifferentiableOn ℂ f U) (hinj : InjOn f U)
     (hb : IsBounded (f '' (U ∩ ball ζ ρ))) {E : Set ℂ}

@@ -9,59 +9,64 @@ public import TauCeti.Analysis.Complex.ChordalDist
 public import TauCeti.Analysis.Complex.Conformal.PrimeEnd.Crosscut.Basic
 public import TauCeti.Topology.Path.Separation
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Null chains and prime ends
 
-Carathéodory's prime ends describe the boundary of a plane domain as seen from inside it. A
-**null chain** of `U ⊆ ℂ` is a sequence of crosscuts `C 0, C 1, …` of `U`, each disjoint from the
-next, whose chordal diameters tend to zero, and such that the domains they cut off are nested:
-the domain `nullChainDomain U C n` of the `n`-th crosscut is the part of `U \ C n` on the side of
-`C (n + 1)`, and these domains decrease. Two null chains are equivalent when every domain of
-either one contains a domain of the other. A **prime end** of `U` is an equivalence class.
+Carathéodory's prime ends describe the boundary of a plane domain as seen from inside it. A *null
+chain* of $`U \subseteq \mathbb{C}` is a sequence of crosscuts $`C 0, C 1, \ldots` of $`U`, each
+disjoint from the next, whose chordal diameters tend to zero, and such that the domains they cut off
+are nested: the domain {forward_lean (ns := TauCeti.NullChainEquivalent)}`nullChainDomain U C n` of
+the $`n`-th crosscut is the part of $`U \setminus C(n)` on the side of $`C(n + 1)`, and these
+domains decrease. Two null chains are equivalent when every domain of either one contains a domain
+of the other. A *prime end* of $`U` is an equivalence class.
 
-Here the crosscuts of a chain are recorded as sets, the closed ranges of crosscut paths in the
-sense of `Path.IsCrosscut`, since every condition depends only on these sets. In particular a
-crosscut has two distinct endpoints. Diameters are chordal, measured by `Complex.chordalDist`, so
-crosscuts with finite endpoints may run out to infinity, as the semicircles `|z| = R` of the upper
-half-plane do as `R → ∞`.
+Here the crosscuts of a chain are recorded as sets, the closed ranges of crosscut paths in the sense
+of {name}`Path.IsCrosscut`, since every condition depends only on these sets. In particular a
+crosscut has two distinct endpoints. Diameters are chordal, measured by {name}`Complex.chordalDist`,
+so crosscuts with finite endpoints may run out to infinity, as the semicircles $`|z| = R` of the
+upper half-plane do as $`R \to \infty`.
 
-Pommerenke requires instead that each crosscut `C n`, `n ≥ 1`, separates `C 0` from `C (n + 1)`,
-and then deduces that the domains are nested from the fact that a crosscut cuts a simply connected
-domain into exactly two pieces. Nesting is taken as part of the definition here, and Pommerenke's
-separation condition follows from it (`TauCeti.IsNullChain.separatesIn`). Conversely, on a
-connected open set separation already forces nesting
-(`TauCeti.nullChainDomain_succ_subset_of_separatesIn`), so the two definitions agree there
-(`TauCeti.isNullChain_iff_separatesIn`); the two-pieces theorem is not needed for this. On
-unbounded domains this definition is narrower than Pommerenke's, whose crosscuts live in the
-Riemann sphere and may end at `∞`, while the crosscuts here have finite endpoints. The
-nested-domain form makes the equivalence of chains visibly an equivalence relation.
+Pommerenke requires instead that each crosscut $`C(n)`, $`n \ge 1`, separates $`C(0)` from
+$`C(n + 1)`, and then deduces that the domains are nested from the fact that a crosscut cuts a
+simply connected domain into exactly two pieces. Nesting is taken as part of the definition here,
+and Pommerenke's separation condition follows from it ({forward}`TauCeti.IsNullChain.separatesIn`).
+Conversely, on a connected open set separation already forces nesting
+({forward}`TauCeti.nullChainDomain_succ_subset_of_separatesIn`), so the two definitions agree there
+({forward}`TauCeti.isNullChain_iff_separatesIn`); the two-pieces theorem is not needed for this. On
+unbounded domains this definition is narrower than Pommerenke's, whose crosscuts live in the Riemann
+sphere and may end at $`\infty`, while the crosscuts here have finite endpoints. The nested-domain
+form makes the equivalence of chains visibly an equivalence relation.
 
 ## Main declarations
 
-* `TauCeti.nullChainDomain` -- the domain cut off by the `n`-th crosscut of a chain.
-* `IsPreconnected.subset_nullChainDomain` -- a preconnected set off a crosscut that meets its
-  domain lies in it.
-* `TauCeti.IsNullChain` -- the null-chain predicate.
-* `TauCeti.IsNullChain.nullChainDomain_eq_connectedComponentIn` -- each domain is the component
-  of the cut set containing the next crosscut.
-* `TauCeti.IsNullChain.separatesIn` -- Pommerenke's separation condition.
-* `TauCeti.nullChainDomain_succ_subset_of_separatesIn`, `TauCeti.isNullChain_iff_separatesIn` --
-  conversely, on a connected open set separation forces the domains to be nested, so the two
-  definitions of a null chain agree.
-* `TauCeti.NullChainEquivalent` -- equivalence of chains, an equivalence relation.
-* `TauCeti.nullChainFilter`, `TauCeti.nullChainEquivalent_iff_nullChainFilter_eq` -- the filter
-  generated by the domains of a chain; two null chains are equivalent exactly when their filters
-  agree.
-* `TauCeti.PrimeEnd` -- the prime ends of a plane set.
-* `TauCeti.PrimeEnd.lift`, `TauCeti.PrimeEnd.ind` -- maps out of prime ends and induction on them.
-* `TauCeti.PrimeEnd.domainFilter`, `TauCeti.PrimeEnd.domainFilter_injective` -- the filter of a
-  prime end, which determines it.
+* {forward}`TauCeti.nullChainDomain` -- the domain cut off by the $`n`-th crosscut of a chain.
+* {forward}`IsPreconnected.subset_nullChainDomain` -- a preconnected set off a crosscut that meets
+  its domain lies in it.
+* {forward}`TauCeti.IsNullChain` -- the null-chain predicate.
+* {forward}`TauCeti.IsNullChain.nullChainDomain_eq_connectedComponentIn` -- each domain is the
+  component of the cut set containing the next crosscut.
+* {forward}`TauCeti.IsNullChain.separatesIn` -- Pommerenke's separation condition.
+* {forward}`TauCeti.nullChainDomain_succ_subset_of_separatesIn`,
+  {forward}`TauCeti.isNullChain_iff_separatesIn` -- conversely, on a connected open set separation
+  forces the domains to be nested, so the two definitions of a null chain agree.
+* {forward}`TauCeti.NullChainEquivalent` -- equivalence of chains, an equivalence relation.
+* {forward}`TauCeti.nullChainFilter`, {forward}`TauCeti.nullChainEquivalent_iff_nullChainFilter_eq`
+  -- the filter generated by the domains of a chain; two null chains are equivalent exactly when
+  their filters agree.
+* {forward}`TauCeti.PrimeEnd` -- the prime ends of a plane set.
+* {forward}`TauCeti.PrimeEnd.lift`, {forward}`TauCeti.PrimeEnd.ind` -- maps out of prime ends and
+  induction on them.
+* {forward}`TauCeti.PrimeEnd.domainFilter`, {forward}`TauCeti.PrimeEnd.domainFilter_injective` --
+  the filter of a prime end, which determines it.
 
 ## References
 
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Section 2.4.
-* C. Carathéodory, *Über die Begrenzung einfach zusammenhängender Gebiete*, Math. Ann. 73
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Section 2.4.
+* C. Carathéodory, _Über die Begrenzung einfach zusammenhängender Gebiete_, Math. Ann. 73
   (1913).
 -/
 
@@ -75,14 +80,15 @@ namespace TauCeti
 
 variable {U : Set ℂ} {C C' C'' : ℕ → Set ℂ} {n : ℕ}
 
-/-- The domain cut off by the `n`-th crosscut of a sequence of cuts `C` of `U`: the union of the
-connected components of `U \ C n` that meet `C (n + 1)`. For a null chain it is a single
-component (`TauCeti.IsNullChain.nullChainDomain_eq_connectedComponentIn`). -/
+/-- The domain cut off by the {lean}`n`-th crosscut of a sequence of cuts {lean}`C` of {lean}`U`:
+the union of the connected components of {lean}`U \ C n` that meet {lean}`C (n + 1)`. For a null
+chain it is a single component
+({forward}`TauCeti.IsNullChain.nullChainDomain_eq_connectedComponentIn`). -/
 def nullChainDomain (U : Set ℂ) (C : ℕ → Set ℂ) (n : ℕ) : Set ℂ :=
   ⋃ z ∈ C (n + 1), connectedComponentIn (U \ C n) z
 
-/-- A point lies in the `n`-th domain when it is in the component of `U \ C n` of some point of
-`C (n + 1)`. -/
+/-- A point lies in the {lean}`n`-th domain when it is in the component of {lean}`U \ C n` of some
+point of {lean}`C (n + 1)`. -/
 theorem mem_nullChainDomain_iff {z : ℂ} :
     z ∈ nullChainDomain U C n ↔ ∃ w ∈ C (n + 1), z ∈ connectedComponentIn (U \ C n) w := by
   simp [nullChainDomain]
@@ -95,8 +101,8 @@ theorem nullChainDomain_subset : nullChainDomain U C n ⊆ U \ C n :=
 theorem nullChainDomain_subset_self : nullChainDomain U C n ⊆ U :=
   nullChainDomain_subset.trans sdiff_subset
 
-/-- A preconnected subset of `U \ C n` that meets the domain cut off by the `n`-th crosscut lies
-in that domain. -/
+/-- A preconnected subset of {lean}`U \ C n` that meets the domain cut off by the {lean}`n`-th
+crosscut lies in that domain. -/
 theorem _root_.IsPreconnected.subset_nullChainDomain {S : Set ℂ} (hS : IsPreconnected S)
     (hSC : S ⊆ U \ C n) (hSD : (S ∩ nullChainDomain U C n).Nonempty) :
     S ⊆ nullChainDomain U C n := by
@@ -106,8 +112,9 @@ theorem _root_.IsPreconnected.subset_nullChainDomain {S : Set ℂ} (hS : IsPreco
   rw [← connectedComponentIn_eq hqw] at hSw
   exact fun z hz => mem_nullChainDomain_iff.mpr ⟨w, hw, hSw hz⟩
 
-/-- If the part of `C (n + 1)` inside `U` is preconnected and misses `C n`, then the domain cut off
-by `C n` is the connected component of `U \ C n` containing any point of `C (n + 1)` inside `U`. -/
+/-- If the part of {lean}`C (n + 1)` inside {lean}`U` is preconnected and misses {lean}`C n`, then
+the domain cut off by {lean}`C n` is the connected component of {lean}`U \ C n` containing any point
+of {lean}`C (n + 1)` inside {lean}`U`. -/
 theorem nullChainDomain_eq_connectedComponentIn_of_isPreconnected
     (hC : IsPreconnected (C (n + 1) ∩ U)) (hdisj : Disjoint (C n) (C (n + 1) ∩ U)) {z : ℂ}
     (hz : z ∈ C (n + 1) ∩ U) :
@@ -120,11 +127,11 @@ theorem nullChainDomain_eq_connectedComponentIn_of_isPreconnected
   have hwU : w ∈ U := (connectedComponentIn_nonempty_iff.mp ⟨q, hqw⟩).1
   rwa [connectedComponentIn_eq (hsub ⟨hw, hwU⟩)]
 
-/-- A **null chain** of `U ⊆ ℂ`: a sequence of crosscuts of `U`, recorded by their closed ranges,
-each disjoint from the next, cutting off a decreasing sequence of domains, and with chordal
-diameters tending to zero. -/
+/-- A *null chain* of $`U \subseteq \mathbb{C}`: a sequence of crosscuts of {lean}`U`, recorded by
+their closed ranges, each disjoint from the next, cutting off a decreasing sequence of domains, and
+with chordal diameters tending to zero. -/
 structure IsNullChain (U : Set ℂ) (C : ℕ → Set ℂ) : Prop where
-  /-- Each `C n` is the closed range of a crosscut of `U`. -/
+  /-- Each {lean}`C n` is the closed range of a crosscut of {lean}`U`. -/
   exists_isCrosscut : ∀ n, ∃ (x y : ℂ) (γ : Path x y), γ.IsCrosscut U ∧ range γ = C n
   /-- Consecutive crosscuts have disjoint closures. -/
   disjoint_succ : ∀ n, Disjoint (C n) (C (n + 1))
@@ -201,15 +208,15 @@ theorem eventually_disjoint_of_isCompact (hC : IsNullChain U C) (hU : IsOpen U) 
   exact hwz.not_gt
     (Complex.norm_sub_lt_of_chordalDist_lt hw ((hKR z hzK).trans (by linarith)) (hn w hwC z hzC))
 
-/-- The next crosscut lies, inside `U`, in the domain cut off by the previous one. -/
+/-- The next crosscut lies, inside {lean}`U`, in the domain cut off by the previous one. -/
 theorem inter_subset_nullChainDomain (hC : IsNullChain U C) (n : ℕ) :
     C (n + 1) ∩ U ⊆ nullChainDomain U C n := fun z hz =>
   mem_nullChainDomain_iff.mpr ⟨z, hz.1,
     mem_connectedComponentIn ⟨hz.2, disjoint_right.mp (hC.disjoint_succ n) hz.1⟩⟩
 
-/-- **The domain of a crosscut is a component.** The domain cut off by the `n`-th crosscut of a
-null chain is the connected component of `U \ C n` containing any point of `C (n + 1)` inside
-`U`. -/
+/-- *The domain of a crosscut is a component.* The domain cut off by the {lean}`n`-th crosscut of a
+null chain is the connected component of {lean}`U \ C n` containing any point of {lean}`C (n + 1)`
+inside {lean}`U`. -/
 theorem nullChainDomain_eq_connectedComponentIn (hC : IsNullChain U C) {z : ℂ}
     (hz : z ∈ C (n + 1) ∩ U) :
     nullChainDomain U C n = connectedComponentIn (U \ C n) z :=
@@ -230,7 +237,7 @@ theorem isConnected_nullChainDomain (hC : IsNullChain U C) (n : ℕ) :
   exact isConnected_connectedComponentIn_iff.mpr
     ⟨hz.2, disjoint_right.mp (hC.disjoint_succ n) hz.1⟩
 
-/-- Inside `U`, every crosscut after the first lies in the domain cut off by the first. -/
+/-- Inside {lean}`U`, every crosscut after the first lies in the domain cut off by the first. -/
 theorem inter_subset_nullChainDomain_zero (hC : IsNullChain U C) (n : ℕ) :
     C (n + 1) ∩ U ⊆ nullChainDomain U C 0 :=
   (hC.inter_subset_nullChainDomain n).trans (hC.antitone_nullChainDomain (Nat.zero_le n))
@@ -246,9 +253,9 @@ theorem not_nullChainDomain_subset_of_isCompact (hC : IsNullChain U C) (hU : IsO
   exact disjoint_left.mp (hN (m + 1) (by omega)) hz.1
     (hn (hC.antitone_nullChainDomain (le_max_right N n) (hC.inter_subset_nullChainDomain m hz)))
 
-/-- **Pommerenke's separation condition.** For a null chain, each crosscut
-`C (n + 1)` separates the first crosscut from the next one: their points inside `U` lie in
-different components of `U \ C (n + 1)`. -/
+/-- *Pommerenke's separation condition.* For a null chain, each crosscut {lean}`C (n + 1)` separates
+the first crosscut from the next one: their points inside {lean}`U` lie in different components of
+{lean}`U \ C (n + 1)`. -/
 theorem separatesIn (hC : IsNullChain U C) {x y : ℂ} {γ : Path x y}
     (hγ : range γ = C (n + 1)) {z w : ℂ} (hz : z ∈ C 0 ∩ U) (hw : w ∈ C (n + 2) ∩ U) :
     γ.SeparatesIn U z w := by
@@ -265,11 +272,12 @@ theorem separatesIn (hC : IsNullChain U C) {x y : ℂ} {γ : Path x y}
 
 end IsNullChain
 
-/-- Under the separation hypotheses of `TauCeti.nullChainDomain_succ_subset_of_separatesIn`, the
-component of `U \ C (n + 1)` containing a point of `C (n + 2)` misses `C n`. Here `hcomp` says that
-a crosscut inside `U` lies in one component of the complement of any crosscut disjoint from it, and
-`hsep'` is the separation condition in terms of components. It is private because its hypotheses
-are the local facts established in the proof of that theorem. -/
+/-- Under the separation hypotheses of
+{forward}`TauCeti.nullChainDomain_succ_subset_of_separatesIn`, the component of
+{lean}`U \ C (n + 1)` containing a point of {lean}`C (n + 2)` misses {lean}`C n`. Here {lean}`hcomp`
+says that a crosscut inside {lean}`U` lies in one component of the complement of any crosscut
+disjoint from it, and {lean}`hsep'` is the separation condition in terms of components. It is
+private because its hypotheses are the local facts established in the proof of that theorem. -/
 private theorem connectedComponentIn_sdiff_succ_subset_sdiff (hUc : IsPreconnected U)
     (hopen : ∀ k, IsOpen (U \ C k)) (hdisj : ∀ n, Disjoint (C n) (C (n + 1) ∩ U))
     (hcomp : ∀ {j k : ℕ}, Disjoint (C j) (C k ∩ U) → ∀ {v : ℂ}, v ∈ C k ∩ U →
@@ -307,10 +315,10 @@ private theorem connectedComponentIn_sdiff_succ_subset_sdiff (hUc : IsPreconnect
         (hcomp (hdisj (m + 1)) ha ⟨hvC, (connectedComponentIn_subset _ _ hv).1⟩)]
     exact hzb (by rw [connectedComponentIn_eq (hFE hyF), connectedComponentIn_eq hyD])
 
-/-- **Pommerenke's separation condition forces nesting.** Let `U` be a preconnected open set and
-let `C` be a sequence of closed ranges of crosscuts of `U`. If each
-crosscut `C (n + 1)` separates the points of the first crosscut inside `U` from those of the next
-one, then the domains cut off by `C` decrease. -/
+/-- *Pommerenke's separation condition forces nesting.* Let {lean}`U` be a preconnected open set and
+let {lean}`C` be a sequence of closed ranges of crosscuts of {lean}`U`. If each crosscut
+{lean}`C (n + 1)` separates the points of the first crosscut inside {lean}`U` from those of the next
+one, then the domains cut off by {lean}`C` decrease. -/
 theorem nullChainDomain_succ_subset_of_separatesIn (hUo : IsOpen U) (hUc : IsPreconnected U)
     (hcut : ∀ n, ∃ (x y : ℂ) (γ : Path x y), γ.IsCrosscut U ∧ range γ = C n)
     (hsep : ∀ n {x y : ℂ} (γ : Path x y), range γ = C (n + 1) →
@@ -360,10 +368,10 @@ theorem nullChainDomain_succ_subset_of_separatesIn (hUo : IsOpen U) (hUc : IsPre
   rw [connectedComponentIn_eq hya]
   exact isPreconnected_connectedComponentIn.subset_connectedComponentIn hyD hDC
 
-/-- **Pommerenke's definition of a null chain.** On a preconnected open set, a sequence of closed
+/-- *Pommerenke's definition of a null chain.* On a preconnected open set, a sequence of closed
 ranges of crosscuts, each disjoint from the next and with chordal diameters tending to zero, is a
-null chain exactly when each crosscut `C (n + 1)` separates the points of the first crosscut
-inside `U` from those of the next one. -/
+null chain exactly when each crosscut $`C(n + 1)` separates the points of the first crosscut
+inside {lean}`U` from those of the next one. -/
 theorem isNullChain_iff_separatesIn (hUo : IsOpen U) (hUc : IsPreconnected U)
     (hcut : ∀ n, ∃ (x y : ℂ) (γ : Path x y), γ.IsCrosscut U ∧ range γ = C n)
     (hdisj : ∀ n, Disjoint (C n) (C (n + 1)))
@@ -373,7 +381,7 @@ theorem isNullChain_iff_separatesIn (hUo : IsOpen U) (hUc : IsPreconnected U)
   ⟨fun hC _ _ _ _ hγ _ hz _ hw => hC.separatesIn hγ hz hw, fun hsep =>
     ⟨hcut, hdisj, nullChainDomain_succ_subset_of_separatesIn hUo hUc hcut hsep, hdiam⟩⟩
 
-/-- Two sequences of cuts of `U` are **equivalent** when every domain cut off by either one
+/-- Two sequences of cuts of {lean}`U` are *equivalent* when every domain cut off by either one
 contains a domain cut off by the other. -/
 def NullChainEquivalent (U : Set ℂ) (C C' : ℕ → Set ℂ) : Prop :=
   (∀ m, ∃ n, nullChainDomain U C' n ⊆ nullChainDomain U C m) ∧
@@ -409,13 +417,13 @@ theorem NullChainEquivalent.trans (h : NullChainEquivalent U C C')
 theorem equivalence_nullChainEquivalent (U : Set ℂ) : Equivalence (NullChainEquivalent U) :=
   ⟨NullChainEquivalent.refl U, NullChainEquivalent.symm, NullChainEquivalent.trans⟩
 
-/-- The filter on `ℂ` generated by the domains cut off by a sequence of cuts of `U`. For a null
-chain these domains form a decreasing basis of it
-(`TauCeti.IsNullChain.hasAntitoneBasis_nullChainFilter`). -/
+/-- The filter on $`\mathbb{C}` generated by the domains cut off by a sequence of cuts of {lean}`U`.
+For a null chain these domains form a decreasing basis of it
+({forward}`TauCeti.IsNullChain.hasAntitoneBasis_nullChainFilter`). -/
 def nullChainFilter (U : Set ℂ) (C : ℕ → Set ℂ) : Filter ℂ :=
   ⨅ n, 𝓟 (nullChainDomain U C n)
 
-/-- The filter of a sequence of cuts of `U` lives on `U`. -/
+/-- The filter of a sequence of cuts of {lean}`U` lives on {lean}`U`. -/
 theorem nullChainFilter_le_principal : nullChainFilter U C ≤ 𝓟 U :=
   iInf_le_of_le 0 (principal_mono.mpr nullChainDomain_subset_self)
 
@@ -437,7 +445,7 @@ theorem neBot_nullChainFilter (hC : IsNullChain U C) : (nullChainFilter U C).NeB
 
 end IsNullChain
 
-/-- **Equivalent chains are chains with the same filter.** Two null chains are equivalent exactly
+/-- *Equivalent chains are chains with the same filter.* Two null chains are equivalent exactly
 when their filters agree. -/
 theorem nullChainEquivalent_iff_nullChainFilter_eq (hC : IsNullChain U C)
     (hC' : IsNullChain U C') :
@@ -448,11 +456,12 @@ theorem nullChainEquivalent_iff_nullChainFilter_eq (hC : IsNullChain U C)
   simp only [true_and, true_implies]
   exact and_comm
 
-/-- Equivalence of null chains of `U`, as a setoid on the null chains. -/
+/-- Equivalence of null chains of {lean}`U`, as a setoid on the null chains. -/
 def nullChainSetoid (U : Set ℂ) : Setoid {C : ℕ → Set ℂ // IsNullChain U C} :=
   Setoid.comap Subtype.val ⟨NullChainEquivalent U, equivalence_nullChainEquivalent U⟩
 
-/-- A **prime end** of `U ⊆ ℂ` is an equivalence class of null chains of `U`. -/
+/-- A *prime end* of $`U \subseteq \mathbb{C}` is an equivalence class of null chains of {lean}`U`.
+-/
 def PrimeEnd (U : Set ℂ) : Type :=
   Quotient (nullChainSetoid U)
 
@@ -472,7 +481,7 @@ theorem mk_eq_mk_iff {hC : IsNullChain U C} {hC' : IsNullChain U C'} :
 theorem exists_eq_mk (p : PrimeEnd U) : ∃ (C : ℕ → Set ℂ) (hC : IsNullChain U C), p = mk C hC :=
   Quotient.inductionOn p fun C => ⟨C.val, C.property, rfl⟩
 
-/-- **Induction on prime ends.** To prove a property of every prime end, it suffices to prove it
+/-- *Induction on prime ends.* To prove a property of every prime end, it suffices to prove it
 for the prime end of each null chain. -/
 @[elab_as_elim]
 theorem ind {motive : PrimeEnd U → Prop} (h : ∀ (C : ℕ → Set ℂ) (hC : IsNullChain U C),
@@ -494,7 +503,7 @@ theorem lift_mk {α : Sort*} (f : ∀ C : ℕ → Set ℂ, IsNullChain U C → �
     lift f hf (mk C hC) = f C hC :=
   (rfl)
 
-/-- The **filter of a prime end**: the filter of any null chain representing it, whose members
+/-- The *filter of a prime end*: the filter of any null chain representing it, whose members
 are the sets containing one of the domains that chain cuts off. -/
 def domainFilter : PrimeEnd U → Filter ℂ :=
   lift (fun C _ => nullChainFilter U C) fun _ _ hC hC' h =>
@@ -505,7 +514,7 @@ def domainFilter : PrimeEnd U → Filter ℂ :=
 theorem domainFilter_mk (hC : IsNullChain U C) : (mk C hC).domainFilter = nullChainFilter U C := by
   simp [domainFilter]
 
-/-- **A prime end is determined by its filter.** -/
+/-- *A prime end is determined by its filter.* -/
 theorem domainFilter_injective : Function.Injective (domainFilter (U := U)) := by
   intro p q h
   induction p using PrimeEnd.ind with
@@ -520,7 +529,7 @@ instance neBot_domainFilter (p : PrimeEnd U) : p.domainFilter.NeBot := by
   induction p using PrimeEnd.ind with
   | h C hC => simpa using hC.neBot_nullChainFilter
 
-/-- The filter of a prime end of `U` lives on `U`. -/
+/-- The filter of a prime end of {lean}`U` lives on {lean}`U`. -/
 theorem domainFilter_le_principal (p : PrimeEnd U) : p.domainFilter ≤ 𝓟 U := by
   induction p using PrimeEnd.ind with
   | h C hC => simpa using nullChainFilter_le_principal

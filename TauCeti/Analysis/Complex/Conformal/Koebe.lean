@@ -12,57 +12,67 @@ import TauCeti.Analysis.Complex.Conformal.ImageSimplyConnected
 import TauCeti.Analysis.Complex.Conformal.Moebius
 import TauCeti.Analysis.Complex.Conformal.PseudoHyperbolic
 import TauCeti.Analysis.Complex.Conformal.Schwarz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Koebe square-root step
 
-The Riemann mapping theorem is proved by maximizing `‖deriv f z₀‖` over the holomorphic injections
-of a domain into the unit disc that fix a base point. Compactness (`ExtremalFamily.lean`) produces a
-maximizer; this file supplies the other half: a maximizer cannot omit a value of the disc.
+The Riemann mapping theorem is proved by maximizing $`\|\operatorname{deriv}(f, z_0)\|` over the
+holomorphic injections of a domain into the unit disc that fix a base point. Compactness
+({module}`TauCeti.Analysis.Complex.Conformal.ExtremalFamily`) produces a maximizer; this file
+supplies the other half: a maximizer cannot omit a value of the disc.
 
-The engine is a statement about the disc alone: **a proper open subset of the unit disc containing
+The engine is a statement about the disc alone: *a proper open subset of the unit disc containing
 the origin and having holomorphic square roots admits a holomorphic injection back into the disc
-that fixes the origin and has derivative of norm exceeding `1` there** — no proper subdomain is
+that fixes the origin and has derivative of norm exceeding $`1` there* — no proper subdomain is
 extremal. Simple connectivity enters this step only through the square roots
-(`IsSimplyConnected.hasHolomorphicSquareRoots`), and it enters the Riemann mapping theorem only
-through them and through connectedness.
+({name}`IsSimplyConnected.hasHolomorphicSquareRoots`), and it enters the Riemann mapping theorem
+only through them and through connectedness.
 
 ## The construction
 
-Let `U` be such a subdomain and pick `a ∈ ball 0 1 \ U`; write `μ c` for the Möbius factor
-`z ↦ (z - c) / (1 - conj c * z)` of `Conformal/Moebius.lean`. Since `μ a` does not vanish on `U`,
-it has a holomorphic square root `h` there. Put `b := h 0`, so `b ^ 2 = μ a 0 = -a`, and set
+Let $`U` be such a subdomain and pick $`a \in \operatorname{ball}(0, 1) \setminus U`; write $`\mu c`
+for the Möbius factor $`z \mapsto (z - c) / (1 - \operatorname{conj}(c) \cdot z)` of
+{module}`TauCeti.Analysis.Complex.Conformal.Moebius`. Since $`\mu a` does not vanish on $`U`, it has
+a holomorphic square root $`h` there. Put $`b := h(0)`, so $`b^2 = \mu a 0 = -a`, and set
 
-* `f := μ b ∘ h`, the improved map;
-* `G := μ (-a) ∘ (· ^ 2) ∘ μ (-b)`, an automorphism followed by squaring followed by an
-  automorphism.
+* $`f := \mu b \circ h`, the improved map;
+* $`G := \mu (-a) \circ (\cdot)^2 \circ \mu (-b)`, an automorphism followed by squaring followed by
+  an automorphism.
 
 ## Why the derivative grows
 
-Not by computing `deriv f 0`. The four steps are:
+Not by computing $`\operatorname{deriv}(f, 0)`. The four steps are:
 
-1. `G ∘ f` is the identity on `U`, by pure algebra: the Möbius factors cancel in pairs and the
-   square meets `h ^ 2 = μ a`. This also gives `InjOn f U` for free, `G` being a left inverse.
-2. `G` is **not** injective on the disc: it squares after an automorphism, so `μ b u` and `μ b (-u)`
-   collide for any nonzero `u` in the disc — the proof uses `u = 1/2`.
-3. Hence `‖deriv G 0‖ < 1`, by the strict Schwarz lemma of `Conformal/Schwarz.lean`: Schwarz gives
-   `≤ 1`, and equality would make `G` affine, hence injective.
-4. Differentiating `G ∘ f = id` at `0` gives `deriv G 0 * deriv f 0 = 1`.
+1. $`G \circ f` is the identity on $`U`, by pure algebra: the Möbius factors cancel in pairs and the
+   square meets $`h^2 = \mu a`. This also gives {name}`Set.InjOn` of $`f` on $`U` for free, $`G`
+   being a left inverse.
+2. $`G` is *not* injective on the disc: it squares after an automorphism, so $`\mu b u` and
+   $`\mu b (-u)` collide for any nonzero $`u` in the disc — the proof uses $`u = 1/2`.
+3. Hence $`\|\operatorname{deriv}(G, 0)\| < 1`, by the strict Schwarz lemma of
+   {module}`TauCeti.Analysis.Complex.Conformal.Schwarz`: Schwarz gives $`\le 1`, and equality would
+   make $`G` affine, hence injective.
+4. Differentiating $`G \circ f = id` at $`0` gives
+   $`\operatorname{deriv}(G, 0) \cdot \operatorname{deriv}(f, 0) = 1`.
 
-Together `‖deriv G 0‖ * ‖deriv f 0‖ = 1` with `‖deriv G 0‖ < 1` forces `1 < ‖deriv f 0‖`. This is
-the route a lecturer takes, and it is also the cheaper one to formalize: the only chain rule used is
-the one on an identity, and no `field_simp` over the Möbius denominators is needed.
+Together $`\|\operatorname{deriv}(G, 0)\| \cdot \|\operatorname{deriv}(f, 0)\| = 1` with
+$`\|\operatorname{deriv}(G, 0)\| < 1` forces $`1 < \|\operatorname{deriv}(f, 0)\|`. This is the
+route a lecturer takes, and it is also the cheaper one to formalize: the only chain rule used is the
+one on an identity, and no {tactic}`field_simp` over the Möbius denominators is needed.
 
 ## Main statements
 
-* `TauCeti.exists_isPointedDiscInjectionOn_one_lt_norm_deriv` — a proper subdomain of the disc with
-  holomorphic square roots expands.
-* `TauCeti.surjOn_ball_of_isMaxOn` — an extremal pointed disc injection is surjective onto the disc.
+* {forward}`TauCeti.exists_isPointedDiscInjectionOn_one_lt_norm_deriv` — a proper subdomain of the
+  disc with holomorphic square roots expands.
+* {forward}`TauCeti.surjOn_ball_of_isMaxOn` — an extremal pointed disc injection is surjective onto
+  the disc.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6 §1.2.
-* J. B. Conway, *Functions of One Complex Variable I* (GTM 11), Ch. VII §4.
+* L. Ahlfors, _Complex Analysis_, Ch. 6 §1.2.
+* J. B. Conway, _Functions of One Complex Variable I_ (GTM 11), Ch. VII §4.
 -/
 
 public section
@@ -71,9 +81,10 @@ namespace TauCeti
 
 open Complex Set Metric Topology
 
-/-- The scalar unit-disc Möbius factor `z ↦ (z - c) / (1 - conj c * z)`, as a function of its
-centre `c`. This is a private abbreviation for the expression that `Conformal/Moebius.lean` states
-its lemmas about; it keeps the Koebe construction, which juggles four of these factors, readable. -/
+/-- The scalar unit-disc Möbius factor $`z \mapsto (z - c) / (1 - \operatorname{conj}(c) \cdot z)`,
+as a function of its centre {lean}`c`. This is a private abbreviation for the expression that
+{module}`TauCeti.Analysis.Complex.Conformal.Moebius` states its lemmas about; it keeps the Koebe
+construction, which juggles four of these factors, readable. -/
 private noncomputable def moebius (c z : ℂ) : ℂ := (z - c) / (1 - (starRingEnd ℂ) c * z)
 
 private theorem moebius_apply_zero (c : ℂ) : moebius c 0 = -c := by
@@ -88,8 +99,9 @@ private theorem sq_mem_ball_of_mem_ball {w : ℂ} (hw : w ∈ ball (0 : ℂ) 1) 
   rw [mem_ball_zero_iff] at hw ⊢
   rwa [norm_pow, pow_lt_one_iff_of_nonneg (norm_nonneg w) two_ne_zero]
 
-/-- **The Möbius factor at an omitted point never vanishes.** If `a` lies in the disc and `U` is a
-subset of the disc avoiding `a`, then `moebius a` omits `0` on `U`. -/
+/-- *The Möbius factor at an omitted point never vanishes.* If {lean}`a` lies in the disc and
+{lean}`U` is a subset of the disc avoiding {lean}`a`, then {lean}`moebius a` omits $`0` on
+{lean}`U`. -/
 private theorem zero_notMem_image_moebius {U : Set ℂ} {a : ℂ} (ha1 : ‖a‖ < 1)
     (hUd : U ⊆ ball 0 1) (haU : a ∉ U) : (0 : ℂ) ∉ moebius a '' U := by
   rintro ⟨z, hz, hz0⟩
@@ -100,15 +112,15 @@ private theorem zero_notMem_image_moebius {U : Set ℂ} {a : ℂ} (ha1 : ‖a‖
     exact hz0.resolve_right hden
   exact haU (sub_eq_zero.mp hza ▸ hz)
 
-/-- **A square root of a Möbius factor lies in the disc**, since its square does. -/
+/-- *A square root of a Möbius factor lies in the disc*, since its square does. -/
 private theorem mem_ball_of_sq_eq_moebius {a z w : ℂ} (ha1 : ‖a‖ < 1) (hz : z ∈ ball (0 : ℂ) 1)
     (hw : w ^ 2 = moebius a z) : w ∈ ball (0 : ℂ) 1 := by
   rw [mem_ball_zero_iff, ← pow_lt_one_iff_of_nonneg (norm_nonneg w) two_ne_zero, ← norm_pow, hw,
     ← mem_ball_zero_iff]
   exact mapsTo_ball_unitDiscMoebiusFormula_of_norm_lt_one ha1 hz
 
-/-- **Squaring makes the Möbius-conjugated square map non-injective on the disc**: the two points
-that `moebius (-b)` sends to `±½` collide. -/
+/-- *Squaring makes the Möbius-conjugated square map non-injective on the disc*: the two points
+that {lean}`moebius (-b)` sends to $`\pm \frac{1}{2}` collide. -/
 private theorem not_injOn_moebius_sq_moebius {a b : ℂ} (hb1 : ‖b‖ < 1) :
     ¬ InjOn (fun w : ℂ => moebius (-a) (moebius (-b) w ^ 2)) (ball (0 : ℂ) 1) := by
   intro hinj
@@ -130,16 +142,17 @@ private theorem not_injOn_moebius_sq_moebius {a b : ℂ} (hb1 : ‖b‖ < 1) :
       (mapsTo_ball_unitDiscMoebiusFormula_of_norm_lt_one hb1 hu') hcollide)
   norm_num at this
 
-/-- **The Möbius-conjugated square map fixes the origin** when the two centres are related by
-`b ^ 2 = -a`, which is how the square root of the Möbius factor is normalised. -/
+/-- *The Möbius-conjugated square map fixes the origin* when the two centres are related by
+$`b^2 = -a`, which is how the square root of the Möbius factor is normalised. -/
 private theorem moebius_sq_moebius_apply_zero {a b : ℂ} (hb2 : b ^ 2 = -a) :
     moebius (-a) (moebius (-b) 0 ^ 2) = 0 := by
   rw [moebius_apply_zero, neg_neg, hb2]
   exact moebius_self (-a)
 
-/-- **A left inverse with a contracting derivative forces an expanding one.** If `G` inverts `f` on
-a neighbourhood of `z₀`, `f` is differentiable at `z₀`, and `G` is differentiable and contracting at
-`f z₀`, then `f` expands at `z₀`. This turns the strict Schwarz bound into the Koebe gain. -/
+/-- *A left inverse with a contracting derivative forces an expanding one.* If {lean}`G` inverts
+{lean}`f` on a neighbourhood of {lean}`z₀`, {lean}`f` is differentiable at {lean}`z₀`, and {lean}`G`
+is differentiable and contracting at {lean}`f z₀`, then {lean}`f` expands at {lean}`z₀`. This turns
+the strict Schwarz bound into the Koebe gain. -/
 private theorem one_lt_norm_deriv_of_leftInvOn {U : Set ℂ} {f G : ℂ → ℂ} {z₀ : ℂ}
     (hU : U ∈ 𝓝 z₀) (hfd : DifferentiableAt ℂ f z₀) (hGd : DifferentiableAt ℂ G (f z₀))
     (hGf : LeftInvOn G f U) (hG : ‖deriv G (f z₀)‖ < 1) :
@@ -152,10 +165,10 @@ private theorem one_lt_norm_deriv_of_leftInvOn {U : Set ℂ} {f G : ℂ → ℂ}
   have hnorm : ‖deriv G (f z₀)‖ * ‖deriv f z₀‖ = 1 := by rw [← norm_mul, hmul, norm_one]
   nlinarith [norm_nonneg (deriv f z₀), norm_nonneg (deriv G (f z₀))]
 
-/-- **The Koebe gain.** If `f` is differentiable at the origin, fixes it, and is inverted on a
-neighbourhood `U` of the origin by the Möbius-conjugated square map with centres related by
-`b ^ 2 = -a`, then `f` expands at the origin. The inverting map is a holomorphic self-map of the
-disc fixing `0` that squaring makes non-injective, so the strict Schwarz lemma contracts it. -/
+/-- *The Koebe gain.* If {lean}`f` is differentiable at the origin, fixes it, and is inverted on a
+neighbourhood {lean}`U` of the origin by the Möbius-conjugated square map with centres related by
+$`b^2 = -a`, then {lean}`f` expands at the origin. The inverting map is a holomorphic self-map of
+the disc fixing $`0` that squaring makes non-injective, so the strict Schwarz lemma contracts it. -/
 private theorem one_lt_norm_deriv_of_moebius_sq_moebius_leftInvOn {U : Set ℂ} {f : ℂ → ℂ} {a b : ℂ}
     (hU : U ∈ 𝓝 (0 : ℂ)) (hb1 : ‖b‖ < 1) (hb2 : b ^ 2 = -a)
     (hfd : DifferentiableAt ℂ f 0) (hf0 : f 0 = 0)
@@ -183,10 +196,11 @@ private theorem one_lt_norm_deriv_of_moebius_sq_moebius_leftInvOn {U : Set ℂ} 
     (by rw [hf0]; exact hGd.differentiableAt (isOpen_ball.mem_nhds (mem_ball_self one_pos)))
     hGf (by rw [hf0]; exact hGderiv)
 
-/-- **A proper subdomain of the disc with holomorphic square roots expands.** If `U` is an open
-proper subset of the unit disc with `0 ∈ U` on which nowhere-zero holomorphic functions have
+/-- *A proper subdomain of the disc with holomorphic square roots expands.* If {lean}`U` is an open
+proper subset of the unit disc with $`0 \in U` on which nowhere-zero holomorphic functions have
 holomorphic square roots — for instance a simply connected one — then there is a holomorphic
-injection of `U` into the disc fixing the origin whose derivative there has norm exceeding `1`.
+injection of {lean}`U` into the disc fixing the origin whose derivative there has norm exceeding
+$`1`.
 
 This is the engine of the Riemann mapping theorem: no proper subdomain can be extremal. -/
 theorem exists_isPointedDiscInjectionOn_one_lt_norm_deriv {U : Set ℂ} (hUo : IsOpen U)
@@ -230,13 +244,15 @@ theorem exists_isPointedDiscInjectionOn_one_lt_norm_deriv {U : Set ℂ} (hUo : I
     one_lt_norm_deriv_of_moebius_sq_moebius_leftInvOn (hUo.mem_nhds hU₀) hb1 hb2
       (hfd.differentiableAt (hUo.mem_nhds hU₀)) hf0 (hG_def ▸ hGf)⟩
 
-/-- **An extremal pointed disc injection is surjective onto the disc.** If `Ω` is open with
-holomorphic square roots — for instance simply connected — and `g` maximizes `‖deriv · z₀‖` over
-the holomorphic injections of `Ω` into the disc fixing `z₀`, then `g` omits no value of the disc.
+/-- *An extremal pointed disc injection is surjective onto the disc.* If {lean}`Ω` is open with
+holomorphic square roots — for instance simply connected — and {lean}`g` maximizes
+$`\|\operatorname{deriv}(\cdot, z_0)\|` over the holomorphic injections of {lean}`Ω` into the disc
+fixing {lean}`z₀`, then {lean}`g` omits no value of the disc.
 
-Otherwise `U := g '' Ω` would be an open proper subdomain of the disc containing `0` and, as an
-injective holomorphic image of `Ω`, having holomorphic square roots; composing `g` with the map
-that `TauCeti.exists_isPointedDiscInjectionOn_one_lt_norm_deriv` produces on `U` would beat `g`. -/
+Otherwise $`U :=` {lean}`g '' Ω` would be an open proper subdomain of the disc containing $`0` and,
+as an injective holomorphic image of {lean}`Ω`, having holomorphic square roots; composing {lean}`g`
+with the map that {name}`TauCeti.exists_isPointedDiscInjectionOn_one_lt_norm_deriv` produces on $`U`
+would beat {lean}`g`. -/
 theorem surjOn_ball_of_isMaxOn {Ω : Set ℂ} (hΩo : IsOpen Ω) (hΩs : HasHolomorphicSquareRoots Ω)
     {z₀ : ℂ} (hz₀ : z₀ ∈ Ω) {g : ℂ → ℂ} (hg : IsPointedDiscInjectionOn g Ω z₀)
     (hmax : ∀ f : ℂ → ℂ, IsPointedDiscInjectionOn f Ω z₀ → ‖deriv f z₀‖ ≤ ‖deriv g z₀‖) :

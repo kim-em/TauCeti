@@ -12,39 +12,48 @@ public import TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.Basic
 import Mathlib.Analysis.Calculus.FDeriv.CompCLM
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Function.LpSeminorm.SMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Examples for interior regularity with Sobolev coefficients
 
-Write `z = s + i t` on `ℂ` and `D ξ = ∂_s ξ + J ∂_t ξ + S ξ` for coefficient fields
-`J, S : ℂ → (V →L[ℝ] V)`, where `∂_s ξ z = Dξ(z) 1` and `∂_t ξ z = Dξ(z) I`. Interior regularity
-for `D` is proved by differentiating the equation: the first derivatives of a solution solve a
-system of the same shape whose coefficients involve the derivatives of `J` and `S`. This file
-computes that differentiated system, shows that its coupling term cannot be dropped, and shows
-that the constant in an interior estimate for `D` must depend on a bound for `S`.
+Write $`z = s + i t` on $`\mathbb{C}` and $`D \xi = \partial_s \xi + J \partial_t \xi + S \xi` for
+coefficient fields $`J, S`, maps from $`\mathbb{C}` to continuous $`\mathbb{R}`-linear maps from
+$`V` to $`V`, where $`\partial_s \xi(z) = D\xi(z)(1)` and $`\partial_t \xi(z) = D\xi(z)(I)`.
+Interior regularity for $`D` is proved by differentiating the equation: the first derivatives of a
+solution solve a system of the same shape whose coefficients involve the derivatives of $`J` and
+$`S`. This file computes that differentiated system, shows that its coupling term cannot be dropped,
+and shows that the constant in an interior estimate for $`D` must depend on a bound for $`S`.
 
 ## Main results
 
-* `TauCeti.crOperator_differentiated_system`: for `ξ` that is `C²` near `z`, `J, S`
-  differentiable at `z` and `η = ∂_s ξ + J ∂_t ξ + S ξ`, the pair `Ξ = (∂_s ξ, ∂_t ξ)` solves
-  at `z` the equation `∂_s Ξ + J₂ ∂_t Ξ + S₂ Ξ = (∂_s η - (∂_s S) ξ, ∂_t η - (∂_t S) ξ)` with
-  `J₂ = diag(J, J)` and `S₂ = TauCeti.differentiatedCRCoefficient (S z) (fderiv ℝ J z)`.
-* `TauCeti.crOperator_differentiated_system_diag_ne`: for a non-constant complex structure `J`
-  on `ℝ²`, the plausible wrong coefficient `S₂ = diag(S, S)` gives a false equation.
-* `TauCeti.eLpNorm_partialS_expNegRe`: for `J = i`, `S = m` and `m ≥ 0`, the function
-  `ξ = e^{-m s}` solves `D ξ = 0` and `‖∂_s ξ‖_{L^q} = m ‖ξ‖_{L^q}` for every measure, in
-  particular on every box `K`.
-* `TauCeti.exists_lt_eLpNorm_partialT_expIIm`: for `J = i` and `S = m`, the solutions
-  `ξ = e^{i m t}` of `D ξ = 0` show that no constant independent of `m` bounds
-  `‖∂_t ξ‖_{L^q(K)}` by `‖ξ‖_{L^q(Ω')}` for `K ⊆ Ω'`, so the constant of an interior estimate
-  needs a bound on `‖S‖`.
+* {forward}`TauCeti.crOperator_differentiated_system`: for $`\xi` that is $`C^2` near $`z`, $`J, S`
+  differentiable at $`z` and $`\eta = \partial_s \xi + J \partial_t \xi + S \xi`, the pair
+  $`\Xi = (\partial_s \xi, \partial_t \xi)` solves at $`z` the equation
+  $`\partial_s \Xi + J_2 \partial_t \Xi + S_2 \Xi = (\partial_s \eta - (\partial_s S) \xi, \partial_t \eta - (\partial_t S) \xi)`
+  with $`J_2 = \operatorname{diag}(J, J)` and $`S_2 = `
+  {forward_lean (ns := TauCeti)}`differentiatedCRCoefficient (S z) (fderiv ℝ J z)`.
+* {forward}`TauCeti.crOperator_differentiated_system_diag_ne`: for a non-constant complex structure
+  $`J` on $`\mathbb{R}^2`, the plausible wrong coefficient $`S_2 = \operatorname{diag}(S, S)` gives
+  a false equation.
+* {forward}`TauCeti.eLpNorm_partialS_expNegRe`: for $`J = i`, $`S = m` and $`m \ge 0`, the function
+  $`\xi = e^{-m s}` solves $`D \xi = 0` and $`\|\partial_s \xi\|_{L^q} = m \|\xi\|_{L^q}` for every
+  measure, in particular on every box $`K`.
+* {forward}`TauCeti.exists_lt_eLpNorm_partialT_expIIm`: for $`J = i` and $`S = m`, the solutions
+  $`\xi = e^{i m t}` of $`D \xi = 0` show that no constant independent of $`m` bounds
+  $`\|\partial_t \xi\|_{L^q(K)}` by $`\|\xi\|_{L^q(\Omega')}` for $`K \subseteq \Omega'`, so the
+  constant of an interior estimate needs a bound on $`\|S\|`.
 
-The exponent arithmetic of the bootstrap is checked in `TauCeti.sobolevExponentLadder_four`, and
-`J₂² = -1` whenever `J² = -1` is `TauCeti.prodMap_mul_self_eq_neg_one`.
+The exponent arithmetic of the bootstrap is checked in
+{name (scope := "TauCeti.Analysis.Sobolev.ExponentLadder")}`TauCeti.sobolevExponentLadder_four`, and
+$`J_2^2 = -1` whenever $`J^2 = -1` is
+{name (scope := "TauCeti.Analysis.Normed.Operator.Basic")}`TauCeti.prodMap_mul_self_eq_neg_one`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Lemma B.4.4 and Proposition B.4.9.
 -/
 
@@ -61,11 +70,14 @@ section Differentiated
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **The differentiated system.** For a map `ξ` that is `C²` near `z`, coefficients `J, S`
-differentiable at `z` and `η = ∂_s ξ + J ∂_t ξ + S ξ`, the pair `Ξ = (∂_s ξ, ∂_t ξ)` solves
-at `z` the equation `∂_s Ξ + J₂ ∂_t Ξ + S₂ Ξ = (∂_s η - (∂_s S) ξ, ∂_t η - (∂_t S) ξ)` with
-`J₂ = diag(J, J)` and `S₂ = [[S, ∂_s J], [0, S + ∂_t J]]` (`TauCeti.differentiatedCRCoefficient`).
-The off-diagonal `∂_s J` and the `∂_t J` term come from differentiating the coefficient `J`. -/
+/-- *The differentiated system.* For a map {lean}`ξ` that is $`C^2` near {lean}`z`, coefficients
+$`J, S` differentiable at {lean}`z` and $`\eta = \partial_s \xi + J \partial_t \xi + S \xi`, the
+pair $`\Xi = (\partial_s \xi, \partial_t \xi)` solves at {lean}`z` the equation
+$`\partial_s \Xi + J_2 \partial_t \Xi + S_2 \Xi = (\partial_s \eta - (\partial_s S) \xi, \partial_t \eta - (\partial_t S) \xi)`
+with $`J_2 = \operatorname{diag}(J, J)` and
+$`S_2 = \begin{pmatrix} S & \partial_s J \\ 0 & S + \partial_t J \end{pmatrix}`
+({name}`TauCeti.differentiatedCRCoefficient`). The off-diagonal $`\partial_s J` and the
+$`\partial_t J` term come from differentiating the coefficient {lean}`J`. -/
 theorem crOperator_differentiated_system {ξ η : ℂ → V} {Ξ : ℂ → V × V} {J S : ℂ → V →L[ℝ] V}
     {z : ℂ} (hξ : ContDiffAt ℝ 2 ξ z) (hJ : DifferentiableAt ℝ J z)
     (hS : DifferentiableAt ℝ S z)
@@ -91,29 +103,31 @@ theorem crOperator_differentiated_system {ξ η : ℂ → V} {Ξ : ℂ → V × 
   rw [hΞd.fderiv, hηd.fderiv]
   ext <;> simp [hsymm 1 I] <;> abel
 
-/-- A non-constant complex structure on `ℝ²`: `J (s + i t) (x, y) = (s x - (1 + s²) y, x - s y)`,
-the conjugate of the standard one by the shear `(x, y) ↦ (x + s y, y)`. -/
+/-- A non-constant complex structure on $`\mathbb{R}^2`:
+$`J(s + i t)(x, y) = (s x - (1 + s^2) y, x - s y)`, the conjugate of the standard one by the shear
+$`(x, y) \mapsto (x + s y, y)`. -/
 noncomputable def shearComplexStructure (z : ℂ) : ℝ × ℝ →L[ℝ] ℝ × ℝ :=
   z.re • (ContinuousLinearMap.fst ℝ ℝ ℝ).prod (-ContinuousLinearMap.snd ℝ ℝ ℝ) +
     (-ContinuousLinearMap.snd ℝ ℝ ℝ).prod (ContinuousLinearMap.fst ℝ ℝ ℝ) +
     z.re ^ 2 • (-ContinuousLinearMap.snd ℝ ℝ ℝ).prod (0 : ℝ × ℝ →L[ℝ] ℝ)
 
-/-- `J (s + i t) (x, y) = (s x - (1 + s²) y, x - s y)`. -/
+/-- $`J(s + i t)(x, y) = (s x - (1 + s^2) y, x - s y)`. -/
 @[simp]
 theorem shearComplexStructure_apply (z : ℂ) (x : ℝ × ℝ) :
     shearComplexStructure z x = (z.re * x.1 - (1 + z.re ^ 2) * x.2, x.1 - z.re * x.2) := by
   ext <;> simp [shearComplexStructure] <;> ring
 
-/-- `TauCeti.shearComplexStructure` is a complex structure: `J² = -1` at every point. -/
+/-- {name}`TauCeti.shearComplexStructure` is a complex structure: $`J^2 = -1` at every point. -/
 theorem shearComplexStructure_mul_self (z : ℂ) :
     shearComplexStructure z * shearComplexStructure z = -1 := by
   refine ContinuousLinearMap.ext fun x => Prod.ext ?_ ?_ <;>
     simp <;> ring
 
-/-- The plausible wrong coefficient `S₂ = diag(S, S)` fails. Take the non-constant complex
-structure `J = TauCeti.shearComplexStructure`, `S = 0` and `ξ (s + i t) = (t, 0)`, so that
-`η = J ∂_t ξ` and `diag(S, S) = 0`. Then `∂_s Ξ + J₂ ∂_t Ξ ≠ (∂_s η, ∂_t η)` at `0`: the
-`∂_s J` entry of `S₂` cannot be dropped. -/
+/-- The plausible wrong coefficient $`S_2 = \operatorname{diag}(S, S)` fails. Take the non-constant
+complex structure {forward_lean}`J = TauCeti.shearComplexStructure`, $`S = 0` and
+$`\xi(s + i t) = (t, 0)`, so that $`\eta = J \partial_t \xi` and $`\operatorname{diag}(S, S) = 0`.
+Then $`\partial_s \Xi + J_2 \partial_t \Xi \ne (\partial_s \eta, \partial_t \eta)` at $`0`: the
+$`\partial_s J` entry of $`S_2` cannot be dropped. -/
 theorem crOperator_differentiated_system_diag_ne {η : ℂ → ℝ × ℝ} {Ξ : ℂ → (ℝ × ℝ) × (ℝ × ℝ)}
     (hη : η = fun w => fderiv ℝ (fun w : ℂ => (w.im, (0 : ℝ))) w 1 +
       shearComplexStructure w (fderiv ℝ (fun w : ℂ => (w.im, (0 : ℝ))) w I))
@@ -140,7 +154,7 @@ end Differentiated
 
 /-! ### Uniformity -/
 
-/-- The derivative of `ξ = e^{-m s}`: `Dξ(z) v = -m (Re v) ξ(z)`. -/
+/-- The derivative of $`\xi = e^{-m s}`: $`D\xi(z)(v) = -m \operatorname{Re}(v) \xi(z)`. -/
 theorem fderiv_expNegRe_apply (m : ℝ) (z v : ℂ) :
     fderiv ℝ (fun w : ℂ => (Real.exp (-m * w.re) : ℂ)) z v =
       (-m * v.re : ℂ) * (Real.exp (-m * z.re) : ℂ) := by
@@ -151,7 +165,8 @@ theorem fderiv_expNegRe_apply (m : ℝ) (z v : ℂ) :
     reCLM_apply, ofRealCLM_apply, smul_eq_mul, ofReal_mul, ofReal_neg]
   ring
 
-/-- For `J = i` and `S = m`, the function `ξ = e^{-m s}` solves `∂_s ξ + i ∂_t ξ + m ξ = 0`. -/
+/-- For $`J = i` and $`S = m`, the function $`\xi = e^{-m s}` solves
+$`\partial_s \xi + i \partial_t \xi + m \xi = 0`. -/
 theorem crOperator_expNegRe_eq_zero (m : ℝ) (z : ℂ) :
     fderiv ℝ (fun w : ℂ => (Real.exp (-m * w.re) : ℂ)) z 1 +
         I * fderiv ℝ (fun w : ℂ => (Real.exp (-m * w.re) : ℂ)) z I +
@@ -159,11 +174,11 @@ theorem crOperator_expNegRe_eq_zero (m : ℝ) (z : ℂ) :
   rw [fderiv_expNegRe_apply, fderiv_expNegRe_apply]
   simp
 
-/-- For `ξ = e^{-m s}` with `m ≥ 0`, `‖∂_s ξ‖_{L^q(μ)} = m ‖ξ‖_{L^q(μ)}` for every exponent
-`q` and every measure `μ`, for instance Lebesgue measure restricted to a box `K`. Since `ξ`
-solves `D ξ = 0` for `J = i` and `S = m`, on a bounded box `K` of positive Lebesgue measure and
-for `1 ≤ q < ∞`, where `0 < ‖ξ‖_{L^q(K)} < ∞`, the ratio `‖ξ‖_{W^{1,q}(K)} / ‖ξ‖_{L^q(K)}` is at
-least `m`. -/
+/-- For $`\xi = e^{-m s}` with $`m \ge 0`, $`\|\partial_s \xi\|_{L^q(\mu)} = m \|\xi\|_{L^q(\mu)}`
+for every exponent {lean}`q` and every measure {lean}`μ`, for instance Lebesgue measure restricted
+to a box $`K`. Since $`\xi` solves $`D \xi = 0` for $`J = i` and $`S = m`, on a bounded box $`K` of
+positive Lebesgue measure and for $`1 \le q < \infty`, where $`0 < \|\xi\|_{L^q(K)} < \infty`, the
+ratio $`\|\xi\|_{W^{1,q}(K)} / \|\xi\|_{L^q(K)}` is at least {lean}`m`. -/
 theorem eLpNorm_partialS_expNegRe {m : ℝ} (hm : 0 ≤ m) (q : ℝ≥0∞) (μ : Measure ℂ) :
     eLpNorm (fun z => fderiv ℝ (fun w : ℂ => (Real.exp (-m * w.re) : ℂ)) z 1) q μ =
       ENNReal.ofReal m * eLpNorm (fun w : ℂ => (Real.exp (-m * w.re) : ℂ)) q μ := by
@@ -175,7 +190,7 @@ theorem eLpNorm_partialS_expNegRe {m : ℝ} (hm : 0 ≤ m) (q : ℝ≥0∞) (μ 
   rw [h, eLpNorm_const_smul]
   simp [← ofReal_norm, abs_of_nonneg hm]
 
-/-- The derivative of `ξ = e^{i m t}`: `Dξ(z) v = i m (Im v) ξ(z)`. -/
+/-- The derivative of $`\xi = e^{i m t}`: $`D\xi(z)(v) = i m \operatorname{Im}(v) \xi(z)`. -/
 theorem fderiv_expIIm_apply (m : ℝ) (z v : ℂ) :
     fderiv ℝ (fun w : ℂ => cexp ((m * w.im : ℝ) * I)) z v =
       (m * v.im : ℂ) * I * cexp ((m * z.im : ℝ) * I) := by
@@ -186,7 +201,9 @@ theorem fderiv_expIIm_apply (m : ℝ) (z v : ℂ) :
   simp
   ring
 
-/-- For `J = i` and `S = m`, the function `ξ = e^{i m t}` solves `∂_s ξ + i ∂_t ξ + m ξ = 0`. -/
+/-- For $`J = i` and $`S = m`, the function $`\xi = e^{i m t}` solves
+$`\partial_s \xi + i \partial_t \xi + m \xi = 0`.
+-/
 theorem crOperator_expIIm_eq_zero (m : ℝ) (z : ℂ) :
     fderiv ℝ (fun w : ℂ => cexp ((m * w.im : ℝ) * I)) z 1 +
         I * fderiv ℝ (fun w : ℂ => cexp ((m * w.im : ℝ) * I)) z I +
@@ -196,11 +213,11 @@ theorem crOperator_expIIm_eq_zero (m : ℝ) (z : ℂ) :
     zero_add]
   linear_combination (m * cexp (m * z.im * I)) * I_sq
 
-/-- **No uniform constant for unbounded `S`.** For `J = i` and `S = m`, the solutions
-`ξ = e^{i m t}` of `D ξ = 0` have `|ξ| = 1` and `|∂_t ξ| = |m|`. So for `K ⊆ Ω'` with
-`0 < μ K` and `μ Ω' < ∞`, no constant `C` independent of `m` gives
-`‖∂_t ξ‖_{L^q(K)} ≤ C ‖ξ‖_{L^q(Ω')}`: the interior estimate's constant must depend on a bound
-for `‖S‖`. -/
+/-- *No uniform constant for unbounded $`S`.* For $`J = i` and $`S = m`, the solutions
+$`\xi = e^{i m t}` of $`D \xi = 0` have $`|\xi| = 1` and $`|\partial_t \xi| = |m|`. So for
+$`K \subseteq \Omega'` with {lean}`0 < μ K` and {lean}`μ Ω' < ∞`, no constant {lean}`C` independent
+of $`m` gives $`\|\partial_t \xi\|_{L^q(K)} \le C \|\xi\|_{L^q(\Omega')}`: the interior estimate's
+constant must depend on a bound for $`\|S\|`. -/
 theorem exists_lt_eLpNorm_partialT_expIIm {q : ℝ≥0∞} (hq : q ≠ 0) {μ : Measure ℂ}
     {K Ω' : Set ℂ} (hK : μ K ≠ 0) (hKΩ : K ⊆ Ω') (hΩ : μ Ω' ≠ ∞) {C : ℝ≥0∞} (hC : C ≠ ∞) :
     ∃ m : ℝ, C * eLpNorm (fun w : ℂ => cexp ((m * w.im : ℝ) * I)) q (μ.restrict Ω') <

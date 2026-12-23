@@ -18,29 +18,35 @@ import Mathlib.Analysis.Normed.Module.Connected
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import Mathlib.Topology.Algebra.Module.LocallyConvex
 import TauCeti.Analysis.Convex.SimplyConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Holomorphic branches of `log` and of `n`-th roots on a simply connected domain
+# Holomorphic branches of $`\log` and of $`n`-th roots on a simply connected domain
 
-Mathlib's `Complex.exists_continuousOn_eqOn_exp_comp` produces a **continuous** branch of `log ∘ g`
-on a simply connected open set. The Riemann-mapping argument needs a **holomorphic** one. This file
-supplies that upgrade for the logarithm, consuming Mathlib's branch rather than rebuilding it, and
-then obtains the `n`-th root from it directly as `exp (L / n)`. The same local argument shows that
-the branch is real `Cⁿ` wherever `g` is, which gives smooth phases of nonvanishing smooth maps;
-near a point, a real `Cⁿ` map from any real normed space with nonzero value there has a `Cⁿ`
-local phase (`TauCeti.exists_eventually_contDiffAt_eq_norm_mul_exp_ofReal_mul_I`).
+Mathlib's {name}`Complex.exists_continuousOn_eqOn_exp_comp` produces a *continuous* branch of
+$`\log \circ g` on a simply connected open set. The Riemann-mapping argument needs a *holomorphic*
+one. This file supplies that upgrade for the logarithm, consuming Mathlib's branch rather than
+rebuilding it, and then obtains the $`n`-th root from it directly as $`\exp (L / n)`. The same local
+argument shows that the branch is real $`C^n` wherever $`g` is, which gives smooth phases of
+nonvanishing smooth maps; near a point, a real $`C^n` map from any real normed space with nonzero
+value there has a $`C^n` local phase
+({forward}`TauCeti.exists_eventually_contDiffAt_eq_norm_mul_exp_ofReal_mul_I`).
 
-Note that the root branch is *not* an upgrade of Mathlib's `Complex.exists_continuousOn_pow_eq`,
-which this file does not use: once the logarithm branch is holomorphic, `exp (L / n)` is holomorphic
-by composition and satisfies `(exp (L / n)) ^ n = exp L = g` outright, so routing through a separate
-continuous root branch would add a second continuity-to-holomorphy argument for no gain.
+Note that the root branch is _not_ an upgrade of Mathlib's
+{name}`Complex.exists_continuousOn_pow_eq`, which this file does not use: once the logarithm branch
+is holomorphic, $`\exp (L / n)` is holomorphic by composition and satisfies
+$`(\exp (L / n))^n = \exp L = g` outright, so routing through a separate continuous root branch
+would add a second continuity-to-holomorphy argument for no gain.
 
-The upgrade is local and purely formal. Near a point `z₀`, the continuous branch `L` agrees with
-`logBranch w₀ ∘ g` where `w₀ = L z₀`, the branch of the logarithm based at `w₀`: that composite is
-holomorphic (the argument sits near `1`, inside the slit plane, where `Complex.log` is), and it
-agrees with `L` because continuity of `L` confines `L z - w₀` to the strip `|im| < π` on which that
-branch inverts `Complex.exp`. So no new analysis is involved — only the observation that a
-continuous logarithm of a holomorphic nonvanishing function is automatically holomorphic.
+The upgrade is local and purely formal. Near a point $`z_0`, the continuous branch $`L` agrees with
+$`\operatorname{logBranch}(w_0) \circ g` where $`w_0 = L z_0`, the branch of the logarithm based at
+$`w_0`: that composite is holomorphic (the argument sits near $`1`, inside the slit plane, where
+{name}`Complex.log` is), and it agrees with $`L` because continuity of $`L` confines $`L z - w_0` to
+the strip $`|im| < \pi` on which that branch inverts {name}`Complex.exp`. So no new analysis is
+involved — only the observation that a continuous logarithm of a holomorphic nonvanishing function
+is automatically holomorphic.
 
 ## Attribution
 
@@ -48,73 +54,78 @@ The mathematics here is an upgrade of prior Mathlib work, not a first proof. The
 zero-free root branches rest on two efforts of Yury Kudryashov's; the germ statement rests in
 addition on Mathlib's order-of-vanishing formalization.
 
-*The branch itself* is Mathlib's: `Complex.exists_continuousOn_eqOn_exp_comp` in
-`Mathlib.Analysis.Complex.BranchLogRoot` (© Yury Kudryashov) supplies the continuous logarithm
-branch on a simply connected domain, which this file consumes rather than rebuilds. What
-`TauCeti.exists_differentiableOn_eqOn_exp_comp` and `TauCeti.exists_differentiableOn_pow_eq` add to
-it is the continuity-to-holomorphy upgrade. The `n`-th root is *not* obtained from Mathlib's
-continuous root API (`Complex.exists_continuousOn_pow_eq` is never used here): it is derived as
-`exp (L / n)` from the upgraded holomorphic logarithm branch `L`.
+_The branch itself_ is Mathlib's: {name}`Complex.exists_continuousOn_eqOn_exp_comp` in
+{module}`Mathlib.Analysis.Complex.BranchLogRoot` (© Yury Kudryashov) supplies the continuous
+logarithm branch on a simply connected domain, which this file consumes rather than rebuilds. What
+{forward}`TauCeti.exists_differentiableOn_eqOn_exp_comp` and
+{forward}`TauCeti.exists_differentiableOn_pow_eq` add to it is the continuity-to-holomorphy upgrade.
+The $`n`-th root is _not_ obtained from Mathlib's continuous root API
+({name}`Complex.exists_continuousOn_pow_eq` is never used here): it is derived as $`\exp (L / n)`
+from the upgraded holomorphic logarithm branch $`L`.
 
-*The order of vanishing* is Mathlib's too: `Mathlib.Analysis.Analytic.Order` (© Vincent Beffara;
-authors Vincent Beffara and Stefan Kebekus) formalizes `analyticOrderAt` and the factorization
-theory around it, on which `TauCeti.exists_eventuallyEq_pow_iff_dvd` rests throughout.
-`AnalyticAt.analyticOrderAt_eq_natCast` supplies the factorization of a germ of finite order,
-`analyticOrderAt_eq_top` identifies the germ of order `⊤` as the one vanishing near `z₀`, and
-`analyticOrderAt_pow` gives the converse direction outright. What is added here is only the
-assembly of those with the root branch above.
+_The order of vanishing_ is Mathlib's too: {module}`Mathlib.Analysis.Analytic.Order` (© Vincent
+Beffara; authors Vincent Beffara and Stefan Kebekus) formalizes {name}`analyticOrderAt` and the
+factorization theory around it, on which {forward}`TauCeti.exists_eventuallyEq_pow_iff_dvd` rests
+throughout. {name}`AnalyticAt.analyticOrderAt_eq_natCast` supplies the factorization of a germ of
+finite order, {name}`analyticOrderAt_eq_top` identifies the germ of order $`\top` as the one
+vanishing near $`z_0`, and {name}`analyticOrderAt_pow` gives the converse direction outright. What
+is added here is only the assembly of those with the root branch above.
 
-*The consumer* is the Riemann mapping construction in `Mathlib.Analysis.Complex.RiemannMapping`
-(© Yury Kudryashov), whose `Complex.exists_mapsTo_unitBall_injOn_deriv_ne_zero` performs the same
-square-root step that the sibling file `DiscInjection.lean` re-derives on top of this API; see its
-docstring for why that lemma cannot be named by an importer.
+_The consumer_ is the Riemann mapping construction in
+{module -checked}`Mathlib.Analysis.Complex.RiemannMapping` (© Yury Kudryashov), whose
+{name (scope := "Mathlib.Analysis.Complex.RiemannMapping")}`Complex.exists_mapsTo_unitBall_injOn_deriv_ne_zero`
+performs the same square-root step that the sibling file DiscInjection.lean re-derives on top of
+this API; see its docstring for why that lemma cannot be named by an importer.
 
 ## Roots of a germ that vanishes
 
-The root branch needs `g` to be zero-free, so on its own it says nothing about a germ that
-vanishes. Locally that gap closes by factoring the zero out: `A z = (z - z₀) ^ m • g z` with
-`g z₀ ≠ 0`, so an `n`-th root of the germ exists exactly when `n` divides its order of vanishing
-(`TauCeti.exists_eventuallyEq_pow_iff_dvd`), namely `(z - z₀) ^ (m / n)` times the branch above
-applied to `g`. This weakens the zero-free hypothesis — the case of order `0` — to the
-divisibility condition, and the converse direction shows the condition is sharp. The germ that
-vanishes identically near `z₀`, of order `⊤`, is its own `n`-th root.
+The root branch needs $`g` to be zero-free, so on its own it says nothing about a germ that
+vanishes. Locally that gap closes by factoring the zero out: $`A z = (z - z_0)^m \cdot g z` with
+$`g z_0 \ne 0`, so an $`n`-th root of the germ exists exactly when $`n` divides its order of
+vanishing ({forward}`TauCeti.exists_eventuallyEq_pow_iff_dvd`), namely $`(z - z_0)^{m / n}` times
+the branch above applied to $`g`. This weakens the zero-free hypothesis — the case of order $`0` —
+to the divisibility condition, and the converse direction shows the condition is sharp. The germ
+that vanishes identically near $`z_0`, of order $`\top`, is its own $`n`-th root.
 
 ## Main statements
 
-* `TauCeti.exists_differentiableOn_eqOn_exp_comp` — a holomorphic branch of `log ∘ g`.
-* `IsSimplyConnected.exists_continuousOn_differentiableOn_eqOn_exp_comp` — on a simply connected,
-  locally path connected set that need not be open, a branch of `log ∘ g` continuous on the set
-  and holomorphic in its interior; `Convex.exists_continuousOn_differentiableOn_eqOn_exp_comp` is
-  its convex case.
-* `TauCeti.exists_contDiffOn_eqOn_exp_comp` — a real `Cⁿ` branch of `log ∘ g` for real `Cⁿ` `g`.
-* `TauCeti.exists_contDiff_eq_exp_ofReal_mul_I` — a real `Cⁿ` phase of a unimodular real `Cⁿ` map
-  on the plane.
-* `TauCeti.exists_differentiableOn_pow_eq` — a holomorphic branch of `ⁿ√g`.
-* `TauCeti.exists_eventuallyEq_pow_iff_dvd` — a holomorphic germ has a holomorphic `n`-th root iff
-  `n` divides its order of vanishing.
-* `TauCeti.deriv_eq_logDeriv_of_eqOn_exp_comp` — the derivative of a branch of the logarithm is the
-  logarithmic derivative, and so does not depend on which branch was chosen.
-* `ContinuousOn.eqOn_of_eqOn_exp_comp` — on a preconnected set, a continuous lift along
-  `Complex.exp` is determined by its value at one point.
-* `AnalyticOnNhd.exists_eqOn_exp_comp_ball` — a function analytic and zero-free on an open disc
-  `ball c R` admits an analytic logarithm on `ball c R` with prescribed value at the centre.
-* `AnalyticOnNhd.exists_eqOn_exp_comp_closedBall` — a function analytic and zero-free near a closed
-  disc `closedBall c R` admits an analytic logarithm near `closedBall c R` with prescribed value at
-  the centre.
-* `TauCeti.exists_differentiableOn_eqOn_exp_comp_le_re` — a holomorphic logarithm on an open
-  half-plane `a < re s` extends to an open neighbourhood of the closed half-plane `a ≤ re s` when
-  the function is holomorphic and zero-free there.
+* {forward}`TauCeti.exists_differentiableOn_eqOn_exp_comp` — a holomorphic branch of
+  $`\log \circ g`.
+* {forward}`IsSimplyConnected.exists_continuousOn_differentiableOn_eqOn_exp_comp` — on a simply
+  connected, locally path connected set that need not be open, a branch of $`\log \circ g`
+  continuous on the set and holomorphic in its interior;
+  {forward}`Convex.exists_continuousOn_differentiableOn_eqOn_exp_comp` is its convex case.
+* {forward}`TauCeti.exists_contDiffOn_eqOn_exp_comp` — a real $`C^n` branch of $`\log \circ g` for
+  real $`C^n` $`g`.
+* {forward}`TauCeti.exists_contDiff_eq_exp_ofReal_mul_I` — a real $`C^n` phase of a unimodular real
+  $`C^n` map on the plane.
+* {forward}`TauCeti.exists_differentiableOn_pow_eq` — a holomorphic branch of $`\sqrt[n]{g}`.
+* {forward}`TauCeti.exists_eventuallyEq_pow_iff_dvd` — a holomorphic germ has a holomorphic $`n`-th
+  root iff $`n` divides its order of vanishing.
+* {forward}`TauCeti.deriv_eq_logDeriv_of_eqOn_exp_comp` — the derivative of a branch of the
+  logarithm is the logarithmic derivative, and so does not depend on which branch was chosen.
+* {forward}`ContinuousOn.eqOn_of_eqOn_exp_comp` — on a preconnected set, a continuous lift along
+  {name}`Complex.exp` is determined by its value at one point.
+* {forward}`AnalyticOnNhd.exists_eqOn_exp_comp_ball` — a function analytic and zero-free on an open
+  disc $`\operatorname{ball}(c, R)` admits an analytic logarithm on $`\operatorname{ball}(c, R)`
+  with prescribed value at the centre.
+* {forward}`AnalyticOnNhd.exists_eqOn_exp_comp_closedBall` — a function analytic and zero-free near
+  a closed disc $`\operatorname{closedBall}(c, R)` admits an analytic logarithm near
+  $`\operatorname{closedBall}(c, R)` with prescribed value at the centre.
+* {forward}`TauCeti.exists_differentiableOn_eqOn_exp_comp_le_re` — a holomorphic logarithm on an
+  open half-plane $`a < \operatorname{re} s` extends to an open neighbourhood of the closed
+  half-plane $`a \le re s` when the function is holomorphic and zero-free there.
 
 ## Extending a logarithm across a vertical line
 
-The last statement is the local patching used to continue the logarithm of a Dirichlet `L`-function
-from its half-plane of absolute convergence across the line `re s = 1`. No branch on a simply
-connected neighbourhood of the whole closed half-plane is needed. Each point of the boundary line
-`re s = a` is the centre of a disc on which the function is zero-free; on that disc it has a branch
-of the logarithm, normalized to agree with the given logarithm on the right half of the disc. Each
-such disc is its own mirror image in the line, so the intersection of two overlapping ones meets the
-open half-plane, where both branches agree with the given logarithm; being convex, the intersection
-is connected, so the branches agree on all of it and glue.
+The last statement is the local patching used to continue the logarithm of a Dirichlet $`L`-function
+from its half-plane of absolute convergence across the line $`\operatorname{re} s = 1`. No branch on
+a simply connected neighbourhood of the whole closed half-plane is needed. Each point of the
+boundary line $`\operatorname{re} s = a` is the centre of a disc on which the function is zero-free;
+on that disc it has a branch of the logarithm, normalized to agree with the given logarithm on the
+right half of the disc. Each such disc is its own mirror image in the line, so the intersection of
+two overlapping ones meets the open half-plane, where both branches agree with the given logarithm;
+being convex, the intersection is connected, so the branches agree on all of it and glue.
 -/
 
 public section
@@ -123,26 +134,27 @@ namespace TauCeti
 
 open Complex Set
 
-/-- The branch of the logarithm **based at `a`**: the translate of Mathlib's principal branch that
-takes the value `a` at the point `Complex.exp a`, its branch cut rotated away from there. -/
+/-- The branch of the logarithm *based at {lean}`a`*: the translate of Mathlib's principal branch
+that takes the value {lean}`a` at the point {lean}`Complex.exp a`, its branch cut rotated away from
+there. -/
 private noncomputable def logBranch (a v : ℂ) : ℂ := a + Complex.log (v / Complex.exp a)
 
-/-- The branch based at `a` is complex differentiable wherever the translated point misses the
+/-- The branch based at {lean}`a` is complex differentiable wherever the translated point misses the
 branch cut. -/
 private theorem differentiableAt_logBranch {a v : ℂ} (h : v / Complex.exp a ∈ Complex.slitPlane) :
     DifferentiableAt ℂ (logBranch a) v :=
   ((differentiableAt_id.div_const _).clog h).const_add _
 
-/-- **The branch based at `a` inverts `Complex.exp`** on the strip of height `2 π` centred at `a`,
-because `Complex.log_exp` inverts it on `-π < im ≤ π`. -/
+/-- *The branch based at {lean}`a` inverts {name}`Complex.exp`* on the strip of height $`2 \pi`
+centred at {lean}`a`, because {name}`Complex.log_exp` inverts it on $`-\pi < im \le \pi`. -/
 private theorem logBranch_exp {a w : ℂ} (h₁ : -Real.pi < (w - a).im) (h₂ : (w - a).im ≤ Real.pi) :
     logBranch a (Complex.exp w) = w := by
   rw [logBranch, ← Complex.exp_sub, Complex.log_exp h₁ h₂]
   ring
 
-/-- Near any point of an open set, a continuous branch `L` of `log ∘ g` coincides with the
-branch of the logarithm based at `L z₀`, composed with `g`: continuity confines `L z - L z₀` to
-the strip on which that branch inverts `Complex.exp`. -/
+/-- Near any point of an open set, a continuous branch {lean}`L` of $`\log \circ g` coincides with
+the branch of the logarithm based at {lean}`L z₀`, composed with {lean}`g`: continuity confines
+$`L z - L z_0` to the strip on which that branch inverts {name}`Complex.exp`. -/
 private theorem eventuallyEq_logBranch_comp {U : Set ℂ} (hU : IsOpen U) {L g : ℂ → ℂ}
     (hL : ContinuousOn L U) (hEq : EqOn (Complex.exp ∘ L) g U) {z₀ : ℂ} (hz₀ : z₀ ∈ U) :
     L =ᶠ[nhds z₀] logBranch (L z₀) ∘ g := by
@@ -162,17 +174,17 @@ private theorem eventuallyEq_logBranch_comp {U : Set ℂ} (hU : IsOpen U) {L g :
   simp only [Function.comp_apply, hgz]
   exact (logBranch_exp (by linarith [abs_lt.mp hz |>.1]) (le_of_lt (abs_lt.mp hz).2)).symm
 
-/-- The value of `g` at `z₀`, translated by the branch based at `L z₀`, is `1`, which lies in the
-slit plane. -/
+/-- The value of {lean}`g` at {lean}`z₀`, translated by the branch based at {lean}`L z₀`, is $`1`,
+which lies in the slit plane. -/
 private theorem div_exp_mem_slitPlane {U : Set ℂ} {L g : ℂ → ℂ}
     (hEq : EqOn (Complex.exp ∘ L) g U) {z₀ : ℂ} (hz₀ : z₀ ∈ U) :
     g z₀ / Complex.exp (L z₀) ∈ Complex.slitPlane := by
   rw [← hEq hz₀, Function.comp_apply, div_self (Complex.exp_ne_zero _)]
   exact Complex.one_mem_slitPlane
 
-/-- **The local upgrade.** A continuous branch `L` of `log ∘ g` on an open set is complex
-differentiable wherever `g` is, because near any point it coincides with an honest local branch of
-`log` composed with `g`. -/
+/-- *The local upgrade.* A continuous branch {lean}`L` of $`\log \circ g` on an open set is complex
+differentiable wherever {lean}`g` is, because near any point it coincides with an honest local
+branch of {name}`log` composed with {lean}`g`. -/
 theorem differentiableAt_of_continuousOn_exp_comp {U : Set ℂ} (hU : IsOpen U)
     {L g : ℂ → ℂ} (hL : ContinuousOn L U) (hEq : EqOn (Complex.exp ∘ L) g U)
     (hg : DifferentiableOn ℂ g U) {z₀ : ℂ} (hz₀ : z₀ ∈ U) :
@@ -181,10 +193,11 @@ theorem differentiableAt_of_continuousOn_exp_comp {U : Set ℂ} (hU : IsOpen U)
     ((hg z₀ hz₀).differentiableAt (hU.mem_nhds hz₀))).congr_of_eventuallyEq
     (eventuallyEq_logBranch_comp hU hL hEq hz₀)
 
-/-- **A holomorphic branch of `log ∘ g` on a simply connected domain.** If `g` is holomorphic and
-nowhere zero on a simply connected open `U ⊆ ℂ`, there is a holomorphic `f` on `U` with
-`exp ∘ f = g`. Mathlib's `Complex.exists_continuousOn_eqOn_exp_comp` supplies the branch; only its
-holomorphy is added here. -/
+/-- *A holomorphic branch of $`\log \circ g` on a simply connected domain.* If {lean}`g` is
+holomorphic and nowhere zero on a simply connected open $`U \subseteq \mathbb{C}`, there is a
+holomorphic $`f` on {lean}`U` with $`\exp \circ f = g`. Mathlib's
+{name}`Complex.exists_continuousOn_eqOn_exp_comp` supplies the branch; only its holomorphy is added
+here. -/
 theorem exists_differentiableOn_eqOn_exp_comp {U : Set ℂ} (hUc : IsSimplyConnected U)
     (hUo : IsOpen U) {g : ℂ → ℂ} (hg : DifferentiableOn ℂ g U) (hU₀ : 0 ∉ g '' U) :
     ∃ f : ℂ → ℂ, DifferentiableOn ℂ f U ∧ EqOn (Complex.exp ∘ f) g U := by
@@ -193,11 +206,12 @@ theorem exists_differentiableOn_eqOn_exp_comp {U : Set ℂ} (hUc : IsSimplyConne
   refine ⟨L, fun z hz => ?_, hLeq⟩
   exact ((differentiableAt_of_continuousOn_exp_comp hUo hLc hLeq hg hz).differentiableWithinAt)
 
-/-- **A branch of `log ∘ g` on a simply connected set, holomorphic in its interior.** If `S ⊆ ℂ`
-is simply connected and locally path connected in the subspace topology, and `g` is continuous and
-nowhere zero on `S` and holomorphic in its interior, there is `f`, continuous on `S` and holomorphic
-in its interior, with `exp ∘ f = g` on `S`. The set need not be open: closed annular sectors and
-closed vertical strips are examples. -/
+/-- *A branch of $`\log \circ g` on a simply connected set, holomorphic in its interior.* If
+$`S \subseteq \mathbb{C}` is simply connected and locally path connected in the subspace topology,
+and {lean}`g` is continuous and nowhere zero on {lean}`S` and holomorphic in its interior, there is
+$`f`, continuous on {lean}`S` and holomorphic in its interior, with $`\exp \circ f = g` on
+{lean}`S`. The set need not be open: closed annular sectors and closed vertical strips are examples.
+-/
 theorem _root_.IsSimplyConnected.exists_continuousOn_differentiableOn_eqOn_exp_comp {S : Set ℂ}
     (hSc : IsSimplyConnected S) [LocallyPathConnectedSpace S] {g : ℂ → ℂ}
     (hgc : ContinuousOn g S) (hgd : DifferentiableOn ℂ g (interior S)) (hS₀ : 0 ∉ g '' S) :
@@ -221,11 +235,12 @@ theorem _root_.IsSimplyConnected.exists_continuousOn_differentiableOn_eqOn_exp_c
   exact ⟨f, hfc, fun z hz ↦ (differentiableAt_of_continuousOn_exp_comp isOpen_interior
     (hfc.mono interior_subset) (hfeq.mono interior_subset) hgd hz).differentiableWithinAt, hfeq⟩
 
-/-- **A branch of `log ∘ g` on a convex set, holomorphic in its interior.** If `g` is continuous
-and nowhere zero on a convex set `S ⊆ ℂ` and holomorphic in its interior, there is `f`, continuous
-on `S` and holomorphic in its interior, with `exp ∘ f = g` on `S`. This is the case of
-`IsSimplyConnected.exists_continuousOn_differentiableOn_eqOn_exp_comp` in which convexity supplies
-both simple connectivity and local path connectivity. -/
+/-- *A branch of $`\log \circ g` on a convex set, holomorphic in its interior.* If {lean}`g` is
+continuous and nowhere zero on a convex set $`S \subseteq \mathbb{C}` and holomorphic in its
+interior, there is $`f`, continuous on {lean}`S` and holomorphic in its interior, with
+$`\exp \circ f = g` on {lean}`S`. This is the case of
+{name}`IsSimplyConnected.exists_continuousOn_differentiableOn_eqOn_exp_comp` in which convexity
+supplies both simple connectivity and local path connectivity. -/
 theorem _root_.Convex.exists_continuousOn_differentiableOn_eqOn_exp_comp {S : Set ℂ}
     (hS : Convex ℝ S) {g : ℂ → ℂ} (hgc : ContinuousOn g S)
     (hgd : DifferentiableOn ℂ g (interior S)) (hS₀ : 0 ∉ g '' S) :
@@ -236,10 +251,11 @@ theorem _root_.Convex.exists_continuousOn_differentiableOn_eqOn_exp_comp {S : Se
   have := hS.locallyPathConnectedSpace
   exact (hS.isSimplyConnected hne).exists_continuousOn_differentiableOn_eqOn_exp_comp hgc hgd hS₀
 
-/-- **A real-smooth branch of `log ∘ g` on a simply connected domain.** If `g` is real `Cⁿ` and
-nowhere zero on a simply connected open `U ⊆ ℂ`, there is a real `Cⁿ` function `f` on `U` with
-`exp ∘ f = g`. Mathlib's `Complex.exists_continuousOn_eqOn_exp_comp` supplies the branch; only its
-smoothness is added here. -/
+/-- *A real-smooth branch of $`\log \circ g` on a simply connected domain.* If {lean}`g` is real
+$`C^n` and nowhere zero on a simply connected open $`U \subseteq \mathbb{C}`, there is a real $`C^n`
+function $`f` on {lean}`U` with $`\exp \circ f = g`. Mathlib's
+{name}`Complex.exists_continuousOn_eqOn_exp_comp` supplies the branch; only its smoothness is added
+here. -/
 theorem exists_contDiffOn_eqOn_exp_comp {U : Set ℂ} (hUc : IsSimplyConnected U)
     (hUo : IsOpen U) {n : WithTop ℕ∞} {g : ℂ → ℂ} (hg : ContDiffOn ℝ n g U)
     (hU₀ : 0 ∉ g '' U) :
@@ -253,8 +269,9 @@ theorem exists_contDiffOn_eqOn_exp_comp {U : Set ℂ} (hUc : IsSimplyConnected U
   exact (((hbranch.restrict_scalars ℝ).comp z ((hg z hz).contDiffAt (hUo.mem_nhds hz)))
     |>.congr_of_eventuallyEq (eventuallyEq_logBranch_comp hUo hLc hLeq hz)).contDiffWithinAt
 
-/-- **A smooth phase of a smooth unimodular map on the plane.** A real `Cⁿ` map `h : ℂ → ℂ` with
-`‖h z‖ = 1` everywhere is `exp (f z * I)` for a real `Cⁿ` function `f : ℂ → ℝ`. -/
+/-- *A smooth phase of a smooth unimodular map on the plane.* A real $`C^n` map
+$`h : \mathbb{C} \to \mathbb{C}` with $`\|h z\| = 1` everywhere is $`\exp(f(z) \cdot I)` for a real
+$`C^n` function $`f : \mathbb{C} \to \mathbb{R}`. -/
 theorem exists_contDiff_eq_exp_ofReal_mul_I {n : WithTop ℕ∞} {h : ℂ → ℂ} (hh : ContDiff ℝ n h)
     (hnorm : ∀ z, ‖h z‖ = 1) :
     ∃ f : ℂ → ℝ, ContDiff ℝ n f ∧ ∀ z, h z = Complex.exp (f z * Complex.I) := by
@@ -272,9 +289,10 @@ theorem exists_contDiff_eq_exp_ofReal_mul_I {n : WithTop ℕ∞} {h : ℂ → �
   apply Complex.ext <;> simp [hre]
 
 open Filter Topology in
-/-- **A smooth local phase of a nonvanishing smooth map.** Let `H : E → ℂ` be real `Cⁿ` near `c₀`
-with `H c₀ ≠ 0`. Then near `c₀`, `H c = ‖H c‖ * exp (t c * I)` for a real function `t` which is
-`Cⁿ` near `c₀`. -/
+/-- *A smooth local phase of a nonvanishing smooth map.* Let $`H : E \to \mathbb{C}` be real $`C^n`
+near {lean}`c₀` with {lean}`H c₀ ≠ 0`. Then near {lean}`c₀`,
+$`H(c) = \|H(c)\| \cdot \exp(t(c) \cdot I)` for a real function $`t` which is $`C^n` near
+{lean}`c₀`. -/
 theorem exists_eventually_contDiffAt_eq_norm_mul_exp_ofReal_mul_I {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {n : WithTop ℕ∞} {H : E → ℂ} {c₀ : E}
     (hH : ∀ᶠ c in 𝓝 c₀, ContDiffAt ℝ n H c) (h0 : H c₀ ≠ 0) :
@@ -299,8 +317,8 @@ theorem exists_eventually_contDiffAt_eq_norm_mul_exp_ofReal_mul_I {E : Type*}
           ring
       _ = ‖H c‖ * exp ((arg (H c₀) + (log w).im : ℝ) * I) := by rw [← hHc, log_im]
 
-/-- **A holomorphic `n`-th root on a simply connected domain.** The Koebe square-root step of the
-Riemann mapping theorem is the case `n = 2`. -/
+/-- *A holomorphic {lean}`n`-th root on a simply connected domain.* The Koebe square-root step of
+the Riemann mapping theorem is the case $`n = 2`. -/
 theorem exists_differentiableOn_pow_eq {U : Set ℂ} (hUc : IsSimplyConnected U) (hUo : IsOpen U)
     {g : ℂ → ℂ} (hg : DifferentiableOn ℂ g U) (hU₀ : 0 ∉ g '' U) {n : ℕ} (hn : n ≠ 0) :
     ∃ f : ℂ → ℂ, DifferentiableOn ℂ f U ∧ EqOn (fun z => f z ^ n) g U := by
@@ -313,8 +331,8 @@ theorem exists_differentiableOn_pow_eq {U : Set ℂ} (hUc : IsSimplyConnected U)
     rw [← Complex.exp_natCast_mul, hmul]
   simpa only [hpow, Function.comp_apply] using hLeq hz
 
-/-- The germ form of `TauCeti.exists_differentiableOn_pow_eq`: a holomorphic germ that does not
-vanish at `z₀` has a holomorphic `n`-th root near `z₀`. -/
+/-- The germ form of {name}`TauCeti.exists_differentiableOn_pow_eq`: a holomorphic germ that does
+not vanish at {lean}`z₀` has a holomorphic {lean}`n`-th root near {lean}`z₀`. -/
 private lemma exists_eventuallyEq_pow_of_ne_zero {A : ℂ → ℂ} {z₀ : ℂ} {n : ℕ}
     (hA : AnalyticAt ℂ A z₀) (h0 : A z₀ ≠ 0) (hn : n ≠ 0) :
     ∃ h : ℂ → ℂ, AnalyticAt ℂ h z₀ ∧ ∀ᶠ z in nhds z₀, h z ^ n = A z := by
@@ -336,11 +354,11 @@ private lemma exists_eventuallyEq_pow_of_ne_zero {A : ℂ → ℂ} {z₀ : ℂ} 
   exact ⟨h, DifferentiableOn.analyticAt hhd hnhds,
     by filter_upwards [hnhds] with z hz using hheq hz⟩
 
-/-- **When a holomorphic germ has a holomorphic `n`-th root**: exactly when `n` divides its order
-of vanishing. This weakens the zero-free hypothesis of `TauCeti.exists_differentiableOn_pow_eq`,
-which is the case of order `0`, to the divisibility condition, and records that the condition is
-sharp. A germ of order `⊤`, one vanishing identically near `z₀`, is included: `n ≠ 0` divides
-`⊤`. -/
+/-- *When a holomorphic germ has a holomorphic {lean}`n`-th root*: exactly when {lean}`n` divides
+its order of vanishing. This weakens the zero-free hypothesis of
+{name}`TauCeti.exists_differentiableOn_pow_eq`, which is the case of order $`0`, to the divisibility
+condition, and records that the condition is sharp. A germ of order $`\top`, one vanishing
+identically near {lean}`z₀`, is included: $`n \ne 0` divides $`\top`. -/
 theorem exists_eventuallyEq_pow_iff_dvd {A : ℂ → ℂ} {z₀ : ℂ} {n : ℕ} (hA : AnalyticAt ℂ A z₀)
     (hn : n ≠ 0) :
     (∃ ψ : ℂ → ℂ, AnalyticAt ℂ ψ z₀ ∧ ∀ᶠ z in nhds z₀, A z = ψ z ^ n) ↔
@@ -374,10 +392,10 @@ theorem exists_eventuallyEq_pow_iff_dvd {A : ℂ → ℂ} {z₀ : ℂ} {n : ℕ}
       filter_upwards [hgeq, hheq] with z hz hz'
       rw [hz, smul_eq_mul, ← hz', mul_pow, ← pow_mul, mul_comm k n]
 
-/-- **The derivative of a branch is the logarithmic derivative.**  Wherever a holomorphic `f`
-satisfies `exp ∘ f = g` on an open set, `f' = g' / g` there.  This is what makes a branch of the
-logarithm useful even though `exp` determines it only up to `2πi ℤ`: the ambiguity is a locally
-constant additive one, so it disappears on differentiating. -/
+/-- *The derivative of a branch is the logarithmic derivative.* Wherever a holomorphic {lean}`f`
+satisfies $`\exp \circ f = g` on an open set, $`f' = g' / g` there. This is what makes a branch of
+the logarithm useful even though {name}`exp` determines it only up to $`2\pi i \mathbb{Z}`: the
+ambiguity is a locally constant additive one, so it disappears on differentiating. -/
 theorem deriv_eq_logDeriv_of_eqOn_exp_comp {U : Set ℂ} (hUo : IsOpen U) {f g : ℂ → ℂ}
     (hf : DifferentiableOn ℂ f U) (h : EqOn (Complex.exp ∘ f) g U) {z : ℂ} (hz : z ∈ U) :
     deriv f z = logDeriv g z := by
@@ -388,9 +406,9 @@ theorem deriv_eq_logDeriv_of_eqOn_exp_comp {U : Set ℂ} (hUo : IsOpen U) {f g :
     Complex.logDeriv_exp]
   simp
 
-/-- **Uniqueness of continuous branches of the logarithm.** On a preconnected set `s`, two
-continuous maps `L₁, L₂ : X → ℂ` whose compositions with `Complex.exp` agree on `s` and that agree
-at one point `x₀ ∈ s` agree throughout `s`. -/
+/-- *Uniqueness of continuous branches of the logarithm.* On a preconnected set {lean}`s`, two
+continuous maps $`L_1, L_2 : X \to \mathbb{C}` whose compositions with {name}`Complex.exp` agree on
+{lean}`s` and that agree at one point $`x_0 \in s` agree throughout {lean}`s`. -/
 theorem _root_.ContinuousOn.eqOn_of_eqOn_exp_comp {X : Type*} [TopologicalSpace X] {s : Set X}
     {L₁ L₂ : X → ℂ} (hL₁ : ContinuousOn L₁ s) (hL₂ : ContinuousOn L₂ s) (hs : IsPreconnected s)
     (heq : EqOn (Complex.exp ∘ L₁) (Complex.exp ∘ L₂) s) {x₀ : X} (hx₀ : x₀ ∈ s)
@@ -398,17 +416,18 @@ theorem _root_.ContinuousOn.eqOn_of_eqOn_exp_comp {X : Type*} [TopologicalSpace 
   Complex.isCoveringMap_exp.eqOn_of_comp_eqOn hs hL₁ hL₂ (fun _ hx ↦ Subtype.ext (heq hx))
     hx₀ hx₀_eq
 
-/-- Reflecting `s` to the right of the line `re = a` does not change its distance to a point of
-that line. -/
+/-- Reflecting {lean}`s` to the right of the line {forward_lean}`re = a` does not change its
+distance to a point of that line. -/
 private theorem dist_reflect_right (a y : ℝ) (s : ℂ) :
     dist (⟨a + |s.re - a|, s.im⟩ : ℂ) ⟨a, y⟩ = dist s ⟨a, y⟩ := by
   simp [Complex.dist_eq_re_im, sq_abs]
 
-/-- A horizontal step of length `|d|`. -/
+/-- A horizontal step of length $`|d|`. -/
 private theorem dist_mk_add_re (x y d : ℝ) : dist (⟨x + d, y⟩ : ℂ) ⟨x, y⟩ = |d| := by
   simp [Complex.dist_eq_re_im, Real.sqrt_sq_eq_abs]
 
-/-- Two discs centred on the line `re = a` that meet also meet to the right of that line. -/
+/-- Two discs centred on the line {forward_lean}`re = a` that meet also meet to the right of that
+line. -/
 private theorem exists_mem_ball_inter_ball_lt_re {a y y' r r' : ℝ} {s : ℂ}
     (hs : s ∈ Metric.ball (⟨a, y⟩ : ℂ) r ∩ Metric.ball ⟨a, y'⟩ r') :
     ∃ q ∈ Metric.ball (⟨a, y⟩ : ℂ) r ∩ Metric.ball ⟨a, y'⟩ r', a < q.re := by
@@ -427,9 +446,9 @@ private theorem exists_mem_ball_inter_ball_lt_re {a y y' r r' : ℝ} {s : ℂ}
     simp only [s₁]
     linarith
 
-/-- On a disc centred on the line `re = a` where `g` is holomorphic and zero-free, `g` has a
-holomorphic logarithm that agrees with a given holomorphic logarithm `f` of `g` on the part of the
-disc to the right of the line. -/
+/-- On a disc centred on the line {forward_lean}`re = a` where {lean}`g` is holomorphic and
+zero-free, {lean}`g` has a holomorphic logarithm that agrees with a given holomorphic logarithm
+{lean}`f` of {lean}`g` on the part of the disc to the right of the line. -/
 private theorem exists_differentiableOn_eqOn_exp_comp_ball {a y r : ℝ} (hr : 0 < r)
     {f g : ℂ → ℂ} (hg : DifferentiableOn ℂ g (Metric.ball ⟨a, y⟩ r))
     (hg₀ : ∀ s ∈ Metric.ball (⟨a, y⟩ : ℂ) r, g s ≠ 0)
@@ -468,14 +487,15 @@ private theorem exists_differentiableOn_eqOn_exp_comp_ball {a y r : ℝ} (hr : 0
     ((hLexp.mono inter_subset_left).trans (hfg.mono inter_subset_right).symm) ⟨hpB, hpH⟩
     (by simp)⟩
 
-/-- **A logarithm on an open half-plane extends across its boundary line.** Let `g` be holomorphic
-on an open set `V` containing the closed half-plane `{s | a ≤ re s}` and zero-free on that closed
-half-plane, and let `f` be a holomorphic logarithm of `g` on the open half-plane `{s | a < re s}`.
-Then some open neighbourhood `Ω` of the closed half-plane carries a holomorphic logarithm `F` of
-`g` that agrees with `f` on the open half-plane.
+/-- *A logarithm on an open half-plane extends across its boundary line.* Let {lean}`g` be
+holomorphic on an open set {lean}`V` containing the closed half-plane {lean}`{s | a ≤ re s}` and
+zero-free on that closed half-plane, and let {lean}`f` be a holomorphic logarithm of {lean}`g` on
+the open half-plane {lean}`{s | a < re s}`. Then some open neighbourhood $`\Omega` of the closed
+half-plane carries a holomorphic logarithm $`F` of {lean}`g` that agrees with {lean}`f` on the open
+half-plane.
 
-The neighbourhood is a union of discs centred on the line `re s = a`; it need not contain a strip
-`{s | a - δ < re s}` of uniform width. -/
+The neighbourhood is a union of discs centred on the line {forward_lean}`re s = a`; it need not
+contain a strip {forward_lean}`{s | a - δ < re s}` of uniform width. -/
 theorem exists_differentiableOn_eqOn_exp_comp_le_re {a : ℝ} {V : Set ℂ} {f g : ℂ → ℂ}
     (hV : IsOpen V) (hcover : {s : ℂ | a ≤ s.re} ⊆ V) (hg : DifferentiableOn ℂ g V)
     (hg₀ : ∀ s : ℂ, a ≤ s.re → g s ≠ 0) (hf : DifferentiableOn ℂ f {s : ℂ | a < s.re})
@@ -542,9 +562,9 @@ end TauCeti
 
 open Complex Metric Set
 
-/-- **Existence of an analytic logarithm on an open disc.** If `g` is analytic and zero-free on
-`ball c R` and `Complex.exp w₀ = g c`, there exists `L` analytic on `ball c R` with `L c = w₀` and
-`Complex.exp ∘ L = g` on `ball c R`. -/
+/-- *Existence of an analytic logarithm on an open disc.* If {lean}`g` is analytic and zero-free on
+{lean}`ball c R` and {lean}`Complex.exp w₀ = g c`, there exists $`L` analytic on {lean}`ball c R`
+with $`L c = w_0` and {forward_lean}`Complex.exp ∘ L = g` on {lean}`ball c R`. -/
 theorem AnalyticOnNhd.exists_eqOn_exp_comp_ball {g : ℂ → ℂ} {c w₀ : ℂ} {R : ℝ}
     (hg : AnalyticOnNhd ℂ g (ball c R)) (hn : ∀ z ∈ ball c R, g z ≠ 0)
     (hw₀ : Complex.exp w₀ = g c) :
@@ -568,9 +588,10 @@ theorem AnalyticOnNhd.exists_eqOn_exp_comp_ball {g : ℂ → ℂ} {c w₀ : ℂ}
   simp only [Function.comp_apply, Complex.exp_add, Complex.exp_sub, hexpz, hexpc, hw₀]
   exact div_mul_cancel₀ (g z) (hn c (mem_ball_self hR))
 
-/-- **Existence of an analytic logarithm on a closed disc.** If `g` is analytic and zero-free on a
-neighbourhood of `closedBall c R` and `Complex.exp w₀ = g c`, there exists `L` analytic on a
-neighbourhood of `closedBall c R` with `L c = w₀` and `Complex.exp ∘ L = g` on `closedBall c R`. -/
+/-- *Existence of an analytic logarithm on a closed disc.* If {lean}`g` is analytic and zero-free on
+a neighbourhood of {lean}`closedBall c R` and {lean}`Complex.exp w₀ = g c`, there exists $`L`
+analytic on a neighbourhood of {lean}`closedBall c R` with $`L c = w_0` and
+{forward_lean}`Complex.exp ∘ L = g` on {lean}`closedBall c R`. -/
 theorem AnalyticOnNhd.exists_eqOn_exp_comp_closedBall {g : ℂ → ℂ} {c w₀ : ℂ} {R : ℝ}
     (hg : AnalyticOnNhd ℂ g (closedBall c R)) (hn : ∀ z ∈ closedBall c R, g z ≠ 0)
     (hw₀ : Complex.exp w₀ = g c) :

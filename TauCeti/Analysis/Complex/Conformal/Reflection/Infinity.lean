@@ -12,17 +12,20 @@ import TauCeti.Analysis.Calculus.LogDeriv
 import TauCeti.Analysis.Complex.Conformal.ImageSimplyConnected
 import TauCeti.Analysis.Complex.Conformal.Inverse.Function
 import TauCeti.Analysis.Complex.Conformal.Reflection.Corner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Decay of a reflected pre-Schwarzian at infinity
 
-Suppose that the inverse coordinate `g(w) = f(-1 / w)` of a conformal map extends continuously
-and injectively to a straight boundary edge through `w = 0`. Normalize the target edge to the
-real axis, with the interior on its upper side. Schwarz reflection extends `g` holomorphically
+Suppose that the inverse coordinate $`g(w) = f(-1 / w)` of a conformal map extends continuously
+and injectively to a straight boundary edge through $`w = 0`. Normalize the target edge to the
+real axis, with the interior on its upper side. Schwarz reflection extends $`g` holomorphically
 across zero with nonzero derivative. The pre-Schwarzian chain rule then gives
-`z * f''(z) / f'(z) → -2` along the upper half-plane, and in particular `f'' / f' → 0`.
+$`z \cdot f''(z) / f'(z) \to -2` along the upper half-plane, and in particular $`f'' / f' \to 0`.
 
-`TauCeti.tendsto_zero_cobounded_of_eqOn_logDeriv_deriv` transfers this decay to any
+{forward}`TauCeti.tendsto_zero_cobounded_of_eqOn_logDeriv_deriv` transfers this decay to any
 conjugation-symmetric continuation of the pre-Schwarzian which is continuous within the upper
 half-plane at all sufficiently distant real points.  It
 supplies the full-plane limit needed in the partial-fraction characterization of the
@@ -31,32 +34,33 @@ The straight-edge hypotheses concern the map in the inverse coordinate, rather t
 any differentiability of that map on the boundary.  The asymptotic and the decay theorem are also
 stated for the original map, whose normalized inverse coordinate is the one assumed to extend
 across zero; in that form the asymptotic is what forces the exponents of a Schwarz--Christoffel
-map to sum to `-2`.
+map to sum to $`-2`.
 
 The point at infinity may instead be sent to a vertex at infinity of the target: the map tends to
-infinity there, and far out its image is a sector of opening `β * π`, `0 < β < 2`, with vertex
-some point `c`.  Inverting the target about `c` turns this into a corner at `0` in the inverse
-coordinate, and the power coordinate at that corner gives `z * f''(z) / f'(z) → β - 1` instead
-(`TauCeti.tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_div_neg_inv`).  If instead far out
-its image is a half-strip between two parallel rays, the exponential of the normalized map has a
-straight edge through `0` in the inverse coordinate, and the map is a logarithm of its Schwarz
-reflection, which gives `z * f''(z) / f'(z) → -1`
-(`TauCeti.tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_exp_neg_inv`).
+infinity there, and far out its image is a sector of opening $`\beta \cdot \pi`, $`0 < \beta < 2`,
+with vertex some point $`c`. Inverting the target about $`c` turns this into a corner at $`0` in the
+inverse coordinate, and the power coordinate at that corner gives
+$`z \cdot f''(z) / f'(z) \to \beta - 1` instead
+({forward}`TauCeti.tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_div_neg_inv`). If instead
+far out its image is a half-strip between two parallel rays, the exponential of the normalized map
+has a straight edge through $`0` in the inverse coordinate, and the map is a logarithm of its
+Schwarz reflection, which gives $`z \cdot f''(z) / f'(z) \to -1`
+({forward}`TauCeti.tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_exp_neg_inv`).
 
-More generally, the limit of `z * f''(z) / f'(z)` at infinity does not change when `f` is
-replaced by `f ∘ φ` for a map `φ` that fixes infinity and is conformal across it
-(`TauCeti.tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_comp_neg_inv`).  This compares an
-end of a domain that has no elementary straightening coordinate with an explicit model map.
-Underlying it is a local statement at `0`: if `F ∘ g = q ∘ (w ↦ -1 / w)` for a map `g` conformal
-across the real axis, then `w * F''(w) / F'(w) → -L - 2`
-(`TauCeti.tendsto_mul_logDeriv_deriv_nhdsWithin_of_eqOn_comp`).  Taking `F w = f (-1 / w)` gives
-the statement at infinity, and taking a translate of `f` gives the residue of such an end at a
-finite real point.
+More generally, the limit of $`z \cdot f''(z) / f'(z)` at infinity does not change when $`f` is
+replaced by $`f \circ \varphi` for a map $`\varphi` that fixes infinity and is conformal across it
+({forward}`TauCeti.tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_comp_neg_inv`). This
+compares an end of a domain that has no elementary straightening coordinate with an explicit model
+map. Underlying it is a local statement at $`0`: if $`F \circ g = q \circ (w \mapsto -1 / w)` for a
+map $`g` conformal across the real axis, then $`w \cdot F''(w) / F'(w) \to -L - 2`
+({forward}`TauCeti.tendsto_mul_logDeriv_deriv_nhdsWithin_of_eqOn_comp`). Taking $`F(w) = f(-1 / w)`
+gives the statement at infinity, and taking a translate of $`f` gives the residue of such an end at
+a finite real point.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -68,7 +72,7 @@ namespace TauCeti
 variable {Ω : Set ℂ} {g : ℂ → ℂ}
 
 /-- At a straight boundary edge in the inverse coordinate, the pre-Schwarzian has the
-asymptotic `z * f'' / f' → -2`. The edge is normalized to the real axis. -/
+asymptotic $`z \cdot f'' / f' \to -2`. The edge is normalized to the real axis. -/
 theorem tendsto_mul_logDeriv_deriv_comp_neg_inv_upperHalfPlaneSet
     (hΩopen : IsOpen Ω) (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (hzero : (0 : ℂ) ∈ Ω)
     (hcont : ContinuousOn g (Ω ∩ {z : ℂ | 0 ≤ z.im}))
@@ -113,7 +117,7 @@ theorem tendsto_zero_cobounded_of_eqOn_logDeriv_deriv_comp_neg_inv
     (tendsto_mul_logDeriv_deriv_comp_neg_inv_upperHalfPlaneSet
       hΩopen hΩ hzero hcont hholo hreal hupper hinj) hφcont hφconj hφ
 
-/-- Holomorphy is preserved when a half-plane map is read in the coordinate `w ↦ -1 / w`
+/-- Holomorphy is preserved when a half-plane map is read in the coordinate $`w \mapsto -1 / w`
 and affinely normalized. -/
 theorem differentiableOn_of_eqOn_neg_inv {f g : ℂ → ℂ} {q b : ℂ} {r : ℝ}
     (hf : DifferentiableOn ℂ f upperHalfPlaneSet)
@@ -127,11 +131,12 @@ theorem differentiableOn_of_eqOn_neg_inv {f g : ℂ → ℂ} {q b : ℂ} {r : �
     (isOpen_upperHalfPlaneSet.mem_nhds hnegInv)).comp w
       (differentiableAt_inv hw0).neg).sub_const q |>.div_const b |>.differentiableWithinAt
 
-/-- **The pre-Schwarzian of a map with a straight side at infinity.** Read the map `f` of the
-upper half-plane in the coordinate `w ↦ -1 / w` at infinity and normalize the target by
-`w ↦ (w - q) / b`. If the result extends to a function `g` which is continuous and injective up to
-a real segment through `0`, holomorphic and upper half-plane valued above it, and real on it, then
-`z * f''(z) / f'(z) → -2` as `z` tends to infinity in the upper half-plane. -/
+/-- *The pre-Schwarzian of a map with a straight side at infinity.* Read the map {lean}`f` of the
+upper half-plane in the coordinate $`w \mapsto -1 / w` at infinity and normalize the target by
+$`w \mapsto (w - q) / b`. If the result extends to a function {lean}`g` which is continuous and
+injective up to a real segment through $`0`, holomorphic and upper half-plane valued above it, and
+real on it, then $`z \cdot f''(z) / f'(z) \to -2` as $`z` tends to infinity in the upper half-plane.
+-/
 theorem tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_neg_inv
     {f : ℂ → ℂ} {q b : ℂ} {r : ℝ}
     (hr : 0 < r)
@@ -179,16 +184,17 @@ theorem tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_neg_inv
       _ = (f w - q) / b := by rw [inv_neg, inv_inv, neg_neg]
   rw [(logDeriv_congr_nhds heq.deriv).eq_of_nhds, logDeriv_deriv_sub_div_const f q hb z]
 
-/-- **Decay of a continued pre-Schwarzian derivative at infinity.** Read the map `f` of the upper
-half-plane in the coordinate `w ↦ -1 / w` at infinity and normalize the target by `w ↦ (w - q) / b`.
-If the result extends to a function `g` which is continuous and injective up to a real segment
-through `0`, holomorphic and upper half-plane valued above it, and real on it, then every
-conjugation-symmetric continuation `φ` of the pre-Schwarzian derivative of `f` which is continuous
-within the upper half-plane at all sufficiently distant real points tends to `0` at infinity.
+/-- *Decay of a continued pre-Schwarzian derivative at infinity.* Read the map {lean}`f` of the
+upper half-plane in the coordinate $`w \mapsto -1 / w` at infinity and normalize the target by
+$`w \mapsto (w - q) / b`. If the result extends to a function {lean}`g` which is continuous and
+injective up to a real segment through $`0`, holomorphic and upper half-plane valued above it, and
+real on it, then every conjugation-symmetric continuation {lean}`φ` of the pre-Schwarzian derivative
+of {lean}`f` which is continuous within the upper half-plane at all sufficiently distant real points
+tends to $`0` at infinity.
 
-This is the form the Schwarz--Christoffel converse uses: `φ` is holomorphic off the finitely many
-prevertices, so it is automatically continuous near infinity, and the hypotheses on `g` say that
-the point at infinity is an interior point of a side of the polygon. -/
+This is the form the Schwarz--Christoffel converse uses: {lean}`φ` is holomorphic off the finitely
+many prevertices, so it is automatically continuous near infinity, and the hypotheses on {lean}`g`
+say that the point at infinity is an interior point of a side of the polygon. -/
 theorem tendsto_zero_cobounded_of_eqOn_logDeriv_deriv {f φ : ℂ → ℂ} {q b : ℂ} {r : ℝ}
     (hr : 0 < r)
     (hgf : EqOn g (fun w => (f (-w⁻¹) - q) / b)
@@ -207,19 +213,19 @@ theorem tendsto_zero_cobounded_of_eqOn_logDeriv_deriv {f φ : ℂ → ℂ} {q b 
     (tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_neg_inv
       hr hgf hcont hholo hreal hupper hinj) hφcont hφconj hφf
 
-/-- **The pre-Schwarzian of a map with a vertex at infinity.**  Read the map `f` of the upper
-half-plane in the coordinate `w ↦ -1 / w` at infinity and invert the target about `c` by
-`w ↦ b / (w - c)`.  Suppose the result extends to a function `g` with `g 0 = 0` which is continuous
-and injective up to a real segment through `0`, takes the upper part of that neighbourhood into the
-sector `|arg w| < β * π / 2` of opening `β * π`, where `0 < β < 2`, and takes the other real points
-to the two bounding rays of that sector.  Then `z * f''(z) / f'(z) → β - 1` as `z` tends to
-infinity in the upper half-plane.
+/-- *The pre-Schwarzian of a map with a vertex at infinity.* Read the map {lean}`f` of the upper
+half-plane in the coordinate $`w \mapsto -1 / w` at infinity and invert the target about {lean}`c`
+by $`w \mapsto b / (w - c)`. Suppose the result extends to a function {lean}`g` with {lean}`g 0 = 0`
+which is continuous and injective up to a real segment through $`0`, takes the upper part of that
+neighbourhood into the sector $`|\arg w| < \beta \cdot \pi / 2` of opening $`\beta \cdot \pi`, where
+$`0 < \beta < 2`, and takes the other real points to the two bounding rays of that sector. Then
+$`z \cdot f''(z) / f'(z) \to \beta - 1` as $`z` tends to infinity in the upper half-plane.
 
-In terms of `f`, the hypotheses say that `f` tends to infinity at infinity and that far out it
-fills the sector of opening `β * π` with vertex `c`, with the far parts of the real axis carried to
-the two bounding rays.  For a Schwarz--Christoffel map the limit is the sum of the turning
-exponents, so the finite vertices then
-turn through `(β - 1) * π` in total. -/
+In terms of {lean}`f`, the hypotheses say that {lean}`f` tends to infinity at infinity and that far
+out it fills the sector of opening $`\beta \cdot \pi` with vertex {lean}`c`, with the far parts of
+the real axis carried to the two bounding rays. For a Schwarz--Christoffel map the limit is the sum
+of the turning exponents, so the finite vertices then turn through $`(\beta - 1) \cdot \pi` in
+total. -/
 theorem tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_div_neg_inv
     {f : ℂ → ℂ} {c b : ℂ} {r β : ℝ} (hr : 0 < r) (hb : b ≠ 0) (hβ : β ∈ Ioo (0 : ℝ) 2)
     (hf : DifferentiableOn ℂ f upperHalfPlaneSet)
@@ -271,22 +277,22 @@ theorem tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_div_neg_inv
     (by simpa only [sub_zero] using hcorner)
   rwa [show -(-(β : ℂ) - 1) - 2 = (β : ℂ) - 1 by ring] at hlim
 
-/-- **The pre-Schwarzian of a map with a parallel-sided end at infinity.**  Read the map `f` of
-the upper half-plane in the coordinate `w ↦ -1 / w` at infinity, normalize the target by
-`w ↦ (w - c) / b`, and exponentiate.  If the result extends to a function `g` with `g 0 = 0`
-which is continuous and injective up to a real segment through `0`, upper half-plane valued
-above it, and real on it, then `z * f''(z) / f'(z) → -1` as `z` tends to infinity in the upper
-half-plane.
+/-- *The pre-Schwarzian of a map with a parallel-sided end at infinity.* Read the map {lean}`f` of
+the upper half-plane in the coordinate $`w \mapsto -1 / w` at infinity, normalize the target by
+$`w \mapsto (w - c) / b`, and exponentiate. If the result extends to a function {lean}`g` with
+{lean}`g 0 = 0` which is continuous and injective up to a real segment through $`0`, upper
+half-plane valued above it, and real on it, then $`z \cdot f''(z) / f'(z) \to -1` as $`z` tends to
+infinity in the upper half-plane.
 
-The hypotheses are local at `w = 0`, that is near infinity in the source: they constrain `f` only
-through `g` on the upper half of the ball of radius `r`, and say nothing about the rest of the
-image of `f`.  The typical source of such a `g` is a map `f` which far out fills a half-strip
-between two parallel rays, with the far parts of the real axis carried to those rays, where `c`
-and `b` are chosen so that `w ↦ (w - c) / b` carries that half-strip to
-`{w | w.re < 0 ∧ 0 < w.im ∧ w.im < π}`, which the exponential maps onto the upper half of the unit
-disc; the polygonal-domain theorems derive the hypotheses on `g` from such geometry.  This is
-the opening `β = 0` counterpart of
-`TauCeti.tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_div_neg_inv`. -/
+The hypotheses are local at $`w = 0`, that is near infinity in the source: they constrain {lean}`f`
+only through {lean}`g` on the upper half of the ball of radius {lean}`r`, and say nothing about the
+rest of the image of {lean}`f`. The typical source of such a {lean}`g` is a map {lean}`f` which far
+out fills a half-strip between two parallel rays, with the far parts of the real axis carried to
+those rays, where {lean}`c` and {lean}`b` are chosen so that $`w \mapsto (w - c) / b` carries that
+half-strip to $`\{w \mid \operatorname{Re}(w) < 0 \land 0 < \operatorname{Im}(w) \land \operatorname{Im}(w) < \pi\}`, which the exponential maps onto the upper half
+of the unit disc; the polygonal-domain theorems derive the hypotheses on {lean}`g` from such
+geometry. This is the opening $`\beta = 0` counterpart of
+{name}`TauCeti.tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_div_neg_inv`. -/
 theorem tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_exp_neg_inv
     {f : ℂ → ℂ} {c b : ℂ} {r : ℝ} (hr : 0 < r) (hb : b ≠ 0)
     (hf : DifferentiableOn ℂ f upperHalfPlaneSet)
@@ -327,11 +333,11 @@ theorem tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_exp_neg_inv
     (by simpa only [sub_zero] using hlog)
   rwa [show -(-1 : ℂ) - 2 = -1 by ring] at hlim
 
-/-- **The pre-Schwarzian chain rule for a composite with a map at infinity.**  If
-`F w = q (-1 / H w)` on an open set `T` on which `H` is holomorphic with nonvanishing derivative
-and takes values in the upper half-plane, where `q` is holomorphic with nonvanishing derivative,
-then on `T` the residue term `w * F''(w) / F'(w)` is computed from that of `q` at
-`ζ = -1 / H w` and from `H`. -/
+/-- *The pre-Schwarzian chain rule for a composite with a map at infinity.* If
+{lean}`F w = q (-1 / H w)` on an open set {lean}`T` on which {lean}`H` is holomorphic with
+nonvanishing derivative and takes values in the upper half-plane, where {lean}`q` is holomorphic
+with nonvanishing derivative, then on {lean}`T` the residue term $`w \cdot F''(w) / F'(w)` is
+computed from that of {lean}`q` at $`\zeta = -1 / H w` and from {lean}`H`. -/
 private theorem mul_logDeriv_deriv_eq_of_eqOn_comp_neg_inv {F q H : ℂ → ℂ} {T : Set ℂ}
     (hqn : ∀ z ∈ upperHalfPlaneSet, deriv q z ≠ 0) (hT : IsOpen T) (hHd : DifferentiableOn ℂ H T)
     (hHT : ∀ w ∈ T, H w ∈ upperHalfPlaneSet)
@@ -368,11 +374,11 @@ private theorem mul_logDeriv_deriv_eq_of_eqOn_comp_neg_inv {F q H : ℂ → ℂ}
     logDeriv_deriv_comp_neg_inv hqζ (hqn _ hζ) hs0, logDeriv_apply H w]
   field_simp
 
-/-- **A local inverse of a map conformal across the real axis.**  If `g` is continuous and
-injective up to a real segment through `0`, holomorphic and upper half-plane valued above it, real
-on it, and `g 0 = 0`, then on an open neighbourhood `V` of `0` there is an injective holomorphic
-map `H` with `H 0 = 0` which, above the axis, takes values above the axis and inverts `g`.  It is
-the inverse of the Schwarz reflection of `g`. -/
+/-- *A local inverse of a map conformal across the real axis.* If {lean}`g` is continuous and
+injective up to a real segment through $`0`, holomorphic and upper half-plane valued above it, real
+on it, and {lean}`g 0 = 0`, then on an open neighbourhood $`V` of $`0` there is an injective
+holomorphic map $`H` with $`H(0) = 0` which, above the axis, takes values above the axis and inverts
+{lean}`g`. It is the inverse of the Schwarz reflection of {lean}`g`. -/
 private theorem exists_differentiableOn_injOn_inverse_of_reflection {r : ℝ} (hr : 0 < r)
     (hg0 : g 0 = 0) (hcont : ContinuousOn g (Metric.ball 0 r ∩ {z : ℂ | 0 ≤ z.im}))
     (hholo : DifferentiableOn ℂ g (Metric.ball 0 r ∩ upperHalfPlaneSet))
@@ -416,16 +422,17 @@ private theorem exists_differentiableOn_injOn_inverse_of_reflection {r : ℝ} (h
   exact ⟨⟨hHmem w hw, hHupper⟩, by
     rw [← schwarzReflection_of_im_nonneg (f := g) hHupper.le, hGH w hw]⟩
 
-/-- **The residue asymptotic of a map compared with a model at infinity.**  Let `q` be
+/-- *The residue asymptotic of a map compared with a model at infinity.* Let {lean}`q` be
 holomorphic with nonvanishing derivative on the upper half-plane, with
-`ζ * q''(ζ) / q'(ζ) → L` as `ζ` tends to infinity there.  Suppose that
-`F (g w) = q (-1 / w)` above the axis near `0`, where `g` has `g 0 = 0` and is continuous and
-injective up to a real segment through `0`, holomorphic and upper half-plane valued above it, and
-real on it.  Then `w * F''(w) / F'(w) → -L - 2` as `w` tends to `0` in the upper half-plane.
+$`\zeta \cdot q''(\zeta) / q'(\zeta) \to L` as $`\zeta` tends to infinity there. Suppose that
+$`F(g(w)) = q(-1 / w)` above the axis near $`0`, where {lean}`g` has {lean}`g 0 = 0` and is
+continuous and injective up to a real segment through $`0`, holomorphic and upper half-plane valued
+above it, and real on it. Then $`w \cdot F''(w) / F'(w) \to -L - 2` as $`w` tends to $`0` in the
+upper half-plane.
 
-So `F` has at `0` the end of `q` at infinity, read through a map conformal across the real axis.
-Both the asymptotic of a map at infinity and its residue at a finite real point are computed from
-this by a change of coordinate. -/
+So {lean}`F` has at $`0` the end of {lean}`q` at infinity, read through a map conformal across the
+real axis. Both the asymptotic of a map at infinity and its residue at a finite real point are
+computed from this by a change of coordinate. -/
 theorem tendsto_mul_logDeriv_deriv_nhdsWithin_of_eqOn_comp
     {F q : ℂ → ℂ} {r : ℝ} {L : ℂ} (hr : 0 < r)
     (hqn : ∀ z ∈ upperHalfPlaneSet, deriv q z ≠ 0)
@@ -487,16 +494,17 @@ theorem tendsto_mul_logDeriv_deriv_nhdsWithin_of_eqOn_comp
     (hHd.mono inter_subset_left) (fun w hw => (hHT w hw.1 hw.2).1.2) hFq
     (hST hw)).symm
 
-/-- **The pre-Schwarzian asymptotic at infinity is invariant under maps conformal across
-infinity.**  Let `q` be holomorphic with nonvanishing derivative on the upper half-plane, with
-`ζ * q''(ζ) / q'(ζ) → L` as `ζ` tends to infinity there.  Suppose that `f ∘ φ = q` near infinity,
-where `φ` fixes infinity and is conformal across it: in the coordinate `w ↦ -1 / w`, the map
-`φ` reads as a function `g` with `g 0 = 0` which is continuous and injective up to a real
-segment through `0`, holomorphic and upper half-plane valued above it, and real on it.  Then
-also `z * f''(z) / f'(z) → L` as `z` tends to infinity in the upper half-plane.
+/-- *The pre-Schwarzian asymptotic at infinity is invariant under maps conformal across infinity.*
+Let {lean}`q` be holomorphic with nonvanishing derivative on the upper half-plane, with
+$`\zeta \cdot q''(\zeta) / q'(\zeta) \to L` as $`\zeta` tends to infinity there. Suppose that
+$`f \circ \varphi = q` near infinity, where $`\varphi` fixes infinity and is conformal across it: in
+the coordinate $`w \mapsto -1 / w`, the map $`\varphi` reads as a function {lean}`g` with
+{lean}`g 0 = 0` which is continuous and injective up to a real segment through $`0`, holomorphic and
+upper half-plane valued above it, and real on it. Then also $`z \cdot f''(z) / f'(z) \to L` as $`z`
+tends to infinity in the upper half-plane.
 
-This compares a far end of a domain with an explicit model map `q` whose asymptotic is computed
-directly. -/
+This compares a far end of a domain with an explicit model map {lean}`q` whose asymptotic is
+computed directly. -/
 theorem tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_comp_neg_inv
     {f q : ℂ → ℂ} {r : ℝ} {L : ℂ} (hr : 0 < r)
     (hfn : ∀ z ∈ upperHalfPlaneSet, deriv f z ≠ 0)

@@ -8,61 +8,76 @@ module
 public import TauCeti.Analysis.Complex.AppellHumbert.Basic
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive Appell–Humbert data, data of ample type, and the parts of the form
 
-Let `D = (B, χ)` be an Appell–Humbert datum for a subgroup `L` of a complex normed space `V`, with
-Riemann form `E` (`TauCeti.AppellHumbertData`).
+Let $`D = (B, \chi)` be an Appell–Humbert datum for a subgroup $`L` of a complex normed space $`V`,
+with Riemann form $`E` ({name}`TauCeti.AppellHumbertData`).
 
-**Positivity.** The Riemann form is *positive* (`TauCeti.AppellHumbertData.IsPositive`) if
-`E (i u, u) > 0` for `u ≠ 0`; equivalently, the Hermitian form `H (u, v) = E (i u, v) + i E (u, v)`
-of `E` is positive definite. A positive Riemann form is nondegenerate
-(`ContinuousLinearMap.HasPositiveRiemannForm.nondegenerate`,
-`TauCeti.AppellHumbertData.IsPositive.nondegenerate`), and on a finite-dimensional space
-`E (i u, u)` is bounded below by a positive multiple of `‖u‖²`
-(`TauCeti.AppellHumbertData.IsPositive.exists_pos_mul_sq_le`, from the coercivity of positive
-continuous bilinear forms, `IsCompact.exists_pos_forall_mul_norm_sq_le`). Positivity is preserved
-by pull-back along injective maps (`ContinuousLinearMap.HasPositiveRiemannForm.pullbackForm`),
-and it survives subtracting the pull-back of any form along maps close to `0`
-(`ContinuousLinearMap.HasPositiveRiemannForm.eventually_sub_pullbackForm`).
+*Positivity.* The Riemann form is _positive_ ({forward}`TauCeti.AppellHumbertData.IsPositive`) if
+$`E(i u, u) > 0` for $`u \ne 0`; equivalently, the Hermitian form
+$`H(u, v) = E(i u, v) + i E(u, v)` of $`E` is positive definite. A positive Riemann form is
+nondegenerate ({forward}`ContinuousLinearMap.HasPositiveRiemannForm.nondegenerate`,
+{forward}`TauCeti.AppellHumbertData.IsPositive.nondegenerate`), and on a finite-dimensional space
+$`E(i u, u)` is bounded below by a positive multiple of $`\|u\|^2`
+({forward}`TauCeti.AppellHumbertData.IsPositive.exists_pos_mul_sq_le`, from the coercivity of
+positive continuous bilinear forms, {name}`IsCompact.exists_pos_forall_mul_norm_sq_le`). Positivity
+is preserved by pull-back along injective maps
+({forward}`ContinuousLinearMap.HasPositiveRiemannForm.pullbackForm`), and it survives subtracting
+the pull-back of any form along maps close to $`0`
+({forward}`ContinuousLinearMap.HasPositiveRiemannForm.eventually_sub_pullbackForm`).
 
-**The parts of `B`.** The form `B` is real linear in its first and complex linear in its second
+*The parts of $`B`.* The form $`B` is real linear in its first and complex linear in its second
 variable. Its part that is complex linear in both variables,
-`B₁ (u, v) = (B (u, v) - i B (i u, v)) / 2` (`TauCeti.AppellHumbertData.complexBilinearPart`), is
-symmetric because the real part of `B` is; so `B - B₁`
-(`TauCeti.AppellHumbertData.hermitianPart`) has the same Riemann form as `B`, and its real part on
-the diagonal is `Re (B - B₁) (u, u) = π E (i u, u)`. For a positive datum this grows like `‖u‖²`.
+$`B_1(u, v) = (B(u, v) - i B(i u, v)) / 2`
+({forward}`TauCeti.AppellHumbertData.complexBilinearPart`), is symmetric because the real part of
+$`B` is; so $`B - B_1` ({forward}`TauCeti.AppellHumbertData.hermitianPart`) has the same Riemann
+form as $`B`, and its real part on the diagonal is
+$`\operatorname{Re} (B - B_1)(u, u) = \pi E(i u, u)`. For a positive datum this grows like
+$`\|u\|^2`.
 
 ## Main declarations
 
-* `TauCeti.AppellHumbertData.IsPositive`: positivity of the Riemann form.
-* `ContinuousLinearMap.HasPositiveRiemannForm`: positivity of the Riemann form of a continuous
-  `(ℝ, ℂ)`-bilinear form, with `TauCeti.AppellHumbertData.isPositive_iff_hasPositiveRiemannForm`;
-  a positive Riemann form is nondegenerate
-  (`ContinuousLinearMap.HasPositiveRiemannForm.nondegenerate`).
-* `TauCeti.AppellHumbertData.IsPositive.torusChar_eq_one_iff`: for a positive datum the character
-  `TauCeti.AppellHumbertData.torusChar l` of `V ⧸ L` is trivial only for `l = 0`.
-* `TauCeti.AppellHumbertData.IsAmpleType`: positive data whose semicharacter has finite order.
-* `TauCeti.AppellHumbertData.complexBilinearPart`, `TauCeti.AppellHumbertData.hermitianPart`: the
-  complex bilinear part of `B` and the rest.
+* {forward}`TauCeti.AppellHumbertData.IsPositive`: positivity of the Riemann form.
+* {forward}`ContinuousLinearMap.HasPositiveRiemannForm`: positivity of the Riemann form of a
+  continuous $`(\mathbb{R}, \mathbb{C})`-bilinear form, with
+  {forward}`TauCeti.AppellHumbertData.isPositive_iff_hasPositiveRiemannForm`; a positive Riemann
+  form is nondegenerate ({forward}`ContinuousLinearMap.HasPositiveRiemannForm.nondegenerate`).
+* {forward}`TauCeti.AppellHumbertData.IsPositive.torusChar_eq_one_iff`: for a positive datum the
+  character {name}`TauCeti.AppellHumbertData.torusChar` $`l` of $`V / L` is trivial only for
+  $`l = 0`.
+* {forward}`TauCeti.AppellHumbertData.IsAmpleType`: positive data whose semicharacter has finite
+  order.
+* {forward}`TauCeti.AppellHumbertData.complexBilinearPart`,
+  {forward}`TauCeti.AppellHumbertData.hermitianPart`: the complex bilinear part of $`B` and the
+  rest.
 
 ## Provenance
 
-`TauCeti.AppellHumbertData.complexBilinearPart_comm` is adapted from
-`New.IsAppellHumbert.linearPart_symm` (file `src/Lib/Shimura/ComplexTheta/DimensionFormula.lean`),
-`TauCeti.AppellHumbertData.IsAmpleType` with its closure lemmas from `New.ThetaTori.IsAmpleType`,
-and `ContinuousLinearMap.HasPositiveRiemannForm.eventually_nsmul_sub` /
-`TauCeti.AppellHumbertData.IsPositive.eventually_nsmul_sub` from
-`New.ThetaTori.IsAmpleType.eventually_isPosRiemann_smul_sub` (file
-`src/Lib/Shimura/GoodReduction/TorsionSizes.lean`), in grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026
+{forward}`TauCeti.AppellHumbertData.complexBilinearPart_comm` is adapted from
+the source's lemma on the symmetry of the linear part of an Appell–Humbert form (file
+[src/Lib/Shimura/ComplexTheta/DimensionFormula.lean][DimensionFormula]),
+{forward}`TauCeti.AppellHumbertData.IsAmpleType` with its closure lemmas from
+the source's ample-type predicate on theta tori, and
+{forward}`ContinuousLinearMap.HasPositiveRiemannForm.eventually_nsmul_sub` /
+{forward}`TauCeti.AppellHumbertData.IsPositive.eventually_nsmul_sub` from
+the source's lemma that positivity of the Riemann form survives such differences (file
+[src/Lib/Shimura/GoodReduction/TorsionSizes.lean][TorsionSizes]), in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
 Anthropic, PBC).
 
 ## References
 
-* C. Birkenhake, H. Lange, *Complex Abelian Varieties*, 2nd ed., Grundlehren 302, Springer, 2004,
+* C. Birkenhake, H. Lange, _Complex Abelian Varieties_, 2nd ed., Grundlehren 302, Springer, 2004,
   Chapter 3 (classical factors) and Section 4.1.
+
+[DimensionFormula]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ComplexTheta/DimensionFormula.lean
+[TorsionSizes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/GoodReduction/TorsionSizes.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -74,19 +89,20 @@ namespace ContinuousLinearMap
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
-/-! ### Positive Riemann forms of continuous `(ℝ, ℂ)`-bilinear forms -/
+/-! ### Positive Riemann forms of continuous $`(\mathbb{R}, \mathbb{C})`-bilinear forms -/
 
-/-- A continuous `(ℝ, ℂ)`-bilinear form `B : V →L[ℝ] V →L[ℂ] ℂ` has **positive Riemann form** if
-`E (i u, u) > 0` for all `u ≠ 0`, where `E = B.riemannForm`. For an Appell–Humbert datum `D`, this
-agrees with `D.IsPositive` (`TauCeti.AppellHumbertData.isPositive_iff_hasPositiveRiemannForm`). -/
+/-- A continuous $`(\mathbb{R}, \mathbb{C})`-bilinear form {lean}`B : V →L[ℝ] V →L[ℂ] ℂ` has
+*positive Riemann form* if $`E(i u, u) > 0` for all $`u \ne 0`, where $`E` is {lean}`B.riemannForm`.
+For an Appell–Humbert datum $`D`, this agrees with {forward}`TauCeti.AppellHumbertData.IsPositive`
+of $`D` ({forward}`TauCeti.AppellHumbertData.isPositive_iff_hasPositiveRiemannForm`). -/
 def HasPositiveRiemannForm (B : V →L[ℝ] V →L[ℂ] ℂ) : Prop :=
   ∀ u : V, u ≠ 0 → 0 < B.riemannForm (I • u) u
 
-/-- Unfolding lemma for `ContinuousLinearMap.HasPositiveRiemannForm`. -/
+/-- Unfolding lemma for {name}`ContinuousLinearMap.HasPositiveRiemannForm`. -/
 theorem hasPositiveRiemannForm_iff {B : V →L[ℝ] V →L[ℂ] ℂ} :
     B.HasPositiveRiemannForm ↔ ∀ u : V, u ≠ 0 → 0 < B.riemannForm (I • u) u := Iff.rfl
 
-/-- A positive Riemann form is nondegenerate: `E (i u, u) > 0` rules out a nonzero `u` pairing to
+/-- A positive Riemann form is nondegenerate: $`E(i u, u) > 0` rules out a nonzero $`u` pairing to
 zero with every vector, on either side. -/
 theorem HasPositiveRiemannForm.nondegenerate {B : V →L[ℝ] V →L[ℂ] ℂ}
     (hB : B.HasPositiveRiemannForm) : B.riemannForm.Nondegenerate := by
@@ -116,8 +132,8 @@ theorem HasPositiveRiemannForm.pullbackForm {B : V →L[ℝ] V →L[ℂ] ℂ}
   rw [riemannForm_pullbackForm, map_smul]
   exact hB (g u) fun h0 ↦ hu (hg (h0.trans (map_zero g).symm))
 
-/-- The real bilinear form `(u, v) ↦ E (i u, v)` attached to the Riemann form `E` of `B`, as a
-continuous bilinear form on the finite-dimensional space `V`. -/
+/-- The real bilinear form $`(u, v) \mapsto E(i u, v)` attached to the Riemann form $`E` of
+{lean}`B`, as a continuous bilinear form on the finite-dimensional space {lean}`V`. -/
 private noncomputable def riemannFormI [FiniteDimensional ℂ V] (B : V →L[ℝ] V →L[ℂ] ℂ) :
     V →L[ℝ] V →L[ℝ] ℝ :=
   LinearMap.toContinuousLinearMap
@@ -129,7 +145,7 @@ private theorem riemannFormI_apply [FiniteDimensional ℂ V] (B : V →L[ℝ] V 
   simp [riemannFormI]
 
 /-- On a finite-dimensional space, a form with positive Riemann form is coercive on the diagonal
-`(i u, u)`. -/
+$`(i u, u)`. -/
 theorem HasPositiveRiemannForm.exists_pos_mul_sq_le [FiniteDimensional ℂ V]
     {B : V →L[ℝ] V →L[ℂ] ℂ} (hB : B.HasPositiveRiemannForm) :
     ∃ c > 0, ∀ u : V, c * ‖u‖ ^ 2 ≤ B.riemannForm (I • u) u := by
@@ -139,8 +155,8 @@ theorem HasPositiveRiemannForm.exists_pos_mul_sq_le [FiniteDimensional ℂ V]
   exact ⟨c, hc, fun u ↦ by simpa only [riemannFormI_apply] using hle () rfl u⟩
 
 /-- Positivity of the Riemann form is stable under subtracting the pull-back
-(`ContinuousLinearMap.pullbackForm`) of any form `A` along continuous complex linear maps close to
-`0`, on a finite-dimensional space. -/
+({name}`ContinuousLinearMap.pullbackForm`) of any form {lean}`A` along continuous complex linear
+maps close to $`0`, on a finite-dimensional space. -/
 theorem HasPositiveRiemannForm.eventually_sub_pullbackForm [FiniteDimensional ℂ V]
     {B : V →L[ℝ] V →L[ℂ] ℂ} (hB : B.HasPositiveRiemannForm) (A : V →L[ℝ] V →L[ℂ] ℂ) :
     ∀ᶠ e : V →L[ℂ] V in nhds 0, (B - A.pullbackForm e).HasPositiveRiemannForm := by
@@ -165,9 +181,9 @@ theorem HasPositiveRiemannForm.eventually_sub_pullbackForm [FiniteDimensional �
     div_le_div_of_nonneg_right h_eu2 Real.pi_pos.le
   linarith
 
-/-- On a finite-dimensional space, if `B` has positive Riemann form and `A` is any continuous
-`(ℝ, ℂ)`-bilinear form, then `m • B - A` has positive Riemann form for all sufficiently large
-`m : ℕ`. -/
+/-- On a finite-dimensional space, if {lean}`B` has positive Riemann form and {lean}`A` is any
+continuous $`(\mathbb{R}, \mathbb{C})`-bilinear form, then $`m \cdot B - A` has positive Riemann
+form for all sufficiently large $`m : \mathbb{N}`. -/
 theorem HasPositiveRiemannForm.eventually_nsmul_sub [FiniteDimensional ℂ V]
     {B : V →L[ℝ] V →L[ℂ] ℂ} (hB : B.HasPositiveRiemannForm) (A : V →L[ℝ] V →L[ℂ] ℂ) :
     ∀ᶠ m : ℕ in Filter.atTop, m ≠ 0 ∧ (m • B - A).HasPositiveRiemannForm := by
@@ -200,8 +216,8 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {L : Submodule �
 
 /-! ### Positivity -/
 
-/-- The Riemann form `E` of an Appell–Humbert datum is **positive** if `E (i u, u) > 0` for every
-`u ≠ 0`, that is if the Hermitian form `E (i u, v) + i E (u, v)` is positive definite. -/
+/-- The Riemann form $`E` of an Appell–Humbert datum is *positive* if $`E(i u, u) > 0` for every
+$`u \ne 0`, that is if the Hermitian form $`E(i u, v) + i E(u, v)` is positive definite. -/
 def IsPositive : Prop :=
   ∀ u : V, u ≠ 0 → 0 < D.riemannForm (I • u) u
 
@@ -210,7 +226,7 @@ theorem isPositive_iff : D.IsPositive ↔ ∀ u : V, u ≠ 0 → 0 < D.riemannFo
 
 variable {D}
 
-/-- For a positive Riemann form, `E (i u, u) > 0` for `u ≠ 0`. -/
+/-- For a positive Riemann form, $`E(i u, u) > 0` for $`u \ne 0`. -/
 theorem IsPositive.pos (hD : D.IsPositive) {u : V} (hu : u ≠ 0) : 0 < D.riemannForm (I • u) u :=
   D.isPositive_iff.mp hD u hu
 
@@ -220,8 +236,8 @@ theorem isPositive_iff_hasPositiveRiemannForm {D : AppellHumbertData L} :
   simp only [isPositive_iff, ContinuousLinearMap.hasPositiveRiemannForm_iff,
     riemannForm_eq_form_riemannForm]
 
-/-- A positive Riemann form is bounded below by a positive multiple of `‖u‖²` on the diagonal
-`(i u, u)`. -/
+/-- A positive Riemann form is bounded below by a positive multiple of $`\|u\|^2` on the diagonal
+$`(i u, u)`. -/
 theorem IsPositive.exists_pos_mul_sq_le [FiniteDimensional ℂ V] (hD : D.IsPositive) :
     ∃ c > 0, ∀ u : V, c * ‖u‖ ^ 2 ≤ D.riemannForm (I • u) u := by
   simpa only [riemannForm_eq_form_riemannForm] using
@@ -242,20 +258,20 @@ theorem IsPositive.nsmul {D : AppellHumbertData L} (hD : D.IsPositive) {n : ℕ}
     rw [form_nsmul]
     exact (isPositive_iff_hasPositiveRiemannForm.mp hD).nsmul hn
 
-/-- For a positive Appell–Humbert datum `D` and any datum `A`, `m • D - A` is positive for all
-sufficiently large `m : ℕ`. -/
+/-- For a positive Appell–Humbert datum {lean}`D` and any datum {lean}`A`, $`m \cdot D - A` is
+positive for all sufficiently large $`m : \mathbb{N}`. -/
 theorem IsPositive.eventually_nsmul_sub [FiniteDimensional ℂ V] {D : AppellHumbertData L}
     (hD : D.IsPositive) (A : AppellHumbertData L) :
     ∀ᶠ m : ℕ in Filter.atTop, m ≠ 0 ∧ (m • D - A).IsPositive := by
   simpa only [isPositive_iff_hasPositiveRiemannForm, form_sub, form_nsmul] using
     (isPositive_iff_hasPositiveRiemannForm.mp hD).eventually_nsmul_sub A.form
 
-/-- An Appell–Humbert datum `D` is **of ample type** if its Riemann form is positive and its
-semicharacter has finite order as a map `L → U(1)`. -/
+/-- An Appell–Humbert datum {lean}`D` is *of ample type* if its Riemann form is positive and its
+semicharacter has finite order as a map $`L \to U(1)`. -/
 structure IsAmpleType (D : AppellHumbertData L) : Prop where
-  /-- The Riemann form of `D` is positive. -/
+  /-- The Riemann form of {lean}`D` is positive. -/
   isPositive : D.IsPositive
-  /-- The semicharacter of `D` has finite order in the group of maps `L → U(1)`. -/
+  /-- The semicharacter of {lean}`D` has finite order in the group of maps $`L \to U(1)`. -/
   isOfFinOrder_semichar : IsOfFinOrder D.semichar
 
 /-- The semicharacter of a datum of ample type is killed by some positive power. -/
@@ -278,7 +294,8 @@ theorem IsAmpleType.nsmul {D : AppellHumbertData L} (hD : D.IsAmpleType) {n : �
     rw [semichar_nsmul]
     exact hD.isOfFinOrder_semichar.pow⟩
 
-/-- If `D` and `D'` are of ample type and `D - D'` is positive, then `D - D'` is of ample type. -/
+/-- If {lean}`D` and {lean}`D'` are of ample type and $`D - D'` is positive, then $`D - D'` is of
+ample type. -/
 theorem IsAmpleType.sub {D D' : AppellHumbertData L} (hD : D.IsAmpleType) (hD' : D'.IsAmpleType)
     (hpos : (D - D').IsPositive) : (D - D').IsAmpleType :=
   ⟨hpos, by
@@ -290,8 +307,8 @@ theorem IsPositive.nondegenerate (hD : D.IsPositive) : D.riemannForm.Nondegenera
   rw [riemannForm_eq_form_riemannForm]
   exact (isPositive_iff_hasPositiveRiemannForm.mp hD).nondegenerate
 
-/-- For a positive datum, the character `D.torusChar l` is trivial only for `l = 0`: otherwise it
-takes the value `-1` at a point `g` with `E (l, g) = 1 / 2`. -/
+/-- For a positive datum, the character {lean}`D.torusChar l` is trivial only for $`l = 0`:
+otherwise it takes the value $`-1` at a point $`g` with $`E(l, g) = 1 / 2`. -/
 theorem IsPositive.torusChar_eq_one_iff (hD : D.IsPositive) {l : L} :
     D.torusChar l = 1 ↔ l = 0 := by
   refine ⟨fun hl ↦ ?_, by rintro rfl; ext q; induction q using QuotientAddGroup.induction_on; simp⟩
@@ -311,14 +328,14 @@ theorem IsPositive.torusChar_eq_one_iff (hD : D.IsPositive) {l : L} :
 
 variable (D)
 
-/-- `Re B (i u, v) = -Im B (v, u)`: the real part of `B` is symmetric and `B` is complex linear in
-its second variable. -/
+/-- $`\operatorname{Re}(B, (i(u), v)) = -\operatorname{Im}(B, (v, u))`: the real part of $`B` is
+symmetric and $`B` is complex linear in its second variable. -/
 theorem re_form_I_smul (u v : V) : (D.form (I • u) v).re = -(D.form v u).im := by
   rw [D.re_form_comm, (D.form v).map_smul, smul_eq_mul, mul_re, I_re, I_im]
   ring
 
-/-- If `(D.form z z).re = (D.form (I • z) z).im` for every `z ∈ V`, then the Riemann form of `D`
-vanishes identically. -/
+/-- If {lean}`∀ z : V, (D.form z z).re = (D.form (I • z) z).im` for every $`z \in V`, then the
+Riemann form of {lean}`D` vanishes identically. -/
 theorem riemannForm_eq_zero_of_re_eq_im_I_smul {D : AppellHumbertData L}
     (hre : ∀ z : V, (D.form z z).re = (D.form (I • z) z).im) : D.riemannForm = 0 := by
   refine LinearMap.ext₂ fun u v ↦ ?_
@@ -342,8 +359,8 @@ theorem riemannForm_eq_zero_of_re_eq_im_I_smul {D : AppellHumbertData L}
   rw [riemannForm_apply, sub_im, h_im, sub_self, zero_div, LinearMap.zero_apply,
     LinearMap.zero_apply]
 
-/-- If `D.riemannForm (I • u) u ≤ 0`, then `(D.form (s • u) (s • u)).re ≤ (s * s * D.form u u).re`
-for every `s : ℂ`. -/
+/-- If {lean}`D.riemannForm (I • u) u ≤ 0`, then
+{lean}`(D.form (s • u) (s • u)).re ≤ (s * s * D.form u u).re` for every $`s : \mathbb{C}`. -/
 theorem re_form_smul_le_of_riemannForm_nonpos {D : AppellHumbertData L} {u : V}
     (h_nonpos : D.riemannForm (I • u) u ≤ 0) (s : ℂ) :
     (D.form (s • u) (s • u)).re ≤ (s * s * D.form u u).re := by
@@ -372,8 +389,9 @@ theorem re_form_smul_le_of_riemannForm_nonpos {D : AppellHumbertData L} {u : V}
     ring
   linarith [mul_nonneg (sq_nonneg s.im) (sub_nonneg.mpr h_im)]
 
-/-- The **complex bilinear part** `B₁ (u, v) = (B (u, v) - i B (i u, v)) / 2` of the form `B` of an
-Appell–Humbert datum. It is symmetric (`TauCeti.AppellHumbertData.complexBilinearPart_comm`). -/
+/-- The *complex bilinear part* $`B_1(u, v) = (B(u, v) - i B(i u, v)) / 2` of the form $`B` of an
+Appell–Humbert datum. It is symmetric
+({forward}`TauCeti.AppellHumbertData.complexBilinearPart_comm`). -/
 noncomputable def complexBilinearPart : V →L[ℂ] V →L[ℂ] ℂ where
   toFun u := (2 : ℂ)⁻¹ • (D.form u - I • D.form (I • u))
   map_add' u v := by
@@ -400,12 +418,12 @@ noncomputable def complexBilinearPart : V →L[ℂ] V →L[ℂ] ℂ where
     linear_combination (2⁻¹ * c.im * D.form (I • u) v) * I_sq
   cont := by fun_prop
 
-/-- The defining formula of the complex bilinear part of `B`. -/
+/-- The defining formula of the complex bilinear part of $`B`. -/
 theorem complexBilinearPart_apply (u v : V) :
     D.complexBilinearPart u v = (D.form u v - I * D.form (I • u) v) / 2 := by
   simp [complexBilinearPart, div_eq_inv_mul]
 
-/-- The complex bilinear part of `B` is symmetric, as the real part of `B` is. -/
+/-- The complex bilinear part of $`B` is symmetric, as the real part of $`B` is. -/
 theorem complexBilinearPart_comm (u v : V) :
     D.complexBilinearPart u v = D.complexBilinearPart v u := by
   have hre (u v : V) : (D.form (I • u) v).im = (D.form (I • v) u).im := by
@@ -421,24 +439,25 @@ theorem complexBilinearPart_comm (u v : V) :
   · simp only [sub_im, mul_im, I_re, I_im, zero_mul, one_mul, zero_add, re_form_I_smul]
     ring
 
-/-- The **Hermitian part** `B - B₁` of the form `B` of an Appell–Humbert datum: it is conjugate
-linear in its first variable, and `B - B₁ = π H (·₂, ·₁)` for a Hermitian form `H`. It has the
-same Riemann form as `B` (`TauCeti.AppellHumbertData.hermitianPart_sub_hermitianPart`). -/
+/-- The *Hermitian part* $`B - B_1` of the form $`B` of an Appell–Humbert datum: it is conjugate
+linear in its first variable, and $`B - B_1 = \pi H(\cdot_2, \cdot_1)` for a Hermitian form $`H`. It
+has the same Riemann form as $`B`
+({forward}`TauCeti.AppellHumbertData.hermitianPart_sub_hermitianPart`). -/
 noncomputable def hermitianPart : V →L[ℝ] V →L[ℂ] ℂ :=
   D.form - D.complexBilinearPart.restrictScalars ℝ
 
-/-- The defining formula of the Hermitian part of `B`. -/
+/-- The defining formula of the Hermitian part of $`B`. -/
 theorem hermitianPart_apply (u v : V) :
     D.hermitianPart u v = D.form u v - D.complexBilinearPart u v := (rfl)
 
-/-- The Hermitian part of `B` has the same Riemann form as `B`:
-`(B - B₁) (v, u) - (B - B₁) (u, v) = 2πi E (u, v)`. -/
+/-- The Hermitian part of $`B` has the same Riemann form as $`B`:
+$`(B - B_1)(v, u) - (B - B_1)(u, v) = 2\pi i E(u, v)`. -/
 theorem hermitianPart_sub_hermitianPart (u v : V) :
     D.hermitianPart v u - D.hermitianPart u v = 2 * π * I * D.riemannForm u v := by
   rw [hermitianPart_apply, hermitianPart_apply, D.complexBilinearPart_comm v u, ← D.form_sub_form]
   ring
 
-/-- On the diagonal, the real part of the Hermitian part of `B` is `π E (i u, u)`. -/
+/-- On the diagonal, the real part of the Hermitian part of $`B` is $`\pi E(i u, u)`. -/
 theorem re_hermitianPart_self (u : V) : (D.hermitianPart u u).re = π * D.riemannForm (I • u) u := by
   rw [hermitianPart_apply, complexBilinearPart_apply, riemannForm_apply, (D.form u).map_smul,
     smul_eq_mul]
@@ -446,7 +465,7 @@ theorem re_hermitianPart_self (u : V) : (D.hermitianPart u u).re = π * D.rieman
   field_simp
   ring
 
-/-- The imaginary parts of `B` and of its complex bilinear part agree on the diagonal. -/
+/-- The imaginary parts of $`B` and of its complex bilinear part agree on the diagonal. -/
 theorem im_complexBilinearPart_self (u : V) : (D.complexBilinearPart u u).im = (D.form u u).im := by
   rw [complexBilinearPart_apply, div_ofNat_im, sub_im, mul_im, I_re, I_im, re_form_I_smul]
   ring

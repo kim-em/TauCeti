@@ -9,6 +9,9 @@ import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic
 import TauCeti.Analysis.Complex.Conformal.ImageSimplyConnected
 public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 public import TauCeti.Analysis.Complex.Conformal.LocalDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic inverse functions
@@ -18,16 +21,16 @@ functions that are injective on an open set and for holomorphic open partial hom
 
 ## Main results
 
-* `DifferentiableOn.invFunOn` — the inverse of a holomorphic injection on an open set is
+* {forward}`DifferentiableOn.invFunOn` — the inverse of a holomorphic injection on an open set is
   holomorphic on its image.
-* `TauCeti.hasDerivAt_invFunOn` — the derivative of the inverse at `f z₀` is
-  `(deriv f z₀)⁻¹`, via `HasDerivAt.of_local_left_inverse`.
-* `TauCeti.hasDerivAt_invFunOn_comp_segment` — the chain rule for the inverse along an affine
-  segment through the image of `z₀`.
-* `TauCeti.OpenPartialHomeomorph.differentiableOn_symm` — the inverse of a holomorphic open partial
-  homeomorphism is holomorphic on its target.
-* `OpenPartialHomeomorph.hasDerivAt_symm_of_differentiableOn` — its derivative at `w` is
-  `(deriv e (e.symm w))⁻¹`.
+* {forward}`TauCeti.hasDerivAt_invFunOn` — the derivative of the inverse at $`f z_0` is
+  {forward_lean}`(deriv (f : ℂ → ℂ) z₀)⁻¹`, via {name}`HasDerivAt.of_local_left_inverse`.
+* {forward}`TauCeti.hasDerivAt_invFunOn_comp_segment` — the chain rule for the inverse along an
+  affine segment through the image of $`z_0`.
+* {forward}`TauCeti.OpenPartialHomeomorph.differentiableOn_symm` — the inverse of a holomorphic open
+  partial homeomorphism is holomorphic on its target.
+* {forward}`OpenPartialHomeomorph.hasDerivAt_symm_of_differentiableOn` — its derivative at $`w` is
+  $`(\operatorname{deriv}(e, e^{-1}(w)))^{-1}`.
 
 ## References
 
@@ -45,8 +48,8 @@ open scoped Topology
 /--
 The inverse of a holomorphic injection on an open set is holomorphic on its image.
 
-The inverse is `Function.invFunOn f U`, which chooses the unique preimage lying in `U`. No global
-injectivity of `f` outside `U` is required.
+The inverse is {lean}`Function.invFunOn f U`, which chooses the unique preimage lying in {lean}`U`.
+No global injectivity of {lean}`f` outside {lean}`U` is required.
 -/
 theorem _root_.DifferentiableOn.invFunOn {f : ℂ → ℂ} {U : Set ℂ} (hf : DifferentiableOn ℂ f U)
     (hU : IsOpen U) (hinj : InjOn f U) :
@@ -62,7 +65,8 @@ theorem _root_.DifferentiableOn.invFunOn {f : ℂ → ℂ} {U : Set ℂ} (hf : D
   exact ((analyticAt_comp_iff_of_deriv_ne_zero hfz hderiv).mp hcomp).differentiableAt
     |>.differentiableWithinAt
 
-/-- The inverse of a holomorphic open partial homeomorphism of `ℂ` is holomorphic on its target. -/
+/-- The inverse of a holomorphic open partial homeomorphism of $`\mathbb{C}` is holomorphic on its
+target. -/
 theorem OpenPartialHomeomorph.differentiableOn_symm {e : OpenPartialHomeomorph ℂ ℂ}
     (he : DifferentiableOn ℂ e e.source) :
     DifferentiableOn ℂ e.symm e.target := by
@@ -76,9 +80,9 @@ theorem OpenPartialHomeomorph.differentiableOn_symm {e : OpenPartialHomeomorph �
       _ = Function.invFunOn e e.source z :=
         congrArg (Function.invFunOn e e.source) (e.right_inv hz)
 
-/-- **The derivative of the inverse of a holomorphic open partial homeomorphism.** At a point `w`
-of the target, `e.symm` has derivative `(deriv e (e.symm w))⁻¹`; the derivative of `e` does not
-vanish since `e` is injective on its open source. -/
+/-- *The derivative of the inverse of a holomorphic open partial homeomorphism.* At a point
+{lean}`w` of the target, {lean}`e.symm` has derivative {lean}`(deriv e (e.symm w))⁻¹`; the
+derivative of {lean}`e` does not vanish since {lean}`e` is injective on its open source. -/
 theorem _root_.OpenPartialHomeomorph.hasDerivAt_symm_of_differentiableOn
     (e : OpenPartialHomeomorph ℂ ℂ) (he : DifferentiableOn ℂ e e.source) {w : ℂ}
     (hw : w ∈ e.target) :
@@ -86,10 +90,10 @@ theorem _root_.OpenPartialHomeomorph.hasDerivAt_symm_of_differentiableOn
   e.hasDerivAt_symm hw (deriv_ne_zero_of_injOn he e.open_source e.injOn (e.map_target hw))
     (he.differentiableAt (e.open_source.mem_nhds (e.map_target hw))).hasDerivAt
 
-/-- **The derivative of the holomorphic inverse.** At `f z₀`, the inverse `Function.invFunOn f U`
-of a holomorphic injection `f` of the open set `U` has derivative `(deriv f z₀)⁻¹`, by
-`HasDerivAt.of_local_left_inverse` applied to the right-inverse relation
-`f (invFunOn f U w) = w` on the open image `f '' U`. -/
+/-- *The derivative of the holomorphic inverse.* At {lean}`f z₀`, the inverse
+{lean}`Function.invFunOn f U` of a holomorphic injection {lean}`f` of the open set {lean}`U` has
+derivative {lean}`(deriv f z₀)⁻¹`, by {name}`HasDerivAt.of_local_left_inverse` applied to the
+right-inverse relation $`f(\operatorname{invFunOn}(f, U, w)) = w` on the open image $`f '' U`. -/
 theorem hasDerivAt_invFunOn {f : ℂ → ℂ} {U : Set ℂ}
     (hf : DifferentiableOn ℂ f U) (hU : IsOpen U) (hinj : InjOn f U) {z₀ : ℂ}
     (hz₀ : z₀ ∈ U) :
@@ -107,9 +111,9 @@ theorem hasDerivAt_invFunOn {f : ℂ → ℂ} {U : Set ℂ}
     Filter.eventually_of_mem (hΩ.mem_nhds hp) fun w hw => Function.invFunOn_eq hw
   exact HasDerivAt.of_local_left_inverse hgcont hfz hd0 hfg
 
-/-- **The chain rule for an inverse along a segment.** Composing `g` with the affine segment
-`t ↦ d * n * t + w` gives a curve whose derivative at `t = 0` is `n`, when `g` has derivative
-`d⁻¹` at `w` and `d ≠ 0`. -/
+/-- *The chain rule for an inverse along a segment.* Composing {lean}`g` with the affine segment
+$`t \mapsto d \cdot n \cdot t + w` gives a curve whose derivative at $`t = 0` is {lean}`n`, when
+{lean}`g` has derivative $`d^{-1}` at {lean}`w` and $`d \ne 0`. -/
 private theorem hasDerivAt_comp_segment_of_hasDerivAt_inv {g : ℂ → ℂ} {w d : ℂ}
     (hd0 : d ≠ 0) (hg : HasDerivAt g d⁻¹ w) (n : ℂ) :
     HasDerivAt (fun t : ℝ => g (d * n * t + w)) n 0 := by
@@ -125,8 +129,8 @@ private theorem hasDerivAt_comp_segment_of_hasDerivAt_inv {g : ℂ → ℂ} {w d
   rw [h4] at h3
   exact h3
 
-/-- **The chain rule for `invFunOn` along a segment.** Specialization of
-`hasDerivAt_comp_segment_of_hasDerivAt_inv` to the canonical inverse. -/
+/-- *The chain rule for {name}`invFunOn` along a segment.* Specialization of
+{name}`hasDerivAt_comp_segment_of_hasDerivAt_inv` to the canonical inverse. -/
 theorem hasDerivAt_invFunOn_comp_segment {f : ℂ → ℂ} {U : Set ℂ}
     (hf : DifferentiableOn ℂ f U) (hU : IsOpen U) (hinj : InjOn f U) {z₀ : ℂ}
     (hz₀ : z₀ ∈ U) (n : ℂ) :

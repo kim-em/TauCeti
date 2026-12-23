@@ -7,52 +7,58 @@ module
 
 public import TauCeti.Analysis.Complex.CauchyRiemann.RealBoundary.Similarity
 import TauCeti.MeasureTheory.Function.RankOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The similarity principle up to a real boundary for a weak Cauchy–Riemann inequality
 
-Let `F` be a finite-dimensional complex normed space whose real structure is its `star` operation,
-`Ω ⊆ ℂ` a conjugation-invariant open set and `p > 2`. Let `ξ` be continuous on the closed upper
-part `Ω ∩ {0 ≤ im}`, real on `Ω ∩ ℝ`, with weak conjugate Wirtinger derivative `G = bar∂ξ` on
-`Ω ∩ {0 ≤ im}` in the sense of the real boundary condition
-(`TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn`), satisfying the differential inequality
+Let $`F` be a finite-dimensional complex normed space whose real structure is its {name}`star`
+operation, $`\Omega \subseteq \mathbb{C}` a conjugation-invariant open set and $`p > 2`. Let $`\xi`
+be continuous on the closed upper part $`\Omega \cap \{0 \le \operatorname{im}\}`, real on
+$`\Omega \cap \mathbb{R}`, with weak conjugate Wirtinger derivative $`G = \bar\partial \xi` on
+$`\Omega \cap \{0 \le \operatorname{im}\}` in the sense of the real boundary condition
+({name}`TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn`), satisfying the differential inequality
 
-`‖bar∂ξ‖ ≤ g ‖ξ‖` almost everywhere on `Ω ∩ {0 ≤ im}`,
+$`\|\bar\partial \xi\| \le g \|\xi\|` almost everywhere on
+$`\Omega \cap \{0 \le \operatorname{im}\}`,
 
-for a function `g` which is only locally `Lᵖ` up to the real axis. Then `ξ` solves
-`∂ₛξ + i ∂ₜξ + C ξ = 0` weakly with the real boundary condition, for a real-linear coefficient
-field `C` locally `Lᵖ` up to the axis with `‖C‖ ≤ c g`
-(`TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.exists_coeff_of_norm_le`), and
-the similarity principle up to a real boundary
-(`TauCeti.exists_similarity_of_hasWeakConjWirtingerDerivRealBoundaryOn`) and its consequences
+for a function $`g` which is only locally $`L^p` up to the real axis. Then $`\xi` solves
+$`\partial_s \xi + i \partial_t \xi + C \xi = 0` weakly with the real boundary condition, for a
+real-linear coefficient field $`C` locally $`L^p` up to the axis with $`\|C\| \le c g`
+({forward}`TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.exists_coeff_of_norm_le`), and the
+similarity principle up to a real boundary
+({name}`TauCeti.exists_similarity_of_hasWeakConjWirtingerDerivRealBoundaryOn`) and its consequences
 apply: unique continuation, isolated zeros and positive orders, also at points of the axis.
 
-The coefficient is the rank-one operator `C = -2 G ⟪ξ, ·⟫ / ‖ξ‖²` for an inner product
-transported from a Euclidean space
-(`MeasureTheory.AEStronglyMeasurable.exists_clm_apply_eq`), since `F` carries a real structure but
-no preferred inner product. This is the boundary counterpart of
-`TauCeti.Analysis.Complex.CauchyRiemann.Similarity.DifferentialInequality`, and the form in which
-the boundary similarity principle applies to pseudoholomorphic discs with totally real boundary
-values: frozen at a point of the boundary condition, such a disc satisfies a differential
-inequality of this kind with a locally bounded `g`.
+The coefficient is the rank-one operator $`C = -2 G \langle \xi, \cdot \rangle / \|\xi\|^2` for an
+inner product transported from a Euclidean space
+({name}`MeasureTheory.AEStronglyMeasurable.exists_clm_apply_eq`), since $`F` carries a real
+structure but no preferred inner product. This is the boundary counterpart of
+{module -checked}`TauCeti.Analysis.Complex.CauchyRiemann.Similarity.DifferentialInequality`, and the
+form in which the boundary similarity principle applies to pseudoholomorphic discs with totally real
+boundary values: frozen at a point of the boundary condition, such a disc satisfies a differential
+inequality of this kind with a locally bounded $`g`.
 
 ## Main results
 
-* `TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.exists_coeff_of_norm_le`: the
-  differential inequality gives a locally `Lᵖ` coefficient field.
-* `TauCeti.exists_similarity_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_norm_le`: the local
-  factorization `ξ = Φ σ` on the upper part of a disc about any point of `Ω`.
-* `TauCeti.eqOn_zero_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_norm_le_of_eqOn_zero` and
-  `TauCeti.eqOn_zero_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_norm_le_of_forall_isBigO`:
+* {forward}`TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.exists_coeff_of_norm_le`: the
+  differential inequality gives a locally $`L^p` coefficient field.
+* {forward}`TauCeti.exists_similarity_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_norm_le`: the
+  local factorization $`\xi = \Phi \sigma` on the upper part of a disc about any point of $`\Omega`.
+* {forward}`TauCeti.eqOn_zero_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_norm_le_of_eqOn_zero`
+  and
+  {forward}`TauCeti.eqOn_zero_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_norm_le_of_forall_isBigO`:
   unique continuation up to the boundary.
-* `setOf_ne_zero_mem_codiscreteWithin_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_norm_le`:
+* {forward (full := TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_norm_le)}`setOf_ne_zero_mem_codiscreteWithin_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_norm_le`:
   isolated zeros up to the boundary.
-* `TauCeti.exists_analyticOrderAt_eq_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_norm_le`:
+* {forward}`TauCeti.exists_analyticOrderAt_eq_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_norm_le`:
   positive orders up to the boundary.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem 2.3.5 (the Carleman similarity principle, with the rank-one coefficient of its proof)
   and Section 2.3 (its boundary version by reflection).
 -/
@@ -67,11 +73,13 @@ namespace TauCeti
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimensional ℂ F]
   [StarAddMonoid F] [StarModule ℂ F] {Ω : Opens ℂ} {p : ℝ≥0∞} {ξ G : ℂ → F} {g : ℂ → ℝ}
 
-/-- **The coefficient of a weak inequality up to a real boundary.** If `ξ` is continuous on
-`Ω ∩ {0 ≤ im}` and has weak conjugate Wirtinger derivative `G` there, with the real boundary
-condition, and `‖G‖ ≤ g ‖ξ‖` almost everywhere on `Ω ∩ {0 ≤ im}` for a function `g` locally `Lᵖ`
-up to the axis, then `bar∂ξ = -½ C ξ` for a real-linear coefficient field `C` locally `Lᵖ` up to
-the axis: `ξ` solves `∂ₛξ + i ∂ₜξ + C ξ = 0` with the real boundary condition. -/
+/-- *The coefficient of a weak inequality up to a real boundary.* If {lean}`ξ` is continuous on
+$`\Omega \cap \{0 \le \operatorname{im}\}` and has weak conjugate Wirtinger derivative {lean}`G`
+there, with the real boundary condition, and $`\|G\| \le g \|\xi\|` almost everywhere on
+$`\Omega \cap \{0 \le \operatorname{im}\}` for a function {lean}`g` locally $`L^p` up to the axis,
+then $`\bar\partial \xi = -\frac{1}{2} C \xi` for a real-linear coefficient field $`C` locally
+$`L^p` up to the axis: {lean}`ξ` solves $`\partial_s \xi + i \partial_t \xi + C \xi = 0` with the
+real boundary condition. -/
 theorem HasWeakConjWirtingerDerivRealBoundaryOn.exists_coeff_of_norm_le
     (h : HasWeakConjWirtingerDerivRealBoundaryOn Ω ξ G)
     (hg : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) g)
@@ -118,13 +126,14 @@ theorem HasWeakConjWirtingerDerivRealBoundaryOn.exists_coeff_of_norm_le
 
 variable [ContinuousStar F]
 
-/-- **The similarity principle up to a real boundary for a weak differential inequality.** Let
-`p > 2`, let `Ω` be conjugation invariant, and let `ξ` be continuous on `Ω ∩ {0 ≤ im}` and real on
-`Ω ∩ ℝ`, with weak conjugate Wirtinger derivative `G` there for the real boundary condition and
-`‖G‖ ≤ g ‖ξ‖` almost everywhere, `g` locally `Lᵖ` up to the axis. Then every point `z₀ ∈ Ω`, in
-particular every real one, is the centre of a disc in `Ω` carrying a continuous family `Φ` of
-invertible complex-linear maps and a holomorphic `σ` with `ξ = Φ σ` on the upper part of the
-disc. -/
+/-- *The similarity principle up to a real boundary for a weak differential inequality.* Let
+$`p > 2`, let {lean}`Ω` be conjugation invariant, and let {lean}`ξ` be continuous on
+$`\Omega \cap \{0 \le \operatorname{im}\}` and real on $`\Omega \cap \mathbb{R}`, with weak
+conjugate Wirtinger derivative {lean}`G` there for the real boundary condition and
+$`\|G\| \le g \|\xi\|` almost everywhere, {lean}`g` locally $`L^p` up to the axis. Then every point
+$`z_0 \in \Omega`, in particular every real one, is the centre of a disc in {lean}`Ω` carrying a
+continuous family $`\Phi` of invertible complex-linear maps and a holomorphic $`\sigma` with
+$`\xi = \Phi \sigma` on the upper part of the disc. -/
 theorem exists_similarity_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_norm_le (hp : 2 < p)
     (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (hg : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) g)
     (hξc : ContinuousOn ξ ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
@@ -139,11 +148,13 @@ theorem exists_similarity_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_norm_le 
   obtain ⟨C, hC, heq⟩ := h.exists_coeff_of_norm_le hg hξc hle
   exact exists_similarity_of_hasWeakConjWirtingerDerivRealBoundaryOn hp hΩ hC hξc hξr heq hz₀
 
-/-- **Unique continuation up to a real boundary for a weak differential inequality.** Let `p > 2`,
-let `Ω` be conjugation invariant with `Ω ∩ {0 ≤ im}` preconnected, and let `ξ` be continuous on
-`Ω ∩ {0 ≤ im}` and real on `Ω ∩ ℝ`, with weak conjugate Wirtinger derivative `G` there for the real
-boundary condition and `‖G‖ ≤ g ‖ξ‖` almost everywhere, `g` locally `Lᵖ` up to the axis. If `ξ`
-vanishes on a nonempty open subset of `Ω ∩ {0 ≤ im}`, it vanishes on `Ω ∩ {0 ≤ im}`. -/
+/-- *Unique continuation up to a real boundary for a weak differential inequality.* Let $`p > 2`,
+let {lean}`Ω` be conjugation invariant with $`\Omega \cap \{0 \le \operatorname{im}\}` preconnected,
+and let {lean}`ξ` be continuous on $`\Omega \cap \{0 \le \operatorname{im}\}` and real on
+$`\Omega \cap \mathbb{R}`, with weak conjugate Wirtinger derivative {lean}`G` there for the real
+boundary condition and $`\|G\| \le g \|\xi\|` almost everywhere, {lean}`g` locally $`L^p` up to the
+axis. If {lean}`ξ` vanishes on a nonempty open subset of $`\Omega \cap \{0 \le \operatorname{im}\}`,
+it vanishes on $`\Omega \cap \{0 \le \operatorname{im}\}`. -/
 theorem eqOn_zero_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_norm_le_of_eqOn_zero (hp : 2 < p)
     (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (hΩc : IsPreconnected ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
     (hg : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) g)
@@ -157,13 +168,15 @@ theorem eqOn_zero_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_norm_le_of_eqOn_
   exact eqOn_zero_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_eqOn_zero hp hΩ hΩc hC hξc hξr heq
     hU hUne hUΩ h₀
 
-/-- **Unique continuation from a zero of infinite order, up to a real boundary, for a weak
-differential inequality.** Let `p > 2`, let `Ω` be conjugation invariant with `Ω ∩ {0 ≤ im}`
-preconnected, and let `ξ` be continuous on `Ω ∩ {0 ≤ im}` and real on `Ω ∩ ℝ`, with weak conjugate
-Wirtinger derivative `G` there for the real boundary condition and `‖G‖ ≤ g ‖ξ‖` almost
-everywhere, `g` locally `Lᵖ` up to the axis. If `ξ` vanishes to infinite order within
-`{0 ≤ im}` at a point of `Ω ∩ {0 ≤ im}`, possibly on the real axis, it vanishes on
-`Ω ∩ {0 ≤ im}`. -/
+/-- *Unique continuation from a zero of infinite order, up to a real boundary, for a weak
+differential inequality.* Let $`p > 2`, let {lean}`Ω` be conjugation invariant with
+$`\Omega \cap \{0 \le \operatorname{im}\}` preconnected, and let {lean}`ξ` be continuous on
+$`\Omega \cap \{0 \le \operatorname{im}\}` and real on $`\Omega \cap \mathbb{R}`, with weak
+conjugate Wirtinger derivative {lean}`G` there for the real boundary condition and
+$`\|G\| \le g \|\xi\|` almost everywhere, {lean}`g` locally $`L^p` up to the axis. If {lean}`ξ`
+vanishes to infinite order within $`\{0 \le \operatorname{im}\}` at a point of
+$`\Omega \cap \{0 \le \operatorname{im}\}`, possibly on the real axis, it vanishes on
+$`\Omega \cap \{0 \le \operatorname{im}\}`. -/
 theorem eqOn_zero_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_norm_le_of_forall_isBigO
     (hp : 2 < p) (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (hΩc : IsPreconnected ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
@@ -179,12 +192,13 @@ theorem eqOn_zero_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_norm_le_of_foral
   exact eqOn_zero_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_forall_isBigO hp hΩ hΩc hC hξc hξr
     heq hz₀ h₀
 
-/-- **Isolated zeros up to a real boundary for a weak differential inequality.** Let `p > 2`, let
-`Ω` be conjugation invariant with `Ω ∩ {0 ≤ im}` preconnected, and let `ξ` be continuous on
-`Ω ∩ {0 ≤ im}` and real on `Ω ∩ ℝ`, with weak conjugate Wirtinger derivative `G` there for the real
-boundary condition and `‖G‖ ≤ g ‖ξ‖` almost everywhere, `g` locally `Lᵖ` up to the axis. If `ξ` is
-not identically zero on `Ω ∩ {0 ≤ im}`, its zeros form a discrete subset of `Ω ∩ {0 ≤ im}`, also
-near the real axis. -/
+/-- *Isolated zeros up to a real boundary for a weak differential inequality.* Let $`p > 2`, let
+{lean}`Ω` be conjugation invariant with $`\Omega \cap \{0 \le \operatorname{im}\}` preconnected, and
+let {lean}`ξ` be continuous on $`\Omega \cap \{0 \le \operatorname{im}\}` and real on
+$`\Omega \cap \mathbb{R}`, with weak conjugate Wirtinger derivative {lean}`G` there for the real
+boundary condition and $`\|G\| \le g \|\xi\|` almost everywhere, {lean}`g` locally $`L^p` up to the
+axis. If {lean}`ξ` is not identically zero on $`\Omega \cap \{0 \le \operatorname{im}\}`, its zeros
+form a discrete subset of $`\Omega \cap \{0 \le \operatorname{im}\}`, also near the real axis. -/
 theorem setOf_ne_zero_mem_codiscreteWithin_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_norm_le
     (hp : 2 < p) (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (hΩc : IsPreconnected ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
@@ -199,14 +213,16 @@ theorem setOf_ne_zero_mem_codiscreteWithin_of_hasWeakConjWirtingerDerivRealBound
   exact setOf_ne_zero_mem_codiscreteWithin_of_hasWeakConjWirtingerDerivRealBoundaryOn hp hΩ hΩc hC
     hξc hξr heq hne
 
-/-- **Positive orders up to a real boundary for a weak differential inequality.** Let `p > 2`, let
-`Ω` be conjugation invariant with `Ω ∩ {0 ≤ im}` preconnected, and let `ξ` be continuous on
-`Ω ∩ {0 ≤ im}` and real on `Ω ∩ ℝ`, with weak conjugate Wirtinger derivative `G` there for the real
-boundary condition and `‖G‖ ≤ g ‖ξ‖` almost everywhere, `g` locally `Lᵖ` up to the axis, and not
-identically zero on `Ω ∩ {0 ≤ im}`. At a zero `z₀ ∈ Ω ∩ {0 ≤ im}`, possibly on the real axis,
-there is a positive `m` with `‖ξ z‖` comparable to `‖z - z₀‖ ^ m` for `z` near `z₀` in
-`{0 ≤ im}`; it is the analytic order at `z₀` of the holomorphic factor of every similarity
-factorization of the reflection of `ξ`. -/
+/-- *Positive orders up to a real boundary for a weak differential inequality.* Let $`p > 2`, let
+{lean}`Ω` be conjugation invariant with $`\Omega \cap \{0 \le \operatorname{im}\}` preconnected, and
+let {lean}`ξ` be continuous on $`\Omega \cap \{0 \le \operatorname{im}\}` and real on
+$`\Omega \cap \mathbb{R}`, with weak conjugate Wirtinger derivative {lean}`G` there for the real
+boundary condition and $`\|G\| \le g \|\xi\|` almost everywhere, {lean}`g` locally $`L^p` up to the
+axis, and not identically zero on $`\Omega \cap \{0 \le \operatorname{im}\}`. At a zero
+$`z_0 \in \Omega \cap \{0 \le \operatorname{im}\}`, possibly on the real axis, there is a positive
+$`m` with $`\|\xi z\|` comparable to $`\|z - z_0\|^m` for $`z` near {lean}`z₀` in
+$`\{0 \le \operatorname{im}\}`; it is the analytic order at {lean}`z₀` of the holomorphic factor of
+every similarity factorization of the reflection of {lean}`ξ`. -/
 theorem exists_analyticOrderAt_eq_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_norm_le
     (hp : 2 < p) (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (hΩc : IsPreconnected ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))

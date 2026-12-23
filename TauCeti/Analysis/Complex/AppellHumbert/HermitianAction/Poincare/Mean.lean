@@ -16,50 +16,69 @@ import TauCeti.Analysis.SpecialFunctions.Gaussian.Accretive.Integrable
 import TauCeti.LinearAlgebra.FiniteBilinearModule.GaussSum.QuadraticExp
 import TauCeti.MeasureTheory.Integral.AddChar
 import TauCeti.MeasureTheory.Measure.Haar.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation of the Poincaré-kernel torus mean
 
-Let `h : TauCeti.IsHermitianAction L F B β` be a commutative Hermitian action on a
-finite-dimensional complex normed space `V` with full lattice `L` (`[IsZLattice ℝ L]`), and let
-`c ∈ R` have `κ = c - star c` acting injectively on `V`. Integrating the unfolded Poincaré kernel
-(`TauCeti.IsHermitianAction.hasSum_poincareKernel_map`) over the compact torus `V ⧸ L` against a
-probability additive Haar measure `ν` via Weil's formula separates a finite quadratic Gauss sum
-over `κ⁻¹ L ⧸ L` from a strictly accretive complex Gaussian integral on `V`
-(`TauCeti.IsHermitianAction.integral_poincareKernel_map_eq`). Since the fourth power of both the
-Gauss sum and the Gram-matrix determinant is real, the fourth power of
-`(∫ q, Φ q ∂ν) · conj (LinearMap.det (F (star c) : V →ₗ[ℂ] V))` is real
-(`TauCeti.IsHermitianAction.isSelfAdjoint_integral_poincareKernel_mul_conj_det_pow_four`).
+Let $`h` (a {name}`TauCeti.IsHermitianAction` for $`L`, $`F`, $`B`, $`\beta`) be a commutative
+Hermitian action on a finite-dimensional complex normed space $`V` with full lattice $`L` (an
+instance of {name}`IsZLattice` for $`L` over $`\mathbb{R}`), and let $`c \in R` have
+$`\kappa = c - \operatorname{star}(c)` acting injectively on $`V`. Integrating the unfolded Poincaré
+kernel ({name}`TauCeti.IsHermitianAction.hasSum_poincareKernel_map`) over the compact torus $`V / L`
+against a probability additive Haar measure $`\nu` via Weil's formula separates a finite quadratic
+Gauss sum over $`\kappa^{-1} L / L` from a strictly accretive complex Gaussian integral on $`V`
+({forward}`TauCeti.IsHermitianAction.integral_poincareKernel_map_eq`). Since the fourth power of
+both the Gauss sum and the Gram-matrix determinant is real, the fourth power of
+$`\left(\int \Phi(q) \, d\nu(q)\right) \cdot \overline{\det_{\mathbb{C}}(F(\operatorname{star}(c)))}`
+is real
+({forward}`TauCeti.IsHermitianAction.isSelfAdjoint_integral_poincareKernel_mul_conj_det_pow_four`).
 
 On the diagonal the kernel is the Fourier series
-`∑ l, χ (l)⁻¹ exp (-B (l, l) / 2) exp (2πi E (l, x))`
-(`TauCeti.IsHermitianAction.poincareKernel_self_eq_tsum`). Its nontrivial characters have mean `0`
-for every translation-invariant measure on `V ⧸ L`, so the mean of the kernel on the diagonal is
-its constant coefficient `1` (`TauCeti.IsHermitianAction.integral_poincareKernel_self`). The same
-holds on the diagonal pulled back along a surjective `F a`, whose characters are those of
-`F (star a) l` (`TauCeti.IsHermitianAction.integral_poincareKernel_map_self`).
+$`\sum_{l} \chi(l)^{-1} \exp(-B(l, l) / 2) \exp(2\pi i E(l, x))`
+({name}`TauCeti.IsHermitianAction.poincareKernel_self_eq_tsum`). Its nontrivial characters have mean
+$`0` for every translation-invariant measure on $`V / L`, so the mean of the kernel on the diagonal
+is its constant coefficient $`1`
+({forward}`TauCeti.IsHermitianAction.integral_poincareKernel_self`). The same holds on the diagonal
+pulled back along a surjective $`F(a)`, whose characters are those of
+$`F(\operatorname{star}(a), l)`
+({forward}`TauCeti.IsHermitianAction.integral_poincareKernel_map_self`).
 
-If the averaged pull-back along `c` acts on theta functions as a scalar `μ`, testing it on the
-theta function `K (F (star c) x, ·)` at `F (star c) x` writes `μ K (F (star c) x, F (star c) x)` as
-the sum of `K (F (star c) y, F c y)` over the translates `y = x + z`, `z ∈ (star c)⁻¹ L ⧸ L`.
-Averaging over the torus gives `μ = #((star c)⁻¹ L ⧸ L) · ∫ q, Φ q ∂ν` for the descent `Φ` of
-`x ↦ K (F (star c) x, F c x)`
-(`TauCeti.IsHermitianAction.natCard_mul_integral_poincareKernel_map_eq`).
+If the averaged pull-back along $`c` acts on theta functions as a scalar $`\mu`, testing it on the
+theta function $`K(F(\operatorname{star}(c), x), \cdot)` at $`F(\operatorname{star}(c), x)` writes
+$`\mu(K, (F(\operatorname{star}(c), x), F(\operatorname{star}(c), x)))` as the sum of
+$`K(F(\operatorname{star}(c), y), F(c, y))` over the translates $`y = x + z`,
+$`z \in (\operatorname{star}(c))^{-1} L / L`. Averaging over the torus gives
+$`\mu = \#((\operatorname{star}(c))^{-1} L / L) \cdot \int \Phi(q) \, d\nu(q)` for the descent
+$`\Phi` of $`x \mapsto K(F(\operatorname{star}(c), x), F(c, x))`
+({forward}`TauCeti.IsHermitianAction.natCard_mul_integral_poincareKernel_map_eq`).
 
 ## Provenance
 
-Adapted from `grh/src/Lib/Shimura/GoodReduction/GaussSums.lean` in grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-using `TauCeti.IsHermitianAction`, `TauCeti.IsHermitianAction.gramMatrix`, and
-`TauCeti.integral_cexp_neg_star_dotProduct_mulVec`.
-The diagonal mean is adapted from `New.IsAppellHumbert.poincareSeries_mem_thetaSpace_and_quotMean`
-(`grh/src/Lib/Shimura/ComplexTheta/DimensionFormula.lean`, same repository and commit), proved
-here by integrating characters against a translation-invariant probability measure on `V ⧸ L`.
-`TauCeti.IsHermitianAction.natCard_mul_integral_poincareKernel_map_eq` is adapted from part (a) of
-`New.ThetaTori.IsHermitianAction.exists_sum_normShift_eq_smul`
-(`grh/src/Lib/Shimura/GoodReduction/MultiplicativeNorm.lean`, same repository and commit), with the
-scalar identity as a hypothesis and the pulled-back diagonal mean computed by Fourier series instead
-of `quotMean_comp`.
+Adapted from [grh/src/Lib/Shimura/GoodReduction/GaussSums.lean][GaussSums] in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC), using {name}`TauCeti.IsHermitianAction`,
+{name}`TauCeti.IsHermitianAction.gramMatrix`, and
+{name}`TauCeti.integral_cexp_neg_star_dotProduct_mulVec`. The diagonal mean is adapted from
+[`New.IsAppellHumbert.poincareSeries_mem_thetaSpace_and_quotMean`][DimensionFormula-150]
+([grh/src/Lib/Shimura/ComplexTheta/DimensionFormula.lean][DimensionFormula], same repository and
+commit), proved here by integrating characters against a translation-invariant probability measure
+on $`V / L`. {forward}`TauCeti.IsHermitianAction.natCard_mul_integral_poincareKernel_map_eq` is
+adapted from part (a) of
+[`New.ThetaTori.IsHermitianAction.exists_sum_normShift_eq_smul`][MultiplicativeNorm-255]
+([grh/src/Lib/Shimura/GoodReduction/MultiplicativeNorm.lean][MultiplicativeNorm], same repository
+and commit), with the scalar identity as a hypothesis and the pulled-back diagonal mean computed by
+Fourier series instead of the source's [quotMean\_comp][QuotientMeasure-788].
+
+[GaussSums]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/GoodReduction/GaussSums.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[DimensionFormula]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ComplexTheta/DimensionFormula.lean
+[MultiplicativeNorm]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/GoodReduction/MultiplicativeNorm.lean
+[DimensionFormula-150]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ComplexTheta/DimensionFormula.lean#L150
+[MultiplicativeNorm-255]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/GoodReduction/MultiplicativeNorm.lean#L255
+[QuotientMeasure-788]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/QuotientMeasure/Basic.lean#L788
 -/
 
 public section
@@ -98,11 +117,16 @@ private theorem integral_and_integrable_gauss {ι : Type*} [Fintype ι] [Decidab
   · rw [integrable_map_measure hcont.aestronglyMeasurable e.continuous.measurable.aemeasurable]
     exact (integrable_cexp_neg_star_dotProduct_mulVec hA 0).congr (.of_forall fun x ↦ (heq x).symm)
 
-/-- **Weil-formula evaluation of the Poincaré-kernel torus mean**: integrating the descent `Φ` of
-`x ↦ K (F (star c) x, F c x)` against a probability additive Haar measure `ν` on `V ⧸ L` equals
-`(ZLattice.covolume L μ)⁻¹` (where `μ` is the pushforward of `volume` along `b`) times the finite
-quadratic Gauss sum `∑ᶠ z : κ⁻¹ L ⧸ L, exp (B z.out (F (κ * (star β * κ - c)) z.out))` (with
-`κ = c - star c`) times `π ^ Fintype.card ι * det (-gramMatrix F B b (κ * c))⁻¹`. -/
+/-- *Weil-formula evaluation of the Poincaré-kernel torus mean*: integrating the descent {lean}`Φ`
+of $`x \mapsto K(F(\operatorname{star}(c), x), F(c, x))` against a probability additive Haar measure
+{lean}`ν` on $`V / L` equals the inverse of {name}`ZLattice.covolume` of $`L` with respect to $`\mu`
+(where $`\mu` is the pushforward of {name}`volume` along {lean}`b`) times the finite quadratic Gauss
+sum
+$`\sum_{z \in \kappa^{-1} L / L} \exp(B(z, F(\kappa (\operatorname{star}(\beta) \kappa - c), z)))`
+(over representatives $`z`, with
+$`\kappa = c - \operatorname{star}(c)`) times
+$`\pi^{\operatorname{card}(\iota)} \cdot \det((-\operatorname{gramMatrix}(F, B, b, \kappa c))^{-1})`.
+-/
 theorem integral_poincareKernel_map_eq {ι : Type*} [Fintype ι] [DecidableEq ι]
     [DiscreteTopology L] [IsZLattice ℝ L] [MeasurableSpace V] [BorelSpace V] (b : Basis ι ℂ V)
     (c : R) (hκ : Function.Injective (F (c - star c)))
@@ -184,11 +208,12 @@ private theorem sum_conj_gaussFactor_pow_four (c κ : R) (hκ : κ = c - star c)
   rw [finsum_eq_sum_of_fintype, finsum_eq_sum_of_fintype] at hq
   exact hq.symm
 
-/-- **Reality of the fourth power of the Poincaré-kernel mean**: for a commutative Hermitian action
-on a finite-dimensional complex torus `V ⧸ L`, an element `c ∈ R` with `F (c - star c)` injective,
-any additive Haar measure `ν` on `V ⧸ L`, and the descent `Φ : V ⧸ L → ℂ` of
-`x ↦ K (F (star c) x, F c x)`, the fourth power of
-`(∫ q, Φ q ∂ν) * conj (LinearMap.det (F (star c) : V →ₗ[ℂ] V))` is real (`IsSelfAdjoint`). -/
+/-- *Reality of the fourth power of the Poincaré-kernel mean*: for a commutative Hermitian action on
+a finite-dimensional complex torus $`V / L`, an element $`c \in R` with {lean}`F (c - star c)`
+injective, any additive Haar measure {lean}`ν` on $`V / L`, and the descent
+$`\Phi : V / L \to \mathbb{C}` of $`x \mapsto K(F(\operatorname{star}(c), x), F(c, x))`, the fourth
+power of {lean}`(∫ q, Φ q ∂ν) * conj (LinearMap.det (F (star c) : V →ₗ[ℂ] V))` is real
+({name}`IsSelfAdjoint`). -/
 theorem isSelfAdjoint_integral_poincareKernel_mul_conj_det_pow_four [FiniteDimensional ℂ V]
     [DiscreteTopology L] [IsZLattice ℝ L] [MeasurableSpace V] [BorelSpace V] (c : R)
     (hκ : Function.Injective (F (c - star c)))
@@ -245,10 +270,10 @@ variable {V R : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {L : Submodule
 
 include h
 
-/-- **The Poincaré kernel has mean `1` on the pulled-back diagonal**: for a Hermitian action on a
-finite-dimensional complex torus `V ⧸ L`, `a ∈ R` with `F a` surjective, a translation-invariant
-probability measure `ν` on `V ⧸ L` and the descent `Φ` of `x ↦ K (F a x, F a x)`, the mean
-`∫ q, Φ q ∂ν` is `1`. -/
+/-- *The Poincaré kernel has mean $`1` on the pulled-back diagonal*: for a Hermitian action on a
+finite-dimensional complex torus $`V / L`, $`a \in R` with {lean}`F a` surjective, a
+translation-invariant probability measure {lean}`ν` on $`V / L` and the descent {lean}`Φ` of
+$`x \mapsto K(F(a, x), F(a, x))`, the mean {lean}`∫ q, Φ q ∂ν` is $`1`. -/
 theorem integral_poincareKernel_map_self [FiniteDimensional ℂ V] [DiscreteTopology L]
     [MeasurableSpace V] [BorelSpace V] {a : R} (ha : Function.Surjective (F a))
     (ν : Measure (V ⧸ L.toAddSubgroup)) [ν.IsAddLeftInvariant] [IsProbabilityMeasure ν]
@@ -286,9 +311,10 @@ theorem integral_poincareKernel_map_self [FiniteDimensional ℂ V] [DiscreteTopo
     (by simpa [b, D] using h.isPositive.summable_norm_semichar_inv_mul_exp) htriv, tsum_singleton]
   simp [b]
 
-/-- **The Poincaré kernel has mean `1` on the diagonal**: for a Hermitian action on a
-finite-dimensional complex torus `V ⧸ L`, a translation-invariant probability measure `ν` on
-`V ⧸ L` and the descent `Φ` of `x ↦ K (x, x)`, the mean `∫ q, Φ q ∂ν` is `1`. -/
+/-- *The Poincaré kernel has mean $`1` on the diagonal*: for a Hermitian action on a
+finite-dimensional complex torus $`V / L`, a translation-invariant probability measure {lean}`ν` on
+$`V / L` and the descent {lean}`Φ` of $`x \mapsto K (x, x)`, the mean {lean}`∫ q, Φ q ∂ν` is $`1`.
+-/
 theorem integral_poincareKernel_self [FiniteDimensional ℂ V] [DiscreteTopology L]
     [MeasurableSpace V] [BorelSpace V] (ν : Measure (V ⧸ L.toAddSubgroup))
     [ν.IsAddLeftInvariant] [IsProbabilityMeasure ν] {Φ : V ⧸ L.toAddSubgroup → ℂ}
@@ -306,11 +332,13 @@ variable {V R : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {L : Submodule
 
 include h
 
-/-- **The scalar of an averaged pull-back is a Poincaré-kernel mean**: for a commutative Hermitian
-action on a finite-dimensional complex torus `V ⧸ L`, if the averaged pull-back along `c` and `e`
-(representing `F (star c)`) acts on `h.appellHumbertData.thetaSpace` as the scalar `μ`, then
-`μ = #((star c)⁻¹ L ⧸ L) · ∫ q, Φ q ∂ν` for every translation-invariant probability measure `ν` on
-`V ⧸ L`, where `Φ` is the descent of `x ↦ K (F (star c) x, F c x)`. -/
+/-- *The scalar of an averaged pull-back is a Poincaré-kernel mean*: for a commutative Hermitian
+action on a finite-dimensional complex torus $`V / L`, if the averaged pull-back along {lean}`c` and
+{lean}`e` (representing {lean}`F (star c)`) acts on {lean}`h.appellHumbertData.thetaSpace` as the
+scalar {lean}`μ`, then
+$`\mu = \#((\operatorname{star}(c))^{-1} L / L) \cdot \int \Phi(q) \, d\nu(q)` for every
+translation-invariant probability measure {lean}`ν` on $`V / L`, where {lean}`Φ` is the descent of
+$`x \mapsto K(F(\operatorname{star}(c), x), F(c, x))`. -/
 theorem natCard_mul_integral_poincareKernel_map_eq [FiniteDimensional ℂ V] [DiscreteTopology L]
     [IsZLattice ℝ L] [MeasurableSpace V] [BorelSpace V] {c : R} {e : V ≃L[ℂ] V}
     (he : ∀ x, e x = F (star c) x) (ν : Measure (V ⧸ L.toAddSubgroup)) [ν.IsAddLeftInvariant]

@@ -9,21 +9,24 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Normed.Module.Ball.RadialEquiv
 public import Mathlib.Topology.MetricSpace.ProperSpace
 public import TauCeti.Analysis.Complex.Circle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The closed annulus in the complex plane
 
-The closed annulus `r₁ ≤ ‖z‖ ≤ r₂` centred at the origin of `ℂ`, with its membership criterion,
-its compactness, and polar coordinates on it.
+The closed annulus $`r_1 \le \|z\| \le r_2` centred at the origin of $`\mathbb{C}`, with its
+membership criterion, its compactness, and polar coordinates on it.
 
 ## Main declarations
 
-* `Complex.closedAnnulus`: the closed annulus `r₁ ≤ ‖z‖ ≤ r₂`.
-* `Complex.closedAnnulus.le_norm_coe` and `Complex.closedAnnulus.norm_coe_le`: the norm bounds of
-  a point of the closed annulus.
-* `Complex.isCompact_closedAnnulus`: the closed annulus is compact.
-* `Complex.closedAnnulusHomeomorph`: for `0 < r₁`, polar coordinates identify the closed annulus
-  with `Circle × [r₁, r₂]`.
+* {forward}`Complex.closedAnnulus`: the closed annulus $`r_1 \le \|z\| \le r_2`.
+* {forward}`Complex.closedAnnulus.le_norm_coe` and {forward}`Complex.closedAnnulus.norm_coe_le`: the
+  norm bounds of a point of the closed annulus.
+* {forward}`Complex.isCompact_closedAnnulus`: the closed annulus is compact.
+* {forward}`Complex.closedAnnulusHomeomorph`: for $`0 < r_1`, polar coordinates identify the closed
+  annulus with $`\operatorname{Circle} \times [r_1, r_2]`.
 -/
 
 public section
@@ -32,7 +35,7 @@ open Metric
 
 namespace Complex
 
-/-- The closed annulus `r₁ ≤ ‖z‖ ≤ r₂` in `ℂ`. -/
+/-- The closed annulus $`r_1 \le \|z\| \le r_2` in $`\mathbb{C}`. -/
 noncomputable def closedAnnulus (r₁ r₂ : ℝ) : Set ℂ :=
   closedBall 0 r₂ \ ball 0 r₁
 
@@ -41,11 +44,11 @@ theorem mem_closedAnnulus {r₁ r₂ : ℝ} {z : ℂ} :
     z ∈ closedAnnulus r₁ r₂ ↔ r₁ ≤ ‖z‖ ∧ ‖z‖ ≤ r₂ := by
   simp [closedAnnulus, and_comm]
 
-/-- A point of the closed annulus has norm at least `r₁`. -/
+/-- A point of the closed annulus has norm at least {lean}`r₁`. -/
 theorem closedAnnulus.le_norm_coe {r₁ r₂ : ℝ} (z : closedAnnulus r₁ r₂) : r₁ ≤ ‖(z : ℂ)‖ :=
   (mem_closedAnnulus.1 z.property).1
 
-/-- A point of the closed annulus has norm at most `r₂`. -/
+/-- A point of the closed annulus has norm at most {lean}`r₂`. -/
 theorem closedAnnulus.norm_coe_le {r₁ r₂ : ℝ} (z : closedAnnulus r₁ r₂) : ‖(z : ℂ)‖ ≤ r₂ :=
   (mem_closedAnnulus.1 z.property).2
 
@@ -57,8 +60,9 @@ instance instCompactSpaceClosedAnnulus (r₁ r₂ : ℝ) : CompactSpace (closedA
 
 variable {r₁ r₂ : ℝ}
 
-/-- Polar coordinates on the closed annulus `r₁ ≤ ‖z‖ ≤ r₂` with `0 < r₁`: the direction
-`z / ‖z‖` and the modulus `‖z‖`. The direction is that of Mathlib's `homeomorphUnitSphereProd`. -/
+/-- Polar coordinates on the closed annulus $`r_1 \le \|z\| \le r_2` with $`0 < r_1`: the direction
+$`z / \|z\|` and the modulus $`\|z\|`. The direction is that of Mathlib's
+{name}`homeomorphUnitSphereProd`. -/
 noncomputable def closedAnnulusHomeomorph (h₀ : 0 < r₁) :
     closedAnnulus r₁ r₂ ≃ₜ Circle × Set.Icc r₁ r₂ where
   toFun z :=

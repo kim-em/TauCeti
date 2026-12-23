@@ -11,41 +11,45 @@ public import TauCeti.Topology.Connected.AtInfinity
 import Mathlib.Analysis.Complex.Convex
 import Mathlib.Analysis.Convex.PathConnected
 import TauCeti.Analysis.Normed.Group.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The model ends of a polygonal domain are preconnected at infinity
 
 Far out, a polygonal domain decomposes into ends of three kinds: half-strips between two parallel
-sides, sectors between two rays, and exteriors of half-strips (ends of opening `2 * π`).  In the
-normalized coordinate `z = (w - c) / b`, they are
+sides, sectors between two rays, and exteriors of half-strips (ends of opening $`2 \cdot \pi`). In
+the normalized coordinate $`z = (w - c) / b`, they are
 
-* the half-strip `{ρ < re z, 0 < im z < π}`,
-* the sector `{ρ < ‖w - c‖, |arg z| < α}`,
-* the half-strip exterior `{ρ < ‖w - c‖, re z < 0 ∨ im z ∉ [0, π]}`.
+* the half-strip $`\{\rho < \operatorname{re} z,\ 0 < \operatorname{im} z < \pi\}`,
+* the sector $`\{\rho < \|w - c\|,\ |\arg z| < \alpha\}`,
+* the half-strip exterior
+  $`\{\rho < \|w - c\|,\ \operatorname{re} z < 0 \lor \operatorname{im} z \notin [0, \pi]\}`.
 
 This file shows that each of them is preconnected at infinity inside itself, in the sense of
-`TauCeti.IsPreconnectedAtInfinityIn`.  An end contained in the image `U` of a conformal map is then
-preconnected at infinity inside `U` by `TauCeti.IsPreconnectedAtInfinityIn.mono`, which is the
-hypothesis under which distinct boundary zeros of an inverted coordinate lie in distinct ends
-(`TauCeti.eq_of_eventually_mem_of_inverted_coordinate_eq_zero`).
+{name}`TauCeti.IsPreconnectedAtInfinityIn`. An end contained in the image $`U` of a conformal map is
+then preconnected at infinity inside $`U` by {name}`TauCeti.IsPreconnectedAtInfinityIn.mono`, which
+is the hypothesis under which distinct boundary zeros of an inverted coordinate lie in distinct ends
+({name (scope := "TauCeti.Analysis.Complex.Conformal.Jordan.Unbounded.EndMatching")}`TauCeti.eq_of_eventually_mem_of_inverted_coordinate_eq_zero`).
 
 The far parts of all three kinds of ends are also open and unbounded. A finite disjoint
 family covering a domain far out can be replaced by such open far parts.
 
 ## Main results
 
-* `TauCeti.isPreconnectedAtInfinityIn_halfStrip`: a half-strip is preconnected at infinity.
-* `TauCeti.isPreconnectedAtInfinityIn_sector`: the far part of a sector is preconnected at
+* {forward}`TauCeti.isPreconnectedAtInfinityIn_halfStrip`: a half-strip is preconnected at infinity.
+* {forward}`TauCeti.isPreconnectedAtInfinityIn_sector`: the far part of a sector is preconnected at
   infinity.
-* `TauCeti.isPreconnectedAtInfinityIn_halfStripExterior`: the far part of the exterior of a closed
-  half-strip is preconnected at infinity.
+* {forward}`TauCeti.isPreconnectedAtInfinityIn_halfStripExterior`: the far part of the exterior of a
+  closed half-strip is preconnected at infinity.
 
-* `TauCeti.exists_far_ends`: replace a finite family of model ends by open,
+* {forward}`TauCeti.exists_far_ends`: replace a finite family of model ends by open,
   unbounded far parts that remain disjoint, preconnected at infinity and cover the domain far out.
 
 ## References
 
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -54,7 +58,8 @@ open Bornology Complex Filter Function Metric Set Topology
 
 namespace TauCeti
 
-/-- The model half-strip `{ρ < re z, 0 < im z < π}` is preconnected at infinity. -/
+/-- The model half-strip $`\{\rho < \operatorname{re} z,\ 0 < \operatorname{im} z < \pi\}` is
+preconnected at infinity. -/
 private theorem isPreconnectedAtInfinityIn_halfStrip_zero_one (ρ : ℝ) :
     IsPreconnectedAtInfinityIn {z : ℂ | ρ < z.re ∧ z.im ∈ Ioo 0 Real.pi}
       {z : ℂ | ρ < z.re ∧ z.im ∈ Ioo 0 Real.pi} := by
@@ -77,9 +82,9 @@ private theorem isPreconnectedAtInfinityIn_halfStrip_zero_one (ρ : ℝ) :
     rcases abs_cases z.re with ⟨h, -⟩ | ⟨h, -⟩ <;>
       linarith [le_abs_self R, neg_abs_le ρ, abs_nonneg ρ, abs_nonneg R]
 
-/-- **A half-strip is preconnected at infinity.**  The half-strip
-`{w | ρ < re ((w - c) / b), 0 < im ((w - c) / b) < π}` is preconnected at infinity inside
-itself.  For `b = 0` it is empty. -/
+/-- *A half-strip is preconnected at infinity.* The half-strip
+$`\{w \mid \rho < \operatorname{re}((w - c) / b),\ 0 < \operatorname{im}((w - c) / b) < \pi\}` is
+preconnected at infinity inside itself. For $`b = 0` it is empty. -/
 theorem isPreconnectedAtInfinityIn_halfStrip (ρ : ℝ) {c b : ℂ} :
     IsPreconnectedAtInfinityIn
       {w : ℂ | ρ < ((w - c) / b).re ∧ ((w - c) / b).im ∈ Ioo 0 Real.pi}
@@ -93,7 +98,8 @@ theorem isPreconnectedAtInfinityIn_halfStrip (ρ : ℝ) {c b : ℂ} :
       empty_disjoint B, Filter.Eventually.of_forall fun _ h => h⟩
   exact (isPreconnectedAtInfinityIn_halfStrip_zero_one ρ).preimage_div_sub hb
 
-/-- The far part `{r < ‖z‖, |arg z| < α}` of the model sector is preconnected at infinity. -/
+/-- The far part $`\{r < \|z\|,\ |\arg z| < \alpha\}` of the model sector is preconnected at
+infinity. -/
 private theorem isPreconnectedAtInfinityIn_sector_zero_one (r α : ℝ) :
     IsPreconnectedAtInfinityIn {z : ℂ | r < ‖z‖ ∧ |z.arg| < α}
       {z : ℂ | r < ‖z‖ ∧ |z.arg| < α} := by
@@ -126,11 +132,12 @@ private theorem isPreconnectedAtInfinityIn_sector_zero_one (r α : ℝ) :
       with z hz hzE
     exact ⟨(‖z‖, z.arg), ⟨hz, arg_mem_Ioc z, abs_lt.1 hzE.2⟩, norm_mul_cos_add_sin_mul_I z⟩
 
-/-- **A sector is preconnected at infinity.**  The far part
-`{w | ρ < ‖w - c‖, |arg ((w - c) / b)| < α}` of the sector of half-opening `α` with vertex `c` and
-axis direction `b` is preconnected at infinity inside itself.  No restriction on `α` is needed: for
-`α > π` this is the exterior of a disc.  For `b = 0` the argument is `0`, so the set is empty for
-`α ≤ 0` and the exterior of a disc otherwise. -/
+/-- *A sector is preconnected at infinity.* The far part
+$`\{w \mid \rho < \|w - c\|,\ |\arg((w - c) / b)| < \alpha\}` of the sector of half-opening
+{lean}`α` with vertex {lean}`c` and axis direction {lean}`b` is preconnected at infinity inside
+itself. No restriction on {lean}`α` is needed: for $`\alpha > \pi` this is the exterior of a disc.
+For $`b = 0` the argument is $`0`, so the set is empty for $`\alpha \le 0` and the exterior of a
+disc otherwise. -/
 theorem isPreconnectedAtInfinityIn_sector (ρ α : ℝ) {c b : ℂ} :
     IsPreconnectedAtInfinityIn {w : ℂ | ρ < ‖w - c‖ ∧ |((w - c) / b).arg| < α}
       {w : ℂ | ρ < ‖w - c‖ ∧ |((w - c) / b).arg| < α} := by
@@ -156,8 +163,8 @@ theorem isPreconnectedAtInfinityIn_sector (ρ α : ℝ) {c b : ℂ} :
   rw [hset]
   exact (isPreconnectedAtInfinityIn_sector_zero_one _ α).preimage_div_sub hb
 
-/-- The far part `{r < ‖z‖, re z < 0 ∨ im z ∉ [0, π]}` of the exterior of the model closed
-half-strip is preconnected at infinity. -/
+/-- The far part $`\{r < \|z\|,\ \operatorname{re} z < 0 \lor \operatorname{im} z \notin [0, \pi]\}`
+of the exterior of the model closed half-strip is preconnected at infinity. -/
 private theorem isPreconnectedAtInfinityIn_halfStripExterior_zero_one (r : ℝ) :
     IsPreconnectedAtInfinityIn {z : ℂ | r < ‖z‖ ∧ (z.re < 0 ∨ z.im ∉ Icc 0 Real.pi)}
       {z : ℂ | r < ‖z‖ ∧ (z.re < 0 ∨ z.im ∉ Icc 0 Real.pi)} := by
@@ -211,10 +218,10 @@ private theorem isPreconnectedAtInfinityIn_halfStripExterior_zero_one (r : ℝ) 
     · exact Or.inr ⟨hre, h₀⟩
     · exact Or.inl (Or.inl (Or.inl (Or.inl ⟨hre, lt_of_not_ge fun hπ => hz' ⟨h₀, hπ⟩⟩)))
 
-/-- **The exterior of a half-strip is preconnected at infinity.**  The far part
-`{w | ρ < ‖w - c‖, re ((w - c) / b) < 0 ∨ im ((w - c) / b) ∉ [0, π]}` of the exterior of a closed
-half-strip, an end of opening `2 * π`, is preconnected at infinity inside itself.  For `b = 0` it
-is empty. -/
+/-- *The exterior of a half-strip is preconnected at infinity.* The far part
+$`\{w \mid \rho < \|w - c\|,\ \operatorname{re}((w - c) / b) < 0 \lor \operatorname{im}((w - c) / b) \notin [0, \pi]\}`
+of the exterior of a closed half-strip, an end of opening $`2 \cdot \pi`, is preconnected at
+infinity inside itself. For $`b = 0` it is empty. -/
 theorem isPreconnectedAtInfinityIn_halfStripExterior (ρ : ℝ) {c b : ℂ} :
     IsPreconnectedAtInfinityIn
       {w : ℂ | ρ < ‖w - c‖ ∧ (((w - c) / b).re < 0 ∨ ((w - c) / b).im ∉ Icc 0 Real.pi)}
@@ -339,10 +346,10 @@ theorem not_isBounded_halfStripExterior {ρ : ℝ} {c b : ℂ} (hb : b ≠ 0) :
   refine hE.subset fun w hw => ⟨hw.2, Or.inl ?_⟩
   simpa only [div_neg, neg_re, neg_pos] using hw.1.1
 
-/-- **Open far parts of the ends.**  For finitely many pairwise disjoint sector ends of positive
-half-opening, half-strip ends or half-strip-exterior ends contained in `U` and covering it far out,
-their far parts are open, unbounded, pairwise disjoint and preconnected at infinity inside `U`, and
-still cover `U` far out. -/
+/-- *Open far parts of the ends.* For finitely many pairwise disjoint sector ends of positive
+half-opening, half-strip ends or half-strip-exterior ends contained in {lean}`U` and covering it far
+out, their far parts are open, unbounded, pairwise disjoint and preconnected at infinity inside
+{lean}`U`, and still cover {lean}`U` far out. -/
 theorem exists_far_ends {κ : Type*} [Finite κ] {α : κ → ℝ} {U : Set ℂ}
     {E : κ → Set ℂ} {c b : κ → ℂ} {ρ : κ → ℝ} {R : ℝ} (hb : ∀ k, b k ≠ 0)
     (hE : ∀ k, (0 < α k ∧

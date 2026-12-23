@@ -19,39 +19,48 @@ import TauCeti.Probability.Moments.LaplaceDeterminacy.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 -- Non-public: an integrable function of norm at least one forces a finite measure.
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laplace representations for completely monotone functions
 
 This file contains Laplace-representation infrastructure for completely monotone functions:
 helper lemmas for Laplace transforms, the predicate that a finite measure represents a function
-on `[0, ∞)`, and its possibly infinite-measure counterpart on `(0, ∞)`.
+on $`[0, \infty)`, and its possibly infinite-measure counterpart on $`(0, \infty)`.
 
 ## Main declarations
 
-* `TauCeti.laplaceTransform`: the Laplace transform of a measure on `ℝ≥0`, with its algebraic
-  API and the bridge `TauCeti.laplaceTransform_eq_mgf` to Mathlib's moment-generating function.
-* `TauCeti.measure_compl_closedBall_le_sub_laplaceTransform_div`: a Markov tail bound, controlling
-  the mass a finite measure puts far from the origin by the gap between its total mass and its
-  Laplace transform at a positive parameter.
-* `TauCeti.RepresentsLaplace`: the predicate that a finite measure represents a function by its
-  Laplace transform on `[0, ∞)`, with `congr`/`add`/`smul`/`unique` API.
-* `TauCeti.representsLaplace_laplaceTransformENN`: every finite measure on `ℝ≥0` is represented
-  by its extended-real Laplace transform, after taking real values; conversely,
-  `TauCeti.RepresentsLaplace.laplaceTransformENN_eq` recovers that extended-real transform.
-* `TauCeti.RepresentsLaplaceOnIoi`: the corresponding predicate for a possibly infinite measure
-  on `(0, ∞)`, with its basic API and the easy direction of the representation theorem.
-* `TauCeti.isContinuousCompletelyMonotoneOnIoi_laplaceTransform`,
-  `TauCeti.isCompletelyMonotone_laplaceTransform_of_moments`: the easy direction of the
+* {forward}`TauCeti.laplaceTransform`: the Laplace transform of a measure on $`\mathbb{R}\ge0`, with
+  its algebraic API and the bridge {forward}`TauCeti.laplaceTransform_eq_mgf` to Mathlib's
+  moment-generating function.
+* {forward}`TauCeti.measure_compl_closedBall_le_sub_laplaceTransform_div`: a Markov tail bound,
+  controlling the mass a finite measure puts far from the origin by the gap between its total mass
+  and its Laplace transform at a positive parameter.
+* {forward}`TauCeti.RepresentsLaplace`: the predicate that a finite measure represents a function by
+  its Laplace transform on $`[0, \infty)`, with
+  {name}`congr`, {forward (full := TauCeti.RepresentsLaplace.add)}`add`,
+  {forward (full := TauCeti.RepresentsLaplace.smul)}`smul` and
+  {forward (full := TauCeti.RepresentsLaplace.unique)}`unique` API.
+* {forward}`TauCeti.representsLaplace_laplaceTransformENN`: every finite measure on
+  $`\mathbb{R}\ge0` is represented by its extended-real Laplace transform, after taking real values;
+  conversely, {forward}`TauCeti.RepresentsLaplace.laplaceTransformENN_eq` recovers that
+  extended-real transform.
+* {forward}`TauCeti.RepresentsLaplaceOnIoi`: the corresponding predicate for a possibly infinite
+  measure on $`(0, \infty)`, with its basic API and the easy direction of the representation
+  theorem.
+* {forward}`TauCeti.isContinuousCompletelyMonotoneOnIoi_laplaceTransform`,
+  {forward}`TauCeti.isCompletelyMonotone_laplaceTransform_of_moments`: the easy direction of the
   representation theorem, in the closed-half-line and all-moments forms.
-* `TauCeti.Measure.ext_of_forall_laplaceTransform_natCast_eq`: finite measures are determined
-  by their Laplace transforms at the natural numbers.
+* {forward}`TauCeti.Measure.ext_of_forall_laplaceTransform_natCast_eq`: finite measures are
+  determined by their Laplace transforms at the natural numbers.
 
 ## References
 
 The finite-measure representation is the Hausdorff--Bernstein--Widder theorem, after
-S. Bernstein (1928) and D. V. Widder, *The Laplace Transform*, Chapter IV; see also
-R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions* (de Gruyter, 2nd ed. 2012),
+S. Bernstein (1928) and D. V. Widder, _The Laplace Transform_, Chapter IV; see also
+R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions_ (de Gruyter, 2nd ed. 2012),
 Theorem 1.4. This file provides the Laplace-transform API used by the representation theorem.
 -/
 
@@ -62,18 +71,19 @@ open scoped BoundedContinuousFunction ContDiff ENNReal NNReal Pointwise Topology
 
 namespace TauCeti
 
-/-! ## Laplace transforms of finite measures on `ℝ≥0` -/
+/-! ## Laplace transforms of finite measures on $`\mathbb{R}\ge0` -/
 
-/-- The Laplace transform of a measure on `ℝ≥0`, evaluated at a real parameter `t`.
+/-- The Laplace transform of a measure on $`\mathbb{R}\ge0`, evaluated at a real parameter
+{lean}`t`.
 
-The theorem statements in this file use the transform only for `0 ≤ t`; for negative `t`, the
-Bochner integral is still a total Lean term, but may be the default value when the integrand is not
-integrable. -/
+The theorem statements in this file use the transform only for $`0 \le t`; for negative {lean}`t`,
+the Bochner integral is still a total Lean term, but may be the default value when the integrand is
+not integrable. -/
 noncomputable def laplaceTransform (μ : Measure ℝ≥0) (t : ℝ) : ℝ :=
   ∫ x, Real.exp (-(t * (x : ℝ))) ∂μ
 
-/-- The defining formula for `laplaceTransform`. Not `@[simp]`: simp should not unfold the
-abstraction into a raw integral; the evaluation lemmas below are the simp normal forms. -/
+/-- The defining formula for {name}`laplaceTransform`. Not {attr}`@[simp]`: simp should not unfold
+the abstraction into a raw integral; the evaluation lemmas below are the simp normal forms. -/
 lemma laplaceTransform_apply (μ : Measure ℝ≥0) (t : ℝ) :
     laplaceTransform μ t = ∫ x, Real.exp (-(t * (x : ℝ))) ∂μ := by
   rw [laplaceTransform]
@@ -81,7 +91,8 @@ lemma laplaceTransform_apply (μ : Measure ℝ≥0) (t : ℝ) :
 
 
 /-- The Laplace transform is the moment-generating function of the coordinate negation
-`p ↦ -p` on `ℝ≥0`. This bridge lets the transform consume Mathlib's `mgf` calculus. -/
+$`p \mapsto -p` on $`\mathbb{R}\ge0`. This bridge lets the transform consume Mathlib's {name}`mgf`
+calculus. -/
 lemma laplaceTransform_eq_mgf (μ : Measure ℝ≥0) :
     laplaceTransform μ = mgf (fun p : ℝ≥0 => -(p : ℝ)) μ := by
   ext t
@@ -96,8 +107,8 @@ private lemma Ioi_subset_interior_integrableExpSet (μ : Measure ℝ≥0)
   intro t ht
   exact interior_mono hsub (by rwa [interior_Ioi])
 
-/-- The value of the Laplace transform at the parameter `0` is the total mass (under the
-total Bochner-integral convention both sides are `0` for an infinite measure). -/
+/-- The value of the Laplace transform at the parameter $`0` is the total mass (under the
+total Bochner-integral convention both sides are $`0` for an infinite measure). -/
 @[simp]
 lemma laplaceTransform_zero (μ : Measure ℝ≥0) :
     laplaceTransform μ 0 = μ.real univ := by
@@ -125,15 +136,15 @@ lemma laplaceTransform_add_measure (μ ν : Measure ℝ≥0) {t : ℝ}
   exact mgf_add_measure (by simpa [integrableExpSet, mul_neg] using hμ)
     (by simpa [integrableExpSet, mul_neg] using hν)
 
-/-- Scaling the measure scales the Laplace transform by `c.toReal`. Unconditional in
-`c : ℝ≥0∞`: at `c = ∞` both sides degenerate to `0`, the Bochner integral over the infinite
-scalar multiple vanishing together with `∞.toReal`. -/
+/-- Scaling the measure scales the Laplace transform by {lean}`c.toReal`. Unconditional in
+$`c : \mathbb{R}\ge0\infty`: at $`c = \infty` both sides degenerate to $`0`, the Bochner integral
+over the infinite scalar multiple vanishing together with {lean}`∞.toReal`. -/
 lemma laplaceTransform_smul_measure (c : ℝ≥0∞) (μ : Measure ℝ≥0) (t : ℝ) :
     laplaceTransform (c • μ) t = c.toReal * laplaceTransform μ t := by
   simp only [laplaceTransform_eq_mgf, mgf_smul_measure]
 
-/-- The Laplace transform of the Dirac mass at `x₀` is the exponential kernel `exp (-(t · x₀))`;
-the point masses are the building blocks of the representing mixtures. -/
+/-- The Laplace transform of the Dirac mass at {lean}`x₀` is the exponential kernel
+$`\exp (-(t \cdot x_0))`; the point masses are the building blocks of the representing mixtures. -/
 @[simp]
 lemma laplaceTransform_dirac (x₀ : ℝ≥0) (t : ℝ) :
     laplaceTransform (Measure.dirac x₀) t = Real.exp (-(t * (x₀ : ℝ))) := by
@@ -141,8 +152,8 @@ lemma laplaceTransform_dirac (x₀ : ℝ≥0) (t : ℝ) :
 
 /-! ## A Markov tail bound through the Laplace transform -/
 
-/-- The bounded coordinate `p ↦ 1 - e^{-xp}` integrates, against a finite measure, to the gap
-between the total mass and the Laplace transform at `x`. -/
+/-- The bounded coordinate $`p \mapsto 1 - e^{-xp}` integrates, against a finite measure, to the gap
+between the total mass and the Laplace transform at {lean}`x`. -/
 private lemma lintegral_ofReal_one_sub_exp_neg_mul (μ : Measure ℝ≥0) [IsFiniteMeasure μ] {x : ℝ}
     (hx : 0 ≤ x) :
     ∫⁻ p : ℝ≥0, ENNReal.ofReal (1 - Real.exp (-(x * (p : ℝ)))) ∂μ
@@ -157,14 +168,15 @@ private lemma lintegral_ofReal_one_sub_exp_neg_mul (μ : Measure ℝ≥0) [IsFin
     integral_sub (integrable_const (1 : ℝ)) hexp, ← laplaceTransform_apply]
   simp
 
-/-- **A Markov tail bound through the Laplace transform.** For a finite measure on `ℝ≥0` and
-positive parameters `x` and `R`, the mass outside the closed ball of radius `R` is at most the
-Laplace gap `μ.real univ - laplaceTransform μ x` divided by `1 - e^{-xR}`.
+/-- *A Markov tail bound through the Laplace transform.* For a finite measure on $`\mathbb{R}\ge0`
+and positive parameters {lean}`x` and {lean}`R`, the mass outside the closed ball of radius
+{lean}`R` is at most the Laplace gap {lean}`μ.real univ - laplaceTransform μ x` divided by
+$`1 - e^{-xR}`.
 
-This is Markov's inequality applied to the bounded coordinate `p ↦ 1 - e^{-xp}`, which is at
-least `1 - e^{-xR}` outside the ball. It is a tightness input rather than a decay rate in `R`:
-the denominator only tends to `1` as `R → ∞`, and it is the numerator, made small by taking `x`
-small, that does the work. -/
+This is Markov's inequality applied to the bounded coordinate $`p \mapsto 1 - e^{-xp}`, which is at
+least $`1 - e^{-xR}` outside the ball. It is a tightness input rather than a decay rate in
+{lean}`R`: the denominator only tends to $`1` as $`R \to \infty`, and it is the numerator, made
+small by taking {lean}`x` small, that does the work. -/
 theorem measure_compl_closedBall_le_sub_laplaceTransform_div
     (μ : Measure ℝ≥0) [IsFiniteMeasure μ]
     {x R : ℝ} (hx : 0 < x) (hR : 0 < R) :
@@ -200,7 +212,8 @@ theorem measure_compl_closedBall_le_sub_laplaceTransform_div
 
 /-! ## Easy direction: finite measures give completely monotone Laplace transforms -/
 
-/-- The Laplace transform of a finite measure on `ℝ≥0` is continuous on `[0, ∞)`. -/
+/-- The Laplace transform of a finite measure on $`\mathbb{R}\ge0` is continuous on $`[0, \infty)`.
+-/
 theorem continuousOn_Ici_laplaceTransform (μ : Measure ℝ≥0) [IsFiniteMeasure μ] :
     ContinuousOn (laplaceTransform μ) (Ici 0) := by
   -- Dominated convergence in the parameter `t`, with the constant `1` as an integrable
@@ -224,11 +237,11 @@ theorem continuousOn_Ici_laplaceTransform (μ : Measure ℝ≥0) [IsFiniteMeasur
   intro t _
   simp only [laplaceTransform_apply]
 
-/-- The `n`-th signed moment kernel integral attached to a Laplace transform.
+/-- The {lean}`n`-th signed moment kernel integral attached to a Laplace transform.
 
-When the Laplace kernel is integrable against `μ` at every positive parameter, this is the
-`n`-th ordinary derivative of `laplaceTransform μ` at each `0 < t`
-(`iteratedDeriv_laplaceTransform_eq_laplaceMomentTransform`). -/
+When the Laplace kernel is integrable against {lean}`μ` at every positive parameter, this is the
+{lean}`n`-th ordinary derivative of {lean}`laplaceTransform μ` at each $`0 < t`
+({forward}`TauCeti.iteratedDeriv_laplaceTransform_eq_laplaceMomentTransform`). -/
 private noncomputable def laplaceMomentTransform (μ : Measure ℝ≥0) (n : ℕ) (t : ℝ) : ℝ :=
   ∫ x : ℝ≥0, (-(x : ℝ)) ^ n * Real.exp (-(t * (x : ℝ))) ∂μ
 
@@ -269,8 +282,8 @@ private lemma integrable_neg_pow_mul_exp_neg_mul (μ : Measure ℝ≥0)
 
 
 
-/-- Differentiation of the signed Laplace moment kernels on `(0, ∞)`, supplied by Mathlib's
-moment-generating-function calculus through the bridge variable `p ↦ -p`. -/
+/-- Differentiation of the signed Laplace moment kernels on $`(0, \infty)`, supplied by Mathlib's
+moment-generating-function calculus through the bridge variable $`p \mapsto -p`. -/
 private lemma hasDerivAt_laplaceMomentTransform (μ : Measure ℝ≥0)
     (hint : ∀ t : ℝ, 0 < t → Integrable (fun p : ℝ≥0 => Real.exp (-(t * (p : ℝ)))) μ)
     (n : ℕ) {t : ℝ} (ht : 0 < t) :
@@ -316,8 +329,8 @@ private lemma norm_slope_neg_pow_mul_exp_neg_mul_le (n : ℕ) {y : ℝ} (hy : 0 
           simpa [hpow_abs] using mul_le_mul_of_nonneg_left hquot hpow_nonneg
     _ = (x : ℝ) ^ (n + 1) := by rw [pow_succ]
 
-/-- As `y` tends to `0` from the right, the integrals of the slopes at `0` of
-`z ↦ (-x) ^ n * exp (-(z * x))` tend to the `(n+1)`-st signed moment. -/
+/-- As $`y` tends to $`0` from the right, the integrals of the slopes at $`0` of
+$`z \mapsto (-x)^n \cdot \exp (-(z \cdot x))` tend to the $`(n+1)`-st signed moment. -/
 private lemma tendsto_integral_slope_neg_pow_mul_exp_neg_mul_at_zero (μ : Measure ℝ≥0) (n : ℕ)
     (hbound : Integrable (fun x : ℝ≥0 => (x : ℝ) ^ (n + 1)) μ) :
     Tendsto (fun y : ℝ => ∫ x : ℝ≥0,
@@ -342,9 +355,9 @@ private lemma tendsto_integral_slope_neg_pow_mul_exp_neg_mul_at_zero (μ : Measu
       simpa [K, pow_succ, mul_assoc, mul_comm, mul_left_comm] using hder.hasDerivWithinAt
     exact (hasDerivWithinAt_iff_tendsto_slope.mp hderiv)
 
-/-- One-sided differentiation under the integral at the endpoint `t = 0`: within `[0, ∞)` the
-`n`-th signed moment kernel integral has the `(n+1)`-st as derivative, provided all moments are
-finite. -/
+/-- One-sided differentiation under the integral at the endpoint $`t = 0`: within $`[0, \infty)` the
+{lean}`n`-th signed moment kernel integral has the $`(n+1)`-st as derivative, provided all moments
+are finite. -/
 private lemma hasDerivWithinAt_laplaceMomentTransform_zero (μ : Measure ℝ≥0)
     (hmom : ∀ n : ℕ, Integrable (fun x : ℝ≥0 => (x : ℝ) ^ n) μ) (n : ℕ) :
     HasDerivWithinAt (laplaceMomentTransform μ n) (laplaceMomentTransform μ (n + 1) 0)
@@ -385,9 +398,9 @@ private lemma hasDerivWithinAt_laplaceMomentTransform_zero (μ : Measure ℝ≥0
     simpa [laplaceMomentTransform] using hlim
   simpa [l] using Tendsto.congr' hslope.symm hlim'
 
-/-- Differentiation under the integral for signed Laplace moment kernels within `[0, ∞)`.
+/-- Differentiation under the integral for signed Laplace moment kernels within $`[0, \infty)`.
 
-At positive parameters this is the existing open-neighbourhood differentiation theorem; at `0`
+At positive parameters this is the existing open-neighbourhood differentiation theorem; at $`0`
 it is the one-sided dominated-convergence argument using the next moment as a bound. -/
 private lemma hasDerivWithinAt_laplaceMomentTransform_Ici (μ : Measure ℝ≥0)
     (hmom : ∀ n : ℕ, Integrable (fun x : ℝ≥0 => (x : ℝ) ^ n) μ)
@@ -402,8 +415,8 @@ private lemma hasDerivWithinAt_laplaceMomentTransform_Ici (μ : Measure ℝ≥0)
   subst t
   exact hasDerivWithinAt_laplaceMomentTransform_zero μ hmom n
 
-/-- The derivative within `[0, ∞)` of the `n`-th signed Laplace moment kernel is the next
-signed moment kernel. -/
+/-- The derivative within $`[0, \infty)` of the {lean}`n`-th signed Laplace moment kernel is the
+next signed moment kernel. -/
 private lemma derivWithin_laplaceMomentTransform_eq (μ : Measure ℝ≥0)
     (hmom : ∀ n : ℕ, Integrable (fun x : ℝ≥0 => (x : ℝ) ^ n) μ)
     (n : ℕ) {t : ℝ} (ht : 0 ≤ t) :
@@ -432,7 +445,7 @@ private lemma iteratedDerivWithin_laplaceTransform_eq_laplaceMomentTransform_Ici
               derivWithin_laplaceMomentTransform_eq μ hmom n ht
 
 /-- If all moments of the representing measure are finite, its Laplace transform is smooth on the
-closed half-line in the existing `iteratedDerivWithin` sense. -/
+closed half-line in the existing {name}`iteratedDerivWithin` sense. -/
 lemma contDiffOn_Ici_laplaceTransform_of_moments
     (μ : Measure ℝ≥0)
     (hmom : ∀ n : ℕ, Integrable (fun x : ℝ≥0 => (x : ℝ) ^ n) μ) :
@@ -449,7 +462,7 @@ lemma contDiffOn_Ici_laplaceTransform_of_moments
 
 
 /-- On the open half-line, the ordinary iterated derivatives of a finite-measure Laplace transform
-are the signed moment kernel integrals; this is Mathlib's `iteratedDeriv_mgf` through the
+are the signed moment kernel integrals; this is Mathlib's {name}`iteratedDeriv_mgf` through the
 bridge. -/
 private lemma iteratedDeriv_laplaceTransform_eq_laplaceMomentTransform
     (μ : Measure ℝ≥0)
@@ -461,7 +474,7 @@ private lemma iteratedDeriv_laplaceTransform_eq_laplaceMomentTransform
   simp only [laplaceMomentTransform, mul_neg]
 
 /-- A finite-measure Laplace transform is smooth on the open half-line: it is the
-moment-generating function of `p ↦ -p`, which is analytic on the interior of its
+moment-generating function of $`p \mapsto -p`, which is analytic on the interior of its
 integrability set. -/
 lemma contDiffOn_Ioi_laplaceTransform (μ : Measure ℝ≥0)
     (hint : ∀ t : ℝ, 0 < t → Integrable (fun p : ℝ≥0 => Real.exp (-(t * (p : ℝ)))) μ) :
@@ -470,7 +483,7 @@ lemma contDiffOn_Ioi_laplaceTransform (μ : Measure ℝ≥0)
   exact (analyticOnNhd_mgf.mono (Ioi_subset_interior_integrableExpSet μ hint)).contDiffOn
     isOpen_Ioi.uniqueDiffOn
 
-/-- Every finite-measure Laplace transform is completely monotone on `(0, ∞)`. -/
+/-- Every finite-measure Laplace transform is completely monotone on $`(0, \infty)`. -/
 theorem isCompletelyMonotoneOnIoi_laplaceTransform
     (μ : Measure ℝ≥0)
     (hint : ∀ t : ℝ, 0 < t → Integrable (fun p : ℝ≥0 => Real.exp (-(t * (p : ℝ)))) μ) :
@@ -480,7 +493,7 @@ theorem isCompletelyMonotoneOnIoi_laplaceTransform
   exact neg_one_pow_mul_laplaceMomentTransform_nonneg μ n t
 
 /-- The Laplace transform of a finite measure is completely monotone on the closed half-line, in the
-sense of `IsContinuousCompletelyMonotoneOnIoi`. -/
+sense of {name}`IsContinuousCompletelyMonotoneOnIoi`. -/
 theorem isContinuousCompletelyMonotoneOnIoi_laplaceTransform
     (μ : Measure ℝ≥0) [IsFiniteMeasure μ] :
     IsContinuousCompletelyMonotoneOnIoi (laplaceTransform μ) :=
@@ -489,7 +502,7 @@ theorem isContinuousCompletelyMonotoneOnIoi_laplaceTransform
       isCompletelyMonotoneOnIoi_laplaceTransform μ fun _ ht => integrable_exp_neg_mul μ ht.le⟩
 
 /-- Strong easy direction: with all moments finite, the Laplace transform satisfies the existing
-`IsCompletelyMonotone` predicate using derivatives within `[0, ∞)`. -/
+{name}`IsCompletelyMonotone` predicate using derivatives within $`[0, \infty)`. -/
 theorem isCompletelyMonotone_laplaceTransform_of_moments
     (μ : Measure ℝ≥0)
     (hmom : ∀ n : ℕ, Integrable (fun x : ℝ≥0 => (x : ℝ) ^ n) μ) :
@@ -506,8 +519,8 @@ half-line. -/
 def RepresentsLaplace (μ : Measure ℝ≥0) (f : ℝ → ℝ) : Prop :=
   IsFiniteMeasure μ ∧ ∀ t : ℝ, 0 ≤ t → f t = laplaceTransform μ t
 
-/-- `RepresentsLaplace μ f` unfolds to finiteness of `μ` and equality with the Laplace transform
-on the nonnegative half-line. -/
+/-- {lean}`RepresentsLaplace μ f` unfolds to finiteness of {lean}`μ` and equality with the Laplace
+transform on the nonnegative half-line. -/
 lemma representsLaplace_iff {f : ℝ → ℝ} {μ : Measure ℝ≥0} :
     RepresentsLaplace μ f ↔
       IsFiniteMeasure μ ∧ ∀ t : ℝ, 0 ≤ t → f t = laplaceTransform μ t :=
@@ -521,20 +534,21 @@ variable {f : ℝ → ℝ} {μ : Measure ℝ≥0}
 @[grind →]
 lemma isFiniteMeasure (h : RepresentsLaplace μ f) : IsFiniteMeasure μ := h.1
 
-/-- A representing measure has the advertised Laplace-transform values on `[0, ∞)`. -/
+/-- A representing measure has the advertised Laplace-transform values on $`[0, \infty)`. -/
 @[grind =>]
 lemma eq_laplaceTransform (h : RepresentsLaplace μ f) {t : ℝ} (ht : 0 ≤ t) :
     f t = laplaceTransform μ t :=
   h.2 t ht
 
-/-- A represented function's value at `0` is the total mass of the representing measure.
-(Not `@[simp]`: the left-hand side `f 0` has a variable head symbol.) -/
+/-- A represented function's value at $`0` is the total mass of the representing measure.
+(Not {attr}`@[simp]`: the left-hand side {lean}`f 0` has a variable head symbol.) -/
 lemma apply_zero (h : RepresentsLaplace μ f) : f 0 = μ.real univ := by
   have := h.isFiniteMeasure
   simpa [laplaceTransform_zero] using h.eq_laplaceTransform le_rfl
 
-/-- A represented function is continuous on `[0, ∞)` and completely monotone on `(0, ∞)`:
-the easy direction of the Hausdorff--Bernstein--Widder theorem, through the representation. -/
+/-- A represented function is continuous on $`[0, \infty)` and completely monotone on
+$`(0, \infty)`: the easy direction of the Hausdorff--Bernstein--Widder theorem, through the
+representation. -/
 lemma isContinuousCompletelyMonotoneOnIoi (h : RepresentsLaplace μ f) :
     IsContinuousCompletelyMonotoneOnIoi f := by
   have := h.isFiniteMeasure
@@ -542,7 +556,7 @@ lemma isContinuousCompletelyMonotoneOnIoi (h : RepresentsLaplace μ f) :
     h.eq_laplaceTransform ht
 
 /-- A representation transports along agreement on the nonnegative half-line: the predicate
-constrains `f` only there. -/
+constrains {lean}`f` only there. -/
 protected lemma congr {g : ℝ → ℝ} (hf : RepresentsLaplace μ f) (h : EqOn g f (Ici 0)) :
     RepresentsLaplace μ g :=
   ⟨hf.isFiniteMeasure, fun _ ht => (h (mem_Ici.mpr ht)).trans (hf.eq_laplaceTransform ht)⟩
@@ -557,7 +571,7 @@ protected lemma add {f g : ℝ → ℝ} {μ ν : Measure ℝ≥0}
   rw [Pi.add_apply, hf.eq_laplaceTransform ht, hg.eq_laplaceTransform ht,
     laplaceTransform_add_measure μ ν (integrable_exp_neg_mul μ ht) (integrable_exp_neg_mul ν ht)]
 
-/-- Scaling a representing measure by `c : ℝ≥0` represents the scaled function. -/
+/-- Scaling a representing measure by $`c : \mathbb{R}\ge0` represents the scaled function. -/
 protected lemma smul {f : ℝ → ℝ} {μ : Measure ℝ≥0} (c : ℝ≥0)
     (hf : RepresentsLaplace μ f) :
     RepresentsLaplace ((c : ℝ≥0∞) • μ) (fun t => (c : ℝ) * f t) := by
@@ -582,7 +596,7 @@ theorem toReal_laplaceTransformENN (μ : Measure ℝ≥0) (t : ℝ≥0) :
   exact (integral_eq_lintegral_of_nonneg_ae (.of_forall fun p => (Real.exp_pos _).le)
     (by fun_prop)).symm
 
-/-- **A finite measure is represented by its extended-real Laplace transform.** -/
+/-- *A finite measure is represented by its extended-real Laplace transform.* -/
 theorem representsLaplace_laplaceTransformENN (μ : Measure ℝ≥0) [IsFiniteMeasure μ] :
     RepresentsLaplace μ fun t : ℝ => (laplaceTransformENN μ t.toNNReal).toReal := by
   refine representsLaplace_iff.mpr ⟨inferInstance, fun t ht => ?_⟩
@@ -591,7 +605,7 @@ theorem representsLaplace_laplaceTransformENN (μ : Measure ℝ≥0) [IsFiniteMe
 namespace RepresentsLaplace
 
 /-- A representing measure's extended-real Laplace transform is obtained by applying
-`ENNReal.ofReal` to the represented function on `ℝ≥0`. -/
+{name}`ENNReal.ofReal` to the represented function on $`\mathbb{R}\ge0`. -/
 theorem laplaceTransformENN_eq (h : RepresentsLaplace μ f) (t : ℝ≥0) :
     laplaceTransformENN μ t = ENNReal.ofReal (f t) := by
   have := h.isFiniteMeasure
@@ -604,18 +618,18 @@ end RepresentsLaplace
 
 variable {f : ℝ → ℝ} {μ : Measure ℝ≥0}
 
-/-- A positive measure on `ℝ≥0` **represents `f` by its Laplace transform on `(0, ∞)`** if the
-exponential kernel `p ↦ e^{-tp}` is integrable against it for every `t > 0` and the resulting
-transform agrees with `f` there.
+/-- A positive measure on $`\mathbb{R}\ge0` *represents {lean}`f` by its Laplace transform on
+$`(0, \infty)`* if the exponential kernel $`p \mapsto e^{-tp}` is integrable against it for every
+$`t > 0` and the resulting transform agrees with {lean}`f` there.
 
-The measure is *not* required to be finite: that is the whole point of the open-half-line
+The measure is _not_ required to be finite: that is the whole point of the open-half-line
 statement, and the integrability clause is what takes over the role finiteness plays in
-`TauCeti.RepresentsLaplace`. -/
+{name}`TauCeti.RepresentsLaplace`. -/
 def RepresentsLaplaceOnIoi (μ : Measure ℝ≥0) (f : ℝ → ℝ) : Prop :=
   (∀ t : ℝ, 0 < t → Integrable (fun p : ℝ≥0 => Real.exp (-(t * (p : ℝ)))) μ) ∧
     ∀ t : ℝ, 0 < t → f t = laplaceTransform μ t
 
-/-- `RepresentsLaplaceOnIoi μ f` unfolds to integrability of the exponential kernel at every
+/-- {lean}`RepresentsLaplaceOnIoi μ f` unfolds to integrability of the exponential kernel at every
 positive parameter together with equality with the Laplace transform there. -/
 lemma representsLaplaceOnIoi_iff :
     RepresentsLaplaceOnIoi μ f ↔
@@ -630,11 +644,11 @@ parameters. -/
 lemma integrable (h : RepresentsLaplaceOnIoi μ f) {t : ℝ} (ht : 0 < t) :
     Integrable (fun p : ℝ≥0 => Real.exp (-(t * (p : ℝ)))) μ := h.1 t ht
 
-/-- A representing measure has the advertised Laplace-transform values on `(0, ∞)`. -/
+/-- A representing measure has the advertised Laplace-transform values on $`(0, \infty)`. -/
 lemma eq_laplaceTransform (h : RepresentsLaplaceOnIoi μ f) {t : ℝ} (ht : 0 < t) :
     f t = laplaceTransform μ t := h.2 t ht
 
-/-- A measure representing a function by its Laplace transform on `(0, ∞)` is sigma-finite. -/
+/-- A measure representing a function by its Laplace transform on $`(0, \infty)` is sigma-finite. -/
 lemma sigmaFinite (h : RepresentsLaplaceOnIoi μ f) : SigmaFinite μ := by
   have hint : Integrable (fun x : ℝ≥0 => Real.exp (-(x : ℝ))) μ := by
     simpa using h.integrable one_pos
@@ -650,7 +664,7 @@ lemma sigmaFinite (h : RepresentsLaplaceOnIoi μ f) : SigmaFinite μ := by
     exact exists_nat_ge x
 
 /-- A representation transports along agreement on the positive half-line: the predicate
-constrains `f` only there. -/
+constrains {lean}`f` only there. -/
 protected lemma congr {g : ℝ → ℝ} (hf : RepresentsLaplaceOnIoi μ f) (h : EqOn g f (Ioi 0)) :
     RepresentsLaplaceOnIoi μ g :=
   ⟨hf.1, fun _ ht => (h (mem_Ioi.mpr ht)).trans (hf.eq_laplaceTransform ht)⟩
@@ -664,7 +678,7 @@ protected lemma add {f g : ℝ → ℝ} {μ ν : Measure ℝ≥0}
   rw [Pi.add_apply, hf.eq_laplaceTransform ht, hg.eq_laplaceTransform ht,
     laplaceTransform_add_measure μ ν (hf.integrable ht) (hg.integrable ht)]
 
-/-- Scaling a representing measure by `c : ℝ≥0` represents the scaled function on the
+/-- Scaling a representing measure by $`c : \mathbb{R}\ge0` represents the scaled function on the
 positive half-line. -/
 protected lemma smul {f : ℝ → ℝ} {μ : Measure ℝ≥0} (c : ℝ≥0)
     (hf : RepresentsLaplaceOnIoi μ f) :
@@ -672,7 +686,7 @@ protected lemma smul {f : ℝ → ℝ} {μ : Measure ℝ≥0} (c : ℝ≥0)
   refine ⟨fun _ ht => (hf.integrable ht).smul_measure (by simp), fun t ht => ?_⟩
   rw [laplaceTransform_smul_measure, ENNReal.coe_toReal, ← hf.eq_laplaceTransform ht]
 
-/-- **Easy direction**: a represented function is completely monotone on `(0, ∞)`. -/
+/-- *Easy direction*: a represented function is completely monotone on $`(0, \infty)`. -/
 lemma isCompletelyMonotoneOnIoi (h : RepresentsLaplaceOnIoi μ f) :
     IsCompletelyMonotoneOnIoi f :=
   (isCompletelyMonotoneOnIoi_laplaceTransform μ h.1).congr fun _ ht => h.eq_laplaceTransform ht
@@ -685,7 +699,7 @@ lemma representsLaplaceOnIoi_zero :
   ⟨fun _ _ => by simp, fun _ _ => by simp⟩
 
 /-- A finite representing measure represents on the open half-line as well: the finiteness
-clause supplies the integrability clause, and `(0, ∞) ⊆ [0, ∞)`. -/
+clause supplies the integrability clause, and $`(0, \infty) \subseteq [0, \infty)`. -/
 lemma RepresentsLaplace.representsLaplaceOnIoi (h : RepresentsLaplace μ f) :
     RepresentsLaplaceOnIoi μ f := by
   have := h.isFiniteMeasure
@@ -695,7 +709,8 @@ lemma RepresentsLaplace.representsLaplaceOnIoi (h : RepresentsLaplace μ f) :
 lemma representsLaplace_zero : RepresentsLaplace (0 : Measure ℝ≥0) 0 :=
   ⟨inferInstance, fun t _ => by simp⟩
 
-/-- The Dirac mass at `x₀` represents the exponential kernel `t ↦ exp (-(t · x₀))`. -/
+/-- The Dirac mass at {lean}`x₀` represents the exponential kernel
+$`t \mapsto \exp (-(t \cdot x_0))`. -/
 lemma representsLaplace_dirac (x₀ : ℝ≥0) :
     RepresentsLaplace (Measure.dirac x₀) (fun t : ℝ => Real.exp (-(t * (x₀ : ℝ)))) := by
   refine ⟨inferInstance, fun t _ht => ?_⟩
@@ -703,9 +718,9 @@ lemma representsLaplace_dirac (x₀ : ℝ≥0) :
 
 /-! ## Uniqueness: finite measures are determined by their Laplace transforms -/
 
-/-- Finite measures on `ℝ≥0` are determined by the values of their Laplace transforms at the
-natural numbers alone; this is the transform-level form of
-`Measure.ext_of_forall_integral_exp_neg_natCast_mul_eq`. -/
+/-- Finite measures on $`\mathbb{R}\ge0` are determined by the values of their Laplace transforms at
+the natural numbers alone; this is the transform-level form of
+{name}`Measure.ext_of_forall_integral_exp_neg_natCast_mul_eq`. -/
 theorem Measure.ext_of_forall_laplaceTransform_natCast_eq
     {μ ν : Measure ℝ≥0} [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (h : ∀ n : ℕ, laplaceTransform μ n = laplaceTransform ν n) :

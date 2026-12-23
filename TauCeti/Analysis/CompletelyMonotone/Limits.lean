@@ -7,46 +7,49 @@ module
 
 public import TauCeti.Analysis.CompletelyMonotone.FiniteDifference.Laplace
 public import Mathlib.Analysis.Convex.Continuous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointwise limits of completely monotone functions
 
-Complete monotonicity on `(0, ∞)` is stable under pointwise convergence: no uniformity, no
+Complete monotonicity on $`(0, \infty)` is stable under pointwise convergence: no uniformity, no
 equicontinuity, and no smoothness of the limit need be assumed.  This file proves that closure
 property, completing the algebraic ones of
-`TauCeti.Analysis.CompletelyMonotone.OpenClosure`.
+{module -checked}`TauCeti.Analysis.CompletelyMonotone.OpenClosure`.
 
 The derivative form of the predicate is not visibly stable under pointwise limits — nothing says
 that the derivatives converge — so the proof passes through the finite-difference form
-`TauCeti.IsDifferenceCompletelyMonotone`, which is manifestly stable
-(`TauCeti.isDifferenceCompletelyMonotone_of_tendsto`), and comes back through the representation
-theorem of `TauCeti.Analysis.CompletelyMonotone.FiniteDifference.Laplace`.  That return trip needs
-the limit to be right-continuous at the left endpoint of the half-line it is stated on, and this
-is where the convexity of a completely monotone function is used: a pointwise limit of convex
-functions is convex, hence continuous on the *open* half-line, so every positive translate of the
-limit is right-continuous at `0`.  That convexity is
-`TauCeti.IsCompletelyMonotoneOnIoi.convexOn`.
+{name}`TauCeti.IsDifferenceCompletelyMonotone`, which is manifestly stable
+({name}`TauCeti.isDifferenceCompletelyMonotone_of_tendsto`), and comes back through the
+representation theorem of {module}`TauCeti.Analysis.CompletelyMonotone.FiniteDifference.Laplace`.
+That return trip needs the limit to be right-continuous at the left endpoint of the half-line it is
+stated on, and this is where the convexity of a completely monotone function is used: a pointwise
+limit of convex functions is convex, hence continuous on the _open_ half-line, so every positive
+translate of the limit is right-continuous at $`0`. That convexity is
+{name}`TauCeti.IsCompletelyMonotoneOnIoi.convexOn`.
 
-The open half-line is not a defect of the proof.  Complete monotonicity on the closed half-line is
-genuinely *not* closed under pointwise limits: the functions `t ↦ (1 + n t)⁻¹` are completely
-monotone on `[0, ∞)` and converge pointwise to the indicator of `{0}`, which is not even
-continuous.  What survives at the endpoint is exactly one extra hypothesis, right-continuity at
-`0`, and with it `TauCeti.IsContinuousCompletelyMonotoneOnIoi` is closed under pointwise limits
-too.
+The open half-line is not a defect of the proof. Complete monotonicity on the closed half-line is
+genuinely _not_ closed under pointwise limits: the functions $`t \mapsto (1 + n t)^{-1}` are
+completely monotone on $`[0, \infty)` and converge pointwise to the indicator of $`\{0\}`, which is
+not even continuous. What survives at the endpoint is exactly one extra hypothesis, right-continuity
+at $`0`, and with it {name}`TauCeti.IsContinuousCompletelyMonotoneOnIoi` is closed under pointwise
+limits too.
 
 ## Main declarations
 
-* `TauCeti.isCompletelyMonotoneOnIoi_of_tendsto`: **complete monotonicity on `(0, ∞)` is closed
-  under pointwise limits.**
-* `TauCeti.isContinuousCompletelyMonotoneOnIoi_of_tendsto`: the closed-half-line predicate is
-  closed under pointwise limits of functions completely monotone on `(0, ∞)`, given
-  right-continuity of the limit at `0`.
+* {forward}`TauCeti.isCompletelyMonotoneOnIoi_of_tendsto`: *complete monotonicity on $`(0, \infty)`
+  is closed under pointwise limits.*
+* {forward}`TauCeti.isContinuousCompletelyMonotoneOnIoi_of_tendsto`: the closed-half-line predicate
+  is closed under pointwise limits of functions completely monotone on $`(0, \infty)`, given
+  right-continuity of the limit at $`0`.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_
   (de Gruyter, 2nd ed. 2012), Corollary 1.7.
-* D. V. Widder, *The Laplace Transform* (Princeton, 1941), Chapter IV.
+* D. V. Widder, _The Laplace Transform_ (Princeton, 1941), Chapter IV.
 -/
 
 public section
@@ -58,13 +61,13 @@ namespace TauCeti
 
 variable {f : ℝ → ℝ}
 
-/-- **Complete monotonicity on `(0, ∞)` is closed under pointwise limits.**  A pointwise limit of
-functions completely monotone on `(0, ∞)` is completely monotone on `(0, ∞)`; in particular it is
-automatically `C^∞` there.
+/-- *Complete monotonicity on $`(0, \infty)` is closed under pointwise limits.* A pointwise limit of
+functions completely monotone on $`(0, \infty)` is completely monotone on $`(0, \infty)`; in
+particular it is automatically $`C^{\infty}` there.
 
 Nothing is assumed about the limit, and no uniformity is assumed about the convergence.  The
 closed half-line version is false, see the module docstring, and
-`TauCeti.isContinuousCompletelyMonotoneOnIoi_of_tendsto` for what replaces it. -/
+{forward}`TauCeti.isContinuousCompletelyMonotoneOnIoi_of_tendsto` for what replaces it. -/
 theorem isCompletelyMonotoneOnIoi_of_tendsto {ι : Type*} {L : Filter ι} [L.NeBot]
     {F : ι → ℝ → ℝ} (hF : ∀ᶠ i in L, IsCompletelyMonotoneOnIoi (F i))
     (hlim : ∀ u : ℝ, 0 < u → Tendsto (fun i => F i u) L (𝓝 (f u))) :
@@ -90,9 +93,9 @@ theorem isCompletelyMonotoneOnIoi_of_tendsto {ι : Type*} {L : Filter ι} [L.NeB
   exact (hdiff.isContinuousCompletelyMonotoneOnIoi hzero).isCompletelyMonotoneOnIoi
 
 /-- Complete monotonicity in the closed-half-line sense of
-`TauCeti.IsContinuousCompletelyMonotoneOnIoi` is closed under pointwise limits on `(0, ∞)`, once
-the limit is known to be right-continuous at the endpoint.  That extra hypothesis cannot be
-dropped: see the module docstring. -/
+{name}`TauCeti.IsContinuousCompletelyMonotoneOnIoi` is closed under pointwise limits on
+$`(0, \infty)`, once the limit is known to be right-continuous at the endpoint. That extra
+hypothesis cannot be dropped: see the module docstring. -/
 theorem isContinuousCompletelyMonotoneOnIoi_of_tendsto {ι : Type*} {L : Filter ι} [L.NeBot]
     {F : ι → ℝ → ℝ} (hF : ∀ᶠ i in L, IsCompletelyMonotoneOnIoi (F i))
     (hlim : ∀ u : ℝ, 0 < u → Tendsto (fun i => F i u) L (𝓝 (f u)))

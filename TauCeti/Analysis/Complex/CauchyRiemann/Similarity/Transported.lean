@@ -10,32 +10,43 @@ public import TauCeti.Analysis.Complex.Wirtinger.Similarity.Transported
 import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Complex.Conformal
 import TauCeti.Analysis.Sobolev.WeakDeriv.Bilinear.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Sobolev family of frames transports the complex structure
 
-Let `V` be a complex Banach space and `Ω ⊆ ℂ` open, and let `Φ : ℂ → V ≃L[ℝ] V` be a family of
-real-linear automorphisms which is continuous on `Ω` and has a weak derivative `DΦ ∈ Lᵖ_loc(Ω)`.
-Put `J = Φ i Φ⁻¹` (`TauCeti.transportedComplexStructure`) and
+Let $`V` be a complex Banach space and $`\Omega \subseteq \mathbb{C}` open, and let $`\Phi`, a map
+from $`\mathbb{C}` to the continuous $`\mathbb{R}`-linear equivalences of $`V`, be a family of
+real-linear automorphisms which is continuous on $`\Omega` and has a weak derivative
+$`D\Phi \in L^p_{\mathrm{loc}}(\Omega)`. Put $`J = \Phi i \Phi^{-1}`
+({name}`TauCeti.transportedComplexStructure`) and
 
-`C = -(∂_s Φ + J ∂_t Φ) Φ⁻¹`, with `∂_s Φ = DΦ · 1` and `∂_t Φ = DΦ · I`
+$`C = -(\partial_s \Phi + J \partial_t \Phi) \Phi^{-1}`, with $`\partial_s \Phi = D\Phi \cdot 1` and
+$`\partial_t \Phi = D\Phi \cdot I`
 
-(`TauCeti.transportedCoeff Φ DΦ`). Then `C` is locally `Lᵖ` when `Φ⁻¹` is also continuous on `Ω`
-(`TauCeti.memLpLoc_transportedCoeff_of_memLpLoc`), and for `p ≥ 2` every `ξ = Φ σ` with `σ`
-holomorphic is a weak solution of `∂_s ξ + J ∂_t ξ + C ξ = 0`
-(`TauCeti.isWeakLinearCauchyRiemannOn_transportedComplexStructure`). This extends the classical
-case of `TauCeti.Analysis.Complex.Wirtinger.Similarity.Transported`, where `Φ` is `C¹`,
-`DΦ = fderiv` and `C` is continuous, to Sobolev frames; both proofs rest on the pointwise identity
-`TauCeti.add_transportedComplexStructure_add_transportedCoeff_eq_zero`.
+({name}`TauCeti.transportedCoeff` applied to Φ and DΦ). Then $`C` is locally $`L^p` when
+$`\Phi^{-1}` is also continuous on $`\Omega`
+({forward}`TauCeti.memLpLoc_transportedCoeff_of_memLpLoc`), and for $`p \ge 2` every
+$`\xi = \Phi \sigma` with $`\sigma` holomorphic is a weak solution of
+$`\partial_s \xi + J \partial_t \xi + C \xi = 0`
+({forward}`TauCeti.isWeakLinearCauchyRiemannOn_transportedComplexStructure`). This extends the
+classical case of {module}`TauCeti.Analysis.Complex.Wirtinger.Similarity.Transported`, where $`\Phi`
+is $`C^1`, $`D\Phi = \operatorname{fderiv}` and $`C` is continuous, to Sobolev frames; both proofs
+rest on the pointwise identity
+{name}`TauCeti.add_transportedComplexStructure_add_transportedCoeff_eq_zero`.
 
 ## Main declarations
 
-* `TauCeti.memLpLoc_transportedCoeff_of_memLpLoc`: `C ∈ Lᵖ_loc` for `DΦ ∈ Lᵖ_loc`.
-* `TauCeti.isWeakLinearCauchyRiemannOn_transportedComplexStructure`: `Φ σ` is a weak solution.
+* {forward}`TauCeti.memLpLoc_transportedCoeff_of_memLpLoc`: $`C \in L^p_{\mathrm{loc}}` for
+  $`D\Phi \in L^p_{\mathrm{loc}}`.
+* {forward}`TauCeti.isWeakLinearCauchyRiemannOn_transportedComplexStructure`: $`\Phi \sigma` is a
+  weak solution.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 2.3 (Theorem 2.3.5, the Carleman similarity principle).
 -/
 
@@ -49,8 +60,9 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {Φ : ℂ → V ≃L[ℝ] V}
   {DΦ : ℂ → ℂ →L[ℝ] V →L[ℝ] V}
 
-/-- For a family `Φ` continuous on `Ω` with inverse continuous on `Ω` and a locally `Lᵖ`
-derivative field `DΦ`, the coefficient `C = -(DΦ · 1 + J (DΦ · I)) Φ⁻¹` is locally `Lᵖ`. -/
+/-- For a family {lean}`Φ` continuous on {lean}`Ω` with inverse continuous on {lean}`Ω` and a
+locally $`L^p` derivative field {lean}`DΦ`, the coefficient
+$`C = -(D\Phi \cdot 1 + J (D\Phi \cdot I)) \Phi^{-1}` is locally $`L^p`. -/
 theorem memLpLoc_transportedCoeff_of_memLpLoc {p : ℝ≥0∞} {Ω : Set ℂ}
     (hΦ : ContinuousOn (fun w ↦ (Φ w : V →L[ℝ] V)) Ω)
     (hΨ : ContinuousOn (fun w ↦ ((Φ w).symm : V →L[ℝ] V)) Ω) (hDΦ : MemLpLoc p Ω DΦ) :
@@ -65,11 +77,12 @@ theorem memLpLoc_transportedCoeff_of_memLpLoc {p : ℝ≥0∞} {Ω : Set ℂ}
 
 variable [CompleteSpace V]
 
-/-- **A Sobolev frame transports the complex structure.** Let `2 ≤ p ≤ ∞`, and let `Φ` be a
-family of real-linear automorphisms of a complex Banach space, continuous on an open set `Ω`,
-with weak derivative `DΦ ∈ Lᵖ_loc(Ω)`. For `J = Φ i Φ⁻¹` and
-`C = -(DΦ · 1 + J (DΦ · I)) Φ⁻¹`, every `ξ = Φ σ` with `σ` holomorphic on `Ω` is a weak solution
-of `∂_s ξ + J ∂_t ξ + C ξ = 0` on `Ω`. -/
+/-- *A Sobolev frame transports the complex structure.* Let $`2 \le p \le \infty`, and let {lean}`Φ`
+be a family of real-linear automorphisms of a complex Banach space, continuous on an open set
+{lean}`Ω`, with weak derivative $`D\Phi \in L^p_{\mathrm{loc}}(\Omega)`. For $`J = \Phi i \Phi^{-1}`
+and $`C = -(D\Phi \cdot 1 + J (D\Phi \cdot I)) \Phi^{-1}`, every $`\xi = \Phi \sigma` with {lean}`σ`
+holomorphic on {lean}`Ω` is a weak solution of $`\partial_s \xi + J \partial_t \xi + C \xi = 0` on
+{lean}`Ω`. -/
 theorem isWeakLinearCauchyRiemannOn_transportedComplexStructure {p : ℝ≥0∞} (hp : 2 ≤ p)
     {Ω : Opens ℂ} (hΦ : ContinuousOn (fun w ↦ (Φ w : V →L[ℝ] V)) Ω)
     (hDΦ : HasWeakFDerivOn volume Ω (fun w ↦ (Φ w : V →L[ℝ] V)) DΦ) (hDΦp : MemLpLoc p Ω DΦ)

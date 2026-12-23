@@ -13,6 +13,8 @@ public import TauCeti.Analysis.Complex.Conformal.Reflection.Arc
 public import TauCeti.Analysis.Complex.Conformal.Reflection.Corner
 public import TauCeti.Analysis.Complex.Conformal.Reflection.TotallyReal
 
+set_option doc.verso true
+
 /-!
 # Schwarz reflection
 

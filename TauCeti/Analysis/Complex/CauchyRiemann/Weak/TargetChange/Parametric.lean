@@ -11,15 +11,17 @@ import TauCeti.Analysis.Calculus.ContDiff.Slice
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.ParametricFDeriv
 
+set_option doc.verso true
+
 /-!
 # The weak Cauchy–Riemann equation in coordinates depending on the real parameter
 
-A local diffeomorphism `e : ℝ × W → ℝ × V` preserving the first coordinate gives a family
-of target parametrizations `e_s : W → V`. For a weak solution `u` in `V`, its coordinate
-expression is `w(z) = e_{Re z}⁻¹(u z)`. The endomorphism field is pulled back by the slice
-`e_{Re z}`. The new inhomogeneous term is the sum of the transported old term and the partial
-derivative of the inverse in the real parameter. The derivative in the imaginary direction
-does not differentiate the parameter.
+A local diffeomorphism $`e : \mathbb{R} \times W \to \mathbb{R} \times V` preserving the first
+coordinate gives a family of target parametrizations $`e_s : W \to V`. For a weak solution $`u` in
+$`V`, its coordinate expression is $`w(z) = e_{\operatorname{Re} z}^{-1}(u z)`. The endomorphism
+field is pulled back by the slice $`e_{\operatorname{Re} z}`. The new inhomogeneous term is the sum
+of the transported old term and the partial derivative of the inverse in the real parameter. The
+derivative in the imaginary direction does not differentiate the parameter.
 
 This is the change of coordinates used in boundary bootstrapping with a domain-dependent
 almost complex structure. The coefficients have joint regularity on arbitrary subsets of the
@@ -27,7 +29,7 @@ chart domain, including sets reaching the axis of a half-disc.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4 (proof of Theorem B.4.1).
 -/
 
@@ -42,9 +44,9 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   [NormedAddCommGroup W] [NormedSpace ℝ W]
   {e : OpenPartialHomeomorph (ℝ × W) (ℝ × V)}
 
-/-- Inhomogeneous term in the coordinates `w(z) = e_{Re z}⁻¹(u z)` of a parameter-preserving
-local diffeomorphism `e`. The derivative of the inverse is applied to `(1, η(z, u))`, so its
-spatial and parameter contributions are both included. -/
+/-- Inhomogeneous term in the coordinates $`w(z) = e_{\operatorname{Re} z}^{-1}(u z)` of a
+parameter-preserving local diffeomorphism {lean}`e`. The derivative of the inverse is applied to
+$`(1, \eta(z, u))`, so its spatial and parameter contributions are both included. -/
 def pullbackCauchyRiemannTerm (e : OpenPartialHomeomorph (ℝ × W) (ℝ × V))
     (η : ℂ → V → V) (z : ℂ) (w : W) : W :=
   (fderiv ℝ e.symm (e (z.re, w)) (1, η z (e (z.re, w)).2)).2
@@ -114,8 +116,8 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {e : OpenPartialHomeomorph (ℝ × W) (ℝ × V)}
 
 /-- The weak equation in a family of target coordinates indexed by the real part of the domain
-variable. This form applies to half-discs and uses the spatial slice of `e` for the endomorphism
-field, and the full inverse derivative for the inhomogeneous term. -/
+variable. This form applies to half-discs and uses the spatial slice of {lean}`e` for the
+endomorphism field, and the full inverse derivative for the inhomogeneous term. -/
 theorem IsWeakCauchyRiemannOn.slice_symm_comp_re [CompleteSpace W]
     (h : IsWeakCauchyRiemannOn p U J η u)
     (hfst : ∀ q ∈ e.source, (e q).1 = q.1)

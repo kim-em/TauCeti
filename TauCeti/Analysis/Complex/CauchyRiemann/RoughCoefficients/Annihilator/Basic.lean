@@ -14,59 +14,70 @@ import TauCeti.Analysis.Sobolev.Local.Morrey.Higher
 import TauCeti.Data.ENNReal.Holder
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Sobolev.WeakDeriv.IntegrationByParts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sobolev regularity of the annihilator of a real Cauchy–Riemann operator
 
-Let `Ω ⊆ ℂ` be open, write `z = s + i t`, and let `D φ = ∂_s φ + J ∂_t φ + S φ` be a real
-Cauchy–Riemann operator on maps `φ : Ω → V` into a finite-dimensional real vector space, with a
-field of complex structures `J` (`J² = -1`) and a zeroth-order coefficient `S`. A field `η`
-annihilating `D φ` for every test function `φ` is a weak solution of the adjoint equation
-`D* η = 0`. In Fredholm theory such fields are the elements of the cokernel of a Sobolev
-realization of `D`, and a priori they are only locally `L^q`. This file proves that they are as
-regular as the coefficients allow:
+Let $`\Omega \subseteq \mathbb{C}` be open, write $`z = s + i t`, and let
+$`D \varphi = \partial_s \varphi + J \partial_t \varphi + S \varphi` be a real Cauchy–Riemann
+operator on maps $`\varphi : \Omega \to V` into a finite-dimensional real vector space, with a field
+of complex structures $`J` ($`J^2 = -1`) and a zeroth-order coefficient $`S`. A field $`\eta`
+annihilating $`D \varphi` for every test function $`\varphi` is a weak solution of the adjoint
+equation $`D^* \eta = 0`. In Fredholm theory such fields are the elements of the cokernel of a
+Sobolev realization of $`D`, and a priori they are only locally $`L^q`. This file proves that they
+are as regular as the coefficients allow:
 
-* for Sobolev coefficients `J ∈ W^{1,p}_loc`, `S ∈ Lᵖ_loc` with `p > 2` and `J² = -1` a.e., a
-  vector field `η` in a real inner product space, paired with `D φ` by `∫ ⟪D φ, η⟫`, is in
-  `W^{1,r}_loc(Ω)` for every finite `r > 1` with `r ≤ p`
-  (`TauCeti.IsSobolevCRCoefficients.memWkpLoc_one_of_forall_integral_inner_eq_zero`), and in
-  `W^{k+1,q}_loc` when moreover `J ∈ W^{k+1,p}_loc` and `S ∈ W^{k,p}_loc`, for its own exponent
-  `q ≤ p` (`TauCeti.IsSobolevCRCoefficients.memWkpLoc_succ_of_forall_integral_inner_eq_zero`);
-* for a `C^{k+1}` field `J` and a `Cᵏ` field `S`, such a vector field is in `W^{k+1,r}_loc(Ω)` for
-  every finite `r` (`TauCeti.memWkpLoc_succ_of_forall_integral_inner_cauchyRiemann_eq_zero`);
-* the same holds for a covector field `η : Ω → V →L[ℝ] ℝ` on a finite-dimensional normed space,
-  paired with `D φ` by `∫ η(D φ)`
-  (`TauCeti.memWkpLoc_succ_of_forall_integral_apply_cauchyRiemann_eq_zero`). This form needs no
-  inner product on `V`. For `J ∈ C^{ℓ+1}` and `S ∈ C^ℓ`, `ℓ ≤ ∞`, such a covector field agrees
-  almost everywhere with a `C^ℓ` field
-  (`TauCeti.exists_contDiffOn_ae_eq_of_forall_integral_apply_cauchyRiemann_eq_zero`);
-* by duality, a locally `L^q` function `u` (`q > 1`) with a weak derivative that solves
-  `∂_s u + J ∂_t u + S u = 0` almost everywhere, for `J ∈ C^{ℓ+1}` and `S ∈ C^ℓ`, agrees almost
-  everywhere with a `C^ℓ` function
-  (`TauCeti.exists_contDiffOn_ae_eq_of_hasWeakFDerivOn_cauchyRiemann`): the field of evaluations
-  `z ↦ (ψ ↦ ψ (u z))` annihilates the transposed operator on covector test functions;
-* the adjoint equation `∫ η ((∂bar φ + Z φ)(1)) = 0` of an operator written with the complex
-  antilinear part of the derivative is the covector form for `J = i` and `S = 2 Z(·)(1)`
-  (`TauCeti.integral_apply_cauchyRiemann_eq_zero_of_integral_eq_zero`).
+* for Sobolev coefficients $`J \in W^{1,p}_{\mathrm{loc}}`, $`S \in L^p_{\mathrm{loc}}` with
+  $`p > 2` and $`J^2 = -1` a.e., a vector field $`\eta` in a real inner product space, paired with
+  $`D \varphi` by $`\int \langle D \varphi, \eta \rangle`, is in $`W^{1,r}_{\mathrm{loc}}(\Omega)`
+  for every finite $`r > 1` with $`r \le p`
+  ({forward}`TauCeti.IsSobolevCRCoefficients.memWkpLoc_one_of_forall_integral_inner_eq_zero`), and
+  in $`W^{k+1,q}_{\mathrm{loc}}` when moreover $`J \in W^{k+1,p}_{\mathrm{loc}}` and
+  $`S \in W^{k,p}_{\mathrm{loc}}`, for its own exponent $`q \le p`
+  ({forward}`TauCeti.IsSobolevCRCoefficients.memWkpLoc_succ_of_forall_integral_inner_eq_zero`);
+* for a $`C^{k+1}` field $`J` and a $`C^k` field $`S`, such a vector field is in
+  $`W^{k+1,r}_{\mathrm{loc}}(\Omega)` for every finite $`r`
+  ({forward}`TauCeti.memWkpLoc_succ_of_forall_integral_inner_cauchyRiemann_eq_zero`);
+* the same holds for a covector field
+  $`\eta \colon \Omega \to (V \to_{L[\mathbb{R}]} \mathbb{R})` on a finite-dimensional normed
+  space, paired with $`D \varphi` by $`\int \eta(D \varphi)`
+  ({forward}`TauCeti.memWkpLoc_succ_of_forall_integral_apply_cauchyRiemann_eq_zero`). This form
+  needs no inner product on $`V`. For $`J \in C^{\mathcal{l}+1}` and $`S \in C^{\mathcal{l}}`,
+  $`\mathcal{l} \le \infty`, such a covector field agrees almost everywhere with a
+  $`C^{\mathcal{l}}` field
+  ({forward}`TauCeti.exists_contDiffOn_ae_eq_of_forall_integral_apply_cauchyRiemann_eq_zero`);
+* by duality, a locally $`L^q` function $`u` ($`q > 1`) with a weak derivative that solves
+  $`\partial_s u + J \partial_t u + S u = 0` almost everywhere, for $`J \in C^{\mathcal{l}+1}` and
+  $`S \in C^{\mathcal{l}}`, agrees almost everywhere with a $`C^{\mathcal{l}}` function
+  ({forward}`TauCeti.exists_contDiffOn_ae_eq_of_hasWeakFDerivOn_cauchyRiemann`): the field of
+  evaluations $`z \mapsto (\psi \mapsto \psi(u(z)))` annihilates the transposed operator on covector
+  test functions;
+* the adjoint equation $`\int \eta((\partial\operatorname{bar}(\varphi) + Z(\varphi))(1)) = 0` of an
+  operator written with the complex antilinear part of the derivative is the covector form for
+  $`J = i` and $`S = 2 Z(\cdot)(1)`
+  ({forward}`TauCeti.integral_apply_cauchyRiemann_eq_zero_of_integral_eq_zero`).
 
-After the reflection `ρ(z) = -conj z`, an annihilator of `D` is a weak solution of a homogeneous
-real Cauchy–Riemann equation whose leading coefficient again squares to `-1`
-(`TauCeti.IsSobolevCRCoefficients.forall_integral_inner_eq_zero_iff`,
-`TauCeti.crReflectedAdjointCoeff_mul_self_eq_neg_one_iff`). Interior regularity of order one
-(`TauCeti.IsWeakCRSolution.memWkpLoc_one_of_le`) applies to it for Sobolev coefficients, and of
-higher order (`TauCeti.IsWeakCRSolution.memWkpLoc_succ`) for Sobolev coefficients of higher order:
-the reflected coefficients `J' = -(J ∘ ρ)ᵀ` and `S' = (S ∘ ρ)ᵀ - (∂_t J ∘ ρ)ᵀ` lose one derivative
-of `J`, which is why `J` needs one derivative more than `S`. For
-smooth coefficients the reflected coefficients `J'` and `S'` are `C^{k+1}` and `Cᵏ`, the
-annihilator is locally `Lᵖ` for every finite `p` by the first case, and interior regularity of
-every order (`TauCeti.IsWeakCRSolution.memWkpLoc_succ`) applies. The covector form follows from the
-vector form in a Euclidean model of `V`. By Morrey's embedding
-(`TauCeti.MemWkpLoc.exists_contDiffOn_ae_eq`), an annihilator for a `C^{k+1}` field `J` and a `Cᵏ`
-field `S` therefore agrees almost everywhere with a `Cᵏ` field.
+After the reflection $`\rho(z) = -\operatorname{conj}(z)`, an annihilator of $`D` is a weak solution
+of a homogeneous real Cauchy–Riemann equation whose leading coefficient again squares to $`-1`
+({name}`TauCeti.IsSobolevCRCoefficients.forall_integral_inner_eq_zero_iff`,
+{name}`TauCeti.crReflectedAdjointCoeff_mul_self_eq_neg_one_iff`). Interior regularity of order one
+({name}`TauCeti.IsWeakCRSolution.memWkpLoc_one_of_le`) applies to it for Sobolev coefficients, and
+of higher order ({name}`TauCeti.IsWeakCRSolution.memWkpLoc_succ`) for Sobolev coefficients of higher
+order: the reflected coefficients $`J' = -(J \circ \rho)^T` and
+$`S' = (S \circ \rho)^T - (\partial_t J \circ \rho)^T` lose one derivative of $`J`, which is why
+$`J` needs one derivative more than $`S`. For smooth coefficients the reflected coefficients $`J'`
+and $`S'` are $`C^{k+1}` and $`C^k`, the annihilator is locally $`L^p` for every finite $`p` by the
+first case, and interior regularity of every order ({name}`TauCeti.IsWeakCRSolution.memWkpLoc_succ`)
+applies. The covector form follows from the vector form in a Euclidean model of $`V`. By Morrey's
+embedding ({name}`TauCeti.MemWkpLoc.exists_contDiffOn_ae_eq`), an annihilator for a $`C^{k+1}` field
+$`J` and a $`C^k` field $`S` therefore agrees almost everywhere with a $`C^k` field.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4 (Proposition B.4.9) and Section 3.1 (the formal adjoint of a real Cauchy–Riemann
   operator).
 -/
@@ -80,8 +91,9 @@ open scoped InnerProductSpace Distributions ENNReal NNReal ComplexConjugate
 
 namespace TauCeti
 
-/-- `ρ(z) = -conj z` preserves Lebesgue measure, so `J² = -1` almost everywhere on `Ω` gives
-`J'² = -1` almost everywhere on any open `Ω'` that `ρ` maps into `Ω`. -/
+/-- $`\rho(z) = -\operatorname{conj}(z)` preserves Lebesgue measure, so $`J^2 = -1` almost
+everywhere on {lean}`Ω` gives $`J'^2 = -1` almost everywhere on any open {lean}`Ω'` that $`\rho`
+maps into {lean}`Ω`. -/
 private theorem ae_crReflectedAdjointCoeff_mul_self_eq_neg_one {V : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V] {Ω Ω' : Opens ℂ}
     {J : ℂ → V →L[ℝ] V} (hρ : MapsTo (fun z : ℂ ↦ -conj z) Ω' Ω)
@@ -94,12 +106,15 @@ private theorem ae_crReflectedAdjointCoeff_mul_self_eq_neg_one {V : Type*}
     ((ae_restrict_iff' Ω.isOpen.measurableSet).1 hJ2)] with z hz hzΩ'
   exact (crReflectedAdjointCoeff_mul_self_eq_neg_one_iff z).2 (hz (hρ hzΩ'))
 
-/-- **The annihilator of a real Cauchy–Riemann operator with Sobolev coefficients is
-`W^{1,r}_loc`.** Let `Ω ⊆ ℂ` be open, `V` a finite-dimensional real inner product space, and
-`(J, DJ, S)` Sobolev coefficients on `Ω` (`J ∈ W^{1,p}_loc` with weak derivative `DJ`,
-`S ∈ Lᵖ_loc`), with `p > 2` and `J² = -1` almost everywhere on `Ω`. If a locally `L^q` field
-`v` with `1/p + 1/q < 1` satisfies `∫ ⟪∂_s φ + J ∂_t φ + S φ, v⟫ = 0` for every test function
-`φ` on `Ω`, then `v ∈ W^{1,r}_loc(Ω)` for every finite `r > 1` with `r ≤ p`. -/
+/-- *The annihilator of a real Cauchy–Riemann operator with Sobolev coefficients is
+$`W^{1,r}_{\mathrm{loc}}`.* Let $`\Omega \subseteq \mathbb{C}` be open, {lean}`V` a
+finite-dimensional real inner product space, and {lean}`(J, DJ, S)` Sobolev coefficients on
+{lean}`Ω` ($`J \in W^{1,p}_{\mathrm{loc}}` with weak derivative {lean}`DJ`,
+$`S \in L^p_{\mathrm{loc}}`), with $`p > 2` and $`J^2 = -1` almost everywhere on {lean}`Ω`. If a
+locally $`L^q` field {lean}`v` with $`1/p + 1/q < 1` satisfies
+$`\int \langle \partial_s \varphi + J \partial_t \varphi + S \varphi, v \rangle = 0` for every test
+function $`\varphi` on {lean}`Ω`, then $`v \in W^{1,r}_{\mathrm{loc}}(\Omega)` for every finite
+$`r > 1` with $`r \le p`. -/
 theorem IsSobolevCRCoefficients.memWkpLoc_one_of_forall_integral_inner_eq_zero {V : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {Ω : Opens ℂ}
     {J S : ℂ → V →L[ℝ] V} {DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V} {p q r : ℝ≥0∞}
@@ -119,13 +134,16 @@ theorem IsSobolevCRCoefficients.memWkpLoc_one_of_forall_integral_inner_eq_zero {
   -- Reflecting back along `ρ`, using `ρ ∘ ρ = id`.
   simpa using hW.comp_neg_conj (U := (Ω : Set ℂ)) fun z hz ↦ by simpa [Ω'] using hz
 
-/-- **Higher regularity of the annihilator of a real Cauchy–Riemann operator with Sobolev
-coefficients.** Let `Ω ⊆ ℂ` be open, `V` a finite-dimensional real inner product space, and
-`(J, DJ, S)` Sobolev coefficients on `Ω` with finite `p > 2` and `J² = -1` almost everywhere on
-`Ω`. If moreover `J ∈ W^{k+1,p}_loc` and `S ∈ W^{k,p}_loc`, then a locally `L^q` field `v` with
-`1/p + 1/q < 1` and `q ≤ p` satisfying `∫ ⟪∂_s φ + J ∂_t φ + S φ, v⟫ = 0` for every test function
-`φ` on `Ω` is in `W^{k+1,q}_loc(Ω)`. For `k = 0` this is the case `r = q` of
-`TauCeti.IsSobolevCRCoefficients.memWkpLoc_one_of_forall_integral_inner_eq_zero`. -/
+/-- *Higher regularity of the annihilator of a real Cauchy–Riemann operator with Sobolev
+coefficients.* Let $`\Omega \subseteq \mathbb{C}` be open, {lean}`V` a finite-dimensional real inner
+product space, and {lean}`(J, DJ, S)` Sobolev coefficients on {lean}`Ω` with finite $`p > 2` and
+$`J^2 = -1` almost everywhere on {lean}`Ω`. If moreover $`J \in W^{k+1,p}_{\mathrm{loc}}` and
+$`S \in W^{k,p}_{\mathrm{loc}}`, then a locally $`L^q` field {lean}`v` with $`1/p + 1/q < 1` and
+$`q \le p` satisfying
+$`\int \langle \partial_s \varphi + J \partial_t \varphi + S \varphi, v \rangle = 0` for every test
+function $`\varphi` on {lean}`Ω` is in $`W^{k+1,q}_{\mathrm{loc}}(\Omega)`. For $`k = 0` this is the
+case $`r = q` of
+{name}`TauCeti.IsSobolevCRCoefficients.memWkpLoc_one_of_forall_integral_inner_eq_zero`. -/
 theorem IsSobolevCRCoefficients.memWkpLoc_succ_of_forall_integral_inner_eq_zero {V : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {Ω : Opens ℂ}
     {J S : ℂ → V →L[ℝ] V} {DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V} {p q : ℝ≥0} {k : ℕ}
@@ -149,11 +167,13 @@ theorem IsSobolevCRCoefficients.memWkpLoc_succ_of_forall_integral_inner_eq_zero 
   -- Reflecting back along `ρ`, using `ρ ∘ ρ = id`.
   simpa using hW.comp_neg_conj fun z hz ↦ by simpa [Ω'] using hz
 
-/-- **The annihilator of a real Cauchy–Riemann operator is `W^{k+1,r}_loc`.** Let `Ω ⊆ ℂ` be
-open, `V` a finite-dimensional real inner product space, `J` a `C^{k+1}` field of complex structures
-on `V` and `S` a `Cᵏ` field of endomorphisms over `Ω`. If a locally `L^q` field `v` (`q > 1`)
-satisfies `∫ ⟪∂_s φ + J ∂_t φ + S φ, v⟫ = 0` for every test function `φ` on `Ω`, then
-`v ∈ W^{k+1,r}_loc(Ω)` for every finite `r`. -/
+/-- *The annihilator of a real Cauchy–Riemann operator is $`W^{k+1,r}_{\mathrm{loc}}`.* Let
+$`\Omega \subseteq \mathbb{C}` be open, {lean}`V` a finite-dimensional real inner product space,
+{lean}`J` a $`C^{k+1}` field of complex structures on {lean}`V` and {lean}`S` a $`C^k` field of
+endomorphisms over {lean}`Ω`. If a locally $`L^q` field {lean}`v` ($`q > 1`) satisfies
+$`\int \langle \partial_s \varphi + J \partial_t \varphi + S \varphi, v \rangle = 0` for every test
+function $`\varphi` on {lean}`Ω`, then $`v \in W^{k+1,r}_{\mathrm{loc}}(\Omega)` for every finite
+{lean}`r`. -/
 theorem memWkpLoc_succ_of_forall_integral_inner_cauchyRiemann_eq_zero {V : Type*}
     [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {Ω : Opens ℂ}
     {J S : ℂ → V →L[ℝ] V} {k : ℕ} (hJ : ContDiffOn ℝ (k + 1) J Ω) (hS : ContDiffOn ℝ k S Ω)
@@ -185,11 +205,13 @@ theorem memWkpLoc_succ_of_forall_integral_inner_cauchyRiemann_eq_zero {V : Type*
       (hJ.memWkpLoc (by exact_mod_cast le_rfl)) (hS.memWkpLoc le_rfl) hvP h
   exact hW.mono_exponent hrP
 
-/-- **The annihilator of a real Cauchy–Riemann operator, for covector fields.** Let `Ω ⊆ ℂ` be
-open, `V` a finite-dimensional real normed space, `J` a `Cᵏ⁺¹` field of complex structures on `V`
-and `S` a `Cᵏ` field of endomorphisms over `Ω`. If a locally `L^q` covector field `η` (`q > 1`)
-satisfies `∫ η (∂_s φ + J ∂_t φ + S φ) = 0` for every test function `φ` on `Ω`, then
-`η ∈ W^{k+1,r}_loc(Ω)` for every finite `r`. -/
+/-- *The annihilator of a real Cauchy–Riemann operator, for covector fields.* Let
+$`\Omega \subseteq \mathbb{C}` be open, {lean}`V` a finite-dimensional real normed space, {lean}`J`
+a $`C^{k+1}` field of complex structures on {lean}`V` and {lean}`S` a $`C^k` field of endomorphisms
+over {lean}`Ω`. If a locally $`L^q` covector field {lean}`η` ($`q > 1`) satisfies
+$`\int \eta(\partial_s \varphi + J \partial_t \varphi + S \varphi) = 0` for every test function
+$`\varphi` on {lean}`Ω`, then $`\eta \in W^{k+1,r}_{\mathrm{loc}}(\Omega)` for every finite
+{lean}`r`. -/
 theorem memWkpLoc_succ_of_forall_integral_apply_cauchyRiemann_eq_zero {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {Ω : Opens ℂ}
     {J S : ℂ → V →L[ℝ] V} {k : ℕ} (hJ : ContDiffOn ℝ (k + 1) J Ω) (hS : ContDiffOn ℝ k S Ω)
@@ -222,11 +244,14 @@ theorem memWkpLoc_succ_of_forall_integral_apply_cauchyRiemann_eq_zero {V : Type*
     refine integral_congr_ae (Filter.Eventually.of_forall fun z ↦ ?_)
     simp [hT, P, Q, L.symm.comp_fderiv]
 
-/-- **Regularity of annihilators of a real Cauchy–Riemann operator.** Let `Ω ⊆ ℂ` be open, `V` a
-finite-dimensional real normed space, `ℓ ≤ ∞`, `J` a `C^{ℓ+1}` field of complex structures on `V`
-and `S` a `C^ℓ` field of endomorphisms over `Ω`. If a locally `L^q` covector field `η` (`q > 1`)
-satisfies `∫ η (∂_s φ + J ∂_t φ + S φ) = 0` for every test function `φ` on `Ω`, then `η` agrees
-almost everywhere on `Ω` with a `C^ℓ` covector field. -/
+/-- *Regularity of annihilators of a real Cauchy–Riemann operator.* Let
+$`\Omega \subseteq \mathbb{C}` be open, {lean}`V` a finite-dimensional real normed space,
+$`\mathcal{l} \le \infty`, {lean}`J` a $`C^{\mathcal{l}+1}` field of complex structures on {lean}`V`
+and {lean}`S` a $`C^{\mathcal{l}}` field of endomorphisms over {lean}`Ω`. If a locally $`L^q`
+covector field {lean}`η` ($`q > 1`) satisfies
+$`\int \eta(\partial_s \varphi + J \partial_t \varphi + S \varphi) = 0` for every test function
+$`\varphi` on {lean}`Ω`, then {lean}`η` agrees almost everywhere on {lean}`Ω` with a
+$`C^{\mathcal{l}}` covector field. -/
 theorem exists_contDiffOn_ae_eq_of_forall_integral_apply_cauchyRiemann_eq_zero {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {Ω : Opens ℂ}
     {J S : ℂ → V →L[ℝ] V} {ℓ : ℕ∞} (hJ : ContDiffOn ℝ ((ℓ + 1 : ℕ∞) : WithTop ℕ∞) J Ω)
@@ -251,9 +276,11 @@ theorem exists_contDiffOn_ae_eq_of_forall_integral_apply_cauchyRiemann_eq_zero {
 
 /-! ### Weak solutions of a real Cauchy–Riemann equation, by duality -/
 
-/-- **The transposed equation.** If `u` has weak derivative `Du` and solves
-`∂_s u + J ∂_t u + S u = 0` almost everywhere on `Ω`, for a `C¹` field `J`, then for every covector
-test function `ψ`, `∫ (∂_s ψ + Jᵀ ∂_t ψ + (∂_t J - S)ᵀ ψ)(u) = 0`, where `Aᵀ ψ = ψ ∘ A`. -/
+/-- *The transposed equation.* If {lean}`u` has weak derivative {lean}`Du` and solves
+$`\partial_s u + J \partial_t u + S u = 0` almost everywhere on {lean}`Ω`, for a $`C^1` field
+{lean}`J`, then for every covector test function {lean}`ψ`,
+$`\int (\partial_s \psi + J^T \partial_t \psi + (\partial_t J - S)^T \psi)(u) = 0`, where
+$`A^T \psi = \psi \circ A`. -/
 private theorem integral_apply_cauchyRiemann_transpose_eq_zero {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {Ω : Opens ℂ}
     {J S : ℂ → V →L[ℝ] V} (hJ : ContDiffOn ℝ 1 J Ω) {u : ℂ → V} {Du : ℂ → ℂ →L[ℝ] V}
@@ -312,16 +339,19 @@ private theorem integral_apply_cauchyRiemann_transpose_eq_zero {V : Type*}
         integral_congr_ae hS, integral_neg, integral_add hj₁ hj₂, h₁, h₂]
       ring
 
-/-- **Weak solutions of a real Cauchy–Riemann equation are regular at every exponent.** Let
-`Ω ⊆ ℂ` be open, `V` a finite-dimensional real normed space, `ℓ ≤ ∞`, `J` a `C^{ℓ+1}` field of
-complex structures on `V` and `S` a `C^ℓ` field of endomorphisms over `Ω`. If a locally `L^q`
-function `u` (`q > 1`) with weak derivative `Du` satisfies `∂_s u + J ∂_t u + S u = 0` almost
-everywhere on `Ω`, then `u` agrees almost everywhere on `Ω` with a `C^ℓ` function.
+/-- *Weak solutions of a real Cauchy–Riemann equation are regular at every exponent.* Let
+$`\Omega \subseteq \mathbb{C}` be open, {lean}`V` a finite-dimensional real normed space,
+$`\mathcal{l} \le \infty`, {lean}`J` a $`C^{\mathcal{l}+1}` field of complex structures on {lean}`V`
+and {lean}`S` a $`C^{\mathcal{l}}` field of endomorphisms over {lean}`Ω`. If a locally $`L^q`
+function {lean}`u` ($`q > 1`) with weak derivative {lean}`Du` satisfies
+$`\partial_s u + J \partial_t u + S u = 0` almost everywhere on {lean}`Ω`, then {lean}`u` agrees
+almost everywhere on {lean}`Ω` with a $`C^{\mathcal{l}}` function.
 
-Unlike the bootstrap for `IsWeakCauchyRiemannOn`, this needs no exponent above `2`. By weak
-integration by parts, the field of evaluations `z ↦ (ψ ↦ ψ (u z))` annihilates the transposed
-operator `∂_s ψ + Jᵀ ∂_t ψ + (∂_t J - S)ᵀ ψ` on covector test functions `ψ`, whose leading
-coefficient `Jᵀ` again squares to `-1`; so the regularity theorem for annihilators applies. -/
+Unlike the bootstrap for {name}`IsWeakCauchyRiemannOn`, this needs no exponent above $`2`. By weak
+integration by parts, the field of evaluations $`z \mapsto (\psi \mapsto \psi(u(z)))` annihilates
+the transposed operator $`\partial_s \psi + J^T \partial_t \psi + (\partial_t J - S)^T \psi` on
+covector test functions $`\psi`, whose leading coefficient $`J^T` again squares to $`-1`; so the
+regularity theorem for annihilators applies. -/
 theorem exists_contDiffOn_ae_eq_of_hasWeakFDerivOn_cauchyRiemann {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V] {Ω : Opens ℂ}
     {J S : ℂ → V →L[ℝ] V} {ℓ : ℕ∞} (hJ : ContDiffOn ℝ ((ℓ + 1 : ℕ∞) : WithTop ℕ∞) J Ω)
@@ -350,7 +380,7 @@ theorem exists_contDiffOn_ae_eq_of_hasWeakFDerivOn_cauchyRiemann {V : Type*}
   rw [← hz]
   exact (b.sum_repr (u z)).symm
 
-/-! ### The adjoint equation of an operator `∂bar + Z` -/
+/-! ### The adjoint equation of an operator $`\partial\operatorname{bar} + Z` -/
 
 section ComplexAntilinear
 
@@ -359,10 +389,12 @@ open ContinuousLinearMap (complexAntilinearPartL complexAntilinearPartL_apply_on
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedSpace ℂ F]
   [IsScalarTower ℝ ℂ F]
 
-/-- **The adjoint equation in planar form.** For a covector field `η`, a field `Z` of zeroth-order
-terms and a function `φ`, if `η` annihilates the value on `1` of `∂bar φ + Z φ` in integral, it
-annihilates `∂ₛφ + i ∂ₜφ + 2 Z(φ)(1)`, which is twice that value. This is the form of the adjoint
-equation for `J = i` and `S = 2 Z(·)(1)` taken by the planar regularity theorems. -/
+/-- *The adjoint equation in planar form.* For a covector field {lean}`η`, a field {lean}`Z` of
+zeroth-order terms and a function {lean}`φ`, if {lean}`η` annihilates the value on $`1` of
+$`\partial\operatorname{bar}(\varphi) + Z(\varphi)` in integral, it annihilates
+$`\partial_s\varphi + i \partial_t\varphi + 2 Z(\varphi)(1)`, which is twice that value. This is the
+form of the adjoint equation for $`J = i` and $`S = 2 Z(\cdot)(1)` taken by the planar regularity
+theorems. -/
 theorem integral_apply_cauchyRiemann_eq_zero_of_integral_eq_zero {η : ℂ → F →L[ℝ] ℝ}
     {Z : ℂ → F →L[ℝ] ℂ →L[ℝ] F} {φ : ℂ → F}
     (h : ∫ z, η z ((complexAntilinearPartL (fderiv ℝ φ z) + Z z (φ z)) 1) = 0) :

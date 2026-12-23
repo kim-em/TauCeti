@@ -9,63 +9,74 @@ public import TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.Weak
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
 import TauCeti.Analysis.Distribution.TestFunction.LinearEquiv
 import TauCeti.Analysis.Sobolev.Local.ChangeOfVariables
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The formal adjoint of a real Cauchy–Riemann operator as a Cauchy–Riemann operator
 
-Let `Ω ⊆ ℂ` be open, write `z = s + i t`, and let `V` be a real Hilbert space
-(finite-dimensional in the applications). The real Cauchy–Riemann operator
-`D φ = ∂_s φ + J ∂_t φ + S φ` with Sobolev coefficients has formal adjoint
-`D* η = -∂_s η - Jᵀ ∂_t η - (∂_t J)ᵀ η + Sᵀ η`, an operator of `∂`-type: the sign of `∂_s` is
-reversed. Precomposing with the reflection `ρ z = -conj z`, that is
-`(s, t) ↦ (-s, t)`, turns it back into an operator of the form `∂_s + J' ∂_t + S'`, with
+Let $`\Omega \subseteq \mathbb{C}` be open, write $`z = s + i t`, and let $`V` be a real Hilbert
+space (finite-dimensional in the applications). The real Cauchy–Riemann operator
+$`D \varphi = \partial_s \varphi + J \partial_t \varphi + S \varphi` with Sobolev coefficients has
+formal adjoint
+$`D^* \eta = -\partial_s \eta - J^T \partial_t \eta - (\partial_t J)^T \eta + S^T \eta`, an operator
+of $`\partial`-type: the sign of $`\partial_s` is reversed. Precomposing with the reflection
+$`\rho(z) = -\operatorname{conj}(z)`, that is $`(s, t) \mapsto (-s, t)`, turns it back into an
+operator of the form $`\partial_s + J' \partial_t + S'`, with
 
-* `J' z = -(J (ρ z))ᵀ`,
-* `S' z = (S (ρ z))ᵀ - (∂_t J (ρ z))ᵀ`,
-* `DJ' z v = -(DJ (ρ z) (ρ v))ᵀ`, the weak derivative of `J'` by the chain rule.
+* $`J' z = -(J (\rho z))^T`,
+* $`S'(z) = (S(\rho(z)))^T - (\partial_t J(\rho(z)))^T`,
+* $`DJ'(z, v) = -(DJ(\rho(z), \rho(v)))^T`, the weak derivative of $`J'` by the chain rule.
 
-The defining identity is `D'* (φ ∘ ρ) = (D φ) ∘ ρ` (`TauCeti.crFormalAdjoint_crReflectedAdjoint`):
-the term `-(∂_t J')ᵀ` of `D'*` is `∂_t J ∘ ρ`, and the correction `-(∂_t J)ᵀ` in `S'` cancels it.
-Since `ρ` preserves Lebesgue measure, a locally `L^q` field `η` satisfies
-`∫ ⟪D φ, η⟫ = ∫ ⟪φ, ζ⟫` for every test function `φ` on `Ω` exactly when `η ∘ ρ` is a weak
-solution of `D' (η ∘ ρ) = ζ ∘ ρ` on `ρ⁻¹ Ω` in the sense of `TauCeti.IsWeakCRSolution`. In
-particular an element annihilating the range of `D` on test functions is, after reflection, a weak
-solution of a homogeneous real Cauchy–Riemann equation with Sobolev coefficients. Interior
-regularity for such equations needs more than Sobolev coefficients: `V` finite-dimensional,
-`J'² = -1` (equivalent to `J² = -1` at the reflected point, by
-`TauCeti.crReflectedAdjointCoeff_mul_self_eq_neg_one_iff`) and exponent conditions such as
-`p > 2`. When these hold, that regularity theory applies to the reflected element. The reflection
-`ρ` preserves the closed upper half-plane, which is what makes it suitable for boundary problems
+The defining identity is $`D'^* (\varphi \circ \rho) = (D \varphi) \circ \rho`
+({forward}`TauCeti.crFormalAdjoint_crReflectedAdjoint`): the term $`-(\partial_t J')^T` of $`D'^*`
+is $`\partial_t J \circ \rho`, and the correction $`-(\partial_t J)^T` in $`S'` cancels it. Since
+$`\rho` preserves Lebesgue measure, a locally $`L^q` field $`\eta` satisfies
+$`\int \langle D \varphi, \eta \rangle = \int \langle \varphi, \zeta \rangle` for every test
+function $`\varphi` on $`\Omega` exactly when $`\eta \circ \rho` is a weak solution of
+$`D' (\eta \circ \rho) = \zeta \circ \rho` on $`\rho^{-1} \Omega` in the sense of
+{name}`TauCeti.IsWeakCRSolution`. In particular an element annihilating the range of $`D` on test
+functions is, after reflection, a weak solution of a homogeneous real Cauchy–Riemann equation with
+Sobolev coefficients. Interior regularity for such equations needs more than Sobolev coefficients:
+$`V` finite-dimensional, $`J'^2 = -1` (equivalent to $`J^2 = -1` at the reflected point, by
+{forward}`TauCeti.crReflectedAdjointCoeff_mul_self_eq_neg_one_iff`) and exponent conditions such as
+$`p > 2`. When these hold, that regularity theory applies to the reflected element. The reflection
+$`\rho` preserves the closed upper half-plane, which is what makes it suitable for boundary problems
 as well.
 
 ## Main declarations
 
-* `TauCeti.crReflectedAdjointCoeff`, `TauCeti.crReflectedAdjointDeriv`,
-  `TauCeti.crReflectedAdjointZeroth`: the coefficients `J'`, `DJ'` and `S'`.
-* `TauCeti.fderiv_crReflectedAdjointCoeff`: `DJ'` is the derivative of `J'` when `DJ` is that
-  of `J`; `TauCeti.crReflectedAdjointCoeff_crReflectedAdjointCoeff` and its companions: the
-  reflected adjoint is an involution on coefficient triples.
-* `TauCeti.crFormalAdjoint_crReflectedAdjoint`: `D'* (φ ∘ ρ) = (D φ) ∘ ρ`.
-* `TauCeti.HasWeakFDerivOn.crReflectedAdjoint`, `TauCeti.MemWkpLoc.crReflectedAdjointCoeff`,
-  `ContDiffOn.crReflectedAdjointCoeff` and their analogues for `DJ'` and `S'`: weak derivatives,
-  local Sobolev classes of every order and smoothness transfer to the reflected coefficients.
-* `TauCeti.IsSobolevCRCoefficients.crReflectedAdjoint`: Sobolev coefficients transfer to
-  `(J', DJ', S')` on every open set mapped into `Ω` by `ρ`.
-* `TauCeti.crReflectedAdjointCoeff_mul_self_eq_neg_one_iff`: `J'² = -1` exactly when
-  `J² = -1` at the reflected point; `TauCeti.crReflectedAdjointCoeff_eq_of_adjoint_mul_self`:
-  `J' = J ∘ ρ` for orthogonal complex structures `J`.
+* {forward}`TauCeti.crReflectedAdjointCoeff`, {forward}`TauCeti.crReflectedAdjointDeriv`,
+  {forward}`TauCeti.crReflectedAdjointZeroth`: the coefficients $`J'`, $`DJ'` and $`S'`.
+* {forward}`TauCeti.fderiv_crReflectedAdjointCoeff`: $`DJ'` is the derivative of $`J'` when $`DJ` is
+  that of $`J`; {forward}`TauCeti.crReflectedAdjointCoeff_crReflectedAdjointCoeff` and its
+  companions: the reflected adjoint is an involution on coefficient triples.
+* {forward}`TauCeti.crFormalAdjoint_crReflectedAdjoint`:
+  $`D'^* (\varphi \circ \rho) = (D \varphi) \circ \rho`.
+* {forward}`TauCeti.HasWeakFDerivOn.crReflectedAdjoint`,
+  {forward}`TauCeti.MemWkpLoc.crReflectedAdjointCoeff`,
+  {forward}`ContDiffOn.crReflectedAdjointCoeff` and their analogues for $`DJ'` and $`S'`: weak
+  derivatives, local Sobolev classes of every order and smoothness transfer to the reflected
+  coefficients.
+* {forward}`TauCeti.IsSobolevCRCoefficients.crReflectedAdjoint`: Sobolev coefficients transfer to
+  $`(J', DJ', S')` on every open set mapped into $`\Omega` by $`\rho`.
+* {forward}`TauCeti.crReflectedAdjointCoeff_mul_self_eq_neg_one_iff`: $`J'^2 = -1` exactly when
+  $`J^2 = -1` at the reflected point;
+  {forward}`TauCeti.crReflectedAdjointCoeff_eq_of_adjoint_mul_self`: $`J' = J \circ \rho` for
+  orthogonal complex structures $`J`.
 * The weak equation for the adjoint, after reflection:
-  `IsSobolevCRCoefficients.forall_integral_inner_eq_iff_isWeakCRSolution_crReflectedAdjoint`;
-  `TauCeti.IsSobolevCRCoefficients.forall_integral_inner_eq_zero_iff` is its homogeneous case,
-  the annihilator of the range.
-* `TauCeti.crReflectedAdjointCoeff_mul_I`,
-  `TauCeti.integral_inner_fderiv_add_I_mul_fderiv_conj_eq_zero`: for
-  `J = i` the reflected coefficient is `i` again, and `η = conj` annihilates the range of
-  `∂_s + i ∂_t`, since `η ∘ ρ = -id` is holomorphic.
+  {forward (full := TauCeti.IsSobolevCRCoefficients.forall_integral_inner_eq_iff_isWeakCRSolution_crReflectedAdjoint)}`IsSobolevCRCoefficients.forall_integral_inner_eq_iff_isWeakCRSolution_crReflectedAdjoint`;
+  {forward}`TauCeti.IsSobolevCRCoefficients.forall_integral_inner_eq_zero_iff` is its homogeneous
+  case, the annihilator of the range.
+* {forward}`TauCeti.crReflectedAdjointCoeff_mul_I`,
+  {forward}`TauCeti.integral_inner_fderiv_add_I_mul_fderiv_conj_eq_zero`: for $`J = i` the reflected
+  coefficient is $`i` again, and $`\eta = \operatorname{conj}` annihilates the range of
+  $`\partial_s + i \partial_t`, since $`\eta \circ \rho = -id` is holomorphic.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1 and the proof of Theorem C.2.3.
 -/
 
@@ -82,7 +93,7 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteS
 
 local notation "ρ" => Complex.negConjLIE.toContinuousLinearEquiv
 
-/-- The Hilbert adjoint on `V →L[ℝ] V`, as a real-linear equivalence. -/
+/-- The Hilbert adjoint on {lean}`V →L[ℝ] V`, as a real-linear equivalence. -/
 private def adjointCLE : (V →L[ℝ] V) ≃L[ℝ] V →L[ℝ] V :=
   (ContinuousLinearMap.adjoint (𝕜 := ℝ) (E := V) (F := V)).toContinuousLinearEquiv
 
@@ -90,28 +101,29 @@ private theorem adjointCLE_apply (A : V →L[ℝ] V) :
     adjointCLE A = ContinuousLinearMap.adjoint A := by
   simp [adjointCLE]
 
-/-- The reflection `z ↦ -conj z` preserves Lebesgue integrals. -/
+/-- The reflection {lean}`fun z : ℂ ↦ -conj z` preserves Lebesgue integrals. -/
 private theorem integral_comp_negConj {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (g : ℂ → E) : ∫ z, g (-conj z) = ∫ z, g z := by
   simpa using Complex.setIntegral_preimage_negConj g Set.univ
 
 /-! ### The reflected adjoint coefficients -/
 
-/-- The coefficient `J' z = -(J (-conj z))ᵀ` of the reflected formal adjoint of
-`∂_s + J ∂_t + S`, with `ᵀ` the Hilbert adjoint. -/
+/-- The coefficient $`J'(z) = -(J(-\operatorname{conj}(z)))^T` of the reflected formal adjoint of
+$`\partial_s + J \partial_t + S`, with $`{}^T` the Hilbert adjoint. -/
 def crReflectedAdjointCoeff (J : ℂ → V →L[ℝ] V) (z : ℂ) : V →L[ℝ] V :=
   -ContinuousLinearMap.adjoint (J (-conj z))
 
-/-- The weak derivative `DJ' z v = -(DJ (-conj z) (-conj v))ᵀ` of the reflected adjoint
-coefficient `TauCeti.crReflectedAdjointCoeff J`, by the chain rule from a weak derivative `DJ` of
-`J`. -/
+/-- The weak derivative $`DJ'(z, v) = -(DJ(-\operatorname{conj}(z), -\operatorname{conj}(v)))^T` of
+the reflected adjoint coefficient {name}`TauCeti.crReflectedAdjointCoeff` of $`J`, by the chain rule
+from a weak derivative {lean}`DJ` of $`J`. -/
 def crReflectedAdjointDeriv (DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V) (z : ℂ) : ℂ →L[ℝ] V →L[ℝ] V :=
   -((adjointCLE (V := V) : (V →L[ℝ] V) →L[ℝ] V →L[ℝ] V).comp
     ((DJ (-conj z)).comp (ρ : ℂ →L[ℝ] ℂ)))
 
-/-- The zeroth-order coefficient `S' z = (S (-conj z))ᵀ - (DJ (-conj z) I)ᵀ` of the reflected
-formal adjoint of `∂_s + J ∂_t + S`. The second term cancels the derivative of `J'` in the formal
-adjoint of `∂_s + J' ∂_t + S'`. -/
+/-- The zeroth-order coefficient
+$`S'(z) = (S(-\operatorname{conj}(z)))^T - (DJ(-\operatorname{conj}(z), I))^T` of the reflected
+formal adjoint of $`\partial_s + J \partial_t + S`. The second term cancels the derivative of $`J'`
+in the formal adjoint of $`\partial_s + J' \partial_t + S'`. -/
 def crReflectedAdjointZeroth (DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V) (S : ℂ → V →L[ℝ] V) (z : ℂ) :
     V →L[ℝ] V :=
   ContinuousLinearMap.adjoint (S (-conj z)) - ContinuousLinearMap.adjoint (DJ (-conj z) I)
@@ -128,13 +140,13 @@ theorem crReflectedAdjointZeroth_apply (z : ℂ) :
       ContinuousLinearMap.adjoint (S (-conj z)) - ContinuousLinearMap.adjoint (DJ (-conj z) I) :=
   (rfl)
 
-/-- `J'` is `J` precomposed with the reflection and postcomposed with the negated adjoint. -/
+/-- $`J'` is {lean}`J` precomposed with the reflection and postcomposed with the negated adjoint. -/
 private theorem crReflectedAdjointCoeff_eq_comp (J : ℂ → V →L[ℝ] V) :
     crReflectedAdjointCoeff J = fun z => -adjointCLE (J (ρ z)) := by
   funext z
   simp [crReflectedAdjointCoeff_apply, adjointCLE_apply]
 
-/-- `DJ'` is `DJ` precomposed with the reflection in both arguments and postcomposed with the
+/-- $`DJ'` is {lean}`DJ` precomposed with the reflection in both arguments and postcomposed with the
 negated adjoint. -/
 private theorem crReflectedAdjointDeriv_eq_comp (DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V) :
     crReflectedAdjointDeriv DJ = fun z =>
@@ -144,7 +156,8 @@ private theorem crReflectedAdjointDeriv_eq_comp (DJ : ℂ → ℂ →L[ℝ] V �
   ext v : 1
   simp [crReflectedAdjointDeriv_apply, adjointCLE_apply]
 
-/-- `S'` is assembled from `S` and `DJ` precomposed with the reflection and the adjoint. -/
+/-- $`S'` is assembled from {lean}`S` and {lean}`DJ` precomposed with the reflection and the
+adjoint. -/
 private theorem crReflectedAdjointZeroth_eq_comp (DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V)
     (S : ℂ → V →L[ℝ] V) :
     crReflectedAdjointZeroth DJ S = fun z =>
@@ -170,14 +183,14 @@ theorem crReflectedAdjointZeroth_zero :
   funext z
   simp [crReflectedAdjointZeroth_apply]
 
-/-- Reflecting the adjoint twice recovers the coefficient: `J'' = J`. -/
+/-- Reflecting the adjoint twice recovers the coefficient: $`J'' = J`. -/
 @[simp]
 theorem crReflectedAdjointCoeff_crReflectedAdjointCoeff (J : ℂ → V →L[ℝ] V) :
     crReflectedAdjointCoeff (crReflectedAdjointCoeff J) = J := by
   funext z
   simp [crReflectedAdjointCoeff_apply]
 
-/-- Reflecting the adjoint twice recovers the derivative: `DJ'' = DJ`. -/
+/-- Reflecting the adjoint twice recovers the derivative: $`DJ'' = DJ`. -/
 @[simp]
 theorem crReflectedAdjointDeriv_crReflectedAdjointDeriv (DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V) :
     crReflectedAdjointDeriv (crReflectedAdjointDeriv DJ) = DJ := by
@@ -185,8 +198,8 @@ theorem crReflectedAdjointDeriv_crReflectedAdjointDeriv (DJ : ℂ → ℂ →L[�
   ext v : 1
   simp [crReflectedAdjointDeriv_apply]
 
-/-- Reflecting the adjoint twice recovers the zeroth-order coefficient: `S'' = S`, the two
-corrections by `∂_t J` cancelling. -/
+/-- Reflecting the adjoint twice recovers the zeroth-order coefficient: $`S'' = S`, the two
+corrections by $`\partial_t J` cancelling. -/
 @[simp]
 theorem crReflectedAdjointZeroth_crReflectedAdjointDeriv_crReflectedAdjointZeroth
     (DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V) (S : ℂ → V →L[ℝ] V) :
@@ -194,8 +207,8 @@ theorem crReflectedAdjointZeroth_crReflectedAdjointDeriv_crReflectedAdjointZerot
   funext z
   simp [crReflectedAdjointZeroth_apply, crReflectedAdjointDeriv_apply]
 
-/-- The reflected adjoint derivative of the Fréchet derivative of `J` is the Fréchet derivative of
-the reflected adjoint coefficient. -/
+/-- The reflected adjoint derivative of the Fréchet derivative of {lean}`J` is the Fréchet
+derivative of the reflected adjoint coefficient. -/
 theorem fderiv_crReflectedAdjointCoeff (J : ℂ → V →L[ℝ] V) :
     fderiv ℝ (crReflectedAdjointCoeff J) = crReflectedAdjointDeriv (fderiv ℝ J) := by
   have h : crReflectedAdjointCoeff J =
@@ -207,9 +220,10 @@ theorem fderiv_crReflectedAdjointCoeff (J : ℂ → V →L[ℝ] V) :
   ext v : 1
   simp
 
-/-- **The reflected adjoint identity.** The formal adjoint of `∂_s + J' ∂_t + S'` applied to
-`φ ∘ ρ`, with `ρ z = -conj z`, is `(∂_s φ + J ∂_t φ + S φ) ∘ ρ`. This holds for every
-`φ : ℂ → V` and arbitrary coefficient fields. -/
+/-- *The reflected adjoint identity.* The formal adjoint of $`\partial_s + J' \partial_t + S'`
+applied to $`\varphi \circ \rho`, with {lean}`ρ z = -conj z`, is
+$`(\partial_s \varphi + J \partial_t \varphi + S \varphi) \circ \rho`. This holds for every
+$`\varphi : \mathbb{C} \to V` and arbitrary coefficient fields. -/
 @[simp]
 theorem crFormalAdjoint_crReflectedAdjoint (φ : ℂ → V) (z : ℂ) :
     crFormalAdjoint (crReflectedAdjointCoeff J) (crReflectedAdjointDeriv DJ)
@@ -226,9 +240,10 @@ theorem crFormalAdjoint_crReflectedAdjoint (φ : ℂ → V) (z : ℂ) :
     ContinuousLinearMap.adjoint_adjoint, conj_I, map_one, neg_neg, neg_apply, sub_apply]
   abel
 
-/-- The integral form of `TauCeti.crFormalAdjoint_crReflectedAdjoint`: since `ρ z = -conj z`
-preserves Lebesgue measure, pairing the reflected adjoint of `φ ∘ ρ` with `η ∘ ρ` integrates to
-the pairing of `∂_s φ + J ∂_t φ + S φ` with `η`. -/
+/-- The integral form of {name}`TauCeti.crFormalAdjoint_crReflectedAdjoint`: since
+{forward_lean}`ρ z = -conj z` preserves Lebesgue measure, pairing the reflected adjoint of
+$`\varphi \circ \rho` with $`\eta \circ \rho` integrates to the pairing of
+$`\partial_s \varphi + J \partial_t \varphi + S \varphi` with {lean}`η`. -/
 theorem integral_inner_crFormalAdjoint_crReflectedAdjoint (φ η : ℂ → V) :
     ∫ z, ⟪crFormalAdjoint (crReflectedAdjointCoeff J) (crReflectedAdjointDeriv DJ)
         (crReflectedAdjointZeroth DJ S) (fun z => φ (-conj z)) z, η (-conj z)⟫_ℝ =
@@ -238,7 +253,7 @@ theorem integral_inner_crFormalAdjoint_crReflectedAdjoint (φ η : ℂ → V) :
 
 /-! ### Algebraic properties of the reflected coefficient -/
 
-/-- `J'² = -1` at `z` exactly when `J² = -1` at the reflected point `-conj z`. -/
+/-- $`J'^2 = -1` at {lean}`z` exactly when $`J^2 = -1` at the reflected point {lean}`-conj z`. -/
 @[simp]
 theorem crReflectedAdjointCoeff_mul_self_eq_neg_one_iff (z : ℂ) :
     crReflectedAdjointCoeff J z * crReflectedAdjointCoeff J z = -1 ↔
@@ -248,8 +263,8 @@ theorem crReflectedAdjointCoeff_mul_self_eq_neg_one_iff (z : ℂ) :
     ← ContinuousLinearMap.adjoint_comp, ContinuousLinearMap.one_def,
     ContinuousLinearMap.adjoint_id]
 
-/-- For an orthogonal complex structure, `J' = J ∘ ρ`: if `J (-conj z)` squares to `-1` and is
-orthogonal, then its negative adjoint is itself. -/
+/-- For an orthogonal complex structure, $`J' = J \circ \rho`: if {lean}`J (-conj z)` squares to
+$`-1` and is orthogonal, then its negative adjoint is itself. -/
 theorem crReflectedAdjointCoeff_eq_of_adjoint_mul_self {z : ℂ}
     (h₂ : J (-conj z) * J (-conj z) = -1)
     (ho : ContinuousLinearMap.adjoint (J (-conj z)) * J (-conj z) = 1) :
@@ -262,9 +277,9 @@ theorem crReflectedAdjointCoeff_eq_of_adjoint_mul_self {z : ℂ}
 
 /-! ### Sobolev coefficients -/
 
-/-- Weak derivatives transfer to the reflected adjoint coefficients: if `DJ` is a weak derivative
-of `J` on `Ω` and `ρ z = -conj z` maps `Ω'` into `Ω`, then `DJ'` is a weak derivative of `J'` on
-`Ω'`. -/
+/-- Weak derivatives transfer to the reflected adjoint coefficients: if {lean}`DJ` is a weak
+derivative of {lean}`J` on {lean}`Ω` and {forward_lean}`ρ z = -conj z` maps {lean}`Ω'` into
+{lean}`Ω`, then $`DJ'` is a weak derivative of $`J'` on {lean}`Ω'`. -/
 theorem HasWeakFDerivOn.crReflectedAdjoint (hJ : HasWeakFDerivOn volume Ω J DJ)
     (hΩ : MapsTo (fun z : ℂ => -conj z) Ω' Ω) :
     HasWeakFDerivOn volume Ω' (crReflectedAdjointCoeff J) (crReflectedAdjointDeriv DJ) := by
@@ -273,9 +288,10 @@ theorem HasWeakFDerivOn.crReflectedAdjoint (hJ : HasWeakFDerivOn volume Ω J DJ)
     (by simpa using hΩ)).clm_comp
     (-(adjointCLE (V := V) : (V →L[ℝ] V) →L[ℝ] V →L[ℝ] V))
 
-/-- Local Sobolev classes of every order transfer to the reflected adjoint coefficient: if `J` lies
-in `MemWkpLoc p U k` and `ρ z = -conj z` maps `U'` into `U`, then `J'` lies in
-`MemWkpLoc p U' k`. -/
+/-- Local Sobolev classes of every order transfer to the reflected adjoint coefficient: if
+{lean}`MemWkpLoc p U k J` holds and {forward_lean}`ρ z = -conj z` maps {lean}`U'`
+into {lean}`U`, then $`J'` lies in {name}`MemWkpLoc`
+with exponent $`p`, set $`U'` and order $`k`. -/
 theorem MemWkpLoc.crReflectedAdjointCoeff {U U' : Set ℂ} {k : ℕ} (hJ : MemWkpLoc p U k J)
     (hU : MapsTo (fun z : ℂ => -conj z) U' U) :
     MemWkpLoc p U' k (TauCeti.crReflectedAdjointCoeff J) := by
@@ -285,7 +301,7 @@ theorem MemWkpLoc.crReflectedAdjointCoeff {U U' : Set ℂ} {k : ℕ} (hJ : MemWk
     (-(adjointCLE (V := V) : (V →L[ℝ] V) →L[ℝ] V →L[ℝ] V))
 
 /-- Local Sobolev classes of every order transfer to the reflected adjoint derivative, under the
-hypotheses of `TauCeti.MemWkpLoc.crReflectedAdjointCoeff`. -/
+hypotheses of {name}`TauCeti.MemWkpLoc.crReflectedAdjointCoeff`. -/
 theorem MemWkpLoc.crReflectedAdjointDeriv {U U' : Set ℂ} {k : ℕ} (hDJ : MemWkpLoc p U k DJ)
     (hU : MapsTo (fun z : ℂ => -conj z) U' U) :
     MemWkpLoc p U' k (TauCeti.crReflectedAdjointDeriv DJ) := by
@@ -297,7 +313,7 @@ theorem MemWkpLoc.crReflectedAdjointDeriv {U U' : Set ℂ} {k : ℕ} (hDJ : MemW
       (adjointCLE (V := V) : (V →L[ℝ] V) →L[ℝ] V →L[ℝ] V))
 
 /-- Local Sobolev classes of every order transfer to the reflected zeroth-order coefficient, under
-the hypotheses of `TauCeti.MemWkpLoc.crReflectedAdjointCoeff` for `DJ` and `S`. -/
+the hypotheses of {name}`TauCeti.MemWkpLoc.crReflectedAdjointCoeff` for {lean}`DJ` and {lean}`S`. -/
 theorem MemWkpLoc.crReflectedAdjointZeroth {U U' : Set ℂ} {k : ℕ} (hDJ : MemWkpLoc p U k DJ)
     (hS : MemWkpLoc p U k S) (hU : MapsTo (fun z : ℂ => -conj z) U' U) :
     MemWkpLoc p U' k (TauCeti.crReflectedAdjointZeroth DJ S) := by
@@ -309,9 +325,9 @@ theorem MemWkpLoc.crReflectedAdjointZeroth {U U' : Set ℂ} {k : ℕ} (hDJ : Mem
       ((adjointCLE (V := V) : (V →L[ℝ] V) →L[ℝ] V →L[ℝ] V) ∘L
         ContinuousLinearMap.apply ℝ (V →L[ℝ] V) I))
 
-/-- Sobolev coefficients transfer to the reflected adjoint coefficients: if `(J, DJ, S)` are
-Sobolev coefficients on `Ω` and `ρ z = -conj z` maps `Ω'` into `Ω`, then
-`(J', DJ', S')` are Sobolev coefficients on `Ω'`. -/
+/-- Sobolev coefficients transfer to the reflected adjoint coefficients: if {lean}`(J, DJ, S)` are
+Sobolev coefficients on {lean}`Ω` and {forward_lean}`ρ z = -conj z` maps {lean}`Ω'` into {lean}`Ω`,
+then $`(J', DJ', S')` are Sobolev coefficients on {lean}`Ω'`. -/
 theorem IsSobolevCRCoefficients.crReflectedAdjoint (hc : IsSobolevCRCoefficients p Ω J DJ S)
     (hΩ : MapsTo (fun z : ℂ => -conj z) Ω' Ω) :
     IsSobolevCRCoefficients p Ω' (crReflectedAdjointCoeff J) (crReflectedAdjointDeriv DJ)
@@ -330,8 +346,9 @@ section ContDiffOn
 
 variable {n : WithTop ℕ∞} {s t : Set ℂ}
 
-/-- Smoothness transfers to the reflected adjoint coefficient: if `J` is `Cⁿ` on `s` and
-`ρ z = -conj z` maps `t` into `s`, then `J'` is `Cⁿ` on `t`. -/
+/-- Smoothness transfers to the reflected adjoint coefficient: if {lean}`J` is $`C^n` on {lean}`s`
+and {forward_lean}`ρ z = -conj z` maps {lean}`t` into {lean}`s`, then $`J'` is $`C^n` on {lean}`t`.
+-/
 theorem _root_.ContDiffOn.crReflectedAdjointCoeff (hJ : ContDiffOn ℝ n J s)
     (hst : MapsTo (fun z : ℂ => -conj z) t s) :
     ContDiffOn ℝ n (crReflectedAdjointCoeff J) t := by
@@ -341,7 +358,7 @@ theorem _root_.ContDiffOn.crReflectedAdjointCoeff (hJ : ContDiffOn ℝ n J s)
     (adjointCLE (V := V) : (V →L[ℝ] V) →L[ℝ] V →L[ℝ] V)).neg
 
 /-- Smoothness transfers to the reflected adjoint derivative, under the hypotheses of
-`ContDiffOn.crReflectedAdjointCoeff`. -/
+{name}`ContDiffOn.crReflectedAdjointCoeff`. -/
 theorem _root_.ContDiffOn.crReflectedAdjointDeriv (hDJ : ContDiffOn ℝ n DJ s)
     (hst : MapsTo (fun z : ℂ => -conj z) t s) :
     ContDiffOn ℝ n (TauCeti.crReflectedAdjointDeriv DJ) t := by
@@ -350,7 +367,7 @@ theorem _root_.ContDiffOn.crReflectedAdjointDeriv (hDJ : ContDiffOn ℝ n DJ s)
     (by simpa [MapsTo] using hst)).clm_comp contDiffOn_const)).neg
 
 /-- Smoothness transfers to the reflected zeroth-order coefficient, under the hypotheses of
-`ContDiffOn.crReflectedAdjointCoeff` for `DJ` and `S`. -/
+{name}`ContDiffOn.crReflectedAdjointCoeff` for {lean}`DJ` and {lean}`S`. -/
 theorem _root_.ContDiffOn.crReflectedAdjointZeroth (hDJ : ContDiffOn ℝ n DJ s)
     (hS : ContDiffOn ℝ n S s) (hst : MapsTo (fun z : ℂ => -conj z) t s) :
     ContDiffOn ℝ n (TauCeti.crReflectedAdjointZeroth DJ S) t := by
@@ -365,11 +382,13 @@ end ContDiffOn
 
 /-! ### The adjoint equation as a weak Cauchy–Riemann equation -/
 
-/-- **The adjoint equation after reflection.** Let `(J, DJ, S)` be Sobolev coefficients on `Ω`
-with `1/p + 1/q ≤ 1`, let `Ω' = ρ⁻¹ Ω` for `ρ z = -conj z`, let `η` be locally `L^q` and `ζ`
-locally integrable on `Ω`. Then `∫ ⟪∂_s φ + J ∂_t φ + S φ, η⟫ = ∫ ⟪φ, ζ⟫` for every test
-function `φ` on `Ω` exactly when `η ∘ ρ` is a weak solution of
-`∂_s ξ + J' ∂_t ξ + S' ξ = ζ ∘ ρ` on `Ω'`. -/
+/-- *The adjoint equation after reflection.* Let {lean}`(J, DJ, S)` be Sobolev coefficients on
+{lean}`Ω` with $`1/p + 1/q \le 1`, let $`\Omega' = \rho^{-1} \Omega` for
+{forward_lean}`ρ z = -conj z`, let {lean}`η` be locally $`L^q` and {lean}`ζ` locally integrable on
+{lean}`Ω`. Then
+$`\int \langle \partial_s \varphi + J \partial_t \varphi + S \varphi, \eta \rangle = \int \langle \varphi, \zeta \rangle`
+for every test function $`\varphi` on {lean}`Ω` exactly when $`\eta \circ \rho` is a weak solution
+of $`\partial_s \xi + J' \partial_t \xi + S' \xi = \zeta \circ \rho` on {lean}`Ω'`. -/
 theorem IsSobolevCRCoefficients.forall_integral_inner_eq_iff_isWeakCRSolution_crReflectedAdjoint
     (hc : IsSobolevCRCoefficients p Ω J DJ S) (hpq : p⁻¹ + q⁻¹ ≤ 1)
     (hΩ : ∀ z, z ∈ Ω' ↔ -conj z ∈ Ω) {η ζ : ℂ → V} (hη : MemLpLoc q Ω η)
@@ -403,11 +422,14 @@ theorem IsSobolevCRCoefficients.forall_integral_inner_eq_iff_isWeakCRSolution_cr
     have h' := (h ((ρ).symm.transportTestFunction ℝ hmaps' φ)).2
     rwa [hψ, integral_inner_crFormalAdjoint_crReflectedAdjoint, hrhs] at h'
 
-/-- **The annihilator of the range.** Under the hypotheses of
-`TauCeti.IsSobolevCRCoefficients.forall_integral_inner_eq_iff_isWeakCRSolution_crReflectedAdjoint`,
-a locally `L^q` field `η` annihilates `∂_s φ + J ∂_t φ + S φ` under the integral pairing
-`∫ ⟪·, η⟫` for every test function `φ` on `Ω` exactly when `η ∘ ρ` is a weak solution of the
-homogeneous equation `∂_s ξ + J' ∂_t ξ + S' ξ = 0` on `Ω' = ρ⁻¹ Ω`. -/
+/-- *The annihilator of the range.* Under the hypotheses of
+{name}`TauCeti.IsSobolevCRCoefficients.forall_integral_inner_eq_iff_isWeakCRSolution_crReflectedAdjoint`,
+a locally $`L^q` field {lean}`η` annihilates
+$`\partial_s \varphi + J \partial_t \varphi + S \varphi` under the integral pairing
+$`\int \langle \cdot, \eta \rangle` for every test function $`\varphi` on {lean}`Ω` exactly when
+$`\eta \circ \rho` is a weak solution of the homogeneous equation
+$`\partial_s \xi + J' \partial_t \xi + S' \xi = 0` on $`\Omega' = \rho^{-1} \Omega`.
+-/
 theorem IsSobolevCRCoefficients.forall_integral_inner_eq_zero_iff
     (hc : IsSobolevCRCoefficients p Ω J DJ S) (hpq : p⁻¹ + q⁻¹ ≤ 1)
     (hΩ : ∀ z, z ∈ Ω' ↔ -conj z ∈ Ω) {η : ℂ → V} (hη : MemLpLoc q Ω η) :
@@ -421,8 +443,9 @@ theorem IsSobolevCRCoefficients.forall_integral_inner_eq_zero_iff
 
 /-! ### Checks -/
 
-/-- For the standard complex structure `J = i` on `ℂ`, the reflected adjoint coefficient is again
-`i`: the adjoint of multiplication by `i` for the real inner product is multiplication by `-i`. -/
+/-- For the standard complex structure $`J = i` on $`\mathbb{C}`, the reflected adjoint coefficient
+is again $`i`: the adjoint of multiplication by $`i` for the real inner product is multiplication by
+$`-i`. -/
 @[simp]
 theorem crReflectedAdjointCoeff_mul_I :
     crReflectedAdjointCoeff (fun _ => ContinuousLinearMap.mul ℝ ℂ I) =
@@ -434,10 +457,11 @@ theorem crReflectedAdjointCoeff_mul_I :
   simp [Complex.inner, mul_comm]
   ring
 
-/-- **The annihilator of `∂_s + i ∂_t` contains `conj`.** For `J = i` and `S = 0` the operator
-`∂_s + J ∂_t` is twice the Wirtinger derivative in `conj z`, and the antiholomorphic function
-`η = conj` annihilates its range on test functions: `η ∘ ρ = -id` is holomorphic, so it is a weak
-solution of the reflected equation, which is `∂_s + i ∂_t` again. -/
+/-- *The annihilator of $`\partial_s + i \partial_t` contains {lean}`(conj : ℂ → ℂ)`.* For $`J = i`
+and $`S = 0` the operator $`\partial_s + J \partial_t` is twice the Wirtinger derivative in
+$`\operatorname{conj}(z)`, and the antiholomorphic function $`\eta = \operatorname{conj}`
+annihilates its range on test functions: $`\eta \circ \rho = -id` is holomorphic, so it is a weak
+solution of the reflected equation, which is $`\partial_s + i \partial_t` again. -/
 theorem integral_inner_fderiv_add_I_mul_fderiv_conj_eq_zero (Ω : Opens ℂ) (φ : 𝓓(Ω, ℂ)) :
     ∫ z, ⟪fderiv ℝ (φ : ℂ → ℂ) z 1 + I * fderiv ℝ (φ : ℂ → ℂ) z I, conj z⟫_ℝ = 0 := by
   set M : ℂ →L[ℝ] ℂ := ContinuousLinearMap.mul ℝ ℂ I

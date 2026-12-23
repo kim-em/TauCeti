@@ -9,51 +9,61 @@ public import TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.OrderZero
 public import TauCeti.Analysis.Sobolev.Local.Norm
 import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import TauCeti.Analysis.Sobolev.Local.SobolevEmbedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Interior `W^{1,r}` regularity for real Cauchy–Riemann equations with Sobolev coefficients
+# Interior $`W^{1,r}` regularity for real Cauchy–Riemann equations with Sobolev coefficients
 
-Let `Ω ⊆ ℂ` be open, write `z = s + i t`, and let `V` be a finite-dimensional real inner product
-space. For coefficients `J ∈ W^{1,p}_loc(Ω; End V)` with `J² = -1` and `S ∈ Lᵖ_loc(Ω; End V)`,
-`p > 2`, consider a weak solution `ξ ∈ L^q_loc` of
+Let $`\Omega \subseteq \mathbb{C}` be open, write $`z = s + i t`, and let $`V` be a
+finite-dimensional real inner product space. For coefficients
+$`J \in W^{1,p}_{\mathrm{loc}}(\Omega; \operatorname{End} V)` with $`J^2 = -1` and
+$`S \in L^p_{\mathrm{loc}}(\Omega; \operatorname{End} V)`, $`p > 2`, consider a weak solution
+$`\xi \in L^q_{\mathrm{loc}}` of
 
-`∂_s ξ + J ∂_t ξ + S ξ = η`
+$`\partial_s \xi + J \partial_t \xi + S \xi = \eta`
 
-in the sense of `TauCeti.IsWeakCRSolution`, with `1/p + 1/q < 1`. This file proves that if
-`η ∈ Lʳ_loc` for some `1 < r < ∞` with `r ≤ p`, then `ξ ∈ W^{1,r}_loc(Ω)`
-(`TauCeti.IsWeakCRSolution.memWkpLoc_one_of_le`). This is the first-order case of interior
-regularity with Sobolev coefficients: taking `r = q ≤ p` gives `ξ ∈ W^{1,q}_loc` whenever
-`η ∈ L^q_loc`, and taking `r = p` gives `ξ ∈ W^{1,p}_loc` whenever `η ∈ Lᵖ_loc`. In McDuff and
-Salamon's induction on the order of differentiability, this case is applied to the first
-derivatives of a solution, which solve the differentiated system of
-`TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.Differentiated`.
+in the sense of {name}`TauCeti.IsWeakCRSolution`, with $`1/p + 1/q < 1`. This file proves that if
+$`\eta \in L^r_{\mathrm{loc}}` for some $`1 < r < \infty` with $`r \le p`, then
+$`\xi \in W^{1,r}_{\mathrm{loc}}(\Omega)` ({forward}`TauCeti.IsWeakCRSolution.memWkpLoc_one_of_le`).
+This is the first-order case of interior regularity with Sobolev coefficients: taking $`r = q \le p`
+gives $`\xi \in W^{1,q}_{\mathrm{loc}}` whenever $`\eta \in L^q_{\mathrm{loc}}`, and taking $`r = p`
+gives $`\xi \in W^{1,p}_{\mathrm{loc}}` whenever $`\eta \in L^p_{\mathrm{loc}}`. In McDuff and
+Salamon's induction on the order of differentiability, this case is applied to the first derivatives
+of a solution, which solve the differentiated system of
+{module -checked}`TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.Differentiated`.
 
-The order-zero lemma `TauCeti.IsWeakCRSolution.memWkpLoc_one` only gains a derivative at the cost
-of integrability: from `ξ ∈ Lˢ_loc` it gives `ξ ∈ W^{1,r'}_loc` for `1/r' = 1/p + 1/s`. The
-two-dimensional Sobolev embedding then gives back `ξ ∈ L^{s'}_loc` with `1/s' = 1/r' - 1/2`, which
-is better than `Lˢ_loc` because `1/s' = 1/s - (1/2 - 1/p)` and `p > 2`. Iterating, the reciprocal
-exponent of `ξ` decreases by a fixed amount at each step until either `1/p + 1/s ≤ 1/r`, when one
-last application of the order-zero lemma gives `W^{1,r}_loc`, or `r' > 2`, when Morrey's embedding
-makes `ξ` locally bounded and the last step applies with `s = ∞`. To avoid the critical exponent
-`r' = 2` of the Sobolev embedding, each step lowers the reciprocal exponent by only
-`d = (1/2 - 1/p) / 2`.
+The order-zero lemma {name}`TauCeti.IsWeakCRSolution.memWkpLoc_one` only gains a derivative at the
+cost of integrability: from $`\xi \in L^s_{\mathrm{loc}}` it gives
+$`\xi \in W^{1,r'}_{\mathrm{loc}}` for $`1/r' = 1/p + 1/s`. The two-dimensional Sobolev embedding
+then gives back $`\xi \in L^{s'}_{\mathrm{loc}}` with $`1/s' = 1/r' - 1/2`, which is better than
+$`L^s_{\mathrm{loc}}` because $`1/s' = 1/s - (1/2 - 1/p)` and $`p > 2`. Iterating, the reciprocal
+exponent of $`\xi` decreases by a fixed amount at each step until either $`1/p + 1/s \le 1/r`, when
+one last application of the order-zero lemma gives $`W^{1,r}_{\mathrm{loc}}`, or $`r' > 2`, when
+Morrey's embedding makes $`\xi` locally bounded and the last step applies with $`s = \infty`. To
+avoid the critical exponent $`r' = 2` of the Sobolev embedding, each step lowers the reciprocal
+exponent by only $`d = (1/2 - 1/p) / 2`.
 
-The exponent ladder `TauCeti.exists_finite_sobolev_exponent_ladder` records the same arithmetic
-for one particular starting exponent; here the starting exponent `q` and the target `r` are
-arbitrary, so the induction runs on the reciprocal exponents directly.
+The exponent ladder
+{name (scope := "TauCeti.Analysis.Sobolev.ExponentLadder")}`TauCeti.exists_finite_sobolev_exponent_ladder`
+records the same arithmetic for one particular starting exponent; here the starting exponent $`q`
+and the target $`r` are arbitrary, so the induction runs on the reciprocal exponents directly.
 
 ## Main results
 
-* `TauCeti.exists_inv_le_inv_sub_and_eLpNorm_le_mul_eLpNormWkp_one`: one rung of the exponent
-  ladder, the Sobolev or Morrey estimate of `W^{1,r'}` for `1/r' = 1/p + 1/s`.
-* `TauCeti.IsWeakCRSolution.memWkpLoc_one_of_le`: interior `W^{1,r}` regularity for `r ≤ p`.
-* `TauCeti.memWkpLoc_one_of_hasWeakFDerivOn_of_ae_eq`: the same for a `W^{1,q}_loc` function `u`
-  with a weak derivative solving `∂_s u + J₀ ∂_t u + S u = η` almost everywhere, for a constant
-  complex structure `J₀` on a finite-dimensional normed target and any `1 < q < ∞`.
+* {forward}`TauCeti.exists_inv_le_inv_sub_and_eLpNorm_le_mul_eLpNormWkp_one`: one rung of the
+  exponent ladder, the Sobolev or Morrey estimate of $`W^{1,r'}` for $`1/r' = 1/p + 1/s`.
+* {forward}`TauCeti.IsWeakCRSolution.memWkpLoc_one_of_le`: interior $`W^{1,r}` regularity for
+  $`r \le p`.
+* {forward}`TauCeti.memWkpLoc_one_of_hasWeakFDerivOn_of_ae_eq`: the same for a
+  $`W^{1,q}_{\mathrm{loc}}` function $`u` with a weak derivative solving
+  $`\partial_s u + J_0 \partial_t u + S u = \eta` almost everywhere, for a constant complex
+  structure $`J_0` on a finite-dimensional normed target and any $`1 < q < \infty`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4, Lemmas B.4.4 and B.4.6 and Proposition B.4.9.
 -/
 
@@ -72,12 +82,13 @@ section Rung
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- **One rung of the exponent ladder.** Let `p > 2` and `1 ≤ r'` with `1/r' = 1/p + 1/s`. There
-is an exponent `s'` with `1/s' ≤ 1/s - (1/2 - 1/p) / 2` and the local estimate
-`‖u‖_{L^{s'}(U)} ≤ C ‖u‖_{W^{1,r'}(W)}` whenever `U` has compact closure in the open set `W`; so
-`W^{1,r'}_loc ⊂ L^{s'}_loc` (`TauCeti.MemWkpLoc.memLpLoc_of_forall_exists_eLpNorm_le`). For
-`r' > 2` this is Morrey's embedding with `s' = ∞`; otherwise it is the Sobolev embedding with
-`1/s' = 1/s - (1/2 - 1/p) / 2`, which stays away from the critical exponent `r' = 2`. -/
+/-- *One rung of the exponent ladder.* Let $`p > 2` and $`1 \le r'` with $`1/r' = 1/p + 1/s`. There
+is an exponent $`s'` with $`1/s' \le 1/s - (1/2 - 1/p) / 2` and the local estimate
+$`\|u\|_{L^{s'}(U)} \le C \|u\|_{W^{1,r'}(W)}` whenever $`U` has compact closure in the open set
+$`W`; so $`W^{1,r'}_{\mathrm{loc}} \subset L^{s'}_{\mathrm{loc}}`
+({name}`TauCeti.MemWkpLoc.memLpLoc_of_forall_exists_eLpNorm_le`). For $`r' > 2` this is Morrey's
+embedding with $`s' = \infty`; otherwise it is the Sobolev embedding with
+$`1/s' = 1/s - (1/2 - 1/p) / 2`, which stays away from the critical exponent $`r' = 2`. -/
 theorem exists_inv_le_inv_sub_and_eLpNorm_le_mul_eLpNormWkp_one (hp : 2 < p)
     {s : ℝ≥0∞} (hr' : 1 ≤ (p⁻¹ + s⁻¹)⁻¹) :
     ∃ s' : ℝ≥0∞, s'⁻¹ ≤ s⁻¹ - (2⁻¹ - p⁻¹) / 2 ∧
@@ -121,9 +132,9 @@ end Rung
 
 namespace IsWeakCRSolution
 
-/-- One rung of the ladder. If a weak solution `ξ` is locally `Lˢ` with `1/s ≤ 1/q` and
-`1/p + 1/s > 1/r`, the order-zero lemma followed by the Sobolev or Morrey embedding makes `ξ`
-locally `L^{s'}` for some `s'` with `1/s' ≤ 1/s - (1/2 - 1/p) / 2`. -/
+/-- One rung of the ladder. If a weak solution {lean}`ξ` is locally $`L^s` with $`1/s \le 1/q` and
+$`1/p + 1/s > 1/r`, the order-zero lemma followed by the Sobolev or Morrey embedding makes {lean}`ξ`
+locally $`L^{s'}` for some $`s'` with $`1/s' \le 1/s - (1/2 - 1/p) / 2`. -/
 private theorem exists_memLpLoc_inv_le_inv_sub [FiniteDimensional ℝ V]
     (h : IsWeakCRSolution q Ω J DJ S ξ η) (hc : IsSobolevCRCoefficients p Ω J DJ S) (hp : 2 < p)
     (hJ2 : ∀ᵐ z ∂volume.restrict Ω, J z * J z = -1) (hpq : p⁻¹ + q⁻¹ < 1)
@@ -140,13 +151,15 @@ private theorem exists_memLpLoc_inv_le_inv_sub [FiniteDimensional ℝ V]
     exists_inv_le_inv_sub_and_eLpNorm_le_mul_eLpNormWkp_one (F := V) hp hr'1.le
   exact ⟨s', hs', hw.memLpLoc_of_forall_exists_eLpNorm_le hest⟩
 
-/-- **Interior `W^{1,r}` regularity.** Let `J ∈ W^{1,p}_loc` with `J² = -1` and `S ∈ Lᵖ_loc`,
-`p > 2`, and let `ξ ∈ L^q_loc` be a weak solution of `∂_s ξ + J ∂_t ξ + S ξ = η` with
-`1/p + 1/q < 1`. If `η ∈ Lʳ_loc` with `1 < r < ∞` and `r ≤ p`, then `ξ ∈ W^{1,r}_loc`.
+/-- *Interior $`W^{1,r}` regularity.* Let $`J \in W^{1,p}_{\mathrm{loc}}` with $`J^2 = -1` and
+$`S \in L^p_{\mathrm{loc}}`, $`p > 2`, and let $`\xi \in L^q_{\mathrm{loc}}` be a weak solution of
+$`\partial_s \xi + J \partial_t \xi + S \xi = \eta` with $`1/p + 1/q < 1`. If
+$`\eta \in L^r_{\mathrm{loc}}` with $`1 < r < \infty` and $`r \le p`, then
+$`\xi \in W^{1,r}_{\mathrm{loc}}`.
 
-Unlike the order-zero lemma `TauCeti.IsWeakCRSolution.memWkpLoc_one`, no relation between `q` and
-`r` beyond `1/p + 1/q < 1` is needed; in particular `r = q ≤ p` gives `ξ ∈ W^{1,q}_loc` from
-`η ∈ L^q_loc`. -/
+Unlike the order-zero lemma {name}`TauCeti.IsWeakCRSolution.memWkpLoc_one`, no relation between
+{lean}`q` and {lean}`r` beyond $`1/p + 1/q < 1` is needed; in particular $`r = q \le p` gives
+$`\xi \in W^{1,q}_{\mathrm{loc}}` from $`\eta \in L^q_{\mathrm{loc}}`. -/
 theorem memWkpLoc_one_of_le [FiniteDimensional ℝ V] (h : IsWeakCRSolution q Ω J DJ S ξ η)
     (hc : IsSobolevCRCoefficients p Ω J DJ S) (hp : 2 < p)
     (hJ2 : ∀ᵐ z ∂volume.restrict Ω, J z * J z = -1) (hpq : p⁻¹ + q⁻¹ < 1) (hr : 1 < r)
@@ -185,12 +198,12 @@ theorem memWkpLoc_one_of_le [FiniteDimensional ℝ V] (h : IsWeakCRSolution q Ω
 
 end IsWeakCRSolution
 
-/-! ### Strong solutions with an `Lᵖ` zeroth-order term -/
+/-! ### Strong solutions with an $`L^p` zeroth-order term -/
 
 section Strong
 
-/-- The planar statement behind `TauCeti.memWkpLoc_one_of_hasWeakFDerivOn_of_ae_eq`, for an inner
-product space target. -/
+/-- The planar statement behind {forward}`TauCeti.memWkpLoc_one_of_hasWeakFDerivOn_of_ae_eq`, for an
+inner product space target. -/
 private theorem memWkpLoc_one_of_hasWeakFDerivOn_of_ae_eq_of_inner [FiniteDimensional ℝ V]
     {J₀ : V →L[ℝ] V} (hJ₀ : J₀ * J₀ = -1) (hp : 2 < p) (hS : MemLpLoc p Ω S) (hq : 1 < q)
     (hq_top : q ≠ ⊤) {Dξ : ℂ → ℂ →L[ℝ] V} (hξ : MemWkpLoc q Ω 1 ξ)
@@ -240,12 +253,14 @@ private theorem memWkpLoc_one_of_hasWeakFDerivOn_of_ae_eq_of_inner [FiniteDimens
     hp (ae_of_all _ fun _ ↦ hJ₀) hpt hr hr_top hrp ?_
   simpa only [sub_add_cancel] using hη
 
-/-- **Interior `W^{1,r}` regularity for a strong solution with an `Lᵖ` zeroth-order term.** Let
-`G` be a finite-dimensional real normed space, `J₀` a constant complex structure on `G`, `p > 2`
-and `S ∈ Lᵖ_loc(Ω)`. If `u ∈ W^{1,q}_loc(Ω)`, `1 < q < ∞`, has a weak derivative `Du` satisfying
-`∂_s u + J₀ ∂_t u + S u = η` almost everywhere on `Ω`, and `η ∈ Lʳ_loc` with `1 < r < ∞` and
-`r ≤ p`, then `u ∈ W^{1,r}_loc(Ω)`. No relation between `q` and `p` is needed: the Sobolev
-embedding first puts `u` in `L^{2q}_loc`, where `1/p + 1/(2q) < 1`. -/
+/-- *Interior $`W^{1,r}` regularity for a strong solution with an $`L^p` zeroth-order term.* Let
+{lean}`G` be a finite-dimensional real normed space, {lean}`J₀` a constant complex structure on
+{lean}`G`, $`p > 2` and $`S \in L^p_{\mathrm{loc}}(\Omega)`. If
+$`u \in W^{1,q}_{\mathrm{loc}}(\Omega)`, $`1 < q < \infty`, has a weak derivative {lean}`Du`
+satisfying $`\partial_s u + J_0 \partial_t u + S u = \eta` almost everywhere on {lean}`Ω`, and
+$`\eta \in L^r_{\mathrm{loc}}` with $`1 < r < \infty` and $`r \le p`, then
+$`u \in W^{1,r}_{\mathrm{loc}}(\Omega)`. No relation between {lean}`q` and {lean}`p` is needed: the
+Sobolev embedding first puts {lean}`u` in $`L^{2q}_{\mathrm{loc}}`, where $`1/p + 1/(2q) < 1`. -/
 theorem memWkpLoc_one_of_hasWeakFDerivOn_of_ae_eq {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] [FiniteDimensional ℝ G] {J₀ : G →L[ℝ] G} (hJ₀ : J₀ * J₀ = -1)
     {S : ℂ → G →L[ℝ] G} (hp : 2 < p) (hS : MemLpLoc p Ω S) (hq : 1 < q) (hq_top : q ≠ ⊤)

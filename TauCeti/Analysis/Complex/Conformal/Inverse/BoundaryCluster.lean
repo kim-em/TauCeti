@@ -11,43 +11,52 @@ public import TauCeti.Topology.ClusterSet
 import TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain
 import TauCeti.Analysis.Complex.Conformal.ImageSimplyConnected
 import TauCeti.Analysis.Complex.Conformal.Inverse.Function
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary injectivity via inverse cluster sets
 
-If `IsPreconnectedApproachAt` (from `TauCeti/Topology/ClusterSet.lean`) holds at
-every boundary point of an open image, the cluster-set continuum theorem makes
-each boundary fibre of the extension preconnected. The topological core
-(`clusterSetOn_invFunOn_eq_boundary_fiber`,
-`isPreconnected_boundary_fiber_of_isPreconnected_image_approach`) assumes only
-injectivity of `f` on `U` and continuity of the inverse. An open image is not assumed: invariance of
-domain shows that a frontier point of the image is not the image of an interior point. The conformal
-specialization (`injOn_closedBall_of_isPreconnected_image_approach`) derives the continuity of the
-inverse from injective differentiability.
+If {name (full := TauCeti.IsPreconnectedApproachAt)}`IsPreconnectedApproachAt` (from
+{module}`TauCeti.Topology.ClusterSet`) holds at every boundary point of an open image, the
+cluster-set continuum theorem makes each boundary fibre of the extension preconnected. The
+topological core
+({forward (full := TauCeti.clusterSetOn_invFunOn_eq_boundary_fiber)}`clusterSetOn_invFunOn_eq_boundary_fiber`,
+{forward (full := TauCeti.isPreconnected_boundary_fiber_of_isPreconnected_image_approach)}`isPreconnected_boundary_fiber_of_isPreconnected_image_approach`)
+assumes only injectivity of $`f` on $`U` and continuity of the inverse. An open image is not
+assumed: invariance of domain shows that a frontier point of the image is not the image of an
+interior point. The conformal specialization
+({forward (full := TauCeti.injOn_closedBall_of_isPreconnected_image_approach)}`injOn_closedBall_of_isPreconnected_image_approach`)
+derives the continuity of the inverse from injective differentiability.
 
-Adapted from D. Cureton, `sphere-six-complex`,
-`SphereSixComplex/Periods/Uniformization/InverseBoundaryCluster.lean` at `895c0a0`
-(Apache-2.0); cusp-chart material omitted.
+Adapted from D. Cureton,
+[deancureton/sphere-six-complex](https://github.com/deancureton/sphere-six-complex),
+[SphereSixComplex/Periods/Uniformization/InverseBoundaryCluster.lean][InverseBoundaryCluster] at
+[895c0a0][spheresixcomplex-895c0a0] (Apache-2.0); cusp-chart material omitted.
 
 ## Main results
 
-* `TauCeti.clusterSetOn_invFunOn_eq_boundary_fiber` — boundary fibre =
+* {forward}`TauCeti.clusterSetOn_invFunOn_eq_boundary_fiber` — boundary fibre =
   cluster set of the inverse.
-* `TauCeti.isPreconnected_boundary_fiber_of_isPreconnected_image_approach`
+* {forward}`TauCeti.isPreconnected_boundary_fiber_of_isPreconnected_image_approach`
   — connected approach regions ⇒ preconnected boundary fibres.
-* `TauCeti.subsingleton_sphere_fiber_of_isPreconnectedApproachAt` — a boundary point with
+* {forward}`TauCeti.subsingleton_sphere_fiber_of_isPreconnectedApproachAt` — a boundary point with
   preconnected approach regions has at most one preimage on the circle.
-* `TauCeti.injOn_closedBall_of_isPreconnected_image_approach` —
-  end-to-end reduction to `IsPreconnectedApproachAt`.
+* {forward}`TauCeti.injOn_closedBall_of_isPreconnected_image_approach` — end-to-end reduction to
+  {name (full := TauCeti.IsPreconnectedApproachAt)}`IsPreconnectedApproachAt`.
 
 ## References
 
-* D. Cureton, `sphere-six-complex`,
-  `SphereSixComplex/Periods/Uniformization/InverseBoundaryCluster.lean`
-  at `895c0a0`, github.com/deancureton/sphere-six-complex.
+* D. Cureton, [deancureton/sphere-six-complex](https://github.com/deancureton/sphere-six-complex),
+  [SphereSixComplex/Periods/Uniformization/InverseBoundaryCluster.lean][InverseBoundaryCluster]
+  at [895c0a0][spheresixcomplex-895c0a0], github.com/deancureton/sphere-six-complex.
 * C. Carathéodory, *Über die gegenseitige Beziehung der Ränder bei der
-  konformen Abbildung*, Math. Ann. **73** (1913).
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Ch. 2.
+  konformen Abbildung*, Math. Ann. *73* (1913).
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Ch. 2.
+
+[InverseBoundaryCluster]: https://github.com/deancureton/sphere-six-complex/blob/895c0a0661501581c34d42fea3c553d4f0ee43b1/SphereSixComplex/Periods/Uniformization/InverseBoundaryCluster.lean
+[spheresixcomplex-895c0a0]: https://github.com/deancureton/sphere-six-complex/tree/895c0a0661501581c34d42fea3c553d4f0ee43b1
 -/
 
 public section
@@ -60,9 +69,9 @@ namespace TauCeti
 
 variable {U : Set ℂ} {f F : ℂ → ℂ} {a : ℂ}
 
-/-- The cluster set of `invFunOn f U` over an image-boundary point `a` is contained in the fibre
-`{z | z ∈ frontier U ∧ F z = a}`: such a point lies on the frontier of `U`, and the continuous
-extension `F` carries it to `a`. -/
+/-- The cluster set of {lean}`invFunOn f U` over an image-boundary point {lean}`a` is contained in
+the fibre {lean}`{z | z ∈ frontier U ∧ F z = a}`: such a point lies on the frontier of {lean}`U`,
+and the continuous extension {lean}`F` carries it to {lean}`a`. -/
 private theorem clusterSetOn_invFunOn_subset_boundary_fiber
     (hfi : InjOn f U)
     (hFc : ContinuousOn F (closure U))
@@ -231,13 +240,13 @@ theorem isPreconnected_frontier_fiber_of_image_approach
 
 variable {c : ℂ} {r : ℝ}
 
-/-- **A boundary point with preconnected approach regions has at most one preimage.**  Let `F` be
-continuous on a closed disc, extending an injective holomorphic map `f` on the open disc.  If the
-image `f '' ball c r` has preconnected approach regions at `a`, then at most one point of the
-bounding circle is sent to `a` by `F`.
+/-- *A boundary point with preconnected approach regions has at most one preimage.* Let {lean}`F` be
+continuous on a closed disc, extending an injective holomorphic map {lean}`f` on the open disc. If
+the image {lean}`f '' ball c r` has preconnected approach regions at {lean}`a`, then at most one
+point of the bounding circle is sent to {lean}`a` by {lean}`F`.
 
-This is the pointwise form of `TauCeti.injOn_closedBall_of_isPreconnected_image_approach`: no
-condition is placed at the other boundary points, so it applies to images whose boundary is
+This is the pointwise form of {forward}`TauCeti.injOn_closedBall_of_isPreconnected_image_approach`:
+no condition is placed at the other boundary points, so it applies to images whose boundary is
 locally connected but not a Jordan curve. -/
 theorem subsingleton_sphere_fiber_of_isPreconnectedApproachAt
     (hfd : DifferentiableOn ℂ f (ball c r))

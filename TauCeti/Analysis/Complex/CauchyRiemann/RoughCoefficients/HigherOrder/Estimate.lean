@@ -13,53 +13,60 @@ import TauCeti.Analysis.Sobolev.Local.Multiplication.Bound.Higher
 import TauCeti.Data.ENNReal.Holder
 import TauCeti.Data.ENNReal.Mul
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interior estimates of every order for real Cauchy–Riemann equations
 
-Let `Ω ⊆ ℂ` be open, write `z = s + i t`, and let `V` be a finite-dimensional real inner product
-space. For coefficients `J, S : ℂ → End V` with `J² = -1` and a weak solution `ξ` of
+Let $`\Omega \subseteq \mathbb{C}` be open, write $`z = s + i t`, and let $`V` be a
+finite-dimensional real inner product space. For coefficients
+$`J, S : \mathbb{C} \to \operatorname{End} V` with $`J^2 = -1` and a weak solution $`\xi` of
 
-`∂_s ξ + J ∂_t ξ + S ξ = η`
+$`\partial_s \xi + J \partial_t \xi + S \xi = \eta`
 
-in the sense of `TauCeti.IsWeakCRSolution`, the interior estimate of order `k` on a set `U` with
-compact closure in `Ω` is
+in the sense of {name}`TauCeti.IsWeakCRSolution`, the interior estimate of order $`k` on a set $`U`
+with compact closure in $`\Omega` is
 
-`‖ξ‖_{W^{k+1,q}(U)} ≤ C (‖η‖_{W^{k,q}(Ω)} + ‖ξ‖_{L^q(Ω)})`
+$`\|\xi\|_{W^{k+1,q}(U)} \le C (\|\eta\|_{W^{k,q}(\Omega)} + \|\xi\|_{L^q(\Omega)})`
 
-with one constant `C` for all coefficients bounded by `M` in `W^{max k 1, p}(Ω) × W^{k,p}(Ω)`
-(`TauCeti.CRInteriorEstimate`). This file proves the induction step of McDuff–Salamon,
-Proposition B.4.9, for the estimate: if the estimate of order `k` holds on every open set, so does
-the estimate of order `k + 1` (`TauCeti.CRInteriorEstimate.succ`). The estimate of order `0` is
-the estimate ladder `TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolution_of_le` at `r = q`
-(`TauCeti.crInteriorEstimate_zero`), and induction on `k` gives the interior estimates of every
-order, uniformly in bounded sets of coefficients (`TauCeti.crInteriorEstimate`).
+with one constant $`C` for all coefficients bounded by $`M` in
+$`W^{\max k 1, p}(\Omega) \times W^{k,p}(\Omega)` ({forward}`TauCeti.CRInteriorEstimate`). This file
+proves the induction step of McDuff–Salamon, Proposition B.4.9, for the estimate: if the estimate of
+order $`k` holds on every open set, so does the estimate of order $`k + 1`
+({forward}`TauCeti.CRInteriorEstimate.succ`). The estimate of order $`0` is the estimate ladder
+{name}`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolution_of_le` at $`r = q`
+({forward}`TauCeti.crInteriorEstimate_zero`), and induction on $`k` gives the interior estimates of
+every order, uniformly in bounded sets of coefficients ({forward}`TauCeti.crInteriorEstimate`).
 
 ## The argument
 
-The step follows the qualitative induction `TauCeti.IsWeakCRSolution.memWkpLoc_succ` on nested
-open sets `U ⋐ W₂ ⋐ W₁ ⋐ W ⋐ Ω`. The estimate of order `k` bounds `ξ` in `W^{k+1,q}(W)`. The
-derivative `∂_t ξ` solves `∂_s (∂_t ξ) + J ∂_t (∂_t ξ) + (S + ∂_t J) ∂_t ξ = ∂_t η - (∂_t S) ξ`
-(`TauCeti.IsWeakCRSolution.apply_I_of_hasWeakFDerivOn`), whose coefficients are bounded in terms
-of `M` and whose right side is bounded in `W^{k,q}(W₁)` by the mixed-exponent product bound
-`TauCeti.exists_eLpNormWkp_clm_apply_le_mul_eLpNormWkp_succ`, so the estimate of order `k` on `W₁`
-bounds `∂_t ξ` in `W^{k+1,q}(W₂)`. Then `∂_s ξ = η - J ∂_t ξ - S ξ` is bounded in `W^{k+1,q}(U)`
-by the product bound `TauCeti.exists_eLpNormWkp_succ_clm_apply_le`, and the two partial
-derivatives bound `ξ` in `W^{k+2,q}(U)`
-(`TauCeti.eLpNormWkp_succ_le_eLpNorm_add_apply_one_add_apply_I`).
+The step follows the qualitative induction {name}`TauCeti.IsWeakCRSolution.memWkpLoc_succ` on nested
+open sets $`U \Subset W_2 \Subset W_1 \Subset W \Subset \Omega`. The estimate of order $`k` bounds
+$`\xi` in $`W^{k+1,q}(W)`. The derivative $`\partial_t \xi` solves
+$`\partial_s (\partial_t \xi) + J \partial_t (\partial_t \xi) + (S + \partial_t J) \partial_t \xi = \partial_t \eta - (\partial_t S) \xi`
+({name}`TauCeti.IsWeakCRSolution.apply_I_of_hasWeakFDerivOn`), whose coefficients are bounded in
+terms of $`M` and whose right side is bounded in $`W^{k,q}(W_1)` by the mixed-exponent product bound
+{name}`TauCeti.exists_eLpNormWkp_clm_apply_le_mul_eLpNormWkp_succ`, so the estimate of order $`k` on
+$`W_1` bounds $`\partial_t \xi` in $`W^{k+1,q}(W_2)`. Then
+$`\partial_s \xi = \eta - J \partial_t \xi - S \xi` is bounded in $`W^{k+1,q}(U)` by the product
+bound {name}`TauCeti.exists_eLpNormWkp_succ_clm_apply_le`, and the two partial derivatives bound
+$`\xi` in $`W^{k+2,q}(U)` ({name}`TauCeti.eLpNormWkp_succ_le_eLpNorm_add_apply_one_add_apply_I`).
 
 ## Main declarations
 
-* `TauCeti.CRInteriorEstimate`: the uniform interior estimate of order `k`, with
-  `TauCeti.crInteriorEstimate_iff` and its monotonicity in the bound and the set
-  (`TauCeti.CRInteriorEstimate.mono_bound`, `TauCeti.CRInteriorEstimate.mono_set`).
-* `TauCeti.CRInteriorEstimate.succ`: the step from order `k` to order `k + 1`.
-* `TauCeti.crInteriorEstimate_zero`, `TauCeti.crInteriorEstimate`: the estimate of order `0`, and
-  of every order.
+* {forward}`TauCeti.CRInteriorEstimate`: the uniform interior estimate of order $`k`, with
+  {forward}`TauCeti.crInteriorEstimate_iff` and its monotonicity in the bound and the set
+  ({forward}`TauCeti.CRInteriorEstimate.mono_bound`,
+  {forward}`TauCeti.CRInteriorEstimate.mono_set`).
+* {forward}`TauCeti.CRInteriorEstimate.succ`: the step from order $`k` to order $`k + 1`.
+* {forward}`TauCeti.crInteriorEstimate_zero`, {forward}`TauCeti.crInteriorEstimate`: the estimate of
+  order $`0`, and of every order.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4, Lemma B.4.6 and Proposition B.4.9.
 -/
 
@@ -73,12 +80,13 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteSpace V]
 
 variable (V) in
-/-- **The uniform interior estimate of order `k`.** `CRInteriorEstimate V p q k M Ω U` says that
-there is a constant `C` such that every weak solution `ξ ∈ L^q_loc(Ω)` of
-`∂_s ξ + J ∂_t ξ + S ξ = η`, with Sobolev coefficients, `J² = -1`,
-`‖J‖_{W^{max k 1, p}(Ω)} ≤ M`, `‖S‖_{W^{k,p}(Ω)} ≤ M` and `η ∈ W^{k,q}_loc(Ω)`, satisfies
-`‖ξ‖_{W^{k+1,q}(U)} ≤ C (‖η‖_{W^{k,q}(Ω)} + ‖ξ‖_{L^q(Ω)})`. The constant does not depend on
-`(J, S)`. -/
+/-- *The uniform interior estimate of order {lean}`k`.* {lean}`CRInteriorEstimate V p q k M Ω U`
+says that there is a constant $`C` such that every weak solution
+$`\xi \in L^q_{\mathrm{loc}}(\Omega)` of $`\partial_s \xi + J \partial_t \xi + S \xi = \eta`, with
+Sobolev coefficients, $`J^2 = -1`, $`\|J\|_{W^{\max(k, 1), p}(\Omega)} \le M`,
+$`\|S\|_{W^{k,p}(\Omega)} \le M` and $`\eta \in W^{k,q}_{\mathrm{loc}}(\Omega)`, satisfies
+$`\|\xi\|_{W^{k+1,q}(U)} \le C (\|\eta\|_{W^{k,q}(\Omega)} + \|\xi\|_{L^q(\Omega)})`. The constant
+does not depend on $`(J, S)`. -/
 def CRInteriorEstimate (p q : ℝ≥0∞) (k : ℕ) (M : ℝ≥0) (Ω : Opens ℂ) (U : Set ℂ) :
     Prop :=
   ∃ C : ℝ≥0, ∀ (J S : ℂ → V →L[ℝ] V) (DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V) (ξ η : ℂ → V),
@@ -87,7 +95,7 @@ def CRInteriorEstimate (p q : ℝ≥0∞) (k : ℕ) (M : ℝ≥0) (Ω : Opens �
     eLpNormWkp p Ω k S ≤ M → MemWkpLoc q Ω k η →
     eLpNormWkp q U (k + 1) ξ ≤ C * (eLpNormWkp q Ω k η + eLpNorm ξ q (volume.restrict Ω))
 
-/-- The defining property of `TauCeti.CRInteriorEstimate`. -/
+/-- The defining property of {name}`TauCeti.CRInteriorEstimate`. -/
 theorem crInteriorEstimate_iff {p q : ℝ≥0∞} {k : ℕ} {M : ℝ≥0} {Ω : Opens ℂ} {U : Set ℂ} :
     CRInteriorEstimate V p q k M Ω U ↔
       ∃ C : ℝ≥0, ∀ (J S : ℂ → V →L[ℝ] V) (DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V) (ξ η : ℂ → V),
@@ -98,7 +106,7 @@ theorem crInteriorEstimate_iff {p q : ℝ≥0∞} {k : ℕ} {M : ℝ≥0} {Ω : 
           C * (eLpNormWkp q Ω k η + eLpNorm ξ q (volume.restrict Ω)) :=
   Iff.rfl
 
-/-- The estimate for a bound `M` holds for every smaller bound. -/
+/-- The estimate for a bound {lean}`M` holds for every smaller bound. -/
 theorem CRInteriorEstimate.mono_bound {p q : ℝ≥0∞} {k : ℕ} {M M' : ℝ≥0} {Ω : Opens ℂ}
     {U : Set ℂ} (h : CRInteriorEstimate V p q k M Ω U) (hM : M' ≤ M) :
     CRInteriorEstimate V p q k M' Ω U := by
@@ -107,7 +115,7 @@ theorem CRInteriorEstimate.mono_bound {p q : ℝ≥0∞} {k : ℕ} {M M' : ℝ�
   exact ⟨C, fun J S DJ ξ η h hc hJ2 hJ hS hη =>
     hC J S DJ ξ η h hc hJ2 (hJ.trans hM') (hS.trans hM') hη⟩
 
-/-- The estimate on `U` holds on every smaller set. -/
+/-- The estimate on {lean}`U` holds on every smaller set. -/
 theorem CRInteriorEstimate.mono_set {p q : ℝ≥0∞} {k : ℕ} {M : ℝ≥0} {Ω : Opens ℂ}
     {U U' : Set ℂ} (h : CRInteriorEstimate V p q k M Ω U) (hU : U' ⊆ U) :
     CRInteriorEstimate V p q k M Ω U' := by
@@ -116,8 +124,10 @@ theorem CRInteriorEstimate.mono_set {p q : ℝ≥0∞} {k : ℕ} {M : ℝ≥0} {
     (eLpNormWkp_mono_set hU).trans (hC J S DJ ξ η h hc hJ2 hJ hS hη)⟩
 
 omit [CompleteSpace V] in
-/-- The bound for `∂_s ξ = η - J ∂_t ξ - S ξ` in `W^{k+1,q}(U)` from bounds for `J`, `S`, `∂_t ξ`
-and `ξ` on a larger set `W₂`, through the product bound `hCq`. -/
+/-- The bound for $`\partial_s \xi = \eta - J \partial_t \xi - S \xi` in $`W^{k+1,q}(U)` from bounds
+for {lean}`J`, {lean}`S`, $`\partial_t \xi` and {lean}`ξ` on a larger set {lean}`W₂`, through the
+product bound {lean}`hCq`.
+-/
 private theorem eLpNormWkp_partial_s_le {p q : ℝ≥0} (hq1 : (1 : ℝ≥0∞) ≤ q) {k : ℕ}
     {U W₂ : Set ℂ} {J S : ℂ → V →L[ℝ] V} {ξ η : ℂ → V} {Dξ : ℂ → ℂ →L[ℝ] V}
     {Cq M cT Ca : ℝ≥0} {A : ℝ≥0∞}
@@ -137,9 +147,10 @@ private theorem eLpNormWkp_partial_s_le {p q : ℝ≥0} (hq1 : (1 : ℝ≥0∞) 
   · exact ENNReal.le_coe_mul_of_le_mul_mul (hCq J (fun z => Dξ z I)) hJ hT
   · exact ENNReal.le_coe_mul_of_le_mul_mul (hCq S ξ) hS hX
 
-/-- The bound for `∂_t ξ` in `W^{k+1,q}(W₂)`: `∂_t ξ` solves the equation with zeroth-order
-coefficient `S + ∂_t J` and right side `∂_t η - (∂_t S) ξ` on `W₁`, whose data are bounded by
-the product bound `hCp`, so the estimate `hCb` of order `k` applies. -/
+/-- The bound for $`\partial_t \xi` in $`W^{k+1,q}(W_2)`: $`\partial_t \xi` solves the equation with
+zeroth-order coefficient $`S + \partial_t J` and right side $`\partial_t \eta - (\partial_t S) \xi`
+on {lean}`W₁`, whose data are bounded by the product bound {lean}`hCp`, so the estimate {lean}`hCb`
+of order {lean}`k` applies. -/
 private theorem eLpNormWkp_partial_t_le [FiniteDimensional ℝ V] {p q : ℝ≥0} (hp : 2 < p)
     (hq : 1 < q) (hqp : q ≤ p) (hpq : (p : ℝ≥0∞)⁻¹ + (q : ℝ≥0∞)⁻¹ < 1) {k : ℕ}
     {Ω W W₁ : Opens ℂ} (hWle : W ≤ Ω) (hW₁le : W₁ ≤ W) {W₂ : Set ℂ}
@@ -198,12 +209,13 @@ private theorem eLpNormWkp_partial_t_le [FiniteDimensional ℝ V] {p q : ℝ≥0
       push_cast; ring]
     exact mul_le_mul_right (ENNReal.add_le_coe_mul hη' hDξIq) _
 
-/-- **The induction step of the interior estimates** (McDuff–Salamon, Proposition B.4.9). Let
-`V` be finite-dimensional, `p > 2`, `1/p + 1/q < 1` and `q ≤ p`. If the uniform interior estimate
-of order `k` holds for every open set and every bound, then so does the estimate of order
-`k + 1`: for `U` with compact closure in `Ω` and every `M`, there is one constant `C` such that
-`‖ξ‖_{W^{k+2,q}(U)} ≤ C (‖η‖_{W^{k+1,q}(Ω)} + ‖ξ‖_{L^q(Ω)})` for all weak solutions with
-`‖J‖_{W^{k+1,p}(Ω)} ≤ M` and `‖S‖_{W^{k+1,p}(Ω)} ≤ M`. -/
+/-- *The induction step of the interior estimates* (McDuff–Salamon, Proposition B.4.9). Let
+{lean}`V` be finite-dimensional, $`p > 2`, $`1/p + 1/q < 1` and $`q \le p`. If the uniform interior
+estimate of order {lean}`k` holds for every open set and every bound, then so does the estimate of
+order $`k + 1`: for {lean}`U` with compact closure in {lean}`Ω` and every {lean}`M`, there is one
+constant $`C` such that
+$`\|\xi\|_{W^{k+2,q}(U)} \le C (\|\eta\|_{W^{k+1,q}(\Omega)} + \|\xi\|_{L^q(\Omega)})` for all weak
+solutions with $`\|J\|_{W^{k+1,p}(\Omega)} \le M` and $`\|S\|_{W^{k+1,p}(\Omega)} \le M`. -/
 theorem CRInteriorEstimate.succ [FiniteDimensional ℝ V] {p q : ℝ≥0} (hp : 2 < p)
     (hpq : (p : ℝ≥0∞)⁻¹ + (q : ℝ≥0∞)⁻¹ < 1) (hqp : q ≤ p) {k : ℕ}
     (hk : ∀ (Ω : Opens ℂ) (U : Set ℂ) (M : ℝ≥0), IsCompact (closure U) → closure U ⊆ Ω →
@@ -261,11 +273,12 @@ theorem CRInteriorEstimate.succ [FiniteDimensional ℝ V] {p q : ℝ≥0} (hp : 
     (ENNReal.add_le_coe_mul (ENNReal.coe_mul_le_coe_mul hDξ1) (ENNReal.coe_mul_le_coe_mul
       ((eLpNormWkp_mono_set (subset_closure.trans hUW₂)).trans hT₂))))
 
-/-- **The interior estimate of order `0`.** Let `V` be finite-dimensional, `p > 2`,
-`1/p + 1/q < 1` and `q ≤ p`. For `U` with compact closure in `Ω` and every `M`, there is one
-constant `C` with `‖ξ‖_{W^{1,q}(U)} ≤ C (‖η‖_{L^q(Ω)} + ‖ξ‖_{L^q(Ω)})` for all weak solutions with
-`‖J‖_{W^{1,p}(Ω)} ≤ M` and `‖S‖_{Lᵖ(Ω)} ≤ M`. This is the estimate ladder
-`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolution_of_le` at `r = q`. -/
+/-- *The interior estimate of order $`0`.* Let {lean}`V` be finite-dimensional, $`p > 2`,
+$`1/p + 1/q < 1` and $`q \le p`. For {lean}`U` with compact closure in {lean}`Ω` and every
+{lean}`M`, there is one constant $`C` with
+$`\|\xi\|_{W^{1,q}(U)} \le C (\|\eta\|_{L^q(\Omega)} + \|\xi\|_{L^q(\Omega)})` for all weak
+solutions with $`\|J\|_{W^{1,p}(\Omega)} \le M` and $`\|S\|_{L^p(\Omega)} \le M`. This is the
+estimate ladder {name}`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolution_of_le` at $`r = q`. -/
 theorem crInteriorEstimate_zero [FiniteDimensional ℝ V] {p q : ℝ≥0} (hp : 2 < p)
     (hpq : (p : ℝ≥0∞)⁻¹ + (q : ℝ≥0∞)⁻¹ < 1) (hqp : q ≤ p) {Ω : Opens ℂ} {U : Set ℂ}
     (hUc : IsCompact (closure U)) (hUΩ : closure U ⊆ Ω) (M : ℝ≥0) :
@@ -278,13 +291,16 @@ theorem crInteriorEstimate_zero [FiniteDimensional ℝ V] {p q : ℝ≥0} (hp : 
   rw [eLpNormWkp_zero] at hS ⊢
   exact hC J S DJ ξ η h hco hJ2 hJ hS (memWkpLoc_zero_iff.1 hη)
 
-/-- **The interior estimates of every order** (McDuff–Salamon, Lemma B.4.6 and Proposition B.4.9).
-Let `V` be finite-dimensional, `p > 2`, `1/p + 1/q < 1` and `q ≤ p`. For every `k`, every `U` with
-compact closure in `Ω` and every `M`, there is one constant `C` such that every weak solution
-`ξ ∈ L^q_loc(Ω)` of `∂_s ξ + J ∂_t ξ + S ξ = η` with `J² = -1`, `‖J‖_{W^{max k 1, p}(Ω)} ≤ M`,
-`‖S‖_{W^{k,p}(Ω)} ≤ M` and `η ∈ W^{k,q}_loc(Ω)` satisfies
-`‖ξ‖_{W^{k+1,q}(U)} ≤ C (‖η‖_{W^{k,q}(Ω)} + ‖ξ‖_{L^q(Ω)})`. The order-`0` case is
-`TauCeti.crInteriorEstimate_zero` and each further order is `TauCeti.CRInteriorEstimate.succ`. -/
+/-- *The interior estimates of every order* (McDuff–Salamon, Lemma B.4.6 and Proposition B.4.9). Let
+{lean}`V` be finite-dimensional, $`p > 2`, $`1/p + 1/q < 1` and $`q \le p`. For every {lean}`k`,
+every {lean}`U` with compact closure in {lean}`Ω` and every {lean}`M`, there is one constant $`C`
+such that every weak solution $`\xi \in L^q_{\mathrm{loc}}(\Omega)` of
+$`\partial_s \xi + J \partial_t \xi + S \xi = \eta` with $`J^2 = -1`,
+$`\|J\|_{W^{\max(k, 1), p}(\Omega)} \le M`, $`\|S\|_{W^{k,p}(\Omega)} \le M` and
+$`\eta \in W^{k,q}_{\mathrm{loc}}(\Omega)` satisfies
+$`\|\xi\|_{W^{k+1,q}(U)} \le C (\|\eta\|_{W^{k,q}(\Omega)} + \|\xi\|_{L^q(\Omega)})`. The order-$`0`
+case is {name}`TauCeti.crInteriorEstimate_zero` and each further order is
+{name}`TauCeti.CRInteriorEstimate.succ`. -/
 theorem crInteriorEstimate [FiniteDimensional ℝ V] {p q : ℝ≥0} (hp : 2 < p)
     (hpq : (p : ℝ≥0∞)⁻¹ + (q : ℝ≥0∞)⁻¹ < 1) (hqp : q ≤ p) (k : ℕ) {Ω : Opens ℂ} {U : Set ℂ}
     (hUc : IsCompact (closure U)) (hUΩ : closure U ⊆ Ω) (M : ℝ≥0) :

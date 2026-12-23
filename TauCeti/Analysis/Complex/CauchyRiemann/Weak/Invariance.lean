@@ -14,55 +14,71 @@ import TauCeti.Analysis.Complex.RealDeriv
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.LinearAlgebra.Complex.Module
 import TauCeti.MeasureTheory.Function.Jacobian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariance of the planar weak Cauchy–Riemann equation
 
-The weak equation `TauCeti.IsWeakCauchyRiemannOn p U J η u`, that is
-`∂ₛu + J(z, u) ∂ₜu = η(z, u)` almost everywhere, is invariant under biholomorphic changes of the
-domain variable and under real-linear isomorphisms of the target, with `J` and `η` transported.
+The weak equation $`\operatorname{IsWeakCauchyRiemannOn}(p, U, J, \eta, u)`, that is
+$`\partial_s u + J(z, u)\, \partial_t u = \eta(z, u)` almost everywhere, is invariant under
+biholomorphic changes of the domain variable and under real-linear isomorphisms of the target, with
+$`J` and $`\eta` transported.
 
-For a holomorphic map `φ` with nonvanishing derivative `φ' = a + b i`, the weak derivative of
-`u ∘ φ` is `D(φ z) ∘ (φ' ·)`, so it sends `1` to `a D 1 + b D i` and `i` to `a D i - b D 1`.
-Hence `∂ₛ(u ∘ φ) + J ∂ₜ(u ∘ φ) = a (D 1 + J D i) + b (D i - J D 1)`, and when `J² = -1` the
-second bracket is `-J η` (`ContinuousLinearMap.add_apply_eq_iff_sub_apply_eq_neg_apply`). The
-pulled back map solves the equation with the same field `J ∘ φ` and the inhomogeneous term
-`a η(φ z, x) - b J(φ z, x) η(φ z, x)`. In invariant form the equation says that the
-`J`-antilinear part `½ (du + J du j)` of `du` is a given `J`-antilinear one-form `ν`
-(McDuff–Salamon, Section 3.1), and since `j ∂ₛ = ∂ₜ`, the term `η` is the coordinate form of
-`2ν(∂ₛ)`. The antilinear part of `d(u ∘ φ)` is `ν ∘ dφ` and `dφ ∂ₛ = a ∂ₛ + b ∂ₜ`, so the new
-term is the coordinate form of `2ν(dφ ∂ₛ)`. For `η = 0` the equation is unchanged, and for real
-dilations `z ↦ c z + b` the term is simply scaled by `c`, with no hypothesis on `J`.
+For a holomorphic map $`\varphi` with nonvanishing derivative $`\varphi' = a + b i`, the weak
+derivative of $`u \circ \varphi` is $`D(\varphi z) \circ (\varphi' \cdot)`, so it sends $`1` to
+$`a D(1) + b D(i)` and $`i` to $`a D(i) - b D(1)`. Hence
+$`\partial_s(u \circ \varphi) + J \partial_t(u \circ \varphi) = a (D(1) + J D(i)) + b (D(i) - J D(1))`,
+and when $`J^2 = -1` the second bracket is $`-J \eta`
+({name}`ContinuousLinearMap.add_apply_eq_iff_sub_apply_eq_neg_apply`). The pulled back map solves
+the equation with the same field $`J \circ \varphi` and the inhomogeneous term
+$`a \eta(\varphi z, x) - b J(\varphi z, x) \eta(\varphi z, x)`. In invariant form the equation says
+that the $`J`-antilinear part $`\tfrac{1}{2} (du + J\, du\, j)` of $`du` is a given $`J`-antilinear
+one-form $`\nu` (McDuff–Salamon, Section 3.1), and since $`j \partial_s = \partial_t`, the term
+$`\eta` is the coordinate form of $`2\nu(\partial_s)`. The antilinear part of $`d(u \circ \varphi)`
+is $`\nu \circ d\varphi` and $`d\varphi\, \partial_s = a \partial_s + b \partial_t`, so the new term
+is the coordinate form of $`2\nu(d\varphi\, \partial_s)`. For $`\eta = 0` the equation is unchanged,
+and for real dilations $`z \mapsto c z + b` the term is simply scaled by $`c`, with no hypothesis on
+$`J`.
 
-Almost-everywhere identities are transported along `φ` with
-`MeasureTheory.ae_restrict_comp_of_differentiableOn`, a consequence of the change of variables
-formula `map_withDensity_abs_det_fderiv_eq_addHaar`: the image of the Lebesgue measure under a map
-with invertible derivative has a density, so preimages of null sets are null.
+Almost-everywhere identities are transported along $`\varphi` with
+{name}`MeasureTheory.ae_restrict_comp_of_differentiableOn`, a consequence of the change of variables
+formula
+{name (full := MeasureTheory.map_withDensity_abs_det_fderiv_eq_addHaar)}`map_withDensity_abs_det_fderiv_eq_addHaar`:
+the image of the Lebesgue measure under a map with invertible derivative has a density, so preimages
+of null sets are null.
 
 ## Main results
 
-* `TauCeti.IsWeakCauchyRiemannOn.comp_differentiableOn`: invariance under a holomorphic map,
-  injective with nonvanishing derivative, between arbitrary sets `U → U'` (half-discs allowed),
-  holomorphic on an open neighbourhood of `U`; `comp_differentiableOn_of_isOpen` is the open form.
-* `TauCeti.isWeakCauchyRiemannOn_image_iff_comp_openPartialHomeomorph`: for a holomorphic open
-  partial homeomorphism `φ`, the invariance is an equivalence, since the inverse is holomorphic
-  with derivative `1 / φ'` (`OpenPartialHomeomorph.hasDerivAt_symm_of_differentiableOn`)
-  and, when `J² = -1`, the map `a + b i ↦ a - b J` is multiplicative
-  (`TauCeti.re_smul_sub_im_smul_apply_mul`), so the two transformations of `η` compose
-  to multiplication by `φ'(z) · (1 / φ'(z)) = 1`.
-* `TauCeti.IsWeakCauchyRiemannOn.comp_differentiableOn_homogeneous`: the homogeneous equation is
-  invariant.
-* `TauCeti.IsWeakCauchyRiemannOn.comp_real_mul_add`: real dilations and translations, with the
-  inhomogeneous term scaled, for every field `J`.
-* `ContinuousLinearEquiv.isWeakCauchyRiemannOn_comp_iff`: transport along a real-linear
-  isomorphism `A : V ≃L[ℝ] W` of the target, `u ↦ A ∘ u`, `J ↦ A J A⁻¹`, `η ↦ A η(z, A⁻¹ x)`.
-* Examples: the dilation `z ↦ 2 z` doubles the inhomogeneous term, and the rotation `z ↦ i z`
-  carries the solution `conj z` of `∂ₛu + i ∂ₜu = 2` to the solution `z ↦ conj (i z)` of
-  `∂ₛu + i ∂ₜu = -2 i`, which pins the sign of the `J η` term.
+* {forward}`TauCeti.IsWeakCauchyRiemannOn.comp_differentiableOn`: invariance under a holomorphic
+  map, injective with nonvanishing derivative, between arbitrary sets $`U \to U'` (half-discs
+  allowed), holomorphic on an open neighbourhood of $`U`;
+  {forward (full := TauCeti.IsWeakCauchyRiemannOn.comp_differentiableOn_of_isOpen)}`comp_differentiableOn_of_isOpen`
+  is the open form.
+* {forward}`TauCeti.isWeakCauchyRiemannOn_image_iff_comp_openPartialHomeomorph`: for a holomorphic
+  open partial homeomorphism $`\varphi`, the invariance is an equivalence, since the inverse is
+  holomorphic with derivative $`1 / \varphi'`
+  ({name}`OpenPartialHomeomorph.hasDerivAt_symm_of_differentiableOn`) and, when $`J^2 = -1`, the map
+  $`a + b i \mapsto a - b J` is multiplicative ({name}`TauCeti.re_smul_sub_im_smul_apply_mul`), so
+  the two transformations of $`\eta` compose to multiplication by
+  $`\varphi'(z) \cdot (1 / \varphi'(z)) = 1`.
+* {forward}`TauCeti.IsWeakCauchyRiemannOn.comp_differentiableOn_homogeneous`: the homogeneous
+  equation is invariant.
+* {forward}`TauCeti.IsWeakCauchyRiemannOn.comp_real_mul_add`: real dilations and translations, with
+  the inhomogeneous term scaled, for every field $`J`.
+* {forward}`ContinuousLinearEquiv.isWeakCauchyRiemannOn_comp_iff`: transport along a real-linear
+  isomorphism $`A`, a continuous $`\mathbb{R}`-linear equivalence ({name}`ContinuousLinearEquiv`)
+  from $`V` to $`W` of the target, $`u \mapsto A \circ u`, $`J \mapsto A J A^{-1}`,
+  $`\eta \mapsto A \eta(z, A^{-1} x)`.
+* Examples: the dilation $`z \mapsto 2 z` doubles the inhomogeneous term, and the rotation
+  $`z \mapsto i z` carries the solution $`\operatorname{conj}(z)` of
+  $`\partial_s u + i \partial_t u = 2` to the solution $`z \mapsto \operatorname{conj}(i z)` of
+  $`\partial_s u + i \partial_t u = -2 i`, which pins the sign of the $`J \eta` term.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Sections 2.2 and 3.1.
 -/
 
@@ -79,7 +95,7 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddComm
 
 /-! ### Changes of the domain variable -/
 
-/-- The data of a weak solution pulled back along a `C¹` change of variables, with the equation
+/-- The data of a weak solution pulled back along a $`C^1` change of variables, with the equation
 still evaluated at the image point. -/
 private theorem IsWeakCauchyRiemannOn.exists_comp (h : IsWeakCauchyRiemannOn p U' J η u)
     (hO : IsOpen O) (hφ : ContDiffOn ℝ 1 φ O) (hUO : U ⊆ O) (hinj : InjOn φ U)
@@ -106,12 +122,13 @@ private theorem IsWeakCauchyRiemannOn.exists_comp (h : IsWeakCauchyRiemannOn p U
     ae_restrict_comp_of_differentiableOn volume isOpen_interior (hφi.differentiableOn one_ne_zero)
       (hinj.mono interior_subset) hdeti hint hae⟩
 
-/-- **Invariance under biholomorphic changes of the domain variable.** Let `φ` be holomorphic on
-an open neighbourhood `O` of `U`, injective with nonvanishing derivative on `U` and mapping `U`
-into `U'`, and let `J(φ z, u(φ z))` square to `-1` on the interior of `U`. If `u` is a weak
-solution on `U'`, then `u ∘ φ` is a weak solution on `U` for the field `J ∘ φ` and the
-inhomogeneous term `a η(φ z, x) - b J(φ z, x) η(φ z, x)`, where `φ'(z) = a + b i`. The sets may
-reach their boundaries, as half-discs do. -/
+/-- *Invariance under biholomorphic changes of the domain variable.* Let {lean}`φ` be holomorphic on
+an open neighbourhood {lean}`O` of {lean}`U`, injective with nonvanishing derivative on {lean}`U`
+and mapping {lean}`U` into {lean}`U'`, and let $`J(\varphi z, u(\varphi z))` square to $`-1` on the
+interior of {lean}`U`. If {lean}`u` is a weak solution on {lean}`U'`, then $`u \circ \varphi` is a
+weak solution on {lean}`U` for the field $`J \circ \varphi` and the inhomogeneous term
+$`a \eta(\varphi z, x) - b J(\varphi z, x) \eta(\varphi z, x)`, where $`\varphi'(z) = a + b i`. The
+sets may reach their boundaries, as half-discs do. -/
 theorem IsWeakCauchyRiemannOn.comp_differentiableOn (h : IsWeakCauchyRiemannOn p U' J η u)
     (hO : IsOpen O) (hφ : DifferentiableOn ℂ φ O) (hUO : U ⊆ O) (hinj : InjOn φ U)
     (hφ' : ∀ z ∈ U, deriv φ z ≠ 0) (hmaps : MapsTo φ U U')
@@ -131,8 +148,9 @@ theorem IsWeakCauchyRiemannOn.comp_differentiableOn (h : IsWeakCauchyRiemannOn p
     ((ContinuousLinearMap.add_apply_eq_iff_sub_apply_eq_neg_apply (hJ z hzU)).1 hz), smul_neg,
     ← sub_eq_add_neg]
 
-/-- **Invariance under biholomorphisms of open sets.** The form of
-`TauCeti.IsWeakCauchyRiemannOn.comp_differentiableOn` for open sets `Ω` and `Ω'`. -/
+/-- *Invariance under biholomorphisms of open sets.* The form of
+{name}`TauCeti.IsWeakCauchyRiemannOn.comp_differentiableOn` for open sets {lean}`Ω` and {lean}`Ω'`.
+-/
 theorem IsWeakCauchyRiemannOn.comp_differentiableOn_of_isOpen {Ω Ω' : Opens ℂ}
     (h : IsWeakCauchyRiemannOn p Ω' J η u) (hφ : DifferentiableOn ℂ φ Ω) (hinj : InjOn φ Ω)
     (hφ' : ∀ z ∈ (Ω : Set ℂ), deriv φ z ≠ 0) (hmaps : MapsTo φ Ω Ω')
@@ -143,11 +161,12 @@ theorem IsWeakCauchyRiemannOn.comp_differentiableOn_of_isOpen {Ω Ω' : Opens �
   h.comp_differentiableOn Ω.isOpen hφ subset_rfl hinj hφ' hmaps fun z hz =>
     hJ z (interior_subset hz)
 
-/-- **Invariance under a biholomorphic change of the domain chart, as an equivalence.** Let `φ`
-be an open partial homeomorphism of `ℂ`, holomorphic on its source, with `φ' = a + b i`, let `U` be
-a subset of its source, and let `J(w, u w)` square to `-1` on the interior of `φ '' U`. Then `u` is
-a weak solution on `φ '' U` if and only if `u ∘ φ` is a weak solution on `U` for the field `J ∘ φ`
-and the term `a η(φ z, x) - b J(φ z, x) η(φ z, x)`. -/
+/-- *Invariance under a biholomorphic change of the domain chart, as an equivalence.* Let {lean}`φ`
+be an open partial homeomorphism of $`\mathbb{C}`, holomorphic on its source, with
+$`\varphi' = a + b i`, let {lean}`U` be a subset of its source, and let $`J(w, u(w))` square to
+$`-1` on the interior of $`\varphi '' U`. Then {lean}`u` is a weak solution on $`\varphi '' U` if
+and only if $`u \circ \varphi` is a weak solution on {lean}`U` for the field $`J \circ \varphi` and
+the term $`a \eta(\varphi z, x) - b J(\varphi z, x) \eta(\varphi z, x)`. -/
 theorem isWeakCauchyRiemannOn_image_iff_comp_openPartialHomeomorph
     {φ : OpenPartialHomeomorph ℂ ℂ} (hφ : DifferentiableOn ℂ φ φ.source) (hU : U ⊆ φ.source)
     (hJ : ∀ w ∈ interior (φ '' U), J w (u w) * J w (u w) = -1) :
@@ -191,8 +210,8 @@ theorem isWeakCauchyRiemannOn_image_iff_comp_openPartialHomeomorph
         inv_mul_cancel₀ (hφ' _ (φ.map_target hwt)), one_re, one_im, one_smul, zero_smul,
         sub_zero]
 
-/-- **The homogeneous equation is invariant** under biholomorphic changes of the domain variable,
-with the field `J ∘ φ`. -/
+/-- *The homogeneous equation is invariant* under biholomorphic changes of the domain variable,
+with the field $`J \circ \varphi`. -/
 theorem IsWeakCauchyRiemannOn.comp_differentiableOn_homogeneous
     (h : IsWeakCauchyRiemannOn p U' J (fun _ _ => 0) u) (hO : IsOpen O)
     (hφ : DifferentiableOn ℂ φ O) (hUO : U ⊆ O) (hinj : InjOn φ U)
@@ -201,10 +220,11 @@ theorem IsWeakCauchyRiemannOn.comp_differentiableOn_homogeneous
     IsWeakCauchyRiemannOn p U (fun z => J (φ z)) (fun _ _ => 0) (fun z => u (φ z)) := by
   simpa using h.comp_differentiableOn hO hφ hUO hinj hφ' hmaps hJ
 
-/-- **Real dilations and translations.** For `c : ℝ` nonzero and `b : ℂ` with `z ↦ c z + b`
-mapping `U` into `U'`, a weak solution `u` on `U'` pulls back to a weak solution on `U` with the
-field `J(c z + b, ·)` and the inhomogeneous term `c η(c z + b, ·)`. No hypothesis on `J` is
-needed, since the derivative is real. -/
+/-- *Real dilations and translations.* For $`c : \mathbb{R}` nonzero and $`b : \mathbb{C}` with
+$`z \mapsto c z + b` mapping {lean}`U` into {lean}`U'`, a weak solution {lean}`u` on {lean}`U'`
+pulls back to a weak solution on {lean}`U` with the field $`J(c z + b, \cdot)` and the inhomogeneous
+term $`c \eta(c z + b, \cdot)`. No hypothesis on {lean}`J` is needed, since the derivative is real.
+-/
 theorem IsWeakCauchyRiemannOn.comp_real_mul_add (h : IsWeakCauchyRiemannOn p U' J η u) {c : ℝ}
     (hc : c ≠ 0) (b : ℂ) (hmaps : MapsTo (fun z => (c : ℂ) * z + b) U U') :
     IsWeakCauchyRiemannOn p U (fun z => J (c * z + b)) (fun z x => c • η (c * z + b) x)
@@ -225,9 +245,10 @@ theorem IsWeakCauchyRiemannOn.comp_real_mul_add (h : IsWeakCauchyRiemannOn p U' 
 
 /-! ### Changes of the target -/
 
-/-- **Transport along a linear isomorphism of the target.** For `A : V ≃L[ℝ] W`, a weak solution
-`u` for `(J, η)` gives the weak solution `A ∘ u` for the conjugated field `A J(z, A⁻¹ y) A⁻¹` and
-the inhomogeneous term `A η(z, A⁻¹ y)`, on any set `U`. -/
+/-- *Transport along a linear isomorphism of the target.* For {lean}`A : V ≃L[ℝ] W`, a weak solution
+{lean}`u` for $`(J, \eta)` gives the weak solution $`A \circ u` for the conjugated field
+$`A J(z, A^{-1} y) A^{-1}` and the inhomogeneous term $`A \eta(z, A^{-1} y)`, on any set {lean}`U`.
+-/
 theorem IsWeakCauchyRiemannOn.continuousLinearEquiv_comp (h : IsWeakCauchyRiemannOn p U J η u)
     (A : V ≃L[ℝ] W) :
     IsWeakCauchyRiemannOn p U
@@ -244,9 +265,9 @@ theorem IsWeakCauchyRiemannOn.continuousLinearEquiv_comp (h : IsWeakCauchyRieman
   filter_upwards [hae] with z hz
   simp [← hz]
 
-/-- **Invariance under linear isomorphisms of the target.** For `A : V ≃L[ℝ] W`, the map `A ∘ u`
-solves the weak equation for the transported data `A J(z, A⁻¹ y) A⁻¹` and `A η(z, A⁻¹ y)` exactly
-when `u` solves it for `(J, η)`. -/
+/-- *Invariance under linear isomorphisms of the target.* For {lean}`A : V ≃L[ℝ] W`, the map
+$`A \circ u` solves the weak equation for the transported data $`A J(z, A^{-1} y) A^{-1}` and
+$`A \eta(z, A^{-1} y)` exactly when {lean}`u` solves it for $`(J, \eta)`. -/
 theorem _root_.ContinuousLinearEquiv.isWeakCauchyRiemannOn_comp_iff (A : V ≃L[ℝ] W) :
     IsWeakCauchyRiemannOn p U
         (fun z y => (A : V →L[ℝ] W) ∘L J z (A.symm y) ∘L (A.symm : W →L[ℝ] V))
@@ -261,7 +282,7 @@ theorem _root_.ContinuousLinearEquiv.isWeakCauchyRiemannOn_comp_iff (A : V ≃L[
 
 /-! ### Examples -/
 
-/-- **Dilation.** Pulling back along `z ↦ 2 z` from the disc of radius `2` to the unit disc keeps
+/-- *Dilation.* Pulling back along `z ↦ 2 z` from the disc of radius `2` to the unit disc keeps
 the field, evaluated at `2 z`, and doubles the inhomogeneous term. -/
 example (h : IsWeakCauchyRiemannOn p (Metric.ball 0 2) J η u) :
     IsWeakCauchyRiemannOn p (Metric.ball 0 1) (fun z => J (2 * z))
@@ -273,7 +294,8 @@ example (h : IsWeakCauchyRiemannOn p (Metric.ball 0 2) J η u) :
       linarith
   simpa using h.comp_real_mul_add (c := 2) two_ne_zero 0 hmaps
 
-/-- Conjugation solves `∂ₛu + i ∂ₜu = 2` on every open set: `1 + i·(-i) = 2`. -/
+/-- Conjugation solves $`\partial_s u + i \partial_t u = 2` on every open set:
+$`1 + i\cdot(-i) = 2`. -/
 private theorem isWeakCauchyRiemannOn_conj_two {Ω : Opens ℂ} :
     IsWeakCauchyRiemannOn p Ω (fun _ _ => I • ContinuousLinearMap.id ℝ ℂ) (fun _ _ => 2)
       conj := by
@@ -282,7 +304,7 @@ private theorem isWeakCauchyRiemannOn_conj_two {Ω : Opens ℂ} :
   rw [hconj, conjCLE.fderiv]
   norm_num [Complex.ext_iff]
 
-/-- **Rotation.** The rotation `φ z = i z` has `φ' = i`, so `a = 0`, `b = 1`, and it
+/-- *Rotation.* The rotation `φ z = i z` has `φ' = i`, so `a = 0`, `b = 1`, and it
 carries the solution `conj z` of `∂ₛu + i ∂ₜu = 2` to the solution `z ↦ conj (i z)` of
 `∂ₛu + i ∂ₜu = -2 i`. Since the inhomogeneous term of a weak solution is determined almost
 everywhere, the opposite sign `+ b J η` in the transformed term would give `2 i` and is ruled

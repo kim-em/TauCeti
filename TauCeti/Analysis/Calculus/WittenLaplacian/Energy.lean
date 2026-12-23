@@ -18,57 +18,59 @@ set_option doc.verso true
 # Lower bounds for the quadratic form of the Euclidean Witten Laplacian
 
 Witten's analytic proof of the Morse inequalities rests on two lower bounds for the quadratic form
-`⟨Δ_t φ, φ⟩ = ∫ ∑ s, Δ_t φ x s * φ x s` of the Witten Laplacian $`\Delta_t` of a function $`f`
-({name}`TauCeti.euclideanWittenLaplacian`), evaluated on compactly supported forms $`\varphi` on
-$`\mathbb{R}^{\iota}`. Away from the critical points of $`f` the form is large, of order $`t^2`;
-near a nondegenerate critical point it is modelled by a sum of harmonic oscillators, which is
-bounded below by a positive multiple of $`t` in every degree other than the Morse index. The first
-bound is `TauCeti.mul_integral_sum_sq_le_integral_sum_euclideanWittenLaplacian_mul`, in
-{module -checked}`TauCeti.Analysis.Calculus.WittenLaplacian.Localization`. This file proves the
+$`\langle \Delta_t \varphi, \varphi \rangle = \int \sum_s (\Delta_t \varphi)(x, s) \cdot \varphi(x, s)`
+of the Witten Laplacian $`\Delta_t` of a function $`f` ({name}`TauCeti.euclideanWittenLaplacian`),
+evaluated on compactly supported forms $`\varphi` on $`\mathbb{R}^{\iota}`. Away from the critical
+points of $`f` the form is large, of order $`t^2`; near a nondegenerate critical point it is
+modelled by a sum of harmonic oscillators, which is bounded below by a positive multiple of $`t` in
+every degree other than the Morse index. The first bound is
+{name (scope := "TauCeti.Analysis.Calculus.WittenLaplacian.Localization")}`TauCeti.mul_integral_sum_sq_le_integral_sum_euclideanWittenLaplacian_mul`,
+in {module -checked}`TauCeti.Analysis.Calculus.WittenLaplacian.Localization`. This file proves the
 energy identity and the second bound.
 
 *The energy identity.* Integrating Witten's frame formula
 {name}`TauCeti.euclideanWittenLaplacian_apply` by parts, the quadratic form of a compactly supported
 $`C^2` form $`\varphi` is
 
-`⟨Δ_t φ, φ⟩ = ∫ ∑ᵢ |∂ᵢ φ|² + t² ∫ |df|² |φ|² + t ∫ ⟨∑ᵢⱼ Hess f(∂ᵢ, ∂ⱼ) ⁅εᵢ, ιⱼ⁆ φ, φ⟩`
+$`\langle \Delta_t \varphi, \varphi \rangle = \int \sum_i |\partial_i \varphi|^2 + t^2 \int |df|^2 |\varphi|^2 + t \int \langle \sum_{i,j} \operatorname{Hess} f(\partial_i, \partial_j) [\varepsilon_i, \iota_j] \varphi, \varphi \rangle`
 
-({forward}`TauCeti.integral_sum_euclideanWittenLaplacian_mul`), where `|φ|² = ∑ s, φ x s ^ 2` and
-$`\varepsilon_i`, $`\iota_j` are exterior multiplication by $`dx^i` and contraction with `∂ⱼ`. The
-first term is nonnegative, and each commutator satisfies `|⟨⁅εᵢ, ιⱼ⁆ v, v⟩| ≤ |v|²` on the fibre
+({forward}`TauCeti.integral_sum_euclideanWittenLaplacian_mul`), where
+$`|\varphi|^2 = \sum_s \varphi(x, s)^2` and $`\varepsilon_i`, $`\iota_j` are exterior multiplication
+by $`dx^i` and contraction with $`\partial_j`. The first term is nonnegative, and each commutator
+satisfies $`|\langle [\varepsilon_i, \iota_j] v, v \rangle| \le |v|^2` on the fibre
 ({name}`Module.Basis.abs_sum_lie_exteriorCreation_exteriorContraction_apply_mul_le`).
 
-*The harmonic-oscillator model.* For the diagonal quadratic function `f = ∑ᵢ aᵢ xᵢ² / 2`
+*The harmonic-oscillator model.* For the diagonal quadratic function $`f = \sum_i a_i x_i^2 / 2`
 ({name}`TauCeti.diagonalQuadratic`) the coefficient of $`dx^s` is acted on by
-`∑ᵢ (-∂ᵢ² + t² aᵢ² xᵢ²)` shifted by `t ∑ᵢ ±aᵢ`
+$`\sum_i (-\partial_i^2 + t^2 a_i^2 x_i^2)` shifted by $`t \sum_i \pm a_i`
 ({name}`TauCeti.euclideanWittenLaplacian_diagonalQuadratic_apply`). The uncertainty inequality
-`∫ (∂ᵢ g)² + ω² xᵢ² g² ≥ |ω| ∫ g²`, in the form
+$`\int (\partial_i g)^2 + \omega^2 x_i^2 g^2 \ge |\omega| \int g^2`, in the form
 {name}`TauCeti.abs_mul_integral_sq_le_integral_neg_fderiv_fderiv_apply_mul_add`, bounds each
 oscillator below by its ground state energy $`|t a_i| \ge t |a_i|`, so for every real $`t`
 
-`⟨Δ_t φ, φ⟩ ≥ ∑ s, μ(0, s) ∫ φ_s²`
+$`\langle \Delta_t \varphi, \varphi \rangle \ge \sum_s \mu(0, s) \int \varphi_s^2`
 
 ({forward}`TauCeti.sum_mul_integral_le_integral_sum_euclideanWittenLaplacian_diagonalQuadratic_mul`),
-where `μ(0, s) = t ∑ᵢ (|aᵢ| ± aᵢ)` ({name}`TauCeti.diagonalQuadraticWittenEigenvalue`). For $`t > 0`
-and every $`a_i \ne 0` it is the eigenvalue of the Gaussian ground state in degree $`s`; otherwise
-it is only the coefficient of the bound, which can be negative for $`t < 0`. It vanishes in the
-degree {forward_lean}`s₀ = {i | aᵢ < 0}` of the Morse index and, for $`t \ge 0`, is at least `2 t c`
-in every other degree when $`c \le |a_i|` for all $`i`, so the part of $`\varphi` outside degree
-$`s_0` costs energy at least `2 t c` times its squared norm
+where $`\mu(0, s) = t \sum_i (|a_i| \pm a_i)` ({name}`TauCeti.diagonalQuadraticWittenEigenvalue`).
+For $`t > 0` and every $`a_i \ne 0` it is the eigenvalue of the Gaussian ground state in degree
+$`s`; otherwise it is only the coefficient of the bound, which can be negative for $`t < 0`. It
+vanishes in the degree {forward_lean}`s₀ = {i | aᵢ < 0}` of the Morse index and, for $`t \ge 0`, is
+at least $`2 t c` in every other degree when $`c \le |a_i|` for all $`i`, so the part of $`\varphi`
+outside degree $`s_0` costs energy at least $`2 t c` times its squared norm
 ({forward}`TauCeti.two_mul_mul_integral_le_integral_sum_euclideanWittenLaplacian_diagonalQuadratic_mul`):
 the linear-in-$`t` gap of the model.
 
 *The gap in the degree of the Morse index.* In degree $`s_0` the coefficient $`\varphi_{s_0}` is
-acted on by the oscillators shifted down by exactly their ground state energy `t ∑ᵢ |aᵢ|`. Expanding
-it in the dilated Hermite functions
+acted on by the oscillators shifted down by exactly their ground state energy $`t \sum_i |a_i|`.
+Expanding it in the dilated Hermite functions
 ({module}`TauCeti.Analysis.SpecialFunctions.Hermite.Function.Pi.SpectralGap`) shows that, if
-$`\varphi` is orthogonal to the Gaussian ground state
-`Ψ_{0,s₀} = TauCeti.diagonalQuadraticWittenEigenform a t 0 s₀`, this part also costs at least
-`2 t c` times its squared norm. So the whole quadratic form is at least `2 t c ∫ |φ|²` on forms
-orthogonal to the ground state, by the theorem
+$`\varphi` is orthogonal to the Gaussian ground state $`\Psi_{0,s_0}` =
+{forward_lean (ns := TauCeti)}`diagonalQuadraticWittenEigenform a t 0 s₀`, this part also costs at
+least $`2 t c` times its squared norm. So the whole quadratic form is at least
+$`2 t c \int |\varphi|^2` on forms orthogonal to the ground state, by the theorem
 {forward (full := TauCeti.two_mul_mul_integral_le_integral_sum_euclideanWittenLaplacian_diagonalQuadratic_of_orthogonal)}`two_mul_mul_integral_le_integral_sum_euclideanWittenLaplacian_diagonalQuadratic_of_orthogonal`
-below: under `2 t c` the model has room for the one state $`\Psi_{0,s_0}` only. These are statements
-about the quadratic form on compactly supported smooth forms, not about the spectrum of a
+below: under $`2 t c` the model has room for the one state $`\Psi_{0,s_0}` only. These are
+statements about the quadratic form on compactly supported smooth forms, not about the spectrum of a
 self-adjoint realization of $`\Delta_t`.
 
 The integrals are against an arbitrary additive Haar measure $`\mu` on $`\mathbb{R}^{\iota}`; all of
@@ -81,9 +83,10 @@ them are finite, since the integrands are continuous with compact support.
   the harmonic-oscillator lower bound for the quadratic model.
 * {forward}`TauCeti.integral_sum_euclideanWittenLaplacian_diagonalQuadratic_mul_nonneg`,
   {forward}`TauCeti.two_mul_mul_integral_le_integral_sum_euclideanWittenLaplacian_diagonalQuadratic_mul`:
-  the model quadratic form is nonnegative, with a gap `2 t c` outside the degree of the Morse index.
+  the model quadratic form is nonnegative, with a gap $`2 t c` outside the degree of the Morse
+  index.
 * {forward (full := TauCeti.two_mul_mul_integral_le_integral_sum_euclideanWittenLaplacian_diagonalQuadratic_of_orthogonal)}`two_mul_mul_integral_le_integral_sum_euclideanWittenLaplacian_diagonalQuadratic_of_orthogonal`:
-  on forms orthogonal to the Gaussian ground state the gap `2 t c` holds in every degree.
+  on forms orthogonal to the Gaussian ground state the gap $`2 t c` holds in every degree.
 
 ## References
 
@@ -109,7 +112,7 @@ variable [LinearOrder ι]
 
 section General
 
-/-- The potential term `|df|² |φ|²` of the energy identity is integrable. -/
+/-- The potential term $`|df|^2 |\varphi|^2` of the energy identity is integrable. -/
 private theorem integrable_sum_fderiv_sq_mul_sum_sq (hf : ContDiff ℝ 2 f) (hφ : ContDiff ℝ 2 φ)
     (hφc : HasCompactSupport φ) :
     Integrable (fun x ↦ (∑ i, fderiv ℝ f x (Pi.single i 1) ^ 2) * ∑ s, φ x s ^ 2) μ := by
@@ -138,9 +141,10 @@ private theorem integrable_sum_hessian_lie_apply_mul (hf : ContDiff ℝ 2 f)
 supported $`C^2` form {lean}`φ` on $`\mathbb{R}^{\iota}`, integration by parts in Witten's frame
 formula gives
 
-`⟨Δ_t φ, φ⟩ = ∫ ∑ᵢ |∂ᵢ φ|² + t² ∫ |df|² |φ|² + t ∫ ⟨∑ᵢⱼ Hess f(∂ᵢ, ∂ⱼ) ⁅εᵢ, ιⱼ⁆ φ, φ⟩`,
+$`\langle \Delta_t \varphi, \varphi \rangle = \int \sum_i |\partial_i \varphi|^2 + t^2 \int |df|^2 |\varphi|^2 + t \int \langle \sum_{i,j} \operatorname{Hess} f(\partial_i, \partial_j) [\varepsilon_i, \iota_j] \varphi, \varphi \rangle`,
 
-where `⟨ψ, φ⟩ = ∑ s, ψ s * φ s` is the standard pairing of the coefficients. -/
+where $`\langle \psi, \varphi \rangle = \sum_s \psi(s) \cdot \varphi(s)` is the standard pairing of
+the coefficients. -/
 theorem integral_sum_euclideanWittenLaplacian_mul (hf : ContDiff ℝ 2 f) (hφ : ContDiff ℝ 2 φ)
     (hφc : HasCompactSupport φ) (t : ℝ) :
     ∫ x, ∑ s, euclideanWittenLaplacian f t φ x s * φ x s ∂μ =
@@ -199,7 +203,8 @@ private theorem sum_euclideanWittenLaplacian_diagonalQuadratic_apply_mul (hφ : 
   · ring
 
 /-- The quadratic form of the Witten Laplacian of the quadratic model, split into the degrees $`s`
-and, in each degree, into the oscillators `-∂ᵢ² + t² aᵢ² xᵢ²` and the degree shift. -/
+and, in each degree, into the oscillators $`-\partial_i^2 + t^2 a_i^2 x_i^2` and the degree shift.
+-/
 private theorem integral_sum_euclideanWittenLaplacian_diagonalQuadratic_mul_eq (a : ι → ℝ) (t : ℝ)
     (hφ : ContDiff ℝ 2 φ) (hφc : HasCompactSupport φ) :
     ∫ x, ∑ s, euclideanWittenLaplacian (diagonalQuadratic a) t φ x s * φ x s ∂μ =
@@ -238,8 +243,9 @@ private theorem integral_sum_euclideanWittenLaplacian_diagonalQuadratic_mul_eq (
   rw [integral_add (hA i s) ((hX i s).const_mul _), integral_const_mul]
 
 /-- In each degree {lean}`s`, the oscillators and the degree shift contribute at least
-`μ(0, s) ∫ φ_s²` to the quadratic form of the model: each oscillator `-∂ᵢ² + t² aᵢ² xᵢ²` is at least
-$`|t a_i| \ge t |a_i|` by the uncertainty inequality. -/
+$`\mu(0, s) \int \varphi_s^2` to the quadratic form of the model: each oscillator
+$`-\partial_i^2 + t^2 a_i^2 x_i^2` is at least $`|t a_i| \ge t |a_i|` by the uncertainty inequality.
+-/
 private theorem diagonalQuadraticWittenEigenvalue_zero_mul_integral_le (a : ι → ℝ) (t : ℝ)
     (hφ : ContDiff ℝ 2 φ) (hφc : HasCompactSupport φ) (s : Finset ι) :
     diagonalQuadraticWittenEigenvalue a t 0 s * ∫ x, φ x s ^ 2 ∂μ ≤
@@ -263,12 +269,13 @@ private theorem diagonalQuadraticWittenEigenvalue_zero_mul_integral_le (a : ι �
     rw [diagonalQuadraticWittenEigenvalue_zero, add_mul, Finset.sum_mul]
   linarith
 
-/-- *The harmonic-oscillator lower bound.* For the diagonal quadratic function `f = ∑ᵢ aᵢ xᵢ² / 2`,
-a real {lean}`t` and a compactly supported $`C^2` form {lean}`φ`, the quadratic form of the Witten
-Laplacian is at least `∑ s, μ(0, s) ∫ φ_s²`, where $`\varphi_s` is the coefficient of $`dx^s` and
-`μ(0, s) = t ∑ᵢ (|aᵢ| ± aᵢ)`. For $`t > 0` and every $`a_i \ne 0`, $`\mu(0, s)` is the eigenvalue of
-the Gaussian ground state in degree $`s`; for other parameters it is only the coefficient of the
-bound. The bound is informative for $`t \ge 0`, where every $`\mu(0, s)` is nonnegative. -/
+/-- *The harmonic-oscillator lower bound.* For the diagonal quadratic function
+$`f = \sum_i a_i x_i^2 / 2`, a real {lean}`t` and a compactly supported $`C^2` form {lean}`φ`, the
+quadratic form of the Witten Laplacian is at least $`\sum_s \mu(0, s) \int \varphi_s^2`, where
+$`\varphi_s` is the coefficient of $`dx^s` and $`\mu(0, s) = t \sum_i (|a_i| \pm a_i)`. For $`t > 0`
+and every $`a_i \ne 0`, $`\mu(0, s)` is the eigenvalue of the Gaussian ground state in degree $`s`;
+for other parameters it is only the coefficient of the bound. The bound is informative for
+$`t \ge 0`, where every $`\mu(0, s)` is nonnegative. -/
 theorem sum_mul_integral_le_integral_sum_euclideanWittenLaplacian_diagonalQuadratic_mul
     (a : ι → ℝ) (t : ℝ) (hφ : ContDiff ℝ 2 φ) (hφc : HasCompactSupport φ) :
     ∑ s, diagonalQuadraticWittenEigenvalue a t 0 s * ∫ x, φ x s ^ 2 ∂μ ≤
@@ -303,8 +310,8 @@ theorem integral_sum_euclideanWittenLaplacian_diagonalQuadratic_mul_nonneg (a : 
 
 /-- *The gap of the harmonic-oscillator model.* If $`c \le |a_i|` for every $`i` and $`t \ge 0`, the
 part of a compactly supported $`C^2` form {lean}`φ` outside the degree
-{forward_lean}`s₀ = {i | aᵢ < 0}` of the Morse index contributes at least `2 t c` times its squared
-norm to the quadratic form of the Witten Laplacian of `∑ᵢ aᵢ xᵢ² / 2`. -/
+{forward_lean}`s₀ = {i | aᵢ < 0}` of the Morse index contributes at least $`2 t c` times its squared
+norm to the quadratic form of the Witten Laplacian of $`\sum_i a_i x_i^2 / 2`. -/
 theorem two_mul_mul_integral_le_integral_sum_euclideanWittenLaplacian_diagonalQuadratic_mul
     {t : ℝ} (ht : 0 ≤ t) {c : ℝ} (hc : ∀ i, c ≤ |a i|) (hφ : ContDiff ℝ 2 φ)
     (hφc : HasCompactSupport φ) :
@@ -326,10 +333,11 @@ theorem two_mul_mul_integral_le_integral_sum_euclideanWittenLaplacian_diagonalQu
 /-- *The gap of the harmonic-oscillator model above its ground state.* If $`c \le |a_i|` for every
 $`i` and $`t \ge 0`, every compactly supported $`C^2` form {lean}`φ` orthogonal to the Gaussian
 ground state $`\Psi_{0,s_0}` ({name}`TauCeti.diagonalQuadraticWittenEigenform`) in the degree
-{forward_lean}`s₀ = {i | aᵢ < 0}` of the Morse index has quadratic form at least `2 t c ∫ |φ|²` for
-the Witten Laplacian of `∑ᵢ aᵢ xᵢ² / 2`. So, on compactly supported forms, the part of the quadratic
-form below `2 t c` is carried by the single ground state: in degree $`s_0` the excited Hermite
-states lie at least $`2 t \min_i |a_i|` above it, and in every other degree all states do. -/
+{forward_lean}`s₀ = {i | aᵢ < 0}` of the Morse index has quadratic form at least
+$`2 t c \int |\varphi|^2` for the Witten Laplacian of $`\sum_i a_i x_i^2 / 2`. So, on compactly
+supported forms, the part of the quadratic form below $`2 t c` is carried by the single ground
+state: in degree $`s_0` the excited Hermite states lie at least $`2 t \min_i |a_i|` above it, and in
+every other degree all states do. -/
 theorem
     two_mul_mul_integral_le_integral_sum_euclideanWittenLaplacian_diagonalQuadratic_of_orthogonal
     {t : ℝ} (ht : 0 ≤ t) {c : ℝ} (hc : ∀ i, c ≤ |a i|) (hφ : ContDiff ℝ 2 φ)

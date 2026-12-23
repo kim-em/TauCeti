@@ -9,38 +9,44 @@ public import TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.Annihilat
 public import TauCeti.Analysis.Sobolev.Local.Wkp
 import TauCeti.Analysis.Sobolev.Wkp.ClosedGraph
 import TauCeti.Analysis.Sobolev.Wkp.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The interior estimate for annihilators of real Cauchy–Riemann operators
 
-Let `Ω ⊆ ℂ` be open, `V` a finite-dimensional real normed space, `k ∈ ℕ`, `J` a `C^{k+1}` field
-of complex structures on `V` and `S` a `C^k` field of endomorphisms over `Ω`, and `1 < q < ∞`. An
-`L^q` covector field `η` on `Ω` annihilating `∂_s φ + J ∂_t φ + S φ` for every test function `φ` is
-`W^{k+1,q}` on every open `W` with compact closure in `Ω`
-(`TauCeti.memWkpLoc_succ_of_forall_integral_apply_cauchyRiemann_eq_zero`). This file proves the
-corresponding estimate: there is a constant `C`, depending on `W` but not on `η`, such that for
-every `v ∈ V` the function `η(·) v` is represented in `W^{k+1,q}(W)` with norm at most
-`C ‖v‖ ‖η‖_{L^q(Ω)}` (`TauCeti.exists_norm_wkp_le_of_forall_integral_apply_cauchyRiemann_eq_zero`).
+Let $`\Omega \subseteq \mathbb{C}` be open, $`V` a finite-dimensional real normed space,
+$`k \in \mathbb{N}`, $`J` a $`C^{k+1}` field of complex structures on $`V` and $`S` a $`C^k` field
+of endomorphisms over $`\Omega`, and $`1 < q < \infty`. An $`L^q` covector field $`\eta` on
+$`\Omega` annihilating $`\partial_s \varphi + J \partial_t \varphi + S \varphi` for every test
+function $`\varphi` is $`W^{k+1,q}` on every open $`W` with compact closure in $`\Omega`
+({name}`TauCeti.memWkpLoc_succ_of_forall_integral_apply_cauchyRiemann_eq_zero`). This file proves
+the corresponding estimate: there is a constant $`C`, depending on $`W` but not on $`\eta`, such
+that for every $`v \in V` the function $`\eta(\cdot) v` is represented in $`W^{k+1,q}(W)` with norm
+at most $`C \|v\| \|\eta\|_{L^q(\Omega)}`
+({forward}`TauCeti.exists_norm_wkp_le_of_forall_integral_apply_cauchyRiemann_eq_zero`).
 
-In a basis `b` of `V`, the tuples `(η(b c))_c` of components of weak solutions form a closed
-subspace of `ι → L^q(Ω)`, cut out by the continuous functionals `θ ↦ ∑_c ∫_Ω θ_c (D φ)_c`, and the
-regularity theorem represents each component in `W^{k+1,q}(W)`. The closed graph estimate
-`TauCeti.Wkp.exists_norm_le_of_forall_exists_value_ae_eq`, applied to each component restricted to
-`W`, turns this into the bound, so no constant is tracked through the regularity proof. The bound
-for `η(·) v` follows by expanding `v` in the basis.
+In a basis $`b` of $`V`, the tuples $`(\eta(b c))_c` of components of weak solutions form a closed
+subspace of $`\iota \to L^q(\Omega)`, cut out by the continuous functionals
+$`\theta \mapsto \sum_c \int_\Omega \theta_c (D \varphi)_c`, and the regularity theorem represents
+each component in $`W^{k+1,q}(W)`. The closed graph estimate
+{name}`TauCeti.Wkp.exists_norm_le_of_forall_exists_value_ae_eq`, applied to each component
+restricted to $`W`, turns this into the bound, so no constant is tracked through the regularity
+proof. The bound for $`\eta(\cdot) v` follows by expanding $`v` in the basis.
 
 Together with Rellich's theorem, the estimate shows that the unit ball of weak solutions is
-relatively compact in `L^q(W)`, the step towards the finite dimension of the cokernel of a real
+relatively compact in $`L^q(W)`, the step towards the finite dimension of the cokernel of a real
 Cauchy–Riemann operator on a closed surface.
 
 ## Main results
 
-* `TauCeti.exists_norm_wkp_le_of_forall_integral_apply_cauchyRiemann_eq_zero`: the interior
-  `W^{k+1,q}` estimate for `L^q` annihilators of a real Cauchy–Riemann operator.
+* {forward}`TauCeti.exists_norm_wkp_le_of_forall_integral_apply_cauchyRiemann_eq_zero`: the interior
+  $`W^{k+1,q}` estimate for $`L^q` annihilators of a real Cauchy–Riemann operator.
 
 ## References
 
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem C.2.3 and Appendix B.4.
 -/
 
@@ -56,7 +62,9 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {Ω : Opens ℂ} {J S : ℂ → V →L[ℝ] V}
 
-/-- The real Cauchy–Riemann operator `φ ↦ ∂_s φ + J ∂_t φ + S φ` applied to a test function. -/
+/-- The real Cauchy–Riemann operator
+$`\varphi \mapsto \partial_s \varphi + J \partial_t \varphi + S \varphi` applied to a test function.
+-/
 private def crApply (J S : ℂ → V →L[ℝ] V) (φ : ℂ → V) (z : ℂ) : V :=
   fderiv ℝ φ z 1 + J z (fderiv ℝ φ z I) + S z (φ z)
 
@@ -67,8 +75,8 @@ private theorem crApply_eq_zero_of_notMem_tsupport (φ : 𝓓(Ω, V)) {z : ℂ}
   simp [crApply, fderiv_of_notMem_tsupport ℝ hz, image_eq_zero_of_notMem_tsupport hz]
 
 omit [FiniteDimensional ℝ V] in
-/-- The real Cauchy–Riemann operator applied to a test function on `Ω` is continuous with compact
-support, for coefficients continuous on `Ω`. -/
+/-- The real Cauchy–Riemann operator applied to a test function on {lean}`Ω` is continuous with
+compact support, for coefficients continuous on {lean}`Ω`. -/
 private theorem continuous_crApply (hJ : ContinuousOn J Ω) (hS : ContinuousOn S Ω)
     (φ : 𝓓(Ω, V)) : Continuous (crApply J S φ) := by
   refine continuous_iff_continuousAt.2 fun z ↦ ?_
@@ -92,7 +100,7 @@ private theorem hasCompactSupport_crApply (φ : 𝓓(Ω, V)) :
 variable {q : ℝ≥0∞} [Fact (1 ≤ q)] {ι : Type*} (b : Basis ι ℝ V)
 
 /-- The coordinates of the real Cauchy–Riemann operator applied to a test function are in every
-`Lᵖ` space over `Ω`. -/
+$`L^p` space over {lean}`Ω`. -/
 private theorem memLp_coord_crApply (hJ : ContinuousOn J Ω) (hS : ContinuousOn S Ω) (c : ι)
     (φ : 𝓓(Ω, V)) (r : ℝ≥0∞) :
     MemLp (fun z ↦ b.coord c (crApply J S φ z)) r (volume.restrict (Ω : Set ℂ)) :=
@@ -100,9 +108,9 @@ private theorem memLp_coord_crApply (hJ : ContinuousOn J Ω) (hS : ContinuousOn 
     (continuous_crApply hJ hS φ)).memLp_of_hasCompactSupport
       ((hasCompactSupport_crApply φ).comp_left (map_zero _))).restrict _
 
-/-- Expanding a covector field in a basis: the pairing of `η` with the real Cauchy–Riemann
+/-- Expanding a covector field in a basis: the pairing of {lean}`η` with the real Cauchy–Riemann
 operator applied to a test function is the sum over the basis of the pairings of the components
-`η(b c)` with the coordinates of `D φ`, all over `Ω`. -/
+$`\eta(b c)` with the coordinates of $`D \varphi`, all over {lean}`Ω`. -/
 private theorem integral_apply_crApply_eq_sum [Fintype ι] (hJ : ContinuousOn J Ω)
     (hS : ContinuousOn S Ω)
     {η : ℂ → V →L[ℝ] ℝ} (hη : MemLp η q (volume.restrict (Ω : Set ℂ))) (φ : 𝓓(Ω, V)) :
@@ -119,10 +127,11 @@ private theorem integral_apply_crApply_eq_sum [Fintype ι] (hJ : ContinuousOn J 
   simpa [LinearMap.sum_apply, smul_eq_mul] using (LinearMap.congr_fun
     (b.sum_dual_apply_smul_coord ((η z : V →L[ℝ] ℝ) : V →ₗ[ℝ] ℝ)) (crApply J S φ z)).symm
 
-/-- **Regularity of a tuple of components.** A tuple `θ` of `L^q` functions on `Ω` that satisfies
-the weak equation in components, `∑_c ∫ θ_c (D φ)_c = 0`, is the tuple of components of a weak
-solution `∑_c θ_c b.coord c`. So each `θ_c` is `W^{k+1,q}` on every open `W` with compact closure
-in `Ω`. -/
+/-- *Regularity of a tuple of components.* A tuple {lean}`θ` of $`L^q` functions on {lean}`Ω` that
+satisfies the weak equation in components, $`\sum_c \int \theta_c (D \varphi)_c = 0`, is the tuple
+of components of a weak solution $`\sum_c \theta_c \, b^*_c`, with $`b^*_c` the coordinate
+functional {lean}`b.coord c`. So each $`\theta_c` is $`W^{k+1,q}` on every open {lean}`W` with
+compact closure in {lean}`Ω`. -/
 private theorem exists_wkp_of_forall_sum_integral_eq_zero [Fintype ι] {k : ℕ}
     (hJ : ContDiffOn ℝ (k + 1) J Ω) (hS : ContDiffOn ℝ k S Ω) (hJ2 : ∀ z ∈ Ω, J z * J z = -1)
     (hq : 1 < q) (hq_top : q ≠ ⊤)
@@ -150,8 +159,9 @@ private theorem exists_wkp_of_forall_sum_integral_eq_zero [Fintype ι] {k : ℕ}
   refine ⟨v, hv.trans (.of_forall fun z ↦ ?_)⟩
   simp only [ContinuousLinearMap.apply_apply, hηb]
 
-/-- The weak solutions, as tuples of `L^q` components in the basis `b`: the common kernel of the
-continuous functionals `θ ↦ ∑_c ∫_Ω θ_c (D φ)_c`, one for each test function `φ`. -/
+/-- The weak solutions, as tuples of $`L^q` components in the basis {lean}`b`: the common kernel of
+the continuous functionals $`\theta \mapsto \sum_c \int_\Omega \theta_c (D \varphi)_c`, one for each
+test function $`\varphi`. -/
 private def weakSolutions (hJ : ContinuousOn J Ω) (hS : ContinuousOn S Ω) [Fintype ι] :
     Submodule ℝ (ι → Lp ℝ q (volume.restrict (Ω : Set ℂ))) :=
   have : Fact (1 ≤ q.conjExponent) := ⟨le_self_add⟩
@@ -180,12 +190,14 @@ private theorem mem_weakSolutions (hJ : ContinuousOn J Ω) (hS : ContinuousOn S 
   filter_upwards [MemLp.coeFn_toLp (memLp_coord_crApply b hJ hS c φ q.conjExponent)] with z hz
   rw [hz]
 
-/-- **The interior estimate in components.** Let `Ω ⊆ ℂ` be
-open, `V` a finite-dimensional real normed space with a basis `b`, `J` a `C^{k+1}` field of
-complex structures and `S` a `C^k` field of endomorphisms over `Ω`, `1 < q < ∞`, and `W` open with
-compact closure in `Ω`. There is a constant `C` such that every `L^q` covector field `η` on `Ω`
-with `∫ η (∂_s φ + J ∂_t φ + S φ) = 0` for every test function `φ` on `Ω` has components
-`η(b c)` in `W^{k+1,q}(W)` with norm at most `C ‖η‖_{L^q(Ω)}`. -/
+/-- *The interior estimate in components.* Let $`\Omega \subseteq \mathbb{C}` be open, {lean}`V` a
+finite-dimensional real normed space with a basis {lean}`b`, {lean}`J` a $`C^{k+1}` field of complex
+structures and {lean}`S` a $`C^k` field of endomorphisms over {lean}`Ω`, $`1 < q < \infty`, and
+{lean}`W` open with compact closure in {lean}`Ω`. There is a constant $`C` such that every $`L^q`
+covector field $`\eta` on {lean}`Ω` with
+$`\int \eta(\partial_s \varphi + J \partial_t \varphi + S \varphi) = 0` for every test function
+$`\varphi` on {lean}`Ω` has components $`\eta(b c)` in $`W^{k+1,q}(W)` with norm at most
+$`C \|\eta\|_{L^q(\Omega)}`. -/
 private theorem exists_norm_wkp_le_components [Finite ι] {k : ℕ}
     (hJ : ContDiffOn ℝ (k + 1) J Ω) (hS : ContDiffOn ℝ k S Ω) (hJ2 : ∀ z ∈ Ω, J z * J z = -1)
     (hq : 1 < q) (hq_top : q ≠ ⊤) {W : Opens ℂ} (hWc : IsCompact (closure (W : Set ℂ)))
@@ -250,12 +262,14 @@ private theorem exists_norm_wkp_le_components [Finite ι] {k : ℕ}
   exact (mul_le_mul hCc hθ (norm_nonneg _) (Finset.sum_nonneg fun c _ ↦ le_max_right _ _)).trans_eq
     (mul_assoc _ _ _).symm
 
-/-- **The interior estimate for annihilators of a real Cauchy–Riemann operator.** Let `Ω ⊆ ℂ` be
-open, `V` a finite-dimensional real normed space, `k ∈ ℕ`, `J` a `C^{k+1}` field of complex
-structures and `S` a `C^k` field of endomorphisms over `Ω`, `1 < q < ∞`, and `W` open with
-compact closure in `Ω`. There is a constant `C` such that for every `L^q` covector field `η` on
-`Ω` with `∫ η (∂_s φ + J ∂_t φ + S φ) = 0` for every test function `φ` on `Ω` and every `v : V`,
-the function `η(·) v` is in `W^{k+1,q}(W)` with norm at most `C ‖v‖ ‖η‖_{L^q(Ω)}`. -/
+/-- *The interior estimate for annihilators of a real Cauchy–Riemann operator.* Let
+$`\Omega \subseteq \mathbb{C}` be open, {lean}`V` a finite-dimensional real normed space,
+$`k \in \mathbb{N}`, {lean}`J` a $`C^{k+1}` field of complex structures and {lean}`S` a $`C^k` field
+of endomorphisms over {lean}`Ω`, $`1 < q < \infty`, and {lean}`W` open with compact closure in
+{lean}`Ω`. There is a constant $`C` such that for every $`L^q` covector field $`\eta` on {lean}`Ω`
+with $`\int \eta(\partial_s \varphi + J \partial_t \varphi + S \varphi) = 0` for every test function
+$`\varphi` on {lean}`Ω` and every $`v : V`, the function $`\eta(\cdot) v` is in $`W^{k+1,q}(W)` with
+norm at most $`C \|v\| \|\eta\|_{L^q(\Omega)}`. -/
 theorem exists_norm_wkp_le_of_forall_integral_apply_cauchyRiemann_eq_zero {k : ℕ}
     (hJ : ContDiffOn ℝ (k + 1) J Ω) (hS : ContDiffOn ℝ k S Ω) (hJ2 : ∀ z ∈ Ω, J z * J z = -1)
     (hq : 1 < q) (hq_top : q ≠ ⊤) {W : Opens ℂ} (hWc : IsCompact (closure (W : Set ℂ)))

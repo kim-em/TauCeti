@@ -12,57 +12,70 @@ public import Mathlib.Analysis.Normed.Ring.Units
 public import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.Sobolev.Local.ChainRule
 import TauCeti.Analysis.Sobolev.Local.Multiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reducing a variable complex structure to the standard one
 
-Let `V` be a complex Banach space and `J : ℂ → V →L[ℝ] V` a field of real-linear maps with
-`J² = -1`. The vector similarity principle (McDuff–Salamon, Theorem 2.3.5)
-asks for a family `Φ` of real-linear automorphisms with `Φ⁻¹ J Φ = i` and the regularity of `J`.
-This file builds such a frame near a point `z₀` and shows that it turns the weak linear
-Cauchy–Riemann equation `∂ₛξ + J ∂ₜξ + C ξ = 0` into an equation for `η = Φ⁻¹ ξ` with the
-constant structure `i`.
+Let $`V` be a complex Banach space and $`J`, from $`\mathbb{C}` to the continuous real-linear
+endomorphisms of $`V`, a field of real-linear maps with $`J^2 = -1`. The vector similarity principle
+(McDuff–Salamon, Theorem 2.3.5) asks for a family $`\Phi` of real-linear automorphisms with
+$`\Phi^{-1} J \Phi = i` and the regularity of $`J`. This file builds such a frame near a point
+$`z_0` and shows that it turns the weak linear Cauchy–Riemann equation
+$`\partial_s \xi + J \partial_t \xi + C \xi = 0` into an equation for $`\eta = \Phi^{-1} \xi` with
+the constant structure $`i`.
 
-* At one point, a real-linear automorphism `Φ₁` with `J(z₀) Φ₁ = Φ₁ i` is an input; in finite
-  dimension one exists by `ContinuousLinearMap.exists_continuousLinearEquiv_comp_eq_comp_I_smul`.
-* The frame `Φ(z) = ½(1 - J(z) J(z₀)) Φ₁` satisfies `J(z) Φ(z) = Φ(z) i` wherever `J(z)² = -1`,
-  since `J(z)(1 - J(z) J(z₀)) = J(z) + J(z₀) = (1 - J(z) J(z₀)) J(z₀)`. It equals `Φ₁` at `z₀`,
-  so it is invertible near `z₀` when `J` is continuous, and it is an affine function of `J`, so it
-  lies in `W^{1,p}_loc` with `J`. Its pointwise inverse is in `W^{1,p}_loc` as well, by the chain
-  rule for the inverse of a normed algebra.
-* For `V` finite-dimensional, where the weak Leibniz rule is available, and any continuous
-  invertible frame `Φ ∈ W^{1,p}_loc` with `J Φ = Φ i`, `p > 2`, the map `ξ` solves the equation
-  for `J` and `C` exactly when `η = Φ⁻¹ ξ` solves it for `i` and `C' = Φ⁻¹((∂ₛΦ + J ∂ₜΦ) + C Φ)`.
-  Expanding `ξ = Φ η` by the Leibniz rule gives `∂ₛξ + J ∂ₜξ + C ξ = Φ(∂ₛη + i ∂ₜη + C' η)`. The
-  coefficient `C'` is locally `Lᵖ` exactly when `C` is.
+* At one point, a real-linear automorphism $`\Phi_1` with $`J(z_0) \Phi_1 = \Phi_1 i` is an input;
+  in finite dimension one exists by
+  {name (scope := "TauCeti.Geometry.Symplectic.Complex.Module.Conjugacy")}`ContinuousLinearMap.exists_continuousLinearEquiv_comp_eq_comp_I_smul`.
+* The frame $`\Phi(z) = \tfrac{1}{2}(1 - J(z) J(z_0)) \Phi_1` satisfies $`J(z) \Phi(z) = \Phi(z) i`
+  wherever $`J(z)^2 = -1`, since
+  $`J(z)(1 - J(z) J(z_0)) = J(z) + J(z_0) = (1 - J(z) J(z_0)) J(z_0)`. It equals $`\Phi_1` at
+  $`z_0`, so it is invertible near $`z_0` when $`J` is continuous, and it is an affine function of
+  $`J`, so it lies in $`W^{1,p}_{\mathrm{loc}}` with $`J`. Its pointwise inverse is in
+  $`W^{1,p}_{\mathrm{loc}}` as well, by the chain rule for the inverse of a normed algebra.
+* For $`V` finite-dimensional, where the weak Leibniz rule is available, and any continuous
+  invertible frame $`\Phi \in W^{1,p}_{\mathrm{loc}}` with $`J \Phi = \Phi i`, $`p > 2`, the map
+  $`\xi` solves the equation for $`J` and $`C` exactly when $`\eta = \Phi^{-1} \xi` solves it for
+  $`i` and $`C' = \Phi^{-1}((\partial_s \Phi + J \partial_t \Phi) + C \Phi)`. Expanding
+  $`\xi = \Phi \eta` by the Leibniz rule gives
+  $`\partial_s \xi + J \partial_t \xi + C \xi = \Phi(\partial_s \eta + i \partial_t \eta + C' \eta)`.
+  The coefficient $`C'` is locally $`L^p` exactly when $`C` is.
 
-So a local similarity factorization of `η` for the structure `i` gives one of `ξ = Φ η`
-(`TauCeti.HasSimilarityFactorizationAt.clm_apply`), and unique continuation and the zero orders
-for a variable `J` reduce to the case `J = i`.
+So a local similarity factorization of $`\eta` for the structure $`i` gives one of
+$`\xi = \Phi \eta`
+({name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.UniqueContinuation")}`TauCeti.HasSimilarityFactorizationAt.clm_apply`),
+and unique continuation and the zero orders for a variable $`J` reduce to the case $`J = i`.
 
 ## Main declarations
 
-* `TauCeti.standardFrame`: the frame `½(1 - J(z) J(z₀)) Φ₁`.
-* `TauCeti.comp_standardFrame`: `J(z) Φ(z) = Φ(z) i`.
-* `TauCeti.exists_ball_isUnit_standardFrame`, `TauCeti.memWkpLoc_standardFrame`,
-  `TauCeti.memWkpLoc_ring_inverse_standardFrame`: invertibility near `z₀` and Sobolev regularity
-  of the frame and its inverse; `TauCeti.contDiffOn_standardFrame`: the frame is `Cⁿ` with `J`.
-* `TauCeti.frameCoeff`: the coefficient `C' = Φ⁻¹((∂ₛΦ + J ∂ₜΦ) + C Φ)`, with
-  `TauCeti.frameCoeff_apply`.
-* `TauCeti.isWeakLinearCauchyRiemannOn_iff_frame`: the reduction for any frame, and
-  `TauCeti.isWeakLinearCauchyRiemannOn_iff_standardFrame` for the standard frame.
-* `TauCeti.fderiv_add_apply_fderiv_add_apply_eq_apply_frameCoeff`: the same identity
-  `∂ₛξ + J ∂ₜξ + C ξ = Φ(∂ₛη + i ∂ₜη + C' η)` pointwise, for classical derivatives.
-* `TauCeti.memLpLoc_frameCoeff_iff`: `C'` is locally `Lᵖ` exactly when `C` is;
-  `TauCeti.aestronglyMeasurable_frameCoeff` and `TauCeti.exists_eventually_norm_frameCoeff_le`:
-  for a continuous frame with continuous inverse and derivative, `C'` is measurable and locally
-  bounded when `C` is.
-* `TauCeti.commute_symm_comp_standardFrame_transportedComplexStructure`: for `J = Ψ i Ψ⁻¹`, the
-  standard frame is `Ψ` composed with a real-linear map commuting with `i`.
+* {forward}`TauCeti.standardFrame`: the frame $`\tfrac{1}{2}(1 - J(z) J(z_0)) \Phi_1`.
+* {forward}`TauCeti.comp_standardFrame`: $`J(z) \Phi(z) = \Phi(z) i`.
+* {forward}`TauCeti.exists_ball_isUnit_standardFrame`, {forward}`TauCeti.memWkpLoc_standardFrame`,
+  {forward}`TauCeti.memWkpLoc_ring_inverse_standardFrame`: invertibility near $`z_0` and Sobolev
+  regularity of the frame and its inverse; {forward}`TauCeti.contDiffOn_standardFrame`: the frame is
+  $`C^n` with $`J`.
+* {forward}`TauCeti.frameCoeff`: the coefficient
+  $`C' = \Phi^{-1}((\partial_s \Phi + J \partial_t \Phi) + C \Phi)`, with
+  {forward}`TauCeti.frameCoeff_apply`.
+* {forward}`TauCeti.isWeakLinearCauchyRiemannOn_iff_frame`: the reduction for any frame, and
+  {forward}`TauCeti.isWeakLinearCauchyRiemannOn_iff_standardFrame` for the standard frame.
+* {forward}`TauCeti.fderiv_add_apply_fderiv_add_apply_eq_apply_frameCoeff`: the same identity
+  $`\partial_s \xi + J \partial_t \xi + C \xi = \Phi(\partial_s \eta + i \partial_t \eta + C' \eta)`
+  pointwise, for classical derivatives.
+* {forward}`TauCeti.memLpLoc_frameCoeff_iff`: $`C'` is locally $`L^p` exactly when $`C` is;
+  {forward}`TauCeti.aestronglyMeasurable_frameCoeff` and
+  {forward}`TauCeti.exists_eventually_norm_frameCoeff_le`: for a continuous frame with continuous
+  inverse and derivative, $`C'` is measurable and locally bounded when $`C` is.
+* {forward}`TauCeti.commute_symm_comp_standardFrame_transportedComplexStructure`: for
+  $`J = \Psi i \Psi^{-1}`, the standard frame is $`\Psi` composed with a real-linear map commuting
+  with $`i`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 2.3 (Theorem 2.3.5).
 -/
 
@@ -77,24 +90,26 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V
 
 /-! ### The standard frame -/
 
-/-- The frame `Φ(z) = ½(1 - J(z) J(z₀)) Φ₁`, for a field `J` of real-linear maps, a base point
-`z₀` and a real-linear automorphism `Φ₁`, intended with `J(z₀) Φ₁ = Φ₁ i`. Where `J(z)² = -1` it
-satisfies `J(z) Φ(z) = Φ(z) i` (`TauCeti.comp_standardFrame`); it equals `Φ₁` at `z₀`; and it is
-an affine function of `J(z)`, so as regular as `J`. -/
+/-- The frame $`\Phi(z) = \tfrac{1}{2}(1 - J(z) J(z_0)) \Phi_1`, for a field {lean}`J` of
+real-linear maps, a base point {lean}`z₀` and a real-linear automorphism {lean}`Φ₁`, intended with
+$`J(z_0) \Phi_1 = \Phi_1 i`. Where $`J(z)^2 = -1` it satisfies $`J(z) \Phi(z) = \Phi(z) i`
+({forward}`TauCeti.comp_standardFrame`); it equals {lean}`Φ₁` at {lean}`z₀`; and it is an affine
+function of $`J(z)`, so as regular as {lean}`J`. -/
 def standardFrame (J : ℂ → V →L[ℝ] V) (z₀ : ℂ) (Φ₁ : V ≃L[ℝ] V) (z : ℂ) : V →L[ℝ] V :=
   ((2 : ℝ)⁻¹ • (1 - J z ∘L J z₀)) ∘L (Φ₁ : V →L[ℝ] V)
 
 variable {J : ℂ → V →L[ℝ] V} {z₀ z : ℂ} {Φ₁ : V ≃L[ℝ] V}
 
 omit [CompleteSpace V] in
-/-- `Φ(z) v = ½(Φ₁ v - J(z) J(z₀) Φ₁ v)`. -/
+/-- $`\Phi(z) v = \tfrac{1}{2}(\Phi_1 v - J(z) J(z_0) \Phi_1 v)`. -/
 theorem standardFrame_apply (v : V) :
     standardFrame J z₀ Φ₁ z v = (2 : ℝ)⁻¹ • (Φ₁ v - J z (J z₀ (Φ₁ v))) := by
   simp [standardFrame]
 
 omit [CompleteSpace V] in
-/-- **The intertwining identity** `J(z) Φ(z) = Φ(z) i`, wherever `J(z)² = -1`, given
-`J(z₀)² = -1` and `J(z₀) Φ₁ = Φ₁ i`. Both sides are `½(J(z) + J(z₀)) Φ₁`. -/
+/-- *The intertwining identity* $`J(z) \Phi(z) = \Phi(z) i`, wherever $`J(z)^2 = -1`, given
+$`J(z_0)^2 = -1` and $`J(z_0) \Phi_1 = \Phi_1 i`. Both sides are
+$`\tfrac{1}{2}(J(z) + J(z_0)) \Phi_1`. -/
 theorem comp_standardFrame (hz : J z ∘L J z = -ContinuousLinearMap.id ℝ V)
     (h₀ : J z₀ ∘L J z₀ = -ContinuousLinearMap.id ℝ V)
     (hΦ₁ : J z₀ ∘L (Φ₁ : V →L[ℝ] V) = (Φ₁ : V →L[ℝ] V) ∘L (I • ContinuousLinearMap.id ℝ V)) :
@@ -108,7 +123,7 @@ theorem comp_standardFrame (hz : J z ∘L J z = -ContinuousLinearMap.id ℝ V)
     h₀', map_neg, sub_neg_eq_add, add_comm]
 
 omit [CompleteSpace V] in
-/-- The standard frame equals `Φ₁` at the base point. -/
+/-- The standard frame equals {lean}`Φ₁` at the base point. -/
 theorem standardFrame_self (h₀ : J z₀ ∘L J z₀ = -ContinuousLinearMap.id ℝ V) :
     standardFrame J z₀ Φ₁ z₀ = Φ₁ := by
   have h₀' (v : V) : J z₀ (J z₀ v) = -v := congr($h₀ v)
@@ -124,21 +139,22 @@ theorem isUnit_standardFrame_self (h₀ : J z₀ ∘L J z₀ = -ContinuousLinear
   exact Φ₁.toUnit.isUnit
 
 omit [CompleteSpace V] in
-/-- The standard frame is continuous where `J` is. -/
+/-- The standard frame is continuous where {lean}`J` is. -/
 theorem continuousOn_standardFrame {U : Set ℂ} (hJ : ContinuousOn J U) :
     ContinuousOn (standardFrame J z₀ Φ₁) U :=
   ((continuousOn_const.sub (hJ.clm_comp continuousOn_const)).const_smul ((2 : ℝ)⁻¹)).clm_comp
     (continuousOn_const (c := (Φ₁ : V →L[ℝ] V)))
 
 omit [CompleteSpace V] in
-/-- The standard frame is `Cⁿ` where `J` is, being an affine function of `J`. -/
+/-- The standard frame is $`C^n` where {lean}`J` is, being an affine function of {lean}`J`. -/
 theorem contDiffOn_standardFrame {n : WithTop ℕ∞} {U : Set ℂ} (hJ : ContDiffOn ℝ n J U) :
     ContDiffOn ℝ n (standardFrame J z₀ Φ₁) U :=
   ((contDiffOn_const.sub (hJ.clm_comp contDiffOn_const)).const_smul ((2 : ℝ)⁻¹)).clm_comp
     contDiffOn_const
 
-/-- **Invertibility near the base point.** For `J` continuous on an open set `Ω ∋ z₀` with
-`J(z₀)² = -1`, the standard frame is invertible on a disc about `z₀` inside `Ω`. -/
+/-- *Invertibility near the base point.* For {lean}`J` continuous on an open set $`\Omega \ni z_0`
+with $`J(z_0)^2 = -1`, the standard frame is invertible on a disc about {lean}`z₀` inside {lean}`Ω`.
+-/
 theorem exists_ball_isUnit_standardFrame {Ω : Set ℂ} (hΩ : IsOpen Ω) (hz₀ : z₀ ∈ Ω)
     (hJ : ContinuousOn J Ω) (h₀ : J z₀ ∘L J z₀ = -ContinuousLinearMap.id ℝ V) :
     ∃ r > 0, ball z₀ r ⊆ Ω ∧ ∀ z ∈ ball z₀ r, IsUnit (standardFrame J z₀ Φ₁ z) := by
@@ -148,8 +164,8 @@ theorem exists_ball_isUnit_standardFrame {Ω : Set ℂ} (hΩ : IsOpen Ω) (hz₀
   obtain ⟨r, hr, hrs⟩ := Metric.mem_nhds_iff.1 (inter_mem hu (hΩ.mem_nhds hz₀))
   exact ⟨r, hr, fun z hz => (hrs hz).2, fun z hz => (hrs hz).1⟩
 
-/-- **Sobolev regularity of the frame.** The standard frame lies in `W^{1,p}_loc` with `J`, being
-an affine function of `J`. -/
+/-- *Sobolev regularity of the frame.* The standard frame lies in $`W^{1,p}_{\mathrm{loc}}` with
+{lean}`J`, being an affine function of {lean}`J`. -/
 theorem memWkpLoc_standardFrame {p : ℝ≥0∞} {U : Set ℂ} (hJ : MemWkpLoc p U 1 J) :
     MemWkpLoc p U 1 (standardFrame J z₀ Φ₁) := by
   have h : standardFrame J z₀ Φ₁ = fun z => (2 : ℝ)⁻¹ • (Φ₁ : V →L[ℝ] V) +
@@ -159,8 +175,8 @@ theorem memWkpLoc_standardFrame {p : ℝ≥0∞} {U : Set ℂ} (hJ : MemWkpLoc p
   rw [h]
   exact (memWkpLoc_const (F := V →L[ℝ] V) _).add (hJ.clm_comp _)
 
-/-- **Sobolev regularity of the inverse frame.** Where the standard frame is invertible, its
-pointwise inverse lies in `W^{1,p}_loc` with `J`. -/
+/-- *Sobolev regularity of the inverse frame.* Where the standard frame is invertible, its
+pointwise inverse lies in $`W^{1,p}_{\mathrm{loc}}` with {lean}`J`. -/
 theorem memWkpLoc_ring_inverse_standardFrame {p : ℝ≥0∞} {U : Set ℂ} (hJ : MemWkpLoc p U 1 J)
     (hJc : ContinuousOn J U) (hu : ∀ z ∈ U, IsUnit (standardFrame J z₀ Φ₁ z)) :
     MemWkpLoc p U 1 (fun z => Ring.inverse (standardFrame J z₀ Φ₁ z)) :=
@@ -168,30 +184,31 @@ theorem memWkpLoc_ring_inverse_standardFrame {p : ℝ≥0∞} {U : Set ℂ} (hJ 
 
 /-! ### The reduction to the standard structure -/
 
-/-- The coefficient `C' = Φ⁻¹((∂ₛΦ + J ∂ₜΦ) + C Φ)` of the equation satisfied by `η = Φ⁻¹ ξ`,
-for a frame `Φ` with derivative `DΦ`. -/
+/-- The coefficient $`C' = \Phi^{-1}((\partial_s \Phi + J \partial_t \Phi) + C \Phi)` of the
+equation satisfied by $`\eta = \Phi^{-1} \xi`, for a frame {lean}`Φ` with derivative {lean}`DΦ`. -/
 def frameCoeff (J C Φ : ℂ → V →L[ℝ] V) (DΦ : ℂ → ℂ →L[ℝ] V →L[ℝ] V) (z : ℂ) : V →L[ℝ] V :=
   Ring.inverse (Φ z) ∘L ((DΦ z 1 + J z ∘L DΦ z I) + C z ∘L Φ z)
 
 variable {p : ℝ≥0} {Ω : Opens ℂ} {C Φ : ℂ → V →L[ℝ] V} {DΦ : ℂ → ℂ →L[ℝ] V →L[ℝ] V} {ξ : ℂ → V}
 
 omit [CompleteSpace V] in
-/-- The defining formula `C' = Φ⁻¹((∂ₛΦ + J ∂ₜΦ) + C Φ)` of `TauCeti.frameCoeff`. -/
+/-- The defining formula $`C' = \Phi^{-1}((\partial_s \Phi + J \partial_t \Phi) + C \Phi)` of
+{name}`TauCeti.frameCoeff`. -/
 theorem frameCoeff_def :
     frameCoeff J C Φ DΦ z = Ring.inverse (Φ z) ∘L ((DΦ z 1 + J z ∘L DΦ z I) + C z ∘L Φ z) := by
   rw [frameCoeff]
 
 omit [CompleteSpace V] in
-/-- `C' v = Φ⁻¹(∂ₛΦ v + J ∂ₜΦ v + C Φ v)`. -/
+/-- $`C' v = \Phi^{-1}(\partial_s \Phi v + J \partial_t \Phi v + C \Phi v)`. -/
 theorem frameCoeff_apply (v : V) :
     frameCoeff J C Φ DΦ z v =
       Ring.inverse (Φ z) (DΦ z 1 v + J z (DΦ z I v) + C z (Φ z v)) := by
   simp [frameCoeff]
 
 omit [CompleteSpace V] in
-/-- The pointwise identity behind the reduction: for `ξ = Φ η` with `J Φ = Φ i`,
-`∂ₛξ + J ∂ₜξ + C ξ = Φ(∂ₛη + i ∂ₜη + C' η)`, written for the values `a = ∂ₛη`, `b = ∂ₜη` and
-`w = η`. -/
+/-- The pointwise identity behind the reduction: for $`\xi = \Phi \eta` with $`J \Phi = \Phi i`,
+$`\partial_s \xi + J \partial_t \xi + C \xi = \Phi(\partial_s \eta + i \partial_t \eta + C' \eta)`,
+written for the values $`a = \partial_s \eta`, $`b = \partial_t \eta` and $`w = \eta`. -/
 private theorem add_frame_eq (hu : IsUnit (Φ z))
     (hJ : J z ∘L Φ z = Φ z ∘L (I • ContinuousLinearMap.id ℝ V)) (a b w : V) :
     (DΦ z 1 w + Φ z a) + J z (DΦ z I w + Φ z b) + C z (Φ z w) =
@@ -203,9 +220,12 @@ private theorem add_frame_eq (hu : IsUnit (Φ z))
   abel
 
 omit [CompleteSpace V] in
-/-- **The reduction for classical solutions.** If `ξ = Φ η` near `z`, with `Φ` and `η`
-differentiable at `z`, `Φ(z)` invertible and `J(z) Φ(z) = Φ(z) i`, then at `z`
-`∂ₛξ + J ∂ₜξ + C ξ = Φ(∂ₛη + i ∂ₜη + C' η)` with `C' = Φ⁻¹((∂ₛΦ + J ∂ₜΦ) + C Φ)`. -/
+/-- *The reduction for classical solutions.* If $`\xi = \Phi \eta` near {lean}`z`, with {lean}`Φ`
+and {lean}`η` differentiable at {lean}`z`, $`\Phi(z)` invertible and $`J(z) \Phi(z) = \Phi(z) i`,
+then at {lean}`z`
+$`\partial_s \xi + J \partial_t \xi + C \xi = \Phi(\partial_s \eta + i \partial_t \eta + C' \eta)`
+with $`C' = \Phi^{-1}((\partial_s \Phi + J \partial_t \Phi) + C \Phi)`.
+-/
 theorem fderiv_add_apply_fderiv_add_apply_eq_apply_frameCoeff {η : ℂ → V}
     (hξη : ξ =ᶠ[𝓝 z] fun w ↦ Φ w (η w)) (hΦ : DifferentiableAt ℝ Φ z)
     (hη : DifferentiableAt ℝ η z) (hu : IsUnit (Φ z))
@@ -217,7 +237,7 @@ theorem fderiv_add_apply_fderiv_add_apply_eq_apply_frameCoeff {η : ℂ → V}
   abel
 
 omit [CompleteSpace V] in
-/-- In an invertible frame intertwining `J` with multiplication by `I`, the classical
+/-- In an invertible frame intertwining {lean}`J` with multiplication by {name}`I`, the classical
 linear Cauchy–Riemann equation gives the conjugate Wirtinger equation for the coordinates. -/
 theorem frameEquation_conjWirtingerDeriv {η : ℂ → V}
     (hξη : ξ =ᶠ[𝓝 z] fun w ↦ Φ w (η w)) (hΦ : DifferentiableAt ℝ Φ z)
@@ -235,8 +255,8 @@ theorem frameEquation_conjWirtingerDeriv {η : ℂ → V}
   rw [← Complex.ofReal_ofNat, ← Complex.ofReal_inv, Complex.coe_smul, ← smul_add, hη', smul_zero]
 
 omit [CompleteSpace V] in
-/-- The derivative part `∂ₛΦ + J ∂ₜΦ` of the coefficient `C'` is continuous where `J` and `DΦ`
-are. -/
+/-- The derivative part $`\partial_s \Phi + J \partial_t \Phi` of the coefficient $`C'` is
+continuous where {lean}`J` and {lean}`DΦ` are. -/
 private theorem continuousWithinAt_frameCoeffAux {s : Set ℂ} (hJ : ContinuousWithinAt J s z)
     (hDΦ : ContinuousWithinAt DΦ s z) :
     ContinuousWithinAt (fun z ↦ DΦ z 1 + J z ∘L DΦ z I) s z :=
@@ -244,9 +264,9 @@ private theorem continuousWithinAt_frameCoeffAux {s : Set ℂ} (hJ : ContinuousW
     (hJ.clm_comp (hDΦ.clm_apply continuousWithinAt_const))
 
 omit [CompleteSpace V] in
-/-- **Measurability of the coefficient.** On a measurable set where `J`, `Φ`, its pointwise
-inverse and `DΦ` are continuous and `C` is measurable, `C' = Φ⁻¹((∂ₛΦ + J ∂ₜΦ) + C Φ)` is
-measurable. -/
+/-- *Measurability of the coefficient.* On a measurable set where {lean}`J`, {lean}`Φ`, its
+pointwise inverse and {lean}`DΦ` are continuous and {lean}`C` is measurable,
+$`C' = \Phi^{-1}((\partial_s \Phi + J \partial_t \Phi) + C \Phi)` is measurable. -/
 theorem aestronglyMeasurable_frameCoeff {U : Set ℂ} (hU : MeasurableSet U)
     (hJ : ContinuousOn J U) (hΦ : ContinuousOn Φ U)
     (hΨ : ContinuousOn (fun z ↦ Ring.inverse (Φ z)) U) (hDΦ : ContinuousOn DΦ U)
@@ -264,8 +284,9 @@ theorem aestronglyMeasurable_frameCoeff {U : Set ℂ} (hU : MeasurableSet U)
       ((compL ℝ V V V).aestronglyMeasurable_comp₂ hC (hΦ.aestronglyMeasurable hU)))
 
 omit [CompleteSpace V] in
-/-- **Local boundedness of the coefficient.** Near a point `z` where `J`, `Φ`, its pointwise
-inverse and `DΦ` are continuous, `C' = Φ⁻¹((∂ₛΦ + J ∂ₜΦ) + C Φ)` is bounded if `C` is. -/
+/-- *Local boundedness of the coefficient.* Near a point {lean}`z` where {lean}`J`, {lean}`Φ`, its
+pointwise inverse and {lean}`DΦ` are continuous,
+$`C' = \Phi^{-1}((\partial_s \Phi + J \partial_t \Phi) + C \Phi)` is bounded if {lean}`C` is. -/
 theorem exists_eventually_norm_frameCoeff_le (hJ : ContinuousAt J z) (hΦ : ContinuousAt Φ z)
     (hΨ : ContinuousAt (fun z ↦ Ring.inverse (Φ z)) z) (hDΦ : ContinuousAt DΦ z)
     (hC : ∃ M, ∀ᶠ w in 𝓝 z, ‖C w‖ ≤ M) : ∃ M, ∀ᶠ w in 𝓝 z, ‖frameCoeff J C Φ DΦ w‖ ≤ M := by
@@ -283,11 +304,13 @@ theorem exists_eventually_norm_frameCoeff_le (hJ : ContinuousAt J z) (hΦ : Cont
   exact (norm_add_le _ _).trans (add_le_add hAw ((opNorm_comp_le _ _).trans
     (mul_le_mul hCw hΦw (norm_nonneg _) ((norm_nonneg _).trans hCw))))
 
-/-- **Reduction to the standard structure.** Let `V` be finite-dimensional, as the weak Leibniz
-rule requires, let `p > 2` and let `Φ` be a continuous family of real-linear automorphisms on an
-open set `Ω`, with weak derivative `DΦ ∈ Lᵖ_loc` and `J Φ = Φ i` on `Ω`. Then `ξ` solves
-`∂ₛξ + J ∂ₜξ + C ξ = 0` weakly on `Ω` exactly when `η = Φ⁻¹ ξ` solves `∂ₛη + i ∂ₜη + C' η = 0`
-with `C' = Φ⁻¹((∂ₛΦ + J ∂ₜΦ) + C Φ)`. -/
+/-- *Reduction to the standard structure.* Let {lean}`V` be finite-dimensional, as the weak Leibniz
+rule requires, let $`p > 2` and let {lean}`Φ` be a continuous family of real-linear automorphisms on
+an open set {lean}`Ω`, with weak derivative $`D\Phi \in L^p_{\mathrm{loc}}` and $`J \Phi = \Phi i`
+on {lean}`Ω`. Then {lean}`ξ` solves $`\partial_s \xi + J \partial_t \xi + C \xi = 0` weakly on
+{lean}`Ω` exactly when $`\eta = \Phi^{-1} \xi` solves
+$`\partial_s \eta + i \partial_t \eta + C' \eta = 0` with
+$`C' = \Phi^{-1}((\partial_s \Phi + J \partial_t \Phi) + C \Phi)`. -/
 theorem isWeakLinearCauchyRiemannOn_iff_frame [FiniteDimensional ℂ V] (hp : 2 < p)
     (hΦc : ContinuousOn Φ Ω) (hΦ : HasWeakFDerivOn volume Ω Φ DΦ) (hDΦ : MemLpLoc p Ω DΦ)
     (hu : ∀ z ∈ Ω, IsUnit (Φ z))
@@ -353,9 +376,10 @@ theorem isWeakLinearCauchyRiemannOn_iff_frame [FiniteDimensional ℂ V] (hp : 2 
     simp only [smul_apply, id_apply] at hz'
     rw [h, hz', map_zero]
 
-/-- **Integrability of the new coefficient.** For a frame `Φ` continuous and invertible on a
-measurable set `U`, with `DΦ` locally `Lᵖ` and `J` continuous on `U`, the coefficient
-`C' = Φ⁻¹((∂ₛΦ + J ∂ₜΦ) + C Φ)` is locally `Lᵖ` on `U` exactly when `C` is. -/
+/-- *Integrability of the new coefficient.* For a frame {lean}`Φ` continuous and invertible on a
+measurable set {lean}`U`, with {lean}`DΦ` locally $`L^p` and {lean}`J` continuous on {lean}`U`, the
+coefficient $`C' = \Phi^{-1}((\partial_s \Phi + J \partial_t \Phi) + C \Phi)` is locally $`L^p` on
+{lean}`U` exactly when {lean}`C` is. -/
 theorem memLpLoc_frameCoeff_iff {q : ℝ≥0∞} {U : Set ℂ} (hU : MeasurableSet U)
     (hΦc : ContinuousOn Φ U) (hDΦ : MemLpLoc q U DΦ) (hu : ∀ z ∈ U, IsUnit (Φ z))
     (hJc : ContinuousOn J U) :
@@ -390,12 +414,14 @@ theorem memLpLoc_frameCoeff_iff {q : ℝ≥0∞} {U : Set ℂ} (hU : MeasurableS
     rw [hsplit]
     exact hT.add ((h.clm_comp_continuousOn hΦc).continuousOn_clm_comp hΨc)
 
-/-- **Reduction to the standard structure with the standard frame.** Let `V` be
-finite-dimensional, let `p > 2`, let `J` be continuous on an open set `Ω` with `J² = -1` there,
-and let `J(z₀)² = -1` and `J(z₀) Φ₁ = Φ₁ i`. Where the standard frame `Φ` is invertible on `Ω`,
-with weak derivative `DΦ ∈ Lᵖ_loc` (which exists when `J ∈ W^{1,p}_loc`, by
-`TauCeti.memWkpLoc_standardFrame`), `ξ` solves `∂ₛξ + J ∂ₜξ + C ξ = 0` weakly on `Ω` exactly when
-`η = Φ⁻¹ ξ` solves `∂ₛη + i ∂ₜη + C' η = 0` with `C' = Φ⁻¹((∂ₛΦ + J ∂ₜΦ) + C Φ)`. -/
+/-- *Reduction to the standard structure with the standard frame.* Let {lean}`V` be
+finite-dimensional, let $`p > 2`, let {lean}`J` be continuous on an open set {lean}`Ω` with
+$`J^2 = -1` there, and let $`J(z_0)^2 = -1` and $`J(z_0) \Phi_1 = \Phi_1 i`. Where the standard
+frame $`\Phi` is invertible on {lean}`Ω`, with weak derivative $`D\Phi \in L^p_{\mathrm{loc}}`
+(which exists when $`J \in W^{1,p}_{\mathrm{loc}}`, by {name}`TauCeti.memWkpLoc_standardFrame`),
+{lean}`ξ` solves $`\partial_s \xi + J \partial_t \xi + C \xi = 0` weakly on {lean}`Ω` exactly when
+$`\eta = \Phi^{-1} \xi` solves $`\partial_s \eta + i \partial_t \eta + C' \eta = 0` with
+$`C' = \Phi^{-1}((\partial_s \Phi + J \partial_t \Phi) + C \Phi)`. -/
 theorem isWeakLinearCauchyRiemannOn_iff_standardFrame [FiniteDimensional ℂ V]
     (hp : 2 < p) (hJc : ContinuousOn J Ω)
     (hJ : ∀ z ∈ Ω, J z ∘L J z = -ContinuousLinearMap.id ℝ V)
@@ -413,10 +439,11 @@ theorem isWeakLinearCauchyRiemannOn_iff_standardFrame [FiniteDimensional ℂ V]
 /-! ### Check: a transported structure -/
 
 omit [CompleteSpace V] in
-/-- **The transported structure.** For `J = Ψ i Ψ⁻¹` and any `Φ₁` with `J(z₀) Φ₁ = Φ₁ i`, for
-instance `Φ₁ = Ψ(z₀)`, the standard frame is `Ψ` composed with a real-linear map commuting with
-`i`, that is, a complex-linear map. Where the standard frame is invertible, so is that map, and the
-frame of the reduction is then determined by `J` up to a complex-linear change of frame. -/
+/-- *The transported structure.* For $`J = \Psi i \Psi^{-1}` and any {lean}`Φ₁` with
+$`J(z_0) \Phi_1 = \Phi_1 i`, for instance $`\Phi_1 = \Psi(z_0)`, the standard frame is {lean}`Ψ`
+composed with a real-linear map commuting with $`i`, that is, a complex-linear map. Where the
+standard frame is invertible, so is that map, and the frame of the reduction is then determined by
+$`J` up to a complex-linear change of frame. -/
 theorem commute_symm_comp_standardFrame_transportedComplexStructure {Ψ : ℂ → V ≃L[ℝ] V}
     (hΦ₁ : transportedComplexStructure Ψ z₀ ∘L (Φ₁ : V →L[ℝ] V) =
       (Φ₁ : V →L[ℝ] V) ∘L (I • ContinuousLinearMap.id ℝ V)) (z : ℂ) :

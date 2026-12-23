@@ -16,66 +16,72 @@ import TauCeti.Analysis.Analytic.DilationEquation.Linear
 import TauCeti.Analysis.Analytic.DilationEquation.Multiplicative
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.Complex.AppellHumbert.Nonvanishing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Appell–Humbert data of a line bundle with the parallelogram law
 
-Let `L` be a full lattice in a finite-dimensional complex normed space `V`, let `e : V →+ G` be an
-additive map to a group `G` which vanishes on `L` (for a uniformisation `e : V → A(ℂ)` of a
-commutative group variety `A`, `G = A(ℂ)`), and let `N` be a line bundle on `G`. This file proves
-the analytic step of the existence part of the Appell–Humbert theorem: if the class of `N` obeys
-the parallelogram law, the pull-back of `N` to `V` has a trivialisation without zeros whose factor
-of automorphy is that of Appell–Humbert data for `L`.
+Let $`L` be a full lattice in a finite-dimensional complex normed space $`V`, let $`e : V \to G` be
+an additive map to a group $`G` which vanishes on $`L` (for a uniformisation
+$`e : V \to A(\mathbb{C})` of a commutative group variety $`A`, $`G = A(\mathbb{C})`), and let $`N`
+be a line bundle on $`G`. This file proves the analytic step of the existence part of the
+Appell–Humbert theorem: if the class of $`N` obeys the parallelogram law, the pull-back of $`N` to
+$`V` has a trivialisation without zeros whose factor of automorphy is that of Appell–Humbert data
+for $`L`.
 
-The line bundle enters only through functions read in local trivialisations, so `G` carries no
+The line bundle enters only through functions read in local trivialisations, so $`G` carries no
 topology here:
 
-* for each point `x` of `G` a trivialisation of `N` near `x` is fixed, and `Φ x y` is the change
-  from the trivialisation at `y` to the trivialisation at `x`, evaluated at `y`. Read on `V`, the
-  function `w ↦ Φ (e z) (e w)` is a chart of the pull-back of `N` at `z`;
-* the parallelogram law for the class of `N` says that
-  `X = (p^* N ⊗ s^* N) ^ 2 ⊗ ((p + s)^* N ⊗ (p - s)^* N)⁻¹` on `G × G`, with `p` and `s` the two
-  projections, has a section without zeros; `C x y` is its value at `(x, y)` in the
-  trivialisations at `x`, `y`, `x + y` and `x - y`.
+* for each point $`x` of $`G` a trivialisation of $`N` near $`x` is fixed, and $`\Phi x y` is the
+  change from the trivialisation at $`y` to the trivialisation at $`x`, evaluated at $`y`. Read on
+  $`V`, the function $`w \mapsto \Phi(e(z), e(w))` is a chart of the pull-back of $`N` at $`z`;
+* the parallelogram law for the class of $`N` says that
+  $`X = (p^* N \otimes s^* N)^{2} \otimes ((p + s)^* N \otimes (p - s)^* N)^{-1}` on $`G \times G`,
+  with $`p` and $`s` the two projections, has a section without zeros; $`C(x, y)` is its value at
+  $`(x, y)` in the trivialisations at $`x`, $`y`, $`x + y` and $`x - y`.
 
-The trivialisation is a function `σ : V → ℂ` without zeros, holomorphic in the charts (`σ * Φ (e z)`
-is analytic at `z`), with `σ (z + l) = e_l (z) σ (z)` for the factor of automorphy `e_l` of
-Appell–Humbert data. Multiplied by `σ`, the coordinates of a projective embedding by `N`, read in
-the charts, become theta functions of these data.
+The trivialisation is a function $`\sigma : V \to \mathbb{C}` without zeros, holomorphic in the
+charts ($`\sigma \cdot \Phi(e(z))` is analytic at $`z`), with $`\sigma (z + l) = e_l (z) \sigma (z)`
+for the factor of automorphy $`e_l` of Appell–Humbert data. Multiplied by $`\sigma`, the coordinates
+of a projective embedding by $`N`, read in the charts, become theta functions of these data.
 
 ## Main results
 
-* `TauCeti.exists_appellHumbertData_of_analyticAt`: for `Φ` and `C` analytic in the charts and
-  without zeros, there are a trivialisation `σ` and Appell–Humbert data `D` for `L` with
-  `σ (z + l) = D.factor l z * σ z`.
+* {forward}`TauCeti.exists_appellHumbertData_of_analyticAt`: for $`\Phi` and $`C` analytic in the
+  charts and without zeros, there are a trivialisation $`\sigma` and Appell–Humbert data $`D` for
+  $`L` with $`\sigma(z + l) = D.\operatorname{factor}(l, z) \, \sigma(z)`.
 
 ## Implementation notes
 
-The restriction of `X` to the diagonal compares `[2]^* N` with `N ^ 4`, so `σ` is first found as a
-solution of the doubling equation `σ (2 z) = σ z ^ 4 * (c z * exp (q (z, z)))` in the charts, with
-`c` read off from `C` on the diagonal and `q` a bilinear form
-(`TauCeti.exists_forall_analyticAt_mul_comp_smul_eq_pow_mul`). The function
-`W (x, y) = (σ x σ y) ^ 2 C (e x) (e y) / (σ (x - y) σ (x + y))` is then entire and without zeros,
-and `y ↦ W (2 x, 2 y) / W (x, y) ^ 4` is a theta function without zeros for the trivial data, so
-it is constant (`TauCeti.AppellHumbertData.eq_exp_of_ne_zero`). Differentiating shows that the
-logarithmic derivative of `W` in its second variable commutes with doubling, so it is linear
-(`DifferentiableAt.eq_fderiv_of_comp_smul_eq_smul`), and then the factor of automorphy
-`σ (l + ·) / σ` has constant logarithmic derivative. This puts it in the form
-`σ (z + l) = σ z exp (B (l, z)) σ (l) / σ (0)` (`TauCeti.exists_factor_of_automorphy`), and the
-doubling equation on `L` shows that `l ↦ σ (l) / σ (0) / exp (B (l, l) / 2)` takes values of
-absolute value one and is a semicharacter for `B`.
+The restriction of $`X` to the diagonal compares $`[2]^* N` with $`N^4`, so $`\sigma` is first found
+as a solution of the doubling equation $`\sigma(2 z) = \sigma(z)^4 (c(z) \exp(q(z, z)))` in the
+charts, with $`c` read off from $`C` on the diagonal and $`q` a bilinear form
+({name}`TauCeti.exists_forall_analyticAt_mul_comp_smul_eq_pow_mul`). The function
+$`W (x, y) = (\sigma x \sigma y)^2 C (e x) (e y) / (\sigma (x - y) \sigma (x + y))` is then entire
+and without zeros, and $`y \mapsto W (2 x, 2 y) / W (x, y)^4` is a theta function without zeros for
+the trivial data, so it is constant ({name}`TauCeti.AppellHumbertData.eq_exp_of_ne_zero`).
+Differentiating shows that the logarithmic derivative of $`W` in its second variable commutes with
+doubling, so it is linear ({name}`DifferentiableAt.eq_fderiv_of_comp_smul_eq_smul`), and then the
+factor of automorphy $`\sigma (l + \cdot) / \sigma` has constant logarithmic derivative. This puts
+it in the form $`\sigma (z + l) = \sigma z \exp (B (l, z)) \sigma (l) / \sigma (0)`
+({name}`TauCeti.exists_factor_of_automorphy`), and the doubling equation on $`L` shows that
+$`l \mapsto \sigma (l) / \sigma (0) / \exp (B (l, l) / 2)` takes values of absolute value one and is
+a semicharacter for $`B`.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §§1–2, for the Appell–Humbert theorem.
-* L. Breen, *Fonctions thêta et théorème du cube*, Lecture Notes in Math. 980, Springer (1983).
-* The statements and proofs follow `New.exists_isAppellHumbert_of_analyticAt` and the private
-  lemmas `New.exists_linear_logDeriv_of_periodic`, `New.exists_const_logDeriv` and
-  `New.isAppellHumbert_of_double_eq` in `Lib/Shimura/Uniformisation/AppellHumbert`, in the folder
-  `grh` of https://github.com/lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207
-  (Apache 2.0, Copyright 2026 Anthropic, PBC). They are adapted to the bundled
-  `TauCeti.AppellHumbertData`, whose factor of automorphy is `TauCeti.AppellHumbertData.factor`;
-  the conditions `Φ x x = 1` and `C 0 0 = 1` of the source are not needed here.
+* D. Mumford, _Abelian Varieties_, §§1–2, for the Appell–Humbert theorem.
+* L. Breen, _Fonctions thêta et théorème du cube_, Lecture Notes in Math. 980, Springer (1983).
+* The statements and proofs follow the source's main existence theorem for Appell–Humbert data and
+  the private lemmas on linear logarithmic derivatives of periodic functions, on constant
+  logarithmic derivatives and on Appell–Humbert data from the doubling equation in the source's
+  Appell–Humbert file of the Shimura uniformisation library, in the folder grh of
+  https://github.com/lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207 (Apache 2.0,
+  Copyright 2026 Anthropic, PBC). They are adapted to the bundled {name}`TauCeti.AppellHumbertData`,
+  whose factor of automorphy is {name}`TauCeti.AppellHumbertData.factor`; the conditions
+  $`\Phi x x = 1` and $`C(0, 0) = 1` of the source are not needed here.
 -/
 
 public section
@@ -90,8 +96,9 @@ section FullLattice
 
 variable [FiniteDimensional ℂ V] [DiscreteTopology L] [IsZLattice ℝ L]
 
-/-- Let `W` be entire on `V × V` and without zeros, and let `y ↦ W (2 x, 2 y) / W (x, y) ^ 4` be
-`L`-periodic. Then the logarithmic derivative of `W` in its second variable is linear in `(x, y)`.
+/-- Let {lean}`W` be entire on $`V \times V` and without zeros, and let
+$`y \mapsto W (2 x, 2 y) / W (x, y)^4` be {lean}`L`-periodic. Then the logarithmic derivative of
+{lean}`W` in its second variable is linear in $`(x, y)`.
 -/
 private theorem exists_hasFDerivAt_snd_eq_smul_of_periodic {W : V × V → ℂ}
     (hW0 : ∀ u, W u ≠ 0) (hW : ∀ u, AnalyticAt ℂ W u)
@@ -147,9 +154,9 @@ private theorem exists_hasFDerivAt_snd_eq_smul_of_periodic {W : V × V → ℂ}
 
 end FullLattice
 
-/-- Let `W` have no zeros and the linear logarithmic derivative `T` in its second variable. A
-function `g` without zeros, differentiable at `0`, with
-`g (x + y) g (x - y) W (l + x, y) = g x ^ 2 W (x, y)` has a constant logarithmic derivative. -/
+/-- Let {lean}`W` have no zeros and the linear logarithmic derivative {lean}`T` in its second
+variable. A function {lean}`g` without zeros, differentiable at $`0`, with
+$`g (x + y) g (x - y) W (l + x, y) = g x^2 W (x, y)` has a constant logarithmic derivative. -/
 private theorem exists_hasFDerivAt_eq_smul {W : V × V → ℂ} {T : V × V →L[ℂ] V →L[ℂ] ℂ}
     {g : V → ℂ} {l : V} (hW0 : ∀ u, W u ≠ 0)
     (hT : ∀ x y, HasFDerivAt (fun z ↦ W (x, z)) (W (x, y) • T (x, y)) y)
@@ -177,11 +184,11 @@ private theorem exists_hasFDerivAt_eq_smul {W : V × V → ℂ} {T : V × V →L
   simp [T_add]
   field [hW0, hg0]
 
-/-- Let `σ` have no zeros, satisfy `σ (2 l) = σ l ^ 4 * (K * exp (q (l, l)))` on `L` for a
-constant `K` and a bilinear form `q`, and have the factor of automorphy
-`σ (z + l) = σ z exp (B (l, z)) σ l / σ 0` on `L`, with `Re B` symmetric. Then this is the factor
-of automorphy of Appell–Humbert data with form `B` and semicharacter
-`l ↦ σ l / σ 0 / exp (B (l, l) / 2)`. -/
+/-- Let {lean}`σ` have no zeros, satisfy $`\sigma(2 l) = \sigma(l)^4 (K \exp(q(l, l)))` on {lean}`L`
+for a constant {lean}`K` and a bilinear form {lean}`q`, and have the factor of automorphy
+$`\sigma (z + l) = \sigma z \exp (B (l, z)) \sigma l / \sigma 0` on {lean}`L`, with
+$`\operatorname{Re} B` symmetric. Then this is the factor of automorphy of Appell–Humbert data with
+form {lean}`B` and semicharacter $`l \mapsto \sigma l / \sigma 0 / \exp (B (l, l) / 2)`. -/
 private theorem exists_appellHumbertData_of_add_eq {σ : V → ℂ} (hσ0 : ∀ z, σ z ≠ 0) {K : ℂ}
     {q : V →L[ℂ] V →L[ℂ] ℂ} (hσ2 : ∀ l ∈ L, σ (l + l) = σ l ^ 4 * (K * exp (q l l)))
     {B : V →L[ℝ] V →L[ℂ] ℂ} (hσ : ∀ l ∈ L, ∀ z, σ (z + l) = σ z * exp (B l z) * σ l / σ 0)
@@ -238,9 +245,9 @@ private theorem exists_appellHumbertData_of_add_eq {σ : V → ℂ} (hσ0 : ∀ 
     rw [hχ, exp_add]
     field_simp [hσ0]
 
-/-- The trivialisation `σ` of the pull-back of the line bundle, a solution of the doubling equation
-`σ (2 z) = σ z ^ 4 * (C (e z) (e z) κ exp (q (z, z)))` in the charts, has the factor of automorphy
-of Appell–Humbert data. -/
+/-- The trivialisation {lean}`σ` of the pull-back of the line bundle, a solution of the doubling
+equation $`\sigma(2 z) = \sigma(z)^4 (C(e(z), e(z)) \kappa \exp(q(z, z)))` in the charts, has the
+factor of automorphy of Appell–Humbert data. -/
 private theorem exists_appellHumbertData_of_add_self_eq [FiniteDimensional ℂ V]
     [DiscreteTopology L] [IsZLattice ℝ L] {G : Type*} [AddGroup G] {e : V →+ G}
     (he : ∀ l ∈ L, e l = 0) {Φ C : G → G → ℂ} (hΦ0 : ∀ z, ∀ᶠ w in 𝓝 z, Φ (e z) (e w) ≠ 0)
@@ -295,20 +302,23 @@ private theorem exists_appellHumbertData_of_add_self_eq [FiniteDimensional ℂ V
   exact exists_appellHumbertData_of_add_eq σ_ne (K := C 0 0 * κ) (q := q)
     (fun l hl ↦ by simp only [σ_double, he l hl]) σ_add hB
 
-/-- **Appell–Humbert data of a line bundle with the parallelogram law.** Let `L` be a full lattice
-in `V`, `e : V →+ G` an additive map that vanishes on `L`, and let `Φ` and `C` be the changes of
-trivialisation of a line bundle `N` on `G` and the values of a section without zeros of
-`(p^* N ⊗ s^* N) ^ 2 ⊗ ((p + s)^* N ⊗ (p - s)^* N)⁻¹` on `G × G` (see the module docstring).
-Suppose:
+/-- *Appell–Humbert data of a line bundle with the parallelogram law.* Let {lean}`L` be a full
+lattice in {lean}`V`, {lean}`e : V →+ G` an additive map that vanishes on {lean}`L`, and let
+{lean}`Φ` and {lean}`C` be the changes of trivialisation of a line bundle $`N` on {lean}`G` and the
+values of a section without zeros of
+$`(p^* N \otimes s^* N)^{2} \otimes ((p + s)^* N \otimes (p - s)^* N)^{-1}` on $`G \times G` (see
+the module docstring). Suppose:
 
-* the chart `w ↦ Φ (e z) (e w)` has no zeros near `z`, and the change of chart
-  `w ↦ Φ (e 0) (e w) / Φ (e z) (e w)` is analytic at `z`;
-* `C` has no zeros, and `C (e x) (e y)` read in the charts at `a`, `b`, `a + b` and `a - b`,
-  `C (e x) (e y) Φ (e (a - b)) (e (x - y)) Φ (e (a + b)) (e (x + y)) /
-  (Φ (e a) (e x) Φ (e b) (e y)) ^ 2`, is analytic at `(a, b)`.
+* the chart $`w \mapsto \Phi(e(z), e(w))` has no zeros near $`z`, and the change of chart
+  $`w \mapsto \Phi(e(0), e(w)) / \Phi(e(z), e(w))` is analytic at $`z`;
+* {lean}`C` has no zeros, and $`C(e(x), e(y))` read in the charts at $`a`, $`b`, $`a + b` and
+  $`a - b`,
+  $`C(e(x), e(y)) \Phi(e(a - b), e(x - y)) \Phi(e(a + b), e(x + y)) / (\Phi(e(a), e(x)) \Phi(e(b), e(y)))^2`,
+  is analytic at $`(a, b)`.
 
-Then there are Appell–Humbert data `D` for `L` and a function `σ` without zeros, analytic in the
-charts (`σ * Φ (e z)` is analytic at `z`), with `σ (z + l) = D.factor l z * σ z` for `l ∈ L`. -/
+Then there are Appell–Humbert data $`D` for {lean}`L` and a function $`\sigma` without zeros,
+analytic in the charts ($`\sigma \cdot \Phi(e(z))` is analytic at $`z`), with
+$`\sigma(z + l) = D.\operatorname{factor}(l, z) \, \sigma(z)` for $`l \in L`. -/
 theorem exists_appellHumbertData_of_analyticAt [FiniteDimensional ℂ V] [DiscreteTopology L]
     [IsZLattice ℝ L] {G : Type*} [AddGroup G] {e : V →+ G} (he : ∀ l ∈ L, e l = 0)
     {Φ C : G → G → ℂ} (hΦ0 : ∀ z, ∀ᶠ w in 𝓝 z, Φ (e z) (e w) ≠ 0)

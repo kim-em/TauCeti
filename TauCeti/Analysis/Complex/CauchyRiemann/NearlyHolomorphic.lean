@@ -13,37 +13,42 @@ import TauCeti.Analysis.Complex.CauchyRiemann.Similarity
 import TauCeti.Analysis.Complex.Conformal.LocalIndex
 import TauCeti.Analysis.InnerProductSpace.RankOne
 import TauCeti.MeasureTheory.Function.RankOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zeros of nearly holomorphic maps
 
-A map `b : ℂ → N` into a finite-dimensional complex inner product space is *nearly holomorphic*
-when its Cauchy–Riemann defect is controlled by its size, `‖∂ₛb + i ∂ₜb‖ ≤ M ‖b‖` for a locally
-bounded `M`. Such a map solves the linear Cauchy–Riemann equation `∂ₛb + i ∂ₜb + C b = 0` for
-the bounded rank-one coefficient `C = -(∂ₛb + i ∂ₜb) b* / ‖b‖²` (`TauCeti.rankOneDivNormSq`), so
-by Carleman's similarity principle (`TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_contDiffOn`)
-its zeros are isolated unless it vanishes identically.
+A map $`b : \mathbb{C} \to N` into a finite-dimensional complex inner product space is _nearly
+holomorphic_ when its Cauchy–Riemann defect is controlled by its size,
+$`\|\partial_s b + i\,\partial_t b\| \le M \|b\|` for a locally bounded $`M`. Such a map solves the
+linear Cauchy–Riemann equation $`\partial_s b + i\,\partial_t b + C b = 0` for the bounded rank-one
+coefficient $`C = -(\partial_s b + i\,\partial_t b)\, b^* / \|b\|^2`
+({name}`TauCeti.rankOneDivNormSq`), so by Carleman's similarity principle
+({name}`TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_contDiffOn`) its zeros are isolated unless it
+vanishes identically.
 
-For a scalar nearly holomorphic map the similarity principle writes `b`, near a zero, as a
-holomorphic function times a continuous nonvanishing one, so its zeros count positively: a map `f`
-agreeing with `A ∘ b`, for a real-linear `A` of positive determinant, up to an error `o(‖b‖)` has
-positive local index at a zero of `b` unless it vanishes identically near it
-(`TauCeti.HomologicalOrientation.localIndex_pos_of_isLittleO_of_norm_le`). This is how the zeros of
-the normal component of a pseudoholomorphic disc, read through any oriented normal coordinate of
-another disc, acquire positive multiplicities.
+For a scalar nearly holomorphic map the similarity principle writes $`b`, near a zero, as a
+holomorphic function times a continuous nonvanishing one, so its zeros count positively: a map $`f`
+agreeing with $`A \circ b`, for a real-linear $`A` of positive determinant, up to an error
+$`o(\|b\|)` has positive local index at a zero of $`b` unless it vanishes identically near it
+({forward}`TauCeti.HomologicalOrientation.localIndex_pos_of_isLittleO_of_norm_le`). This is how the
+zeros of the normal component of a pseudoholomorphic disc, read through any oriented normal
+coordinate of another disc, acquire positive multiplicities.
 
 ## Main results
 
-* `TauCeti.eqOn_zero_of_frequently_eq_zero_of_norm_add_I_smul_le`: a `C¹` solution of
-  `‖∂ₛb + i ∂ₜb‖ ≤ M ‖b‖` on a connected open set, `M` locally bounded above, whose zeros
-  accumulate at a point of the set vanishes on the set.
-* `TauCeti.HomologicalOrientation.localIndex_pos_of_isLittleO_of_norm_le`: a map agreeing to first
-  order with an orientation-preserving linear image of a scalar nearly holomorphic map has positive
-  local index at a zero, unless it vanishes identically near it.
+* {forward}`TauCeti.eqOn_zero_of_frequently_eq_zero_of_norm_add_I_smul_le`: a $`C^1` solution of
+  $`\|\partial_s b + i\,\partial_t b\| \le M \|b\|` on a connected open set, $`M` locally bounded
+  above, whose zeros accumulate at a point of the set vanishes on the set.
+* {forward}`TauCeti.HomologicalOrientation.localIndex_pos_of_isLittleO_of_norm_le`: a map agreeing
+  to first order with an orientation-preserving linear image of a scalar nearly holomorphic map has
+  positive local index at a zero, unless it vanishes identically near it.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Section 2.3 and the proof of Lemma 2.4.3.
 -/
 
@@ -56,12 +61,12 @@ namespace TauCeti
 
 variable {N : Type*} [NormedAddCommGroup N] [InnerProductSpace ℂ N] [FiniteDimensional ℂ N]
 
-/-- **Accumulating zeros of a nearly holomorphic map.** Let `b : ℂ → N` be of class `C¹` on a
-connected open set `Ω`, with values in a finite-dimensional complex inner product space, and
-satisfy `‖∂ₛb + i ∂ₜb‖ ≤ M ‖b‖` on `Ω` for a function `M` locally bounded above. If the zeros of
-`b` accumulate at a point of `Ω`, then `b` vanishes on `Ω`. In the proof of McDuff–Salamon's
-Lemma 2.4.3, `b` is the normal component of a pseudoholomorphic disc in coordinates adapted to
-another one. -/
+/-- *Accumulating zeros of a nearly holomorphic map.* Let $`b : \mathbb{C} \to N` be of class $`C^1`
+on a connected open set {lean}`Ω`, with values in a finite-dimensional complex inner product space,
+and satisfy $`\|\partial_s b + i\,\partial_t b\| \le M \|b\|` on {lean}`Ω` for a function {lean}`M`
+locally bounded above. If the zeros of {lean}`b` accumulate at a point of {lean}`Ω`, then {lean}`b`
+vanishes on {lean}`Ω`. In the proof of McDuff–Salamon's Lemma 2.4.3, {lean}`b` is the normal
+component of a pseudoholomorphic disc in coordinates adapted to another one. -/
 theorem eqOn_zero_of_frequently_eq_zero_of_norm_add_I_smul_le {Ω : Set ℂ} (hΩ : IsOpen Ω)
     (hΩc : IsPreconnected Ω) {b : ℂ → N} {M : ℂ → ℝ} (hb : ContDiffOn ℝ 1 b Ω)
     (hM : ∀ z ∈ Ω, ∃ K, ∀ᶠ w in 𝓝 z, M w ≤ K)
@@ -114,12 +119,13 @@ open TopologicalSpace Topology
 
 variable (o : HomologicalOrientation ℂ ℂ 2)
 
-/-- **Positivity of the local index near a solution of a Cauchy–Riemann inequality.** Let `b` be of
-class `C¹` on an open `Ω ∋ z₀`, with `b z₀ = 0`, satisfying `‖∂ₛb + i ∂ₜb‖ ≤ M ‖b‖` for a function
-`M` bounded above near every point of `Ω`, and let `A` be a real-linear map of `ℂ` of positive
-determinant. If `f` agrees with `A ∘ b` up to an error `o(‖b‖)` at `z₀` and does not vanish
-identically near `z₀`, the local index of `f` at `z₀`, for the same orientation `o` of `ℂ` on
-source and target, is positive. -/
+/-- *Positivity of the local index near a solution of a Cauchy–Riemann inequality.* Let {lean}`b` be
+of class $`C^1` on an open $`\Omega \ni z_0`, with {lean}`b z₀ = 0`, satisfying
+$`\|\partial_s b + i\,\partial_t b\| \le M \|b\|` for a function {lean}`M` bounded above near every
+point of {lean}`Ω`, and let {lean}`A` be a real-linear map of $`\mathbb{C}` of positive determinant.
+If {lean}`f` agrees with $`A \circ b` up to an error $`o(\|b\|)` at {lean}`z₀` and does not vanish
+identically near {lean}`z₀`, the local index of {lean}`f` at {lean}`z₀`, for the same orientation
+{lean}`o` of $`\mathbb{C}` on source and target, is positive. -/
 theorem localIndex_pos_of_isLittleO_of_norm_le {Ω : Set ℂ} (hΩ : IsOpen Ω) {b : ℂ → ℂ}
     (hb : ContDiffOn ℝ 1 b Ω) {M : ℂ → ℝ} (hM : ∀ z ∈ Ω, ∃ K, ∀ᶠ w in 𝓝 z, M w ≤ K)
     (hle : ∀ z ∈ Ω, ‖fderiv ℝ b z 1 + I • fderiv ℝ b z I‖ ≤ M z * ‖b z‖) {z₀ : ℂ} (hz₀ : z₀ ∈ Ω)

@@ -12,6 +12,9 @@ public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Analysis.Complex.UniformLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analyticity of series of entire functions in several variables
@@ -26,9 +29,9 @@ and their argument.
 
 ## Main results
 
-* `TauCeti.analyticAt_tsum_of_norm_add_le`: if entire functions `T n` satisfy
-  `‖T (M + k) q‖ ≤ u k` on a ball about `p`, with `u` summable, then `q ↦ ∑' n, T n q` is
-  analytic at `p`.
+* {forward}`TauCeti.analyticAt_tsum_of_norm_add_le`: if entire functions $`T(n)` satisfy
+  $`\|T (M + k) q\| \le u k` on a ball about $`p`, with $`u` summable, then
+  $`q \mapsto \sum_{n} T(n, q)` is analytic at $`p`.
 -/
 
 public section
@@ -40,10 +43,10 @@ namespace TauCeti
 variable {V E : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
   [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
 
-/-- **Analyticity of a series of entire functions.** Let `T n` be entire functions on a
+/-- *Analyticity of a series of entire functions.* Let $`T(n)` be entire functions on a
 finite-dimensional complex normed space, with values in a complex Banach space. If from the index
-`M` on they are bounded on a ball about `p` by a summable sequence, `‖T (M + k) q‖ ≤ u k`, then the
-sum `q ↦ ∑' n, T n q` is analytic at `p`. -/
+{lean}`M` on they are bounded on a ball about {lean}`p` by a summable sequence,
+$`\|T (M + k) q\| \le u k`, then the sum $`q \mapsto \sum_{n} T(n, q)` is analytic at {lean}`p`. -/
 theorem analyticAt_tsum_of_norm_add_le {T : ℕ → V → E} (hT : ∀ n, Differentiable ℂ (T n))
     {p : V} {ε : ℝ} (hε : 0 < ε) {M : ℕ} {u : ℕ → ℝ} (hu : Summable u)
     (hbound : ∀ k, ∀ q ∈ Metric.ball p ε, ‖T (M + k) q‖ ≤ u k) :

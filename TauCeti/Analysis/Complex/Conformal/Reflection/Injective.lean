@@ -9,67 +9,72 @@ public import TauCeti.Analysis.Complex.Conformal.Reflection.Principle
 public import TauCeti.Analysis.Complex.Conformal.Biholomorph
 import TauCeti.Analysis.Complex.Conformal.Inverse.Function
 import TauCeti.Analysis.Complex.Conformal.LocalDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schwarz reflection of a conformal map is conformal
 
-`Conformal/Reflection/Principle.lean` extends a function holomorphic on the upper part of a
-conjugation-symmetric open set `Ω` and real on `Ω ∩ ℝ` to a function holomorphic on all of `Ω`.
-This file upgrades that extension from *holomorphic* to *conformal*: if the original map is
-injective on the closed upper part and sends the open upper part into the open upper half-plane,
-then the reflected extension `schwarzReflection f` is injective on all of `Ω` — hence conformal at
-every point of `Ω`, with a holomorphic inverse on its image.
+{module}`TauCeti.Analysis.Complex.Conformal.Reflection.Principle` extends a function holomorphic on
+the upper part of a conjugation-symmetric open set $`\Omega` and real on $`\Omega \cap \mathbb{R}`
+to a function holomorphic on all of $`\Omega`. This file upgrades that extension from _holomorphic_
+to _conformal_: if the original map is injective on the closed upper part and sends the open upper
+part into the open upper half-plane, then the reflected extension
+{forward_lean (ns := TauCeti)}`schwarzReflection f` is injective on all of $`\Omega` — hence
+conformal at every point of $`\Omega`, with a holomorphic inverse on its image.
 
 This is the form the boundary correspondence consumes: it extends a Riemann map across an *analytic
 boundary arc* by reflecting it, and what that step needs is not merely a holomorphic continuation
 but a conformal one — a continuation that is again injective, and whose derivative therefore does
-not vanish *on the boundary arc itself*. That last point is the payoff: `f` is not assumed
-differentiable at the real points of `Ω` at all, only continuous there from above, yet
-`conformalAt_schwarzReflection_of_symmetric` produces a nonvanishing derivative there for the
-extension.
+not vanish _on the boundary arc itself_. That last point is the payoff: $`f` is not assumed
+differentiable at the real points of $`\Omega` at all, only continuous there from above, yet
+{forward (full := TauCeti.conformalAt_schwarzReflection_of_symmetric)}`conformalAt_schwarzReflection_of_symmetric`
+produces a nonvanishing derivative there for the extension.
 
 ## The proof
 
 Purely a matter of which half-plane each branch lands in, once the sign bookkeeping is recorded:
 
-* on `Ω ∩ {0 < im}` the extension is `f`, which lands in `{0 < im}` by hypothesis;
-* on `Ω ∩ ℝ` the extension is `f`, which is real by hypothesis — for injectivity alone only the
-  weaker `0 ≤ (f z).im` is used there;
-* on `Ω ∩ {im < 0}` the extension is `conj ∘ f ∘ conj`, and conjugation twice reverses the sign of
-  the imaginary part, so it lands in `{im < 0}`.
+* on $`\Omega \cap \{0 < \operatorname{im}\}` the extension is $`f`, which lands in $`\{0 < \operatorname{im}\}` by hypothesis;
+* on $`\Omega \cap \mathbb{R}` the extension is $`f`, which is real by hypothesis — for injectivity
+  alone only the weaker $`0 \le \operatorname{im}(f(z))` is used there;
+* on $`\Omega \cap \{\operatorname{im} < 0\}` the extension is $`\operatorname{conj} \circ f \circ \operatorname{conj}`, and conjugation twice reverses the sign of
+  the imaginary part, so it lands in $`\{\operatorname{im} < 0\}`.
 
-So the two branches have images in the two *open* half-planes and cannot collide with each other;
-a coincidence of values must therefore happen inside one branch, where injectivity of `f` on the
+So the two branches have images in the two _open_ half-planes and cannot collide with each other;
+a coincidence of values must therefore happen inside one branch, where injectivity of $`f` on the
 closed upper part settles it — directly on the upper branch, and after cancelling the two
-conjugations on the lower one. The strictness of `0 < (f z).im` for `0 < z.im` is what
-separates the branches, and it is genuinely needed: without it `f` could map an interior point to
+conjugations on the lower one. The strictness of $`0 < \operatorname{im}(f(z))` for $`0 < \operatorname{im}(z)` is what
+separates the branches, and it is genuinely needed: without it $`f` could map an interior point to
 the real axis, where the two branches meet.
 
 The reflection hypotheses here are exactly those of the reflection principle, plus the two extra
-ones (`hupper` and `hinj`); the holomorphy of the extension is quoted from
-`differentiableOn_schwarzReflection_of_symmetric`, its pointwise conformality from
-`DifferentiableOn.conformalAt_of_isOpen_of_injOn`, and the holomorphy of the inverse from
-`DifferentiableOn.invFunOn`.
+ones (the hypothesis that $`f` maps the open upper part into the open upper half-plane and `hinj`); the holomorphy of the extension is quoted from
+{name (full := TauCeti.differentiableOn_schwarzReflection_of_symmetric)}`differentiableOn_schwarzReflection_of_symmetric`,
+its pointwise conformality from {name}`DifferentiableOn.conformalAt_of_isOpen_of_injOn`, and the
+holomorphy of the inverse from {name}`DifferentiableOn.invFunOn`.
 
 ## Main results
 
-* `TauCeti.injOn_schwarzReflection_of_symmetric` — the reflected extension of an injective map is
-  injective.
-* `TauCeti.image_schwarzReflection_of_symmetric` — its image is the image of the closed upper part
-  together with the mirror image of that set.
-* `TauCeti.deriv_schwarzReflection_ne_zero` — its derivative vanishes nowhere on `Ω`, in
-  particular on the boundary segment `Ω ∩ ℝ`.
-* `TauCeti.conformalAt_schwarzReflection_of_symmetric` — the extension is conformal at every point
-  of `Ω`, including the points of the real axis.
-* `TauCeti.differentiableOn_invFunOn_schwarzReflection_of_symmetric` — its inverse is holomorphic,
-  so the extension is a biholomorphism onto its image.
-* `TauCeti.exists_differentiableOn_injOn_eqOn_conj_of_symmetric` — the packaged form: a conformal
-  map of the upper part extends to a conformal map of `Ω` obeying the reflection symmetry.
+* {forward}`TauCeti.injOn_schwarzReflection_of_symmetric` — the reflected extension of an injective
+  map is injective.
+* {forward}`TauCeti.image_schwarzReflection_of_symmetric` — its image is the image of the closed
+  upper part together with the mirror image of that set.
+* {forward}`TauCeti.deriv_schwarzReflection_ne_zero` — its derivative vanishes nowhere on $`\Omega`,
+  in particular on the boundary segment $`\Omega \cap \mathbb{R}`.
+* {forward}`TauCeti.conformalAt_schwarzReflection_of_symmetric` — the extension is conformal at
+  every point of $`\Omega`, including the points of the real axis.
+* {forward}`TauCeti.differentiableOn_invFunOn_schwarzReflection_of_symmetric` — its inverse is
+  holomorphic, so the extension is a biholomorphism onto its image.
+* {forward}`TauCeti.exists_differentiableOn_injOn_eqOn_conj_of_symmetric` — the packaged form: a
+  conformal map of the upper part extends to a conformal map of $`\Omega` obeying the reflection
+  symmetry.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6.
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Ch. 1--3.
+* L. Ahlfors, _Complex Analysis_, Ch. 6.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Ch. 1--3.
 -/
 
 public section
@@ -82,7 +87,7 @@ open scoped ComplexConjugate
 variable {Ω : Set ℂ} {f : ℂ → ℂ}
 
 /-- On the open upper part of the domain the reflection extension is the original map, so it
-inherits the hypothesis that `f` takes the open upper part into the open upper half-plane. -/
+inherits the hypothesis that {lean}`f` takes the open upper part into the open upper half-plane. -/
 theorem mapsTo_schwarzReflection_im_pos
     (hupper : Set.MapsTo f (Ω ∩ {z : ℂ | 0 < z.im}) {z : ℂ | 0 < z.im}) :
     Set.MapsTo (schwarzReflection f) (Ω ∩ {z : ℂ | 0 < z.im}) {z : ℂ | 0 < z.im} := by
@@ -90,8 +95,8 @@ theorem mapsTo_schwarzReflection_im_pos
   rw [Set.mem_ofPred_eq, schwarzReflection_of_im_nonneg hzim.le]
   exact hupper ⟨hzΩ, hzim⟩
 
-/-- The reflected branch takes the lower part of a conjugation-symmetric domain into the open
-lower half-plane: it conjugates a value of `f` at a point of the open upper part, and conjugation
+/-- The reflected branch takes the lower part of a conjugation-symmetric domain into the open lower
+half-plane: it conjugates a value of {lean}`f` at a point of the open upper part, and conjugation
 reverses the sign of the imaginary part. -/
 theorem mapsTo_schwarzReflection_im_neg (hΩ : Set.MapsTo (starRingEnd ℂ) Ω Ω)
     (hupper : Set.MapsTo f (Ω ∩ {z : ℂ | 0 < z.im}) {z : ℂ | 0 < z.im}) :
@@ -106,8 +111,8 @@ theorem mapsTo_schwarzReflection_im_neg (hΩ : Set.MapsTo (starRingEnd ℂ) Ω �
   exact neg_neg_of_pos (hupper hconj)
 
 /-- On the closed upper part the extension has nonnegative imaginary part: positive above the
-axis, and nonnegative on it. Only nonnegativity of `(f z).im` on the axis is needed, not the
-reflection principle's stronger `(f z).im = 0`. -/
+axis, and nonnegative on it. Only nonnegativity of {lean}`(f z).im` on the axis is needed, not the
+reflection principle's stronger {lean}`(f z).im = 0`. -/
 theorem im_schwarzReflection_nonneg
     (hupper : Set.MapsTo f (Ω ∩ {z : ℂ | 0 < z.im}) {z : ℂ | 0 < z.im})
     (haxis : ∀ z ∈ Ω, z.im = 0 → 0 ≤ (f z).im)
@@ -117,16 +122,17 @@ theorem im_schwarzReflection_nonneg
   · exact (hupper ⟨hz, h⟩).le
   · exact haxis z hz h.symm
 
-/-- **Schwarz reflection preserves injectivity.** On a conjugation-symmetric open set `Ω`, if `f`
-is injective on the closed upper part, has nonnegative imaginary part on `Ω ∩ ℝ`, and maps the open
-upper part into the open upper half-plane, then the reflection extension `schwarzReflection f` is
-injective on all of `Ω`.
+/-- *Schwarz reflection preserves injectivity.* On a conjugation-symmetric open set {lean}`Ω`, if
+{lean}`f` is injective on the closed upper part, has nonnegative imaginary part on
+$`\Omega \cap \mathbb{R}`, and maps the open upper part into the open upper half-plane, then the
+reflection extension {lean}`schwarzReflection f` is injective on all of {lean}`Ω`.
 
 The two branches take values in the two open half-planes, so they cannot meet; within a single
-branch the injectivity of `f` applies, on the lower branch after cancelling the conjugations.
+branch the injectivity of {lean}`f` applies, on the lower branch after cancelling the conjugations.
 
-Injectivity alone does not need `f` to be *real* on the axis, only to stay in the closed upper
-half-plane there; the corollaries below feed `haxis` from the reflection principle's `hreal`. -/
+Injectivity alone does not need {lean}`f` to be _real_ on the axis, only to stay in the closed upper
+half-plane there; the corollaries below feed {lean}`haxis` from the reflection principle's hypothesis that $`f` is real on the real axis.
+-/
 theorem injOn_schwarzReflection_of_symmetric (hΩ : Set.MapsTo (starRingEnd ℂ) Ω Ω)
     (hupper : Set.MapsTo f (Ω ∩ {z : ℂ | 0 < z.im}) {z : ℂ | 0 < z.im})
     (haxis : ∀ z ∈ Ω, z.im = 0 → 0 ≤ (f z).im) (hinj : Set.InjOn f (Ω ∩ {z : ℂ | 0 ≤ z.im})) :
@@ -155,7 +161,7 @@ theorem injOn_schwarzReflection_of_symmetric (hΩ : Set.MapsTo (starRingEnd ℂ)
     simpa using congrArg (starRingEnd ℂ) hconj
 
 /-- The image of the reflection extension is the image of the closed upper part together with its
-mirror image in the real axis. The real axis contributes to both pieces, since `f` is real
+mirror image in the real axis. The real axis contributes to both pieces, since {lean}`f` is real
 there. -/
 theorem image_schwarzReflection_of_symmetric (hΩ : Set.MapsTo (starRingEnd ℂ) Ω Ω)
     (hreal : ∀ z ∈ Ω, z.im = 0 → (f z).im = 0) :
@@ -180,11 +186,11 @@ theorem image_schwarzReflection_of_symmetric (hΩ : Set.MapsTo (starRingEnd ℂ)
         rw [schwarzReflection_of_im_zero h.symm]
         exact (Complex.conj_eq_iff_im.mpr (hreal z hzΩ h.symm)).symm
 
-/-- **The reflected map has nonvanishing derivative on the boundary segment.** Under the
-hypotheses of the reflection principle, together with injectivity of `f` on the closed upper part
-and the requirement that the open upper part goes to the open upper half-plane, the derivative of
-the extension vanishes nowhere on `Ω`. At a point of `Ω ∩ ℝ` this is a statement about the
-boundary behaviour of `f`, which is not assumed differentiable there. -/
+/-- *The reflected map has nonvanishing derivative on the boundary segment.* Under the hypotheses of
+the reflection principle, together with injectivity of {lean}`f` on the closed upper part and the
+requirement that the open upper part goes to the open upper half-plane, the derivative of the
+extension vanishes nowhere on {lean}`Ω`. At a point of $`\Omega \cap \mathbb{R}` this is a statement
+about the boundary behaviour of {lean}`f`, which is not assumed differentiable there. -/
 theorem deriv_schwarzReflection_ne_zero (hΩopen : IsOpen Ω) (hΩ : Set.MapsTo (starRingEnd ℂ) Ω Ω)
     (hcont : ContinuousOn f (Ω ∩ {z : ℂ | 0 ≤ z.im}))
     (hholo : DifferentiableOn ℂ f (Ω ∩ {z : ℂ | 0 < z.im}))
@@ -197,10 +203,10 @@ theorem deriv_schwarzReflection_ne_zero (hΩopen : IsOpen Ω) (hΩ : Set.MapsTo 
     (fun w hw h => (hreal w hw h).ge) hinj
   exact deriv_ne_zero_of_injOn hd hΩopen hi hz
 
-/-- **Schwarz reflection of a conformal map is conformal.** Under the hypotheses of the reflection
-principle, together with injectivity of `f` on the closed upper part and the requirement that the
-open upper part goes to the open upper half-plane, the extension is conformal at every point of
-`Ω` — in particular at the points of the real axis, where `f` itself is not assumed
+/-- *Schwarz reflection of a conformal map is conformal.* Under the hypotheses of the reflection
+principle, together with injectivity of {lean}`f` on the closed upper part and the requirement that
+the open upper part goes to the open upper half-plane, the extension is conformal at every point of
+{lean}`Ω` — in particular at the points of the real axis, where {lean}`f` itself is not assumed
 differentiable. -/
 theorem conformalAt_schwarzReflection_of_symmetric
     (hΩopen : IsOpen Ω) (hΩ : Set.MapsTo (starRingEnd ℂ) Ω Ω)
@@ -215,8 +221,8 @@ theorem conformalAt_schwarzReflection_of_symmetric
     (injOn_schwarzReflection_of_symmetric hΩ hupper (fun w hw h => (hreal w hw h).ge) hinj) hz
 
 /-- The inverse of the reflection extension is holomorphic on its image: the extension is a
-biholomorphism of `Ω` onto the doubled image described by
-`image_schwarzReflection_of_symmetric`. -/
+biholomorphism of {lean}`Ω` onto the doubled image described by
+{name}`image_schwarzReflection_of_symmetric`. -/
 theorem differentiableOn_invFunOn_schwarzReflection_of_symmetric
     (hΩopen : IsOpen Ω) (hΩ : Set.MapsTo (starRingEnd ℂ) Ω Ω)
     (hcont : ContinuousOn f (Ω ∩ {z : ℂ | 0 ≤ z.im}))
@@ -229,13 +235,15 @@ theorem differentiableOn_invFunOn_schwarzReflection_of_symmetric
     (differentiableOn_schwarzReflection_of_symmetric hΩopen hΩ hcont hholo hreal) hΩopen
     (injOn_schwarzReflection_of_symmetric hΩ hupper (fun w hw h => (hreal w hw h).ge) hinj)
 
-/-- **The conformal reflection principle**, packaged existential form: a conformal map of the
-upper part of a conjugation-symmetric open set that is real on the axis and takes the open upper
-part into the open upper half-plane extends to a *conformal* map of the whole set, agreeing with
-the original on the closed upper part and obeying the reflection symmetry
-`F (conj z) = conj (F z)`. The explicit witness is `schwarzReflection f`.
+/-- *The conformal reflection principle*, packaged existential form: a conformal map of the upper
+part of a conjugation-symmetric open set that is real on the axis and takes the open upper part into
+the open upper half-plane extends to a _conformal_ map of the whole set, agreeing with the original
+on the closed upper part and obeying the reflection symmetry
+$`F(\operatorname{conj}(z)) = \operatorname{conj}(F(z))`. The explicit witness is
+{lean}`schwarzReflection f`.
 
-This strengthens `exists_differentiableOn_eqOn_conj_of_symmetric` by the injectivity clause. -/
+This strengthens {name}`exists_differentiableOn_eqOn_conj_of_symmetric` by the injectivity clause.
+-/
 theorem exists_differentiableOn_injOn_eqOn_conj_of_symmetric
     (hΩopen : IsOpen Ω) (hΩ : Set.MapsTo (starRingEnd ℂ) Ω Ω)
     (hcont : ContinuousOn f (Ω ∩ {z : ℂ | 0 ≤ z.im}))

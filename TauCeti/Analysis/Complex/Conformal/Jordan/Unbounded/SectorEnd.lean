@@ -11,43 +11,46 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Analysis.Complex.Conformal.LocalFrontier
 import TauCeti.Analysis.Complex.Conformal.Reflection.Corner
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sector ends of an inverted coordinate
 
-Let `f` be a conformal map of the upper half-plane onto an unbounded domain with several accesses
-to infinity, and let `g = (f - q)⁻¹` be its inverted coordinate, continuous on the closed upper
-half-plane and injective away from its zeros.  The real zeros of `g` are the boundary parameters at
-which `f` tends to infinity.
+Let $`f` be a conformal map of the upper half-plane onto an unbounded domain with several accesses
+to infinity, and let $`g = (f - q)^{-1}` be its inverted coordinate, continuous on the closed upper
+half-plane and injective away from its zeros.  The real zeros of $`g` are the boundary parameters at
+which $`f` tends to infinity.
 
-This file treats a zero `x` of `g` at which the domain ends in a sector: `f` maps the points of
-the upper half-plane near `x` into the far part
-`{ρ < ‖w - c‖, |arg ((w - c) / b)| < β * π / 2}` of a sector of opening `β * π`, `0 < β < 2`, and
-that far part lies in the image of `f`.  Then the recentered coordinate
-`TauCeti.recenterInvertedCoordinate q c b g`, which is `b / (f - c)` in the upper half-plane,
-extends continuously and injectively across `x` with value `0` there, carries the nearby upper
-half-plane into the sector of the same opening, and has its other boundary values on the two
-bounding rays.  These are the local conditions at a vertex at infinity of opening `β * π` in the
-Schwarz--Christoffel formula
-`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_boundary`, with turning
-exponent `-β - 1`, so they apply to polygonal domains with several sector ends.
+This file treats a zero $`x` of $`g` at which the domain ends in a sector: $`f` maps the points of
+the upper half-plane near $`x` into the far part
+$`\{\rho < \|w - c\|,\ |\arg((w - c) / b)| < \beta \cdot \pi / 2\}` of a sector of opening
+$`\beta \cdot \pi`, $`0 < \beta < 2`, and that far part lies in the image of $`f`. Then the
+recentered coordinate {forward_lean}`TauCeti.recenterInvertedCoordinate q c b g`, which is
+$`b / (f - c)` in the upper half-plane, extends continuously and injectively across $`x` with value
+$`0` there, carries the nearby upper half-plane into the sector of the same opening, and has its
+other boundary values on the two bounding rays. These are the local conditions at a vertex at
+infinity of opening $`\beta \cdot \pi` in the Schwarz--Christoffel formula
+{name (scope := "TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Formula")}`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_boundary`,
+with turning exponent $`-\beta - 1`, so they apply to polygonal domains with several sector ends.
 
-With several accesses to infinity, `g` is only injective away from its zeros, so it is not clear a
-priori that `x` is the only zero nearby.  This follows from the sector geometry: the boundary zeros
-of a sector-valued map are isolated (`TauCeti.eventually_ne_zero_of_sector`).
+With several accesses to infinity, $`g` is only injective away from its zeros, so it is not clear a
+priori that $`x` is the only zero nearby.  This follows from the sector geometry: the boundary zeros
+of a sector-valued map are isolated ({name}`TauCeti.eventually_ne_zero_of_sector`).
 
 ## Main results
 
-* `TauCeti.exists_ball_sector_end_of_inverted_coordinate`: at a zero of the inverted coordinate
-  whose end is a sector, the recentered coordinate satisfies the local conditions at a vertex at
-  infinity of the same opening.
+* {forward}`TauCeti.exists_ball_sector_end_of_inverted_coordinate`: at a zero of the inverted
+  coordinate whose end is a sector, the recentered coordinate satisfies the local conditions at a
+  vertex at infinity of the same opening.
 
 ## References
 
 * C. Carathéodory, Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung,
   Math. Ann. 73 (1913).
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Springer, 1992, Ch. 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Springer, 1992, Ch. 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -58,9 +61,9 @@ namespace TauCeti
 
 variable {f g : ℂ → ℂ} {q : ℂ}
 
-/-- At a boundary point `z` of the half-plane where `g` does not vanish, the recentered inverted
-coordinate lies on one of the two bounding rays of the sector, provided `f` maps the upper
-half-plane near `z` into the sector and `g` is injective off its zeros. -/
+/-- At a boundary point {lean}`z` of the half-plane where {lean}`g` does not vanish, the recentered
+inverted coordinate lies on one of the two bounding rays of the sector, provided {lean}`f` maps the
+upper half-plane near {lean}`z` into the sector and {lean}`g` is injective off its zeros. -/
 private theorem abs_arg_recenterInvertedCoordinate_eq_of_im_eq_zero
     (hgc : ContinuousOn g {z : ℂ | 0 ≤ z.im})
     (hgf : EqOn g (fun z => (f z - q)⁻¹) upperHalfPlaneSet)
@@ -100,20 +103,21 @@ private theorem abs_arg_recenterInvertedCoordinate_eq_of_im_eq_zero
     (sub_ne_zero.mp (norm_pos_iff.mp ((le_max_right ρ 0).trans_lt hwfar)))
     ⟨hwcl, fun h => hwS (interior_subset h)⟩
 
-/-- **The recentered coordinate at a sector end.**  Let `g = (f - q)⁻¹` be the inverted coordinate
-of a map `f` of the upper half-plane: `g` is continuous on the closed upper half-plane, holomorphic
-and nonzero in its interior, and injective away from its zeros.  Let `x` be a real zero of `g`, and
-suppose that `f` maps the points of the upper half-plane near `x` into the far part
-`S = {ρ < ‖w - c‖, |arg ((w - c) / b)| < β * π / 2}` of a sector of opening `β * π`, where
-`0 < β < 2`, and that `S` lies in the image of `f`.  Then on a closed upper half-disc about `x` the
-recentered coordinate `G = TauCeti.recenterInvertedCoordinate q c b g` agrees with `b / (f - c)`
-off the real axis, vanishes at `x`, is continuous and injective, maps the open upper half-disc into
-the open sector `|arg| < β * π / 2`, and has its nonzero values on the diameter on the two bounding
-rays `|arg| = β * π / 2`.
+/-- *The recentered coordinate at a sector end.* Let $`g = (f - q)^{-1}` be the inverted coordinate
+of a map {lean}`f` of the upper half-plane: {lean}`g` is continuous on the closed upper half-plane,
+holomorphic and nonzero in its interior, and injective away from its zeros. Let {lean}`x` be a real
+zero of {lean}`g`, and suppose that {lean}`f` maps the points of the upper half-plane near {lean}`x`
+into the far part $`S = \{\rho < \|w - c\|,\ |\arg((w - c) / b)| < \beta \cdot \pi / 2\}` of a
+sector of opening $`\beta \cdot \pi`, where $`0 < \beta < 2`, and that $`S` lies in the image of
+{lean}`f`. Then on a closed upper half-disc about {lean}`x` the recentered coordinate
+{forward_lean}`G = TauCeti.recenterInvertedCoordinate q c b g` agrees with $`b / (f - c)` off the
+real axis, vanishes at {lean}`x`, is continuous and injective, maps the open upper half-disc into
+the open sector $`|\arg| < \beta \cdot \pi / 2`, and has its nonzero values on the diameter on the
+two bounding rays $`|\arg| = \beta \cdot \pi / 2`.
 
-For `β = -e - 1` these are the local conditions of
-`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_boundary` at a vertex at
-infinity with turning exponent `e ∈ (-3, -1)`. -/
+For $`\beta = -e - 1` these are the local conditions of
+{name (scope := "TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Formula")}`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_boundary`
+at a vertex at infinity with turning exponent $`e \in (-3, -1)`. -/
 theorem exists_ball_sector_end_of_inverted_coordinate
     (hgc : ContinuousOn g {z : ℂ | 0 ≤ z.im}) (hgd : DifferentiableOn ℂ g upperHalfPlaneSet)
     (hgf : EqOn g (fun z => (f z - q)⁻¹) upperHalfPlaneSet)

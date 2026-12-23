@@ -9,53 +9,56 @@ public import TauCeti.Analysis.Complex.Conformal.Rouche
 public import TauCeti.Analysis.Complex.IsolatedZero
 import Mathlib.Data.Set.Card.Arithmetic
 import TauCeti.Analysis.Analytic.IsolatedCriticalPoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The open-mapping degree
 
-The local mapping theorem: near a point `z₀` at which `f - f z₀` vanishes to order `n`, every
-value `w` close enough to `f z₀` is attained exactly `n` times, counted with multiplicity.
+The local mapping theorem: near a point $`z_0` at which $`f - f z_0` vanishes to order $`n`, every
+value $`w` close enough to $`f z_0` is attained exactly $`n` times, counted with multiplicity.
 
-This strengthens the open mapping theorem quantitatively. That theorem says the image of an open
-set is open — every nearby value is attained *at least* once. The degree says how many times:
-exactly `n`, so `f` is locally an `n`-to-one branched cover, behaving like `z ↦ z ^ n` up to a
+This strengthens the open mapping theorem quantitatively. That theorem says the image of an open set
+is open — every nearby value is attained _at least_ once. The degree says how many times: exactly
+$`n`, so $`f` is locally an $`n`-to-one branched cover, behaving like $`z \mapsto z^n` up to a
 change of coordinates. Nothing here is derived from Mathlib's
-`Complex.AnalyticOnNhd.is_constant_or_isOpenMap`; the relationship is one of strength, not
-dependency.
+{name (scope := "Mathlib.Analysis.Complex.OpenMapping")}`Complex.AnalyticOnNhd.is_constant_or_isOpenMap`;
+the relationship is one of strength, not dependency.
 
-The proof is a Rouché comparison. On a circle small enough that `z₀` is the only solution of
-`f z = f z₀` inside, `‖f - f z₀‖` attains a positive minimum `δ`; for `‖w - f z₀‖ < δ` the
-difference `(f - f z₀) - (f - w) = w - f z₀` is smaller than `‖f - f z₀‖` there, so Rouché equates
-the zero counts of `f - w` and `f - f z₀` inside. The latter count collapses to the single order at
-`z₀`, because `z₀` is its only zero in the disc.
+The proof is a Rouché comparison. On a circle small enough that $`z_0` is the only solution of
+$`f z = f z_0` inside, $`\|f - f z_0\|` attains a positive minimum $`\delta`; for
+$`\|w - f z_0\| < \delta` the difference $`(f - f z_0) - (f - w) = w - f z_0` is smaller than
+$`\|f - f z_0\|` there, so Rouché equates the zero counts of $`f - w` and $`f - f z_0` inside. The
+latter count collapses to the single order at $`z_0`, because $`z_0` is its only zero in the disc.
 
-Adding the hypothesis that `f'` is zero-free on the punctured disc upgrades the count with
-multiplicity to the sharper classical statement: for `w ≠ f z₀` the `n` solutions are *distinct*
-and each is a *simple* zero of `f - w`.
+Adding the hypothesis that $`f'` is zero-free on the punctured disc upgrades the count with
+multiplicity to the sharper classical statement: for $`w \ne f z_0` the $`n` solutions are
+_distinct_ and each is a _simple_ zero of $`f - w`.
 
-That refinement yields the **local injectivity criterion**: an analytic function is injective on
-some neighbourhood of `z₀` exactly when `deriv f z₀ ≠ 0`. The forward direction is proved here — a
-critical point makes the degree at least `2`, so a nearby value is attained twice — and needs no
-non-constancy hypothesis, since a function constant near `z₀` is not injective there either. The
-converse is Mathlib's inverse function theorem
-(`HasStrictDerivAt.eventually_left_inverse`), consumed rather than reproved.
+That refinement yields the *local injectivity criterion*: an analytic function is injective on some
+neighbourhood of $`z_0` exactly when $`\operatorname{deriv}(f, z_0) \ne 0`. The forward direction is
+proved here — a critical point makes the degree at least $`2`, so a nearby value is attained twice —
+and needs no non-constancy hypothesis, since a function constant near $`z_0` is not injective there
+either. The converse is Mathlib's inverse function theorem
+({name}`HasStrictDerivAt.eventually_left_inverse`), consumed rather than reproved.
 
 ## Main results
 
-* `TauCeti.localDegree` — the count form, with the radius supplied by the caller.
-* `TauCeti.localDegree_card` — the distinct-and-simple form.
-* `TauCeti.exists_localDegree` — the textbook form: for `f` analytic at `z₀`, suitable radii
-  exist; the degree count is meaningful when `z₀` is an isolated solution of `f z = f z₀`.
-* `TauCeti.not_injOn_of_deriv_eq_zero` — a critical point destroys injectivity on *every*
-  neighbourhood of `z₀`.
-* `TauCeti.exists_injOn_nhds_iff_deriv_ne_zero` — the local injectivity criterion.
-* `TauCeti.deriv_ne_zero_of_injOn` — the derivative of a holomorphic injection of
+* {forward}`TauCeti.localDegree` — the count form, with the radius supplied by the caller.
+* {forward}`TauCeti.localDegree_card` — the distinct-and-simple form.
+* {forward}`TauCeti.exists_localDegree` — the textbook form: for $`f` analytic at $`z_0`, suitable
+  radii exist; the degree count is meaningful when $`z_0` is an isolated solution of $`f z = f z_0`.
+* {forward}`TauCeti.not_injOn_of_deriv_eq_zero` — a critical point destroys injectivity on _every_
+  neighbourhood of $`z_0`.
+* {forward}`TauCeti.exists_injOn_nhds_iff_deriv_ne_zero` — the local injectivity criterion.
+* {forward}`TauCeti.deriv_ne_zero_of_injOn` — the derivative of a holomorphic injection of
   an open set vanishes nowhere on it.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 4 §3.
-* J. B. Conway, *Functions of One Complex Variable I* (GTM 11), Ch. IV §7.
+* L. Ahlfors, _Complex Analysis_, Ch. 4 §3.
+* J. B. Conway, _Functions of One Complex Variable I_ (GTM 11), Ch. IV §7.
 -/
 
 public section
@@ -64,8 +67,8 @@ open Complex Metric Filter Topology
 
 namespace TauCeti
 
-/-- If `z₀` is the only zero of `f` in the open disc, the total zero count collapses to the order
-of vanishing at `z₀`. -/
+/-- If {lean}`z₀` is the only zero of {lean}`f` in the open disc, the total zero count collapses to
+the order of vanishing at {lean}`z₀`. -/
 private lemma count_eq_single {f : ℂ → ℂ} {c z₀ : ℂ} {R : ℝ}
     (hf : AnalyticOnNhd ℂ f (closedBall c R)) (hz₀ : z₀ ∈ ball c R)
     (hone : ∀ z ∈ ball c R, z ≠ z₀ → f z ≠ 0) :
@@ -83,10 +86,10 @@ private lemma count_eq_single {f : ℂ → ℂ} {c z₀ : ℂ} {R : ℝ}
         (hf z (ball_subset_closedBall hzb)).analyticOrderAt_eq_zero.2 (hone z hzb hne)])
   rw [finsum_mem_eq_sum_of_subset _ h1 hsub, Finset.sum_singleton]
 
-/-- **The open-mapping degree**, count form. If `f` is holomorphic on the closed disc `C(z₀, r)`
-and `z₀` is the only solution there of `f z = f z₀`, then every `w` close enough to `f z₀` is
-attained in the open disc exactly as often as `f z₀` is — that is, `analyticOrderNatAt` of
-`f - f z₀` at `z₀` times, counted with multiplicity. -/
+/-- *The open-mapping degree*, count form. If {lean}`f` is holomorphic on the closed disc
+$`C(z_0, r)` and {lean}`z₀` is the only solution there of $`f z = f z_0`, then every $`w` close
+enough to {lean}`f z₀` is attained in the open disc exactly as often as {lean}`f z₀` is — that is,
+{name}`analyticOrderNatAt` of $`f - f z_0` at {lean}`z₀` times, counted with multiplicity. -/
 theorem localDegree {f : ℂ → ℂ} {z₀ : ℂ} {r : ℝ} (hr : 0 < r)
     (hf : AnalyticOnNhd ℂ f (closedBall z₀ r))
     (hisol : ∀ z ∈ closedBall z₀ r, z ≠ z₀ → f z ≠ f z₀) :
@@ -111,7 +114,7 @@ theorem localDegree {f : ℂ → ℂ} {z₀ : ℂ} {r : ℝ} (hr : 0 < r)
     (count_eq_single hA0 (mem_ball_self hr) (fun z hz hzn => ?_))
   exact sub_ne_zero.mpr (hisol z (ball_subset_closedBall hz) hzn)
 
-/-- When every zero in the disc is simple, the count with multiplicity is the number of *distinct*
+/-- When every zero in the disc is simple, the count with multiplicity is the number of _distinct_
 zeros. -/
 private lemma count_eq_ncard {A : ℂ → ℂ} {c : ℂ} {R : ℝ} (hA : AnalyticOnNhd ℂ A (closedBall c R))
     (hsimple : ∀ z ∈ ball c R, A z = 0 → analyticOrderNatAt A z = 1) :
@@ -133,7 +136,7 @@ private lemma count_eq_ncard {A : ℂ → ℂ} {c : ℂ} {R : ℝ} (hA : Analyti
     finsum_mem_congr rfl (fun z (hz : z ∈ {z ∈ ball c R | A z = 0}) => hsimple z hz.1 hz.2)]
   exact finsum_one
 
-/-- The fiber counted by `count_eq_ncard` is finite, which is what makes its cardinality
+/-- The fiber counted by {name}`count_eq_ncard` is finite, which is what makes its cardinality
 statement mean "exactly this many preimages". -/
 private lemma zeros_finite {A : ℂ → ℂ} {c : ℂ} {R : ℝ} (hA : AnalyticOnNhd ℂ A (closedBall c R))
     (hsimple : ∀ z ∈ ball c R, A z = 0 → analyticOrderNatAt A z = 1) :
@@ -151,9 +154,9 @@ private lemma zeros_finite {A : ℂ → ℂ} {c : ℂ} {R : ℝ} (hA : AnalyticO
         simp [h1]
   simp [Function.mem_support, MeromorphicOn.AnalyticOnNhd.divisor_apply hAb hzb, hord]
 
-/-- **The open-mapping degree**, distinct-and-simple form. Under the additional hypothesis that
-`f'` is zero-free on the punctured disc, every `w ≠ f z₀` close enough to `f z₀` has exactly `n`
-*distinct* preimages in the open disc, each of them a simple zero of `f - w`. -/
+/-- *The open-mapping degree*, distinct-and-simple form. Under the additional hypothesis that $`f'`
+is zero-free on the punctured disc, every $`w \ne f z_0` close enough to {lean}`f z₀` has exactly
+$`n` _distinct_ preimages in the open disc, each of them a simple zero of $`f - w`. -/
 theorem localDegree_card {f : ℂ → ℂ} {z₀ : ℂ} {r : ℝ} (hr : 0 < r)
     (hf : AnalyticOnNhd ℂ f (closedBall z₀ r))
     (hisol : ∀ z ∈ closedBall z₀ r, z ≠ z₀ → f z ≠ f z₀)
@@ -182,11 +185,12 @@ theorem localDegree_card {f : ℂ → ℂ} {z₀ : ℂ} {r : ℝ} (hr : 0 < r)
     fun z hz hfz => hsimple z hz (by rw [hfz, sub_self])⟩
   rw [← hcount w hwδ, count_eq_ncard hA hsimple, hset]
 
-/-- **The open-mapping degree**, textbook form. If `f` is analytic at `z₀`, then there are radii `r`
-and `δ` such that, for every `w` with `‖w - f z₀‖ < δ`, the sum of the orders of `f - w` over
-`ball z₀ r` equals the order of `f - f z₀` at `z₀`. If `z₀` is an isolated solution of
-`f z = f z₀` — equivalently, `f` is not constant near `z₀` — then `localDegree` applies and this is
-the degree count; if `f` is constant near `z₀`, every order involved is `0` by convention. -/
+/-- *The open-mapping degree*, textbook form. If {lean}`f` is analytic at {lean}`z₀`, then there are
+radii $`r` and $`\delta` such that, for every $`w` with $`\|w - f z_0\| < \delta`, the sum of the
+orders of $`f - w` over $`\operatorname{ball}(z_0, r)` equals the order of $`f - f z_0` at
+{lean}`z₀`. If {lean}`z₀` is an isolated solution of $`f z = f z_0` — equivalently, {lean}`f` is not
+constant near {lean}`z₀` — then {name}`localDegree` applies and this is the degree count; if
+{lean}`f` is constant near {lean}`z₀`, every order involved is $`0` by convention. -/
 theorem exists_localDegree {f : ℂ → ℂ} {z₀ : ℂ} (hf : AnalyticAt ℂ f z₀) :
     ∃ r > 0, AnalyticOnNhd ℂ f (closedBall z₀ r) ∧
       ∃ δ > 0, ∀ w : ℂ, ‖w - f z₀‖ < δ →
@@ -231,10 +235,10 @@ theorem exists_localDegree {f : ℂ → ℂ} {z₀ : ℂ} (hf : AnalyticAt ℂ f
         (lt_of_le_of_lt (min_le_right _ _) (by linarith))) ?_
       simpa using hzn
 
-/-- Non-injectivity on a disc that has already been chosen small enough for the fiber of `f z₀` to
-be a singleton and for `f'` to be zero-free off `z₀`. The public statement
-`not_injOn_of_deriv_eq_zero` produces such a disc from analyticity alone; this is the step that
-uses the degree. -/
+/-- Non-injectivity on a disc that has already been chosen small enough for the fiber of
+{lean}`f z₀` to be a singleton and for $`f'` to be zero-free off {lean}`z₀`. The public statement
+{forward}`not_injOn_of_deriv_eq_zero` produces such a disc from analyticity alone; this is the step
+that uses the degree. -/
 private lemma not_injOn_ball_of_deriv_eq_zero {f : ℂ → ℂ} {z₀ : ℂ} {r : ℝ} (hr : 0 < r)
     (hf : AnalyticOnNhd ℂ f (closedBall z₀ r))
     (hisol : ∀ z ∈ closedBall z₀ r, z ≠ z₀ → f z ≠ f z₀)
@@ -273,12 +277,13 @@ private lemma not_injOn_ball_of_deriv_eq_zero {f : ℂ → ℂ} {z₀ : ℂ} {r 
   obtain ⟨a, ha, b, hb, hab⟩ := hnontriv
   exact fun hinj => hab (hinj ha.1 hb.1 (ha.2.trans hb.2.symm))
 
-/-- **Local injectivity fails at a critical point.** An analytic function whose derivative vanishes
-at `z₀` is not injective on *any* neighbourhood of `z₀`.
+/-- *Local injectivity fails at a critical point.* An analytic function whose derivative vanishes
+at {lean}`z₀` is not injective on _any_ neighbourhood of {lean}`z₀`.
 
-No non-constancy hypothesis is needed: if `f` is constant near `z₀` the conclusion is immediate,
-and otherwise `f - f z₀` vanishes at `z₀` to finite order `n`, which `deriv f z₀ = 0` forces to be
-at least `2`, so `localDegree_card` produces two distinct preimages of a nearby value. -/
+No non-constancy hypothesis is needed: if {lean}`f` is constant near {lean}`z₀` the conclusion is
+immediate, and otherwise $`f - f z_0` vanishes at {lean}`z₀` to finite order $`n`, which
+{lean}`deriv f z₀ = 0` forces to be at least $`2`, so {name}`localDegree_card` produces two distinct
+preimages of a nearby value. -/
 theorem not_injOn_of_deriv_eq_zero {f : ℂ → ℂ} {z₀ : ℂ}
     (hf : AnalyticAt ℂ f z₀) (hd₀ : deriv f z₀ = 0)
     {V : Set ℂ} (hV : V ∈ 𝓝 z₀) :
@@ -302,11 +307,11 @@ theorem not_injOn_of_deriv_eq_zero {f : ℂ → ℂ} {z₀ : ℂ}
     exact not_injOn_ball_of_deriv_eq_zero hr hfr hisolr hderivr hd₀
       (hinj.mono (ball_subset_closedBall.trans hrV))
 
-/-- **The local injectivity criterion.** An analytic function is injective on some neighbourhood of
-`z₀` exactly when its derivative there is nonzero.
+/-- *The local injectivity criterion.* An analytic function is injective on some neighbourhood of
+{lean}`z₀` exactly when its derivative there is nonzero.
 
-The forward direction is `not_injOn_of_deriv_eq_zero`; the reverse is Mathlib's inverse function
-theorem, consumed rather than reproved. -/
+The forward direction is {name}`not_injOn_of_deriv_eq_zero`; the reverse is Mathlib's inverse
+function theorem, consumed rather than reproved. -/
 theorem exists_injOn_nhds_iff_deriv_ne_zero {f : ℂ → ℂ} {z₀ : ℂ} (hf : AnalyticAt ℂ f z₀) :
     (∃ V ∈ 𝓝 z₀, Set.InjOn f V) ↔ deriv f z₀ ≠ 0 := by
   constructor
@@ -317,8 +322,8 @@ theorem exists_injOn_nhds_iff_deriv_ne_zero {f : ℂ → ℂ} {z₀ : ℂ} (hf :
       Filter.eventually_iff_exists_mem.mp (hf.hasStrictDerivAt.eventually_left_inverse hd₀)
     exact ⟨W, hW, fun a ha b hb hab => by rw [← hWeq a ha, ← hWeq b hb, hab]⟩
 
-/-- **The derivative of a holomorphic injection of an open set vanishes nowhere on it.** The
-pointwise form of `TauCeti.exists_injOn_nhds_iff_deriv_ne_zero`: injectivity on the open set is
+/-- *The derivative of a holomorphic injection of an open set vanishes nowhere on it.* The pointwise
+form of {name}`TauCeti.exists_injOn_nhds_iff_deriv_ne_zero`: injectivity on the open set is
 injectivity on a neighbourhood of each of its points. -/
 theorem deriv_ne_zero_of_injOn {f : ℂ → ℂ} {U : Set ℂ}
     (hf : DifferentiableOn ℂ f U) (hU : IsOpen U) (hinj : Set.InjOn f U) {z : ℂ}

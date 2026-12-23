@@ -8,49 +8,82 @@ module
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 public import TauCeti.Analysis.Complex.AppellHumbert.Torsion.Sizes
 import TauCeti.Analysis.Complex.AppellHumbert.SchurOrthogonality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Theta norm balls and dual-translate containment
 
-For an Appell–Humbert datum `D` on `L ⊆ V` and a valuation `v : Valuation ℂ ℝ≥0`, the **theta norm
-ball** `D.normBall v f` is the `v.valuationSubring`-module of theta functions `g ∈ D.thetaSpace`
-with `thetaNorm L v D.form g ≤ thetaNorm L v D.form f`.
+For an Appell–Humbert datum $`D` on $`L \subseteq V` and a valuation
+$`v : \operatorname{Valuation}(\mathbb{C}, \mathbb{R}_{\ge 0})`, the *theta norm ball*
+{forward}`TauCeti.AppellHumbertData.normBall` of $`D`, $`v`, $`f` is the
+{name}`Valuation.valuationSubring` of $`v`-module of theta functions
+$`g \in \operatorname{thetaSpace}(D)` with
+$`\operatorname{thetaNorm}(L, v, \operatorname{form}(D), g) \le \operatorname{thetaNorm}(L, v, \operatorname{form}(D), f)`.
 
-* `normBall`, `mem_normBall`, `mem_normBall_self`, `twistedTranslate_mem_normBall`,
-  `normBall_pow_le`: the theta norm ball, dual-lattice translate stability, and
-  submultiplicativity.
-* `dualSubmodule_le_torsionPoints`: if `v N = 1` and `N` maps `L^⊥` into `L`, then `L^⊥`
-  consists of `L`-torsion points.
-* `exists_smul_thetaNorm_eq`, `mem_of_mem_normBall`, `exists_eq_smul_normBall`: via Schur
-  orthogonality, for positive `D` on a full lattice `L`, some `N` with `v N = 1` mapping `L^⊥`
-  into `L`, and `f ∈ D.thetaSpace` with `thetaNorm L v D.form f ≠ ⊤`, any
-  `v.valuationSubring`-module containing all dual-lattice translates of `f` contains
-  `D.normBall v f`.
-* `exists_eq_smul_normBall_of_thetaNorm_lt`: for such `D` and `N`, a theta function whose
-  theta norm is strictly below that of `f` is `a • z` with `z ∈ D.normBall v f` and `v a < 1`.
-* `IsPositive.thetaNorm_lt_iff_forall_valuation_lt_one` (**coordinate detection**): let the points
-  `pt b` meet every class of `L^⊥ ⧸ L`, and let `s b` be a common divisor of the values at `pt b`
-  of all elements of `D.normBall v f`, chosen so that every scaled value `y (pt b) / s b` lies in
-  the valuation ring and at least one is a unit. Then `g ∈ D.normBall v f` has theta norm strictly
-  below that of `f` exactly when all its scaled values `g (pt b) / s b` lie in the maximal ideal.
+* {forward (full := TauCeti.AppellHumbertData.normBall)}`normBall`,
+  {forward (full := TauCeti.AppellHumbertData.mem_normBall)}`mem_normBall`,
+  {forward (full := TauCeti.AppellHumbertData.mem_normBall_self)}`mem_normBall_self`,
+  {forward (full := TauCeti.AppellHumbertData.twistedTranslate_mem_normBall)}`twistedTranslate_mem_normBall`,
+  {forward (full := TauCeti.AppellHumbertData.normBall_pow_le)}`normBall_pow_le`: the theta norm
+  ball, dual-lattice translate stability, and submultiplicativity.
+* {forward (full := TauCeti.AppellHumbertData.dualSubmodule_le_torsionPoints)}`dualSubmodule_le_torsionPoints`:
+  if $`v(N) = 1` and $`N` maps $`L^\perp` into $`L`, then $`L^\perp` consists of $`L`-torsion
+  points.
+* {forward (full := TauCeti.AppellHumbertData.exists_smul_thetaNorm_eq)}`exists_smul_thetaNorm_eq`,
+  {forward (full := TauCeti.AppellHumbertData.mem_of_mem_normBall)}`mem_of_mem_normBall`,
+  {forward (full := TauCeti.AppellHumbertData.exists_eq_smul_normBall)}`exists_eq_smul_normBall`:
+  via Schur orthogonality, for positive $`D` on a full lattice $`L`, some $`N` with $`v(N) = 1`
+  mapping $`L^\perp` into $`L`, and $`f \in \operatorname{thetaSpace}(D)` with
+  $`\operatorname{thetaNorm}(L, v, \operatorname{form}(D), f) \ne \top`, any
+  {name}`Valuation.valuationSubring` of $`v`-module containing all dual-lattice translates of $`f`
+  contains {forward}`TauCeti.AppellHumbertData.normBall` of $`D`, $`v`, $`f`.
+* {forward (full := TauCeti.AppellHumbertData.exists_eq_smul_normBall_of_thetaNorm_lt)}`exists_eq_smul_normBall_of_thetaNorm_lt`:
+  for such $`D` and $`N`, a theta function whose theta norm is strictly below that of $`f` is
+  $`a \cdot z` with $`z \in \operatorname{normBall}(D, v, f)` and $`v(a) < 1`.
+* {forward (full := TauCeti.AppellHumbertData.IsPositive.thetaNorm_lt_iff_forall_valuation_lt_one)}`IsPositive.thetaNorm_lt_iff_forall_valuation_lt_one`
+  (*coordinate detection*): let the points $`\operatorname{pt}(b)` meet every class of
+  $`L^\perp / L`, and let $`s(b)` be a common divisor of the values at $`\operatorname{pt}(b)` of
+  all elements of $`\operatorname{normBall}(D, v, f)`, chosen so that every scaled value
+  $`y(\operatorname{pt}(b)) / s(b)` lies in the valuation ring and at least one is a unit. Then
+  $`g \in \operatorname{normBall}(D, v, f)` has theta norm strictly below that of $`f` exactly when
+  all its scaled values $`g(\operatorname{pt}(b)) / s(b)` lie in the maximal ideal.
 
-Under these conditions, dual-translate containment says that `D.normBall v f` is generated over
-`v.valuationSubring` by the dual-lattice translates of the single theta function `f`; this is the
-input for integral normal generation of theta functions under good reduction. Without the
-condition on `N` this fails, for instance for a `p`-adic `v` when `p` divides the index of `L` in
-`L^⊥`.
+Under these conditions, dual-translate containment says that
+{forward}`TauCeti.AppellHumbertData.normBall` of $`D`, $`v`, $`f` is generated over
+{name}`Valuation.valuationSubring` of $`v` by the dual-lattice translates of the single theta
+function $`f`; this is the input for integral normal generation of theta functions under good
+reduction. Without the condition on $`N` this fails, for instance for a $`p`-adic $`v` when $`p`
+divides the index of $`L` in $`L^\perp`.
 
 ## Provenance
 
-Adapted from `New.ThetaTori.HasGoodReduction.{normBall, mem_normBall, thetaShift_mem_normBall,
-normBall_pow, exists_smul_thetaNorm_eq, mem_of_mem_normBall, exists_eq_smul_normBall,
-thetaNorm_lt_iff_coords}` in
-`grh/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-dropping `HasGoodReduction`, `IsAmpleType`, and `HasMultiplicativeThetaNorm`. Coordinate detection
-is stated for an element of the ball and a normalising divisor at each point, in place of a linear
-presentation of the ball with lifted coordinates, and without the assumptions `f ≠ 0` and
-`thetaNorm L v D.form f ≠ ⊤`.
+Adapted from the declarations
+[New.ThetaTori.HasGoodReduction.normBall][NormalGeneration-305],
+[mem\_normBall][NormalGeneration-317], [thetaShift\_mem\_normBall][NormalGeneration-329],
+[normBall\_pow][NormalGeneration-442], [exists\_smul\_thetaNorm\_eq][NormalGeneration-360],
+[mem\_of\_mem\_normBall][NormalGeneration-417], [exists\_eq\_smul\_normBall][NormalGeneration-548]
+and [thetaNorm\_lt\_iff\_coords][NormalGeneration-644] (all in the same namespace) in
+[grh/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean][NormalGeneration] of grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC), dropping {name}`TauCeti.AppellHumbertData.HasGoodReduction`,
+{name}`TauCeti.AppellHumbertData.IsAmpleType`, and
+{name}`TauCeti.AppellHumbertData.HasMultiplicativeThetaNorm`. Coordinate detection is stated for an
+element of the ball and a normalising divisor at each point, in place of a linear presentation of
+the ball with lifted coordinates, and without the assumptions $`f \ne 0` and
+$`\operatorname{thetaNorm}(L, v, \operatorname{form}(D), f) \ne \top`.
+
+[NormalGeneration]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[NormalGeneration-305]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean#L305
+[NormalGeneration-317]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean#L317
+[NormalGeneration-329]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean#L329
+[NormalGeneration-360]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean#L360
+[NormalGeneration-417]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean#L417
+[NormalGeneration-442]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean#L442
+[NormalGeneration-548]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean#L548
+[NormalGeneration-644]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean#L644
 -/
 
 public section
@@ -61,8 +94,10 @@ open scoped ENNReal NNReal Real
 namespace TauCeti.AppellHumbertData
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {L : Submodule ℤ V}
 
-/-- The **theta norm ball** of `f` for `D` at `v`: theta functions `g` of `D` with
-`thetaNorm L v D.form g ≤ thetaNorm L v D.form f`. -/
+/-- The *theta norm ball* of {lean}`f` for {lean}`D` at {lean}`v`: theta functions $`g` of {lean}`D`
+with
+$`\operatorname{thetaNorm}(L, v, \operatorname{form}(D), g) \le \operatorname{thetaNorm}(L, v, \operatorname{form}(D), f)`.
+-/
 def normBall (D : AppellHumbertData L) (v : Valuation ℂ ℝ≥0) (f : V → ℂ) :
     Submodule v.valuationSubring (V → ℂ) where
   carrier := {g | g ∈ D.thetaSpace ∧ thetaNorm L v D.form g ≤ thetaNorm L v D.form f}
@@ -76,26 +111,27 @@ def normBall (D : AppellHumbertData L) (v : Valuation ℂ ℝ≥0) (f : V → �
 
 variable {D : AppellHumbertData L} {v : Valuation ℂ ℝ≥0} {f g : V → ℂ}
 
-/-- Membership in `D.normBall v f`: `g ∈ D.thetaSpace` with
-`thetaNorm L v D.form g ≤ thetaNorm L v D.form f`. -/
+/-- Membership in {lean}`D.normBall v f`: {lean}`g ∈ D.thetaSpace` with
+{lean}`thetaNorm L v D.form g ≤ thetaNorm L v D.form f`. -/
 @[simp]
 theorem mem_normBall :
     g ∈ D.normBall v f ↔ g ∈ D.thetaSpace ∧ thetaNorm L v D.form g ≤ thetaNorm L v D.form f :=
   Iff.rfl
 
-/-- A function lies in its own theta norm ball if and only if it is a theta function of `D`.
-Not `@[simp]`: `simp` already proves it from `mem_normBall`. -/
+/-- A function lies in its own theta norm ball if and only if it is a theta function of {lean}`D`.
+Not {attr}`@[simp]`: {tactic}`simp` already proves it from {name}`mem_normBall`. -/
 theorem mem_normBall_self : f ∈ D.normBall v f ↔ f ∈ D.thetaSpace :=
   ⟨And.left, fun hf ↦ ⟨hf, le_rfl⟩⟩
 
-/-- Twisted translation by a dual-lattice torsion point preserves `D.normBall v f`. -/
+/-- Twisted translation by a dual-lattice torsion point preserves {lean}`D.normBall v f`. -/
 theorem twistedTranslate_mem_normBall {w : L.torsionPoints}
     (hw : (w : V) ∈ D.riemannForm.dualSubmodule L) (hg : g ∈ D.normBall v f) :
     D.twistedTranslate w g ∈ D.normBall v f :=
   ⟨twistedTranslate_mem_thetaSpace_of_mem_dualSubmodule hw hg.1, by
     simpa only [thetaNorm_twistedTranslate] using hg.2⟩
 
-/-- Submultiplicativity of theta norm balls: `(D.normBall v f) ^ n ≤ (n • D).normBall v (f ^ n)`. -/
+/-- Submultiplicativity of theta norm balls:
+{lean}`(D.normBall v f) ^ n ≤ (n • D).normBall v (f ^ n)`. -/
 theorem normBall_pow_le (n : ℕ) : (D.normBall v f) ^ n ≤ (n • D).normBall v (f ^ n) := by
   induction n with
   | zero =>
@@ -117,17 +153,19 @@ theorem normBall_pow_le (n : ℕ) : (D.normBall v f) ^ n ≤ (n • D).normBall 
     exact mul_le_mul' ((thetaSize_le_thetaNorm x t).trans hx.2)
       ((thetaSize_le_thetaNorm y t).trans hy.2)
 
-/-- If `v N = 1` and `N` maps `L^⊥` into `L`, then every point of `L^⊥` is an `L`-torsion point. -/
+/-- If {lean}`v N = 1` and {lean}`N` maps $`L^\perp` into {lean}`L`, then every point of $`L^\perp`
+is an {lean}`L`-torsion point. -/
 theorem dualSubmodule_le_torsionPoints {N : ℕ} (hN : v N = 1)
     (hN_kills : ∀ a ∈ D.riemannForm.dualSubmodule L, N • a ∈ L) :
     D.riemannForm.dualSubmodule L ≤ L.torsionPoints :=
   Submodule.le_torsionPoints_of_nsmul_mem
     (Nat.cast_ne_zero.mp (v.ne_zero_iff.mp (hN ▸ one_ne_zero))) hN_kills
 
-/-- If every `y ∈ D.normBall v f` satisfies `v (y x / s) ≤ 1` and some `c ∈ D.normBall v f`
-attains `v (c x / s) = 1`, then `thetaNorm L v D.form f ≠ ⊤`. Otherwise the ball would contain
-`a • c` for any `a : ℂ`, and `v (a * c x / s) = v a ≤ 1` would force `v` to be bounded by `1`, in
-which case every theta norm is at most `1`. -/
+/-- If every $`y \in \operatorname{normBall}(D, v, f)` satisfies $`v(y(x) / s) \le 1` and some
+{lean}`c ∈ D.normBall v f` attains {lean}`v (c x / s) = 1`, then {lean}`thetaNorm L v D.form f ≠ ⊤`.
+Otherwise the ball would contain $`a \cdot c` for any $`a : \mathbb{C}`, and
+$`v(a \cdot c(x) / s) = v(a) \le 1` would force {lean}`v` to be bounded by $`1`, in which case every
+theta norm is at most $`1`. -/
 private theorem thetaNorm_ne_top_of_valuation_eq_one {x : V} {s : ℂ}
     (h_int : ∀ y ∈ D.normBall v f, v (y x / s) ≤ 1) {c : V → ℂ} (hc : c ∈ D.normBall v f)
     (hc1 : v (c x / s) = 1) : thetaNorm L v D.form f ≠ ⊤ := by
@@ -143,10 +181,12 @@ private theorem thetaNorm_ne_top_of_valuation_eq_one {x : V} {s : ℂ}
 section FullLattice
 variable [FiniteDimensional ℂ V] [DiscreteTopology L] [IsZLattice ℝ L]
 
-/-- Let `D` be a positive Appell–Humbert datum on a full lattice `L` with `N` (`v N = 1`) mapping
-`L^⊥` into `L`. If a `v.valuationSubring`-module `M` contains all dual-lattice translates of a
-nonzero `f ∈ D.thetaSpace`, then every `g ∈ D.thetaSpace` is `c • x` with `x ∈ M` and
-`thetaNorm L v D.form g = v c * thetaNorm L v D.form f`. -/
+/-- Let {lean}`D` be a positive Appell–Humbert datum on a full lattice {lean}`L` with {lean}`N`
+({lean}`v N = 1`) mapping $`L^\perp` into {lean}`L`. If a {lean}`v.valuationSubring`-module
+{lean}`M` contains all dual-lattice translates of a nonzero {lean}`f ∈ D.thetaSpace`, then every
+{lean}`g ∈ D.thetaSpace` is $`c \cdot x` with $`x \in M` and
+$`\operatorname{thetaNorm}(L, v, \operatorname{form}(D), g) = v(c) \cdot \operatorname{thetaNorm}(L, v, \operatorname{form}(D), f)`.
+-/
 theorem exists_smul_thetaNorm_eq (hD : D.IsPositive) {N : ℕ} (hN : v N = 1)
     (hN_kills : ∀ a ∈ D.riemannForm.dualSubmodule L, N • a ∈ L) (hf : f ∈ D.thetaSpace)
     (hf₀ : f ≠ 0) (hg : g ∈ D.thetaSpace) {M : Submodule v.valuationSubring (V → ℂ)}
@@ -188,8 +228,8 @@ theorem exists_smul_thetaNorm_eq (hD : D.IsPositive) {N : ℕ} (hN : v N = 1)
   have h_cancel : (v γ)⁻¹ * v γ = 1 := inv_mul_cancel₀ (by simpa using hγ₀)
   simp [h_norm, ← mul_assoc, ← ENNReal.coe_mul, h_cancel]
 
-/-- Under the hypotheses of `exists_smul_thetaNorm_eq` together with `thetaNorm L v D.form f ≠ ⊤`,
-`M` contains every `g ∈ D.normBall v f`. -/
+/-- Under the hypotheses of {name}`exists_smul_thetaNorm_eq` together with
+{lean}`thetaNorm L v D.form f ≠ ⊤`, {lean}`M` contains every {lean}`g ∈ D.normBall v f`. -/
 theorem mem_of_mem_normBall (hD : D.IsPositive) {N : ℕ} (hN : v N = 1)
     (hN_kills : ∀ a ∈ D.riemannForm.dualSubmodule L, N • a ∈ L) (hf : f ∈ D.thetaSpace)
     (hf_top : thetaNorm L v D.form f ≠ ⊤) {M : Submodule v.valuationSubring (V → ℂ)}
@@ -206,10 +246,12 @@ theorem mem_of_mem_normBall (hD : D.IsPositive) {N : ℕ} (hN : v N = 1)
   exact M.smul_mem ⟨c, ENNReal.coe_le_one_iff.mp <|
     (ENNReal.mul_le_mul_iff_left hf_pos hf_top).mp (by simpa [h_norm] using hg.2)⟩ hx
 
-/-- Under the hypotheses of `exists_smul_thetaNorm_eq` (`D` positive on a full lattice, `v N = 1`,
-`N` mapping `L^⊥` into `L`, and `f ≠ 0` in `D.thetaSpace`), every `g ∈ D.thetaSpace` is `c • y`
-for some `y ∈ D.normBall v f` and `c : ℂ` with
-`thetaNorm L v D.form g = v c * thetaNorm L v D.form f`. -/
+/-- Under the hypotheses of {name}`exists_smul_thetaNorm_eq` ({lean}`D` positive on a full lattice,
+{lean}`v N = 1`, {lean}`N` mapping $`L^\perp` into {lean}`L`, and $`f \ne 0` in
+{lean}`D.thetaSpace`), every {lean}`g ∈ D.thetaSpace` is $`c \cdot y` for some
+$`y \in \operatorname{normBall}(D, v, f)` and $`c : \mathbb{C}` with
+$`\operatorname{thetaNorm}(L, v, \operatorname{form}(D), g) = v(c) \cdot \operatorname{thetaNorm}(L, v, \operatorname{form}(D), f)`.
+-/
 theorem exists_eq_smul_normBall (hD : D.IsPositive) {N : ℕ} (hN : v N = 1)
     (hN_kills : ∀ a ∈ D.riemannForm.dualSubmodule L, N • a ∈ L) (hf : f ∈ D.thetaSpace)
     (hf₀ : f ≠ 0) (hg : g ∈ D.thetaSpace) :
@@ -218,10 +260,10 @@ theorem exists_eq_smul_normBall (hD : D.IsPositive) {N : ℕ} (hN : v N = 1)
   exists_smul_thetaNorm_eq hD hN hN_kills hf hf₀ hg fun u hu ↦ twistedTranslate_mem_normBall
     (w := ⟨u, dualSubmodule_le_torsionPoints hN hN_kills hu⟩) hu (mem_normBall_self.mpr hf)
 
-/-- **A strict norm drop is a scalar multiple of valuation below one**: under the hypotheses of
-`exists_eq_smul_normBall` except `f ≠ 0`, a theta function `g` with
-`thetaNorm L v D.form g < thetaNorm L v D.form f` is `a • z` for some `z ∈ D.normBall v f` and
-`a : ℂ` with `v a < 1`. -/
+/-- *A strict norm drop is a scalar multiple of valuation below one*: under the hypotheses of
+{name}`exists_eq_smul_normBall` except $`f \ne 0`, a theta function {lean}`g` with
+{lean}`thetaNorm L v D.form g < thetaNorm L v D.form f` is $`a \cdot z` for some
+$`z \in \operatorname{normBall}(D, v, f)` and $`a : \mathbb{C}` with $`v(a) < 1`. -/
 theorem exists_eq_smul_normBall_of_thetaNorm_lt (hD : D.IsPositive) {N : ℕ} (hN : v N = 1)
     (hN_kills : ∀ a ∈ D.riemannForm.dualSubmodule L, N • a ∈ L) (hf : f ∈ D.thetaSpace)
     (hg : g ∈ D.thetaSpace) (h_lt : thetaNorm L v D.form g < thetaNorm L v D.form f) :
@@ -234,13 +276,15 @@ theorem exists_eq_smul_normBall_of_thetaNorm_lt (hD : D.IsPositive) {N : ℕ} (h
   rw [h_norm]
   exact le_mul_of_one_le_left' (ENNReal.one_le_coe_iff.mpr ha)
 
-/-- **Coordinate detection of a strict norm drop**: let `D` be positive on a full lattice `L`, with
-`N` (`v N = 1`) mapping `L^⊥` into `L`, and let `f ∈ D.thetaSpace`. Let the points `pt b` meet
-every class of `L^⊥ ⧸ L`, and let `s b` be a common divisor for the values at `pt b`, normalised
-so that `v (y (pt b) / s b) ≤ 1` for every `y ∈ D.normBall v f` (all scaled values lie in the
-valuation ring) and `v (c (pt b) / s b) = 1` for some `c ∈ D.normBall v f` (one of them is a
-unit). Then `g ∈ D.normBall v f` has `thetaNorm L v D.form g < thetaNorm L v D.form f` if and
-only if every scaled value `g (pt b) / s b` lies in the maximal ideal of the valuation ring. -/
+/-- *Coordinate detection of a strict norm drop*: let {lean}`D` be positive on a full lattice
+{lean}`L`, with {lean}`N` ({lean}`v N = 1`) mapping $`L^\perp` into {lean}`L`, and let
+{lean}`f ∈ D.thetaSpace`. Let the points $`\operatorname{pt}(b)` meet every class of $`L^\perp / L`,
+and let $`s(b)` be a common divisor for the values at $`\operatorname{pt}(b)`, normalised so that
+$`v(y(\operatorname{pt}(b)) / s(b)) \le 1` for every $`y \in \operatorname{normBall}(D, v, f)` (all
+scaled values lie in the valuation ring) and $`v(c(\operatorname{pt}(b)) / s(b)) = 1` for some
+$`c \in \operatorname{normBall}(D, v, f)` (one of them is a unit). Then {lean}`g ∈ D.normBall v f`
+has {lean}`thetaNorm L v D.form g < thetaNorm L v D.form f` if and only if every scaled value
+$`g(\operatorname{pt}(b)) / s(b)` lies in the maximal ideal of the valuation ring. -/
 theorem IsPositive.thetaNorm_lt_iff_forall_valuation_lt_one (hD : D.IsPositive) {N : ℕ}
     (hN : v N = 1) (hN_kills : ∀ a ∈ D.riemannForm.dualSubmodule L, N • a ∈ L)
     (hf : f ∈ D.thetaSpace) {I : Sort*} {pt : I → V}

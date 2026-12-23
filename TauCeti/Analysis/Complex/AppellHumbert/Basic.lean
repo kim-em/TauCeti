@@ -20,141 +20,166 @@ import Mathlib.Topology.Algebra.InfiniteSum.Ring
 import TauCeti.Topology.Algebra.Module.BilinearForm
 import TauCeti.GroupTheory.QuotientGroup.LiftPeriodic
 import TauCeti.LinearAlgebra.BilinearForm.Dual.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Appell–Humbert data and their factors of automorphy
 
-Let `V` be a complex normed space and `L ⊆ V` an additive subgroup (for a complex torus `V ⧸ L`,
-the period lattice). An Appell–Humbert datum `D` for `L` (`TauCeti.AppellHumbertData`) consists of
+Let $`V` be a complex normed space and $`L \subseteq V` an additive subgroup (for a complex torus
+$`V / L`, the period lattice). An Appell–Humbert datum $`D` for $`L`
+({forward}`TauCeti.AppellHumbertData`) consists of
 
-* a continuous form `B (u, z)` on `V`, real linear in `u` and complex linear in `z`, whose real part
-  is symmetric, and
-* a map `χ : L → U(1)` that is a semicharacter for the Riemann form
-  `E (u, v) = Im (B (v, u) - B (u, v)) / (2π)` of `B`:
-  `χ (l + m) = exp (π i E (l, m)) χ (l) χ (m)`.
+* a continuous form $`B(u, z)` on $`V`, real linear in $`u` and complex linear in $`z`, whose real
+  part is symmetric, and
+* a map $`\chi : L \to U(1)` that is a semicharacter for the Riemann form
+  $`E (u, v) = \operatorname{Im} (B (v, u) - B (u, v)) / (2\pi)` of $`B`:
+  $`\chi (l + m) = \exp (\pi i E (l, m)) \chi (l) \chi (m)`.
 
-Its factor of automorphy is `e_l (z) = χ (l) exp (B (l, z) + B (l, l) / 2)`, and its theta functions
-(`TauCeti.AppellHumbertData.thetaSpace`) are the entire functions `f` with
-`f (z + l) = e_l (z) f (z)` for `l ∈ L`. When `V` is finite-dimensional and `L` is a full lattice,
-these identify with the holomorphic sections of the line bundle on the complex torus `V ⧸ L`
-that `e` defines. The geometric interpretations below assume these classical hypotheses;
+Its factor of automorphy is $`e_l (z) = \chi (l) \exp (B (l, z) + B (l, l) / 2)`, and its theta
+functions ({forward}`TauCeti.AppellHumbertData.thetaSpace`) are the entire functions $`f` with
+$`f (z + l) = e_l (z) f (z)` for $`l \in L`. When $`V` is finite-dimensional and $`L` is a full
+lattice, these identify with the holomorphic sections of the line bundle on the complex torus
+$`V / L` that $`e` defines. The geometric interpretations below assume these classical hypotheses;
 the analytic definitions and results do not require them.
 
-The semicharacter law forces `E` to be integral on `L`
-(`TauCeti.AppellHumbertData.exists_riemannForm_eq_intCast`), so it reads
-`χ (l + m) = (-1) ^ E (l, m) χ (l) χ (m)`, and it makes `e` a cocycle:
-`e_(l + m) (z) = e_l (z + m) e_m (z)` (`TauCeti.AppellHumbertData.factor_cocycle`).
+The semicharacter law forces $`E` to be integral on $`L`
+({forward}`TauCeti.AppellHumbertData.exists_riemannForm_eq_intCast`), so it reads
+$`\chi (l + m) = (-1)^E (l, m) \chi (l) \chi (m)`, and it makes $`e` a cocycle:
+$`e_{l + m} (z) = e_l (z + m) e_m (z)` ({forward}`TauCeti.AppellHumbertData.factor_cocycle`).
 
-**Hermitian data.** For a Hermitian form `H` on `V`, complex linear in the first variable, with
-`E = Im H` integral on `L`, and a semicharacter `α : L → U(1)` with
-`α (l + m) = (-1) ^ E (l, m) α (l) α (m)`, the form `B (u, z) = π H (z, u)` gives an Appell–Humbert
-datum (`TauCeti.AppellHumbertData.ofHermitian`) whose Riemann form is `Im H` and whose factor of
-automorphy is the classical `α (l) exp (π H (z, l) + π H (l, l) / 2)`
-(`TauCeti.AppellHumbertData.factor_ofHermitian`). Every datum differs from a Hermitian one by a
-complex bilinear symmetric part of `B`, which changes the factor by the coboundary of a quadratic
-exponential (this decomposition is not formalized here). Correspondingly, multiplication by
-`exp ((B' (z, z) - B (z, z)) / 2)` identifies the theta functions of two data with the same
-Riemann form and semicharacter (`TauCeti.AppellHumbertData.exp_mul_mem_thetaSpace`). This is why
-`B` is not required to be Hermitian: the classical factors used to write theta functions as
+*Hermitian data.* For a Hermitian form $`H` on $`V`, complex linear in the first variable, with
+$`E = \operatorname{Im} H` integral on $`L`, and a semicharacter $`\alpha : L \to U(1)` with
+$`\alpha (l + m) = (-1)^E (l, m) \alpha (l) \alpha (m)`, the form $`B (u, z) = \pi H (z, u)` gives
+an Appell–Humbert datum ({forward}`TauCeti.AppellHumbertData.ofHermitian`) whose Riemann form is
+$`\operatorname{Im} H` and whose factor of automorphy is the classical
+$`\alpha (l) \exp (\pi H (z, l) + \pi H (l, l) / 2)`
+({forward}`TauCeti.AppellHumbertData.factor_ofHermitian`). Every datum differs from a Hermitian one
+by a complex bilinear symmetric part of $`B`, which changes the factor by the coboundary of a
+quadratic exponential (this decomposition is not formalized here). Correspondingly, multiplication
+by $`\exp((B'(z, z) - B(z, z)) / 2)` identifies the theta functions of two data with the same
+Riemann form and semicharacter ({forward}`TauCeti.AppellHumbertData.exp_mul_mem_thetaSpace`). This
+is why $`B` is not required to be Hermitian: the classical factors used to write theta functions as
 Fourier series are of this more general shape.
 
-**The canonical multiplier.** For a form `B` with Riemann form `E` and a complex linear
-endomorphism `b` of `V` with `E (b u, w) + E (u, b w) = E (u, w)` and `E (b l, m)` integral on `L`,
-the canonical multiplier `χ_b (l) = exp (πi E (l, b l))` is a semicharacter for `B`, which gives the
-datum `(B, χ_b)` (`TauCeti.AppellHumbertData.ofCanonicalSemichar`).
-Its values satisfy `χ_b (l)² = 1`
-(`TauCeti.AppellHumbertData.semichar_ofCanonicalSemichar_apply_sq_eq_one`).
+*The canonical multiplier.* For a form $`B` with Riemann form $`E` and a complex linear endomorphism
+$`b` of $`V` with $`E(b u, w) + E(u, b w) = E(u, w)` and $`E(b l, m)` integral on $`L`, the
+canonical multiplier $`\chi_b(l) = \exp(\pi i E(l, b l))` is a semicharacter for $`B`, which gives
+the datum $`(B, \chi_b)` ({forward}`TauCeti.AppellHumbertData.ofCanonicalSemichar`). Its values
+satisfy $`\chi_b (l)^2 = 1`
+({forward}`TauCeti.AppellHumbertData.semichar_ofCanonicalSemichar_apply_sq_eq_one`).
 
-The data form an additive group (`B` adds, `χ` multiplies), which corresponds to the tensor product
-of line bundles; on theta functions, products and powers land in the theta functions of the sum
-and of the multiple (`TauCeti.AppellHumbertData.mul_mem_thetaSpace_add`,
-`TauCeti.AppellHumbertData.pow_mem_thetaSpace_nsmul`), and the inverse of a nowhere-vanishing
-theta function is one of the negative (`TauCeti.AppellHumbertData.inv_mem_thetaSpace_neg`).
+The data form an additive group ($`B` adds, $`\chi` multiplies), which corresponds to the tensor
+product of line bundles; on theta functions, products and powers land in the theta functions of the
+sum and of the multiple ({forward}`TauCeti.AppellHumbertData.mul_mem_thetaSpace_add`,
+{forward}`TauCeti.AppellHumbertData.pow_mem_thetaSpace_nsmul`), and the inverse of a
+nowhere-vanishing theta function is one of the negative
+({forward}`TauCeti.AppellHumbertData.inv_mem_thetaSpace_neg`).
 
-The convention for `H`, complex linear in the first variable with `E = Im H`, is that of
-`TauCeti.AlmostComplexStructure.RiemannForm.hermitian`, which builds `H` from an integral
-Riemann form on the realification of a lattice. Here `V` is a complex normed space and `L` a
-subgroup of it, the carrier on which theta functions are holomorphic functions. For `V = ℂ`, the
-lattice `ℤ + τℤ` with `Im τ ≠ 0` and an integer `k`, the level-`k` factor `TauCeti.thetaFactor` of
-`TauCeti.Analysis.Complex.ThetaLine.Basic` has this shape, with
-`B (l, z) = -2πik (Im l / Im τ) z`; this comparison is not formalized here.
+The convention for $`H`, complex linear in the first variable with $`E = \operatorname{Im} H`, is
+that of
+{name (scope := "TauCeti.Geometry.Hodge.WeightOne.RiemannForm.Hermitian")}`TauCeti.AlmostComplexStructure.RiemannForm.hermitian`,
+which builds $`H` from an integral Riemann form on the realification of a lattice. Here $`V` is a
+complex normed space and $`L` a subgroup of it, the carrier on which theta functions are holomorphic
+functions. For $`V = \mathbb{C}`, the lattice $`\mathbb{Z} + \tau\mathbb{Z}` with
+$`\operatorname{Im} \tau \ne 0` and an integer $`k`, the level-$`k` factor
+{name (scope := "TauCeti.Analysis.Complex.ThetaLine.Basic")}`TauCeti.thetaFactor` of
+{module -checked}`TauCeti.Analysis.Complex.ThetaLine.Basic` has this shape, with
+$`B(l, z) = -2\pi i k (\operatorname{Im} l / \operatorname{Im} \tau) z`; this comparison is not
+formalized here.
 
 ## Main declarations
 
-* `TauCeti.AppellHumbertData`: Appell–Humbert data for a subgroup `L`.
-* `ContinuousLinearMap.riemannForm`: the Riemann form `E` of a continuous `(ℝ, ℂ)`-bilinear form,
-  as a real linear map in the form and bounded by `‖B‖ ‖u‖ ‖v‖ / π`
-  (`ContinuousLinearMap.abs_riemannForm_le`); if the real part of `B` is symmetric, then
-  `E (i u, v) = E (i v, u)` (`ContinuousLinearMap.riemannForm_I_smul_comm`).
-* `ContinuousLinearMap.circleExp_riemannForm_eq_of_sub_mem`: for `w` in the dual of a subgroup
-  `L`, `exp (2πi E (a, w))` only depends on `a` modulo `L`; with
-  `ContinuousLinearMap.circleExp_riemannForm_eq_one_of_mem_dualSubmodule` and
-  `ContinuousLinearMap.circleExp_riemannForm_pow_eq_one_of_nsmul_mem`, from the integrality of a
-  bilinear form on a subgroup and its dual
-  (`LinearMap.BilinForm.exists_apply_eq_intCast_of_mem_dualSubmodule`, in
-  `TauCeti.LinearAlgebra.BilinearForm.Dual.Integral`).
-* `ContinuousLinearMap.pullbackForm`: the pull-back `(u, w) ↦ B (g u, g w)` of a form along a
-  continuous complex linear map `g : V →L[ℂ] W`, additive in the form
-  (`ContinuousLinearMap.pullbackForm_add`) and contravariant in `g`
-  (`ContinuousLinearMap.pullbackForm_comp`), whose Riemann form is the pull-back of `E`
-  (`ContinuousLinearMap.riemannForm_pullbackForm`).
-* `TauCeti.AppellHumbertData.riemannForm`: the Riemann form `E` of a datum, as an additive
+* {forward}`TauCeti.AppellHumbertData`: Appell–Humbert data for a subgroup $`L`.
+* {forward}`ContinuousLinearMap.riemannForm`: the Riemann form $`E` of a continuous
+  $`(\mathbb{R}, \mathbb{C})`-bilinear form, as a real linear map in the form and bounded by
+  $`\|B\| \|u\| \|v\| / \pi` ({forward}`ContinuousLinearMap.abs_riemannForm_le`); if the real part
+  of $`B` is symmetric, then $`E(i u, v) = E(i v, u)`
+  ({forward}`ContinuousLinearMap.riemannForm_I_smul_comm`).
+* {forward}`ContinuousLinearMap.circleExp_riemannForm_eq_of_sub_mem`: for $`w` in the dual of a
+  subgroup $`L`, $`\exp(2\pi i E(a, w))` only depends on $`a` modulo $`L`; with
+  {forward}`ContinuousLinearMap.circleExp_riemannForm_eq_one_of_mem_dualSubmodule` and
+  {forward}`ContinuousLinearMap.circleExp_riemannForm_pow_eq_one_of_nsmul_mem`, from the integrality
+  of a bilinear form on a subgroup and its dual
+  ({name}`LinearMap.BilinForm.exists_apply_eq_intCast_of_mem_dualSubmodule`, in
+  {module}`TauCeti.LinearAlgebra.BilinearForm.Dual.Integral`).
+* {forward}`ContinuousLinearMap.pullbackForm`: the pull-back $`(u, w) \mapsto B(g u, g w)` of a form
+  along a continuous complex linear map $`g` from $`V` to $`W`, additive in the form
+  ({forward}`ContinuousLinearMap.pullbackForm_add`) and contravariant in $`g`
+  ({forward}`ContinuousLinearMap.pullbackForm_comp`), whose Riemann form is the pull-back of $`E`
+  ({forward}`ContinuousLinearMap.riemannForm_pullbackForm`).
+* {forward}`TauCeti.AppellHumbertData.riemannForm`: the Riemann form $`E` of a datum, as an additive
   homomorphism in the datum.
-* `TauCeti.AppellHumbertData.factor`: the factor of automorphy `e_l (z)`.
-* `TauCeti.AppellHumbertData.factor_cocycle`: the cocycle law.
-* `TauCeti.AppellHumbertData.tsum_factor_inv_mul_add`: the translation law of a series
-  `∑_l e_l (z)⁻¹ h (z + l)` of translates, for any function `h`.
-* `TauCeti.AppellHumbertData.le_dualSubmodule`: `E` is integral on `L`.
-* `TauCeti.AppellHumbertData.torusChar`: for `l ∈ L`, the character `x ↦ exp (2πi E (l, x))` of
-  the torus `V ⧸ L`.
-* `TauCeti.AppellHumbertData.thetaSpace`: the theta functions of a datum.
-* `TauCeti.AppellHumbertData.ofHermitian`: the datum of a Hermitian form and a semicharacter.
-* `TauCeti.AppellHumbertData.ofCanonicalSemichar`: the datum of a form and its canonical
+* {forward}`TauCeti.AppellHumbertData.factor`: the factor of automorphy $`e_l (z)`.
+* {forward}`TauCeti.AppellHumbertData.factor_cocycle`: the cocycle law.
+* {forward}`TauCeti.AppellHumbertData.tsum_factor_inv_mul_add`: the translation law of a series
+  $`\sum_l e_l (z)^{-1} h (z + l)` of translates, for any function $`h`.
+* {forward}`TauCeti.AppellHumbertData.le_dualSubmodule`: $`E` is integral on $`L`.
+* {forward}`TauCeti.AppellHumbertData.torusChar`: for $`l \in L`, the character
+  $`x \mapsto \exp(2\pi i E(l, x))` of the torus $`V / L`.
+* {forward}`TauCeti.AppellHumbertData.thetaSpace`: the theta functions of a datum.
+* {forward}`TauCeti.AppellHumbertData.ofHermitian`: the datum of a Hermitian form and a
+  semicharacter.
+* {forward}`TauCeti.AppellHumbertData.ofCanonicalSemichar`: the datum of a form and its canonical
   multiplier.
 
 ## Provenance
 
-`TauCeti.AppellHumbertData`, `TauCeti.AppellHumbertData.riemannForm` (with `riemannForm_apply`,
-`riemannForm_self`, `riemannForm_swap`, `form_sub_form`), `TauCeti.AppellHumbertData.thetaSpace`
-(with `mem_thetaSpace_iff`, `differentiable_of_mem_thetaSpace`, `apply_add_of_mem_thetaSpace`),
-`TauCeti.AppellHumbertData.le_dualSubmodule`, `TauCeti.AppellHumbertData.exp_mul_mem_thetaSpace`,
-the sum, negative and multiples of data,
-`TauCeti.AppellHumbertData.mul_mem_thetaSpace_add` and
-`TauCeti.AppellHumbertData.pow_mem_thetaSpace_nsmul` are adapted from `New.IsAppellHumbert`,
-`New.RealComplexForm.riemannForm`, `New.riemannForm_def`, `New.riemannForm_self`,
-`New.riemannForm_swap`, `New.IsAppellHumbert.sub_eq_riemannForm`,
-`New.RealComplexForm.thetaSpace`, `New.mem_thetaSpace_iff`, `New.differentiable_of_mem_thetaSpace`,
-`New.apply_add_of_mem_thetaSpace`, `New.IsAppellHumbert.le_dualLattice`,
-`New.IsAppellHumbert.exp_mul_mem_thetaSpace`,
-`New.IsAppellHumbert.add`, `New.IsAppellHumbert.neg`, `New.IsAppellHumbert.nsmul`,
-`New.thetaSpace.mul` and `New.thetaSpace.pow` (file
-`src/Lib/Shimura/ComplexTheta/AppellHumbertData.lean`) in grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC). The Riemann form here is the negative of the source's,
-so that `E = Im H`, and the semicharacter is a map
-`L → U(1)` rather than a function on `V` of modulus one on `L`. The bundled datum and its group
-structure, the cocycle law `TauCeti.AppellHumbertData.factor_cocycle`, the integrality
-statement in `(-1) ^ E` form and the Hermitian constructor
-`TauCeti.AppellHumbertData.ofHermitian` are new here.
-`TauCeti.AppellHumbertData.ofCanonicalSemichar` is adapted from `New.ThetaTori.canonicalMultiplier`
-and `New.ThetaTori.isAppellHumbert_canonicalMultiplier` (file
-`src/Lib/Shimura/ComplexTheta/DimensionFormula.lean`) in grh-lean, at the same commit; the
-semicharacter is stated with the Riemann form `E = Im H` and as a map `L → U(1)`.
-`TauCeti.AppellHumbertData.comp_two_smul_pow_mem_thetaSpace` is adapted from the proof of
-`New.ThetaTori.bddAbove_of_mem_sizes` (file `src/Lib/Shimura/GoodReduction/TorsionSizes.lean`) in
-grh-lean, at the same commit.
-`TauCeti.AppellHumbertData.apply_coe_eq_zero_of_mem_thetaSpace` is adapted from
-`New.theta_eq_zero_of_mem_lattice` (file `src/Lib/CM/Sigma/Basic.lean`) in grh-lean, at the same
-commit. There it is stated for the Hermitian form of a period pair in `ℂ`; here it holds for every
-Appell–Humbert datum.
+{forward}`TauCeti.AppellHumbertData`, {forward}`TauCeti.AppellHumbertData.riemannForm` (with
+{forward (full := TauCeti.AppellHumbertData.riemannForm_apply)}`riemannForm_apply`,
+{forward (full := TauCeti.AppellHumbertData.riemannForm_self)}`riemannForm_self`,
+{forward (full := TauCeti.AppellHumbertData.riemannForm_swap)}`riemannForm_swap`,
+{forward (full := TauCeti.AppellHumbertData.form_sub_form)}`form_sub_form`),
+{forward}`TauCeti.AppellHumbertData.thetaSpace` (with
+{forward (full := TauCeti.AppellHumbertData.mem_thetaSpace_iff)}`mem_thetaSpace_iff`,
+{forward (full := TauCeti.AppellHumbertData.differentiable_of_mem_thetaSpace)}`differentiable_of_mem_thetaSpace`,
+{forward (full := TauCeti.AppellHumbertData.apply_add_of_mem_thetaSpace)}`apply_add_of_mem_thetaSpace`),
+{forward}`TauCeti.AppellHumbertData.le_dualSubmodule`,
+{forward}`TauCeti.AppellHumbertData.exp_mul_mem_thetaSpace`, the sum, negative and multiples of
+data, {forward}`TauCeti.AppellHumbertData.mul_mem_thetaSpace_add` and
+{forward}`TauCeti.AppellHumbertData.pow_mem_thetaSpace_nsmul` are adapted from the source's
+Appell–Humbert predicate, the source's Riemann form of a real-complex form, the source's defining
+lemma for the Riemann form, the source's lemma that the Riemann form vanishes on the diagonal, the
+source's antisymmetry lemma for the Riemann form, the source's lemma writing a difference of values
+of the form through the Riemann form, the source's theta space of a real-complex form, the source's
+membership criterion for the theta space, the source's differentiability lemma for theta functions,
+the source's translation law for theta functions, the source's lemma placing the lattice in its
+dual, the source's lemma on exponential factors times theta functions, the source's sum of
+Appell–Humbert data, the source's negative of Appell–Humbert data, the source's multiples of
+Appell–Humbert data, the source's product of theta functions and the source's powers of theta
+functions (file [src/Lib/Shimura/ComplexTheta/AppellHumbertData.lean][AppellHumbertData]) in
+grh-lean (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC). The Riemann form here is the negative of the source's, so that
+$`E = \operatorname{Im} H`, and the semicharacter is a map $`L \to U(1)` rather than a function on
+$`V` of modulus one on $`L`. The bundled datum and its group structure, the cocycle law
+{forward}`TauCeti.AppellHumbertData.factor_cocycle`, the integrality statement in $`(-1)^E` form and
+the Hermitian constructor {forward}`TauCeti.AppellHumbertData.ofHermitian` are new here.
+{forward}`TauCeti.AppellHumbertData.ofCanonicalSemichar` is adapted from the source's canonical
+multiplier and the source's proof that the canonical multiplier gives Appell–Humbert data (file
+[src/Lib/Shimura/ComplexTheta/DimensionFormula.lean][DimensionFormula]) in grh-lean, at the same
+commit; the semicharacter is stated with the Riemann form $`E = \operatorname{Im} H` and as a map
+$`L \to U(1)`. {forward}`TauCeti.AppellHumbertData.comp_two_smul_pow_mem_thetaSpace` is adapted from
+the proof of the source's bound on torsion sizes (file
+[src/Lib/Shimura/GoodReduction/TorsionSizes.lean][TorsionSizes]) in grh-lean, at the same commit.
+{forward}`TauCeti.AppellHumbertData.apply_coe_eq_zero_of_mem_thetaSpace` is adapted from the
+source's vanishing of theta functions at lattice points (file [src/Lib/CM/Sigma/Basic.lean][Basic])
+in grh-lean, at the same commit. There it is stated for the Hermitian form of a period pair in
+$`\mathbb{C}`; here it holds for every Appell–Humbert datum.
 
 ## References
 
-* C. Birkenhake, H. Lange, *Complex Abelian Varieties*, 2nd ed., Grundlehren 302, Springer, 2004,
+* C. Birkenhake, H. Lange, _Complex Abelian Varieties_, 2nd ed., Grundlehren 302, Springer, 2004,
   Chapter 2 (factors of automorphy, the Appell–Humbert theorem) and Chapter 3 (canonical and
   classical factors).
-* D. Mumford, *Abelian Varieties*, Tata Institute of Fundamental Research, 1970, Chapter I, §2
+* D. Mumford, _Abelian Varieties_, Tata Institute of Fundamental Research, 1970, Chapter I, §2
   (line bundles on a complex torus, the Appell–Humbert theorem).
+
+[AppellHumbertData]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ComplexTheta/AppellHumbertData.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[DimensionFormula]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ComplexTheta/DimensionFormula.lean
+[TorsionSizes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/GoodReduction/TorsionSizes.lean
+[Basic]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Sigma/Basic.lean
 -/
 
 public section
@@ -166,11 +191,11 @@ namespace ContinuousLinearMap
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
-/-! ### The Riemann form of a continuous `(ℝ, ℂ)`-bilinear form -/
+/-! ### The Riemann form of a continuous $`(\mathbb{R}, \mathbb{C})`-bilinear form -/
 
-/-- The **Riemann form** `E (u, v) = Im (B (v, u) - B (u, v)) / (2π)` associated to a continuous
-`(ℝ, ℂ)`-bilinear form `B : V →L[ℝ] V →L[ℂ] ℂ`, an alternating real bilinear form on `V`. It is
-real linear in `B`. -/
+/-- The *Riemann form* $`E (u, v) = \operatorname{Im} (B (v, u) - B (u, v)) / (2\pi)` associated to
+a continuous $`(\mathbb{R}, \mathbb{C})`-bilinear form $`B` of type {lean}`V →L[ℝ] V →L[ℂ] ℂ`, an
+alternating real bilinear form on {lean}`V`. It is real linear in $`B`. -/
 noncomputable def riemannForm : (V →L[ℝ] V →L[ℂ] ℂ) →ₗ[ℝ] LinearMap.BilinForm ℝ V where
   toFun B :=
     let F : V →ₗ[ℝ] V →ₗ[ℝ] ℂ :=
@@ -186,24 +211,24 @@ noncomputable def riemannForm : (V →L[ℝ] V →L[ℂ] ℂ) →ₗ[ℝ] Linear
     simp
     ring
 
-/-- The defining formula `E (u, v) = Im (B (v, u) - B (u, v)) / (2π)` of
-`ContinuousLinearMap.riemannForm`. -/
+/-- The defining formula $`E (u, v) = \operatorname{Im} (B (v, u) - B (u, v)) / (2\pi)` of
+{name}`ContinuousLinearMap.riemannForm`. -/
 theorem riemannForm_apply (B : V →L[ℝ] V →L[ℂ] ℂ) (u v : V) :
     B.riemannForm u v = (B v u - B u v).im / (2 * π) := by
   simp [riemannForm, div_eq_inv_mul]
 
-/-- The Riemann form of a continuous `(ℝ, ℂ)`-bilinear form is alternating. -/
+/-- The Riemann form of a continuous $`(\mathbb{R}, \mathbb{C})`-bilinear form is alternating. -/
 @[simp]
 theorem riemannForm_self (B : V →L[ℝ] V →L[ℂ] ℂ) (u : V) : B.riemannForm u u = 0 := by
   simp [riemannForm_apply]
 
-/-- The Riemann form of a continuous `(ℝ, ℂ)`-bilinear form is antisymmetric. -/
+/-- The Riemann form of a continuous $`(\mathbb{R}, \mathbb{C})`-bilinear form is antisymmetric. -/
 theorem riemannForm_swap (B : V →L[ℝ] V →L[ℂ] ℂ) (u v : V) :
     B.riemannForm v u = -B.riemannForm u v := by
   simp only [riemannForm_apply, ← neg_div, ← Complex.neg_im, neg_sub]
 
-/-- If the real part of `B` is symmetric, then so is the real bilinear form `(u, v) ↦ E (i u, v)`
-of the Riemann form `E` of `B`: `E (i u, v) = E (i v, u)`. -/
+/-- If the real part of {lean}`B` is symmetric, then so is the real bilinear form
+$`(u, v) \mapsto E(i u, v)` of the Riemann form $`E` of {lean}`B`: $`E(i u, v) = E(i v, u)`. -/
 theorem riemannForm_I_smul_comm (B : V →L[ℝ] V →L[ℂ] ℂ) (hB : ∀ u v, (B u v).re = (B v u).re)
     (u v : V) : B.riemannForm (I • u) v = B.riemannForm (I • v) u := by
   -- `Im B (i u, v) = Im B (i v, u)`, from `Re B (i u, i v) = Re B (i v, i u)`
@@ -212,7 +237,7 @@ theorem riemannForm_I_smul_comm (B : V →L[ℝ] V →L[ℂ] ℂ) (hB : ∀ u v,
   simp only [riemannForm_apply, ContinuousLinearMap.map_smul, smul_eq_mul, sub_im, I_mul_im,
     hB u v, h]
 
-/-- The Riemann form is bounded by the operator norm: `|E (u, v)| ≤ ‖B‖ ‖u‖ ‖v‖ / π`. -/
+/-- The Riemann form is bounded by the operator norm: $`|E (u, v)| \le \|B\| \|u\| \|v\| / \pi`. -/
 theorem abs_riemannForm_le (B : V →L[ℝ] V →L[ℂ] ℂ) (u v : V) :
     |B.riemannForm u v| ≤ ‖B‖ * ‖u‖ * ‖v‖ / π := by
   rw [riemannForm_apply, abs_div, abs_of_pos Real.two_pi_pos, div_le_div_iff₀ Real.two_pi_pos
@@ -226,16 +251,16 @@ theorem abs_riemannForm_le (B : V →L[ℝ] V →L[ℂ] ℂ) (u v : V) :
 
 /-! ### Phases of the Riemann form on a subgroup and its dual -/
 
-/-- For `a` in the dual of a subgroup `L ⊆ V` for the Riemann form `E` of `B` and `l ∈ L`,
-`exp (2πi E (a, l)) = 1`, as `E (a, l)` is an integer. -/
+/-- For {lean}`a` in the dual of a subgroup $`L \subseteq V` for the Riemann form $`E` of {lean}`B`
+and $`l \in L`, $`\exp(2\pi i E(a, l)) = 1`, as $`E(a, l)` is an integer. -/
 theorem circleExp_riemannForm_eq_one_of_mem_dualSubmodule (B : V →L[ℝ] V →L[ℂ] ℂ)
     {L : Submodule ℤ V} {a l : V} (ha : a ∈ B.riemannForm.dualSubmodule L) (hl : l ∈ L) :
     Circle.exp (2 * π * B.riemannForm a l) = 1 := by
   obtain ⟨k, hk⟩ := LinearMap.BilinForm.exists_apply_eq_intCast_of_mem_dualSubmodule ha hl
   rw [hk, Circle.exp_two_pi_mul_int]
 
-/-- For `w` in the dual of a subgroup `L ⊆ V` for the Riemann form `E` of `B`,
-`exp (2πi E (a, w))` only depends on `a` modulo `L`. -/
+/-- For {lean}`w` in the dual of a subgroup $`L \subseteq V` for the Riemann form $`E` of {lean}`B`,
+$`\exp(2\pi i E(a, w))` only depends on {lean}`a` modulo {lean}`L`. -/
 theorem circleExp_riemannForm_eq_of_sub_mem (B : V →L[ℝ] V →L[ℂ] ℂ) {L : Submodule ℤ V}
     {a a' w : V} (hw : w ∈ B.riemannForm.dualSubmodule L) (h : a - a' ∈ L) :
     Circle.exp (2 * π * B.riemannForm a w) = Circle.exp (2 * π * B.riemannForm a' w) := by
@@ -246,8 +271,8 @@ theorem circleExp_riemannForm_eq_of_sub_mem (B : V →L[ℝ] V →L[ℂ] ℂ) {L
   rw [hsub, mul_sub, Circle.exp_sub, B.circleExp_riemannForm_eq_one_of_mem_dualSubmodule hw h,
     div_one]
 
-/-- For `w` in the dual of a subgroup `L ⊆ V` for the Riemann form `E` of `B` and `N • a ∈ L`,
-`exp (2πi E (a, w))` is an `N`-th root of unity. -/
+/-- For {lean}`w` in the dual of a subgroup $`L \subseteq V` for the Riemann form $`E` of {lean}`B`
+and $`N \cdot a \in L`, $`\exp(2\pi i E(a, w))` is an {lean}`N`-th root of unity. -/
 theorem circleExp_riemannForm_pow_eq_one_of_nsmul_mem (B : V →L[ℝ] V →L[ℂ] ℂ)
     {L : Submodule ℤ V} {a w : V} {N : ℕ} (hw : w ∈ B.riemannForm.dualSubmodule L)
     (ha : N • a ∈ L) : Circle.exp (2 * π * B.riemannForm a w) ^ N = 1 := by
@@ -258,11 +283,14 @@ theorem circleExp_riemannForm_pow_eq_one_of_nsmul_mem (B : V →L[ℝ] V →L[�
   rw [← Circle.exp_nsmul, hN, Circle.exp_neg,
     B.circleExp_riemannForm_eq_one_of_mem_dualSubmodule hw ha, inv_one]
 
-/-! `simp` does not rewrite `riemannForm (B - B')`, `riemannForm (-B)` or `riemannForm (n • B)` by
-`map_sub`, `map_neg` or `map_nsmul`: the subtraction, negation and `ℕ`-action on
-`V →L[ℝ] V →L[ℂ] ℂ` are not reducibly the ones of its additive group, so these three are stated
-separately. `riemannForm_nsmul` is not `simp`: on `riemannForm (n • B)` the simplifier times out
-synthesizing `AddCommMonoid (V →L[ℝ] V →L[ℂ] ℂ)`, so the lemma is for `rw` and `simp only`. -/
+/-! {tactic}`simp` does not rewrite {name}`ContinuousLinearMap.riemannForm` applied to $`B - B'`,
+{name}`ContinuousLinearMap.riemannForm` applied to $`-B` or {name}`ContinuousLinearMap.riemannForm`
+applied to $`n \cdot B` by {name}`map_sub`, {name}`map_neg` or {name}`map_nsmul`: the subtraction,
+negation and $`\mathbb{N}`-action on {lean}`V →L[ℝ] V →L[ℂ] ℂ` are not reducibly the ones of its
+additive group, so these three are stated separately. {forward}`riemannForm_nsmul` is not
+{tactic}`simp`: on {name}`ContinuousLinearMap.riemannForm` applied to $`n \cdot B` the simplifier
+times out synthesizing {lean}`AddCommMonoid (V →L[ℝ] V →L[ℂ] ℂ)`, so the lemma is for {tactic}`rw`
+and {tactic}`simp only`. -/
 
 /-- The Riemann form of a negative form is the negative Riemann form. -/
 @[simp]
@@ -280,12 +308,13 @@ theorem riemannForm_nsmul (n : ℕ) (B : V →L[ℝ] V →L[ℂ] ℂ) :
     (n • B).riemannForm = n • B.riemannForm :=
   map_nsmul riemannForm n B
 
-/-! ### Pull-back of a continuous `(ℝ, ℂ)`-bilinear form -/
+/-! ### Pull-back of a continuous $`(\mathbb{R}, \mathbb{C})`-bilinear form -/
 
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W]
 
-/-- The **pull-back** `(u, w) ↦ B (g u, g w)` of a continuous `(ℝ, ℂ)`-bilinear form `B` along a
-continuous complex linear map `g`. -/
+/-- The *pull-back* $`(u, w) \mapsto B(g u, g w)` of a continuous
+$`(\mathbb{R}, \mathbb{C})`-bilinear form {lean}`B` along a continuous complex linear map {lean}`g`.
+-/
 noncomputable def pullbackForm (B : W →L[ℝ] W →L[ℂ] ℂ) (g : V →L[ℂ] W) : V →L[ℝ] V →L[ℂ] ℂ :=
   ((ContinuousLinearMap.precomp ℂ g).restrictScalars ℝ).comp (B.comp (g.restrictScalars ℝ))
 
@@ -354,22 +383,23 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {L : Submodule ℤ V}
 
 variable (L) in
-/-- **Appell–Humbert data** for a subgroup `L` of a complex normed space `V`: a continuous form
-`B (u, z)` (`form`), real linear in `u` and complex linear in `z`, with symmetric real part, and a
-semicharacter `χ : L → U(1)` (`semichar`) for the Riemann form
-`E (u, v) = Im (B (v, u) - B (u, v)) / (2π)` of `B`, that is
-`χ (l + m) = exp (π i E (l, m)) χ (l) χ (m)`. The factor of automorphy of the datum is
-`χ (l) exp (B (l, z) + B (l, l) / 2)` (`TauCeti.AppellHumbertData.factor`). -/
+/-- *Appell–Humbert data* for a subgroup {lean}`L` of a complex normed space {lean}`V`: a continuous
+form $`B(u, z)` ({forward (full := TauCeti.AppellHumbertData.form)}`form`), real linear in $`u` and
+complex linear in $`z`, with symmetric real part, and a semicharacter $`\chi : L \to U(1)`
+({forward (full := TauCeti.AppellHumbertData.semichar)}`semichar`) for the Riemann form
+$`E (u, v) = \operatorname{Im} (B (v, u) - B (u, v)) / (2\pi)` of $`B`, that is
+$`\chi (l + m) = \exp (\pi i E (l, m)) \chi (l) \chi (m)`. The factor of automorphy of the datum is
+$`\chi (l) \exp (B (l, z) + B (l, l) / 2)` ({forward}`TauCeti.AppellHumbertData.factor`). -/
 @[ext]
 structure AppellHumbertData where
-  /-- The form `B (u, z)`, real linear in `u` and complex linear in `z`. -/
+  /-- The form $`B(u, z)`, real linear in $`u` and complex linear in $`z`. -/
   form : V →L[ℝ] V →L[ℂ] ℂ
-  /-- The real part of `B` is symmetric. -/
+  /-- The real part of $`B` is symmetric. -/
   re_form_comm (u v : V) : (form u v).re = (form v u).re
-  /-- The semicharacter `χ : L → U(1)`. -/
+  /-- The semicharacter $`\chi : L \to U(1)`. -/
   semichar : L → Circle
-  /-- The semicharacter law `χ (l + m) = exp (π i E (l, m)) χ (l) χ (m)`, where
-  `π E (l, m) = Im (B (m, l) - B (l, m)) / 2`. -/
+  /-- The semicharacter law $`\chi (l + m) = \exp (\pi i E (l, m)) \chi (l) \chi (m)`, where
+  $`\pi E (l, m) = \operatorname{Im} (B (m, l) - B (l, m)) / 2`. -/
   semichar_add_eq_circleExp_mul_mul (l m : L) :
     semichar (l + m) = Circle.exp ((form m l - form l m).im / 2) * semichar l * semichar m
 
@@ -379,7 +409,7 @@ variable (D D' : AppellHumbertData L)
 
 /-! ### The group of Appell–Humbert data -/
 
-/-- The datum with `B = 0` and `χ = 1`, whose factor of automorphy is `1`. -/
+/-- The datum with $`B = 0` and $`\chi = 1`, whose factor of automorphy is $`1`. -/
 noncomputable instance : Zero (AppellHumbertData L) where
   zero :=
     { form := 0
@@ -399,7 +429,7 @@ noncomputable instance : Add (AppellHumbertData L) where
           add_div, Circle.exp_add]
         simp only [mul_comm, mul_assoc, mul_left_comm] }
 
-/-- The negative of a datum: `(-B, χ⁻¹)`. -/
+/-- The negative of a datum: $`(-B, \chi^{-1})`. -/
 noncomputable instance : Neg (AppellHumbertData L) where
   neg D :=
     { form := -D.form
@@ -413,11 +443,11 @@ noncomputable instance : Neg (AppellHumbertData L) where
         rw [h, Circle.exp_neg, Pi.inv_apply, Pi.inv_apply, Pi.inv_apply,
           D.semichar_add_eq_circleExp_mul_mul, mul_inv, mul_inv] }
 
-/-- The difference of two data: `(B - B', χ / χ')`. -/
+/-- The difference of two data: $`(B - B', \chi / \chi')`. -/
 noncomputable instance : Sub (AppellHumbertData L) where
   sub D D' := D + -D'
 
-/-- The `n`-th multiple of a datum: `(n • B, χ ^ n)`. -/
+/-- The $`n`-th multiple of a datum: $`(n \cdot B, \chi^n)`. -/
 noncomputable instance : SMul ℕ (AppellHumbertData L) where
   smul n D :=
     { form := n • D.form
@@ -427,7 +457,7 @@ noncomputable instance : SMul ℕ (AppellHumbertData L) where
         simp only [Pi.pow_apply, D.semichar_add_eq_circleExp_mul_mul, _root_.smul_apply, ← smul_sub,
           Complex.smul_im, smul_div_assoc, Circle.exp_nsmul, mul_pow] }
 
-/-- The `n`-th multiple of a datum, for an integer `n`: `(n • B, χ ^ n)`. -/
+/-- The $`n`-th multiple of a datum, for an integer $`n`: $`(n \cdot B, \chi^n)`. -/
 noncomputable instance : SMul ℤ (AppellHumbertData L) where
   smul n D :=
     { form := n • D.form
@@ -437,10 +467,10 @@ noncomputable instance : SMul ℤ (AppellHumbertData L) where
         simp only [Pi.pow_apply, D.semichar_add_eq_circleExp_mul_mul, _root_.smul_apply, ← smul_sub,
           Complex.smul_im, smul_div_assoc, Circle.exp_zsmul, mul_zpow] }
 
-/-- The form of the zero datum is `0`. -/
+/-- The form of the zero datum is $`0`. -/
 @[simp] theorem form_zero : (0 : AppellHumbertData L).form = 0 := rfl
 
-/-- The semicharacter of the zero datum is `1`. -/
+/-- The semicharacter of the zero datum is $`1`. -/
 @[simp] theorem semichar_zero : (0 : AppellHumbertData L).semichar = 1 := rfl
 
 /-- The form of a sum is the sum of the forms. -/
@@ -449,10 +479,10 @@ noncomputable instance : SMul ℤ (AppellHumbertData L) where
 /-- The semicharacter of a sum is the product of the semicharacters. -/
 @[simp] theorem semichar_add : (D + D').semichar = D.semichar * D'.semichar := rfl
 
-/-- The form of `-D` is `-B`. -/
+/-- The form of $`-D` is $`-B`. -/
 @[simp] theorem form_neg : (-D).form = -D.form := rfl
 
-/-- The semicharacter of `-D` is `χ⁻¹`. -/
+/-- The semicharacter of $`-D` is $`\chi^{-1}`. -/
 @[simp] theorem semichar_neg : (-D).semichar = D.semichar⁻¹ := rfl
 
 /-- The form of a difference is the difference of the forms. -/
@@ -465,19 +495,19 @@ noncomputable instance : SMul ℤ (AppellHumbertData L) where
   rw [div_eq_mul_inv D.semichar]
   rfl
 
-/-- The form of `n • D` is `n • B`. -/
+/-- The form of $`n \cdot D` is $`n \cdot B`. -/
 @[simp] theorem form_nsmul (n : ℕ) : (n • D).form = n • D.form := rfl
 
-/-- The semicharacter of `n • D` is `χ ^ n`. -/
+/-- The semicharacter of $`n \cdot D` is $`\chi^n`. -/
 @[simp] theorem semichar_nsmul (n : ℕ) : (n • D).semichar = D.semichar ^ n := rfl
 
-/-- The form of `n • D` is `n • B`, for an integer `n`. -/
+/-- The form of $`n \cdot D` is $`n \cdot B`, for an integer {lean}`n`. -/
 @[simp] theorem form_zsmul (n : ℤ) : (n • D).form = n • D.form := rfl
 
-/-- The semicharacter of `n • D` is `χ ^ n`, for an integer `n`. -/
+/-- The semicharacter of $`n \cdot D` is $`\chi^n`, for an integer {lean}`n`. -/
 @[simp] theorem semichar_zsmul (n : ℤ) : (n • D).semichar = D.semichar ^ n := rfl
 
-/-- Appell–Humbert data for `L` form an additive commutative group, the group of factors of
+/-- Appell–Humbert data for {lean}`L` form an additive commutative group, the group of factors of
 automorphy of Appell–Humbert type, in which the sum corresponds to the tensor product of line
 bundles. -/
 noncomputable instance : AddCommGroup (AppellHumbertData L) :=
@@ -491,15 +521,17 @@ noncomputable instance : AddCommGroup (AppellHumbertData L) :=
 
 /-! ### The Riemann form -/
 
-/-- The **Riemann form** `E (u, v) = Im (B (v, u) - B (u, v)) / (2π)` of an Appell–Humbert datum,
-an alternating real bilinear form on `V`. For a Hermitian datum `B (u, z) = π H (z, u)` it is
-`Im H` (`TauCeti.AppellHumbertData.riemannForm_ofHermitian_apply`). -/
+/-- The *Riemann form* $`E (u, v) = \operatorname{Im} (B (v, u) - B (u, v)) / (2\pi)` of an
+Appell–Humbert datum, an alternating real bilinear form on {lean}`V`. For a Hermitian datum
+$`B (u, z) = \pi H (z, u)` it is $`\operatorname{Im} H`
+({forward}`TauCeti.AppellHumbertData.riemannForm_ofHermitian_apply`). -/
 noncomputable def riemannForm : AppellHumbertData L →+ LinearMap.BilinForm ℝ V where
   toFun D := D.form.riemannForm
   map_zero' := by simp
   map_add' D D' := by simp
 
-/-- The Riemann form of `D` is the Riemann form `ContinuousLinearMap.riemannForm` of `D.form`. -/
+/-- The Riemann form of {lean}`D` is the Riemann form {name}`ContinuousLinearMap.riemannForm` of
+{lean}`D.form`. -/
 theorem riemannForm_eq_form_riemannForm : D.riemannForm = D.form.riemannForm := (rfl)
 
 /-- The Riemann form only depends on the form: data on two lattices with the same form have the
@@ -508,7 +540,8 @@ theorem riemannForm_eq_of_form_eq {L' : Submodule ℤ V} {D' : AppellHumbertData
     (h : D.form = D'.form) : D.riemannForm = D'.riemannForm := by
   rw [riemannForm_eq_form_riemannForm, riemannForm_eq_form_riemannForm, h]
 
-/-- The defining formula `E (u, v) = Im (B (v, u) - B (u, v)) / (2π)` of the Riemann form. -/
+/-- The defining formula $`E (u, v) = \operatorname{Im} (B (v, u) - B (u, v)) / (2\pi)` of the
+Riemann form. -/
 theorem riemannForm_apply (u v : V) :
     D.riemannForm u v = (D.form v u - D.form u v).im / (2 * π) :=
   D.form.riemannForm_apply u v
@@ -522,7 +555,7 @@ theorem riemannForm_self (u : V) : D.riemannForm u u = 0 :=
 theorem riemannForm_swap (u v : V) : D.riemannForm v u = -D.riemannForm u v :=
   D.form.riemannForm_swap u v
 
-/-- As the real part of `B` is symmetric, `B (v, u) - B (u, v) = 2πi E (u, v)`. -/
+/-- As the real part of $`B` is symmetric, $`B(v, u) - B(u, v) = 2\pi i E(u, v)`. -/
 theorem form_sub_form (u v : V) :
     D.form v u - D.form u v = 2 * π * I * D.riemannForm u v := by
   apply Complex.ext
@@ -533,25 +566,26 @@ theorem form_sub_form (u v : V) :
     rw [h, Complex.mul_I_im, Complex.ofReal_re, riemannForm_apply]
     field_simp
 
-/-- The semicharacter law `χ (l + m) = exp (π i E (l, m)) χ (l) χ (m)`. -/
+/-- The semicharacter law $`\chi (l + m) = \exp (\pi i E (l, m)) \chi (l) \chi (m)`. -/
 theorem semichar_add_eq_circleExp_mul (l m : L) :
     D.semichar (l + m) = Circle.exp (π * D.riemannForm l m) * D.semichar l * D.semichar m := by
   rw [D.semichar_add_eq_circleExp_mul_mul, riemannForm_apply]
   congr 3
   field_simp
 
-/-- The semicharacter is `1` at the zero period. -/
+/-- The semicharacter is $`1` at the zero period. -/
 @[simp]
 theorem semichar_apply_zero : D.semichar 0 = 1 := by
   simpa using D.semichar_add_eq_circleExp_mul_mul 0 0
 
-/-- The semicharacter at `-l` is the inverse of its value at `l`, as `E (l, -l) = 0`. -/
+/-- The semicharacter at $`-l` is the inverse of its value at {lean}`l`, as $`E(l, -l) = 0`. -/
 @[simp]
 theorem semichar_apply_neg (l : L) : D.semichar (-l) = (D.semichar l)⁻¹ := by
   refine eq_inv_of_mul_eq_one_right ?_
   simpa using (D.semichar_add_eq_circleExp_mul l (-l)).symm
 
-/-- The semicharacter at `n • l` (`n : ℕ`) is `D.semichar l ^ n`, as `E (k • l, l) = 0`. -/
+/-- The semicharacter at $`n \cdot l` ($`n : \mathbb{N}`) is {lean}`D.semichar l ^ n`, as
+$`E (k \cdot l, l) = 0`. -/
 @[simp]
 theorem semichar_apply_nsmul (n : ℕ) (l : L) : D.semichar (n • l) = D.semichar l ^ n := by
   induction n with
@@ -559,15 +593,15 @@ theorem semichar_apply_nsmul (n : ℕ) (l : L) : D.semichar (n • l) = D.semich
   | succ k ih =>
     simp [succ_nsmul, D.semichar_add_eq_circleExp_mul, ← Nat.cast_smul_eq_nsmul ℝ, ih, pow_succ]
 
-/-- The semicharacter at `n • l` (`n : ℤ`) is `D.semichar l ^ n`. -/
+/-- The semicharacter at $`n \cdot l` ($`n : \mathbb{Z}`) is {lean}`D.semichar l ^ n`. -/
 @[simp]
 theorem semichar_apply_zsmul (n : ℤ) (l : L) : D.semichar (n • l) = D.semichar l ^ n := by
   cases n with
   | ofNat k => simp
   | negSucc k => rw [negSucc_zsmul, D.semichar_apply_neg, D.semichar_apply_nsmul, zpow_negSucc]
 
-/-- If `D.semichar l ^ 2 = 1`, then `D.semichar (n • l) = D.semichar l ^ (n.natAbs ^ 2)` for every
-integer `n`. -/
+/-- If {lean}`D.semichar l ^ 2 = 1`, then {lean}`D.semichar (n • l) = D.semichar l ^ (n.natAbs ^ 2)`
+for every integer {lean}`n`. -/
 theorem semichar_apply_zsmul_eq_pow_natAbs_sq {l : L} (hsq : D.semichar l ^ 2 = 1) (n : ℤ) :
     D.semichar (n • l) = D.semichar l ^ (n.natAbs ^ 2) := by
   -- `n.natAbs ^ 2 = n ^ 2` and `n` have the same parity, and `D.semichar l` has order dividing
@@ -579,8 +613,8 @@ theorem semichar_apply_zsmul_eq_pow_natAbs_sq {l : L} (hsq : D.semichar l ^ 2 = 
     zpow_add, zpow_mul]
   simp [hsq]
 
-/-- **The Riemann form is integral on `L`**: for `l, m ∈ L`, `E (l, m)` is an integer. Comparing
-`χ (l + m)` with `χ (m + l)` gives `exp (2πi E (l, m)) = 1`. -/
+/-- *The Riemann form is integral on {lean}`L`*: for $`l, m \in L`, $`E(l, m)` is an integer.
+Comparing $`\chi (l + m)` with $`\chi (m + l)` gives $`\exp(2\pi i E(l, m)) = 1`. -/
 theorem exists_riemannForm_eq_intCast (l m : L) : ∃ n : ℤ, D.riemannForm l m = n := by
   have h := D.semichar_add_eq_circleExp_mul l m
   rw [add_comm, D.semichar_add_eq_circleExp_mul m l, D.riemannForm_swap,
@@ -588,20 +622,20 @@ theorem exists_riemannForm_eq_intCast (l m : L) : ∃ n : ℤ, D.riemannForm l m
   obtain ⟨k, hk⟩ := Circle.exp_eq_exp.mp (mul_right_cancel (mul_right_cancel h))
   exact ⟨-k, mul_left_cancel₀ Real.pi_ne_zero (by push_cast; linear_combination (-1 / 2 : ℝ) * hk)⟩
 
-/-- **`L` lies in its dual for the Riemann form**: `E` is integral on `L`. -/
+/-- *{lean}`L` lies in its dual for the Riemann form*: $`E` is integral on {lean}`L`. -/
 theorem le_dualSubmodule : L ≤ D.riemannForm.dualSubmodule L := fun l hl m hm ↦ by
   obtain ⟨n, hn⟩ := D.exists_riemannForm_eq_intCast ⟨l, hl⟩ ⟨m, hm⟩
   exact Submodule.mem_one.mpr ⟨n, by simpa using hn.symm⟩
 
-/-- `exp (2πi E (l, m)) = 1` for `l, m ∈ L`. -/
+/-- $`\exp(2\pi i E(l, m)) = 1` for $`l, m \in L`. -/
 theorem circleExp_two_pi_mul_riemannForm_eq_one (l m : L) :
     Circle.exp (2 * π * D.riemannForm l m) = 1 := by
   obtain ⟨n, hn⟩ := D.exists_riemannForm_eq_intCast l m
   rw [hn]
   exact Circle.exp_two_pi_mul_int n
 
-/-- For `l ∈ L`, the character `x ↦ exp (2πi E (l, x))` of the torus `V ⧸ L`; it is well defined
-because `E` is integral on `L`. -/
+/-- For $`l \in L`, the character $`x \mapsto \exp(2\pi i E(l, x))` of the torus $`V / L`; it is
+well defined because $`E` is integral on {lean}`L`. -/
 noncomputable def torusChar (l : L) : AddChar (V ⧸ L.toAddSubgroup) Circle where
   toFun := QuotientAddGroup.liftPeriodic _ (fun x ↦ Circle.exp (2 * π * D.riemannForm l x))
     fun x m hm ↦ by
@@ -621,8 +655,8 @@ theorem torusChar_mk (l : L) (x : V) :
     D.torusChar l x = Circle.exp (2 * π * D.riemannForm l x) :=
   QuotientAddGroup.liftPeriodic_mk _ _ _ x
 
-/-- The semicharacter law in the form `χ (l + m) = (-1) ^ E (l, m) χ (l) χ (m)`, with the integer
-`n = E (l, m)`. -/
+/-- The semicharacter law in the form $`\chi (l + m) = (-1)^E (l, m) \chi (l) \chi (m)`, with the
+integer $`n = E(l, m)`. -/
 theorem semichar_add_eq_neg_one_zpow_mul (l m : L) {n : ℤ} (hn : D.riemannForm l m = n) :
     (D.semichar (l + m) : ℂ) = (-1) ^ n * D.semichar l * D.semichar m := by
   rw [D.semichar_add_eq_circleExp_mul, hn]
@@ -631,8 +665,8 @@ theorem semichar_add_eq_neg_one_zpow_mul (l m : L) {n : ℤ} (hn : D.riemannForm
 
 /-! ### The factor of automorphy -/
 
-/-- The **factor of automorphy** `e_l (z) = χ (l) exp (B (l, z) + B (l, l) / 2)` of an
-Appell–Humbert datum, for `l ∈ L` and `z ∈ V`. -/
+/-- The *factor of automorphy* $`e_l (z) = \chi (l) \exp (B (l, z) + B (l, l) / 2)` of an
+Appell–Humbert datum, for $`l \in L` and $`z \in V`. -/
 noncomputable def factor (l : L) (z : V) : ℂ :=
   D.semichar l * exp (D.form l z + D.form l l / 2)
 
@@ -640,7 +674,7 @@ noncomputable def factor (l : L) (z : V) : ℂ :=
 theorem factor_def (l : L) (z : V) :
     D.factor l z = D.semichar l * exp (D.form l z + D.form l l / 2) := (rfl)
 
-/-- The factor of automorphy is `1` at the zero period. -/
+/-- The factor of automorphy is $`1` at the zero period. -/
 @[simp]
 theorem factor_zero_period (z : V) : D.factor 0 z = 1 := by
   simp [factor_def]
@@ -649,8 +683,8 @@ theorem factor_zero_period (z : V) : D.factor 0 z = 1 := by
 theorem factor_ne_zero (l : L) (z : V) : D.factor l z ≠ 0 :=
   mul_ne_zero (Circle.coe_ne_zero _) (exp_ne_zero _)
 
-/-- **The cocycle law** `e_(l + m) (z) = e_l (z + m) e_m (z)` of the factor of automorphy, which
-makes `(z, w) ↦ (z + l, e_l (z) w)` an action of `L` on `V × ℂ`. -/
+/-- *The cocycle law* $`e_{l + m} (z) = e_l (z + m) e_m (z)` of the factor of automorphy, which
+makes $`(z, w) \mapsto (z + l, e_l (z) w)` an action of {lean}`L` on $`V \times \mathbb{C}`. -/
 theorem factor_cocycle (l m : L) (z : V) :
     D.factor (l + m) z = D.factor l (z + m) * D.factor m z := by
   -- The exponents differ by `2πi E (l, m)`, by `form_sub_form`; this is `1` by integrality.
@@ -678,10 +712,10 @@ theorem factor_cocycle (l m : L) (z : V) :
         rw [h_exp, exp_add, exp_add, h_one]
         ring
 
-/-- **Translation law of a series of translates.** For any function `h`, the series
-`∑_{m ∈ L} e_m (z)⁻¹ h (z + m)` satisfies the translation law of a theta function,
-`∑_m e_m (z + l)⁻¹ h (z + l + m) = e_l (z) ∑_m e_m (z)⁻¹ h (z + m)` for `l ∈ L`, by the cocycle law;
-no convergence is needed. -/
+/-- *Translation law of a series of translates.* For any function {lean}`h`, the series
+$`\sum_{m \in L} e_m (z)^{-1} h (z + m)` satisfies the translation law of a theta function,
+$`\sum_m e_m (z + l)^{-1} h (z + l + m) = e_l (z) \sum_m e_m (z)^{-1} h (z + m)` for $`l \in L`, by
+the cocycle law; no convergence is needed. -/
 theorem tsum_factor_inv_mul_add (h : V → ℂ) (z : V) (l : L) :
     ∑' m : L, (D.factor m (z + l))⁻¹ * h (z + l + m) =
       D.factor l z * ∑' m : L, (D.factor m z)⁻¹ * h (z + m) := by
@@ -716,7 +750,7 @@ noncomputable def factorHom (l : L) (z : V) : AppellHumbertData L →+ Additive 
 theorem factorHom_apply (l : L) (z : V) (D : AppellHumbertData L) :
     ((factorHom l z D).toMul : ℂ) = D.factor l z := (rfl)
 
-/-- The factor of automorphy of the zero datum is `1`. -/
+/-- The factor of automorphy of the zero datum is $`1`. -/
 @[simp]
 theorem factor_zero (l : L) (z : V) : (0 : AppellHumbertData L).factor l z = 1 := by
   simpa only [toMul_zero, Units.val_one, factorHom_apply] using
@@ -754,8 +788,9 @@ theorem factor_zsmul (n : ℤ) (l : L) (z : V) : (n • D).factor l z = D.factor
 
 /-! ### Theta functions -/
 
-/-- The space of **theta functions** of an Appell–Humbert datum: the entire functions `f : V → ℂ`
-with `f (z + l) = e_l (z) f (z)` for `l ∈ L`, where `e` is the factor of automorphy. -/
+/-- The space of *theta functions* of an Appell–Humbert datum: the entire functions
+$`f : V \to \mathbb{C}` with $`f (z + l) = e_l (z) f (z)` for $`l \in L`, where $`e` is the factor
+of automorphy. -/
 noncomputable def thetaSpace : Submodule ℂ (V → ℂ) where
   carrier := {f | Differentiable ℂ f ∧ ∀ (l : L) (z : V), f (z + l) = D.factor l z * f z}
   add_mem' hf hg := ⟨hf.1.add hg.1, fun l z ↦ by simp [hf.2 l z, hg.2 l z, mul_add]⟩
@@ -774,19 +809,19 @@ theorem differentiable_of_mem_thetaSpace {f : V → ℂ} (hf : f ∈ D.thetaSpac
   hf.1
 
 variable {D} in
-/-- The automorphy law `f (z + l) = e_l (z) f (z)` of a theta function. -/
+/-- The automorphy law $`f (z + l) = e_l (z) f (z)` of a theta function. -/
 theorem apply_add_of_mem_thetaSpace {f : V → ℂ} (hf : f ∈ D.thetaSpace) (l : L) (z : V) :
     f (z + l) = D.factor l z * f z :=
   hf.2 l z
 
 variable {D} in
-/-- A theta function that vanishes at `0` vanishes on the lattice. -/
+/-- A theta function that vanishes at $`0` vanishes on the lattice. -/
 theorem apply_coe_eq_zero_of_mem_thetaSpace {f : V → ℂ} (hf : f ∈ D.thetaSpace) (hf0 : f 0 = 0)
     (l : L) : f l = 0 := by
   simpa [hf0] using apply_add_of_mem_thetaSpace hf l 0
 
 variable {D D'} in
-/-- **The product of theta functions** of two data is a theta function of their sum. -/
+/-- *The product of theta functions* of two data is a theta function of their sum. -/
 theorem mul_mem_thetaSpace_add {f g : V → ℂ} (hf : f ∈ D.thetaSpace) (hg : g ∈ D'.thetaSpace) :
     f * g ∈ (D + D').thetaSpace :=
   ⟨(differentiable_of_mem_thetaSpace hf).mul (differentiable_of_mem_thetaSpace hg), fun l z ↦ by
@@ -794,24 +829,25 @@ theorem mul_mem_thetaSpace_add {f g : V → ℂ} (hf : f ∈ D.thetaSpace) (hg :
     ring⟩
 
 variable {D} in
-/-- **The `n`-th power of a theta function** of `D` is a theta function of `n • D`. -/
+/-- *The {lean}`n`-th power of a theta function* of {lean}`D` is a theta function of $`n \cdot D`.
+-/
 theorem pow_mem_thetaSpace_nsmul {f : V → ℂ} (hf : f ∈ D.thetaSpace) (n : ℕ) :
     f ^ n ∈ (n • D).thetaSpace :=
   ⟨Differentiable.pow (differentiable_of_mem_thetaSpace hf) n, fun l z ↦ by
     simp only [Pi.pow_apply, hf.2 l z, factor_nsmul, mul_pow]⟩
 
 variable {D} in
-/-- If `f` is a nowhere-vanishing theta function of an Appell–Humbert datum `D`, then `f⁻¹` is a
-theta function of `-D`. -/
+/-- If {lean}`f` is a nowhere-vanishing theta function of an Appell–Humbert datum {lean}`D`, then
+$`f^{-1}` is a theta function of $`-D`. -/
 theorem inv_mem_thetaSpace_neg {f : V → ℂ} (hf : f ∈ D.thetaSpace) (hf_ne : ∀ z : V, f z ≠ 0) :
     f⁻¹ ∈ (-D).thetaSpace :=
   ⟨(differentiable_of_mem_thetaSpace hf).inv hf_ne, fun l z ↦ by
     rw [Pi.inv_apply, Pi.inv_apply, apply_add_of_mem_thetaSpace hf l z, factor_neg, mul_inv]⟩
 
 variable {D D'} in
-/-- **Change of the symmetric part.** If two Appell–Humbert data have the same Riemann form and the
-same semicharacter, then `B' - B` is complex bilinear and symmetric, and multiplication by
-`exp ((B' (z, z) - B (z, z)) / 2)` sends theta functions of the first datum to theta functions of
+/-- *Change of the symmetric part.* If two Appell–Humbert data have the same Riemann form and the
+same semicharacter, then $`B' - B` is complex bilinear and symmetric, and multiplication by
+$`\exp((B'(z, z) - B(z, z)) / 2)` sends theta functions of the first datum to theta functions of
 the second. -/
 theorem exp_mul_mem_thetaSpace (h_riem : D.riemannForm = D'.riemannForm)
     (h_semichar : D.semichar = D'.semichar) {f : V → ℂ} (hf : f ∈ D.thetaSpace) :
@@ -838,12 +874,14 @@ theorem exp_mul_mem_thetaSpace (h_riem : D.riemannForm = D'.riemannForm)
 
 /-! ### Hermitian data -/
 
-/-- The Appell–Humbert datum `(B, α)` of a **Hermitian form** `H` on `V`, complex linear in the
-first variable and conjugate linear in the second, whose imaginary part `E = Im H` is integral on
-`L`, and of a semicharacter `α : L → U(1)` with `α (l + m) = (-1) ^ E (l, m) α (l) α (m)`. The form
-is `B (u, z) = π H (z, u)`, so the factor of automorphy is `α (l) exp (π H (z, l) + π H (l, l) / 2)`
-(`TauCeti.AppellHumbertData.factor_ofHermitian`) and the Riemann form is `Im H`
-(`TauCeti.AppellHumbertData.riemannForm_ofHermitian_apply`). -/
+/-- The Appell–Humbert datum $`(B, \alpha)` of a *Hermitian form* {lean}`H` on {lean}`V`, complex
+linear in the first variable and conjugate linear in the second, whose imaginary part
+$`E = \operatorname{Im} H` is integral on {lean}`L`, and of a semicharacter $`\alpha : L \to U(1)`
+with $`\alpha (l + m) = (-1)^E (l, m) \alpha (l) \alpha (m)`. The form is
+$`B (u, z) = \pi H (z, u)`, so the factor of automorphy is
+$`\alpha (l) \exp (\pi H (z, l) + \pi H (l, l) / 2)`
+({forward}`TauCeti.AppellHumbertData.factor_ofHermitian`) and the Riemann form is
+$`\operatorname{Im} H` ({forward}`TauCeti.AppellHumbertData.riemannForm_ofHermitian_apply`). -/
 noncomputable def ofHermitian (H : V →L[ℂ] V →L⋆[ℂ] ℂ) (hH : ∀ u v, conj (H u v) = H v u)
     (h_int : ∀ l m : L, ∃ n : ℤ, (H l m).im = n) (α : L → Circle)
     (hα : ∀ (l m : L) (n : ℤ), (H l m).im = n → (α (l + m) : ℂ) = (-1) ^ n * α l * α m) :
@@ -868,16 +906,16 @@ variable (H : V →L[ℂ] V →L⋆[ℂ] ℂ) (hH : ∀ u v, conj (H u v) = H v 
   (h_int : ∀ l m : L, ∃ n : ℤ, (H l m).im = n) (α : L → Circle)
   (hα : ∀ (l m : L) (n : ℤ), (H l m).im = n → (α (l + m) : ℂ) = (-1) ^ n * α l * α m)
 
-/-- The form of the datum of a Hermitian form `H` is `B (u, z) = π H (z, u)`. -/
+/-- The form of the datum of a Hermitian form {lean}`H` is $`B (u, z) = \pi H (z, u)`. -/
 @[simp]
 theorem form_ofHermitian_apply (u z : V) :
     (ofHermitian H hH h_int α hα).form u z = π * H z u := (rfl)
 
-/-- The semicharacter of the datum of a Hermitian form is the given `α`. -/
+/-- The semicharacter of the datum of a Hermitian form is the given {lean}`α`. -/
 @[simp]
 theorem semichar_ofHermitian : (ofHermitian H hH h_int α hα).semichar = α := (rfl)
 
-/-- The Riemann form of the datum of a Hermitian form `H` is `Im H`. -/
+/-- The Riemann form of the datum of a Hermitian form {lean}`H` is $`\operatorname{Im} H`. -/
 @[simp]
 theorem riemannForm_ofHermitian_apply (u v : V) :
     (ofHermitian H hH h_int α hα).riemannForm u v = (H u v).im := by
@@ -886,8 +924,8 @@ theorem riemannForm_ofHermitian_apply (u v : V) :
   field_simp
   ring
 
-/-- **The factor of automorphy of a Hermitian datum** is the classical
-`α (l) exp (π H (z, l) + π H (l, l) / 2)`. -/
+/-- *The factor of automorphy of a Hermitian datum* is the classical
+$`\alpha (l) \exp (\pi H (z, l) + \pi H (l, l) / 2)`. -/
 @[simp]
 theorem factor_ofHermitian (l : L) (z : V) :
     (ofHermitian H hH h_int α hα).factor l z = α l * exp (π * H z l + π * H l l / 2) := by
@@ -895,13 +933,13 @@ theorem factor_ofHermitian (l : L) (z : V) :
 
 /-! ### The datum of the canonical multiplier -/
 
-/-- The **Appell–Humbert datum of the canonical multiplier.** Let `B` be a form, real linear in its
-first and complex linear in its second variable, with symmetric real part, and let
-`E (u, v) = Im (B (v, u) - B (u, v)) / 2π` be its Riemann form. Let `b` be a complex linear
-endomorphism of `V` with `E (b u, w) + E (u, b w) = E (u, w)` and `E (b l, m) ∈ ℤ` for `l, m ∈ L`.
-Then `χ_b (l) = exp (πi E (l, b l))` is a semicharacter for `B`, and `(B, χ_b)` is an
-Appell–Humbert datum, whose Riemann form is `E`
-(`TauCeti.AppellHumbertData.riemannForm_ofCanonicalSemichar_apply`). -/
+/-- The *Appell–Humbert datum of the canonical multiplier.* Let {lean}`B` be a form, real linear in
+its first and complex linear in its second variable, with symmetric real part, and let
+$`E (u, v) = \operatorname{Im} (B (v, u) - B (u, v)) / 2\pi` be its Riemann form. Let {lean}`b` be a
+complex linear endomorphism of {lean}`V` with $`E(b u, w) + E(u, b w) = E(u, w)` and
+$`E(b l, m) \in \mathbb{Z}` for $`l, m \in L`. Then $`\chi_b(l) = \exp(\pi i E(l, b l))` is a
+semicharacter for {lean}`B`, and $`(B, \chi_b)` is an Appell–Humbert datum, whose Riemann form is
+$`E` ({forward}`TauCeti.AppellHumbertData.riemannForm_ofCanonicalSemichar_apply`). -/
 noncomputable def ofCanonicalSemichar (B : V →L[ℝ] V →L[ℂ] ℂ)
     (hB : ∀ u v, (B u v).re = (B v u).re) (b : V →L[ℂ] V)
     (hadj : ∀ u w, (B w (b u) - B (b u) w).im / (2 * π) + (B (b w) u - B u (b w)).im / (2 * π) =
@@ -950,33 +988,33 @@ variable (B : V →L[ℝ] V →L[ℂ] ℂ) (hB : ∀ u v, (B u v).re = (B v u).r
     (B w u - B u w).im / (2 * π))
   (hint : ∀ l m : L, ∃ k : ℤ, (B m (b l) - B (b l) m).im / (2 * π) = k)
 
-/-- The form of the datum of the canonical multiplier is `B`. -/
+/-- The form of the datum of the canonical multiplier is {lean}`B`. -/
 @[simp]
 theorem form_ofCanonicalSemichar : (ofCanonicalSemichar B hB b hadj hint).form = B := (rfl)
 
 /-- The semicharacter of the datum of the canonical multiplier is
-`χ_b (l) = exp (πi Im (B (b l, l) - B (l, b l)) / 2π)`. -/
+$`\chi_b(l) = \exp(\pi i \operatorname{Im}(B(b l, l) - B(l, b l)) / 2\pi)`. -/
 @[simp]
 theorem semichar_ofCanonicalSemichar_apply (l : L) :
     (ofCanonicalSemichar B hB b hadj hint).semichar l =
       Circle.exp (π * ((B (b l) l - B l (b l)).im / (2 * π))) := (rfl)
 
-/-- The Riemann form of the datum of the canonical multiplier is that of `B`,
-`E (u, v) = Im (B (v, u) - B (u, v)) / 2π`. -/
+/-- The Riemann form of the datum of the canonical multiplier is that of {lean}`B`,
+$`E (u, v) = \operatorname{Im} (B (v, u) - B (u, v)) / 2\pi`. -/
 @[simp]
 theorem riemannForm_ofCanonicalSemichar_apply (u v : V) :
     (ofCanonicalSemichar B hB b hadj hint).riemannForm u v = (B v u - B u v).im / (2 * π) := by
   rw [riemannForm_apply, form_ofCanonicalSemichar]
 
-/-- The semicharacter of the datum of the canonical multiplier is `χ_b (l) = exp (πi E (l, b l))`,
-for its Riemann form `E`. -/
+/-- The semicharacter of the datum of the canonical multiplier is
+$`\chi_b(l) = \exp(\pi i E(l, b l))`, for its Riemann form $`E`. -/
 theorem semichar_ofCanonicalSemichar_eq_circleExp (l : L) :
     (ofCanonicalSemichar B hB b hadj hint).semichar l =
       Circle.exp (π * (ofCanonicalSemichar B hB b hadj hint).riemannForm l (b l)) := by
   rw [semichar_ofCanonicalSemichar_apply, riemannForm_ofCanonicalSemichar_apply]
 
-/-- **The canonical multiplier squares to one** on `L`: `χ_b (l)² = exp (2πi E (l, b l)) = 1`, as
-`E (l, b l) = -E (b l, l)` is an integer. -/
+/-- *The canonical multiplier squares to one* on {lean}`L`:
+$`\chi_b(l)^2 = \exp(2\pi i E(l, b l)) = 1`, as $`E(l, b l) = -E(b l, l)` is an integer. -/
 theorem semichar_ofCanonicalSemichar_apply_sq_eq_one (l : L) :
     (ofCanonicalSemichar B hB b hadj hint).semichar l ^ 2 = 1 := by
   obtain ⟨k, hk⟩ := hint l l
@@ -990,8 +1028,9 @@ theorem semichar_ofCanonicalSemichar_apply_sq_eq_one (l : L) :
 
 end CanonicalSemichar
 
-/-- When `D.semichar` has order dividing `n`, the automorphy factor of `(4 * n) • D` at `(l, z)`
-equals the `n`-th power of the automorphy factor of `D` at `(2 • l, 2 • z)`. -/
+/-- When {lean}`D.semichar` has order dividing {lean}`n`, the automorphy factor of
+$`(4 \cdot n) \cdot D` at $`(l, z)` equals the {lean}`n`-th power of the automorphy factor of
+{lean}`D` at $`(2 \cdot l, 2 \cdot z)`. -/
 private theorem factor_four_mul_nsmul {D : AppellHumbertData L} {n : ℕ}
     (hχn : ∀ l : L, D.semichar l ^ n = 1) (l : L) (z : V) :
     ((4 * n) • D).factor l z = D.factor (2 • l) ((2 : ℂ) • z) ^ n := by
@@ -1010,8 +1049,9 @@ private theorem factor_four_mul_nsmul {D : AppellHumbertData L} {n : ℕ}
   rw [factor_nsmul]
   simp only [factor_def, mul_pow, hχ2, hχ4, one_mul, ← exp_natCast_mul, hexp]
 
-/-- For an Appell–Humbert datum `D` whose semicharacter has order dividing `n`, the rescaled power
-`z ↦ g (2 • z) ^ n` of a theta function `g` of `D` is a theta function of `(4 * n) • D`. -/
+/-- For an Appell–Humbert datum {lean}`D` whose semicharacter has order dividing {lean}`n`, the
+rescaled power $`z \mapsto g (2 \cdot z)^n` of a theta function {lean}`g` of {lean}`D` is a theta
+function of $`(4 \cdot n) \cdot D`. -/
 theorem comp_two_smul_pow_mem_thetaSpace {D : AppellHumbertData L} {g : V → ℂ} {n : ℕ}
     (hχn : ∀ l : L, D.semichar l ^ n = 1) (hg : g ∈ D.thetaSpace) :
     (fun z ↦ g ((2 : ℂ) • z) ^ n) ∈ ((4 * n) • D).thetaSpace := by

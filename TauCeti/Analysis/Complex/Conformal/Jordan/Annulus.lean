@@ -18,57 +18,69 @@ import TauCeti.Topology.Frontier
 import TauCeti.Topology.Homeomorph.SetCongr
 import TauCeti.Topology.MetricSpace.ProperSpace
 import TauCeti.Topology.Path.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The planar annulus theorem
 
-**Two nested Jordan curves in the plane cobound a closed annulus**: if `C₁` and `C₂` are Jordan
-curves in `ℂ` with `C₂` contained in the inside `filledHull C₁ \ C₁` of `C₁`, then the closed
-annular region `filledHull C₁ \ (filledHull C₂ \ C₂)` between them is homeomorphic to
-`sphere (0 : ℂ) 1 × I`, carrying the end `sphere (0 : ℂ) 1 × {0}` onto `C₁` and the end
-`sphere (0 : ℂ) 1 × {1}` onto `C₂`
-(`TauCeti.IsJordanCurve.exists_homeomorph_sphere_prod_unitInterval`). Moreover, the parametrization
-on the outer boundary `C₁` may be prescribed arbitrarily
-(`TauCeti.exists_homeomorph_sphere_prod_unitInterval_of_homeomorph`).
+*Two nested Jordan curves in the plane cobound a closed annulus*: if $`C_1` and $`C_2` are Jordan
+curves in $`\mathbb{C}` with $`C_2` contained in the inside
+$`\operatorname{filledHull}(C_1) \setminus C_1` of $`C_1`, then the closed annular region
+$`\operatorname{filledHull}(C_1) \setminus (\operatorname{filledHull}(C_2) \setminus C_2)` between
+them is homeomorphic to $`\operatorname{sphere}(0 : \mathbb{C}, 1) \times I`, carrying the end
+$`\operatorname{sphere}(0 : \mathbb{C}, 1) \times \{0\}` onto $`C_1` and the end
+$`\operatorname{sphere}(0 : \mathbb{C}, 1) \times \{1\}` onto $`C_2`
+({forward}`TauCeti.IsJordanCurve.exists_homeomorph_sphere_prod_unitInterval`). Moreover, the
+parametrization on the outer boundary $`C_1` may be prescribed arbitrarily
+({forward}`TauCeti.exists_homeomorph_sphere_prod_unitInterval_of_homeomorph`).
 
 ## The argument
 
-1. **Normalization.** Since `C₂ ⊆ filledHull C₁ \ C₁`, its entire filled hull also lies inside
-   `filledHull C₁ \ C₁` (`TauCeti.IsJordanCurve.filledHull_subset_filledHull_sdiff`). Choosing a
-   point `p₀ ∈ filledHull C₂ \ C₂` and applying the prescribed-boundary Schoenflies theorem
-   (`TauCeti.exists_homeomorph_sphere_eq_of_mem`) to `C₁` at `p₀` reduces to the case
-   `C₁ = sphere 0 1`, `C₂ ⊆ ball 0 1`, and `0 ∈ filledHull C₂ \ C₂`.
+1. *Normalization.* Since $`C_2 \subseteq \operatorname{filledHull}(C_1) \setminus C_1`, its entire
+   filled hull also lies inside $`\operatorname{filledHull}(C_1) \setminus C_1`
+   ({name}`TauCeti.IsJordanCurve.filledHull_subset_filledHull_sdiff`). Choosing a point
+   $`p_0 \in \operatorname{filledHull}(C_2) \setminus C_2` and applying the prescribed-boundary
+   Schoenflies theorem ({name}`TauCeti.exists_homeomorph_sphere_eq_of_mem`) to $`C_1` at $`p_0`
+   reduces to the case $`C_1 = \operatorname{sphere}(0, 1)`,
+   $`C_2 \subseteq \operatorname{ball}(0, 1)`, and
+   {forward_lean (ns := TauCeti.IsJordanCurve)}`0 ∈ filledHull C₂ \ C₂`.
 
-2. **Two radial crosscuts and two disc decompositions.** Along the positive and negative real rays
-   from `0` to `±1`, compactness of `C₂` yields last-hit points `p₁ = t₁` and `p₂ = -t₂` with
-   `t₁, t₂ ∈ (0, 1)`. The radial segments `J₁` from `1` to `p₁` and `J₂` from `p₂` to `-1` are
-   disjoint and meet `C₂` only at `p₁` and `p₂`. Splitting `C₂` at `p₁, p₂` into arcs `γ₁, γ₂`
-   produces a crosscut `κ₁ = (J₁.trans γ₁).trans J₂` of `ball 0 1`, which splits `closedBall 0 1`
-   into two closed Jordan domains `D⁺, D⁻`
-   (`Path.IsCrosscut.filledHull_union_filledHull_eq_closedBall`). The open arc of `γ₂` is connected
-   and avoids `κ₁`, so it lies in the inside of one half, say `D⁻`, where it forms a second
-   crosscut splitting `D⁻` into `filledHull C₂` and a remaining four-sided closed Jordan domain
-   `D⁻'`. Together `D⁺` and `D⁻'` cover `closedBall 0 1 \ (filledHull C₂ \ C₂)` and meet precisely
-   along `range J₁ ∪ range J₂`.
+2. *Two radial crosscuts and two disc decompositions.* Along the positive and negative real rays
+   from $`0` to $`\pm1`, compactness of $`C_2` yields last-hit points $`p_1 = t_1` and $`p_2 = -t_2`
+   with $`t_1, t_2 \in (0, 1)`. The radial segments $`J_1` from $`1` to $`p_1` and $`J_2` from
+   $`p_2` to $`-1` are disjoint and meet $`C_2` only at $`p_1` and $`p_2`. Splitting $`C_2` at
+   $`p_1, p_2` into arcs $`\gamma_1, \gamma_2` produces a crosscut
+   $`\kappa_1 = (J_1 \cdot \gamma_1) \cdot J_2` (concatenation of paths) of
+   $`\operatorname{ball}(0, 1)`, which splits $`\operatorname{closedBall}(0, 1)` into two closed
+   Jordan domains $`D^+, D^-` ({name}`Path.IsCrosscut.filledHull_union_filledHull_eq_closedBall`).
+   The open arc of $`\gamma_2` is connected and avoids $`\kappa_1`, so it lies in the inside of one
+   half, say $`D^-`, where it forms a second crosscut splitting $`D^-` into
+   $`\operatorname{filledHull}(C_2)` and a remaining four-sided closed Jordan domain $`D^{-\prime}`.
+   Together $`D^+` and $`D^{-\prime}` cover
+   $`\operatorname{closedBall}(0, 1) \setminus (\operatorname{filledHull}(C_2) \setminus C_2)` and
+   meet precisely along $`\operatorname{range}(J_1) \cup \operatorname{range}(J_2)`.
 
-3. **Gluing.** The four-sided Jordan domain theorem
-   (`TauCeti.exists_homeomorph_unitInterval_prod_filledHull`) identifies `D⁺` and `D⁻'` with
-   `I × I` via maps agreeing identically along the common vertical edges `J₁` and `J₂.symm`.
-   Parametrizing the upper and lower semicircles by `u ↦ (1 - u.re) / 2` glues the two
-   squares into the desired homeomorphism
-   `sphere (0 : ℂ) 1 × I ≃ₜ ↥(closedBall 0 1 \ (filledHull C₂ \ C₂))`.
+3. *Gluing.* The four-sided Jordan domain theorem
+   ({name}`TauCeti.exists_homeomorph_unitInterval_prod_filledHull`) identifies $`D^+` and
+   $`D^{-\prime}` with $`I \times I` via maps agreeing identically along the common vertical edges
+   $`J_1` and the reversal ({name}`Path.symm`) of $`J_2`. Parametrizing the upper and lower
+   semicircles by $`u \mapsto (1 - \operatorname{Re}(u)) / 2` glues the two squares into the desired
+   homeomorphism
+   $`\operatorname{sphere}(0 : \mathbb{C}, 1) \times I \simeq_t (\operatorname{closedBall}(0, 1) \setminus (\operatorname{filledHull}(C_2) \setminus C_2))`.
 
 ## Main results
 
-* `TauCeti.exists_homeomorph_sphere_prod_unitInterval_of_homeomorph`: **the planar annulus
-  theorem** with prescribed outer boundary parametrization.
-* `TauCeti.IsJordanCurve.exists_homeomorph_sphere_prod_unitInterval`: **the planar annulus
-  theorem**.
+* {forward}`TauCeti.exists_homeomorph_sphere_prod_unitInterval_of_homeomorph`: *the planar annulus
+  theorem* with prescribed outer boundary parametrization.
+* {forward}`TauCeti.IsJordanCurve.exists_homeomorph_sphere_prod_unitInterval`: *the planar annulus
+  theorem*.
 
 ## References
 
-* A. Schoenflies, *Beiträge zur Theorie der Punktmengen. III*, Math. Ann. 62 (1906), 286–328.
-* E. E. Moise, *Geometric Topology in Dimensions 2 and 3*, Springer GTM 47 (1977), Chapter 10.
+* A. Schoenflies, _Beiträge zur Theorie der Punktmengen. III_, Math. Ann. 62 (1906), 286–328.
+* E. E. Moise, _Geometric Topology in Dimensions 2 and 3_, Springer GTM 47 (1977), Chapter 10.
 -/
 
 public section
@@ -83,10 +95,10 @@ namespace TauCeti
 
 section Normalized
 
-/-- On either real ray `{s * r | r ≥ 0}` (`s = ±1`), a Jordan curve `C ⊆ ball 0 1` enclosing `0`
-has a last intersection point at some radius `t ∈ (0, 1)`, giving an injective radial segment from
-`s` to that point lying in `closedBall 0 1` and meeting `sphere 0 1` and `C` only at its
-endpoints. -/
+/-- On either real ray {lean}`{s * r | r ≥ 0}` ($`s = \pm1`), a Jordan curve {lean}`C ⊆ ball 0 1`
+enclosing $`0` has a last intersection point at some radius $`t \in (0, 1)`, giving an injective
+radial segment from {lean}`s` to that point lying in {lean}`closedBall 0 1` and meeting
+{lean}`sphere 0 1` and {lean}`C` only at its endpoints. -/
 private theorem exists_signed_radial_segment {C : Set ℂ} (hC : IsJordanCurve C)
     (hCb : C ⊆ ball 0 1) (h0 : (0 : ℂ) ∈ filledHull C \ C)
     {s : ℝ} {s₀ : ℂ} (hs : s = 1 ∨ s = -1) (hs₀ : (s : ℂ) = s₀) :
@@ -170,8 +182,9 @@ private theorem exists_signed_radial_segment {C : Set ℂ} (hC : IsJordanCurve C
   exact ⟨t, p, J, htpos, htlt, hp_eq, ht₀C, Path.segment_injective_of_ne hp_ne, hJ_cb, hJ_S,
     hJ_C, fun _ => hJ_re⟩
 
-/-- Combining the positive and negative radial segments gives disjoint segments `J₁ : Path 1 p₁`
-and `J₂ : Path p₂ (-1)` meeting `C` and `sphere 0 1` only at their endpoints. -/
+/-- Combining the positive and negative radial segments gives disjoint segments $`J_1`, a
+{name}`Path` from $`1` to $`p_1`, and $`J_2`, a {name}`Path` from $`p_2` to $`-1`, meeting {lean}`C`
+and {lean}`sphere 0 1` only at their endpoints. -/
 private theorem exists_radial_segments {C : Set ℂ} (hC : IsJordanCurve C)
     (hCb : C ⊆ ball 0 1) (h0 : (0 : ℂ) ∈ filledHull C \ C) :
     ∃ (p₁ p₂ : ℂ) (J₁ : Path (1 : ℂ) p₁) (J₂ : Path p₂ (-1 : ℂ)),
@@ -196,7 +209,7 @@ private theorem exists_radial_segments {C : Set ℂ} (hC : IsJordanCurve C)
     hJ₁J₂, hJ₁_cb, by rwa [Path.symm_range], hJ₁S, by rwa [Path.symm_range],
     hJ₁C, by rwa [Path.symm_range]⟩
 
-/-- The concatenated path `(J₁.trans γ₁).trans J₂` is a crosscut of `ball 0 1`. -/
+/-- The concatenated path {lean}`(J₁.trans γ₁).trans J₂` is a crosscut of {lean}`ball 0 1`. -/
 private theorem isCrosscut_radial_arc_radial {C : Set ℂ} {p₁ p₂ : ℂ}
     {J₁ : Path (1 : ℂ) p₁} {J₂ : Path p₂ (-1 : ℂ)} {γ₁ : Path p₁ p₂}
     (hJ₁_inj : Injective J₁) (hJ₂_inj : Injective J₂) (hγ₁_inj : Injective γ₁)
@@ -238,9 +251,10 @@ private theorem isCrosscut_radial_arc_radial {C : Set ℂ} {p₁ p₂ : ℂ}
   exact lt_of_le_of_ne (mem_closedBall_zero_iff.mp (hκ₁_cb hmem))
     (by simpa [mem_sphere_zero_iff_norm] using hnotS)
 
-/-- Complementary boundary arc `β₂ = (J₁.symm.trans σ_b).trans J₂.symm` of the half-disc `W_b`:
-it is injective, covers `range J₁ ∪ range σ_b ∪ range J₂`, lies in `range κ₁ ∪ range σ_b`, and
-meets `range γ₁` precisely at `{p₁, p₂}`. -/
+/-- Complementary boundary arc $`\beta_2` = {lean}`(J₁.symm.trans σ_b).trans J₂.symm` of the
+half-disc $`W_b`: it is injective, covers {lean}`range J₁ ∪ range σ_b ∪ range J₂`, lies in
+$`\operatorname{range}(\kappa_1) \cup \operatorname{range}(\sigma_b)`, and meets {lean}`range γ₁`
+precisely at {lean}`({p₁, p₂} : Set ℂ)`. -/
 private theorem complementary_boundary_arc_spec {C : Set ℂ} {p₁ p₂ : ℂ}
     {J₁ : Path (1 : ℂ) p₁} {J₂ : Path p₂ (-1 : ℂ)}
     {γ₁ : Path p₁ p₂} {σ_b : Path (1 : ℂ) (-1 : ℂ)}
@@ -287,12 +301,14 @@ private theorem complementary_boundary_arc_spec {C : Set ℂ} {p₁ p₂ : ℂ}
       · exact ⟨γ₁.target_mem_range, Or.inr J₂.source_mem_range⟩
   exact ⟨hβ₂_inj, hβ₂_range, hβ₂_sub, hγ₁_β₂⟩
 
-/-- Second crosscut decomposition: given the first crosscut `κ₁ = (J₁.trans γ₁).trans J₂` splitting
-`closedBall 0 1` into `Dₐ` (bounded by `κ₁` and `σₐ`) and `D_b` (bounded by `κ₁` and `σ_b`), if the
-open arc `γ₂ '' Ioo 0 1` lies inside the open domain `W_b = D_b \ (range κ₁ ∪ range σ_b)`, then
-cutting `W_b` along `γ₂` isolates `filledHull C` from the complementary four-sided domain `D_b'`, so
-that `Dₐ` and `D_b'` cover `closedBall 0 1 \ (filledHull C \ C)` and meet precisely along
-`range J₁ ∪ range J₂`. -/
+/-- Second crosscut decomposition: given the first crosscut $`\kappa_1`, the concatenation of
+$`J_1`, $`\gamma_1` and $`J_2`, splitting {lean}`closedBall 0 1` into $`D_a` (bounded by $`\kappa_1`
+and {lean}`σₐ`) and $`D_b` (bounded by $`\kappa_1` and {lean}`σ_b`), if the open arc
+{lean}`γ₂ '' Ioo 0 1` lies inside the open domain
+$`W_b = D_b \setminus (\operatorname{range}(\kappa_1) \cup \operatorname{range}(\sigma_b))`, then
+cutting $`W_b` along {lean}`γ₂` isolates {lean}`filledHull C` from the complementary four-sided
+domain $`D_b'`, so that $`D_a` and $`D_b'` cover {lean}`closedBall 0 1 \ (filledHull C \ C)` and
+meet precisely along {lean}`range J₁ ∪ range J₂`. -/
 private theorem split_second_half {C : Set ℂ} {p₁ p₂ : ℂ}
     {J₁ : Path (1 : ℂ) p₁} {J₂ : Path p₂ (-1 : ℂ)}
     {γ₁ γ₂ : Path p₁ p₂} {σₐ σ_b : Path (1 : ℂ) (-1 : ℂ)}
@@ -405,9 +421,9 @@ private theorem split_second_half {C : Set ℂ} {p₁ p₂ : ℂ}
       · exact Or.inl J₁.target_mem_range
       · exact Or.inr J₂.source_mem_range
 
-/-- Injectivity of the glued annulus map: on each hemisphere it follows from injectivity of `Φp`
-and `Φm`, and any overlap between the two halves lies on the seam `range J₁ ∪ range J₂`, where
-`im u = 0`. -/
+/-- Injectivity of the glued annulus map: on each hemisphere it follows from injectivity of
+{lean}`Φp` and {lean}`Φm`, and any overlap between the two halves lies on the seam
+{lean}`range J₁ ∪ range J₂`, where $`\operatorname{im} u = 0`. -/
 private theorem glue_upper_lower_squares_injective {p₁ p₂ : ℂ}
     {J₁ : Path (1 : ℂ) p₁} {J₂ : Path p₂ (-1 : ℂ)} {Ap Am : Set ℂ}
     (hA_inter : Ap ∩ Am = range J₁ ∪ range J₂)
@@ -467,7 +483,8 @@ private theorem glue_upper_lower_squares_injective {p₁ p₂ : ℂ}
     · exact absurd hij (by decide)
     · exact absurd hij (by decide)
 
-/-- Range of the glued annulus map: its upper and lower halves surject onto `Ap` and `Am`. -/
+/-- Range of the glued annulus map: its upper and lower halves surject onto {lean}`Ap` and
+{lean}`Am`. -/
 private theorem glue_upper_lower_squares_range {C : Set ℂ} {Ap Am : Set ℂ}
     (hA_union : Ap ∪ Am = closedBall 0 1 \ (filledHull C \ C))
     (Φp : I × I ≃ₜ Ap) (Φm : I × I ≃ₜ Am)
@@ -495,9 +512,9 @@ private theorem glue_upper_lower_squares_range {C : Set ℂ} {Ap Am : Set ℂ}
         circleParam_lowerSemicirclePath]
       exact congrArg Subtype.val hst
 
-/-- Gluing two four-sided parametrizations `Φp, Φm : I × I ≃ₜ Ap, Am` that agree on the common
-vertical edges `J₁` and `J₂.symm` and map the top edges to the upper and lower semicircles yields a
-homeomorphism `sphere (0 : ℂ) 1 × I ≃ₜ ↥(Ap ∪ Am)`. -/
+/-- Gluing two four-sided parametrizations {lean}`Φp : I × I ≃ₜ Ap` and {lean}`Φm : I × I ≃ₜ Am`
+that agree on the common vertical edges {lean}`J₁` and {lean}`J₂.symm` and map the top edges to the
+upper and lower semicircles yields a homeomorphism {lean}`sphere (0 : ℂ) 1 × I ≃ₜ ↥(Ap ∪ Am)`. -/
 private theorem glue_upper_lower_squares {C : Set ℂ} {p₁ p₂ : ℂ}
     {J₁ : Path (1 : ℂ) p₁} {J₂ : Path p₂ (-1 : ℂ)} {αp αm : Path p₁ p₂}
     {Ap Am : Set ℂ}
@@ -596,8 +613,9 @@ private theorem glue_upper_lower_squares {C : Set ℂ} {p₁ p₂ : ℂ}
         rw [hΦ_coe, hH_lower (u := ⟨lowerSemicirclePath s, _⟩) (lowerSemicirclePath_im_nonpos s),
           circleParam_lowerSemicirclePath, hΦm_bot]
 
-/-- Parametrize one half-annulus `filledHull (range arc ∪ range α ∪ range J₁ ∪ range J₂.symm)` by
-the unit square `I × I`, sending the four sides to `arc`, `α`, `J₁`, and `J₂.symm`. -/
+/-- Parametrize one half-annulus {lean}`filledHull (range arc ∪ range α ∪ range J₁ ∪ range J₂.symm)`
+by the unit square $`I \times I`, sending the four sides to {lean}`arc`, {lean}`α`, {lean}`J₁`, and
+{lean}`J₂.symm`. -/
 private theorem exists_homeomorph_unitInterval_prod_halfAnnulus {C : Set ℂ} {p₁ p₂ : ℂ}
     {J₁ : Path (1 : ℂ) p₁} {J₂ : Path p₂ (-1 : ℂ)}
     {arc : Path (1 : ℂ) (-1 : ℂ)} {α : Path p₁ p₂}
@@ -627,10 +645,12 @@ private theorem exists_homeomorph_unitInterval_prod_halfAnnulus {C : Set ℂ} {p
   · rw [Path.symm_range, inter_comm]
     exact Set.inter_eq_singleton_of_subset hJ₂C.subset hαC J₂.source_mem_range α.target_mem_range
 
-/-- **Normalized planar annulus theorem.** If `C ⊆ ball (0 : ℂ) 1` is a Jordan curve with
-`0 ∈ filledHull C \ C`, then `closedBall (0 : ℂ) 1 \ (filledHull C \ C)` is homeomorphic to
-`sphere (0 : ℂ) 1 × I` by a homeomorphism fixing the outer boundary `sphere (0 : ℂ) 1` pointwise at
-`t = 0` and carrying `sphere (0 : ℂ) 1 × {1}` onto `C`. -/
+/-- *Normalized planar annulus theorem.* If {lean}`C ⊆ ball (0 : ℂ) 1` is a Jordan curve with
+{lean}`0 ∈ filledHull C \ C`, then {lean}`closedBall (0 : ℂ) 1 \ (filledHull C \ C)` is homeomorphic
+to {lean}`sphere (0 : ℂ) 1 × I` by a homeomorphism fixing the outer boundary
+{lean}`sphere (0 : ℂ) 1` pointwise at $`t = 0` and carrying
+$`\operatorname{sphere}(0 : \mathbb{C}, 1) \times \{1\}` onto {lean}`C`.
+-/
 private theorem exists_homeomorph_sphere_prod_unitInterval_normalized {C : Set ℂ}
     (hC : IsJordanCurve C) (hCb : C ⊆ ball 0 1) (h0 : (0 : ℂ) ∈ filledHull C \ C) :
     ∃ Φ : sphere (0 : ℂ) 1 × I ≃ₜ ↥(closedBall (0 : ℂ) 1 \ (filledHull C \ C)),
@@ -725,12 +745,13 @@ end Normalized
 
 /-! ### The planar annulus theorem -/
 
-/-- **The planar annulus theorem with prescribed outer boundary parametrization.** Let `C₁` and `C₂`
-be subsets of `ℂ` with `C₂` a Jordan curve contained in `filledHull C₁ \ C₁`, and let
-`φ : sphere (0 : ℂ) 1 ≃ₜ C₁` be any homeomorphism onto `C₁`. Then the closed region
-`filledHull C₁ \ (filledHull C₂ \ C₂)` between `C₁` and `C₂` is homeomorphic to
-`sphere (0 : ℂ) 1 × I` by a homeomorphism restricting to `φ` on `sphere (0 : ℂ) 1 × {0}` and
-carrying `sphere (0 : ℂ) 1 × {1}` onto `C₂`. -/
+/-- *The planar annulus theorem with prescribed outer boundary parametrization.* Let {lean}`C₁` and
+{lean}`C₂` be subsets of $`\mathbb{C}` with {lean}`C₂` a Jordan curve contained in
+{lean}`filledHull C₁ \ C₁`, and let {lean}`φ : sphere (0 : ℂ) 1 ≃ₜ C₁` be any homeomorphism onto
+{lean}`C₁`. Then the closed region {lean}`filledHull C₁ \ (filledHull C₂ \ C₂)` between {lean}`C₁`
+and {lean}`C₂` is homeomorphic to {lean}`sphere (0 : ℂ) 1 × I` by a homeomorphism restricting to
+{lean}`φ` on $`\operatorname{sphere}(0 : \mathbb{C}, 1) \times \{0\}` and carrying
+$`\operatorname{sphere}(0 : \mathbb{C}, 1) \times \{1\}` onto {lean}`C₂`. -/
 theorem exists_homeomorph_sphere_prod_unitInterval_of_homeomorph {C₁ C₂ : Set ℂ}
     (hC₂ : IsJordanCurve C₂) (hsub : C₂ ⊆ filledHull C₁ \ C₁)
     (φ : sphere (0 : ℂ) 1 ≃ₜ C₁) :
@@ -773,10 +794,11 @@ theorem exists_homeomorph_sphere_prod_unitInterval_of_homeomorph {C₁ C₂ : Se
     rw [hcoe, image_comp, hΦ₀1]
     simp [C, image_image]
 
-/-- **The planar annulus theorem.** If `C₁` and `C₂` are Jordan curves in `ℂ` with
-`C₂ ⊆ filledHull C₁ \ C₁`, then the closed region `filledHull C₁ \ (filledHull C₂ \ C₂)` between
-them is homeomorphic to `sphere (0 : ℂ) 1 × I`, carrying `sphere (0 : ℂ) 1 × {0}` onto `C₁` and
-`sphere (0 : ℂ) 1 × {1}` onto `C₂`. -/
+/-- *The planar annulus theorem.* If {lean}`C₁` and {lean}`C₂` are Jordan curves in $`\mathbb{C}`
+with {lean}`C₂ ⊆ filledHull C₁ \ C₁`, then the closed region
+{lean}`filledHull C₁ \ (filledHull C₂ \ C₂)` between them is homeomorphic to
+{lean}`sphere (0 : ℂ) 1 × I`, carrying $`\operatorname{sphere}(0 : \mathbb{C}, 1) \times \{0\}` onto
+{lean}`C₁` and $`\operatorname{sphere}(0 : \mathbb{C}, 1) \times \{1\}` onto {lean}`C₂`. -/
 theorem IsJordanCurve.exists_homeomorph_sphere_prod_unitInterval {C₁ C₂ : Set ℂ}
     (hC₁ : IsJordanCurve C₁) (hC₂ : IsJordanCurve C₂) (hsub : C₂ ⊆ filledHull C₁ \ C₁) :
     ∃ Φ : sphere (0 : ℂ) 1 × I ≃ₜ ↥(filledHull C₁ \ (filledHull C₂ \ C₂)),

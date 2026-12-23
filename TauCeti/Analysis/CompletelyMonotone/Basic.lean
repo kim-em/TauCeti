@@ -12,76 +12,82 @@ public import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 public import Mathlib.Topology.Order.MonotoneConvergence
 public import TauCeti.Analysis.Calculus.IteratedDeriv.Within
 import TauCeti.Topology.Order.Monotone.Convergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completely monotone functions
 
-A function `f : ℝ → ℝ` is *completely monotone on a set* if its reflection `u ↦ f (-u)` is
-absolutely monotone on the reflected set. Mathlib formulates absolute monotonicity through a
-Taylor-series witness, so this remains meaningful on sets that are not uniquely differentiable.
-On a `UniqueDiffOn` set it is equivalent to smoothness together with alternating signs for the
-iterated derivatives within the set. The principal specialization in this development uses the
-closed half-line `[0, ∞)`:
-`(-1)ⁿ f⁽ⁿ⁾(t) ≥ 0` for every `n` and every `t ≥ 0`. Equivalently `f` is nonnegative,
-nonincreasing, convex, and so on through every order. Bernstein's theorem identifies the
-completely monotone functions on the *open* half-line `(0, ∞)` with the Laplace transforms of
-positive measures on `[0, ∞)`. Demanding smoothness up to the boundary point `0`, as we do
-here, is a genuine strengthening: it carves out the subclass whose representing measure has
-every moment finite. (It thereby excludes some Laplace transforms of finite measures, such as
-`t ↦ ∫₀^∞ e^{-x t} (1 + x)⁻² dx`, which is finite at `0` yet has `f'(0⁺) = -∞`.) The
-prototypes `t ↦ e^{-x t}` (`x ≥ 0`) are the extreme rays out of which Bernstein's theorem
-builds the general member.
+A function $`f : \mathbb{R} \to \mathbb{R}` is _completely monotone on a set_ if its reflection
+$`u \mapsto f (-u)` is absolutely monotone on the reflected set. Mathlib formulates absolute
+monotonicity through a Taylor-series witness, so this remains meaningful on sets that are not
+uniquely differentiable. On a {name}`UniqueDiffOn` set it is equivalent to smoothness together with
+alternating signs for the iterated derivatives within the set. The principal specialization in this
+development uses the closed half-line $`[0, \infty)`: $`(-1)^n f^{(n)}(t) \ge 0` for every $`n` and
+every $`t \ge 0`. Equivalently $`f` is nonnegative, nonincreasing, convex, and so on through every
+order. Bernstein's theorem identifies the completely monotone functions on the _open_ half-line
+$`(0, \infty)` with the Laplace transforms of positive measures on $`[0, \infty)`. Demanding
+smoothness up to the boundary point $`0`, as we do here, is a genuine strengthening: it carves out
+the subclass whose representing measure has every moment finite. (It thereby excludes some Laplace
+transforms of finite measures, such as $`t \mapsto \int_0^\infty e^{-x t} (1 + x)^{-2} \, dx`, which
+is finite at $`0` yet has $`f'(0^+) = -\infty`.) The prototypes $`t \mapsto e^{-x t}` ($`x \ge 0`)
+are the extreme rays out of which Bernstein's theorem builds the general member.
 
 The smoothness clause is essential and is not folded into the sign condition: an iterated
 derivative defaults to a junk value where the function fails to be differentiable, so
-without it a badly behaved `f` could satisfy `0 ≤ 0` vacuously. We phrase the sign condition
-through `iteratedDerivWithin _ (Set.Ici 0)`, the derivative *within* the closed half-line,
-which is the object that pairs cleanly with `ContDiffOn` (in particular at the boundary
-point `0`); on the open half-line it agrees with the ordinary iterated derivative.
+without it a badly behaved $`f` could satisfy $`0 \le 0` vacuously. We phrase the sign condition
+through {name}`iteratedDerivWithin` on {lean}`Set.Ici (0 : ℝ)`, the derivative _within_ the closed
+half-line, which is the object that pairs cleanly with {name}`ContDiffOn` (in particular at the
+boundary point $`0`); on the open half-line it agrees with the ordinary iterated derivative.
 
 ## Main declarations
 
-* `TauCeti.CompletelyMonotoneOn`: complete monotonicity on an arbitrary set, defined by reflecting
-  Mathlib's `AbsolutelyMonotoneOn` predicate.
-* `TauCeti.CompletelyMonotoneOn.iff_neg_one_pow_mul_iteratedDerivWithin_nonneg`: on a
-  `UniqueDiffOn` set, equivalence with smoothness and alternating signs.
-* `TauCeti.CompletelyMonotoneOn.of_contDiff`: a globally smooth function whose ordinary iterated
-  derivatives have alternating signs on a set is completely monotone there.
-* `TauCeti.CompletelyMonotoneOn.add`, `TauCeti.CompletelyMonotoneOn.smul`: closure under addition
-  and nonnegative scalar multiplication.
-* `TauCeti.IsCompletelyMonotone`: the predicate that `f` is smooth and sign-alternating on
-  `[0, ∞)`.
-* `TauCeti.isCompletelyMonotone_iff_completelyMonotoneOn`: `IsCompletelyMonotone` is the
-  `Ici 0` specialization of `CompletelyMonotoneOn`.
-* `TauCeti.IsCompletelyMonotone.congr`: complete monotonicity only depends on the values of the
-  function on `[0, ∞)`.
-* `TauCeti.IsCompletelyMonotone.nonneg`, `TauCeti.IsCompletelyMonotone.derivWithin_nonpos`,
-  `TauCeti.IsCompletelyMonotone.antitoneOn`: a completely monotone function is nonnegative
-  and nonincreasing on `[0, ∞)`.
-* `TauCeti.IsContinuousCompletelyMonotoneOnIoi.exists_nonneg_tendsto_atTop`,
-  `TauCeti.IsContinuousCompletelyMonotoneOnIoi.le_of_tendsto_atTop`: order-limit consequences of
-  nonnegativity and monotonicity on `[0, ∞)`.
-* `TauCeti.IsCompletelyMonotone.neg_one_pow_mul_iteratedDeriv_nonneg`: on the open half-line,
-  the sign condition also holds for ordinary iterated derivatives.
-* `TauCeti.IsCompletelyMonotone.add`, `TauCeti.IsCompletelyMonotone.sum`,
-  `TauCeti.IsCompletelyMonotone.smul`: closure under addition, finite sums, and nonnegative
+* {forward}`TauCeti.CompletelyMonotoneOn`: complete monotonicity on an arbitrary set, defined by
+  reflecting Mathlib's {name}`AbsolutelyMonotoneOn` predicate.
+* {forward}`TauCeti.CompletelyMonotoneOn.iff_neg_one_pow_mul_iteratedDerivWithin_nonneg`: on a
+  {name}`UniqueDiffOn` set, equivalence with smoothness and alternating signs.
+* {forward}`TauCeti.CompletelyMonotoneOn.of_contDiff`: a globally smooth function whose ordinary
+  iterated derivatives have alternating signs on a set is completely monotone there.
+* {forward}`TauCeti.CompletelyMonotoneOn.add`, {forward}`TauCeti.CompletelyMonotoneOn.smul`: closure
+  under addition and nonnegative scalar multiplication.
+* {forward}`TauCeti.IsCompletelyMonotone`: the predicate that $`f` is smooth and sign-alternating on
+  $`[0, \infty)`.
+* {forward}`TauCeti.isCompletelyMonotone_iff_completelyMonotoneOn`:
+  {forward (full := TauCeti.IsCompletelyMonotone)}`IsCompletelyMonotone` is the
+  {lean}`Set.Ici (0 : ℝ)` specialization of
+  {forward (full := TauCeti.CompletelyMonotoneOn)}`CompletelyMonotoneOn`.
+* {forward}`TauCeti.IsCompletelyMonotone.congr`: complete monotonicity only depends on the values of
+  the function on $`[0, \infty)`.
+* {forward}`TauCeti.IsCompletelyMonotone.nonneg`,
+  {forward}`TauCeti.IsCompletelyMonotone.derivWithin_nonpos`,
+  {forward}`TauCeti.IsCompletelyMonotone.antitoneOn`: a completely monotone function is nonnegative
+  and nonincreasing on $`[0, \infty)`.
+* {forward}`TauCeti.IsContinuousCompletelyMonotoneOnIoi.exists_nonneg_tendsto_atTop`,
+  {forward}`TauCeti.IsContinuousCompletelyMonotoneOnIoi.le_of_tendsto_atTop`: order-limit
+  consequences of nonnegativity and monotonicity on $`[0, \infty)`.
+* {forward}`TauCeti.IsCompletelyMonotone.neg_one_pow_mul_iteratedDeriv_nonneg`: on the open
+  half-line, the sign condition also holds for ordinary iterated derivatives.
+* {forward}`TauCeti.IsCompletelyMonotone.add`, {forward}`TauCeti.IsCompletelyMonotone.sum`,
+  {forward}`TauCeti.IsCompletelyMonotone.smul`: closure under addition, finite sums, and nonnegative
   scalar multiples.
-* `TauCeti.IsCompletelyMonotoneOnIoi`: the open-half-line analogue, using ordinary iterated
-  derivatives on `(0, ∞)`.
-* `TauCeti.IsCompletelyMonotoneOnIoi.convexOn`: a completely monotone function on `(0, ∞)` is
-  convex there.
-* `TauCeti.isCompletelyMonotoneOnIoi_of_forall_comp_add_const`: complete monotonicity on
-  `(0, ∞)` can be checked on the positive translates of a function, the converse of
-  `TauCeti.IsCompletelyMonotoneOnIoi.isCompletelyMonotone_comp_add_const`.
-* `TauCeti.IsContinuousCompletelyMonotoneOnIoi`: the closed-half-line predicate used by the
-  finite-measure Hausdorff--Bernstein--Widder theorem: continuity on `[0, ∞)` plus complete
-  monotonicity on `(0, ∞)`.
-* `TauCeti.isCompletelyMonotone_const`: a nonnegative constant is completely monotone.
-* `TauCeti.isCompletelyMonotone_exp_neg_mul`: the building block `t ↦ e^{-x t}` for `x ≥ 0`.
+* {forward}`TauCeti.IsCompletelyMonotoneOnIoi`: the open-half-line analogue, using ordinary iterated
+  derivatives on $`(0, \infty)`.
+* {forward}`TauCeti.IsCompletelyMonotoneOnIoi.convexOn`: a completely monotone function on
+  $`(0, \infty)` is convex there.
+* {forward}`TauCeti.isCompletelyMonotoneOnIoi_of_forall_comp_add_const`: complete monotonicity on
+  $`(0, \infty)` can be checked on the positive translates of a function, the converse of
+  {forward}`TauCeti.IsCompletelyMonotoneOnIoi.isCompletelyMonotone_comp_add_const`.
+* {forward}`TauCeti.IsContinuousCompletelyMonotoneOnIoi`: the closed-half-line predicate used by the
+  finite-measure Hausdorff--Bernstein--Widder theorem: continuity on $`[0, \infty)` plus complete
+  monotonicity on $`(0, \infty)`.
+* {forward}`TauCeti.isCompletelyMonotone_const`: a nonnegative constant is completely monotone.
+* {forward}`TauCeti.isCompletelyMonotone_exp_neg_mul`: the building block $`t \mapsto e^{-x t}` for
+  $`x \ge 0`.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_
   (de Gruyter, 2nd ed. 2012).
 -/
 
@@ -93,16 +99,17 @@ open scoped Pointwise
 
 namespace TauCeti
 
-/-- A function `f : ℝ → ℝ` is **completely monotone on a set `s`** if its reflection
-`u ↦ f (-u)` is absolutely monotone on the reflected set `-s`. Mathlib's
-`AbsolutelyMonotoneOn` uses a Taylor-series witness, so this definition remains meaningful even
-when `s` is not uniquely differentiable. Under `UniqueDiffOn ℝ s`, it is equivalent to
-smoothness on `s` together with the alternating-sign condition on `iteratedDerivWithin`; see
-`CompletelyMonotoneOn.iff_neg_one_pow_mul_iteratedDerivWithin_nonneg`. -/
+/-- A function $`f : \mathbb{R} \to \mathbb{R}` is *completely monotone on a set {lean}`s`* if its
+reflection $`u \mapsto f (-u)` is absolutely monotone on the reflected set $`-s`. Mathlib's
+{name}`AbsolutelyMonotoneOn` uses a Taylor-series witness, so this definition remains meaningful
+even when {lean}`s` is not uniquely differentiable. Under {lean}`UniqueDiffOn ℝ s`, it is equivalent
+to smoothness on {lean}`s` together with the alternating-sign condition on
+{name}`iteratedDerivWithin`; see
+{forward}`CompletelyMonotoneOn.iff_neg_one_pow_mul_iteratedDerivWithin_nonneg`. -/
 def CompletelyMonotoneOn (f : ℝ → ℝ) (s : Set ℝ) : Prop :=
   AbsolutelyMonotoneOn (fun u => f (-u)) (-s)
 
-/-- Complete monotonicity on `s` unfolds to absolute monotonicity of the reflected function on
+/-- Complete monotonicity on {lean}`s` unfolds to absolute monotonicity of the reflected function on
 the reflected set. -/
 theorem completelyMonotoneOn_iff_absolutelyMonotoneOn_comp_neg {f : ℝ → ℝ} {s : Set ℝ} :
     CompletelyMonotoneOn f s ↔ AbsolutelyMonotoneOn (fun u => f (-u)) (-s) :=
@@ -125,14 +132,14 @@ private theorem contDiffOn_comp_neg_iff :
   simpa [Function.comp_def] using
     (ContinuousLinearEquiv.neg ℝ).contDiffOn_comp_iff (f := f) (s := s) (n := ∞)
 
-/-- A completely monotone function on `s` is smooth on `s`. -/
+/-- A completely monotone function on {lean}`s` is smooth on {lean}`s`. -/
 @[grind →]
 theorem contDiffOn (hf : CompletelyMonotoneOn f s) : ContDiffOn ℝ ∞ f s := by
   exact contDiffOn_comp_neg_iff.mp
     (completelyMonotoneOn_iff_absolutelyMonotoneOn_comp_neg.mp hf).contDiffOn
 
-/-- A globally `C^∞` function whose iterated derivatives have alternating signs on `s` is
-completely monotone on `s`. The set `s` need *not* satisfy `UniqueDiffOn`. -/
+/-- A globally $`C^{\infty}` function whose iterated derivatives have alternating signs on {lean}`s`
+is completely monotone on {lean}`s`. The set {lean}`s` need _not_ satisfy {name}`UniqueDiffOn`. -/
 theorem of_contDiff (hf : ContDiff ℝ ∞ f)
     (h : ∀ n : ℕ, ∀ x ∈ s, 0 ≤ (-1) ^ n * iteratedDeriv n f x) :
     CompletelyMonotoneOn f s := by
@@ -186,16 +193,16 @@ theorem smul {c : ℝ} (hf : CompletelyMonotoneOn f s) (hc : 0 ≤ c) :
 
 end CompletelyMonotoneOn
 
-/-- A function `f : ℝ → ℝ` is **completely monotone** if it is `C^∞` on the closed half-line
-`[0, ∞)` and its iterated derivatives within `[0, ∞)` alternate in sign:
-`0 ≤ (-1)ⁿ f⁽ⁿ⁾(t)` for every `n` and every `t ≥ 0`. The smoothness clause prevents the sign
-condition from being satisfied vacuously by a junk iterated derivative. -/
+/-- A function $`f : \mathbb{R} \to \mathbb{R}` is *completely monotone* if it is $`C^{\infty}` on
+the closed half-line $`[0, \infty)` and its iterated derivatives within $`[0, \infty)` alternate in
+sign: $`0 \le (-1)^n f^{(n)}(t)` for every $`n` and every $`t \ge 0`. The smoothness clause prevents
+the sign condition from being satisfied vacuously by a junk iterated derivative. -/
 @[expose] def IsCompletelyMonotone (f : ℝ → ℝ) : Prop :=
   ContDiffOn ℝ ∞ f (Ici 0) ∧
     ∀ n : ℕ, ∀ t : ℝ, 0 ≤ t → 0 ≤ (-1) ^ n * iteratedDerivWithin n f (Ici 0) t
 
-/-- `IsCompletelyMonotone f` unfolds to its defining conjunction: `f` is `C^∞` on `[0, ∞)`
-and its iterated derivatives within `[0, ∞)` alternate in sign. -/
+/-- {lean}`IsCompletelyMonotone f` unfolds to its defining conjunction: {lean}`f` is $`C^{\infty}`
+on $`[0, \infty)` and its iterated derivatives within $`[0, \infty)` alternate in sign. -/
 lemma isCompletelyMonotone_iff {f : ℝ → ℝ} :
     IsCompletelyMonotone f ↔
       ContDiffOn ℝ ∞ f (Ici 0) ∧
@@ -213,18 +220,18 @@ namespace IsCompletelyMonotone
 
 variable {f g : ℝ → ℝ}
 
-/-- A completely monotone function is `C^∞` on `[0, ∞)`. -/
+/-- A completely monotone function is $`C^{\infty}` on $`[0, \infty)`. -/
 @[grind →]
 lemma contDiffOn (hf : IsCompletelyMonotone f) : ContDiffOn ℝ ∞ f (Ici 0) := hf.1
 
 /-- The sign-alternation property of the iterated derivatives of a completely monotone
-function: `0 ≤ (-1)ⁿ f⁽ⁿ⁾(t)` for every `n` and every `t ≥ 0`. -/
+function: $`0 \le (-1)^n f^{(n)}(t)` for every {lean}`n` and every $`t \ge 0`. -/
 @[grind =>]
 lemma neg_one_pow_mul_iteratedDerivWithin_nonneg (hf : IsCompletelyMonotone f) (n : ℕ) {t : ℝ}
     (ht : 0 ≤ t) : 0 ≤ (-1) ^ n * iteratedDerivWithin n f (Ici 0) t := hf.2 n t ht
 
 /-- On the open half-line, the completely monotone sign condition can be read using ordinary
-iterated derivatives instead of derivatives within `[0, ∞)`. -/
+iterated derivatives instead of derivatives within $`[0, \infty)`. -/
 lemma neg_one_pow_mul_iteratedDeriv_nonneg (hf : IsCompletelyMonotone f) (n : ℕ) {t : ℝ}
     (ht : 0 < t) : 0 ≤ (-1) ^ n * iteratedDeriv n f t := by
   have hnhds : Ici (0 : ℝ) ∈ 𝓝 t :=
@@ -235,12 +242,12 @@ lemma neg_one_pow_mul_iteratedDeriv_nonneg (hf : IsCompletelyMonotone f) (n : �
     (mem_Ici.mpr ht.le)]
   exact hf.neg_one_pow_mul_iteratedDerivWithin_nonneg n ht.le
 
-/-- A completely monotone function is nonnegative on `[0, ∞)`. -/
+/-- A completely monotone function is nonnegative on $`[0, \infty)`. -/
 @[grind =>]
 lemma nonneg (hf : IsCompletelyMonotone f) {t : ℝ} (ht : 0 ≤ t) : 0 ≤ f t := by
   simpa [iteratedDerivWithin_zero] using hf.neg_one_pow_mul_iteratedDerivWithin_nonneg 0 ht
 
-/-- The derivative within `[0, ∞)` of a completely monotone function is nonpositive: it is
+/-- The derivative within $`[0, \infty)` of a completely monotone function is nonpositive: it is
 nonincreasing. -/
 @[grind =>]
 lemma derivWithin_nonpos (hf : IsCompletelyMonotone f) {t : ℝ} (ht : 0 ≤ t) :
@@ -249,9 +256,10 @@ lemma derivWithin_nonpos (hf : IsCompletelyMonotone f) {t : ℝ} (ht : 0 ≤ t) 
   rw [pow_one, iteratedDerivWithin_one] at h
   linarith
 
-/-- Complete monotonicity is determined by the values of the function on `[0, ∞)`: if `g` agrees
-with a completely monotone `f` throughout `[0, ∞)`, then `g` is completely monotone too. Both the
-smoothness clause and the sign condition only see the function within `[0, ∞)`. -/
+/-- Complete monotonicity is determined by the values of the function on $`[0, \infty)`: if
+{lean}`g` agrees with a completely monotone {lean}`f` throughout $`[0, \infty)`, then {lean}`g` is
+completely monotone too. Both the smoothness clause and the sign condition only see the function
+within $`[0, \infty)`. -/
 lemma congr (hf : IsCompletelyMonotone f) (h : Set.EqOn g f (Ici 0)) :
     IsCompletelyMonotone g := by
   refine ⟨hf.contDiffOn.congr fun x hx => h hx, fun n t ht => ?_⟩
@@ -265,8 +273,8 @@ namespace IsCompletelyMonotone
 
 variable {f g : ℝ → ℝ}
 
-/-- For a completely monotone `f`, the `k`-th iterated derivative within `[0, ∞)` is
-differentiable at any `t > 0`, with derivative the `(k+1)`-th iterated derivative. -/
+/-- For a completely monotone {lean}`f`, the {lean}`k`-th iterated derivative within $`[0, \infty)`
+is differentiable at any $`t > 0`, with derivative the $`(k+1)`-th iterated derivative. -/
 lemma hasDerivAt_iteratedDerivWithin_succ
     (hcm : IsCompletelyMonotone f) (k : ℕ) {t : ℝ} (ht : 0 < t) :
     HasDerivAt (iteratedDerivWithin k f (Ici 0))
@@ -310,8 +318,8 @@ theorem IsCompletelyMonotone.sum {ι : Type*} {s : Finset ι} {f : ι → ℝ �
       exact hsum.congr fun t _ => by
         simp [hi, Pi.add_apply]
 
-/-- The prototype completely monotone function `t ↦ e^{-x t}` for `x ≥ 0`. Its `n`-th
-derivative is `(-x)ⁿ e^{-x t}`, so `(-1)ⁿ` times it is `xⁿ e^{-x t} ≥ 0`. -/
+/-- The prototype completely monotone function $`t \mapsto e^{-x t}` for $`x \ge 0`. Its $`n`-th
+derivative is $`(-x)^n e^{-x t}`, so $`(-1)^n` times it is $`x^n e^{-x t} \ge 0`. -/
 lemma isCompletelyMonotone_exp_neg_mul {x : ℝ} (hx : 0 ≤ x) :
     IsCompletelyMonotone (fun t => Real.exp (-x * t)) := by
   have hcd : ContDiff ℝ ∞ (fun t : ℝ => Real.exp (-x * t)) := by fun_prop
@@ -323,14 +331,14 @@ lemma isCompletelyMonotone_exp_neg_mul {x : ℝ} (hx : 0 ≤ x) :
   rw [iteratedDeriv_exp_const_mul, ← mul_assoc]
   exact mul_nonneg hpow (Real.exp_nonneg _)
 
-/-- Complete monotonicity on the open half-line `(0, ∞)`: the function is `C^∞` there and its
-ordinary iterated derivatives alternate in sign. This is the version used for derivatives of
-Bernstein functions, whose right derivatives need not be finite at `0`. -/
+/-- Complete monotonicity on the open half-line $`(0, \infty)`: the function is $`C^{\infty}` there
+and its ordinary iterated derivatives alternate in sign. This is the version used for derivatives of
+Bernstein functions, whose right derivatives need not be finite at $`0`. -/
 @[expose] def IsCompletelyMonotoneOnIoi (f : ℝ → ℝ) : Prop :=
   ContDiffOn ℝ ∞ f (Ioi 0) ∧
     ∀ n : ℕ, ∀ t : ℝ, 0 < t → 0 ≤ (-1) ^ n * iteratedDeriv n f t
 
-/-- Complete monotonicity on `(0, ∞)` is the open-half-line specialization of complete
+/-- Complete monotonicity on $`(0, \infty)` is the open-half-line specialization of complete
 monotonicity on a set. -/
 lemma isCompletelyMonotoneOnIoi_iff_completelyMonotoneOn {f : ℝ → ℝ} :
     IsCompletelyMonotoneOnIoi f ↔ CompletelyMonotoneOn f (Ioi 0) := by
@@ -350,23 +358,23 @@ namespace IsCompletelyMonotoneOnIoi
 
 variable {f g : ℝ → ℝ}
 
-/-- A completely monotone function on `(0, ∞)` is smooth there. -/
+/-- A completely monotone function on $`(0, \infty)` is smooth there. -/
 @[grind →]
 lemma contDiffOn (hf : IsCompletelyMonotoneOnIoi f) : ContDiffOn ℝ ∞ f (Ioi 0) := hf.1
 
-/-- The sign-alternation property on `(0, ∞)`. -/
+/-- The sign-alternation property on $`(0, \infty)`. -/
 @[grind =>]
 lemma neg_one_pow_mul_iteratedDeriv_nonneg (hf : IsCompletelyMonotoneOnIoi f) (n : ℕ) {t : ℝ}
     (ht : 0 < t) : 0 ≤ (-1) ^ n * iteratedDeriv n f t := hf.2 n t ht
 
-/-- A completely monotone function on `(0, ∞)` is nonnegative there. -/
+/-- A completely monotone function on $`(0, \infty)` is nonnegative there. -/
 @[grind =>]
 lemma nonneg (hf : IsCompletelyMonotoneOnIoi f) {t : ℝ} (ht : 0 < t) : 0 ≤ f t := by
   simpa [iteratedDeriv_zero] using hf.neg_one_pow_mul_iteratedDeriv_nonneg 0 ht
 
-/-- A function completely monotone on `(0, ∞)` that is continuous within `[0, ∞)` at the origin
-is nonnegative on all of `[0, ∞)`: nonnegativity on `(0, ∞)` passes to the boundary point `0` in
-the limit. -/
+/-- A function completely monotone on $`(0, \infty)` that is continuous within $`[0, \infty)` at the
+origin is nonnegative on all of $`[0, \infty)`: nonnegativity on $`(0, \infty)` passes to the
+boundary point $`0` in the limit. -/
 lemma nonneg_of_continuousWithinAt (hf : IsCompletelyMonotoneOnIoi f)
     (hcont : ContinuousWithinAt f (Ici 0) 0) {t : ℝ} (ht : 0 ≤ t) : 0 ≤ f t := by
   rcases ht.lt_or_eq with h | h
@@ -376,7 +384,7 @@ lemma nonneg_of_continuousWithinAt (hf : IsCompletelyMonotoneOnIoi f)
       hcont.tendsto.mono_left (nhdsWithin_mono _ Ioi_subset_Ici_self)
     exact ge_of_tendsto htends (eventually_mem_nhdsWithin.mono fun x hx => hf.nonneg hx)
 
-/-- The derivative of a completely monotone function on `(0, ∞)` is nonpositive there. -/
+/-- The derivative of a completely monotone function on $`(0, \infty)` is nonpositive there. -/
 @[grind =>]
 lemma deriv_nonpos (hf : IsCompletelyMonotoneOnIoi f) {t : ℝ} (ht : 0 < t) :
     deriv f t ≤ 0 := by
@@ -384,8 +392,8 @@ lemma deriv_nonpos (hf : IsCompletelyMonotoneOnIoi f) {t : ℝ} (ht : 0 < t) :
   rw [pow_one, iteratedDeriv_one] at h
   linarith
 
-/-- A function completely monotone on `(0, ∞)` is convex there: its second derivative is the
-alternating derivative of order `2`, hence nonnegative. -/
+/-- A function completely monotone on $`(0, \infty)` is convex there: its second derivative is the
+alternating derivative of order $`2`, hence nonnegative. -/
 lemma convexOn (hf : IsCompletelyMonotoneOnIoi f) : ConvexOn ℝ (Ioi 0) f := by
   have hd : DifferentiableOn ℝ f (Ioi 0) := hf.contDiffOn.differentiableOn (by simp)
   have hderiv : ContDiffOn ℝ ∞ (deriv f) (Ioi 0) :=
@@ -398,35 +406,37 @@ lemma convexOn (hf : IsCompletelyMonotoneOnIoi f) : ConvexOn ℝ (Ioi 0) f := by
     intro x hx
     simpa [iteratedDeriv_eq_iterate] using hf.neg_one_pow_mul_iteratedDeriv_nonneg 2 hx
 
-/-- Complete monotonicity on `(0, ∞)` is preserved by pointwise equality there. -/
+/-- Complete monotonicity on $`(0, \infty)` is preserved by pointwise equality there. -/
 lemma congr (hf : IsCompletelyMonotoneOnIoi f) (h : Set.EqOn g f (Ioi 0)) :
     IsCompletelyMonotoneOnIoi g := by
   refine ⟨hf.contDiffOn.congr fun x hx => h hx, fun n t ht => ?_⟩
   rw [Filter.EventuallyEq.iteratedDeriv_eq n (h.eventuallyEq_of_mem (isOpen_Ioi.mem_nhds ht))]
   exact hf.neg_one_pow_mul_iteratedDeriv_nonneg n ht
 
-/-- Complete monotonicity on `(0, ∞)` is closed under addition. -/
+/-- Complete monotonicity on $`(0, \infty)` is closed under addition. -/
 lemma add (hf : IsCompletelyMonotoneOnIoi f) (hg : IsCompletelyMonotoneOnIoi g) :
     IsCompletelyMonotoneOnIoi (f + g) := by
   rw [isCompletelyMonotoneOnIoi_iff_completelyMonotoneOn] at hf hg ⊢
   exact hf.add hg
 
-/-- Complete monotonicity on `(0, ∞)` is closed under multiplication by a nonnegative constant. -/
+/-- Complete monotonicity on $`(0, \infty)` is closed under multiplication by a nonnegative
+constant. -/
 lemma smul (hf : IsCompletelyMonotoneOnIoi f) {c : ℝ} (hc : 0 ≤ c) :
     IsCompletelyMonotoneOnIoi (c • f) := by
   rw [isCompletelyMonotoneOnIoi_iff_completelyMonotoneOn] at hf ⊢
   exact hf.smul hc
 
-/-- The closed-half-line Tau Ceti predicate restricts to complete monotonicity on `(0, ∞)`. -/
+/-- The closed-half-line Tau Ceti predicate restricts to complete monotonicity on $`(0, \infty)`. -/
 lemma _root_.TauCeti.IsCompletelyMonotone.isCompletelyMonotoneOnIoi
     (hf : IsCompletelyMonotone f) : IsCompletelyMonotoneOnIoi f :=
   ⟨hf.contDiffOn.mono Ioi_subset_Ici_self,
     fun n _ ht => hf.neg_one_pow_mul_iteratedDeriv_nonneg n ht⟩
 
-/-- Positive right-translates of a function completely monotone on `(0, ∞)` satisfy the
-strong closed-half-line predicate: the shift moves the boundary into the open half-line, where
-all derivatives exist. Compare `IsCompletelyMonotone.comp_add_const`, which keeps the strong
-predicate under nonnegative translates. -/
+/-- Positive right-translates of a function completely monotone on $`(0, \infty)` satisfy the strong
+closed-half-line predicate: the shift moves the boundary into the open half-line, where all
+derivatives exist. Compare
+{name (scope := "TauCeti.Analysis.CompletelyMonotone.Reparametrization")}`TauCeti.IsCompletelyMonotone.comp_add_const`,
+which keeps the strong predicate under nonnegative translates. -/
 lemma isCompletelyMonotone_comp_add_const (hf : IsCompletelyMonotoneOnIoi f) {a : ℝ}
     (ha : 0 < a) :
     IsCompletelyMonotone (fun t : ℝ => f (t + a)) := by
@@ -447,10 +457,11 @@ lemma isCompletelyMonotone_comp_add_const (hf : IsCompletelyMonotoneOnIoi f) {a 
 
 end IsCompletelyMonotoneOnIoi
 
-/-- Complete monotonicity on `(0, ∞)` is detected by the positive translates of a function: if
-`t ↦ f (t + a)` is completely monotone on `(0, ∞)` for every `a > 0`, then so is `f`.  This is the
-converse of `TauCeti.IsCompletelyMonotoneOnIoi.isCompletelyMonotone_comp_add_const`, and it is how
-a statement proved after moving the boundary into the open half-line is transported back. -/
+/-- Complete monotonicity on $`(0, \infty)` is detected by the positive translates of a function: if
+$`t \mapsto f (t + a)` is completely monotone on $`(0, \infty)` for every $`a > 0`, then so is
+{lean}`f`. This is the converse of
+{name}`TauCeti.IsCompletelyMonotoneOnIoi.isCompletelyMonotone_comp_add_const`, and it is how a
+statement proved after moving the boundary into the open half-line is transported back. -/
 theorem isCompletelyMonotoneOnIoi_of_forall_comp_add_const {f : ℝ → ℝ}
     (h : ∀ a : ℝ, 0 < a → IsCompletelyMonotoneOnIoi fun s => f (s + a)) :
     IsCompletelyMonotoneOnIoi f := by
@@ -474,14 +485,15 @@ theorem isCompletelyMonotoneOnIoi_of_forall_comp_add_const {f : ℝ → ℝ}
 
 /-- Complete monotonicity on the closed half-line.
 
-This is the classical finite-measure hypothesis: the function is continuous on `[0, ∞)` and
-completely monotone on the open half-line `(0, ∞)`. It is weaker at the endpoint than
-`IsCompletelyMonotone`, which requires all derivatives within `[0, ∞)` to exist at `0`. -/
+This is the classical finite-measure hypothesis: the function is continuous on $`[0, \infty)` and
+completely monotone on the open half-line $`(0, \infty)`. It is weaker at the endpoint than
+{name}`IsCompletelyMonotone`, which requires all derivatives within $`[0, \infty)` to exist at $`0`.
+-/
 def IsContinuousCompletelyMonotoneOnIoi (f : ℝ → ℝ) : Prop :=
   ContinuousOn f (Ici 0) ∧ IsCompletelyMonotoneOnIoi f
 
-/-- `IsContinuousCompletelyMonotoneOnIoi f` unfolds to continuity on `[0, ∞)` and complete
-monotonicity on the open half-line. -/
+/-- {lean}`IsContinuousCompletelyMonotoneOnIoi f` unfolds to continuity on $`[0, \infty)` and
+complete monotonicity on the open half-line. -/
 lemma isContinuousCompletelyMonotoneOnIoi_iff {f : ℝ → ℝ} :
     IsContinuousCompletelyMonotoneOnIoi f ↔
       ContinuousOn f (Ici 0) ∧ IsCompletelyMonotoneOnIoi f :=
@@ -491,16 +503,16 @@ namespace IsContinuousCompletelyMonotoneOnIoi
 
 variable {f g : ℝ → ℝ}
 
-/-- A closed-half-line completely monotone function is continuous on `[0, ∞)`. -/
+/-- A closed-half-line completely monotone function is continuous on $`[0, \infty)`. -/
 @[grind →]
 lemma continuousOn (hf : IsContinuousCompletelyMonotoneOnIoi f) : ContinuousOn f (Ici 0) := hf.1
 
-/-- A closed-half-line completely monotone function is completely monotone on `(0, ∞)`. -/
+/-- A closed-half-line completely monotone function is completely monotone on $`(0, \infty)`. -/
 @[grind =>]
 lemma isCompletelyMonotoneOnIoi (hf : IsContinuousCompletelyMonotoneOnIoi f) :
     IsCompletelyMonotoneOnIoi f := hf.2
 
-/-- The stronger predicate `IsCompletelyMonotone` implies the closed-half-line predicate. -/
+/-- The stronger predicate {name}`IsCompletelyMonotone` implies the closed-half-line predicate. -/
 lemma of_isCompletelyMonotone (hf : IsCompletelyMonotone f) :
     IsContinuousCompletelyMonotoneOnIoi f :=
   ⟨hf.contDiffOn.continuousOn, hf.isCompletelyMonotoneOnIoi⟩
@@ -520,7 +532,7 @@ lemma smul (hf : IsContinuousCompletelyMonotoneOnIoi f) {c : ℝ} (hc : 0 ≤ c)
 
 
 
-/-- A closed-half-line completely monotone function is nonincreasing on `[0, ∞)`: the
+/-- A closed-half-line completely monotone function is nonincreasing on $`[0, \infty)`: the
 derivative is nonpositive on the interior and continuity extends the monotonicity to the
 endpoint. -/
 lemma antitoneOn (hf : IsContinuousCompletelyMonotoneOnIoi f) : AntitoneOn f (Ici 0) := by
@@ -532,23 +544,24 @@ lemma antitoneOn (hf : IsContinuousCompletelyMonotoneOnIoi f) : AntitoneOn f (Ic
   rw [interior_Ici] at hx
   exact hf.isCompletelyMonotoneOnIoi.deriv_nonpos hx
 
-/-- A closed-half-line completely monotone function is nonnegative on `[0, ∞)`:
-nonnegativity on the open half-line passes to `0` by continuity. -/
+/-- A closed-half-line completely monotone function is nonnegative on $`[0, \infty)`:
+nonnegativity on the open half-line passes to $`0` by continuity. -/
 @[grind =>]
 lemma nonneg (hf : IsContinuousCompletelyMonotoneOnIoi f) {t : ℝ} (ht : 0 ≤ t) : 0 ≤ f t :=
   hf.isCompletelyMonotoneOnIoi.nonneg_of_continuousWithinAt
     (hf.continuousOn.continuousWithinAt (by simp)) ht
 
-/-- A closed-half-line completely monotone function is nonnegative at `0`. -/
+/-- A closed-half-line completely monotone function is nonnegative at $`0`. -/
 lemma nonneg_zero (hf : IsContinuousCompletelyMonotoneOnIoi f) : 0 ≤ f 0 :=
   hf.nonneg le_rfl
 
-/-- A closed-half-line completely monotone function lies below its value at `0` on `[0, ∞)`. -/
+/-- A closed-half-line completely monotone function lies below its value at $`0` on $`[0, \infty)`.
+-/
 lemma le_apply_zero (hf : IsContinuousCompletelyMonotoneOnIoi f) {t : ℝ} (ht : 0 ≤ t) : f t ≤ f 0 :=
   hf.antitoneOn (mem_Ici.mpr le_rfl) (mem_Ici.mpr ht) ht
 
 
-/-- Closed-half-line complete monotonicity is determined by values on `[0, ∞)`. -/
+/-- Closed-half-line complete monotonicity is determined by values on $`[0, \infty)`. -/
 lemma congr (hf : IsContinuousCompletelyMonotoneOnIoi f) (h : EqOn g f (Ici 0)) :
     IsContinuousCompletelyMonotoneOnIoi g := by
   refine ⟨hf.continuousOn.congr fun x hx => h hx, ?_⟩
@@ -566,7 +579,7 @@ protected lemma sum {ι : Type*} {s : Finset ι} {F : ι → ℝ → ℝ}
 
 end IsContinuousCompletelyMonotoneOnIoi
 
-/-- The `max`-truncation of a function antitone on a closed half-line is antitone everywhere:
+/-- The {name}`max`-truncation of a function antitone on a closed half-line is antitone everywhere:
 the totalization step of the half-line limit lemma below. -/
 private lemma antitone_comp_max {f : ℝ → ℝ} {a : ℝ} (hf : AntitoneOn f (Ici a)) :
     Antitone fun t : ℝ => f (max t a) := fun _ _ hab =>
@@ -585,8 +598,8 @@ namespace IsContinuousCompletelyMonotoneOnIoi
 
 variable {f : ℝ → ℝ}
 
-/-- A closed-half-line completely monotone function has a limit `L ≥ 0` at infinity: it is
-antitone on `[0, ∞)` and bounded below by `0`. -/
+/-- A closed-half-line completely monotone function has a limit $`L \ge 0` at infinity: it is
+antitone on $`[0, \infty)` and bounded below by $`0`. -/
 lemma exists_nonneg_tendsto_atTop (hf : IsContinuousCompletelyMonotoneOnIoi f) :
     ∃ L, Tendsto f atTop (𝓝 L) ∧ 0 ≤ L := by
   have hL := tendsto_atTop_ciInf_of_antitoneOn_Ici hf.antitoneOn
@@ -594,7 +607,7 @@ lemma exists_nonneg_tendsto_atTop (hf : IsContinuousCompletelyMonotoneOnIoi f) :
   exact ⟨_, hL, ge_of_tendsto hL (eventually_atTop.mpr ⟨0, fun t ht => hf.nonneg ht⟩)⟩
 
 /-- A closed-half-line completely monotone function lies above its limit at infinity on
-`[0, ∞)`. -/
+$`[0, \infty)`. -/
 lemma le_of_tendsto_atTop (hcm : IsContinuousCompletelyMonotoneOnIoi f) {L : ℝ}
     (hL : Tendsto f atTop (𝓝 L)) {T : ℝ} (hT : 0 ≤ T) : L ≤ f T :=
   le_of_tendsto_atTop_of_antitoneOn_Ici hcm.antitoneOn hL hT
@@ -605,7 +618,7 @@ namespace IsCompletelyMonotone
 
 variable {f : ℝ → ℝ}
 
-/-- A completely monotone function is nonincreasing on `[0, ∞)`: the strong predicate
+/-- A completely monotone function is nonincreasing on $`[0, \infty)`: the strong predicate
 implies the closed-half-line one, whose monotonicity applies. -/
 lemma antitoneOn (hf : IsCompletelyMonotone f) : AntitoneOn f (Ici 0) :=
   (IsContinuousCompletelyMonotoneOnIoi.of_isCompletelyMonotone hf).antitoneOn

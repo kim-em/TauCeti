@@ -9,28 +9,33 @@ public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import Mathlib.Analysis.SpecialFunctions.Complex.CircleMap
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import TauCeti.Analysis.Complex.Circle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polar curves
 
-The **polar curve** `r = ρ(θ)` of a radius `ρ : ℝ → ℝ` is the curve `θ ↦ ρ(θ) e^(iθ)` in `ℂ`
-(`TauCeti.polarCurve`). This file records its basic analysis: continuity and smoothness, its
-velocity `(ρ'(θ) + i ρ(θ)) e^(iθ)`, and the facts that the polar curve of a continuous, strictly
-increasing, positive radius is a topological embedding, and that the polar curve of a radius
-increasing from `0` to `∞` is closed in `ℂ ∖ {0}`.
+The *polar curve* $`r = \rho(\theta)` of a radius $`\rho : \mathbb{R} \to \mathbb{R}` is the curve
+$`\theta \mapsto \rho(\theta) e^{i\theta}` in $`\mathbb{C}` ({forward}`TauCeti.polarCurve`). This
+file records its basic analysis: continuity and smoothness, its velocity
+$`(\rho'(\theta) + i \rho(\theta)) e^{i\theta}`, and the facts that the polar curve of a continuous,
+strictly increasing, positive radius is a topological embedding, and that the polar curve of a
+radius increasing from $`0` to $`\infty` is closed in $`\mathbb{C} \setminus \{0\}`.
 
 ## Main definitions
 
-* `TauCeti.polarCurve`: the polar curve `θ ↦ ρ(θ) e^(iθ)`.
+* {forward}`TauCeti.polarCurve`: the polar curve $`\theta \mapsto \rho(\theta) e^{i\theta}`.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_polarCurve`, `TauCeti.fderiv_polarCurve_apply`: the velocity of a polar
-  curve.
-* `TauCeti.differentiableAt_polarCurve_iff`: a polar curve is differentiable exactly where its
-  radius is.
-* `TauCeti.isEmbedding_polarCurve`, `TauCeti.closure_range_polarCurve`: the polar curve of an
-  increasing radius from `0` to `∞` is a closed embedded curve in `ℂ ∖ {0}`.
+* {forward}`TauCeti.hasDerivAt_polarCurve`, {forward}`TauCeti.fderiv_polarCurve_apply`: the velocity
+  of a polar curve.
+* {forward}`TauCeti.differentiableAt_polarCurve_iff`: a polar curve is differentiable exactly where
+  its radius is.
+* {forward}`TauCeti.isEmbedding_polarCurve`, {forward}`TauCeti.closure_range_polarCurve`: the polar
+  curve of an increasing radius from $`0` to $`\infty` is a closed embedded curve in
+  $`\mathbb{C} \setminus \{0\}`.
 -/
 
 public section
@@ -41,7 +46,8 @@ open Complex Filter Function Set Topology
 
 namespace TauCeti
 
-/-- The **polar curve** `r = ρ(θ)`: the curve `θ ↦ ρ(θ) e^(iθ)` in `ℂ`. -/
+/-- The *polar curve* $`r = \rho(\theta)`: the curve $`\theta \mapsto \rho(\theta) e^{i\theta}` in
+$`\mathbb{C}`. -/
 def polarCurve (ρ : ℝ → ℝ) (θ : ℝ) : ℂ :=
   circleMap 0 (ρ θ) θ
 
@@ -60,13 +66,14 @@ theorem continuous_polarCurve (h : Continuous ρ) : Continuous (polarCurve ρ) :
   rw [polarCurve_eq_mul]
   fun_prop
 
-/-- The polar curve of a `Cⁿ` radius is `Cⁿ`. -/
+/-- The polar curve of a $`C^n` radius is $`C^n`. -/
 theorem contDiff_polarCurve {n : WithTop ℕ∞} (h : ContDiff ℝ n ρ) :
     ContDiff ℝ n (polarCurve ρ) := by
   rw [polarCurve_eq_mul]
   exact (ofRealCLM.contDiff.comp h).mul ((ofRealCLM.contDiff.mul contDiff_const).cexp)
 
-/-- The velocity of the polar curve `r = ρ(θ)` is `(ρ'(θ) + i ρ(θ)) e^(iθ)`. -/
+/-- The velocity of the polar curve $`r = \rho(\theta)` is
+$`(\rho'(\theta) + i \rho(\theta)) e^{i\theta}`. -/
 theorem hasDerivAt_polarCurve {ρ' θ : ℝ} (h : HasDerivAt ρ ρ' θ) :
     HasDerivAt (polarCurve ρ) ((ρ' + ρ θ * I) * exp ((θ : ℂ) * I)) θ := by
   rw [hasDerivAt_iff_hasFDerivAt]
@@ -78,7 +85,9 @@ theorem hasDerivAt_polarCurve {ρ' θ : ℝ} (h : HasDerivAt ρ ρ' θ) :
     ring
 
 /-- A polar curve is differentiable exactly where its radius is: one direction is
-`TauCeti.hasDerivAt_polarCurve`, the other recovers the radius as `ρ(θ) = Re (γ(θ) e^(-iθ))`. -/
+{name}`TauCeti.hasDerivAt_polarCurve`, the other recovers the radius as
+$`\rho(\theta) = \operatorname{Re}(\gamma(\theta) e^{-i\theta})`.
+-/
 theorem differentiableAt_polarCurve_iff {θ : ℝ} :
     DifferentiableAt ℝ (polarCurve ρ) θ ↔ DifferentiableAt ℝ ρ θ := by
   refine ⟨fun h ↦ ?_, fun h ↦ (hasDerivAt_polarCurve h.hasDerivAt).differentiableAt⟩
@@ -90,15 +99,16 @@ theorem differentiableAt_polarCurve_iff {θ : ℝ} :
   exact reCLM.differentiableAt.comp θ
     (h.mul ((ofRealCLM.differentiableAt.mul_const I).neg.cexp))
 
-/-- The differential of the polar curve sends `v` to `v (ρ'(θ) + i ρ(θ)) e^(iθ)`. -/
+/-- The differential of the polar curve sends {lean}`v` to
+$`v (\rho'(\theta) + i \rho(\theta)) e^{i\theta}`. -/
 theorem fderiv_polarCurve_apply {θ : ℝ} (h : DifferentiableAt ℝ ρ θ) (v : ℝ) :
     fderiv ℝ (polarCurve ρ) θ v =
       v • ((((deriv ρ θ : ℝ) : ℂ) + ((ρ θ : ℝ) : ℂ) * I) * exp ((θ : ℂ) * I)) := by
   rw [(hasDerivAt_polarCurve h.hasDerivAt).hasFDerivAt.fderiv]
   simp
 
-/-- **A polar curve with increasing positive radius is an embedding.** Its norm is the radius,
-which is a topological embedding of `ℝ` since it is continuous and strictly increasing. -/
+/-- *A polar curve with increasing positive radius is an embedding.* Its norm is the radius,
+which is a topological embedding of $`\mathbb{R}` since it is continuous and strictly increasing. -/
 theorem isEmbedding_polarCurve (hc : Continuous ρ) (hm : StrictMono ρ) (hpos : ∀ θ, 0 < ρ θ) :
     IsEmbedding (polarCurve ρ) := by
   have hnorm : (fun z : ℂ ↦ ‖z‖) ∘ polarCurve ρ = ρ := by
@@ -109,9 +119,9 @@ theorem isEmbedding_polarCurve (hc : Continuous ρ) (hm : StrictMono ρ) (hpos :
     (by rw [hnorm]; exact hρ.isInducing), fun a b h ↦ hm.injective ?_⟩
   simpa [abs_of_pos (hpos a), abs_of_pos (hpos b)] using congrArg (fun z : ℂ ↦ ‖z‖) h
 
-/-- **A polar curve from the origin to infinity is closed in `ℂ ∖ {0}`.** If the radius `ρ` is
-continuous and monotone, tends to `0` at `-∞` and to `∞` at `∞`, then the closure of the polar
-curve `r = ρ(θ)` adds only the origin to it. -/
+/-- *A polar curve from the origin to infinity is closed in $`\mathbb{C} \setminus \{0\}`.* If the
+radius {lean}`ρ` is continuous and monotone, tends to $`0` at $`-\infty` and to $`\infty` at
+$`\infty`, then the closure of the polar curve $`r = \rho(\theta)` adds only the origin to it. -/
 theorem closure_range_polarCurve (hc : Continuous ρ) (hm : Monotone ρ)
     (h0 : Tendsto ρ atBot (𝓝 0)) (htop : Tendsto ρ atTop atTop) :
     closure (range (polarCurve ρ)) = insert 0 (range (polarCurve ρ)) := by

@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Complex.Conformal.Jordan.Approach
 public import TauCeti.Analysis.Complex.Conformal.UpperHalfPlane
 import TauCeti.Analysis.Complex.Conformal.Caratheodory
 import Mathlib.Topology.Separation.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Riemann map of a Jordan domain on the closed upper half-plane
@@ -22,10 +25,10 @@ upper-half-plane transport to that map.
 * TauCeti.exists_continuousOn_bijOn_upperHalfPlaneSet_of_isJordanCurve_frontier: the Riemann map
   of a Jordan domain, normalized to send infinity to a prescribed boundary point, as a continuous
   injection of the closed upper half-plane.
-* `TauCeti.exists_injective_forall_eq_of_surjOn_im_eq_zero`: distinct real prevertices of distinct
-  points of the image of the real line.
-* `TauCeti.exists_prevertices_of_isJordanCurve_frontier`: a Carathéodory map of a bounded Jordan
-  domain with real prevertices mapping to prescribed frontier points.
+* {forward}`TauCeti.exists_injective_forall_eq_of_surjOn_im_eq_zero`: distinct real prevertices of
+  distinct points of the image of the real line.
+* {forward}`TauCeti.exists_prevertices_of_isJordanCurve_frontier`: a Carathéodory map of a bounded
+  Jordan domain with real prevertices mapping to prescribed frontier points.
 
 ## References
 
@@ -61,8 +64,8 @@ theorem exists_continuousOn_bijOn_upperHalfPlaneSet_of_isJordanCurve_frontier {�
     (injOn_closedBall_of_isJordanCurve_frontier hgd hgΩ.injOn (himg ▸ hΩb) (himg ▸ hΩJ)
       hgc fun _ _ => rfl) himg hp
 
-/-- Real prevertices: if `f` maps the real line surjectively onto a set `T`, then distinct points
-`v i` of `T` are the images `f (a i)` of distinct real numbers `a i`. -/
+/-- Real prevertices: if {lean}`f` maps the real line surjectively onto a set {lean}`T`, then
+distinct points $`v(i)` of {lean}`T` are the images $`f(a(i))` of distinct real numbers $`a(i)`. -/
 theorem exists_injective_forall_eq_of_surjOn_im_eq_zero {ι : Type*} {f : ℂ → ℂ} {T : Set ℂ}
     (hf : SurjOn f {z : ℂ | z.im = 0} T) {v : ι → ℂ} (hv : Injective v) (hvT : ∀ i, v i ∈ T) :
     ∃ a : ι → ℝ, Injective a ∧ ∀ i, f (a i) = v i := by
@@ -75,8 +78,8 @@ theorem exists_injective_forall_eq_of_surjOn_im_eq_zero {ι : Type*} {f : ℂ �
     hfa⟩
 
 /-- A Carathéodory map of the upper half-plane onto a bounded Jordan domain, sending infinity
-to a frontier point `p` distinct from the specified points `v i`, together with real prevertices
-`a i` mapping to those frontier points. -/
+to a frontier point $`p` distinct from the specified points $`v(i)`, together with real prevertices
+$`a(i)` mapping to those frontier points. -/
 theorem exists_prevertices_of_isJordanCurve_frontier
     {ι : Type*} [Finite ι]
     {U : Set ℂ} (hUo : IsOpen U) (hUc : IsConnected U) (hUb : IsBounded U)

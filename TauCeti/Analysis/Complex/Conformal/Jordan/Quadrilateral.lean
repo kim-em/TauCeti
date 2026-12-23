@@ -12,36 +12,43 @@ import TauCeti.Analysis.Complex.Conformal.Jordan.Schoenflies
 import TauCeti.Topology.Homeomorph.SetCongr
 import TauCeti.Topology.Homotopy.Cube.BoundaryGluing
 import TauCeti.Topology.Homotopy.Cube.Radius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Four-sided Jordan domains in the plane
 
-Four injective paths `top : Path a b`, `bot : Path c d`, `left : Path a c`, and
-`right : Path b d` in `ℂ` whose opposite edges are disjoint and whose adjacent edges meet only at
-their shared corners form a Jordan curve, and the closed domain `filledHull C` they enclose is
-homeomorphic to the unit square `I × I` by a homeomorphism restricting to the four given paths
-along the four sides (`TauCeti.exists_homeomorph_unitInterval_prod_filledHull`).
+Four injective paths $`\operatorname{top}`, a {name}`Path` from $`a` to $`b`, $`\operatorname{bot}`,
+a {name}`Path` from $`c` to $`d`, $`\operatorname{left}`, a {name}`Path` from $`a` to $`c`, and
+$`\operatorname{right}`, a {name}`Path` from $`b` to $`d` in $`\mathbb{C}` whose opposite edges are
+disjoint and whose adjacent edges meet only at their shared corners form a Jordan curve, and the
+closed domain $`\operatorname{filledHull}(C)` they enclose is homeomorphic to the unit square
+$`I \times I` by a homeomorphism restricting to the four given paths along the four sides
+({forward}`TauCeti.exists_homeomorph_unitInterval_prod_filledHull`).
 
 ## The argument
 
-The square-to-disc homeomorphism `TauCeti.squareHomeomorphClosedBall` identifies `I × I` with
-`closedBall (0 : ℂ) 1`, carrying the boundary `TauCeti.squareBoundary` onto the unit circle
-`sphere (0 : ℂ) 1` (`TauCeti.norm_squareHomeomorphClosedBall_eq_one_iff`). Gluing the four paths
-along the four closed sides of `I × I` (`TauCeti.exists_homeomorph_squareBoundary`) gives a
-homeomorphism from `TauCeti.squareBoundary` onto `C`. Transferring to `sphere (0 : ℂ) 1`
-supplies the boundary data for the prescribed-boundary Schoenflies theorem
-(`Homeomorph.exists_homeomorph_sphere_eq`), whose extension restricts to the required homeomorphism
-`I × I ≃ₜ filledHull C`.
+The square-to-disc homeomorphism {name}`TauCeti.squareHomeomorphClosedBall` identifies $`I \times I`
+with $`\operatorname{closedBall}(0 : \mathbb{C}, 1)`, carrying the boundary
+{name}`TauCeti.squareBoundary` onto the unit circle $`\operatorname{sphere}(0 : \mathbb{C}, 1)`
+({name}`TauCeti.norm_squareHomeomorphClosedBall_eq_one_iff`). Gluing the four paths along the four
+closed sides of $`I \times I` ({name}`TauCeti.exists_homeomorph_squareBoundary`) gives a
+homeomorphism from {name}`TauCeti.squareBoundary` onto $`C`. Transferring to
+$`\operatorname{sphere}(0 : \mathbb{C}, 1)` supplies the boundary data for the prescribed-boundary
+Schoenflies theorem ({name}`Homeomorph.exists_homeomorph_sphere_eq`), whose extension restricts to
+the required homeomorphism $`I \times I \simeq_{t} \operatorname{filledHull}(C)`.
 
 ## Main results
 
-* `TauCeti.exists_homeomorph_unitInterval_prod_filledHull`: a four-sided Jordan domain in `ℂ` is
-  homeomorphic to `I × I` with prescribed boundary paths along the four sides.
+* {forward}`TauCeti.exists_homeomorph_unitInterval_prod_filledHull`: a four-sided Jordan domain in
+  $`\mathbb{C}` is homeomorphic to $`I \times I` with prescribed boundary paths along the four
+  sides.
 
 ## References
 
-* A. Schoenflies, *Beiträge zur Theorie der Punktmengen. III*, Math. Ann. 62 (1906), 286–328.
-* E. E. Moise, *Geometric Topology in Dimensions 2 and 3*, Springer GTM 47 (1977), Chapter 10.
+* A. Schoenflies, _Beiträge zur Theorie der Punktmengen. III_, Math. Ann. 62 (1906), 286–328.
+* E. E. Moise, _Geometric Topology in Dimensions 2 and 3_, Springer GTM 47 (1977), Chapter 10.
 -/
 
 public section
@@ -52,11 +59,12 @@ open Function Metric Set Topology unitInterval
 
 namespace TauCeti
 
-/-- **Four-sided Jordan domains are homeomorphic to the unit square.** Given four injective paths
-`top : Path a b`, `bot : Path c d`, `left : Path a c`, and `right : Path b d` in `ℂ` whose opposite
-edges are disjoint and whose adjacent edges meet only at their shared endpoints, the union of their
-ranges is a Jordan curve, and there is a homeomorphism from `I × I` onto its filled hull restricting
-to `top`, `bot`, `left`, and `right` along the four sides of the square. -/
+/-- *Four-sided Jordan domains are homeomorphic to the unit square.* Given four injective paths
+{lean}`top : Path a b`, {lean}`bot : Path c d`, {lean}`left : Path a c`, and
+{lean}`right : Path b d` in $`\mathbb{C}` whose opposite edges are disjoint and whose adjacent edges
+meet only at their shared endpoints, the union of their ranges is a Jordan curve, and there is a
+homeomorphism from $`I \times I` onto its filled hull restricting to {lean}`top`, {lean}`bot`,
+{lean}`left`, and {lean}`right` along the four sides of the square. -/
 theorem exists_homeomorph_unitInterval_prod_filledHull {a b c d : ℂ}
     {top : Path a b} {bot : Path c d} {left : Path a c} {right : Path b d}
     (htop : Injective top) (hbot : Injective bot)

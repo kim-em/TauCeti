@@ -6,24 +6,30 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Complex.Conformal.Poincare.MetricSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disc automorphisms as Poincaré isometric equivalences
 
-This file bundles the standard automorphisms of the complex unit disc as isometric
-equivalences of `PoincareDisc`. The underlying distance-preservation results are proved in
-`Poincare/MetricSpace.lean`; the bundled form records both the isometry and the inverse and is
-therefore the natural API for the automorphism group acting on the Poincaré disc.
+This file bundles the standard automorphisms of the complex unit disc as isometric equivalences of
+{forward_lean (ns := TauCeti.PoincareDisc)}`PoincareDisc`. The underlying distance-preservation
+results are proved in {module}`TauCeti.Analysis.Complex.Conformal.Poincare.MetricSpace`; the bundled
+form records both the isometry and the inverse and is therefore the natural API for the automorphism
+group acting on the Poincaré disc.
 
 The main constructions are:
 
-* `PoincareDisc.isometryEquivOfHyperbolicDistEq`, which transports any
-  hyperbolic-distance-preserving equivalence of `Complex.UnitDisc`;
-* `PoincareDisc.unitDiscMoebiusIsometryEquiv`, for the automorphism sending `a` to zero;
-* `PoincareDisc.unitDiscStandardAutomorphismIsometryEquiv`, for
-  `z ↦ u * (z - a) / (1 - conj a * z)`;
-* `PoincareDisc.starIsometryEquiv`, for the conjugation `z ↦ conj z`, which is a Poincaré
-  isometry without being a disc automorphism: it is the orientation-reversing symmetry.
+* {forward (full := TauCeti.PoincareDisc.isometryEquivOfHyperbolicDistEq)}`PoincareDisc.isometryEquivOfHyperbolicDistEq`,
+  which transports any hyperbolic-distance-preserving equivalence of {name}`Complex.UnitDisc`;
+* {forward (full := TauCeti.PoincareDisc.unitDiscMoebiusIsometryEquiv)}`PoincareDisc.unitDiscMoebiusIsometryEquiv`,
+  for the automorphism sending $`a` to zero;
+* {forward (full := TauCeti.PoincareDisc.unitDiscStandardAutomorphismIsometryEquiv)}`PoincareDisc.unitDiscStandardAutomorphismIsometryEquiv`,
+  for $`z \mapsto u (z - a) / (1 - \overline{a} z)`;
+* {forward (full := TauCeti.PoincareDisc.starIsometryEquiv)}`PoincareDisc.starIsometryEquiv`, for
+  the conjugation $`z \mapsto \overline{z}`, which is a Poincaré isometry without being a disc
+  automorphism: it is the orientation-reversing symmetry.
 
 This file reuses Tau Ceti's disc-automorphism and hyperbolic-distance invariance
 API.
@@ -71,7 +77,7 @@ lemma isometryEquivOfHyperbolicDistEq_symm (e : Complex.UnitDisc ≃ Complex.Uni
   ext z
   rfl
 
-/-- The standard disc automorphism with rotation `u` and center `a` as an isometric
+/-- The standard disc automorphism with rotation {lean}`u` and center {lean}`a` as an isometric
 equivalence of the Poincaré disc. -/
 noncomputable def unitDiscStandardAutomorphismIsometryEquiv
     (u : Circle) (a : Complex.UnitDisc) : PoincareDisc ≃ᵢ PoincareDisc :=
@@ -103,15 +109,15 @@ lemma unitDiscStandardAutomorphismIsometryEquiv_symm_apply
 
 /-- Complex conjugation as an isometric equivalence of the Poincaré disc. It is not a disc
 automorphism, being orientation-reversing rather than holomorphic, but it does preserve the
-hyperbolic distance (`TauCeti.hyperbolicDist_conj`); together with the standard automorphisms it
-exhausts the Poincaré isometries. -/
+hyperbolic distance ({name}`TauCeti.hyperbolicDist_conj`); together with the standard automorphisms
+it exhausts the Poincaré isometries. -/
 noncomputable def starIsometryEquiv : PoincareDisc ≃ᵢ PoincareDisc :=
   isometryEquivOfHyperbolicDistEq (star_involutive.toPerm star) fun z w => by
     -- `Complex.UnitDisc.coe_star` turns the coerced `star` into `conj`, and conjugation is a
     -- hyperbolic isometry by `TauCeti.hyperbolicDist_conj`.
     simp
 
-/-- The conjugation isometry of the Poincaré disc acts by `star` on the underlying disc. -/
+/-- The conjugation isometry of the Poincaré disc acts by {name}`star` on the underlying disc. -/
 @[simp]
 lemma starIsometryEquiv_apply (z : PoincareDisc) :
     starIsometryEquiv z = Complex.UnitDisc.toPoincare (star (toUnitDisc z)) :=
@@ -127,7 +133,7 @@ lemma starIsometryEquiv_symm : starIsometryEquiv.symm = starIsometryEquiv := by
   rw [starIsometryEquiv.apply_symm_apply, starIsometryEquiv_apply, starIsometryEquiv_apply,
     toUnitDisc_toPoincare, star_star, toPoincare_toUnitDisc]
 
-/-- The disc Moebius automorphism centred at `a` as an isometric equivalence of the Poincaré
+/-- The disc Moebius automorphism centred at {lean}`a` as an isometric equivalence of the Poincaré
 disc. -/
 noncomputable def unitDiscMoebiusIsometryEquiv (a : Complex.UnitDisc) :
     PoincareDisc ≃ᵢ PoincareDisc :=
@@ -142,7 +148,8 @@ lemma unitDiscMoebiusIsometryEquiv_apply (a : Complex.UnitDisc) (z : PoincareDis
     unitDiscStandardAutomorphismIsometryEquiv_apply]
   rw [unitDiscStandardAutomorphismEquiv_one, unitDiscMoebiusEquiv_apply]
 
-/-- The inverse of the Moebius Poincaré isometry centred at `a` is the one centred at `-a`. -/
+/-- The inverse of the Moebius Poincaré isometry centred at {lean}`a` is the one centred at $`-a`.
+-/
 @[simp]
 lemma unitDiscMoebiusIsometryEquiv_symm (a : Complex.UnitDisc) :
     (unitDiscMoebiusIsometryEquiv a).symm = unitDiscMoebiusIsometryEquiv (-a) := by

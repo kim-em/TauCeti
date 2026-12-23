@@ -9,37 +9,41 @@ public import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 public import Mathlib.Analysis.Calculus.BumpFunction.Normed
 public import TauCeti.Analysis.CompletelyMonotone.FiniteDifference.Basic
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smoothing a finite-difference completely monotone function
 
-`TauCeti.IsDifferenceCompletelyMonotone.isCompletelyMonotone` upgrades the finite-difference sign
-condition to genuine complete monotonicity, but only for a function that is already `C^∞`. This
-file supplies the missing smoothing step without imposing any regularity beyond the difference
-condition itself.
+{name}`TauCeti.IsDifferenceCompletelyMonotone.isCompletelyMonotone` upgrades the finite-difference
+sign condition to genuine complete monotonicity, but only for a function that is already
+$`C^{\infty}`. This file supplies the missing smoothing step without imposing any regularity beyond
+the difference condition itself.
 
-Averaging `f` against a smooth probability density supported in `(-ε, 0)`,
-`g t = ∫ ψ s · f (t - s) ds`,
-only ever evaluates `f` on `[t, t + ε]`, so on `[0, ∞)` it never leaves the half-line where the
-hypothesis lives. The average is `C^∞` because it is a convolution with a smooth compactly
-supported kernel, and every mixed forward difference of `g` is the same average of the
-corresponding difference of `f`, so the sign condition passes to `g` verbatim. Since `f` is
-nonincreasing, `g` is squeezed between `f (· + ε)` and `f`, by the general kernel-average bound
-`TauCeti.MeasureTheory.integral_kernel_mem_Icc_of_antitoneOn`.
+Averaging $`f` against a smooth probability density supported in $`(-\varepsilon, 0)`,
+$`g(t) = \int \psi(s) \cdot f(t - s)\, ds`, only ever evaluates $`f` on $`[t, t + \varepsilon]`, so
+on $`[0, \infty)` it never leaves the half-line where the hypothesis lives. The average is
+$`C^{\infty}` because it is a convolution with a smooth compactly supported kernel, and every mixed
+forward difference of $`g` is the same average of the corresponding difference of $`f`, so the sign
+condition passes to $`g` verbatim. Since $`f` is nonincreasing, $`g` is squeezed between
+$`f (\cdot + \varepsilon)` and $`f`, by the general kernel-average bound
+{name}`TauCeti.MeasureTheory.integral_kernel_mem_Icc_of_antitoneOn`.
 
 The outcome,
-`TauCeti.IsDifferenceCompletelyMonotone.exists_isCompletelyMonotone_between_shift`, is a completely
-monotone `g` with `f (t + ε) ≤ g t ≤ f t` on `[0, ∞)`.
+{forward}`TauCeti.IsDifferenceCompletelyMonotone.exists_isCompletelyMonotone_between_shift`, is a
+completely monotone $`g` with $`f (t + \varepsilon) \le g t \le f t` on $`[0, \infty)`.
 
 ## Main declarations
 
-* `TauCeti.IsDifferenceCompletelyMonotone.exists_isCompletelyMonotone_between_shift`: a function
-  that is completely monotone in the finite-difference sense is squeezed between the shift
-  `f (· + ε)` and `f` by a completely monotone function, for every `ε > 0`.
+* {forward}`TauCeti.IsDifferenceCompletelyMonotone.exists_isCompletelyMonotone_between_shift`: a
+  function that is completely monotone in the finite-difference sense is squeezed between the shift
+  $`f (\cdot + \varepsilon)` and $`f` by a completely monotone function, for every
+  $`\varepsilon > 0`.
 
 ## References
 
-* D. V. Widder, *The Laplace Transform* (Princeton, 1941), Chapter IV.
+* D. V. Widder, _The Laplace Transform_ (Princeton, 1941), Chapter IV.
 -/
 
 public section
@@ -111,14 +115,14 @@ private theorem isDifferenceCompletelyMonotone_integral_kernel {ψ : ℝ → ℝ
     rw [key]
     exact mul_nonneg (hψ0 s) hsign
 
-/-- **Smoothing a finite-difference completely monotone function.** If all mixed forward
-differences of `f` with nonnegative steps alternate in sign on `[0, ∞)`, then for every `ε > 0`
-there is a genuinely completely monotone `g` with
-`f (t + ε) ≤ g t ≤ f t` for `t ≥ 0`.
+/-- *Smoothing a finite-difference completely monotone function.* If all mixed forward differences
+of {lean}`f` with nonnegative steps alternate in sign on $`[0, \infty)`, then for every
+$`\varepsilon > 0` there is a genuinely completely monotone $`g` with
+$`f (t + \varepsilon) \le g t \le f t` for $`t \ge 0`.
 
-The function `g` is the average of `f` against a smooth probability density supported in
-`(-ε, 0)`; smoothness comes from the convolution, the sign condition is inherited pointwise, and
-the two-sided bound is monotonicity of `f`. -/
+The function $`g` is the average of {lean}`f` against a smooth probability density supported in
+$`(-\varepsilon, 0)`; smoothness comes from the convolution, the sign condition is inherited
+pointwise, and the two-sided bound is monotonicity of {lean}`f`. -/
 theorem IsDifferenceCompletelyMonotone.exists_isCompletelyMonotone_between_shift
     (hf : IsDifferenceCompletelyMonotone f) {ε : ℝ} (hε : 0 < ε) :
     ∃ g : ℝ → ℝ, IsCompletelyMonotone g ∧ ∀ t : ℝ, 0 ≤ t → f (t + ε) ≤ g t ∧ g t ≤ f t := by

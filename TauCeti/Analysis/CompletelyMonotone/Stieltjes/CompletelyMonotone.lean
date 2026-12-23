@@ -9,34 +9,38 @@ public import TauCeti.Analysis.CompletelyMonotone.Power
 public import TauCeti.Analysis.CompletelyMonotone.Stieltjes.Basic
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.Calculus.Deriv.ZPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stieltjes functions are completely monotone
 
 A Stieltjes representation is a nonnegative combination of a reciprocal, a constant, and an
 integral of shifted reciprocals.  This file proves that every such representation is completely
-monotone on `(0, ∞)`.  The open half-line is essential: the singular coefficient `a / t`, and
+monotone on $`(0, \infty)`.  The open half-line is essential: the singular coefficient $`a / t`, and
 more generally an infinite representing measure, need not admit a finite value or derivatives at
 the origin.
 
-The proof differentiates the integral under the integral sign.  Its `n`-th derivative has kernel
-`(-1)ⁿ n! (t + x)⁻ⁿ⁻¹`.  On a neighborhood of a positive parameter, every such kernel is
-dominated by a constant multiple of the defining Stieltjes weight `(1 + x)⁻¹`; thus the sharp
-integrability hypothesis in `RepresentsStieltjes` suffices at every derivative order.
+The proof differentiates the integral under the integral sign. Its $`n`-th derivative has kernel
+$`(-1)^n n! (t + x)^{-n-1}`. On a neighborhood of a positive parameter, every such kernel is
+dominated by a constant multiple of the defining Stieltjes weight $`(1 + x)^{-1}`; thus the sharp
+integrability hypothesis in {forward_lean (ns := TauCeti.RepresentsStieltjes)}`RepresentsStieltjes`
+suffices at every derivative order.
 
 ## Main declarations
 
-* `TauCeti.integrable_zpow_neg_one_sub_add`: all derivative-order Stieltjes kernels are
+* {forward}`TauCeti.integrable_zpow_neg_one_sub_add`: all derivative-order Stieltjes kernels are
   integrable at positive parameters.
-* `TauCeti.iteratedDeriv_integral_inv_add`: the derivative formula for the integral term.
-* `TauCeti.isCompletelyMonotoneOnIoi_integral_inv_add`: a Stieltjes integral is completely
-  monotone on `(0, ∞)`.
-* `TauCeti.IsStieltjesFunction.isCompletelyMonotoneOnIoi`: every Stieltjes function is completely
-  monotone on `(0, ∞)`.
+* {forward}`TauCeti.iteratedDeriv_integral_inv_add`: the derivative formula for the integral term.
+* {forward}`TauCeti.isCompletelyMonotoneOnIoi_integral_inv_add`: a Stieltjes integral is completely
+  monotone on $`(0, \infty)`.
+* {forward}`TauCeti.IsStieltjesFunction.isCompletelyMonotoneOnIoi`: every Stieltjes function is
+  completely monotone on $`(0, \infty)`.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*,
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_,
   2nd ed., Theorem 2.2.
 -/
 
@@ -51,7 +55,7 @@ namespace TauCeti
 
 variable {μ : Measure ℝ≥0}
 
-/-- The kernel obtained after differentiating a shifted reciprocal `n` times. -/
+/-- The kernel obtained after differentiating a shifted reciprocal {lean}`n` times. -/
 private def stieltjesDerivKernel (n : ℕ) (t : ℝ) (x : ℝ≥0) : ℝ :=
   (-1 : ℝ) ^ n * n.factorial * (t + (x : ℝ)) ^ (-1 - (n : ℤ))
 
@@ -137,7 +141,7 @@ private lemma norm_stieltjesDerivKernel_le (n : ℕ) (x : ℝ≥0) {r t : ℝ}
     abs_of_pos (zpow_pos htx _), abs_of_pos (zpow_pos hrx _)]
   exact mul_le_mul_of_nonneg_left hbase (mul_nonneg (abs_nonneg _) (abs_nonneg _))
 
-/-- The integral of the kernel obtained after `n` differentiations. -/
+/-- The integral of the kernel obtained after {lean}`n` differentiations. -/
 private def stieltjesDerivIntegral (μ : Measure ℝ≥0) (n : ℕ) (t : ℝ) : ℝ :=
   ∫ x, stieltjesDerivKernel n t x ∂μ
 
@@ -207,8 +211,8 @@ private lemma iteratedDeriv_stieltjesDerivIntegral_zero
       rw [iteratedDeriv_succ, heq.deriv_eq,
         deriv_stieltjesDerivIntegral hμ n ht, Nat.add_comm n 1]
 
-/-- The `n`-th derivative of a Stieltjes integral is the integral of
-`(-1)ⁿ n! (t + x)⁻ⁿ⁻¹` at every positive parameter. -/
+/-- The {lean}`n`-th derivative of a Stieltjes integral is the integral of
+$`(-1)^n n! (t + x)^{-n-1}` at every positive parameter. -/
 theorem iteratedDeriv_integral_inv_add (hμ : Integrable stieltjesWeight μ) (n : ℕ)
     {t : ℝ} (ht : 0 < t) :
     iteratedDeriv n (fun u : ℝ => ∫ x : ℝ≥0, (u + (x : ℝ))⁻¹ ∂μ) t =
@@ -221,7 +225,7 @@ theorem iteratedDeriv_integral_inv_add (hμ : Integrable stieltjesWeight μ) (n 
       (fun x : ℝ≥0 => (t + (x : ℝ)) ^ (-1 - (n : ℤ)))
 
 /-- Integrating the shifted reciprocal kernels against a measure satisfying the Stieltjes
-weight condition gives a function completely monotone on `(0, ∞)`. -/
+weight condition gives a function completely monotone on $`(0, \infty)`. -/
 theorem isCompletelyMonotoneOnIoi_integral_inv_add
     (hμ : Integrable stieltjesWeight μ) :
     IsCompletelyMonotoneOnIoi fun t : ℝ => ∫ x : ℝ≥0, (t + (x : ℝ))⁻¹ ∂μ := by
@@ -242,7 +246,7 @@ namespace RepresentsStieltjes
 
 variable {a b : ℝ≥0} {f : ℝ → ℝ}
 
-/-- A function with a Stieltjes representation is completely monotone on `(0, ∞)`. -/
+/-- A function with a Stieltjes representation is completely monotone on $`(0, \infty)`. -/
 lemma isCompletelyMonotoneOnIoi (h : RepresentsStieltjes μ a b f) :
     IsCompletelyMonotoneOnIoi f := by
   have ha : IsCompletelyMonotoneOnIoi fun t : ℝ => (a : ℝ) / t := by
@@ -262,7 +266,7 @@ namespace IsStieltjesFunction
 
 variable {f : ℝ → ℝ}
 
-/-- Every Stieltjes function is completely monotone on `(0, ∞)`. -/
+/-- Every Stieltjes function is completely monotone on $`(0, \infty)`. -/
 @[grind =>]
 lemma isCompletelyMonotoneOnIoi (hf : IsStieltjesFunction f) :
     IsCompletelyMonotoneOnIoi f := by

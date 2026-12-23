@@ -12,44 +12,55 @@ import Mathlib.Analysis.Complex.AbsMax
 import Mathlib.Analysis.Complex.OpenMapping
 import TauCeti.Analysis.Complex.Annulus.Basic
 import TauCeti.Topology.MetricSpace.Pseudo.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel and adjoint kernel of the Cauchy–Riemann operator on the annulus with real boundary values
 
-Let `0 < r₁ < r₂` and let `A = closedBall 0 r₂ \ ball 0 r₁` be the closed annulus, with open
-interior `ball 0 r₂ \ closedBall 0 r₁` and boundary circles `sphere 0 r₁` and `sphere 0 r₂`.
-This file computes the kernel and the adjoint kernel of the Cauchy–Riemann operator
-`D = ∂/∂(conj z)` on the trivial line bundle `ℂ` over `A`, with the totally real boundary
-condition `ℝ` on both circles. These are the two counts in the annulus example of the
-Riemann–Roch theorem for bordered Riemann surfaces (McDuff–Salamon, *J-holomorphic curves and
-symplectic topology*, Theorem C.1.10): there `χ(A) = 0` and `μ(ℂ, ℝ) = 0`, so the index is `0`,
-with kernel and cokernel both of real dimension `1`.
+Let $`0 < r_1 < r_2` and let
+$`A = \operatorname{closedBall}(0, r_2) \setminus \operatorname{ball}(0, r_1)` be the closed
+annulus, with open interior
+$`\operatorname{ball}(0, r_2) \setminus \operatorname{closedBall}(0, r_1)` and boundary circles
+$`\operatorname{sphere}(0, r_1)` and $`\operatorname{sphere}(0, r_2)`. This file computes the kernel
+and the adjoint kernel of the Cauchy–Riemann operator
+$`D = \partial/\partial(\operatorname{conj}(z))` on the trivial line bundle $`\mathbb{C}` over $`A`,
+with the totally real boundary condition $`\mathbb{R}` on both circles. These are the two counts in
+the annulus example of the Riemann–Roch theorem for bordered Riemann surfaces (McDuff–Salamon,
+*J-holomorphic curves and symplectic topology*, Theorem C.1.10): there $`\chi(A) = 0` and
+$`\mu(\mathbb{C}, \mathbb{R}) = 0`, so the index is $`0`, with kernel and cokernel both of real
+dimension $`1`.
 
-* Kernel. A function `f` that is holomorphic on the open annulus, continuous on `A` and real on
-  both circles is a real constant on `A`
-  (`TauCeti.Complex.exists_eq_ofReal_of_im_eq_zero_on_annulus_boundary`). The maximum modulus
-  principle applied to `exp (± i f)`, whose modulus is `exp (∓ im f)`, forces `im f = 0` on `A`,
-  and the open mapping theorem then makes `f` constant on the connected open annulus.
-* Adjoint kernel. A `(0,1)`-form `η = conj g d(conj z)` satisfies the adjoint boundary condition
-  `η(∂_θ) ∈ ℝ` on both circles exactly when `i z g z` is real there, because
-  `d(conj z)(∂_θ) = conj (i z)`. Applying the kernel computation to `i z g z` shows that `g`
-  is a real multiple of `(i z)⁻¹` on `A`
-  (`TauCeti.Complex.exists_eq_mul_inv_of_im_I_mul_eq_zero_on_annulus_boundary`).
+* Kernel. A function $`f` that is holomorphic on the open annulus, continuous on $`A` and real on
+  both circles is a real constant on $`A`
+  ({forward}`TauCeti.Complex.exists_eq_ofReal_of_im_eq_zero_on_annulus_boundary`). The maximum
+  modulus principle applied to $`\exp(\pm i(f))`, whose modulus is $`\exp(\mp im f)`, forces
+  $`\operatorname{im} f = 0` on $`A`, and the open mapping theorem then makes $`f` constant on the
+  connected open annulus.
+* Adjoint kernel. A $`(0,1)`-form $`\eta = \operatorname{conj}(g)\, d(\operatorname{conj}(z))`
+  satisfies the adjoint boundary condition $`\eta(\partial_\theta) \in \mathbb{R}` on both circles
+  exactly when $`i z g(z)` is real there, because
+  $`d(\operatorname{conj}(z))(\partial_\theta) = \operatorname{conj}(i z)`. Applying the kernel
+  computation to $`i z g(z)` shows that $`g` is a real multiple of $`(i z)^{-1}` on $`A`
+  ({forward}`TauCeti.Complex.exists_eq_mul_inv_of_im_I_mul_eq_zero_on_annulus_boundary`).
 
-Restricting to `A`, both spaces are real lines
-(`TauCeti.Complex.finrank_annulusRealBoundaryKernel`,
-`TauCeti.Complex.finrank_annulusRealBoundaryAdjointKernel`), and the difference of their
-dimensions is `0 = χ(A) + μ(ℂ, ℝ)` (`TauCeti.Complex.annulusRealBoundary_index_eq_zero`).
+Restricting to $`A`, both spaces are real lines
+({forward}`TauCeti.Complex.finrank_annulusRealBoundaryKernel`,
+{forward}`TauCeti.Complex.finrank_annulusRealBoundaryAdjointKernel`), and the difference of their
+dimensions is $`0 = \chi(A) + \mu(\mathbb{C}, \mathbb{R})`
+({forward}`TauCeti.Complex.annulusRealBoundary_index_eq_zero`).
 
 ## Main definitions
 
-* `TauCeti.Complex.realBoundaryHolomorphic r₁ r₂`: the real subspace of functions `ℂ → ℂ`
-  holomorphic on the open annulus, continuous on the closed annulus and real on both circles.
-* `TauCeti.Complex.realBoundaryAdjointHolomorphic r₁ r₂`: the same, with `i z g z` real on
-  both circles in place of `g`.
-* `TauCeti.Complex.annulusRealBoundaryKernel r₁ r₂`,
-  `TauCeti.Complex.annulusRealBoundaryAdjointKernel r₁ r₂`: their restrictions to the closed
-  annulus.
+* {forward_lean}`TauCeti.Complex.realBoundaryHolomorphic r₁ r₂`: the real subspace of functions
+  $`\mathbb{C} \to \mathbb{C}` holomorphic on the open annulus, continuous on the closed annulus and
+  real on both circles.
+* {forward_lean}`TauCeti.Complex.realBoundaryAdjointHolomorphic r₁ r₂`: the same, with $`i z g(z)`
+  real on both circles in place of $`g`.
+* {forward_lean}`TauCeti.Complex.annulusRealBoundaryKernel r₁ r₂`,
+  {forward_lean}`TauCeti.Complex.annulusRealBoundaryAdjointKernel r₁ r₂`: their restrictions to the
+  closed annulus.
 -/
 
 public section
@@ -58,9 +69,9 @@ open Complex Set Metric Module
 
 namespace TauCeti.Complex
 
-/-- If `f` is holomorphic on the open annulus, continuous on the closed annulus and real on both
-boundary circles, then its imaginary part is nonnegative on the closed annulus. This is the
-maximum modulus principle for `exp (i f)`, whose modulus is `exp (-im f)`. -/
+/-- If {lean}`f` is holomorphic on the open annulus, continuous on the closed annulus and real on
+both boundary circles, then its imaginary part is nonnegative on the closed annulus. This is the
+maximum modulus principle for $`\exp(i(f))`, whose modulus is {forward_lean}`exp (-im f)`. -/
 private theorem im_nonneg_of_im_eq_zero_on_annulus_boundary {r₁ r₂ : ℝ} (hr₁ : 0 ≤ r₁)
     (h : r₁ < r₂) {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f (ball 0 r₂ \ closedBall 0 r₁))
     (hfc : ContinuousOn f (closedBall 0 r₂ \ ball 0 r₁))
@@ -83,9 +94,10 @@ private theorem im_nonneg_of_im_eq_zero_on_annulus_boundary {r₁ r₂ : ℝ} (h
   rw [hnorm, Real.exp_le_one_iff] at hle
   linarith
 
-/-- **Kernel of the Cauchy–Riemann operator on the annulus with real boundary values.** If `f`
-is holomorphic on the open annulus `ball 0 r₂ \ closedBall 0 r₁`, continuous on the closed
-annulus and real on both boundary circles, then `f` is a real constant on the closed annulus. -/
+/-- *Kernel of the Cauchy–Riemann operator on the annulus with real boundary values.* If {lean}`f`
+is holomorphic on the open annulus {lean}`ball 0 r₂ \ closedBall 0 r₁`, continuous on the closed
+annulus and real on both boundary circles, then {lean}`f` is a real constant on the closed annulus.
+-/
 theorem exists_eq_ofReal_of_im_eq_zero_on_annulus_boundary {r₁ r₂ : ℝ} (hr₁ : 0 ≤ r₁)
     (h : r₁ < r₂) {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f (ball 0 r₂ \ closedBall 0 r₁))
     (hfc : ContinuousOn f (closedBall 0 r₂ \ ball 0 r₁))
@@ -120,10 +132,11 @@ theorem exists_eq_ofReal_of_im_eq_zero_on_annulus_boundary {r₁ r₂ : ℝ} (hr
   refine Complex.ext (by simp) ?_
   rw [ofReal_im, ← hw _ hz₀, him _ (hUA hz₀)]
 
-/-- **Adjoint kernel of the Cauchy–Riemann operator on the annulus with real boundary
-values.** If `g` is holomorphic on the open annulus, continuous on the closed annulus, and
-`i z g z` is real on both boundary circles (the adjoint boundary condition for
-`η = conj g d(conj z)`), then `g` is a real multiple of `(i z)⁻¹` on the closed annulus. -/
+/-- *Adjoint kernel of the Cauchy–Riemann operator on the annulus with real boundary values.* If
+{lean}`g` is holomorphic on the open annulus, continuous on the closed annulus, and $`i z g(z)` is
+real on both boundary circles (the adjoint boundary condition for
+$`\eta = \operatorname{conj}(g)\, d(\operatorname{conj}(z))`), then {lean}`g` is a real multiple of
+$`(i z)^{-1}` on the closed annulus. -/
 theorem exists_eq_mul_inv_of_im_I_mul_eq_zero_on_annulus_boundary {r₁ r₂ : ℝ} (hr₁ : 0 < r₁)
     (h : r₁ < r₂) {g : ℂ → ℂ} (hg : DifferentiableOn ℂ g (ball 0 r₂ \ closedBall 0 r₁))
     (hgc : ContinuousOn g (closedBall 0 r₂ \ ball 0 r₁))
@@ -139,10 +152,11 @@ theorem exists_eq_mul_inv_of_im_I_mul_eq_zero_on_annulus_boundary {r₁ r₂ : �
   rw [eq_mul_inv_iff_mul_eq₀ (mul_ne_zero I_ne_zero hz0), ← hc z hz]
   ring
 
-/-- The real subspace of functions `ℂ → ℂ` that are holomorphic on the open annulus
-`ball 0 r₂ \ closedBall 0 r₁`, continuous on the closed annulus, and real on both boundary
-circles: before restriction to the annulus, the kernel of `∂/∂(conj z)` with the totally real
-boundary condition `ℝ`. -/
+/-- The real subspace of functions $`\mathbb{C} \to \mathbb{C}` that are holomorphic on the open
+annulus {lean}`ball 0 r₂ \ closedBall 0 r₁`, continuous on the closed annulus, and real on both
+boundary circles: before restriction to the annulus, the kernel of
+$`\partial/\partial(\operatorname{conj}(z))` with the totally real boundary condition $`\mathbb{R}`.
+-/
 noncomputable def realBoundaryHolomorphic (r₁ r₂ : ℝ) : Submodule ℝ (ℂ → ℂ) where
   carrier := {f | DifferentiableOn ℂ f (ball 0 r₂ \ closedBall 0 r₁) ∧
     ContinuousOn f (closedBall 0 r₂ \ ball 0 r₁) ∧
@@ -157,7 +171,7 @@ noncomputable def realBoundaryHolomorphic (r₁ r₂ : ℝ) : Submodule ℝ (ℂ
     exact ⟨hf.1.const_mul _, hf.2.1.const_mul _, fun z hz => by
       rw [im_ofReal_mul, hf.2.2 z hz, mul_zero]⟩
 
-/-- Membership in `realBoundaryHolomorphic` unfolds to its three defining conditions. -/
+/-- Membership in {name}`realBoundaryHolomorphic` unfolds to its three defining conditions. -/
 @[simp]
 theorem mem_realBoundaryHolomorphic {r₁ r₂ : ℝ} {f : ℂ → ℂ} :
     f ∈ realBoundaryHolomorphic r₁ r₂ ↔
@@ -166,10 +180,11 @@ theorem mem_realBoundaryHolomorphic {r₁ r₂ : ℝ} {f : ℂ → ℂ} :
           ∀ z ∈ sphere (0 : ℂ) r₁ ∪ sphere 0 r₂, (f z).im = 0 :=
   Iff.rfl
 
-/-- The real subspace of functions `g : ℂ → ℂ` that are holomorphic on the open annulus,
-continuous on the closed annulus, and satisfy the adjoint boundary condition that `i z g z` is
-real on both boundary circles: before restriction to the annulus, the kernel of the formal
-adjoint of `∂/∂(conj z)`, through `η = conj g d(conj z)`. -/
+/-- The real subspace of functions $`g : \mathbb{C} \to \mathbb{C}` that are holomorphic on the open
+annulus, continuous on the closed annulus, and satisfy the adjoint boundary condition that
+$`i z g(z)` is real on both boundary circles: before restriction to the annulus, the kernel of the
+formal adjoint of $`\partial/\partial(\operatorname{conj}(z))`, through
+$`\eta = \operatorname{conj}(g)\, d(\operatorname{conj}(z))`. -/
 noncomputable def realBoundaryAdjointHolomorphic (r₁ r₂ : ℝ) : Submodule ℝ (ℂ → ℂ) where
   carrier := {g | DifferentiableOn ℂ g (ball 0 r₂ \ closedBall 0 r₁) ∧
     ContinuousOn g (closedBall 0 r₂ \ ball 0 r₁) ∧
@@ -185,7 +200,8 @@ noncomputable def realBoundaryAdjointHolomorphic (r₁ r₂ : ℝ) : Submodule �
     exact ⟨hf.1.const_mul _, hf.2.1.const_mul _, fun z hz => by
       rw [mul_left_comm, im_ofReal_mul, hf.2.2 z hz, mul_zero]⟩
 
-/-- Membership in `realBoundaryAdjointHolomorphic` unfolds to its three defining conditions. -/
+/-- Membership in {name}`realBoundaryAdjointHolomorphic` unfolds to its three defining conditions.
+-/
 @[simp]
 theorem mem_realBoundaryAdjointHolomorphic {r₁ r₂ : ℝ} {g : ℂ → ℂ} :
     g ∈ realBoundaryAdjointHolomorphic r₁ r₂ ↔
@@ -194,22 +210,23 @@ theorem mem_realBoundaryAdjointHolomorphic {r₁ r₂ : ℝ} {g : ℂ → ℂ} :
           ∀ z ∈ sphere (0 : ℂ) r₁ ∪ sphere 0 r₂, (I * z * g z).im = 0 :=
   Iff.rfl
 
-/-- The kernel of the Cauchy–Riemann operator `∂/∂(conj z)` on the closed annulus with real
-boundary values on both circles: the restrictions to `closedBall 0 r₂ \ ball 0 r₁` of
-`realBoundaryHolomorphic r₁ r₂`. -/
+/-- The kernel of the Cauchy–Riemann operator $`\partial/\partial(\operatorname{conj}(z))` on the
+closed annulus with real boundary values on both circles: the restrictions to
+{lean}`closedBall 0 r₂ \ ball 0 r₁` of {lean}`realBoundaryHolomorphic r₁ r₂`. -/
 noncomputable def annulusRealBoundaryKernel (r₁ r₂ : ℝ) :
     Submodule ℝ (↥(closedBall (0 : ℂ) r₂ \ ball 0 r₁) → ℂ) :=
   (realBoundaryHolomorphic r₁ r₂).map (LinearMap.funLeft ℝ ℂ Subtype.val)
 
-/-- The kernel of the formal adjoint of the Cauchy–Riemann operator `∂/∂(conj z)` on the closed
-annulus with real boundary values on both circles: the restrictions to
-`closedBall 0 r₂ \ ball 0 r₁` of `realBoundaryAdjointHolomorphic r₁ r₂`. -/
+/-- The kernel of the formal adjoint of the Cauchy–Riemann operator
+$`\partial/\partial(\operatorname{conj}(z))` on the closed annulus with real boundary values on both
+circles: the restrictions to {lean}`closedBall 0 r₂ \ ball 0 r₁` of
+{lean}`realBoundaryAdjointHolomorphic r₁ r₂`. -/
 noncomputable def annulusRealBoundaryAdjointKernel (r₁ r₂ : ℝ) :
     Submodule ℝ (↥(closedBall (0 : ℂ) r₂ \ ball 0 r₁) → ℂ) :=
   (realBoundaryAdjointHolomorphic r₁ r₂).map (LinearMap.funLeft ℝ ℂ Subtype.val)
 
-/-- A function on the closed annulus lies in `annulusRealBoundaryKernel` exactly when it is the
-restriction of a function in `realBoundaryHolomorphic`. -/
+/-- A function on the closed annulus lies in {name}`annulusRealBoundaryKernel` exactly when it is
+the restriction of a function in {name}`realBoundaryHolomorphic`. -/
 theorem mem_annulusRealBoundaryKernel_iff {r₁ r₂ : ℝ}
     {f : ↥(closedBall (0 : ℂ) r₂ \ ball 0 r₁) → ℂ} :
     f ∈ annulusRealBoundaryKernel r₁ r₂ ↔
@@ -217,8 +234,8 @@ theorem mem_annulusRealBoundaryKernel_iff {r₁ r₂ : ℝ}
         ∀ z : ↥(closedBall (0 : ℂ) r₂ \ ball 0 r₁), F z = f z :=
   Submodule.mem_map.trans <| exists_congr fun _ => and_congr_right fun _ => funext_iff
 
-/-- A function on the closed annulus lies in `annulusRealBoundaryAdjointKernel` exactly when it
-is the restriction of a function in `realBoundaryAdjointHolomorphic`. -/
+/-- A function on the closed annulus lies in {name}`annulusRealBoundaryAdjointKernel` exactly when
+it is the restriction of a function in {name}`realBoundaryAdjointHolomorphic`. -/
 theorem mem_annulusRealBoundaryAdjointKernel_iff {r₁ r₂ : ℝ}
     {g : ↥(closedBall (0 : ℂ) r₂ \ ball 0 r₁) → ℂ} :
     g ∈ annulusRealBoundaryAdjointKernel r₁ r₂ ↔
@@ -238,7 +255,7 @@ theorem annulusRealBoundaryKernel_eq_span {r₁ r₂ : ℝ} (hr₁ : 0 ≤ r₁)
     exact ⟨differentiableOn_const 1, continuousOn_const, fun _ _ => one_im⟩
 
 /-- The annulus adjoint kernel with real boundary values is the real line spanned by
-`z ↦ (i z)⁻¹`. -/
+$`z \mapsto (i z)^{-1}`. -/
 theorem annulusRealBoundaryAdjointKernel_eq_span {r₁ r₂ : ℝ} (hr₁ : 0 < r₁) (h : r₁ < r₂) :
     annulusRealBoundaryAdjointKernel r₁ r₂ =
       ℝ ∙ fun z : ↥(closedBall (0 : ℂ) r₂ \ ball 0 r₁) => (I * z)⁻¹ := by
@@ -265,7 +282,7 @@ theorem annulusRealBoundaryAdjointKernel_eq_span {r₁ r₂ : ℝ} (hr₁ : 0 < 
         simp only [mem_sphere_zero_iff_norm, norm_zero] at hz <;> linarith
     rw [mul_inv_cancel₀ (mul_ne_zero I_ne_zero hz0), one_im]
 
-/-- The annulus kernel with real boundary values has real dimension `1`. -/
+/-- The annulus kernel with real boundary values has real dimension $`1`. -/
 theorem finrank_annulusRealBoundaryKernel {r₁ r₂ : ℝ} (hr₁ : 0 ≤ r₁) (h : r₁ < r₂) :
     finrank ℝ (annulusRealBoundaryKernel r₁ r₂) = 1 := by
   rw [annulusRealBoundaryKernel_eq_span hr₁ h]
@@ -276,7 +293,7 @@ theorem finrank_annulusRealBoundaryKernel {r₁ r₂ : ℝ} (hr₁ : 0 ≤ r₁)
     exact ⟨le_rfl, h.le⟩
   simpa using congrFun h0 ⟨_, hz⟩
 
-/-- The annulus adjoint kernel with real boundary values has real dimension `1`. -/
+/-- The annulus adjoint kernel with real boundary values has real dimension $`1`. -/
 theorem finrank_annulusRealBoundaryAdjointKernel {r₁ r₂ : ℝ} (hr₁ : 0 < r₁) (h : r₁ < r₂) :
     finrank ℝ (annulusRealBoundaryAdjointKernel r₁ r₂) = 1 := by
   rw [annulusRealBoundaryAdjointKernel_eq_span hr₁ h]
@@ -291,8 +308,8 @@ theorem finrank_annulusRealBoundaryAdjointKernel {r₁ r₂ : ℝ} (hr₁ : 0 < 
   exact hr₁.ne' this
 
 /-- The index of the Cauchy–Riemann operator on the annulus with real boundary values on both
-circles is `0`, the value `χ + μ = 0 + 0` predicted by Riemann–Roch: kernel and adjoint kernel
-are both real lines. -/
+circles is $`0`, the value $`\chi + \mu = 0 + 0` predicted by Riemann–Roch: kernel and adjoint
+kernel are both real lines. -/
 theorem annulusRealBoundary_index_eq_zero {r₁ r₂ : ℝ} (hr₁ : 0 < r₁) (h : r₁ < r₂) :
     (finrank ℝ (annulusRealBoundaryKernel r₁ r₂) : ℤ) -
       finrank ℝ (annulusRealBoundaryAdjointKernel r₁ r₂) = 0 := by

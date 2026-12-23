@@ -24,86 +24,99 @@ import TauCeti.Analysis.Complex.Beltrami.Transition
 import TauCeti.Analysis.Complex.Conformal.Moebius
 import TauCeti.Geometry.Symplectic.Complex.Module.Conjugacy
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isothermal charts for planar almost complex structures
 
-Let `J` be a field of almost complex structures on the plane, tame near a point `c`, whose scalar
-Beltrami coefficient `μ` is `α`-Hölder near `c` for some `0 < α < 1`. This file proves that `c`
-has an *isothermal chart*: a `C¹` open partial homeomorphism `e` of `ℂ`, defined near `c`, with
-`α`-Hölder and invertible derivative, in which `J` becomes multiplication by `i`:
-`de_z (J z v) = i · de_z v` (`TauCeti.Beltrami.exists_isothermal_chart`). If the field `J`
-itself is `C¹` at `c`, the same conclusion holds for every `0 < α < 1`, with no orientation
-condition (`TauCeti.Beltrami.exists_isothermal_chart_of_contDiffAt`): if `J` is tame at `c`, its
-coefficient is Lipschitz, hence Hölder, near `c`; otherwise the field conjugated by `z ↦ conj z`
-is tame at `conj c`. The transition maps between two such charts are holomorphic
-(`TauCeti.Beltrami.differentiableOn_symm_trans_of_fderiv_comp`).
+Let $`J` be a field of almost complex structures on the plane, tame near a point $`c`, whose scalar
+Beltrami coefficient $`\mu` is $`\alpha`-Hölder near $`c` for some $`0 < \alpha < 1`. This file
+proves that $`c` has an _isothermal chart_: a $`C^1` open partial homeomorphism $`e` of
+$`\mathbb{C}`, defined near $`c`, with $`\alpha`-Hölder and invertible derivative, in which $`J`
+becomes multiplication by $`i`: $`de_z(J(z, v)) = i \cdot de_z(v)`
+({forward}`TauCeti.Beltrami.exists_isothermal_chart`). If the field $`J` itself is $`C^1` at $`c`,
+the same conclusion holds for every $`0 < \alpha < 1`, with no orientation condition
+({forward}`TauCeti.Beltrami.exists_isothermal_chart_of_contDiffAt`): if $`J` is tame at $`c`, its
+coefficient is Lipschitz, hence Hölder, near $`c`; otherwise the field conjugated by
+$`z \mapsto \operatorname{conj}(z)` is tame at $`\operatorname{conj}(c)`. The transition maps
+between two such charts are holomorphic
+({name}`TauCeti.Beltrami.differentiableOn_symm_trans_of_fderiv_comp`).
 
-No orientation need be assumed either for a field `J` of real-linear endomorphisms of the plane
-which is `C¹` near `c` and squares to `-1` there: it has an isothermal chart at `c` which is `C¹`
-with `C¹` inverse
-(`TauCeti.Beltrami.exists_isothermal_chart_of_contDiffAt_of_sq_eq_neg_one`). Read through the
-charts of a surface, these planar charts give the isothermal charts of `TauCeti.IsIsothermalChart`.
+No orientation need be assumed either for a field $`J` of real-linear endomorphisms of the plane
+which is $`C^1` near $`c` and squares to $`-1` there: it has an isothermal chart at $`c` which is
+$`C^1` with $`C^1` inverse
+({forward}`TauCeti.Beltrami.exists_isothermal_chart_of_contDiffAt_of_sq_eq_neg_one`). Read through
+the charts of a surface, these planar charts give the isothermal charts of
+{name (scope := "TauCeti.Geometry.Manifold.Complex.Isothermal")}`TauCeti.IsIsothermalChart`.
 
 The proof is the direct Beltrami argument, assembling three steps proved before.
 
-* **Normalization.** The real-linear map `L = (z ↦ z + a conj z)` with `a = μ(c)` changes the
-  coefficient to `ν = (μ - a) / (1 - conj a μ)`
-  (`TauCeti.Beltrami.isComplexLinear_comp_linearMap_iff`), which vanishes at `c`. Since `μ`
-  stays in a disc of radius less than one near `c`, the Möbius map `t ↦ (t - a) / (1 - conj a t)`
-  is Lipschitz there, so `ν` is still `α`-Hölder.
-* **Rescaling.** Cut off and rescaled, `w ↦ χ(w) ν(c + L⁻¹(ε w))` has arbitrarily small Hölder
-  norm as `ε → 0` (`TauCeti.eventually_exists_holderSpace_cutoff_rescale`), while it agrees with
-  the rescaled coefficient on the unit disc, where `χ = 1`.
-* **Solution.** For a small coefficient, the Beltrami equation has a solution `ψ` that is
-  `C¹`-close to the identity, and its normalization is a chart in which the rescaled structure is
-  standard (`TauCeti.Beltrami.exists_isComplexLinear_chart`).
+* *Normalization.* The real-linear map $`L = (z \mapsto z + a \operatorname{conj}(z))` with
+  $`a = \mu(c)` changes the coefficient to $`\nu = (\mu - a) / (1 - \operatorname{conj}(a, \mu))`
+  ({name}`TauCeti.Beltrami.isComplexLinear_comp_linearMap_iff`), which vanishes at $`c`. Since
+  $`\mu` stays in a disc of radius less than one near $`c`, the Möbius map
+  $`t \mapsto (t - a) / (1 - \operatorname{conj}(a) t)` is Lipschitz there, so $`\nu` is still
+  $`\alpha`-Hölder.
+* *Rescaling.* Cut off and rescaled, $`w \mapsto \chi(w) \nu(c + L^{-1}(\varepsilon w))` has
+  arbitrarily small Hölder norm as $`\varepsilon \to 0`
+  ({name}`TauCeti.eventually_exists_holderSpace_cutoff_rescale`), while it agrees with the rescaled
+  coefficient on the unit disc, where $`\chi = 1`.
+* *Solution.* For a small coefficient, the Beltrami equation has a solution $`\psi` that is
+  $`C^1`-close to the identity, and its normalization is a chart in which the rescaled structure is
+  standard ({name}`TauCeti.Beltrami.exists_isComplexLinear_chart`).
 
-The isothermal chart is the normalized solution composed with `z ↦ ε⁻¹ L(z - c)`.
+The isothermal chart is the normalized solution composed with
+$`z \mapsto \varepsilon^{-1} L(z - c)`.
 
-For a field of either orientation, the normalization is instead a real-linear automorphism `B`
-carrying multiplication by `i` to `J c`
-(`ContinuousLinearMap.exists_continuousLinearEquiv_comp_eq_comp_I_smul`), followed by the affine
-Beltrami normalizer of the coefficient `ν = (i - K 1) / (conj (K 1) - i)` of the conjugated field
-`K`, which intertwines `K` with `i` whatever its orientation
-(`TauCeti.Beltrami.linearMap_apply_eq_I_mul`).
+For a field of either orientation, the normalization is instead a real-linear automorphism $`B`
+carrying multiplication by $`i` to $`J(c)`
+({name}`ContinuousLinearMap.exists_continuousLinearEquiv_comp_eq_comp_I_smul`), followed by the
+affine Beltrami normalizer of the coefficient $`\nu = (i - K(1)) / (\operatorname{conj}(K(1)) - i)`
+of the conjugated field $`K`, which intertwines $`K` with $`i` whatever its orientation
+({name}`TauCeti.Beltrami.linearMap_apply_eq_I_mul`).
 
 The same argument runs at every finite order of Hölder regularity
-(`TauCeti.Beltrami.exists_isothermal_chart_ckHolder`). If the field is `C^ℓ` with `α`-Hölder `ℓ`-th
-derivative near `c`, so is the normalized coefficient `ν`: it is the product of `i - K 1` with the
-inverse of multiplication by `conj (K 1) - i`, and inversion and products preserve this class.
-Rescaled, `ν` becomes small in `C^{ℓ,α}`, the Beltrami equation with small `C^{ℓ,α}` coefficient
-(`TauCeti.exists_ckHolder_conjWirtingerDeriv_eq_mul_wirtingerDeriv`) has a `C^{ℓ+1,α}` solution
-near the identity, and the inverse of the resulting chart is `C^{ℓ+1,α}` near `c` as well.
+({forward}`TauCeti.Beltrami.exists_isothermal_chart_ckHolder`). If the field is $`C^{\mathcal{l}}`
+with $`\alpha`-Hölder $`\mathcal{l}`-th derivative near $`c`, so is the normalized coefficient
+$`\nu`: it is the product of $`i - K(1)` with the inverse of multiplication by
+$`\operatorname{conj}(K(1)) - i`, and inversion and products preserve this class. Rescaled, $`\nu`
+becomes small in $`C^{\mathcal{l},\alpha}`, the Beltrami equation with small
+$`C^{\mathcal{l},\alpha}` coefficient
+({name}`TauCeti.exists_ckHolder_conjWirtingerDeriv_eq_mul_wirtingerDeriv`) has a
+$`C^{\mathcal{l}+1,\alpha}` solution near the identity, and the inverse of the resulting chart is
+$`C^{\mathcal{l}+1,\alpha}` near $`c` as well.
 
 For a smooth field, finite-order Beltrami solutions give isothermal charts of every finite order,
 with a local scale depending on the order. Holomorphic transition maps then show that the original
-`C¹` chart is smooth on its source; its inverse is smooth as well. Smooth coordinates may be
+$`C^1` chart is smooth on its source; its inverse is smooth as well. Smooth coordinates may be
 centred at any prescribed point.
 
 ## Main results
 
-* `TauCeti.Beltrami.exists_isothermal_chart`: a tame field of structures with `α`-Hölder
-  Beltrami coefficient near `c` has a `C^{1,α}` isothermal chart at `c`.
-* `TauCeti.Beltrami.exists_isothermal_chart_of_contDiffAt`: the same for a field of structures
-  that is `C¹` at `c`, of either orientation, for every `0 < α < 1`.
-* `TauCeti.Beltrami.exists_isothermal_chart_of_contDiffAt_of_sq_eq_neg_one`: a `C¹` field of
-  complex structures of either orientation has a `C¹` isothermal chart, with `C¹` inverse, at
+* {forward}`TauCeti.Beltrami.exists_isothermal_chart`: a tame field of structures with
+  $`\alpha`-Hölder Beltrami coefficient near $`c` has a $`C^{1,\alpha}` isothermal chart at $`c`.
+* {forward}`TauCeti.Beltrami.exists_isothermal_chart_of_contDiffAt`: the same for a field of
+  structures that is $`C^1` at $`c`, of either orientation, for every $`0 < \alpha < 1`.
+* {forward}`TauCeti.Beltrami.exists_isothermal_chart_of_contDiffAt_of_sq_eq_neg_one`: a $`C^1` field
+  of complex structures of either orientation has a $`C^1` isothermal chart, with $`C^1` inverse, at
   every point.
-* `TauCeti.Beltrami.exists_isothermal_chart_ckHolder`: a `C^{ℓ,α}` field of either orientation has
-  a centred isothermal chart of class `C^{ℓ+1,α}`, with inverse of class `C^{ℓ+1,α}`.
-* `TauCeti.Beltrami.exists_isothermal_chart_finite_order`: a `C^(k+1)` field of either orientation
-  has a centred local isothermal chart of the same order.
-* `TauCeti.Beltrami.contDiffOn_infty_and_symm_of_contDiffOn_field`: a `C¹` isothermal chart for a
-  smooth field, and its inverse, are smooth on their original domains.
-* `TauCeti.Beltrami.exists_centered_smooth_isothermal_chart`: centred smooth coordinates for a
-  smooth field of either orientation.
+* {forward}`TauCeti.Beltrami.exists_isothermal_chart_ckHolder`: a $`C^{\mathcal{l},\alpha}` field of
+  either orientation has a centred isothermal chart of class $`C^{\mathcal{l}+1,\alpha}`, with
+  inverse of class $`C^{\mathcal{l}+1,\alpha}`.
+* {forward}`TauCeti.Beltrami.exists_isothermal_chart_finite_order`: a $`C^{k+1}` field of either
+  orientation has a centred local isothermal chart of the same order.
+* {forward}`TauCeti.Beltrami.contDiffOn_infty_and_symm_of_contDiffOn_field`: a $`C^1` isothermal
+  chart for a smooth field, and its inverse, are smooth on their original domains.
+* {forward}`TauCeti.Beltrami.exists_centered_smooth_isothermal_chart`: centred smooth coordinates
+  for a smooth field of either orientation.
 
 ## References
 
-* L. V. Ahlfors, *Lectures on Quasiconformal Mappings*, 2nd ed., AMS University Lecture Series
-  **38**, 2006, Chapter V.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* L. V. Ahlfors, _Lectures on Quasiconformal Mappings_, 2nd ed., AMS University Lecture Series
+  *38*, 2006, Chapter V.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Appendix E.
 -/
 
@@ -114,11 +127,12 @@ open scoped ComplexConjugate NNReal Topology ContDiff
 
 namespace TauCeti.Beltrami
 
-/-- **Normalized and rescaled coefficient.** Let `μ` be `α`-Hölder on `ball c ρ` with
-`‖μ c‖ < 1`, write `a = μ c`, and let `M` be a real-linear map. For every `δ > 0` there are
-`ε > 0` and an `α`-Hölder function `f` vanishing off `closedBall 0 2`, of norm less than `δ`, that
-on the unit disc is the coefficient `(μ - a) / (1 - conj a μ)` read at `z = c + M (ε w)`, with
-`z ∈ ball c ρ`. -/
+/-- *Normalized and rescaled coefficient.* Let {lean}`μ` be {lean}`α`-Hölder on {lean}`ball c ρ`
+with {lean}`‖μ c‖ < 1`, write $`a = \mu c`, and let {lean}`M` be a real-linear map. For every
+$`\delta > 0` there are $`\varepsilon > 0` and an {lean}`α`-Hölder function $`f` vanishing off
+{lean}`closedBall 0 2`, of norm less than {lean}`δ`, that on the unit disc is the coefficient
+$`(\mu - a) / (1 - \operatorname{conj}(a, \mu))` read at $`z = c + M(\varepsilon w)`, with
+$`z \in \operatorname{ball}(c, \rho)`. -/
 private theorem exists_rescaled_coefficient {α C : ℝ≥0} (hα0 : 0 < α) (hα1 : α < 1)
     {μ : ℂ → ℂ} {c : ℂ} {ρ : ℝ} (hρ : 0 < ρ) (hμ : HolderOnWith C α μ (ball c ρ))
     (hμc : ‖μ c‖ < 1) (M : ℂ →L[ℝ] ℂ) {δ : ℝ} (hδ : 0 < δ) :
@@ -162,11 +176,11 @@ private theorem exists_rescaled_coefficient {α C : ℝ≥0} (hα0 : 0 < α) (h�
   rw [hfχ, χ.one_of_mem_closedBall (ball_subset_closedBall hw), one_smul,
     div_mul_cancel₀ _ hden]
 
-/-- **The Beltrami chart for a small coefficient.** There is `δ > 0` such that every
-`α`-Hölder function `f` vanishing off `closedBall 0 2` with `‖f‖ < δ` is the Beltrami coefficient
-of a chart at `0`: a `C¹` map `φ` near the disc, an open partial homeomorphism at `0`, whose
-derivative is `α`-Hölder and injective on the disc and intertwines with `i` every tame structure
-of coefficient `f w` at `w`. -/
+/-- *The Beltrami chart for a small coefficient.* There is $`\delta > 0` such that every
+{lean}`α`-Hölder function $`f` vanishing off {lean}`closedBall 0 2` with $`\|f\| < \delta` is the
+Beltrami coefficient of a chart at $`0`: a $`C^1` map $`\varphi` near the disc, an open partial
+homeomorphism at $`0`, whose derivative is {lean}`α`-Hölder and injective on the disc and
+intertwines with $`i` every tame structure of coefficient $`f(w)` at $`w`. -/
 private theorem exists_chart_of_norm_lt {α : ℝ≥0} (hα0 : 0 < α) (hα1 : α < 1) :
     ∃ δ > (0 : ℝ), ∀ f ∈ supportedHolderSubmodule (Y := ℂ) α (closedBall (0 : ℂ) 2), ‖f‖ < δ →
       ∃ (φ : ℂ → ℂ) (e : OpenPartialHomeomorph ℂ ℂ), ⇑e = φ ∧ (0 : ℂ) ∈ e.source ∧
@@ -200,11 +214,12 @@ private theorem exists_chart_of_norm_lt {α : ℝ≥0} (hα0 : 0 < α) (hα1 : �
       (Subtype.ext (hJw.trans (by simp [Jf]))) : (⟨J, hJ⟩ : {J // _}) = ⟨Jf w, hJf w⟩)
     exact hlin w hw
 
-/-- **Reading a chart through an affine map.** Let `φ` be `C¹` on `ball 0 2` with `α`-Hölder and
-injective derivative on `ball 0 1`, and `e` an open partial homeomorphism with `⇑e = φ`. For a
-real-linear isomorphism `L`, `ε ≠ 0` and `c`, the map `z ↦ φ (ε⁻¹ L (z - c))`, defined where
-`ε⁻¹ L (z - c)` lies in `e.source ∩ ball 0 1`, is an open partial homeomorphism that is `C¹` on
-its source with `α`-Hölder and invertible derivative. -/
+/-- *Reading a chart through an affine map.* Let {lean}`φ` be $`C^1` on {lean}`ball 0 2` with
+{lean}`α`-Hölder and injective derivative on {lean}`ball 0 1`, and {lean}`e` an open partial
+homeomorphism with {lean}`⇑e = φ`. For a real-linear isomorphism {lean}`L`, $`\varepsilon \ne 0` and
+{lean}`c`, the map $`z \mapsto \varphi (\varepsilon^{-1} L (z - c))`, defined where
+$`\varepsilon^{-1} L (z - c)` lies in {lean}`e.source ∩ ball 0 1`, is an open partial homeomorphism
+that is $`C^1` on its source with {lean}`α`-Hölder and invertible derivative. -/
 private theorem exists_chart_comp_affine {α K : ℝ≥0} {φ : ℂ → ℂ} {e : OpenPartialHomeomorph ℂ ℂ}
     (he : ⇑e = φ) (hφ : ContDiffOn ℝ 1 φ (ball 0 2))
     (hK : HolderOnWith K α (fderiv ℝ φ) (ball 0 1))
@@ -231,11 +246,12 @@ private theorem exists_chart_comp_affine {α K : ℝ≥0} {φ : ℂ → ℂ} {e 
   rw [mul_one, one_mul] at h
   exact ⟨_, fun z hz z' hz' ↦ by rw [hdE z hz, hdE z' hz']; exact h z hz z' hz'⟩
 
-/-- **The normalized Beltrami equation gives an isothermal derivative.** Let `J` be tame with
-Beltrami coefficient `μ_J`, and let `‖a‖ < 1`. If the real-linear map `D` intertwines with `i`
-every tame structure whose coefficient is the normalized coefficient
-`(μ_J - a) / (1 - conj a μ_J)`, then for every real `r`, `D ∘ (z ↦ r (z + a conj z))` carries `J`
-to multiplication by `i`. -/
+/-- *The normalized Beltrami equation gives an isothermal derivative.* Let {lean}`J` be tame with
+Beltrami coefficient $`\mu_J`, and let $`\|a\| < 1`. If the real-linear map {lean}`D` intertwines
+with $`i` every tame structure whose coefficient is the normalized coefficient
+$`(\mu_J - a) / (1 - \operatorname{conj}(a, \mu_J))`, then for every real {lean}`r`,
+$`D \circ (z \mapsto r (z + a \operatorname{conj}(z)))` carries {lean}`J` to multiplication by $`i`.
+-/
 private theorem apply_smul_linearMap_eq_I_mul {J : AlmostComplexStructure ℂ}
     (hJ : stdComplexSymplecticForm.Tames J) {a : ℂ} (ha : ‖a‖ < 1) {D : ℂ →L[ℝ] ℂ}
     (hD : ∀ (J' : AlmostComplexStructure ℂ) (hJ' : stdComplexSymplecticForm.Tames J'),
@@ -265,11 +281,12 @@ private theorem apply_smul_linearMap_eq_I_mul {J : AlmostComplexStructure ℂ}
     Complex.real_smul, Complex.real_smul]
   ring
 
-/-- **Isothermal coordinates for a Hölder structure.** Let `0 < α < 1` and let `J` be a field of
-almost complex structures on the plane, tame on `ball c ρ`, whose scalar Beltrami coefficient `μ`
-is `α`-Hölder there. Then `c` has an isothermal chart: an open partial homeomorphism `e` whose
-source contains `c` and lies in `ball c ρ`, which is `C¹` on its source with `α`-Hölder and
-invertible derivative, and in which `J` is multiplication by `i`: `de_z (J z v) = i · de_z v`. -/
+/-- *Isothermal coordinates for a Hölder structure.* Let $`0 < \alpha < 1` and let {lean}`J` be a
+field of almost complex structures on the plane, tame on {lean}`ball c ρ`, whose scalar Beltrami
+coefficient {lean}`μ` is {lean}`α`-Hölder there. Then {lean}`c` has an isothermal chart: an open
+partial homeomorphism $`e` whose source contains {lean}`c` and lies in {lean}`ball c ρ`, which is
+$`C^1` on its source with {lean}`α`-Hölder and invertible derivative, and in which {lean}`J` is
+multiplication by $`i`: $`de_z(J(z, v)) = i \cdot de_z(v)`. -/
 theorem exists_isothermal_chart {α C : ℝ≥0} (hα0 : 0 < α) (hα1 : α < 1)
     {J : ℂ → AlmostComplexStructure ℂ} {μ : ℂ → ℂ} {c : ℂ} {ρ : ℝ} (hρ : 0 < ρ)
     (hJ : ∀ z ∈ ball c ρ, stdComplexSymplecticForm.Tames (J z))
@@ -323,8 +340,9 @@ theorem exists_isothermal_chart {α C : ℝ≥0} (hα0 : 0 < α) (hα1 : α < 1)
   exact apply_smul_linearMap_eq_I_mul (hJ z hzρ) ha
     (fun J' hJ' hJ'w ↦ hlin w (h1 hw) J' hJ' (hJ'w.trans hfz.symm)) ε⁻¹ v
 
-/-- **Isothermal coordinates for a `C¹` structure, tame case.** The conclusion of
-`exists_isothermal_chart_of_contDiffAt` for a field of structures that is tame at `c`. -/
+/-- *Isothermal coordinates for a $`C^1` structure, tame case.* The conclusion of
+{forward}`exists_isothermal_chart_of_contDiffAt` for a field of structures that is tame at
+{lean}`c`. -/
 private theorem exists_isothermal_chart_of_contDiffAt_of_tames {α : ℝ≥0} (hα0 : 0 < α)
     (hα1 : α < 1)
     {J : ℂ → AlmostComplexStructure ℂ} {c : ℂ}
@@ -353,8 +371,9 @@ private theorem exists_isothermal_chart_of_contDiffAt_of_tames {α : ℝ≥0} (h
 
 /-! ### Fields of complex structures of either orientation -/
 
-/-- An isothermal chart `e` for a field `K` on the plane, composed with a real-affine change of
-coordinates `z ↦ A (z - c)` that carries a field `J` to `K`, is an isothermal chart for `J`. -/
+/-- An isothermal chart {lean}`e` for a field {lean}`K` on the plane, composed with a real-affine
+change of coordinates $`z \mapsto A (z - c)` that carries a field {lean}`J` to {lean}`K`, is an
+isothermal chart for {lean}`J`. -/
 private theorem exists_isothermal_chart_comp_affine {J K : ℂ → ℂ →L[ℝ] ℂ}
     {e : OpenPartialHomeomorph ℂ ℂ} {n : ℕ∞ω} (hn : 1 ≤ n)
     (he : ∀ w ∈ e.source, ContDiffAt ℝ n e w)
@@ -390,9 +409,9 @@ private theorem exists_isothermal_chart_comp_affine {J K : ℂ → ℂ →L[ℝ]
     rw [hFd, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
       ContinuousLinearEquiv.coe_coe, hJ z hw, hK _ hw]
 
-/-! ### Fields equal to `i` at the origin -/
+/-! ### Fields equal to $`i` at the origin -/
 
-/-- Coordinates in which the field at the chosen point is multiplication by `i`. -/
+/-- Coordinates in which the field at the chosen point is multiplication by $`i`. -/
 private theorem exists_standardizing_equiv {J : ℂ → ℂ →L[ℝ] ℂ} {c : ℂ} {n : ℕ∞ω}
     (hJ : ContDiffAt ℝ n J c) (hsq : ∀ᶠ z in 𝓝 c, ∀ v, J z (J z v) = -v) :
     ∃ B : ℂ ≃L[ℝ] ℂ,
@@ -422,8 +441,9 @@ private theorem exists_standardizing_equiv {J : ℂ → ℂ →L[ℝ] ℂ} {c : 
 
 /-! ### Hölder fields -/
 
-/-- Near a point where `b ≠ -i`, the scalar normalizer `(i - b) / (conj b - i)` of a function `b`
-that is `C^n` with `α`-Hölder `n`-th derivative on an open set is again of this class. -/
+/-- Near a point where $`b \ne -i`, the scalar normalizer $`(i - b) / (\operatorname{conj}(b) - i)`
+of a function {lean}`b` that is $`C^n` with {lean}`α`-Hölder {lean}`n`-th derivative on an open set
+is again of this class. -/
 private theorem exists_holderOnWith_iteratedFDeriv_normalizer {n : ℕ} {α C : ℝ≥0} {b : ℂ → ℂ}
     {s : Set ℂ} {a : ℂ} (hs : IsOpen s) (ha : a ∈ s) (hα : α ≤ 1) (hb : ContDiffOn ℝ n b s)
     (hbH : HolderOnWith C α (iteratedFDeriv ℝ n b) s) (hba : b a ≠ -I) :
@@ -468,8 +488,8 @@ private theorem exists_holderOnWith_iteratedFDeriv_normalizer {n : ℕ} {α C : 
   rw [heq] at hC hK
   exact ⟨ρ, hρ, hρr.trans hrs, hC, K, hK⟩
 
-/-- A `C^{ℓ,α}` field equal to `i` at zero has arbitrarily small supported `C^{ℓ,α}` rescalings
-of its scalar normalizer. -/
+/-- A $`C^{\mathcal{l},\alpha}` field equal to $`i` at zero has arbitrarily small supported
+$`C^{\mathcal{l},\alpha}` rescalings of its scalar normalizer. -/
 private theorem exists_small_ckHolder_normalizer (ℓ : ℕ) {α H : ℝ≥0} (hα0 : 0 < α)
     (hα1 : α ≤ 1) {K : ℂ → ℂ →L[ℝ] ℂ} {s : Set ℂ} (hs : IsOpen s) (h0 : (0 : ℂ) ∈ s)
     (hK : ContDiffOn ℝ ℓ K s) (hKH : HolderOnWith H α (iteratedFDeriv ℝ ℓ K) s)
@@ -510,7 +530,8 @@ private theorem exists_small_ckHolder_normalizer (ℓ : ℕ) {α H : ℝ≥0} (h
   rw [hfχ, χ.one_of_mem_closedBall (ball_subset_closedBall hw), one_smul]
   exact hlin _ hu v
 
-/-- Small supported `C^{k,α}` coefficients produce centred `C^{k+1,α}` local diffeomorphisms. -/
+/-- Small supported $`C^{k,\alpha}` coefficients produce centred $`C^{k+1,\alpha}` local
+diffeomorphisms. -/
 private theorem exists_ckHolder_isothermal_chart (k : ℕ) {α : ℝ≥0} (hα0 : 0 < α) (hα1 : α < 1) :
     ∃ δ > (0 : ℝ), ∀ f ∈ supportedCkHolderSubmodule (E := ℂ) (F := ℂ)
       k α (closedBall (0 : ℂ) 2), ‖f‖ < δ →
@@ -547,7 +568,8 @@ private theorem exists_ckHolder_isothermal_chart (k : ℕ) {α : ℝ≥0} (hα0 
   simpa only [ContinuousLinearMap.coe_coe, AlmostComplexStructure.ofComplexModule_apply,
     smul_eq_mul] using hlin.apply v
 
-/-- A `C^{ℓ,α}` field equal to `i` at zero admits rescaled `C^{ℓ+1,α}` isothermal charts. -/
+/-- A $`C^{\mathcal{l},\alpha}` field equal to $`i` at zero admits rescaled
+$`C^{\mathcal{l}+1,\alpha}` isothermal charts. -/
 private theorem exists_ckHolder_isothermal_chart_rescale (ℓ : ℕ) {α H : ℝ≥0} (hα0 : 0 < α)
     (hα1 : α < 1) {K : ℂ → ℂ →L[ℝ] ℂ} {s : Set ℂ} (hs : IsOpen s) (h0 : (0 : ℂ) ∈ s)
     (hK : ContDiffOn ℝ ℓ K s) (hKH : HolderOnWith H α (iteratedFDeriv ℝ ℓ K) s)
@@ -573,9 +595,9 @@ private theorem exists_ckHolder_isothermal_chart_rescale (ℓ : ℕ) {α H : ℝ
   rw [← hJfK w hw v]
   exact hlin w (Jf w) (coefficientEquiv.symm _).property (by simp [Jf]) v
 
-/-- In the coordinates `u ↦ c + B u` of `exists_standardizing_equiv`, in which a field `J` is `i`
-at `c`, a `C^{ℓ,α}` field `J` stays `C^{ℓ,α}` on an open neighbourhood of `0`, and still squares
-to `-1` there. -/
+/-- In the coordinates $`u \mapsto c + B u` of {name}`exists_standardizing_equiv`, in which a field
+{lean}`J` is $`i` at {lean}`c`, a $`C^{\mathcal{l},\alpha}` field {lean}`J` stays
+$`C^{\mathcal{l},\alpha}` on an open neighbourhood of $`0`, and still squares to $`-1` there. -/
 private theorem exists_standardizing_equiv_ckHolder {ℓ : ℕ} {α H : ℝ≥0}
     {J : ℂ → ℂ →L[ℝ] ℂ} {U : Set ℂ} {c : ℂ} (hU : IsOpen U) (hc : c ∈ U)
     (hJ : ContDiffOn ℝ ℓ J U) (hJH : HolderOnWith H α (iteratedFDeriv ℝ ℓ J) U)
@@ -605,13 +627,14 @@ private theorem exists_standardizing_equiv_ckHolder {ℓ : ℕ} {α H : ℝ≥0}
     ⟨_, Φ.holderOnWith_iteratedFDeriv_comp_left hs hJτ hJτH⟩, fun u hu v ↦ ?_⟩
   simp [ContinuousLinearEquiv.arrowCongr_apply, hsq (c + B u) hu]
 
-/-- **Isothermal coordinates for a Hölder field.** Let `ℓ : ℕ` and `0 < α < 1`, and let `J` be a
-field of real-linear endomorphisms of the plane which squares to `-1` on a neighbourhood `U` of `c`
-and is of class `C^{ℓ,α}` there: `C^ℓ` on `U`, with `α`-Hölder `ℓ`-th derivative. Then `c` has a
-centred isothermal chart of class `C^{ℓ+1,α}`: an open partial homeomorphism `e` with `c` in its
-source, `e c = 0` and source in `U`, which with its inverse is `C^{ℓ+1}` with `α`-Hölder
-`(ℓ+1)`-th derivative, and in which `J = i`: `de_z (J z v) = i · de_z v`. No orientation is
-assumed. -/
+/-- *Isothermal coordinates for a Hölder field.* Let $`\mathcal{l} : \mathbb{N}` and
+$`0 < \alpha < 1`, and let {lean}`J` be a field of real-linear endomorphisms of the plane which
+squares to $`-1` on a neighbourhood {lean}`U` of {lean}`c` and is of class $`C^{\mathcal{l},\alpha}`
+there: $`C^{\mathcal{l}}` on {lean}`U`, with {lean}`α`-Hölder {lean}`ℓ`-th derivative. Then
+{lean}`c` has a centred isothermal chart of class $`C^{\mathcal{l}+1,\alpha}`: an open partial
+homeomorphism $`e` with {lean}`c` in its source, $`e(c) = 0` and source in {lean}`U`, which with its
+inverse is $`C^{\mathcal{l}+1}` with {lean}`α`-Hölder $`(\mathcal{l}+1)`-th derivative, and in which
+$`J = i`: $`de_z(J(z, v)) = i \cdot de_z(v)`. No orientation is assumed. -/
 theorem exists_isothermal_chart_ckHolder (ℓ : ℕ) {α H : ℝ≥0} (hα0 : 0 < α) (hα1 : α < 1)
     {J : ℂ → ℂ →L[ℝ] ℂ} {U : Set ℂ} {c : ℂ} (hU : U ∈ 𝓝 c)
     (hJ : ContDiffOn ℝ ℓ J U) (hJH : HolderOnWith H α (iteratedFDeriv ℝ ℓ J) U)
@@ -662,7 +685,7 @@ theorem exists_isothermal_chart_ckHolder (ℓ : ℕ) {α H : ℝ≥0} (hα0 : 0 
 
 /-! ### Finite-order and smooth fields -/
 
-/-- A planar field of either orientation which is `C^(k+1)` at a point has a centred
+/-- A planar field of either orientation which is $`C^{k+1}` at a point has a centred
 local isothermal chart of the same order. -/
 theorem exists_isothermal_chart_finite_order (k : ℕ) {J : ℂ → ℂ →L[ℝ] ℂ} {c : ℂ}
     (hJ : ContDiffAt ℝ (k + 1 : ℕ) J c) (hsq : ∀ᶠ z in 𝓝 c, ∀ v, J z (J z v) = -v) :
@@ -686,11 +709,12 @@ theorem exists_isothermal_chart_finite_order (k : ℕ) {J : ℂ → ℂ →L[ℝ
     (by simp)) ((hes.contDiffAt (e.open_target.mem_nhds (e.map_source hz))).differentiableAt
     (by simp))
 
-/-- **Isothermal coordinates for a field of either orientation.** Let `J` be a field of
-real-linear endomorphisms of the plane which is `C¹` at `z₀` and squares to `-1` near `z₀`, of
-either orientation. Then there is an open partial homeomorphism `e` of the plane, with `z₀` in its
-source, which is `C¹` on its source with `C¹` inverse on its target and whose derivative carries
-`J` to multiplication by `i` at every point of its source: `J = i` in the chart `e`. -/
+/-- *Isothermal coordinates for a field of either orientation.* Let {lean}`J` be a field of
+real-linear endomorphisms of the plane which is $`C^1` at {lean}`z₀` and squares to $`-1` near
+{lean}`z₀`, of either orientation. Then there is an open partial homeomorphism $`e` of the plane,
+with {lean}`z₀` in its source, which is $`C^1` on its source with $`C^1` inverse on its target and
+whose derivative carries {lean}`J` to multiplication by $`i` at every point of its source: $`J = i`
+in the chart $`e`. -/
 theorem exists_isothermal_chart_of_contDiffAt_of_sq_eq_neg_one {J : ℂ → ℂ →L[ℝ] ℂ} {z₀ : ℂ}
     (hJ : ContDiffAt ℝ 1 J z₀)
     (hsq : ∀ᶠ z in 𝓝 z₀, ∀ v, J z (J z v) = -v) :
@@ -702,7 +726,7 @@ theorem exists_isothermal_chart_of_contDiffAt_of_sq_eq_neg_one {J : ℂ → ℂ 
   exact ⟨e, hc, fun z hz ↦ he.contDiffAt (e.open_source.mem_nhds hz),
     fun z hz ↦ hes.contDiffAt (e.open_target.mem_nhds hz), hlin⟩
 
-/-- A `C¹` isothermal chart and its inverse are smooth for a smooth field. -/
+/-- A $`C^1` isothermal chart and its inverse are smooth for a smooth field. -/
 theorem contDiffOn_infty_and_symm_of_contDiffOn_field {J : ℂ → ℂ →L[ℝ] ℂ}
     {e : OpenPartialHomeomorph ℂ ℂ} (hJ : ContDiffOn ℝ ∞ J e.source)
     (hsq : ∀ z ∈ e.source, ∀ v, J z (J z v) = -v)
@@ -768,9 +792,11 @@ theorem exists_centered_smooth_isothermal_chart {J : ℂ → ℂ →L[ℝ] ℂ} 
 
 /-! ### Untamed fields of almost complex structures -/
 
-/-- **Isothermal charts after conjugation.** If `e'` is an isothermal chart at `conj c` for the
-conjugated field `z ↦ conj ∘ J (conj z) ∘ conj`, then `e' ∘ conj` is an isothermal chart at `c`
-for `J`, with derivative `de'_(conj z) ∘ conj`, again `α`-Hölder and invertible. -/
+/-- *Isothermal charts after conjugation.* If {lean}`e'` is an isothermal chart at {lean}`conj c`
+for the conjugated field
+$`z \mapsto \operatorname{conj} \circ J(\operatorname{conj}(z)) \circ \operatorname{conj}`, then
+{lean}`e' ∘ conj` is an isothermal chart at {lean}`c` for {lean}`J`, with derivative
+$`de'_{\operatorname{conj}(z)} \circ \operatorname{conj}`, again {lean}`α`-Hölder and invertible. -/
 private theorem exists_isothermal_chart_of_transport_conj {α K : ℝ≥0}
     {J : ℂ → AlmostComplexStructure ℂ} {c : ℂ} (e' : OpenPartialHomeomorph ℂ ℂ)
     (hce' : conj c ∈ e'.source) (he'C : ContDiffOn ℝ 1 e' e'.source)
@@ -813,13 +839,15 @@ private theorem exists_isothermal_chart_of_transport_conj {α K : ℝ≥0}
     rw [hde, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
       ContinuousLinearEquiv.coe_coe, hJ'z, he'J _ ((hes z).1 hz)]
 
-/-- **Isothermal coordinates for a `C¹` structure.** Let `J` be a field of almost complex
-structures on the plane that is `C¹` at `c` in the operator norm. Then for every `0 < α < 1`, `c`
-has an isothermal chart: an open partial homeomorphism `e` whose source contains `c`, which is `C¹`
-on its source with `α`-Hölder and invertible derivative, and in which `J` is multiplication by `i`.
+/-- *Isothermal coordinates for a $`C^1` structure.* Let {lean}`J` be a field of almost complex
+structures on the plane that is $`C^1` at {lean}`c` in the operator norm. Then for every
+$`0 < \alpha < 1`, {lean}`c` has an isothermal chart: an open partial homeomorphism $`e` whose
+source contains {lean}`c`, which is $`C^1` on its source with {lean}`α`-Hölder and invertible
+derivative, and in which {lean}`J` is multiplication by $`i`.
 
-No orientation condition is needed: if `J c` is not tamed by the standard area form, then its
-conjugate by complex conjugation is (`stdComplexSymplecticForm_tames_or_tames_transport_conj`). -/
+No orientation condition is needed: if {lean}`J c` is not tamed by the standard area form, then its
+conjugate by complex conjugation is
+({name}`stdComplexSymplecticForm_tames_or_tames_transport_conj`). -/
 theorem exists_isothermal_chart_of_contDiffAt {α : ℝ≥0} (hα0 : 0 < α) (hα1 : α < 1)
     {J : ℂ → AlmostComplexStructure ℂ} {c : ℂ}
     (hJ : ContDiffAt ℝ 1 (fun z ↦ LinearMap.toContinuousLinearMap (J z).toLinearMap) c) :

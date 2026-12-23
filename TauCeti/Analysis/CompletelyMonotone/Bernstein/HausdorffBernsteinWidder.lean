@@ -7,34 +7,40 @@ module
 
 public import TauCeti.Analysis.CompletelyMonotone.FiniteDifference.Laplace
 public import TauCeti.Analysis.CompletelyMonotone.Laplace.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hausdorff--Bernstein--Widder theorem
 
 This file proves the finite-measure form of the Hausdorff--Bernstein--Widder theorem for
-completely monotone functions on the closed half-line: a function is continuous on `[0, ∞)`
-and completely monotone on `(0, ∞)` if and only if it is the Laplace transform of a (unique)
-finite positive measure on `ℝ≥0`.
+completely monotone functions on the closed half-line: a function is continuous on $`[0, \infty)`
+and completely monotone on $`(0, \infty)` if and only if it is the Laplace transform of a (unique)
+finite positive measure on $`\mathbb{R}\ge0`.
 
 The hard direction is a direct application of the finite-difference representation theorem in
-`FiniteDifference/Laplace.lean`: derivative complete monotonicity implies the mixed-difference
-condition, and continuity on `[0, ∞)` supplies right-continuity at zero. The easy direction and
-uniqueness live in `Laplace/Representation.lean`.
+{module}`TauCeti.Analysis.CompletelyMonotone.FiniteDifference.Laplace`: derivative complete
+monotonicity implies the mixed-difference condition, and continuity on $`[0, \infty)` supplies
+right-continuity at zero. The easy direction and uniqueness live in
+{module}`TauCeti.Analysis.CompletelyMonotone.Laplace.Representation`.
 
 ## Main declarations
 
-* `TauCeti.exists_representsLaplace_of_isContinuousCompletelyMonotoneOnIoi`
-* `TauCeti.hausdorff_bernstein_widder`, `TauCeti.hausdorff_bernstein_widder_existsUnique`
-* `TauCeti.bernsteinMeasure`: the canonical representing measure, with its uniqueness,
+* {forward}`TauCeti.exists_representsLaplace_of_isContinuousCompletelyMonotoneOnIoi`
+* {forward}`TauCeti.hausdorff_bernstein_widder`,
+  {forward}`TauCeti.hausdorff_bernstein_widder_existsUnique`
+* {forward}`TauCeti.bernsteinMeasure`: the canonical representing measure, with its uniqueness,
   total-mass, and algebraic API: sums and nonnegative multiples of functions go to sums and
-  multiples of measures, products to convolutions (`TauCeti.bernsteinMeasure_mul`), dilations of
-  the variable to pushforwards along dilations, and exponential factors `e^{-tp}` to translations.
-  The exponential `t ↦ e^{-tp}` itself has the point mass at `p` as its Bernstein measure.
+  multiples of measures, products to convolutions ({forward}`TauCeti.bernsteinMeasure_mul`),
+  dilations of the variable to pushforwards along dilations, and exponential factors $`e^{-tp}` to
+  translations. The exponential $`t \mapsto e^{-tp}` itself has the point mass at $`p` as its
+  Bernstein measure.
 
 ## References
 
 The finite-measure representation is the Hausdorff--Bernstein--Widder theorem, after
-S. Bernstein (1928) and D. V. Widder, *The Laplace Transform*, Chapter IV.
+S. Bernstein (1928) and D. V. Widder, _The Laplace Transform_, Chapter IV.
 -/
 
 public section
@@ -44,9 +50,9 @@ open scoped BoundedContinuousFunction ContDiff ENNReal NNReal Topology
 
 namespace TauCeti
 
-/-- **Existence half of the Hausdorff--Bernstein--Widder theorem**: a function continuous on
-`[0, ∞)` and completely monotone on `(0, ∞)` is the Laplace transform of a finite positive
-measure on `ℝ≥0`. -/
+/-- *Existence half of the Hausdorff--Bernstein--Widder theorem*: a function continuous on
+$`[0, \infty)` and completely monotone on $`(0, \infty)` is the Laplace transform of a finite
+positive measure on $`\mathbb{R}\ge0`. -/
 theorem exists_representsLaplace_of_isContinuousCompletelyMonotoneOnIoi
     {f : ℝ → ℝ} (hf : IsContinuousCompletelyMonotoneOnIoi f) :
     ∃ μ : Measure ℝ≥0, RepresentsLaplace μ f :=
@@ -56,10 +62,10 @@ theorem exists_representsLaplace_of_isContinuousCompletelyMonotoneOnIoi
 
 /-! ## Headline theorem -/
 
-/-- **Hausdorff--Bernstein--Widder theorem**, finite-measure version on `ℝ≥0`.
+/-- *Hausdorff--Bernstein--Widder theorem*, finite-measure version on $`\mathbb{R}\ge0`.
 
-A function is continuous on `[0, ∞)` and completely monotone on `(0, ∞)` if and only if it is
-the Laplace transform of a finite positive measure on `ℝ≥0`. -/
+A function is continuous on $`[0, \infty)` and completely monotone on $`(0, \infty)` if and only if
+it is the Laplace transform of a finite positive measure on $`\mathbb{R}\ge0`. -/
 theorem hausdorff_bernstein_widder (f : ℝ → ℝ) :
     IsContinuousCompletelyMonotoneOnIoi f ↔ ∃ μ : Measure ℝ≥0, RepresentsLaplace μ f := by
   constructor
@@ -79,22 +85,23 @@ theorem hausdorff_bernstein_widder_existsUnique (f : ℝ → ℝ) :
 variable {f : ℝ → ℝ}
 
 open Classical in
-/-- **The Bernstein representing measure** of `f`: the unique finite measure on `ℝ≥0` whose
-Laplace transform is `f` on `[0, ∞)`, when `f` has one, and the zero measure otherwise.
+/-- *The Bernstein representing measure* of {lean}`f`: the unique finite measure on
+$`\mathbb{R}\ge0` whose Laplace transform is {lean}`f` on $`[0, \infty)`, when {lean}`f` has one,
+and the zero measure otherwise.
 
-By `TauCeti.hausdorff_bernstein_widder` a representing measure exists exactly when `f` is
-continuous on `[0, ∞)` and completely monotone on `(0, ∞)`. -/
+By {name}`TauCeti.hausdorff_bernstein_widder` a representing measure exists exactly when {lean}`f`
+is continuous on $`[0, \infty)` and completely monotone on $`(0, \infty)`. -/
 noncomputable def bernsteinMeasure (f : ℝ → ℝ) : Measure ℝ≥0 :=
   if h : ∃ μ : Measure ℝ≥0, RepresentsLaplace μ f then h.choose else 0
 
 /-- Outside the hypotheses of the Hausdorff--Bernstein--Widder theorem the Bernstein measure is
-`0`. -/
+$`0`. -/
 theorem bernsteinMeasure_eq_zero_of_not (h : ¬ ∃ μ : Measure ℝ≥0, RepresentsLaplace μ f) :
     bernsteinMeasure f = 0 := by
   classical
   rw [bernsteinMeasure, dite_eq_right h]
 
-/-- **The Bernstein measure represents its function.** -/
+/-- *The Bernstein measure represents its function.* -/
 theorem representsLaplace_bernsteinMeasure (hf : IsContinuousCompletelyMonotoneOnIoi f) :
     RepresentsLaplace (bernsteinMeasure f) f := by
   classical
@@ -103,7 +110,7 @@ theorem representsLaplace_bernsteinMeasure (hf : IsContinuousCompletelyMonotoneO
   exact h.choose_spec
 
 /-- The Bernstein measure of any function is finite: for a represented function this is the
-finiteness of its representing measure, and otherwise the measure is `0`. -/
+finiteness of its representing measure, and otherwise the measure is $`0`. -/
 instance isFiniteMeasure_bernsteinMeasure (f : ℝ → ℝ) : IsFiniteMeasure (bernsteinMeasure f) := by
   classical
   rw [bernsteinMeasure]
@@ -112,20 +119,20 @@ instance isFiniteMeasure_bernsteinMeasure (f : ℝ → ℝ) : IsFiniteMeasure (b
     exact h.choose_spec.isFiniteMeasure
   · infer_instance
 
-/-- **Uniqueness of the Bernstein measure.** Any finite measure representing `f` by its Laplace
-transform is the Bernstein measure of `f`. No hypothesis on `f` is needed: a represented function
-is automatically continuous and completely monotone. -/
+/-- *Uniqueness of the Bernstein measure.* Any finite measure representing {lean}`f` by its Laplace
+transform is the Bernstein measure of {lean}`f`. No hypothesis on {lean}`f` is needed: a represented
+function is automatically continuous and completely monotone. -/
 theorem eq_bernsteinMeasure (μ : Measure ℝ≥0) (hμ : RepresentsLaplace μ f) :
     μ = bernsteinMeasure f :=
   hμ.unique (representsLaplace_bernsteinMeasure hμ.isContinuousCompletelyMonotoneOnIoi)
 
-/-- The Laplace transform of the Bernstein measure recovers the function on `[0, ∞)`. -/
+/-- The Laplace transform of the Bernstein measure recovers the function on $`[0, \infty)`. -/
 @[grind =>]
 theorem laplaceTransform_bernsteinMeasure (hf : IsContinuousCompletelyMonotoneOnIoi f) {t : ℝ}
     (ht : 0 ≤ t) : laplaceTransform (bernsteinMeasure f) t = f t :=
   ((representsLaplace_bernsteinMeasure hf).eq_laplaceTransform ht).symm
 
-/-- The total mass of the Bernstein measure is the value of the function at `0`. -/
+/-- The total mass of the Bernstein measure is the value of the function at $`0`. -/
 @[simp]
 theorem bernsteinMeasure_real_univ (hf : IsContinuousCompletelyMonotoneOnIoi f) :
     (bernsteinMeasure f).real univ = f 0 :=
@@ -138,7 +145,7 @@ theorem bernsteinMeasure_univ (hf : IsContinuousCompletelyMonotoneOnIoi f) :
   rw [← bernsteinMeasure_real_univ hf, measureReal_def,
     ENNReal.ofReal_toReal (measure_ne_top _ _)]
 
-/-- A function with total mass `1` has a probability measure for its Bernstein measure. -/
+/-- A function with total mass $`1` has a probability measure for its Bernstein measure. -/
 theorem isProbabilityMeasure_bernsteinMeasure (hf : IsContinuousCompletelyMonotoneOnIoi f)
     (hf0 : f 0 = 1) : IsProbabilityMeasure (bernsteinMeasure f) :=
   isProbabilityMeasure_iff_real.mpr <| by rw [bernsteinMeasure_real_univ hf, hf0]
@@ -170,33 +177,33 @@ theorem bernsteinMeasure_const_mul (c : ℝ≥0) :
     refine (hν.smul c⁻¹).congr fun t _ ↦ ?_
     simp [hc]
 
-/-- The Bernstein measure of the exponential `t ↦ e^{-tp}` is the point mass at `p`. -/
+/-- The Bernstein measure of the exponential $`t \mapsto e^{-tp}` is the point mass at {lean}`p`. -/
 @[simp]
 theorem bernsteinMeasure_exp_neg_mul (p : ℝ≥0) :
     bernsteinMeasure (fun t => Real.exp (-(t * (p : ℝ)))) = Measure.dirac p :=
   (eq_bernsteinMeasure _ (representsLaplace_dirac p)).symm
 
-/-- The Bernstein measure of the constant function `1` is the point mass at `0`, the unit of
+/-- The Bernstein measure of the constant function $`1` is the point mass at $`0`, the unit of
 convolution. -/
 @[simp]
 theorem bernsteinMeasure_one : bernsteinMeasure (fun _ : ℝ => (1 : ℝ)) = Measure.dirac 0 := by
   simpa using bernsteinMeasure_exp_neg_mul 0
 
-/-- **The Bernstein measure turns products of functions into convolutions of measures.** -/
+/-- *The Bernstein measure turns products of functions into convolutions of measures.* -/
 theorem bernsteinMeasure_mul {g : ℝ → ℝ} (hf : IsContinuousCompletelyMonotoneOnIoi f)
     (hg : IsContinuousCompletelyMonotoneOnIoi g) :
     bernsteinMeasure (f * g) = bernsteinMeasure f ∗ bernsteinMeasure g :=
   (eq_bernsteinMeasure _ ((representsLaplace_bernsteinMeasure hf).conv
     (representsLaplace_bernsteinMeasure hg))).symm
 
-/-- The Bernstein measure turns the dilation `t ↦ f (c t)` of the variable into the pushforward
-along the dilation `x ↦ c x`. -/
+/-- The Bernstein measure turns the dilation {lean}`fun t : ℝ => f (c * t)` of the variable into the
+pushforward along the dilation $`x \mapsto c x`. -/
 theorem bernsteinMeasure_comp_const_mul (hf : IsContinuousCompletelyMonotoneOnIoi f) (c : ℝ≥0) :
     bernsteinMeasure (fun t => f (c * t)) = (bernsteinMeasure f).map (c * ·) :=
   (eq_bernsteinMeasure _ ((representsLaplace_bernsteinMeasure hf).comp_const_mul c)).symm
 
-/-- The Bernstein measure turns multiplication by the exponential `t ↦ e^{-tp}` into the
-pushforward along the translation `x ↦ x + p`. -/
+/-- The Bernstein measure turns multiplication by the exponential $`t \mapsto e^{-tp}` into the
+pushforward along the translation $`x \mapsto x + p`. -/
 theorem bernsteinMeasure_exp_neg_mul_mul (hf : IsContinuousCompletelyMonotoneOnIoi f) (p : ℝ≥0) :
     bernsteinMeasure (fun t => Real.exp (-(t * (p : ℝ))) * f t) =
       (bernsteinMeasure f).map (· + p) :=

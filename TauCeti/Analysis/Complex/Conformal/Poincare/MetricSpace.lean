@@ -8,37 +8,45 @@ module
 public import TauCeti.Analysis.Complex.Conformal.Hyperbolic.Triangle
 public import TauCeti.Analysis.Complex.Conformal.UnitDisc.Automorphism.Basic
 public import Mathlib.Topology.MetricSpace.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poincaré metric space on the complex unit disc
 
-The symmetry, nonnegativity, vanishing-on-the-diagonal and triangle-inequality lemmas already
-proved for the hyperbolic (Poincaré) distance `hyperbolicDist` on the open unit disc
-(`Hyperbolic/Distance.lean`, `Hyperbolic/Triangle.lean`) are exactly the metric-space axioms.
-This file records them as an actual `MetricSpace` instance.
+The symmetry, nonnegativity, vanishing-on-the-diagonal and triangle-inequality lemmas already proved
+for the hyperbolic (Poincaré) distance {forward_lean (ns := TauCeti.PoincareDisc)}`hyperbolicDist`
+on the open unit disc ({module}`TauCeti.Analysis.Complex.Conformal.Hyperbolic.Distance`,
+{module}`TauCeti.Analysis.Complex.Conformal.Hyperbolic.Triangle`) are exactly the metric-space
+axioms. This file records them as an actual {name}`MetricSpace` instance.
 
-The instance cannot be attached to `Complex.UnitDisc`, which already carries the Euclidean
-subspace metric. Following the standard Mathlib type-synonym idiom (as for `OrderDual`,
-`Lex`, …), we introduce
+The instance cannot be attached to {name}`Complex.UnitDisc`, which already carries the Euclidean
+subspace metric. Following the standard Mathlib type-synonym idiom (as for {name}`OrderDual`,
+{name}`Lex`, …), we introduce
 
-* `PoincareDisc` — a type synonym for `Complex.UnitDisc`, with the reinterpretation maps
-  `Complex.UnitDisc.toPoincare` and `PoincareDisc.toUnitDisc` (mutually inverse identity
-  equivalences);
-* `PoincareDisc.instMetricSpace` — the Poincaré `MetricSpace`, with
-  `dist z w = hyperbolicDist z w` on the underlying disc points (`PoincareDisc.dist_eq`).
+* {forward (full := TauCeti.PoincareDisc)}`PoincareDisc` — a type synonym for
+  {name}`Complex.UnitDisc`, with the reinterpretation maps {forward}`Complex.UnitDisc.toPoincare`
+  and {forward (full := TauCeti.PoincareDisc.toUnitDisc)}`PoincareDisc.toUnitDisc` (mutually inverse
+  identity equivalences);
+* {forward (full := TauCeti.PoincareDisc.instMetricSpace)}`PoincareDisc.instMetricSpace` — the
+  Poincaré {name}`MetricSpace`, with
+  $`\operatorname{dist}(z, w) = \operatorname{hyperbolicDist}(z, w)` on the underlying disc points
+  ({forward (full := TauCeti.PoincareDisc.dist_eq)}`PoincareDisc.dist_eq`).
 
 The disc automorphisms are then recorded as genuine self-isometries of this metric space,
 validating that the Poincaré distance is the automorphism-invariant metric:
 
-* `PoincareDisc.isometry_of_hyperbolicDist_eq` — a hyperbolic-distance-preserving self-map of
-  the unit disc induces a self-isometry of the Poincaré disc;
-* `PoincareDisc.isometry_unitDiscMoebius`,
-  `PoincareDisc.isometry_unitDiscStandardAutomorphismEquiv` — the disc Moebius factors and the
-  standard automorphisms as Poincaré isometries.
+* {forward (full := TauCeti.PoincareDisc.isometry_of_hyperbolicDist_eq)}`PoincareDisc.isometry_of_hyperbolicDist_eq`
+  — a hyperbolic-distance-preserving self-map of the unit disc induces a self-isometry of the
+  Poincaré disc;
+* {forward (full := TauCeti.PoincareDisc.isometry_unitDiscMoebius)}`PoincareDisc.isometry_unitDiscMoebius`,
+  {forward (full := TauCeti.PoincareDisc.isometry_unitDiscStandardAutomorphismEquiv)}`PoincareDisc.isometry_unitDiscStandardAutomorphismEquiv`
+  — the disc Moebius factors and the standard automorphisms as Poincaré isometries.
 
 This file reuses Tau Ceti's hyperbolic-distance and disc-automorphism API. Mathlib has the
-hyperbolic metric on the upper half-plane (`Analysis/Complex/UpperHalfPlane`), but no Poincaré
-metric on the disc.
+hyperbolic metric on the upper half-plane (Mathlib's Analysis/Complex/UpperHalfPlane directory), but
+no Poincaré metric on the disc.
 -/
 
 public section
@@ -49,10 +57,10 @@ open _root_.Complex Metric Set
 
 /-- The complex open unit disc equipped with the hyperbolic (Poincaré) metric.
 
-This is a type synonym for `Complex.UnitDisc`, introduced so that the Poincaré distance can be
-registered as a `MetricSpace` instance without clashing with the Euclidean subspace metric that
-`Complex.UnitDisc` already carries. Move between the two views with the identity equivalences
-`Complex.UnitDisc.toPoincare` and `PoincareDisc.toUnitDisc`. -/
+This is a type synonym for {name}`Complex.UnitDisc`, introduced so that the Poincaré distance can be
+registered as a {name}`MetricSpace` instance without clashing with the Euclidean subspace metric
+that {name}`Complex.UnitDisc` already carries. Move between the two views with the identity
+equivalences {forward}`Complex.UnitDisc.toPoincare` and {forward}`PoincareDisc.toUnitDisc`. -/
 @[expose] def PoincareDisc : Type := Complex.UnitDisc
 
 namespace PoincareDisc
@@ -76,7 +84,7 @@ lemma coe_mem_ball (z : PoincareDisc) : (toUnitDisc z : ℂ) ∈ ball (0 : ℂ) 
   mem_ball_zero_iff.mpr (toUnitDisc z).norm_lt_one
 
 /-- The Poincaré (hyperbolic) metric space on the complex open unit disc. Its distance is the
-hyperbolic distance `hyperbolicDist` on the underlying disc points. -/
+hyperbolic distance {name}`hyperbolicDist` on the underlying disc points. -/
 noncomputable instance instMetricSpace : MetricSpace PoincareDisc where
   dist z w := hyperbolicDist (toUnitDisc z : ℂ) (toUnitDisc w : ℂ)
   dist_self z := hyperbolicDist_self _
@@ -92,13 +100,14 @@ noncomputable instance instMetricSpace : MetricSpace PoincareDisc where
 lemma dist_eq (z w : PoincareDisc) :
     dist z w = hyperbolicDist (toUnitDisc z : ℂ) (toUnitDisc w : ℂ) := rfl
 
-/-- The Poincaré distance from a point to the origin has the closed form `artanh ‖z‖`. -/
+/-- The Poincaré distance from a point to the origin has the closed form
+$`\operatorname{artanh} \|z\|`. -/
 lemma dist_toPoincare_zero_right (z : PoincareDisc) :
     dist z (Complex.UnitDisc.toPoincare 0) = Real.artanh ‖(toUnitDisc z : ℂ)‖ := by
   rw [dist_eq, toUnitDisc_toPoincare, Complex.UnitDisc.coe_zero, hyperbolicDist_zero_right]
 
 /-- A hyperbolic-distance-preserving self-map of the unit disc induces a self-isometry of the
-Poincaré disc (transported along the identification `Complex.UnitDisc.toPoincare`). -/
+Poincaré disc (transported along the identification {name}`Complex.UnitDisc.toPoincare`). -/
 theorem isometry_of_hyperbolicDist_eq {g : Complex.UnitDisc → Complex.UnitDisc}
     (hg : ∀ z w : Complex.UnitDisc,
       hyperbolicDist (g z : ℂ) (g w : ℂ) = hyperbolicDist (z : ℂ) (w : ℂ)) :
@@ -107,14 +116,15 @@ theorem isometry_of_hyperbolicDist_eq {g : Complex.UnitDisc → Complex.UnitDisc
     simp only [dist_eq, toUnitDisc_toPoincare]
     exact hg _ _
 
-/-- The disc Moebius factor `z ↦ (z - a) / (1 - conj a * z)` is a Poincaré self-isometry. -/
+/-- The disc Moebius factor $`z \mapsto \frac{z - a}{1 - \overline{a} z}` is a Poincaré
+self-isometry. -/
 theorem isometry_unitDiscMoebius (a : Complex.UnitDisc) :
     Isometry fun z : PoincareDisc =>
       Complex.UnitDisc.toPoincare (unitDiscMoebius a (toUnitDisc z)) :=
   isometry_of_hyperbolicDist_eq fun z w => by
     rw [coe_unitDiscMoebius, coe_unitDiscMoebius, hyperbolicDist_unitDiscMoebius]
 
-/-- Every standard disc automorphism `z ↦ u * (z - a) / (1 - conj a * z)` is a Poincaré
+/-- Every standard disc automorphism $`z \mapsto u \frac{z - a}{1 - \overline{a} z}` is a Poincaré
 self-isometry. -/
 theorem isometry_unitDiscStandardAutomorphismEquiv (u : Circle) (a : Complex.UnitDisc) :
     Isometry fun z : PoincareDisc =>

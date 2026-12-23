@@ -16,79 +16,88 @@ import TauCeti.Analysis.Sobolev.Local.Reflection.Odd
 import TauCeti.Analysis.Distribution.TestFunction.LinearEquiv
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
 import TauCeti.Analysis.Sobolev.Local.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order-zero reflection for rough Cauchy–Riemann equations with a totally real boundary condition
 
-Let `Ω ⊆ ℂ` be an open set invariant under complex conjugation, write `z = s + i t`, and let `V`
-be a real inner product space with an isometric involution `R` (for `V = ℂⁿ`, coordinatewise
-conjugation). Let `ξ` be a weak solution up to the real axis of `∂_s ξ + J ∂_t ξ + S ξ = η` on
-`Ω ∩ {0 ≤ t}`, in the sense of `TauCeti.IsWeakCRSolutionHalf`, for a boundary subspace `Λ`
-containing the fixed vectors of `R`. This file reflects the solution and the data across `ℝ`,
-each by the twisted reflection `TauCeti.twistedReflection` (the map above the axis, a linear
-image of its values at the conjugate point below it, and `0` on the null axis):
+Let $`\Omega \subseteq \mathbb{C}` be an open set invariant under complex conjugation, write
+$`z = s + i t`, and let $`V` be a real inner product space with an isometric involution $`R` (for
+$`V = \mathbb{C}^n`, coordinatewise conjugation). Let $`\xi` be a weak solution up to the real axis
+of $`\partial_s \xi + J \partial_t \xi + S \xi = \eta` on $`\Omega \cap \{0 \le t\}`, in the sense
+of {name}`TauCeti.IsWeakCRSolutionHalf`, for a boundary subspace $`\Lambda` containing the fixed
+vectors of $`R`. This file reflects the solution and the data across $`\mathbb{R}`, each by the
+twisted reflection {name}`TauCeti.twistedReflection` (the map above the axis, a linear image of its
+values at the conjugate point below it, and $`0` on the null axis):
 
-* `ξ(conj z) = R ξ(z)` and `η(conj z) = R η(z)`, `TauCeti.twistedReflection R`,
-* `J(conj z) = -R J(z) R⁻¹` (`TauCeti.crReflectionCoeff`), with derivative
-  `DJ(conj z) h = -R DJ(z)(conj h) R⁻¹` (`TauCeti.crReflectionDeriv`),
-* `S(conj z) = R S(z) R⁻¹` (`TauCeti.crReflectionZeroth`).
+* $`\xi(\operatorname{conj}(z)) = R\, \xi(z)` and $`\eta(\operatorname{conj}(z)) = R\, \eta(z)`,
+  {name}`TauCeti.twistedReflection` by $`R`,
+* $`J(\operatorname{conj}(z)) = -R\, J(z)\, R^{-1}` ({forward}`TauCeti.crReflectionCoeff`), with
+  derivative $`DJ(\operatorname{conj}(z))\, h = -R\, DJ(z)(\operatorname{conj}(h))\, R^{-1}`
+  ({forward}`TauCeti.crReflectionDeriv`),
+* $`S(\operatorname{conj}(z)) = R\, S(z)\, R^{-1}` ({forward}`TauCeti.crReflectionZeroth`).
 
-The file then proves that the reflected solution is a weak solution of the reflected equation on
-all of `Ω` (`TauCeti.IsWeakCRSolutionHalf.isWeakCRSolution_crReflection`). The coefficient
-reflections only need a continuous linear equivalence `R` of a normed space; the isometry and the
-involution enter in the reflection theorem. The sign in the reflection of
-`J` is forced by `∂_t (ξ(conj z)) = -(∂_t ξ)(conj z)`. For `J = i` and `R = conj` the reflected
-coefficient is `i` again off the axis
-(`TauCeti.crReflectionCoeff_conjLIE_const_I_smul_id_ae_eq`), and the reflection
-of `ξ = z` by `conj` is `z` (`TauCeti.twistedReflection_conjCLE_id`): this is the setting of
-McDuff–Salamon, where `J(s) = i` on `ℝ` makes the reflected coefficient continuous across the
-axis. The weak identity itself needs no condition on `J` along `ℝ`.
+The file then proves that the reflected solution is a weak solution of the reflected equation on all
+of $`\Omega` ({forward}`TauCeti.IsWeakCRSolutionHalf.isWeakCRSolution_crReflection`). The
+coefficient reflections only need a continuous linear equivalence $`R` of a normed space; the
+isometry and the involution enter in the reflection theorem. The sign in the reflection of $`J` is
+forced by $`\partial_t (\xi(\operatorname{conj}(z))) = -(\partial_t \xi)(\operatorname{conj}(z))`.
+For $`J = i` and $`R = \operatorname{conj}` the reflected coefficient is $`i` again off the axis
+({forward}`TauCeti.crReflectionCoeff_conjLIE_const_I_smul_id_ae_eq`), and the reflection of
+$`\xi = z` by $`\operatorname{conj}` is $`z` ({name}`TauCeti.twistedReflection_conjCLE_id`): this is
+the setting of McDuff–Salamon, where $`J(s) = i` on $`\mathbb{R}` makes the reflected coefficient
+continuous across the axis. The weak identity itself needs no condition on $`J` along $`\mathbb{R}`.
 
-A test function `φ` on `Ω` is paired with its reflection `φ^R(z) = R φ(conj z)`; the sum
-`φ + φ^R` takes values in the fixed space of `R` on `ℝ`, so it is admissible for the boundary
-condition, and the lower half-plane part of the doubled pairing is the upper half-plane pairing
-with `φ^R`, by the measure-preserving substitution `z ↦ conj z`
-(`Complex.integral_eq_setIntegral_add_comp_conj`). Pointwise, `R` applied to the reflected formal
-adjoint of `φ` at `conj z` is the formal adjoint `TauCeti.crFormalAdjoint` of `φ^R` at `z`.
-Integrability on the doubled domain comes from the Hölder condition
-`1/p + 1/q ≤ 1` for coefficients `J, DJ, S ∈ Lᵖ_loc` up to the boundary.
+A test function $`\varphi` on $`\Omega` is paired with its reflection
+$`\varphi^R(z) = R\, \varphi(\operatorname{conj}(z))`; the sum $`\varphi + \varphi^R` takes values
+in the fixed space of $`R` on $`\mathbb{R}`, so it is admissible for the boundary condition, and the
+lower half-plane part of the doubled pairing is the upper half-plane pairing with $`\varphi^R`, by
+the measure-preserving substitution $`z \mapsto \operatorname{conj}(z)`
+({name}`Complex.integral_eq_setIntegral_add_comp_conj`). Pointwise, $`R` applied to the reflected
+formal adjoint of $`\varphi` at $`\operatorname{conj}(z)` is the formal adjoint
+{name}`TauCeti.crFormalAdjoint` of $`\varphi^R` at $`z`. Integrability on the doubled domain comes
+from the Hölder condition $`1/p + 1/q \le 1` for coefficients $`J, DJ, S \in L^p_{\mathrm{loc}}` up
+to the boundary.
 
-Combined with the interior regularity theorem `TauCeti.IsWeakCRSolution.memWkpLoc_one_of_le`, this
-gives `W^{1,r}` regularity up to the boundary (`TauCeti.IsWeakCRSolutionHalf.memWkpLoc_one`),
-once the reflected coefficients are Sobolev coefficients on `Ω`. For the constant structure
-`J = i` on `V = ℂ` this holds outright (`TauCeti.IsWeakCRSolutionHalf.memWkpLoc_one_of_I`). For
-a continuous `J` with weak derivative up to the boundary it holds when `J(s)` anticommutes with
-`R` on `ℝ`, the boundary condition `J(s) = i` for `R = conj`
-(`TauCeti.isSobolevCRCoefficients_crReflection`): then `J` agrees on the axis with its image
-`-R J R⁻¹` under the reflection, so its reflection is weakly differentiable across the axis
-(`TauCeti.HasWeakFDerivOn.twistedReflection`).
+Combined with the interior regularity theorem {name}`TauCeti.IsWeakCRSolution.memWkpLoc_one_of_le`,
+this gives $`W^{1,r}` regularity up to the boundary
+({forward}`TauCeti.IsWeakCRSolutionHalf.memWkpLoc_one`), once the reflected coefficients are Sobolev
+coefficients on $`\Omega`. For the constant structure $`J = i` on $`V = \mathbb{C}` this holds
+outright ({forward}`TauCeti.IsWeakCRSolutionHalf.memWkpLoc_one_of_I`). For a continuous $`J` with
+weak derivative up to the boundary it holds when $`J(s)` anticommutes with $`R` on $`\mathbb{R}`,
+the boundary condition $`J(s) = i` for $`R = \operatorname{conj}`
+({forward}`TauCeti.isSobolevCRCoefficients_crReflection`): then $`J` agrees on the axis with its
+image $`-R J R^{-1}` under the reflection, so its reflection is weakly differentiable across the
+axis ({name}`TauCeti.HasWeakFDerivOn.twistedReflection`).
 
 ## Main results
 
-* `TauCeti.IsWeakCRSolutionHalf.isWeakCRSolution_crReflection`: the reflected solution is a weak
-  solution of the reflected equation on the doubled domain.
-* `TauCeti.IsWeakCRSolutionHalf.memWkpLoc_one`: if the reflected coefficients are Sobolev
-  coefficients with `J² = -1` and `p > 2`, and `η ∈ Lʳ_loc` up to the boundary with
-  `1 < r ≤ p`, then `ξ ∈ W^{1,r}_loc(Ω ∩ {0 ≤ t})`.
-* `TauCeti.isSobolevCRCoefficients_crReflection`: the reflected coefficients are Sobolev
-  coefficients when `J` is continuous with weak derivative `DJ` up to the axis and anticommutes
-  with `R` on the axis, and `DJ`, `S` are locally `Lᵖ` up to the axis.
-* `TauCeti.IsWeakCRSolutionHalf.memWkpLoc_one_of_hasWeakFDerivOn`: `W^{1,r}` regularity up to the
-  axis under these hypotheses on the half-plane coefficients.
-* `TauCeti.IsWeakCRSolutionHalf.memWkpLoc_one_of_I`: the case `V = ℂ`, `J = i`, `S = 0`, real
-  boundary values.
-* `TauCeti.MemLpLoc.of_twistedReflection`: local `Lᵖ` bounds pass back from twisted reflections;
-  the forward direction is `TauCeti.MemLpLoc.twistedReflection`.
-* `TauCeti.eLpNorm_twistedReflection_le`: on a conjugation-invariant set, the twisted reflection
-  by a map `L` with `‖L v‖ ≤ ‖v‖` at most doubles the `Lᵖ` norm up to the axis, for `1 ≤ p`;
-  the measurability is `MeasureTheory.AEStronglyMeasurable.twistedReflection`.
-* `TauCeti.eLpNorm_crReflectionCoeff_le`, `TauCeti.eLpNorm_crReflectionDeriv_le`,
-  `TauCeti.eLpNorm_crReflectionZeroth_le`: for an isometry `R`, the reflected coefficients have at
-  most twice the `Lᵖ` norms of the coefficients up to the axis.
+* {forward}`TauCeti.IsWeakCRSolutionHalf.isWeakCRSolution_crReflection`: the reflected solution is a
+  weak solution of the reflected equation on the doubled domain.
+* {forward}`TauCeti.IsWeakCRSolutionHalf.memWkpLoc_one`: if the reflected coefficients are Sobolev
+  coefficients with $`J^2 = -1` and $`p > 2`, and $`\eta \in L^r_{\mathrm{loc}}` up to the boundary
+  with $`1 < r \le p`, then $`\xi \in W^{1,r}_{\mathrm{loc}}(\Omega \cap \{0 \le t\})`.
+* {forward}`TauCeti.isSobolevCRCoefficients_crReflection`: the reflected coefficients are Sobolev
+  coefficients when $`J` is continuous with weak derivative $`DJ` up to the axis and anticommutes
+  with $`R` on the axis, and $`DJ`, $`S` are locally $`L^p` up to the axis.
+* {forward}`TauCeti.IsWeakCRSolutionHalf.memWkpLoc_one_of_hasWeakFDerivOn`: $`W^{1,r}` regularity up
+  to the axis under these hypotheses on the half-plane coefficients.
+* {forward}`TauCeti.IsWeakCRSolutionHalf.memWkpLoc_one_of_I`: the case $`V = \mathbb{C}`, $`J = i`,
+  $`S = 0`, real boundary values.
+* {forward}`TauCeti.MemLpLoc.of_twistedReflection`: local $`L^p` bounds pass back from twisted
+  reflections; the forward direction is {name}`TauCeti.MemLpLoc.twistedReflection`.
+* {forward}`TauCeti.eLpNorm_twistedReflection_le`: on a conjugation-invariant set, the twisted
+  reflection by a map $`L` with $`\|L v\| \le \|v\|` at most doubles the $`L^p` norm up to the axis,
+  for $`1 \le p`; the measurability is {name}`MeasureTheory.AEStronglyMeasurable.twistedReflection`.
+* {forward}`TauCeti.eLpNorm_crReflectionCoeff_le`, {forward}`TauCeti.eLpNorm_crReflectionDeriv_le`,
+  {forward}`TauCeti.eLpNorm_crReflectionZeroth_le`: for an isometry $`R`, the reflected coefficients
+  have at most twice the $`L^p` norms of the coefficients up to the axis.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4, equation (B.4.3) and Lemma B.4.6.
 -/
 
@@ -106,36 +115,38 @@ section Coefficients
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] {R : W ≃L[ℝ] W}
   {J S : ℂ → W →L[ℝ] W} {DJ : ℂ → ℂ →L[ℝ] W →L[ℝ] W}
 
-/-- The **reflection of the leading coefficient** across the real axis by `R`: the twisted
-reflection (`TauCeti.twistedReflection`) of `J` by `M ↦ -R M R⁻¹`, so `J` above the axis and
-`-R J(conj z) R⁻¹` below it. Then `∂_s + J' ∂_t`, for this reflected coefficient `J'`, maps
-fields reflected by `R` to fields reflected by `R`. -/
+/-- The *reflection of the leading coefficient* across the real axis by {lean}`R`: the twisted
+reflection ({name}`TauCeti.twistedReflection`) of {lean}`J` by $`M \mapsto -R M R^{-1}`, so
+{lean}`J` above the axis and $`-R\, J(\operatorname{conj}(z))\, R^{-1}` below it. Then
+$`\partial_s + J' \partial_t`, for this reflected coefficient $`J'`, maps fields reflected by
+{lean}`R` to fields reflected by {lean}`R`. -/
 def crReflectionCoeff (R : W ≃L[ℝ] W) (J : ℂ → W →L[ℝ] W) : ℂ → W →L[ℝ] W :=
   twistedReflection (-(R.conjContinuousAlgEquiv.toContinuousLinearEquiv :
     (W →L[ℝ] W) →L[ℝ] W →L[ℝ] W)) J
 
-/-- The **reflection of the derivative of the leading coefficient**: the twisted reflection of
-`DJ` by `D ↦ (h ↦ -R D(conj h) R⁻¹)`, the derivative of `TauCeti.crReflectionCoeff R J` below the
-axis when `DJ` is that of `J`. -/
+/-- The *reflection of the derivative of the leading coefficient*: the twisted reflection of
+{lean}`DJ` by $`D \mapsto (h \mapsto -R\, D(\operatorname{conj}(h))\, R^{-1})`, the derivative of
+{name}`TauCeti.crReflectionCoeff` applied to {lean}`R` and $`J` below the axis when {lean}`DJ` is
+that of $`J`. -/
 def crReflectionDeriv (R : W ≃L[ℝ] W) (DJ : ℂ → ℂ →L[ℝ] W →L[ℝ] W) :
     ℂ → ℂ →L[ℝ] W →L[ℝ] W :=
   twistedReflection (-((ContinuousLinearMap.compL ℝ ℂ (W →L[ℝ] W) (W →L[ℝ] W)
     (R.conjContinuousAlgEquiv.toContinuousLinearEquiv : (W →L[ℝ] W) →L[ℝ] W →L[ℝ] W)).comp
       ((ContinuousLinearMap.compL ℝ ℂ ℂ (W →L[ℝ] W)).flip (conjCLE : ℂ →L[ℝ] ℂ)))) DJ
 
-/-- The **reflection of the zeroth-order coefficient**: the twisted reflection of `S` by
-`M ↦ R M R⁻¹`. -/
+/-- The *reflection of the zeroth-order coefficient*: the twisted reflection of {lean}`S` by
+$`M \mapsto R M R^{-1}`. -/
 def crReflectionZeroth (R : W ≃L[ℝ] W) (S : ℂ → W →L[ℝ] W) : ℂ → W →L[ℝ] W :=
   twistedReflection (R.conjContinuousAlgEquiv.toContinuousLinearEquiv :
     (W →L[ℝ] W) →L[ℝ] W →L[ℝ] W) S
 
-/-- `TauCeti.crReflectionCoeff` as a twisted reflection. -/
+/-- {name}`TauCeti.crReflectionCoeff` as a twisted reflection. -/
 theorem crReflectionCoeff_def (R : W ≃L[ℝ] W) (J : ℂ → W →L[ℝ] W) :
     crReflectionCoeff R J = twistedReflection (-(R.conjContinuousAlgEquiv.toContinuousLinearEquiv :
       (W →L[ℝ] W) →L[ℝ] W →L[ℝ] W)) J :=
   (rfl)
 
-/-- `TauCeti.crReflectionDeriv` as a twisted reflection. -/
+/-- {name}`TauCeti.crReflectionDeriv` as a twisted reflection. -/
 theorem crReflectionDeriv_def (R : W ≃L[ℝ] W) (DJ : ℂ → ℂ →L[ℝ] W →L[ℝ] W) :
     crReflectionDeriv R DJ = twistedReflection (-((ContinuousLinearMap.compL ℝ ℂ (W →L[ℝ] W)
       (W →L[ℝ] W) (R.conjContinuousAlgEquiv.toContinuousLinearEquiv :
@@ -143,7 +154,7 @@ theorem crReflectionDeriv_def (R : W ≃L[ℝ] W) (DJ : ℂ → ℂ →L[ℝ] W 
         ((ContinuousLinearMap.compL ℝ ℂ ℂ (W →L[ℝ] W)).flip (conjCLE : ℂ →L[ℝ] ℂ)))) DJ :=
   (rfl)
 
-/-- `TauCeti.crReflectionZeroth` as a twisted reflection. -/
+/-- {name}`TauCeti.crReflectionZeroth` as a twisted reflection. -/
 theorem crReflectionZeroth_def (R : W ≃L[ℝ] W) (S : ℂ → W →L[ℝ] W) :
     crReflectionZeroth R S = twistedReflection (R.conjContinuousAlgEquiv.toContinuousLinearEquiv :
       (W →L[ℝ] W) →L[ℝ] W →L[ℝ] W) S :=
@@ -190,8 +201,8 @@ theorem crReflectionZeroth_apply_of_im_neg (hz : z.im < 0) (v : W) :
     crReflectionZeroth R S z v = R (S (conj z) (R.symm v)) := by
   simp [crReflectionZeroth, twistedReflection_of_im_neg hz]
 
-/-- Below the axis the reflected coefficient squares to `-1` where `J` does at the conjugate
-point: `(R J R⁻¹)² = R J² R⁻¹`. -/
+/-- Below the axis the reflected coefficient squares to $`-1` where {lean}`J` does at the conjugate
+point: $`(R J R^{-1})^2 = R J^2 R^{-1}`. -/
 theorem crReflectionCoeff_mul_self_of_im_neg (hz : z.im < 0)
     (hJ : J (conj z) * J (conj z) = -1) :
     crReflectionCoeff R J z * crReflectionCoeff R J z = -1 := by
@@ -218,23 +229,23 @@ theorem crReflectionZeroth_add (R : W ≃L[ℝ] W) (S M : ℂ → W →L[ℝ] W)
 
 end Coefficients
 
-/-! ### Local `Lᵖ` bounds on the doubled domain -/
+/-! ### Local $`L^p` bounds on the doubled domain -/
 
 section Integrability
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {p : ℝ≥0∞} {f : ℂ → F}
 
-/-- A map whose twisted reflection is locally `Lᵖ` on `U` is locally `Lᵖ` up to the real axis on
-`U`: the two agree off the null real axis. -/
+/-- A map whose twisted reflection is locally $`L^p` on {lean}`U` is locally $`L^p` up to the real
+axis on {lean}`U`: the two agree off the null real axis. -/
 theorem MemLpLoc.of_twistedReflection {U : Set ℂ} {L : F →L[ℝ] F}
     (hf : MemLpLoc p U (TauCeti.twistedReflection L f)) :
     MemLpLoc p (U ∩ {z | 0 ≤ z.im}) f :=
   (hf.mono_set inter_subset_left).congr_ae
     (ae_restrict_of_ae_restrict_of_subset inter_subset_right (twistedReflection_ae_eq_restrict L f))
 
-/-- **The `Lᵖ` bound for twisted reflections.** On a conjugation-invariant set `U`, the twisted
-reflection by a map `L` with `‖L v‖ ≤ ‖v‖` at most doubles the `Lᵖ` norm up to the real axis, for
-`1 ≤ p`. -/
+/-- *The $`L^p` bound for twisted reflections.* On a conjugation-invariant set {lean}`U`, the
+twisted reflection by a map {lean}`L` with $`\|L v\| \le \|v\|` at most doubles the $`L^p` norm up
+to the real axis, for $`1 \le p`. -/
 theorem eLpNorm_twistedReflection_le {U : Set ℂ} (hU : MapsTo (starRingEnd ℂ) U U)
     {L : F →L[ℝ] F} (hL : ∀ v, ‖L v‖ ≤ ‖v‖) (hp : 1 ≤ p) (f : ℂ → F) :
     eLpNorm (TauCeti.twistedReflection L f) p (volume.restrict U) ≤
@@ -260,20 +271,22 @@ theorem eLpNorm_twistedReflection_le {U : Set ℂ} (hU : MapsTo (starRingEnd ℂ
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] {R : W ≃L[ℝ] W}
   {J S : ℂ → W →L[ℝ] W} {DJ : ℂ → ℂ →L[ℝ] W →L[ℝ] W} {U : Set ℂ}
 
-/-- Local `Lᵖ` bounds pass between `J` up to the axis and its reflection on the doubled domain. -/
+/-- Local $`L^p` bounds pass between {lean}`J` up to the axis and its reflection on the doubled
+domain. -/
 theorem memLpLoc_crReflectionCoeff_iff (hU : MapsTo (starRingEnd ℂ) U U) :
     MemLpLoc p U (crReflectionCoeff R J) ↔ MemLpLoc p (U ∩ {z | 0 ≤ z.im}) J := by
   rw [crReflectionCoeff_def]
   exact ⟨MemLpLoc.of_twistedReflection, fun h => h.twistedReflection hU _⟩
 
-/-- Local `Lᵖ` bounds pass between `DJ` up to the axis and its reflection on the doubled
+/-- Local $`L^p` bounds pass between {lean}`DJ` up to the axis and its reflection on the doubled
 domain. -/
 theorem memLpLoc_crReflectionDeriv_iff (hU : MapsTo (starRingEnd ℂ) U U) :
     MemLpLoc p U (crReflectionDeriv R DJ) ↔ MemLpLoc p (U ∩ {z | 0 ≤ z.im}) DJ := by
   rw [crReflectionDeriv_def]
   exact ⟨MemLpLoc.of_twistedReflection, fun h => h.twistedReflection hU _⟩
 
-/-- Local `Lᵖ` bounds pass between `S` up to the axis and its reflection on the doubled domain. -/
+/-- Local $`L^p` bounds pass between {lean}`S` up to the axis and its reflection on the doubled
+domain. -/
 theorem memLpLoc_crReflectionZeroth_iff (hU : MapsTo (starRingEnd ℂ) U U) :
     MemLpLoc p U (crReflectionZeroth R S) ↔ MemLpLoc p (U ∩ {z | 0 ≤ z.im}) S := by
   rw [crReflectionZeroth_def]
@@ -288,15 +301,16 @@ section SobolevCoefficients
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] {Ω : Opens ℂ} {p : ℝ≥0∞}
   {R : V ≃L[ℝ] V} {J S : ℂ → V →L[ℝ] V} {DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V}
 
-/-- **The reflected coefficients are Sobolev coefficients.** Let `Ω` be invariant under
-conjugation and `1 ≤ p`. Let `J` be continuous on `Ω ∩ {0 ≤ t}` with weak derivative `DJ` on the
-open upper part, and suppose `J(s)` anticommutes with `R` for `s ∈ Ω ∩ ℝ` (for `R = conj` on `ℂⁿ`,
-this holds for `J(s) = i`). If `DJ` and `S` are locally `Lᵖ` up to the real axis, then the
-reflected coefficients are Sobolev coefficients on all of `Ω`.
+/-- *The reflected coefficients are Sobolev coefficients.* Let {lean}`Ω` be invariant under
+conjugation and $`1 \le p`. Let {lean}`J` be continuous on $`\Omega \cap \{0 \le t\}` with weak
+derivative {lean}`DJ` on the open upper part, and suppose $`J(s)` anticommutes with {lean}`R` for
+$`s \in \Omega \cap \mathbb{R}` (for $`R = \operatorname{conj}` on $`\mathbb{C}^n`, this holds for
+$`J(s) = i`). If {lean}`DJ` and {lean}`S` are locally $`L^p` up to the real axis, then the reflected
+coefficients are Sobolev coefficients on all of {lean}`Ω`.
 
-The boundary condition says that `J` agrees on the axis with its image `-R J R⁻¹` under the
-reflection, which is what makes the reflected `J` weakly differentiable across the axis
-(`TauCeti.HasWeakFDerivOn.twistedReflection`). -/
+The boundary condition says that {lean}`J` agrees on the axis with its image $`-R J R^{-1}` under
+the reflection, which is what makes the reflected {lean}`J` weakly differentiable across the axis
+({name}`TauCeti.HasWeakFDerivOn.twistedReflection`). -/
 theorem isSobolevCRCoefficients_crReflection (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (hp : 1 ≤ p)
     (hJW : HasWeakFDerivOn volume (Opens.interior ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im})) J DJ)
     (hJc : ContinuousOn J ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
@@ -322,9 +336,9 @@ section NormBounds
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] {R : W ≃ₗᵢ[ℝ] W}
   {U : Set ℂ} {p : ℝ≥0∞}
 
-/-- **The `Lᵖ` bound for the reflected zeroth-order coefficient.** On a conjugation-invariant set
-`U`, for `1 ≤ p` and an isometry `R`, the reflection of `S` has at most twice the `Lᵖ` norm of `S`
-up to the real axis. -/
+/-- *The $`L^p` bound for the reflected zeroth-order coefficient.* On a conjugation-invariant set
+{lean}`U`, for $`1 \le p` and an isometry {lean}`R`, the reflection of {lean}`S` has at most twice
+the $`L^p` norm of {lean}`S` up to the real axis. -/
 theorem eLpNorm_crReflectionZeroth_le (hU : MapsTo (starRingEnd ℂ) U U) (hp : 1 ≤ p)
     (S : ℂ → W →L[ℝ] W) :
     eLpNorm (crReflectionZeroth R.toContinuousLinearEquiv S) p (volume.restrict U) ≤
@@ -332,9 +346,9 @@ theorem eLpNorm_crReflectionZeroth_le (hU : MapsTo (starRingEnd ℂ) U U) (hp : 
   rw [crReflectionZeroth_def]
   exact eLpNorm_twistedReflection_le hU (fun M => by simp) hp S
 
-/-- **The `Lᵖ` bound for the reflected leading coefficient.** On a conjugation-invariant set `U`,
-for `1 ≤ p` and an isometry `R`, the reflection of `J` has at most twice the `Lᵖ` norm of `J` up
-to the real axis. -/
+/-- *The $`L^p` bound for the reflected leading coefficient.* On a conjugation-invariant set
+{lean}`U`, for $`1 \le p` and an isometry {lean}`R`, the reflection of {lean}`J` has at most twice
+the $`L^p` norm of {lean}`J` up to the real axis. -/
 theorem eLpNorm_crReflectionCoeff_le (hU : MapsTo (starRingEnd ℂ) U U) (hp : 1 ≤ p)
     (J : ℂ → W →L[ℝ] W) :
     eLpNorm (crReflectionCoeff R.toContinuousLinearEquiv J) p (volume.restrict U) ≤
@@ -342,9 +356,9 @@ theorem eLpNorm_crReflectionCoeff_le (hU : MapsTo (starRingEnd ℂ) U U) (hp : 1
   rw [crReflectionCoeff_def]
   exact eLpNorm_twistedReflection_le hU (fun M => by simp) hp J
 
-/-- **The `Lᵖ` bound for the reflected derivative.** On a conjugation-invariant set `U`, for
-`1 ≤ p` and an isometry `R`, the reflection of `DJ` has at most twice the `Lᵖ` norm of `DJ` up to
-the real axis. -/
+/-- *The $`L^p` bound for the reflected derivative.* On a conjugation-invariant set {lean}`U`, for
+$`1 \le p` and an isometry {lean}`R`, the reflection of {lean}`DJ` has at most twice the $`L^p` norm
+of {lean}`DJ` up to the real axis. -/
 theorem eLpNorm_crReflectionDeriv_le (hU : MapsTo (starRingEnd ℂ) U U) (hp : 1 ≤ p)
     (DJ : ℂ → ℂ →L[ℝ] W →L[ℝ] W) :
     eLpNorm (crReflectionDeriv R.toContinuousLinearEquiv DJ) p (volume.restrict U) ≤
@@ -362,9 +376,10 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
 
 variable [CompleteSpace V]
 
-/-- **The reflected coefficient squares to `-1`.** If `J² = -1` almost everywhere on
-`Ω ∩ {0 ≤ t}` for a conjugation-invariant `Ω`, then the reflected coefficient squares to `-1`
-almost everywhere on `Ω`: below the axis it squares to `R J² R⁻¹ = -1`. -/
+/-- *The reflected coefficient squares to $`-1`.* If $`J^2 = -1` almost everywhere on
+$`\Omega \cap \{0 \le t\}` for a conjugation-invariant {lean}`Ω`, then the reflected coefficient
+squares to $`-1` almost everywhere on {lean}`Ω`: below the axis it squares to $`R J^2 R^{-1} = -1`.
+-/
 theorem ae_crReflectionCoeff_mul_self {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W]
     {R : W ≃L[ℝ] W} {J : ℂ → W →L[ℝ] W} (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (hJ2 : ∀ᵐ z ∂volume.restrict ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}), J z * J z = -1) :
@@ -390,7 +405,8 @@ section Reflection
 variable (hR : Function.Involutive R)
 include hR
 
-/-- The test function `z ↦ R φ(conj z)` on a conjugation-invariant open set. -/
+/-- The test function $`z \mapsto R\, \varphi(\operatorname{conj}(z))` on a conjugation-invariant
+open set. -/
 private def reflectTest (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (φ : 𝓓(Ω, V)) : 𝓓(Ω, V) :=
   TestFunction.postcompCLM (R.toContinuousLinearEquiv : V →L[ℝ] V) (TestFunction.compConj hΩ φ)
 
@@ -411,9 +427,9 @@ private theorem fderiv_reflectTest (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (φ : 
     ContinuousLinearMap.comp_apply, TestFunction.fderiv_compConj_apply]
   simp
 
-/-- **The pointwise reflection identity.** At a point `z` of the open upper half-plane, the
-doubled pairing at `z` and at `conj z` adds up to the pairing of the formal adjoint of
-`φ + R φ(conj ·)` with `ξ` at `z`. -/
+/-- *The pointwise reflection identity.* At a point {lean}`z` of the open upper half-plane, the
+doubled pairing at {lean}`z` and at {lean}`conj z` adds up to the pairing of the formal adjoint of
+$`\varphi + R\, \varphi(\operatorname{conj}(\cdot))` with {lean}`ξ` at {lean}`z`. -/
 private theorem inner_crFormalAdjoint_crReflection_add (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (φ : 𝓓(Ω, V)) {z : ℂ} (hz : 0 < z.im) :
     ⟪crFormalAdjoint (crReflectionCoeff R.toContinuousLinearEquiv J)
@@ -448,13 +464,13 @@ private theorem inner_crFormalAdjoint_crReflection_add (hΩ : MapsTo (starRingEn
   simp only [← LinearIsometryEquiv.inner_map_left_eq_of_involutive hR, hR _]
   ring
 
-/-- **Order-zero reflection for rough Cauchy–Riemann equations.** Let `Ω`
-be invariant under conjugation, `R` an isometric involution of `V` whose fixed vectors lie in
-the boundary subspace `Λ`, and `J`, `DJ`, `S` locally `Lᵖ` up to the real axis with
-`1/p + 1/q ≤ 1`. If `ξ` is a weak solution up to the real axis of `∂_s ξ + J ∂_t ξ + S ξ = η`
-with boundary subspace `Λ`, then its twisted reflection `TauCeti.twistedReflection R ξ` is a weak
-solution on
-all of `Ω` of the equation with reflected coefficients and right-hand side. -/
+/-- *Order-zero reflection for rough Cauchy–Riemann equations.* Let {lean}`Ω` be invariant under
+conjugation, {lean}`R` an isometric involution of {lean}`V` whose fixed vectors lie in the boundary
+subspace {lean}`Λ`, and {lean}`J`, {lean}`DJ`, {lean}`S` locally $`L^p` up to the real axis with
+$`1/p + 1/q \le 1`. If {lean}`ξ` is a weak solution up to the real axis of
+$`\partial_s \xi + J \partial_t \xi + S \xi = \eta` with boundary subspace {lean}`Λ`, then its
+twisted reflection {lean}`TauCeti.twistedReflection R ξ` is a weak solution on all of {lean}`Ω` of
+the equation with reflected coefficients and right-hand side. -/
 theorem IsWeakCRSolutionHalf.isWeakCRSolution_crReflection
     (h : IsWeakCRSolutionHalf q Ω Λ J DJ S ξ η) (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (hΛ : ∀ v, R v = v → v ∈ Λ) (hJ : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) J)
@@ -490,9 +506,9 @@ theorem IsWeakCRSolutionHalf.isWeakCRSolution_crReflection
 
 /-! ### Regularity up to the boundary -/
 
-/-- The twisted reflection of a weak Cauchy–Riemann solution has local `W^{1,r}` regularity on
+/-- The twisted reflection of a weak Cauchy–Riemann solution has local $`W^{1,r}` regularity on
 the full conjugation-invariant open set when the reflected coefficients satisfy the interior
-Sobolev hypotheses. The integrability condition is `1/p + 1/q < 1`, with finite `1 < r ≤ p`. -/
+Sobolev hypotheses. The integrability condition is $`1/p + 1/q < 1`, with finite $`1 < r \le p`. -/
 theorem IsWeakCRSolutionHalf.memWkpLoc_twistedReflection [FiniteDimensional ℝ V]
     (h : IsWeakCRSolutionHalf q Ω Λ J DJ S ξ η) (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (hΛ : ∀ v, R v = v → v ∈ Λ)
@@ -510,12 +526,13 @@ theorem IsWeakCRSolutionHalf.memWkpLoc_twistedReflection [FiniteDimensional ℝ 
   have hJJ := ae_crReflectionCoeff_mul_self (R := R.toContinuousLinearEquiv) hΩ hJ2
   exact hw.memWkpLoc_one_of_le hc hp hJJ hpq hr hr_top hrp (hη.twistedReflection hΩ _)
 
-/-- **`W^{1,r}` regularity up to the real axis** (McDuff–Salamon, Lemma B.4.6 with a totally real
-boundary condition). Let `Ω` be invariant under conjugation, `R` an isometric involution of the
-finite-dimensional space `V` whose fixed vectors lie in `Λ`, and suppose that the reflected
-coefficients are Sobolev coefficients on `Ω` for some `p > 2`, with `J² = -1` almost everywhere
-on `Ω ∩ {0 ≤ t}`. If `ξ ∈ L^q_loc` is a weak solution up to the real axis with `1/p + 1/q < 1`,
-and `η ∈ Lʳ_loc` up to the axis with `1 < r ≤ p` finite, then `ξ ∈ W^{1,r}_loc(Ω ∩ {0 ≤ t})`. -/
+/-- *$`W^{1,r}` regularity up to the real axis* (McDuff–Salamon, Lemma B.4.6 with a totally real
+boundary condition). Let {lean}`Ω` be invariant under conjugation, {lean}`R` an isometric involution
+of the finite-dimensional space {lean}`V` whose fixed vectors lie in {lean}`Λ`, and suppose that the
+reflected coefficients are Sobolev coefficients on {lean}`Ω` for some $`p > 2`, with $`J^2 = -1`
+almost everywhere on $`\Omega \cap \{0 \le t\}`. If $`\xi \in L^q_{\mathrm{loc}}` is a weak solution
+up to the real axis with $`1/p + 1/q < 1`, and $`\eta \in L^r_{\mathrm{loc}}` up to the axis with
+$`1 < r \le p` finite, then $`\xi \in W^{1,r}_{\mathrm{loc}}(\Omega \cap \{0 \le t\})`. -/
 theorem IsWeakCRSolutionHalf.memWkpLoc_one [FiniteDimensional ℝ V]
     (h : IsWeakCRSolutionHalf q Ω Λ J DJ S ξ η) (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (hΛ : ∀ v, R v = v → v ∈ Λ)
@@ -530,13 +547,15 @@ theorem IsWeakCRSolutionHalf.memWkpLoc_one [FiniteDimensional ℝ V]
     (inter_subset_left : (Ω : Set ℂ) ∩ {z | 0 ≤ z.im} ⊆ Ω)).congr_ae
     (ae_restrict_of_ae_restrict_of_subset inter_subset_right (twistedReflection_ae_eq_restrict _ ξ))
 
-/-- **`W^{1,r}` regularity up to the real axis for Sobolev coefficients** (McDuff–Salamon,
-Lemma B.4.6). Let `Ω` be invariant under conjugation, `R` an isometric involution of the
-finite-dimensional space `V` whose fixed vectors lie in `Λ`, and `p > 2`. Let `J` be continuous on
-`Ω ∩ {0 ≤ t}`, with `J² = -1` almost everywhere there, with weak derivative `DJ` on the open upper
-part, and anticommuting with `R` on `Ω ∩ ℝ`, and let `DJ`, `S` be locally `Lᵖ` up to the axis. If
-`ξ ∈ L^q_loc` is a weak solution up to the real axis with `1/p + 1/q < 1`, and `η ∈ Lʳ_loc` up to
-the axis with `1 < r ≤ p` finite, then `ξ ∈ W^{1,r}_loc(Ω ∩ {0 ≤ t})`. -/
+/-- *$`W^{1,r}` regularity up to the real axis for Sobolev coefficients* (McDuff–Salamon, Lemma
+B.4.6). Let {lean}`Ω` be invariant under conjugation, {lean}`R` an isometric involution of the
+finite-dimensional space {lean}`V` whose fixed vectors lie in {lean}`Λ`, and $`p > 2`. Let {lean}`J`
+be continuous on $`\Omega \cap \{0 \le t\}`, with $`J^2 = -1` almost everywhere there, with weak
+derivative {lean}`DJ` on the open upper part, and anticommuting with {lean}`R` on
+$`\Omega \cap \mathbb{R}`, and let {lean}`DJ`, {lean}`S` be locally $`L^p` up to the axis. If
+$`\xi \in L^q_{\mathrm{loc}}` is a weak solution up to the real axis with $`1/p + 1/q < 1`, and
+$`\eta \in L^r_{\mathrm{loc}}` up to the axis with $`1 < r \le p` finite, then
+$`\xi \in W^{1,r}_{\mathrm{loc}}(\Omega \cap \{0 \le t\})`. -/
 theorem IsWeakCRSolutionHalf.memWkpLoc_one_of_hasWeakFDerivOn [FiniteDimensional ℝ V]
     (h : IsWeakCRSolutionHalf q Ω Λ J DJ S ξ η) (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (hΛ : ∀ v, R v = v → v ∈ Λ)
@@ -555,11 +574,12 @@ theorem IsWeakCRSolutionHalf.memWkpLoc_one_of_hasWeakFDerivOn [FiniteDimensional
 
 end Reflection
 
-/-! ### The constant structure `J = i` with real boundary values -/
+/-! ### The constant structure $`J = i` with real boundary values -/
 
-/-- For `J = i` and `R = conj` on `V = ℂ`, the reflected coefficient is `i` again, off the null
-real axis. The twisted reflection of `z` by `conj` is `z` off the axis
-(`TauCeti.twistedReflection_conjCLE_id`). -/
+/-- For $`J = i` and $`R = \operatorname{conj}` on $`V = \mathbb{C}`, the reflected coefficient is
+$`i` again, off the null real axis. The twisted reflection of $`z` by
+{name (full := Filter.Tendsto.conj)}`conj` is $`z` off the axis
+({name}`TauCeti.twistedReflection_conjCLE_id`). -/
 theorem crReflectionCoeff_conjLIE_const_I_smul_id_ae_eq :
     crReflectionCoeff conjLIE.toContinuousLinearEquiv (fun _ => I • ContinuousLinearMap.id ℝ ℂ)
       =ᵐ[volume] fun _ => I • ContinuousLinearMap.id ℝ ℂ := by
@@ -569,10 +589,10 @@ theorem crReflectionCoeff_conjLIE_const_I_smul_id_ae_eq :
     simp [crReflectionCoeff_apply_of_im_neg hz]
   · exact crReflectionCoeff_of_im_pos hz
 
-/-- **`W^{1,r}` regularity up to the real axis for `J = i`.** On a conjugation-invariant open set,
-a locally `L^q` weak solution up to the real axis of `∂_s ξ + i ∂_t ξ = η` with real boundary
-values, for `1 < q` and `η ∈ Lʳ_loc` up to the axis with `1 < r < ∞`, lies in
-`W^{1,r}_loc(Ω ∩ {0 ≤ t})`. -/
+/-- *$`W^{1,r}` regularity up to the real axis for $`J = i`.* On a conjugation-invariant open set, a
+locally $`L^q` weak solution up to the real axis of $`\partial_s \xi + i \partial_t \xi = \eta` with
+real boundary values, for $`1 < q` and $`\eta \in L^r_{\mathrm{loc}}` up to the axis with
+$`1 < r < \infty`, lies in $`W^{1,r}_{\mathrm{loc}}(\Omega \cap \{0 \le t\})`. -/
 theorem IsWeakCRSolutionHalf.memWkpLoc_one_of_I {ξ η : ℂ → ℂ}
     (h : IsWeakCRSolutionHalf q Ω (Submodule.span ℝ {(1 : ℂ)})
       (fun _ => I • ContinuousLinearMap.id ℝ ℂ) 0 0 ξ η)

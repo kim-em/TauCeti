@@ -9,31 +9,34 @@ public import Mathlib.MeasureTheory.Measure.Tight
 public import TauCeti.Analysis.CompletelyMonotone.Bernstein.Measures
 
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tightness of the Chafaï approximating measures
 
 This file proves the tightness input for the Prokhorov extraction step in Bernstein's theorem.
-For a completely monotone function `f`, the rescaled Chafaï measures have uniformly bounded
+For a completely monotone function $`f`, the rescaled Chafaï measures have uniformly bounded
 first moment:
 
-`∫⁻ p, p ∂(chafaiRescaled f n) ≤ -f'(0)`.
+$`\int^{-} p \, \partial(\operatorname{chafaiRescaled}(f, n)) \le -f'(0)`.
 
-Markov's inequality therefore bounds their mass outside `[0, R]` by `-f'(0) / R`, uniformly in
-`n`. Since the intervals `[0, R]` are compact in `ℝ≥0`, this proves that the whole family is
-tight.
+Markov's inequality therefore bounds their mass outside $`[0, R]` by $`-f'(0) / R`, uniformly in
+$`n`. Since the intervals $`[0, R]` are compact in $`\mathbb{R}\ge0`, this proves that the whole
+family is tight.
 
 ## Main declarations
 
-* `TauCeti.chafaiRescaled_measure_Ioi_le`: the uniform first-moment tail bound.
-* `TauCeti.isTightMeasureSet_range_chafaiRescaled`: the rescaled Chafaï measures form a tight
-  family.
+* {forward}`TauCeti.chafaiRescaled_measure_Ioi_le`: the uniform first-moment tail bound.
+* {forward}`TauCeti.isTightMeasureSet_range_chafaiRescaled`: the rescaled Chafaï measures form a
+  tight family.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_
   (de Gruyter, 2nd ed. 2012), Ch. 1.
-* D. Chafaï, *Aspects of the Bernstein theorem* (2013).
+* D. Chafaï, _Aspects of the Bernstein theorem_ (2013).
 -/
 
 public section
@@ -47,9 +50,9 @@ variable {f : ℝ → ℝ}
 
 /-- The rescaled Chafaï measures satisfy the uniform Markov tail estimate
 
-`chafaiRescaled f n (R, ∞) ≤ ofReal (-f'(0)) / R`
+$`\operatorname{chafaiRescaled}(f, n)((R, \infty)) \le \operatorname{ofReal}(-f'(0)) / R`
 
-for every positive `R`. The derivative is taken within `[0, ∞)`, as in the definition of
+for every positive {lean}`R`. The derivative is taken within $`[0, \infty)`, as in the definition of
 complete monotonicity. -/
 lemma chafaiRescaled_measure_Ioi_le (hcm : IsCompletelyMonotone f) (n : ℕ) {R : ℝ≥0} (hR : R ≠ 0) :
     chafaiRescaled f n (Ioi R) ≤
@@ -69,9 +72,10 @@ lemma chafaiRescaled_measure_Ioi_le (hcm : IsCompletelyMonotone f) (n : ℕ) {R 
     _ ≤ ENNReal.ofReal (-derivWithin f (Ici 0) 0) / (R : ℝ≥0∞) :=
       ENNReal.div_le_div_right (chafaiRescaled_lintegral_coe_le f hcm n) _
 
-/-- The family of all rescaled Chafaï approximating measures of a completely monotone function
-is tight. Equivalently, for every positive error tolerance there is a compact interval
-`[0, R] ⊆ ℝ≥0` whose complement has at most that much mass for every approximation order. -/
+/-- The family of all rescaled Chafaï approximating measures of a completely monotone function is
+tight. Equivalently, for every positive error tolerance there is a compact interval
+$`[0, R] \subseteq \mathbb{R}\ge0` whose complement has at most that much mass for every
+approximation order. -/
 theorem isTightMeasureSet_range_chafaiRescaled (hcm : IsCompletelyMonotone f) :
     IsTightMeasureSet (range (chafaiRescaled f)) := by
   rw [isTightMeasureSet_iff_exists_isCompact_measure_compl_le]

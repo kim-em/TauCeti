@@ -8,33 +8,38 @@ module
 public import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
 import Mathlib.Analysis.SpecialFunctions.Complex.LogBounds
 import TauCeti.Analysis.SpecialFunctions.Exp.BinomialApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bernstein approximation of the Laplace kernel
 
-For order `n ≥ 2`, the Bernstein kernel is the positive part of `1 - xp/(n-1)` raised
-to the power `n-1`. It tends pointwise to `exp (-xp)`. On the nonnegative half-line
-the approximation is uniform for fixed `x ≥ 0`, so the integral error tends to zero even
-when the measure varies with `n`, provided the masses are eventually bounded.
+For order $`n \ge 2`, the Bernstein kernel is the positive part of $`1 - xp/(n-1)` raised
+to the power $`n-1`. It tends pointwise to $`\exp(-xp)`. On the nonnegative half-line
+the approximation is uniform for fixed $`x \ge 0`, so the integral error tends to zero even
+when the measure varies with $`n`, provided the masses are eventually bounded.
 
 ## Main declarations
 
-* `TauCeti.bernsteinKernel`, `TauCeti.continuous_bernsteinKernel`,
-  `TauCeti.bernsteinKernel_nonneg`, `TauCeti.bernsteinKernel_le_one`,
-  `TauCeti.bernsteinKernelBoundedContinuous`,
-  `TauCeti.bernsteinKernelBoundedContinuous_apply`, `TauCeti.integrable_bernsteinKernel`,
-  `TauCeti.bernsteinKernel_tendsto`: the rescaled Laplace kernel, its bundled
-  bounded-continuous `p`-dependence on the nonnegative half-line, and its pointwise limit
-  `e^{-xp}` (bundled as `TauCeti.laplaceKernelBoundedContinuous` in
-  `CompletelyMonotone/Laplace/Kernel.lean`).
-* `TauCeti.tendstoUniformlyOn_bernsteinKernel`: uniform convergence on the nonnegative half-line.
-* `TauCeti.integral_bernsteinKernel_sub_laplaceKernel_tendsto_zero_of_mass_bound`:
-  Bernstein-kernel to Laplace-kernel error tends to `0`.
+* {forward}`TauCeti.bernsteinKernel`, {forward}`TauCeti.continuous_bernsteinKernel`,
+  {forward}`TauCeti.bernsteinKernel_nonneg`, {forward}`TauCeti.bernsteinKernel_le_one`,
+  {forward}`TauCeti.bernsteinKernelBoundedContinuous`,
+  {forward}`TauCeti.bernsteinKernelBoundedContinuous_apply`,
+  {forward}`TauCeti.integrable_bernsteinKernel`, {forward}`TauCeti.bernsteinKernel_tendsto`: the
+  rescaled Laplace kernel, its bundled bounded-continuous $`p`-dependence on the nonnegative
+  half-line, and its pointwise limit $`e^{-xp}` (bundled as
+  {name (scope := "TauCeti.Analysis.CompletelyMonotone.Laplace.Kernel")}`TauCeti.laplaceKernelBoundedContinuous`
+  in {module -checked}`TauCeti.Analysis.CompletelyMonotone.Laplace.Kernel`).
+* {forward}`TauCeti.tendstoUniformlyOn_bernsteinKernel`: uniform convergence on the nonnegative
+  half-line.
+* {forward}`TauCeti.integral_bernsteinKernel_sub_laplaceKernel_tendsto_zero_of_mass_bound`:
+  Bernstein-kernel to Laplace-kernel error tends to $`0`.
 
 ## References
 
-* D. Chafaï, *Aspects of the Bernstein theorem* (2013).
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions* (de Gruyter, 2nd ed. 2012), Ch. 1.
+* D. Chafaï, _Aspects of the Bernstein theorem_ (2013).
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions_ (de Gruyter, 2nd ed. 2012), Ch. 1.
 -/
 
 public section
@@ -44,25 +49,26 @@ open scoped BoundedContinuousFunction NNReal Topology
 
 namespace TauCeti
 
-/-- The Bernstein kernel `φ_n(x,p) = max(1 - xp/(n-1), 0)ⁿ⁻¹` for `n ≥ 2`. After the change of
-variable `p = (n-1)/t`, the Taylor integral kernel on `[0, T]` becomes `φ_n(x, p)`, which
-converges pointwise to `e^{-xp}` as `n → ∞` (the classical `(1-x/n)ⁿ → e^{-x}` limit). -/
+/-- The Bernstein kernel $`\varphi_n(x,p) = \max(1 - xp/(n-1), 0)^{n-1}` for $`n \ge 2`. After the
+change of variable $`p = (n-1)/t`, the Taylor integral kernel on $`[0, T]` becomes
+$`\varphi_n(x, p)`, which converges pointwise to $`e^{-xp}` as $`n \to \infty` (the classical
+$`(1-x/n)^n \to e^{-x}` limit). -/
 noncomputable def bernsteinKernel (n : ℕ) (x p : ℝ) : ℝ :=
   if n ≤ 1 then 0 else (max (1 - x * p / (↑(n - 1) : ℝ)) 0) ^ (n - 1)
 
-/-- The Bernstein kernel vanishes for `n ≤ 1`. -/
+/-- The Bernstein kernel vanishes for $`n \le 1`. -/
 @[simp] lemma bernsteinKernel_of_le_one {n : ℕ} (hn : n ≤ 1) (x p : ℝ) :
     bernsteinKernel n x p = 0 := by
   rw [bernsteinKernel, ite_eq_left hn]
 
-/-- The defining formula for the Bernstein kernel at `2 ≤ n`. -/
+/-- The defining formula for the Bernstein kernel at $`2 \le n`. -/
 @[simp]
 lemma bernsteinKernel_of_two_le {n : ℕ} (hn : 2 ≤ n) (x p : ℝ) :
     bernsteinKernel n x p = (max (1 - x * p / (↑(n - 1) : ℝ)) 0) ^ (n - 1) := by
   have hnle : ¬ n ≤ 1 := by omega
   rw [bernsteinKernel, ite_eq_right hnle]
 
-/-- The Bernstein kernel is continuous in `p` for fixed `n` and `x`. -/
+/-- The Bernstein kernel is continuous in $`p` for fixed {lean}`n` and {lean}`x`. -/
 lemma continuous_bernsteinKernel (n : ℕ) (x : ℝ) : Continuous (bernsteinKernel n x) := by
   unfold bernsteinKernel
   split_ifs <;> fun_prop
@@ -92,7 +98,7 @@ lemma bernsteinKernel_le_one {n : ℕ} {x p : ℝ} (h : 0 ≤ x * p) :
   (bernsteinKernel_le_exp n x p).trans (Real.exp_le_one_iff.2 (neg_nonpos.2 h))
 
 /-- The Bernstein kernel as a bundled bounded continuous test function of the nonnegative
-variable `p`, for fixed `n` and nonnegative `x`. -/
+variable $`p`, for fixed {lean}`n` and nonnegative {lean}`x`. -/
 noncomputable def bernsteinKernelBoundedContinuous (n : ℕ) {x : ℝ} (hx : 0 ≤ x) :
     ℝ≥0 →ᵇ ℝ :=
   .ofNormedAddCommGroup (fun p => bernsteinKernel n x (p : ℝ))
@@ -100,22 +106,24 @@ noncomputable def bernsteinKernelBoundedContinuous (n : ℕ) {x : ℝ} (hx : 0 �
       rw [Real.norm_eq_abs, abs_of_nonneg (bernsteinKernel_nonneg n x p)]
       exact bernsteinKernel_le_one (mul_nonneg hx p.val_nonneg)
 
-/-- The bundled Bernstein kernel evaluates to the unbundled kernel on `ℝ≥0`. -/
+/-- The bundled Bernstein kernel evaluates to the unbundled kernel on $`\mathbb{R}\ge0`. -/
 @[simp]
 lemma bernsteinKernelBoundedContinuous_apply (n : ℕ) {x : ℝ} (hx : 0 ≤ x) (p : ℝ≥0) :
     bernsteinKernelBoundedContinuous n hx p = bernsteinKernel n x (p : ℝ) := by
   rw [bernsteinKernelBoundedContinuous, BoundedContinuousFunction.coe_ofNormedAddCommGroup]
 
-/-- **The Bernstein kernel at a nonnegative point is integrable against a finite measure.** For
-`0 ≤ x`, the map `p ↦ bernsteinKernel n x p` is integrable against any finite measure on `ℝ≥0`.
-The companion of `TauCeti.integrable_exp_neg_mul`, which says the same of the Laplace kernel. -/
+/-- *The Bernstein kernel at a nonnegative point is integrable against a finite measure.* For
+$`0 \le x`, the map {lean}`fun p ↦ bernsteinKernel n x p` is integrable against any finite measure
+on $`\mathbb{R}\ge0`. The companion of
+{name (scope := "TauCeti.Analysis.CompletelyMonotone.Laplace.Kernel")}`TauCeti.integrable_exp_neg_mul`,
+which says the same of the Laplace kernel. -/
 lemma integrable_bernsteinKernel (μ : Measure ℝ≥0) [IsFiniteMeasure μ] (n : ℕ) {x : ℝ}
     (hx : 0 ≤ x) : Integrable (fun p : ℝ≥0 => bernsteinKernel n x (p : ℝ)) μ := by
   have h := (bernsteinKernelBoundedContinuous n hx).integrable μ
   rwa [funext (bernsteinKernelBoundedContinuous_apply n hx)] at h
 
-/-- **Pointwise convergence of the Bernstein kernel** to the Laplace kernel:
-`φ_n(x,p) → e^{-xp}` as `n → ∞`. -/
+/-- *Pointwise convergence of the Bernstein kernel* to the Laplace kernel:
+$`\varphi_n(x,p) \to e^{-xp}` as $`n \to \infty`. -/
 lemma bernsteinKernel_tendsto (x p : ℝ) :
     Tendsto (fun n : ℕ => bernsteinKernel n x p) atTop (nhds (Real.exp (-(x * p)))) := by
   set g := fun n : ℕ => (1 + (-(x * p)) / (↑n : ℝ)) ^ n with hg_def
@@ -138,9 +146,10 @@ lemma bernsteinKernel_tendsto (x p : ℝ) :
   · ring
   · rw [sub_nonneg]; exact div_le_one_of_le₀ hn1_ge hn1_pos.le
 
-/-- **Compact-support tail estimate.** Once `M` exceeds `C + 2C²/ε`, the error parameter
-`xp² / (M - xp)` stays below `ε / 2` for every `0 ≤ xp ≤ C`. Positivity of `M - C` follows
-from the size hypothesis, so the only inputs are the pointwise bounds on `xp`. -/
+/-- *Compact-support tail estimate.* Once {lean}`M` exceeds $`C + 2C^2/\varepsilon`, the error
+parameter $`xp^2 / (M - xp)` stays below $`\varepsilon / 2` for every $`0 \le xp \le C`. Positivity
+of $`M - C` follows from the size hypothesis, so the only inputs are the pointwise bounds on
+{lean}`xp`. -/
 private lemma sq_div_sub_lt_div_two (xp C ε M : ℝ) (hxp_nn : 0 ≤ xp) (hxp_le_C : xp ≤ C)
     (hε : 0 < ε) (hM : 2 * C ^ 2 / ε < M - C) :
     xp ^ 2 / (M - xp) < ε / 2 := by
@@ -214,9 +223,10 @@ lemma tendstoUniformlyOn_bernsteinKernel {x : ℝ} (hx : 0 ≤ x) :
     rw [dist_zero_right, Real.norm_eq_abs, abs_of_pos (Real.exp_pos _)] at htail
     linarith [bernsteinKernel_nonneg n x p]
 
-/-- For `x ≥ 0`, if the measures `σ n` on `ℝ≥0` eventually have total mass at most
-`ENNReal.ofReal C`, then the integral of `bernsteinKernel n x p - Real.exp (-(x * p))` against
-`σ n` tends to zero as `n → ∞`. -/
+/-- For $`x \ge 0`, if the measures $`\sigma n` on $`\mathbb{R}\ge0` eventually have total mass at
+most {lean}`ENNReal.ofReal C`, then the integral of
+{forward_lean}`bernsteinKernel n x p - Real.exp (-(x * p))` against $`\sigma n` tends to zero as
+$`n \to \infty`. -/
 lemma integral_bernsteinKernel_sub_laplaceKernel_tendsto_zero_of_mass_bound
     {C : ℝ} (σ : ℕ → Measure ℝ≥0)
     (hmass : ∀ᶠ n in atTop, (σ n) univ ≤ ENNReal.ofReal C) (x : ℝ) (hx : 0 ≤ x) :

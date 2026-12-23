@@ -7,26 +7,30 @@ module
 
 public import Mathlib.Analysis.Complex.Isometry
 public import Mathlib.Analysis.Normed.Operator.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous fields of rotations of the plane
 
-A field `g : E → Circle` of unit complex numbers on a topological space `E` gives a field of
-rotations `p ↦ rotation (g p)` of the plane. This file records that the field of rotations, as
-real-linear maps of `ℂ`, depends continuously on `p` wherever `g` does.
+A field $`g : E \to` {name}`Circle` of unit complex numbers on a topological space $`E` gives a
+field of rotations $`p \mapsto` {name}`rotation`$`(g(p))` of the plane. This file records that the
+field of rotations, as real-linear maps of $`\mathbb{C}`, depends continuously on $`p` wherever $`g`
+does.
 
 ## Main results
 
-* `ContinuousOn.rotation_toContinuousLinearEquiv`: the rotations `w ↦ g(p) w` depend continuously
-  on `p ∈ s`, as elements of `ℂ →L[ℝ] ℂ`, when `g` is continuous on `s`.
+* {forward}`ContinuousOn.rotation_toContinuousLinearEquiv`: the rotations $`w \mapsto g(p) w` depend
+  continuously on $`p \in s`, as elements of {lean}`ℂ →L[ℝ] ℂ`, when $`g` is continuous on $`s`.
 -/
 
 public section
 
 variable {E : Type*} [TopologicalSpace E] {g : E → Circle} {s : Set E}
 
-/-- The rotations `w ↦ g(p) w` depend continuously on `p ∈ s` as real-linear maps of `ℂ` when `g`
-is continuous on `s`. -/
+/-- The rotations $`w \mapsto g(p) w` depend continuously on $`p \in s` as real-linear maps of
+$`\mathbb{C}` when {lean}`g` is continuous on {lean}`s`. -/
 theorem ContinuousOn.rotation_toContinuousLinearEquiv (hg : ContinuousOn (fun p ↦ (g p : ℂ)) s) :
     ContinuousOn (fun p ↦ ((rotation (g p)).toContinuousLinearEquiv : ℂ →L[ℝ] ℂ)) s :=
   -- `rotation (g p) z` and `ContinuousLinearMap.mul ℝ ℂ (g p) z` both simplify to `g p * z`.

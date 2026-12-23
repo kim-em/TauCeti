@@ -10,39 +10,45 @@ import Mathlib.Topology.UniformSpace.HeineCantor
 import TauCeti.AlgebraicTopology.Singular.InvarianceOfDomain
 import TauCeti.Topology.Compactness.Compact
 import TauCeti.Topology.Separation.InvFunOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting prime ends along maps injective on the closure
 
-Let `U ⊆ ℂ` be a bounded open set and let `f : ℂ → ℂ` be continuous and injective on the closure
-of `U`. Since `closure U` is compact, `f` is then a homeomorphism of `closure U` onto its image,
-and it carries `U` onto `f '' U` and `frontier U` into `frontier (f '' U)`. Such a map carries
-crosscuts of `U` to crosscuts of `f '' U` (`Path.IsCrosscut.map'`), and the domains cut off by a
-sequence of cuts to the domains cut off by the image cuts. It is uniformly continuous on
-`closure U`, and on a bounded set chordal and Euclidean distances are comparable, so it carries
-null chains to null chains.
-Equivalence of chains is preserved and reflected, so `f` induces an injective map from the prime
-ends of `U` to those of `f '' U`. This map is a bijection: by invariance of domain `f '' U` is
-open, and the inverse of `f` is continuous on the closure of `f '' U` and transports null chains
-back.
+Let $`U \subseteq \mathbb{C}` be a bounded open set and let $`f : \mathbb{C} \to \mathbb{C}` be
+continuous and injective on the closure of $`U`. Since $`\operatorname{closure}(U)` is compact, $`f`
+is then a homeomorphism of $`\operatorname{closure}(U)` onto its image, and it carries $`U` onto
+$`f '' U` and $`\operatorname{frontier}(U)` into $`\operatorname{frontier}(f '' U)`. Such a map
+carries crosscuts of $`U` to crosscuts of $`f '' U` ({name}`Path.IsCrosscut.map'`), and the domains
+cut off by a sequence of cuts to the domains cut off by the image cuts. It is uniformly continuous
+on $`\operatorname{closure}(U)`, and on a bounded set chordal and Euclidean distances are
+comparable, so it carries null chains to null chains. Equivalence of chains is preserved and
+reflected, so $`f` induces an injective map from the prime ends of $`U` to those of $`f '' U`. This
+map is a bijection: by invariance of domain $`f '' U` is open, and the inverse of $`f` is continuous
+on the closure of $`f '' U` and transports null chains back.
 
-Carathéodory's theorem supplies such a map for a bounded Jordan domain, the extension of a
-Riemann map to the closed disc; see `Conformal/PrimeEnd/JordanDomain.lean`.
+Carathéodory's theorem supplies such a map for a bounded Jordan domain, the extension of a Riemann
+map to the closed disc; see
+{module -checked}`TauCeti.Analysis.Complex.Conformal.PrimeEnd.JordanDomain`.
 
 ## Main declarations
 
-* `TauCeti.nullChainDomain_image` -- the image of a cut-off domain is the domain cut off by the
-  image cuts.
-* `TauCeti.IsNullChain.image` -- null chains transport to null chains.
-* `TauCeti.nullChainEquivalent_image_iff` -- equivalence of chains is preserved and reflected.
-* `TauCeti.PrimeEnd.map` -- the induced map of prime ends, with `TauCeti.PrimeEnd.map_mk`.
-* `TauCeti.PrimeEnd.map_injective`, `TauCeti.PrimeEnd.map_surjective`,
-  `TauCeti.PrimeEnd.map_bijective` -- it is a bijection onto the prime ends of the image.
+* {forward}`TauCeti.nullChainDomain_image` -- the image of a cut-off domain is the domain cut off by
+  the image cuts.
+* {forward}`TauCeti.IsNullChain.image` -- null chains transport to null chains.
+* {forward}`TauCeti.nullChainEquivalent_image_iff` -- equivalence of chains is preserved and
+  reflected.
+* {forward}`TauCeti.PrimeEnd.map` -- the induced map of prime ends, with
+  {forward}`TauCeti.PrimeEnd.map_mk`.
+* {forward}`TauCeti.PrimeEnd.map_injective`, {forward}`TauCeti.PrimeEnd.map_surjective`,
+  {forward}`TauCeti.PrimeEnd.map_bijective` -- it is a bijection onto the prime ends of the image.
 
 ## References
 
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Section 2.4.
-* C. Carathéodory, *Über die Begrenzung einfach zusammenhängender Gebiete*, Math. Ann. 73
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Section 2.4.
+* C. Carathéodory, _Über die Begrenzung einfach zusammenhängender Gebiete_, Math. Ann. 73
   (1913).
 -/
 
@@ -56,9 +62,10 @@ namespace TauCeti
 
 variable {U V : Set ℂ} {f : ℂ → ℂ} {C C' : ℕ → Set ℂ} {n : ℕ}
 
-/-- **Images of cut-off domains.** Let `f` be continuous and injective on the closure of a bounded
-set `U`, and let the cuts `C n` and `C (n + 1)` lie in that closure. Then the domain cut off by
-the `n`-th image cut `f '' C n` of `f '' U` is the image of the domain cut off by `C n`. -/
+/-- *Images of cut-off domains.* Let {lean}`f` be continuous and injective on the closure of a
+bounded set {lean}`U`, and let the cuts {lean}`C n` and {lean}`C (n + 1)` lie in that closure. Then
+the domain cut off by the {lean}`n`-th image cut {lean}`f '' C n` of $`f '' U` is the image of the
+domain cut off by {lean}`C n`. -/
 theorem nullChainDomain_image (hUb : IsBounded U) (hfc : ContinuousOn f (closure U))
     (hfi : InjOn f (closure U)) (hCn : C n ⊆ closure U) (hCn' : C (n + 1) ⊆ closure U) :
     nullChainDomain (f '' U) (fun k => f '' C k) n = f '' nullChainDomain U C n := by
@@ -81,9 +88,9 @@ theorem nullChainDomain_image (hUb : IsBounded U) (hfc : ContinuousOn f (closure
     obtain ⟨z, hz, hu⟩ := mem_nullChainDomain_iff.mp hu
     exact ⟨f z, mem_image_of_mem f hz, hcc hz ▸ mem_image_of_mem f hu⟩
 
-/-- **Null chains transport along maps injective on the closure.** If `f` is continuous and
-injective on the closure of a bounded open set `U`, the images of the crosscuts of a null chain of
-`U` form a null chain of `f '' U`. -/
+/-- *Null chains transport along maps injective on the closure.* If {lean}`f` is continuous and
+injective on the closure of a bounded open set {lean}`U`, the images of the crosscuts of a null
+chain of {lean}`U` form a null chain of $`f '' U`. -/
 theorem IsNullChain.image (hC : IsNullChain U C) (hUb : IsBounded U) (hUo : IsOpen U)
     (hfc : ContinuousOn f (closure U)) (hfi : InjOn f (closure U)) :
     IsNullChain (f '' U) fun n => f '' C n where
@@ -108,9 +115,9 @@ theorem IsNullChain.image (hC : IsNullChain U C) (hUb : IsBounded U) (hUo : IsOp
     rw [dist_eq_norm] at hfzw
     exact (Complex.chordalDist_le_norm_sub _ _).trans_lt hfzw
 
-/-- **Equivalence of chains transports both ways.** If `f` is continuous and injective on the
-closure of a bounded set `U`, two sequences of cuts in that closure are equivalent exactly when
-their images are equivalent sequences of cuts of `f '' U`. -/
+/-- *Equivalence of chains transports both ways.* If {lean}`f` is continuous and injective on the
+closure of a bounded set {lean}`U`, two sequences of cuts in that closure are equivalent exactly
+when their images are equivalent sequences of cuts of $`f '' U`. -/
 theorem nullChainEquivalent_image_iff (hUb : IsBounded U) (hfc : ContinuousOn f (closure U))
     (hfi : InjOn f (closure U)) (hC : ∀ n, C n ⊆ closure U) (hC' : ∀ n, C' n ⊆ closure U) :
     NullChainEquivalent (f '' U) (fun n => f '' C n) (fun n => f '' C' n) ↔
@@ -125,9 +132,9 @@ theorem nullChainEquivalent_image_iff (hUb : IsBounded U) (hfc : ContinuousOn f 
 
 namespace PrimeEnd
 
-/-- **The map of prime ends induced by a map injective on the closure.** If `f` is continuous and
-injective on the closure of a bounded open set `U`, and `f '' U = V`, the prime end of a null
-chain of `U` goes to the prime end of the image chain of `V`. -/
+/-- *The map of prime ends induced by a map injective on the closure.* If {lean}`f` is continuous
+and injective on the closure of a bounded open set {lean}`U`, and $`f '' U = V`, the prime end of a
+null chain of {lean}`U` goes to the prime end of the image chain of {lean}`V`. -/
 def map (hUb : IsBounded U) (hUo : IsOpen U) (hfc : ContinuousOn f (closure U))
     (hfi : InjOn f (closure U)) (hV : f '' U = V) : PrimeEnd U → PrimeEnd V :=
   lift (fun C hC => mk (fun n => f '' C n) (hV ▸ hC.image hUb hUo hfc hfi))
@@ -146,7 +153,7 @@ theorem map_mk (hC : IsNullChain U C) :
       mk (fun n => f '' C n) (hV ▸ hC.image hUb hUo hfc hfi) :=
   lift_mk _ _ C hC
 
-/-- **The induced map of prime ends is injective.** -/
+/-- *The induced map of prime ends is injective.* -/
 theorem map_injective : Injective (map hUb hUo hfc hfi hV) := by
   intro p q hpq
   induction p using PrimeEnd.ind with
@@ -158,8 +165,8 @@ theorem map_injective : Injective (map hUb hUo hfc hfi hV) := by
       exact mk_eq_mk_iff.mpr ((nullChainEquivalent_image_iff hUb hfc hfi hC.subset_closure
         hC'.subset_closure).mp hpq)
 
-/-- **The induced map of prime ends is surjective.** Every null chain of `V = f '' U` is the image
-of a null chain of `U`. -/
+/-- *The induced map of prime ends is surjective.* Every null chain of $`V = f '' U` is the image
+of a null chain of {lean}`U`. -/
 theorem map_surjective : Surjective (map hUb hUo hfc hfi hV) := by
   subst hV
   -- By invariance of domain `f '' U` is open; the inverse of `f` transports chains back to `U`.
@@ -187,7 +194,7 @@ theorem map_surjective : Surjective (map hUb hUo hfc hfi hV) := by
     simp only [hfg]
     exact NullChainEquivalent.refl _ _
 
-/-- **The induced map of prime ends is a bijection.** -/
+/-- *The induced map of prime ends is a bijection.* -/
 theorem map_bijective : Bijective (map hUb hUo hfc hfi hV) :=
   ⟨map_injective, map_surjective⟩
 

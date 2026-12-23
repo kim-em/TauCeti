@@ -10,58 +10,66 @@ public import TauCeti.Analysis.Complex.Wirtinger.Basic
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Analysis.Normed.Module.RCLike.Basic
 import TauCeti.LinearAlgebra.Complex.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic leading terms of nearly holomorphic maps
 
-Let `W` be a finite-dimensional complex normed space and `u : ℂ → W` a `C²` map vanishing at `z₀`.
-Under an elliptic differential inequality, the Hartman–Wintner expansion
-(`TauCeti.eventually_eq_zero_or_exists_isLittleO_sub_re_pow_smul`) says that either `u` vanishes
-near `z₀`, or `u` has a nonzero leading polynomial `P z = Re ((z - z₀) ^ k • c)` with `k ≥ 1` and
-`c` in the complexification of `W`. This polynomial is real homogeneous and harmonic, but it need
-not be holomorphic: for `W = ℂ` it can be `Re (z - z₀)`.
+Let $`W` be a finite-dimensional complex normed space and $`u : \mathbb{C} \to W` a $`C^2` map
+vanishing at $`z_0`. Under an elliptic differential inequality, the Hartman–Wintner expansion
+({name}`TauCeti.eventually_eq_zero_or_exists_isLittleO_sub_re_pow_smul`) says that either $`u`
+vanishes near $`z_0`, or $`u` has a nonzero leading polynomial
+$`P z = \operatorname{Re} ((z - z_0)^k \cdot c)` with $`k \ge 1` and $`c` in the complexification of
+$`W`. This polynomial is real homogeneous and harmonic, but it need not be holomorphic: for
+$`W = \mathbb{C}` it can be $`\operatorname{Re} (z - z_0)`.
 
-This file shows that the leading polynomial is holomorphic as soon as `u` satisfies the
-**Cauchy–Riemann coefficient-order estimate**
+This file shows that the leading polynomial is holomorphic as soon as $`u` satisfies the
+*Cauchy–Riemann coefficient-order estimate*
 
-`‖\bar∂u z‖ ≤ L ‖z - z₀‖ ‖Du z‖ + M ‖u z‖`
+$`\|\bar\partial u(z)\| \le L \|z - z_0\| \|Du(z)\| + M \|u(z)\|`
 
-near `z₀`, where `\bar∂u` is the conjugate Wirtinger derivative: then `P z = (z - z₀) ^ k • a` with
-`a ≠ 0` in `W`, so that
+near $`z_0`, where $`\bar\partial u` is the conjugate Wirtinger derivative: then
+$`P z = (z - z_0)^k \cdot a` with $`a \ne 0` in $`W`, so that
 
-`u z = (z - z₀) ^ k • a + o(‖z - z₀‖ ^ k)`,
-`Du z = D ((· - z₀) ^ k • a) z + o(‖z - z₀‖ ^ (k - 1))`
+$`u z = (z - z_0)^k \cdot a + o(\|z - z_0\|^k)`,
+$`Du(z) = D((\cdot - z_0)^k \cdot a)(z) + o(\|z - z_0\|^{k - 1})`
 
-(`TauCeti.eventually_eq_zero_or_exists_isLittleO_sub_pow_smul_of_norm_conjWirtingerDeriv_le`).
+({forward}`TauCeti.eventually_eq_zero_or_exists_isLittleO_sub_pow_smul_of_norm_conjWirtingerDeriv_le`).
 The estimate holds for solutions of a perturbed Cauchy–Riemann equation
-`∂ₛu + J(z) ∂ₜu = A(z) u` whose complex structure `J(z)` on `W` agrees with `i` at `z₀` to first
-order (`TauCeti.norm_conjWirtingerDeriv_apply_one_le_of_fderiv_apply_one_add_apply_I_eq`). In the
+$`\partial_s u + J(z) \partial_t u = A(z) u` whose complex structure $`J(z)` on $`W` agrees with
+$`i` at $`z_0` to first order
+({forward}`TauCeti.norm_conjWirtingerDeriv_apply_one_le_of_fderiv_apply_one_add_apply_I_eq`). In the
 Micallef–White normal form of a pseudoholomorphic curve, the difference of two branches with the
 same tangent plane satisfies an equation of this form, and the holomorphic leading term of that
 difference is the input to the separation of the branches. The variable-coefficient version
-(`eventually_eq_zero_or_exists_isLittleO_sub_pow_smul_of_elliptic_of_norm_conjWirtingerDeriv_le`)
-allows an elliptic principal part `a ∂ₛ² + 2 b ∂ₛ∂ₜ + c ∂ₜ²` with `C^{1,α}` coefficients that is a
-positive multiple of the Laplacian at `z₀`.
+({forward (full := TauCeti.eventually_eq_zero_or_exists_isLittleO_sub_pow_smul_of_elliptic_of_norm_conjWirtingerDeriv_le)}`eventually_eq_zero_or_exists_isLittleO_sub_pow_smul_of_elliptic_of_norm_conjWirtingerDeriv_le`)
+allows an elliptic principal part $`a \partial_s^2 + 2 b \partial_s \partial_t + c \partial_t^2`
+with $`C^{1,\alpha}` coefficients that is a positive multiple of the Laplacian at $`z_0`.
 
 ## The argument
 
-The operator `∂ₛ + i ∂ₜ = 2 \bar∂` applied to `P` gives
-`conj (k (z - z₀) ^ (k - 1)) • (Re c - i Im c)`
-(`TauCeti.conjWirtingerDeriv_re_sub_pow_smul_apply_one`), whose norm is a positive multiple of
-`‖z - z₀‖ ^ (k - 1) ‖Re c - i Im c‖`. The derivative asymptotic of the expansion makes
-`\bar∂u - \bar∂P = o(‖z - z₀‖ ^ (k - 1))`, while the coefficient-order estimate makes
-`\bar∂u = O(‖z - z₀‖ ^ k)`, because `u = O(‖z - z₀‖ ^ k)` and `Du = O(‖z - z₀‖ ^ (k - 1))`. Hence
-`Re c = i Im c` (`TauCeti.re_eq_I_smul_im_of_isLittleO_conjWirtingerDeriv`), and for such `c` the
-polynomial is `Re ((z - z₀) ^ k • c) = (z - z₀) ^ k • Re c`, with `Re c ≠ 0` since `c ≠ 0`.
+The operator $`\partial_s + i \partial_t = 2 \bar\partial` applied to $`P` gives
+$`\operatorname{conj}(k (z - z_0)^{k - 1}) \cdot (\operatorname{Re} c - i \operatorname{Im} c)`
+({forward}`TauCeti.conjWirtingerDeriv_re_sub_pow_smul_apply_one`), whose norm is a positive multiple
+of $`\|z - z_0\|^{k - 1} \|\operatorname{Re} c - i \operatorname{Im} c\|`. The derivative asymptotic
+of the expansion makes $`\bar\partial u - \bar\partial P = o(\|z - z_0\|^{k - 1})`, while the
+coefficient-order estimate makes $`\bar\partial u = O(\|z - z_0\|^k)`, because
+$`u = O(\|z - z_0\|^k)` and $`Du = O(\|z - z_0\|^{k - 1})`. Hence
+$`\operatorname{Re} c = i \operatorname{Im} c`
+({forward}`TauCeti.re_eq_I_smul_im_of_isLittleO_conjWirtingerDeriv`), and for such $`c` the
+polynomial is $`\operatorname{Re} ((z - z_0)^k \cdot c) = (z - z_0)^k \cdot \operatorname{Re} c`,
+with $`\operatorname{Re} c \ne 0` since $`c \ne 0`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix E.6.
 * M. J. Micallef and B. White, *The structure of branch points in minimal surfaces and in
-  pseudoholomorphic curves*, Ann. of Math. **141** (1995), 35–85.
+  pseudoholomorphic curves*, Ann. of Math. *141* (1995), 35–85.
 * P. Hartman and A. Wintner, *On the local behavior of solutions of non-parabolic partial
-  differential equations*, Amer. J. Math. **75** (1953), 449–476.
+  differential equations*, Amer. J. Math. *75* (1953), 449–476.
 -/
 
 public section
@@ -78,8 +86,10 @@ variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W]
 section Polynomial
 
 /-- The conjugate Wirtinger derivative of the homogeneous harmonic polynomial
-`w ↦ Re ((w - z₀) ^ k • c)`, for `c` in the complexification of a complex space:
-`\bar∂P z 1 = conj (k (z - z₀) ^ (k - 1)) / 2 • (Re c - i Im c)`. -/
+$`w \mapsto \operatorname{Re} ((w - z_0)^k \cdot c)`, for {lean}`c` in the complexification of a
+complex space:
+$`\bar\partial P(z)(1) = \operatorname{conj}(k (z - z_0)^{k - 1}) / 2 \cdot (\operatorname{Re} c - i \operatorname{Im} c)`.
+-/
 theorem conjWirtingerDeriv_re_sub_pow_smul_apply_one (k : ℕ) (c : Complexification W)
     (z₀ z : ℂ) :
     conjWirtingerDeriv (fun w ↦ ((w - z₀) ^ k • c).re) z 1 =
@@ -93,14 +103,14 @@ theorem conjWirtingerDeriv_re_sub_pow_smul_apply_one (k : ℕ) (c : Complexifica
   push_cast
   linear_combination (norm := module) I_sq • (-((w.im : ℂ) / 2) • c.im)
 
-/-- The leading polynomial is `O(‖z - z₀‖ ^ k)`. -/
+/-- The leading polynomial is $`O(\|z - z_0\|^k)`. -/
 private theorem isBigO_re_sub_pow_smul (k : ℕ) (c : Complexification W) (z₀ : ℂ) :
     (fun z ↦ ((z - z₀) ^ k • c).re) =O[𝓝 z₀] fun z ↦ ‖z - z₀‖ ^ k :=
   IsBigO.of_bound ‖c‖ <| Eventually.of_forall fun z ↦ by
     rw [Real.norm_of_nonneg (by positivity), mul_comm, ← norm_pow]
     exact Complexification.norm_smul_re_le _ _
 
-/-- The derivative of the leading polynomial is `O(‖z - z₀‖ ^ (k - 1))`. -/
+/-- The derivative of the leading polynomial is $`O(\|z - z_0\|^{k - 1})`. -/
 private theorem isBigO_fderiv_re_sub_pow_smul (k : ℕ) (c : Complexification W) (z₀ : ℂ) :
     (fun z ↦ fderiv ℝ (fun w ↦ ((w - z₀) ^ k • c).re) z) =O[𝓝 z₀]
       fun z ↦ ‖z - z₀‖ ^ (k - 1) :=
@@ -120,8 +130,9 @@ section Leading
 
 variable {u : ℂ → W} {z₀ : ℂ} {k : ℕ} {c : Complexification W}
 
-/-- If the derivative of `u` agrees with that of `P = Re ((· - z₀) ^ k • c)` up to
-`o(‖z - z₀‖ ^ (k - 1))`, so do their conjugate Wirtinger derivatives. -/
+/-- If the derivative of {lean}`u` agrees with that of
+$`P = \operatorname{Re} ((\cdot - z_0)^k \cdot c)` up to $`o(\|z - z_0\|^{k - 1})`, so do their
+conjugate Wirtinger derivatives. -/
 private theorem isLittleO_conjWirtingerDeriv_sub
     (hD : (fun z ↦ fderiv ℝ u z - fderiv ℝ (fun w ↦ ((w - z₀) ^ k • c).re) z) =o[𝓝 z₀]
       fun z ↦ ‖z - z₀‖ ^ (k - 1)) :
@@ -139,11 +150,13 @@ private theorem isLittleO_conjWirtingerDeriv_sub
   rw [norm_smul, norm_I, one_mul]
   exact (A.le_opNorm I).trans (by simp)
 
-/-- **The leading term of a nearly holomorphic map has holomorphic coefficient.** Let `u` have the
-derivative asymptotic `Du z = D (Re ((· - z₀) ^ k • c)) z + o(‖z - z₀‖ ^ (k - 1))` of a
-Hartman–Wintner expansion with `k ≥ 1`. If moreover `\bar∂u z = o(‖z - z₀‖ ^ (k - 1))`, then
-`Re c = i Im c`, so the leading polynomial is holomorphic
-(`TauCeti.Complexification.smul_re_of_re_eq_I_smul_im`). -/
+/-- *The leading term of a nearly holomorphic map has holomorphic coefficient.* Let {lean}`u` have
+the derivative asymptotic
+$`Du(z) = D(\operatorname{Re}((\cdot - z_0)^k \cdot c))(z) + o(\|z - z_0\|^{k - 1})` of a
+Hartman–Wintner expansion with $`k \ge 1`. If moreover
+$`\bar\partial u(z) = o(\|z - z_0\|^{k - 1})`, then $`\operatorname{Re} c = i \operatorname{Im} c`,
+so the leading polynomial is holomorphic
+({name}`TauCeti.Complexification.smul_re_of_re_eq_I_smul_im`). -/
 theorem re_eq_I_smul_im_of_isLittleO_conjWirtingerDeriv (hk : 0 < k)
     (hD : (fun z ↦ fderiv ℝ u z - fderiv ℝ (fun w ↦ ((w - z₀) ^ k • c).re) z) =o[𝓝 z₀]
       fun z ↦ ‖z - z₀‖ ^ (k - 1))
@@ -168,9 +181,11 @@ theorem re_eq_I_smul_im_of_isLittleO_conjWirtingerDeriv (hk : 0 < k)
     RCLike.norm_ofNat, Real.norm_of_nonneg hr.le] at hz
   nlinarith [norm_nonneg (c.re - I • c.im)]
 
-/-- **The Cauchy–Riemann coefficient-order estimate.** Let `u` have a Hartman–Wintner expansion
-at `z₀` with leading polynomial `Re ((z - z₀) ^ k • c)`, `k ≥ 1`. If near `z₀`
-`‖\bar∂u z‖ ≤ L ‖z - z₀‖ ‖Du z‖ + M ‖u z‖`, then `\bar∂u z = o(‖z - z₀‖ ^ (k - 1))`. -/
+/-- *The Cauchy–Riemann coefficient-order estimate.* Let {lean}`u` have a Hartman–Wintner expansion
+at {lean}`z₀` with leading polynomial $`\operatorname{Re} ((z - z_0)^k \cdot c)`, $`k \ge 1`. If
+near {lean}`z₀` $`\|\bar\partial u(z)\| \le L \|z - z_0\| \|Du(z)\| + M \|u(z)\|`, then
+$`\bar\partial u(z) = o(\|z - z_0\|^{k - 1})`.
+-/
 theorem isLittleO_conjWirtingerDeriv_of_norm_le (hk : 0 < k)
     (h₀ : (fun z ↦ u z - ((z - z₀) ^ k • c).re) =o[𝓝 z₀] fun z ↦ ‖z - z₀‖ ^ k)
     (hD : (fun z ↦ fderiv ℝ u z - fderiv ℝ (fun w ↦ ((w - z₀) ^ k • c).re) z) =o[𝓝 z₀]
@@ -196,10 +211,11 @@ theorem isLittleO_conjWirtingerDeriv_of_norm_le (hk : 0 < k)
   filter_upwards [hLM] with z hz
   exact hz.trans (le_abs_self _)
 
-/-- **Holomorphic leading term from the derivative estimate.** Let `u` have the Hartman–Wintner
-expansion at `z₀` with nonzero leading polynomial `Re ((z - z₀) ^ k • c)`, `k ≥ 1`, together with
-its derivative asymptotic. If `\bar∂u z = o(‖z - z₀‖ ^ (k - 1))`, then the leading term is the
-holomorphic polynomial `(z - z₀) ^ k • Re c`, with `Re c ≠ 0`. -/
+/-- *Holomorphic leading term from the derivative estimate.* Let {lean}`u` have the Hartman–Wintner
+expansion at {lean}`z₀` with nonzero leading polynomial $`\operatorname{Re} ((z - z_0)^k \cdot c)`,
+$`k \ge 1`, together with its derivative asymptotic. If
+$`\bar\partial u(z) = o(\|z - z_0\|^{k - 1})`, then the leading term is the holomorphic polynomial
+$`(z - z_0)^k \cdot \operatorname{Re} c`, with $`\operatorname{Re} c \ne 0`. -/
 theorem isLittleO_sub_pow_smul_re_of_isLittleO_conjWirtingerDeriv (hk : 0 < k) (hc : c ≠ 0)
     (h₀ : (fun z ↦ u z - ((z - z₀) ^ k • c).re) =o[𝓝 z₀] fun z ↦ ‖z - z₀‖ ^ k)
     (hD : (fun z ↦ fderiv ℝ u z - fderiv ℝ (fun w ↦ ((w - z₀) ^ k • c).re) z) =o[𝓝 z₀]
@@ -221,9 +237,10 @@ end Leading
 
 /-! ### The perturbed Cauchy–Riemann equation -/
 
-/-- **A perturbed Cauchy–Riemann equation gives the coefficient-order estimate.** If at `z`
-`∂ₛu + J ∂ₜu = A u` for real-linear maps `J` and `A` of `W` with `‖J - i‖ ≤ L ‖z - z₀‖` and
-`‖A‖ ≤ M`, then `‖\bar∂u z‖ ≤ (L / 2) ‖z - z₀‖ ‖Du z‖ + (M / 2) ‖u z‖`. -/
+/-- *A perturbed Cauchy–Riemann equation gives the coefficient-order estimate.* If at {lean}`z`
+$`\partial_s u + J \partial_t u = A u` for real-linear maps {lean}`J` and {lean}`A` of {lean}`W`
+with $`\|J - i\| \le L \|z - z_0\|` and $`\|A\| \le M`, then
+$`\|\bar\partial u(z)\| \le (L / 2) \|z - z_0\| \|Du(z)\| + (M / 2) \|u(z)\|`. -/
 theorem norm_conjWirtingerDeriv_apply_one_le_of_fderiv_apply_one_add_apply_I_eq {u : ℂ → W}
     {z z₀ : ℂ} {J A : W →L[ℝ] W} {L M : ℝ}
     (h : fderiv ℝ u z 1 + J (fderiv ℝ u z I) = A (u z))
@@ -254,12 +271,14 @@ section Expansion
 
 variable [FiniteDimensional ℂ W]
 
-/-- **The holomorphic Hartman–Wintner alternative.** Let `u : ℂ → W`, into a finite-dimensional
-complex normed space, be a `C²` map on an open set `Ω` satisfying `‖Δu‖ ≤ K (‖u‖ + ‖Du‖)` on `Ω`,
-and let `z₀ ∈ Ω` be a zero of `u` near which the Cauchy–Riemann coefficient-order estimate
-`‖\bar∂u z‖ ≤ L ‖z - z₀‖ ‖Du z‖ + M ‖u z‖` holds. Then either `u` vanishes near `z₀`, or there are
-`k ≥ 1` and `a ≠ 0` in `W` with `u z = (z - z₀) ^ k • a + o(‖z - z₀‖ ^ k)` and the corresponding
-derivative asymptotic: the leading term of `u` at `z₀` is a nonzero holomorphic monomial. -/
+/-- *The holomorphic Hartman–Wintner alternative.* Let $`u : \mathbb{C} \to W`, into a
+finite-dimensional complex normed space, be a $`C^2` map on an open set {lean}`Ω` satisfying
+$`\|\Delta u\| \le K (\|u\| + \|Du\|)` on {lean}`Ω`, and let $`z_0 \in \Omega` be a zero of
+{lean}`u` near which the Cauchy–Riemann coefficient-order estimate
+$`\|\bar\partial u(z)\| \le L \|z - z_0\| \|Du(z)\| + M \|u(z)\|` holds. Then either {lean}`u`
+vanishes near {lean}`z₀`, or there are $`k \ge 1` and $`a \ne 0` in {lean}`W` with
+$`u z = (z - z_0)^k \cdot a + o(\|z - z_0\|^k)` and the corresponding derivative asymptotic: the
+leading term of {lean}`u` at {lean}`z₀` is a nonzero holomorphic monomial. -/
 theorem eventually_eq_zero_or_exists_isLittleO_sub_pow_smul_of_norm_conjWirtingerDeriv_le
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {u : ℂ → W} (hu : ContDiffOn ℝ 2 u Ω) {K : ℝ}
     (hK : ∀ z ∈ Ω, ‖Δ u z‖ ≤ K * (‖u z‖ + ‖fderiv ℝ u z‖)) {z₀ : ℂ} (hz₀ : z₀ ∈ Ω)
@@ -275,14 +294,16 @@ theorem eventually_eq_zero_or_exists_isLittleO_sub_pow_smul_of_norm_conjWirtinge
   exact ⟨k, c.re, hk, isLittleO_sub_pow_smul_re_of_isLittleO_conjWirtingerDeriv hk hc h₀ hD
     (isLittleO_conjWirtingerDeriv_of_norm_le hk h₀ hD hLM)⟩
 
-/-- **The holomorphic Hartman–Wintner alternative for a variable elliptic principal part.** Let
-`u : ℂ → W`, into a finite-dimensional complex normed space, be a `C²` map on an open set `Ω`
-satisfying `‖a u_ss + 2 b u_st + c u_tt‖ ≤ K (‖u‖ + ‖Du‖)` on `Ω`, with coefficients
-`a, b, c : ℂ → ℝ` of class `C^{1,α}` on `Ω` for some `0 < α < 1`, whose principal part at the zero
-`z₀ ∈ Ω` of `u` is a positive multiple of the Laplacian: `b z₀ = 0` and `a z₀ = c z₀ > 0`. If
-the Cauchy–Riemann coefficient-order estimate `‖\bar∂u z‖ ≤ L ‖z - z₀‖ ‖Du z‖ + M ‖u z‖` holds
-near `z₀`, then either `u` vanishes near `z₀`, or there are `k ≥ 1` and `a' ≠ 0` in `W` with
-`u z = (z - z₀) ^ k • a' + o(‖z - z₀‖ ^ k)` and the corresponding derivative asymptotic. -/
+/-- *The holomorphic Hartman–Wintner alternative for a variable elliptic principal part.* Let
+$`u : \mathbb{C} \to W`, into a finite-dimensional complex normed space, be a $`C^2` map on an open
+set {lean}`Ω` satisfying $`\|a u_{ss} + 2 b u_{st} + c u_{tt}\| \le K (\|u\| + \|Du\|)` on
+{lean}`Ω`, with coefficients $`a, b, c : \mathbb{C} \to \mathbb{R}` of class $`C^{1,\alpha}` on
+{lean}`Ω` for some $`0 < \alpha < 1`, whose principal part at the zero $`z_0 \in \Omega` of
+{lean}`u` is a positive multiple of the Laplacian: {lean}`b z₀ = 0` and $`a z_0 = c z_0 > 0`. If the
+Cauchy–Riemann coefficient-order estimate
+$`\|\bar\partial u(z)\| \le L \|z - z_0\| \|Du(z)\| + M \|u(z)\|` holds near {lean}`z₀`, then either
+{lean}`u` vanishes near {lean}`z₀`, or there are $`k \ge 1` and $`a' \ne 0` in {lean}`W` with
+$`u z = (z - z_0)^k \cdot a' + o(\|z - z_0\|^k)` and the corresponding derivative asymptotic. -/
 theorem
     eventually_eq_zero_or_exists_isLittleO_sub_pow_smul_of_elliptic_of_norm_conjWirtingerDeriv_le
     {Ω : Set ℂ} (hΩ : IsOpen Ω) {a b c : ℂ → ℝ} {α Ha Hb Hc : ℝ≥0} (hα0 : 0 < α) (hα1 : α < 1)

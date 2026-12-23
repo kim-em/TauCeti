@@ -22,57 +22,66 @@ import TauCeti.Topology.UniformSpace.UniformConvergence.Bounded
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
 import Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn
 import Mathlib.Analysis.Calculus.BumpFunction.InnerProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Isothermal charts for converging almost complex structures
 
-Let `J_m → J` be fields of almost complex structures on the plane, tame near a point `c`, whose
-scalar Beltrami coefficients `μ_m` converge uniformly near `c` to the coefficient `μ` of `J` and
-are `α`-Hölder there with one constant for all `m`, for some `0 < α ≤ 1`. This file proves that the
-isothermal charts of `TauCeti.Beltrami.exists_isothermal_chart` can be chosen on one fixed
-neighbourhood `V` of `c` for all large `m`, converging to an isothermal chart of `J`: uniformly on
-`V`, together with their derivatives
-(`TauCeti.Beltrami.exists_isothermal_charts_tendstoUniformlyOn`).
+Let $`J_m \to J` be fields of almost complex structures on the plane, tame near a point $`c`, whose
+scalar Beltrami coefficients $`\mu_m` converge uniformly near $`c` to the coefficient $`\mu` of $`J`
+and are $`\alpha`-Hölder there with one constant for all $`m`, for some $`0 < \alpha \le 1`. This
+file proves that the isothermal charts of {name}`TauCeti.Beltrami.exists_isothermal_chart` can be
+chosen on one fixed neighbourhood $`V` of $`c` for all large $`m`, converging to an isothermal chart
+of $`J`: uniformly on $`V`, together with their derivatives
+({forward}`TauCeti.Beltrami.exists_isothermal_charts_tendstoUniformlyOn`).
 
 This is the interior chart step of the uniform estimates for pseudoholomorphic maps with varying
-domain structures `j_m → j`: read in such charts, the structures `j_m` all become the standard one
-on a fixed disc, and the charts and their derivatives converge, so that bounds and limits transfer
-through them uniformly in `m`.
+domain structures $`j_m \to j`: read in such charts, the structures $`j_m` all become the standard
+one on a fixed disc, and the charts and their derivatives converge, so that bounds and limits
+transfer through them uniformly in $`m`.
 
-The proof runs the construction of `TauCeti.Beltrami.exists_isothermal_chart` for all `m` at once,
-with one normalization and one cutoff scale.
+The proof runs the construction of {name}`TauCeti.Beltrami.exists_isothermal_chart` for all $`m` at
+once, with one normalization and one cutoff scale.
 
-* **Normalization.** The real-linear map `L = (z ↦ z + a conj z)` with `a = μ(c)` changes each
-  coefficient `μ_m` to `ν_m = (μ_m - a) / (1 - conj a μ_m)`. Near `c` all the `μ_m` stay in a disc
-  of radius `R < 1`, on which this Möbius map is Lipschitz, so the `ν_m` are uniformly `α`-Hölder
-  and converge uniformly to `ν = (μ - a) / (1 - conj a μ)`, which vanishes at `c`.
-* **Rescaling.** The cutoff and rescaled coefficient `f(w) = χ(w) ν(c + L⁻¹(ε w))` is small in
-  `C^{0,α}` for a small `ε` (`TauCeti.eventually_exists_holderSpace_cutoff_rescale`). With the
-  same `ε`, the coefficients `f_m(w) = χ(w) ν_m(c + L⁻¹(ε w))` differ from `f` by functions that
-  are bounded in `C^{0,α}` and tend to `0` uniformly, so `f_m → f` in `C^{0,β}` for `β = α / 2`
-  (`TauCeti.HolderSpace.tendsto_inclusionL_of_tendsto_toBoundedContinuousFunction`).
-* **Solution.** For a coefficient `g` small in `C^{0,β}` and supported in the disc of radius `2`,
-  the Beltrami equation `\bar∂ψ = g ∂ψ` has the solution `ψ_g = z + T h_g`, where the source `h_g`
-  and the correction `T h_g`, with its derivative, depend Lipschitz continuously on `g`
-  (`TauCeti.exists_pos_lipschitzOnWith_ckHolder_beltrami_source`). Its derivative stays within
-  `1/2` of the identity, so `ψ_g` is a homeomorphism of the unit disc onto an open set, whatever
-  `g`: the charts share their source.
+* *Normalization.* The real-linear map $`L = (z \mapsto z + a \operatorname{conj}(z))` with
+  $`a = \mu(c)` changes each coefficient $`\mu_m` to
+  $`\nu_m = (\mu_m - a) / (1 - \operatorname{conj}(a, \mu_m))`. Near $`c` all the $`\mu_m` stay in a
+  disc of radius $`R < 1`, on which this Möbius map is Lipschitz, so the $`\nu_m` are uniformly
+  $`\alpha`-Hölder and converge uniformly to $`\nu = (\mu - a) / (1 - \operatorname{conj}(a, \mu))`,
+  which vanishes at $`c`.
+* *Rescaling.* The cutoff and rescaled coefficient $`f(w) = \chi(w) \nu(c + L^{-1}(\varepsilon w))`
+  is small in $`C^{0,\alpha}` for a small $`\varepsilon`
+  ({name}`TauCeti.eventually_exists_holderSpace_cutoff_rescale`). With the same $`\varepsilon`, the
+  coefficients $`f_m(w) = \chi(w) \nu_m(c + L^{-1}(\varepsilon w))` differ from $`f` by functions
+  that are bounded in $`C^{0,\alpha}` and tend to $`0` uniformly, so $`f_m \to f` in $`C^{0,\beta}`
+  for $`\beta = \alpha / 2`
+  ({name}`TauCeti.HolderSpace.tendsto_inclusionL_of_tendsto_toBoundedContinuousFunction`).
+* *Solution.* For a coefficient $`g` small in $`C^{0,\beta}` and supported in the disc of radius
+  $`2`, the Beltrami equation $`\bar\partial \psi = g \, \partial \psi` has the solution
+  $`\psi_g = z + T h_g`, where the source $`h_g` and the correction $`T h_g`, with its derivative,
+  depend Lipschitz continuously on $`g`
+  ({name}`TauCeti.exists_pos_lipschitzOnWith_ckHolder_beltrami_source`). Its derivative stays within
+  $`1/2` of the identity, so $`\psi_g` is a homeomorphism of the unit disc onto an open set,
+  whatever $`g`: the charts share their source.
 
-The chart of `J_m` is `z ↦ ψ_{f_m}(ε⁻¹ L(z - c))` on `V = {z | ‖ε⁻¹ L(z - c)‖ < 1}`, and it
-converges to the chart `z ↦ ψ_f(ε⁻¹ L(z - c))` of `J` in `C¹` on `V`.
+The chart of $`J_m` is $`z \mapsto \psi_{f_m}(\varepsilon^{-1} L(z - c))` on
+$`V = \{z \mid \|\varepsilon^{-1} L(z - c)\| < 1\}`, and it converges to the chart
+$`z \mapsto \psi_f(\varepsilon^{-1} L(z - c))` of $`J` in $`C^1` on $`V`.
 
 ## Main results
 
-* `TauCeti.Beltrami.exists_isothermal_charts_tendstoUniformlyOn`: isothermal charts for `J_m`, on a
-  fixed neighbourhood of `c` for all large `m`, converging uniformly with their derivatives to an
-  isothermal chart for `J`.
+* {forward}`TauCeti.Beltrami.exists_isothermal_charts_tendstoUniformlyOn`: isothermal charts for
+  $`J_m`, on a fixed neighbourhood of $`c` for all large $`m`, converging uniformly with their
+  derivatives to an isothermal chart for $`J`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   AMS Colloquium Publications 52, 2012, Theorem B.4.2 (whose proof uses isothermal charts for the
   converging domain structures) and Appendix E.
-* C. Wendl, *Lectures on Holomorphic Curves in Symplectic and Contact Geometry*, 2014,
+* C. Wendl, _Lectures on Holomorphic Curves in Symplectic and Contact Geometry_, 2014,
   Corollary 2.110 (holomorphic discs for converging complex structures).
 -/
 
@@ -83,9 +92,9 @@ open scoped ComplexConjugate NNReal Topology BoundedContinuousFunction
 
 namespace TauCeti.Beltrami
 
-/-- **A chart on the unit disc.** A differentiable map `ψ` of the plane whose derivative stays
-within `1/2` of the identity on `closedBall 0 2` restricts to an open partial homeomorphism with
-source exactly the unit disc. -/
+/-- *A chart on the unit disc.* A differentiable map {lean}`ψ` of the plane whose derivative stays
+within $`1/2` of the identity on {lean}`closedBall 0 2` restricts to an open partial homeomorphism
+with source exactly the unit disc. -/
 private theorem exists_openPartialHomeomorph_source_eq_ball {ψ : ℂ → ℂ}
     (hψ : Differentiable ℝ ψ)
     (hψ' : ∀ z ∈ closedBall (0 : ℂ) 2, ‖fderiv ℝ ψ z - ContinuousLinearMap.id ℝ ℂ‖ ≤ 1 / 2) :
@@ -106,11 +115,12 @@ private theorem exists_openPartialHomeomorph_source_eq_ball {ψ : ℂ → ℂ}
     norm_num
   exact ⟨hA.toOpenPartialHomeomorph ψ (ball 0 1) hc isOpen_ball, rfl, rfl⟩
 
-/-- **Normalizing converging coefficients.** Let `μ_m → μ` uniformly on `ball c ρ`, with the `μ_m`
-eventually `α`-Hölder there with one constant, and let `‖a‖ < 1` for `a = μ c`. Then on a smaller
-ball around `c` the normalized coefficients `(μ_m - a) / (1 - conj a μ_m)` are eventually
-`α`-Hölder with one constant `K`, as is `(μ - a) / (1 - conj a μ)`, and they converge uniformly to
-it there. -/
+/-- *Normalizing converging coefficients.* Let $`\mu_m \to \mu` uniformly on {lean}`ball c ρ`, with
+the $`\mu_m` eventually {lean}`α`-Hölder there with one constant, and let $`\|a\| < 1` for
+$`a = \mu c`. Then on a smaller ball around {lean}`c` the normalized coefficients
+$`(\mu_m - a) / (1 - \operatorname{conj}(a, \mu_m))` are eventually {lean}`α`-Hölder with one
+constant $`K`, as is $`(\mu - a) / (1 - \operatorname{conj}(a, \mu))`, and they converge uniformly
+to it there. -/
 private theorem exists_holderOnWith_tendstoUniformlyOn_moebius {ι : Type*} {l : Filter ι}
     [l.NeBot] {α C : ℝ≥0} (hα0 : 0 < α) {μ : ℂ → ℂ} {μs : ι → ℂ → ℂ} {c : ℂ} {ρ : ℝ}
     (hρ : 0 < ρ) (ha : ‖μ c‖ < 1) (hμs : ∀ᶠ m in l, HolderOnWith C α (μs m) (ball c ρ))
@@ -155,10 +165,11 @@ private theorem exists_holderOnWith_tendstoUniformlyOn_moebius {ι : Type*} {l :
         rw [mul_div_assoc', div_lt_iff₀ (by positivity)]
         nlinarith
 
-/-- **The cutoff of a small Hölder function.** Let `h` be `α`-Hölder with constant `H` on `U` and
-bounded by `1` there, and let `w ↦ c + T w` send `ball 0 3` into `U`. Cut off by a `C¹` function
-`χ` supported in `closedBall 0 2`, with `χ` and its derivative bounded by `N`, the map
-`w ↦ χ w • h (c + T w)` is an element of `C^{0,α}` of norm at most `N (H ‖T‖^α + 7)`. -/
+/-- *The cutoff of a small Hölder function.* Let {lean}`h` be {lean}`α`-Hölder with constant
+{lean}`H` on {lean}`U` and bounded by $`1` there, and let $`w \mapsto c + T w` send {lean}`ball 0 3`
+into {lean}`U`. Cut off by a $`C^1` function {lean}`χ` supported in {lean}`closedBall 0 2`, with
+{lean}`χ` and its derivative bounded by {lean}`N`, the map {lean}`fun w ↦ χ w • h (c + T w)` is an
+element of $`C^{0,\alpha}` of norm at most $`N (H \|T\|^{\alpha} + 7)`. -/
 private theorem exists_holderSpace_cutoff_comp_add {α : ℝ≥0} (hα0 : 0 < α) (hα : α ≤ 1)
     {χ : ℂ → ℝ} {N : ℝ≥0} (hχ : ContDiff ℝ 1 χ) (hχs : tsupport χ ⊆ closedBall 0 2)
     (hχb : ∀ i ≤ 1, ∀ x, ‖iteratedFDeriv ℝ i χ x‖ ≤ N) {h : ℂ → ℂ} {U : Set ℂ} {H : ℝ≥0}
@@ -186,11 +197,12 @@ private theorem exists_holderSpace_cutoff_comp_add {α : ℝ≥0} (hα0 : 0 < α
       hfH).trans_eq ?_
     simp
 
-/-- **Cutoffs of uniformly converging Hölder functions.** Let `g_m → g` uniformly on `U`, all
-`α`-Hölder there with one constant `H` (eventually in `m`), and let `w ↦ c + T w` send `ball 0 3`
-into `U`. Cut off by a `C¹` function `χ` supported in `closedBall 0 2`, with `χ` and its derivative
-bounded by `N`, the differences `w ↦ χ w • (g_m (c + T w) - g (c + T w))` are eventually elements
-`G_m` of `C^{0,α}`, bounded in norm, and the `G_m` vanish off `closedBall 0 2` and tend to `0`
+/-- *Cutoffs of uniformly converging Hölder functions.* Let $`g_m \to g` uniformly on {lean}`U`, all
+{lean}`α`-Hölder there with one constant {lean}`H` (eventually in $`m`), and let
+$`w \mapsto c + T w` send {lean}`ball 0 3` into {lean}`U`. Cut off by a $`C^1` function {lean}`χ`
+supported in {lean}`closedBall 0 2`, with {lean}`χ` and its derivative bounded by {lean}`N`, the
+differences $`w \mapsto \chi(w) \, (g_m(c + T w) - g(c + T w))` are eventually elements $`G_m` of
+$`C^{0,\alpha}`, bounded in norm, and the $`G_m` vanish off {lean}`closedBall 0 2` and tend to $`0`
 uniformly. -/
 private theorem exists_tendsto_holderSpace_cutoff_sub {ι : Type*} {l : Filter ι} {α : ℝ≥0}
     (hα0 : 0 < α) (hα : α ≤ 1) {χ : ℂ → ℝ} {N : ℝ≥0} (hχ : ContDiff ℝ 1 χ)
@@ -247,10 +259,11 @@ private theorem exists_tendsto_holderSpace_cutoff_sub {ι : Type*} {l : Filter �
     · rw [hχ0 w fun h ↦ hw (closedBall_subset_ball (by norm_num) h), zero_smul, norm_zero]
       positivity
 
-/-- **Into the supported `C^{0,β}` space.** Let `f` and `G_m` be elements of `C^{0,α}` vanishing
-off `closedBall 0 2`, with the `G_m` eventually bounded in norm and tending to `0` uniformly, and
-let `β < α`. Then `f` and the `f + G_m` are elements `F` and `F_m` of `C^{0,β}` supported in
-`closedBall 0 2`, with `‖F‖ ≤ 3 ‖f‖` and `F_m → F`. -/
+/-- *Into the supported $`C^{0,\beta}` space.* Let {lean}`f` and $`G_m` be elements of
+$`C^{0,\alpha}` vanishing off {lean}`closedBall 0 2`, with the $`G_m` eventually bounded in norm and
+tending to $`0` uniformly, and let $`\beta < \alpha`. Then {lean}`f` and the $`f + G_m` are elements
+$`F` and $`F_m` of $`C^{0,\beta}` supported in {lean}`closedBall 0 2`, with $`\|F\| \le 3 \|f\|` and
+$`F_m \to F`. -/
 private theorem exists_supported_tendsto {ι : Type*} {l : Filter ι} {α β : ℝ≥0} (hβα : β < α)
     {f : HolderSpace α ℂ ℂ} {Gs : ι → HolderSpace α ℂ ℂ} {B : ℝ}
     (hf : ∀ w ∉ closedBall (0 : ℂ) 2, f w = 0)
@@ -286,11 +299,12 @@ private theorem exists_supported_tendsto {ι : Type*} {l : Filter ι} {α β : �
     · simpa [HolderSpace.toBoundedContinuousFunction_add] using
         (tendsto_const_nhds (x := f.toBoundedContinuousFunction)).add hGs
 
-/-- **Rescaled coefficients.** Let `g_m → g` uniformly on `ball c ρ`, all `α`-Hölder there with one
-constant (eventually in `m`), with `g c = 0`, and let `M` be real-linear and `β < α`. For every
-`δ > 0` there are a scale `ε > 0` and elements `F` and `F_m` of `C^{0,β}` supported in
-`closedBall 0 2`, with `‖F‖ < δ` and `F_m → F`, which on the unit disc are the rescalings
-`w ↦ g (c + M (ε w))` and, eventually, `w ↦ g_m (c + M (ε w))`. -/
+/-- *Rescaled coefficients.* Let $`g_m \to g` uniformly on {lean}`ball c ρ`, all {lean}`α`-Hölder
+there with one constant (eventually in $`m`), with {lean}`g c = 0`, and let {lean}`M` be real-linear
+and $`\beta < \alpha`. For every $`\delta > 0` there are a scale $`\varepsilon > 0` and elements
+$`F` and $`F_m` of $`C^{0,\beta}` supported in {lean}`closedBall 0 2`, with $`\|F\| < \delta` and
+$`F_m \to F`, which on the unit disc are the rescalings $`w \mapsto g(c + M(\varepsilon w))` and,
+eventually, $`w \mapsto g_m(c + M(\varepsilon w))`. -/
 private theorem exists_rescaled_tendsto {ι : Type*} {l : Filter ι} {α β K : ℝ≥0}
     (hα0 : 0 < α) (hα1 : α ≤ 1) (hβα : β < α) {g : ℂ → ℂ} {gs : ι → ℂ → ℂ} {c : ℂ} {ρ : ℝ}
     (hρ : 0 < ρ) (hg : HolderOnWith K α g (ball c ρ)) (hg0 : g c = 0)
@@ -344,11 +358,11 @@ private theorem exists_rescaled_tendsto {ι : Type*} {l : Filter ι} {α β K : 
   filter_upwards [hGs] with m hm w hw
   simp [hFsw, hm.1 w, hfw, hχ1 w hw, hTw]
 
-/-- **Beltrami charts on the unit disc.** For `0 < β < 1` there are `δ₀ > 0`, a constant
-`C` and, for each coefficient `F` of `C^{0,β}` supported in `closedBall 0 2` with `‖F‖ < δ₀`, a
-chart `Ψ F` with source the unit disc, `C¹` with invertible derivative there, solving the Beltrami
-equation `\bar∂ψ = F ∂ψ`, such that the charts and their derivatives depend Lipschitz continuously
-on `F` on the unit disc, with constant `C`. -/
+/-- *Beltrami charts on the unit disc.* For $`0 < \beta < 1` there are $`\delta_0 > 0`, a constant
+$`C` and, for each coefficient $`F` of $`C^{0,\beta}` supported in {lean}`closedBall 0 2` with
+$`\|F\| < \delta_0`, a chart $`\Psi F` with source the unit disc, $`C^1` with invertible derivative
+there, solving the Beltrami equation $`\bar\partial \psi = F \, \partial \psi`, such that the charts
+and their derivatives depend Lipschitz continuously on $`F` on the unit disc, with constant $`C`. -/
 private theorem exists_beltramiCharts {β : ℝ≥0} (hβ0 : 0 < β) (hβ1 : β < 1) :
     ∃ δ₀ > (0 : ℝ), ∃ (C : ℝ≥0)
       (Ψ : supportedCkHolderSubmodule (E := ℂ) (F := ℂ) 0 β (closedBall (0 : ℂ) 2) →
@@ -409,12 +423,13 @@ private theorem exists_beltramiCharts {β : ℝ≥0} (hβ0 : 0 < β) (hβ1 : β 
     (hC1'.differentiable one_ne_zero w)]
   exact ⟨h0, h1⟩
 
-/-- **Reading disc charts through the normalization.** Let `Ψ` be a family of Beltrami charts on
-the unit disc as in `exists_beltramiCharts`, and let `‖a‖ < 1` and `ε > 0`. The charts
-`z ↦ Ψ G (ε⁻¹ (w + a conj w))`, `w = z - c`, have the common source of the points where this lies
-in the unit disc, are `C¹` there with invertible derivatives, are isothermal at each `z` of the
-source for every tame structure whose normalized coefficient `(μ - a) / (1 - conj a μ)` is the
-value of `G` there, and depend, with their derivatives, Lipschitz continuously on `G`. -/
+/-- *Reading disc charts through the normalization.* Let {lean}`Ψ` be a family of Beltrami charts on
+the unit disc as in {name}`exists_beltramiCharts`, and let $`\|a\| < 1` and $`\varepsilon > 0`. The
+charts $`z \mapsto \Psi G(\varepsilon^{-1}(w + a \operatorname{conj}(w)))`, $`w = z - c`, have the
+common source of the points where this lies in the unit disc, are $`C^1` there with invertible
+derivatives, are isothermal at each $`z` of the source for every tame structure whose normalized
+coefficient $`(\mu - a) / (1 - \operatorname{conj}(a, \mu))` is the value of $`G` there, and depend,
+with their derivatives, Lipschitz continuously on $`G`. -/
 private theorem exists_charts_comp_affine {β : ℝ≥0} {δ₀ : ℝ} {C : ℝ≥0}
     {Ψ : supportedCkHolderSubmodule (E := ℂ) (F := ℂ) 0 β (closedBall (0 : ℂ) 2) →
       OpenPartialHomeomorph ℂ ℂ}
@@ -475,14 +490,15 @@ private theorem exists_charts_comp_affine {β : ℝ≥0} {δ₀ : ℝ} {C : ℝ�
     nlinarith [mul_le_mul_of_nonneg_right h1 (norm_nonneg T),
       mul_nonneg C.coe_nonneg (norm_nonneg (G - G'))]
 
-/-- **Isothermal charts for converging structures.** Let `0 < α ≤ 1`, and let `J_m` and `J` be
-fields of almost complex structures on the plane, tame on `ball c ρ`, with scalar Beltrami
-coefficients `μ_m` and `μ` there. Suppose that eventually the `μ_m` are `α`-Hölder on `ball c ρ`
-with one constant `C`, and that they converge to `μ` uniformly on `ball c ρ`. Then there are an
-open neighbourhood `V ⊆ ball c ρ` of `c`, an isothermal chart `e` for `J` with source `V`, and
-charts `e_m` which for all large `m` are isothermal for `J_m` with the same source `V`, such that
-`e_m → e` and `de_m → de` uniformly on `V`. The charts are `C¹` on `V` with invertible
-derivatives, and isothermal means `de_z (J z v) = i · de_z v`. -/
+/-- *Isothermal charts for converging structures.* Let $`0 < \alpha \le 1`, and let $`J_m` and
+{lean}`J` be fields of almost complex structures on the plane, tame on {lean}`ball c ρ`, with scalar
+Beltrami coefficients $`\mu_m` and {lean}`μ` there. Suppose that eventually the $`\mu_m` are
+{lean}`α`-Hölder on {lean}`ball c ρ` with one constant {lean}`C`, and that they converge to
+{lean}`μ` uniformly on {lean}`ball c ρ`. Then there are an open neighbourhood
+$`V \subseteq \operatorname{ball}(c, \rho)` of {lean}`c`, an isothermal chart $`e` for {lean}`J`
+with source $`V`, and charts $`e_m` which for all large $`m` are isothermal for $`J_m` with the same
+source $`V`, such that $`e_m \to e` and $`de_m \to de` uniformly on $`V`. The charts are $`C^1` on
+$`V` with invertible derivatives, and isothermal means $`de_z(J(z)(v)) = i \cdot de_z(v)`. -/
 theorem exists_isothermal_charts_tendstoUniformlyOn {ι : Type*} {l : Filter ι} [l.NeBot]
     {α C : ℝ≥0} (hα0 : 0 < α) (hα1 : α ≤ 1) {J : ℂ → AlmostComplexStructure ℂ}
     {Js : ι → ℂ → AlmostComplexStructure ℂ} {μ : ℂ → ℂ} {μs : ι → ℂ → ℂ} {c : ℂ} {ρ : ℝ}

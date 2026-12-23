@@ -14,11 +14,12 @@ set_option doc.verso true
 /-!
 # Pulling vector fields back along open partial homeomorphisms
 
-Mathlib's pullback `VectorField.pullback 𝕜 f X x = (Df_x)⁻¹ (X (f x))` inverts the derivative of
-$`f`. For an open partial homeomorphism $`e` that is differentiable at a point $`p` of its source,
-with inverse differentiable at $`e(p)`, this inverse is the derivative of $`e^{-1}` at $`e(p)`
-({name}`OpenPartialHomeomorph.inverse_fderiv`). Hence pulling back along $`e` applies $`De^{-1}`,
-and pulling back along {name}`OpenPartialHomeomorph.symm` of $`e` pushes forward by $`De`.
+Mathlib's pullback {name}`VectorField.pullback`, whose value at $`x` is $`(Df_x)^{-1}(X(f(x)))`,
+inverts the derivative of $`f`. For an open partial homeomorphism $`e` that is differentiable at
+a point $`p` of its source, with inverse differentiable at $`e(p)`, this inverse is the derivative
+of $`e^{-1}` at $`e(p)` ({name}`OpenPartialHomeomorph.inverse_fderiv`). Hence pulling back along
+$`e` applies $`De^{-1}`, and pulling back along {name}`OpenPartialHomeomorph.symm` of $`e` pushes
+forward by $`De`.
 
 ## Main results
 

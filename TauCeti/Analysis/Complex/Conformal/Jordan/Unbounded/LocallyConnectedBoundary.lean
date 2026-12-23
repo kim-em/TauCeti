@@ -10,6 +10,9 @@ public import TauCeti.Analysis.Complex.Conformal.Jordan.Unbounded
 import TauCeti.Analysis.Complex.Conformal.UpperHalfPlane.LocallyConnectedBoundary
 import TauCeti.Analysis.Complex.Conformal.ImageSimplyConnected
 import TauCeti.Analysis.Normed.Field.Inversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemann maps of unbounded domains with locally connected inverted boundary
@@ -27,15 +30,15 @@ parameters sent to infinity.
 
 ## Main statement
 
-* `TauCeti.exists_bijOn_upperHalfPlaneSet_of_locallyConnectedSpace_frontier_image_inv_sub` -- an
-  upper-half-plane Riemann map of an unbounded domain, together with its continuous inverted
+* {forward}`TauCeti.exists_bijOn_upperHalfPlaneSet_of_locallyConnectedSpace_frontier_image_inv_sub`
+  -- an upper-half-plane Riemann map of an unbounded domain, together with its continuous inverted
   coordinate on the closed half-plane.
 
 ## References
 
 * C. Carathéodory, Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung,
   Math. Ann. 73 (1913).
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Springer, 1992, Ch. 2.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Springer, 1992, Ch. 2.
 -/
 
 public section
@@ -44,15 +47,15 @@ open Bornology Complex Filter Function Metric Set Topology UpperHalfPlane
 
 namespace TauCeti
 
-/-- **A Riemann map of an unbounded domain in a continuous inverted coordinate.** Let `U` be an
-unbounded simply connected open subset of `ℂ`, and let `q ∉ closure U`. If inversion about `q`
-gives a domain with locally connected frontier, then there is a holomorphic bijection `f` from the
-upper half-plane onto `U` whose inverted coordinate `g = (f - q)⁻¹` extends continuously to the
-closed upper half-plane.
+/-- *A Riemann map of an unbounded domain in a continuous inverted coordinate.* Let {lean}`U` be an
+unbounded simply connected open subset of $`\mathbb{C}`, and let {lean}`q ∉ closure U`. If inversion
+about {lean}`q` gives a domain with locally connected frontier, then there is a holomorphic
+bijection $`f` from the upper half-plane onto {lean}`U` whose inverted coordinate
+$`g = (f - q)^{-1}` extends continuously to the closed upper half-plane.
 
-The real boundary values of `g` lie on the inverted frontier and, together with its limit `0` at
-infinity, cover that frontier. The function `g` can vanish at several real parameters, recording
-multiple accesses of `U` to infinity, so no continuity claim for `f` is made there. -/
+The real boundary values of $`g` lie on the inverted frontier and, together with its limit $`0` at
+infinity, cover that frontier. The function $`g` can vanish at several real parameters, recording
+multiple accesses of {lean}`U` to infinity, so no continuity claim for $`f` is made there. -/
 theorem exists_bijOn_upperHalfPlaneSet_of_locallyConnectedSpace_frontier_image_inv_sub
     {U : Set ℂ} {q : ℂ} (hUo : IsOpen U) (hUs : IsSimplyConnected U)
     (hq : q ∉ closure U) (hUb : ¬IsBounded U)

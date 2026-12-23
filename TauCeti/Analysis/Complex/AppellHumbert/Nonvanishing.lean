@@ -15,65 +15,82 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import TauCeti.Algebra.Module.ZLattice.Basic
 import TauCeti.Topology.Algebra.Module.DiscreteSubgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nowhere-vanishing theta functions and factors of automorphy
 
-Let `L` be a full lattice in a finite-dimensional complex normed space `V`. This file proves two
-classification results for nowhere-vanishing holomorphic functions on `V`:
+Let $`L` be a full lattice in a finite-dimensional complex normed space $`V`. This file proves two
+classification results for nowhere-vanishing holomorphic functions on $`V`:
 
-* `TauCeti.exists_factor_of_automorphy`: if `f : V → ℂ` has no zero and for each
-  `l ∈ L` the quotient `w ↦ f (l + w) / f w` has constant complex-linear logarithmic derivative,
-  then there exists a continuous `(ℝ, ℂ)`-bilinear form `B : V →L[ℝ] V →L[ℂ] ℂ` with symmetric real
-  part such that `f (z + l) = f z * exp (B l z) * f l / f 0` for all `l ∈ L` and `z ∈ V`.
-* `TauCeti.AppellHumbertData.eq_exp_of_ne_zero`: if a theta function `f ∈ D.thetaSpace` of an
-  Appell–Humbert datum `D` for `L` has no zero on `V`, then `D.riemannForm = 0`, `D.semichar = 1`,
-  and `f z = exp (D.form z z / 2) * f 0` for all `z ∈ V`.
+* {forward}`TauCeti.exists_factor_of_automorphy`: if $`f : V \to \mathbb{C}` has no zero and for
+  each $`l \in L` the quotient $`w \mapsto f (l + w) / f w` has constant complex-linear logarithmic
+  derivative, then there exists a continuous $`(\mathbb{R}, \mathbb{C})`-bilinear form $`B`,
+  real-linear in the first argument and complex-linear in the second (a continuous real-linear map
+  from $`V` to the continuous complex-linear maps from $`V` to $`\mathbb{C}`), with symmetric real
+  part such that $`f(z + l) = f(z) \cdot \exp(B(l, z)) \cdot f(l) / f(0)` for all $`l \in L` and
+  $`z \in V`.
+* {forward}`TauCeti.AppellHumbertData.eq_exp_of_ne_zero`: if a theta function $`f` in
+  {name}`TauCeti.AppellHumbertData.thetaSpace` of an Appell–Humbert datum $`D` for $`L` has no
+  zero on $`V`, then
+  {name}`TauCeti.AppellHumbertData.riemannForm` of $`D` is $`0`,
+  {name}`TauCeti.AppellHumbertData.semichar` of $`D` is $`1`, and
+  $`f(z) = \exp(Q(z, z) / 2) \cdot f(0)`, with $`Q` the form {name}`TauCeti.AppellHumbertData.form`
+  of $`D`, for all $`z \in V`.
 
 Along the way, the theta functions of the zero datum are the constants
-(`TauCeti.AppellHumbertData.eq_const_of_mem_thetaSpace_zero`).
+({forward}`TauCeti.AppellHumbertData.eq_const_of_mem_thetaSpace_zero`).
 
 The lemma along complex lines also gives a criterion for the positivity of the Riemann form
-(`TauCeti.AppellHumbertData.isPositive_of_forall_sub_mem`): theta functions `θ i` of type `D` such
-that the vector `θ z` is a nonzero multiple of `θ a` only for `z ∈ a + L` exist only when the
-Riemann form of `D` is positive. The hypothesis holds for theta functions that give a projective
-embedding of the complex torus `V ⧸ L`, so such an embedding has a positive Riemann form; this
-file proves only the criterion. Its proof applies
-`TauCeti.AppellHumbertData.apply_smul_of_riemannForm_nonpos` to the twisted translates by `a`: if
-`E (I • u, u) ≤ 0`, then `θ (t • u + a)` is a nonzero multiple of `θ a`, so `t • u ∈ L` for every
-`t : ℂ`, and `u = 0` as `L` is discrete.
+({forward}`TauCeti.AppellHumbertData.isPositive_of_forall_sub_mem`): theta functions $`\theta i` of
+type $`D` such that the vector $`\theta z` is a nonzero multiple of $`\theta a` only for
+$`z \in a + L` exist only when the Riemann form of $`D` is positive. The hypothesis holds for theta
+functions that give a projective embedding of the complex torus $`V / L`, so such an embedding has a
+positive Riemann form; this file proves only the criterion. Its proof applies
+{forward}`TauCeti.AppellHumbertData.apply_smul_of_riemannForm_nonpos` to the twisted translates by
+$`a`: if $`E (I \cdot u, u) \le 0`, then $`\theta (t \cdot u + a)` is a nonzero multiple of
+$`\theta a`, so $`t \cdot u \in L` for every $`t : \mathbb{C}`, and $`u = 0` as $`L` is discrete.
 
-Geometrically, a nowhere-vanishing holomorphic function `f` on `V` trivializes a holomorphic line
-bundle on the complex torus `V ⧸ L`, whose factor of automorphy is `f (z + l) / f z`. The first
-result puts such a factor in the normal form `exp (B l z)` up to a coboundary, the first step of the
-Appell–Humbert classification of line bundles on `V ⧸ L`. The second identifies the theta
-functions without zeros: they exist only for data of the trivial line bundle (zero Riemann form
-and trivial semicharacter), and are then Gaussians `exp (D.form z z / 2)` up to a constant.
+Geometrically, a nowhere-vanishing holomorphic function $`f` on $`V` trivializes a holomorphic line
+bundle on the complex torus $`V / L`, whose factor of automorphy is $`f(z + l) / f(z)`. The first
+result puts such a factor in the normal form $`\exp(B(l, z))` up to a coboundary, the first step of
+the Appell–Humbert classification of line bundles on $`V / L`. The second identifies the theta
+functions without zeros: they exist only for data of the trivial line bundle (zero Riemann form and
+trivial semicharacter), and are then Gaussians $`\exp(Q(z, z) / 2)`, with $`Q` the form
+{name}`TauCeti.AppellHumbertData.form` of $`D`, up to a constant.
 
 The proof of the second result uses Liouville's theorem along complex lines
-(`TauCeti.AppellHumbertData.apply_smul_of_riemannForm_nonpos`), via the compactness of the
-normalised values `‖D.twistedTranslate u f 0‖`
-(`TauCeti.AppellHumbertData.isCompact_range_norm_twistedTranslate`) and the fact that `f⁻¹` is a
-theta function of `-D` (`TauCeti.AppellHumbertData.inv_mem_thetaSpace_neg`). The first result
-extends the additive map `l ↦ a_l` of logarithmic derivatives from `L` to `V` by
-`AddMonoidHom.exists_continuousLinearMap_eq_on_lattice`.
+({forward}`TauCeti.AppellHumbertData.apply_smul_of_riemannForm_nonpos`), via the compactness of the
+normalised values $`\|T_u f(0)\|`, with $`T_u f` the translate
+{name}`TauCeti.AppellHumbertData.twistedTranslate` of $`f` by $`u` for $`D`,
+({forward}`TauCeti.AppellHumbertData.isCompact_range_norm_twistedTranslate`) and the fact that
+$`f^{-1}` is a theta function of $`-D` ({name}`TauCeti.AppellHumbertData.inv_mem_thetaSpace_neg`).
+The first result extends the additive map $`l \mapsto a_l` of logarithmic derivatives from $`L` to
+$`V` by {name}`AddMonoidHom.exists_continuousLinearMap_eq_on_lattice`.
 
 ## Provenance
 
-`TauCeti.exists_factor_of_automorphy`,
-`TauCeti.AppellHumbertData.isCompact_range_norm_twistedTranslate`,
-`TauCeti.AppellHumbertData.apply_smul_of_riemannForm_nonpos`, and
-`TauCeti.AppellHumbertData.eq_exp_of_ne_zero` are adapted from `New.exists_factor_of_automorphy`,
-`New.IsAppellHumbert.isCompact_range_norm_thetaShift`,
-`New.IsAppellHumbert.apply_smul_of_nonpos`, and `New.IsAppellHumbert.eq_exp_of_ne_zero` (file
-`src/Lib/Shimura/ComplexTheta/AppellHumbertData.lean`) in grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC).
-The statements are adapted to `TauCeti.AppellHumbertData` with Riemann form `E = Im H`.
+{forward}`TauCeti.exists_factor_of_automorphy`,
+{forward}`TauCeti.AppellHumbertData.isCompact_range_norm_twistedTranslate`,
+{forward}`TauCeti.AppellHumbertData.apply_smul_of_riemannForm_nonpos`, and
+{forward}`TauCeti.AppellHumbertData.eq_exp_of_ne_zero` are adapted from the source's theorem on
+factors of automorphy, the source's compactness lemma for the norms of theta shifts, the source's
+lemma on Liouville's theorem along complex lines for nonpositive Riemann forms, and the source's
+lemma on theta functions without zeros (file
+[src/Lib/Shimura/ComplexTheta/AppellHumbertData.lean][AppellHumbertData]) in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC). The statements are adapted to {name}`TauCeti.AppellHumbertData` with Riemann form
+$`E = \operatorname{Im} H`.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, §§1–2 (line bundles on complex tori and the Appell–Humbert
+* D. Mumford, _Abelian Varieties_, §§1–2 (line bundles on complex tori and the Appell–Humbert
   theorem).
+
+[AppellHumbertData]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ComplexTheta/AppellHumbertData.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 @[expose] public section
@@ -89,10 +106,12 @@ section FullLattice
 
 variable [FiniteDimensional ℂ V] [DiscreteTopology L] [IsZLattice ℝ L]
 
-/-- Let `f : V → ℂ` have no zero, and for each `l ∈ L` let the quotient `w ↦ f (l + w) / f w` have
-constant complex-linear logarithmic derivative. Then there is a continuous `(ℝ, ℂ)`-bilinear form
-`B : V →L[ℝ] V →L[ℂ] ℂ` with symmetric real part such that
-`f (z + l) = f z * exp (B l z) * f l / f 0` for all `l ∈ L` and `z ∈ V`. -/
+/-- Let $`f : V \to \mathbb{C}` have no zero, and for each $`l \in L` let the quotient
+$`w \mapsto f (l + w) / f w` have constant complex-linear logarithmic derivative. Then there is a
+continuous $`(\mathbb{R}, \mathbb{C})`-bilinear form $`B`, real-linear in the first argument and
+complex-linear in the second (a continuous real-linear map from $`V` to the continuous
+complex-linear maps from $`V` to $`\mathbb{C}`), with symmetric real part such that
+$`f(z + l) = f(z) \cdot \exp(B(l, z)) \cdot f(l) / f(0)` for all $`l \in L` and $`z \in V`. -/
 theorem exists_factor_of_automorphy {f : V → ℂ} (hf_ne : ∀ z : V, f z ≠ 0)
     (h_logDeriv : ∀ l : L, ∃ a : V →L[ℂ] ℂ, ∀ z : V,
       HasFDerivAt (fun w ↦ f (l + w) / f w) ((f (l + z) / f z) • a) z) :
@@ -147,8 +166,10 @@ section FullLattice
 
 variable [FiniteDimensional ℂ V] [DiscreteTopology L] [IsZLattice ℝ L]
 
-/-- For a theta function `f ∈ D.thetaSpace` on a full lattice `L`, the normalised values
-`‖D.twistedTranslate u f 0‖ = ‖exp (-(D.form u u / 2)) * f u‖` form a compact subset of `ℝ`. -/
+/-- For a theta function $`f` in {name}`TauCeti.AppellHumbertData.thetaSpace` of $`D` on a full
+lattice {lean}`L`, the normalised values $`\|T_u f(0)\| = \|\exp(-Q(u, u)/2) \cdot f(u)\|`, where
+$`T_u f` is {name}`TauCeti.AppellHumbertData.twistedTranslate` of $`f` by $`u` and $`Q` is
+{name}`TauCeti.AppellHumbertData.form` of $`D`, form a compact subset of $`\mathbb{R}`. -/
 theorem isCompact_range_norm_twistedTranslate {D : AppellHumbertData L} {f : V → ℂ}
     (hf : f ∈ D.thetaSpace) :
     IsCompact (Set.range fun u : V ↦ ‖D.twistedTranslate u f 0‖) := by
@@ -163,8 +184,9 @@ theorem isCompact_range_norm_twistedTranslate {D : AppellHumbertData L} {f : V �
   rw [twistedTranslate_add_eq_smul_of_mem_thetaSpace hf u ⟨l, hl⟩]
   simp [Complex.norm_exp]
 
-/-- For a theta function `f ∈ D.thetaSpace` on a full lattice `L`, if `D.riemannForm (I • u) u ≤ 0`
-then `f (t • u) = exp (t * t * D.form u u / 2) * f 0` for every `t : ℂ`. -/
+/-- For a theta function {lean}`f ∈ D.thetaSpace` on a full lattice {lean}`L`, if
+{lean}`D.riemannForm (I • u) u ≤ 0` then {lean}`f (t • u) = exp (t * t * D.form u u / 2) * f 0` for
+every $`t : \mathbb{C}`. -/
 theorem apply_smul_of_riemannForm_nonpos {D : AppellHumbertData L} {f : V → ℂ}
     (hf : f ∈ D.thetaSpace) (u : V) (h_nonpos : D.riemannForm (I • u) u ≤ 0) (t : ℂ) :
     f (t • u) = exp (t * t * D.form u u / 2) * f 0 := by
@@ -193,14 +215,14 @@ theorem apply_smul_of_riemannForm_nonpos {D : AppellHumbertData L} {f : V → �
   field_simp at hg_const
   simpa only [sq] using hg_const
 
-/-- A theta function of the zero datum, i.e. an `L`-periodic entire function, is constant. -/
+/-- A theta function of the zero datum, i.e. an {lean}`L`-periodic entire function, is constant. -/
 theorem eq_const_of_mem_thetaSpace_zero {f : V → ℂ}
     (hf : f ∈ (0 : AppellHumbertData L).thetaSpace) (z : V) : f z = f 0 := by
   simpa using apply_smul_of_riemannForm_nonpos hf z (by simp) 1
 
-/-- If a theta function `f ∈ D.thetaSpace` of an Appell–Humbert datum `D` for a full lattice `L`
-has no zero on `V`, then `D.riemannForm = 0`, `D.semichar = 1`, and
-`f z = exp (D.form z z / 2) * f 0` for all `z ∈ V`. -/
+/-- If a theta function {lean}`f ∈ D.thetaSpace` of an Appell–Humbert datum {lean}`D` for a full
+lattice {lean}`L` has no zero on {lean}`V`, then {lean}`D.riemannForm = 0`, {lean}`D.semichar = 1`,
+and {lean}`∀ z : V, f z = exp (D.form z z / 2) * f 0` for all $`z \in V`. -/
 theorem eq_exp_of_ne_zero {D : AppellHumbertData L} {f : V → ℂ} (hf : f ∈ D.thetaSpace)
     (hf_ne : ∀ z : V, f z ≠ 0) :
     D.riemannForm = 0 ∧ D.semichar = 1 ∧ ∀ z : V, f z = exp (D.form z z / 2) * f 0 := by
@@ -238,10 +260,10 @@ theorem eq_exp_of_ne_zero {D : AppellHumbertData L} {f : V → ℂ} (hf : f ∈ 
     mul_right_cancel₀ (mul_ne_zero (exp_ne_zero _) (hf_ne 0)) (by linear_combination -h_auto)
   exact Subtype.ext hcoe
 
-/-- **Theta functions that separate the points modulo the lattice have a positive Riemann form.**
-Let `θ i` be theta functions of type `D` for a full lattice `L`, and let `a : V`. Suppose that the
-vector `θ z` is a nonzero multiple of the vector `θ a` only for `z ∈ a + L`. Then the Riemann form
-of `D` is positive. -/
+/-- *Theta functions that separate the points modulo the lattice have a positive Riemann form.* Let
+$`\theta i` be theta functions of type {lean}`D` for a full lattice {lean}`L`, and let $`a : V`.
+Suppose that the vector $`\theta z` is a nonzero multiple of the vector {lean}`θ a` only for
+$`z \in a + L`. Then the Riemann form of {lean}`D` is positive. -/
 theorem isPositive_of_forall_sub_mem {D : AppellHumbertData L} {ι : Type*} {θ : V → ι → ℂ}
     (hθ : ∀ i, (fun z ↦ θ z i) ∈ D.thetaSpace) (a : V)
     (h : ∀ (z : V) (c : ℂ), c ≠ 0 → (∀ i, θ z i = c * θ a i) → z - a ∈ L) : D.IsPositive := by

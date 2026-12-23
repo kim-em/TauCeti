@@ -16,51 +16,60 @@ import TauCeti.Analysis.Calculus.LogDeriv
 import TauCeti.Analysis.SpecialFunctions.Pow.LogDeriv
 import TauCeti.Analysis.Normed.Field.AtInfinity
 import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pre-Schwarzian derivative: composition, rigidity, and asymptotics
 
-The **pre-Schwarzian derivative** of a holomorphic function `f` is `logDeriv (deriv f) = f'' / f'`.
-Postcomposing `f` with `w ↦ a * w + b` for `a ≠ 0` leaves it unchanged, and this file proves the
-converse: on a domain -- an open preconnected subset of `ℂ` -- two holomorphic functions with
+The *pre-Schwarzian derivative* of a holomorphic function $`f` is
+$`\operatorname{logDeriv}(\operatorname{deriv}(f)) = f'' / f'`. Postcomposing $`f` with
+$`w \mapsto a \cdot w + b` for $`a \ne 0` leaves it unchanged, and this file proves the converse: on
+a domain -- an open preconnected subset of $`\mathbb{C}` -- two holomorphic functions with
 nonvanishing derivatives and the same pre-Schwarzian derivative differ by exactly such a
-postcomposition.  That is the statement which integrates a pre-Schwarzian differential equation,
-such as the Schwarz--Christoffel equation `f'' / f' = ∑ i, e i / (z - a i)`, back to its solutions.
+postcomposition. That is the statement which integrates a pre-Schwarzian differential equation, such
+as the Schwarz--Christoffel equation $`f'' / f' = \sum_i e_i / (z - a_i)`, back to its solutions.
 
-The second half of the file computes the pre-Schwarzian derivative of a **corner power**
-`f = w + h ^ β`, where `h` is holomorphic and `β` is a fixed complex exponent.  Its pre-Schwarzian
-is `(β - 1) * logDeriv h + logDeriv (deriv h)`, independently of the branch, and at a simple zero
-`p` of `h` one has the residue asymptotic `(z - p) * logDeriv (deriv f) z → β - 1`.
-So the exponent of a corner power is read off from the residue of the pre-Schwarzian
-derivative at that corner, which is how a map with a corner of opening `α` contributes the
-residue `α / π - 1` to the Schwarz--Christoffel partial-fraction identity.  The exponent `β = 0`
-is played by a **logarithm** `f` of `h`, `exp ∘ f = h`: its pre-Schwarzian is
-`logDeriv (deriv h) - logDeriv h`, with residue asymptotic `-1` at a simple zero of `h`.
+The second half of the file computes the pre-Schwarzian derivative of a *corner power*
+$`f = w + h^{\beta}`, where $`h` is holomorphic and $`\beta` is a fixed complex exponent. Its
+pre-Schwarzian is
+$`(\beta - 1) \cdot \operatorname{logDeriv}(h) + \operatorname{logDeriv}(\operatorname{deriv}(h))`,
+independently of the branch, and at a simple zero $`p` of $`h` one has the residue asymptotic
+$`(z - p) \cdot \operatorname{logDeriv}(\operatorname{deriv}(f), z) \to \beta - 1`. So the exponent
+of a corner power is read off from the residue of the pre-Schwarzian derivative at that corner,
+which is how a map with a corner of opening $`\alpha` contributes the residue $`\alpha / \pi - 1` to
+the Schwarz--Christoffel partial-fraction identity. The exponent $`\beta = 0` is played by a
+*logarithm* $`f` of $`h`, $`\exp \circ f = h`: its pre-Schwarzian is
+$`\operatorname{logDeriv}(\operatorname{deriv}(h)) - \operatorname{logDeriv}(h)`, with residue
+asymptotic $`-1` at a simple zero of $`h`.
 
-The chain rule describes the effect of changing the source coordinate. In particular, if `g` is
-holomorphic near zero with `g'(0) ≠ 0`, the map `f z = g (-1 / z)` satisfies
-`z * f''(z) / f'(z) → -2` at infinity. Thus its pre-Schwarzian tends to zero, the decay condition
-needed to identify a meromorphic pre-Schwarzian by its finite poles and residues.
+The chain rule describes the effect of changing the source coordinate. In particular, if $`g` is
+holomorphic near zero with $`g'(0) \ne 0`, the map $`f(z) = g(-1 / z)` satisfies
+$`z \cdot f''(z) / f'(z) \to -2` at infinity. Thus its pre-Schwarzian tends to zero, the decay
+condition needed to identify a meromorphic pre-Schwarzian by its finite poles and residues.
 
 ## Main results
 
-* `TauCeti.exists_eqOn_const_mul_add_iff_logDeriv_deriv_eqOn` -- two holomorphic functions with
-  nonvanishing derivatives on a domain have the same pre-Schwarzian derivative exactly when one
-  is `w ↦ a * w + b` applied to the other, for some `a ≠ 0`.
-* `TauCeti.logDeriv_deriv_of_eqOn_add_cpow` -- the pre-Schwarzian derivative of a corner power.
-* `TauCeti.tendsto_sub_mul_logDeriv_deriv_of_eqOn_add_cpow` -- at a simple zero of the base, the
-  pre-Schwarzian derivative of a corner power has residue asymptotic `β - 1`.
-* `TauCeti.logDeriv_deriv_of_eqOn_exp` and `TauCeti.tendsto_sub_mul_logDeriv_deriv_of_eqOn_exp` --
-  the same for a logarithm, with residue asymptotic `-1`.
-* `TauCeti.logDeriv_deriv_comp` -- the pre-Schwarzian chain rule.
-* `TauCeti.tendsto_logDeriv_deriv_comp_neg_inv` -- decay at infinity for a map regular in the
-  inverse coordinate.
-* `TauCeti.tendsto_mul_logDeriv_deriv_of_tendsto_mul_logDeriv_deriv_neg_inv` -- a residue
-  asymptotic `L` at `0` in the normalized inverse coordinate gives `-L - 2` at infinity.
+* {forward}`TauCeti.exists_eqOn_const_mul_add_iff_logDeriv_deriv_eqOn` -- two holomorphic functions
+  with nonvanishing derivatives on a domain have the same pre-Schwarzian derivative exactly when one
+  is $`w \mapsto a \cdot w + b` applied to the other, for some $`a \ne 0`.
+* {forward}`TauCeti.logDeriv_deriv_of_eqOn_add_cpow` -- the pre-Schwarzian derivative of a corner
+  power.
+* {forward}`TauCeti.tendsto_sub_mul_logDeriv_deriv_of_eqOn_add_cpow` -- at a simple zero of the
+  base, the pre-Schwarzian derivative of a corner power has residue asymptotic $`\beta - 1`.
+* {forward}`TauCeti.logDeriv_deriv_of_eqOn_exp` and
+  {forward}`TauCeti.tendsto_sub_mul_logDeriv_deriv_of_eqOn_exp` -- the same for a logarithm, with
+  residue asymptotic $`-1`.
+* {forward}`TauCeti.logDeriv_deriv_comp` -- the pre-Schwarzian chain rule.
+* {forward}`TauCeti.tendsto_logDeriv_deriv_comp_neg_inv` -- decay at infinity for a map regular in
+  the inverse coordinate.
+* {forward}`TauCeti.tendsto_mul_logDeriv_deriv_of_tendsto_mul_logDeriv_deriv_neg_inv` -- a residue
+  asymptotic $`L` at $`0` in the normalized inverse coordinate gives $`-L - 2` at infinity.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
 -/
 
 public section
@@ -87,7 +96,7 @@ theorem logDeriv_deriv_comp {f g : ℂ → ℂ} {z : ℂ}
   rw [← Function.comp_def (deriv f) g,
     logDeriv_comp hf.deriv.differentiableAt hg.differentiableAt]
 
-/-- In the coordinate `w = -1 / z`, the pre-Schwarzian acquires the term `-2 / z`. -/
+/-- In the coordinate $`w = -1 / z`, the pre-Schwarzian acquires the term $`-2 / z`. -/
 theorem logDeriv_deriv_comp_neg_inv {g : ℂ → ℂ} {z : ℂ}
     (hg : AnalyticAt ℂ g (-z⁻¹)) (hgn : deriv g (-z⁻¹) ≠ 0) (hz : z ≠ 0) :
     logDeriv (deriv (fun w => g (-w⁻¹))) z =
@@ -103,7 +112,7 @@ theorem logDeriv_deriv_comp_neg_inv {g : ℂ → ℂ} {z : ℂ}
   simpa [Function.comp_def, hlog, div_eq_mul_inv, sub_eq_add_neg] using h
 
 /-- If the inverse coordinate of a map is holomorphic and regular at zero, its pre-Schwarzian
-has leading term `-2 / z` at infinity. The limit is through the whole complex plane. -/
+has leading term $`-2 / z` at infinity. The limit is through the whole complex plane. -/
 theorem tendsto_mul_logDeriv_deriv_comp_neg_inv {g : ℂ → ℂ}
     (hg : AnalyticAt ℂ g 0) (hgn : deriv g 0 ≠ 0) :
     Tendsto (fun z : ℂ => z * logDeriv (deriv (fun w => g (-w⁻¹))) z)
@@ -133,10 +142,11 @@ theorem tendsto_logDeriv_deriv_comp_neg_inv {g : ℂ → ℂ}
     (tendsto_mul_logDeriv_deriv_comp_neg_inv hg hgn)
 
 open Bornology _root_.UpperHalfPlane in
-/-- The pre-Schwarzian chain rule at infinity, as a limit.  Read the map `f` of the upper
-half-plane in the coordinate `w ↦ -1 / w` and normalize the target by `w ↦ (w - c) / b`.  If the
-pre-Schwarzian of the result has the residue asymptotic `w * F''(w) / F'(w) → L` as `w` tends to
-`0` in the upper half of a ball, then `z * f''(z) / f'(z) → -L - 2` at infinity. -/
+/-- The pre-Schwarzian chain rule at infinity, as a limit. Read the map {lean}`f` of the upper
+half-plane in the coordinate $`w \mapsto -1 / w` and normalize the target by
+$`w \mapsto (w - c) / b`. If the pre-Schwarzian of the result has the residue asymptotic
+$`w \cdot F''(w) / F'(w) \to L` as $`w` tends to $`0` in the upper half of a ball, then
+$`z \cdot f''(z) / f'(z) \to -L - 2` at infinity. -/
 theorem tendsto_mul_logDeriv_deriv_of_tendsto_mul_logDeriv_deriv_neg_inv
     {f : ℂ → ℂ} {c b L : ℂ} {r : ℝ} (hr : 0 < r) (hb : b ≠ 0)
     (hfn : ∀ z ∈ upperHalfPlaneSet, deriv f z ≠ 0)
@@ -170,9 +180,9 @@ theorem tendsto_mul_logDeriv_deriv_of_tendsto_mul_logDeriv_deriv_neg_inv
   field_simp
   ring
 
-/-- **Rigidity of the pre-Schwarzian derivative.** Two holomorphic functions with nonvanishing
+/-- *Rigidity of the pre-Schwarzian derivative.* Two holomorphic functions with nonvanishing
 derivatives on a domain have equal pre-Schwarzian derivatives exactly when one is obtained from
-the other by postcomposition with `w ↦ a * w + b` for a nonzero constant `a`. -/
+the other by postcomposition with $`w \mapsto a \cdot w + b` for a nonzero constant $`a`. -/
 theorem exists_eqOn_const_mul_add_iff_logDeriv_deriv_eqOn {Ω : Set ℂ} (hΩopen : IsOpen Ω)
     (hΩconn : IsPreconnected Ω) {f g : ℂ → ℂ}
     (hfn : ∀ z ∈ Ω, deriv f z ≠ 0) (hgn : ∀ z ∈ Ω, deriv g z ≠ 0) :
@@ -202,10 +212,11 @@ open Complex Filter Topology
 
 variable {h f : ℂ → ℂ} {s : Set ℂ} {p w β : ℂ}
 
-/-- **The pre-Schwarzian derivative of a corner power.**  Where `f` agrees with `w + h ^ β` on an
-open set on which the holomorphic base `h` avoids the branch cut, the pre-Schwarzian derivative of
-`f` is `(β - 1) * logDeriv h + logDeriv (deriv h)`.  The branch used to define the power leaves no
-trace. -/
+/-- *The pre-Schwarzian derivative of a corner power.* Where {lean}`f` agrees with $`w + h^{\beta}`
+on an open set on which the holomorphic base {lean}`h` avoids the branch cut, the pre-Schwarzian
+derivative of {lean}`f` is
+$`(\beta - 1) \cdot \operatorname{logDeriv}(h) + \operatorname{logDeriv}(\operatorname{deriv}(h))`.
+The branch used to define the power leaves no trace. -/
 theorem logDeriv_deriv_of_eqOn_add_cpow (hs : IsOpen s) (hh : DifferentiableOn ℂ h s)
     (hslit : ∀ z ∈ s, h z ∈ slitPlane) (hβ : β ≠ 0) (hf : EqOn f (fun z => w + h z ^ β) s)
     {z : ℂ} (hz : z ∈ s) :
@@ -227,11 +238,12 @@ theorem logDeriv_deriv_of_eqOn_add_cpow (hs : IsOpen s) (hh : DifferentiableOn �
     logDeriv_fun_mul z hpow hdh (hhz.cpow_const (hslit z hz)) hdh',
     logDeriv_fun_cpow hhz (hslit z hz)]
 
-/-- **The residue asymptotic of the pre-Schwarzian derivative at a corner.**  If the
-holomorphic base `h` has a simple zero at `p` and `f` agrees with `w + h ^ β` on an open set `s`
-avoiding the branch cut, and `s` nontrivially approaches `p`, then
-`(z - p) * logDeriv (deriv f) z` tends to `β - 1` as `z` tends to `p` inside `s`.  The exponent
-`β` is thus the residue of the pre-Schwarzian derivative at the corner, shifted by one. -/
+/-- *The residue asymptotic of the pre-Schwarzian derivative at a corner.* If the holomorphic base
+{lean}`h` has a simple zero at {lean}`p` and {lean}`f` agrees with $`w + h^{\beta}` on an open set
+{lean}`s` avoiding the branch cut, and {lean}`s` nontrivially approaches {lean}`p`, then
+$`(z - p) \cdot \operatorname{logDeriv}(\operatorname{deriv}(f), z)` tends to $`\beta - 1` as $`z`
+tends to {lean}`p` inside {lean}`s`. The exponent {lean}`β` is thus the residue of the
+pre-Schwarzian derivative at the corner, shifted by one. -/
 theorem tendsto_sub_mul_logDeriv_deriv_of_eqOn_add_cpow {U : Set ℂ} (hU : IsOpen U) (hpU : p ∈ U)
     (hh : DifferentiableOn ℂ h U) (hhp : h p = 0) (hdh : deriv h p ≠ 0) (hs : IsOpen s)
     (hsU : s ⊆ U) (hslit : ∀ z ∈ s, h z ∈ slitPlane) (hβ : β ≠ 0)
@@ -259,10 +271,10 @@ theorem tendsto_sub_mul_logDeriv_deriv_of_eqOn_add_cpow {U : Set ℂ} (hU : IsOp
   rw [logDeriv_deriv_of_eqOn_add_cpow hs (hh.mono hsU) hslit hβ hf hz]
   ring
 
-/-- **The pre-Schwarzian derivative of a logarithm.**  Where the holomorphic function `f` is a
-logarithm of `h` on an open set, `exp ∘ f = h`, the pre-Schwarzian derivative of `f` is
-`logDeriv (deriv h) - logDeriv h`.  This is the exponent `β = 0` counterpart of
-`TauCeti.logDeriv_deriv_of_eqOn_add_cpow`. -/
+/-- *The pre-Schwarzian derivative of a logarithm.* Where the holomorphic function {lean}`f` is a
+logarithm of {lean}`h` on an open set, $`\exp \circ f = h`, the pre-Schwarzian derivative of
+{lean}`f` is {lean}`logDeriv (deriv h) - logDeriv h`. This is the exponent $`\beta = 0` counterpart
+of {name}`TauCeti.logDeriv_deriv_of_eqOn_add_cpow`. -/
 theorem logDeriv_deriv_of_eqOn_exp (hs : IsOpen s) (hf : DifferentiableOn ℂ f s)
     (hexp : EqOn (fun z => exp (f z)) h s) {z : ℂ} (hz : z ∈ s) :
     logDeriv (deriv f) z = logDeriv (deriv h) z - logDeriv h z := by
@@ -283,11 +295,12 @@ theorem logDeriv_deriv_of_eqOn_exp (hs : IsOpen s) (hf : DifferentiableOn ℂ f 
   rw [(logDeriv_congr_nhds (hderiv.eventuallyEq_of_mem hzs)).eq_of_nhds,
     logDeriv_fun_div z hdh hhz hAn.deriv.differentiableAt hAn.differentiableAt]
 
-/-- **The residue asymptotic of the pre-Schwarzian derivative of a logarithm.**  If `h` has a
-simple zero at `p` and the holomorphic function `f` is a logarithm of `h` on an open set `s`, then
-`(z - p) * logDeriv (deriv f) z` tends to `-1` as `z` tends to `p` inside `s`.  This is the
-exponent `β = 0` counterpart of `TauCeti.tendsto_sub_mul_logDeriv_deriv_of_eqOn_add_cpow`: a
-logarithm opens a straight edge through `p` into a parallel-sided end at infinity. -/
+/-- *The residue asymptotic of the pre-Schwarzian derivative of a logarithm.* If {lean}`h` has a
+simple zero at {lean}`p` and the holomorphic function {lean}`f` is a logarithm of {lean}`h` on an
+open set {lean}`s`, then $`(z - p) \cdot \operatorname{logDeriv}(\operatorname{deriv}(f), z)` tends
+to $`-1` as $`z` tends to {lean}`p` inside {lean}`s`. This is the exponent $`\beta = 0` counterpart
+of {name}`TauCeti.tendsto_sub_mul_logDeriv_deriv_of_eqOn_add_cpow`: a logarithm opens a straight
+edge through {lean}`p` into a parallel-sided end at infinity. -/
 theorem tendsto_sub_mul_logDeriv_deriv_of_eqOn_exp (hh : AnalyticAt ℂ h p) (hhp : h p = 0)
     (hdh : deriv h p ≠ 0) (hs : IsOpen s) (hf : DifferentiableOn ℂ f s)
     (hexp : EqOn (fun z => exp (f z)) h s) :

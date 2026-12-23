@@ -13,58 +13,65 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.Sobolev.Leibniz
 import TauCeti.Analysis.Sobolev.Local.Morrey.Higher
 import TauCeti.Analysis.Sobolev.Mollification.TestField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Order-zero regularity for real Cauchy–Riemann equations with Sobolev coefficients
 
-Let `Ω ⊆ ℂ` be open, write `z = s + i t`, and let `V` be a finite-dimensional real inner product
-space. For coefficients `J ∈ W^{1,p}_loc(Ω; End V)` with `J² = -1` and `S ∈ Lᵖ_loc(Ω; End V)`,
-`p > 2`, consider a weak solution `ξ ∈ L^q_loc` of
+Let $`\Omega \subseteq \mathbb{C}` be open, write $`z = s + i t`, and let $`V` be a
+finite-dimensional real inner product space. For coefficients
+$`J \in W^{1,p}_{\mathrm{loc}}(\Omega; \operatorname{End} V)` with $`J^2 = -1` and
+$`S \in L^p_{\mathrm{loc}}(\Omega; \operatorname{End} V)`, $`p > 2`, consider a weak solution
+$`\xi \in L^q_{\mathrm{loc}}` of
 
-`∂_s ξ + J ∂_t ξ + S ξ = η`
+$`\partial_s \xi + J \partial_t \xi + S \xi = \eta`
 
-in the sense of `TauCeti.IsWeakCRSolution`. This file proves the order-zero step of interior
-regularity (McDuff–Salamon, Lemma B.4.6): if `η ∈ Lʳ_loc` with `1 < r < ∞` and
-`1/p + 1/q ≤ 1/r`, then `ξ ∈ W^{1,r}_loc(Ω)` (`TauCeti.IsWeakCRSolution.memWkpLoc_one`). No
-derivative of `ξ` is assumed. In McDuff–Salamon's proof of interior regularity this step is
-iterated along the exponent ladder `TauCeti.exists_finite_sobolev_exponent_ladder`, with Sobolev
-embedding between the steps.
+in the sense of {name}`TauCeti.IsWeakCRSolution`. This file proves the order-zero step of interior
+regularity (McDuff–Salamon, Lemma B.4.6): if $`\eta \in L^r_{\mathrm{loc}}` with $`1 < r < \infty`
+and $`1/p + 1/q \le 1/r`, then $`\xi \in W^{1,r}_{\mathrm{loc}}(\Omega)`
+({forward}`TauCeti.IsWeakCRSolution.memWkpLoc_one`). No derivative of $`\xi` is assumed. In
+McDuff–Salamon's proof of interior regularity this step is iterated along the exponent ladder
+{name (scope := "TauCeti.Analysis.Sobolev.ExponentLadder")}`TauCeti.exists_finite_sobolev_exponent_ladder`,
+with Sobolev embedding between the steps.
 
-The proof rewrites the first-order equation as a divergence-form Laplace equation for `ξ` with
-locally `Lʳ` data and applies `TauCeti.memWkpLoc_one_of_forall_integral_laplacian_smul_eq`. For a
-real test function `φ` and a vector `v`, test the weak equation against
+The proof rewrites the first-order equation as a divergence-form Laplace equation for $`\xi` with
+locally $`L^r` data and applies {name}`TauCeti.memWkpLoc_one_of_forall_integral_laplacian_smul_eq`.
+For a real test function $`\varphi` and a vector $`v`, test the weak equation against
 
-`ψ = ∂_s φ • v - ∂_t φ • Jᵀ v`.
+$`\psi = \partial_s \varphi \cdot v - \partial_t \varphi \cdot J^T v`.
 
-Since `J² = -1`, the formal adjoint turns `ψ` into `-Δφ • v` plus terms with at most one
-derivative on `φ`, and one obtains `Δξ = ∂_s f + ∂_t g` weakly, with
+Since $`J^2 = -1`, the formal adjoint turns $`\psi` into $`-\Delta\varphi \cdot v` plus terms with
+at most one derivative on $`\varphi`, and one obtains $`\Delta\xi = \partial_s f + \partial_t g`
+weakly, with
 
-* `f = η + (∂_t J) ξ - S ξ`,
-* `g = J S ξ - J η - (∂_s J) ξ - (∂_t J) J ξ - J (∂_t J) ξ`.
+* $`f = \eta + (\partial_t J) \xi - S \xi`,
+* $`g = J S \xi - J \eta - (\partial_s J) \xi - (\partial_t J) J \xi - J (\partial_t J) \xi`.
 
-These are locally `Lʳ` by Hölder's inequality, because `J` is locally bounded by Morrey's
-embedding (`TauCeti.IsSobolevCRCoefficients.memLpLoc_top_coeff`).
+These are locally $`L^r` by Hölder's inequality, because $`J` is locally bounded by Morrey's
+embedding ({forward}`TauCeti.IsSobolevCRCoefficients.memLpLoc_top_coeff`).
 
-The test field `ψ` is not smooth: it is only as regular as `J`. So the weak equation is first
+The test field $`\psi` is not smooth: it is only as regular as $`J`. So the weak equation is first
 extended from smooth test functions to bounded compactly supported test fields with a weak
-derivative in `Lˢ`, `1/s + 1/q ≤ 1`
-(`TauCeti.IsWeakCRSolution.integral_inner_eq_of_hasWeakFDerivOn`). The proof mollifies the test
-field: the mollifications are smooth test functions, their derivatives are the mollifications of
-the weak derivative, and every pairing in the weak equation converges, by the strong `Lˢ`
-convergence of mollifications (`TauCeti.tendsto_integral_inner_mollify`,
-`TauCeti.tendsto_integral_inner_fderiv_mollify`).
+derivative in $`L^s`, $`1/s + 1/q \le 1`
+({forward}`TauCeti.IsWeakCRSolution.integral_inner_eq_of_hasWeakFDerivOn`). The proof mollifies the
+test field: the mollifications are smooth test functions, their derivatives are the mollifications
+of the weak derivative, and every pairing in the weak equation converges, by the strong $`L^s`
+convergence of mollifications ({name}`TauCeti.tendsto_integral_inner_mollify`,
+{name}`TauCeti.tendsto_integral_inner_fderiv_mollify`).
 
 ## Main results
 
-* `TauCeti.IsWeakCRSolution.integral_inner_eq_of_hasWeakFDerivOn`: the weak equation holds
+* {forward}`TauCeti.IsWeakCRSolution.integral_inner_eq_of_hasWeakFDerivOn`: the weak equation holds
   against bounded compactly supported Sobolev test fields.
-* `TauCeti.IsSobolevCRCoefficients.memLpLoc_top_coeff`: for `p > 2` a `W^{1,p}_loc` coefficient
-  `J` is locally bounded.
-* `TauCeti.IsWeakCRSolution.memWkpLoc_one`: order-zero interior regularity.
+* {forward}`TauCeti.IsSobolevCRCoefficients.memLpLoc_top_coeff`: for $`p > 2` a
+  $`W^{1,p}_{\mathrm{loc}}` coefficient $`J` is locally bounded.
+* {forward}`TauCeti.IsWeakCRSolution.memWkpLoc_one`: order-zero interior regularity.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4, Lemma B.4.6 and its proof.
 -/
 
@@ -87,9 +94,9 @@ section Mollify
 variable {ψ : ℂ → V} {Dψ : ℂ → ℂ →L[ℝ] V}
 
 omit [CompleteSpace V] in
-/-- The weak equation tested against `ψ` localizes: since `Dψ` vanishes almost everywhere on `Ω`
-where `ψ` does, an identity between integrals over a set `K' ⊆ Ω` containing the support of `ψ`
-is the same identity over `Ω`. -/
+/-- The weak equation tested against {lean}`ψ` localizes: since {lean}`Dψ` vanishes almost
+everywhere on {lean}`Ω` where {lean}`ψ` does, an identity between integrals over a set
+$`K' \subseteq \Omega` containing the support of {lean}`ψ` is the same identity over {lean}`Ω`. -/
 private theorem integral_inner_eq_of_setIntegral_eq (hψ : HasWeakFDerivOn volume Ω ψ Dψ)
     {K' : Set ℂ} (hK'Ω : K' ⊆ Ω) (hKK' : tsupport ψ ⊆ K')
     (h1 : IntegrableOn (fun z => ⟪Dψ z 1, ξ z⟫_ℝ) K')
@@ -122,13 +129,14 @@ private theorem integral_inner_eq_of_setIntegral_eq (hψ : HasWeakFDerivOn volum
 
 end Mollify
 
-/-- **The weak equation for Sobolev test fields.** Let `ξ` be a weak solution of
-`∂_s ξ + J ∂_t ξ + S ξ = η` on `Ω` with Sobolev coefficients, `1/p + 1/q ≤ 1`, and `J` locally
-bounded on `Ω`. Then the weak equation also holds against every bounded compactly supported test
-field `ψ` with support in `Ω` and a weak derivative `Dψ ∈ Lˢ(Ω)`, `1/s + 1/q ≤ 1`, in place of
-the classical derivative of a smooth test function: the pairing
-`⟪D* ψ, ξ⟫ = -⟪∂_s ψ, ξ⟫ - ⟪∂_t ψ, J ξ⟫ - ⟪ψ, (∂_t J) ξ⟫ + ⟪ψ, S ξ⟫` is integrable on `Ω` with
-integral `∫_Ω ⟪ψ, η⟫`. -/
+/-- *The weak equation for Sobolev test fields.* Let {lean}`ξ` be a weak solution of
+$`\partial_s \xi + J \partial_t \xi + S \xi = \eta` on {lean}`Ω` with Sobolev coefficients,
+$`1/p + 1/q \le 1`, and {lean}`J` locally bounded on {lean}`Ω`. Then the weak equation also holds
+against every bounded compactly supported test field {lean}`ψ` with support in {lean}`Ω` and a weak
+derivative $`D\psi \in L^s(\Omega)`, $`1/s + 1/q \le 1`, in place of the classical derivative of a
+smooth test function: the pairing
+$`\langle D^* \psi, \xi \rangle = -\langle \partial_s \psi, \xi \rangle - \langle \partial_t \psi, J \xi \rangle - \langle \psi, (\partial_t J) \xi \rangle + \langle \psi, S \xi \rangle`
+is integrable on {lean}`Ω` with integral $`\int_\Omega \langle \psi, \eta \rangle`. -/
 theorem IsWeakCRSolution.integral_inner_eq_of_hasWeakFDerivOn
     (h : IsWeakCRSolution q Ω J DJ S ξ η) (hc : IsSobolevCRCoefficients p Ω J DJ S)
     (hpq : p⁻¹ + q⁻¹ ≤ 1) (hJ : MemLpLoc ⊤ Ω J) {ψ : ℂ → V} {Dψ : ℂ → ℂ →L[ℝ] V}
@@ -185,15 +193,15 @@ theorem IsWeakCRSolution.integral_inner_eq_of_hasWeakFDerivOn
 /-! ### Order-zero regularity -/
 
 omit [CompleteSpace V] in
-/-- **Sobolev coefficients are locally bounded.** For `p > 2`, a coefficient `J` of class
-`W^{1,p}_loc` agrees almost everywhere with a continuous map, by Morrey's embedding, so it is
-locally bounded on `Ω`. -/
+/-- *Sobolev coefficients are locally bounded.* For $`p > 2`, a coefficient {lean}`J` of class
+$`W^{1,p}_{\mathrm{loc}}` agrees almost everywhere with a continuous map, by Morrey's embedding, so
+it is locally bounded on {lean}`Ω`. -/
 theorem IsSobolevCRCoefficients.memLpLoc_top_coeff [FiniteDimensional ℝ V]
     (hc : IsSobolevCRCoefficients p Ω J DJ S) (hp : 2 < p) : MemLpLoc ⊤ Ω J :=
   (memWkpLoc_succ_iff_of_isOpen.2 ⟨hc.memLpLoc_coeff, DJ, hc.hasWeakFDerivOn,
     memWkpLoc_zero_iff.2 hc.memLpLoc_deriv⟩ : MemWkpLoc p Ω (0 + 1) J).memLpLoc_top hp
 
-/-- `M ↦ Mᵀ v`, as a continuous linear map. -/
+/-- $`M \mapsto M^T v`, as a continuous linear map. -/
 private noncomputable def adjointApply (v : V) : (V →L[ℝ] V) →L[ℝ] V :=
   (ContinuousLinearMap.apply ℝ V v).comp (ContinuousLinearMap.adjointRealCLM (𝕜 := ℝ))
 
@@ -201,19 +209,20 @@ private theorem inner_adjointApply (v : V) (M : V →L[ℝ] V) (w : V) :
     ⟪adjointApply v M, w⟫_ℝ = ⟪v, M w⟫_ℝ := by
   simp [adjointApply, ContinuousLinearMap.adjoint_inner_left]
 
-/-- The coefficient `f = η + (∂_t J) ξ - S ξ` of `∂_s` in the divergence-form Laplace equation
-`Δξ = ∂_s f + ∂_t g`. -/
+/-- The coefficient $`f = \eta + (\partial_t J) \xi - S \xi` of $`\partial_s` in the divergence-form
+Laplace equation $`\Delta\xi = \partial_s f + \partial_t g`. -/
 private noncomputable def orderZeroS (DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V) (S : ℂ → V →L[ℝ] V)
     (ξ η : ℂ → V) (z : ℂ) : V :=
   η z + DJ z I (ξ z) - S z (ξ z)
 
-/-- The coefficient `g = J S ξ - J η - (∂_s J) ξ - (∂_t J) J ξ - J (∂_t J) ξ` of `∂_t` in the
-divergence-form Laplace equation `Δξ = ∂_s f + ∂_t g`. -/
+/-- The coefficient
+$`g = J S \xi - J \eta - (\partial_s J) \xi - (\partial_t J) J \xi - J (\partial_t J) \xi` of
+$`\partial_t` in the divergence-form Laplace equation $`\Delta\xi = \partial_s f + \partial_t g`. -/
 private noncomputable def orderZeroT (J : ℂ → V →L[ℝ] V) (DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V)
     (S : ℂ → V →L[ℝ] V) (ξ η : ℂ → V) (z : ℂ) : V :=
   J z (S z (ξ z)) - J z (η z) - DJ z 1 (ξ z) - DJ z I (J z (ξ z)) - J z (DJ z I (ξ z))
 
-/-- The coefficients `f` and `g` are locally `Lʳ` when `1/p + 1/q ≤ 1/r` and `η` is. -/
+/-- The coefficients $`f` and $`g` are locally $`L^r` when $`1/p + 1/q \le 1/r` and {lean}`η` is. -/
 private theorem memLpLoc_orderZero (h : IsWeakCRSolution q Ω J DJ S ξ η)
     (hc : IsSobolevCRCoefficients p Ω J DJ S) (hJb : MemLpLoc ⊤ Ω J) {r : ℝ≥0∞}
     (hpqr : p⁻¹ + q⁻¹ ≤ r⁻¹) (hη : MemLpLoc r Ω η) :
@@ -231,7 +240,7 @@ private theorem memLpLoc_orderZero (h : IsWeakCRSolution q Ω J DJ S ξ η)
       (happly (hDJ 1) h.memLpLoc)).sub (happly (hDJ I) (hJb.clm_apply h.memLpLoc))).sub
         (hJr (happly (hDJ I) h.memLpLoc))⟩
 
-/-- Off the support of `φ`, a directional derivative of `φ` vanishes together with its
+/-- Off the support of {lean}`φ`, a directional derivative of {lean}`φ` vanishes together with its
 derivative. -/
 private theorem lineDerivOp_eq_zero_of_notMem (φ : 𝓓(Ω, ℝ)) (c : ℂ) {z : ℂ}
     (hz : z ∉ tsupport (φ : ℂ → ℝ)) :
@@ -240,11 +249,11 @@ private theorem lineDerivOp_eq_zero_of_notMem (φ : 𝓓(Ω, ℝ)) (c : ℂ) {z 
     fun h' => hz (TestFunction.tsupport_lineDerivOp_subset φ c h')
   ⟨image_eq_zero_of_notMem_tsupport hz', fderiv_of_notMem_tsupport ℝ hz'⟩
 
-/-- The test field `ψ = ∂_s φ • v - ∂_t φ • Jᵀ v`. -/
+/-- The test field $`\psi = \partial_s \varphi \cdot v - \partial_t \varphi \cdot J^T v`. -/
 private noncomputable def crTestField (J : ℂ → V →L[ℝ] V) (φ : 𝓓(Ω, ℝ)) (v : V) (z : ℂ) : V :=
   (∂_{(1 : ℂ)} φ : 𝓓(Ω, ℝ)) z • v - (∂_{I} φ : 𝓓(Ω, ℝ)) z • adjointApply v (J z)
 
-/-- The weak derivative of the test field `TauCeti.crTestField`. -/
+/-- The weak derivative of the test field {name}`TauCeti.crTestField`. -/
 private noncomputable def crTestFieldDeriv (J : ℂ → V →L[ℝ] V) (DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V)
     (φ : 𝓓(Ω, ℝ)) (v : V) (z : ℂ) : ℂ →L[ℝ] V :=
   (fderiv ℝ (∂_{(1 : ℂ)} φ : 𝓓(Ω, ℝ)) z).smulRight v -
@@ -258,8 +267,8 @@ private theorem crTestField_eq_zero (φ : 𝓓(Ω, ℝ)) (v : V) {z : ℂ}
   obtain ⟨hb, hdb⟩ := lineDerivOp_eq_zero_of_notMem φ I hz
   simp [crTestField, crTestFieldDeriv, ha, hda, hb, hdb]
 
-/-- The test field `TauCeti.crTestField` and its weak derivative satisfy the hypotheses of
-`TauCeti.IsWeakCRSolution.integral_inner_eq_of_hasWeakFDerivOn`, with `s = p`. -/
+/-- The test field {name}`TauCeti.crTestField` and its weak derivative satisfy the hypotheses of
+{name}`TauCeti.IsWeakCRSolution.integral_inner_eq_of_hasWeakFDerivOn`, with $`s = p`. -/
 private theorem crTestField_props (hc : IsSobolevCRCoefficients p Ω J DJ S)
     (hJb : MemLpLoc ⊤ Ω J) (φ : 𝓓(Ω, ℝ)) (v : V) :
     HasWeakFDerivOn volume Ω (crTestField J φ v) (crTestFieldDeriv J DJ φ v) ∧
@@ -295,9 +304,12 @@ private theorem crTestField_props (hc : IsSobolevCRCoefficients p Ω J DJ S)
         (b.contDiff.continuous_fderiv (by simp)).continuousOn
     exact h1.memLpLoc.sub (h2.add (h3.mono_exponent le_top))
 
-/-- **The pointwise identity behind the order-zero lemma.** Where `J² = -1`, the pairing of the
-formal adjoint with the test field `ψ = ∂_s φ • v - ∂_t φ • Jᵀ v`, minus `⟪ψ, η⟫`, is
-`-⟪v, Δφ • ξ + ∂_s φ • f + ∂_t φ • g⟫`. -/
+/-- *The pointwise identity behind the order-zero lemma.* Where $`J^2 = -1`, the pairing of the
+formal adjoint with the test field
+$`\psi = \partial_s \varphi \cdot v - \partial_t \varphi \cdot J^T v`, minus
+$`\langle \psi, \eta \rangle`, is
+$`-\langle v, \Delta\varphi \cdot \xi + \partial_s \varphi \cdot f + \partial_t \varphi \cdot g \rangle`.
+-/
 private theorem inner_crTestField_eq (φ : 𝓓(Ω, ℝ)) (v : V) (z : ℂ)
     (hJJ : z ∈ tsupport (φ : ℂ → ℝ) → J z (J z (ξ z)) = -ξ z) :
     ⟪v, Δ (φ : ℂ → ℝ) z • ξ z⟫_ℝ + ⟪v, fderiv ℝ (φ : ℂ → ℝ) z 1 • orderZeroS DJ S ξ η z +
@@ -330,12 +342,13 @@ private theorem inner_crTestField_eq (φ : 𝓓(Ω, ℝ)) (v : V) (z : ℂ)
     obtain ⟨hψ, hDψ⟩ := crTestField_eq_zero (J := J) (DJ := DJ) φ v hz
     simp [ha, hda, hb, hdb, hψ, hDψ]
 
-/-- **Order-zero interior regularity for real Cauchy–Riemann equations with Sobolev
-coefficients** (McDuff–Salamon, Lemma B.4.6). Let `V` be finite-dimensional, `p > 2`, and let
-`J ∈ W^{1,p}_loc(Ω)` with `J² = -1` almost everywhere and `S ∈ Lᵖ_loc(Ω)`, in the sense of
-`TauCeti.IsSobolevCRCoefficients`. If `ξ ∈ L^q_loc` is a weak solution of
-`∂_s ξ + J ∂_t ξ + S ξ = η` on `Ω`, and `η ∈ Lʳ_loc` with `1 < r < ∞` and `1/p + 1/q ≤ 1/r`,
-then `ξ ∈ W^{1,r}_loc(Ω)`. -/
+/-- *Order-zero interior regularity for real Cauchy–Riemann equations with Sobolev coefficients*
+(McDuff–Salamon, Lemma B.4.6). Let {lean}`V` be finite-dimensional, $`p > 2`, and let
+$`J \in W^{1,p}_{\mathrm{loc}}(\Omega)` with $`J^2 = -1` almost everywhere and
+$`S \in L^p_{\mathrm{loc}}(\Omega)`, in the sense of {name}`TauCeti.IsSobolevCRCoefficients`. If
+$`\xi \in L^q_{\mathrm{loc}}` is a weak solution of
+$`\partial_s \xi + J \partial_t \xi + S \xi = \eta` on {lean}`Ω`, and $`\eta \in L^r_{\mathrm{loc}}`
+with $`1 < r < \infty` and $`1/p + 1/q \le 1/r`, then $`\xi \in W^{1,r}_{\mathrm{loc}}(\Omega)`. -/
 theorem IsWeakCRSolution.memWkpLoc_one [FiniteDimensional ℝ V]
     (h : IsWeakCRSolution q Ω J DJ S ξ η) (hc : IsSobolevCRCoefficients p Ω J DJ S)
     (hp : 2 < p) (hJ2 : ∀ᵐ z ∂volume.restrict Ω, J z * J z = -1) {r : ℝ≥0∞} (hr : 1 < r)

@@ -10,6 +10,8 @@ import Mathlib.Analysis.Complex.Circle
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.Topology.Algebra.Group.SubmonoidClosure
 
+set_option doc.verso true
+
 /-!
 # Simultaneous recurrence of complex phases
 
@@ -25,8 +27,8 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- For every finite family of complex numbers and every `c < 1`, arbitrarily large
-exponents bring the real part of every power to at least `c` times its modulus. -/
+/-- For every finite family of complex numbers and every $`c < 1`, arbitrarily large
+exponents bring the real part of every power to at least {lean}`c` times its modulus. -/
 theorem frequently_mul_norm_pow_le_re_pow {ι : Type*} [Finite ι] (z : ι → ℂ) {c : ℝ}
     (hc : c < 1) : ∃ᶠ n : ℕ in atTop, ∀ i, c * ‖z i‖ ^ n ≤ (z i ^ n).re := by
   let u (i : ι) := Circle.exp (z i).arg

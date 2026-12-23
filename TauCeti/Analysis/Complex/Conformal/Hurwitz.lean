@@ -13,6 +13,9 @@ import Mathlib.Analysis.Complex.LocallyUniformLimit
 import TauCeti.Analysis.Complex.ContinuousLog.Circle
 import TauCeti.Analysis.Convex.SimplyConnected
 import Mathlib.Topology.Algebra.IsUniformGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hurwitz's theorem
@@ -24,83 +27,83 @@ it loses none either: every zero of the limit is approached by zeros of the appr
 the perturbation backbone for the injectivity step of the Riemann mapping theorem.
 
 Both directions come from one Rouché estimate, isolated here as
-`TauCeti.eventually_finsum_analyticOrderNatAt_ball_eq`. Fix a disc whose closure lies in `Ω` and on
-whose bounding circle the limit `g` does not vanish. Then `‖g‖` has a positive minimum `δ` on that
-circle by compactness, and locally uniform convergence eventually forces `‖g - F i‖ < δ ≤ ‖g‖`
-there — exactly Rouché's hypothesis. So *eventually the zero counts of `F i` and of `g` inside the
-disc agree*, an equality of natural numbers from which both halves of Hurwitz's theorem are read
-off by looking at one side or the other:
+{forward}`TauCeti.eventually_finsum_analyticOrderNatAt_ball_eq`. Fix a disc whose closure lies in
+$`\Omega` and on whose bounding circle the limit $`g` does not vanish. Then $`\|g\|` has a positive
+minimum $`\delta` on that circle by compactness, and locally uniform convergence eventually forces
+$`\|g - F i\| < \delta \le \|g\|` there — exactly Rouché's hypothesis. So *eventually the zero
+counts of $`F(i)` and of $`g` inside the disc agree*, an equality of natural numbers from which both
+halves of Hurwitz's theorem are read off by looking at one side or the other:
 
-* the count of `g` is `0` whenever the `F i` are zero-free, and a function whose count vanishes on
-  every such disc has no zeros at all;
-* the count of `g` is positive at an isolated zero of `g`, so the count of `F i` is too, and `F i`
-  has a zero in a disc that can be taken as small as one likes.
+* the count of $`g` is $`0` whenever the $`F(i)` are zero-free, and a function whose count vanishes
+  on every such disc has no zeros at all;
+* the count of $`g` is positive at an isolated zero of $`g`, so the count of $`F(i)` is too, and
+  $`F(i)` has a zero in a disc that can be taken as small as one likes.
 
-The second reading needs the zero of `g` to be isolated, which is why the *identically zero*
-alternative is unavoidable and why `Ω` is assumed connected: it is the identity theorem that turns
-"`g` is not constantly `v`" into "`g ≠ v` on a punctured neighbourhood of each point".
+The second reading needs the zero of $`g` to be isolated, which is why the _identically zero_
+alternative is unavoidable and why $`\Omega` is assumed connected: it is the identity theorem that
+turns "$`g` is not constantly $`v`" into "$`g \ne v` on a punctured neighbourhood of each point".
 
-Everything is stated for an arbitrary value `v`, not only for `v = 0`: applying the above to
-`g - v` costs nothing and gives the statement actually used downstream — a value omitted by the
-`F i` is omitted by the limit unless the limit is constantly that value. Specialising to `v = 0`
-recovers the classical phrasing `TauCeti.hurwitz`.
+Everything is stated for an arbitrary value $`v`, not only for $`v = 0`: applying the above to
+$`g - v` costs nothing and gives the statement actually used downstream — a value omitted by the
+$`F(i)` is omitted by the limit unless the limit is constantly that value. Specialising to $`v = 0`
+recovers the classical phrasing {forward}`TauCeti.hurwitz`.
 
-Throughout, holomorphy of the family is assumed only *eventually along `l`*: it holds on some
-index set belonging to `l`, not on every index. Along a sequence that reads "for all sufficiently
-large `i`", the phrasing the docstrings below use; for a general filter it says only that the
-indices where the hypothesis fails are excluded by a member of `l`. That is the form limit
-arguments produce and consume, and it costs nothing: the conclusions are eventual along `l` as
-well, so indices outside a set of `l` never enter. The hypotheses the limit inherits — omitting a
-value, injectivity — are needed only *frequently along `l`* (along a sequence: for infinitely many
-`i`), since a single such index already contradicts the eventual conclusion.
+Throughout, holomorphy of the family is assumed only _eventually along $`l`_: it holds on some
+index set belonging to $`l`, not on every index. Along a sequence that reads "for all sufficiently
+large $`i`", the phrasing the docstrings below use; for a general filter it says only that the
+indices where the hypothesis fails are excluded by a member of $`l`. That is the form limit
+arguments produce and consume, and it costs nothing: the conclusions are eventual along $`l` as
+well, so indices outside a set of $`l` never enter. The hypotheses the limit inherits — omitting a
+value, injectivity — are needed only _frequently along $`l`_ (along a sequence: for infinitely many
+$`i`), since a single such index already contradicts the eventual conclusion.
 
 The corollary usually quoted alongside is the injectivity form: a locally uniform limit of
-*injective* holomorphic functions is injective or constant. That is the version the Riemann mapping
-theorem consumes. It is proved from the value form: if `g a = g b` for `a ≠ b` and `g` is not
-constant, then for all sufficiently large `i` the function `F i` takes the value `g a` in each of
-two disjoint balls about `a` and `b`, contradicting injectivity. This avoids applying
-`TauCeti.hurwitz` to the differences `F i - F i b` on the punctured domain `Ω \ {b}`, which would
-need that set to be connected.
+_injective_ holomorphic functions is injective or constant. That is the version the Riemann mapping
+theorem consumes. It is proved from the value form: if $`g(a) = g(b)` for $`a \ne b` and $`g` is not
+constant, then for all sufficiently large $`i` the function $`F(i)` takes the value $`g(a)` in each
+of two disjoint balls about $`a` and $`b`, contradicting injectivity. This avoids applying
+{forward}`TauCeti.hurwitz` to the differences $`F(i) - F(i, b)` on the punctured domain
+$`\Omega \setminus \{b\}`, which would need that set to be connected.
 
-Only the limit needs to be holomorphic for the omitted-value form: the approximants may be
-arbitrary continuous functions without zeros, and the limit may even be a continuous factor without
-zeros times a holomorphic function, on a connected open set of any complex normed space
-(`TauCeti.hurwitz_of_continuousOn_of_eq_mul`). Zero counts are then unavailable, and the
-one-variable argument is the winding obstruction instead. Near a zero `z₀` of order `n ≥ 1` of the
-limit, a small circle about `z₀` would carry a continuous logarithm of `(z - z₀)ⁿ`
-(`TauCeti.not_hasContinuousLogOn_zpow_sub_sphere`), inherited from those of the approximants on a
-disc (`IsSimplyConnected.hasContinuousLogOn`) through the uniform limit
-(`TauCeti.HasContinuousLogOn.of_tendstoUniformlyOn`). Several variables reduce to one along complex
-lines through a zero. This is the form needed for a section with `∂bar_a α = 0` of a connection
-`a`, which is `e^(-γ)` times a holomorphic function in a complex gauge, when the approximants solve
-no equation.
+Only the limit needs to be holomorphic for the omitted-value form: the approximants may be arbitrary
+continuous functions without zeros, and the limit may even be a continuous factor without zeros
+times a holomorphic function, on a connected open set of any complex normed space
+({forward}`TauCeti.hurwitz_of_continuousOn_of_eq_mul`). Zero counts are then unavailable, and the
+one-variable argument is the winding obstruction instead. Near a zero $`z_0` of order $`n \ge 1` of
+the limit, a small circle about $`z_0` would carry a continuous logarithm of $`(z - z_0)^n`
+({name}`TauCeti.not_hasContinuousLogOn_zpow_sub_sphere`), inherited from those of the approximants
+on a disc ({name}`IsSimplyConnected.hasContinuousLogOn`) through the uniform limit
+({name}`TauCeti.HasContinuousLogOn.of_tendstoUniformlyOn`). Several variables reduce to one along
+complex lines through a zero. This is the form needed for a section with
+$`\bar\partial_a \alpha = 0` of a connection $`a`, which is $`e^{-\gamma}` times a holomorphic
+function in a complex gauge, when the approximants solve no equation.
 
 ## Main results
 
-* `TauCeti.eventually_finsum_analyticOrderNatAt_ball_eq` — **Hurwitz's theorem, counting form**:
-  on a disc whose bounding circle avoids the zeros of the limit, the approximants eventually have
-  the same number of zeros as the limit, counted with multiplicity.
-* `TauCeti.hurwitz_eventually_exists_eq` — **zeros of the limit are limits of zeros**: if `g` is
-  not constantly `v` and `g z₀ = v`, then every neighbourhood of `z₀` eventually contains a point
-  where `F i` takes the value `v`.
-* `TauCeti.hurwitz_eventually_exists_eq_zero` — the same for `v = 0`.
-* `TauCeti.hurwitz_forall_ne` — a value omitted by the `F i` is omitted by a limit that is not
-  constantly that value.
-* `TauCeti.hurwitz_forall_ne_or_forall_eq` — the dichotomy form of the previous statement.
-* `TauCeti.hurwitz` — a locally uniform limit of nowhere-vanishing holomorphic functions on a
-  connected open set is nowhere vanishing or identically zero.
-* `TauCeti.hurwitz_injOn` — a locally uniform limit of injective holomorphic functions is injective
-  or constant.
-* `TauCeti.hurwitz_of_continuousOn_of_eq_mul` — on a connected open set of a complex normed space,
-  a locally uniform limit of continuous functions without zeros that is a continuous factor
+* {forward}`TauCeti.eventually_finsum_analyticOrderNatAt_ball_eq` — *Hurwitz's theorem, counting
+  form*: on a disc whose bounding circle avoids the zeros of the limit, the approximants eventually
+  have the same number of zeros as the limit, counted with multiplicity.
+* {forward}`TauCeti.hurwitz_eventually_exists_eq` — *zeros of the limit are limits of zeros*: if
+  $`g` is not constantly $`v` and $`g z_0 = v`, then every neighbourhood of $`z_0` eventually
+  contains a point where $`F(i)` takes the value $`v`.
+* {forward}`TauCeti.hurwitz_eventually_exists_eq_zero` — the same for $`v = 0`.
+* {forward}`TauCeti.hurwitz_forall_ne` — a value omitted by the $`F(i)` is omitted by a limit that
+  is not constantly that value.
+* {forward}`TauCeti.hurwitz_forall_ne_or_forall_eq` — the dichotomy form of the previous statement.
+* {forward}`TauCeti.hurwitz` — a locally uniform limit of nowhere-vanishing holomorphic functions on
+  a connected open set is nowhere vanishing or identically zero.
+* {forward}`TauCeti.hurwitz_injOn` — a locally uniform limit of injective holomorphic functions is
+  injective or constant.
+* {forward}`TauCeti.hurwitz_of_continuousOn_of_eq_mul` — on a connected open set of a complex normed
+  space, a locally uniform limit of continuous functions without zeros that is a continuous factor
   without zeros times a holomorphic function is nowhere zero or identically zero.
 
 ## References
 
 * [Mathlib PR #33505](https://github.com/leanprover-community/mathlib4/pull/33505), the preceding
   human-curated Riemann-mapping development and its local analytic prerequisites.
-* L. Ahlfors, *Complex Analysis*, Ch. 5.
-* J. B. Conway, *Functions of One Complex Variable I* (GTM 11), Ch. VII.
+* L. Ahlfors, _Complex Analysis_, Ch. 5.
+* J. B. Conway, _Functions of One Complex Variable I_ (GTM 11), Ch. VII.
 -/
 
 public section
@@ -111,14 +114,15 @@ namespace TauCeti
 
 variable {ι : Type*} {l : Filter ι} {Ω : Set ℂ} {F : ι → ℂ → ℂ} {g : ℂ → ℂ}
 
-/-- **Hurwitz's theorem, counting form.** Let `g` and — for all sufficiently large `i` — the `F i`
-be analytic on a closed disc `closedBall c r`, let `F i → g` uniformly on the
-bounding circle `sphere c r`, and let `g` not vanish on that circle. Then for all sufficiently
-large `i`, `F i` has exactly as many zeros in `ball c r` as `g` does, counted with multiplicity.
+/-- *Hurwitz's theorem, counting form.* Let {lean}`g` and — for all sufficiently large $`i` — the
+$`F(i)` be analytic on a closed disc {lean}`closedBall c r`, let $`F i \to g` uniformly on the
+bounding circle {lean}`sphere c r`, and let {lean}`g` not vanish on that circle. Then for all
+sufficiently large $`i`, $`F(i)` has exactly as many zeros in {lean}`ball c r` as {lean}`g` does,
+counted with multiplicity.
 
-No ambient domain enters: a locally uniform limit on an open `Ω` supplies the uniform convergence
-on any circle with `closedBall c r ⊆ Ω`, via
-`tendstoLocallyUniformlyOn_iff_tendstoUniformlyOn_of_compact`. -/
+No ambient domain enters: a locally uniform limit on an open $`\Omega` supplies the uniform
+convergence on any circle with $`\operatorname{closedBall}(c, r) \subseteq \Omega`, via
+{name}`tendstoLocallyUniformlyOn_iff_tendstoUniformlyOn_of_compact`. -/
 theorem eventually_finsum_analyticOrderNatAt_ball_eq {c : ℂ} {r : ℝ}
     (hg : AnalyticOnNhd ℂ g (closedBall c r))
     (hF : ∀ᶠ i in l, AnalyticOnNhd ℂ (F i) (closedBall c r))
@@ -132,17 +136,18 @@ theorem eventually_finsum_analyticOrderNatAt_ball_eq {c : ℂ} {r : ℝ}
   exact (rouche hg hFi fun z hz =>
     lt_of_lt_of_le (by simpa [dist_eq_norm] using hi z hz) (hδle z hz)).symm
 
-/-- **Hurwitz's theorem: zeros of the limit are limits of zeros.** If `g` is the locally uniform
-limit on a connected open `Ω` of functions `F i` that are holomorphic for all sufficiently large
-`i`, is not identically zero, and vanishes at `z₀ ∈ Ω`, then every ball about `z₀` contains a zero
-of `F i` for all sufficiently large `i`.
+/-- *Hurwitz's theorem: zeros of the limit are limits of zeros.* If {lean}`g` is the locally uniform
+limit on a connected open {lean}`Ω` of functions $`F(i)` that are holomorphic for all sufficiently
+large $`i`, is not identically zero, and vanishes at $`z_0 \in \Omega`, then every ball about
+{lean}`z₀` contains a zero of $`F(i)` for all sufficiently large $`i`.
 
-The hypothesis that `g` is not identically zero cannot be dropped: for `ι = ℕ` and `l = atTop`,
-the constant functions `F n z = 1 / (n + 1 : ℂ)` are holomorphic and nowhere zero and converge
-locally uniformly to `g = 0`, which vanishes at every `z₀`, yet no `F n` has a zero anywhere.
+The hypothesis that {lean}`g` is not identically zero cannot be dropped: for $`\iota = \mathbb{N}`
+and $`l` = {lean}`(atTop : Filter ℕ)`, the constant functions $`F n z = 1 / (n + 1 : \mathbb{C})`
+are holomorphic and nowhere zero and converge locally uniformly to $`g = 0`, which vanishes at every
+{lean}`z₀`, yet no $`F(n)` has a zero anywhere.
 
-Note that the ball is *not* assumed to lie in `Ω`; the zero produced is located in
-`Ω ∩ ball z₀ ε`. -/
+Note that the ball is _not_ assumed to lie in {lean}`Ω`; the zero produced is located in
+{lean}`Ω ∩ ball z₀ ε`. -/
 theorem hurwitz_eventually_exists_eq_zero (hΩ : IsOpen Ω) (hconn : IsPreconnected Ω)
     (hF : ∀ᶠ i in l, DifferentiableOn ℂ (F i) Ω)
     (hconv : TendstoLocallyUniformlyOn F g l Ω)
@@ -180,13 +185,14 @@ theorem hurwitz_eventually_exists_eq_zero (hΩ : IsOpen Ω) (hconn : IsPreconnec
   exact hcount (hi ▸ finsum_mem_analyticOrderNatAt_eq_zero_of_forall_ne_zero fun z hz =>
     hcon z (hsub (ball_subset_closedBall hz)))
 
-/-- **Hurwitz's theorem: values of the limit are limits of values.** If `g` is the locally uniform
-limit on a connected open `Ω` of functions `F i` that are holomorphic for all sufficiently large
-`i`, is not constantly `v`, and takes the value `v` at `z₀ ∈ Ω`, then every ball about `z₀`
-contains a point where `F i` takes the value `v`, again for all sufficiently large `i`.
+/-- *Hurwitz's theorem: values of the limit are limits of values.* If {lean}`g` is the locally
+uniform limit on a connected open {lean}`Ω` of functions $`F(i)` that are holomorphic for all
+sufficiently large $`i`, is not constantly {lean}`v`, and takes the value {lean}`v` at
+$`z_0 \in \Omega`, then every ball about {lean}`z₀` contains a point where $`F(i)` takes the value
+{lean}`v`, again for all sufficiently large $`i`.
 
-This is `TauCeti.hurwitz_eventually_exists_eq_zero` for the translated family `F i - v`, and the
-form the injectivity corollary `TauCeti.hurwitz_injOn` consumes. -/
+This is {name}`TauCeti.hurwitz_eventually_exists_eq_zero` for the translated family $`F(i) - v`, and
+the form the injectivity corollary {forward}`TauCeti.hurwitz_injOn` consumes. -/
 theorem hurwitz_eventually_exists_eq (hΩ : IsOpen Ω) (hconn : IsPreconnected Ω)
     (hF : ∀ᶠ i in l, DifferentiableOn ℂ (F i) Ω)
     (hconv : TendstoLocallyUniformlyOn F g l Ω)
@@ -200,12 +206,13 @@ theorem hurwitz_eventually_exists_eq (hΩ : IsOpen Ω) (hconn : IsPreconnected �
     hz₀ (by simp [hgz₀]) (fun h => hnc fun z hz => sub_eq_zero.mp (h z hz)) hε
   exact hzero.mono fun i ⟨z, hz, hz0⟩ => ⟨z, hz, sub_eq_zero.mp hz0⟩
 
-/-- **Hurwitz's theorem for an omitted value.** If `F i` is holomorphic on `Ω` for all sufficiently
-large `i` and avoids the value `v` there for infinitely many `i` (frequently along `l`), and the
-locally uniform limit `g` is not constantly `v`, then `g` avoids `v` as well.
+/-- *Hurwitz's theorem for an omitted value.* If $`F(i)` is holomorphic on {lean}`Ω` for all
+sufficiently large $`i` and avoids the value {lean}`v` there for infinitely many $`i` (frequently
+along {lean}`l`), and the locally uniform limit {lean}`g` is not constantly {lean}`v`, then
+{lean}`g` avoids {lean}`v` as well.
 
-Contrapositive of `TauCeti.hurwitz_eventually_exists_eq`: a point where `g` took the value `v`
-would force `F i` to take it too. -/
+Contrapositive of {name}`TauCeti.hurwitz_eventually_exists_eq`: a point where {lean}`g` took the
+value {lean}`v` would force $`F(i)` to take it too. -/
 theorem hurwitz_forall_ne (hΩ : IsOpen Ω) (hconn : IsPreconnected Ω)
     (hF : ∀ᶠ i in l, DifferentiableOn ℂ (F i) Ω)
     (hconv : TendstoLocallyUniformlyOn F g l Ω) {v : ℂ}
@@ -217,12 +224,13 @@ theorem hurwitz_forall_ne (hΩ : IsOpen Ω) (hconn : IsPreconnected Ω)
       hne).exists
   exact hnei z hz.1 hzv
 
-/-- **Hurwitz's theorem for an omitted value**, dichotomy form. On a connected open set, a locally
-uniform limit of functions that are holomorphic for all sufficiently large `i` and avoid the value
-`v` for infinitely many `i` either avoids `v` everywhere or is constantly `v`.
+/-- *Hurwitz's theorem for an omitted value*, dichotomy form. On a connected open set, a locally
+uniform limit of functions that are holomorphic for all sufficiently large $`i` and avoid the value
+{lean}`v` for infinitely many $`i` either avoids {lean}`v` everywhere or is constantly {lean}`v`.
 
-The dichotomy is genuine: for `ι = ℕ` and `l = atTop`, the functions `F n z = v + 1 / (n + 1 : ℂ)`
-avoid `v` on any `Ω` and converge locally uniformly to the constant `v`. -/
+The dichotomy is genuine: for $`\iota = \mathbb{N}` and $`l` = {lean}`(atTop : Filter ℕ)`, the
+functions $`F n z = v + 1 / (n + 1 : \mathbb{C})` avoid {lean}`v` on any {lean}`Ω` and converge
+locally uniformly to the constant {lean}`v`. -/
 theorem hurwitz_forall_ne_or_forall_eq (hΩ : IsOpen Ω) (hconn : IsPreconnected Ω)
     (hF : ∀ᶠ i in l, DifferentiableOn ℂ (F i) Ω)
     (hconv : TendstoLocallyUniformlyOn F g l Ω) {v : ℂ}
@@ -230,13 +238,14 @@ theorem hurwitz_forall_ne_or_forall_eq (hΩ : IsOpen Ω) (hconn : IsPreconnected
     (∀ z ∈ Ω, g z ≠ v) ∨ (∀ z ∈ Ω, g z = v) :=
   or_iff_not_imp_right.mpr (hurwitz_forall_ne hΩ hconn hF hconv hne)
 
-/-- **Hurwitz's theorem.** On a connected open set, a locally uniform limit of functions that are
-holomorphic for all sufficiently large `i` and nowhere zero for infinitely many `i` is itself
+/-- *Hurwitz's theorem.* On a connected open set, a locally uniform limit of functions that are
+holomorphic for all sufficiently large $`i` and nowhere zero for infinitely many $`i` is itself
 either nowhere zero or identically zero.
 
-This is the value `v = 0` of `TauCeti.hurwitz_forall_ne_or_forall_eq`. The dichotomy is genuine:
-for `ι = ℕ` and `l = atTop`, the constant functions `F n z = 1 / (n + 1 : ℂ)` on any `Ω` converge
-locally uniformly to `0`, so the second alternative cannot be dropped. -/
+This is the value $`v = 0` of {name}`TauCeti.hurwitz_forall_ne_or_forall_eq`. The dichotomy is
+genuine: for $`\iota = \mathbb{N}` and $`l` = {lean}`(atTop : Filter ℕ)`, the constant functions
+$`F n z = 1 / (n + 1 : \mathbb{C})` on any {lean}`Ω` converge locally uniformly to $`0`, so the
+second alternative cannot be dropped. -/
 theorem hurwitz (hΩ : IsOpen Ω) (hconn : IsPreconnected Ω)
     (hF : ∀ᶠ i in l, DifferentiableOn ℂ (F i) Ω)
     (hconv : TendstoLocallyUniformlyOn F g l Ω)
@@ -244,13 +253,15 @@ theorem hurwitz (hΩ : IsOpen Ω) (hconn : IsPreconnected Ω)
     (∀ z ∈ Ω, g z ≠ 0) ∨ (∀ z ∈ Ω, g z = 0) :=
   hurwitz_forall_ne_or_forall_eq hΩ hconn hF hconv hne
 
-/-- **Hurwitz's theorem for injectivity.** On a connected open set, a locally uniform limit of
-functions that are holomorphic for all sufficiently large `i` and *injective* for infinitely many
-`i` is either injective or constant.
+/-- *Hurwitz's theorem for injectivity.* On a connected open set, a locally uniform limit of
+functions that are holomorphic for all sufficiently large $`i` and _injective_ for infinitely many
+$`i` is either injective or constant.
 
 This is the form the Riemann mapping theorem consumes: it is what keeps the extremal map injective
-in the limit. Both alternatives genuinely occur — for `ι = ℕ` and `l = atTop`, the injective maps
-`F n z = z / (n + 1 : ℂ)` converge locally uniformly to the constant `0`. -/
+in the limit. Both alternatives genuinely occur — for $`\iota = \mathbb{N}` and $`l` =
+{lean}`(atTop : Filter ℕ)`, the injective maps $`F n z = z / (n + 1 : \mathbb{C})` converge locally
+uniformly to the constant $`0`.
+-/
 theorem hurwitz_injOn (hΩ : IsOpen Ω) (hconn : IsPreconnected Ω)
     (hF : ∀ᶠ i in l, DifferentiableOn ℂ (F i) Ω)
     (hconv : TendstoLocallyUniformlyOn F g l Ω)
@@ -267,7 +278,7 @@ theorem hurwitz_injOn (hΩ : IsOpen Ω) (hconn : IsPreconnected Ω)
   exact (ball_disjoint_ball (add_halves _).le).ne_of_mem hz₁.2 hz₂.2
     (hinji hz₁.1 hz₂.1 (hFz₁.trans hFz₂.symm))
 
-/-- The one-variable case of `TauCeti.hurwitz_of_continuousOn_of_eq_mul`, by the winding
+/-- The one-variable case of {forward}`TauCeti.hurwitz_of_continuousOn_of_eq_mul`, by the winding
 obstruction at a zero of the holomorphic factor. -/
 private theorem hurwitz_of_continuousOn_of_eq_mul_aux (hΩ : IsOpen Ω) (hconn : IsPreconnected Ω)
     {u h : ℂ → ℂ} (hu : ContinuousOn u Ω) (hu₀ : ∀ z ∈ Ω, u z ≠ 0)
@@ -323,18 +334,20 @@ private theorem hurwitz_of_continuousOn_of_eq_mul_aux (hΩ : IsOpen Ω) (hconn :
   dsimp only
   rw [hgeq z hz, mul_div_cancel_right₀ _ (huv.ne_zero hz), zpow_natCast]
 
-/-- **Hurwitz's theorem for continuous approximants.** On a connected open set `U` of a complex
-normed space, let `g = u h` with `u` continuous and without zeros and `h` holomorphic. If `g` is the
-locally uniform limit of functions `F i` that, for infinitely many `i` (frequently along `l`), are
-continuous and without zeros on `U`, then `g` is nowhere zero or identically zero on `U`.
+/-- *Hurwitz's theorem for continuous approximants.* On a connected open set {lean}`U` of a complex
+normed space, let {lean}`g = u * h` with {lean}`u` continuous and without zeros and {lean}`h`
+holomorphic. If {lean}`g` is the locally uniform limit of functions $`F(i)` that, for infinitely
+many $`i` (frequently along {lean}`l`), are continuous and without zeros on {lean}`U`, then
+{lean}`g` is nowhere zero or identically zero on {lean}`U`.
 
-Unlike `TauCeti.hurwitz`, no holomorphy of the approximants is assumed. The factor `u` cannot be
-allowed zeros: on `ℂ`, `F n z = (‖z‖ : ℂ) + 1 / (n + 1)` has no zeros and converges locally
-uniformly to `u z = ‖z‖` (with `h = 1`), which vanishes only at the origin.
+Unlike {name}`TauCeti.hurwitz`, no holomorphy of the approximants is assumed. The factor {lean}`u`
+cannot be allowed zeros: on $`\mathbb{C}`, $`F n z = (\|z\| : \mathbb{C}) + 1 / (n + 1)` has no
+zeros and converges locally uniformly to $`u z = \|z\|` (with $`h = 1`), which vanishes only at the
+origin.
 
-The several-variable case reduces to one variable: on the complex line through a zero `x₀` and a
-nearby point `y`, the one-variable case shows that `g` vanishes at `y`, so the zeros of `g` form an
-open subset of `U`. -/
+The several-variable case reduces to one variable: on the complex line through a zero $`x_0` and a
+nearby point $`y`, the one-variable case shows that {lean}`g` vanishes at $`y`, so the zeros of
+{lean}`g` form an open subset of {lean}`U`. -/
 theorem hurwitz_of_continuousOn_of_eq_mul {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
     {U : Set V} {g u h : V → ℂ} {F : ι → V → ℂ} (hU : IsOpen U) (hconn : IsPreconnected U)
     (hu : ContinuousOn u U) (hu₀ : ∀ x ∈ U, u x ≠ 0) (hh : DifferentiableOn ℂ h U)

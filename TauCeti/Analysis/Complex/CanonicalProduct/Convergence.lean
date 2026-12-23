@@ -14,27 +14,29 @@ public import TauCeti.Analysis.Analytic.Order
 import TauCeti.Algebra.GroupWithZero.Units.Basic
 import TauCeti.Analysis.Complex.CanonicalProduct.PrimaryProduct
 
+set_option doc.verso true
+
 /-!
 # Convergence and multiplicities of genus-one canonical products
 
-If the complex slopes `a i` have summable squared norms, the unordered product
-`∏' i, Complex.weierstrassFactor 1 (a i * z)` converges uniformly on compact sets and
+If the complex slopes $`a(i)` have summable squared norms, the unordered product
+$`\prod_i \operatorname{weierstrassFactor}(1, a(i) z)` converges uniformly on compact sets and
 defines an entire function. Its zeros are exactly the roots of its factors, and its analytic
 order counts the factors vanishing there. No enumeration or countability assumption on the
 index type is needed.
 
-Natural multiplicities are allowed under the weighted condition `∑ i, m i * ‖a i‖² < ∞`.
-The grouped product of the powers `E₁(a i * z) ^ m i` and the repeated-index product over
-`Σ i, Fin (m i)` converge locally uniformly to the same entire function.
+Natural multiplicities are allowed under the weighted condition $`\sum_i m(i) \|a(i)\|^2 < \infty`.
+The grouped product of the powers $`E_1(a(i) z)^{m(i)}` and the repeated-index product over
+$`\Sigma_i \operatorname{Fin}(m(i))` converge locally uniformly to the same entire function.
 The analytic order counts the repeated vanishing factors; for injective slopes this is exactly
 the prescribed multiplicity.
 These are the convergence and divisor ingredients of Hadamard factorization at order one,
 obtained by specializing the variable-genus primary-product theorems in
-`TauCeti.Analysis.Complex.CanonicalProduct.PrimaryProduct`.
+{module}`TauCeti.Analysis.Complex.CanonicalProduct.PrimaryProduct`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Chapter 11.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Chapter 11.
 -/
 
 public section
@@ -146,7 +148,7 @@ private theorem summable_mul_div_pow_inv :
   simpa only [heq] using hm.mul_left (R ^ 2)
 
 /-- The product with natural multiplicities is the product over the repeated index
-`Σ i, Fin (m i)`, in which the slope `a i` occurs `m i` times. -/
+{lean}`Σ i, Fin (m i)`, in which the slope $`a(i)` occurs $`m(i)` times. -/
 theorem tprod_weierstrassFactor_one_pow_eq_tprod_sigma (z : ℂ) :
     (∏' i, weierstrassFactor 1 (a i * z) ^ m i) =
       ∏' q : Σ i, Fin (m i), weierstrassFactor 1 (a q.1 * z) := by
@@ -199,7 +201,7 @@ theorem hasProdLocallyUniformlyOn_weierstrassFactor_one_pow :
     hasProdLocallyUniformlyOn_weierstrassFactor_div_pow (a := fun i ↦ (a i)⁻¹) (p := fun _ ↦ 1)
       (m := m) (summable_mul_div_pow_inv a m hm)
 
-/-- The repeated-index product, in which the slope `a i` occurs `m i` times, converges locally
+/-- The repeated-index product, in which the slope $`a(i)` occurs $`m(i)` times, converges locally
 uniformly on the whole plane to the product with natural multiplicities. -/
 theorem hasProdLocallyUniformlyOn_sigma_weierstrassFactor_one :
     HasProdLocallyUniformlyOn (fun (p : Σ i, Fin (m i)) z ↦ weierstrassFactor 1 (a p.1 * z))

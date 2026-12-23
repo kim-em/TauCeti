@@ -9,14 +9,17 @@ public import TauCeti.Analysis.Complex.CauchyRiemann.Weak.TargetChange
 import TauCeti.Analysis.Calculus.FDeriv.Equiv.Prod
 import TauCeti.Topology.OpenPartialHomeomorph.Constructions
 
+set_option doc.verso true
+
 /-!
 # Reversing a change of target coordinates depending on the source
 
-Let `e` be a `C¹` local diffeomorphism of `ℂ × V` onto `ℂ × W` preserving the first coordinate,
-and let the graph of `u : ℂ → V` over `U` lie in its source. If the forward intertwining and
-forcing identities hold almost everywhere on `interior U`, then `u` solves the weak
-Cauchy–Riemann equation on `U` exactly when `z ↦ (e (z, u z)).2` solves the transformed weak
-equation on the same set `U`, for the same exponent.
+Let $`e` be a $`C^1` local diffeomorphism of $`\mathbb{C} \times V` onto $`\mathbb{C} \times W`
+preserving the first coordinate, and let the graph of $`u : \mathbb{C} \to V` over $`U` lie in its
+source. If the forward intertwining and forcing identities hold almost everywhere on
+$`\operatorname{interior}(U)`, then $`u` solves the weak Cauchy–Riemann equation on $`U` exactly
+when the map sending $`z` to the second component of $`e(z, u(z))` solves the transformed weak
+equation on the same set $`U`, for the same exponent.
 -/
 public section
 
@@ -71,10 +74,11 @@ private theorem inverse_graph_intertwining
       rw [hSource 1, hSource I, map_zero, add_zero, add_zero]
     _ = _ := by rw [map_add]; abel
 
-/-- A source-preserving `C¹` graph coordinate change preserves and reflects the weak
-Cauchy–Riemann equation under the forward intertwining and forcing identities. The graph of `u`
-over `U` must lie in the source of `e`; the intertwining and forcing identities are only required
-almost everywhere on `interior U`. The exponent `p` and the set `U` are the same on both sides. -/
+/-- A source-preserving $`C^1` graph coordinate change preserves and reflects the weak
+Cauchy–Riemann equation under the forward intertwining and forcing identities. The graph of
+{lean}`u` over {lean}`U` must lie in the source of {lean}`e`; the intertwining and forcing
+identities are only required almost everywhere on {lean}`interior U`. The exponent {lean}`p` and the
+set {lean}`U` are the same on both sides. -/
 theorem isWeakCauchyRiemannOn_iff_comp_graph_of_intertwine
     [CompleteSpace V] [CompleteSpace W] (e : OpenPartialHomeomorph (ℂ × V) (ℂ × W))
     (hfst : ∀ q ∈ e.source, (e q).1 = q.1)

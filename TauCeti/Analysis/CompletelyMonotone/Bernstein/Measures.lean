@@ -9,31 +9,35 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Analysis.CompletelyMonotone.Closure
 public import TauCeti.Analysis.CompletelyMonotone.Integral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chafaï approximating measures
 
-For a completely monotone function `f`, the Chafaï density of every order is integrable on
-`(0, ∞)` and defines a finite measure there. Rescaling by `t ↦ (n - 1) / t` gives measures on
-`ℝ≥0` with uniformly bounded mass and first moment. These bounds enter the tightness argument
-for Bernstein's theorem.
+For a completely monotone function $`f`, the Chafaï density of every order is integrable on
+$`(0, \infty)` and defines a finite measure there. Rescaling by $`t \mapsto (n - 1) / t` gives
+measures on $`\mathbb{R}\ge0` with uniformly bounded mass and first moment. These bounds enter the
+tightness argument for Bernstein's theorem.
 
 ## Main declarations
 
-* `TauCeti.chafaiDensity`, `TauCeti.chafaiMeasure`: the approximating densities and measures.
-* `TauCeti.IsCompletelyMonotone.integrableOn_chafaiDensity` proves integrability of each density
-  on the positive ray, including at order zero.
-* `TauCeti.chafaiRescaled`, `TauCeti.chafaiRescaled_mass_eq`: the `ℝ≥0`-valued pushed-forward
-  measures and mass preservation.
-* `TauCeti.chafaiMeasure_finite_mass`, `TauCeti.chafaiRescaled_finite_mass`: finiteness and the
-  total-mass bound `≤ f(0) - L`.
-* `TauCeti.chafaiRescaled_prokhorov_mass_bound`: a uniform bound on the rescaled masses.
-* `TauCeti.chafaiRescaled_lintegral_coe_le`: first-moment / coe-lintegral bound.
+* {forward}`TauCeti.chafaiDensity`, {forward}`TauCeti.chafaiMeasure`: the approximating densities
+  and measures.
+* {forward}`TauCeti.IsCompletelyMonotone.integrableOn_chafaiDensity` proves integrability of each
+  density on the positive ray, including at order zero.
+* {forward}`TauCeti.chafaiRescaled`, {forward}`TauCeti.chafaiRescaled_mass_eq`: the
+  $`\mathbb{R}\ge0`-valued pushed-forward measures and mass preservation.
+* {forward}`TauCeti.chafaiMeasure_finite_mass`, {forward}`TauCeti.chafaiRescaled_finite_mass`:
+  finiteness and the total-mass bound $`\le f(0) - L`.
+* {forward}`TauCeti.chafaiRescaled_prokhorov_mass_bound`: a uniform bound on the rescaled masses.
+* {forward}`TauCeti.chafaiRescaled_lintegral_coe_le`: first-moment / coe-lintegral bound.
 
 ## References
 
-* D. Chafaï, *Aspects of the Bernstein theorem* (2013).
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions* (de Gruyter, 2nd ed. 2012), Ch. 1.
+* D. Chafaï, _Aspects of the Bernstein theorem_ (2013).
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions_ (de Gruyter, 2nd ed. 2012), Ch. 1.
 -/
 
 public section
@@ -47,27 +51,27 @@ variable {f : ℝ → ℝ}
 
 /-! ## Measure construction for Bernstein -/
 
-/-- The density `ρ_n(t) = (-1)ⁿ/(n-1)! · tⁿ⁻¹ · f⁽ⁿ⁾(t)` for nonzero `n`, used for the `n`-th
-approximating measure in the Bernstein proof (Chafaï 2013). By convention the `n = 0` branch
-returns `0`. -/
+/-- The density $`\rho_n(t) = (-1)^n/(n-1)! \cdot t^{n-1} \cdot f^{(n)}(t)` for nonzero {lean}`n`,
+used for the {lean}`n`-th approximating measure in the Bernstein proof (Chafaï 2013). By convention
+the $`n = 0` branch returns $`0`. -/
 noncomputable def chafaiDensity (f : ℝ → ℝ) (n : ℕ) (t : ℝ) : ℝ :=
   if n = 0 then 0
   else (-1 : ℝ) ^ n / (Nat.factorial (n - 1) : ℝ) *
     t ^ (n - 1) * iteratedDerivWithin n f (Ici 0) t
 
-/-- `chafaiDensity f 0 = 0`. -/
+/-- {lean}`chafaiDensity f 0 = 0`. -/
 @[simp] lemma chafaiDensity_zero (f : ℝ → ℝ) (t : ℝ) : chafaiDensity f 0 t = 0 := by
   rw [chafaiDensity, ite_eq_left rfl]
 
-/-- The defining formula for `chafaiDensity` at a nonzero order. -/
+/-- The defining formula for {name}`chafaiDensity` at a nonzero order. -/
 @[simp]
 lemma chafaiDensity_of_ne_zero {n : ℕ} (hn : n ≠ 0) (f : ℝ → ℝ) (t : ℝ) :
     chafaiDensity f n t = (-1 : ℝ) ^ n / (Nat.factorial (n - 1) : ℝ) *
       t ^ (n - 1) * iteratedDerivWithin n f (Ici 0) t := by
   rw [chafaiDensity, ite_eq_right hn]
 
-/-- `chafaiDensity f n` is continuous on `[0, ∞)` when `f` has `n` continuous derivatives
-there. -/
+/-- {lean}`chafaiDensity f n` is continuous on $`[0, \infty)` when {lean}`f` has {lean}`n`
+continuous derivatives there. -/
 lemma continuousOn_chafaiDensity {n : ℕ} (hf : ContDiffOn ℝ (n : WithTop ℕ∞) f (Ici 0)) :
     ContinuousOn (chafaiDensity f n) (Ici 0) := by
   by_cases hn : n = 0
@@ -88,27 +92,28 @@ lemma IsCompletelyMonotone.continuousOn_chafaiDensity (hcm : IsCompletelyMonoton
     ContinuousOn (chafaiDensity f n) (Ici 0) :=
   TauCeti.continuousOn_chafaiDensity (hcm.contDiffOn.of_le (mod_cast le_top))
 
-/-- The `n`-th Chafaï approximating measure `σ_n` for the Bernstein representation, with density
-`ρ_n` on
-`(0, ∞)`. -/
+/-- The {lean}`n`-th Chafaï approximating measure $`\sigma_n` for the Bernstein representation, with
+density $`\rho_n` on $`(0, \infty)`. -/
 noncomputable def chafaiMeasure (f : ℝ → ℝ) (n : ℕ) : Measure ℝ :=
   (volume.restrict (Ioi 0)).withDensity (fun t => ENNReal.ofReal (chafaiDensity f n t))
 
-/-- `chafaiMeasure` as a `withDensity`, exposed as a lemma rather than an unfoldable body. -/
+/-- {name}`chafaiMeasure` as a {name}`MeasureTheory.Measure.withDensity`, exposed as a lemma rather
+than an unfoldable body. -/
 lemma chafaiMeasure_eq_withDensity (f : ℝ → ℝ) (n : ℕ) :
     chafaiMeasure f n =
       (volume.restrict (Ioi 0)).withDensity (fun t => ENNReal.ofReal (chafaiDensity f n t)) := by
   rw [chafaiMeasure]
 
-/-- The mass `chafaiMeasure f n` assigns to a measurable set, as a set lintegral of the density. -/
+/-- The mass {lean}`chafaiMeasure f n` assigns to a measurable set, as a set lintegral of the
+density. -/
 @[simp]
 lemma chafaiMeasure_apply (f : ℝ → ℝ) (n : ℕ) {s : Set ℝ} (hs : MeasurableSet s) :
     chafaiMeasure f n s =
       ∫⁻ t in s, ENNReal.ofReal (chafaiDensity f n t) ∂(volume.restrict (Ioi 0)) := by
   rw [chafaiMeasure, withDensity_apply _ hs]
 
-/-- The density `ρ_n(t)` is nonnegative when `t ≥ 0` and the `n`-th derivative has the
-alternating sign at `t`. -/
+/-- The density $`\rho_n(t)` is nonnegative when $`t \ge 0` and the {lean}`n`-th derivative has the
+alternating sign at {lean}`t`. -/
 lemma chafaiDensity_nonneg {n : ℕ} {t : ℝ} (ht : 0 ≤ t)
     (hsign : 0 ≤ (-1 : ℝ) ^ n * iteratedDerivWithin n f (Ici 0) t) :
     0 ≤ chafaiDensity f n t := by
@@ -123,7 +128,7 @@ lemma chafaiDensity_nonneg {n : ℕ} {t : ℝ} (ht : 0 ≤ t)
           ((-1 : ℝ) ^ n * iteratedDerivWithin n f (Ici 0) t) := by field_simp
       _ ≥ 0 := mul_nonneg (div_nonneg (pow_nonneg ht _) hfact_pos.le) hsign
 
-/-- For `n = 1`, the density simplifies to `-f'(t)`. -/
+/-- For $`n = 1`, the density simplifies to $`-f'(t)`. -/
 lemma chafaiDensity_one (t : ℝ) :
     chafaiDensity f 1 t = -iteratedDerivWithin 1 f (Ici 0) t := by
   simp [chafaiDensity]
@@ -170,16 +175,17 @@ private lemma chafaiDensity_succ_succ_sub_succ (f : ℝ → ℝ) (m : ℕ) (t : 
 
 /-! ## Rescaled measures and Prokhorov extraction -/
 
-/-- The rescaling map `t ↦ max ((n-1)/t) 0`, valued in `ℝ≥0`. -/
+/-- The rescaling map $`t \mapsto \max ((n-1)/t) 0`, valued in $`\mathbb{R}\ge0`. -/
 noncomputable def chafaiRescaling (n : ℕ) (t : ℝ) : ℝ≥0 :=
   Real.toNNReal (((n : ℝ) - 1) / t)
 
-/-- The rescaling map `t ↦ max ((n-1)/t) 0`, valued in `ℝ≥0`, is measurable. -/
+/-- The rescaling map $`t \mapsto \max ((n-1)/t) 0`, valued in $`\mathbb{R}\ge0`, is measurable. -/
 lemma measurable_chafaiRescaling (n : ℕ) :
     Measurable (chafaiRescaling n) :=
   continuous_real_toNNReal.measurable.comp (measurable_const.div measurable_id)
 
-/-- On the nonnegative part of the source, the `ℝ≥0` rescaling coerces back to `(n-1)/t`. -/
+/-- On the nonnegative part of the source, the $`\mathbb{R}\ge0` rescaling coerces back to
+$`(n-1)/t`. -/
 @[simp]
 lemma chafaiRescaling_coe_of_nonneg {n : ℕ} (hn : 1 ≤ n) {t : ℝ} (ht : 0 ≤ t) :
     (chafaiRescaling n t : ℝ) = ((n : ℝ) - 1) / t := by
@@ -188,23 +194,24 @@ lemma chafaiRescaling_coe_of_nonneg {n : ℕ} (hn : 1 ≤ n) {t : ℝ} (ht : 0 �
   have hnonneg : 0 ≤ ((n : ℝ) - 1) / t := div_nonneg hnum ht
   simp [chafaiRescaling, Real.coe_toNNReal', max_eq_left hnonneg]
 
-/-- The rescaled measure `σ̃_n`: pushforward of `chafaiMeasure f n` under the `ℝ≥0` rescaling. -/
+/-- The rescaled measure $`\tilde{\sigma}_n`: pushforward of {lean}`chafaiMeasure f n` under the
+$`\mathbb{R}\ge0` rescaling. -/
 noncomputable def chafaiRescaled (f : ℝ → ℝ) (n : ℕ) : Measure ℝ≥0 :=
   Measure.map (chafaiRescaling n) (chafaiMeasure f n)
 
-/-- `chafaiRescaled` as a pushforward, exposed as a lemma rather than an unfoldable body. -/
+/-- {name}`chafaiRescaled` as a pushforward, exposed as a lemma rather than an unfoldable body. -/
 lemma chafaiRescaled_eq_map (f : ℝ → ℝ) (n : ℕ) :
     chafaiRescaled f n = Measure.map (chafaiRescaling n) (chafaiMeasure f n) := by
   rw [chafaiRescaled]
 
-/-- The mass `chafaiRescaled f n` assigns to a measurable set, as the pushforward formula. -/
+/-- The mass {lean}`chafaiRescaled f n` assigns to a measurable set, as the pushforward formula. -/
 @[simp]
 lemma chafaiRescaled_apply (f : ℝ → ℝ) (n : ℕ) {s : Set ℝ≥0} (hs : MeasurableSet s) :
     chafaiRescaled f n s = chafaiMeasure f n ((chafaiRescaling n) ⁻¹' s) := by
   rw [chafaiRescaled, Measure.map_apply (measurable_chafaiRescaling n) hs]
 
-/-- Integrating against `chafaiRescaled f n` is integrating the pullback along the Chafaï
-rescaling against `chafaiMeasure f n`. -/
+/-- Integrating against {lean}`chafaiRescaled f n` is integrating the pullback along the Chafaï
+rescaling against {lean}`chafaiMeasure f n`. -/
 lemma chafaiRescaled_integral (f : ℝ → ℝ) (n : ℕ) {g : ℝ≥0 → ℝ}
     (hg : AEStronglyMeasurable g (chafaiRescaled f n)) :
     ∫ x, g x ∂(chafaiRescaled f n) =
@@ -212,7 +219,7 @@ lemma chafaiRescaled_integral (f : ℝ → ℝ) (n : ℕ) {g : ℝ≥0 → ℝ}
   rw [chafaiRescaled_eq_map] at hg ⊢
   exact MeasureTheory.integral_map (measurable_chafaiRescaling n).aemeasurable hg
 
-/-- `chafaiMeasure f n` lives on `(0, ∞)`: its complement has zero mass. -/
+/-- {lean}`chafaiMeasure f n` lives on $`(0, \infty)`: its complement has zero mass. -/
 lemma chafaiMeasure_compl_Ioi (f : ℝ → ℝ) (n : ℕ) : (chafaiMeasure f n) (Ioi 0)ᶜ = 0 := by
   unfold chafaiMeasure
   rw [withDensity_apply _ (measurableSet_Ioi.compl)]
@@ -306,15 +313,15 @@ private lemma chafaiRescaled_lintegral_coe_eq_chafaiMeasure_neg_derivWithin
   simp only [Pi.mul_apply]
   rw [hscale, ← ENNReal.ofReal_mul hdens_nonneg, mul_comm, ← hdens_eq]
 
-/-- The Chafaï density of order `n` is interval-integrable on `[0, T]`: it is continuous on
-`Ici 0` given `n`-fold differentiability there, and `[0, T]` sits inside that ray. -/
+/-- The Chafaï density of order {lean}`n` is interval-integrable on $`[0, T]`: it is continuous on
+{lean}`Ici 0` given {lean}`n`-fold differentiability there, and $`[0, T]` sits inside that ray. -/
 private lemma intervalIntegrable_chafaiDensity {f : ℝ → ℝ} {n : ℕ}
     (hf : ContDiffOn ℝ ((n : ℕ) : WithTop ℕ∞) f (Ici 0)) {T : ℝ} (hT : 0 ≤ T) :
     IntervalIntegrable (fun t => chafaiDensity f n t) volume 0 T :=
   ((continuousOn_chafaiDensity hf).mono Icc_subset_Ici_self).intervalIntegrable_of_Icc hT
 
-/-- **IBP identity** for the CM density:
-`∫₀ᵀ ρ_{m+2}(t) dt = B_{m+2}(T) + ∫₀ᵀ ρ_{m+1}(t) dt`. -/
+/-- *IBP identity* for the CM density:
+$`\int_0^T \rho_{m+2}(t)\,dt = B_{m+2}(T) + \int_0^T \rho_{m+1}(t)\,dt`. -/
 private lemma chafaiDensity_ibp_identity (f : ℝ → ℝ) {m : ℕ}
     (hf : ContDiffOn ℝ ((m + 2 : ℕ) : WithTop ℕ∞) f (Ici 0)) (T : ℝ) (hT : 0 < T) :
     ∫ t in (0 : ℝ)..T, chafaiDensity f (m + 2) t =
@@ -354,9 +361,9 @@ private lemma chafaiDensity_ibp_identity (f : ℝ → ℝ) {m : ℕ}
   suffices hgoal : (-1 : ℝ) ^ (m + 2) * T ^ (m + 1) / ↑(m + 1).factorial * g T = F T by linarith
   simp only [F, c]; ring
 
-/-- Monotonicity of the finite-interval Chafaï-density integrals in the order:
-for `2 ≤ k` and `0 ≤ T`, the integral of the `k`-th density on `[0,T]` is bounded above by the
-integral of the preceding density, assuming the endpoint has the required alternating sign. -/
+/-- Monotonicity of the finite-interval Chafaï-density integrals in the order: for $`2 \le k` and
+$`0 \le T`, the integral of the {lean}`k`-th density on $`[0,T]` is bounded above by the integral of
+the preceding density, assuming the endpoint has the required alternating sign. -/
 lemma integral_chafaiDensity_le_pred (f : ℝ → ℝ) {k : ℕ} (hk : 2 ≤ k)
     (hf : ContDiffOn ℝ (k : WithTop ℕ∞) f (Ici 0)) (T : ℝ) (hT : 0 ≤ T)
     (hsign : 0 ≤ (-1 : ℝ) ^ (k - 1) * iteratedDerivWithin (k - 1) f (Ici 0) T) :
@@ -385,7 +392,7 @@ lemma integral_chafaiDensity_le_pred (f : ℝ → ℝ) {k : ℕ} (hk : 2 ≤ k)
     simp only [B]; ring
   linarith
 
-/-- The public `n = 0` convention for Chafaï measures: the zeroth approximating measure is
+/-- The public $`n = 0` convention for Chafaï measures: the zeroth approximating measure is
 zero. -/
 @[simp]
 lemma chafaiMeasure_zero (f : ℝ → ℝ) : chafaiMeasure f 0 = 0 := by
@@ -394,8 +401,8 @@ lemma chafaiMeasure_zero (f : ℝ → ℝ) : chafaiMeasure f 0 = 0 := by
   rw [withDensity_apply _ hs]
   simp
 
-/-- The rescaled Chafaï measure on the target type `ℝ≥0` shares the `n = 0` zero convention:
-`chafaiRescaled f 0 = 0`, as the pushforward of the zero measure. -/
+/-- The rescaled Chafaï measure on the target type $`\mathbb{R}\ge0` shares the $`n = 0` zero
+convention: {lean}`chafaiRescaled f 0 = 0`, as the pushforward of the zero measure. -/
 @[simp]
 lemma chafaiRescaled_zero (f : ℝ → ℝ) : chafaiRescaled f 0 = 0 := by
   rw [chafaiRescaled_eq_map, chafaiMeasure_zero, Measure.map_zero]
@@ -481,8 +488,8 @@ private lemma chafaiMeasure_mass_le_of_tendsto (f : ℝ → ℝ)
       (eventually_atTop.mpr ⟨1, fun T hT =>
         integral_chafaiDensity_le_tendsto_sub f hcm n hn L hL T (by linarith)⟩))
 
-/-- **Total mass bound with a chosen limit**: `chafaiMeasure f n` is finite with total mass
-`≤ f(0) - L` whenever `f(t) → L` at infinity. -/
+/-- *Total mass bound with a chosen limit*: {lean}`chafaiMeasure f n` is finite with total mass
+$`\le f(0) - L` whenever $`f(t) \to L` at infinity. -/
 lemma chafaiMeasure_finite_mass_of_tendsto (f : ℝ → ℝ) (hcm : IsCompletelyMonotone f)
     (n : ℕ) (L : ℝ) (hL : Tendsto f atTop (nhds L)) :
     IsFiniteMeasure (chafaiMeasure f n) ∧
@@ -501,8 +508,8 @@ lemma chafaiMeasure_finite_mass_of_tendsto (f : ℝ → ℝ) (hcm : IsCompletely
     chafaiMeasure_mass_le_of_tendsto f hcm n hn L hL hint
   exact ⟨hfin, hmass⟩
 
-/-- **Natural total mass bound**: for a completely monotone `f`, the Chafaï measures are finite
-and uniformly bounded by `f(0) - L`, where `L` is the automatically obtained limit of `f` at
+/-- *Natural total mass bound*: for a completely monotone {lean}`f`, the Chafaï measures are finite
+and uniformly bounded by $`f(0) - L`, where $`L` is the automatically obtained limit of {lean}`f` at
 infinity. -/
 lemma chafaiMeasure_finite_mass (f : ℝ → ℝ) (hcm : IsCompletelyMonotone f) :
     ∃ L : ℝ, Tendsto f atTop (nhds L) ∧ 0 ≤ L ∧
@@ -513,9 +520,9 @@ lemma chafaiMeasure_finite_mass (f : ℝ → ℝ) (hcm : IsCompletelyMonotone f)
     (IsContinuousCompletelyMonotoneOnIoi.of_isCompletelyMonotone hcm).exists_nonneg_tendsto_atTop
   exact ⟨L, hL, hL_nn, fun n => chafaiMeasure_finite_mass_of_tendsto f hcm n L hL⟩
 
-/-- **Natural rescaled total mass bound**: for a completely monotone `f`, the rescaled
-Chafaï measures on `ℝ≥0` are finite and uniformly bounded by `f(0) - L`, where `L` is the
-automatically obtained limit of `f` at infinity. -/
+/-- *Natural rescaled total mass bound*: for a completely monotone {lean}`f`, the rescaled Chafaï
+measures on $`\mathbb{R}\ge0` are finite and uniformly bounded by $`f(0) - L`, where $`L` is the
+automatically obtained limit of {lean}`f` at infinity. -/
 lemma chafaiRescaled_finite_mass (f : ℝ → ℝ) (hcm : IsCompletelyMonotone f) :
     ∃ L : ℝ, Tendsto f atTop (nhds L) ∧ 0 ≤ L ∧
       ∀ n,
@@ -559,8 +566,9 @@ lemma chafaiRescaled_lintegral_coe_le (f : ℝ → ℝ) (hcm : IsCompletelyMonot
           ENNReal.ofReal_le_ofReal (by linarith)
 
 /-- Prokhorov-ready mass bound for the rescaled Chafaï measures: a completely monotone function
-supplies a nonnegative real mass constant `C = f(0) - L`, where `L` is the limit of `f` at
-infinity, such that every `chafaiRescaled f n` is finite and has total mass at most `C`. -/
+supplies a nonnegative real mass constant $`C = f(0) - L`, where $`L` is the limit of {lean}`f` at
+infinity, such that every {forward_lean}`chafaiRescaled f n` is finite and has total mass at most
+$`C`. -/
 lemma chafaiRescaled_prokhorov_mass_bound (f : ℝ → ℝ) (hcm : IsCompletelyMonotone f) :
     ∃ L : ℝ, ∃ C : ℝ≥0, Tendsto f atTop (nhds L) ∧ 0 ≤ L ∧ (C : ℝ) = f 0 - L ∧
       ∀ n,

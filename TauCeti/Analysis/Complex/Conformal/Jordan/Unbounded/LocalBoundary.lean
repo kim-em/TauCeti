@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Analysis.Complex.Conformal.LocalFrontier
 public import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite boundary geometry from an inverted coordinate
@@ -25,15 +28,16 @@ infinity.
 
 ## Main results
 
-* `TauCeti.exists_ball_side_of_inverted_coordinate` gives the local side condition at a nonzero
-  boundary value of the inverted coordinate.
-* `TauCeti.exists_ball_corner_of_inverted_coordinate` gives the local finite-corner condition.
+* {forward}`TauCeti.exists_ball_side_of_inverted_coordinate` gives the local side condition at a
+  nonzero boundary value of the inverted coordinate.
+* {forward}`TauCeti.exists_ball_corner_of_inverted_coordinate` gives the local finite-corner
+  condition.
 
 ## References
 
 * C. Carathéodory, Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung,
   Math. Ann. 73 (1913).
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Springer, 1992, Ch. 2.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Springer, 1992, Ch. 2.
 -/
 
 public section
@@ -104,11 +108,11 @@ private theorem exists_ball_finite_boundary_of_inverted_coordinate
     hz0 (hnot hz hz0)
 
 /-- Near a nonzero boundary value of a continuous inverted coordinate, the recovered finite map
-`z ↦ q + (g z)⁻¹` is continuous and injective on the closed upper half-plane.  Its real
-boundary values lie on the supporting line of a local side of `U`, and its interior values lie on
-the side of that line occupied by `U`.
+$`z \mapsto q + (g z)^{-1}` is continuous and injective on the closed upper half-plane. Its real
+boundary values lie on the supporting line of a local side of {lean}`U`, and its interior values lie
+on the side of that line occupied by {lean}`U`.
 
-The injectivity hypothesis is only imposed where `g` is nonzero.  Thus it applies to inverted
+The injectivity hypothesis is only imposed where {lean}`g` is nonzero.  Thus it applies to inverted
 coordinates with several boundary zeros, one for each access of the original domain to infinity. -/
 theorem exists_ball_side_of_inverted_coordinate
     (hgc : ContinuousOn g {z : ℂ | 0 ≤ z.im})
@@ -127,10 +131,10 @@ theorem exists_ball_side_of_inverted_coordinate
   · exact im_div_eq_zero_of_mem_frontier hU (hball z hz hz0.ge) (hfrontier z hz hz0)
   · exact (hU _ (hball z hz hz0.le)).mp (hgU ▸ mem_image_of_mem _ hz0)
 
-/-- Near a nonzero boundary value of a continuous inverted coordinate, a local sector description
-of `U` gives the complete finite-corner condition for the recovered map `z ↦ q + (g z)⁻¹`.
-Interior points map into the sector, while every other nearby real boundary value lies on one of
-its two bounding rays. -/
+/-- Near a nonzero boundary value of a continuous inverted coordinate, a local sector description of
+{lean}`U` gives the complete finite-corner condition for the recovered map
+$`z \mapsto q + (g z)^{-1}`. Interior points map into the sector, while every other nearby real
+boundary value lies on one of its two bounding rays. -/
 theorem exists_ball_corner_of_inverted_coordinate
     (hgc : ContinuousOn g {z : ℂ | 0 ≤ z.im})
     (hgi : InjOn g {z : ℂ | 0 ≤ z.im ∧ g z ≠ 0})

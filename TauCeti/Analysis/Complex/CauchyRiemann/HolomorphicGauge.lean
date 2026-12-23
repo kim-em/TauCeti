@@ -11,6 +11,8 @@ import TauCeti.Analysis.Complex.Pompeiu.Weak
 import TauCeti.Analysis.Complex.Wirtinger.Beurling.Lp
 import TauCeti.Analysis.Complex.Wirtinger.Inverse
 
+set_option doc.verso true
+
 /-!
 # Local holomorphic gauges for a complex-linear Cauchy–Riemann equation
 
@@ -31,8 +33,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [FiniteDimension
 
 local notation "A" => E →L[ℂ] E
 
-/-- A locally `Lᵖ` complex-linear coefficient has an invertible right integrating factor
-with local `W^{1,p}` regularity on a disc about any point. -/
+/-- A locally $`L^p` complex-linear coefficient has an invertible right integrating factor
+with local $`W^{1,p}` regularity on a disc about any point. -/
 theorem exists_memWkpLoc_holomorphicGauge {Ω : Opens ℂ} {B : ℂ → A} {p : ℝ≥0∞}
     (hp : 2 < p) (hp_top : p ≠ ⊤) (hB : MemLpLoc p Ω B) {z₀ : ℂ} (hz₀ : z₀ ∈ Ω) :
     ∃ r, 0 < r ∧ ball z₀ r ⊆ Ω ∧ ∃ ψ : ℂ → A,
@@ -121,7 +123,7 @@ theorem exists_contDiffOn_holomorphicGauge {Ω : Opens ℂ} {B : ℂ → A}
 
 /-- A smooth complex-linear Cauchy–Riemann equation admits an invertible smooth matrix
 of solutions near every point. Applying this matrix to a constant complex basis gives a
-local frame of solutions of `bar∂ ξ + B ξ = 0`. -/
+local frame of solutions of $`\bar\partial \xi + B \xi = 0`. -/
 theorem exists_contDiffOn_holomorphicFrame {Ω : Opens ℂ} {B : ℂ → A}
     (hB : ContDiffOn ℝ ∞ B Ω) {z₀ : ℂ} (hz₀ : z₀ ∈ Ω) :
     ∃ r, 0 < r ∧ ball z₀ r ⊆ Ω ∧ ∃ Φ : ℂ → A,

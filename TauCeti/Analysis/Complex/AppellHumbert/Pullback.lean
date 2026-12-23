@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.AppellHumbert.Translation
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 
+set_option doc.verso true
+
 /-!
 # Pullback of Appell–Humbert data
 
@@ -17,7 +19,7 @@ natural number and the map intertwines the endomorphisms defining the canonical 
 then the pulled-back datum is the corresponding multiple of the source datum.
 
 This is the factor-of-automorphy description of pullback on complex tori (Birkenhake–Lange,
-*Complex Abelian Varieties*, Chapter 2).
+_Complex Abelian Varieties_, Chapter 2).
 -/
 
 public section
@@ -160,7 +162,8 @@ theorem comp_mem_thetaSpace_pullback {D : AppellHumbertData M} {f : W → ℂ}
   simpa only [Function.comp_apply, map_add, factor_pullback] using
     apply_add_of_mem_thetaSpace hf ⟨A l, hA l.property⟩ (A z)
 
-/-- Twisted translation by `u` on a pulled-back function is pullback of translation by `A u`. -/
+/-- Twisted translation by {lean}`u` on a pulled-back function is pullback of translation by
+{lean}`A u`. -/
 theorem twistedTranslate_pullback_comp (D : AppellHumbertData M) (A : V →L[ℂ] W)
     (hA : Set.MapsTo A L M) (u : V) (f : W → ℂ) :
     (D.pullback A hA).twistedTranslate u (f ∘ A) = (D.twistedTranslate (A u) f) ∘ A := by
@@ -179,8 +182,8 @@ theorem comp_twistedTranslate_mem_thetaSpace_pullback {D : AppellHumbertData M} 
   simpa only [factor_pullback, factor_add, factor_ofAddChar, riemannChar_apply, hn,
     Circle.exp_two_pi_mul_int, Circle.coe_one, mul_one] using apply_add_of_mem_thetaSpace ht l z
 
-/-- If the pulled-back form is `n` times the source form, and the map intertwines the
-endomorphisms defining the canonical semicharacters, the entire datum pulls back to `n • D`. -/
+/-- If the pulled-back form is {lean}`n` times the source form, and the map intertwines the
+endomorphisms defining the canonical semicharacters, the entire datum pulls back to $`n \cdot D`. -/
 theorem pullback_eq_nsmul_of_semichar_eq_circleExp (D : AppellHumbertData L)
     (D' : AppellHumbertData M) (A : V →L[ℂ] W) (hA : Set.MapsTo A L M) (n : ℕ)
     (b : V →L[ℂ] V) (b' : W →L[ℂ] W)

@@ -12,22 +12,25 @@ import Mathlib.Analysis.Complex.Convex
 import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Logic.Function.Update
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frontiers of local half-planes and sectors
 
-When a domain agrees locally with an open half-plane, its frontier lies on the bounding line.
-When it agrees locally with an open sector, its frontier away from the vertex lies on the
-bounding rays, and the vertex itself lies on the frontier. When it agrees far out with an open
-sector of opening less than `2π`, some point lies outside its closure. When it agrees far out with
-an open half-strip, its frontier far out lies on the two bounding rays, and again some point lies
-outside its closure; the same holds when far out it misses an open half-strip. The exponential
-coordinate `exp (π * I - ζ)` is injective on the closed strip `0 ≤ im ζ ≤ π`, real on its bounding
-lines and in the upper half-plane inside it, and on the closed half-strip it tends to `0` at
-infinity. Composed with `f (-w⁻¹)` and filled in by `0` at the origin, this coordinate is
-continuous and injective on a half-ball (`TauCeti.continuousOn_update_exp_pi_mul_I_sub`,
-`TauCeti.injOn_update_exp_pi_mul_I_sub`). These facts supply the boundary conditions for polygonal
-conformal maps.
+When a domain agrees locally with an open half-plane, its frontier lies on the bounding line. When
+it agrees locally with an open sector, its frontier away from the vertex lies on the bounding rays,
+and the vertex itself lies on the frontier. When it agrees far out with an open sector of opening
+less than $`2\pi`, some point lies outside its closure. When it agrees far out with an open
+half-strip, its frontier far out lies on the two bounding rays, and again some point lies outside
+its closure; the same holds when far out it misses an open half-strip. The exponential coordinate
+$`\exp (\pi \cdot I - \zeta)` is injective on the closed strip $`0 \le im \zeta \le \pi`, real on
+its bounding lines and in the upper half-plane inside it, and on the closed half-strip it tends to
+$`0` at infinity. Composed with $`f (-w^{-1})` and filled in by $`0` at the origin, this coordinate
+is continuous and injective on a half-ball ({forward}`TauCeti.continuousOn_update_exp_pi_mul_I_sub`,
+{forward}`TauCeti.injOn_update_exp_pi_mul_I_sub`). These facts supply the boundary conditions for
+polygonal conformal maps.
 -/
 
 public section
@@ -38,10 +41,10 @@ namespace TauCeti
 
 variable {U : Set ℂ}
 
-/-! ### The frontier near a side and near a vertex -/
+/-! ## The frontier near a side and near a vertex -/
 
-/-- Near a boundary point where `U` coincides with an open half-plane, the frontier of `U` lies on
-the bounding line. -/
+/-- Near a boundary point where {lean}`U` coincides with an open half-plane, the frontier of
+{lean}`U` lies on the bounding line. -/
 theorem im_div_eq_zero_of_mem_frontier {w q b z : ℂ} {ρ : ℝ}
     (hU : ∀ y ∈ ball w ρ, (y ∈ U ↔ 0 < ((y - q) / b).im)) (hz : z ∈ ball w ρ)
     (hzU : z ∈ frontier U) : ((z - q) / b).im = 0 := by
@@ -52,10 +55,10 @@ theorem im_div_eq_zero_of_mem_frontier {w q b z : ℂ} {ρ : ℝ}
     exact ⟨hzU, hz⟩
   exact (frontier_lt_subset_eq continuous_const (by fun_prop) h.1).symm
 
-/-- On an open set `V` where `U` coincides, away from the vertex `v`, with the open sector
-`{|arg ((z - v) / b)| < α}`, the frontier of `U` away from the vertex lies on the two bounding rays
-`|arg ((z - v) / b)| = α`.  Typically `V` is a ball about the vertex, or the exterior of a ball when
-`U` is a sector near infinity. -/
+/-- On an open set {lean}`V` where {lean}`U` coincides, away from the vertex {lean}`v`, with the
+open sector $`\{|\arg((z - v) / b)| < \alpha\}`, the frontier of {lean}`U` away from the vertex lies
+on the two bounding rays {lean}`|arg ((z - v) / b)| = α`. Typically {lean}`V` is a ball about the
+vertex, or the exterior of a ball when {lean}`U` is a sector near infinity. -/
 theorem abs_arg_div_eq_of_mem_frontier {V : Set ℂ} {v b z : ℂ} {α : ℝ}
     (hV : IsOpen V) (hU : ∀ y ∈ V, y ≠ v → (y ∈ U ↔ |((y - v) / b).arg| < α)) (hz : z ∈ V)
     (hzv : z ≠ v) (hzU : z ∈ frontier U) : |((z - v) / b).arg| = α := by
@@ -83,9 +86,9 @@ theorem abs_arg_div_eq_of_mem_frontier {V : Set ℂ} {v b z : ℂ} {α : ℝ}
     exact hzU
   exact frontier_lt_subset_eq hφ.domRestrict continuous_const hfr
 
-/-- If a set `U` coincides near `v`, away from `v` itself, with the open sector
-`{|arg ((z - v) / b)| < α}` of half-opening `α ∈ (0, π]`, then the vertex `v` lies on the frontier
-of `U`. -/
+/-- If a set {lean}`U` coincides near {lean}`v`, away from {lean}`v` itself, with the open sector
+$`\{|\arg((z - v) / b)| < \alpha\}` of half-opening $`\alpha \in (0, \pi]`, then the vertex
+{lean}`v` lies on the frontier of {lean}`U`. -/
 theorem mem_frontier_of_forall_mem_iff_abs_arg_lt {v b : ℂ} {ρ α : ℝ}
     (hρ : 0 < ρ) (hb : b ≠ 0) (hα₀ : 0 < α) (hα : α ≤ Real.pi)
     (hU : ∀ z ∈ ball v ρ, z ≠ v → (z ∈ U ↔ |((z - v) / b).arg| < α)) : v ∈ frontier U := by
@@ -111,8 +114,9 @@ theorem mem_frontier_of_forall_mem_iff_abs_arg_lt {v b : ℂ} {ρ α : ℝ}
 
 /-! ### Preconnected approach regions at a side or a vertex -/
 
-/-- If a set `U` coincides near `w` with the open half-plane `{0 < im ((z - q) / b)}`, then `U` has
-preconnected approach regions at `w`: its traces on small balls about `w` are convex. -/
+/-- If a set {lean}`U` coincides near {lean}`w` with the open half-plane
+$`\{0 < \operatorname{im}((z - q) / b)\}`, then {lean}`U` has preconnected approach regions at
+{lean}`w`: its traces on small balls about {lean}`w` are convex. -/
 theorem isPreconnectedApproachAt_of_forall_mem_iff_im_div_pos {w q b : ℂ} {ρ : ℝ} (hρ : 0 < ρ)
     (hU : ∀ z ∈ ball w ρ, (z ∈ U ↔ 0 < ((z - q) / b).im)) : IsPreconnectedApproachAt U w := by
   have hconv : Convex ℝ {z : ℂ | (q / b).im < (z / b).im} :=
@@ -126,9 +130,10 @@ theorem isPreconnectedApproachAt_of_forall_mem_iff_im_div_pos {w q b : ℂ} {ρ 
   rw [heq]
   exact (hconv.inter (convex_ball w δ)).isPreconnected
 
-/-- If a set `U` coincides near `v`, away from `v` itself, with the open sector
-`{|arg ((z - v) / b)| < α}` of half-opening `α`, then `U` has preconnected approach regions at
-`v`: in polar coordinates about `v` its traces on small punctured balls are rectangles. -/
+/-- If a set {lean}`U` coincides near {lean}`v`, away from {lean}`v` itself, with the open sector
+$`\{|\arg((z - v) / b)| < \alpha\}` of half-opening {lean}`α`, then {lean}`U` has preconnected
+approach regions at {lean}`v`: in polar coordinates about {lean}`v` its traces on small punctured
+balls are rectangles. -/
 theorem isPreconnectedApproachAt_of_forall_mem_iff_abs_arg_lt {v b : ℂ} {ρ α : ℝ} (hρ : 0 < ρ)
     (hU : ∀ z ∈ ball v ρ, z ≠ v → (z ∈ U ↔ |((z - v) / b).arg| < α)) :
     IsPreconnectedApproachAt U v := by
@@ -175,9 +180,9 @@ theorem isPreconnectedApproachAt_of_forall_mem_iff_abs_arg_lt {v b : ℂ} {ρ α
 
 /-! ### A sector at infinity -/
 
-/-- If a set `U` coincides far from `c` with the open sector `{|arg ((z - c) / b)| < α}` of
-half-opening `α < π`, then some point lies outside the closure of `U`, far out on the ray opposite
-to the sector. -/
+/-- If a set {lean}`U` coincides far from {lean}`c` with the open sector
+$`\{|\arg((z - c) / b)| < \alpha\}` of half-opening $`\alpha < \pi`, then some point lies outside
+the closure of {lean}`U`, far out on the ray opposite to the sector. -/
 theorem exists_notMem_closure_of_forall_mem_iff_abs_arg_lt {c b : ℂ} {ρ α : ℝ} (hb : b ≠ 0)
     (hα : α < Real.pi) (hU : ∀ z : ℂ, ρ < ‖z - c‖ → (z ∈ U ↔ |((z - c) / b).arg| < α)) :
     ∃ q, q ∉ closure U := by
@@ -206,11 +211,12 @@ theorem exists_notMem_closure_of_forall_mem_iff_abs_arg_lt {c b : ℂ} {ρ α : 
 
 /-! ### A half-strip at infinity -/
 
-/-- If a set `U` coincides far from `c` with the open half-strip
-`{0 < re ((z - c) / b), 0 < im ((z - c) / b) < π}`, then far from `c` the frontier of `U` lies on
-the two bounding rays `im ((z - c) / b) ∈ {0, π}`, with `0 ≤ re ((z - c) / b)`.  Here "far" also
-excludes the short side `re ((z - c) / b) = 0` of the half-strip, which lies within distance
-`π * ‖b‖` of `c`. -/
+/-- If a set {lean}`U` coincides far from {lean}`c` with the open half-strip
+$`\{0 < \operatorname{re}((z - c) / b),\ 0 < \operatorname{im}((z - c) / b) < \pi\}`, then far from
+{lean}`c` the frontier of {lean}`U` lies on the two bounding rays
+$`\operatorname{im}((z - c) / b) \in \{0, \pi\}`, with {lean}`0 ≤ re ((z - c) / b)`. Here "far" also
+excludes the short side {lean}`re ((z - c) / b) = 0` of the half-strip, which lies within distance
+$`\pi \cdot \|b\|` of {lean}`c`. -/
 theorem re_div_nonneg_and_im_div_eq_zero_or_eq_pi_of_mem_frontier {c b z : ℂ} {ρ : ℝ}
     (hU : ∀ y : ℂ, ρ < ‖y - c‖ →
       (y ∈ U ↔ 0 < ((y - c) / b).re ∧ ((y - c) / b).im ∈ Ioo 0 Real.pi))
@@ -251,22 +257,24 @@ theorem re_div_nonneg_and_im_div_eq_zero_or_eq_pi_of_mem_frontier {c b z : ℂ} 
   rw [not_or] at h
   exact hzS ⟨hre', him₀.lt_of_ne (Ne.symm h.1), himπ.lt_of_ne h.2⟩
 
-/-- A point `ζ` of the closed strip `0 ≤ im ζ ≤ π` has `‖ζ‖ ≤ |re ζ| + π`. -/
+/-- A point {lean}`ζ` of the closed strip $`0 \le im \zeta \le \pi` has
+$`\|\zeta\| \le |re \zeta| + \pi`. -/
 theorem norm_le_abs_re_add_pi_of_im_mem_Icc {ζ : ℂ} (him : ζ.im ∈ Icc 0 Real.pi) :
     ‖ζ‖ ≤ |ζ.re| + Real.pi := by
   have h := norm_le_abs_re_add_abs_im ζ
   rw [abs_of_nonneg him.1] at h
   linarith [him.2]
 
-/-- The imaginary part of the exponential coordinate `exp (π * I - ζ)` of the half-strip, which
-is positive on the open strip `0 < im ζ < π` and vanishes on its bounding lines. -/
+/-- The imaginary part of the exponential coordinate $`\exp (\pi \cdot I - \zeta)` of the
+half-strip, which is positive on the open strip $`0 < im \zeta < \pi` and vanishes on its bounding
+lines. -/
 theorem im_exp_pi_mul_I_sub (ζ : ℂ) :
     (exp (Real.pi * I - ζ)).im = Real.exp (-ζ.re) * Real.sin ζ.im := by
   rw [exp_im]
   simp [Real.sin_pi_sub]
 
-/-- The exponential coordinate `exp (π * I - ζ)` is injective on the closed strip
-`0 ≤ im ζ ≤ π`. -/
+/-- The exponential coordinate $`\exp (\pi \cdot I - \zeta)` is injective on the closed strip
+$`0 \le im \zeta \le \pi`. -/
 theorem injOn_exp_pi_mul_I_sub :
     InjOn (fun ζ : ℂ => exp (Real.pi * I - ζ)) {ζ : ℂ | ζ.im ∈ Icc 0 Real.pi} := by
   have hlog {ζ : ℂ} (hζ : ζ.im ∈ Icc 0 Real.pi) :
@@ -276,17 +284,19 @@ theorem injOn_exp_pi_mul_I_sub :
   intro ζ hζ ξ hξ h
   simpa using (hlog hζ).symm.trans ((congrArg log h).trans (hlog hξ))
 
-/-- The exponential coordinate `exp (π * I - (w - c) / b)` of the half-strip
-`{0 < re ((w - c) / b), 0 < im ((w - c) / b) < π}` is an exponential `exp ((w - c') / b')`. -/
+/-- The exponential coordinate $`\exp (\pi \cdot I - (w - c) / b)` of the half-strip
+$`\{0 < \operatorname{re}((w - c) / b),\ 0 < \operatorname{im}((w - c) / b) < \pi\}` is an
+exponential $`\exp ((w - c') / b')`. -/
 theorem exp_pi_mul_I_sub_div {w c b : ℂ} (hb : b ≠ 0) :
     exp (Real.pi * I - (w - c) / b) = exp ((w - (c + Real.pi * I * b)) / -b) := by
   congr 1
   field_simp
   ring
 
-/-- In the closed half-strip `{0 ≤ re ζ, 0 ≤ im ζ ≤ π}`, the exponential coordinate
-`exp (π * I - ζ)`, which maps the half-strip into the closed upper half-disc, tends to `0` as `ζ`
-tends to infinity. -/
+/-- In the closed half-strip
+$`\{0 \le \operatorname{re} \zeta,\ 0 \le \operatorname{im} \zeta \le \pi\}`, the exponential
+coordinate $`\exp (\pi \cdot I - \zeta)`, which maps the half-strip into the closed upper half-disc,
+tends to $`0` as {lean}`ζ` tends to infinity. -/
 theorem tendsto_exp_pi_mul_I_sub_of_tendsto_cobounded {α : Type*} {l : Filter α} {ζ : α → ℂ}
     (hζ : Filter.Tendsto ζ l (Bornology.cobounded ℂ))
     (hmem : ∀ᶠ a in l, 0 ≤ (ζ a).re ∧ (ζ a).im ∈ Icc 0 Real.pi) :
@@ -303,9 +313,10 @@ theorem tendsto_exp_pi_mul_I_sub_of_tendsto_cobounded {α : Type*} {l : Filter �
   refine tendsto_exp_comap_re_atBot.comp (Filter.tendsto_comap_iff.mpr ?_)
   simpa [Function.comp_def] using Filter.tendsto_neg_atTop_atBot.comp hre
 
-/-- If, far from `c`, every point `z` of a set `U` has `0 < re ((z - c) / b)` (as for a set that
-coincides far out with a half-strip or a half-plane), then some point lies outside the closure of
-`U`, far out in the direction `-b`. -/
+/-- If, far from {lean}`c`, every point $`z` of a set {lean}`U` has
+{forward_lean}`0 < re ((z - c) / b)` (as for a set that coincides far out with a half-strip or a
+half-plane), then some point lies outside the closure of {lean}`U`, far out in the direction $`-b`.
+-/
 theorem exists_notMem_closure_of_forall_mem_re_div_pos {c b : ℂ} {ρ : ℝ}
     (hU : ∀ z : ℂ, ρ < ‖z - c‖ → z ∈ U → 0 < ((z - c) / b).re) : ∃ q, q ∉ closure U := by
   -- for `b = 0` the hypothesis says that `U` is empty far out, which `b = 1` also gives
@@ -334,9 +345,10 @@ theorem exists_notMem_closure_of_forall_mem_re_div_pos {c b : ℂ} {ρ : ℝ}
 
 /-! ### The exterior of a half-strip at infinity -/
 
-/-- If, far from `c`, no point `z` of a set `U` lies in the open half-strip
-`{0 < re ((z - c) / b), 0 < im ((z - c) / b) < π}` (as for a set that coincides far out with the
-exterior of the closed half-strip), then some point lies outside the closure of `U`. -/
+/-- If, far from {lean}`c`, no point $`z` of a set {lean}`U` lies in the open half-strip
+$`\{0 < \operatorname{re}((z - c) / b),\ 0 < \operatorname{im}((z - c) / b) < \pi\}` (as for a set
+that coincides far out with the exterior of the closed half-strip), then some point lies outside the
+closure of {lean}`U`. -/
 theorem exists_notMem_closure_of_forall_mem_notMem_halfStrip {c b : ℂ} {ρ : ℝ} (hb : b ≠ 0)
     (hU : ∀ z : ℂ, ρ < ‖z - c‖ → z ∈ U →
       ¬(0 < ((z - c) / b).re ∧ ((z - c) / b).im ∈ Ioo 0 Real.pi)) :
@@ -367,10 +379,11 @@ theorem exists_notMem_closure_of_forall_mem_notMem_halfStrip {c b : ℂ} {ρ : �
     with z hzρ hzre hzim hzU
   exact hU z hzρ hzU ⟨hzre, hzim⟩
 
-/-- For `b ≠ 0`, the map `w ↦ exp (π * I - (f (-w⁻¹) - c) / b)`, filled in with `0` at the origin,
-is continuous on the part of the closed upper half-plane in `ball 0 r`, when `f` is continuous on
-the closed upper half-plane and tends to infinity at infinity there, and `(f (-w⁻¹) - c) / b` lies
-in the closed half-strip at every nonzero `w` of that half-ball. -/
+/-- For $`b \ne 0`, the map $`w \mapsto \exp(\pi \cdot I - (f(-w^{-1}) - c) / b)`, filled in with
+$`0` at the origin, is continuous on the part of the closed upper half-plane in {lean}`ball 0 r`,
+when {lean}`f` is continuous on the closed upper half-plane and tends to infinity at infinity there,
+and $`(f (-w^{-1}) - c) / b` lies in the closed half-strip at every nonzero $`w` of that half-ball.
+-/
 theorem continuousOn_update_exp_pi_mul_I_sub {f : ℂ → ℂ} {r : ℝ} {c b : ℂ} (hb : b ≠ 0)
     (hfc : ContinuousOn f {z : ℂ | 0 ≤ z.im})
     (hp : Tendsto f (cobounded ℂ ⊓ 𝓟 {z : ℂ | 0 ≤ z.im}) (cobounded ℂ))
@@ -389,10 +402,10 @@ theorem continuousOn_update_exp_pi_mul_I_sub {f : ℂ → ℂ} {r : ℝ} {c b : 
       ((tendsto_comp_neg_inv_nhdsWithin_zero hp).mono_left
         (nhdsWithin_mono _ (sdiff_subset_sdiff_left (inter_subset_right (s := ball (0 : ℂ) r)))))
 
-/-- For `b ≠ 0`, the map `w ↦ exp (π * I - (f (-w⁻¹) - c) / b)`, filled in with `0` at the origin,
-is injective on the part of the closed upper half-plane in `ball 0 r`, when `f` is injective on
-the closed upper half-plane and `im ((f (-w⁻¹) - c) / b)` lies in `[0, π]` at every nonzero `w` of
-that half-ball. -/
+/-- For $`b \ne 0`, the map $`w \mapsto \exp(\pi \cdot I - (f(-w^{-1}) - c) / b)`, filled in with
+$`0` at the origin, is injective on the part of the closed upper half-plane in {lean}`ball 0 r`,
+when {lean}`f` is injective on the closed upper half-plane and $`im ((f (-w^{-1}) - c) / b)` lies in
+$`[0, \pi]` at every nonzero $`w` of that half-ball. -/
 theorem injOn_update_exp_pi_mul_I_sub {f : ℂ → ℂ} {r : ℝ} {c b : ℂ} (hb : b ≠ 0)
     (hfi : InjOn f {z : ℂ | 0 ≤ z.im})
     (hζ : ∀ w ∈ ball (0 : ℂ) r, 0 ≤ w.im → w ≠ 0 →

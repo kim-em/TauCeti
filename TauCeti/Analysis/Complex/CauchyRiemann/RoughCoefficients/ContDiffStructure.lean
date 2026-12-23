@@ -12,47 +12,55 @@ import TauCeti.Analysis.Complex.CauchyRiemann.NormalDerivative
 import TauCeti.Analysis.Complex.CauchyRiemann.Weak
 import TauCeti.Analysis.RCLike.OperatorNorm
 import TauCeti.Data.ENNReal.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `C¹` solutions of the Cauchy–Riemann equation for a `C¹` complex structure
+# $`C^1` solutions of the Cauchy–Riemann equation for a $`C^1` complex structure
 
-Let `E` be a finite-dimensional real normed space, `Ω ⊆ ℂ` open, `A : ℂ → E →L[ℝ] E` a field of
-complex structures of class `C¹` on `Ω`, `A(z)² = -1`, and `u : ℂ → E` a map of class `C¹` on `Ω`
-solving the Cauchy–Riemann equation
+Let $`E` be a finite-dimensional real normed space, $`\Omega \subseteq \mathbb{C}` open, $`A`, a map
+from $`\mathbb{C}` to the continuous $`\mathbb{R}`-linear maps from $`E` to $`E`, a field of complex
+structures of class $`C^1` on $`\Omega`, $`A(z)^2 = -1`, and $`u : \mathbb{C} \to E` a map of class
+$`C^1` on $`\Omega` solving the Cauchy–Riemann equation
 
-`∂ₜu = A(z) ∂ₛu`
+$`\partial_t u = A(z) \partial_s u`
 
-in the coordinate `z = s + i t`. The main case is `A = J ∘ u` for an almost complex structure `J`
-of class `C¹`, which makes `u` a `J`-holomorphic curve in local coordinates. Such a `u` need not
-be `C²`, but it has two weak derivatives:
+in the coordinate $`z = s + i t`. The main case is $`A = J \circ u` for an almost complex structure
+$`J` of class $`C^1`, which makes $`u` a $`J`-holomorphic curve in local coordinates. Such a $`u`
+need not be $`C^2`, but it has two weak derivatives:
 
-* `u ∈ W^{2,p}_loc(Ω)` for every finite `p`
-  (`TauCeti.memWkpLoc_two_of_contDiffOn_of_cauchyRiemann`). The equation is the linear equation
-  `∂ₛu + A ∂ₜu = 0` with the coefficient `A ∈ W^{1,p}_loc`, so this is interior regularity at order
-  one (`TauCeti.IsWeakCRSolution.memWkpLoc_succ`, McDuff–Salamon, Proposition B.4.9). The endpoint
-  `p = ∞` fails (`TauCeti.not_memWkpLoc_two_top_graph_logLogExample`).
-* `∂ₜu` is a weak solution of the linearized equation
-  `∂ₛ(∂ₜu) + A ∂ₜ(∂ₜu) + (∂ₜA) ∂ₜu = 0`
-  (`TauCeti.isWeakLinearCauchyRiemannOn_fderiv_I_of_contDiffOn_of_cauchyRiemann`): this is the
-  `t`-derivative of the equation (`TauCeti.IsWeakCRSolution.apply_I_of_hasWeakFDerivOn`), which
-  needs only one weak derivative of `∂ₜu`. Its coefficient `∂ₜA` is continuous, so the weak
-  similarity principle and its consequences
-  (`TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_isWeakLinearCauchyRiemannOn`) apply to `∂ₜu`.
+* $`u \in W^{2,p}_{\mathrm{loc}}(\Omega)` for every finite $`p`
+  ({forward}`TauCeti.memWkpLoc_two_of_contDiffOn_of_cauchyRiemann`). The equation is the linear
+  equation $`\partial_s u + A \partial_t u = 0` with the coefficient
+  $`A \in W^{1,p}_{\mathrm{loc}}`, so this is interior regularity at order one
+  ({name}`TauCeti.IsWeakCRSolution.memWkpLoc_succ`, McDuff–Salamon, Proposition B.4.9). The endpoint
+  $`p = \infty` fails
+  ({name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.LogLog.Sobolev")}`TauCeti.not_memWkpLoc_two_top_graph_logLogExample`).
+* $`\partial_t u` is a weak solution of the linearized equation
+  $`\partial_s(\partial_t u) + A \partial_t(\partial_t u) + (\partial_t A) \partial_t u = 0`
+  ({forward}`TauCeti.isWeakLinearCauchyRiemannOn_fderiv_I_of_contDiffOn_of_cauchyRiemann`): this is
+  the $`t`-derivative of the equation ({name}`TauCeti.IsWeakCRSolution.apply_I_of_hasWeakFDerivOn`),
+  which needs only one weak derivative of $`\partial_t u`. Its coefficient $`\partial_t A` is
+  continuous, so the weak similarity principle and its consequences
+  ({name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.Similarity.Weak")}`TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_isWeakLinearCauchyRiemannOn`)
+  apply to $`\partial_t u`.
 
-This is the first step of McDuff–Salamon, Lemma 2.4.1, for a structure of class `C¹`: the
-critical points of `u`, where `∂ₜu` vanishes, are those of a solution of a linear Cauchy–Riemann
-equation. The weak theory needs an inner product on the target; a finite-dimensional normed `E`
-is first identified with a Euclidean space.
+This is the first step of McDuff–Salamon, Lemma 2.4.1, for a structure of class $`C^1`: the critical
+points of $`u`, where $`\partial_t u` vanishes, are those of a solution of a linear Cauchy–Riemann
+equation. The weak theory needs an inner product on the target; a finite-dimensional normed $`E` is
+first identified with a Euclidean space.
 
 ## Main results
 
-* `TauCeti.memWkpLoc_two_of_contDiffOn_of_cauchyRiemann`: `u ∈ W^{2,p}_loc` for finite `p`.
-* `TauCeti.isWeakLinearCauchyRiemannOn_fderiv_I_of_contDiffOn_of_cauchyRiemann`: `∂ₜu` solves the
-  linearized equation weakly.
+* {forward}`TauCeti.memWkpLoc_two_of_contDiffOn_of_cauchyRiemann`: $`u \in W^{2,p}_{\mathrm{loc}}`
+  for finite $`p`.
+* {forward}`TauCeti.isWeakLinearCauchyRiemannOn_fderiv_I_of_contDiffOn_of_cauchyRiemann`:
+  $`\partial_t u` solves the linearized equation weakly.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Lemma 2.4.1 and Appendix B.4 (Proposition B.4.9, Theorem B.4.1).
 -/
 
@@ -70,7 +78,8 @@ section InnerProduct
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {Ω : Opens ℂ} {A : ℂ → V →L[ℝ] V} {u : ℂ → V}
 
-/-- A `C¹` solution of `∂ₜu = A ∂ₛu` is a weak solution of `∂ₛu + A ∂ₜu = 0`. -/
+/-- A $`C^1` solution of $`\partial_t u = A \partial_s u` is a weak solution of
+$`\partial_s u + A \partial_t u = 0`. -/
 private theorem isWeakCRSolution_of_cauchyRiemann (hA : ContDiffOn ℝ 1 A Ω)
     (hAA : ∀ z ∈ Ω, A z ∘L A z = -ContinuousLinearMap.id ℝ V) (hu : ContDiffOn ℝ 1 u Ω)
     (hCR : ∀ z ∈ Ω, fderiv ℝ u z I = A z (fderiv ℝ u z 1)) {p : ℝ≥0} :
@@ -80,7 +89,7 @@ private theorem isWeakCRSolution_of_cauchyRiemann (hA : ContDiffOn ℝ 1 A Ω)
       simpa using (add_apply_add_eq_iff_eq_apply_add_sub (hAA z hz) (c := 0) (y := 0)).2
         (by simpa using hCR z hz)
 
-/-- `W^{2,p}_loc` regularity for `2 < p < ∞` on an inner product space. -/
+/-- $`W^{2,p}_{\mathrm{loc}}` regularity for $`2 < p < \infty` on an inner product space. -/
 private theorem memWkpLoc_two_of_two_lt (hA : ContDiffOn ℝ 1 A Ω)
     (hAA : ∀ z ∈ Ω, A z ∘L A z = -ContinuousLinearMap.id ℝ V) (hu : ContDiffOn ℝ 1 u Ω)
     (hCR : ∀ z ∈ Ω, fderiv ℝ u z I = A z (fderiv ℝ u z 1)) {p : ℝ≥0} (hp : 2 < p) :
@@ -92,7 +101,9 @@ private theorem memWkpLoc_two_of_two_lt (hA : ContDiffOn ℝ 1 A Ω)
     (ENNReal.inv_add_inv_lt_one_of_two_lt (by exact_mod_cast hp)) le_rfl
     (hA.memWkpLoc subset_rfl) memWkpLoc_zero_fun memWkpLoc_zero_fun
 
-/-- `∂ₜu` solves the linearized equation weakly, for `2 < p < ∞`, on an inner product space. -/
+/-- $`\partial_t u` solves the linearized equation weakly, for $`2 < p < \infty`, on an inner
+product space.
+-/
 private theorem isWeakLinearCauchyRiemannOn_of_two_lt (hA : ContDiffOn ℝ 1 A Ω)
     (hAA : ∀ z ∈ Ω, A z ∘L A z = -ContinuousLinearMap.id ℝ V) (hu : ContDiffOn ℝ 1 u Ω)
     (hCR : ∀ z ∈ Ω, fderiv ℝ u z I = A z (fderiv ℝ u z 1)) {p : ℝ≥0} (hp : 2 < p) :
@@ -129,8 +140,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   {Ω : Opens ℂ} {A : ℂ → E →L[ℝ] E} {u : ℂ → E}
 
 omit [FiniteDimensional ℝ E] in
-/-- The data `(A, u)` read in a Euclidean model `e : E ≃ ℝᵈ`: the conjugated structure
-`e A e⁻¹` is `C¹` with square `-1`, and `e ∘ u` is a `C¹` solution for it. -/
+/-- The data $`(A, u)` read in a Euclidean model $`e : E \simeq \mathbb{R}^d`: the conjugated
+structure $`e A e^{-1}` is $`C^1` with square $`-1`, and $`e \circ u` is a $`C^1` solution for it.
+-/
 private theorem euclidean_model (hA : ContDiffOn ℝ 1 A Ω)
     (hAA : ∀ z ∈ Ω, A z ∘L A z = -ContinuousLinearMap.id ℝ E) (hu : ContDiffOn ℝ 1 u Ω)
     (hCR : ∀ z ∈ Ω, fderiv ℝ u z I = A z (fderiv ℝ u z 1))
@@ -148,10 +160,10 @@ private theorem euclidean_model (hA : ContDiffOn ℝ 1 A Ω)
       congr(e.conjContinuousAlgEquiv $(hAA z hz))
   · simp [← Function.comp_def e u, e.comp_fderiv, hCR z hz]
 
-/-- **`W^{2,p}` regularity of `C¹` solutions for a `C¹` structure.** Let `u` be of class `C¹` on
-an open set `Ω` and solve `∂ₜu = A ∂ₛu` there, for a `C¹` field `A` of complex structures,
-`A(z)² = -1`, on a finite-dimensional real normed space. Then `u ∈ W^{2,p}_loc(Ω)` for every
-finite exponent `p`. -/
+/-- *$`W^{2,p}` regularity of $`C^1` solutions for a $`C^1` structure.* Let {lean}`u` be of class
+$`C^1` on an open set {lean}`Ω` and solve $`\partial_t u = A \partial_s u` there, for a $`C^1` field
+{lean}`A` of complex structures, $`A(z)^2 = -1`, on a finite-dimensional real normed space. Then
+$`u \in W^{2,p}_{\mathrm{loc}}(\Omega)` for every finite exponent {lean}`p`. -/
 theorem memWkpLoc_two_of_contDiffOn_of_cauchyRiemann (hA : ContDiffOn ℝ 1 A Ω)
     (hAA : ∀ z ∈ Ω, A z ∘L A z = -ContinuousLinearMap.id ℝ E) (hu : ContDiffOn ℝ 1 u Ω)
     (hCR : ∀ z ∈ Ω, fderiv ℝ u z I = A z (fderiv ℝ u z 1)) {p : ℝ≥0∞} (hp : p ≠ ⊤) :
@@ -164,10 +176,11 @@ theorem memWkpLoc_two_of_contDiffOn_of_cauchyRiemann (hA : ContDiffOn ℝ 1 A Ω
     (lt_max_of_lt_right (by norm_num))).mono_exponent (q := p) (by exact_mod_cast le_max_left _ _)
   simpa using h.clm_comp (e.symm : _ →L[ℝ] E)
 
-/-- **The linearized equation for `∂ₜu`.** Let `u` be of class `C¹` on an open set `Ω` and solve
-`∂ₜu = A ∂ₛu` there, for a `C¹` field `A` of complex structures, `A(z)² = -1`, on a
-finite-dimensional real normed space. Then `∂ₜu` is a weak solution, for every finite exponent, of
-the linear equation `∂ₛξ + A ∂ₜξ + (∂ₜA) ξ = 0`. -/
+/-- *The linearized equation for $`\partial_t u`.* Let {lean}`u` be of class $`C^1` on an open set
+{lean}`Ω` and solve $`\partial_t u = A \partial_s u` there, for a $`C^1` field {lean}`A` of complex
+structures, $`A(z)^2 = -1`, on a finite-dimensional real normed space. Then $`\partial_t u` is a
+weak solution, for every finite exponent, of the linear equation
+$`\partial_s \xi + A \partial_t \xi + (\partial_t A) \xi = 0`. -/
 theorem isWeakLinearCauchyRiemannOn_fderiv_I_of_contDiffOn_of_cauchyRiemann
     (hA : ContDiffOn ℝ 1 A Ω) (hAA : ∀ z ∈ Ω, A z ∘L A z = -ContinuousLinearMap.id ℝ E)
     (hu : ContDiffOn ℝ 1 u Ω) (hCR : ∀ z ∈ Ω, fderiv ℝ u z I = A z (fderiv ℝ u z 1))

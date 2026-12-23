@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.Complex.CauchyRiemann.HolomorphicGauge
 
+set_option doc.verso true
+
 /-!
 # Kernel sections in an integrating frame
 

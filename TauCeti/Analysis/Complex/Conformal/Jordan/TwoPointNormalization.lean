@@ -11,38 +11,41 @@ import TauCeti.Analysis.Complex.Conformal.ImageSimplyConnected
 import TauCeti.Analysis.Complex.PlaneSeparation.RiemannSphere
 import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
 import TauCeti.Analysis.Normed.Field.Inversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-point normalization of conformal maps onto unbounded Jordan domains
 
-Let `U ⊆ ℂ` be an unbounded Jordan domain of the Riemann sphere: its frontier together with the
-point at infinity is a Jordan curve. Let `f` and `g` be holomorphic bijections of the upper
-half-plane onto `U` that tend to infinity at infinity. Then `g⁻¹ ∘ f` is an automorphism of the
-upper half-plane fixing infinity, so it is a real affine map, and it is determined by its values at
-two real points. Accordingly, if `f` and `g` have the same boundary limits at two distinct real
-points, they coincide. This is the analogue, for
-domains with a boundary point at infinity, of the three-point normalization
-`TauCeti.eqOn_upperHalfPlaneSet_of_tendsto_of_bijOn` for bounded Jordan domains.
+Let $`U \subseteq \mathbb{C}` be an unbounded Jordan domain of the Riemann sphere: its frontier
+together with the point at infinity is a Jordan curve. Let $`f` and $`g` be holomorphic bijections
+of the upper half-plane onto $`U` that tend to infinity at infinity. Then $`g^{-1} \circ f` is an
+automorphism of the upper half-plane fixing infinity, so it is a real affine map, and it is
+determined by its values at two real points. Accordingly, if $`f` and $`g` have the same boundary
+limits at two distinct real points, they coincide. This is the analogue, for domains with a boundary
+point at infinity, of the three-point normalization
+{name}`TauCeti.eqOn_upperHalfPlaneSet_of_tendsto_of_bijOn` for bounded Jordan domains.
 
-Both results are reduced to the bounded case. The real Möbius map `z ↦ c - z⁻¹` sends `0` to
-infinity and preserves the upper half-plane, and the inversion `w ↦ (w - q)⁻¹` about a point `q`
-outside the closure of `U`, which exists by
-`TauCeti.exists_notMem_closure_of_isJordanCurve_insert_infty`, carries `U` onto a bounded Jordan
-domain. After these changes of variable, infinity becomes the real point `0`, where both maps have
-the boundary limit `0`.
+Both results are reduced to the bounded case. The real Möbius map $`z \mapsto c - z^{-1}` sends $`0`
+to infinity and preserves the upper half-plane, and the inversion $`w \mapsto (w - q)^{-1}` about a
+point $`q` outside the closure of $`U`, which exists by
+{name}`TauCeti.exists_notMem_closure_of_isJordanCurve_insert_infty`, carries $`U` onto a bounded
+Jordan domain. After these changes of variable, infinity becomes the real point $`0`, where both
+maps have the boundary limit $`0`.
 
 ## Main results
 
-* `TauCeti.eqOn_upperHalfPlaneSet_of_tendsto_of_bijOn_of_isJordanCurve_insert_infty` -- two
+* {forward}`TauCeti.eqOn_upperHalfPlaneSet_of_tendsto_of_bijOn_of_isJordanCurve_insert_infty` -- two
   conformal maps onto an unbounded Jordan domain that tend to infinity at infinity coincide as
   soon as they have the same limits at two distinct real points.
-* `TauCeti.eq_of_tendsto_of_bijOn_upperHalfPlaneSet_of_isJordanCurve_insert_infty` -- if a
+* {forward}`TauCeti.eq_of_tendsto_of_bijOn_upperHalfPlaneSet_of_isJordanCurve_insert_infty` -- if a
   conformal map onto an unbounded Jordan domain has the same finite boundary limit at two real
   points, then the points are equal.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Sections 1--2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Sections 1--2.
 * C. Carathéodory, Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung,
   Math. Ann. 73 (1913).
 -/
@@ -56,9 +59,9 @@ namespace TauCeti
 
 variable {U : Set ℂ} {q : ℂ}
 
-/-- Precomposing a conformal map `f` of the upper half-plane onto `U` with `z ↦ c - z⁻¹` and
-inverting about a point `q` outside the closure of `U` gives a conformal map onto the inverted
-domain. -/
+/-- Precomposing a conformal map {lean}`f` of the upper half-plane onto {lean}`U` with
+$`z \mapsto c - z^{-1}` and inverting about a point {lean}`q` outside the closure of {lean}`U` gives
+a conformal map onto the inverted domain. -/
 private theorem differentiableOn_and_bijOn_inv_sub_comp_const_sub_inv (hq : q ∉ closure U)
     {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f upperHalfPlaneSet)
     (hfU : BijOn f upperHalfPlaneSet U) (c : ℝ) :
@@ -73,9 +76,9 @@ private theorem differentiableOn_and_bijOn_inv_sub_comp_const_sub_inv (hq : q �
   exact (differentiableOn_const _).sub (differentiableOn_id.inv fun z (hz : 0 < z.im) h => by
     simp [h] at hz)
 
-/-- After the changes of variable of `differentiableOn_and_bijOn_inv_sub_comp_const_sub_inv`, a
-finite boundary limit `w` of `f` at the real point `x ≠ c` becomes the limit `(w - q)⁻¹` at the
-real point `(c - x)⁻¹`. -/
+/-- After the changes of variable of {name}`differentiableOn_and_bijOn_inv_sub_comp_const_sub_inv`,
+a finite boundary limit {lean}`w` of {lean}`f` at the real point $`x \ne c` becomes the limit
+$`(w - q)^{-1}` at the real point $`(c - x)^{-1}`. -/
 private theorem tendsto_inv_sub_comp_const_sub_inv (hq : q ∉ closure U) {f : ℂ → ℂ}
     (hfU : MapsTo f upperHalfPlaneSet U) {c x : ℝ} (hxc : x ≠ c) {w : ℂ}
     (hx : Tendsto f (𝓝[upperHalfPlaneSet] (x : ℂ)) (𝓝 w)) :
@@ -96,8 +99,8 @@ private theorem tendsto_inv_sub_comp_const_sub_inv (hq : q ∉ closure U) {f : �
       eventually_nhdsWithin_of_forall (bijOn_const_sub_inv_upperHalfPlaneSet c).mapsTo⟩
   exact ((hx.comp hφ).sub_const q).inv₀ hwq
 
-/-- After the changes of variable of `differentiableOn_and_bijOn_inv_sub_comp_const_sub_inv`, the
-limit of `f` at infinity becomes the limit `0` at the real point `0`. -/
+/-- After the changes of variable of {name}`differentiableOn_and_bijOn_inv_sub_comp_const_sub_inv`,
+the limit of {lean}`f` at infinity becomes the limit $`0` at the real point $`0`. -/
 private theorem tendsto_inv_sub_comp_const_sub_inv_zero {f : ℂ → ℂ}
     (hf : Tendsto f (cobounded ℂ ⊓ 𝓟 upperHalfPlaneSet) (cobounded ℂ)) (c : ℝ) :
     Tendsto (fun z => (f ((c : ℂ) - z⁻¹) - q)⁻¹) (𝓝[upperHalfPlaneSet] ((0 : ℝ) : ℂ)) (𝓝 0) := by
@@ -111,11 +114,11 @@ private theorem tendsto_inv_sub_comp_const_sub_inv_zero {f : ℂ → ℂ}
       (eventually_nhdsWithin_of_forall (bijOn_const_sub_inv_upperHalfPlaneSet c).mapsTo)⟩
   exact (tendsto_inv₀_cobounded.comp (tendsto_sub_const_cobounded q)).comp (hf.comp hφ)
 
-/-- **Two-point normalization of conformal maps onto an unbounded Jordan domain.** Let `U` be an
-unbounded Jordan domain of the Riemann sphere, and let `f` and `g` be holomorphic bijections of the
-upper half-plane onto `U` that tend to infinity at infinity. If, at each of two distinct real
-points, `f` and `g` have the same limit along the upper half-plane, then `f` and `g` coincide on the
-upper half-plane. -/
+/-- *Two-point normalization of conformal maps onto an unbounded Jordan domain.* Let {lean}`U` be an
+unbounded Jordan domain of the Riemann sphere, and let {lean}`f` and {lean}`g` be holomorphic
+bijections of the upper half-plane onto {lean}`U` that tend to infinity at infinity. If, at each of
+two distinct real points, {lean}`f` and {lean}`g` have the same limit along the upper half-plane,
+then {lean}`f` and {lean}`g` coincide on the upper half-plane. -/
 theorem eqOn_upperHalfPlaneSet_of_tendsto_of_bijOn_of_isJordanCurve_insert_infty
     (hUJ : IsJordanCurve (insert ∞ (((↑) : ℂ → OnePoint ℂ) '' frontier U)))
     {f g : ℂ → ℂ} (hf : DifferentiableOn ℂ f upperHalfPlaneSet)
@@ -154,7 +157,7 @@ theorem eqOn_upperHalfPlaneSet_of_tendsto_of_bijOn_of_isJordanCurve_insert_infty
   obtain ⟨z', hz', rfl⟩ := (bijOn_const_sub_inv_upperHalfPlaneSet c).surjOn hz
   simpa using hFG hz'
 
-/-- **Distinct real points have distinct boundary limits.** If a holomorphic bijection of the upper
+/-- *Distinct real points have distinct boundary limits.* If a holomorphic bijection of the upper
 half-plane onto an unbounded Jordan domain of the Riemann sphere has the same finite limit along
 the upper half-plane at two real points, then these points are equal. -/
 theorem eq_of_tendsto_of_bijOn_upperHalfPlaneSet_of_isJordanCurve_insert_infty

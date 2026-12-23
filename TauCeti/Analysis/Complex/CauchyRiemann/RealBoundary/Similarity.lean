@@ -7,45 +7,53 @@ module
 
 public import TauCeti.Analysis.Complex.CauchyRiemann.RealBoundary.Reflection
 public import TauCeti.Analysis.Complex.CauchyRiemann.Similarity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The similarity principle up to a real boundary
 
-Let `F` be a finite-dimensional complex normed space whose real structure is its `star`
-operation, let `Ω ⊆ ℂ` be a conjugation-invariant open set and write `Ω⁺ = Ω ∩ {0 ≤ im}` for its
-closed upper part. Let `ξ` be continuous on `Ω⁺`, real on the real axis, and a weak solution of
-`∂ₛξ + i ∂ₜξ + C ξ = 0` on `Ω⁺` with the real boundary condition, in the sense of
-`TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn Ω ξ (fun z ↦ -(2 : ℂ)⁻¹ • C z (ξ z))`, for a
-field `C` of real-linear endomorphisms of `F` that is locally `Lᵖ` up to the boundary, `p > 2`.
-This is the boundary version of the similarity principle and its consequences, for the structure
-`i` and the totally real boundary condition `ℝⁿ ⊆ ℂⁿ` (with `F = Fin n → ℂ`).
+Let $`F` be a finite-dimensional complex normed space whose real structure is its {name}`star`
+operation, let $`\Omega \subseteq \mathbb{C}` be a conjugation-invariant open set and write
+$`\Omega^+ = \Omega \cap \{0 \le \operatorname{im}\}` for its closed upper part. Let $`\xi` be
+continuous on $`\Omega^+`, real on the real axis, and a weak solution of
+$`\partial_s \xi + i \partial_t \xi + C \xi = 0` on $`\Omega^+` with the real boundary condition, in
+the sense of {name}`TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn` applied to $`\Omega`,
+$`\xi` and $`z \mapsto -\tfrac{1}{2} C(z)(\xi(z))`, for a field $`C` of real-linear
+endomorphisms of $`F` that is locally $`L^p` up to the boundary, $`p > 2`. This is the boundary
+version of the similarity principle and its consequences, for the structure $`i` and the totally
+real boundary condition $`\mathbb{R}^n \subseteq \mathbb{C}^n` (with
+{forward_lean}`F = Fin n → ℂ`).
 
-The reflection `TauCeti.starSchwarzReflection ξ` solves the reflected equation weakly on all of
-`Ω` (`TauCeti.Analysis.Complex.CauchyRiemann.RealBoundary.Reflection`), so the interior theorems
-of `TauCeti.Analysis.Complex.CauchyRiemann.Similarity` apply to it, and their conclusions
-restrict to `Ω⁺`, where the reflection is `ξ`.
+The reflection {name}`TauCeti.starSchwarzReflection` of $`\xi` solves the reflected equation
+weakly on all of $`\Omega`
+({module}`TauCeti.Analysis.Complex.CauchyRiemann.RealBoundary.Reflection`), so the interior
+theorems of {module}`TauCeti.Analysis.Complex.CauchyRiemann.Similarity` apply to it, and
+their conclusions restrict to $`\Omega^+`, where the reflection is $`\xi`.
 
 ## Main results
 
-* `TauCeti.exists_similarity_of_hasWeakConjWirtingerDerivRealBoundaryOn`: near every point of
-  `Ω`, boundary points included, `ξ = Φ σ` on the upper part of a disc, with `Φ` a continuous
-  family of invertible complex-linear maps and `σ` holomorphic on the whole disc.
-* `HasWeakConjWirtingerDerivRealBoundaryOn.hasSimilarityFactorizationAt_starSchwarzReflection`:
-  the reflection has a similarity factorization at every point of `Ω`.
-* `TauCeti.eqOn_zero_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_eqOn_zero` and
-  `TauCeti.eqOn_zero_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_forall_isBigO`: unique
-  continuation on a preconnected `Ω⁺`, from a nonempty open set or from a zero of infinite order,
-  which may lie on the boundary.
-* `TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_hasWeakConjWirtingerDerivRealBoundaryOn`: the
-  zeros of a solution not identically zero are isolated in `Ω⁺`, up to the boundary.
-* `TauCeti.exists_analyticOrderAt_eq_of_hasWeakConjWirtingerDerivRealBoundaryOn`: each zero in
-  `Ω⁺` of a solution not identically zero there has a finite positive order `m`, with
-  `‖ξ z‖ ≍ ‖z - z₀‖ ^ m` within `Ω⁺`.
+* {forward}`TauCeti.exists_similarity_of_hasWeakConjWirtingerDerivRealBoundaryOn`: near every point
+  of $`\Omega`, boundary points included, $`\xi = \Phi \sigma` on the upper part of a disc, with
+  $`\Phi` a continuous family of invertible complex-linear maps and $`\sigma` holomorphic on the
+  whole disc.
+* {forward (full := TauCeti.HasWeakConjWirtingerDerivRealBoundaryOn.hasSimilarityFactorizationAt_starSchwarzReflection)}`HasWeakConjWirtingerDerivRealBoundaryOn.hasSimilarityFactorizationAt_starSchwarzReflection`:
+  the reflection has a similarity factorization at every point of $`\Omega`.
+* {forward}`TauCeti.eqOn_zero_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_eqOn_zero` and
+  {forward}`TauCeti.eqOn_zero_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_forall_isBigO`: unique
+  continuation on a preconnected $`\Omega^+`, from a nonempty open set or from a zero of infinite
+  order, which may lie on the boundary.
+* {forward}`TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_hasWeakConjWirtingerDerivRealBoundaryOn`:
+  the zeros of a solution not identically zero are isolated in $`\Omega^+`, up to the boundary.
+* {forward}`TauCeti.exists_analyticOrderAt_eq_of_hasWeakConjWirtingerDerivRealBoundaryOn`: each zero
+  in $`\Omega^+` of a solution not identically zero there has a finite positive order $`m`, with
+  $`\|\xi(z)\| \asymp \|z - z_0\|^m` within $`\Omega^+`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
-  AMS Colloquium Publications **52**, 2012, Section 2.3.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
+  AMS Colloquium Publications *52*, 2012, Section 2.3.
 -/
 
 public section
@@ -61,11 +69,12 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] [FiniteDimension
   [StarAddMonoid F] [StarModule ℂ F] [ContinuousStar F]
   {Ω : Opens ℂ} {ξ : ℂ → F} {C : ℂ → F →L[ℝ] F} {p : ℝ≥0∞}
 
-/-- **Similarity factorization of the reflection.** Let `p > 2`, let `Ω` be conjugation invariant,
-and let `ξ` be continuous on `Ω ∩ {0 ≤ im}` and real on `Ω ∩ ℝ`, solving
-`∂ₛξ + i ∂ₜξ + C ξ = 0` weakly on `Ω ∩ {0 ≤ im}` with the real boundary condition, for a
-coefficient field `C` locally `Lᵖ` up to the boundary. Then the reflection of `ξ` has a similarity
-factorization at every point of `Ω`. -/
+/-- *Similarity factorization of the reflection.* Let $`p > 2`, let {lean}`Ω` be conjugation
+invariant, and let {lean}`ξ` be continuous on {lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}` and real on
+$`\Omega \cap \mathbb{R}`, solving $`\partial_s \xi + i \partial_t \xi + C \xi = 0` weakly on
+{lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}` with the real boundary condition, for a coefficient field
+{lean}`C` locally $`L^p` up to the boundary. Then the reflection of {lean}`ξ` has a similarity
+factorization at every point of {lean}`Ω`. -/
 theorem HasWeakConjWirtingerDerivRealBoundaryOn.hasSimilarityFactorizationAt_starSchwarzReflection
     (hp : 2 < p) (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (hC : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) C)
@@ -77,12 +86,14 @@ theorem HasWeakConjWirtingerDerivRealBoundaryOn.hasSimilarityFactorizationAt_sta
     (continuousOn_starSchwarzReflection_of_symmetric hΩ hξc hξr)
     (h.hasWeakConjWirtingerDerivOn_starSchwarzReflectionCoeff hΩ) hz₀
 
-/-- **The similarity principle up to a real boundary.** Let `p > 2`, let `Ω` be conjugation
-invariant, and let `ξ` be continuous on `Ω ∩ {0 ≤ im}` and real on `Ω ∩ ℝ`, solving
-`∂ₛξ + i ∂ₜξ + C ξ = 0` weakly on `Ω ∩ {0 ≤ im}` with the real boundary condition, for a
-coefficient field `C` locally `Lᵖ` up to the boundary. Then every point `z₀ ∈ Ω`, in particular
-every real one, is the centre of a disc in `Ω` carrying a continuous family `Φ` of invertible
-complex-linear maps and a holomorphic `σ` with `ξ = Φ σ` on the upper part of the disc. -/
+/-- *The similarity principle up to a real boundary.* Let $`p > 2`, let {lean}`Ω` be conjugation
+invariant, and let {lean}`ξ` be continuous on {lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}` and real on
+$`\Omega \cap \mathbb{R}`, solving $`\partial_s \xi + i \partial_t \xi + C \xi = 0` weakly on
+{lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}` with the real boundary condition, for a coefficient field
+{lean}`C` locally $`L^p` up to the boundary. Then every point $`z_0 \in \Omega`, in particular every
+real one, is the centre of a disc in {lean}`Ω` carrying a continuous family $`\Phi` of invertible
+complex-linear maps and a holomorphic $`\sigma` with $`\xi = \Phi \sigma` on the upper part of the
+disc. -/
 theorem exists_similarity_of_hasWeakConjWirtingerDerivRealBoundaryOn (hp : 2 < p)
     (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (hC : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) C)
     (hξc : ContinuousOn ξ ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
@@ -101,8 +112,9 @@ theorem exists_similarity_of_hasWeakConjWirtingerDerivRealBoundaryOn (hp : 2 < p
     (starSchwarzReflection_of_im_nonneg hz.2.out).symm.trans (hξσ hz.1)⟩
 
 omit [FiniteDimensional ℂ F] in
-/-- The reflected solution on a preconnected open set containing `Ω ∩ {0 ≤ im}`, where it agrees
-with `ξ`: the data to which the interior unique continuation theorems apply. -/
+/-- The reflected solution on a preconnected open set containing
+{lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}`, where it agrees with {lean}`ξ`: the data to which the interior
+unique continuation theorems apply. -/
 private theorem exists_opens_reflection (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (hΩc : IsPreconnected ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
     (hC : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) C)
@@ -121,18 +133,20 @@ private theorem exists_opens_reflection (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (h.hasWeakConjWirtingerDerivOn_starSchwarzReflectionCoeff hΩ).mono hWΩ⟩
 
 omit [NormedSpace ℂ F] [FiniteDimensional ℂ F] [StarModule ℂ F] [ContinuousStar F] in
-/-- If the reflection of `ξ` vanishes on `T`, then `ξ` vanishes on every part of `T` in the closed
-upper half-plane. -/
+/-- If the reflection of {lean}`ξ` vanishes on {lean}`T`, then {lean}`ξ` vanishes on every part of
+{lean}`T` in the closed upper half-plane. -/
 private theorem eqOn_zero_of_eqOn_starSchwarzReflection {S T : Set ℂ}
     (hS : S ⊆ {z | 0 ≤ z.im}) (hST : S ⊆ T) (h : EqOn (starSchwarzReflection ξ) 0 T) :
     EqOn ξ 0 S :=
   fun _ hz ↦ (starSchwarzReflection_of_im_nonneg (hS hz).out).symm.trans (h (hST hz))
 
-/-- **Unique continuation up to a real boundary.** Let `p > 2`, let `Ω` be conjugation invariant
-with `Ω ∩ {0 ≤ im}` preconnected, and let `ξ` be continuous on `Ω ∩ {0 ≤ im}` and real on `Ω ∩ ℝ`,
-solving `∂ₛξ + i ∂ₜξ + C ξ = 0` weakly on `Ω ∩ {0 ≤ im}` with the real boundary condition, for a
-coefficient field `C` locally `Lᵖ` up to the boundary. If `ξ` vanishes on a nonempty open subset
-of `Ω ∩ {0 ≤ im}`, it vanishes on `Ω ∩ {0 ≤ im}`. -/
+/-- *Unique continuation up to a real boundary.* Let $`p > 2`, let {lean}`Ω` be conjugation
+invariant with {lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}` preconnected, and let {lean}`ξ` be continuous on
+{lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}` and real on $`\Omega \cap \mathbb{R}`, solving
+$`\partial_s \xi + i \partial_t \xi + C \xi = 0` weakly on {lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}` with
+the real boundary condition, for a coefficient field {lean}`C` locally $`L^p` up to the boundary. If
+{lean}`ξ` vanishes on a nonempty open subset of {lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}`, it vanishes on
+{lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}`. -/
 theorem eqOn_zero_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_eqOn_zero (hp : 2 < p)
     (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (hΩc : IsPreconnected ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
     (hC : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) C)
@@ -147,12 +161,14 @@ theorem eqOn_zero_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_eqOn_zero (hp : 
       (hUΩ.trans hW) fun z hz ↦ ?_)
   exact (starSchwarzReflection_of_im_nonneg (hUΩ hz).2.out).trans (h₀ hz)
 
-/-- **Unique continuation from a zero of infinite order, up to a real boundary.** Let `p > 2`, let
-`Ω` be conjugation invariant with `Ω ∩ {0 ≤ im}` preconnected, and let `ξ` be continuous on
-`Ω ∩ {0 ≤ im}` and real on `Ω ∩ ℝ`, solving `∂ₛξ + i ∂ₜξ + C ξ = 0` weakly on `Ω ∩ {0 ≤ im}`
-with the real boundary condition, for a coefficient field `C` locally `Lᵖ` up to the boundary. If
-`ξ` vanishes to infinite order within `{0 ≤ im}` at a point of `Ω ∩ {0 ≤ im}`, possibly on the
-real axis, it vanishes on `Ω ∩ {0 ≤ im}`. -/
+/-- *Unique continuation from a zero of infinite order, up to a real boundary.* Let $`p > 2`, let
+{lean}`Ω` be conjugation invariant with {lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}` preconnected, and let
+{lean}`ξ` be continuous on {lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}` and real on
+$`\Omega \cap \mathbb{R}`, solving $`\partial_s \xi + i \partial_t \xi + C \xi = 0` weakly on
+{lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}` with the real boundary condition, for a coefficient field
+{lean}`C` locally $`L^p` up to the boundary. If {lean}`ξ` vanishes to infinite order within
+{lean}`{z : ℂ | 0 ≤ z.im}` at a point of {lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}`, possibly on the real
+axis, it vanishes on {lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}`. -/
 theorem eqOn_zero_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_forall_isBigO (hp : 2 < p)
     (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (hΩc : IsPreconnected ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
     (hC : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) C)
@@ -167,11 +183,13 @@ theorem eqOn_zero_of_hasWeakConjWirtingerDerivRealBoundaryOn_of_forall_isBigO (h
     (eqOn_zero_of_hasWeakConjWirtingerDerivOn_of_forall_isBigO hp hWc hRC hRc hReq (hW hz₀)
       fun n ↦ isBigO_starSchwarzReflection_sub_pow hz₀.2.out (h₀ n))
 
-/-- **Isolated zeros up to a real boundary.** Let `p > 2`, let `Ω` be conjugation invariant with
-`Ω ∩ {0 ≤ im}` preconnected, and let `ξ` be continuous on `Ω ∩ {0 ≤ im}` and real on `Ω ∩ ℝ`,
-solving `∂ₛξ + i ∂ₜξ + C ξ = 0` weakly on `Ω ∩ {0 ≤ im}` with the real boundary condition, for a
-coefficient field `C` locally `Lᵖ` up to the boundary. If `ξ` is not identically zero on
-`Ω ∩ {0 ≤ im}`, its zeros form a discrete subset of `Ω ∩ {0 ≤ im}`, also near the real axis. -/
+/-- *Isolated zeros up to a real boundary.* Let $`p > 2`, let {lean}`Ω` be conjugation invariant
+with {lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}` preconnected, and let {lean}`ξ` be continuous on
+{lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}` and real on $`\Omega \cap \mathbb{R}`, solving
+$`\partial_s \xi + i \partial_t \xi + C \xi = 0` weakly on {lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}` with
+the real boundary condition, for a coefficient field {lean}`C` locally $`L^p` up to the boundary. If
+{lean}`ξ` is not identically zero on {lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}`, its zeros form a discrete
+subset of {lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}`, also near the real axis. -/
 theorem setOf_ne_zero_mem_codiscreteWithin_of_hasWeakConjWirtingerDerivRealBoundaryOn
     (hp : 2 < p) (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (hΩc : IsPreconnected ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
@@ -188,14 +206,16 @@ theorem setOf_ne_zero_mem_codiscreteWithin_of_hasWeakConjWirtingerDerivRealBound
   filter_upwards [codiscreteWithin_mono hW hR, self_mem_codiscreteWithin _] with z hz hzΩ
   rwa [starSchwarzReflection_of_im_nonneg hzΩ.2.out] at hz
 
-/-- **Positive orders up to a real boundary.** Let `p > 2`, let `Ω` be conjugation invariant with
-`Ω ∩ {0 ≤ im}` preconnected, and let `ξ` be continuous on `Ω ∩ {0 ≤ im}` and real on `Ω ∩ ℝ`,
-solving `∂ₛξ + i ∂ₜξ + C ξ = 0` weakly on `Ω ∩ {0 ≤ im}` with the real boundary condition, for a
-coefficient field `C` locally `Lᵖ` up to the boundary, and not identically zero on
-`Ω ∩ {0 ≤ im}`. At a zero `z₀ ∈ Ω ∩ {0 ≤ im}`, possibly on the real axis, there is a positive
-`m` with `‖ξ z‖` comparable to `‖z - z₀‖ ^ m` for `z` near `z₀` in `{0 ≤ im}`; it is the analytic
-order at `z₀` of the holomorphic factor of every similarity factorization of the reflection of
-`ξ`. -/
+/-- *Positive orders up to a real boundary.* Let $`p > 2`, let {lean}`Ω` be conjugation invariant
+with {lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}` preconnected, and let {lean}`ξ` be continuous on
+{lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}` and real on $`\Omega \cap \mathbb{R}`, solving
+$`\partial_s \xi + i \partial_t \xi + C \xi = 0` weakly on {lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}` with
+the real boundary condition, for a coefficient field {lean}`C` locally $`L^p` up to the boundary,
+and not identically zero on {lean}`(Ω : Set ℂ) ∩ {z | 0 ≤ z.im}`. At a zero
+{lean}`z₀ ∈ (Ω : Set ℂ) ∩ {z | 0 ≤ z.im}`, possibly on the real axis, there is a positive $`m` with
+$`\|\xi z\|` comparable to $`\|z - z_0\|^m` for $`z` near {lean}`z₀` in {lean}`{z : ℂ | 0 ≤ z.im}`;
+it is the analytic order at {lean}`z₀` of the holomorphic factor of every similarity factorization
+of the reflection of {lean}`ξ`. -/
 theorem exists_analyticOrderAt_eq_of_hasWeakConjWirtingerDerivRealBoundaryOn (hp : 2 < p)
     (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (hΩc : IsPreconnected ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
     (hC : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) C)

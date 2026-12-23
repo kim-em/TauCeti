@@ -13,54 +13,65 @@ import TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.HigherOrder.Basi
 import TauCeti.Analysis.Complex.CauchyRiemann.Weak.Invariance
 import TauCeti.Analysis.Sobolev.Local.ChainRule.Higher
 import TauCeti.Data.ENNReal.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interior elliptic bootstrapping for the nonlinear Cauchy–Riemann equation
 
-Let `Ω ⊆ ℂ` be open, write `z = s + i t`, and let `V` be a finite-dimensional real normed space.
-Let `J : ℂ → V → (V →L[ℝ] V)` and `η : ℂ → V → V` be of class `C^ℓ` jointly in `(z, x)` on an
-open set containing the graph of `u`, with `J(z, u z)² = -1`. A weak solution
-`TauCeti.IsWeakCauchyRiemannOn p Ω J η u` of the nonlinear Cauchy–Riemann equation
+Let $`\Omega \subseteq \mathbb{C}` be open, write $`z = s + i t`, and let $`V` be a
+finite-dimensional real normed space. Let
+$`J : \mathbb{C} \to V \to (V \to_{L[\mathbb{R}]} V)` and
+$`\eta : \mathbb{C} \to V \to V` be of class $`C^{\mathcal{l}}` jointly in $`(z, x)` on an open set
+containing the graph of $`u`, with $`J(z, u z)^2 = -1`. A weak solution
+{forward_lean (ns := TauCeti)}`IsWeakCauchyRiemannOn p Ω J η u` of the nonlinear Cauchy–Riemann
+equation
 
-`∂ₛu + J(z, u) ∂ₜu = η(z, u)`
+$`\partial_s u + J(z, u)\, \partial_t u = \eta(z, u)`
 
-with finite `p > 2` gains `ℓ` derivatives: `u ∈ W^{ℓ+1,p}_loc(Ω)`
-(`TauCeti.memWkpLoc_of_isWeakCauchyRiemannOn`). By Morrey's embedding `u` is then of class `C^ℓ`
-on `Ω`, and smooth when `J` and `η` are smooth; this holds for every `p > 2`, including `p = ∞`
-(`TauCeti.contDiffOn_of_isWeakCauchyRiemannOn`). This is the interior case of McDuff–Salamon,
-Theorem B.4.1 and Remark B.4.3, for domain-dependent `J` and inhomogeneous terms, in the planar
-coordinates to which the statement for maps from Riemann surfaces reduces.
+with finite $`p > 2` gains $`\mathcal{l}` derivatives:
+$`u \in W^{\mathcal{l}+1,p}_{\mathrm{loc}}(\Omega)`
+({forward}`TauCeti.memWkpLoc_of_isWeakCauchyRiemannOn`). By Morrey's embedding $`u` is then of class
+$`C^{\mathcal{l}}` on $`\Omega`, and smooth when $`J` and $`\eta` are smooth; this holds for every
+$`p > 2`, including $`p = \infty` ({forward}`TauCeti.contDiffOn_of_isWeakCauchyRiemannOn`). This is
+the interior case of McDuff–Salamon, Theorem B.4.1 and Remark B.4.3, for domain-dependent $`J` and
+inhomogeneous terms, in the planar coordinates to which the statement for maps from Riemann surfaces
+reduces.
 
-The proof freezes the solution in the coefficients. The map `u` solves the linear equation
-`∂ₛu + A ∂ₜu = f` with `A(z) = J(z, u z)` and `f(z) = η(z, u z)`. If `u ∈ W^{m,p}_loc` with
-`1 ≤ m ≤ ℓ`, then `A, f ∈ W^{m,p}_loc` by the composition theorem
-`TauCeti.MemWkpLoc.contDiffOn_comp_graph_succ` (which uses `p > 2` and the continuity of `u`),
-and interior regularity for real Cauchy–Riemann equations with Sobolev coefficients
-(`TauCeti.IsWeakCRSolution.memWkpLoc_succ`, McDuff–Salamon, Proposition B.4.9, with `S = 0` and
-`q = p`) gives `u ∈ W^{m+1,p}_loc`. The linear theory needs an inner product on the target, so a
-finite-dimensional normed `V` is first identified with a Euclidean space.
+The proof freezes the solution in the coefficients. The map $`u` solves the linear equation
+$`\partial_s u + A\, \partial_t u = f` with $`A(z) = J(z, u(z))` and $`f(z) = \eta(z, u z)`. If
+$`u \in W^{m,p}_{\mathrm{loc}}` with $`1 \le m \le \mathcal{l}`, then
+$`A, f \in W^{m,p}_{\mathrm{loc}}` by the composition theorem
+{name}`TauCeti.MemWkpLoc.contDiffOn_comp_graph_succ` (which uses $`p > 2` and the continuity of
+$`u`), and interior regularity for real Cauchy–Riemann equations with Sobolev coefficients
+({name}`TauCeti.IsWeakCRSolution.memWkpLoc_succ`, McDuff–Salamon, Proposition B.4.9, with $`S = 0`
+and $`q = p`) gives $`u \in W^{m+1,p}_{\mathrm{loc}}`. The linear theory needs an inner product on
+the target, so a finite-dimensional normed $`V` is first identified with a Euclidean space.
 
-The exponent `p = ∞` is excluded from the Sobolev conclusion: a `W^{1,∞}` solution for a `C¹`
-structure need not be `W^{2,∞}` (`TauCeti.not_memWkpLoc_two_top_graph_logLogExample`).
+The exponent $`p = \infty` is excluded from the Sobolev conclusion: a $`W^{1,\infty}` solution for a
+$`C^1` structure need not be $`W^{2,\infty}`
+({name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.LogLog.Sobolev")}`TauCeti.not_memWkpLoc_two_top_graph_logLogExample`).
 
 ## Main results
 
-* `TauCeti.IsWeakCauchyRiemannOn.isWeakCRSolution`: a weak solution of the equation with frozen
-  coefficients `∂ₛu + A ∂ₜu = f` is a weak solution of the real Cauchy–Riemann equation with
-  coefficients `(A, DA, 0)`, to which the linear theory applies.
-* `TauCeti.memWkpLoc_of_isWeakCauchyRiemannOn`: a weak solution for `C^ℓ` data and finite
-  `p > 2` lies in `W^{ℓ+1,p}_loc(Ω)`.
-* `TauCeti.contDiffOn_of_isWeakCauchyRiemannOn`: a weak solution for `C^ℓ` data, `ℓ ≤ ∞`, and any
-  `p > 2` is of class `C^ℓ` on `Ω`.
-* `TauCeti.contDiffOn_of_isWeakCauchyRiemannOn_of_sq_eq_neg_one`: for a structure `J` depending
-  only on the target, with `J(u)² = -1` along the image, a weak solution of `∂ₛu + J(u) ∂ₜu = 0` is
-  of class `C^ℓ` when `J` is.
-* `TauCeti.contDiffOn_of_fderiv_apply_I_eq`: a `C¹` solution of `∂ₜu = J(u) ∂ₛu` for such a
-  structure is of class `C^ℓ` when `J` is.
+* {forward}`TauCeti.IsWeakCauchyRiemannOn.isWeakCRSolution`: a weak solution of the equation with
+  frozen coefficients $`\partial_s u + A\, \partial_t u = f` is a weak solution of the real
+  Cauchy–Riemann equation with coefficients $`(A, DA, 0)`, to which the linear theory applies.
+* {forward}`TauCeti.memWkpLoc_of_isWeakCauchyRiemannOn`: a weak solution for $`C^{\mathcal{l}}` data
+  and finite $`p > 2` lies in $`W^{\mathcal{l}+1,p}_{\mathrm{loc}}(\Omega)`.
+* {forward}`TauCeti.contDiffOn_of_isWeakCauchyRiemannOn`: a weak solution for $`C^{\mathcal{l}}`
+  data, $`\mathcal{l} \le \infty`, and any $`p > 2` is of class $`C^{\mathcal{l}}` on $`\Omega`.
+* {forward}`TauCeti.contDiffOn_of_isWeakCauchyRiemannOn_of_sq_eq_neg_one`: for a structure $`J`
+  depending only on the target, with $`J(u)^2 = -1` along the image, a weak solution of
+  $`\partial_s u + J(u)\, \partial_t u = 0` is of class $`C^{\mathcal{l}}` when $`J` is.
+* {forward}`TauCeti.contDiffOn_of_fderiv_apply_I_eq`: a $`C^1` solution of
+  $`\partial_t u = J(u)\, \partial_s u` for such a structure is of class $`C^{\mathcal{l}}` when
+  $`J` is.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4 (Theorem B.4.1, Remark B.4.3 and Proposition B.4.9).
 -/
 
@@ -73,10 +84,11 @@ namespace TauCeti
 
 /-! ### The linear step -/
 
-/-- **The frozen equation as a real Cauchy–Riemann equation.** Let `p ≥ 2` be finite. If `u` solves
-`∂ₛu + A ∂ₜu = f` weakly on `Ω`, with `A ∈ W^{1,p}_loc` of weak derivative `DA` and `f` locally
-`Lᵖ`, then `u` is a weak solution of the real Cauchy–Riemann equation with coefficients
-`(A, DA, 0)` and right side `f`, in the sense of `TauCeti.IsWeakCRSolution`. -/
+/-- *The frozen equation as a real Cauchy–Riemann equation.* Let $`p \ge 2` be finite. If {lean}`u`
+solves $`\partial_s u + A\, \partial_t u = f` weakly on {lean}`Ω`, with
+$`A \in W^{1,p}_{\mathrm{loc}}` of weak derivative {lean}`DA` and {lean}`f` locally $`L^p`, then
+{lean}`u` is a weak solution of the real Cauchy–Riemann equation with coefficients
+{lean}`(A, DA, 0)` and right side {lean}`f`, in the sense of {name}`TauCeti.IsWeakCRSolution`. -/
 theorem IsWeakCauchyRiemannOn.isWeakCRSolution {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {Ω : Opens ℂ} {p : ℝ≥0} (hp : 2 ≤ p)
     {A : ℂ → V →L[ℝ] V} {DA : ℂ → ℂ →L[ℝ] V →L[ℝ] V} {f u : ℂ → V}
@@ -93,8 +105,9 @@ theorem IsWeakCauchyRiemannOn.isWeakCRSolution {V : Type*} [NormedAddCommGroup V
     (hf.locallyIntegrableOn (by exact_mod_cast one_le_two.trans hp)
       Ω.isOpen.isLocallyClosed)).2 (by simpa using hae)
 
-/-- **The linear step on an inner product space.** If `u` solves `∂ₛu + A ∂ₜu = f` weakly on `Ω`
-for `p > 2`, with `A, f ∈ W^{k+1,p}_loc` and `A² = -1`, then `u ∈ W^{k+2,p}_loc`. -/
+/-- *The linear step on an inner product space.* If {lean}`u` solves
+$`\partial_s u + A\, \partial_t u = f` weakly on {lean}`Ω` for $`p > 2`, with
+$`A, f \in W^{k+1,p}_{\mathrm{loc}}` and $`A^2 = -1`, then $`u \in W^{k+2,p}_{\mathrm{loc}}`. -/
 private theorem memWkpLoc_add_two_of_inner {V : Type*} [NormedAddCommGroup V]
     [InnerProductSpace ℝ V] [FiniteDimensional ℝ V] {Ω : Opens ℂ} {p : ℝ≥0} (hp : 2 < p)
     {k : ℕ} {A : ℂ → V →L[ℝ] V} {f u : ℂ → V}
@@ -107,9 +120,10 @@ private theorem memWkpLoc_add_two_of_inner {V : Type*} [NormedAddCommGroup V]
   exact (h.isWeakCRSolution hp.le hc hf.memLpLoc).memWkpLoc_succ hc hp hA2
     (ENNReal.inv_add_inv_lt_one_of_two_lt (by exact_mod_cast hp)) le_rfl hA memWkpLoc_zero_fun hf
 
-/-- **The linear step.** If `u` solves `∂ₛu + A ∂ₜu = f` weakly on `Ω` for `p > 2`, with
-`A, f ∈ W^{k+1,p}_loc` and `A² = -1`, then `u ∈ W^{k+2,p}_loc`. The target is read in a
-Euclidean model, where the linear theory applies. -/
+/-- *The linear step.* If {lean}`u` solves $`\partial_s u + A\, \partial_t u = f` weakly on
+{lean}`Ω` for $`p > 2`, with $`A, f \in W^{k+1,p}_{\mathrm{loc}}` and $`A^2 = -1`, then
+$`u \in W^{k+2,p}_{\mathrm{loc}}`. The target is read in a Euclidean model, where the linear theory
+applies. -/
 private theorem memWkpLoc_add_two {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
     [FiniteDimensional ℝ V] {Ω : Opens ℂ} {p : ℝ≥0} (hp : 2 < p) {k : ℕ}
     {A : ℂ → V →L[ℝ] V} {f u : ℂ → V}
@@ -138,11 +152,12 @@ section Bootstrapping
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
   {Ω : Opens ℂ} {W : Set (ℂ × V)} {J : ℂ → V → V →L[ℝ] V} {η : ℂ → V → V} {u : ℂ → V}
 
-/-- **Interior elliptic bootstrapping** (McDuff–Salamon, Theorem B.4.1 and Remark B.4.3, interior
-case). Let `2 < p < ∞` and `ℓ : ℕ`, and let `J` and `η` be of class `C^ℓ` jointly in `(z, x)` on
-an open set `W` containing the graph of `u` over `Ω`, with `J(z, u z)² = -1` for almost every
-`z ∈ Ω`. A weak solution `u` of `∂ₛu + J(z, u) ∂ₜu = η(z, u)` on `Ω` then lies in
-`W^{ℓ+1,p}_loc(Ω)`. -/
+/-- *Interior elliptic bootstrapping* (McDuff–Salamon, Theorem B.4.1 and Remark B.4.3, interior
+case). Let $`2 < p < \infty` and $`\mathcal{l} : \mathbb{N}`, and let {lean}`J` and {lean}`η` be of
+class $`C^{\mathcal{l}}` jointly in $`(z, x)` on an open set {lean}`W` containing the graph of
+{lean}`u` over {lean}`Ω`, with $`J(z, u z)^2 = -1` for almost every $`z \in \Omega`. A weak solution
+{lean}`u` of $`\partial_s u + J(z, u)\, \partial_t u = \eta(z, u)` on {lean}`Ω` then lies in
+$`W^{\mathcal{l}+1,p}_{\mathrm{loc}}(\Omega)`. -/
 theorem memWkpLoc_of_isWeakCauchyRiemannOn {p : ℝ≥0∞} (hp : 2 < p) (hp' : p ≠ ⊤) {ℓ : ℕ}
     (hW : IsOpen W) (hJ : ContDiffOn ℝ ℓ (fun x : ℂ × V => J x.1 x.2) W)
     (hη : ContDiffOn ℝ ℓ (fun x : ℂ × V => η x.1 x.2) W) (huW : ∀ z ∈ Ω, (z, u z) ∈ W)
@@ -166,11 +181,13 @@ theorem memWkpLoc_of_isWeakCauchyRiemannOn {p : ℝ≥0∞} (hp : 2 < p) (hp' : 
       (hu.contDiffOn_comp_graph_succ hp2 h.continuousOn hW (hJ.of_le hmℓ) huW) hJ2
       (hu.contDiffOn_comp_graph_succ hp2 h.continuousOn hW (hη.of_le hmℓ) huW)
 
-/-- **Interior regularity of weak solutions** (McDuff–Salamon, Remark B.4.3, interior case). Let
-`p > 2`, possibly `p = ∞`, and `ℓ ≤ ∞`, and let `J` and `η` be of class `C^ℓ` jointly in `(z, x)`
-on an open set `W` containing the graph of `u` over `Ω`, with `J(z, u z)² = -1` for almost every
-`z ∈ Ω`. A weak solution `u` of `∂ₛu + J(z, u) ∂ₜu = η(z, u)` on `Ω` is then of class `C^ℓ` on
-`Ω`; in particular it is smooth when `J` and `η` are smooth. -/
+/-- *Interior regularity of weak solutions* (McDuff–Salamon, Remark B.4.3, interior case). Let
+$`p > 2`, possibly $`p = \infty`, and $`\mathcal{l} \le \infty`, and let {lean}`J` and {lean}`η` be
+of class $`C^{\mathcal{l}}` jointly in $`(z, x)` on an open set {lean}`W` containing the graph of
+{lean}`u` over {lean}`Ω`, with $`J(z, u z)^2 = -1` for almost every $`z \in \Omega`. A weak solution
+{lean}`u` of $`\partial_s u + J(z, u)\, \partial_t u = \eta(z, u)` on {lean}`Ω` is then of class
+$`C^{\mathcal{l}}` on {lean}`Ω`; in particular it is smooth when {lean}`J` and {lean}`η` are smooth.
+-/
 theorem contDiffOn_of_isWeakCauchyRiemannOn {p : ℝ≥0∞} (hp : 2 < p) {ℓ : ℕ∞}
     (hW : IsOpen W) (hJ : ContDiffOn ℝ ℓ (fun x : ℂ × V => J x.1 x.2) W)
     (hη : ContDiffOn ℝ ℓ (fun x : ℂ × V => η x.1 x.2) W) (huW : ∀ z ∈ Ω, (z, u z) ∈ W)
@@ -188,11 +205,12 @@ theorem contDiffOn_of_isWeakCauchyRiemannOn {p : ℝ≥0∞} (hp : 2 < p) {ℓ :
   | top => exact contDiffOn_infty.2 fun n => hC n le_top
   | coe n => exact_mod_cast hC n le_rfl
 
-/-- **Regularity of classical solutions.** Let `J` and `η` be of class `C^ℓ`, `ℓ ≤ ∞`, jointly in
-`(z, x)` on an open set `W` containing the graph of `u` over `Ω`, with `J(z, u z)² = -1` on `Ω`
-(stated pointwise, `J(z, u z) (J(z, u z) v) = -v`).
-A map `u` of class `C¹` on `Ω` solving `∂ₛu + J(z, u) ∂ₜu = η(z, u)` pointwise on `Ω` is of class
-`C^ℓ` on `Ω`. -/
+/-- *Regularity of classical solutions.* Let {lean}`J` and {lean}`η` be of class $`C^{\mathcal{l}}`,
+$`\mathcal{l} \le \infty`, jointly in $`(z, x)` on an open set {lean}`W` containing the graph of
+{lean}`u` over {lean}`Ω`, with $`J(z, u z)^2 = -1` on {lean}`Ω` (stated pointwise,
+$`J(z, u(z))(J(z, u(z))(v)) = -v`). A map {lean}`u` of class $`C^1` on {lean}`Ω` solving
+$`\partial_s u + J(z, u)\, \partial_t u = \eta(z, u)` pointwise on {lean}`Ω` is of class
+$`C^{\mathcal{l}}` on {lean}`Ω`. -/
 theorem contDiffOn_of_cauchyRiemann {ℓ : ℕ∞} (hW : IsOpen W)
     (hJ : ContDiffOn ℝ ℓ (fun x : ℂ × V => J x.1 x.2) W)
     (hη : ContDiffOn ℝ ℓ (fun x : ℂ × V => η x.1 x.2) W) (huW : ∀ z ∈ Ω, (z, u z) ∈ W)
@@ -215,10 +233,11 @@ open Set
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Regularity of weak pseudoholomorphic maps.** Let `p > 2` and let `J` be of class `C^ℓ` on
-an open set `W ⊆ V`, as a map into `V →L[ℝ] V`. A weak solution `u` of `∂ₛu + J(u) ∂ₜu = 0` on an
-open set `Ω ⊆ ℂ`, with values in `W` and such that `J(u z)` is a complex structure at every point
-of `Ω`, is of class `C^ℓ` on `Ω`. -/
+/-- *Regularity of weak pseudoholomorphic maps.* Let $`p > 2` and let {lean}`J` be of class
+$`C^{\mathcal{l}}` on an open set $`W \subseteq V`, as a map into {lean}`V →L[ℝ] V`. A weak solution
+{lean}`u` of $`\partial_s u + J(u)\, \partial_t u = 0` on an open set
+$`\Omega \subseteq \mathbb{C}`, with values in {lean}`W` and such that $`J(u(z))` is a complex
+structure at every point of {lean}`Ω`, is of class $`C^{\mathcal{l}}` on {lean}`Ω`. -/
 theorem contDiffOn_of_isWeakCauchyRiemannOn_of_sq_eq_neg_one {p : ℝ≥0∞} (hp : 2 < p)
     {J : V → V →L[ℝ] V} {Ω : Opens ℂ} {W : Set V} {u : ℂ → V} {ℓ : ℕ∞} (hW : IsOpen W)
     (hJ : ContDiffOn ℝ ℓ J W) (huW : MapsTo u Ω W)
@@ -231,10 +250,11 @@ theorem contDiffOn_of_isWeakCauchyRiemannOn_of_sq_eq_neg_one {p : ℝ≥0∞} (h
       ContinuousLinearMap.ext fun v ↦ by simp [hJsq z hz])
     h
 
-/-- **Regularity of `C¹` pseudoholomorphic maps, in the complex coordinate.** Let `J` be of class
-`C^ℓ` on an open set `W ⊆ V`, as a map into `V →L[ℝ] V`. A map `u` of class `C¹` on an open set
-`Ω ⊆ ℂ`, with values in `W`, such that `J(u z)` is a complex structure and
-`∂ₜu = J(u) ∂ₛu` at every point of `Ω`, is of class `C^ℓ` on `Ω`. -/
+/-- *Regularity of $`C^1` pseudoholomorphic maps, in the complex coordinate.* Let {lean}`J` be of
+class $`C^{\mathcal{l}}` on an open set $`W \subseteq V`, as a map into {lean}`V →L[ℝ] V`. A map
+{lean}`u` of class $`C^1` on an open set $`\Omega \subseteq \mathbb{C}`, with values in {lean}`W`,
+such that $`J(u(z))` is a complex structure and $`\partial_t u = J(u)\, \partial_s u` at every point
+of {lean}`Ω`, is of class $`C^{\mathcal{l}}` on {lean}`Ω`. -/
 theorem contDiffOn_of_fderiv_apply_I_eq {J : V → V →L[ℝ] V} {Ω : Set ℂ} {W : Set V}
     {u : ℂ → V} {ℓ : ℕ∞} (hΩ : IsOpen Ω) (hW : IsOpen W) (hJ : ContDiffOn ℝ ℓ J W)
     (hu : ContDiffOn ℝ 1 u Ω) (huW : MapsTo u Ω W)

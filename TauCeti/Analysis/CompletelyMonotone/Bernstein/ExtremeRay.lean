@@ -8,20 +8,22 @@ module
 public import TauCeti.Analysis.CompletelyMonotone.Bernstein.HausdorffBernsteinWidder
 public import TauCeti.MeasureTheory.Measure.Dirac
 
+set_option doc.verso true
+
 /-!
 # Exponential rays of the completely monotone cone
 
-An exponential `t ↦ exp (-p t)` with nonnegative rate `p` cannot be decomposed as a sum of two
-completely monotone functions except by splitting its positive coefficient. The Bernstein
-representation turns such a decomposition into one of a Dirac measure; both summands must then
-be concentrated at the same rate.
+An exponential $`t \mapsto \exp(-p t)` with nonnegative rate $`p` cannot be decomposed as a sum of
+two completely monotone functions except by splitting its positive coefficient. The Bernstein
+representation turns such a decomposition into one of a Dirac measure; both summands must then be
+concentrated at the same rate.
 
 This is the extreme-ray property of the exponential building blocks in Bernstein's theorem.
-The functions are compared on `[0, ∞)`, the domain on which the representation is unique.
+The functions are compared on $`[0, \infty)`, the domain on which the representation is unique.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*,
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_,
   2nd ed., Chapter 1.
 -/
 
@@ -34,8 +36,8 @@ namespace NNReal
 
 open TauCeti
 
-/-- The exponential of rate `p` spans an extreme ray of the cone of completely monotone
-functions on `[0, ∞)`: every positive decomposition splits only its coefficient. -/
+/-- The exponential of rate {lean}`p` spans an extreme ray of the cone of completely monotone
+functions on $`[0, \infty)`: every positive decomposition splits only its coefficient. -/
 theorem exp_neg_mul_extreme_ray {f g : ℝ → ℝ} (p : ℝ≥0)
     (hf : IsContinuousCompletelyMonotoneOnIoi f)
     (hg : IsContinuousCompletelyMonotoneOnIoi g)

@@ -11,42 +11,49 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import TauCeti.Analysis.Analytic.Order
 import TauCeti.Analysis.Complex.DivisorFactorization
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Canonical products over sets of finite rank
 
-For a set `Λ ⊆ ℂ` and a genus `p`, the canonical product
-`Λ.canonicalProduct p z = z ^ δ * ∏' w ∈ Λ \ {0}, E_p (z / w)` has one factor `z` exactly when
-`0 ∈ Λ` (`δ = 1`) and one primary factor `E_p = Complex.weierstrassFactor p` for each nonzero point
-of `Λ`; the factor `z ^ δ` is `Λ.originFactor z`. Its finite partial products
-`Λ.partialCanonicalProduct p s` restrict the primary factors to a finite set `s` of nonzero points.
+For a set $`\Lambda \subseteq \mathbb{C}` and a genus $`p`, the canonical product
+$`\operatorname{canonicalProduct}(\Lambda, p, z) = z^{\delta} \prod_{w \in \Lambda \setminus \{0\}} E_p(z / w)`
+has one factor $`z` exactly when $`0 \in \Lambda` ($`\delta = 1`) and one primary factor $`E_p` =
+{name}`Complex.weierstrassFactor` $`p` for each nonzero point of $`\Lambda`; the factor
+$`z^{\delta}` is {name}`Set.originFactor` of Λ at z. Its finite partial products
+{name}`Set.partialCanonicalProduct` of Λ with genus p over s restrict the primary factors to a
+finite set $`s` of nonzero points.
 
-When `Λ` has rank bound `p` (`Set.HasRankBound`), the partial products converge locally uniformly
-to the canonical product, which is entire, vanishes exactly on `Λ`, and has a simple zero at
-every point of `Λ`: its analytic order is `1` there, its divisor is the indicator of `Λ`, and its
-derivative does not vanish there. It has finite order at most `p + 1`, with the explicit bound
-`‖Λ.canonicalProduct p z‖ ≤ exp (C * (1 + ‖z‖) ^ (p + 1))` for
-`C = 1 + (p + 1) * ∑' w ∈ Λ \ {0}, ‖w‖ ^ -(p + 1)`.
+When $`\Lambda` has rank bound $`p` ({name}`Set.HasRankBound`), the partial products converge
+locally uniformly to the canonical product, which is entire, vanishes exactly on $`\Lambda`, and has
+a simple zero at every point of $`\Lambda`: its analytic order is $`1` there, its divisor is the
+indicator of $`\Lambda`, and its derivative does not vanish there. It has finite order at most
+$`p + 1`, with the explicit bound
+$`\|\operatorname{canonicalProduct}(\Lambda, p, z)\| \le \exp(C (1 + \|z\|)^{p + 1})` for
+$`C = 1 + (p + 1) \sum_{w \in \Lambda \setminus \{0\}} \|w\|^{-(p + 1)}`.
 
-Since `Λ` is a set, each point is a simple zero; the product is independent of any enumeration of
-`Λ`, and the origin contributes its factor once.
+Since $`\Lambda` is a set, each point is a simple zero; the product is independent of any
+enumeration of $`\Lambda`, and the origin contributes its factor once.
 
 ## Main results
 
-* `Set.HasRankBound.tendstoLocallyUniformly_partialCanonicalProduct`: locally uniform convergence
-  of the partial products along the directed family of finite sets of nonzero points.
-* `Set.HasRankBound.differentiable_canonicalProduct`: the canonical product is entire.
-* `Set.HasRankBound.canonicalProduct_eq_zero_iff`: its zeros are exactly the points of `Λ`.
-* `Set.HasRankBound.analyticOrderAt_canonicalProduct`,
-  `Set.HasRankBound.divisor_canonicalProduct`, `Set.HasRankBound.deriv_canonicalProduct_ne_zero`:
-  every zero is simple.
-* `Set.HasRankBound.norm_canonicalProduct_le_exp`: the growth bound of order `p + 1`.
+* {forward}`Set.HasRankBound.tendstoLocallyUniformly_partialCanonicalProduct`: locally uniform
+  convergence of the partial products along the directed family of finite sets of nonzero points.
+* {forward}`Set.HasRankBound.differentiable_canonicalProduct`: the canonical product is entire.
+* {forward}`Set.HasRankBound.canonicalProduct_eq_zero_iff`: its zeros are exactly the points of
+  $`\Lambda`.
+* {forward}`Set.HasRankBound.analyticOrderAt_canonicalProduct`,
+  {forward}`Set.HasRankBound.divisor_canonicalProduct`,
+  {forward}`Set.HasRankBound.deriv_canonicalProduct_ne_zero`: every zero is simple.
+* {forward}`Set.HasRankBound.norm_canonicalProduct_le_exp`: the growth bound of order $`p + 1`.
 
 ## References
 
 * R. Beuzart-Plessis, Y. Liu, W. Zhang, X. Zhu, *Isolation of cuspidal spectrum, with application
-  to the Gan–Gross–Prasad conjecture*, Ann. of Math. (2) **194** (2021), §2.1, Lemma 2.2.
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., McGraw-Hill, 1987, Theorem 15.9.
+  to the Gan–Gross–Prasad conjecture*, Ann. of Math. (2) *194* (2021), §2.1, Lemma 2.2.
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., McGraw-Hill, 1987, Theorem 15.9.
 -/
 
 public section
@@ -56,18 +63,20 @@ open Complex Filter Topology
 namespace Set
 
 open Classical in
-/-- The origin factor of the canonical product over `Λ ⊆ ℂ`: `z` if `0 ∈ Λ`, and `1` otherwise. -/
+/-- The origin factor of the canonical product over $`\Lambda \subseteq \mathbb{C}`: {lean}`z` if
+$`0 \in \Lambda`, and $`1` otherwise. -/
 noncomputable def originFactor (Λ : Set ℂ) (z : ℂ) : ℂ :=
   if (0 : ℂ) ∈ Λ then z else 1
 
-/-- The canonical product of genus `p` over `Λ ⊆ ℂ`: the origin factor `z` if `0 ∈ Λ`, times the
-unordered product of the primary factors `Complex.weierstrassFactor p (z / w)` over the nonzero
-points `w` of `Λ`. -/
+/-- The canonical product of genus {lean}`p` over $`\Lambda \subseteq \mathbb{C}`: the origin factor
+{lean}`z` if $`0 \in \Lambda`, times the unordered product of the primary factors
+{forward_lean}`Complex.weierstrassFactor p (z / w)` over the nonzero points $`w` of {lean}`Λ`. -/
 noncomputable def canonicalProduct (Λ : Set ℂ) (p : ℕ) (z : ℂ) : ℂ :=
   Λ.originFactor z * ∏' w : ↥(Λ \ {0}), weierstrassFactor p (z / w)
 
-/-- The partial canonical product of genus `p` over `Λ ⊆ ℂ` indexed by a finite set `s` of
-nonzero points of `Λ`: the origin factor `z` if `0 ∈ Λ`, times the primary factors over `s`. -/
+/-- The partial canonical product of genus {lean}`p` over $`\Lambda \subseteq \mathbb{C}` indexed by
+a finite set {lean}`s` of nonzero points of {lean}`Λ`: the origin factor {lean}`z` if
+$`0 \in \Lambda`, times the primary factors over {lean}`s`. -/
 noncomputable def partialCanonicalProduct (Λ : Set ℂ) (p : ℕ) (s : Finset ↥(Λ \ {0})) (z : ℂ) :
     ℂ :=
   Λ.originFactor z * ∏ w ∈ s, weierstrassFactor p (z / w)
@@ -80,13 +89,13 @@ theorem originFactor_def [Decidable ((0 : ℂ) ∈ Λ)] (z : ℂ) :
   rw [originFactor]
   congr
 
-/-- The origin factor of a set containing the origin is `z`. -/
+/-- The origin factor of a set containing the origin is {lean}`z`. -/
 @[simp]
 theorem originFactor_of_mem (h0 : (0 : ℂ) ∈ Λ) (z : ℂ) : Λ.originFactor z = z := by
   classical
   simp [originFactor_def, h0]
 
-/-- The origin factor of a set avoiding the origin is `1`. -/
+/-- The origin factor of a set avoiding the origin is $`1`. -/
 @[simp]
 theorem originFactor_of_notMem (h0 : (0 : ℂ) ∉ Λ) (z : ℂ) : Λ.originFactor z = 1 := by
   classical
@@ -103,7 +112,7 @@ theorem differentiable_originFactor : Differentiable ℂ Λ.originFactor := by
 theorem originFactor_ne_zero (hz : z ≠ 0) : Λ.originFactor z ≠ 0 := by
   by_cases h0 : (0 : ℂ) ∈ Λ <;> simp [h0, hz]
 
-/-- The origin factor has norm at most `1 + ‖z‖`. -/
+/-- The origin factor has norm at most $`1 + \|z\|`. -/
 theorem norm_originFactor_le (z : ℂ) : ‖Λ.originFactor z‖ ≤ 1 + ‖z‖ := by
   by_cases h0 : (0 : ℂ) ∈ Λ <;> simp [h0]
 
@@ -128,7 +137,7 @@ theorem partialCanonicalProduct_eq_mul :
       Λ.originFactor z * ∏ w ∈ s, weierstrassFactor p (z / w) :=
   funext fun s ↦ funext (partialCanonicalProduct_def s)
 
-/-- The canonical product over the empty set is the constant `1`, including at the origin. -/
+/-- The canonical product over the empty set is the constant $`1`, including at the origin. -/
 @[simp]
 theorem canonicalProduct_empty : (∅ : Set ℂ).canonicalProduct p = 1 := by
   ext z
@@ -140,8 +149,8 @@ theorem partialCanonicalProduct_empty (z : ℂ) :
     Λ.partialCanonicalProduct p ∅ z = Λ.originFactor z := by
   simp [partialCanonicalProduct_def]
 
-/-- Inserting a nonzero point `w` into the index multiplies the partial canonical product by
-`E_p (z / w)`. -/
+/-- Inserting a nonzero point {lean}`w` into the index multiplies the partial canonical product by
+$`E_p (z / w)`. -/
 @[simp]
 theorem partialCanonicalProduct_insert [DecidableEq ↥(Λ \ {0})] {s : Finset ↥(Λ \ {0})}
     {w : ↥(Λ \ {0})} (hw : w ∉ s) (z : ℂ) :
@@ -190,8 +199,8 @@ theorem canonicalProduct_eq_zero_iff : Λ.canonicalProduct p z = 0 ↔ z ∈ Λ 
       · exact w.property.1
     · exact fun hzΛ ↦ Or.inr ⟨⟨z, hzΛ, hz⟩, hz, rfl⟩
 
-/-- **Simple zeros of canonical products.** The analytic order of the canonical product over a
-rank-bounded set is `1` at its points and `0` elsewhere. -/
+/-- *Simple zeros of canonical products.* The analytic order of the canonical product over a
+rank-bounded set is $`1` at its points and $`0` elsewhere. -/
 theorem analyticOrderAt_canonicalProduct [Decidable (z ∈ Λ)] :
     analyticOrderAt (Λ.canonicalProduct p) z = if z ∈ Λ then 1 else 0 := by
   have hΨ := Differentiable.analyticAt h.differentiable_canonicalProduct z
@@ -234,10 +243,10 @@ theorem deriv_canonicalProduct_ne_zero (hz : z ∈ Λ) : deriv (Λ.canonicalProd
   rw [← hΨ.analyticOrderAt_sub_eq_one_iff_deriv_ne_zero, h.canonicalProduct_eq_zero_iff.mpr hz]
   simpa [hz] using h.analyticOrderAt_canonicalProduct (z := z)
 
-/-- **Growth of canonical products of finite rank.** If `Λ` has rank bound `p`, its canonical
-product of genus `p` has order at most `p + 1`:
-`‖Λ.canonicalProduct p z‖ ≤ exp (C * (1 + ‖z‖) ^ (p + 1))` with
-`C = 1 + (p + 1) * ∑' w ∈ Λ \ {0}, ‖w‖ ^ -(p + 1)`. -/
+/-- *Growth of canonical products of finite rank.* If {lean}`Λ` has rank bound {lean}`p`, its
+canonical product of genus {lean}`p` has order at most $`p + 1`:
+$`\|\operatorname{canonicalProduct}(\Lambda, p, z)\| \le \exp(C (1 + \|z\|)^{p + 1})` with
+$`C = 1 + (p + 1) \sum_{w \in \Lambda \setminus \{0\}} \|w\|^{-(p + 1)}`. -/
 theorem norm_canonicalProduct_le_exp (z : ℂ) :
     ‖Λ.canonicalProduct p z‖ ≤
       Real.exp ((1 + (p + 1) * ∑' w : ↥(Λ \ {0}), (‖(w : ℂ)‖ ^ (p + 1))⁻¹) *

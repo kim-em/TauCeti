@@ -24,102 +24,120 @@ import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.MeasureTheory.Function.RankOne
 import TauCeti.Topology.Algebra.Module.Equiv.RestrictScalars
 import Mathlib.Analysis.Calculus.FDeriv.Measurable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The similarity principle for linear Cauchy–Riemann equations
 
-Let `V` be a finite-dimensional complex normed space, `Ω ⊆ ℂ` open, and `ξ : ℂ → V` a
-continuous map on `Ω` solving the linear Cauchy–Riemann equation
+Let $`V` be a finite-dimensional complex normed space, $`\Omega \subseteq \mathbb{C}` open, and
+$`\xi : \mathbb{C} \to V` a continuous map on $`\Omega` solving the linear Cauchy–Riemann equation
 
-`∂ₛξ + i ∂ₜξ + C ξ = 0`
+$`\partial_s \xi + i \partial_t \xi + C \xi = 0`
 
-on `Ω` distributionally, in the coordinate `z = s + i t`, for a field `C` of *real*-linear
-endomorphisms of `V` which is locally `Lᵖ` for some `p > 2`. With `bar∂ = (∂ₛ + i ∂ₜ)/2` the
-equation reads `bar∂ξ = ½ (-C ξ)`, in the sense of `TauCeti.HasWeakConjWirtingerDerivOn`; for a
-weak solution of `TauCeti.IsWeakLinearCauchyRiemannOn` with the constant structure `i` this is
-`TauCeti.IsWeakCauchyRiemannOn.hasWeakConjWirtingerDerivOn`. The **similarity principle** says
-that near every point `z₀ ∈ Ω` the solution factors as `ξ = Φ σ` with `Φ` a continuous family of
-invertible complex-linear maps and `σ` holomorphic
-(`TauCeti.exists_similarity_of_hasWeakConjWirtingerDerivOn`). In particular `ξ` has a similarity
-factorization in the sense of `TauCeti.HasSimilarityFactorizationAt` at every point of `Ω`
-(`TauCeti.hasSimilarityFactorizationAt_of_hasWeakConjWirtingerDerivOn`), so it inherits the zero
-structure of a holomorphic map: unique continuation from a zero of infinite order
-(`TauCeti.eqOn_zero_of_hasWeakConjWirtingerDerivOn_of_forall_isBigO`) and isolated zeros
-(`TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_hasWeakConjWirtingerDerivOn`). Some
-integrability of `C` is needed: `TauCeti.Analysis.Complex.Wirtinger.Similarity.Examples` has a
-smooth solution vanishing to infinite order, and nowhere else, whose coefficient is locally `Lᵖ`
-for no `p ≥ 1`.
+on $`\Omega` distributionally, in the coordinate $`z = s + i t`, for a field $`C` of _real_-linear
+endomorphisms of $`V` which is locally $`L^p` for some $`p > 2`. With
+$`\bar\partial = (\partial_s + i \partial_t)/2` the equation reads
+$`\bar\partial \xi = \tfrac{1}{2} (-C \xi)`, in the sense of
+{name}`TauCeti.HasWeakConjWirtingerDerivOn`; for a weak solution of
+{name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.Weak")}`TauCeti.IsWeakLinearCauchyRiemannOn`
+with the constant structure $`i` this is
+{name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.Weak.Comparison")}`TauCeti.IsWeakCauchyRiemannOn.hasWeakConjWirtingerDerivOn`.
+The *similarity principle* says that near every point $`z_0 \in \Omega` the solution factors as
+$`\xi = \Phi \sigma` with $`\Phi` a continuous family of invertible complex-linear maps and
+$`\sigma` holomorphic ({forward}`TauCeti.exists_similarity_of_hasWeakConjWirtingerDerivOn`). In
+particular $`\xi` has a similarity factorization in the sense of
+{name}`TauCeti.HasSimilarityFactorizationAt` at every point of $`\Omega`
+({forward}`TauCeti.hasSimilarityFactorizationAt_of_hasWeakConjWirtingerDerivOn`), so it inherits the
+zero structure of a holomorphic map: unique continuation from a zero of infinite order
+({forward}`TauCeti.eqOn_zero_of_hasWeakConjWirtingerDerivOn_of_forall_isBigO`) and isolated zeros
+({forward}`TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_hasWeakConjWirtingerDerivOn`). Some
+integrability of $`C` is needed:
+{module -checked}`TauCeti.Analysis.Complex.Wirtinger.Similarity.Examples` has a smooth solution
+vanishing to infinite order, and nowhere else, whose coefficient is locally $`L^p` for no
+$`p \ge 1`.
 
-Classical solutions, of class `C¹` with a measurable, locally bounded coefficient, are the special
-case `p = ∞` (`TauCeti.exists_similarity_of_contDiffOn` and its consequences). A `C¹` map
-satisfying only the differential inequality `‖∂ₛη + i ∂ₜη‖ ≤ M ‖η‖`, with `M` locally bounded
-above, is such a solution for a rank-one coefficient, and so factors too
-(`TauCeti.hasSimilarityFactorizationAt_of_norm_le`).
+Classical solutions, of class $`C^1` with a measurable, locally bounded coefficient, are the special
+case $`p = \infty` ({forward}`TauCeti.exists_similarity_of_contDiffOn` and its consequences). A
+$`C^1` map satisfying only the differential inequality
+$`\|\partial_s \eta + i \partial_t \eta\| \le M \|\eta\|`, with $`M` locally bounded above, is such
+a solution for a rank-one coefficient, and so factors too
+({forward}`TauCeti.hasSimilarityFactorizationAt_of_norm_le`).
 
-A scalar function need not be given with its equation: a `C¹` function `f : ℂ → ℂ` with
-`‖\bar∂ f‖ ≤ K ‖f‖` for a locally bounded `K` solves `\bar∂ f = a f` for the bounded coefficient
-`a = \bar∂ f / f`, extended by `0` at the zeros of `f`, so its zeros are isolated as well unless it
-vanishes identically (`TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_norm_conjWirtingerDeriv_le`).
+A scalar function need not be given with its equation: a $`C^1` function
+$`f : \mathbb{C} \to \mathbb{C}` with $`\|\bar\partial f\| \le K \|f\|` for a locally bounded $`K`
+solves $`\bar\partial f = a f` for the bounded coefficient $`a = \bar\partial f / f`, extended by
+$`0` at the zeros of $`f`, so its zeros are isolated as well unless it vanishes identically
+({forward}`TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_norm_conjWirtingerDeriv_le`).
 
-The coefficient `C` need not commute with `i`, and a solution is in general not holomorphic.
-The proof follows Carleman's argument as presented by McDuff and Salamon, after transporting the
-equation along a complex-linear equivalence of `V` with a Euclidean space, whose inner product is
-used only in the next step. First the real-linear term `C ξ` is absorbed into a complex-linear
-coefficient depending on `ξ`: the rank-one map `D w = ‖ξ‖⁻² ⟪ξ, w⟫ C ξ`
-(`TauCeti.rankOneDivNormSq`) is complex-linear, satisfies `D ξ = C ξ` and `‖D‖ ≤ ‖C‖`, and is
-merely measurable, since it jumps at the zeros of `ξ`. Then the Cauchy integral equation
-`Ψ = 1 + T (½ Ψ D)`, for the Cauchy transform `T` inverting `bar∂`, is solved on a small closed
-disc by the contraction mapping theorem in the continuous maps on the disc. For `p > 2` the
-Cauchy transform maps `Lᵖ` data on a disc to continuous maps, with a sup bound by the `Lᵖ` norm
-(`TauCeti.norm_cauchyTransform_le`, `TauCeti.continuous_cauchyTransform_of_memLp`), and the `Lᵖ`
-norm of `C` on a disc tends to `0` with its radius, which makes the map a contraction. Its
-solution `Ψ` is continuous, close to `1` and hence invertible, and has weak derivative
-`bar∂Ψ = ½ Ψ D`. The Leibniz rule for `bar∂` (`TauCeti.HasWeakConjWirtingerDerivOn.clm_apply`)
-then gives `bar∂ (Ψ ξ) = Ψ (bar∂ξ + ½ D ξ) = Ψ (bar∂ξ + ½ C ξ) = 0` weakly, so `σ = Ψ ξ` is
-holomorphic by Weyl's lemma, and `ξ = Ψ⁻¹ σ`. For finite `p` the Calderón–Zygmund inequality
-(`TauCeti.memWkpLoc_one_cauchyTransform_of_memLp_of_finiteDimensional`) puts `Ψ`, and with it `Ψ⁻¹`
-(`TauCeti.MemWkpLoc.ring_inverse`), in `W^{1,p}_loc`.
+The coefficient $`C` need not commute with $`i`, and a solution is in general not holomorphic. The
+proof follows Carleman's argument as presented by McDuff and Salamon, after transporting the
+equation along a complex-linear equivalence of $`V` with a Euclidean space, whose inner product is
+used only in the next step. First the real-linear term $`C \xi` is absorbed into a complex-linear
+coefficient depending on $`\xi`: the rank-one map $`D w = \|\xi\|^{-2} \langle \xi, w \rangle C \xi`
+({name}`TauCeti.rankOneDivNormSq`) is complex-linear, satisfies $`D \xi = C \xi` and
+$`\|D\| \le \|C\|`, and is merely measurable, since it jumps at the zeros of $`\xi`. Then the Cauchy
+integral equation $`\Psi = 1 + T(\tfrac{1}{2} \Psi D)`, for the Cauchy transform $`T` inverting
+$`\bar\partial`, is solved on a small closed disc by the contraction mapping theorem in the
+continuous maps on the disc. For $`p > 2` the Cauchy transform maps $`L^p` data on a disc to
+continuous maps, with a sup bound by the $`L^p` norm ({name}`TauCeti.norm_cauchyTransform_le`,
+{name}`TauCeti.continuous_cauchyTransform_of_memLp`), and the $`L^p` norm of $`C` on a disc tends to
+$`0` with its radius, which makes the map a contraction. Its solution $`\Psi` is continuous, close
+to $`1` and hence invertible, and has weak derivative $`\bar\partial \Psi = \tfrac{1}{2} \Psi D`.
+The Leibniz rule for $`\bar\partial` ({name}`TauCeti.HasWeakConjWirtingerDerivOn.clm_apply`) then
+gives
+$`\bar\partial (\Psi \xi) = \Psi (\bar\partial \xi + \tfrac{1}{2} D \xi) = \Psi (\bar\partial \xi + \tfrac{1}{2} C \xi) = 0`
+weakly, so $`\sigma = \Psi \xi` is holomorphic by Weyl's lemma, and $`\xi = \Psi^{-1} \sigma`. For
+finite $`p` the Calderón–Zygmund inequality
+({name}`TauCeti.memWkpLoc_one_cauchyTransform_of_memLp_of_finiteDimensional`) puts $`\Psi`, and with
+it $`\Psi^{-1}` ({name}`TauCeti.MemWkpLoc.ring_inverse`), in $`W^{1,p}_{\mathrm{loc}}`.
 
 ## Main results
 
-* `TauCeti.exists_eq_two_inv_smul_one_add_cauchyTransform_comp_of_memLp`: the Cauchy integral
-  equation `g = ½ (1 + T g) D` on a closed disc, for a coefficient `D` that is `Lᵖ` on the disc
-  with small norm.
-* `TauCeti.exists_similarity_of_hasWeakConjWirtingerDerivOn`: the local factorization `ξ = Φ σ`
-  on a disc, for continuous weak solutions with locally `Lᵖ` coefficient, `p > 2`.
-* `TauCeti.exists_similarity_of_hasWeakConjWirtingerDerivOn_of_ne_top`: for finite `p`, the factor
-  `Φ` is moreover of class `W^{1,p}_loc`.
-* `TauCeti.hasSimilarityFactorizationAt_of_hasWeakConjWirtingerDerivOn`: the factorization in the
-  form consumed by `TauCeti.Analysis.Complex.CauchyRiemann.UniqueContinuation`.
-* `TauCeti.eqOn_zero_of_hasWeakConjWirtingerDerivOn_of_forall_isBigO`: unique continuation from a
-  zero of infinite order.
-* `TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_hasWeakConjWirtingerDerivOn`: a solution that is
-  not identically zero on a connected open set has isolated zeros.
-* `TauCeti.exists_analyticOrderAt_eq_of_hasWeakConjWirtingerDerivOn`: each zero of such a
-  solution has a finite positive order `m`, with `‖ξ z‖ ≍ ‖z - z₀‖ ^ m` near it.
-* `TauCeti.exists_similarity_of_contDiffOn`, `TauCeti.hasSimilarityFactorizationAt_of_contDiffOn`,
-  `TauCeti.eqOn_zero_of_contDiffOn_of_forall_isBigO` and
-  `TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_contDiffOn`: the same for classical solutions.
-* `TauCeti.hasSimilarityFactorizationAt_of_norm_le`: the factorization for a classical solution
-  of the differential inequality `‖∂ₛη + i ∂ₜη‖ ≤ M ‖η‖` with `M` locally bounded above.
-* `TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_norm_conjWirtingerDeriv_le`: isolated zeros of a
-  scalar `C¹` function satisfying `‖\bar∂ f‖ ≤ K ‖f‖` that is not identically zero on a connected
-  open set.
-* `TauCeti.exists_similarity_of_norm_le`: the disc form of the factorization under the
-  differential inequality, with `Φ` complex-linear.
-* `TauCeti.exists_eventually_eq_mul_of_norm_le`,
-  `TauCeti.exists_eventually_eq_mul_of_norm_conjWirtingerDeriv_le`: a scalar `C¹` function
-  satisfying `‖∂ₛf + i ∂ₜf‖ ≤ M ‖f‖`, or `‖\bar∂ f‖ ≤ K ‖f‖`, is, near each point, a holomorphic
-  function times a continuous nonvanishing complex factor, through
-  `TauCeti.exists_eventually_eq_mul_of_eventually_eq_clm_apply`, which reads a scalar factorization
-  near a point as such a product.
+* {forward}`TauCeti.exists_eq_two_inv_smul_one_add_cauchyTransform_comp_of_memLp`: the Cauchy
+  integral equation $`g = \tfrac{1}{2} (1 + T g) D` on a closed disc, for a coefficient $`D` that is
+  $`L^p` on the disc with small norm.
+* {forward}`TauCeti.exists_similarity_of_hasWeakConjWirtingerDerivOn`: the local factorization
+  $`\xi = \Phi \sigma` on a disc, for continuous weak solutions with locally $`L^p` coefficient,
+  $`p > 2`.
+* {forward}`TauCeti.exists_similarity_of_hasWeakConjWirtingerDerivOn_of_ne_top`: for finite $`p`,
+  the factor $`\Phi` is moreover of class $`W^{1,p}_{\mathrm{loc}}`.
+* {forward}`TauCeti.hasSimilarityFactorizationAt_of_hasWeakConjWirtingerDerivOn`: the factorization
+  in the form consumed by {module}`TauCeti.Analysis.Complex.CauchyRiemann.UniqueContinuation`.
+* {forward}`TauCeti.eqOn_zero_of_hasWeakConjWirtingerDerivOn_of_forall_isBigO`: unique continuation
+  from a zero of infinite order.
+* {forward}`TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_hasWeakConjWirtingerDerivOn`: a solution
+  that is not identically zero on a connected open set has isolated zeros.
+* {forward}`TauCeti.exists_analyticOrderAt_eq_of_hasWeakConjWirtingerDerivOn`: each zero of such a
+  solution has a finite positive order $`m`, with $`\|\xi(z)\| \asymp \|z - z_0\|^m` near it.
+* {forward}`TauCeti.exists_similarity_of_contDiffOn`,
+  {forward}`TauCeti.hasSimilarityFactorizationAt_of_contDiffOn`,
+  {forward}`TauCeti.eqOn_zero_of_contDiffOn_of_forall_isBigO` and
+  {forward}`TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_contDiffOn`: the same for classical
+  solutions.
+* {forward}`TauCeti.hasSimilarityFactorizationAt_of_norm_le`: the factorization for a classical
+  solution of the differential inequality $`\|\partial_s \eta + i \partial_t \eta\| \le M \|\eta\|`
+  with $`M` locally bounded above.
+* {forward}`TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_norm_conjWirtingerDeriv_le`: isolated
+  zeros of a scalar $`C^1` function satisfying $`\|\bar\partial f\| \le K \|f\|` that is not
+  identically zero on a connected open set.
+* {forward}`TauCeti.exists_similarity_of_norm_le`: the disc form of the factorization under the
+  differential inequality, with $`\Phi` complex-linear.
+* {forward}`TauCeti.exists_eventually_eq_mul_of_norm_le`,
+  {forward}`TauCeti.exists_eventually_eq_mul_of_norm_conjWirtingerDeriv_le`: a scalar $`C^1`
+  function satisfying $`\|\partial_s f + i \partial_t f\| \le M \|f\|`, or
+  $`\|\bar\partial f\| \le K \|f\|`, is, near each point, a holomorphic function times a continuous
+  nonvanishing complex factor, through
+  {forward}`TauCeti.exists_eventually_eq_mul_of_eventually_eq_clm_apply`, which reads a scalar
+  factorization near a point as such a product.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem 2.3.5 (the Carleman similarity principle) and its proof.
 * T. Carleman, *Sur les systèmes linéaires aux dérivées partielles du premier ordre à deux
-  variables*, C. R. Acad. Sci. Paris **197** (1933), 471–474.
+  variables*, C. R. Acad. Sci. Paris *197* (1933), 471–474.
 -/
 
 public noncomputable section
@@ -135,8 +153,8 @@ section CauchyEquation
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- The source term `½ Ψ D` of the Cauchy integral equation, for `Ψ` given on the closed disc
-and extended by `0`. -/
+/-- The source term $`\tfrac{1}{2} \Psi D` of the Cauchy integral equation, for {lean}`Ψ` given on
+the closed disc and extended by $`0`. -/
 private def cauchySource {c : ℂ} {r : ℝ} (D : ℂ → E →L[ℂ] E)
     (Ψ : C(closedBall c r, E →L[ℂ] E)) (z : ℂ) : E →L[ℂ] E :=
   (2 : ℂ)⁻¹ • (extend Subtype.val Ψ 0 z).comp (D z)
@@ -190,7 +208,8 @@ private theorem aestronglyMeasurable_cauchySource {c : ℂ} {r : ℝ} {D : ℂ �
   exact ((ContinuousLinearMap.compL ℂ E E E).aestronglyMeasurable_comp₂
     (he.aestronglyMeasurable measurableSet_closedBall) hD).const_smul (2 : ℂ)⁻¹
 
-/-- The source is `Lᵖ` with `‖½ Ψ D‖_p ≤ ½ ‖Ψ‖ ‖D‖_p`, the `Lᵖ` norm of `D` taken on the disc. -/
+/-- The source is $`L^p` with $`\|\tfrac{1}{2} \Psi D\|_p \le \tfrac{1}{2} \|\Psi\| \|D\|_p`, the
+$`L^p` norm of {lean}`D` taken on the disc. -/
 private theorem memLp_cauchySource {c : ℂ} {r : ℝ} {p : ℝ≥0∞} {D : ℂ → E →L[ℂ] E}
     (hD : MemLp D p (volume.restrict (closedBall c r))) (Ψ : C(closedBall c r, E →L[ℂ] E)) :
     MemLp (cauchySource D Ψ) p volume ∧ (eLpNorm (cauchySource D Ψ) p volume).toReal ≤
@@ -214,8 +233,9 @@ private theorem memLp_cauchySource {c : ℂ} {r : ℝ} {p : ℝ≥0∞} {D : ℂ
   simpa only [ENNReal.toReal_mul, ENNReal.toReal_ofReal (by positivity : 0 ≤ 2⁻¹ * ‖Ψ‖)] using
     ENNReal.toReal_mono hfin hle
 
-/-- On the disc, the Cauchy transform of the source `½ Ψ D` is at most `‖Ψ‖ / 4`, when `K` bounds
-the Cauchy transform there by `K` times the `Lᵖ` norm and `K ‖D‖_p ≤ 1/2`. -/
+/-- On the disc, the Cauchy transform of the source $`\tfrac{1}{2} \Psi D` is at most
+$`\|\Psi\| / 4`, when {lean}`K` bounds the Cauchy transform there by {lean}`K` times the $`L^p` norm
+and $`K \|D\|_p \le 1/2`. -/
 private theorem norm_cauchyTransform_cauchySource_le {D : ℂ → E →L[ℂ] E} {c : ℂ} {r K : ℝ}
     {p : ℝ≥0∞} (hK : 0 ≤ K)
     (hT : ∀ f : ℂ → E →L[ℂ] E, MemLp f p volume → support f ⊆ closedBall c r →
@@ -234,7 +254,7 @@ private theorem norm_cauchyTransform_cauchySource_le {D : ℂ → E →L[ℂ] E}
     _ ≤ 2⁻¹ * ‖Ψ‖ * 2⁻¹ := by gcongr
     _ = 4⁻¹ * ‖Ψ‖ := by ring
 
-/-- The Cauchy transform of the source `½ Ψ D` is linear in `Ψ`. -/
+/-- The Cauchy transform of the source $`\tfrac{1}{2} \Psi D` is linear in {lean}`Ψ`. -/
 private theorem cauchyTransform_cauchySource_sub {D : ℂ → E →L[ℂ] E} {c : ℂ} {r : ℝ}
     {p q : ℝ≥0∞} [p.HolderConjugate q] (hq : q < 2)
     (hD : MemLp D p (volume.restrict (closedBall c r))) (Ψ Ψ' : C(closedBall c r, E →L[ℂ] E)) :
@@ -244,14 +264,15 @@ private theorem cauchyTransform_cauchySource_sub {D : ℂ → E →L[ℂ] E} {c 
     (support_cauchySource_subset D Ψ) (memLp_cauchySource hD Ψ').1
     (support_cauchySource_subset D Ψ')]
 
-/-- **The Cauchy integral equation of the similarity principle.** Let `p` be conjugate to some
-`q < 2`, so `p > 2`, and let `K` bound the Cauchy transform on the closed disc of radius `r`
-about `c` of data supported in it, by `K` times their `Lᵖ` norm. If a measurable field `D` of
-complex-linear maps has `K ‖D‖_p ≤ 1/2` on the disc, there is `g ∈ Lᵖ`, vanishing off the disc,
-whose Cauchy transform is continuous and satisfies `g = ½ (1 + T g) D` on the disc, with
-`‖T g‖ < 1` there. So `Ψ = 1 + T g` is a continuous family of invertible maps on the disc solving
-`bar∂Ψ = ½ Ψ D`. It is the fixed point of the contraction `Ψ ↦ 1 + T (½ Ψ D)` of the continuous
-maps on the disc. -/
+/-- *The Cauchy integral equation of the similarity principle.* Let {lean}`p` be conjugate to some
+$`q < 2`, so $`p > 2`, and let {lean}`K` bound the Cauchy transform on the closed disc of radius
+{lean}`r` about {lean}`c` of data supported in it, by {lean}`K` times their $`L^p` norm. If a
+measurable field {lean}`D` of complex-linear maps has $`K \|D\|_p \le 1/2` on the disc, there is
+$`g \in L^p`, vanishing off the disc, whose Cauchy transform is continuous and satisfies
+$`g = \tfrac{1}{2} (1 + T g) D` on the disc, with $`\|T g\| < 1` there. So $`\Psi = 1 + T g` is a
+continuous family of invertible maps on the disc solving $`\bar\partial \Psi = \tfrac{1}{2} \Psi D`.
+It is the fixed point of the contraction $`\Psi \mapsto 1 + T(\tfrac{1}{2} \Psi D)` of the
+continuous maps on the disc. -/
 theorem exists_eq_two_inv_smul_one_add_cauchyTransform_comp_of_memLp [CompleteSpace E]
     {D : ℂ → E →L[ℂ] E} {c : ℂ} {r K : ℝ} {p q : ℝ≥0∞} [p.HolderConjugate q] (hq : q < 2)
     (hK : 0 ≤ K)
@@ -298,8 +319,8 @@ theorem exists_eq_two_inv_smul_one_add_cauchyTransform_comp_of_memLp [CompleteSp
       _ ≤ 4⁻¹ * (4 / 3) := by gcongr
       _ < 1 := by norm_num
 
-/-- A locally `Lᵖ` complex-linear coefficient has an invertible integrating factor
-`1 + T g` near every point, where `T` is the Cauchy transform. This local version of the
+/-- A locally $`L^p` complex-linear coefficient has an invertible integrating factor
+$`1 + T g` near every point, where $`T` is the Cauchy transform. This local version of the
 Cauchy integral equation shrinks the disc until the coefficient has small enough norm. -/
 theorem exists_closedBall_cauchyTransform_eq_of_memLpLoc [CompleteSpace E] {Ω : Opens ℂ}
     {D : ℂ → E →L[ℂ] E} {p : ℝ≥0∞} (hp : 2 < p) (hp_top : p ≠ ⊤)
@@ -343,11 +364,11 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
 
 /-! ### The similarity principle -/
 
-/-- **The Cauchy integral equation near a point.** For a finite exponent `p > 2`, a locally `Lᵖ`
-coefficient `C` and a continuous `ξ` on `Ω`, every point `z₀ ∈ Ω` is the centre of a closed disc
-in `Ω` carrying a solution `g ∈ Lᵖ`, vanishing off the disc, of `g = ½ (1 + T g) D` with `T g`
-continuous and of norm less than `1` on the disc, where `D = ‖ξ‖⁻² ⟪ξ, ·⟫ C ξ` agrees with `C`
-along `ξ`. -/
+/-- *The Cauchy integral equation near a point.* For a finite exponent $`p > 2`, a locally $`L^p`
+coefficient {lean}`C` and a continuous {lean}`ξ` on {lean}`Ω`, every point $`z_0 \in \Omega` is the
+centre of a closed disc in {lean}`Ω` carrying a solution $`g \in L^p`, vanishing off the disc, of
+$`g = \tfrac{1}{2} (1 + T g) D` with $`T g` continuous and of norm less than $`1` on the disc, where
+$`D = \|\xi\|^{-2} \langle \xi, \cdot \rangle C \xi` agrees with {lean}`C` along {lean}`ξ`. -/
 private theorem exists_closedBall_cauchyTransform_eq [FiniteDimensional ℂ E] {Ω : Opens ℂ}
     {ξ : ℂ → E} {C : ℂ → E →L[ℝ] E} {p : ℝ≥0∞} (hp : 2 < p) (hp_top : p ≠ ⊤)
     (hC : MemLpLoc p Ω C) (hξ : ContinuousOn ξ Ω) {z₀ : ℂ} (hz₀ : z₀ ∈ Ω) :
@@ -364,8 +385,9 @@ private theorem exists_closedBall_cauchyTransform_eq [FiniteDimensional ℂ E] {
       ((hξ.mono hKΩ).aestronglyMeasurable hK.isClosed.measurableSet)
   exact exists_closedBall_cauchyTransform_eq_of_memLpLoc hp hp_top hD hz₀
 
-/-- The value of `bar∂ (Ψ ξ)` vanishes where `bar∂ξ = ½ (-C ξ)` and `bar∂Ψ = ½ Ψ D`, for
-`Ψ = 1 + T` and `D ξ = C ξ`. -/
+/-- The value of $`\bar\partial (\Psi \xi)` vanishes where
+$`\bar\partial \xi = \tfrac{1}{2} (-C \xi)` and $`\bar\partial \Psi = \tfrac{1}{2} \Psi D`, for
+$`\Psi = 1 + T` and $`D \xi = C \xi`. -/
 private theorem add_add_eq_zero {C : E →L[ℝ] E} {T G D : E →L[ℂ] E} {x : E}
     (hG : G = (2 : ℂ)⁻¹ • (1 + T).comp D) (hD : D x = C x) :
     (2 : ℂ)⁻¹ • -C x + (G x + T ((2 : ℂ)⁻¹ • -C x)) = 0 := by
@@ -374,11 +396,13 @@ private theorem add_add_eq_zero {C : E →L[ℝ] E} {T G D : E →L[ℂ] E} {x :
     map_smul, map_neg]
   module
 
-/-- **The integrating factor.** Let `ξ` be continuous on `Ω` with `bar∂ξ = ½ (-C ξ)`, for `C`
-locally `Lᵖ`, `p > 2`, and let `g ∈ Lᵖ`, vanishing off a closed disc in `Ω`, solve
-`g = ½ (1 + T g) D` on the disc, with `T g` continuous and `D ξ = C ξ`. Then `(1 + T g) ξ` is
-holomorphic on the open disc: by the Leibniz rule its `bar∂` is
-`(1 + T g) (bar∂ξ) + g ξ = (1 + T g) (½ (-C ξ) + ½ D ξ) = 0`. -/
+/-- *The integrating factor.* Let {lean}`ξ` be continuous on {lean}`Ω` with
+$`\bar\partial \xi = \tfrac{1}{2} (-C \xi)`, for {lean}`C` locally $`L^p`, $`p > 2`, and let
+$`g \in L^p`, vanishing off a closed disc in {lean}`Ω`, solve $`g = \tfrac{1}{2} (1 + T g) D` on the
+disc, with $`T g` continuous and $`D \xi = C \xi`. Then $`(1 + T g) \xi` is holomorphic on the open
+disc: by the Leibniz rule its $`\bar\partial` is
+$`(1 + T g)(\bar\partial \xi) + g \xi = (1 + T g)(\tfrac{1}{2} (-C \xi) + \tfrac{1}{2} D \xi) = 0`.
+-/
 private theorem differentiableOn_one_add_cauchyTransform_apply [FiniteDimensional ℂ E]
     {Ω : Opens ℂ} {ξ : ℂ → E} {C : ℂ → E →L[ℝ] E} {p : ℝ≥0∞} (hp : 2 < p)
     (hC : MemLpLoc p Ω C) (hξ : ContinuousOn ξ Ω)
@@ -415,9 +439,9 @@ private theorem differentiableOn_one_add_cauchyTransform_apply [FiniteDimensiona
   rw [hσ] at hw0
   exact hw0.differentiableOn ((continuous_const.add hTg).continuousOn.clm_apply (hξ.mono hBΩ))
 
-/-- **The similarity principle** on a complex inner product space, for a continuous weak solution
-with locally `Lᵖ` coefficient, `2 < p < ∞`: the factorization on a disc, with `Φ` of class
-`W^{1,p}_loc`. -/
+/-- *The similarity principle* on a complex inner product space, for a continuous weak solution with
+locally $`L^p` coefficient, $`2 < p < \infty`: the factorization on a disc, with $`\Phi` of class
+$`W^{1,p}_{\mathrm{loc}}`. -/
 private theorem exists_similarity_of_innerProductSpace [FiniteDimensional ℂ E] {Ω : Opens ℂ}
     {ξ : ℂ → E} {C : ℂ → E →L[ℝ] E} {p : ℝ≥0∞} (hp : 2 < p) (hp_top : p ≠ ⊤)
     (hC : MemLpLoc p Ω C) (hξ : ContinuousOn ξ Ω)
@@ -456,12 +480,12 @@ private theorem exists_similarity_of_innerProductSpace [FiniteDimensional ℂ E]
     rw [← ContinuousLinearMap.comp_apply, ← ContinuousLinearMap.mul_def,
       Ring.inverse_mul_cancel _ (hunit z hz), one_apply_eq_self]
 
-/-! ### Weak solutions with `Lᵖ` coefficients -/
+/-! ### Weak solutions with $`L^p` coefficients -/
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
   {Ω : Opens ℂ} {ξ : ℂ → V} {C : ℂ → V →L[ℝ] V} {p : ℝ≥0∞}
 
-/-- The disc form of the similarity principle, with complex-linear `Φ`, gives a similarity
+/-- The disc form of the similarity principle, with complex-linear $`\Phi`, gives a similarity
 factorization at the centre. -/
 private theorem hasSimilarityFactorizationAt_of_exists_similarity {s : Set ℂ} {z₀ : ℂ}
     (h : ∃ r, 0 < r ∧ ball z₀ r ⊆ s ∧ ∃ (Φ : ℂ → V →L[ℂ] V) (σ : ℂ → V),
@@ -474,12 +498,14 @@ private theorem hasSimilarityFactorizationAt_of_exists_similarity {s : Set ℂ} 
     ((ContinuousLinearMap.restrictScalarsL ℂ V V ℝ ℂ).continuous.comp_continuousOn hΦ)
     (ContinuousLinearMap.isUnit_restrictScalars (hΦu z₀ (mem_ball_self hr))) hσ hξσ
 
-/-- **The similarity principle** (Carleman) for weak solutions with `Lᵖ` coefficients, `p` finite.
-Let `ξ` be continuous on an open set `Ω ⊆ ℂ` and solve `∂ₛξ + i ∂ₜξ + C ξ = 0` distributionally on
-`Ω`, that is `bar∂ξ = ½ (-C ξ)`, for a field `C` of real-linear endomorphisms of a
-finite-dimensional complex normed space `V` which is locally `Lᵖ` on `Ω` for some `2 < p < ∞`.
-Then every point `z₀ ∈ Ω` is the centre of a disc in `Ω` on which `ξ = Φ σ`, with `Φ` a continuous
-`W^{1,p}_loc` family of invertible complex-linear maps and `σ` holomorphic. -/
+/-- *The similarity principle* (Carleman) for weak solutions with $`L^p` coefficients, {lean}`p`
+finite. Let {lean}`ξ` be continuous on an open set $`\Omega \subseteq \mathbb{C}` and solve
+$`\partial_s \xi + i \partial_t \xi + C \xi = 0` distributionally on {lean}`Ω`, that is
+$`\bar\partial \xi = \tfrac{1}{2} (-C \xi)`, for a field {lean}`C` of real-linear endomorphisms of a
+finite-dimensional complex normed space {lean}`V` which is locally $`L^p` on {lean}`Ω` for some
+$`2 < p < \infty`. Then every point $`z_0 \in \Omega` is the centre of a disc in {lean}`Ω` on which
+$`\xi = \Phi \sigma`, with $`\Phi` a continuous $`W^{1,p}_{\mathrm{loc}}` family of invertible
+complex-linear maps and $`\sigma` holomorphic. -/
 theorem exists_similarity_of_hasWeakConjWirtingerDerivOn_of_ne_top (hp : 2 < p) (hp_top : p ≠ ⊤)
     (hC : MemLpLoc p Ω C) (hξ : ContinuousOn ξ Ω)
     (heq : HasWeakConjWirtingerDerivOn volume Ω ξ (fun z ↦ (2 : ℂ)⁻¹ • -C z (ξ z))) {z₀ : ℂ}
@@ -519,12 +545,14 @@ theorem exists_similarity_of_hasWeakConjWirtingerDerivOn_of_ne_top (hp : 2 < p) 
   rw [Function.comp_apply, e.symm_apply_apply] at h
   simp [M, h]
 
-/-- **The similarity principle** (Carleman) for weak solutions with `Lᵖ` coefficients. Let `ξ` be
-continuous on an open set `Ω ⊆ ℂ` and solve `∂ₛξ + i ∂ₜξ + C ξ = 0` distributionally on `Ω`, that
-is `bar∂ξ = ½ (-C ξ)`, for a field `C` of real-linear endomorphisms of a finite-dimensional
-complex normed space `V` which is locally `Lᵖ` on `Ω` for some `p > 2`. Then every point `z₀ ∈ Ω`
-is the centre of a disc in `Ω` on which `ξ = Φ σ`, with `Φ` a continuous family of invertible
-complex-linear maps and `σ` holomorphic. -/
+/-- *The similarity principle* (Carleman) for weak solutions with $`L^p` coefficients. Let {lean}`ξ`
+be continuous on an open set $`\Omega \subseteq \mathbb{C}` and solve
+$`\partial_s \xi + i \partial_t \xi + C \xi = 0` distributionally on {lean}`Ω`, that is
+$`\bar\partial \xi = \tfrac{1}{2} (-C \xi)`, for a field {lean}`C` of real-linear endomorphisms of a
+finite-dimensional complex normed space {lean}`V` which is locally $`L^p` on {lean}`Ω` for some
+$`p > 2`. Then every point $`z_0 \in \Omega` is the centre of a disc in {lean}`Ω` on which
+$`\xi = \Phi \sigma`, with $`\Phi` a continuous family of invertible complex-linear maps and
+$`\sigma` holomorphic. -/
 theorem exists_similarity_of_hasWeakConjWirtingerDerivOn (hp : 2 < p) (hC : MemLpLoc p Ω C)
     (hξ : ContinuousOn ξ Ω)
     (heq : HasWeakConjWirtingerDerivOn volume Ω ξ (fun z ↦ (2 : ℂ)⁻¹ • -C z (ξ z))) {z₀ : ℂ}
@@ -539,9 +567,9 @@ theorem exists_similarity_of_hasWeakConjWirtingerDerivOn (hp : 2 < p) (hC : MemL
       (hC.mono_exponent (min_le_left _ _)) hξ heq hz₀
   exact ⟨r, hr, hrΩ, Φ, σ, hΦ, hΦu, hσ, hξσ⟩
 
-/-- A continuous weak solution of `∂ₛξ + i ∂ₜξ + C ξ = 0` on an open set `Ω`, with locally `Lᵖ`
-real-linear coefficient `C` for some `p > 2`, has a similarity factorization at every point of
-`Ω`. -/
+/-- A continuous weak solution of $`\partial_s \xi + i \partial_t \xi + C \xi = 0` on an open set
+{lean}`Ω`, with locally $`L^p` real-linear coefficient {lean}`C` for some $`p > 2`, has a similarity
+factorization at every point of {lean}`Ω`. -/
 theorem hasSimilarityFactorizationAt_of_hasWeakConjWirtingerDerivOn (hp : 2 < p)
     (hC : MemLpLoc p Ω C) (hξ : ContinuousOn ξ Ω)
     (heq : HasWeakConjWirtingerDerivOn volume Ω ξ (fun z ↦ (2 : ℂ)⁻¹ • -C z (ξ z))) {z₀ : ℂ}
@@ -549,9 +577,9 @@ theorem hasSimilarityFactorizationAt_of_hasWeakConjWirtingerDerivOn (hp : 2 < p)
   hasSimilarityFactorizationAt_of_exists_similarity
     (exists_similarity_of_hasWeakConjWirtingerDerivOn hp hC hξ heq hz₀)
 
-/-- **Unique continuation** for weak solutions with `Lᵖ` coefficients, `p > 2`. On a connected
-open set `Ω`, a continuous weak solution of `∂ₛξ + i ∂ₜξ + C ξ = 0` that vanishes on a nonempty
-open subset of `Ω` vanishes on `Ω`. -/
+/-- *Unique continuation* for weak solutions with $`L^p` coefficients, $`p > 2`. On a connected open
+set {lean}`Ω`, a continuous weak solution of $`\partial_s \xi + i \partial_t \xi + C \xi = 0` that
+vanishes on a nonempty open subset of {lean}`Ω` vanishes on {lean}`Ω`. -/
 theorem eqOn_zero_of_hasWeakConjWirtingerDerivOn_of_eqOn_zero (hp : 2 < p)
     (hΩc : IsPreconnected (Ω : Set ℂ)) (hC : MemLpLoc p Ω C) (hξ : ContinuousOn ξ Ω)
     (heq : HasWeakConjWirtingerDerivOn volume Ω ξ (fun z ↦ (2 : ℂ)⁻¹ • -C z (ξ z)))
@@ -562,9 +590,10 @@ theorem eqOn_zero_of_hasWeakConjWirtingerDerivOn_of_eqOn_zero (hp : 2 < p)
     (fun _ hz _ ↦ hasSimilarityFactorizationAt_of_hasWeakConjWirtingerDerivOn hp hC hξ heq hz)
     hU hUne hUΩ h₀
 
-/-- **Unique continuation from a zero of infinite order** for weak solutions with `Lᵖ`
-coefficients, `p > 2`. On a connected open set `Ω`, a continuous weak solution of
-`∂ₛξ + i ∂ₜξ + C ξ = 0` that vanishes to infinite order at one point of `Ω` vanishes on `Ω`. -/
+/-- *Unique continuation from a zero of infinite order* for weak solutions with $`L^p` coefficients,
+$`p > 2`. On a connected open set {lean}`Ω`, a continuous weak solution of
+$`\partial_s \xi + i \partial_t \xi + C \xi = 0` that vanishes to infinite order at one point of
+{lean}`Ω` vanishes on {lean}`Ω`. -/
 theorem eqOn_zero_of_hasWeakConjWirtingerDerivOn_of_forall_isBigO (hp : 2 < p)
     (hΩc : IsPreconnected (Ω : Set ℂ)) (hC : MemLpLoc p Ω C) (hξ : ContinuousOn ξ Ω)
     (heq : HasWeakConjWirtingerDerivOn volume Ω ξ (fun z ↦ (2 : ℂ)⁻¹ • -C z (ξ z))) {z₀ : ℂ}
@@ -574,9 +603,10 @@ theorem eqOn_zero_of_hasWeakConjWirtingerDerivOn_of_forall_isBigO (hp : 2 < p)
     (fun _ hz _ ↦ hasSimilarityFactorizationAt_of_hasWeakConjWirtingerDerivOn hp hC hξ heq hz)
     hz₀ h₀
 
-/-- **Isolated zeros** of weak solutions with `Lᵖ` coefficients, `p > 2`. On a connected open set
-`Ω`, the zeros of a continuous weak solution of `∂ₛξ + i ∂ₜξ + C ξ = 0` that is not identically
-zero on `Ω` form a discrete subset of `Ω`. -/
+/-- *Isolated zeros* of weak solutions with $`L^p` coefficients, $`p > 2`. On a connected open set
+{lean}`Ω`, the zeros of a continuous weak solution of
+$`\partial_s \xi + i \partial_t \xi + C \xi = 0` that is not identically zero on {lean}`Ω` form a
+discrete subset of {lean}`Ω`. -/
 theorem setOf_ne_zero_mem_codiscreteWithin_of_hasWeakConjWirtingerDerivOn (hp : 2 < p)
     (hΩc : IsPreconnected (Ω : Set ℂ)) (hC : MemLpLoc p Ω C) (hξ : ContinuousOn ξ Ω)
     (heq : HasWeakConjWirtingerDerivOn volume Ω ξ (fun z ↦ (2 : ℂ)⁻¹ • -C z (ξ z)))
@@ -585,11 +615,12 @@ theorem setOf_ne_zero_mem_codiscreteWithin_of_hasWeakConjWirtingerDerivOn (hp : 
   exact setOf_ne_zero_mem_codiscreteWithin_of_hasSimilarityFactorizationAt Ω.isOpen hΩc hξ
     (fun _ hz _ ↦ hasSimilarityFactorizationAt_of_hasWeakConjWirtingerDerivOn hp hC hξ heq hz) hne
 
-/-- **Positive orders** of the zeros of weak solutions with `Lᵖ` coefficients, `p > 2`. On a
-connected open set `Ω`, let `ξ` be a continuous weak solution of `∂ₛξ + i ∂ₜξ + C ξ = 0` that is
-not identically zero. At a zero `z₀ ∈ Ω`, every similarity factorization `ξ = Φ σ` has `σ` of the
-same finite positive analytic order `m`, and `‖ξ z‖` is comparable to `‖z - z₀‖ ^ m` near
-`z₀`. -/
+/-- *Positive orders* of the zeros of weak solutions with $`L^p` coefficients, $`p > 2`. On a
+connected open set {lean}`Ω`, let {lean}`ξ` be a continuous weak solution of
+$`\partial_s \xi + i \partial_t \xi + C \xi = 0` that is not identically zero. At a zero
+$`z_0 \in \Omega`, every similarity factorization $`\xi = \Phi \sigma` has $`\sigma` of the same
+finite positive analytic order $`m`, and $`\|\xi z\|` is comparable to $`\|z - z_0\|^m` near
+{lean}`z₀`. -/
 theorem exists_analyticOrderAt_eq_of_hasWeakConjWirtingerDerivOn (hp : 2 < p)
     (hΩc : IsPreconnected (Ω : Set ℂ)) (hC : MemLpLoc p Ω C) (hξ : ContinuousOn ξ Ω)
     (heq : HasWeakConjWirtingerDerivOn volume Ω ξ (fun z ↦ (2 : ℂ)⁻¹ • -C z (ξ z)))
@@ -608,11 +639,13 @@ section Classical
 
 variable {Ω : Set ℂ}
 
-/-- **The similarity principle** (Carleman) for classical solutions. Let `ξ` be of class `C¹` on
-an open set `Ω ⊆ ℂ` and solve `∂ₛξ + i ∂ₜξ + C ξ = 0` on `Ω`, for a measurable, locally bounded
-field `C` of real-linear endomorphisms of a finite-dimensional complex normed space `V` (for
-instance a continuous one). Then every point `z₀ ∈ Ω` is the centre of a disc in `Ω` on which
-`ξ = Φ σ`, with `Φ` a continuous family of invertible complex-linear maps and `σ` holomorphic. -/
+/-- *The similarity principle* (Carleman) for classical solutions. Let {lean}`ξ` be of class $`C^1`
+on an open set $`\Omega \subseteq \mathbb{C}` and solve
+$`\partial_s \xi + i \partial_t \xi + C \xi = 0` on {lean}`Ω`, for a measurable, locally bounded
+field {lean}`C` of real-linear endomorphisms of a finite-dimensional complex normed space {lean}`V`
+(for instance a continuous one). Then every point $`z_0 \in \Omega` is the centre of a disc in
+{lean}`Ω` on which $`\xi = \Phi \sigma`, with $`\Phi` a continuous family of invertible
+complex-linear maps and $`\sigma` holomorphic. -/
 theorem exists_similarity_of_contDiffOn (hΩ : IsOpen Ω) (hξ : ContDiffOn ℝ 1 ξ Ω)
     (hCm : AEStronglyMeasurable C (volume.restrict Ω))
     (hCb : ∀ z ∈ Ω, ∃ M, ∀ᶠ w in 𝓝 z, ‖C w‖ ≤ M)
@@ -634,8 +667,9 @@ theorem exists_similarity_of_contDiffOn (hΩ : IsOpen Ω) (hξ : ContDiffOn ℝ 
           (heq z hz)]))
   exact exists_similarity_of_hasWeakConjWirtingerDerivOn (by simp) hC hξ.continuousOn heqB hz₀
 
-/-- A `C¹` solution of `∂ₛξ + i ∂ₜξ + C ξ = 0` on an open set `Ω`, with measurable, locally
-bounded real-linear coefficient `C`, has a similarity factorization at every point of `Ω`. -/
+/-- A $`C^1` solution of $`\partial_s \xi + i \partial_t \xi + C \xi = 0` on an open set {lean}`Ω`,
+with measurable, locally bounded real-linear coefficient {lean}`C`, has a similarity factorization
+at every point of {lean}`Ω`. -/
 theorem hasSimilarityFactorizationAt_of_contDiffOn (hΩ : IsOpen Ω) (hξ : ContDiffOn ℝ 1 ξ Ω)
     (hCm : AEStronglyMeasurable C (volume.restrict Ω))
     (hCb : ∀ z ∈ Ω, ∃ M, ∀ᶠ w in 𝓝 z, ‖C w‖ ≤ M)
@@ -644,9 +678,10 @@ theorem hasSimilarityFactorizationAt_of_contDiffOn (hΩ : IsOpen Ω) (hξ : Cont
   hasSimilarityFactorizationAt_of_exists_similarity
     (exists_similarity_of_contDiffOn hΩ hξ hCm hCb heq hz₀)
 
-/-- **Unique continuation** for classical solutions. On a connected open set `Ω`, a `C¹` solution
-of `∂ₛξ + i ∂ₜξ + C ξ = 0`, with measurable, locally bounded real-linear coefficient `C`, that
-vanishes to infinite order at one point of `Ω` vanishes on `Ω`. -/
+/-- *Unique continuation* for classical solutions. On a connected open set {lean}`Ω`, a $`C^1`
+solution of $`\partial_s \xi + i \partial_t \xi + C \xi = 0`, with measurable, locally bounded
+real-linear coefficient {lean}`C`, that vanishes to infinite order at one point of {lean}`Ω`
+vanishes on {lean}`Ω`. -/
 theorem eqOn_zero_of_contDiffOn_of_forall_isBigO (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω)
     (hξ : ContDiffOn ℝ 1 ξ Ω) (hCm : AEStronglyMeasurable C (volume.restrict Ω))
     (hCb : ∀ z ∈ Ω, ∃ M, ∀ᶠ w in 𝓝 z, ‖C w‖ ≤ M)
@@ -656,9 +691,10 @@ theorem eqOn_zero_of_contDiffOn_of_forall_isBigO (hΩ : IsOpen Ω) (hΩc : IsPre
   exact eqOn_zero_of_hasSimilarityFactorizationAt_of_forall_isBigO hΩ hΩc hξ.continuousOn
     (fun _ hz _ ↦ hasSimilarityFactorizationAt_of_contDiffOn hΩ hξ hCm hCb heq hz) hz₀ h₀
 
-/-- **Isolated zeros** of classical solutions. On a connected open set `Ω`, the zeros of a `C¹`
-solution of `∂ₛξ + i ∂ₜξ + C ξ = 0`, with measurable, locally bounded real-linear coefficient
-`C`, that is not identically zero on `Ω` form a discrete subset of `Ω`. -/
+/-- *Isolated zeros* of classical solutions. On a connected open set {lean}`Ω`, the zeros of a
+$`C^1` solution of $`\partial_s \xi + i \partial_t \xi + C \xi = 0`, with measurable, locally
+bounded real-linear coefficient {lean}`C`, that is not identically zero on {lean}`Ω` form a discrete
+subset of {lean}`Ω`. -/
 theorem setOf_ne_zero_mem_codiscreteWithin_of_contDiffOn (hΩ : IsOpen Ω)
     (hΩc : IsPreconnected Ω) (hξ : ContDiffOn ℝ 1 ξ Ω)
     (hCm : AEStronglyMeasurable C (volume.restrict Ω))
@@ -669,13 +705,15 @@ theorem setOf_ne_zero_mem_codiscreteWithin_of_contDiffOn (hΩ : IsOpen Ω)
   exact setOf_ne_zero_mem_codiscreteWithin_of_hasSimilarityFactorizationAt hΩ hΩc hξ.continuousOn
     (fun _ hz _ ↦ hasSimilarityFactorizationAt_of_contDiffOn hΩ hξ hCm hCb heq hz) hne
 
-/-- **The similarity principle for a differential inequality**, on a disc. Let `η` be of class
-`C¹` on an open set `Ω ⊆ ℂ`, with values in a finite-dimensional complex inner product space, and
-satisfy `‖∂ₛη + i ∂ₜη‖ ≤ M ‖η‖` on `Ω` for a function `M` bounded above near every point of `Ω`.
-Then `η` solves `∂ₛη + i ∂ₜη + C η = 0` for the rank-one coefficient
-`C = -(∂ₛη + i ∂ₜη) η* / ‖η‖²` (`TauCeti.rankOneDivNormSq`), which is measurable and locally
-bounded, so near every point of `Ω` it factors as `η = Φ σ`, with `Φ` a continuous family of
-invertible complex-linear maps and `σ` holomorphic. -/
+/-- *The similarity principle for a differential inequality*, on a disc. Let {lean}`η` be of class
+$`C^1` on an open set $`\Omega \subseteq \mathbb{C}`, with values in a finite-dimensional complex
+inner product space, and satisfy $`\|\partial_s \eta + i \partial_t \eta\| \le M \|\eta\|` on
+{lean}`Ω` for a function {lean}`M` bounded above near every point of {lean}`Ω`. Then {lean}`η`
+solves $`\partial_s \eta + i \partial_t \eta + C \eta = 0` for the rank-one coefficient
+$`C = -(\partial_s \eta + i \partial_t \eta) \eta^* / \|\eta\|^2`
+({name}`TauCeti.rankOneDivNormSq`), which is measurable and locally bounded, so near every point of
+{lean}`Ω` it factors as $`\eta = \Phi \sigma`, with $`\Phi` a continuous family of invertible
+complex-linear maps and $`\sigma` holomorphic. -/
 theorem exists_similarity_of_norm_le {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] {η : ℂ → E} {M : ℂ → ℝ} (hΩ : IsOpen Ω)
     (hη : ContDiffOn ℝ 1 η Ω) (hM : ∀ z ∈ Ω, ∃ K, ∀ᶠ w in 𝓝 z, M w ≤ K)
@@ -710,11 +748,11 @@ theorem exists_similarity_of_norm_le {E : Type*} [NormedAddCommGroup E]
     · rw [hR, ContinuousLinearMap.coe_restrictScalars', rankOneDivNormSq_apply_self _ h0, hg,
         add_neg_cancel]
 
-/-- **The similarity principle for a differential inequality.** Let `η` be of class `C¹` on an
-open set `Ω ⊆ ℂ`, with values in a finite-dimensional complex inner product space, and satisfy
-`‖∂ₛη + i ∂ₜη‖ ≤ M ‖η‖` on `Ω` for a function `M` bounded above near every point of `Ω`. Then
-`η` has a similarity factorization at every point of `Ω`
-(`TauCeti.exists_similarity_of_norm_le`). -/
+/-- *The similarity principle for a differential inequality.* Let {lean}`η` be of class $`C^1` on an
+open set $`\Omega \subseteq \mathbb{C}`, with values in a finite-dimensional complex inner product
+space, and satisfy $`\|\partial_s \eta + i \partial_t \eta\| \le M \|\eta\|` on {lean}`Ω` for a
+function {lean}`M` bounded above near every point of {lean}`Ω`. Then {lean}`η` has a similarity
+factorization at every point of {lean}`Ω` ({name}`TauCeti.exists_similarity_of_norm_le`). -/
 theorem hasSimilarityFactorizationAt_of_norm_le {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℂ E] [FiniteDimensional ℂ E] {η : ℂ → E} {M : ℂ → ℝ} (hΩ : IsOpen Ω)
     (hη : ContDiffOn ℝ 1 η Ω) (hM : ∀ z ∈ Ω, ∃ K, ∀ᶠ w in 𝓝 z, M w ≤ K)
@@ -723,9 +761,9 @@ theorem hasSimilarityFactorizationAt_of_norm_le {E : Type*} [NormedAddCommGroup 
   hasSimilarityFactorizationAt_of_exists_similarity
     (exists_similarity_of_norm_le hΩ hη hM hle hz₀)
 
-/-- The bound `‖\bar∂ f‖ ≤ K ‖f‖`, for a locally bounded `K`, gives
-`‖∂ₛ f + i ∂ₜ f‖ = 2 ‖\bar∂ f(1)‖ ≤ 2 K ‖f‖`, with `2 * K` again locally bounded: the hypotheses of
-`TauCeti.exists_similarity_of_norm_le`. -/
+/-- The bound $`\|\bar\partial f\| \le K \|f\|`, for a locally bounded {lean}`K`, gives
+$`\|\partial_s f + i \partial_t f\| = 2 \|\bar\partial f(1)\| \le 2 K \|f\|`, with $`2 \cdot K`
+again locally bounded: the hypotheses of {name}`TauCeti.exists_similarity_of_norm_le`. -/
 private theorem norm_fderiv_one_add_I_smul_le_of_norm_conjWirtingerDeriv_le {f : ℂ → ℂ}
     {K : ℂ → ℝ} (hK : ∀ z ∈ Ω, ∃ M, ∀ᶠ w in 𝓝 z, K w ≤ M)
     (hfK : ∀ z ∈ Ω, ‖conjWirtingerDeriv f z‖ ≤ K z * ‖f z‖) :
@@ -738,9 +776,10 @@ private theorem norm_fderiv_one_add_I_smul_le_of_norm_conjWirtingerDeriv_le {f :
     gcongr
     exact ((conjWirtingerDeriv f z).le_opNorm 1).trans (by simpa using hfK z hz)
 
-/-- **Isolated zeros under a differential inequality.** On a connected open set `Ω ⊆ ℂ`, a
-function `f : ℂ → ℂ` of class `C¹` with `‖\bar∂ f(z)‖ ≤ K(z) ‖f(z)‖` on `Ω`, for a locally bounded
-`K`, that is not identically zero on `Ω` has isolated zeros. -/
+/-- *Isolated zeros under a differential inequality.* On a connected open set
+$`\Omega \subseteq \mathbb{C}`, a function $`f : \mathbb{C} \to \mathbb{C}` of class $`C^1` with
+$`\|\bar\partial f(z)\| \le K(z) \|f(z)\|` on {lean}`Ω`, for a locally bounded {lean}`K`, that is
+not identically zero on {lean}`Ω` has isolated zeros. -/
 theorem setOf_ne_zero_mem_codiscreteWithin_of_norm_conjWirtingerDeriv_le (hΩ : IsOpen Ω)
     (hΩc : IsPreconnected Ω) {f : ℂ → ℂ} (hf : ContDiffOn ℝ 1 f Ω) {K : ℂ → ℝ}
     (hK : ∀ z ∈ Ω, ∃ M, ∀ᶠ w in 𝓝 z, K w ≤ M)
@@ -752,10 +791,11 @@ theorem setOf_ne_zero_mem_codiscreteWithin_of_norm_conjWirtingerDeriv_le (hΩ : 
     hf.continuousOn (fun _ hz _ ↦ hasSimilarityFactorizationAt_of_norm_le (M := fun w ↦ 2 * K w)
       hΩ hf hM hle hz) hne
 
-/-- A scalar similarity factorization `f = Φ σ` near `z₀`, with `Φ` a family of complex-linear
-endomorphisms of `ℂ` continuous and invertible at `z₀` and `σ` analytic at `z₀`, is a factorization
-`f = v * σ` near `z₀` with `v` continuous and nonzero at `z₀`: a complex-linear endomorphism of `ℂ`
-is multiplication by its value at `1`. -/
+/-- A scalar similarity factorization $`f = \Phi \sigma` near {lean}`z₀`, with {lean}`Φ` a family of
+complex-linear endomorphisms of $`\mathbb{C}` continuous and invertible at {lean}`z₀` and {lean}`σ`
+analytic at {lean}`z₀`, is a factorization $`f = v \cdot \sigma` near {lean}`z₀` with $`v`
+continuous and nonzero at {lean}`z₀`: a complex-linear endomorphism of $`\mathbb{C}` is
+multiplication by its value at $`1`. -/
 theorem exists_eventually_eq_mul_of_eventually_eq_clm_apply {f : ℂ → ℂ} {z₀ : ℂ}
     {Φ : ℂ → ℂ →L[ℂ] ℂ} {σ : ℂ → ℂ} (hΦ : ContinuousAt Φ z₀) (hΦu : IsUnit (Φ z₀))
     (hσ : AnalyticAt ℂ σ z₀) (hfσ : ∀ᶠ z in 𝓝 z₀, f z = Φ z (σ z)) :
@@ -767,10 +807,12 @@ theorem exists_eventually_eq_mul_of_eventually_eq_clm_apply {f : ℂ → ℂ} {z
   · calc f z = Φ z (σ z • 1) := by rw [hz, smul_eq_mul, mul_one]
       _ = Φ z 1 * σ z := by rw [map_smul, smul_eq_mul, mul_comm]
 
-/-- **Scalar similarity factorization under a differential inequality.** A function `f : ℂ → ℂ` of
-class `C¹` on an open set `Ω`, with `‖∂ₛf + i ∂ₜf‖ ≤ M ‖f‖` on `Ω` for a function `M` bounded above
-near every point of `Ω`, is near every point `z₀ ∈ Ω` the product `v * σ` of a function `v`
-continuous and nonzero at `z₀` and a function `σ` analytic at `z₀`. -/
+/-- *Scalar similarity factorization under a differential inequality.* A function
+$`f : \mathbb{C} \to \mathbb{C}` of class $`C^1` on an open set {lean}`Ω`, with
+$`\|\partial_s f + i \partial_t f\| \le M \|f\|` on {lean}`Ω` for a function {lean}`M` bounded above
+near every point of {lean}`Ω`, is near every point $`z_0 \in \Omega` the product $`v \cdot \sigma`
+of a function $`v` continuous and nonzero at {lean}`z₀` and a function $`\sigma` analytic at
+{lean}`z₀`. -/
 theorem exists_eventually_eq_mul_of_norm_le (hΩ : IsOpen Ω) {f : ℂ → ℂ}
     (hf : ContDiffOn ℝ 1 f Ω) {M : ℂ → ℝ} (hM : ∀ z ∈ Ω, ∃ K, ∀ᶠ w in 𝓝 z, M w ≤ K)
     (hle : ∀ z ∈ Ω, ‖fderiv ℝ f z 1 + I • fderiv ℝ f z I‖ ≤ M z * ‖f z‖) {z₀ : ℂ}
@@ -782,11 +824,13 @@ theorem exists_eventually_eq_mul_of_norm_le (hΩ : IsOpen Ω) {f : ℂ → ℂ}
   exact exists_eventually_eq_mul_of_eventually_eq_clm_apply (hΦ.continuousAt hball)
     (hΦu z₀ (mem_ball_self hr)) (hσ.analyticAt hball) (eventually_of_mem hball hfσ)
 
-/-- **Scalar similarity factorization under a bound on `\bar∂`.** A function `f : ℂ → ℂ` of
-class `C¹` on an open set `Ω`, with `‖\bar∂ f(z)‖ ≤ K(z) ‖f(z)‖` on `Ω` for a locally bounded `K`,
-is near every point `z₀ ∈ Ω` the product `v * σ` of a function `v` continuous and nonzero at `z₀`
-and a function `σ` analytic at `z₀`. The factor `v` is a complex number, not merely a real-linear
-map: this is what makes the zeros of `f` count positively, as the zeros of `σ` do. -/
+/-- *Scalar similarity factorization under a bound on $`\bar\partial`.* A function
+$`f : \mathbb{C} \to \mathbb{C}` of class $`C^1` on an open set {lean}`Ω`, with
+$`\|\bar\partial f(z)\| \le K(z) \|f(z)\|` on {lean}`Ω` for a locally bounded {lean}`K`, is near
+every point $`z_0 \in \Omega` the product $`v \cdot \sigma` of a function $`v` continuous and
+nonzero at {lean}`z₀` and a function $`\sigma` analytic at {lean}`z₀`. The factor $`v` is a complex
+number, not merely a real-linear map: this is what makes the zeros of {lean}`f` count positively, as
+the zeros of $`\sigma` do. -/
 theorem exists_eventually_eq_mul_of_norm_conjWirtingerDeriv_le (hΩ : IsOpen Ω) {f : ℂ → ℂ}
     (hf : ContDiffOn ℝ 1 f Ω) {K : ℂ → ℝ} (hK : ∀ z ∈ Ω, ∃ M, ∀ᶠ w in 𝓝 z, K w ≤ M)
     (hfK : ∀ z ∈ Ω, ‖conjWirtingerDeriv f z‖ ≤ K z * ‖f z‖) {z₀ : ℂ} (hz₀ : z₀ ∈ Ω) :

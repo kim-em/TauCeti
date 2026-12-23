@@ -7,53 +7,59 @@ module
 
 public import TauCeti.Analysis.CompletelyMonotone.Basic
 public import Mathlib.Analysis.Convex.Deriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bernstein functions
 
-A *Bernstein function* is a nonnegative continuous function `f : ℝ → ℝ` on the closed half-line
-`[0, ∞)`, smooth on the open half-line `(0, ∞)`, whose ordinary derivative is completely
-monotone on `(0, ∞)`. Equivalently `f ≥ 0` and `f'` alternates in sign through every order:
-`0 ≤ f'`, `0 ≥ f''`, `0 ≤ f'''`, and so on. These are exactly the functions `f` for which
-`t ↦ e^{-s f(t)}` is completely monotone for every `s ≥ 0`; in probability they are the
-Laplace exponents of subordinators, and the completely-monotone ↔ Bernstein correspondence
-(a Bernstein function has completely monotone derivative, and a completely monotone function
-composed with a Bernstein function stays completely monotone) is the backbone of the
+A _Bernstein function_ is a nonnegative continuous function $`f : \mathbb{R} \to \mathbb{R}` on the
+closed half-line $`[0, \infty)`, smooth on the open half-line $`(0, \infty)`, whose ordinary
+derivative is completely monotone on $`(0, \infty)`. Equivalently $`f \ge 0` and $`f'` alternates in
+sign through every order: $`0 \le f'`, $`0 \ge f''`, $`0 \le f'''`, and so on. These are exactly the
+functions $`f` for which $`t \mapsto e^{-s f(t)}` is completely monotone for every $`s \ge 0`; in
+probability they are the Laplace exponents of subordinators, and the completely-monotone ↔ Bernstein
+correspondence (a Bernstein function has completely monotone derivative, and a completely monotone
+function composed with a Bernstein function stays completely monotone) is the backbone of the
 Lévy–Khinchine theory.
 
 The open-half-line smoothness clause is essential: an iterated derivative defaults to a junk
-value where the function fails to be differentiable, so without smoothness on `(0, ∞)` a badly
-behaved `f` could be declared "Bernstein" because its junk derivative `0` is (vacuously)
+value where the function fails to be differentiable, so without smoothness on $`(0, \infty)` a badly
+behaved $`f` could be declared "Bernstein" because its junk derivative $`0` is (vacuously)
 completely monotone. Continuity at the boundary is kept separate, so the definition includes
-standard examples whose right derivative blows up at `0`.
+standard examples whose right derivative blows up at $`0`.
 
-A Bernstein function is nondecreasing (its derivative is nonnegative) and concave (its derivative
-is nonincreasing) on `[0, ∞)`; both are recorded below, together with the linear growth bound
-they imply. The class is closed under sums and nonnegative scalar multiples, and the basic
-catalogue — constants, the identity, affine functions `t ↦ c + d t` with `c, d ≥ 0`, and the
-prototype `t ↦ 1 - e^{-x t}` — is built from these.
+A Bernstein function is nondecreasing (its derivative is nonnegative) and concave (its derivative is
+nonincreasing) on $`[0, \infty)`; both are recorded below, together with the linear growth bound
+they imply. The class is closed under sums and nonnegative scalar multiples, and the basic catalogue
+— constants, the identity, affine functions $`t \mapsto c + d t` with $`c, d \ge 0`, and the
+prototype $`t \mapsto 1 - e^{-x t}` — is built from these.
 
 ## Main declarations
 
-* `TauCeti.IsBernsteinFunction`: the predicate that `f` is continuous and nonnegative on
-  `[0, ∞)`, smooth on `(0, ∞)`, and has completely monotone ordinary derivative on `(0, ∞)`.
-* `TauCeti.IsBernsteinFunction.nonneg`, `TauCeti.IsBernsteinFunction.deriv_nonneg`,
-  `TauCeti.IsBernsteinFunction.monotoneOn`, `TauCeti.IsBernsteinFunction.concaveOn`: a Bernstein
-  function is nonnegative, has nonnegative derivative, is nondecreasing, and is concave on
-  `[0, ∞)`.
-* `TauCeti.IsBernsteinFunction.apply_le_div_mul_apply`: a Bernstein function grows at most
-  linearly, `f s ≤ (s / t) f t` for `0 < t ≤ s`.
-* `TauCeti.IsBernsteinFunction.congr`: the property depends only on the values on `[0, ∞)`.
-* `TauCeti.IsBernsteinFunction.add`, `TauCeti.IsBernsteinFunction.smul`,
-  `TauCeti.IsBernsteinFunction.const_add`, `TauCeti.IsBernsteinFunction.sum`: closure under sums,
-  nonnegative scalar multiples, adding a nonnegative constant, and finite sums.
-* `TauCeti.isBernsteinFunction_const`, `TauCeti.isBernsteinFunction_id`,
-  `TauCeti.isBernsteinFunction_affine`, `TauCeti.isBernsteinFunction_one_sub_exp_neg_mul`: the
-  basic examples.
+* {forward}`TauCeti.IsBernsteinFunction`: the predicate that $`f` is continuous and nonnegative on
+  $`[0, \infty)`, smooth on $`(0, \infty)`, and has completely monotone ordinary derivative on
+  $`(0, \infty)`.
+* {forward}`TauCeti.IsBernsteinFunction.nonneg`,
+  {forward}`TauCeti.IsBernsteinFunction.deriv_nonneg`,
+  {forward}`TauCeti.IsBernsteinFunction.monotoneOn`,
+  {forward}`TauCeti.IsBernsteinFunction.concaveOn`: a Bernstein function is nonnegative, has
+  nonnegative derivative, is nondecreasing, and is concave on $`[0, \infty)`.
+* {forward}`TauCeti.IsBernsteinFunction.apply_le_div_mul_apply`: a Bernstein function grows at most
+  linearly, $`f s \le (s / t) f t` for $`0 < t \le s`.
+* {forward}`TauCeti.IsBernsteinFunction.congr`: the property depends only on the values on
+  $`[0, \infty)`.
+* {forward}`TauCeti.IsBernsteinFunction.add`, {forward}`TauCeti.IsBernsteinFunction.smul`,
+  {forward}`TauCeti.IsBernsteinFunction.const_add`, {forward}`TauCeti.IsBernsteinFunction.sum`:
+  closure under sums, nonnegative scalar multiples, adding a nonnegative constant, and finite sums.
+* {forward}`TauCeti.isBernsteinFunction_const`, {forward}`TauCeti.isBernsteinFunction_id`,
+  {forward}`TauCeti.isBernsteinFunction_affine`,
+  {forward}`TauCeti.isBernsteinFunction_one_sub_exp_neg_mul`: the basic examples.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_
   (de Gruyter, 2nd ed. 2012).
 -/
 
@@ -64,17 +70,19 @@ open scoped ContDiff Topology
 
 namespace TauCeti
 
-/-- A function `f : ℝ → ℝ` is a **Bernstein function** if it is continuous and nonnegative on
-`[0, ∞)`, `C^∞` on `(0, ∞)`, and its ordinary derivative is completely monotone on `(0, ∞)`.
-The open-half-line derivative condition is the standard one and permits boundary singularities
-such as the right derivative of `sqrt` at `0`. -/
+/-- A function $`f : \mathbb{R} \to \mathbb{R}` is a *Bernstein function* if it is continuous and
+nonnegative on $`[0, \infty)`, $`C^{\infty}` on $`(0, \infty)`, and its ordinary derivative is
+completely monotone on $`(0, \infty)`. The open-half-line derivative condition is the standard one
+and permits boundary singularities such as the right derivative of
+{name (full := Filter.Tendsto.sqrt)}`sqrt` at $`0`. -/
 def IsBernsteinFunction (f : ℝ → ℝ) : Prop :=
   ContinuousOn f (Ici 0) ∧ ContDiffOn ℝ ∞ f (Ioi 0) ∧
     (∀ t : ℝ, 0 ≤ t → 0 ≤ f t) ∧ IsCompletelyMonotoneOnIoi (deriv f)
 
-/-- A function is Bernstein exactly when it is continuous and nonnegative on `[0, ∞)`, smooth
-on `(0, ∞)`, and has completely monotone derivative there. The body of `IsBernsteinFunction` is
-not `@[expose]`d, so this is how downstream files build the predicate from its four clauses. -/
+/-- A function is Bernstein exactly when it is continuous and nonnegative on $`[0, \infty)`, smooth
+on $`(0, \infty)`, and has completely monotone derivative there. The body of
+{name}`IsBernsteinFunction` is not {attr}`@[expose]`d, so this is how downstream files build the
+predicate from its four clauses. -/
 theorem isBernsteinFunction_iff {f : ℝ → ℝ} :
     IsBernsteinFunction f ↔
       ContinuousOn f (Ici 0) ∧ ContDiffOn ℝ ∞ f (Ioi 0) ∧
@@ -85,40 +93,40 @@ namespace IsBernsteinFunction
 
 variable {f g : ℝ → ℝ}
 
-/-- A Bernstein function is continuous on `[0, ∞)`. -/
+/-- A Bernstein function is continuous on $`[0, \infty)`. -/
 lemma continuousOn (hf : IsBernsteinFunction f) : ContinuousOn f (Ici 0) := hf.1
 
-/-- A Bernstein function is `C^∞` on `(0, ∞)`. -/
+/-- A Bernstein function is $`C^{\infty}` on $`(0, \infty)`. -/
 @[grind →]
 lemma contDiffOn (hf : IsBernsteinFunction f) : ContDiffOn ℝ ∞ f (Ioi 0) := hf.2.1
 
-/-- A Bernstein function is nonnegative on `[0, ∞)`. -/
+/-- A Bernstein function is nonnegative on $`[0, \infty)`. -/
 @[grind =>]
 lemma nonneg (hf : IsBernsteinFunction f) {t : ℝ} (ht : 0 ≤ t) : 0 ≤ f t := hf.2.2.1 t ht
 
-/-- The ordinary derivative of a Bernstein function is completely monotone on `(0, ∞)`. -/
+/-- The ordinary derivative of a Bernstein function is completely monotone on $`(0, \infty)`. -/
 @[grind =>]
 lemma deriv_isCompletelyMonotoneOnIoi (hf : IsBernsteinFunction f) :
     IsCompletelyMonotoneOnIoi (deriv f) := hf.2.2.2
 
-/-- A Bernstein function is differentiable on `(0, ∞)`. -/
+/-- A Bernstein function is differentiable on $`(0, \infty)`. -/
 lemma differentiableOn (hf : IsBernsteinFunction f) : DifferentiableOn ℝ f (Ioi 0) :=
   hf.contDiffOn.differentiableOn (by simp)
 
-/-- The derivative of a Bernstein function is nonnegative on `(0, ∞)`: a Bernstein function is
+/-- The derivative of a Bernstein function is nonnegative on $`(0, \infty)`: a Bernstein function is
 nondecreasing. -/
 @[grind =>]
 lemma deriv_nonneg (hf : IsBernsteinFunction f) {t : ℝ} (ht : 0 < t) : 0 ≤ deriv f t :=
   hf.deriv_isCompletelyMonotoneOnIoi.nonneg ht
 
-/-- A Bernstein function is nondecreasing on `[0, ∞)`. -/
+/-- A Bernstein function is nondecreasing on $`[0, \infty)`. -/
 lemma monotoneOn (hf : IsBernsteinFunction f) : MonotoneOn f (Ici 0) := by
   refine monotoneOn_of_deriv_nonneg (convex_Ici 0) hf.continuousOn
     (hf.differentiableOn.mono (by rw [interior_Ici])) fun x hx => ?_
   rw [interior_Ici] at hx
   exact hf.deriv_nonneg hx
 
-/-- A Bernstein function is concave on `[0, ∞)`: its derivative is nonincreasing. -/
+/-- A Bernstein function is concave on $`[0, \infty)`: its derivative is nonincreasing. -/
 lemma concaveOn (hf : IsBernsteinFunction f) : ConcaveOn ℝ (Ici 0) f := by
   refine concaveOn_of_deriv2_nonpos (convex_Ici 0) hf.continuousOn
     (hf.differentiableOn.mono (by rw [interior_Ici]))
@@ -129,8 +137,8 @@ lemma concaveOn (hf : IsBernsteinFunction f) : ConcaveOn ℝ (Ici 0) f := by
   simpa [Function.iterate_succ, Function.iterate_zero, Function.comp_def] using
     hf.deriv_isCompletelyMonotoneOnIoi.deriv_nonpos hx
 
-/-- A Bernstein function grows at most linearly: for `0 < t ≤ s`, `f s ≤ (s / t) f t`. This
-follows from concavity on `[0, ∞)` and nonnegativity of `f 0`. -/
+/-- A Bernstein function grows at most linearly: for $`0 < t \le s`, $`f s \le (s / t) f t`. This
+follows from concavity on $`[0, \infty)` and nonnegativity of {lean}`f 0`. -/
 lemma apply_le_div_mul_apply (hf : IsBernsteinFunction f) {s t : ℝ} (ht : 0 < t)
     (hts : t ≤ s) : f s ≤ s / t * f t := by
   have hs : 0 < s := ht.trans_le hts
@@ -143,7 +151,7 @@ lemma apply_le_div_mul_apply (hf : IsBernsteinFunction f) {s t : ℝ} (ht : 0 < 
       gcongr
       linarith [mul_nonneg hb (hf.nonneg le_rfl)]
 
-/-- Being a Bernstein function depends only on the values on `[0, ∞)`. -/
+/-- Being a Bernstein function depends only on the values on $`[0, \infty)`. -/
 theorem congr (hf : IsBernsteinFunction f) (h : Set.EqOn g f (Ici 0)) :
     IsBernsteinFunction g := by
   have hIoi : Set.EqOn g f (Ioi 0) := h.mono Ioi_subset_Ici_self
@@ -211,8 +219,8 @@ theorem sum {ι : Type*} {s : Finset ι} {f : ι → ℝ → ℝ} (hf : ∀ i �
 
 end IsBernsteinFunction
 
-/-- The identity function is a Bernstein function: it is nonnegative on `[0, ∞)` with constant
-derivative `1`. -/
+/-- The identity function is a Bernstein function: it is nonnegative on $`[0, \infty)` with constant
+derivative $`1`. -/
 theorem isBernsteinFunction_id : IsBernsteinFunction (fun t : ℝ => t) := by
   refine ⟨continuousOn_id, contDiffOn_id, fun t ht => ht, ?_⟩
   have hd : Set.EqOn (deriv (fun t : ℝ => t)) (fun _ => (1 : ℝ)) (Ioi 0) := by
@@ -220,7 +228,8 @@ theorem isBernsteinFunction_id : IsBernsteinFunction (fun t : ℝ => t) := by
     simp [deriv_id'']
   exact (isCompletelyMonotone_const zero_le_one).isCompletelyMonotoneOnIoi.congr hd
 
-/-- An affine function `t ↦ c + d t` with nonnegative coefficients is a Bernstein function. -/
+/-- An affine function $`t \mapsto c + d t` with nonnegative coefficients is a Bernstein function.
+-/
 theorem isBernsteinFunction_affine {c d : ℝ} (hc : 0 ≤ c) (hd : 0 ≤ d) :
     IsBernsteinFunction (fun t : ℝ => c + d * t) := by
   have h := (isBernsteinFunction_const hc).add (isBernsteinFunction_id.smul hd)
@@ -228,8 +237,8 @@ theorem isBernsteinFunction_affine {c d : ℝ} (hc : 0 ≤ c) (hd : 0 ≤ d) :
     funext t; simp [Pi.add_apply, Pi.smul_apply, smul_eq_mul]
   rwa [heq] at h
 
-/-- The prototype Bernstein function `t ↦ 1 - e^{-x t}` for `x ≥ 0`: it is nonnegative on
-`[0, ∞)` and its derivative `t ↦ x e^{-x t}` is completely monotone. -/
+/-- The prototype Bernstein function $`t \mapsto 1 - e^{-x t}` for $`x \ge 0`: it is nonnegative on
+$`[0, \infty)` and its derivative $`t \mapsto x e^{-x t}` is completely monotone. -/
 theorem isBernsteinFunction_one_sub_exp_neg_mul {x : ℝ} (hx : 0 ≤ x) :
     IsBernsteinFunction (fun t : ℝ => 1 - Real.exp (-x * t)) := by
   -- The derivative is `t ↦ x e^{-x t}`, computed once and for all.

@@ -13,54 +13,64 @@ import TauCeti.Analysis.InnerProductSpace.Adjoint
 import TauCeti.Analysis.Sobolev.Mollification.TestField
 import TauCeti.Analysis.Sobolev.WeakDeriv.Bilinear.Holder
 import TauCeti.Analysis.Sobolev.WeakDeriv.Symmetry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial derivatives of weak solutions with Sobolev coefficients
 
-Let `Ω ⊆ ℂ` be open, write `z = s + i t`, and let `V` be a finite-dimensional real inner product
-space. Consider the real Cauchy–Riemann operator `D ξ = ∂_s ξ + J ∂_t ξ + S ξ` with coefficients
-`J ∈ W^{1,p}_loc(Ω; End V)` and `S ∈ Lᵖ_loc(Ω; End V)`. Let `ξ ∈ W^{1,q}_loc(Ω)` solve
-`D ξ = η` almost everywhere on `Ω`, with `1/p + 1/q ≤ 1`. Formally, differentiating the equation
-in a direction `e` gives
+Let $`\Omega \subseteq \mathbb{C}` be open, write $`z = s + i t`, and let $`V` be a
+finite-dimensional real inner product space. Consider the real Cauchy–Riemann operator
+$`D \xi = \partial_s \xi + J \partial_t \xi + S \xi` with coefficients
+$`J \in W^{1,p}_{\mathrm{loc}}(\Omega; \operatorname{End} V)` and
+$`S \in L^p_{\mathrm{loc}}(\Omega; \operatorname{End} V)`. Let
+$`\xi \in W^{1,q}_{\mathrm{loc}}(\Omega)` solve $`D \xi = \eta` almost everywhere on $`\Omega`, with
+$`1/p + 1/q \le 1`. Formally, differentiating the equation in a direction $`e` gives
 
-`D (∂_e ξ) = ∂_e η - (∂_e J) ∂_t ξ - (∂_e S) ξ`.
+$`D(\partial_e \xi) = \partial_e \eta - (\partial_e J) \partial_t \xi - (\partial_e S) \xi`.
 
-This file proves the weak form of this identity when `S` and `η` have weak derivatives in the
-direction `e` (`TauCeti.IsSobolevCRCoefficients.isWeakCRSolution_partial`): the partial
-derivative `∂_e ξ ∈ L^q_loc` is a weak solution, in the sense of `TauCeti.IsWeakCRSolution`, of
-the equation above. Nothing beyond `W^{1,q}_loc` is assumed of `ξ`, and nothing beyond `W^{1,p}_loc`
-of `J`, so neither `∂_e ∂_t ξ` nor `∂_e ∂_t J` need exist. This is what lets interior regularity
-climb in the order of differentiation (McDuff–Salamon, Proposition B.4.9, Steps 2 and 3): for
-`e = 1` and `e = i` the two equations are the components of the differentiated system for
-`Ξ = (∂_s ξ, ∂_t ξ)`, whose zeroth-order coefficient is `TauCeti.differentiatedCRCoefficient`.
+This file proves the weak form of this identity when $`S` and $`\eta` have weak derivatives in the
+direction $`e` ({forward}`TauCeti.IsSobolevCRCoefficients.isWeakCRSolution_partial`): the partial
+derivative $`\partial_e \xi \in L^q_{\mathrm{loc}}` is a weak solution, in the sense of
+{name}`TauCeti.IsWeakCRSolution`, of the equation above. Nothing beyond $`W^{1,q}_{\mathrm{loc}}` is
+assumed of $`\xi`, and nothing beyond $`W^{1,p}_{\mathrm{loc}}` of $`J`, so neither
+$`\partial_e \partial_t \xi` nor $`\partial_e \partial_t J` need exist. This is what lets interior
+regularity climb in the order of differentiation (McDuff–Salamon, Proposition B.4.9, Steps 2 and 3):
+for $`e = 1` and $`e = i` the two equations are the components of the differentiated system for
+$`\Xi = (\partial_s \xi, \partial_t \xi)`, whose zeroth-order coefficient is
+{name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.Basic")}`TauCeti.differentiatedCRCoefficient`.
 This file proves the two component equations separately and does not combine them into one weak
-system for `Ξ` on `V × V`. The case `e = i`, with `(∂_t J) ∂_t ξ` moved into the zeroth-order
-coefficient, is `TauCeti.IsWeakCRSolution.apply_I_of_hasWeakFDerivOn`, which drives interior
-regularity of every order (`TauCeti.IsWeakCRSolution.memWkpLoc_succ`). The almost-everywhere form
-of the system for `ξ ∈ W^{2,q}_loc` is `TauCeti.ae_differentiated_cauchyRiemann`.
+system for $`\Xi` on $`V \times V`. The case $`e = i`, with $`(\partial_t J) \partial_t \xi` moved
+into the zeroth-order coefficient, is
+{name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.HigherOrder.Basic")}`TauCeti.IsWeakCRSolution.apply_I_of_hasWeakFDerivOn`,
+which drives interior regularity of every order
+({name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.HigherOrder.Basic")}`TauCeti.IsWeakCRSolution.memWkpLoc_succ`).
+The almost-everywhere form of the system for $`\xi \in W^{2,q}_{\mathrm{loc}}` is
+{name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.Differentiated")}`TauCeti.ae_differentiated_cauchyRiemann`.
 
-The identity behind it is a Green's formula for `∂_e ξ`
-(`TauCeti.IsSobolevCRCoefficients.integral_inner_crFormalAdjoint_partial`): for every test
-function `φ`,
+The identity behind it is a Green's formula for $`\partial_e \xi`
+({forward}`TauCeti.IsSobolevCRCoefficients.integral_inner_crFormalAdjoint_partial`): for every test
+function $`\varphi`,
 
-`∫ ⟪D* φ, ∂_e ξ⟫ = -∫ ⟪∂_e φ, D ξ⟫ - ∫ ⟪φ, (∂_e J) ∂_t ξ + (∂_e S) ξ⟫`.
+$`\int \langle D^* \varphi, \partial_e \xi \rangle = -\int \langle \partial_e \varphi, D \xi \rangle - \int \langle \varphi, (\partial_e J) \partial_t \xi + (\partial_e S) \xi \rangle`.
 
-For a smooth `J` this is integration by parts. For a Sobolev `J` the second derivative of `J` that
-integration by parts would produce does not appear: the identity needed is the symmetry
-`∫ ⟪∂_t Ψ, ∂_e ξ⟫ = ∫ ⟪∂_e Ψ, ∂_t ξ⟫` of the mixed weak derivatives of `ξ`, tested against the
-field `Ψ = Jᵀ φ`, which is only of class `W^{1,p}`
-(`TauCeti.HasWeakFDerivOn.setIntegral_inner_apply_comm`).
+For a smooth $`J` this is integration by parts. For a Sobolev $`J` the second derivative of $`J`
+that integration by parts would produce does not appear: the identity needed is the symmetry
+$`\int \langle \partial_t \Psi, \partial_e \xi \rangle = \int \langle \partial_e \Psi, \partial_t \xi \rangle`
+of the mixed weak derivatives of $`\xi`, tested against the field $`\Psi = J^T \varphi`, which is
+only of class $`W^{1,p}` ({name}`TauCeti.HasWeakFDerivOn.setIntegral_inner_apply_comm`).
 
 ## Main results
 
-* `TauCeti.IsSobolevCRCoefficients.integral_inner_crFormalAdjoint_partial`: Green's formula for a
-  partial derivative of `ξ ∈ W^{1,q}_loc`.
-* `TauCeti.IsSobolevCRCoefficients.isWeakCRSolution_partial`: a partial derivative `∂_e ξ` of a
-  solution is a weak solution of the differentiated equation.
+* {forward}`TauCeti.IsSobolevCRCoefficients.integral_inner_crFormalAdjoint_partial`: Green's formula
+  for a partial derivative of $`\xi \in W^{1,q}_{\mathrm{loc}}`.
+* {forward}`TauCeti.IsSobolevCRCoefficients.isWeakCRSolution_partial`: a partial derivative
+  $`\partial_e \xi` of a solution is a weak solution of the differentiated equation.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4, Proposition B.4.9 and its proof.
 -/
 
@@ -76,10 +86,11 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {Ω : Opens ℂ} {p q : ℝ≥0∞} {J S S' : ℂ → V →L[ℝ] V} {DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V}
   {ξ η η' : ℂ → V} {Dξ : ℂ → ℂ →L[ℝ] V}
 
-/-! ### The field `Jᵀ φ` -/
+/-! ### The field $`J^T \varphi` -/
 
-/-- The weak derivative `D(Jᵀ φ) = (DJ)ᵀ φ + Jᵀ Dφ` of the field `Jᵀ φ`, in the form produced by
-the bilinear weak Leibniz rule `TauCeti.HasWeakFDerivOn.bilin_of_memLp` for `(A, w) ↦ Aᵀ w`. -/
+/-- The weak derivative $`D(J^T \varphi) = (DJ)^T \varphi + J^T D\varphi` of the field
+$`J^T \varphi`, in the form produced by the bilinear weak Leibniz rule
+{name}`TauCeti.HasWeakFDerivOn.bilin_of_memLp` for $`(A, w) \mapsto A^T w`. -/
 private noncomputable def adjointFieldDeriv (J : ℂ → V →L[ℝ] V) (DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V)
     (φ : ℂ → V) (z : ℂ) : ℂ →L[ℝ] V :=
   (adjointRealCLM (𝕜 := ℝ)).precompL ℂ (DJ z) (φ z) +
@@ -89,8 +100,9 @@ private theorem inner_adjointFieldDeriv_apply (φ : ℂ → V) (z c : ℂ) (x : 
     ⟪adjointFieldDeriv J DJ φ z c, x⟫_ℝ = ⟪φ z, DJ z c x⟫_ℝ + ⟪fderiv ℝ φ z c, J z x⟫_ℝ := by
   simp [adjointFieldDeriv, inner_add_left, adjointRealCLM_apply, adjoint_inner_left]
 
-/-- The field `Jᵀ φ` for a test function `φ` and a coefficient `J ∈ W^{1,p}_loc(Ω)` is a compactly
-supported Sobolev field in the sense of `TauCeti.HasWeakFDerivOn.setIntegral_inner_apply_comm`. -/
+/-- The field $`J^T \varphi` for a test function {lean}`φ` and a coefficient
+$`J \in W^{1,p}_{\mathrm{loc}}(\Omega)` is a compactly supported Sobolev field in the sense of
+{name}`TauCeti.HasWeakFDerivOn.setIntegral_inner_apply_comm`. -/
 private theorem adjointField_props (hc : IsSobolevCRCoefficients p Ω J DJ S)
     (hpq : p⁻¹ + q⁻¹ ≤ 1) (hp : p ≠ ⊤) (hq : q ≠ ⊤) (φ : 𝓓(Ω, V)) :
     HasWeakFDerivOn volume Ω (fun z => adjointRealCLM (J z) ((φ : ℂ → V) z))
@@ -131,8 +143,9 @@ private theorem adjointField_props (hc : IsSobolevCRCoefficients p Ω J DJ S)
 
 /-! ### Green's formula for a partial derivative -/
 
-/-- The symmetry `∫ ⟪∂_t (Jᵀ φ), ∂_e ξ⟫ = ∫ ⟪∂_e (Jᵀ φ), ∂_t ξ⟫`, expanded by the Leibniz rule for
-`Jᵀ φ`. -/
+/-- The symmetry
+$`\int \langle \partial_t (J^T \varphi), \partial_e \xi \rangle = \int \langle \partial_e (J^T \varphi), \partial_t \xi \rangle`,
+expanded by the Leibniz rule for $`J^T \varphi`. -/
 private theorem integral_inner_coeff_partial_comm (hc : IsSobolevCRCoefficients p Ω J DJ S)
     (hpq : p⁻¹ + q⁻¹ ≤ 1) (hp : p ≠ ⊤) (hq : q ≠ ⊤) (hξ : HasWeakFDerivOn volume Ω ξ Dξ)
     (hDξq : MemLpLoc q Ω Dξ) (φ : 𝓓(Ω, V)) (e : ℂ) :
@@ -161,15 +174,17 @@ private theorem integral_inner_coeff_partial_comm (hc : IsSobolevCRCoefficients 
   rwa [integral_add (φ.integrable_inner (hDJ I e)) (φ.integrable_inner_fderiv (hJ e) I),
     integral_add (φ.integrable_inner (hDJ e I)) (φ.integrable_inner_fderiv (hJ I) e)] at h
 
-/-- **Green's formula for a partial derivative.** Let `J ∈ W^{1,p}_loc(Ω)` and `S ∈ Lᵖ_loc(Ω)` be
-Sobolev coefficients, with `S` weakly differentiable in the direction `e` with derivative
-`∂_e S ∈ Lᵖ_loc(Ω)`, and let `ξ ∈ L^q_loc(Ω)` have a weak derivative `Dξ ∈ L^q_loc(Ω)`, for finite
-`p` and `q` with `1/p + 1/q ≤ 1`. Then for every test function `φ`,
+/-- *Green's formula for a partial derivative.* Let $`J \in W^{1,p}_{\mathrm{loc}}(\Omega)` and
+$`S \in L^p_{\mathrm{loc}}(\Omega)` be Sobolev coefficients, with {lean}`S` weakly differentiable in
+the direction {lean}`e` with derivative $`\partial_e S \in L^p_{\mathrm{loc}}(\Omega)`, and let
+$`\xi \in L^q_{\mathrm{loc}}(\Omega)` have a weak derivative $`D\xi \in L^q_{\mathrm{loc}}(\Omega)`,
+for finite {lean}`p` and {lean}`q` with $`1/p + 1/q \le 1`. Then for every test function {lean}`φ`,
 
-`∫ ⟪D* φ, ∂_e ξ⟫ = -∫ ⟪∂_e φ, ∂_s ξ + J ∂_t ξ + S ξ⟫ - ∫ ⟪φ, (∂_e J) ∂_t ξ + (∂_e S) ξ⟫`,
+$`\int \langle D^* \varphi, \partial_e \xi \rangle = -\int \langle \partial_e \varphi, \partial_s \xi + J \partial_t \xi + S \xi \rangle - \int \langle \varphi, (\partial_e J) \partial_t \xi + (\partial_e S) \xi \rangle`,
 
-the weak form of `D (∂_e ξ) = ∂_e (D ξ) - (∂_e J) ∂_t ξ - (∂_e S) ξ`. No second derivative of `ξ`
-or of `J` is assumed to exist. -/
+the weak form of
+$`D(\partial_e \xi) = \partial_e (D \xi) - (\partial_e J) \partial_t \xi - (\partial_e S) \xi`. No
+second derivative of {lean}`ξ` or of {lean}`J` is assumed to exist. -/
 theorem IsSobolevCRCoefficients.integral_inner_crFormalAdjoint_partial
     (hc : IsSobolevCRCoefficients p Ω J DJ S) (hpq : p⁻¹ + q⁻¹ ≤ 1) (hp : p ≠ ⊤) (hq : q ≠ ⊤)
     (hξ : HasWeakFDerivOn volume Ω ξ Dξ) (hξq : MemLpLoc q Ω ξ) (hDξq : MemLpLoc q Ω Dξ)
@@ -221,17 +236,21 @@ theorem IsSobolevCRCoefficients.integral_inner_crFormalAdjoint_partial
 
 /-! ### The differentiated equation -/
 
-/-- **Partial derivatives of solutions solve the differentiated equation.** Let `J ∈ W^{1,p}_loc(Ω)`
-and `S ∈ Lᵖ_loc(Ω)` be Sobolev coefficients, and let `ξ ∈ L^q_loc(Ω)` have a weak derivative
-`Dξ ∈ L^q_loc(Ω)`, for finite `p` and `q` with `1/p + 1/q ≤ 1`. Suppose that
-`∂_s ξ + J ∂_t ξ + S ξ = η` almost everywhere on `Ω`, and that `S` and `η` have weak derivatives
-`∂_e S ∈ Lᵖ_loc(Ω)` and `∂_e η` in a direction `e`. Then `∂_e ξ` is a weak solution of
+/-- *Partial derivatives of solutions solve the differentiated equation.* Let
+$`J \in W^{1,p}_{\mathrm{loc}}(\Omega)` and $`S \in L^p_{\mathrm{loc}}(\Omega)` be Sobolev
+coefficients, and let $`\xi \in L^q_{\mathrm{loc}}(\Omega)` have a weak derivative
+$`D\xi \in L^q_{\mathrm{loc}}(\Omega)`, for finite {lean}`p` and {lean}`q` with $`1/p + 1/q \le 1`.
+Suppose that $`\partial_s \xi + J \partial_t \xi + S \xi = \eta` almost everywhere on {lean}`Ω`, and
+that {lean}`S` and {lean}`η` have weak derivatives $`\partial_e S \in L^p_{\mathrm{loc}}(\Omega)`
+and $`\partial_e \eta` in a direction {lean}`e`. Then $`\partial_e \xi` is a weak solution of
 
-`∂_s (∂_e ξ) + J ∂_t (∂_e ξ) + S ∂_e ξ = ∂_e η - (∂_e J) ∂_t ξ - (∂_e S) ξ`
+$`\partial_s (\partial_e \xi) + J \partial_t (\partial_e \xi) + S \partial_e \xi = \partial_e \eta - (\partial_e J) \partial_t \xi - (\partial_e S) \xi`
 
-in the sense of `TauCeti.IsWeakCRSolution`. For `e = 1` and `e = i` these are the two components
-of the differentiated system for `(∂_s ξ, ∂_t ξ)`, with zeroth-order coefficient
-`TauCeti.differentiatedCRCoefficient`. -/
+in the sense of {name}`TauCeti.IsWeakCRSolution`. For $`e = 1` and $`e = i` these are the two
+components of the differentiated system for $`(\partial_s \xi, \partial_t \xi)`, with zeroth-order
+coefficient
+{name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.Basic")}`TauCeti.differentiatedCRCoefficient`.
+-/
 theorem IsSobolevCRCoefficients.isWeakCRSolution_partial
     (hc : IsSobolevCRCoefficients p Ω J DJ S) (hpq : p⁻¹ + q⁻¹ ≤ 1) (hp : p ≠ ⊤) (hq : q ≠ ⊤)
     (hξ : HasWeakFDerivOn volume Ω ξ Dξ) (hξq : MemLpLoc q Ω ξ) (hDξq : MemLpLoc q Ω Dξ)

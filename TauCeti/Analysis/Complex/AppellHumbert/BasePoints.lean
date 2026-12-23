@@ -10,36 +10,44 @@ public import TauCeti.Analysis.Complex.AppellHumbert.Translation
 import Mathlib.Analysis.SpecialFunctions.Complex.Circle
 import TauCeti.Analysis.Analytic.Uniqueness
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiples without base points
 
-Let `D = (B, χ)` be an Appell–Humbert datum for a full lattice `L` in a finite-dimensional complex
-normed space `V`, with Riemann form `E` (`TauCeti.AppellHumbertData`). If `E` is positive, then for
-every `n ≥ 2` the theta functions of the multiple `n D = (n B, χⁿ)` have no common zero
-(`TauCeti.AppellHumbertData.IsPositive.exists_mem_thetaSpace_nsmul_apply_ne_zero`); this only
-uses that `D` has a nonzero theta function
-(`TauCeti.AppellHumbertData.exists_mem_thetaSpace_nsmul_apply_ne_zero`). Write
-`n = m + 1` and take a nonzero theta function `f` of `D`. For every `a ∈ V` the product of the
-twisted translates of `f ^ m` by `a` and of `f` by `-m a` is a theta function of `n D`: the twists
-of the semicharacters, `exp (± 2πi m E (a, ·))`, cancel. At a common zero `z` this product is a
-nowhere vanishing exponential times `f (z + a) ^ m f (z - m a)`, so the latter vanishes for every
-`a`; this is a product of two entire functions of `a`, neither identically zero
-(`AnalyticOnNhd.eqOn_zero_or_eqOn_zero_of_mul_eq_zero`).
+Let $`D = (B, \chi)` be an Appell–Humbert datum for a full lattice $`L` in a finite-dimensional
+complex normed space $`V`, with Riemann form $`E` ({name}`TauCeti.AppellHumbertData`). If $`E` is
+positive, then for every $`n \ge 2` the theta functions of the multiple $`n D = (n B, \chi^n)` have
+no common zero
+({forward}`TauCeti.AppellHumbertData.IsPositive.exists_mem_thetaSpace_nsmul_apply_ne_zero`); this
+only uses that $`D` has a nonzero theta function
+({forward}`TauCeti.AppellHumbertData.exists_mem_thetaSpace_nsmul_apply_ne_zero`). Write $`n = m + 1`
+and take a nonzero theta function $`f` of $`D`. For every $`a \in V` the product of the twisted
+translates of $`f^m` by $`a` and of $`f` by $`-m a` is a theta function of $`n D`: the twists of the
+semicharacters, $`\exp(\pm 2\pi i m E(a, \cdot))`, cancel. At a common zero $`z` this product is a
+nowhere vanishing exponential times $`f (z + a)^m f (z - m a)`, so the latter vanishes for every
+$`a`; this is a product of two entire functions of $`a`, neither identically zero
+({name}`AnalyticOnNhd.eqOn_zero_or_eqOn_zero_of_mul_eq_zero`).
 
 ## Provenance
 
-Adapted from `New.ThetaTori.eq_zero_of_differentiable_of_mul_eq_zero` and
-`New.IsAppellHumbert.exists_mem_thetaSpace_nsmul_apply_ne_zero` (file
-`src/Lib/Shimura/ComplexTheta/DimensionFormula.lean`) in grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC).
-The phases are restated for the Riemann form `E = Im H`.
+Adapted from the source's lemma that a product of two differentiable functions vanishes only if one
+factor does and the source's version of
+{forward}`TauCeti.AppellHumbertData.exists_mem_thetaSpace_nsmul_apply_ne_zero` (file
+[src/Lib/Shimura/ComplexTheta/DimensionFormula.lean][DimensionFormula]) in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC). The phases are restated for the Riemann form $`E = \operatorname{Im} H`.
 
 ## References
 
-* C. Birkenhake, H. Lange, *Complex Abelian Varieties*, 2nd ed., Grundlehren 302, Springer, 2004,
-  Section 4.5 (base-point freeness of `L^n`, `n ≥ 2`).
-* D. Mumford, *Abelian Varieties*, Tata Institute of Fundamental Research, 1970, §17.
+* C. Birkenhake, H. Lange, _Complex Abelian Varieties_, 2nd ed., Grundlehren 302, Springer, 2004,
+  Section 4.5 (base-point freeness of $`L^n`, $`n \ge 2`).
+* D. Mumford, _Abelian Varieties_, Tata Institute of Fundamental Research, 1970, §17.
+
+[DimensionFormula]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ComplexTheta/DimensionFormula.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -53,14 +61,14 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {L : Submodule �
 
 variable {D : AppellHumbertData L}
 
-/-- The twists of the semicharacters of `m D` by `a` and of `D` by `-m a` cancel. -/
+/-- The twists of the semicharacters of $`m D` by {lean}`a` and of {lean}`D` by $`-m a` cancel. -/
 private theorem riemannChar_nsmul_mul_riemannChar_neg (m : ℕ) (a : V) :
     (m • D).riemannChar a * D.riemannChar (-(m • a)) = 1 := by
   rw [riemannChar_nsmul, riemannChar_neg, mul_inv_cancel]
 
-/-- **Multiples without base points.** If an Appell–Humbert datum `D` has a nonzero theta function
-`f` and `n ≥ 2`, the theta functions of `n D` have no common zero: for every `z` some theta function
-of `n D` does not vanish at `z`. -/
+/-- *Multiples without base points.* If an Appell–Humbert datum {lean}`D` has a nonzero theta
+function {lean}`f` and $`n \ge 2`, the theta functions of $`n D` have no common zero: for every
+{lean}`z` some theta function of $`n D` does not vanish at {lean}`z`. -/
 theorem exists_mem_thetaSpace_nsmul_apply_ne_zero [FiniteDimensional ℂ V] {f : V → ℂ}
     (hf : f ∈ D.thetaSpace) (hf_ne : f ≠ 0) {n : ℕ} (hn : 2 ≤ n) (z : V) :
     ∃ g ∈ (n • D).thetaSpace, g z ≠ 0 := by
@@ -111,9 +119,9 @@ theorem exists_mem_thetaSpace_nsmul_apply_ne_zero [FiniteDimensional ℂ V] {f :
   simp only [F₂, smul_smul, mul_inv_cancel₀ hm', one_smul, sub_sub_cancel, Pi.zero_apply] at this
   exact hw' this
 
-/-- **Multiples without base points.** For an Appell–Humbert datum `D` with positive Riemann form
-and `n ≥ 2`, the theta functions of `n D` have no common zero: for every `z` some theta function of
-`n D` does not vanish at `z`. -/
+/-- *Multiples without base points.* For an Appell–Humbert datum {lean}`D` with positive Riemann
+form and $`n \ge 2`, the theta functions of $`n D` have no common zero: for every {lean}`z` some
+theta function of $`n D` does not vanish at {lean}`z`. -/
 theorem IsPositive.exists_mem_thetaSpace_nsmul_apply_ne_zero [FiniteDimensional ℂ V]
     [DiscreteTopology L] [IsZLattice ℝ L] (hD : D.IsPositive) {n : ℕ} (hn : 2 ≤ n) (z : V) :
     ∃ f ∈ (n • D).thetaSpace, f z ≠ 0 :=

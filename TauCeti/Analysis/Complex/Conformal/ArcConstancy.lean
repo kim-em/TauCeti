@@ -7,69 +7,75 @@ module
 
 public import TauCeti.Analysis.Complex.Conformal.Removability.Circle
 import Mathlib.Analysis.Analytic.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary uniqueness across a circular arc
 
 A holomorphic function on a disc that extends continuously to a relatively open piece of the
 bounding circle and is constant there is constant on the whole disc. That piece is
-`V ∩ sphere c r` for an open `V ⊆ ℂ` meeting the circle, and no hypothesis whatever is placed on
-the function along the rest of the circle. Nothing forces `V ∩ sphere c r` to be connected, so the
-declarations are named after that literal hypothesis, `inter_sphere`; the prose below calls such a
-set a boundary *arc*, the case of interest, but no arc parameterization is assumed.
+$`V \cap \operatorname{sphere}(c, r)` for an open $`V \subseteq \mathbb{C}` meeting the circle, and
+no hypothesis whatever is placed on the function along the rest of the circle. Nothing forces
+$`V \cap \operatorname{sphere}(c, r)` to be connected, so the declarations are named after that
+literal hypothesis, {lit}`inter_sphere`; the prose below calls such a set a boundary _arc_, the case
+of interest, but no arc parameterization is assumed.
 
-The proof is Painlevé removability, not the identity principle applied to the boundary: the
-boundary values are a set with no limit point *inside* the disc, so no uniqueness statement about
-the disc alone can see them. Instead the function is continued past the arc by the trivial branch.
-On a small ball `Ω` centred at a point of the arc, glue `f - a` inside the closed disc to the
-constant `0` outside it. The two branches agree on `Ω ∩ sphere c r`, which is exactly the frontier
-of the closed disc met by `Ω`, so the glued function is continuous on `Ω`; it is holomorphic off
-the circle; and `TauCeti.differentiableOn_of_continuousOn_of_differentiableOn_diff_sphere` — the
-circle case of Painlevé removability from `Conformal/Removability/Circle.lean` — makes it
-holomorphic on all of `Ω`. It vanishes identically on the part of `Ω` outside the closed disc,
-which is open and nonempty because `Ω` straddles the circle, so the identity principle kills it on
-`Ω` and hence on the nonempty open set `Ω ∩ ball c r`; a second application of the identity
-principle, this time inside `ball c r`, propagates `f = a` to the whole disc.
+The proof is Painlevé removability, not the identity principle applied to the boundary: the boundary
+values are a set with no limit point _inside_ the disc, so no uniqueness statement about the disc
+alone can see them. Instead the function is continued past the arc by the trivial branch. On a small
+ball $`\Omega` centred at a point of the arc, glue $`f - a` inside the closed disc to the constant
+$`0` outside it. The two branches agree on $`\Omega \cap \operatorname{sphere}(c, r)`, which is
+exactly the frontier of the closed disc met by $`\Omega`, so the glued function is continuous on
+$`\Omega`; it is holomorphic off the circle; and
+{name}`TauCeti.differentiableOn_of_continuousOn_of_differentiableOn_diff_sphere` — the circle case
+of Painlevé removability from {module}`TauCeti.Analysis.Complex.Conformal.Removability.Circle` —
+makes it holomorphic on all of $`\Omega`. It vanishes identically on the part of $`\Omega` outside
+the closed disc, which is open and nonempty because $`\Omega` straddles the circle, so the identity
+principle kills it on $`\Omega` and hence on the nonempty open set
+$`\Omega \cap \operatorname{ball}(c, r)`; a second application of the identity principle, this time
+inside $`\operatorname{ball}(c, r)`, propagates $`f = a` to the whole disc.
 
-The point of the statement is its contrapositive: a function that is *not* the constant `a` on the
-disc is not the constant `a` on any boundary arc, so — for an injective map, which is constant
+The point of the statement is its contrapositive: a function that is _not_ the constant $`a` on the
+disc is not the constant $`a` on any boundary arc, so — for an injective map, which is constant
 nowhere — every boundary fibre has empty interior in the circle.
 
 ## Role in Carathéodory's boundary correspondence
 
 This is an input to, not a proof of, boundary injectivity in Carathéodory's theorem. Carathéodory's
-proof that the extension of a Riemann map of a Jordan domain is injective on `frontier` argues by
-contradiction in two halves: two identified boundary points cut the circle into two arcs, and the
+proof that the extension of a Riemann map of a Jordan domain is injective on {name}`frontier` argues
+by contradiction in two halves: two identified boundary points cut the circle into two arcs, and the
 Jordan-curve geometry of the image forces the extension to be constant on one of them; that
 constancy is then impossible. Only the second half is proved here. Producing the constant arc from
-an identification of two boundary points is a Jordan-curve argument about the image, and is **not**
-proved here, nor is the singleton cluster-set property that produces the continuous extension in
-the first place. So no boundary-injectivity claim is discharged by this file; what it adds is the
+an identification of two boundary points is a Jordan-curve argument about the image, and is *not*
+proved here, nor is the singleton cluster-set property that produces the continuous extension in the
+first place. So no boundary-injectivity claim is discharged by this file; what it adds is the
 analytic non-degeneracy input that the two-arc route consumes.
 
-`Conformal/Jordan/Approach.lean` proves boundary injectivity by a different route (Janiszewski
-and preconnected approach regions) and does not consume this file.
+{module -checked}`TauCeti.Analysis.Complex.Conformal.Jordan.Approach` proves boundary injectivity by
+a different route (Janiszewski and preconnected approach regions) and does not consume this file.
 
 ## Main results
 
-* `TauCeti.eqOn_const_ball_of_eqOn_const_inter_sphere` — a holomorphic function continuous up to a
-  boundary arc and constant on it is constant on the disc.
-* `TauCeti.eqOn_ball_of_eqOn_inter_sphere` — the two-function form: holomorphic functions agreeing
-  on a boundary arc agree on the disc.
-* `TauCeti.not_eqOn_const_inter_sphere_of_not_eqOn_const_ball` and
-  `TauCeti.interior_setOf_eq_eq_empty_of_not_eqOn_const_ball` — the contrapositive, for a function
-  that is not that constant on the disc, in the two forms.
-* `TauCeti.not_eqOn_const_inter_sphere_of_injOn` and
-  `TauCeti.interior_setOf_eq_eq_empty_of_injOn` — the corollaries for a conformal map, which
-  is constant on no boundary arc and each of whose boundary fibres therefore has empty interior in
-  the circle.
+* {forward}`TauCeti.eqOn_const_ball_of_eqOn_const_inter_sphere` — a holomorphic function continuous
+  up to a boundary arc and constant on it is constant on the disc.
+* {forward}`TauCeti.eqOn_ball_of_eqOn_inter_sphere` — the two-function form: holomorphic functions
+  agreeing on a boundary arc agree on the disc.
+* {forward}`TauCeti.not_eqOn_const_inter_sphere_of_not_eqOn_const_ball` and
+  {forward}`TauCeti.interior_setOf_eq_eq_empty_of_not_eqOn_const_ball` — the contrapositive, for a
+  function that is not that constant on the disc, in the two forms.
+* {forward}`TauCeti.not_eqOn_const_inter_sphere_of_injOn` and
+  {forward}`TauCeti.interior_setOf_eq_eq_empty_of_injOn` — the corollaries for a conformal map,
+  which is constant on no boundary arc and each of whose boundary fibres therefore has empty
+  interior in the circle.
 
 ## References
 
-* L. V. Ahlfors, *Complex Analysis*, Ch. 6, §1.4 (the reflection and removability circle of ideas).
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Ch. 2.
-* C. Carathéodory, *Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung*,
-  Math. Ann. **73** (1913).
+* L. V. Ahlfors, _Complex Analysis_, Ch. 6, §1.4 (the reflection and removability circle of ideas).
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Ch. 2.
+* C. Carathéodory, _Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung_,
+  Math. Ann. *73* (1913).
 -/
 
 public section
@@ -98,9 +104,9 @@ private lemma exists_mem_ball_of_mem_sphere {c w : ℂ} {r δ : ℝ} (hr : 0 < r
   · obtain ⟨z, hz, hwz⟩ := Metric.mem_closure_iff.mp hout δ hδ
     exact ⟨z, mem_ball.mpr (by rwa [dist_comm]), hz⟩
 
-/-- The function glued from `f - a` inside the closed disc and from `0` outside it is continuous on
-any ball contained in `V`: the two branches agree along the circle, which is the frontier of the
-closed disc, and there `f` is the constant `a` by hypothesis. -/
+/-- The function glued from $`f - a` inside the closed disc and from $`0` outside it is continuous
+on any ball contained in {lean}`V`: the two branches agree along the circle, which is the frontier
+of the closed disc, and there {lean}`f` is the constant {lean}`a` by hypothesis. -/
 private lemma continuousOn_piecewise_sub_const {w : ℂ} {δ : ℝ}
     [∀ z, Decidable (z ∈ closedBall c r)] (hr : r ≠ 0) (hδV : ball w δ ⊆ V)
     (hcont : ContinuousOn f (V ∩ closedBall c r))
@@ -115,8 +121,8 @@ private lemma continuousOn_piecewise_sub_const {w : ℂ} {δ : ℝ}
   · exact continuousOn_const
 
 /-- Off the circle the glued function is holomorphic in its own right: near an interior point it
-agrees with `f - a`, and near an exterior point with `0`. Only holomorphy of `f` on the open disc
-is used — neither continuity up to the boundary nor the boundary values play any role here. -/
+agrees with $`f - a`, and near an exterior point with $`0`. Only holomorphy of {lean}`f` on the open
+disc is used — neither continuity up to the boundary nor the boundary values play any role here. -/
 private lemma differentiableOn_piecewise_sub_const_compl_sphere
     [∀ z, Decidable (z ∈ closedBall c r)] (hdiff : DifferentiableOn ℂ f (ball c r)) :
     DifferentiableOn ℂ ((closedBall c r).piecewise (fun z => f z - a) 0) (sphere c r)ᶜ := by
@@ -137,15 +143,16 @@ private lemma differentiableOn_piecewise_sub_const_compl_sphere
       exact Set.piecewise_eq_of_notMem _ _ _ hy
     exact ((differentiableAt_const (0 : ℂ)).congr_of_eventuallyEq hev).differentiableWithinAt
 
-/-- **The local step of boundary uniqueness.** A single point `w` of the arc already forces `f` to
-be the constant `a` on a neighbourhood of *some* interior point of the disc. Which interior point
-is not recorded: the conclusion asserts only that one exists.
+/-- *The local step of boundary uniqueness.* A single point {lean}`w` of the arc already forces
+{lean}`f` to be the constant {lean}`a` on a neighbourhood of _some_ interior point of the disc.
+Which interior point is not recorded: the conclusion asserts only that one exists.
 
-This is where Painlevé removability enters. On a ball `Ω` around `w` the glued function is
-continuous and holomorphic off the circle, hence holomorphic on all of `Ω`; it vanishes on the part
-of `Ω` outside the closed disc, which is open and nonempty because `Ω` straddles the circle, so the
-identity principle kills it on `Ω`. The interior point produced is one of the points of
-`Ω ∩ ball c r`, but only its existence is needed to run the identity principle on the disc. -/
+This is where Painlevé removability enters. On a ball $`\Omega` around {lean}`w` the glued function
+is continuous and holomorphic off the circle, hence holomorphic on all of $`\Omega`; it vanishes on
+the part of $`\Omega` outside the closed disc, which is open and nonempty because $`\Omega`
+straddles the circle, so the identity principle kills it on $`\Omega`. The interior point produced
+is one of the points of $`\Omega \cap \operatorname{ball}(c, r)`, but only its existence is needed
+to run the identity principle on the disc. -/
 private lemma exists_mem_ball_eventuallyEq_const (hr : 0 < r) (hV : IsOpen V)
     (hcont : ContinuousOn f (V ∩ closedBall c r)) (hdiff : DifferentiableOn ℂ f (ball c r))
     (harc : EqOn f (fun _ => a) (V ∩ sphere c r)) {w : ℂ} (hwV : w ∈ V) (hwS : w ∈ sphere c r) :
@@ -171,13 +178,14 @@ private lemma exists_mem_ball_eventuallyEq_const (hr : 0 < r) (hV : IsOpen V)
   rw [hGdef, Set.piecewise_eq_of_mem _ _ _ (ball_subset_closedBall hy.2)] at hy0
   simpa [sub_eq_zero] using hy0
 
-/-- **Boundary uniqueness across a circular arc.** Let `f` be holomorphic on `ball c r`, continuous
-up to the part of the closed disc lying in an open set `V`, and equal to the constant `a` on the
-arc `V ∩ sphere c r`. If that arc is nonempty, then `f` is the constant `a` on the whole disc.
+/-- *Boundary uniqueness across a circular arc.* Let {lean}`f` be holomorphic on {lean}`ball c r`,
+continuous up to the part of the closed disc lying in an open set {lean}`V`, and equal to the
+constant {lean}`a` on the arc {lean}`V ∩ sphere c r`. If that arc is nonempty, then {lean}`f` is the
+constant {lean}`a` on the whole disc.
 
-No hypothesis is placed on `f` along the rest of the circle: the arc alone determines the function.
-The proof continues `f - a` past the arc by `0` and applies Painlevé removability across the
-circle, then the identity principle twice; see the module docstring. -/
+No hypothesis is placed on {lean}`f` along the rest of the circle: the arc alone determines the
+function. The proof continues $`f - a` past the arc by $`0` and applies Painlevé removability across
+the circle, then the identity principle twice; see the module docstring. -/
 theorem eqOn_const_ball_of_eqOn_const_inter_sphere (hr : 0 < r) (hV : IsOpen V)
     (hcont : ContinuousOn f (V ∩ closedBall c r)) (hdiff : DifferentiableOn ℂ f (ball c r))
     (harc : EqOn f (fun _ => a) (V ∩ sphere c r)) (hne : (V ∩ sphere c r).Nonempty) :
@@ -188,9 +196,10 @@ theorem eqOn_const_ball_of_eqOn_const_inter_sphere (hr : 0 < r) (hV : IsOpen V)
   exact (hdiff.analyticOnNhd isOpen_ball).eqOn_of_preconnected_of_eventuallyEq analyticOnNhd_const
     (convex_ball c r).isPreconnected hz₀in hfz₀
 
-/-- **Boundary uniqueness on an arc, two-function form.** Holomorphic functions on `ball c r` that
-extend continuously to a nonempty boundary arc `V ∩ sphere c r` and agree there agree on the whole
-disc. This is `TauCeti.eqOn_const_ball_of_eqOn_const_inter_sphere` applied to the difference. -/
+/-- *Boundary uniqueness on an arc, two-function form.* Holomorphic functions on {lean}`ball c r`
+that extend continuously to a nonempty boundary arc {lean}`V ∩ sphere c r` and agree there agree on
+the whole disc. This is {name}`TauCeti.eqOn_const_ball_of_eqOn_const_inter_sphere` applied to the
+difference. -/
 theorem eqOn_ball_of_eqOn_inter_sphere (hr : 0 < r) (hV : IsOpen V)
     (hfc : ContinuousOn f (V ∩ closedBall c r)) (hgc : ContinuousOn g (V ∩ closedBall c r))
     (hfd : DifferentiableOn ℂ f (ball c r)) (hgd : DifferentiableOn ℂ g (ball c r))
@@ -202,25 +211,26 @@ theorem eqOn_ball_of_eqOn_inter_sphere (hr : 0 < r) (hV : IsOpen V)
   intro z hz
   simpa [sub_eq_zero] using h hz
 
-/-- **A function nonconstant on the disc is constant on no boundary arc.** If `f` is holomorphic on
-`ball c r`, continuous up to a nonempty boundary arc `V ∩ sphere c r`, and is not the constant `a`
-on the disc, then it is not the constant `a` on that arc.
+/-- *A function nonconstant on the disc is constant on no boundary arc.* If {lean}`f` is holomorphic
+on {lean}`ball c r`, continuous up to a nonempty boundary arc {lean}`V ∩ sphere c r`, and is not the
+constant {lean}`a` on the disc, then it is not the constant {lean}`a` on that arc.
 
-This is the contrapositive of `TauCeti.eqOn_const_ball_of_eqOn_const_inter_sphere`; injectivity of
-`f` is not needed, only its failure to be this one constant. -/
+This is the contrapositive of {name}`TauCeti.eqOn_const_ball_of_eqOn_const_inter_sphere`;
+injectivity of {lean}`f` is not needed, only its failure to be this one constant. -/
 theorem not_eqOn_const_inter_sphere_of_not_eqOn_const_ball (hr : 0 < r) (hV : IsOpen V)
     (hcont : ContinuousOn f (V ∩ closedBall c r)) (hdiff : DifferentiableOn ℂ f (ball c r))
     (hne : (V ∩ sphere c r).Nonempty) (hnc : ¬ EqOn f (fun _ => a) (ball c r)) :
     ¬ EqOn f (fun _ => a) (V ∩ sphere c r) := fun harc =>
   hnc (eqOn_const_ball_of_eqOn_const_inter_sphere hr hV hcont hdiff harc hne)
 
-/-- **The boundary fibres of a nonconstant function contain no arc.** For `f` holomorphic on
-`ball c r`, continuous on the closed disc and not the constant `a` on the disc, the set of boundary
-points at which `f` takes the value `a` has empty interior in the circle.
+/-- *The boundary fibres of a nonconstant function contain no arc.* For {lean}`f` holomorphic on
+{lean}`ball c r`, continuous on the closed disc and not the constant {lean}`a` on the disc, the set
+of boundary points at which {lean}`f` takes the value {lean}`a` has empty interior in the circle.
 
 This is the relative-topology packaging of
-`TauCeti.not_eqOn_const_inter_sphere_of_not_eqOn_const_ball`: a nonempty open subset of
-`sphere c r` is precisely a nonempty arc `V ∩ sphere c r` for an open `V ⊆ ℂ`. -/
+{name}`TauCeti.not_eqOn_const_inter_sphere_of_not_eqOn_const_ball`: a nonempty open subset of
+{lean}`sphere c r` is precisely a nonempty arc $`V \cap \operatorname{sphere}(c, r)` for an open
+$`V \subseteq \mathbb{C}`. -/
 theorem interior_setOf_eq_eq_empty_of_not_eqOn_const_ball (hr : 0 < r)
     (hcont : ContinuousOn f (closedBall c r)) (hdiff : DifferentiableOn ℂ f (ball c r))
     (hnc : ¬ EqOn f (fun _ => a) (ball c r)) :
@@ -248,11 +258,11 @@ private lemma not_eqOn_const_ball_of_injOn (hr : 0 < r) (hinj : InjOn f (ball c 
   have hzero : ((r / 2 : ℝ) : ℂ) = 0 := by linear_combination -heq
   exact absurd (Complex.ofReal_eq_zero.mp hzero) (by linarith)
 
-/-- **A conformal map is constant on no boundary arc.** If `f` is holomorphic and injective on
-`ball c r` and continuous up to a nonempty boundary arc `V ∩ sphere c r`, it takes no value
-constantly on that arc.
+/-- *A conformal map is constant on no boundary arc.* If {lean}`f` is holomorphic and injective on
+{lean}`ball c r` and continuous up to a nonempty boundary arc {lean}`V ∩ sphere c r`, it takes no
+value constantly on that arc.
 
-This is the corollary of `TauCeti.not_eqOn_const_inter_sphere_of_not_eqOn_const_ball` for a
+This is the corollary of {name}`TauCeti.not_eqOn_const_inter_sphere_of_not_eqOn_const_ball` for a
 conformal map, an injective map being constant nowhere. It is the boundary non-degeneracy that
 Carathéodory's boundary correspondence needs; see the module docstring for what separates it from
 boundary injectivity. -/
@@ -263,11 +273,11 @@ theorem not_eqOn_const_inter_sphere_of_injOn (hr : 0 < r) (hV : IsOpen V)
   not_eqOn_const_inter_sphere_of_not_eqOn_const_ball hr hV hcont hdiff hne
     (not_eqOn_const_ball_of_injOn hr hinj a)
 
-/-- **The boundary fibres of a conformal map contain no arc.** For `f` holomorphic and injective on
-`ball c r` and continuous on the closed disc, the set of boundary points at which `f` takes a fixed
-value has empty interior in the circle.
+/-- *The boundary fibres of a conformal map contain no arc.* For {lean}`f` holomorphic and injective
+on {lean}`ball c r` and continuous on the closed disc, the set of boundary points at which {lean}`f`
+takes a fixed value has empty interior in the circle.
 
-This is the corollary of `TauCeti.interior_setOf_eq_eq_empty_of_not_eqOn_const_ball` for a
+This is the corollary of {name}`TauCeti.interior_setOf_eq_eq_empty_of_not_eqOn_const_ball` for a
 conformal map. -/
 theorem interior_setOf_eq_eq_empty_of_injOn (hr : 0 < r) (hcont : ContinuousOn f (closedBall c r))
     (hdiff : DifferentiableOn ℂ f (ball c r)) (hinj : InjOn f (ball c r)) (a : ℂ) :

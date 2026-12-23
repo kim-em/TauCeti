@@ -10,30 +10,34 @@ public import TauCeti.Analysis.Complex.AppellHumbert.StarDotProduct
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 import TauCeti.LinearAlgebra.Matrix.DotProduct
 import TauCeti.Topology.Algebra.Module.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Theta products along a tight frame
 
-Let the rows `r i` of a matrix `A : Matrix ι n ℂ` form a scaled tight frame with weights `m i`:
-`c • (Aᴴ * diagonal m * A) = 1`. Then the standard Hermitian form `u* z` on `ℂⁿ` is the sum of the
-pull-backs along the rows of the one-variable forms `c * m i * (conj x * y)`. So the rows are a
-Riemann tuple, and a product of one-variable theta functions of degrees `m i` along the rows is a
-theta function for the standard form. When both sides use canonical semicharacters, defined by a
-common scalar endomorphism, the semicharacters match automatically.
+Let the rows $`r(i)` of a matrix $`A`, a {name}`Matrix` indexed by $`\iota` and $`n` with entries in
+$`\mathbb{C}` form a scaled tight frame with weights $`m(i)`:
+$`c \cdot (A^{\mathsf{H}} \cdot \operatorname{diagonal}(m) \cdot A) = 1`. Then the standard
+Hermitian form $`u^* z` on $`\mathbb{C}^n` is the sum of the pull-backs along the rows of the
+one-variable forms $`c \cdot m(i) \cdot (\operatorname{conj}(x) \cdot y)`. So the rows are a Riemann
+tuple, and a product of one-variable theta functions of degrees $`m(i)` along the rows is a theta
+function for the standard form. When both sides use canonical semicharacters, defined by a common
+scalar endomorphism, the semicharacters match automatically.
 
 ## Main results
 
-* `TauCeti.AppellHumbertData.prod_mulVec_mem_thetaSpace_of_tightFrame`: theta products along a
-  scaled tight frame, through
-  `TauCeti.IsRiemannTuple.prod_mem_thetaSpace_of_semichar_eq_circleExp`.
+* {forward}`TauCeti.AppellHumbertData.prod_mulVec_mem_thetaSpace_of_tightFrame`: theta products
+  along a scaled tight frame, through
+  {name}`TauCeti.IsRiemannTuple.prod_mem_thetaSpace_of_semichar_eq_circleExp`.
 
 The weighted frame identity is
-`Matrix.star_dotProduct_eq_sum_of_smul_conjTranspose_mul_diagonal_mul_eq_one`. It and the product
-statement correspond to
-`New.Parameters.sum_pullForm_resolutionLinearForm_apply` and
-`New.Parameters.normalizedShift_prod_comp_of_mem_lattice` in [lsernau/grh-lean][tight-frames]
-(Apache 2.0, Copyright 2026 Anthropic, PBC). Adapted from TauCetiProject/TauCeti#50680 by
-sqrt-of-2.
+{name}`Matrix.star_dotProduct_eq_sum_of_smul_conjTranspose_mul_diagonal_mul_eq_one`. It and the
+product statement correspond to the source's lemma summing the pull-backs of the forms along the
+resolution linear forms and the source's lemma on the shifted product of theta functions for lattice
+elements in [lsernau/grh-lean][tight-frames] (Apache 2.0, Copyright 2026 Anthropic, PBC). Adapted
+from TauCetiProject/TauCeti#50680 by sqrt-of-2.
 
 [tight-frames]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/Derivatives/Vacuum/TightFrames.lean
 -/
@@ -50,11 +54,12 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddComm
 
 namespace AppellHumbertData
 
-/-- **Theta products along a scaled tight frame.** Pull back one-variable theta functions of
-degrees `m i` along the rows of `A`, where `c • (Aᴴ * diagonal m * A) = 1` and the one-variable
-form is `c * (conj x * y)`. If the rows carry the periods into the one-variable period subgroup,
-and both sides use the canonical semicharacters for multiplication by `a`, the product is a theta
-function for the standard form `u* z`. -/
+/-- *Theta products along a scaled tight frame.* Pull back one-variable theta functions of degrees
+$`m(i)` along the rows of {lean}`A`, where
+$`c \cdot (A^{\mathsf{H}} \cdot \operatorname{diagonal}(m) \cdot A) = 1` and the one-variable form
+is $`c \cdot (\operatorname{conj}(x) \cdot y)`. If the rows carry the periods into the one-variable
+period subgroup, and both sides use the canonical semicharacters for multiplication by {lean}`a`,
+the product is a theta function for the standard form $`u^* z`. -/
 theorem prod_mulVec_mem_thetaSpace_of_tightFrame {ι n : Type*} [Fintype ι] [Fintype n]
     [DecidableEq ι] [DecidableEq n] {L : Submodule ℤ (n → ℂ)} {M : Submodule ℤ ℂ}
     (D : AppellHumbertData L) (E : AppellHumbertData M) (A : Matrix ι n ℂ)

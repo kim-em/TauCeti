@@ -11,45 +11,48 @@ import TauCeti.Analysis.Complex.Conformal.LocalFrontier
 import TauCeti.Analysis.Complex.Conformal.UpperHalfPlane.LocallyConnectedBoundary
 import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
 import TauCeti.Analysis.Normed.Field.Inversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary prevertices from an inverted coordinate
 
 For an unbounded domain, a Riemann map need not extend as a finite-valued function at every
 boundary parameter.  Inversion about an exterior point replaces it by a bounded holomorphic map
-`g`, which can extend continuously to the real axis even when the original map `f` escapes to
+$`g`, which can extend continuously to the real axis even when the original map $`f` escapes to
 infinity there.
 
-This file reads the boundary behaviour of `f` directly from `g`.  A nonzero boundary value of `g`
-gives a finite limit of `f`, while a zero is exactly a parameter at which `f` tends to infinity.
+This file reads the boundary behaviour of $`f` directly from $`g`.  A nonzero boundary value of $`g`
+gives a finite limit of $`f`, while a zero is exactly a parameter at which $`f` tends to infinity.
 Consequently, distinct finite points of the original frontier have distinct real prevertices,
 even when several accesses to infinity prevent the boundary extension from being globally
 injective.  Moreover, a finite frontier point at which the domain has preconnected approach
 regions, such as a point on a side or a vertex of a polygonal domain, has only one real
-prevertex.  So away from the zeros of `g` the boundary extension is injective, which is the form of
+prevertex.  So away from the zeros of $`g` the boundary extension is injective, which is the form of
 boundary correspondence that local side and end geometry needs for polygonal domains with several
 vertices at infinity.
 
 ## Main results
 
-* `TauCeti.tendsto_nhds_of_inverted_boundary_ne_zero`: a nonzero inverted boundary value gives
-  the corresponding finite boundary limit.
-* `TauCeti.tendsto_cobounded_iff_inverted_boundary_eq_zero`: zeros of the inverted coordinate
-  are exactly the boundary parameters at which the original map escapes to infinity.
-* `TauCeti.exists_injective_prevertices_of_inverted_boundary`: any injective family of finite
-  frontier points has an injective family of real prevertices with the expected limits.
-* `TauCeti.subsingleton_inverted_boundary_fiber_of_isPreconnectedApproachAt`: a finite frontier
-  point with preconnected approach regions has at most one real prevertex.
-* `TauCeti.injOn_inverted_boundary_of_isPreconnectedApproachAt` and
-  `TauCeti.injOn_inverted_boundary_of_polygonal`: if every frontier point has preconnected approach
-  regions, in particular for a polygonal domain, the inverted coordinate is injective on the closed
-  upper half-plane away from its zeros.
+* {forward}`TauCeti.tendsto_nhds_of_inverted_boundary_ne_zero`: a nonzero inverted boundary value
+  gives the corresponding finite boundary limit.
+* {forward}`TauCeti.tendsto_cobounded_iff_inverted_boundary_eq_zero`: zeros of the inverted
+  coordinate are exactly the boundary parameters at which the original map escapes to infinity.
+* {forward}`TauCeti.exists_injective_prevertices_of_inverted_boundary`: any injective family of
+  finite frontier points has an injective family of real prevertices with the expected limits.
+* {forward}`TauCeti.subsingleton_inverted_boundary_fiber_of_isPreconnectedApproachAt`: a finite
+  frontier point with preconnected approach regions has at most one real prevertex.
+* {forward}`TauCeti.injOn_inverted_boundary_of_isPreconnectedApproachAt` and
+  {forward}`TauCeti.injOn_inverted_boundary_of_polygonal`: if every frontier point has preconnected
+  approach regions, in particular for a polygonal domain, the inverted coordinate is injective on
+  the closed upper half-plane away from its zeros.
 
 ## References
 
 * C. Carathéodory, Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung,
   Math. Ann. 73 (1913).
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Springer, 1992, Ch. 2.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Springer, 1992, Ch. 2.
 -/
 
 public section
@@ -75,8 +78,8 @@ theorem differentiableOn_of_inverted_coordinate
   ((differentiableOn_const q).add (hgd.inv hgne)).congr fun _ hz =>
     eq_add_inv_of_inverted_coordinate hgf hz
 
-/-- If the continuous inverted coordinate `g = (f - q)⁻¹` has a nonzero value at a real
-boundary parameter, then `f` tends there to the corresponding finite point `q + (g x)⁻¹`. -/
+/-- If the continuous inverted coordinate $`g = (f - q)^{-1}` has a nonzero value at a real boundary
+parameter, then {lean}`f` tends there to the corresponding finite point {lean}`q + (g x)⁻¹`. -/
 theorem tendsto_nhds_of_inverted_boundary_ne_zero {x : ℝ}
     (hgc : ContinuousWithinAt g {z : ℂ | 0 ≤ z.im} (x : ℂ))
     (hgf : EqOn g (fun z => (f z - q)⁻¹) upperHalfPlaneSet) (hx : g x ≠ 0) :
@@ -90,8 +93,8 @@ theorem tendsto_nhds_of_inverted_boundary_ne_zero {x : ℝ}
   rw [hgf hz]
   simp
 
-/-- If the continuous inverted coordinate `g = (f - q)⁻¹` vanishes at a real boundary
-parameter and is nonzero in the upper half-plane, then `f` tends to infinity at that parameter. -/
+/-- If the continuous inverted coordinate $`g = (f - q)^{-1}` vanishes at a real boundary parameter
+and is nonzero in the upper half-plane, then {lean}`f` tends to infinity at that parameter. -/
 theorem tendsto_cobounded_of_inverted_boundary_eq_zero {x : ℝ}
     (hgc : ContinuousWithinAt g {z : ℂ | 0 ≤ z.im} (x : ℂ))
     (hgf : EqOn g (fun z => (f z - q)⁻¹) upperHalfPlaneSet)
@@ -130,8 +133,8 @@ theorem tendsto_cobounded_iff_inverted_boundary_eq_zero {x : ℝ}
 continuous inverted boundary coordinate.  At each chosen prevertex, the original map tends to the
 prescribed frontier point.
 
-The equality `hgr` is the boundary-surjectivity conclusion supplied by
-`TauCeti.exists_bijOn_upperHalfPlaneSet_of_locallyConnectedSpace_frontier_image_inv_sub`. -/
+The equality {lean}`hgr` is the boundary-surjectivity conclusion supplied by
+{name}`TauCeti.exists_bijOn_upperHalfPlaneSet_of_locallyConnectedSpace_frontier_image_inv_sub`. -/
 theorem exists_injective_prevertices_of_inverted_boundary {U : Set ℂ} {q : ℂ}
     (hq : q ∉ closure U) (hUb : ¬IsBounded U)
     (hgc : ContinuousOn g {z : ℂ | 0 ≤ z.im})
@@ -168,14 +171,14 @@ theorem exists_injective_prevertices_of_inverted_boundary {U : Set ℂ} {q : ℂ
     simpa [hga i, add_comm] using
       tendsto_nhds_of_inverted_boundary_ne_zero (hgc _ (by simp)) hgf hne
 
-/-- **A finite boundary point with preconnected approach regions has at most one prevertex.** Let
-`f` be a holomorphic bijection of the upper half-plane onto `U`, with `q ∉ U`, whose inverted
-coordinate `g = (f - q)⁻¹` extends continuously to the closed upper half-plane and tends to `0` at
-infinity. If `U` has preconnected approach regions at a point `w ≠ q`, then at most one real
-parameter is sent by `g` to `(w - q)⁻¹`.
+/-- *A finite boundary point with preconnected approach regions has at most one prevertex.* Let
+{lean}`f` be a holomorphic bijection of the upper half-plane onto {lean}`U`, with $`q \notin U`,
+whose inverted coordinate $`g = (f - q)^{-1}` extends continuously to the closed upper half-plane
+and tends to $`0` at infinity. If {lean}`U` has preconnected approach regions at a point $`w \ne q`,
+then at most one real parameter is sent by {lean}`g` to $`(w - q)^{-1}`.
 
-This holds whatever happens at the other boundary points, in particular when `g` vanishes at
-several real parameters because `U` has several accesses to infinity. -/
+This holds whatever happens at the other boundary points, in particular when {lean}`g` vanishes at
+several real parameters because {lean}`U` has several accesses to infinity. -/
 theorem subsingleton_inverted_boundary_fiber_of_isPreconnectedApproachAt {U : Set ℂ} {w : ℂ}
     (hgc : ContinuousOn g {z : ℂ | 0 ≤ z.im}) (hgd : DifferentiableOn ℂ g upperHalfPlaneSet)
     (hgf : EqOn g (fun z => (f z - q)⁻¹) upperHalfPlaneSet) (hfU : BijOn f upperHalfPlaneSet U)
@@ -197,15 +200,16 @@ theorem subsingleton_inverted_boundary_fiber_of_isPreconnectedApproachAt {U : Se
     (continuousAt_const.add (continuousAt_inv₀ (inv_ne_zero (sub_ne_zero.mpr hwq))))
     (by simp) fun z _ => by simp
 
-/-- **The inverted coordinate is injective away from the accesses to infinity.** Let `U` be an
-unbounded open set with `q ∉ closure U`, and let `f`, `g = (f - q)⁻¹` be as supplied by
-`TauCeti.exists_bijOn_upperHalfPlaneSet_of_locallyConnectedSpace_frontier_image_inv_sub`. If `U` has
-preconnected approach regions at every point of its frontier, then `g` is injective on the closed
-upper half-plane with its zeros removed: distinct real parameters with a finite image have distinct
-images, and no real parameter shares its value with an interior point.
+/-- *The inverted coordinate is injective away from the accesses to infinity.* Let {lean}`U` be an
+unbounded open set with {lean}`q ∉ closure U`, and let {lean}`f`, $`g = (f - q)^{-1}` be as supplied
+by {name}`TauCeti.exists_bijOn_upperHalfPlaneSet_of_locallyConnectedSpace_frontier_image_inv_sub`.
+If {lean}`U` has preconnected approach regions at every point of its frontier, then {lean}`g` is
+injective on the closed upper half-plane with its zeros removed: distinct real parameters with a
+finite image have distinct images, and no real parameter shares its value with an interior point.
 
-The zeros of `g` are the real parameters at which `f` tends to infinity
-(`TauCeti.tendsto_cobounded_iff_inverted_boundary_eq_zero`), and there can be several of them. -/
+The zeros of {lean}`g` are the real parameters at which {lean}`f` tends to infinity
+({name}`TauCeti.tendsto_cobounded_iff_inverted_boundary_eq_zero`), and there can be several of them.
+-/
 theorem injOn_inverted_boundary_of_isPreconnectedApproachAt {U : Set ℂ}
     (hUo : IsOpen U) (hq : q ∉ closure U) (hUb : ¬IsBounded U)
     (hgc : ContinuousOn g {z : ℂ | 0 ≤ z.im}) (hgd : DifferentiableOn ℂ g upperHalfPlaneSet)
@@ -245,12 +249,14 @@ theorem injOn_inverted_boundary_of_isPreconnectedApproachAt {U : Set ℂ}
     rw [hgf hz, hgf hz', inv_inj, sub_left_inj] at h
     exact hfU.injOn hz hz' h
 
-/-- **The inverted coordinate of a polygonal domain is injective away from its ends.** Let `U` be
-an unbounded open set with `q ∉ closure U`, and let `f`, `g = (f - q)⁻¹` be as supplied by
-`TauCeti.exists_bijOn_upperHalfPlaneSet_of_locallyConnectedSpace_frontier_image_inv_sub`. Suppose
-that `U` coincides near each frontier point other than the vertices `v i` with an open half-plane,
-and near `v i` with the open sector of opening `(e i + 1) * π`. Then `g` is injective on
-the closed upper half-plane with its zeros, the prevertices of the vertices at infinity, removed. -/
+/-- *The inverted coordinate of a polygonal domain is injective away from its ends.* Let {lean}`U`
+be an unbounded open set with {lean}`q ∉ closure U`, and let {lean}`f`, $`g = (f - q)^{-1}` be as
+supplied by
+{name}`TauCeti.exists_bijOn_upperHalfPlaneSet_of_locallyConnectedSpace_frontier_image_inv_sub`.
+Suppose that {lean}`U` coincides near each frontier point other than the vertices $`v(i)` with an
+open half-plane, and near $`v(i)` with the open sector of opening $`(e(i) + 1) \cdot \pi`. Then
+{lean}`g` is injective on the closed upper half-plane with its zeros, the prevertices of the
+vertices at infinity, removed. -/
 theorem injOn_inverted_boundary_of_polygonal {ι : Type*} {e : ι → ℝ}
     {U : Set ℂ} (hUo : IsOpen U) (hq : q ∉ closure U) (hUb : ¬IsBounded U)
     (hgc : ContinuousOn g {z : ℂ | 0 ≤ z.im}) (hgd : DifferentiableOn ℂ g upperHalfPlaneSet)

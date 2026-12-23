@@ -15,41 +15,50 @@ import Mathlib.Analysis.Complex.RemovableSingularity
 import TauCeti.Analysis.Calculus.FDeriv.Semilinear
 import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
 import TauCeti.Data.Set.Function
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation and holomorphic domains
 
-This file records the elementary conjugation API used by the Schwarz reflection principle.
-Mathlib already proves the pointwise fact
-`DifferentiableAt.conj_conj`: if `f` is complex differentiable at `conj z`, then
-`z ↦ conj (f (conj z))` is complex differentiable at `z`.  The lemmas here package the
-corresponding within-set statement for reflected images, which is the form needed before the
-real-axis Schwarz reflection principle.  For sets closed under conjugation,
-`continuousOn_conj_conj_of_symmetric` and `differentiableOn_conj_conj_of_symmetric` record the
-same invariance on the set itself.
+This file records the elementary conjugation API used by the Schwarz reflection principle. Mathlib
+already proves the pointwise fact {name}`DifferentiableAt.conj_conj`: if $`f` is complex
+differentiable at $`\operatorname{conj}(z)`, then
+$`z \mapsto \operatorname{conj}(f(\operatorname{conj}(z)))` is complex differentiable at $`z`. The
+lemmas here package the corresponding within-set statement for reflected images, which is the form
+needed before the real-axis Schwarz reflection principle. For sets closed under conjugation,
+{forward (full := TauCeti.continuousOn_conj_conj_of_symmetric)}`continuousOn_conj_conj_of_symmetric`
+and
+{forward (full := TauCeti.differentiableOn_conj_conj_of_symmetric)}`differentiableOn_conj_conj_of_symmetric`
+record the same invariance on the set itself.
 
 It also names the standard real-axis Schwarz-reflection extension
-`z ↦ if 0 ≤ z.im then f z else conj (f (conj z))`, together with the pointwise API for the
-upper and lower half-planes and the conjugation symmetry forced by real boundary values. A
-conjugation-invariant set whose closed upper part is preconnected and meets the real axis is
-preconnected (`TauCeti.isPreconnected_of_isPreconnected_inter_im_nonneg_of_symmetric`).
-The closed upper branch is intentionally exposed through the pointwise simplifier
-`schwarzReflection_of_im_nonneg`, with subset-level wrappers for branch agreement and
-differentiability transfer.  The continuity lemmas record the topological gluing input for
-the later Morera-based reflection theorem: the reflected branch is continuous on reflected
-sets, and the explicit Schwarz-reflection extension is continuous across the real axis when
-the boundary values are real, and at a single real point where the function is continuous with
-a real value (`TauCeti.continuousAt_schwarzReflection_of_im_eq_zero`).
+$`z \mapsto \begin{cases} f(z) & \text{if } 0 \le \operatorname{im}(z) \\ \operatorname{conj}(f(\operatorname{conj}(z))) & \text{otherwise} \end{cases}`,
+together with the pointwise API for the upper and lower half-planes and the conjugation symmetry
+forced by real boundary values. A conjugation-invariant set whose closed upper part is preconnected
+and meets the real axis is preconnected
+({forward}`TauCeti.isPreconnected_of_isPreconnected_inter_im_nonneg_of_symmetric`). The closed upper
+branch is intentionally exposed through the pointwise simplifier
+{forward (full := TauCeti.schwarzReflection_of_im_nonneg)}`schwarzReflection_of_im_nonneg`, with
+subset-level wrappers for branch agreement and differentiability transfer. The continuity lemmas
+record the topological gluing input for the later Morera-based reflection theorem: the reflected
+branch is continuous on reflected sets, and the explicit Schwarz-reflection extension is continuous
+across the real axis when the boundary values are real, and at a single real point where the
+function is continuous with a real value
+({forward}`TauCeti.continuousAt_schwarzReflection_of_im_eq_zero`).
 
-`starSchwarzReflection` is the same extension for functions valued in any additive monoid with a
-`star` operation, whose fixed points play the role of the real values: it is `ξ z` on the closed
-upper half-plane and `star (ξ (conj z))` below it, and it agrees with `schwarzReflection` for
-scalar functions. It is the reflection used by the weak Schwarz reflection principle. It is
-continuous across the real axis when the values there are fixed by `star`, as is every reflection
-twisted by a continuous map fixing the values on the axis (`ContinuousOn.ite_conj`); this gives
-the scalar continuity lemma as a special case, and a bound `O((z - z₀)ⁿ)` within the closed upper
-half-plane at a point `z₀` of it passes to the reflection on a full neighbourhood of `z₀`, as it
-does for every reflection twisted by a continuous linear map (`TauCeti.isBigO_ite_conj_sub_pow`).
+{forward (full := TauCeti.starSchwarzReflection)}`starSchwarzReflection` is the same extension for
+functions valued in any additive monoid with a {name}`star` operation, whose fixed points play the
+role of the real values: it is $`\xi z` on the closed upper half-plane and
+$`\operatorname{star}(\xi(\operatorname{conj}(z)))` below it, and it agrees with
+{forward (full := TauCeti.schwarzReflection)}`schwarzReflection` for scalar functions. It is the
+reflection used by the weak Schwarz reflection principle. It is continuous across the real axis when
+the values there are fixed by {name}`star`, as is every reflection twisted by a continuous map
+fixing the values on the axis ({forward}`ContinuousOn.ite_conj`); this gives the scalar continuity
+lemma as a special case, and a bound $`O((z - z_0)^n)` within the closed upper half-plane at a point
+$`z_0` of it passes to the reflection on a full neighbourhood of $`z_0`, as it does for every
+reflection twisted by a continuous linear map ({forward}`TauCeti.isBigO_ite_conj_sub_pow`).
 
 The last section turns conjugation symmetry into a statement about limits at a real point: a
 holomorphic function on a punctured disc about a real point which commutes with conjugation has a
@@ -72,7 +81,7 @@ variable {f : ℂ → ℂ} {S : Set ℂ}
 The explicit real-axis Schwarz-reflection extension of a function from the closed upper
 half-plane to the plane.
 
-On `0 ≤ z.im` this is `f z`; on the lower half-plane it is `conj (f (conj z))`.
+On {lean}`0 ≤ z.im` this is {lean}`f z`; on the lower half-plane it is {lean}`conj (f (conj z))`.
 -/
 noncomputable def schwarzReflection (f : ℂ → ℂ) (z : ℂ) : ℂ :=
   if 0 ≤ z.im then f z else (starRingEnd ℂ) (f ((starRingEnd ℂ) z))
@@ -89,7 +98,8 @@ lemma schwarzReflection_of_im_nonneg {z : ℂ} (hz : 0 ≤ z.im) :
     schwarzReflection f z = f z := by
   simp [schwarzReflection, hz]
 
-/-- On the lower half-plane, Schwarz reflection is `z ↦ conj (f (conj z))`. -/
+/-- On the lower half-plane, Schwarz reflection is
+$`z \mapsto \operatorname{conj}(f(\operatorname{conj}(z)))`. -/
 @[simp]
 lemma schwarzReflection_of_im_neg {z : ℂ} (hz : z.im < 0) :
     schwarzReflection f z = (starRingEnd ℂ) (f ((starRingEnd ℂ) z)) := by
@@ -121,14 +131,14 @@ lemma schwarzReflection_conj_of_im_pos {z : ℂ} (hz : 0 < z.im) :
   simpa [starRingEnd_self_apply] using
     schwarzReflection_of_im_neg (f := f) (z := (starRingEnd ℂ) z) hneg
 
-/-- Conjugating the lower-half-plane value recovers the original function at `conj z`. -/
+/-- Conjugating the lower-half-plane value recovers the original function at {lean}`conj z`. -/
 lemma conj_schwarzReflection_of_im_neg {z : ℂ} (hz : z.im < 0) :
     (starRingEnd ℂ) (schwarzReflection f z) = f ((starRingEnd ℂ) z) := by
   rw [schwarzReflection_of_im_neg (f := f) hz, starRingEnd_self_apply]
 
 /--
-At a real-axis point where `f` has a real value, `f` commutes with conjugation:
-`f z = conj (f (conj z))`.
+At a real-axis point where {lean}`f` has a real value, {lean}`f` commutes with conjugation:
+{lean}`f z = conj (f (conj z))`.
 -/
 private lemma apply_eq_conj_apply_conj_of_im_zero_of_apply_im_zero
     {z : ℂ} (hz : z.im = 0) (hreal : (f z).im = 0) :
@@ -233,8 +243,9 @@ lemma continuousOn_conj_conj_iff :
       Function.comp_def] using htwice
   · exact continuousOn_conj_conj
 
-/-- If a set `Ω` is closed under conjugation and `f` is continuous on `Ω`, then the reflected
-function `z ↦ conj (f (conj z))` is also continuous on `Ω`. -/
+/-- If a set {lean}`Ω` is closed under conjugation and {lean}`f` is continuous on {lean}`Ω`, then
+the reflected function $`z \mapsto \operatorname{conj}(f(\operatorname{conj}(z)))` is also
+continuous on {lean}`Ω`. -/
 lemma continuousOn_conj_conj_of_symmetric {Ω : Set ℂ}
     (hΩ : Set.MapsTo (starRingEnd ℂ) Ω Ω) (hf : ContinuousOn f Ω) :
     ContinuousOn (fun z => (starRingEnd ℂ) (f ((starRingEnd ℂ) z))) Ω :=
@@ -250,9 +261,9 @@ lemma continuousOn_schwarzReflection_of_subset_im_nonneg
   hf.congr fun _ hz => eqOn_schwarzReflection_of_subset_im_nonneg (f := f) hS hz
 
 /--
-If a domain is closed under conjugation and `f` is continuous on its upper half-plane
-part, then the reflected branch `z ↦ conj (f (conj z))` is continuous on the lower
-half-plane part.
+If a domain is closed under conjugation and {lean}`f` is continuous on its upper half-plane part,
+then the reflected branch $`z \mapsto \operatorname{conj}(f(\operatorname{conj}(z)))` is continuous
+on the lower half-plane part.
 -/
 lemma continuousOn_conj_conj_inter_im_neg_of_symmetric {Ω : Set ℂ}
     (hΩ : Set.MapsTo (starRingEnd ℂ) Ω Ω) (hf : ContinuousOn f (Ω ∩ {z | 0 < z.im})) :
@@ -299,11 +310,11 @@ lemma isPreconnected_of_isPreconnected_inter_im_nonneg_of_symmetric {Ω : Set �
   exact hΩc.union x ⟨hx, hx0.ge⟩ ⟨x, ⟨hx, hx0.ge⟩, conj_eq_iff_im.2 hx0⟩
     (hΩc.image _ Complex.continuous_conj.continuousOn)
 
-/-- The closed upper part of a conjugation-invariant open set `Ω`, if preconnected, lies in a
-preconnected open subset of `Ω`: `Ω` itself when the upper part meets the real axis
-(`TauCeti.isPreconnected_of_isPreconnected_inter_im_nonneg_of_symmetric`), and otherwise the upper
-part, which is then the open set `Ω ∩ {0 < im}`. This is the domain on which a reflected function
-is studied. -/
+/-- The closed upper part of a conjugation-invariant open set {lean}`Ω`, if preconnected, lies in a
+preconnected open subset of {lean}`Ω`: {lean}`Ω` itself when the upper part meets the real axis
+({name}`TauCeti.isPreconnected_of_isPreconnected_inter_im_nonneg_of_symmetric`), and otherwise the
+upper part, which is then the open set $`\Omega \cap \{0 < \operatorname{im}\}`. This is the domain
+on which a reflected function is studied. -/
 lemma exists_isPreconnected_isOpen_superset_inter_im_nonneg_of_symmetric {Ω : Set ℂ}
     (hΩo : IsOpen Ω) (hΩ : Set.MapsTo (starRingEnd ℂ) Ω Ω)
     (hΩc : IsPreconnected (Ω ∩ {z | 0 ≤ z.im})) :
@@ -322,8 +333,9 @@ lemma exists_isPreconnected_isOpen_superset_inter_im_nonneg_of_symmetric {Ω : S
 /--
 Antiholomorphic-composition prerequisite for Schwarz reflection.
 
-If `f` is holomorphic on `S`, then `z ↦ conj (f (conj z))` is holomorphic on the reflected
-set `conj '' S`.
+If {lean}`f` is holomorphic on {lean}`S`, then
+$`z \mapsto \operatorname{conj}(f(\operatorname{conj}(z)))` is holomorphic on the reflected set
+{lean}`conj '' S`.
 -/
 lemma differentiableOn_conj_conj (hf : DifferentiableOn ℂ f S) :
     DifferentiableOn ℂ (fun z => (starRingEnd ℂ) (f ((starRingEnd ℂ) z)))
@@ -371,17 +383,18 @@ lemma differentiableOn_conj_conj_iff :
       Function.comp_def] using htwice
   · exact differentiableOn_conj_conj
 
-/-- If a set `Ω` is closed under conjugation and `f` is holomorphic on `Ω`, then the reflected
-function `z ↦ conj (f (conj z))` is also holomorphic on `Ω`. -/
+/-- If a set {lean}`Ω` is closed under conjugation and {lean}`f` is holomorphic on {lean}`Ω`, then
+the reflected function $`z \mapsto \operatorname{conj}(f(\operatorname{conj}(z)))` is also
+holomorphic on {lean}`Ω`. -/
 lemma differentiableOn_conj_conj_of_symmetric {Ω : Set ℂ}
     (hΩ : Set.MapsTo (starRingEnd ℂ) Ω Ω) (hf : DifferentiableOn ℂ f Ω) :
     DifferentiableOn ℂ (fun z => (starRingEnd ℂ) (f ((starRingEnd ℂ) z))) Ω :=
   hΩ.image_eq_of_involutive starRingEnd_self_apply ▸ differentiableOn_conj_conj hf
 
 /--
-If a domain is closed under conjugation and `f` is holomorphic on its upper half-plane
-part, then the reflected branch `z ↦ conj (f (conj z))` is holomorphic on the lower
-half-plane part.
+If a domain is closed under conjugation and {lean}`f` is holomorphic on its upper half-plane part,
+then the reflected branch $`z \mapsto \operatorname{conj}(f(\operatorname{conj}(z)))` is holomorphic
+on the lower half-plane part.
 -/
 lemma differentiableOn_conj_conj_inter_im_neg_of_symmetric {Ω : Set ℂ}
     (hΩ : Set.MapsTo (starRingEnd ℂ) Ω Ω) (hf : DifferentiableOn ℂ f (Ω ∩ {z | 0 < z.im})) :
@@ -443,7 +456,7 @@ lemma hasDerivAt_schwarzReflection_of_im_pos {z f' : ℂ} (hz : 0 < z.im) (hf : 
       fun _ hw => schwarzReflection_of_im_nonneg (f := f) hw.le)
 
 /-- At a point in the open lower half-plane, the derivative of the Schwarz-reflection
-extension is the conjugate of the derivative of `f` at the conjugate point. -/
+extension is the conjugate of the derivative of {lean}`f` at the conjugate point. -/
 lemma hasDerivAt_schwarzReflection_of_im_neg {z f' : ℂ} (hz : z.im < 0)
     (hf : HasDerivAt f f' ((starRingEnd ℂ) z)) :
     HasDerivAt (schwarzReflection f) ((starRingEnd ℂ) f') z := by
@@ -477,12 +490,13 @@ conjugate of the derivative of the original function at the conjugate point. -/
     _ = (starRingEnd ℂ) (deriv f ((starRingEnd ℂ) z)) := by
       simpa only [Function.comp_def] using congrFun deriv_conj_conj z
 
-/-! ### Reflection of vector-valued functions -/
+/-! ## Reflection of vector-valued functions -/
 
-/-- **Continuity of a twisted reflection.** Let `Ω` contain the conjugate of each of its points
-below the real axis, and let `L` be continuous. A map continuous up to the real axis on
-`Ω ∩ {0 ≤ im}` whose values on the axis are fixed by `L` has a continuous reflection, equal to
-`f` on the closed upper half-plane and to `L (f (conj z))` below it. -/
+/-- *Continuity of a twisted reflection.* Let {lean}`Ω` contain the conjugate of each of its points
+below the real axis, and let {lean}`L` be continuous. A map continuous up to the real axis on
+$`\Omega \cap \{0 \le \operatorname{im}\}` whose values on the axis are fixed by {lean}`L` has a
+continuous reflection, equal to {lean}`f` on the closed upper half-plane and to
+$`L(f(\operatorname{conj}(z)))` below it. -/
 theorem _root_.ContinuousOn.ite_conj {F : Type*} [TopologicalSpace F] {Ω : Set ℂ}
     (hΩ : ∀ z ∈ Ω, z.im < 0 → conj z ∈ Ω) {L : F → F} (hL : Continuous L) {f : ℂ → F}
     (hf : ContinuousOn f (Ω ∩ {z | 0 ≤ z.im})) (hfL : ∀ x : ℝ, (x : ℂ) ∈ Ω → L (f x) = f x) :
@@ -503,10 +517,11 @@ theorem _root_.ContinuousOn.ite_conj {F : Type*} [TopologicalSpace F] {Ω : Set 
     rwa [Complex.closure_setOfPred_im_lt]
 
 open Asymptotics Topology in
-/-- **Vanishing order transfers to a twisted reflection.** At a point `z₀` of the closed upper
-half-plane, a bound `ξ = O((z - z₀)ⁿ)` within the closed upper half-plane gives the same bound in a
-full neighbourhood of `z₀` for the reflection twisted by a continuous linear map `L`, equal to `ξ`
-on the closed upper half-plane and to `L (ξ (conj z))` below it. -/
+/-- *Vanishing order transfers to a twisted reflection.* At a point {lean}`z₀` of the closed upper
+half-plane, a bound $`\xi = O((z - z_0)^n)` within the closed upper half-plane gives the same bound
+in a full neighbourhood of {lean}`z₀` for the reflection twisted by a continuous linear map
+{lean}`L`, equal to {lean}`ξ` on the closed upper half-plane and to
+$`L(\xi(\operatorname{conj}(z)))` below it. -/
 theorem isBigO_ite_conj_sub_pow {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (L : F →L[ℝ] F) {ξ : ℂ → F} {z₀ : ℂ} (hz₀ : 0 ≤ z₀.im) {n : ℕ}
     (h : ξ =O[𝓝[{z | 0 ≤ z.im}] z₀] fun z ↦ (z - z₀) ^ n) :
@@ -543,8 +558,8 @@ section StarSchwarzReflection
 
 variable {F : Type*} [Star F] {ξ : ℂ → F}
 
-/-- Schwarz reflection across the real axis with respect to the real structure `star` of the
-coefficients: `ξ z` on the closed upper half-plane and `star (ξ (conj z))` below it. -/
+/-- Schwarz reflection across the real axis with respect to the real structure {name}`star` of the
+coefficients: {lean}`ξ z` on the closed upper half-plane and {lean}`star (ξ (conj z))` below it. -/
 noncomputable def starSchwarzReflection (ξ : ℂ → F) (z : ℂ) : F :=
   if 0 ≤ z.im then ξ z else star (ξ (conj z))
 
@@ -572,7 +587,7 @@ theorem eqOn_starSchwarzReflection_of_subset_im_nonneg {S : Set ℂ}
     (hS : S ⊆ {z : ℂ | 0 ≤ z.im}) : Set.EqOn (starSchwarzReflection ξ) ξ S :=
   fun _ hz ↦ starSchwarzReflection_of_im_nonneg (hS hz)
 
-/-- The reflection commutes with multiplication by a scalar fixed by `star`, such as a real
+/-- The reflection commutes with multiplication by a scalar fixed by {name}`star`, such as a real
 scalar. -/
 theorem starSchwarzReflection_const_smul {R : Type*} [Star R] [TrivialStar R] [SMul R F]
     [StarModule R F] (c : R) (ξ : ℂ → F) :
@@ -582,8 +597,8 @@ theorem starSchwarzReflection_const_smul {R : Type*} [Star R] [TrivialStar R] [S
   · simp only [starSchwarzReflection_of_im_nonneg hz]
   · simp only [starSchwarzReflection_of_im_neg (not_le.1 hz), star_smul, star_trivial]
 
-/-- **Continuity of the reflection.** On a conjugation-invariant set, a map continuous up to the
-real axis and real there, in the sense that its values are fixed by `star`, has a continuous
+/-- *Continuity of the reflection.* On a conjugation-invariant set, a map continuous up to the
+real axis and real there, in the sense that its values are fixed by {name}`star`, has a continuous
 reflection. -/
 theorem continuousOn_starSchwarzReflection_of_symmetric [TopologicalSpace F] [ContinuousStar F]
     {Ω : Set ℂ} (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (hξ : ContinuousOn ξ (Ω ∩ {z | 0 ≤ z.im}))
@@ -593,9 +608,9 @@ theorem continuousOn_starSchwarzReflection_of_symmetric [TopologicalSpace F] [Co
     starSchwarzReflection_def ξ z
 
 /--
-If a domain `Ω` is closed under conjugation, `f` is continuous on its closed upper half-plane
-part, and `f` takes real values at the real-axis points of `Ω`, then the explicit
-Schwarz-reflection extension is continuous on `Ω`.
+If a domain {lean}`Ω` is closed under conjugation, {lean}`f` is continuous on its closed upper
+half-plane part, and {lean}`f` takes real values at the real-axis points of {lean}`Ω`, then the
+explicit Schwarz-reflection extension is continuous on {lean}`Ω`.
 -/
 lemma continuousOn_schwarzReflection_of_symmetric {Ω : Set ℂ} (hΩ : Set.MapsTo (starRingEnd ℂ) Ω Ω)
     (hf : ContinuousOn f (Ω ∩ {z : ℂ | 0 ≤ z.im})) (hreal : ∀ z ∈ Ω, z.im = 0 → (f z).im = 0) :
@@ -606,7 +621,7 @@ lemma continuousOn_schwarzReflection_of_symmetric {Ω : Set ℂ} (hΩ : Set.Maps
   exact Complex.conj_eq_iff_im.2 (hreal x hx (Complex.ofReal_im x))
 
 /--
-If `f` is continuous on the closed upper half-plane and takes real values on the real axis,
+If {lean}`f` is continuous on the closed upper half-plane and takes real values on the real axis,
 then its explicit Schwarz-reflection extension is continuous on the plane.
 -/
 lemma continuous_schwarzReflection (hf : ContinuousOn f {z : ℂ | 0 ≤ z.im})
@@ -618,8 +633,8 @@ lemma continuous_schwarzReflection (hf : ContinuousOn f {z : ℂ | 0 ≤ z.im})
   rwa [Set.univ_inter]
 
 /--
-At a point `z` of the real axis where `f` is continuous and takes a real value, the explicit
-Schwarz-reflection extension is continuous.
+At a point {lean}`z` of the real axis where {lean}`f` is continuous and takes a real value, the
+explicit Schwarz-reflection extension is continuous.
 -/
 lemma continuousAt_schwarzReflection_of_im_eq_zero {z : ℂ} (hz : z.im = 0) (hf : ContinuousAt f z)
     (hreal : (f z).im = 0) : ContinuousAt (schwarzReflection f) z := by
@@ -650,9 +665,9 @@ theorem starSchwarzReflection_conj {F : Type*} [InvolutiveStar F] {ξ : ℂ → 
       starSchwarzReflection_of_im_nonneg hz.le, conj_conj]
 
 open Asymptotics Topology in
-/-- **Vanishing order transfers to the reflection.** At a point `z₀` of the closed upper
-half-plane, a bound `ξ = O((z - z₀)ⁿ)` within the closed upper half-plane gives the same bound for
-the reflection in a full neighbourhood of `z₀`. -/
+/-- *Vanishing order transfers to the reflection.* At a point {lean}`z₀` of the closed upper
+half-plane, a bound $`\xi = O((z - z_0)^n)` within the closed upper half-plane gives the same bound
+for the reflection in a full neighbourhood of {lean}`z₀`. -/
 theorem isBigO_starSchwarzReflection_sub_pow {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     [StarAddMonoid F] [StarModule ℝ F] [ContinuousStar F] {ξ : ℂ → F} {z₀ : ℂ} (hz₀ : 0 ≤ z₀.im)
     {n : ℕ} (h : ξ =O[𝓝[{z | 0 ≤ z.im}] z₀] fun z ↦ (z - z₀) ^ n) :
@@ -660,7 +675,7 @@ theorem isBigO_starSchwarzReflection_sub_pow {F : Type*} [NormedAddCommGroup F] 
   (isBigO_ite_conj_sub_pow (starL' ℝ : F ≃L[ℝ] F).toContinuousLinearMap hz₀ h).congr_left
     fun z ↦ (starSchwarzReflection_def ξ z).symm
 
-/-- **Check.** The reflection of the identity, which is real on the real axis, is the identity. -/
+/-- *Check.* The reflection of the identity, which is real on the real axis, is the identity. -/
 theorem starSchwarzReflection_id : starSchwarzReflection (id : ℂ → ℂ) = id := by
   ext1 z
   by_cases hz : 0 ≤ z.im
@@ -674,9 +689,10 @@ section RealPoint
 open Topology
 
 /-- Local boundedness at a real point of a function that is holomorphic on a punctured disc around
-`x`, commutes with complex conjugation there, and tends to `c` as `z → x` from the open upper
-half-plane: some punctured neighbourhood of `x` on which `‖g z‖ ≤ ‖c‖ + 1`.  This bound is what
-`tendsto_nhdsNE_of_tendsto_nhdsWithin_im_pos` uses to remove the singularity at `x`. -/
+{lean}`x`, commutes with complex conjugation there, and tends to {lean}`c` as $`z \to x` from the
+open upper half-plane: some punctured neighbourhood of {lean}`x` on which $`\|g z\| \le \|c\| + 1`.
+This bound is what {forward}`tendsto_nhdsNE_of_tendsto_nhdsWithin_im_pos` uses to remove the
+singularity at {lean}`x`. -/
 private theorem exists_norm_le_of_tendsto_nhdsWithin_im_pos
     {g : ℂ → ℂ} {x : ℝ} {c : ℂ} {r : ℝ}
     (hr : 0 < r) (hg : DifferentiableOn ℂ g (Metric.ball (x : ℂ) r \ {(x : ℂ)}))
@@ -725,10 +741,11 @@ private theorem exists_norm_le_of_tendsto_nhdsWithin_im_pos
     · exact hup z hz him
   exact ⟨δ, hδpos, hbound⟩
 
-/-- **A conjugation-symmetric holomorphic function has a two-sided limit at a real point as soon
-as it has one from above.**  If `g` is holomorphic on a punctured disc about a real point `x`,
-commutes with conjugation, and tends to `c` along the open upper half-plane, then it tends to `c`
-along the whole punctured neighbourhood of `x`.  In particular `c` is then real. -/
+/-- *A conjugation-symmetric holomorphic function has a two-sided limit at a real point as soon as
+it has one from above.* If {lean}`g` is holomorphic on a punctured disc about a real point
+{lean}`x`, commutes with conjugation, and tends to {lean}`c` along the open upper half-plane, then
+it tends to {lean}`c` along the whole punctured neighbourhood of {lean}`x`. In particular {lean}`c`
+is then real. -/
 theorem tendsto_nhdsNE_of_tendsto_nhdsWithin_im_pos {g : ℂ → ℂ} {x : ℝ} {c : ℂ} {r : ℝ}
     (hr : 0 < r) (hg : DifferentiableOn ℂ g (Metric.ball (x : ℂ) r \ {(x : ℂ)}))
     (hconj : ∀ z ∈ Metric.ball (x : ℂ) r \ {(x : ℂ)},

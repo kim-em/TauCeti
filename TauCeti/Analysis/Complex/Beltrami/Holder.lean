@@ -12,40 +12,47 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.Complex.Beltrami.HigherHolder
 import TauCeti.Analysis.Holder.LowOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Beltrami equation with small Hölder coefficient
 
-Let `0 < α < 1` and let `μ` be a bounded `α`-Hölder function on `ℂ` vanishing off the closed disc
-`closedBall c r`. This file solves the Beltrami equation `\bar∂ψ = μ ∂ψ` when the Hölder norm
-`‖μ‖ = ‖μ‖_∞ + [μ]_α` is small, with a solution `C¹`-close to the identity on the disc.
+Let $`0 < \alpha < 1` and let $`\mu` be a bounded $`\alpha`-Hölder function on $`\mathbb{C}`
+vanishing off the closed disc $`\operatorname{closedBall}(c, r)`. This file solves the Beltrami
+equation $`\bar\partial \psi = \mu \, \partial \psi` when the Hölder norm
+$`\|\mu\| = \|\mu\|_{\infty} + [\mu]_{\alpha}` is small, with a solution $`C^1`-close to the
+identity on the disc.
 
-The solution is `ψ = z + T h`, where `T h(w) = π⁻¹ ∫ (w - z)⁻¹ h(z) dz` is the Cauchy transform
-of a source `h` supported in the disc, and `h` is the fixed point of `h = μ (1 + B h)` for the
-Beurling operator `B = ∂ T`. This is the case `k = 0` of the `C^{k,α}` solver
-`TauCeti.exists_ckHolder_conjWirtingerDeriv_eq_mul_wirtingerDeriv`, transported from
-`CkHolderSpace 0 α ℂ ℂ` to the bounded Hölder space `HolderSpace α ℂ ℂ` along the isometry
-`TauCeti.CkHolderSpace.equivHolderSpace`. The derivative of `ψ` at each point of the disc is
-invertible, so `ψ` is a local diffeomorphism there by the inverse function theorem
-(`HasStrictFDerivAt.toOpenPartialHomeomorph`).
+The solution is $`\psi = z + T h`, where $`T h(w) = \pi^{-1} \int (w - z)^{-1} h(z) \, dz` is the
+Cauchy transform of a source $`h` supported in the disc, and $`h` is the fixed point of
+$`h = \mu (1 + B h)` for the Beurling operator $`B = \partial T`. This is the case $`k = 0` of the
+$`C^{k,\alpha}` solver {name}`TauCeti.exists_ckHolder_conjWirtingerDeriv_eq_mul_wirtingerDeriv`,
+transported from {forward_lean (ns := TauCeti)}`CkHolderSpace 0 α ℂ ℂ` to the bounded Hölder space
+{forward_lean (ns := TauCeti)}`HolderSpace α ℂ ℂ` along the isometry
+{name}`TauCeti.CkHolderSpace.equivHolderSpace`. The derivative of $`\psi` at each point of the disc
+is invertible, so $`\psi` is a local diffeomorphism there by the inverse function theorem
+({name}`HasStrictFDerivAt.toOpenPartialHomeomorph`).
 
 This is the contraction step in the construction of isothermal coordinates for a Hölder almost
 complex structure on a surface, after the Beltrami coefficient has been made small by rescaling.
 
 ## Main results
 
-* `TauCeti.exists_conjWirtingerDeriv_eq_mul_wirtingerDeriv`: for `‖μ‖` below a threshold
-  depending only on `α`, `c` and `r`, there is a source `h` supported in the disc with
-  `‖h‖ ≤ 2 ‖μ‖` such that `ψ = z + T h` is `C¹` on `ball c (r + 1)`, solves `\bar∂ψ = μ ∂ψ` there,
-  has derivative within `C ‖μ‖` of the identity at every point of the disc, with `α`-Hölder
-  constant at most `C ‖μ‖` there, and has an invertible strict derivative at every point of the
+* {forward}`TauCeti.exists_conjWirtingerDeriv_eq_mul_wirtingerDeriv`: for $`\|\mu\|` below a
+  threshold depending only on $`\alpha`, $`c` and $`r`, there is a source $`h` supported in the disc
+  with $`\|h\| \le 2 \|\mu\|` such that $`\psi = z + T h` is $`C^1` on
+  $`\operatorname{ball}(c, r + 1)`, solves $`\bar\partial \psi = \mu \, \partial \psi` there, has
+  derivative within $`C \|\mu\|` of the identity at every point of the disc, with $`\alpha`-Hölder
+  constant at most $`C \|\mu\|` there, and has an invertible strict derivative at every point of the
   disc.
 
 ## References
 
-* L. V. Ahlfors, *Lectures on Quasiconformal Mappings*, 2nd ed., AMS University Lecture Series
-  **38**, 2006, Chapter V (the Beltrami equation solved by a fixed point of `h = μ (1 + B h)`).
-* I. N. Vekua, *Generalized Analytic Functions*, Pergamon, 1962, Chapters I–II (the Cauchy and
+* L. V. Ahlfors, _Lectures on Quasiconformal Mappings_, 2nd ed., AMS University Lecture Series
+  *38*, 2006, Chapter V (the Beltrami equation solved by a fixed point of $`h = \mu (1 + B h)`).
+* I. N. Vekua, _Generalized Analytic Functions_, Pergamon, 1962, Chapters I–II (the Cauchy and
   Beurling operators on Hölder spaces).
 -/
 
@@ -58,15 +65,16 @@ namespace TauCeti
 
 variable {α : ℝ≥0}
 
-/-- **The Beltrami equation with small Hölder coefficient.** Let `0 < α < 1`. There are `δ > 0`
-and `C` such that every bounded `α`-Hölder function `μ` vanishing off `closedBall c r` with
-`‖μ‖ < δ` admits a source `h`, vanishing off the disc with `‖h‖ ≤ 2 ‖μ‖`, for which
-`ψ(w) = w + π⁻¹ ∫ (w - z)⁻¹ h(z) dz`
+/-- *The Beltrami equation with small Hölder coefficient.* Let $`0 < \alpha < 1`. There are
+$`\delta > 0` and $`C` such that every bounded {lean}`α`-Hölder function $`\mu` vanishing off
+{lean}`closedBall c r` with $`\|\mu\| < \delta` admits a source $`h`, vanishing off the disc with
+$`\|h\| \le 2 \|\mu\|`, for which $`\psi(w) = w + \pi^{-1} \int (w - z)^{-1} h(z) \, dz`
 
-* is `C¹` on `ball c (r + 1)`, with `\bar∂ψ = h` there;
-* solves the Beltrami equation `\bar∂ψ = μ ∂ψ` on `ball c (r + 1)`;
-* has real derivative within `C ‖μ‖` of the identity at every point of the disc, with
-  `α`-Hölder constant at most `C ‖μ‖` there;
+* is $`C^1` on {lean}`ball c (r + 1)`, with $`\bar\partial \psi = h` there;
+* solves the Beltrami equation $`\bar\partial \psi = \mu \, \partial \psi` on
+  {lean}`ball c (r + 1)`;
+* has real derivative within $`C \|\mu\|` of the identity at every point of the disc, with
+  {lean}`α`-Hölder constant at most $`C \|\mu\|` there;
 * has an invertible strict derivative at every point of the disc, so it is a local
   diffeomorphism near each such point. -/
 theorem exists_conjWirtingerDeriv_eq_mul_wirtingerDeriv (hα : 0 < α) (hα1 : α < 1) (c : ℂ)

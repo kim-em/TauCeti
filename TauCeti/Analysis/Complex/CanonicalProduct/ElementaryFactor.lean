@@ -13,49 +13,54 @@ public import Mathlib.Analysis.Analytic.Order
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Analysis.Complex.CauchyIntegral
 import TauCeti.Analysis.SpecialFunctions.Complex.Log.Taylor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weierstrass elementary factors
 
-The primary factor `weierstrassFactor p z` is `(1 - z)` times the exponential of the
-first `p` positive logarithmic terms. Its only zero is a simple zero at one, for every genus.
-The definition uses Mathlib's `Complex.logTaylor`, with an equivalent finite-sum formula.
-Raising the genus by one multiplies the factor by `exp (z ^ (p + 1) / (p + 1))`
-(`weierstrassFactor_succ`), and factors at opposite points pair to a factor of half the genus,
-`E_p(z) * E_p(-z) = E_{p / 2}(z ^ 2)` (`weierstrassFactor_mul_weierstrassFactor_neg`). The
-rescaled factor `w ↦ E_p(w / a)` vanishes exactly at a nonzero `a`, with order one there
-(`analyticOrderAt_weierstrassFactor_div`).
+The primary factor {forward_lean (ns := Complex)}`weierstrassFactor p z` is $`(1 - z)` times the
+exponential of the first $`p` positive logarithmic terms. Its only zero is a simple zero at one, for
+every genus. The definition uses Mathlib's {name}`Complex.logTaylor`, with an equivalent finite-sum
+formula. Raising the genus by one multiplies the factor by $`\exp (z^{p + 1} / (p + 1))`
+({forward (full := Complex.weierstrassFactor_succ)}`weierstrassFactor_succ`), and factors at
+opposite points pair to a factor of half the genus, $`E_p(z) \cdot E_p(-z) = E_{p / 2}(z^2)`
+({forward (full := Complex.weierstrassFactor_mul_weierstrassFactor_neg)}`weierstrassFactor_mul_weierstrassFactor_neg`).
+The rescaled factor $`w \mapsto E_p(w / a)` vanishes exactly at a nonzero $`a`, with order one there
+({forward (full := Complex.analyticOrderAt_weierstrassFactor_div)}`analyticOrderAt_weierstrassFactor_div`).
 
-Every genus satisfies the sharp bound `‖E_p(z) - 1‖ ≤ ‖z‖ ^ (p + 1)` on the entire closed
-unit disk. Radial integration compares its derivative with a nonnegative real profile of
-total mass one, including genus zero and the simple zero at one. Combined with the crude estimate
-outside the disk it gives the global bound `‖E_p z‖ ≤ exp ((p + 1) * ‖z‖ ^ (p + 1))`
-(`norm_weierstrassFactor_le_exp`), which controls the growth of canonical products.
+Every genus satisfies the sharp bound $`\|E_p(z) - 1\| \le \|z\|^{p + 1}` on the entire closed unit
+disk. Radial integration compares its derivative with a nonnegative real profile of total mass one,
+including genus zero and the simple zero at one. Combined with the crude estimate outside the disk
+it gives the global bound $`\|E_p(z)\| \le \exp((p + 1) \|z\|^{p + 1})`
+({forward (full := Complex.norm_weierstrassFactor_le_exp)}`norm_weierstrassFactor_le_exp`), which
+controls the growth of canonical products.
 
-Away from its zero, `E_p z` is the exponential of the Taylor remainder of `log (1 - z)` after
-its first `p` terms. This gives lower bounds for `log ‖E_p z‖` of the two kinds used by
-minimum-modulus estimates for canonical products: on the whole plane, `log ‖1 - z‖` minus the
-size of the exponent, and on the closed half disk, `-2 * ‖z‖ ^ (p + 1)`.
+Away from its zero, $`E_p z` is the exponential of the Taylor remainder of $`\log (1 - z)` after
+its first $`p` terms. This gives lower bounds for $`\log \|E_p z\|` of the two kinds used by
+minimum-modulus estimates for canonical products: on the whole plane, $`\log \|1 - z\|` minus the
+size of the exponent, and on the closed half disk, $`-2 \cdot \|z\|^{p + 1}`.
 
-At genus one the factor is `(1 - z) * exp z`; its global logarithmic bounds supply the
-reciprocal Gamma estimates. Pairing opposite arguments at genus one cancels the exponential
-factor, giving `weierstrassFactor 1 z * weierstrassFactor 1 (-z) = 1 - z ^ 2`. The paired
-rational logarithmic derivative retains this genus-one specialization.
+At genus one the factor is $`(1 - z) \cdot \exp z`; its global logarithmic bounds supply the
+reciprocal Gamma estimates. Pairing opposite arguments at genus one cancels the exponential factor,
+giving {forward_lean (ns := Complex)}`weierstrassFactor 1 z * weierstrassFactor 1 (-z) = 1 - z ^ 2`.
+The paired rational logarithmic derivative retains this genus-one specialization.
 
 ## Provenance
 
-The all-genus elementary-factor definition, normalization and simple-zero formalization are
-adapted from Matteo Cipollina's
-[PNT+ development](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/fc979d1d71a79bdcd497ee2881413224c59a46b0/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/WeierstrassFactor.lean).
-The lower bounds for `log ‖E_p z‖` adapt estimates from the same file, with Mathlib's Taylor
-remainder bound for the complex logarithm in place of a separate logarithmic-tail series.
-The radial-profile proof of the sharp all-genus bound adapts the nonnegative-coefficient
-argument of Rudin, Lemma 15.8.
+The all-genus elementary-factor definition, normalization and simple-zero formalization are adapted
+from Matteo Cipollina's [PNT+
+development](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/fc979d1d71a79bdcd497ee2881413224c59a46b0/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/WeierstrassFactor.lean).
+The lower bounds for $`\log \|E_p z\|` adapt estimates from the same file, with Mathlib's Taylor
+remainder bound for the complex logarithm in place of a separate logarithmic-tail series. The
+radial-profile proof of the sharp all-genus bound adapts the nonnegative-coefficient argument of
+Rudin, Lemma 15.8.
 
 ## References
 
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., Lemma 15.8 (the sharp bound for every genus).
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Chapter 11 (the genus-one case).
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., Lemma 15.8 (the sharp bound for every genus).
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Chapter 11 (the genus-one case).
 -/
 
 public section
@@ -64,7 +69,7 @@ open scoped BigOperators
 
 namespace Complex
 
-/-- The Weierstrass elementary factor of genus `p`. -/
+/-- The Weierstrass elementary factor of genus {lean}`p`. -/
 noncomputable def weierstrassFactor (p : ℕ) (z : ℂ) : ℂ :=
   (1 - z) * exp (-logTaylor (p + 1) (-z))
 
@@ -84,18 +89,19 @@ theorem weierstrassFactor_eq_mul_exp_sum (p : ℕ) (z : ℂ) :
 theorem weierstrassFactor_zero_left (z : ℂ) : weierstrassFactor 0 z = 1 - z := by
   simp [weierstrassFactor_eq_mul_exp_sum]
 
-/-- The genus-one factor is `(1 - z) * exp z`. -/
+/-- The genus-one factor is {lean}`(1 - z) * exp z`. -/
 theorem weierstrassFactor_one_left (z : ℂ) :
     weierstrassFactor 1 z = (1 - z) * exp z := by
   simp [weierstrassFactor_eq_mul_exp_sum]
 
-/-- Stepping from genus `p` to genus `p + 1` multiplies by `exp (z ^ (p + 1) / (p + 1))`. -/
+/-- Stepping from genus {lean}`p` to genus $`p + 1` multiplies by
+{lean}`exp (z ^ (p + 1) / (p + 1))`. -/
 theorem weierstrassFactor_succ (p : ℕ) (z : ℂ) :
     weierstrassFactor (p + 1) z = weierstrassFactor p z * exp (z ^ (p + 1) / (p + 1)) := by
   rw [weierstrassFactor_eq_mul_exp_sum, Finset.sum_range_succ, exp_add, ← mul_assoc,
     ← weierstrassFactor_eq_mul_exp_sum]
 
-/-- Symmetric pairing for primary factors: `E_p(z) * E_p(-z) = E_{p / 2}(z ^ 2)`. -/
+/-- Symmetric pairing for primary factors: $`E_p(z) \cdot E_p(-z) = E_{p / 2}(z^2)`. -/
 theorem weierstrassFactor_mul_weierstrassFactor_neg (p : ℕ) (z : ℂ) :
     weierstrassFactor p z * weierstrassFactor p (-z) = weierstrassFactor (p / 2) (z ^ 2) := by
   induction p with
@@ -141,14 +147,14 @@ theorem weierstrassFactor_eq_zero_iff (p : ℕ) {z : ℂ} :
   exact eq_comm
 
 /-- Pairing opposite arguments at genus one cancels the exponential factor:
-`E₁(z) E₁(-z) = 1 - z²`. -/
+$`E_1(z) E_1(-z) = 1 - z^2`. -/
 @[simp]
 theorem weierstrassFactor_one_left_mul_neg (z : ℂ) :
     weierstrassFactor 1 z * weierstrassFactor 1 (-z) = 1 - z ^ 2 := by
   simpa using weierstrassFactor_mul_weierstrassFactor_neg 1 z
 
-/-- Pairing opposite purely imaginary roots `±ρ` in the genus-one Weierstrass product cancels the
-exponential factors and yields `(1 + z ^ 2 / (Im ρ) ^ 2) ^ d`. -/
+/-- Pairing opposite purely imaginary roots $`\pm\rho` in the genus-one Weierstrass product cancels
+the exponential factors and yields $`(1 + z^2 / (\operatorname{Im} \rho)^2)^d`. -/
 theorem weierstrassFactor_one_left_inv_mul_pow_mul_neg_inv_mul_pow {ρ : ℂ} (hre : ρ.re = 0)
     (d : ℕ) (z : ℂ) :
     weierstrassFactor 1 (ρ⁻¹ * z) ^ d * weierstrassFactor 1 ((-ρ)⁻¹ * z) ^ d =
@@ -162,8 +168,8 @@ theorem weierstrassFactor_one_left_inv_mul_pow_mul_neg_inv_mul_pow {ρ : ℂ} (h
   congr 1
   rw [mul_pow, inv_pow, ← div_eq_inv_mul, hρ_sq, div_neg, sub_neg_eq_add]
 
-/-- With total division `z / 0 = 0`, `weierstrassFactor p (z / a)` vanishes if and only if `a ≠ 0`
-and `a = z`. -/
+/-- With total division $`z / 0 = 0`, {lean}`weierstrassFactor p (z / a)` vanishes if and only if
+$`a \ne 0` and $`a = z`. -/
 theorem weierstrassFactor_div_eq_zero_iff (p : ℕ) (a z : ℂ) :
     weierstrassFactor p (z / a) = 0 ↔ a ≠ 0 ∧ a = z := by
   rw [weierstrassFactor_eq_zero_iff]
@@ -171,7 +177,7 @@ theorem weierstrassFactor_div_eq_zero_iff (p : ℕ) (a z : ℂ) :
   · simp [ha]
   · simp [ha, div_eq_one_iff_eq ha, eq_comm]
 
-/-- The derivative of `E_p` is `-z ^ p * exp (-logTaylor (p + 1) (-z))`. -/
+/-- The derivative of $`E_p` is {lean}`-z ^ p * exp (-logTaylor (p + 1) (-z))`. -/
 theorem hasDerivAt_weierstrassFactor (p : ℕ) (z : ℂ) :
     HasDerivAt (weierstrassFactor p)
       (-z ^ p * exp (-logTaylor (p + 1) (-z))) z := by
@@ -290,8 +296,8 @@ theorem norm_weierstrassFactor_sub_one_le (p : ℕ) {z : ℂ} (hz : ‖z‖ ≤ 
     _ = ‖z‖ ^ (p + 1) := by
       rw [intervalIntegral.integral_const_mul, integral_primaryFactorProfile, mul_one, pow_succ']
 
-/-- Every primary factor has a global exponential bound of order `p + 1`:
-`‖E_p z‖ ≤ exp ((p + 1) * ‖z‖ ^ (p + 1))` on the whole plane, including genus zero. -/
+/-- Every primary factor has a global exponential bound of order $`p + 1`:
+$`\|E_p(z)\| \le \exp((p + 1) \|z\|^{p + 1})` on the whole plane, including genus zero. -/
 theorem norm_weierstrassFactor_le_exp (p : ℕ) (z : ℂ) :
     ‖weierstrassFactor p z‖ ≤ Real.exp ((p + 1) * ‖z‖ ^ (p + 1)) := by
   rcases le_or_gt ‖z‖ 1 with hz | hz
@@ -328,7 +334,7 @@ theorem norm_weierstrassFactor_le_exp (p : ℕ) (z : ℂ) :
       _ = _ := by rw [← Real.exp_add]; congr 1; ring
 
 /-- Away from its zero, a primary factor is the exponential of the remainder of the Taylor
-series of `log (1 - z)` after its first `p` terms. -/
+series of {lean}`log (1 - z)` after its first {lean}`p` terms. -/
 theorem weierstrassFactor_eq_exp_log_sub_logTaylor (p : ℕ) {z : ℂ} (hz : z ≠ 1) :
     weierstrassFactor p z = exp (log (1 - z) - logTaylor (p + 1) (-z)) := by
   rw [weierstrassFactor_def, sub_eq_add_neg (log (1 - z)), exp_add,
@@ -343,8 +349,8 @@ theorem log_norm_weierstrassFactor (p : ℕ) {z : ℂ} (hz : z ≠ 1) :
     Real.log_mul (norm_ne_zero_iff.mpr (sub_ne_zero.mpr hz.symm)) (Real.exp_ne_zero _),
     Real.log_exp]
 
-/-- A lower bound for `log ‖E_p z‖` valid on the whole plane: the linear factor contributes
-`log ‖1 - z‖`, and the exponent loses at most the norms of its terms. At the zero `z = 1` both
+/-- A lower bound for $`\log \|E_p z\|` valid on the whole plane: the linear factor contributes
+$`\log \|1 - z\|`, and the exponent loses at most the norms of its terms. At the zero $`z = 1` both
 logarithms are the junk value zero. -/
 theorem neg_log_norm_weierstrassFactor_le_sum (p : ℕ) (z : ℂ) :
     -Real.log ‖weierstrassFactor p z‖ ≤
@@ -357,8 +363,8 @@ theorem neg_log_norm_weierstrassFactor_le_sum (p : ℕ) (z : ℂ) :
   refine (neg_le_abs _).trans ((abs_re_le_norm _).trans_eq ?_)
   rw [norm_div, norm_pow, ← Nat.cast_add_one, norm_natCast, Nat.cast_add_one]
 
-/-- The crude form of `neg_log_norm_weierstrassFactor_le_sum`: each of the `p` exponent terms
-is at most `max 1 ‖z‖ ^ p` in norm. -/
+/-- The crude form of {name}`neg_log_norm_weierstrassFactor_le_sum`: each of the {lean}`p` exponent
+terms is at most {lean}`max 1 ‖z‖ ^ p` in norm. -/
 theorem neg_log_norm_weierstrassFactor_le_mul_max (p : ℕ) (z : ℂ) :
     -Real.log ‖weierstrassFactor p z‖ ≤ -Real.log ‖1 - z‖ + p * max 1 ‖z‖ ^ p := by
   refine (neg_log_norm_weierstrassFactor_le_sum p z).trans (add_le_add_right ?_ _)
@@ -371,8 +377,8 @@ theorem neg_log_norm_weierstrassFactor_le_mul_max (p : ℕ) (z : ℂ) :
         _ ≤ max 1 ‖z‖ ^ p := pow_le_pow_right₀ (le_max_left _ _) (Finset.mem_range.mp hk)
     _ = p * max 1 ‖z‖ ^ p := by simp
 
-/-- On the open unit disk, `-log ‖E_p z‖` is at most the Taylor remainder bound of
-`log (1 - z)` after its first `p` terms. -/
+/-- On the open unit disk, $`-\log \|E_p z\|` is at most the Taylor remainder bound of
+{lean}`log (1 - z)` after its first {lean}`p` terms. -/
 theorem neg_log_norm_weierstrassFactor_le (p : ℕ) {z : ℂ} (hz : ‖z‖ < 1) :
     -Real.log ‖weierstrassFactor p z‖ ≤ ‖z‖ ^ (p + 1) * (1 - ‖z‖)⁻¹ / (p + 1) := by
   have hz1 : z ≠ 1 := by
@@ -383,7 +389,7 @@ theorem neg_log_norm_weierstrassFactor_le (p : ℕ) {z : ℂ} (hz : ‖z‖ < 1)
   rw [weierstrassFactor_eq_exp_log_sub_logTaylor p hz1, norm_exp, Real.log_exp, neg_le]
   exact (neg_le_neg ((abs_re_le_norm _).trans h)).trans (neg_abs_le _)
 
-/-- On the closed half disk, `log ‖E_p z‖` is at least `-2 * ‖z‖ ^ (p + 1)`. -/
+/-- On the closed half disk, $`\log \|E_p z\|` is at least $`-2 \cdot \|z\|^{p + 1}`. -/
 theorem neg_log_norm_weierstrassFactor_le_two_mul (p : ℕ) {z : ℂ} (hz : ‖z‖ ≤ 1 / 2) :
     -Real.log ‖weierstrassFactor p z‖ ≤ 2 * ‖z‖ ^ (p + 1) := by
   refine (neg_log_norm_weierstrassFactor_le p (hz.trans_lt (by norm_num))).trans ?_
@@ -422,7 +428,8 @@ theorem analyticOrderAt_weierstrassFactor_mul (p : ℕ) {c z : ℂ} (h : c * z =
   rw [heq, analyticOrderAt_comp_of_deriv_ne_zero hg (by rwa [hd.deriv]), h]
   exact analyticOrderAt_weierstrassFactor_one p
 
-/-- Analytic order of `w ↦ weierstrassFactor p (c * w)` at an arbitrary point `z : ℂ`. -/
+/-- Analytic order of {lean}`fun w ↦ weierstrassFactor p (c * w)` at an arbitrary point
+$`z : \mathbb{C}`. -/
 theorem analyticOrderAt_weierstrassFactor_mul_eq_ite (p : ℕ) (c z : ℂ) :
     analyticOrderAt (fun w ↦ weierstrassFactor p (c * w)) z = if c * z = 1 then 1 else 0 := by
   split_ifs with h
@@ -430,14 +437,14 @@ theorem analyticOrderAt_weierstrassFactor_mul_eq_ite (p : ℕ) (c z : ℂ) :
   · have hana : AnalyticAt ℂ (fun w ↦ weierstrassFactor p (c * w)) z := by fun_prop
     exact hana.analyticOrderAt_eq_zero.mpr (mt (weierstrassFactor_eq_zero_iff p).mp h)
 
-/-- For a nonzero root location `a`, `w ↦ weierstrassFactor p (w / a)` has analytic order `1` at `a`
-and `0` everywhere else. -/
+/-- For a nonzero root location {lean}`a`, {lean}`fun w ↦ weierstrassFactor p (w / a)` has analytic
+order $`1` at {lean}`a` and $`0` everywhere else. -/
 theorem analyticOrderAt_weierstrassFactor_div (p : ℕ) {a : ℂ} (ha : a ≠ 0) (z : ℂ) :
     analyticOrderAt (fun w ↦ weierstrassFactor p (w / a)) z = if z = a then 1 else 0 := by
   simpa only [div_eq_inv_mul, inv_mul_eq_one₀ ha, eq_comm] using
     analyticOrderAt_weierstrassFactor_mul_eq_ite p a⁻¹ z
 
-/-- The rational logarithmic derivative of the genus-one factor with slope `a`,
+/-- The rational logarithmic derivative of the genus-one factor with slope {lean}`a`,
 using total division at its pole. -/
 noncomputable def logDerivWeierstrassFactorOneMul (a z : ℂ) : ℂ :=
   -a ^ 2 * z / (1 - a * z)
@@ -446,8 +453,8 @@ noncomputable def logDerivWeierstrassFactorOneMul (a z : ℂ) : ℂ :=
 theorem logDerivWeierstrassFactorOneMul_def (a z : ℂ) :
     logDerivWeierstrassFactorOneMul a z = -a ^ 2 * z / (1 - a * z) := (rfl)
 
-/-- The slope-dependent logarithmic derivative is quadratic in the slope while `‖a * z‖ ≤ 1 / 2`
-keeps its denominator away from zero. -/
+/-- The slope-dependent logarithmic derivative is quadratic in the slope while
+$`\|a \cdot z\| \le 1 / 2` keeps its denominator away from zero. -/
 theorem norm_logDerivWeierstrassFactorOneMul_le {a z : ℂ} (h : ‖a * z‖ ≤ 1 / 2) :
     ‖logDerivWeierstrassFactorOneMul a z‖ ≤ (2 * ‖z‖) * ‖a‖ ^ 2 := by
   have hden : (1 / 2 : ℝ) ≤ ‖1 - a * z‖ := by
@@ -461,8 +468,8 @@ theorem norm_logDerivWeierstrassFactorOneMul_le {a z : ℂ} (h : ‖a * z‖ ≤
       div_le_div_of_nonneg_left (by positivity) (by norm_num) hden
     _ = (2 * ‖z‖) * ‖a‖ ^ 2 := by ring
 
-/-- At an inverse slope `ρ⁻¹`, the logarithmic derivative is the paired fraction
-`1 / (z - ρ) + 1 / ρ` away from the zero `ρ` of the factor. -/
+/-- At an inverse slope $`\rho^{-1}`, the logarithmic derivative is the paired fraction
+$`1 / (z - \rho) + 1 / \rho` away from the zero {lean}`ρ` of the factor. -/
 theorem logDerivWeierstrassFactorOneMul_inv {ρ z : ℂ} (hρ : ρ ≠ 0) (hz : z ≠ ρ) :
     logDerivWeierstrassFactorOneMul ρ⁻¹ z = 1 / (z - ρ) + 1 / ρ := by
   have hd : 1 - ρ⁻¹ * z ≠ 0 := sub_ne_zero.mpr fun h ↦

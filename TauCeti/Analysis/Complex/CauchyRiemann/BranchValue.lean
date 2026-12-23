@@ -11,40 +11,45 @@ import Mathlib.Analysis.Calculus.FDeriv.Measurable
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.Analysis.Complex.OperatorNorm
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite energy of a Cauchy--Riemann solution near a branch value
 
-Let `v : ℂ → V` solve `∂ₜv = J ∂ₛv` on the punctured disc `B(z₀, ρ ^ e) \ {z₀}`, with `J² = -1`
-and `‖J‖ ≤ M`, and suppose that the pullback `χ ↦ v (z₀ + χ ^ e)` by the branched cover
-`χ ↦ z₀ + χ ^ e` has `‖∂ₛ (v (z₀ + χ ^ e))‖ ≤ B` on the punctured disc `B(0, ρ) \ {0}`. For
-`w = z₀ + χ ^ e` the chain rule gives `∂ₛ (v (z₀ + χ ^ e)) = Dv(w) (e χ ^ (e - 1))`, and the
-Cauchy--Riemann equation makes `Dv(w)` complex linear for `J`, so it multiplies `e χ ^ (e - 1)` by a
-factor comparable to `‖∂ₛv(w)‖`
-(`ContinuousLinearMap.norm_mul_norm_apply_one_le_of_apply_I_eq`). Hence
+Let $`v : \mathbb{C} \to V` solve $`\partial_t v = J \partial_s v` on the punctured disc
+$`B(z_0, \rho^e) \setminus \{z_0\}`, with $`J^2 = -1` and $`\|J\| \le M`, and suppose that the
+pullback $`\chi \mapsto v (z_0 + \chi^e)` by the branched cover $`\chi \mapsto z_0 + \chi^e` has
+$`\|\partial_s (v(z_0 + \chi^e))\| \le B` on the punctured disc $`B(0, \rho) \setminus \{0\}`. For
+$`w = z_0 + \chi^e` the chain rule gives $`\partial_s (v(z_0 + \chi^e)) = Dv(w)(e \chi^{e - 1})`,
+and the Cauchy--Riemann equation makes $`Dv(w)` complex linear for $`J`, so it multiplies
+$`e \chi^{e - 1}` by a factor comparable to $`\|\partial_s v(w)\|`
+({name}`ContinuousLinearMap.norm_mul_norm_apply_one_le_of_apply_I_eq`). Hence
 
-`‖∂ₛv(w)‖ ≤ (1 + M) B / (e ‖χ‖ ^ (e - 1)) = ((1 + M) B / e) ‖w - z₀‖ ^ (1 / e - 1)`,
+$`\|\partial_s v(w)\| \le (1 + M) B / (e \|\chi\|^{e - 1}) = ((1 + M) B / e) \|w - z_0\|^{1 / e - 1}`,
 
-and `‖∂ₛv‖ ^ 2 ≤ C ‖w - z₀‖ ^ (-2 (e - 1) / e)`, a power of the distance to the centre of exponent
-greater than `-2`, which is integrable on the disc. This is the change of variables for the
-branched cover in the energy, done pointwise; the map `χ ↦ χ ^ e` is not injective, so the
-injective change of variables formula does not apply directly.
+and $`\|\partial_s v\|^2 \le C \|w - z_0\|^{-2 (e - 1) / e}`, a power of the distance to the centre
+of exponent greater than $`-2`, which is integrable on the disc. This is the change of variables for
+the branched cover in the energy, done pointwise; the map $`\chi \mapsto \chi^e` is not injective,
+so the injective change of variables formula does not apply directly.
 
 The removal of a branch point of a pseudoholomorphic curve
-(`TauCeti.SymplecticForm.exists_contDiffOn_update_of_comp_pow`) uses this finite energy to apply
-the removal of singularities theorem.
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.RemovableSingularity.BranchPoint")}`TauCeti.SymplecticForm.exists_contDiffOn_update_of_comp_pow`)
+uses this finite energy to apply the removal of singularities theorem.
 
 ## Main results
 
-* `TauCeti.norm_fderiv_apply_one_mul_le_of_comp_pow`,
-  `TauCeti.norm_fderiv_apply_one_sq_le_of_comp_pow`: the pointwise bounds on `‖∂ₛv‖` near `z₀`.
-* `TauCeti.integrableOn_norm_fderiv_apply_one_sq_of_comp_pow`: a solution of the
-  Cauchy--Riemann equation whose pullback by `χ ↦ z₀ + χ ^ e` has bounded derivative has finite
-  energy near `z₀`.
+* {forward}`TauCeti.norm_fderiv_apply_one_mul_le_of_comp_pow`,
+  {forward}`TauCeti.norm_fderiv_apply_one_sq_le_of_comp_pow`: the pointwise bounds on
+  $`\|\partial_s v\|` near $`z_0`.
+* {forward}`TauCeti.integrableOn_norm_fderiv_apply_one_sq_of_comp_pow`: a solution of the
+  Cauchy--Riemann equation whose pullback by $`\chi \mapsto z_0 + \chi^e` has bounded derivative has
+  finite energy near $`z_0`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., American
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., American
   Mathematical Society Colloquium Publications 52, 2012, proof of Proposition 2.5.1.
 -/
 
@@ -56,10 +61,11 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **Derivative bound near a branch value.** If `v` solves `∂ₜv = J ∂ₛv` at `w = z₀ + χ ^ e`,
-with `J² = -1` and `‖J‖ ≤ M`, and the pullback `χ ↦ v (z₀ + χ ^ e)` has
-`‖∂ₛ (v (z₀ + χ ^ e))‖ ≤ B` at `χ`, then `‖∂ₛv(w)‖ (e ‖χ‖ ^ (e - 1)) ≤ (1 + M) B`: the chain rule
-gives `∂ₛ (v (z₀ + χ ^ e)) = Dv(w) (e χ ^ (e - 1))`, and `Dv(w)` is complex linear for `J`. -/
+/-- *Derivative bound near a branch value.* If {lean}`v` solves $`\partial_t v = J \partial_s v` at
+$`w = z_0 + \chi^e`, with $`J^2 = -1` and $`\|J\| \le M`, and the pullback
+$`\chi \mapsto v (z_0 + \chi^e)` has $`\|\partial_s (v(z_0 + \chi^e))\| \le B` at {lean}`χ`, then
+$`\|\partial_s v(w)\| (e \|\chi\|^{e - 1}) \le (1 + M) B`: the chain rule gives
+$`\partial_s (v(z_0 + \chi^e)) = Dv(w)(e \chi^{e - 1})`, and $`Dv(w)` is complex linear for $`J`. -/
 theorem norm_fderiv_apply_one_mul_le_of_comp_pow {v : ℂ → V} {A : V →L[ℝ] V} {M B : ℝ} {e : ℕ}
     {χ w z₀ : ℂ} (hχ : χ ^ e = w - z₀) (hv : DifferentiableAt ℝ v w)
     (hCR : fderiv ℝ v w I = A (fderiv ℝ v w 1)) (hA : ∀ x, A (A x) = -x) (hAM : ‖A‖ ≤ M)
@@ -81,10 +87,11 @@ theorem norm_fderiv_apply_one_mul_le_of_comp_pow {v : ℂ → V} {A : V →L[ℝ
         rw [norm_mul, norm_pow, Complex.norm_natCast, mul_comm]
     _ ≤ (1 + M) * B := hkey.trans (by gcongr)
 
-/-- **Pointwise energy bound near a branch value.** If `v` solves `∂ₜv = J ∂ₛv` at `w = z₀ + χ ^ e`,
-`χ ≠ 0`, `0 < e`, with `J² = -1` and `‖J‖ ≤ M`, and the pullback `χ ↦ v (z₀ + χ ^ e)` has
-`‖∂ₛ (v (z₀ + χ ^ e))‖ ≤ B` at `χ`, then
-`‖∂ₛv(w)‖ ^ 2 ≤ ((1 + M) B / e) ^ 2 ‖w - z₀‖ ^ (-2 (e - 1) / e)`. -/
+/-- *Pointwise energy bound near a branch value.* If {lean}`v` solves
+$`\partial_t v = J \partial_s v` at $`w = z_0 + \chi^e`, $`\chi \ne 0`, $`0 < e`, with $`J^2 = -1`
+and $`\|J\| \le M`, and the pullback $`\chi \mapsto v (z_0 + \chi^e)` has
+$`\|\partial_s (v(z_0 + \chi^e))\| \le B` at {lean}`χ`, then
+$`\|\partial_s v(w)\|^2 \le ((1 + M) B / e)^2 \|w - z_0\|^{-2 (e - 1) / e}`. -/
 theorem norm_fderiv_apply_one_sq_le_of_comp_pow {v : ℂ → V} {A : V →L[ℝ] V} {M B : ℝ}
     {e : ℕ} (he : 0 < e) {χ w z₀ : ℂ} (hχ₀ : χ ≠ 0) (hχ : χ ^ e = w - z₀)
     (hv : DifferentiableAt ℝ v w) (hCR : fderiv ℝ v w I = A (fderiv ℝ v w 1))
@@ -105,11 +112,12 @@ theorem norm_fderiv_apply_one_sq_le_of_comp_pow {v : ℂ → V} {A : V →L[ℝ]
   rw [le_div_iff₀ hχ']
   exact norm_fderiv_apply_one_mul_le_of_comp_pow hχ hv hCR hA hAM hB
 
-/-- **Finite energy near a branch value.** Let `v` solve the Cauchy--Riemann equation
-`∂ₜv = J ∂ₛv` on the punctured disc `B(z₀, ρ ^ e) \ {z₀}`, `0 < e`, with `J² = -1` and `‖J‖ ≤ M`
-there, and suppose that its pullback by `χ ↦ z₀ + χ ^ e` has `‖∂ₛ (v (z₀ + χ ^ e))‖ ≤ B` on the
-punctured disc `B(0, ρ) \ {0}`. Then the energy density `‖∂ₛv‖ ^ 2` is integrable on
-`B(z₀, ρ ^ e)`: it is at most a constant times `‖w - z₀‖ ^ (-2 (e - 1) / e)`. -/
+/-- *Finite energy near a branch value.* Let {lean}`v` solve the Cauchy--Riemann equation
+$`\partial_t v = J \partial_s v` on the punctured disc $`B(z_0, \rho^e) \setminus \{z_0\}`,
+$`0 < e`, with $`J^2 = -1` and $`\|J\| \le M` there, and suppose that its pullback by
+$`\chi \mapsto z_0 + \chi^e` has $`\|\partial_s (v(z_0 + \chi^e))\| \le B` on the punctured disc
+$`B(0, \rho) \setminus \{0\}`. Then the energy density $`\|\partial_s v\|^2` is integrable on
+$`B(z_0, \rho^e)`: it is at most a constant times $`\|w - z_0\|^{-2 (e - 1) / e}`. -/
 theorem integrableOn_norm_fderiv_apply_one_sq_of_comp_pow [CompleteSpace V] {v : ℂ → V}
     {J : ℂ → V →L[ℝ] V} {z₀ : ℂ} {ρ M B : ℝ} {e : ℕ} (he : 0 < e) (hρ : 0 ≤ ρ)
     (hv : DifferentiableOn ℝ v (ball z₀ (ρ ^ e) \ {z₀}))

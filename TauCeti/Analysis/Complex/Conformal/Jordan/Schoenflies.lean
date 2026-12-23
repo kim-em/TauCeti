@@ -14,63 +14,70 @@ import TauCeti.Analysis.Normed.Module.Ball.Radial.Cone
 import TauCeti.Logic.Equiv.Set
 import TauCeti.Topology.Homeomorph.Piecewise
 import TauCeti.Topology.Homeomorph.SetCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schoenflies theorem
 
-**Every Jordan curve in the plane is ambiently a round circle**: for a Jordan curve `C ⊆ ℂ` there
-is a homeomorphism of `ℂ` carrying the unit circle onto `C`, the open unit disc onto the inside
-`filledHull C \ C` of `C` and the closed unit disc onto its closure `filledHull C`
-(`TauCeti.IsJordanCurve.exists_homeomorph_image_sphere`). The centre may be sent to any prescribed
-point of the inside (`TauCeti.IsJordanCurve.exists_homeomorph_image_sphere_of_mem`). The Jordan
-curve theorem only says that `C` separates the plane into two components with frontier `C`; the
-Schoenflies theorem says in addition that the pair `(ℂ, C)` is standard.
+*Every Jordan curve in the plane is ambiently a round circle*: for a Jordan curve
+$`C \subseteq \mathbb{C}` there is a homeomorphism of $`\mathbb{C}` carrying the unit circle onto
+$`C`, the open unit disc onto the inside $`\operatorname{filledHull}(C) \setminus C` of $`C` and the
+closed unit disc onto its closure $`\operatorname{filledHull}(C)`
+({forward}`TauCeti.IsJordanCurve.exists_homeomorph_image_sphere`). The centre may be sent to any
+prescribed point of the inside
+({forward}`TauCeti.IsJordanCurve.exists_homeomorph_image_sphere_of_mem`). The Jordan curve theorem
+only says that $`C` separates the plane into two components with frontier $`C`; the Schoenflies
+theorem says in addition that the pair $`(\mathbb{C}, C)` is standard.
 
-The proof assembles the two halves of Carathéodory's theorem for the complementary domains of `C`.
-The inside half `g` is a homeomorphism of the closed unit disc onto `filledHull C`
-(`TauCeti.IsJordanCurve.exists_homeomorph_closedBall_filledHull`), and the outside half `h` is a
-homeomorphism of the closed exterior `(ball 0 1)ᶜ` onto the closure `(filledHull C \ C)ᶜ` of the
-outside (`TauCeti.IsJordanCurve.exists_homeomorph_compl_ball_compl_filledHull_sdiff`); both carry
-the unit circle onto `C`, but they need not agree there. Their discrepancy `σ = h⁻¹ ∘ g` on the
-circle is a homeomorphism of the circle, and its cone `Homeomorph.sphereCone σ` is a
-norm-preserving homeomorphism of `ℂ`. So `g` on the closed disc and `h ∘ sphereCone σ` on the
-closed exterior agree on the circle, and since `h` tends to infinity at infinity they glue to a
-homeomorphism of `ℂ` (`TauCeti.exists_homeomorph_of_bijOn_closedBall_compl`).
+The proof assembles the two halves of Carathéodory's theorem for the complementary domains of $`C`.
+The inside half $`g` is a homeomorphism of the closed unit disc onto $`\operatorname{filledHull}(C)`
+({name}`TauCeti.IsJordanCurve.exists_homeomorph_closedBall_filledHull`), and the outside half $`h`
+is a homeomorphism of the closed exterior {lean}`(Metric.ball (0 : ℂ) 1)ᶜ` onto the closure
+$`(\operatorname{filledHull}(C) \setminus C)^{c}` of the outside
+({name}`TauCeti.IsJordanCurve.exists_homeomorph_compl_ball_compl_filledHull_sdiff`); both carry the
+unit circle onto $`C`, but they need not agree there. Their discrepancy $`\sigma = h^{-1} \circ g`
+on the circle is a homeomorphism of the circle, and its cone $`\operatorname{sphereCone}(\sigma)` is
+a norm-preserving homeomorphism of $`\mathbb{C}`. So $`g` on the closed disc and
+$`h \circ \operatorname{sphereCone}(\sigma)` on the closed exterior agree on the circle, and since
+$`h` tends to infinity at infinity they glue to a homeomorphism of $`\mathbb{C}`
+({name}`TauCeti.exists_homeomorph_of_bijOn_closedBall_compl`).
 
-On the unit sphere `S²` of a three-dimensional real inner product space the same holds with a great
-circle as the round model: for a Jordan curve `C ⊆ S²` and a point `v ∉ C`, a homeomorphism of `S²`
-fixing `v` carries the great circle `⟪x, v⟫ = 0` onto `C`
-(`TauCeti.IsJordanCurve.exists_homeomorph_image_inner_eq_zero`). Stereographic projection from `v`
-identifies `S²` with the one-point compactification of `ℂ`, the great circle going to the unit
-circle (`TauCeti.exists_onePoint_homeomorph_sphere_preimage_inner_eq_zero`), and the planar
-homeomorphism extends to the point at infinity.
-Since an embedded circle misses a point of `S²`
-(`TauCeti.not_surjective_of_continuous_injective_circle_sphere`), every embedding `γ` of the unit
-circle into `S²` is `H ∘ L ∘ τ` for a homeomorphism `H` of `S²`, a linear isometric embedding `L`
-of `ℂ` restricted to its unit circle, and a homeomorphism `τ` of the circle
-(`TauCeti.exists_homeomorph_comp_eq_of_continuous_injective`).
+On the unit sphere $`S^2` of a three-dimensional real inner product space the same holds with a
+great circle as the round model: for a Jordan curve $`C \subseteq S^2` and a point $`v \notin C`, a
+homeomorphism of $`S^2` fixing $`v` carries the great circle $`\langle x, v\rangle = 0` onto $`C`
+({forward}`TauCeti.IsJordanCurve.exists_homeomorph_image_inner_eq_zero`). Stereographic projection
+from $`v` identifies $`S^2` with the one-point compactification of $`\mathbb{C}`, the great circle
+going to the unit circle ({name}`TauCeti.exists_onePoint_homeomorph_sphere_preimage_inner_eq_zero`),
+and the planar homeomorphism extends to the point at infinity. Since an embedded circle misses a
+point of $`S^2` ({name}`TauCeti.not_surjective_of_continuous_injective_circle_sphere`), every
+embedding $`\gamma` of the unit circle into $`S^2` is $`H \circ L \circ \tau` for a homeomorphism
+$`H` of $`S^2`, a linear isometric embedding $`L` of $`\mathbb{C}` restricted to its unit circle,
+and a homeomorphism $`\tau` of the circle
+({forward}`TauCeti.exists_homeomorph_comp_eq_of_continuous_injective`).
 
 ## Main results
 
-* `TauCeti.IsJordanCurve.exists_homeomorph_image_sphere_of_mem`: a homeomorphism of `ℂ` sending
-  `0` to a given point of the inside of `C` and the unit circle, open disc and closed disc onto
-  `C`, its inside and its closure.
-* `TauCeti.IsJordanCurve.exists_homeomorph_image_sphere`: **the Schoenflies theorem**.
-* `TauCeti.exists_homeomorph_sphere_eq_of_mem` and
-  `Homeomorph.exists_homeomorph_sphere_eq`: the Schoenflies theorem with a prescribed
-  homeomorphism `sphere (0 : ℂ) 1 ≃ₜ C` on the boundary circle (and optionally a prescribed image
-  of `0`).
-* `TauCeti.IsJordanCurve.exists_homeomorph_image_inner_eq_zero`: the Schoenflies theorem on the
-  2-sphere.
-* `TauCeti.exists_homeomorph_comp_eq_of_continuous_injective`: an embedded circle in the 2-sphere
-  is a reparametrized great circle composed with a homeomorphism of the sphere.
+* {forward}`TauCeti.IsJordanCurve.exists_homeomorph_image_sphere_of_mem`: a homeomorphism of
+  $`\mathbb{C}` sending $`0` to a given point of the inside of $`C` and the unit circle, open disc
+  and closed disc onto $`C`, its inside and its closure.
+* {forward}`TauCeti.IsJordanCurve.exists_homeomorph_image_sphere`: *the Schoenflies theorem*.
+* {forward}`TauCeti.exists_homeomorph_sphere_eq_of_mem` and
+  {forward}`Homeomorph.exists_homeomorph_sphere_eq`: the Schoenflies theorem with a prescribed
+  homeomorphism $`\operatorname{sphere}(0, 1) \simeq_{t} C` on the boundary circle (and optionally a
+  prescribed image of $`0`).
+* {forward}`TauCeti.IsJordanCurve.exists_homeomorph_image_inner_eq_zero`: the Schoenflies theorem on
+  the 2-sphere.
+* {forward}`TauCeti.exists_homeomorph_comp_eq_of_continuous_injective`: an embedded circle in the
+  2-sphere is a reparametrized great circle composed with a homeomorphism of the sphere.
 
 ## References
 
-* A. Schoenflies, *Beiträge zur Theorie der Punktmengen. III*, Math. Ann. 62 (1906), 286–328.
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Springer (1992), Chapter 2, for
+* A. Schoenflies, _Beiträge zur Theorie der Punktmengen. III_, Math. Ann. 62 (1906), 286–328.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Springer (1992), Chapter 2, for
   Carathéodory's theorem, from which the Schoenflies theorem follows.
-* E. E. Moise, *Geometric Topology in Dimensions 2 and 3*, Springer GTM 47 (1977), for the
+* E. E. Moise, _Geometric Topology in Dimensions 2 and 3_, Springer GTM 47 (1977), for the
   Schoenflies theorem in the plane.
 -/
 
@@ -82,10 +89,10 @@ namespace TauCeti
 
 variable {C : Set ℂ} {p : ℂ}
 
-/-- **The Schoenflies theorem, centred at a point of the inside.** For a Jordan curve `C ⊆ ℂ` and a
-point `p` of its inside `filledHull C \ C`, there is a homeomorphism `e` of `ℂ` with `e 0 = p`
-carrying the unit circle onto `C`, the open unit disc onto the inside of `C`, and the closed unit
-disc onto `filledHull C`. -/
+/-- *The Schoenflies theorem, centred at a point of the inside.* For a Jordan curve
+$`C \subseteq \mathbb{C}` and a point {lean}`p` of its inside {lean}`filledHull C \ C`, there is a
+homeomorphism $`e` of $`\mathbb{C}` with $`e(0) = p` carrying the unit circle onto {lean}`C`, the
+open unit disc onto the inside of {lean}`C`, and the closed unit disc onto {lean}`filledHull C`. -/
 theorem IsJordanCurve.exists_homeomorph_image_sphere_of_mem (hC : IsJordanCurve C)
     (hp : p ∈ filledHull C \ C) :
     ∃ e : ℂ ≃ₜ ℂ, e 0 = p ∧ e '' sphere 0 1 = C ∧ e '' ball 0 1 = filledHull C \ C ∧
@@ -121,9 +128,9 @@ theorem IsJordanCurve.exists_homeomorph_image_sphere_of_mem (hC : IsJordanCurve 
   · rw [(heg.mono ball_subset_closedBall).image_eq, hgb.image_eq]
   · rw [heg.image_eq, hg.image_eq]
 
-/-- **The Schoenflies theorem.** For every Jordan curve `C ⊆ ℂ` there is a homeomorphism of `ℂ`
-carrying the unit circle onto `C`, the open unit disc onto the inside `filledHull C \ C` of `C`, and
-the closed unit disc onto `filledHull C`. -/
+/-- *The Schoenflies theorem.* For every Jordan curve $`C \subseteq \mathbb{C}` there is a
+homeomorphism of $`\mathbb{C}` carrying the unit circle onto {lean}`C`, the open unit disc onto the
+inside {lean}`filledHull C \ C` of {lean}`C`, and the closed unit disc onto {lean}`filledHull C`. -/
 theorem IsJordanCurve.exists_homeomorph_image_sphere (hC : IsJordanCurve C) :
     ∃ e : ℂ ≃ₜ ℂ, e '' sphere 0 1 = C ∧ e '' ball 0 1 = filledHull C \ C ∧
       e '' closedBall 0 1 = filledHull C := by
@@ -131,11 +138,12 @@ theorem IsJordanCurve.exists_homeomorph_image_sphere (hC : IsJordanCurve C) :
   obtain ⟨e, -, he⟩ := hC.exists_homeomorph_image_sphere_of_mem hp
   exact ⟨e, he⟩
 
-/-- **The Schoenflies theorem with prescribed boundary parametrization, centred at a point of the
-inside.** Given a set `C ⊆ ℂ`, a point `p ∈ filledHull C \ C`, and any homeomorphism
-`φ : sphere (0 : ℂ) 1 ≃ₜ C`, there is a homeomorphism `e : ℂ ≃ₜ ℂ` extending `φ` on the unit circle,
-sending `0` to `p`, and carrying the unit circle, open unit disc, and closed unit disc onto `C`, its
-inside, and `filledHull C`. -/
+/-- *The Schoenflies theorem with prescribed boundary parametrization, centred at a point of the
+inside.* Given a set $`C \subseteq \mathbb{C}`, a point {lean}`p ∈ filledHull C \ C`, and any
+homeomorphism {lean}`φ : sphere (0 : ℂ) 1 ≃ₜ C`, there is a homeomorphism $`e` of type
+{lean}`ℂ ≃ₜ ℂ` extending {lean}`φ` on the unit circle, sending $`0` to {lean}`p`, and carrying the
+unit circle, open unit disc, and closed unit disc onto {lean}`C`, its inside, and
+{lean}`filledHull C`. -/
 theorem exists_homeomorph_sphere_eq_of_mem
     (hp : p ∈ filledHull C \ C) (φ : sphere (0 : ℂ) 1 ≃ₜ C) :
     ∃ e : ℂ ≃ₜ ℂ, e 0 = p ∧ (∀ u : sphere (0 : ℂ) 1, e u = φ u) ∧
@@ -159,9 +167,10 @@ theorem exists_homeomorph_sphere_eq_of_mem
   · rw [hcomp, image_comp, Homeomorph.image_sphereCone_ball, he₀B]
   · rw [hcomp, image_comp, Homeomorph.image_sphereCone_closedBall, he₀CB]
 
-/-- **The Schoenflies theorem with prescribed boundary parametrization.** Every homeomorphism
-`φ : sphere (0 : ℂ) 1 ≃ₜ C` into `ℂ` extends to a homeomorphism of `ℂ` carrying the unit circle,
-open unit disc, and closed unit disc onto `C`, its inside, and `filledHull C`. -/
+/-- *The Schoenflies theorem with prescribed boundary parametrization.* Every homeomorphism
+{lean}`φ : sphere (0 : ℂ) 1 ≃ₜ C` into $`\mathbb{C}` extends to a homeomorphism of $`\mathbb{C}`
+carrying the unit circle, open unit disc, and closed unit disc onto {lean}`C`, its inside, and
+{lean}`filledHull C`. -/
 theorem _root_.Homeomorph.exists_homeomorph_sphere_eq (φ : sphere (0 : ℂ) 1 ≃ₜ C) :
     ∃ e : ℂ ≃ₜ ℂ, (∀ u : sphere (0 : ℂ) 1, e u = φ u) ∧
       e '' sphere 0 1 = C ∧ e '' ball 0 1 = filledHull C \ C ∧
@@ -181,9 +190,10 @@ open Module OnePoint
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Fact (finrank ℝ E = 3)]
 
-/-- **The Schoenflies theorem on the 2-sphere.** Let `C` be a Jordan curve in the unit sphere of a
-three-dimensional real inner product space, and `v` a point of the sphere off `C`. Then some
-homeomorphism of the sphere fixing `v` carries the great circle `⟪x, v⟫ = 0` onto `C`. -/
+/-- *The Schoenflies theorem on the 2-sphere.* Let {lean}`C` be a Jordan curve in the unit sphere of
+a three-dimensional real inner product space, and {lean}`v` a point of the sphere off {lean}`C`.
+Then some homeomorphism of the sphere fixing {lean}`v` carries the great circle
+$`\langle x, v\rangle = 0` onto {lean}`C`. -/
 theorem IsJordanCurve.exists_homeomorph_image_inner_eq_zero {C : Set (sphere (0 : E) 1)}
     (hC : IsJordanCurve C) {v : sphere (0 : E) 1} (hv : v ∉ C) :
     ∃ e : sphere (0 : E) 1 ≃ₜ sphere (0 : E) 1, e v = v ∧
@@ -217,11 +227,11 @@ theorem IsJordanCurve.exists_homeomorph_image_inner_eq_zero {C : Set (sphere (0 
       simp
     rw [hcomp, K.image_symm, hpre, hext, he, himg, K.image_symm, K.image_preimage]
 
-/-- **Every embedded circle in the 2-sphere is a reparametrized great circle, up to a homeomorphism
-of the sphere.** For an embedding `γ` of the unit circle into the unit sphere of a
-three-dimensional real inner product space `E`, there are a linear isometric embedding
-`L : ℂ → E`, a homeomorphism `H` of the sphere and a homeomorphism `τ` of the circle with
-`H⁻¹ ∘ γ = L ∘ τ`. -/
+/-- *Every embedded circle in the 2-sphere is a reparametrized great circle, up to a homeomorphism
+of the sphere.* For an embedding {lean}`γ` of the unit circle into the unit sphere of a
+three-dimensional real inner product space {lean}`E`, there are a linear isometric embedding
+$`L : \mathbb{C} \to E`, a homeomorphism $`H` of the sphere and a homeomorphism $`\tau` of the
+circle with $`H^{-1} \circ \gamma = L \circ \tau`. -/
 theorem exists_homeomorph_comp_eq_of_continuous_injective
     {γ : sphere (0 : ℂ) 1 → sphere (0 : E) 1} (hγ : Continuous γ) (hγi : Injective γ) :
     ∃ (L : ℂ →ₗᵢ[ℝ] E) (H : sphere (0 : E) 1 ≃ₜ sphere (0 : E) 1)

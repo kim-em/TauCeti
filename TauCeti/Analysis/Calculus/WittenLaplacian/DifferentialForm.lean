@@ -20,50 +20,59 @@ set_option doc.verso true
 # The Witten differential, codifferential and Laplacian of forms in an orthonormal frame
 
 Let $`V` be an oriented finite-dimensional real inner product space, $`f : V \to \mathbb{R}` a
-function and $`t` a real parameter. On differential forms `ω : V → V [⋀^Fin k]→L[ℝ] ℝ`, Witten's
+function and $`t` a real parameter. On differential $`k`-forms $`\omega`, functions from $`V`
+to continuous alternating maps $`V^k \to \mathbb{R}` ({name}`ContinuousAlternatingMap`), Witten's
 deformation of the exterior derivative and its formal adjoint are
 
-* `d_t ω = dω + t df ∧ ω` ({forward}`TauCeti.wittenExtDeriv`), where $`df \land \cdot` is the
-  exterior multiplication `TauCeti.wedgeCovector (∇f x)` by the gradient, and
-* `δ_t ω = δω + t ι_{∇f} ω` ({forward}`Orientation.wittenCodifferential`), where `δ = ± ⋆ d ⋆` is
-  the codifferential {name}`Orientation.codifferential` built from the Hodge star and the interior
-  product $`\iota_u \alpha` is `α.curryLeft u`.
+* $`d_t \omega = d\omega + t\, df \wedge \omega` ({forward}`TauCeti.wittenExtDeriv`), where
+  $`df \land \cdot` is the exterior multiplication {name}`TauCeti.wedgeCovector` applied to
+  $`\nabla f(x)` by the gradient, and
+* $`\delta_t \omega = \delta\omega + t\, \iota_{\nabla f} \omega`
+  ({forward}`Orientation.wittenCodifferential`), where $`\delta = \pm \star d \star` is the
+  codifferential {name}`Orientation.codifferential` built from the Hodge star and the interior
+  product $`\iota_u \alpha` is {name}`ContinuousAlternatingMap.curryLeft` applied to $`\alpha` and
+  $`u`.
 
 They are the conjugates $`d_t = e^{-t f} d e^{t f}`
 ({forward}`TauCeti.wittenExtDeriv_apply_eq_exp_smul`) and $`\delta_t = e^{t f} \delta e^{-t f}`
 ({forward}`Orientation.wittenCodifferential_apply_eq_exp_smul`), so $`\delta_t` is the formal
-adjoint of $`d_t`: `∫ ⟪d_t φ, ψ⟫ = ∫ ⟪φ, δ_t ψ⟫` for compactly supported $`\psi`
+adjoint of $`d_t`:
+$`\int \langle d_t \varphi, \psi \rangle = \int \langle \varphi, \delta_t \psi \rangle` for
+compactly supported $`\psi`
 ({forward}`Orientation.integral_alternatingFormInner_wittenExtDeriv_eq_wittenCodifferential`). In an
-orthonormal frame $`(e_i)`, with `∂ᵢ` the derivative in the direction $`e_i` and
+orthonormal frame $`(e_i)`, with $`\partial_i` the derivative in the direction $`e_i` and
 $`\varepsilon_{e_i}` exterior multiplication by $`e^i`, they read
-`d_t ω = ∑ᵢ ε_{eᵢ} (∂ᵢω + t ∂ᵢf ω)` ({forward}`TauCeti.wittenExtDeriv_eq_sum`) and
-`δ_t ω = ∑ᵢ ι_{eᵢ} (-∂ᵢω + t ∂ᵢf ω)` ({forward}`Orientation.wittenCodifferential_eq_sum`).
+$`d_t \omega = \sum_i \varepsilon_{e_i} (\partial_i \omega + t\, \partial_i f\, \omega)`
+({forward}`TauCeti.wittenExtDeriv_eq_sum`) and
+$`\delta_t \omega = \sum_i \iota_{e_i} (-\partial_i \omega + t\, \partial_i f\, \omega)`
+({forward}`Orientation.wittenCodifferential_eq_sum`).
 
 The main result is *Witten's frame formula* for the Witten Laplacian
 $`\Delta_t = \delta_t d_t + d_t \delta_t`
 ({forward}`Orientation.wittenCodifferential_wittenExtDeriv_add_wittenExtDeriv_wittenCodifferential`):
 for $`f` and a form $`\omega` of intermediate degree that are $`C^2` at $`x`,
 
-`Δ_t ω = -Δω + t² |∇f|² ω + t ∑_{i,j} Hess f(eᵢ, eⱼ) [ε_{eᵢ}, ι_{eⱼ}] ω`,
+$`\Delta_t \omega = -\Delta\omega + t^2 |\nabla f|^2 \omega + t \sum_{i,j} \operatorname{Hess} f(e_i, e_j) [\varepsilon_{e_i}, \iota_{e_j}] \omega`,
 
-where `Δ = ∑ᵢ ∂ᵢ²` is Mathlib's Laplacian of $`\omega` as a vector-valued function (so $`-\Delta` is
-the Hodge Laplacian of Euclidean space,
+where $`\Delta = \sum_i \partial_i^2` is Mathlib's Laplacian of $`\omega` as a vector-valued
+function (so $`-\Delta` is the Hodge Laplacian of Euclidean space,
 {name}`Orientation.codifferential_extDeriv_add_extDeriv_codifferential_eq_neg_laplacian`) and
 $`[\varepsilon_{e_i}, \iota_{e_j}] = \varepsilon_{e_i} \iota_{e_j} - \iota_{e_j} \varepsilon_{e_i}`.
-In degree zero only $`\delta_t d_t` occurs and the Hessian term is multiplication by `-t Δf`
+In degree zero only $`\delta_t d_t` occurs and the Hessian term is multiplication by $`-t \Delta f`
 ({forward}`Orientation.wittenCodifferential_wittenExtDeriv_of_degree_zero`); in the top degree only
-$`d_t \delta_t` occurs and it is multiplication by `t Δf`
+$`d_t \delta_t` occurs and it is multiplication by $`t \Delta f`
 ({forward}`Orientation.wittenExtDeriv_wittenCodifferential_of_eq_finrank`). For $`f = x^2` on the
-line these two formulas specialize to the harmonic oscillators `-∂² + 4 t² x² - 2 t` on functions
-and `-∂² + 4 t² x² + 2 t` on one-forms.
+line these two formulas specialize to the harmonic oscillators $`-\partial^2 + 4 t^2 x^2 - 2 t` on
+functions and $`-\partial^2 + 4 t^2 x^2 + 2 t` on one-forms.
 
 These are the flat, chart-level versions of the Witten operators of a Riemannian manifold built from
 the Hodge star, and the frame formula is the local model of the Witten Laplacian near a critical
 point where the metric is Euclidean. The computation has the same shape as the frame formula
-`TauCeti.euclideanWittenLaplacian_apply` for the coordinate operators acting on coefficient
-families; here the operators are those of the Hodge star and act on the forms themselves. The proof
-expands $`\delta_t d_t` and $`d_t \delta_t` as double sums over the frame and uses the
-anticommutation relation `ι_{eⱼ} ε_{eᵢ} + ε_{eᵢ} ι_{eⱼ} = ⟪eⱼ, eᵢ⟫`
+{name (scope := "TauCeti.Analysis.Calculus.WittenLaplacian.Basic")}`TauCeti.euclideanWittenLaplacian_apply`
+for the coordinate operators acting on coefficient families; here the operators are those of the
+Hodge star and act on the forms themselves. The proof expands $`\delta_t d_t` and $`d_t \delta_t` as
+double sums over the frame and uses the anticommutation relation
+$`\iota_{e_j} \varepsilon_{e_i} + \varepsilon_{e_i} \iota_{e_j} = \langle e_j, e_i \rangle`
 ({name}`TauCeti.curryLeftFlipL_wedgeCovector_add`) together with the symmetry of second derivatives.
 The two versions are identified, in the coordinates of an orthonormal frame, in
 {module -checked}`TauCeti.Analysis.Calculus.WittenLaplacian.Coordinates`.
@@ -87,9 +96,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 namespace TauCeti
 
-/-- *The Witten differential* `d_t ω = dω + t df ∧ ω` of differential {lean}`k`-forms on a
-finite-dimensional real inner product space, where $`df \land \cdot` is exterior multiplication by
-the covector `⟪∇f x, ·⟫ = df x`. -/
+/-- *The Witten differential* $`d_t \omega = d\omega + t\, df \wedge \omega` of differential
+{lean}`k`-forms on a finite-dimensional real inner product space, where $`df \land \cdot` is
+exterior multiplication by the covector $`\langle \nabla f(x), \cdot \rangle = df(x)`. -/
 def wittenExtDeriv (f : V → ℝ) (t : ℝ) (ω : V → V [⋀^Fin k]→L[ℝ] ℝ) (x : V) :
     V [⋀^Fin (k + 1)]→L[ℝ] ℝ :=
   extDeriv ω x + t • wedgeCovector (gradient f x) k (ω x)
@@ -105,7 +114,8 @@ theorem wittenExtDeriv_zero (f : V → ℝ) (ω : V → V [⋀^Fin k]→L[ℝ] �
   funext x
   simp [wittenExtDeriv_apply]
 
-/-- *The Witten differential in an orthonormal frame*: `d_t ω = ∑ᵢ ε_{eᵢ} (∂ᵢω + t ∂ᵢf ω)`. -/
+/-- *The Witten differential in an orthonormal frame*:
+$`d_t \omega = \sum_i \varepsilon_{e_i} (\partial_i \omega + t\, \partial_i f\, \omega)`. -/
 theorem wittenExtDeriv_eq_sum (b : OrthonormalBasis ι ℝ V) (f : V → ℝ) (t : ℝ)
     (ω : V → V [⋀^Fin k]→L[ℝ] ℝ) (x : V) :
     wittenExtDeriv f t ω x =
@@ -117,7 +127,7 @@ theorem wittenExtDeriv_eq_sum (b : OrthonormalBasis ι ℝ V) (f : V → ℝ) (t
 
 /-- *The Witten differential is the conjugate $`d_t = e^{-t f} d e^{t f}` of the exterior
 derivative*: for {lean}`f` and {lean}`ω` differentiable at {lean}`x`,
-`d_t ω = e^{-t f} d (e^{t f} ω)` at {lean}`x`. -/
+$`d_t \omega = e^{-t f} d(e^{t f} \omega)` at {lean}`x`. -/
 theorem wittenExtDeriv_apply_eq_exp_smul {f : V → ℝ} {ω : V → V [⋀^Fin k]→L[ℝ] ℝ} {x : V}
     (hf : DifferentiableAt ℝ f x) (hω : DifferentiableAt ℝ ω x) (t : ℝ) :
     wittenExtDeriv f t ω x =
@@ -141,15 +151,17 @@ section FrameFormula
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The part `-∂ᵢ∂ⱼω + t ∂ⱼf ∂ᵢω - t ∂ᵢf ∂ⱼω + t² ∂ᵢf ∂ⱼf ω` of the double frame sums of
-$`d_t \delta_t \omega` and $`\delta_t d_t \omega` that does not involve the Hessian of {lean}`f`. -/
+/-- The part
+$`-\partial_i \partial_j \omega + t\, \partial_j f\, \partial_i \omega - t\, \partial_i f\, \partial_j \omega + t^2\, \partial_i f\, \partial_j f\, \omega`
+of the double frame sums of $`d_t \delta_t \omega` and $`\delta_t d_t \omega` that does not involve
+the Hessian of {lean}`f`. -/
 private def frameTerm (b : OrthonormalBasis ι ℝ V) (f : V → ℝ) (ω : V → F) (x : V) (t : ℝ)
     (i j : ι) : F :=
   -fderiv ℝ (fderiv ℝ ω) x (b i) (b j) + (t * fderiv ℝ f x (b j)) • fderiv ℝ ω x (b i) -
     (t * fderiv ℝ f x (b i)) • fderiv ℝ ω x (b j) +
       (t ^ 2 * fderiv ℝ f x (b i) * fderiv ℝ f x (b j)) • ω x
 
-/-- The diagonal of {name}`frameTerm` sums to `-Δω + t² |∇f|² ω`. -/
+/-- The diagonal of {name}`frameTerm` sums to $`-\Delta\omega + t^2 |\nabla f|^2 \omega`. -/
 private theorem sum_frameTerm_self (b : OrthonormalBasis ι ℝ V) (f : V → ℝ) (ω : V → F) (x : V)
     (t : ℝ) : ∑ i, frameTerm b f ω x t i i = -Δ ω x + (t ^ 2 * ‖gradient f x‖ ^ 2) • ω x := by
   rw [laplacian_eq_sum_fderiv_fderiv_orthonormalBasis b, ← b.sum_sq_inner_left, Finset.mul_sum,
@@ -169,10 +181,11 @@ open ContinuousAlternatingMap (curryLeftFlipL curryLeftFlipL_apply_apply)
 
 variable {n : ℕ} [Fact (finrank ℝ V = n)] (o : Orientation ℝ V (Fin n)) {l : ℕ}
 
-/-- *The Witten codifferential* `δ_t ω = δω + t ι_{∇f} ω` of differential $`(k + 1)`-forms on an
-oriented inner product space of dimension $`k + 1 + l`, the formal adjoint of the Witten
-differential {name}`TauCeti.wittenExtDeriv`. Here $`\delta` is the codifferential
-{name}`Orientation.codifferential` and the interior product $`\iota_u \alpha` is `α.curryLeft u`. -/
+/-- *The Witten codifferential* $`\delta_t \omega = \delta\omega + t\, \iota_{\nabla f} \omega` of
+differential $`(k + 1)`-forms on an oriented inner product space of dimension $`k + 1 + l`, the
+formal adjoint of the Witten differential {name}`TauCeti.wittenExtDeriv`. Here $`\delta` is the
+codifferential {name}`Orientation.codifferential` and the interior product $`\iota_u \alpha` is
+{name}`ContinuousAlternatingMap.curryLeft` applied to $`\alpha` and $`u`. -/
 def wittenCodifferential (hkl : k + 1 + l = finrank ℝ V) (f : V → ℝ) (t : ℝ)
     (ω : V → V [⋀^Fin (k + 1)]→L[ℝ] ℝ) (x : V) : V [⋀^Fin k]→L[ℝ] ℝ :=
   o.codifferential hkl ω x + t • (ω x).curryLeft (gradient f x)
@@ -192,7 +205,7 @@ theorem wittenCodifferential_zero (hkl : k + 1 + l = finrank ℝ V) (f : V → �
   simp [wittenCodifferential_apply]
 
 /-- *The Witten codifferential in an orthonormal frame*:
-`δ_t ω = ∑ᵢ ι_{eᵢ} (-∂ᵢω + t ∂ᵢf ω)`. -/
+$`\delta_t \omega = \sum_i \iota_{e_i} (-\partial_i \omega + t\, \partial_i f\, \omega)`. -/
 theorem wittenCodifferential_eq_sum (b : OrthonormalBasis ι ℝ V) (hkl : k + 1 + l = finrank ℝ V)
     (f : V → ℝ) (t : ℝ) (ω : V → V [⋀^Fin (k + 1)]→L[ℝ] ℝ) (x : V) :
     o.wittenCodifferential hkl f t ω x =
@@ -206,7 +219,7 @@ theorem wittenCodifferential_eq_sum (b : OrthonormalBasis ι ℝ V) (hkl : k + 1
 
 /-- *The Witten codifferential is the conjugate $`\delta_t = e^{t f} \delta e^{-t f}` of the
 codifferential*: for {lean}`f` and {lean}`ω` differentiable at {lean}`x`,
-`δ_t ω = e^{t f} δ (e^{-t f} ω)` at {lean}`x`. -/
+$`\delta_t \omega = e^{t f} \delta(e^{-t f} \omega)` at {lean}`x`. -/
 theorem wittenCodifferential_apply_eq_exp_smul (hkl : k + 1 + l = finrank ℝ V) {f : V → ℝ}
     {ω : V → V [⋀^Fin (k + 1)]→L[ℝ] ℝ} {x : V} (hf : DifferentiableAt ℝ f x)
     (hω : DifferentiableAt ℝ ω x) (t : ℝ) :
@@ -226,9 +239,10 @@ theorem wittenCodifferential_apply_eq_exp_smul (hkl : k + 1 + l = finrank ℝ V)
   module
 
 /-- *The Witten codifferential is the formal adjoint of the Witten differential*:
-`∫ ⟪d_t φ, ψ⟫ = ∫ ⟪φ, δ_t ψ⟫` for a $`C^1` function {lean}`f`, a $`C^1` form {lean}`φ` of degree
-{lean}`k` and a compactly supported $`C^1` form {lean}`ψ` of degree $`k + 1`, with the Gram inner
-product of forms integrated against the volume measure. -/
+$`\int \langle d_t \varphi, \psi \rangle = \int \langle \varphi, \delta_t \psi \rangle` for a $`C^1`
+function {lean}`f`, a $`C^1` form {lean}`φ` of degree {lean}`k` and a compactly supported $`C^1`
+form {lean}`ψ` of degree $`k + 1`, with the Gram inner product of forms integrated against the
+volume measure. -/
 theorem integral_alternatingFormInner_wittenExtDeriv_eq_wittenCodifferential [MeasurableSpace V]
     [BorelSpace V] (hkl : k + 1 + l = finrank ℝ V) {f : V → ℝ} {φ : V → V [⋀^Fin k]→L[ℝ] ℝ}
     {ψ : V → V [⋀^Fin (k + 1)]→L[ℝ] ℝ} (hf : ContDiff ℝ 1 f) (hφ : ContDiff ℝ 1 φ)
@@ -256,7 +270,8 @@ section FrameFormula
 
 variable {f : V → ℝ} {x : V}
 
-/-- $`d_t \delta_t \omega` as a double frame sum: `∑ᵢ ∑ⱼ ε_{eᵢ} ι_{eⱼ} (Zᵢⱼ + t Hess f(eᵢ, eⱼ) ω)`,
+/-- $`d_t \delta_t \omega` as a double frame sum:
+$`\sum_i \sum_j \varepsilon_{e_i} \iota_{e_j} (Z_{ij} + t \operatorname{Hess} f(e_i, e_j) \omega)`,
 with $`Z_{ij}` the Hessian-free part {name}`TauCeti.frameTerm`. -/
 private theorem wittenExtDeriv_wittenCodifferential_eq_sum (b : OrthonormalBasis ι ℝ V)
     (hkl : k + 1 + l = finrank ℝ V) {ω : V → V [⋀^Fin (k + 1)]→L[ℝ] ℝ}
@@ -279,7 +294,8 @@ private theorem wittenExtDeriv_wittenCodifferential_eq_sum (b : OrthonormalBasis
   simp only [frameTerm, ← curryLeftFlipL_apply_apply, map_add, map_sub, map_smul, map_neg]
   module
 
-/-- $`\delta_t d_t \omega` as a double frame sum: `∑ᵢ ∑ⱼ ι_{eⱼ} ε_{eᵢ} (Zᵢⱼ - t Hess f(eᵢ, eⱼ) ω)`,
+/-- $`\delta_t d_t \omega` as a double frame sum:
+$`\sum_i \sum_j \iota_{e_j} \varepsilon_{e_i} (Z_{ij} - t \operatorname{Hess} f(e_i, e_j) \omega)`,
 with $`Z_{ij}` the Hessian-free part {name}`TauCeti.frameTerm`. -/
 private theorem wittenCodifferential_wittenExtDeriv_eq_sum (b : OrthonormalBasis ι ℝ V)
     (hkl : k + 1 + l = finrank ℝ V) {ω : V → V [⋀^Fin k]→L[ℝ] ℝ}
@@ -311,10 +327,11 @@ private theorem wittenCodifferential_wittenExtDeriv_eq_sum (b : OrthonormalBasis
 forms of intermediate degree $`0 < k + 1 < n`: for {lean}`f` and a $`(k + 1)`-form {lean}`ω` that
 are $`C^2` at {lean}`x`, and an orthonormal frame $`(e_i)`,
 
-`Δ_t ω = -Δω + t² |∇f|² ω + t ∑_{i,j} Hess f(eᵢ, eⱼ) (ε_{eᵢ} ι_{eⱼ} - ι_{eⱼ} ε_{eᵢ}) ω`
+$`\Delta_t \omega = -\Delta\omega + t^2 |\nabla f|^2 \omega + t \sum_{i,j} \operatorname{Hess} f(e_i, e_j) (\varepsilon_{e_i} \iota_{e_j} - \iota_{e_j} \varepsilon_{e_i}) \omega`
 
 at {lean}`x`, where $`\Delta` is the Laplacian of {lean}`ω` as a vector-valued function,
-$`\varepsilon_u` is exterior multiplication `TauCeti.wedgeCovector u` and `ι_u α = α.curryLeft u`.
+$`\varepsilon_u` is exterior multiplication {name}`TauCeti.wedgeCovector` applied to $`u` and
+$`\iota_u \alpha` is {name}`ContinuousAlternatingMap.curryLeft` applied to $`\alpha` and $`u`.
 -/
 theorem wittenCodifferential_wittenExtDeriv_add_wittenExtDeriv_wittenCodifferential
     (b : OrthonormalBasis ι ℝ V) {l' : ℕ} (hkl : k + 1 + l = finrank ℝ V)
@@ -339,7 +356,8 @@ theorem wittenCodifferential_wittenExtDeriv_add_wittenExtDeriv_wittenCodifferent
   abel
 
 /-- *Witten's frame formula on functions*: for {lean}`f` and a $`0`-form {lean}`ω` that are $`C^2`
-at {lean}`x`, `δ_t d_t ω = -Δω + (t² |∇f|² - t Δf) ω` at {lean}`x`. -/
+at {lean}`x`, $`\delta_t d_t \omega = -\Delta\omega + (t^2 |\nabla f|^2 - t \Delta f) \omega` at
+{lean}`x`. -/
 theorem wittenCodifferential_wittenExtDeriv_of_degree_zero (hkl : 0 + 1 + l = finrank ℝ V)
     {ω : V → V [⋀^Fin 0]→L[ℝ] ℝ} (hf : ContDiffAt ℝ 2 f x) (hω : ContDiffAt ℝ 2 ω x) (t : ℝ) :
     o.wittenCodifferential hkl f t (wittenExtDeriv f t ω) x =
@@ -354,8 +372,8 @@ theorem wittenCodifferential_wittenExtDeriv_of_degree_zero (hkl : 0 + 1 + l = fi
   module
 
 /-- *Witten's frame formula in the top degree*: for {lean}`f` and a form {lean}`ω` of degree
-$`k + 1 = \dim V` that are $`C^2` at {lean}`x`, `d_t δ_t ω = -Δω + (t² |∇f|² + t Δf) ω` at
-{lean}`x`. -/
+$`k + 1 = \dim V` that are $`C^2` at {lean}`x`,
+$`d_t \delta_t \omega = -\Delta\omega + (t^2 |\nabla f|^2 + t \Delta f) \omega` at {lean}`x`. -/
 theorem wittenExtDeriv_wittenCodifferential_of_eq_finrank (hkl : k + 1 + 0 = finrank ℝ V)
     {ω : V → V [⋀^Fin (k + 1)]→L[ℝ] ℝ} (hf : ContDiffAt ℝ 2 f x) (hω : ContDiffAt ℝ 2 ω x)
     (t : ℝ) :

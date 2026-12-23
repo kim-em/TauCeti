@@ -7,33 +7,36 @@ module
 
 public import TauCeti.Analysis.CompletelyMonotone.Basic
 public import TauCeti.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tail integrals of completely monotone functions
 
-If `f` is completely monotone on `(0, ∞)` and its integral over one positive tail is finite,
-then `t ↦ ∫ s in Ioi t, f s` is completely monotone on `(0, ∞)`. Its derivative is `-f`, so
-integration shifts the alternating derivative signs by one order. This gives an integral
-closure operation that complements the closure under negated derivatives.
+If $`f` is completely monotone on $`(0, \infty)` and its integral over one positive tail is finite,
+then $`t \mapsto \int_{s \in (t, \infty)} f(s)\, ds` is completely monotone on $`(0, \infty)`. Its
+derivative is $`-f`, so integration shifts the alternating derivative signs by one order. This gives
+an integral closure operation that complements the closure under negated derivatives.
 
-Integrability over `(0, ∞)` further makes the tail integral continuous on `[0, ∞)`, including
-when `f` itself has a singularity at the origin. The open-ray result only needs integrability
-of one positive tail, so it also applies to functions such as `t ↦ t⁻²`.
+Integrability over $`(0, \infty)` further makes the tail integral continuous on $`[0, \infty)`,
+including when $`f` itself has a singularity at the origin. The open-ray result only needs
+integrability of one positive tail, so it also applies to functions such as $`t \mapsto t^{-2}`.
 
 ## Main declarations
 
-* `TauCeti.IsCompletelyMonotoneOnIoi.integral_Ioi`: complete monotonicity of positive tail
+* {forward}`TauCeti.IsCompletelyMonotoneOnIoi.integral_Ioi`: complete monotonicity of positive tail
   integrals.
-* `TauCeti.IsCompletelyMonotoneOnIoi.isContinuousCompletelyMonotoneOnIoi_integral_Ioi`:
+* {forward}`TauCeti.IsCompletelyMonotoneOnIoi.isContinuousCompletelyMonotoneOnIoi_integral_Ioi`:
   integrability at the origin gives the closed-half-line continuity clause.
 
-The derivatives are given by `MeasureTheory.IntegrableOn.hasDerivAt_integral_Ioi` and
-`MeasureTheory.IntegrableOn.iteratedDeriv_integral_Ioi`. Continuity at the origin comes from
-Mathlib's `MeasureTheory.IntegrableOn.continuousOn_Ici_primitive_Ioi`.
+The derivatives are given by {name}`MeasureTheory.IntegrableOn.hasDerivAt_integral_Ioi` and
+{name}`MeasureTheory.IntegrableOn.iteratedDeriv_integral_Ioi`. Continuity at the origin comes from
+Mathlib's {name}`MeasureTheory.IntegrableOn.continuousOn_Ici_primitive_Ioi`.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_
   (de Gruyter, 2nd ed. 2012), Chapter 1.
 -/
 
@@ -46,7 +49,7 @@ namespace TauCeti.IsCompletelyMonotoneOnIoi
 
 variable {f : ℝ → ℝ}
 
-/-- Positive tail integration preserves complete monotonicity on `(0, ∞)` whenever one
+/-- Positive tail integration preserves complete monotonicity on $`(0, \infty)` whenever one
 positive tail is integrable. Integrability or continuity at the origin is unnecessary. -/
 theorem integral_Ioi (hf : IsCompletelyMonotoneOnIoi f)
     (hint : ∃ a > 0, IntegrableOn f (Ioi a)) :
@@ -79,8 +82,8 @@ theorem integral_Ioi (hf : IsCompletelyMonotoneOnIoi f)
           (by linarith : t / 2 < t), pow_succ]
         simpa using hf.neg_one_pow_mul_iteratedDeriv_nonneg n ht
 
-/-- If a completely monotone function on `(0, ∞)` is integrable there, its tail integral is
-continuous on `[0, ∞)` and completely monotone on `(0, ∞)`. The integrand need not be
+/-- If a completely monotone function on $`(0, \infty)` is integrable there, its tail integral is
+continuous on $`[0, \infty)` and completely monotone on $`(0, \infty)`. The integrand need not be
 continuous or bounded at the origin. -/
 theorem isContinuousCompletelyMonotoneOnIoi_integral_Ioi
     (hf : IsCompletelyMonotoneOnIoi f) (hint : IntegrableOn f (Ioi 0)) :

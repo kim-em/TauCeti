@@ -8,54 +8,59 @@ module
 public import TauCeti.Analysis.CompletelyMonotone.Stieltjes.Basic
 public import TauCeti.Analysis.CompletelyMonotone.Bernstein.OpenHalfLine
 import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stieltjes functions are the Laplace transforms of completely monotone functions
 
 The Stieltjes kernel factors through a second exponential integration,
 
-`(t + x)⁻¹ = ∫₀^∞ e^{-s(t + x)} ds = ∫₀^∞ e^{-ts} e^{-sx} ds`,
+$`(t + x)^{-1} = \int_0^\infty e^{-s(t + x)}\,ds = \int_0^\infty e^{-ts} e^{-sx}\,ds`,
 
-so integrating it against a measure `ν` on `ℝ≥0` and swapping the two integrations turns the
-Stieltjes transform of `ν` into the Laplace transform of the Laplace transform of `ν`.  Since the
-Laplace transforms of measures on `ℝ≥0` are exactly the functions completely monotone on `(0, ∞)`
-(`TauCeti.hausdorff_bernstein_widder_onIoi`), this identifies the Stieltjes functions:
+so integrating it against a measure $`\nu` on $`\mathbb{R}\ge0` and swapping the two integrations
+turns the Stieltjes transform of $`\nu` into the Laplace transform of the Laplace transform of
+$`\nu`. Since the Laplace transforms of measures on $`\mathbb{R}\ge0` are exactly the functions
+completely monotone on $`(0, \infty)` ({name}`TauCeti.hausdorff_bernstein_widder_onIoi`), this
+identifies the Stieltjes functions:
 
-**a function is a Stieltjes function if and only if it is a nonnegative constant plus the Laplace
-transform of a function completely monotone on `(0, ∞)`.**
+*a function is a Stieltjes function if and only if it is a nonnegative constant plus the Laplace
+transform of a function completely monotone on $`(0, \infty)`.*
 
-The additive constant is genuinely needed and cannot be absorbed: it is the coefficient `b` of the
+The additive constant is genuinely needed and cannot be absorbed: it is the coefficient $`b` of the
 Stieltjes representation, whose "representing measure" is a point mass of the outer variable at
-`0`, which no density supplies.  The singular coefficient `a` of the Stieltjes formula, by
-contrast, *is* absorbed: it is the constant part of the completely monotone integrand, since
-`a / t = ∫₀^∞ e^{-ts} a ds`.
+$`0`, which no density supplies.  The singular coefficient $`a` of the Stieltjes formula, by
+contrast, _is_ absorbed: it is the constant part of the completely monotone integrand, since
+$`a / t = \int_0^\infty e^{-ts} a\,ds`.
 
 This is the converse half of the Stieltjes theory begun in
-`TauCeti.Analysis.CompletelyMonotone.Stieltjes.CompletelyMonotone` (a Stieltjes function is
-completely monotone) and `TauCeti.Analysis.CompletelyMonotone.Stieltjes.Bernstein` (the product
-with the parameter extends to a Bernstein function): those two run only from a Stieltjes
-representation outwards, whereas the equivalence below also *produces* one.
+{module -checked}`TauCeti.Analysis.CompletelyMonotone.Stieltjes.CompletelyMonotone` (a Stieltjes
+function is completely monotone) and
+{module -checked}`TauCeti.Analysis.CompletelyMonotone.Stieltjes.Bernstein` (the product with the
+parameter extends to a Bernstein function): those two run only from a Stieltjes representation
+outwards, whereas the equivalence below also _produces_ one.
 
 ## Main declarations
 
-* `TauCeti.RepresentsLaplaceOnIoi.lintegral_ofReal_exp_neg_mul_mul`: the analytic core, the
-  Tonelli identity `∫₀^∞ e^{-ts} g s ds = ∫ (t + x)⁻¹ ∂ν` in extended-real form, where `ν`
-  represents `g` by its Laplace transform on `(0, ∞)`.
-* `TauCeti.RepresentsLaplaceOnIoi.integrable_inv_add_of_integrableOn` and
-  `TauCeti.RepresentsLaplaceOnIoi.integrableOn_exp_neg_mul_mul`: convergence of the outer Laplace
-  integral and integrability of the Stieltjes kernel imply one another.
-* `TauCeti.RepresentsLaplaceOnIoi.integral_exp_neg_mul_mul`: the Bochner form of the core
+* {forward}`TauCeti.RepresentsLaplaceOnIoi.lintegral_ofReal_exp_neg_mul_mul`: the analytic core, the
+  Tonelli identity $`\int_0^\infty e^{-ts} g(s)\,ds = \int (t + x)^{-1}\,d\nu` in extended-real
+  form, where $`\nu` represents $`g` by its Laplace transform on $`(0, \infty)`.
+* {forward}`TauCeti.RepresentsLaplaceOnIoi.integrable_inv_add_of_integrableOn` and
+  {forward}`TauCeti.RepresentsLaplaceOnIoi.integrableOn_exp_neg_mul_mul`: convergence of the outer
+  Laplace integral and integrability of the Stieltjes kernel imply one another.
+* {forward}`TauCeti.RepresentsLaplaceOnIoi.integral_exp_neg_mul_mul`: the Bochner form of the core
   identity.
-* `TauCeti.isStieltjesFunction_const_add_integral_exp_neg_mul`: a constant plus the Laplace
+* {forward}`TauCeti.isStieltjesFunction_const_add_integral_exp_neg_mul`: a constant plus the Laplace
   transform of a completely monotone function is a Stieltjes function.
-* `TauCeti.RepresentsStieltjes.exists_isCompletelyMonotoneOnIoi`: conversely, a Stieltjes
+* {forward}`TauCeti.RepresentsStieltjes.exists_isCompletelyMonotoneOnIoi`: conversely, a Stieltjes
   representation exhibits its function in that form.
-* `TauCeti.isStieltjesFunction_iff_exists_isCompletelyMonotoneOnIoi`: the resulting
+* {forward}`TauCeti.isStieltjesFunction_iff_exists_isCompletelyMonotoneOnIoi`: the resulting
   characterization.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*,
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_,
   de Gruyter, 2nd ed. (2012), Theorem 2.2 and Remark 2.3.
 -/
 
@@ -73,8 +78,8 @@ variable {ν : Measure ℝ≥0} {f g : ℝ → ℝ}
 /-! ## The exponential kernel against a Stieltjes weight -/
 
 /-- The exponential kernel is integrable against every measure carrying an integrable Stieltjes
-weight: `e^{-tx} ≤ (1 + tx)⁻¹ ≤ (min 1 t)⁻¹ (1 + x)⁻¹`.  Together with
-`TauCeti.integrable_inv_add` this says that a Stieltjes representing measure is also a Laplace
+weight: $`e^{-tx} \le (1 + tx)^{-1} \le (\min 1 t)^{-1} (1 + x)^{-1}`.  Together with
+{name}`TauCeti.integrable_inv_add` this says that a Stieltjes representing measure is also a Laplace
 representing measure. -/
 theorem integrable_exp_neg_mul_of_integrable_stieltjesWeight
     (hν : Integrable stieltjesWeight ν) {t : ℝ} (ht : 0 < t) :
@@ -95,9 +100,9 @@ theorem integrable_exp_neg_mul_of_integrable_stieltjesWeight
 
 namespace RepresentsLaplaceOnIoi
 
-/-- **The Stieltjes transform is the iterated Laplace transform**, in extended-real form: if `ν`
-represents `g` by its Laplace transform on `(0, ∞)`, then the outer Laplace integral of `g`
-is the Stieltjes integral of `ν`.  Both sides may be infinite. -/
+/-- *The Stieltjes transform is the iterated Laplace transform*, in extended-real form: if {lean}`ν`
+represents {lean}`g` by its Laplace transform on $`(0, \infty)`, then the outer Laplace integral of
+{lean}`g` is the Stieltjes integral of {lean}`ν`. Both sides may be infinite. -/
 theorem lintegral_ofReal_exp_neg_mul_mul (h : RepresentsLaplaceOnIoi ν g) {t : ℝ} (ht : 0 < t) :
     ∫⁻ s in Ioi (0 : ℝ), ENNReal.ofReal (Real.exp (-(t * s)) * g s)
       = ∫⁻ x : ℝ≥0, ENNReal.ofReal (t + (x : ℝ))⁻¹ ∂ν := by
@@ -110,7 +115,7 @@ theorem lintegral_ofReal_exp_neg_mul_mul (h : RepresentsLaplaceOnIoi ν g) {t : 
       (.of_forall fun p => (Real.exp_pos _).le)]
 
 /-- The outer Laplace integrand of a represented function is almost everywhere nonnegative on
-`(0, ∞)`, so its Bochner and extended-real integrals agree. -/
+$`(0, \infty)`, so its Bochner and extended-real integrals agree. -/
 private theorem nonneg_ae (h : RepresentsLaplaceOnIoi ν g) {t : ℝ} :
     0 ≤ᵐ[volume.restrict (Ioi (0 : ℝ))] fun s : ℝ => Real.exp (-(t * s)) * g s :=
   (ae_restrict_iff' measurableSet_Ioi).2 (.of_forall fun _ hs =>
@@ -138,8 +143,8 @@ theorem integrableOn_exp_neg_mul_mul (h : RepresentsLaplaceOnIoi ν g) {t : ℝ}
   exact (hasFiniteIntegral_iff_ofReal (.of_forall fun x =>
     inv_nonneg.mpr (add_nonneg ht.le x.coe_nonneg))).1 hint.2
 
-/-- **The Stieltjes transform is the iterated Laplace transform.**  Bochner form of
-`TauCeti.RepresentsLaplaceOnIoi.lintegral_ofReal_exp_neg_mul_mul`. -/
+/-- *The Stieltjes transform is the iterated Laplace transform.*  Bochner form of
+{name}`TauCeti.RepresentsLaplaceOnIoi.lintegral_ofReal_exp_neg_mul_mul`. -/
 theorem integral_exp_neg_mul_mul (h : RepresentsLaplaceOnIoi ν g) {t : ℝ} (ht : 0 < t)
     (hint : Integrable (fun x : ℝ≥0 => (t + (x : ℝ))⁻¹) ν) :
     ∫ s in Ioi (0 : ℝ), Real.exp (-(t * s)) * g s = ∫ x : ℝ≥0, (t + (x : ℝ))⁻¹ ∂ν := by
@@ -154,9 +159,9 @@ end RepresentsLaplaceOnIoi
 
 /-! ## Stieltjes functions from completely monotone integrands -/
 
-/-- **A constant plus the Laplace transform of a completely monotone function is a Stieltjes
-function.**  The singular coefficient of the resulting Stieltjes representation is the mass that
-the representing measure of `g` puts at the origin. -/
+/-- *A constant plus the Laplace transform of a completely monotone function is a Stieltjes
+function.*  The singular coefficient of the resulting Stieltjes representation is the mass that
+the representing measure of {lean}`g` puts at the origin. -/
 theorem isStieltjesFunction_const_add_integral_exp_neg_mul (b : ℝ≥0)
     (hg : IsCompletelyMonotoneOnIoi g)
     (hint : ∀ t : ℝ, 0 < t → IntegrableOn (fun s : ℝ => Real.exp (-(t * s)) * g s) (Ioi 0)) :
@@ -196,8 +201,8 @@ theorem isStieltjesFunction_const_add_integral_exp_neg_mul (b : ℝ≥0)
 
 variable {μ : Measure ℝ≥0} {a b : ℝ≥0}
 
-/-- **A Stieltjes representation exhibits its function as a constant plus the Laplace transform
-of a completely monotone function.**  The completely monotone integrand is the singular
+/-- *A Stieltjes representation exhibits its function as a constant plus the Laplace transform
+of a completely monotone function.*  The completely monotone integrand is the singular
 coefficient plus the Laplace transform of the representing measure. -/
 theorem RepresentsStieltjes.exists_isCompletelyMonotoneOnIoi (h : RepresentsStieltjes μ a b f) :
     ∃ g : ℝ → ℝ, IsCompletelyMonotoneOnIoi g ∧
@@ -236,13 +241,14 @@ theorem RepresentsStieltjes.exists_isCompletelyMonotoneOnIoi (h : RepresentsStie
 
 /-! ## The characterization -/
 
-/-- **Stieltjes functions are exactly the Laplace transforms of completely monotone functions**,
-up to an additive nonnegative constant.  The constant `b` cannot be absorbed into the integrand:
-its representing data in the outer variable is a point mass at `0`, which no density supplies.
+/-- *Stieltjes functions are exactly the Laplace transforms of completely monotone functions*,
+up to an additive nonnegative constant.  The constant $`b` cannot be absorbed into the integrand:
+its representing data in the outer variable is a point mass at $`0`, which no density supplies.
 
-Compare `TauCeti.IsStieltjesFunction.isCompletelyMonotoneOnIoi`, which says that a Stieltjes
-function is itself completely monotone -- a strictly weaker conclusion, since a completely
-monotone function need not be Stieltjes. -/
+Compare
+{name (scope := "TauCeti.Analysis.CompletelyMonotone.Stieltjes.CompletelyMonotone")}`TauCeti.IsStieltjesFunction.isCompletelyMonotoneOnIoi`,
+which says that a Stieltjes function is itself completely monotone -- a strictly weaker conclusion,
+since a completely monotone function need not be Stieltjes. -/
 theorem isStieltjesFunction_iff_exists_isCompletelyMonotoneOnIoi :
     IsStieltjesFunction f ↔
       ∃ (b : ℝ≥0) (g : ℝ → ℝ), IsCompletelyMonotoneOnIoi g ∧

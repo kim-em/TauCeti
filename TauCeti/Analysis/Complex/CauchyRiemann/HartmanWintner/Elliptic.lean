@@ -17,71 +17,79 @@ import TauCeti.Analysis.Holder.FaaDiBruno
 import TauCeti.Analysis.Holder.Jet.Bounds
 import TauCeti.LinearAlgebra.Complex.Determinant
 import TauCeti.Topology.OpenPartialHomeomorph.Composition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hartman–Wintner expansion for a variable elliptic principal part
 
-Let `X` be a finite-dimensional real normed space and `u : ℂ → X` a `C²` map on an open set
-`Ω ⊆ ℂ`, with `s + i t` the coordinate on `ℂ`, satisfying the differential inequality
+Let $`X` be a finite-dimensional real normed space and $`u : \mathbb{C} \to X` a $`C^2` map on an
+open set $`\Omega \subseteq \mathbb{C}`, with $`s + i t` the coordinate on $`\mathbb{C}`, satisfying
+the differential inequality
 
-`‖a u_ss + 2 b u_st + c u_tt‖ ≤ K (‖u‖ + ‖Du‖)`
+$`\|a u_{ss} + 2 b u_{st} + c u_{tt}\| \le K (\|u\| + \|Du\|)`
 
-on `Ω`, where the coefficients `a, b, c : ℂ → ℝ` are of class `C^{1,α}` on `Ω` for some
-`0 < α < 1`, and the principal part is elliptic at a zero `z₀ ∈ Ω` of `u`: `a c - b² > 0` at `z₀`.
-Hartman and Wintner proved that either `u` vanishes near `z₀`, or `u` has a nonzero homogeneous
-leading polynomial of some degree `k ≥ 1` at `z₀`, together with the corresponding asymptotic of
-its derivative (`TauCeti.eventually_eq_zero_or_exists_isLittleO_sub_re_pow_smul_of_elliptic`).
-The leading polynomial is `h ↦ Re ((T h) ^ k • c)`, with `c ≠ 0` in the complexification of `X`
-and `T` a real-linear automorphism of the plane that carries the complex structure
-`TauCeti.ellipticStructure` of the principal part frozen at `z₀` to multiplication by `i`: a
-homogeneous harmonic polynomial read in the linear coordinates `T`, in which the principal part
-frozen at `z₀` is a multiple of the Laplacian.
-This is the analytic input to the Micallef–White normal form of a pseudoholomorphic curve, where
-the operator comes from an almost complex structure that is not constant.
+on $`\Omega`, where the coefficients $`a, b, c : \mathbb{C} \to \mathbb{R}` are of class
+$`C^{1,\alpha}` on $`\Omega` for some $`0 < \alpha < 1`, and the principal part is elliptic at a
+zero $`z_0 \in \Omega` of $`u`: $`a c - b^2 > 0` at $`z_0`. Hartman and Wintner proved that either
+$`u` vanishes near $`z_0`, or $`u` has a nonzero homogeneous leading polynomial of some degree
+$`k \ge 1` at $`z_0`, together with the corresponding asymptotic of its derivative
+({forward}`TauCeti.eventually_eq_zero_or_exists_isLittleO_sub_re_pow_smul_of_elliptic`). The leading
+polynomial is $`h \mapsto \operatorname{Re} ((T h)^k \cdot c)`, with $`c \ne 0` in the
+complexification of $`X` and $`T` a real-linear automorphism of the plane that carries the complex
+structure {forward}`TauCeti.ellipticStructure` of the principal part frozen at $`z_0` to
+multiplication by $`i`: a homogeneous harmonic polynomial read in the linear coordinates $`T`, in
+which the principal part frozen at $`z_0` is a multiple of the Laplacian. This is the analytic input
+to the Micallef–White normal form of a pseudoholomorphic curve, where the operator comes from an
+almost complex structure that is not constant.
 
 ## The proof
 
-The principal part `a ∂ₛ² + 2 b ∂ₛ∂ₜ + c ∂ₜ²` determines the field of complex structures
+The principal part $`a \partial_s^2 + 2 b \partial_s \partial_t + c \partial_t^2` determines the
+field of complex structures
 
-`J = (a c - b²)^(-1/2) A ∘ i`, `A = [[a, b], [b, c]]`,
+$`J = (a c - b^2)^{-1/2} A \circ i`, $`A = [[a, b], [b, c]]`,
 
-which squares to `-1` where `a c - b² > 0`. Composed with the `C^{1,α}` coefficients, the smooth
-map `(a, b, c) ↦ J` gives a `C^{1,α}` field near `z₀`
-(`TauCeti.exists_ball_contDiffOn_holderOnWith_fderiv_comp`), so `z₀` has a `C²` isothermal chart
-`e` with `C²` inverse, centred at `z₀`, in which `J` is multiplication by `i`
-(`TauCeti.Beltrami.exists_isothermal_chart_ckHolder`). In such a chart the principal part becomes a
-multiple of the Laplacian: for `v = u ∘ e⁻¹`, the second-order chain rule gives
+which squares to $`-1` where $`a c - b^2 > 0`. Composed with the $`C^{1,\alpha}` coefficients, the
+smooth map $`(a, b, c) \mapsto J` gives a $`C^{1,\alpha}` field near $`z_0`
+({name}`TauCeti.exists_ball_contDiffOn_holderOnWith_fderiv_comp`), so $`z_0` has a $`C^2` isothermal
+chart $`e` with $`C^2` inverse, centred at $`z_0`, in which $`J` is multiplication by $`i`
+({name}`TauCeti.Beltrami.exists_isothermal_chart_ckHolder`). In such a chart the principal part
+becomes a multiple of the Laplacian: for $`v = u \circ e^{-1}`, the second-order chain rule gives
 
-`a u_ss + 2 b u_st + c u_tt = λ Δv(e z) + Dv(e z) (a e_ss + 2 b e_st + c e_tt)`,
+$`a u_{ss} + 2 b u_{st} + c u_{tt} = \lambda \Delta v(e(z)) + Dv(e(z)) (a e_{ss} + 2 b e_{st} + c e_{tt})`,
 
-with `λ = (a c - b²)^(1/2) det De(z)`. Indeed, writing `p = De(z) 1` and `q = De(z) i`, the chart
-condition `De J = i De` says `b p + c q = (a c - b²)^(1/2) i p` and
-`a p + b q = -(a c - b²)^(1/2) i q`, and these turn the trace of the Hessian of `v` against `A`
-into `λ` times the trace against the identity. As `λ` does not vanish at `z₀`, `v` satisfies
-`‖Δv‖ ≤ K' (‖v‖ + ‖Dv‖)` near `0 = e z₀`, and the Hartman–Wintner expansion for the Laplacian
-(`TauCeti.eventually_eq_zero_or_exists_isLittleO_sub_re_pow_smul`) applies to `v`. Its leading
-polynomial `Re (w ^ k • c)` pulls back along `e z = De(z₀) (z - z₀) + o(‖z - z₀‖)` to
-`Re ((De(z₀) (z - z₀)) ^ k • c)`, since the powers of two asymptotically close maps are close
-(`Asymptotics.IsLittleO.pow_sub_pow`), and the derivative asymptotic pulls back by the chain rule.
+with $`\lambda = (a c - b^2)^{1/2} \det De(z)`. Indeed, writing $`p = De(z)(1)` and $`q = De(z)(i)`,
+the chart condition $`De \circ J = i \, De` says $`b p + c q = (a c - b^2)^{1/2} i p` and
+$`a p + b q = -(a c - b^2)^{1/2} i q`, and these turn the trace of the Hessian of $`v` against $`A`
+into $`\lambda` times the trace against the identity. As $`\lambda` does not vanish at $`z_0`, $`v`
+satisfies $`\|\Delta v\| \le K' (\|v\| + \|Dv\|)` near $`0 = e z_0`, and the Hartman–Wintner
+expansion for the Laplacian ({name}`TauCeti.eventually_eq_zero_or_exists_isLittleO_sub_re_pow_smul`)
+applies to $`v`. Its leading polynomial $`\operatorname{Re} (w^k \cdot c)` pulls back along
+$`e(z) = De(z_0)(z - z_0) + o(\|z - z_0\|)` to $`\operatorname{Re}((De(z_0)(z - z_0))^k \cdot c)`,
+since the powers of two asymptotically close maps are close
+({name}`Asymptotics.IsLittleO.pow_sub_pow`), and the derivative asymptotic pulls back by the chain
+rule.
 
 ## Main results
 
-* `TauCeti.ellipticStructure`: the complex structure of an elliptic principal part.
-* `TauCeti.exists_isothermal_chart_of_elliptic`: a centred `C²` isothermal chart for it, when the
-  coefficients are `C^{1,α}`.
-* `TauCeti.elliptic_comp_eq_smul_laplacian_add`: in such a chart the principal part is a multiple
-  of the Laplacian plus a first-order term.
-* `TauCeti.eventually_eq_zero_or_exists_isLittleO_sub_re_pow_smul_of_elliptic`: the
-  Hartman–Wintner alternative at a zero of `u` for a `C^{1,α}` elliptic principal part.
+* {forward}`TauCeti.ellipticStructure`: the complex structure of an elliptic principal part.
+* {forward}`TauCeti.exists_isothermal_chart_of_elliptic`: a centred $`C^2` isothermal chart for it,
+  when the coefficients are $`C^{1,\alpha}`.
+* {forward}`TauCeti.elliptic_comp_eq_smul_laplacian_add`: in such a chart the principal part is a
+  multiple of the Laplacian plus a first-order term.
+* {forward}`TauCeti.eventually_eq_zero_or_exists_isLittleO_sub_re_pow_smul_of_elliptic`: the
+  Hartman–Wintner alternative at a zero of $`u` for a $`C^{1,\alpha}` elliptic principal part.
 
 ## References
 
 * P. Hartman and A. Wintner, *On the local behavior of solutions of non-parabolic partial
-  differential equations*, Amer. J. Math. **75** (1953), 449–476.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+  differential equations*, Amer. J. Math. *75* (1953), 449–476.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix E (the Micallef–White theorem, and isothermal coordinates for the principal part).
 * M. J. Micallef and B. White, *The structure of branch points in minimal surfaces and in
-  pseudoholomorphic curves*, Ann. of Math. **141** (1995), 35–85.
+  pseudoholomorphic curves*, Ann. of Math. *141* (1995), 35–85.
 -/
 
 public section
@@ -95,9 +103,10 @@ namespace TauCeti
 
 section Structure
 
-/-- The complex structure `(a c - b²)^(-1/2) A ∘ i` of the principal part
-`a ∂ₛ² + 2 b ∂ₛ∂ₜ + c ∂ₜ²`, where `A` is the symmetric matrix `[[a, b], [b, c]]`. It squares to `-1`
-where `a c - b² > 0` (`TauCeti.ellipticStructure_ellipticStructure`). -/
+/-- The complex structure $`(a c - b^2)^{-1/2} A \circ i` of the principal part
+$`a \partial_s^2 + 2 b \partial_s \partial_t + c \partial_t^2`, where $`A` is the symmetric matrix
+$`[[a, b], [b, c]]`. It squares to $`-1` where $`a c - b^2 > 0`
+({forward}`TauCeti.ellipticStructure_ellipticStructure`). -/
 noncomputable def ellipticStructure (a b c : ℝ) : ℂ →L[ℝ] ℂ :=
   (√(a * c - b ^ 2))⁻¹ •
     (reCLM.smulRight ((b : ℂ) + c * I) + imCLM.smulRight (-(a : ℂ) - b * I))
@@ -108,8 +117,8 @@ theorem ellipticStructure_apply (a b c : ℝ) (v : ℂ) :
       (√(a * c - b ^ 2))⁻¹ • (v.re • ((b : ℂ) + c * I) + v.im • (-(a : ℂ) - b * I)) := by
   simp [ellipticStructure]
 
-/-- Where the principal part is elliptic, `ellipticStructure a b c` is a complex structure: it
-squares to `-1`. -/
+/-- Where the principal part is elliptic, {lean}`ellipticStructure a b c` is a complex structure: it
+squares to $`-1`. -/
 theorem ellipticStructure_ellipticStructure {a b c : ℝ} (h : 0 < a * c - b ^ 2) (v : ℂ) :
     ellipticStructure a b c (ellipticStructure a b c v) = -v := by
   have hs : √(a * c - b ^ 2) ^ 2 = a * c - b ^ 2 := Real.sq_sqrt h.le
@@ -124,8 +133,8 @@ theorem ellipticStructure_ellipticStructure {a b c : ℝ} (h : 0 < a * c - b ^ 2
   · field_simp
     linear_combination v.im * hs
 
-/-- The complex structure of the principal part `a (∂ₛ² + ∂ₜ²)`, `a > 0`, is multiplication by
-`i`. -/
+/-- The complex structure of the principal part $`a (\partial_s^2 + \partial_t^2)`, $`a > 0`, is
+multiplication by $`i`. -/
 theorem ellipticStructure_self_zero_self {a : ℝ} (ha : 0 < a) :
     ellipticStructure a 0 a = I • ContinuousLinearMap.id ℝ ℂ := by
   have hs : √(a * a - 0 ^ 2) = a := by
@@ -138,7 +147,9 @@ theorem ellipticStructure_self_zero_self {a : ℝ} (ha : 0 < a) :
   field_simp
   linear_combination -((a : ℂ) * w.im) * I_sq
 
-/-- The complex structure of the principal part `a (∂ₛ² + ∂ₜ²)`, `a > 0`, sends `w` to `i w`. -/
+/-- The complex structure of the principal part $`a (\partial_s^2 + \partial_t^2)`, $`a > 0`, sends
+{lean}`w` to $`i w`.
+-/
 theorem ellipticStructure_self_zero_self_apply {a : ℝ} (ha : 0 < a) (w : ℂ) :
     ellipticStructure a 0 a w = I * w := by
   rw [ellipticStructure_self_zero_self ha, smul_apply, ContinuousLinearMap.id_apply, smul_eq_mul]
@@ -167,8 +178,8 @@ section Chart
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- The trace of a symmetric bilinear form against the matrix `[[a, b], [b, c]]`, in a frame
-`p, q` which the conformal relations of the chart make orthogonal of equal length, is a multiple of
+/-- The trace of a symmetric bilinear form against the matrix $`[[a, b], [b, c]]`, in a frame
+$`p, q` which the conformal relations of the chart make orthogonal of equal length, is a multiple of
 its trace against the identity. -/
 private theorem elliptic_trace_eq (B : ℂ →L[ℝ] ℂ →L[ℝ] X) (hB : ∀ v w, B v w = B w v)
     {a b c s : ℝ} {p q : ℂ} (h₁ : b • p + c • q = s • (I * p))
@@ -193,11 +204,12 @@ private theorem elliptic_trace_eq (B : ℂ →L[ℝ] ℂ →L[ℝ] X) (hB : ∀ 
           Complex.I_re, Complex.I_im]
         module
 
-/-- **The principal part in isothermal coordinates.** If `e` is `C²` at `z` and its derivative
-intertwines the complex structure of the principal part `a ∂ₛ² + 2 b ∂ₛ∂ₜ + c ∂ₜ²` with
-multiplication by `i`, then for every `v` that is `C²` at `e z` the principal part of `v ∘ e` at
-`z` is `(a c - b²)^(1/2) det De(z)` times the Laplacian of `v` at `e z`, plus the first-order term
-`Dv(e z) (a e_ss + 2 b e_st + c e_tt)`. -/
+/-- *The principal part in isothermal coordinates.* If {lean}`e` is $`C^2` at {lean}`z` and its
+derivative intertwines the complex structure of the principal part
+$`a \partial_s^2 + 2 b \partial_s \partial_t + c \partial_t^2` with multiplication by $`i`, then for
+every {lean}`v` that is $`C^2` at {lean}`e z` the principal part of $`v \circ e` at {lean}`z` is
+$`(a c - b^2)^{1/2} \det De(z)` times the Laplacian of {lean}`v` at {lean}`e z`, plus the
+first-order term $`Dv(e(z)) (a e_{ss} + 2 b e_{st} + c e_{tt})`. -/
 theorem elliptic_comp_eq_smul_laplacian_add {v : ℂ → X} {e : ℂ → ℂ} {z : ℂ}
     (hv : ContDiffAt ℝ 2 v (e z)) (he : ContDiffAt ℝ 2 e z) {a b c : ℝ} (hD : 0 < a * c - b ^ 2)
     (hJ : ∀ w, fderiv ℝ e z (ellipticStructure a b c w) = I * fderiv ℝ e z w) :
@@ -235,10 +247,11 @@ theorem elliptic_comp_eq_smul_laplacian_add {v : ℂ → X} {e : ℂ → ℂ} {z
   simp only [map_add, map_smul, smul_add]
   abel
 
-/-- **Isothermal coordinates for an elliptic principal part.** If the coefficients `a, b, c` are
-`C^{1,α}` on an open set `Ω`, `0 < α < 1`, and `a c - b² > 0` at `z₀ ∈ Ω`, then `z₀` has a
-centred `C²` chart with `C²` inverse, with source in `Ω` on which `a c - b² > 0`, whose derivative
-intertwines the complex structure of the principal part with multiplication by `i`. -/
+/-- *Isothermal coordinates for an elliptic principal part.* If the coefficients $`a, b, c` are
+$`C^{1,\alpha}` on an open set {lean}`Ω`, $`0 < \alpha < 1`, and $`a c - b^2 > 0` at
+$`z_0 \in \Omega`, then {lean}`z₀` has a centred $`C^2` chart with $`C^2` inverse, with source in
+{lean}`Ω` on which $`a c - b^2 > 0`, whose derivative intertwines the complex structure of the
+principal part with multiplication by $`i`. -/
 theorem exists_isothermal_chart_of_elliptic {Ω : Set ℂ} (hΩ : IsOpen Ω) {a b c : ℂ → ℝ}
     {α Ha Hb Hc : ℝ≥0} (hα0 : 0 < α) (hα1 : α < 1) (ha : ContDiffOn ℝ 1 a Ω)
     (haH : HolderOnWith Ha α (fderiv ℝ a) Ω) (hb : ContDiffOn ℝ 1 b Ω)
@@ -289,27 +302,29 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
 open Complexification
 
-/-- The derivative of `w ↦ Re (w ^ k • c)` at `y` sends `h` to `Re ((k h y ^ (k - 1)) • c)`. -/
+/-- The derivative of $`w \mapsto \operatorname{Re} (w^k \cdot c)` at {lean}`y` sends {lean}`h` to
+$`\operatorname{Re} ((k h y^{k - 1}) \cdot c)`. -/
 private theorem fderiv_re_pow_smul_apply (k : ℕ) (c : Complexification X) (y h : ℂ) :
     fderiv ℝ (fun w ↦ (w ^ k • c).re) y h = (h • ((k : ℂ) * y ^ (k - 1)) • c).re := by
   simpa using fderiv_re_sub_pow_smul_apply k c 0 y h
 
-/-- The norm of `Re ((k h w) • c)` is at most `k ‖c‖ ‖w‖ ‖h‖`. -/
+/-- The norm of $`\operatorname{Re} ((k h w) \cdot c)` is at most $`k \|c\| \|w\| \|h\|`. -/
 private theorem norm_re_smul_natCast_mul_smul_le (k : ℕ) (c : Complexification X) (h w : ℂ) :
     ‖(h • ((k : ℂ) * w) • c).re‖ ≤ k * ‖c‖ * ‖w‖ * ‖h‖ := by
   refine (norm_re_le _).trans (le_of_eq ?_)
   rw [norm_smul, norm_smul, norm_mul, Complex.norm_natCast]
   ring
 
-/-- The derivative of `w ↦ Re (w ^ k • c)` at `y` is bounded by `k ‖c‖ ‖y ^ (k - 1)‖`. -/
+/-- The derivative of $`w \mapsto \operatorname{Re} (w^k \cdot c)` at {lean}`y` is bounded by
+$`k \|c\| \|y^{k - 1}\|`. -/
 private theorem norm_fderiv_re_pow_smul_le (k : ℕ) (c : Complexification X) (y : ℂ) :
     ‖fderiv ℝ (fun w ↦ (w ^ k • c).re) y‖ ≤ k * ‖c‖ * ‖y ^ (k - 1)‖ := by
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun h ↦ ?_
   rw [fderiv_re_pow_smul_apply]
   exact norm_re_smul_natCast_mul_smul_le k c h _
 
-/-- The derivative of `w ↦ Re (w ^ k • c)` changes by at most
-`k ‖c‖ ‖y ^ (k - 1) - y' ^ (k - 1)‖` from `y` to `y'`. -/
+/-- The derivative of $`w \mapsto \operatorname{Re} (w^k \cdot c)` changes by at most
+$`k \|c\| \|y^{k - 1} - y'^{k - 1}\|` from {lean}`y` to {lean}`y'`. -/
 private theorem norm_fderiv_re_pow_smul_sub_le (k : ℕ) (c : Complexification X) (y y' : ℂ) :
     ‖fderiv ℝ (fun w ↦ (w ^ k • c).re) y - fderiv ℝ (fun w ↦ (w ^ k • c).re) y'‖ ≤
       k * ‖c‖ * ‖y ^ (k - 1) - y' ^ (k - 1)‖ := by
@@ -318,10 +333,11 @@ private theorem norm_fderiv_re_pow_smul_sub_le (k : ℕ) (c : Complexification X
     ← smul_sub, ← sub_smul, ← mul_sub]
   exact norm_re_smul_natCast_mul_smul_le k c h _
 
-/-- **The leading polynomial pulls back along a differentiable map.** If
-`e z = T (z - z₀) + o(‖z - z₀‖)` and `e z = O(‖z - z₀‖)` (as when `e z₀ = 0` and `e` has
-derivative `T` at `z₀`), `v w = Re (w ^ k • c) + o(‖w‖ ^ k)` at `0` and `u = v ∘ e` near `z₀`,
-then `u z = Re ((T (z - z₀)) ^ k • c) + o(‖z - z₀‖ ^ k)`. -/
+/-- *The leading polynomial pulls back along a differentiable map.* If
+$`e z = T (z - z_0) + o(\|z - z_0\|)` and $`e z = O(\|z - z_0\|)` (as when {lean}`e z₀ = 0` and
+{lean}`e` has derivative {lean}`T` at {lean}`z₀`),
+$`v w = \operatorname{Re} (w^k \cdot c) + o(\|w\|^k)` at $`0` and $`u = v \circ e` near {lean}`z₀`,
+then $`u z = \operatorname{Re} ((T (z - z_0))^k \cdot c) + o(\|z - z_0\|^k)`. -/
 private theorem isLittleO_sub_re_pow_smul_of_eventuallyEq_comp {u v : ℂ → X} {e : ℂ → ℂ}
     {z₀ : ℂ} {T : ℂ →L[ℝ] ℂ} (hlin : (fun z ↦ e z - T (z - z₀)) =o[𝓝 z₀] fun z ↦ ‖z - z₀‖)
     (heO : e =O[𝓝 z₀] fun z ↦ ‖z - z₀‖) (huv : u =ᶠ[𝓝 z₀] v ∘ e) {k : ℕ}
@@ -339,11 +355,13 @@ private theorem isLittleO_sub_re_pow_smul_of_eventuallyEq_comp {u v : ℂ → X}
   refine (hA.add hB).congr' (huv.mono fun z hz ↦ ?_) EventuallyEq.rfl
   simp [hz]
 
-/-- **The derivative asymptotic pulls back along a `C¹` map.** If `e` is differentiable near `z₀`
-with derivative `T` at `z₀` and derivative continuous at `z₀`, `e z = T (z - z₀) + o(‖z - z₀‖)`
-and `e z = O(‖z - z₀‖)` (as when `e z₀ = 0`), `v` is differentiable near `0` with
-`Dv(w) = D (Re (· ^ k • c)) (w) + o(‖w‖ ^ (k - 1))`, and `u = v ∘ e` near `z₀`, then
-`Du(z) = D (Re ((T (· - z₀)) ^ k • c)) (z) + o(‖z - z₀‖ ^ (k - 1))`. -/
+/-- *The derivative asymptotic pulls back along a $`C^1` map.* If {lean}`e` is differentiable near
+{lean}`z₀` with derivative {lean}`T` at {lean}`z₀` and derivative continuous at {lean}`z₀`,
+$`e z = T (z - z_0) + o(\|z - z_0\|)` and $`e z = O(\|z - z_0\|)` (as when {lean}`e z₀ = 0`),
+{lean}`v` is differentiable near $`0` with
+$`Dv(w) = D(\operatorname{Re}((\cdot)^k \cdot c))(w) + o(\|w\|^{k - 1})`, and $`u = v \circ e` near
+{lean}`z₀`, then
+$`Du(z) = D(\operatorname{Re}((T(\cdot - z_0))^k \cdot c))(z) + o(\|z - z_0\|^{k - 1})`. -/
 private theorem isLittleO_fderiv_sub_fderiv_re_pow_smul_of_eventuallyEq_comp {u v : ℂ → X}
     {e : ℂ → ℂ} {z₀ : ℂ} {T : ℂ →L[ℝ] ℂ} (he : ∀ᶠ z in 𝓝 z₀, DifferentiableAt ℝ e z)
     (hT : fderiv ℝ e z₀ = T) (hDe : ContinuousAt (fderiv ℝ e) z₀)
@@ -412,9 +430,10 @@ section Expansion
 
 variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 
-/-- In an isothermal chart `e` of the principal part, `u` and `v = u ∘ e⁻¹` are related at each
-point `z` of the source by `a u_ss + 2 b u_st + c u_tt = λ Δv(e z) + Dv(e z) (a e_ss + 2 b e_st +
-c e_tt)` and `Du(z) = Dv(e z) ∘ De(z)`. -/
+/-- In an isothermal chart {lean}`e` of the principal part, {lean}`u` and $`v = u \circ e^{-1}` are
+related at each point {lean}`z` of the source by
+$`a u_{ss} + 2 b u_{st} + c u_{tt} = \lambda \Delta v(e(z)) + Dv(e(z)) (a e_{ss} + 2 b e_{st} + c e_{tt})`
+and $`Du(z) = Dv(e(z)) \circ De(z)`. -/
 private theorem elliptic_eq_and_fderiv_eq_of_mem_source {Ω : Set ℂ} (hΩ : IsOpen Ω)
     {a b c : ℂ → ℝ} {u : ℂ → X} (hu : ContDiffOn ℝ 2 u Ω) {e : OpenPartialHomeomorph ℂ ℂ}
     (heΩ : e.source ⊆ Ω) (he2 : ContDiffOn ℝ 2 e e.source)
@@ -441,10 +460,11 @@ private theorem elliptic_eq_and_fderiv_eq_of_mem_source {Ω : Set ℂ} (hΩ : Is
   · rw [hev.fderiv_eq]
     exact fderiv_comp z (hv.differentiableAt two_ne_zero) (hez.differentiableAt two_ne_zero)
 
-/-- The pointwise estimate behind `exists_laplacian_bound_comp_symm`: at a point `z` of the source
-of an isothermal chart `e` at which `|λ z| ≥ m > 0`, `‖a e_ss + 2 b e_st + c e_tt‖ ≤ M₁` and
-`‖De(z)‖ ≤ M₂`, the Laplacian of `v = u ∘ e⁻¹` at `e z` is bounded by
-`(|K| (1 + M₂) + M₁) / m` times `‖v‖ + ‖Dv‖`. -/
+/-- The pointwise estimate behind {forward}`TauCeti.exists_laplacian_bound_comp_symm`: at a point
+{lean}`z` of the source of an isothermal chart {lean}`e` at which $`|\lambda(z)| \ge m > 0`,
+$`\|a e_{ss} + 2 b e_{st} + c e_{tt}\| \le M_1` and $`\|De(z)\| \le M_2`, the Laplacian of
+$`v = u \circ e^{-1}` at {lean}`e z` is bounded by $`(|K| (1 + M_2) + M_1) / m` times
+$`\|v\| + \|Dv\|`. -/
 private theorem norm_laplacian_comp_symm_le {Ω : Set ℂ} (hΩ : IsOpen Ω) {a b c : ℂ → ℝ}
     {u : ℂ → X} (hu : ContDiffOn ℝ 2 u Ω) {K : ℝ}
     (hK : ∀ z ∈ Ω, ‖a z • fderiv ℝ (fderiv ℝ u) z 1 1 + (2 * b z) • fderiv ℝ (fderiv ℝ u) z 1 I +
@@ -481,8 +501,9 @@ private theorem norm_laplacian_comp_symm_le {Ω : Set ℂ} (hΩ : IsOpen Ω) {a 
   nlinarith [mul_le_mul_of_nonneg_left hDuz h3, mul_nonneg h3 h1, mul_nonneg h3 h2,
     mul_nonneg (mul_nonneg h3 ((norm_nonneg _).trans hD)) h1, mul_nonneg hM₁ h1]
 
-/-- In an isothermal chart `e` of the principal part, the differential inequality for `u` becomes
-`‖Δv‖ ≤ K' (‖v‖ + ‖Dv‖)` for `v = u ∘ e⁻¹` on an open neighbourhood of `e z₀`. -/
+/-- In an isothermal chart {lean}`e` of the principal part, the differential inequality for
+{lean}`u` becomes $`\|\Delta v\| \le K' (\|v\| + \|Dv\|)` for $`v = u \circ e^{-1}` on an open
+neighbourhood of {lean}`e z₀`. -/
 private theorem exists_laplacian_bound_comp_symm {Ω : Set ℂ} (hΩ : IsOpen Ω) {a b c : ℂ → ℝ}
     (ha : ContinuousOn a Ω) (hb : ContinuousOn b Ω) (hc : ContinuousOn c Ω) {u : ℂ → X}
     (hu : ContDiffOn ℝ 2 u Ω) {K : ℝ}
@@ -529,20 +550,21 @@ private theorem exists_laplacian_bound_comp_symm {Ω : Set ℂ} (hΩ : IsOpen Ω
 
 variable [FiniteDimensional ℝ X]
 
-/-- **The Hartman–Wintner expansion for a variable elliptic principal part.** Let `0 < α < 1`, let
-`a, b, c : ℂ → ℝ` be `C¹` with `α`-Hölder derivatives on an open set `Ω`, and let `u : ℂ → X` be a
-`C²` map into a finite-dimensional real normed space with
+/-- *The Hartman–Wintner expansion for a variable elliptic principal part.* Let $`0 < \alpha < 1`,
+let $`a, b, c : \mathbb{C} \to \mathbb{R}` be $`C^1` with {lean}`α`-Hölder derivatives on an open
+set {lean}`Ω`, and let $`u : \mathbb{C} \to X` be a $`C^2` map into a finite-dimensional real normed
+space with
 
-`‖a u_ss + 2 b u_st + c u_tt‖ ≤ K (‖u‖ + ‖Du‖)`
+$`\|a u_{ss} + 2 b u_{st} + c u_{tt}\| \le K (\|u\| + \|Du\|)`
 
-on `Ω`, where `u_ss`, `u_st` and `u_tt` are the second derivatives in the directions `1` and `i`.
-At a zero `z₀ ∈ Ω` of `u` at which the principal part is elliptic, `a c - b² > 0`, either `u`
-vanishes near `z₀`, or there are `k ≥ 1`, a nonzero `c'` in the complexification of `X` and a
-real-linear automorphism `T` of the plane, carrying the complex structure
-`ellipticStructure (a z₀) (b z₀) (c z₀)` of the frozen principal part to multiplication by `i`,
-such that `u` is the nonzero homogeneous polynomial
-`Re ((T (z - z₀)) ^ k • c')` of degree `k` up to `o(‖z - z₀‖ ^ k)`, and its derivative is the
-derivative of that polynomial up to `o(‖z - z₀‖ ^ (k - 1))`. -/
+on {lean}`Ω`, where $`u_{ss}`, $`u_{st}` and $`u_{tt}` are the second derivatives in the directions
+$`1` and $`i`. At a zero $`z_0 \in \Omega` of {lean}`u` at which the principal part is elliptic,
+$`a c - b^2 > 0`, either {lean}`u` vanishes near {lean}`z₀`, or there are $`k \ge 1`, a nonzero
+$`c'` in the complexification of {lean}`X` and a real-linear automorphism $`T` of the plane,
+carrying the complex structure {lean}`ellipticStructure (a z₀) (b z₀) (c z₀)` of the frozen
+principal part to multiplication by $`i`, such that {lean}`u` is the nonzero homogeneous polynomial
+$`\operatorname{Re} ((T (z - z_0))^k \cdot c')` of degree $`k` up to $`o(\|z - z_0\|^k)`, and its
+derivative is the derivative of that polynomial up to $`o(\|z - z_0\|^{k - 1})`. -/
 theorem eventually_eq_zero_or_exists_isLittleO_sub_re_pow_smul_of_elliptic {Ω : Set ℂ}
     (hΩ : IsOpen Ω) {a b c : ℂ → ℝ} {α Ha Hb Hc : ℝ≥0} (hα0 : 0 < α) (hα1 : α < 1)
     (ha : ContDiffOn ℝ 1 a Ω) (haH : HolderOnWith Ha α (fderiv ℝ a) Ω)

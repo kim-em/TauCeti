@@ -9,19 +9,22 @@ public import TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.Annihilat
 import TauCeti.Analysis.Sobolev.WeakDeriv.MeasurePreserving
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex.EquivRealProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weak solutions of real Cauchy–Riemann equations in the real coordinates `(s, t)`
+# Weak solutions of real Cauchy–Riemann equations in the real coordinates $`(s, t)`
 
 Strips, cylinders, planes and their ends are parametrized by real coordinates
-`z = (s, t) ∈ ℝ × ℝ`, and the Sobolev spaces of sections over them give weak derivatives on open
-subsets of `ℝ × ℝ`. The regularity theorem for weak solutions of a real Cauchy–Riemann equation
-`∂_s u + J ∂_t u + S u = 0` with rough solutions,
-`TauCeti.exists_contDiffOn_ae_eq_of_hasWeakFDerivOn_cauchyRiemann`, is stated on open subsets of
-`ℂ`. This file states it in the real coordinates
-(`TauCeti.exists_contDiffOn_ae_eq_of_hasWeakFDerivOn_of_ae_add_eq_zero`), reading `u` through the
-identification `ℂ ≃ ℝ × ℝ`, `s + i t ↦ (s, t)` (`Complex.equivRealProdCLM`), which preserves
-Lebesgue measure.
+$`z = (s, t) \in \mathbb{R} \times \mathbb{R}`, and the Sobolev spaces of sections over them give
+weak derivatives on open subsets of $`\mathbb{R} \times \mathbb{R}`. The regularity theorem for weak
+solutions of a real Cauchy–Riemann equation $`\partial_s u + J \partial_t u + S u = 0` with rough
+solutions, {name}`TauCeti.exists_contDiffOn_ae_eq_of_hasWeakFDerivOn_cauchyRiemann`, is stated on
+open subsets of $`\mathbb{C}`. This file states it in the real coordinates
+({forward}`TauCeti.exists_contDiffOn_ae_eq_of_hasWeakFDerivOn_of_ae_add_eq_zero`), reading $`u`
+through the identification $`\mathbb{C} \simeq \mathbb{R} \times \mathbb{R}`,
+$`s + i t \mapsto (s, t)` ({name}`Complex.equivRealProdCLM`), which preserves Lebesgue measure.
 -/
 
 public section
@@ -33,13 +36,15 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **Weak solutions of a real Cauchy–Riemann equation in real coordinates are regular.** Let
-`Ω ⊆ ℝ × ℝ` be open, `ℓ ≤ ∞`, `J` a `C^{ℓ+1}` field of complex structures on `V` and `S` a `C^ℓ`
-field of endomorphisms over `Ω`. If a locally `L^q` map `u` (`q > 1`) with weak derivative `Du`
-satisfies `Du z (1, 0) + J z (Du z (0, 1)) + S z (u z) = 0` almost everywhere on `Ω`, then `u`
-agrees almost everywhere on `Ω` with a map that is `C^ℓ` on `Ω`. This is
-`TauCeti.exists_contDiffOn_ae_eq_of_hasWeakFDerivOn_cauchyRiemann` read through
-`Complex.equivRealProdCLM`. -/
+/-- *Weak solutions of a real Cauchy–Riemann equation in real coordinates are regular.* Let
+$`\Omega \subseteq \mathbb{R} \times \mathbb{R}` be open, $`\mathcal{l} \le \infty`, {lean}`J` a
+$`C^{\mathcal{l}+1}` field of complex structures on {lean}`V` and {lean}`S` a $`C^{\mathcal{l}}`
+field of endomorphisms over {lean}`Ω`. If a locally $`L^q` map {lean}`u` ($`q > 1`) with weak
+derivative {lean}`Du` satisfies {lean}`fun z => Du z (1, 0) + J z (Du z (0, 1)) + S z (u z) = 0`
+almost everywhere on {lean}`Ω`, then {lean}`u` agrees almost everywhere on {lean}`Ω` with a map that
+is $`C^{\mathcal{l}}` on {lean}`Ω`. This is
+{name}`TauCeti.exists_contDiffOn_ae_eq_of_hasWeakFDerivOn_cauchyRiemann` read through
+{name}`Complex.equivRealProdCLM`. -/
 theorem exists_contDiffOn_ae_eq_of_hasWeakFDerivOn_of_ae_add_eq_zero {Ω : Opens (ℝ × ℝ)}
     {J S : ℝ × ℝ → V →L[ℝ] V} {ℓ : ℕ∞} (hJ : ContDiffOn ℝ ((ℓ + 1 : ℕ∞) : WithTop ℕ∞) J Ω)
     (hS : ContDiffOn ℝ (ℓ : WithTop ℕ∞) S Ω) (hJ2 : ∀ z ∈ Ω, J z * J z = -1)

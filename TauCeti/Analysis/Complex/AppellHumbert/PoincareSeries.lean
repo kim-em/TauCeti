@@ -13,60 +13,70 @@ import TauCeti.Algebra.Module.ZLattice.Summable
 import TauCeti.Analysis.Complex.UniformLimit
 import TauCeti.Analysis.Fourier.Monomial
 import TauCeti.Analysis.Fourier.Torus.FourierCoeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Positive Appell–Humbert data have nonzero theta functions
 
-Let `D = (B, χ)` be an Appell–Humbert datum for a full lattice `L` in a finite-dimensional complex
-normed space `V`, with Riemann form `E` (`TauCeti.AppellHumbertData`). This file shows that the
-theta functions of a datum with positive Riemann form (`TauCeti.AppellHumbertData.IsPositive`) do
-not all vanish (`TauCeti.AppellHumbertData.IsPositive.exists_mem_thetaSpace_ne_zero`), the first
-step of Frobenius' dimension formula. It uses the decomposition of `B` into its complex bilinear
-part `B₁` (`TauCeti.AppellHumbertData.complexBilinearPart`) and the rest `B - B₁`
-(`TauCeti.AppellHumbertData.hermitianPart`), whose real part on the diagonal is
-`π E (i u, u)`; for a positive datum this grows like `‖u‖²`.
+Let $`D = (B, \chi)` be an Appell–Humbert datum for a full lattice $`L` in a finite-dimensional
+complex normed space $`V`, with Riemann form $`E` ({name}`TauCeti.AppellHumbertData`). This file
+shows that the theta functions of a datum with positive Riemann form
+({name}`TauCeti.AppellHumbertData.IsPositive`) do not all vanish
+({forward}`TauCeti.AppellHumbertData.IsPositive.exists_mem_thetaSpace_ne_zero`), the first step of
+Frobenius' dimension formula. It uses the decomposition of $`B` into its complex bilinear part
+$`B_1` ({name}`TauCeti.AppellHumbertData.complexBilinearPart`) and the rest $`B - B_1`
+({name}`TauCeti.AppellHumbertData.hermitianPart`), whose real part on the diagonal is
+$`\pi E(i u, u)`; for a positive datum this grows like $`\|u\|^2`.
 
-**Poincaré series.** For a linear form `ξ`, the series
-`P_ξ (y) = ∑_{l ∈ L} e_l (y)⁻¹ exp (B₁ (y + l, y + l) / 2 + ξ (y + l))`, with `e` the factor of
-automorphy, converges normally on compact sets (its terms decay like `exp (-c ‖l‖²)`) and is a
-theta function of `D` by the cocycle law
-(`TauCeti.AppellHumbertData.poincareSeries_mem_thetaSpace`). On the diagonal `ξ = (B - B₁) (y, ·)`
-it is, up to a nowhere vanishing factor, the Fourier series
-`∑_{l ∈ L} χ (l)⁻¹ exp (-(B - B₁) (l, l) / 2) exp (2πi E (l, y))` on the torus `V ⧸ L`, whose
-constant coefficient is `1`; so it is not identically zero.
+*Poincaré series.* For a linear form $`\xi`, the series
+$`P_{\xi} (y) = \sum_{l \in L} e_l (y)^{-1} \exp (B_1 (y + l, y + l) / 2 + \xi (y + l))`, with $`e`
+the factor of automorphy, converges normally on compact sets (its terms decay like
+$`\exp(-c \|l\|^2)`) and is a theta function of $`D` by the cocycle law
+({forward}`TauCeti.AppellHumbertData.IsPositive.poincareSeries_mem_thetaSpace`). On the diagonal
+$`\xi = (B - B_1) (y, \cdot)` it is, up to a nowhere vanishing factor, the Fourier series
+$`\sum_{l \in L} \chi(l)^{-1} \exp(-(B - B_1)(l, l) / 2) \exp(2\pi i E(l, y))` on the torus
+$`V / L`, whose constant coefficient is $`1`; so it is not identically zero.
 
 ## Main declarations
 
-* `TauCeti.AppellHumbertData.poincareSeries`: the Poincaré series `P_ξ`.
-* `TauCeti.AppellHumbertData.poincareSeries_mem_thetaSpace`: `P_ξ` is a theta function.
-* `TauCeti.AppellHumbertData.IsPositive.exists_norm_semichar_inv_mul_exp_le`: a Gaussian bound
-  for the terms of the Poincaré series deformed by a real linear map `Q` close to the
+* {forward}`TauCeti.AppellHumbertData.poincareSeries`: the Poincaré series $`P_{\xi}`.
+* {forward}`TauCeti.AppellHumbertData.IsPositive.poincareSeries_mem_thetaSpace`: $`P_{\xi}` is a
+  theta function.
+* {forward}`TauCeti.AppellHumbertData.IsPositive.exists_norm_semichar_inv_mul_exp_le`: a Gaussian
+  bound for the terms of the Poincaré series deformed by a real linear map $`Q` close to the
   identity.
-* `TauCeti.AppellHumbertData.IsPositive.continuous_poincareSeries`: `P_ξ (y)` is jointly
-  continuous in `ξ` and `y`.
-* `TauCeti.AppellHumbertData.IsPositive.exists_poincareSeries_hermitianPart_ne_zero`: on the
-  diagonal `ξ = (B - B₁) (y, ·)` the Poincaré series does not vanish at some `y`.
-* `TauCeti.AppellHumbertData.IsPositive.exists_mem_thetaSpace_ne_zero`: a positive datum has a
-  nonzero theta function.
+* {forward}`TauCeti.AppellHumbertData.IsPositive.continuous_poincareSeries`: $`P_{\xi} (y)` is
+  jointly continuous in $`\xi` and $`y`.
+* {forward}`TauCeti.AppellHumbertData.IsPositive.exists_poincareSeries_hermitianPart_ne_zero`: on
+  the diagonal $`\xi = (B - B_1) (y, \cdot)` the Poincaré series does not vanish at some $`y`.
+* {forward}`TauCeti.AppellHumbertData.IsPositive.exists_mem_thetaSpace_ne_zero`: a positive datum
+  has a nonzero theta function.
 
 ## Provenance
 
-The construction is adapted from `New.IsAppellHumbert.summable_and_analyticAt_tsum`,
-`New.IsAppellHumbert.poincareSeries_mem_thetaSpace_and_quotMean` and
-`New.IsAppellHumbert.exists_mem_thetaSpace_ne_zero`
-(file `src/Lib/Shimura/ComplexTheta/DimensionFormula.lean`) in grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC).
-There the series is summed for the Hermitian form `B - B₁` and carried to `B` by an exponential
-factor, and the constant Fourier coefficient is read off with a mean over the torus `V ⧸ L`; here
-the factor `exp (B₁ (y, y) / 2)` is built into the series, which is then a theta function of `D`
-directly, and the coefficient is read off with Mathlib's Fourier analysis on `ℝᵈ / ℤᵈ` in the
-coordinates of a basis of `L`.
+The construction is adapted from
+[New.IsAppellHumbert.summable\_and\_analyticAt\_tsum][DimensionFormula-71],
+the source's lemma that the Poincaré series is a theta function, with its mean over the torus and
+the source's theorem that a nonzero theta function exists (file
+[src/Lib/Shimura/ComplexTheta/DimensionFormula.lean][DimensionFormula]) in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC). There the series is summed for the Hermitian form $`B - B_1` and carried to $`B` by
+an exponential factor, and the constant Fourier coefficient is read off with a mean over the torus
+$`V / L`; here the factor $`\exp (B_1 (y, y) / 2)` is built into the series, which is then a theta
+function of $`D` directly, and the coefficient is read off with Mathlib's Fourier analysis on
+$`\mathbb{R}^d / \mathbb{Z}^d` in the coordinates of a basis of $`L`.
 
 ## References
 
-* C. Birkenhake, H. Lange, *Complex Abelian Varieties*, 2nd ed., Grundlehren 302, Springer, 2004,
+* C. Birkenhake, H. Lange, _Complex Abelian Varieties_, 2nd ed., Grundlehren 302, Springer, 2004,
   Chapter 3 (classical factors) and Section 4.1.
-* D. Mumford, *Abelian Varieties*, Tata Institute of Fundamental Research, 1970, Chapter I, §3.
+* D. Mumford, _Abelian Varieties_, Tata Institute of Fundamental Research, 1970, Chapter I, §3.
+
+[DimensionFormula]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ComplexTheta/DimensionFormula.lean
+[DimensionFormula-71]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ComplexTheta/DimensionFormula.lean#L71
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -81,10 +91,11 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {L : Submodule �
 
 /-! ### Poincaré series -/
 
-/-- The **Poincaré series** `P_ξ (y) = ∑_{l ∈ L} e_l (y)⁻¹ exp (B₁ (y + l, y + l) / 2 + ξ (y + l))`
-of an Appell–Humbert datum, for a linear form `ξ`, where `e` is the factor of automorphy and `B₁`
-the complex bilinear part of `B`. For a positive datum it converges and is a theta function
-(`TauCeti.AppellHumbertData.poincareSeries_mem_thetaSpace`). -/
+/-- The *Poincaré series*
+$`P_{\xi} (y) = \sum_{l \in L} e_l (y)^{-1} \exp (B_1 (y + l, y + l) / 2 + \xi (y + l))` of an
+Appell–Humbert datum, for a linear form {lean}`ξ`, where $`e` is the factor of automorphy and $`B_1`
+the complex bilinear part of $`B`. For a positive datum it converges and is a theta function
+({forward}`TauCeti.AppellHumbertData.IsPositive.poincareSeries_mem_thetaSpace`). -/
 noncomputable def poincareSeries (ξ : V →L[ℂ] ℂ) (y : V) : ℂ :=
   ∑' l : L, (D.factor l y)⁻¹ * exp (D.complexBilinearPart (y + l) (y + l) / 2 + ξ (y + l))
 
@@ -95,7 +106,7 @@ theorem poincareSeries_def (ξ : V →L[ℂ] ℂ) (y : V) :
   (rfl)
 
 /-- The terms of the Poincaré series, rearranged: the exponent is
-`B₁ (y, y) / 2 + ξ y - (B - B₁) (l, y) - (B - B₁) (l, l) / 2 + ξ l`. -/
+$`B_1 (y, y) / 2 + \xi y - (B - B_1) (l, y) - (B - B_1) (l, l) / 2 + \xi l`. -/
 theorem factor_inv_mul_exp_eq (ξ : V →L[ℂ] ℂ) (y : V) (l : L) :
     (D.factor l y)⁻¹ * exp (D.complexBilinearPart (y + l) (y + l) / 2 + ξ (y + l)) =
       (D.semichar l : ℂ)⁻¹ * exp (D.complexBilinearPart y y / 2 + ξ y +
@@ -106,15 +117,16 @@ theorem factor_inv_mul_exp_eq (ξ : V →L[ℂ] ℂ) (y : V) (l : L) :
     D.complexBilinearPart_comm y (l : V)]
   ring
 
-/-- Translation law for the Poincaré series: `P_ξ (y + l) = e_l (y) P_ξ (y)` for `l ∈ L`,
-without positivity, finite-dimensionality, or discreteness assumptions. -/
+/-- Translation law for the Poincaré series: $`P_{\xi} (y + l) = e_l (y) P_{\xi} (y)` for
+$`l \in L`, without positivity, finite-dimensionality, or discreteness assumptions. -/
 theorem poincareSeries_add (ξ : V →L[ℂ] ℂ) (y : V) (l : L) :
     D.poincareSeries ξ (y + l) = D.factor l y * D.poincareSeries ξ y :=
   D.tsum_factor_inv_mul_add (fun u ↦ exp (D.complexBilinearPart u u / 2 + ξ u)) y l
 
 variable {D}
 
-/-- On the ball of radius `R`, the real part of `B₁ (y, y) / 2` is at most `‖B₁‖ R² / 2`. -/
+/-- On the ball of radius {lean}`R`, the real part of $`B_1 (y, y) / 2` is at most
+$`\|B_1\| R^2 / 2`. -/
 private theorem re_complexBilinearPart_div_two_le {y : V} {R : ℝ} (hy : ‖y‖ ≤ R) :
     (D.complexBilinearPart y y / 2).re ≤ ‖D.complexBilinearPart‖ * R ^ 2 / 2 := by
   have hR : 0 ≤ R := (norm_nonneg y).trans hy
@@ -123,8 +135,8 @@ private theorem re_complexBilinearPart_div_two_le {y : V} {R : ℝ} (hy : ‖y�
   nlinarith [norm_nonneg y, norm_nonneg D.complexBilinearPart,
     mul_le_mul hy hy (norm_nonneg y) hR]
 
-/-- On the ball of radius `R`, the real part of `-(B - B₁) (v, y)` is at most
-`‖B - B₁‖ R ‖v‖`. -/
+/-- On the ball of radius {lean}`R`, the real part of $`-(B - B_1) (v, y)` is at most
+$`\|B - B_1\| R \|v\|`. -/
 private theorem re_neg_hermitianPart_le (v : V) {y : V} {R : ℝ} (hy : ‖y‖ ≤ R) :
     (-D.hermitianPart v y).re ≤ ‖D.hermitianPart‖ * R * ‖v‖ := by
   have h0 := (abs_le.mp (abs_re_le_norm (D.hermitianPart v y))).1
@@ -135,9 +147,9 @@ private theorem re_neg_hermitianPart_le (v : V) {y : V} {R : ℝ} (hy : ‖y‖ 
     _ ≤ (‖D.hermitianPart‖ * ‖v‖) * R := by gcongr
     _ = _ := by ring
 
-/-- The terms of the Poincaré series are dominated, uniformly for `y` in a ball and for `ξ` of norm
-at most `r`, by a Gaussian `K exp (-c ‖l‖²)` in `l`, where `c` does not depend on `r` and the
-radius. -/
+/-- The terms of the Poincaré series are dominated, uniformly for $`y` in a ball and for $`\xi` of
+norm at most $`r`, by a Gaussian $`K \exp(-c \|l\|^2)` in $`l`, where $`c` does not depend on $`r`
+and the radius. -/
 theorem IsPositive.exists_norm_factor_inv_mul_exp_le [FiniteDimensional ℂ V] (hD : D.IsPositive) :
     ∃ c > 0, ∀ r R : ℝ, ∃ K : ℝ, ∀ ξ : V →L[ℂ] ℂ, ‖ξ‖ ≤ r → ∀ y ∈ closedBall (0 : V) R, ∀ l : L,
       ‖(D.factor l y)⁻¹ * exp (D.complexBilinearPart (y + l) (y + l) / 2 + ξ (y + l))‖ ≤
@@ -179,16 +191,16 @@ theorem IsPositive.exists_norm_factor_inv_mul_exp_le [FiniteDimensional ℂ V] (
 
 /-! ### Deformed Poincaré series
 
-For a real linear map `Q` of `V` close to the identity, the terms
-`χ (l)⁻¹ exp (-(B (l, y) + B (l, Q l) / 2) + B₁ (y + Q l, y + Q l) / 2 + ξ (y + Q l))`
-are those of the Poincaré series (`TauCeti.AppellHumbertData.factor_inv_mul_exp_eq`) times the
-exponential of a correction that is `O (‖Q - 1‖ (‖l‖² + ‖l‖))`, so they are still dominated by a
-Gaussian. Such terms arise when the lattice and the form are moved by `Q`, as for the members of
-an analytic family of theta tori. -/
+For a real linear map $`Q` of $`V` close to the identity, the terms
+$`\chi (l)^{-1} \exp (-(B (l, y) + B (l, Q l) / 2) + B_1 (y + Q l, y + Q l) / 2 + \xi (y + Q l))`
+are those of the Poincaré series ({forward}`TauCeti.AppellHumbertData.factor_inv_mul_exp_eq`) times
+the exponential of a correction that is $`O(\|Q - 1\| (\|l\|^2 + \|l\|))`, so they are still
+dominated by a Gaussian. Such terms arise when the lattice and the form are moved by $`Q`, as for
+the members of an analytic family of theta tori. -/
 
 /-- The exponent of a deformed term, split into the exponent of the Poincaré series
-(`TauCeti.AppellHumbertData.factor_inv_mul_exp_eq`) and a correction that vanishes for
-`Q = 1`. -/
+({name}`TauCeti.AppellHumbertData.factor_inv_mul_exp_eq`) and a correction that vanishes for
+$`Q = 1`. -/
 private theorem deformedExponent_eq (ξ : V →L[ℂ] ℂ) (Q : V →L[ℝ] V) (y m : V) :
     -(D.form m y + D.form m (Q m) / 2) +
         (D.complexBilinearPart (y + Q m) (y + Q m) / 2 + ξ (y + Q m)) =
@@ -203,8 +215,9 @@ private theorem deformedExponent_eq (ξ : V →L[ℂ] ℂ) (Q : V →L[ℝ] V) (
     D.complexBilinearPart_comm ((Q - 1) m) y, D.complexBilinearPart_comm ((Q - 1) m) m]
   ring
 
-/-- The correction of `deformedExponent_eq` is at most `δ (M ‖m‖² + (‖B₁‖ R + ‖ξ‖) ‖m‖)`,
-`M = ‖B‖ + 2 ‖B₁‖`, when `‖Q - 1‖ ≤ δ ≤ 1` and `‖y‖ ≤ R`. -/
+/-- The correction of {name}`deformedExponent_eq` is at most
+$`\delta (M \|m\|^2 + (\|B_1\| R + \|\xi\|) \|m\|)`, $`M = \|B\| + 2 \|B_1\|`, when
+$`\|Q - 1\| \le \delta \le 1` and $`\|y\| \le R`. -/
 private theorem norm_correction_le (ξ : V →L[ℂ] ℂ) {Q : V →L[ℝ] V} {δ R : ℝ} (hδ : δ ≤ 1)
     (hQ : ‖Q - 1‖ ≤ δ) {y : V} (hy : ‖y‖ ≤ R) (m : V) :
     ‖-(D.form m ((Q - 1) m) / 2) + D.complexBilinearPart y ((Q - 1) m) +
@@ -247,11 +260,11 @@ private theorem norm_correction_le (ξ : V →L[ℂ] ℂ) {Q : V →L[ℝ] V} {�
         nlinarith [mul_nonneg (mul_nonneg h0 hB) (sq_nonneg ‖m‖),
           mul_nonneg (mul_nonneg h0 hB₁) (sq_nonneg ‖m‖)]
 
-/-- **Gaussian bound for deformed Poincaré series.** For a positive datum there are `c, δ > 0`
-such that, for every `R`, the terms
-`χ (l)⁻¹ exp (-(B (l, y) + B (l, Q l) / 2) + B₁ (y + Q l, y + Q l) / 2 + ξ (y + Q l))`
-are at most `K exp (-c ‖l‖²)` for all real linear `Q` with `‖Q - 1‖ ≤ δ` and all `‖y‖ ≤ R`.
-For `Q = 1` these are the terms of the Poincaré series `P_ξ`. -/
+/-- *Gaussian bound for deformed Poincaré series.* For a positive datum there are $`c, \delta > 0`
+such that, for every $`R`, the terms
+$`\chi (l)^{-1} \exp (-(B (l, y) + B (l, Q l) / 2) + B_1 (y + Q l, y + Q l) / 2 + \xi (y + Q l))`
+are at most $`K \exp(-c \|l\|^2)` for all real linear $`Q` with $`\|Q - 1\| \le \delta` and all
+$`\|y\| \le R`. For $`Q = 1` these are the terms of the Poincaré series $`P_{\xi}`. -/
 theorem IsPositive.exists_norm_semichar_inv_mul_exp_le [FiniteDimensional ℂ V] (hD : D.IsPositive)
     (ξ : V →L[ℂ] ℂ) :
     ∃ c > 0, ∃ δ > 0, ∀ R : ℝ, ∃ K : ℝ, ∀ Q : V →L[ℝ] V, ‖Q - 1‖ ≤ δ → ∀ y : V, ‖y‖ ≤ R →
@@ -303,7 +316,7 @@ theorem IsPositive.exists_norm_semichar_inv_mul_exp_le [FiniteDimensional ℂ V]
       rw [mul_assoc, mul_assoc, ← Real.exp_add, ← Real.exp_add]
       exact mul_le_mul_of_nonneg_left (Real.exp_le_exp.mpr hexp) hK0
 
-/-- A term of the Poincaré series is an entire function of `y`. -/
+/-- A term of the Poincaré series is an entire function of $`y`. -/
 theorem differentiable_factor_inv_mul_exp (ξ : V →L[ℂ] ℂ) (l : L) :
     Differentiable ℂ fun y : V ↦
       (D.factor l y)⁻¹ * exp (D.complexBilinearPart (y + l) (y + l) / 2 + ξ (y + l)) := by
@@ -318,8 +331,9 @@ theorem differentiable_factor_inv_mul_exp (ξ : V →L[ℂ] ℂ) (l : L) :
   rw [h]
   fun_prop
 
-/-- On the diagonal `ξ = (B - B₁) (y, ·)`, the Poincaré series is a nowhere vanishing factor times
-the Fourier series `∑_{l ∈ L} χ (l)⁻¹ exp (-(B - B₁) (l, l) / 2) exp (2πi E (l, y))`. -/
+/-- On the diagonal $`\xi = (B - B_1) (y, \cdot)`, the Poincaré series is a nowhere vanishing factor
+times the Fourier series
+$`\sum_{l \in L} \chi(l)^{-1} \exp(-(B - B_1)(l, l) / 2) \exp(2\pi i E(l, y))`. -/
 theorem poincareSeries_hermitianPart (y : V) :
     D.poincareSeries (D.hermitianPart y) y =
       exp (D.complexBilinearPart y y / 2 + D.hermitianPart y y) *
@@ -344,8 +358,9 @@ theorem IsPositive.summable_factor_inv_mul_exp (hD : D.IsPositive) (ξ : V →L[
     fun l ↦ ?_
   simpa using hK ξ le_rfl y (by simp) l
 
-/-- **The Poincaré series is a theta function.** For a positive datum and every linear form `ξ`,
-the series `P_ξ` converges to an entire function with `P_ξ (y + l) = e_l (y) P_ξ (y)`. -/
+/-- *The Poincaré series is a theta function.* For a positive datum and every linear form {lean}`ξ`,
+the series $`P_{\xi}` converges to an entire function with $`P_{\xi} (y + l) = e_l (y) P_{\xi} (y)`.
+-/
 theorem IsPositive.poincareSeries_mem_thetaSpace (hD : D.IsPositive) (ξ : V →L[ℂ] ℂ) :
     D.poincareSeries ξ ∈ D.thetaSpace := by
   refine (mem_thetaSpace_iff _).mpr ⟨fun y₀ ↦ ?_, fun m y ↦ D.poincareSeries_add ξ y m⟩
@@ -363,7 +378,8 @@ theorem IsPositive.poincareSeries_mem_thetaSpace (hD : D.IsPositive) (ξ : V →
       D.differentiable_factor_inv_mul_exp ξ l).differentiableOn) isOpen_ball
   exact hdiff.differentiableAt (isOpen_ball.mem_nhds (by simp))
 
-/-- For a positive datum the Poincaré series `P_ξ (y)` is jointly continuous in `ξ` and `y`. -/
+/-- For a positive datum the Poincaré series $`P_{\xi} (y)` is jointly continuous in $`\xi` and
+$`y`. -/
 theorem IsPositive.continuous_poincareSeries (hD : D.IsPositive) :
     Continuous fun p : (V →L[ℂ] ℂ) × V ↦ D.poincareSeries p.1 p.2 := by
   refine continuous_iff_continuousAt.mpr fun p₀ ↦ ?_
@@ -385,8 +401,8 @@ theorem IsPositive.continuous_poincareSeries (hD : D.IsPositive) :
   exact hcont.continuousAt ((isOpen_ball.prod isOpen_ball).mem_nhds
     ⟨mem_ball_self one_pos, by simp⟩)
 
-/-- For a positive datum the Fourier coefficients `χ (l)⁻¹ exp (-(B - B₁) (l, l) / 2)` of the
-Poincaré series on the diagonal are absolutely summable. -/
+/-- For a positive datum the Fourier coefficients $`\chi (l)^{-1} \exp (-(B - B_1) (l, l) / 2)` of
+the Poincaré series on the diagonal are absolutely summable. -/
 theorem IsPositive.summable_norm_semichar_inv_mul_exp (hD : D.IsPositive) :
     Summable fun l : L ↦ ‖(D.semichar l : ℂ)⁻¹ * exp (-(D.hermitianPart l l / 2))‖ := by
   obtain ⟨c₀, hc₀, hle⟩ := hD.exists_pos_mul_sq_le
@@ -396,9 +412,9 @@ theorem IsPositive.summable_norm_semichar_inv_mul_exp (hD : D.IsPositive) :
     div_ofNat_re, re_hermitianPart_self]
   exact Real.exp_le_exp.mpr (by nlinarith [hle l, Real.pi_pos])
 
-/-- **The Poincaré series does not vanish on the diagonal.** For a positive datum,
-`P_ξ (y) ≠ 0` for some `y`, with `ξ = (B - B₁) (y, ·)`: on the diagonal the series is a Fourier
-series on the torus `V ⧸ L` with constant coefficient `1`. -/
+/-- *The Poincaré series does not vanish on the diagonal.* For a positive datum,
+$`P_{\xi} (y) \ne 0` for some $`y`, with $`\xi = (B - B_1) (y, \cdot)`: on the diagonal the series
+is a Fourier series on the torus $`V / L` with constant coefficient $`1`. -/
 theorem IsPositive.exists_poincareSeries_hermitianPart_ne_zero [IsZLattice ℝ L]
     (hD : D.IsPositive) : ∃ y : V, D.poincareSeries (D.hermitianPart y) y ≠ 0 := by
   by_contra! h_zero
@@ -448,8 +464,8 @@ theorem IsPositive.exists_poincareSeries_hermitianPart_ne_zero [IsZLattice ℝ L
     UnitAddTorus.mFourierCoeff_zero, ← hn_zero, hc_n] at h_coeff
   simp [a] at h_coeff
 
-/-- **A positive datum has a nonzero theta function.** If the Riemann form of `D` is positive, some
-theta function of `D` does not vanish identically. -/
+/-- *A positive datum has a nonzero theta function.* If the Riemann form of {lean}`D` is positive,
+some theta function of {lean}`D` does not vanish identically. -/
 theorem IsPositive.exists_mem_thetaSpace_ne_zero [IsZLattice ℝ L] (hD : D.IsPositive) :
     ∃ f ∈ D.thetaSpace, f ≠ 0 := by
   -- The Poincaré series `P_ξ` at `ξ = (B - B₁) (y, ·)` does not vanish at some `y`.

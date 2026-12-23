@@ -7,60 +7,75 @@ module
 
 public import TauCeti.Analysis.Complex.Conformal.Hyperbolic.Distance
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed forms for the hyperbolic distance on the unit disc
 
-The hyperbolic (Poincaré) distance of `Conformal/Hyperbolic/Distance.lean` is defined as
-`hyperbolicDist z w = Real.artanh (pseudoHyperbolicExpr z w)`, a reparametrisation of the
-pseudo-hyperbolic expression `p = ‖(z - w) / (1 - conj w * z)‖`. That definition is the one that
-makes the Schwarz--Pick contraction property and the triangle inequality easy, but it hides the
-quantity behind an inverse hyperbolic tangent. This file evaluates the elementary functions of
-`hyperbolicDist` in closed form, in terms of the three Euclidean quantities
+The hyperbolic (Poincaré) distance of
+{module}`TauCeti.Analysis.Complex.Conformal.Hyperbolic.Distance` is defined as
+{forward_lean (ns := TauCeti)}`hyperbolicDist z w = Real.artanh (pseudoHyperbolicExpr z w)`, a
+reparametrisation of the pseudo-hyperbolic expression
+$`p = \|(z - w) / (1 - \operatorname{conj}(w) \cdot z)\|`. That definition is the one that makes the
+Schwarz--Pick contraction property and the triangle inequality easy, but it hides the quantity
+behind an inverse hyperbolic tangent. This file evaluates the elementary functions of
+{forward_lean (ns := TauCeti)}`hyperbolicDist` in closed form, in terms of the three Euclidean
+quantities
 
-* the numerator `‖z - w‖`,
-* the Moebius denominator `‖1 - conj w * z‖`, and
-* the product of hyperbolic defects `(1 - ‖z‖ ^ 2) * (1 - ‖w‖ ^ 2)`.
+* the numerator $`\|z - w\|`,
+* the Moebius denominator $`\|1 - \operatorname{conj}(w) \cdot z\|`, and
+* the product of hyperbolic defects $`(1 - \|z\|^2) \cdot (1 - \|w\|^2)`.
 
-Everything rests on the **Poincaré defect identity**
-`‖1 - conj w * z‖ ^ 2 - ‖z - w‖ ^ 2 = (1 - ‖z‖ ^ 2) * (1 - ‖w‖ ^ 2)`
-(`TauCeti.norm_sq_one_sub_conj_mul_sub_norm_sq_sub`), which says exactly that
-`1 - p ^ 2 = (1 - ‖z‖ ^ 2) (1 - ‖w‖ ^ 2) / ‖1 - conj w * z‖ ^ 2`. Feeding that into Mathlib's
-`Real.sinh_artanh`, `Real.cosh_artanh` and `Real.artanh_eq_half_log` turns the Moebius
-denominator into the common factor that the quotient `p` and the defect `1 - p ^ 2` share, and it
-cancels: what is left involves only `‖z - w‖`, `‖1 - conj w * z‖` and the defect product.
+Everything rests on the *Poincaré defect identity*
+$`\|1 - \operatorname{conj}(w) \cdot z\|^2 - \|z - w\|^2 = (1 - \|z\|^2) \cdot (1 - \|w\|^2)`
+({name}`TauCeti.norm_sq_one_sub_conj_mul_sub_norm_sq_sub`), which says exactly that
+$`1 - p^2 = (1 - \|z\|^2) (1 - \|w\|^2) / \|1 - \operatorname{conj}(w) \cdot z\|^2`. Feeding that
+into Mathlib's {name}`Real.sinh_artanh`, {name}`Real.cosh_artanh` and
+{name}`Real.artanh_eq_half_log` turns the Moebius denominator into the common factor that the
+quotient $`p` and the defect $`1 - p^2` share, and it cancels: what is left involves only
+$`\|z - w\|`, $`\|1 - \operatorname{conj}(w) \cdot z\|` and the defect product.
 
 ## Main results
 
-* `TauCeti.one_sub_pseudoHyperbolicExpr_sq` and
-  `TauCeti.sqrt_one_sub_pseudoHyperbolicExpr_sq` — the defect identity in the form the closed
-  forms consume;
-* `TauCeti.sinh_hyperbolicDist`, `TauCeti.cosh_hyperbolicDist`, `TauCeti.tanh_hyperbolicDist`,
-  `TauCeti.exp_hyperbolicDist` — the four elementary functions of the hyperbolic distance;
-* `TauCeti.cosh_two_mul_hyperbolicDist` — the double-angle form
-  `cosh (2 d) = 1 + 2 ‖z - w‖ ^ 2 / ((1 - ‖z‖ ^ 2)(1 - ‖w‖ ^ 2))`, the identity usually quoted as
-  *the* formula for the Poincaré distance;
-* `TauCeti.hyperbolicDist_eq_half_log` and `TauCeti.hyperbolicDist_zero_right_eq_half_log` — the
-  logarithmic form, in general and against the origin;
-* `TauCeti.hyperbolicDist_le_iff_le_sinh` and `TauCeti.hyperbolicDist_le_div_sqrt` — the
-  comparison with the Euclidean distance that the closed forms make available;
-* `TauCeti.exists_mem_ball_lt_hyperbolicDist` — the disc has infinite hyperbolic diameter.
+* {forward}`TauCeti.one_sub_pseudoHyperbolicExpr_sq` and
+  {forward}`TauCeti.sqrt_one_sub_pseudoHyperbolicExpr_sq` — the defect identity in the form the
+  closed forms consume;
+* {forward}`TauCeti.sinh_hyperbolicDist`, {forward}`TauCeti.cosh_hyperbolicDist`,
+  {forward}`TauCeti.tanh_hyperbolicDist`, {forward}`TauCeti.exp_hyperbolicDist` — the four
+  elementary functions of the hyperbolic distance;
+* {forward}`TauCeti.cosh_two_mul_hyperbolicDist` — the double-angle form
+  $`\cosh(2 d) = 1 + 2 \|z - w\|^2 / ((1 - \|z\|^2)(1 - \|w\|^2))`, the identity usually quoted as
+  _the_ formula for the Poincaré distance;
+* {forward}`TauCeti.hyperbolicDist_eq_half_log` and
+  {forward}`TauCeti.hyperbolicDist_zero_right_eq_half_log` — the logarithmic form, in general and
+  against the origin;
+* {forward}`TauCeti.hyperbolicDist_le_iff_le_sinh` and {forward}`TauCeti.hyperbolicDist_le_div_sqrt`
+  — the comparison with the Euclidean distance that the closed forms make available;
+* {forward}`TauCeti.exists_mem_ball_lt_hyperbolicDist` — the disc has infinite hyperbolic diameter.
 
 ## Normalisation
 
-`hyperbolicDist` is normalised to the infinitesimal metric `|dz| / (1 - |z| ^ 2)`, half the
-curvature `-1` metric `2 |dz| / (1 - |z| ^ 2)`; this is the normalisation already fixed by
-`Conformal/Hyperbolic/Distance.lean` and used throughout `Conformal/Poincare/`. Under the Cayley
-transform it corresponds to *half* the distance that Mathlib's `UpperHalfPlane.dist` records on
+{forward_lean (ns := TauCeti)}`hyperbolicDist` is normalised to the infinitesimal metric
+$`|dz| / (1 - |z|^2)`, half the curvature $`-1` metric $`2 |dz| / (1 - |z|^2)`; this is the
+normalisation already fixed by {module}`TauCeti.Analysis.Complex.Conformal.Hyperbolic.Distance` and
+used throughout the Conformal/Poincare directory. Under the Cayley transform it corresponds to
+_half_ the distance that Mathlib's
+{name (scope := "Mathlib.Analysis.Complex.UpperHalfPlane.Metric")}`UpperHalfPlane.dist` records on
 the upper half-plane, so the statements below are the disc analogues of Mathlib's
-`UpperHalfPlane.sinh_half_dist`, `UpperHalfPlane.cosh_half_dist`, `UpperHalfPlane.tanh_half_dist`,
-`UpperHalfPlane.exp_half_dist` and `UpperHalfPlane.cosh_dist` — the half-distance formulas there
-are the plain ones here. The Cayley transform itself is not used: the disc formulas are proved
-directly from the defect identity, which is shorter than transporting the half-plane ones and
-avoids the `im`-versus-defect bookkeeping.
+{name (scope := "Mathlib.Analysis.Complex.UpperHalfPlane.Metric")}`UpperHalfPlane.sinh_half_dist`,
+{name (scope := "Mathlib.Analysis.Complex.UpperHalfPlane.Metric")}`UpperHalfPlane.cosh_half_dist`,
+{name (scope := "Mathlib.Analysis.Complex.UpperHalfPlane.Metric")}`UpperHalfPlane.tanh_half_dist`,
+{name (scope := "Mathlib.Analysis.Complex.UpperHalfPlane.Metric")}`UpperHalfPlane.exp_half_dist` and
+{name (scope := "Mathlib.Analysis.Complex.UpperHalfPlane.Metric")}`UpperHalfPlane.cosh_dist` — the
+half-distance formulas there are the plain ones here. The Cayley transform itself is not used: the
+disc formulas are proved directly from the defect identity, which is shorter than transporting the
+half-plane ones and avoids the $`\operatorname{im}`-versus-defect bookkeeping.
 
-These closed forms complete the basic API of `hyperbolicDist`; they are the forms in which the
-geometric statements of `Conformal/Poincare/` are usually quoted.
+These closed forms complete the basic API of {forward_lean (ns := TauCeti)}`hyperbolicDist`; they
+are the forms in which the geometric statements of the Conformal/Poincare directory are usually
+quoted.
 -/
 
 public section
@@ -80,8 +95,8 @@ private lemma sqrt_defect_pos (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
     0 < Real.sqrt ((1 - ‖z‖ ^ 2) * (1 - ‖w‖ ^ 2)) :=
   Real.sqrt_pos.mpr (defect_pos hz hw)
 
-/-- **The defect identity, squared form.** For two points of the open unit disc the deficiency
-`1 - p ^ 2` of the pseudo-hyperbolic expression `p` is the product of the two hyperbolic defects
+/-- *The defect identity, squared form.* For two points of the open unit disc the deficiency
+$`1 - p^2` of the pseudo-hyperbolic expression $`p` is the product of the two hyperbolic defects
 divided by the squared Moebius denominator. -/
 theorem one_sub_pseudoHyperbolicExpr_sq (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
     1 - pseudoHyperbolicExpr z w ^ 2 =
@@ -89,16 +104,17 @@ theorem one_sub_pseudoHyperbolicExpr_sq (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
   one_sub_pseudoHyperbolicExpr_sq_of_den_ne_zero
     (one_sub_conj_mul_ne_zero_of_norm_le_one_of_norm_lt_one hz.le hw)
 
-/-- **The defect identity, square-root form.** The square root of `1 - p ^ 2` occurring in the
-closed forms of `Real.sinh` and `Real.cosh` at `Real.artanh p`. -/
+/-- *The defect identity, square-root form.* The square root of $`1 - p^2` occurring in the
+closed forms of {name}`Real.sinh` and {name}`Real.cosh` at {forward_lean}`Real.artanh p`. -/
 theorem sqrt_one_sub_pseudoHyperbolicExpr_sq (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
     Real.sqrt (1 - pseudoHyperbolicExpr z w ^ 2) =
       Real.sqrt ((1 - ‖z‖ ^ 2) * (1 - ‖w‖ ^ 2)) / ‖1 - (starRingEnd ℂ) w * z‖ := by
   rw [one_sub_pseudoHyperbolicExpr_sq hz hw, Real.sqrt_div (defect_pos hz hw).le,
     Real.sqrt_sq (norm_nonneg _)]
 
-/-- **The hyperbolic sine of the hyperbolic distance.** The disc analogue of Mathlib's
-`UpperHalfPlane.sinh_half_dist`. -/
+/-- *The hyperbolic sine of the hyperbolic distance.* The disc analogue of Mathlib's
+{name (scope := "Mathlib.Analysis.Complex.UpperHalfPlane.Metric")}`UpperHalfPlane.sinh_half_dist`.
+-/
 theorem sinh_hyperbolicDist (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
     Real.sinh (hyperbolicDist z w) =
       ‖z - w‖ / Real.sqrt ((1 - ‖z‖ ^ 2) * (1 - ‖w‖ ^ 2)) := by
@@ -112,36 +128,40 @@ theorem sinh_hyperbolicDist (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
   have hS0 : Real.sqrt ((1 - ‖z‖ ^ 2) * (1 - ‖w‖ ^ 2)) ≠ 0 := hS.ne'
   field_simp
 
-/-- **The hyperbolic cosine of the hyperbolic distance.** The disc analogue of Mathlib's
-`UpperHalfPlane.cosh_half_dist`. -/
+/-- *The hyperbolic cosine of the hyperbolic distance.* The disc analogue of Mathlib's
+{name (scope := "Mathlib.Analysis.Complex.UpperHalfPlane.Metric")}`UpperHalfPlane.cosh_half_dist`.
+-/
 theorem cosh_hyperbolicDist (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
     Real.cosh (hyperbolicDist z w) =
       ‖1 - (starRingEnd ℂ) w * z‖ / Real.sqrt ((1 - ‖z‖ ^ 2) * (1 - ‖w‖ ^ 2)) := by
   rw [hyperbolicDist_def, Real.cosh_artanh (pseudoHyperbolicExpr_mem_Ioo_of_norm_lt_one hz hw),
     sqrt_one_sub_pseudoHyperbolicExpr_sq hz hw, one_div_div]
 
-/-- **The hyperbolic tangent of the hyperbolic distance** is the pseudo-hyperbolic expression:
-`hyperbolicDist` and `pseudoHyperbolicExpr` are two readings of the same geometry, the first
-unbounded and additive along geodesics, the second confined to `[0, 1)`. The disc analogue of
-Mathlib's `UpperHalfPlane.tanh_half_dist`. -/
+/-- *The hyperbolic tangent of the hyperbolic distance* is the pseudo-hyperbolic expression:
+{name}`hyperbolicDist` and {name}`pseudoHyperbolicExpr` are two readings of the same geometry, the
+first unbounded and additive along geodesics, the second confined to $`[0, 1)`. The disc analogue of
+Mathlib's
+{name (scope := "Mathlib.Analysis.Complex.UpperHalfPlane.Metric")}`UpperHalfPlane.tanh_half_dist`.
+-/
 theorem tanh_hyperbolicDist (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
     Real.tanh (hyperbolicDist z w) = pseudoHyperbolicExpr z w := by
   rw [hyperbolicDist_def, Real.tanh_artanh (pseudoHyperbolicExpr_mem_Ioo_of_norm_lt_one hz hw)]
 
-/-- **The exponential of the hyperbolic distance.** The disc analogue of Mathlib's
-`UpperHalfPlane.exp_half_dist`. -/
+/-- *The exponential of the hyperbolic distance.* The disc analogue of Mathlib's
+{name (scope := "Mathlib.Analysis.Complex.UpperHalfPlane.Metric")}`UpperHalfPlane.exp_half_dist`. -/
 theorem exp_hyperbolicDist (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
     Real.exp (hyperbolicDist z w) =
       (‖1 - (starRingEnd ℂ) w * z‖ + ‖z - w‖) /
         Real.sqrt ((1 - ‖z‖ ^ 2) * (1 - ‖w‖ ^ 2)) := by
   rw [← Real.cosh_add_sinh, cosh_hyperbolicDist hz hw, sinh_hyperbolicDist hz hw, ← add_div]
 
-/-- **The double-angle closed form**, the identity usually quoted as *the* formula for the
-Poincaré distance of the disc:
-`cosh (2 d) = 1 + 2 ‖z - w‖ ^ 2 / ((1 - ‖z‖ ^ 2) (1 - ‖w‖ ^ 2))`.
-Only Euclidean data appear on the right, and the Moebius denominator has disappeared. The disc
-analogue of Mathlib's `UpperHalfPlane.cosh_dist` (the factor `2` reflecting the normalisation:
-`2 * hyperbolicDist` is the curvature `-1` distance). -/
+/-- *The double-angle closed form*, the identity usually quoted as _the_ formula for the Poincaré
+distance of the disc: $`\cosh(2 d) = 1 + 2 \|z - w\|^2 / ((1 - \|z\|^2) (1 - \|w\|^2))`. Only
+Euclidean data appear on the right, and the Moebius denominator has disappeared. The disc analogue
+of Mathlib's
+{name (scope := "Mathlib.Analysis.Complex.UpperHalfPlane.Metric")}`UpperHalfPlane.cosh_dist` (the
+factor $`2` reflecting the normalisation: {lean}`2 * hyperbolicDist` is the curvature $`-1`
+distance). -/
 theorem cosh_two_mul_hyperbolicDist (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
     Real.cosh (2 * hyperbolicDist z w) =
       1 + 2 * ‖z - w‖ ^ 2 / ((1 - ‖z‖ ^ 2) * (1 - ‖w‖ ^ 2)) := by
@@ -154,10 +174,10 @@ theorem cosh_two_mul_hyperbolicDist (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
   field_simp
   linear_combination hid
 
-/-- **The logarithmic closed form.** Writing `N = ‖z - w‖` for the numerator and
-`D = ‖1 - conj w * z‖` for the Moebius denominator, the hyperbolic distance is
-`(1 / 2) log ((D + N) / (D - N))`; the denominator `D - N` is positive on the disc precisely
-because the defect identity makes `D ^ 2 - N ^ 2` positive there. -/
+/-- *The logarithmic closed form.* Writing $`N = \|z - w\|` for the numerator and
+$`D = \|1 - \operatorname{conj}(w) \cdot z\|` for the Moebius denominator, the hyperbolic distance
+is $`(1 / 2) \log((D + N) / (D - N))`; the denominator $`D - N` is positive on the disc precisely
+because the defect identity makes $`D^2 - N^2` positive there. -/
 theorem hyperbolicDist_eq_half_log (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
     hyperbolicDist z w =
       1 / 2 * Real.log ((‖1 - (starRingEnd ℂ) w * z‖ + ‖z - w‖) /
@@ -179,45 +199,49 @@ theorem hyperbolicDist_eq_half_log (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
   rw [div_eq_div_iff h1.ne' hDN.ne']
   field_simp
 
-/-- **The logarithmic closed form against the origin**, `(1 / 2) log ((1 + ‖z‖) / (1 - ‖z‖))`. -/
+/-- *The logarithmic closed form against the origin*, $`(1 / 2) \log ((1 + \|z\|) / (1 - \|z\|))`.
+-/
 theorem hyperbolicDist_zero_right_eq_half_log (hz : ‖z‖ < 1) :
     hyperbolicDist z 0 = 1 / 2 * Real.log ((1 + ‖z‖) / (1 - ‖z‖)) := by
   rw [hyperbolicDist_zero_right,
     Real.artanh_eq_half_log ⟨by linarith [norm_nonneg z], hz.le⟩]
 
 /-- The hyperbolic sine of the distance to the origin: the closed form
-`sinh (hyperbolicDist z 0) = ‖z‖ / √(1 - ‖z‖ ^ 2)`. -/
+{lean}`sinh (hyperbolicDist z 0) = ‖z‖ / √(1 - ‖z‖ ^ 2)`. -/
 theorem sinh_hyperbolicDist_zero_right (hz : ‖z‖ < 1) :
     Real.sinh (hyperbolicDist z 0) = ‖z‖ / Real.sqrt (1 - ‖z‖ ^ 2) := by
   simpa using sinh_hyperbolicDist hz (w := 0) (by norm_num)
 
 /-- The hyperbolic cosine of the distance to the origin: the closed form
-`cosh (hyperbolicDist z 0) = 1 / √(1 - ‖z‖ ^ 2)`. -/
+{lean}`cosh (hyperbolicDist z 0) = 1 / √(1 - ‖z‖ ^ 2)`. -/
 theorem cosh_hyperbolicDist_zero_right (hz : ‖z‖ < 1) :
     Real.cosh (hyperbolicDist z 0) = 1 / Real.sqrt (1 - ‖z‖ ^ 2) := by
   simpa using cosh_hyperbolicDist hz (w := 0) (by norm_num)
 
-/-- **Hyperbolic balls in Euclidean terms.** A bound on the hyperbolic distance is a bound on
-the Euclidean distance weighted by the hyperbolic defects. The disc analogue of Mathlib's
-`UpperHalfPlane.dist_le_iff_le_sinh`. -/
+/-- *Hyperbolic balls in Euclidean terms.* A bound on the hyperbolic distance is a bound on the
+Euclidean distance weighted by the hyperbolic defects. The disc analogue of Mathlib's
+{name (scope := "Mathlib.Analysis.Complex.UpperHalfPlane.Metric")}`UpperHalfPlane.dist_le_iff_le_sinh`.
+-/
 theorem hyperbolicDist_le_iff_le_sinh (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) {r : ℝ} :
     hyperbolicDist z w ≤ r ↔
       ‖z - w‖ ≤ Real.sinh r * Real.sqrt ((1 - ‖z‖ ^ 2) * (1 - ‖w‖ ^ 2)) := by
   rw [← Real.sinh_le_sinh, sinh_hyperbolicDist hz hw,
     div_le_iff₀ (sqrt_defect_pos hz hw)]
 
-/-- **The hyperbolic distance is at most the weighted Euclidean one.** The disc analogue of
-Mathlib's `UpperHalfPlane.dist_le_dist_coe_div_sqrt`; in particular the hyperbolic distance of
-two points is small when they are Euclidean-close and both stay in a fixed smaller disc. -/
+/-- *The hyperbolic distance is at most the weighted Euclidean one.* The disc analogue of Mathlib's
+{name (scope := "Mathlib.Analysis.Complex.UpperHalfPlane.Metric")}`UpperHalfPlane.dist_le_dist_coe_div_sqrt`;
+in particular the hyperbolic distance of two points is small when they are Euclidean-close and both
+stay in a fixed smaller disc. -/
 theorem hyperbolicDist_le_div_sqrt (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
     hyperbolicDist z w ≤ ‖z - w‖ / Real.sqrt ((1 - ‖z‖ ^ 2) * (1 - ‖w‖ ^ 2)) := by
   rw [← sinh_hyperbolicDist hz hw]
   exact Real.self_le_sinh_iff.mpr (hyperbolicDist_nonneg z w)
 
-/-- **The unit disc has infinite hyperbolic diameter**: no real number bounds the hyperbolic
-distance to the origin. The witnesses are supplied by `hyperbolicDist_zero_right`: for `0 ≤ t`
-the point of Euclidean norm `Real.tanh t` lies in the disc and is at hyperbolic distance exactly
-`t` from the origin. So the Euclidean boundary is infinitely far away in the Poincaré metric. -/
+/-- *The unit disc has infinite hyperbolic diameter*: no real number bounds the hyperbolic distance
+to the origin. The witnesses are supplied by {name}`hyperbolicDist_zero_right`: for $`0 \le t` the
+point of Euclidean norm {forward_lean}`Real.tanh t` lies in the disc and is at hyperbolic distance
+exactly $`t` from the origin. So the Euclidean boundary is infinitely far away in the Poincaré
+metric. -/
 theorem exists_mem_ball_lt_hyperbolicDist (C : ℝ) :
     ∃ z ∈ ball (0 : ℂ) 1, C < hyperbolicDist z 0 := by
   set t : ℝ := |C| + 1

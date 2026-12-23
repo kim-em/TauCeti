@@ -7,46 +7,51 @@ module
 
 public import TauCeti.Analysis.CompletelyMonotone.Basic
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closure of completely monotone functions under products and differentiation
 
-This file extends the basic API of `TauCeti.IsCompletelyMonotone` (sums and nonnegative scalar
-multiples, in `TauCeti.Analysis.CompletelyMonotone.Basic`) with two further closure properties:
+This file extends the basic API of {name}`TauCeti.IsCompletelyMonotone` (sums and nonnegative scalar
+multiples, in {module}`TauCeti.Analysis.CompletelyMonotone.Basic`) with two further closure
+properties:
 
-* the **product** of two completely monotone functions is completely monotone, hence so is any
+* the *product* of two completely monotone functions is completely monotone, hence so is any
   finite product and any natural power;
-* if `f` is completely monotone then so is `t ↦ -f'(t)`, the **negated derivative**.
+* if $`f` is completely monotone then so is $`t \mapsto -f'(t)`, the *negated derivative*.
 
-Both are elementary consequences of the sign-alternation definition. For the product, the
-Leibniz rule expands `(-1)ⁿ (fg)⁽ⁿ⁾` as a nonnegative combination
-`∑ₖ (n choose k) · [(-1)ᵏ f⁽ᵏ⁾] · [(-1)ⁿ⁻ᵏ g⁽ⁿ⁻ᵏ⁾]` of products of the (nonnegative) alternating
-derivatives of `f` and `g`. For the negated derivative, the `(n+1)`-st alternating derivative of
-`f` is the `n`-th alternating derivative of `-f'`. Mathlib has the analogous closure lemmas for
-`AbsolutelyMonotoneOn` only up to sums and scalar multiples (`AbsolutelyMonotoneOn.add`,
-`AbsolutelyMonotoneOn.smul`), so the multiplicative and differential closure built here is new.
+Both are elementary consequences of the sign-alternation definition. For the product, the Leibniz
+rule expands $`(-1)^n (fg)^{(n)}` as a nonnegative combination
+$`\sum_k \binom{n}{k} \cdot [(-1)^k f^{(k)}] \cdot [(-1)^{n-k} g^{(n-k)}]` of products of the
+(nonnegative) alternating derivatives of $`f` and $`g`. For the negated derivative, the $`(n+1)`-st
+alternating derivative of $`f` is the $`n`-th alternating derivative of $`-f'`. Mathlib has the
+analogous closure lemmas for {name}`AbsolutelyMonotoneOn` only up to sums and scalar multiples
+({name}`AbsolutelyMonotoneOn.add`, {name}`AbsolutelyMonotoneOn.smul`), so the multiplicative and
+differential closure built here is new.
 
-These workhorses combine with the prototypes `t ↦ e^{-x t}` to manufacture completely monotone
-functions: e.g. any finite sum `∑ⱼ cⱼ e^{-xⱼ t}` with `cⱼ, xⱼ ≥ 0`, or a product like
-`t ↦ e^{-x t} / (1 + t)`-style mixtures once their factors are known completely monotone. The
-negated-derivative closure is the first step towards the completely-monotone ↔ Bernstein-function
-correspondence (a Bernstein function is a nonnegative function whose derivative is completely
-monotone).
+These workhorses combine with the prototypes $`t \mapsto e^{-x t}` to manufacture completely
+monotone functions: e.g. any finite sum $`\sum_j c_j e^{-x_j t}` with $`c_j, x_j \ge 0`, or a
+product like $`t \mapsto e^{-x t} / (1 + t)`-style mixtures once their factors are known completely
+monotone. The negated-derivative closure is the first step towards the completely-monotone ↔
+Bernstein-function correspondence (a Bernstein function is a nonnegative function whose derivative
+is completely monotone).
 
 ## Main declarations
 
-* `TauCeti.IsCompletelyMonotone.mul`: completely monotone functions are closed under pointwise
-  multiplication.
-* `TauCeti.IsCompletelyMonotone.prod`: closure under finite products.
-* `TauCeti.IsCompletelyMonotone.pow`: closure under natural powers.
-* `TauCeti.IsCompletelyMonotone.neg_one_pow_mul_iteratedDerivWithin`: every alternating
+* {forward}`TauCeti.IsCompletelyMonotone.mul`: completely monotone functions are closed under
+  pointwise multiplication.
+* {forward}`TauCeti.IsCompletelyMonotone.prod`: closure under finite products.
+* {forward}`TauCeti.IsCompletelyMonotone.pow`: closure under natural powers.
+* {forward}`TauCeti.IsCompletelyMonotone.neg_one_pow_mul_iteratedDerivWithin`: every alternating
   iterated derivative of a completely monotone function is completely monotone.
-* `TauCeti.IsCompletelyMonotone.neg_derivWithin`: the negated derivative within `[0, ∞)` of a
-  completely monotone function is completely monotone.
+* {forward}`TauCeti.IsCompletelyMonotone.neg_derivWithin`: the negated derivative within
+  $`[0, \infty)` of a completely monotone function is completely monotone.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_
   (de Gruyter, 2nd ed. 2012).
 -/
 
@@ -135,7 +140,7 @@ theorem neg_one_pow_mul_iteratedDerivWithin (hf : IsCompletelyMonotone f) (k : �
     ring
   rwa [key]
 
-/-- The negated derivative within `[0, ∞)` of a completely monotone function is completely
+/-- The negated derivative within $`[0, \infty)` of a completely monotone function is completely
 monotone. -/
 theorem neg_derivWithin (hf : IsCompletelyMonotone f) :
     IsCompletelyMonotone (fun t => -derivWithin f (Ici 0) t) := by

@@ -6,33 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Complex.CauchyRiemann.Weak.Bootstrap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of the nonlinear Cauchy–Riemann equation across a point
 
-Let `J : ℂ → V → (V →L[ℝ] V)` and `η : ℂ → V → V` be of class `C^ℓ` jointly in `(z, x)` on an open
-set containing the graph of `u` over a disc `B(z₀, R)`, with `J(z, u z)² = -1`. Suppose that `u` is
-a `C¹` solution of
+Let $`J : \mathbb{C} \to V \to (V \to V)`, a family of continuous $`\mathbb{R}`-linear maps of $`V`,
+and $`\eta : \mathbb{C} \to V \to V` be of class $`C^{\mathcal{l}}` jointly in $`(z, x)` on an open
+set containing the graph of $`u` over a disc $`B(z_0, R)`, with $`J(z, u z)^2 = -1`. Suppose that
+$`u` is a $`C^1` solution of
 
-`∂ₛu + J(z, u) ∂ₜu = η(z, u)`
+$`\partial_s u + J(z, u) \partial_t u = \eta(z, u)`
 
-on the punctured disc `B(z₀, R) \ {z₀}`, and a weak solution in the sense of
-`TauCeti.IsWeakCauchyRiemannOn` with an exponent `p > 2` on a smaller disc `B(z₀, ε)`. Then `u` is
-of class `C^ℓ` on the whole disc (`TauCeti.contDiffOn_ball_of_isWeakCauchyRiemannOn`): near `z₀`
-by interior bootstrapping (`TauCeti.contDiffOn_of_isWeakCauchyRiemannOn`) and off `z₀` because
-classical solutions are regular (`TauCeti.contDiffOn_of_cauchyRiemann`). For `ℓ ≥ 1` the classical
-equation then holds at `z₀` as well, since both of its sides are continuous and agree off `z₀`
-(`TauCeti.fderiv_apply_one_add_eq_of_forall_ne`); the two conclusions together are
-`TauCeti.contDiffOn_ball_and_fderiv_apply_one_add_eq_of_isWeakCauchyRiemannOn`.
+on the punctured disc $`B(z_0, R) \setminus \{z_0\}`, and a weak solution in the sense of
+{name}`TauCeti.IsWeakCauchyRiemannOn` with an exponent $`p > 2` on a smaller disc
+$`B(z_0, \varepsilon)`. Then $`u` is of class $`C^{\mathcal{l}}` on the whole disc
+({forward}`TauCeti.contDiffOn_ball_of_isWeakCauchyRiemannOn`): near $`z_0` by interior bootstrapping
+({name}`TauCeti.contDiffOn_of_isWeakCauchyRiemannOn`) and off $`z_0` because classical solutions are
+regular ({name}`TauCeti.contDiffOn_of_cauchyRiemann`). For $`\mathcal{l} \ge 1` the classical
+equation then holds at $`z_0` as well, since both of its sides are continuous and agree off $`z_0`
+({forward}`TauCeti.fderiv_apply_one_add_eq_of_forall_ne`); the two conclusions together are
+{forward}`TauCeti.contDiffOn_ball_and_fderiv_apply_one_add_eq_of_isWeakCauchyRiemannOn`.
 
 This is the analytic step of removal of singularities: the filling of a finite-energy puncture of
 a pseudoholomorphic curve, or of a Floer solution, is a continuous weak solution across the
-puncture with weak derivative in `Lᵖ` for some `p > 2`, and these results make it a classical
+puncture with weak derivative in $`L^p` for some $`p > 2`, and these results make it a classical
 solution of the same regularity as the data.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Section 4.5 (removal of singularities) and Appendix B.4 (elliptic bootstrapping).
 -/
 
@@ -45,11 +50,12 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {W : Set (ℂ × V)}
   {J : ℂ → V → V →L[ℝ] V} {η : ℂ → V → V} {u : ℂ → V} {z₀ : ℂ} {R ε : ℝ}
 
-/-- **Regularity across a point.** Let `J` and `η` be of class `C^ℓ`, `ℓ ≤ ∞`, jointly in `(z, x)`
-on an open set `W` containing the graph of `u` over `B(z₀, R)`, with `J(z, u z)² = -1` there. If
-`u` is a `C¹` solution of `∂ₛu + J(z, u) ∂ₜu = η(z, u)` on `B(z₀, R) \ {z₀}` and a weak solution
-with an exponent `p > 2` on a disc `B(z₀, ε)`, `0 < ε ≤ R`, then `u` is of class `C^ℓ` on
-`B(z₀, R)`. -/
+/-- *Regularity across a point.* Let {lean}`J` and {lean}`η` be of class $`C^{\mathcal{l}}`,
+$`\mathcal{l} \le \infty`, jointly in $`(z, x)` on an open set {lean}`W` containing the graph of
+{lean}`u` over $`B(z_0, R)`, with $`J(z, u z)^2 = -1` there. If {lean}`u` is a $`C^1` solution of
+$`\partial_s u + J(z, u) \partial_t u = \eta(z, u)` on $`B(z_0, R) \setminus \{z_0\}` and a weak
+solution with an exponent $`p > 2` on a disc $`B(z_0, \varepsilon)`, $`0 < \varepsilon \le R`, then
+{lean}`u` is of class $`C^{\mathcal{l}}` on $`B(z_0, R)`. -/
 theorem contDiffOn_ball_of_isWeakCauchyRiemannOn [FiniteDimensional ℝ V] {ℓ : ℕ∞} {p : ENNReal}
     (hp : 2 < p) (hε : 0 < ε) (hεR : ε ≤ R) (hW : IsOpen W)
     (hJ : ContDiffOn ℝ ℓ (fun x : ℂ × V => J x.1 x.2) W)
@@ -76,10 +82,10 @@ theorem contDiffOn_ball_of_isWeakCauchyRiemannOn [FiniteDimensional ℝ V] {ℓ 
   · exact ⟨ball z₀ ε, isOpen_ball, hzz ▸ mem_ball_self hε, hnear.mono inter_subset_right⟩
   · exact ⟨{z₀}ᶜ, isOpen_compl_singleton, hzz, hoff.mono fun w hw ↦ ⟨hw.1, hw.2⟩⟩
 
-/-- **The classical equation across a point.** If `u` is `C¹` on an open set `Ω`, the fields
-`z ↦ J(z, u z)` and `z ↦ η(z, u z)` are continuous on `Ω`, and `u` solves
-`∂ₛu + J(z, u) ∂ₜu = η(z, u)` at every point of `Ω` other than `z₀`, then it solves it at `z₀` as
-well. -/
+/-- *The classical equation across a point.* If {lean}`u` is $`C^1` on an open set {lean}`Ω`, the
+fields $`z \mapsto J(z, u z)` and $`z \mapsto \eta(z, u z)` are continuous on {lean}`Ω`, and
+{lean}`u` solves $`\partial_s u + J(z, u) \partial_t u = \eta(z, u)` at every point of {lean}`Ω`
+other than {lean}`z₀`, then it solves it at {lean}`z₀` as well. -/
 theorem fderiv_apply_one_add_eq_of_forall_ne {Ω : Set ℂ} (hΩ : IsOpen Ω)
     (hu : ContDiffOn ℝ 1 u Ω) (hJ : ContinuousOn (fun z ↦ J z (u z)) Ω)
     (hη : ContinuousOn (fun z ↦ η z (u z)) Ω)
@@ -92,9 +98,10 @@ theorem fderiv_apply_one_add_eq_of_forall_ne {Ω : Set ℂ} (hΩ : IsOpen Ω)
   rw [Set.sdiff_eq]
   exact (dense_compl_singleton z₀).open_subset_closure_inter hΩ
 
-/-- **Removal of a point for the nonlinear Cauchy–Riemann equation.** Under the hypotheses of
-`TauCeti.contDiffOn_ball_of_isWeakCauchyRiemannOn`, with `1 ≤ ℓ`, the map `u` is of class `C^ℓ` on
-`B(z₀, R)` and solves `∂ₛu + J(z, u) ∂ₜu = η(z, u)` at every point of `B(z₀, R)`, `z₀`
+/-- *Removal of a point for the nonlinear Cauchy–Riemann equation.* Under the hypotheses of
+{name}`TauCeti.contDiffOn_ball_of_isWeakCauchyRiemannOn`, with $`1 \le \mathcal{l}`, the map
+{lean}`u` is of class $`C^{\mathcal{l}}` on $`B(z_0, R)` and solves
+$`\partial_s u + J(z, u) \partial_t u = \eta(z, u)` at every point of $`B(z_0, R)`, {lean}`z₀`
 included. -/
 theorem contDiffOn_ball_and_fderiv_apply_one_add_eq_of_isWeakCauchyRiemannOn
     [FiniteDimensional ℝ V] {ℓ : ℕ∞} {p : ENNReal} (hℓ : 1 ≤ ℓ) (hp : 2 < p) (hε : 0 < ε)

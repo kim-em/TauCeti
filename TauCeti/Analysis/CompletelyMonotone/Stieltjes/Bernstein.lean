@@ -8,54 +8,57 @@ module
 public import TauCeti.Analysis.CompletelyMonotone.Stieltjes.CompletelyMonotone
 public import TauCeti.Analysis.CompletelyMonotone.Bernstein.Basic
 import TauCeti.Analysis.Calculus.IteratedDeriv.Leibniz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # From Stieltjes functions to Bernstein functions
 
 If
 
-`f t = a / t + b + ∫ x, (t + x)⁻¹ ∂μ`,
+$`f(t) = \frac{a}{t} + b + \int (t + x)^{-1} \, d\mu(x)`,
 
 then its continuously extended product with the parameter is a Bernstein function:
 
-`g t = a + b * t + ∫ x, t / (t + x) ∂μ`.
+$`g(t) = a + b t + \int \frac{t}{t + x} \, d\mu(x)`.
 
-On the open half-line this is exactly `t * f(t)`, while `g(0) = a`.  The value at zero is
-essential: the literal product `0 * f(0)` would lose the coefficient of the possible `a / t`
+On the open half-line this is exactly $`t \cdot f(t)`, while $`g(0) = a`.  The value at zero is
+essential: the literal product $`0 \cdot f(0)` would lose the coefficient of the possible $`a / t`
 singularity.  This is the first standard Stieltjes--Bernstein correspondence.
 
 The proof differentiates the integral on the open half-line.  Its derivative is
 
-`∫ x, x / (t + x) ^ 2 ∂μ`,
+$`\int \frac{x}{(t + x)^2} \, d\mu(x)`,
 
-whose derivatives have alternating signs.  Continuity at zero follows by dominated convergence;
-the normalization `μ {0} = 0` removes the only point where `t / (t + x)` does not tend to zero.
+whose derivatives have alternating signs. Continuity at zero follows by dominated convergence; the
+normalization $`\mu(\{0\}) = 0` removes the only point where $`t / (t + x)` does not tend to zero.
 
 ## Main declarations
 
-* `TauCeti.stieltjesBernsteinTransform` and `TauCeti.stieltjesBernsteinTransform_apply`: the
-  continuous extension of `t * f(t)` written directly from Stieltjes representing data and its
-  defining equation.
-* `TauCeti.stieltjesBernsteinTransform_zero`: the transform takes the value `a` at zero.
-* `TauCeti.integral_div_add_eq_mul_integral_inv_add`: the integral term is the parameter times
-  the corresponding Stieltjes integral.
-* `TauCeti.integrable_mul_zpow_neg_two_sub_add`: the derivative kernels of the integral term are
-  integrable at positive parameters.
-* `TauCeti.iteratedDeriv_integral_div_add`: the iterated derivatives of the integral
+* {forward}`TauCeti.stieltjesBernsteinTransform` and
+  {forward}`TauCeti.stieltjesBernsteinTransform_apply`: the continuous extension of $`t \cdot f(t)`
+  written directly from Stieltjes representing data and its defining equation.
+* {forward}`TauCeti.stieltjesBernsteinTransform_zero`: the transform takes the value $`a` at zero.
+* {forward}`TauCeti.integral_div_add_eq_mul_integral_inv_add`: the integral term is the parameter
+  times the corresponding Stieltjes integral.
+* {forward}`TauCeti.integrable_mul_zpow_neg_two_sub_add`: the derivative kernels of the integral
+  term are integrable at positive parameters.
+* {forward}`TauCeti.iteratedDeriv_integral_div_add`: the iterated derivatives of the integral
   term at positive parameters.
-* `TauCeti.hasDerivAt_stieltjesBernsteinTransform` and
-  `TauCeti.deriv_stieltjesBernsteinTransform`: the transform has derivative
-  `b + ∫ x, x / (t + x) ^ 2 ∂μ` at positive parameters.
-* `TauCeti.isBernsteinFunction_integral_div_add`: the integral term is Bernstein.
-* `TauCeti.isBernsteinFunction_stieltjesBernsteinTransform`: the transform is Bernstein.
-* `TauCeti.RepresentsStieltjes.stieltjesBernsteinTransform_eq_mul`: on `(0, ∞)` the
-  transform of a Stieltjes representation of `f` is `t * f(t)`.
-* `TauCeti.RepresentsStieltjes.isBernsteinFunction_stieltjesBernsteinTransform`: the transform of
-  a Stieltjes representation is Bernstein.
+* {forward}`TauCeti.hasDerivAt_stieltjesBernsteinTransform` and
+  {forward}`TauCeti.deriv_stieltjesBernsteinTransform`: the transform has derivative
+  $`b + \int \frac{x}{(t + x)^2} \, d\mu(x)` at positive parameters.
+* {forward}`TauCeti.isBernsteinFunction_integral_div_add`: the integral term is Bernstein.
+* {forward}`TauCeti.isBernsteinFunction_stieltjesBernsteinTransform`: the transform is Bernstein.
+* {forward}`TauCeti.RepresentsStieltjes.stieltjesBernsteinTransform_eq_mul`: on $`(0, \infty)` the
+  transform of a Stieltjes representation of $`f` is $`t \cdot f(t)`.
+* {forward}`TauCeti.RepresentsStieltjes.isBernsteinFunction_stieltjesBernsteinTransform`: the
+  transform of a Stieltjes representation is Bernstein.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondracek, *Bernstein Functions: Theory and Applications*,
+* R. Schilling, R. Song, Z. Vondracek, _Bernstein Functions: Theory and Applications_,
   de Gruyter, 2nd ed. (2012), Chapter 7.
 -/
 
@@ -69,10 +72,11 @@ open scoped ContDiff NNReal Topology
 namespace TauCeti
 
 /-- The candidate Bernstein transform associated to Stieltjes representing data. Under the
-normalization and integrability hypotheses of `isBernsteinFunction_stieltjesBernsteinTransform`,
-it is a Bernstein function and is continuous on `[0, ∞)`. For representing data, the later theorem
-`RepresentsStieltjes.stieltjesBernsteinTransform_eq_mul` identifies it with `t * f t` for
-positive `t`. Its defining equation is `stieltjesBernsteinTransform_apply`. -/
+normalization and integrability hypotheses of
+{forward}`isBernsteinFunction_stieltjesBernsteinTransform`, it is a Bernstein function and is
+continuous on $`[0, \infty)`. For representing data, the later theorem
+{forward}`RepresentsStieltjes.stieltjesBernsteinTransform_eq_mul` identifies it with $`t \cdot f(t)`
+for positive {lean}`t`. Its defining equation is {forward}`stieltjesBernsteinTransform_apply`. -/
 def stieltjesBernsteinTransform (μ : Measure ℝ≥0) (a b : ℝ≥0) (t : ℝ) : ℝ :=
   a + b * t + ∫ x : ℝ≥0, t / (t + x) ∂μ
 
@@ -81,7 +85,7 @@ lemma stieltjesBernsteinTransform_apply (μ : Measure ℝ≥0) (a b : ℝ≥0) (
     stieltjesBernsteinTransform μ a b t = a + b * t + ∫ x : ℝ≥0, t / (t + x) ∂μ :=
   (rfl)
 
-/-- The Stieltjes--Bernstein transform takes the value `a` at zero. -/
+/-- The Stieltjes--Bernstein transform takes the value {lean}`a` at zero. -/
 @[simp]
 theorem stieltjesBernsteinTransform_zero (μ : Measure ℝ≥0) (a b : ℝ≥0) :
     stieltjesBernsteinTransform μ a b 0 = a := by
@@ -279,9 +283,9 @@ theorem stieltjesBernsteinTransform_eq_mul (h : RepresentsStieltjes μ a b f) {t
   rw [integral_div_add_eq_mul_integral_inv_add]
   field_simp [ht.ne']
 
-/-- The transform attached to a Stieltjes representation is a Bernstein function.  Its agreement
-with `t * f(t)` on `(0, ∞)` is `RepresentsStieltjes.stieltjesBernsteinTransform_eq_mul`, and its
-boundary value at zero is `stieltjesBernsteinTransform_zero`. -/
+/-- The transform attached to a Stieltjes representation is a Bernstein function. Its agreement with
+$`t \cdot f(t)` on $`(0, \infty)` is {name}`RepresentsStieltjes.stieltjesBernsteinTransform_eq_mul`,
+and its boundary value at zero is {name}`stieltjesBernsteinTransform_zero`. -/
 theorem isBernsteinFunction_stieltjesBernsteinTransform (h : RepresentsStieltjes μ a b f) :
     IsBernsteinFunction (stieltjesBernsteinTransform μ a b) :=
   TauCeti.isBernsteinFunction_stieltjesBernsteinTransform

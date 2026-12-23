@@ -10,44 +10,50 @@ public import Mathlib.MeasureTheory.Measure.Dirac.Basic
 public import TauCeti.Analysis.CompletelyMonotone.Bernstein.Basic
 public import TauCeti.Analysis.CompletelyMonotone.Laplace.Representation
 import Mathlib.Analysis.Calculus.ParametricIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Levy--Khintchine exponents of Bernstein functions
 
-This file develops the forward half of the Levy--Khintchine representation for Bernstein
-functions. A measure `mu` on `ℝ≥0` is a Bernstein Levy measure when it has no atom at zero and
-`min 1 x` is integrable. Its jump exponent is
+This file develops the forward half of the Levy--Khintchine representation for Bernstein functions.
+A measure $`\mu` on $`\mathbb{R}\ge0` is a Bernstein Levy measure when it has no atom at zero and
+{forward_lean}`min 1 x` is integrable. Its jump exponent is
 
-`t ↦ ∫ x, (1 - exp (-t * x)) ∂mu`.
+$`t \mapsto \int (1 - \exp(-t x)) \, d\mu(x)`.
 
 The integrability condition ensures that this integral is finite: it controls the kernel linearly
 near zero and by a constant at infinity. The derivative at every positive time is the
-Laplace transform of the measure with density `x` with respect to `mu`. That transform is
+Laplace transform of the measure with density $`x` with respect to $`\mu`. That transform is
 completely monotone, so the jump exponent, and hence its sum with nonnegative killing and drift
 terms, is a Bernstein function.
 
 ## Main declarations
 
-* `TauCeti.IsBernsteinLevyMeasure`: the standard integrability and no-atom-at-zero condition.
-* `TauCeti.bernsteinLevyJumpExponent`: the jump part of a Bernstein function's
+* {forward}`TauCeti.IsBernsteinLevyMeasure`: the standard integrability and no-atom-at-zero
+  condition.
+* {forward}`TauCeti.bernsteinLevyJumpExponent`: the jump part of a Bernstein function's
   Levy--Khintchine representation.
-* `MeasureTheory.integral_map_toNNReal_of_ae_nonneg`: transport of the jump integral and other
-  Bochner integrals from a nonnegative real measure to its pushforward under `Real.toNNReal`.
-* `TauCeti.bernsteinLevyDerivativeMeasure`: coordinate-weighting of a Levy measure, whose
+* {forward}`MeasureTheory.integral_map_toNNReal_of_ae_nonneg`: transport of the jump integral and
+  other Bochner integrals from a nonnegative real measure to its pushforward under
+  {name}`Real.toNNReal`.
+* {forward}`TauCeti.bernsteinLevyDerivativeMeasure`: coordinate-weighting of a Levy measure, whose
   Laplace transform is the derivative of the jump exponent; it is inverted by
-  `TauCeti.withDensity_inv_bernsteinLevyDerivativeMeasure`.
-* `TauCeti.isBernsteinFunction_bernsteinLevyJumpExponent`: an integrable Levy jump exponent is
-  a Bernstein function.
-* `TauCeti.isBernsteinFunction_bernsteinLevyKhintchineExponent`: adding
+  {forward}`TauCeti.withDensity_inv_bernsteinLevyDerivativeMeasure`.
+* {forward}`TauCeti.isBernsteinFunction_bernsteinLevyJumpExponent`: an integrable Levy jump exponent
+  is a Bernstein function.
+* {forward}`TauCeti.isBernsteinFunction_bernsteinLevyKhintchineExponent`: adding
   nonnegative killing and drift terms preserves the Bernstein property.
 
 Existence of the converse triplet is proved in
-`TauCeti.Analysis.CompletelyMonotone.Bernstein.LevyKhintchine.Representation`, and uniqueness in
-`TauCeti.Analysis.CompletelyMonotone.Bernstein.LevyKhintchine.Uniqueness`.
+{module -checked}`TauCeti.Analysis.CompletelyMonotone.Bernstein.LevyKhintchine.Representation`, and
+uniqueness in
+{module -checked}`TauCeti.Analysis.CompletelyMonotone.Bernstein.LevyKhintchine.Uniqueness`.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondracek, *Bernstein Functions: Theory and Applications*
+* R. Schilling, R. Song, Z. Vondracek, _Bernstein Functions: Theory and Applications_
   (de Gruyter, 2nd ed. 2012), Theorem 3.2.
 -/
 
@@ -60,8 +66,9 @@ open scoped ContDiff ENNReal NNReal Topology
 
 namespace TauCeti
 
-/-- A measure on `ℝ≥0` is a Bernstein Levy measure when it has no atom at zero and
-`x ↦ min 1 x` is integrable. This is the standard Levy-measure condition for subordinators. -/
+/-- A measure on $`\mathbb{R}\ge0` is a Bernstein Levy measure when it has no atom at zero and
+$`x \mapsto \min 1 x` is integrable. This is the standard Levy-measure condition for subordinators.
+-/
 def IsBernsteinLevyMeasure (μ : Measure ℝ≥0) : Prop :=
   μ {0} = 0 ∧ Integrable (fun x : ℝ≥0 => min 1 (x : ℝ)) μ
 
@@ -105,8 +112,8 @@ theorem isBernsteinLevyMeasure_dirac {x : ℝ≥0} (hx : x ≠ 0) :
   refine ⟨by simp [hx], ?_⟩
   exact integrable_dirac' (f := fun y : ℝ≥0 => min 1 (y : ℝ)) (by fun_prop) (by simp)
 
-/-- The jump exponent associated to a measure on `ℝ≥0`. Integrability of the truncated coordinate
-guarantees integrability of its kernel at nonnegative parameters. -/
+/-- The jump exponent associated to a measure on $`\mathbb{R}\ge0`. Integrability of the truncated
+coordinate guarantees integrability of its kernel at nonnegative parameters. -/
 noncomputable def bernsteinLevyJumpExponent (μ : Measure ℝ≥0) (t : ℝ) : ℝ :=
   ∫ x : ℝ≥0, (1 - Real.exp (-(t * (x : ℝ)))) ∂μ
 
@@ -117,8 +124,9 @@ lemma bernsteinLevyJumpExponent_apply (μ : Measure ℝ≥0) (t : ℝ) :
       ∫ x : ℝ≥0, (1 - Real.exp (-(t * (x : ℝ)))) ∂μ := by
   rw [bernsteinLevyJumpExponent]
 
-/-- For a measure carried by `Ici 0`, integrating a function on `ℝ` is unchanged by pushing
-the measure forward along `Real.toNNReal` and restricting the function to `ℝ≥0`. -/
+/-- For a measure carried by {lean}`Ici 0`, integrating a function on $`\mathbb{R}` is unchanged by
+pushing the measure forward along {name}`Real.toNNReal` and restricting the function to
+$`\mathbb{R}\ge0`. -/
 lemma _root_.MeasureTheory.integral_map_toNNReal_of_ae_nonneg {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {ν : Measure ℝ} (hν : ∀ᵐ x ∂ν, 0 ≤ x) (f : ℝ → E) :
     ∫ x : ℝ≥0, f x ∂(ν.map Real.toNNReal) = ∫ x, f x ∂ν := by
@@ -129,8 +137,8 @@ lemma _root_.MeasureTheory.integral_map_toNNReal_of_ae_nonneg {E : Type*} [Norme
       _ = ν := Measure.map_id
   rw [← NNReal.isClosedEmbedding_coe.integral_map f, hmap]
 
-/-- The Levy--Khintchine function with killing coefficient `a`, drift coefficient `b`, and
-jump measure `μ`. -/
+/-- The Levy--Khintchine function with killing coefficient {lean}`a`, drift coefficient {lean}`b`,
+and jump measure {lean}`μ`. -/
 noncomputable def bernsteinLevyKhintchineExponent (a b : ℝ) (μ : Measure ℝ≥0) (t : ℝ) : ℝ :=
   a + b * t + bernsteinLevyJumpExponent μ t
 
@@ -225,7 +233,7 @@ theorem bernsteinLevyDerivativeMeasure_apply (μ : Measure ℝ≥0) {s : Set ℝ
   rw [bernsteinLevyDerivativeMeasure, withDensity_apply _ hs]
 
 /-- Dividing out the coordinate weight recovers a Levy measure from its coordinate-weighted
-counterpart, since the weight is invertible away from the zero-mass point `0`. -/
+counterpart, since the weight is invertible away from the zero-mass point $`0`. -/
 theorem withDensity_inv_bernsteinLevyDerivativeMeasure {μ : Measure ℝ≥0} (hμ : μ {0} = 0) :
     (bernsteinLevyDerivativeMeasure μ).withDensity (fun x : ℝ≥0 => (x : ℝ≥0∞)⁻¹) = μ := by
   rw [bernsteinLevyDerivativeMeasure]
@@ -268,7 +276,7 @@ theorem representsLaplaceOnIoi_bernsteinLevyDerivativeMeasure {μ : Measure ℝ�
       fun t _ => (laplaceTransform_bernsteinLevyDerivativeMeasure μ t).symm⟩
 
 /-- The Levy jump exponent of a measure with integrable truncated coordinate is continuous on
-the nonnegative half-line, including at the endpoint `0`. -/
+the nonnegative half-line, including at the endpoint $`0`. -/
 theorem continuousOn_bernsteinLevyJumpExponent {μ : Measure ℝ≥0}
     (hμ : Integrable (fun x : ℝ≥0 => min 1 (x : ℝ)) μ) :
     ContinuousOn (bernsteinLevyJumpExponent μ) (Ici 0) := by
@@ -351,9 +359,9 @@ private theorem isCompletelyMonotoneOnIoi_deriv_bernsteinLevyJumpExponent
   ((representsLaplaceOnIoi_bernsteinLevyDerivativeMeasure hμ).congr fun _ ht =>
     deriv_bernsteinLevyJumpExponent hμ ht).isCompletelyMonotoneOnIoi
 
-/-- Integrability of `min 1 x` suffices for the Levy jump exponent to be a Bernstein function.
-No condition at the origin is needed, because an atom at zero contributes the identically zero
-jump kernel. -/
+/-- Integrability of {forward_lean}`min 1 x` suffices for the Levy jump exponent to be a Bernstein
+function. No condition at the origin is needed, because an atom at zero contributes the identically
+zero jump kernel. -/
 theorem isBernsteinFunction_bernsteinLevyJumpExponent_of_integrable_min_one
     {μ : Measure ℝ≥0}
     (hμ : Integrable (fun x : ℝ≥0 => min 1 (x : ℝ)) μ) :
@@ -419,7 +427,7 @@ theorem deriv_bernsteinLevyKhintchineExponent {μ : Measure ℝ≥0}
   rw [funext (bernsteinLevyKhintchineExponent_apply a b μ)]
   exact (haffine.add (hasDerivAt_bernsteinLevyJumpExponent hμ ht)).deriv
 
-/-- A one-atom Levy measure gives the prototype jump exponent `1 - exp (-t x)`. -/
+/-- A one-atom Levy measure gives the prototype jump exponent $`1 - \exp(-t(x))`. -/
 theorem bernsteinLevyJumpExponent_dirac (x : ℝ≥0) (t : ℝ) :
     bernsteinLevyJumpExponent (Measure.dirac x) t =
       1 - Real.exp (-(t * (x : ℝ))) := by

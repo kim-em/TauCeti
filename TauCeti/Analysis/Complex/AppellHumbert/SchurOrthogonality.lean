@@ -10,69 +10,79 @@ public import TauCeti.Analysis.Complex.AppellHumbert.Frobenius
 import Mathlib.LinearAlgebra.Trace
 import TauCeti.Algebra.Module.Lattice
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur orthogonality for twisted translates of theta functions
 
-Let `D = (B, χ)` be an Appell–Humbert datum for a full lattice `L` in a finite-dimensional complex
-normed space `V`, with positive Riemann form `E`, let `Θ` be its space of theta functions, of
-dimension `n`, and let `U_a` be the twisted translation by `a` in the dual `L^⊥` of `L` for `E`.
-By Frobenius' dimension formula `n² = [L^⊥ : L]`
-(`TauCeti.AppellHumbertData.IsPositive.finrank_thetaSpace_sq`), so `n = √[L^⊥ : L]`.
+Let $`D = (B, \chi)` be an Appell–Humbert datum for a full lattice $`L` in a finite-dimensional
+complex normed space $`V`, with positive Riemann form $`E`, let $`\Theta` be its space of theta
+functions, of dimension $`n`, and let $`U_a` be the twisted translation by $`a` in the dual
+$`L^\perp` of $`L` for $`E`. By Frobenius' dimension formula $`n^2 = [L^\perp : L]`
+({name}`TauCeti.AppellHumbertData.IsPositive.finrank_thetaSpace_sq`), so
+$`n = \sqrt{[L^\perp : L]}`.
 
-This file proves the **Schur orthogonality relation** for the twisted translates of theta
-functions along the orbits of `L^⊥` on `L^⊥ / L`: if `a : T → L^⊥` is a finite family whose classes
-modulo `L` are permuted by translation by every `t ∈ L^⊥`, then for all `f, g ∈ Θ` and `z, w ∈ V`
+This file proves the *Schur orthogonality relation* for the twisted translates of theta functions
+along the orbits of $`L^\perp` on $`L^\perp / L`: if $`a : T \to L^\perp` is a finite family whose
+classes modulo $`L` are permuted by translation by every $`t \in L^\perp`, then for all
+$`f, g \in \Theta` and $`z, w \in V`
 
-`n · ∑_{s ∈ T} (U_(-a_s) g) (z) · (U_(a_s) f) (w) = |T| · f (z) · g (w)`
+$`n \cdot \sum_{s \in T} (U_{-a_s} g) (z) \cdot (U_{a_s} f) (w) = |T| \cdot f (z) \cdot g (w)`
 
-(`TauCeti.AppellHumbertData.IsPositive.finrank_mul_sum_twistedTranslate_mul_twistedTranslate`).
-For a set of representatives of `L^⊥ / L` it reads
-`∑_q (U_(-q) g) (z) · (U_q f) (w) = n · f (z) · g (w)`
-(`TauCeti.AppellHumbertData.IsPositive.sum_dualQuotient_twistedTranslate_mul_twistedTranslate`).
-This is the relation that compares modules of functions stable under the twisted translations
-with the theta functions they contain.
+({forward}`TauCeti.AppellHumbertData.IsPositive.finrank_mul_sum_twistedTranslate_mul_twistedTranslate`).
+For a set of representatives of $`L^\perp / L` it reads
+$`\sum_q (U_{-q} g) (z) \cdot (U_q f) (w) = n \cdot f (z) \cdot g (w)`
+({forward}`TauCeti.AppellHumbertData.IsPositive.sum_dualQuotient_twistedTranslate_mul_twistedTranslate`).
+This is the relation that compares modules of functions stable under the twisted translations with
+the theta functions they contain.
 
-Its integral form works over a valuation ring `O` with fraction field `ℂ`, such as a valuation
-subring of `ℂ`. Let `N` be a natural number that is a unit of `O` with `N L^⊥ ⊆ L`, let `f`, `g` be
-finite families of theta functions, each with a nonzero member, and let `c : V → ℂ` be weights such
-that `c (a) c (-a)` has an inverse in `O` for `a ∈ L^⊥`. Then there is `γ ≠ 0` such that an
-`O`-module of functions `V → ℂ` stable under the weighted translations `c (a) • U_a`, `a ∈ L^⊥`,
-contains all `g k` if and only if it contains all `γ • f i`
-(`TauCeti.AppellHumbertData.IsPositive.exists_ne_zero_forall_mem_iff_forall_smul_mem`).
+Its integral form works over a valuation ring $`O` with fraction field $`\mathbb{C}`, such as a
+valuation subring of $`\mathbb{C}`. Let $`N` be a natural number that is a unit of $`O` with
+$`N L^\perp \subseteq L`, let $`f`, $`g` be finite families of theta functions, each with a nonzero
+member, and let $`c : V \to \mathbb{C}` be weights such that $`c(a) c(-a)` has an inverse in $`O`
+for $`a \in L^\perp`. Then there is $`\gamma \ne 0` such that an $`O`-module of functions
+$`V \to \mathbb{C}` stable under the weighted translations $`c (a) \cdot U_a`, $`a \in L^\perp`,
+contains all $`g(k)` if and only if it contains all $`\gamma \cdot f i`
+({forward}`TauCeti.AppellHumbertData.IsPositive.exists_ne_zero_forall_mem_iff_forall_smul_mem`).
 
 ## Method
 
-The relation is proved without building the theta group. For fixed `g` and `w`, the
-endomorphism `f ↦ ∑_s (U_(a_s) f) (w) · U_(-a_s) g` of `Θ` is a sum of rank-one maps
-`R_x : f ↦ (U_x f) (w) · U_(-x) g`. Conjugation by `U_t` sends `R_x` to `R_(x - t)`, and `R_x` only
-depends on the class of `x` modulo `L`; so the sum commutes with every `U_t`, and is a scalar by
-the irreducibility of `Θ` (`TauCeti.AppellHumbertData.IsPositive.exists_eq_smul_one_of_commute`).
-The trace of `R_x` is `g (w)`, which determines the scalar.
+The relation is proved without building the theta group. For fixed $`g` and $`w`, the endomorphism
+$`f \mapsto \sum_s (U_{a_s} f) (w) \cdot U_{-a_s} g` of $`\Theta` is a sum of rank-one maps
+$`R_x : f \mapsto (U_x f) (w) \cdot U_{-x} g`. Conjugation by $`U_t` sends $`R_x` to $`R_{x - t}`,
+and $`R_x` only depends on the class of $`x` modulo $`L`; so the sum commutes with every $`U_t`, and
+is a scalar by the irreducibility of $`\Theta`
+({name}`TauCeti.AppellHumbertData.IsPositive.exists_eq_smul_one_of_commute`). The trace of $`R_x` is
+$`g(w)`, which determines the scalar.
 
-For the integral form, fix `z ∈ V` with `f_i (z) ≠ 0` for some `i`, so that the values at `z` of
-the translates `U_(-q) u` detect a theta function `u`. For theta functions `x ∈ M` and `y`, a
-complex number `δ`, and representatives `q` of `L^⊥ / L`, the relation multiplied by `n` writes
-`[L^⊥ : L] · (x (z) / δ) · y` as an `O`-combination of the weighted translates `c (q) • U_q x`
-as soon as the values `c (-q) (U_(-q) y) (z) / δ` lie in (the image of) `O`; since `[L^⊥ : L]`
-divides a power of `N`, it is a unit of `O`. The scalar `γ` is the quotient of the weighted values
-`c (-q) (U_(-q) u) (z)` of largest valuation in the families `g` and `f`, which are nonzero
-because `c (-q) ≠ 0` and each family has a nonzero member.
+For the integral form, fix $`z \in V` with $`f_i (z) \ne 0` for some $`i`, so that the values at
+$`z` of the translates $`U_{-q} u` detect a theta function $`u`. For theta functions $`x \in M` and
+$`y`, a complex number $`\delta`, and representatives $`q` of $`L^\perp / L`, the relation
+multiplied by $`n` writes $`[L^\perp : L] \cdot (x(z) / \delta) \cdot y` as an $`O`-combination of
+the weighted translates $`c (q) \cdot U_q x` as soon as the values $`c (-q) (U_{-q} y) (z) / \delta`
+lie in (the image of) $`O`; since {forward_lean}`[L^⊥ : L]` divides a power of $`N`, it is a unit of
+$`O`. The scalar $`\gamma` is the quotient of the weighted values $`c (-q) (U_{-q} u) (z)` of
+largest valuation in the families $`g` and $`f`, which are nonzero because $`c (-q) \ne 0` and each
+family has a nonzero member.
 
 ## Provenance
 
-The relation and its method are adapted from `New.IsAppellHumbert.sum_shift_mul_shift` (file
-`src/Lib/Shimura/ThetaNormality/NormalGeneration.lean`) in grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC).
-The source states it with the factor `√[L^⊥ : L]`, which is `n` by Frobenius' formula. The integral
-form and its method are adapted from `New.IsAppellHumbert.exists_proportional_orbit_lattice` in
-the same file; here the weights are only asked to have `c (a) c (-a)` with a multiplicative inverse
-in the image of `O`.
+The relation and its method are adapted from the source's lemma on sums of products of shifts (file
+[src/Lib/Shimura/ThetaNormality/NormalGeneration.lean](https://github.com/lsernau/grh-lean/blob/72fead1/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean))
+in grh-lean (https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0,
+Copyright 2026 Anthropic, PBC). The source states it with the factor $`\sqrt{[L^\perp : L]}`, which
+is $`n` by Frobenius' formula. The integral form and its method are adapted from the source's lemma
+on proportional orbit lattices in the same file; here the weights are only asked to have
+$`c(a) c(-a)` with a multiplicative inverse in the image of $`O`.
 
 ## References
 
-* D. Mumford, *Abelian Varieties*, Tata Institute of Fundamental Research, 1970, Chapter IV, §23
+* D. Mumford, _Abelian Varieties_, Tata Institute of Fundamental Research, 1970, Chapter IV, §23
   (the theta group and its irreducible representation on the theta functions).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -87,7 +97,7 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {L : Submodule �
 /-! ### Rank-one maps from pairs of translates -/
 
 variable (D) in
-/-- The linear functional `f ↦ (U_x f) (w)` on the theta functions, for `x ∈ L^⊥`. -/
+/-- The linear functional $`f \mapsto (U_x f) (w)` on the theta functions, for $`x \in L^\perp`. -/
 private noncomputable def twistedTranslateEval (w : V) (x : D.riemannForm.dualSubmodule L) :
     D.thetaSpace →ₗ[ℂ] ℂ :=
   (LinearMap.proj w).comp ((D.twistedTranslate x).comp D.thetaSpace.subtype)
@@ -97,8 +107,8 @@ private theorem twistedTranslateEval_apply (w : V) (x : D.riemannForm.dualSubmod
     (f : D.thetaSpace) : D.twistedTranslateEval w x f = D.twistedTranslate x f w := (rfl)
 
 variable (D) in
-/-- The rank-one endomorphism `R_x : f ↦ (U_x f) (w) · U_(-x) g` of the theta functions, for
-`x ∈ L^⊥`. -/
+/-- The rank-one endomorphism $`R_x : f \mapsto (U_x f) (w) \cdot U_{-x} g` of the theta functions,
+for $`x \in L^\perp`. -/
 private noncomputable def translatePairing (w : V) (g : D.thetaSpace)
     (x : D.riemannForm.dualSubmodule L) : Module.End ℂ D.thetaSpace :=
   (D.twistedTranslateEval w x).smulRight (D.twistedTranslateEnd (-x) g)
@@ -110,7 +120,7 @@ private theorem translatePairing_apply (w : V) (g : D.thetaSpace)
   simp only [translatePairing, LinearMap.smulRight_apply, twistedTranslateEval_apply,
     Submodule.coe_smul, coe_twistedTranslateEnd_apply, Submodule.coe_neg]
 
-/-- `R_x` only depends on the class of `x` modulo `L`. -/
+/-- $`R_x` only depends on the class of {lean}`x` modulo {lean}`L`. -/
 private theorem translatePairing_eq_of_sub_mem (w : V) (g : D.thetaSpace)
     {x y : D.riemannForm.dualSubmodule L} (h : (x : V) - y ∈ L) :
     D.translatePairing w g x = D.translatePairing w g y := by
@@ -146,7 +156,7 @@ private theorem translatePairing_eq_of_sub_mem (w : V) (g : D.thetaSpace)
         ring
     _ = _ := by rw [hphase, hχ, one_mul, one_mul]
 
-/-- Conjugation by `U_t` sends `R_x` to `R_(x - t)`. -/
+/-- Conjugation by $`U_t` sends $`R_x` to $`R_{x - t}`. -/
 private theorem twistedTranslateEnd_mul_translatePairing_mul (w : V) (g : D.thetaSpace)
     (x t : D.riemannForm.dualSubmodule L) :
     D.twistedTranslateEnd t * D.translatePairing w g x * D.twistedTranslateEnd (-t) =
@@ -171,7 +181,7 @@ private theorem twistedTranslateEnd_mul_translatePairing_mul (w : V) (g : D.thet
         ring
     _ = _ := by rw [hphase, one_mul]
 
-/-- The trace of `R_x` is `g (w)`. -/
+/-- The trace of $`R_x` is $`g(w)`. -/
 private theorem trace_translatePairing [FiniteDimensional ℂ D.thetaSpace] (w : V)
     (g : D.thetaSpace) (x : D.riemannForm.dualSubmodule L) :
     LinearMap.trace ℂ D.thetaSpace (D.translatePairing w g x) = (g : V → ℂ) w := by
@@ -184,12 +194,13 @@ section Orthogonality
 
 variable [FiniteDimensional ℂ V] [DiscreteTopology L] [IsZLattice ℝ L]
 
-/-- **Schur orthogonality for twisted translates of theta functions.** Let `D` be a positive
-Appell–Humbert datum for a full lattice `L`, with space of theta functions `Θ` of dimension
-`n = √[L^⊥ : L]`, and let `a : T → L^⊥` be a finite family such that translation by every
-`t ∈ L^⊥` permutes the classes of the `a_s` modulo `L`: some permutation `e` of `T` has
-`t + a_s - a_(e s) ∈ L` for all `s`. Then for theta functions `f, g` and `z, w ∈ V`,
-`n · ∑_s (U_(-a_s) g) (z) · (U_(a_s) f) (w) = |T| · f (z) · g (w)`. -/
+/-- *Schur orthogonality for twisted translates of theta functions.* Let {lean}`D` be a positive
+Appell–Humbert datum for a full lattice {lean}`L`, with space of theta functions $`\Theta` of
+dimension $`n = \sqrt{[L^\perp : L]}`, and let {lean}`a : T → L^⊥` be a finite family such that
+translation by every $`t \in L^\perp` permutes the classes of the $`a_s` modulo {lean}`L`: some
+permutation $`e` of {lean}`T` has $`t + a_s - a_{e s} \in L` for all $`s`. Then for theta functions
+$`f, g` and $`z, w \in V`,
+$`n \cdot \sum_s (U_{-a_s} g) (z) \cdot (U_{a_s} f) (w) = |T| \cdot f (z) \cdot g (w)`. -/
 theorem IsPositive.finrank_mul_sum_twistedTranslate_mul_twistedTranslate (hD : D.IsPositive)
     {T : Type*} [Fintype T] (a : T → D.riemannForm.dualSubmodule L)
     (ha : ∀ t : D.riemannForm.dualSubmodule L, ∃ e : Equiv.Perm T,
@@ -229,10 +240,10 @@ theorem IsPositive.finrank_mul_sum_twistedTranslate_mul_twistedTranslate (hD : D
   simp only [mul_comm (D.twistedTranslate (-(a _ : V)) g z), happly]
   linear_combination f z * htrace
 
-/-- **Schur orthogonality over representatives of `L^⊥ / L`.** For a positive Appell–Humbert
-datum with space of theta functions `Θ` of dimension `n`, theta functions `f, g` and `z, w ∈ V`,
-`∑_q (U_(-q) g) (z) · (U_q f) (w) = n · f (z) · g (w)`, where `q` runs through a set of
-representatives of `L^⊥ / L`. -/
+/-- *Schur orthogonality over representatives of $`L^\perp / L`.* For a positive Appell–Humbert
+datum with space of theta functions $`\Theta` of dimension $`n`, theta functions $`f, g` and
+$`z, w \in V`, $`\sum_q (U_{-q} g) (z) \cdot (U_q f) (w) = n \cdot f (z) \cdot g (w)`, where $`q`
+runs through a set of representatives of $`L^\perp / L`. -/
 theorem IsPositive.sum_dualQuotient_twistedTranslate_mul_twistedTranslate (hD : D.IsPositive)
     [Fintype D.DualQuotient] {f g : V → ℂ} (hf : f ∈ D.thetaSpace) (hg : g ∈ D.thetaSpace)
     (z w : V) :
@@ -262,8 +273,9 @@ theorem IsPositive.sum_dualQuotient_twistedTranslate_mul_twistedTranslate (hD : 
 
 /-! ### Modules stable under weighted twisted translations -/
 
-/-- For a positive datum, the values at `z` of the translates `U_(-q) g`, for representatives `q`
-of `L^⊥ / L`, detect a theta function `g`, provided some theta function `f` has `f (z) ≠ 0`. -/
+/-- For a positive datum, the values at {lean}`z` of the translates $`U_{-q} g`, for representatives
+$`q` of $`L^\perp / L`, detect a theta function {lean}`g`, provided some theta function {lean}`f`
+has {lean}`f (z) ≠ 0`. -/
 private theorem IsPositive.eq_zero_of_forall_twistedTranslate_apply_eq_zero (hD : D.IsPositive)
     {f g : V → ℂ} (hf : f ∈ D.thetaSpace) (hg : g ∈ D.thetaSpace) {z : V} (hfz : f z ≠ 0)
     (h : ∀ q : D.DualQuotient, D.twistedTranslate (-(q.out : V)) g z = 0) : g = 0 := by
@@ -274,9 +286,12 @@ private theorem IsPositive.eq_zero_of_forall_twistedTranslate_apply_eq_zero (hD 
   have hsum := hD.sum_dualQuotient_twistedTranslate_mul_twistedTranslate hf hg z w
   simpa [h, hn, hfz] using hsum.symm
 
-/-- The weighted form of Schur orthogonality: if `algebraMap (e q) · c (q) c (-q) = 1` and
-`algebraMap (b q) = c (-q) (U_(-q) g) (z) / w` for representatives `q` of `L^⊥ / L`, then
-`[L^⊥ : L] • (f (z) / w) • g = n • ∑_q (e q * b q) • c (q) • U_q f`. -/
+/-- The weighted form of Schur orthogonality: if
+$`\operatorname{algebraMap}(e(q)) \cdot c(q) c(-q) = 1` and
+$`\operatorname{algebraMap}(b(q)) = c(-q) (U_{-q} g)(z) / w` for representatives $`q` of
+$`L^\perp / L`, then
+$`[L^\perp : L] \bullet (f(z) / w) \bullet g = n \bullet \sum_q (e(q) \cdot b(q)) \bullet c(q) \bullet U_q f`.
+-/
 private theorem IsPositive.natCard_smul_div_smul_eq_finrank_smul_sum (hD : D.IsPositive)
     [Fintype D.DualQuotient] {O : Type*} [CommRing O] [Algebra O ℂ] {c : V → ℂ} {f g : V → ℂ}
     (hf : f ∈ D.thetaSpace) (hg : g ∈ D.thetaSpace) (z : V) (w : ℂ) {b e : D.DualQuotient → O}
@@ -299,11 +314,12 @@ private theorem IsPositive.natCard_smul_div_smul_eq_finrank_smul_sum (hD : D.IsP
     Algebra.smul_def (R := O) (A := ℂ), hterm, ← Finset.sum_div, hsum, hcard]
   ring
 
-/-- Let `O` be a commutative ring with a map to `ℂ` in which `[L^⊥ : L]` is a unit, and `M` an
-`O`-module of functions `V → ℂ` stable under the weighted twisted translations `c (a) • U_a`,
-`a ∈ L^⊥`, where each `c (a) c (-a)` has an inverse in `O`. If `f ∈ M` and `g` are theta functions
-and the values `c (-q) (U_(-q) g) (z) / w` lie in `O` for representatives `q` of `L^⊥ / L`, then
-`(f (z) / w) • g ∈ M`. -/
+/-- Let {lean}`O` be a commutative ring with a map to $`\mathbb{C}` in which
+{forward_lean}`[L^⊥ : L]` is a unit, and {lean}`M` an {lean}`O`-module of functions
+$`V \to \mathbb{C}` stable under the weighted twisted translations $`c (a) \cdot U_a`,
+$`a \in L^\perp`, where each $`c(a) c(-a)` has an inverse in {lean}`O`. If $`f \in M` and {lean}`g`
+are theta functions and the values $`c (-q) (U_{-q} g) (z) / w` lie in {lean}`O` for representatives
+$`q` of $`L^\perp / L`, then {lean}`(f (z) / w) • g ∈ M`. -/
 private theorem IsPositive.div_smul_mem (hD : D.IsPositive) {O : Type*} [CommRing O]
     [Algebra O ℂ] (hcard : IsUnit (Nat.card D.DualQuotient : O)) {c : V → ℂ}
     (hc : ∀ a ∈ D.riemannForm.dualSubmodule L, ∃ e : O, algebraMap O ℂ e * (c a * c (-a)) = 1)
@@ -321,10 +337,11 @@ private theorem IsPositive.div_smul_mem (hD : D.IsPositive) {O : Type*} [CommRin
     hD.natCard_smul_div_smul_eq_finrank_smul_sum hf hg z w hb he]
   exact nsmul_mem (sum_mem fun q _ ↦ M.smul_mem _ (hM _ q.out.property _ hfM)) _
 
-/-- Let `O` be a valuation ring with fraction field `ℂ`, `u` a finite family of theta functions
-with a nonzero member, `c (-q) ≠ 0` for representatives `q` of `L^⊥ / L`, and `z ∈ V` with
-`f (z) ≠ 0` for some theta function `f`. Then one of the weighted values `c (-q) (U_(-q) u_j) (z)`
-is nonzero and every other one divided by it lies in the image of `O`. -/
+/-- Let {lean}`O` be a valuation ring with fraction field $`\mathbb{C}`, {lean}`u` a finite family
+of theta functions with a nonzero member, $`c (-q) \ne 0` for representatives $`q` of
+$`L^\perp / L`, and $`z \in V` with {lean}`f (z) ≠ 0` for some theta function {lean}`f`. Then one of
+the weighted values $`c (-q) (U_{-q} u_j) (z)` is nonzero and every other one divided by it lies in
+the image of {lean}`O`. -/
 private theorem IsPositive.exists_forall_exists_algebraMap_eq_div (hD : D.IsPositive)
     {O : Type*} [CommRing O] [IsDomain O] [ValuationRing O] [Algebra O ℂ] [IsFractionRing O ℂ]
     {c : V → ℂ} (hc : ∀ q : D.DualQuotient, c (-(q.out : V)) ≠ 0) {f : V → ℂ}
@@ -354,14 +371,15 @@ private theorem IsPositive.exists_forall_exists_algebraMap_eq_div (hD : D.IsPosi
   rw [Valuation.mem_integer_iff, ← Valuation.mem_valuationSubring_iff]
   exact hdiv (j', q') (Finset.mem_univ _)
 
-/-- **Schur orthogonality over a valuation ring.** Let `D` be a positive Appell–Humbert datum for a
-full lattice `L`, and `O` a valuation ring with fraction field `ℂ` (for instance a valuation
-subring of `ℂ`). Let `N` be a natural number that is a unit of `O` with `N L^⊥ ⊆ L`, let `f` and `g`
-be finite families of theta functions, each with a nonzero member, and let `c : V → ℂ` be such that
-`c (a) c (-a)` has an inverse in `O` for every `a ∈ L^⊥` (for instance `c (a) c (-a)` is the image
-of a unit of `O`). Then there is `γ ≠ 0` such that every `O`-module `M` of functions `V → ℂ` that is
-stable under the weighted twisted translations `c (a) • U_a`, `a ∈ L^⊥`, contains all `g k` if and
-only if it contains all `γ • f i`. -/
+/-- *Schur orthogonality over a valuation ring.* Let {lean}`D` be a positive Appell–Humbert datum
+for a full lattice {lean}`L`, and {lean}`O` a valuation ring with fraction field $`\mathbb{C}` (for
+instance a valuation subring of $`\mathbb{C}`). Let {lean}`N` be a natural number that is a unit of
+{lean}`O` with $`N L^\perp \subseteq L`, let {lean}`f` and {lean}`g` be finite families of theta
+functions, each with a nonzero member, and let $`c : V \to \mathbb{C}` be such that $`c(a) c(-a)`
+has an inverse in {lean}`O` for every $`a \in L^\perp` (for instance $`c(a) c(-a)` is the image of a
+unit of {lean}`O`). Then there is $`\gamma \ne 0` such that every {lean}`O`-module $`M` of functions
+$`V \to \mathbb{C}` that is stable under the weighted twisted translations $`c (a) \cdot U_a`,
+$`a \in L^\perp`, contains all $`g(k)` if and only if it contains all $`\gamma \cdot f i`. -/
 theorem IsPositive.exists_ne_zero_forall_mem_iff_forall_smul_mem (hD : D.IsPositive)
     {O : Type*} [CommRing O] [IsDomain O] [ValuationRing O] [Algebra O ℂ] [IsFractionRing O ℂ]
     {N : ℕ} (hN : IsUnit (N : O)) (hNL : ∀ a ∈ D.riemannForm.dualSubmodule L, N • a ∈ L)

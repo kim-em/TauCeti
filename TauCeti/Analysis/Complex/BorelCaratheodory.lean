@@ -12,6 +12,9 @@ public import TauCeti.Analysis.Complex.Liouville
 import TauCeti.Analysis.Complex.MeanValue
 import TauCeti.Analysis.Complex.BranchLogRoot
 import TauCeti.Analysis.Convex.SimplyConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Consequences of the Borel–Carathéodory theorem
@@ -20,80 +23,86 @@ Mathlib's Borel–Carathéodory theorem bounds a holomorphic function on a disc 
 its real part. This file draws consequences of it for entire functions and for logarithmic
 derivatives, and proves the derivative form of the inequality.
 
-For an entire `H`, an upper bound `Complex.exp(H(z)) = O(Complex.exp(‖z‖^p))` with `p ≥ 0` forces
-`H(z) = O(‖z‖^p)`. An upper bound on the real part therefore controls the entire complex
-function at the same power. This supplies the growth transfer needed to identify the
-exponential factor in Hadamard's theorem.
+For an entire $`H`, an upper bound $`\exp(H(z)) = O(\exp(\|z\|^p))` with $`p \ge 0`
+forces $`H(z) = O(\|z\|^p)`. An upper bound on the real part therefore controls the entire complex
+function at the same power. This supplies the growth transfer needed to identify the exponential
+factor in Hadamard's theorem.
 
-The derivative form of the theorem bounds every derivative of `f` by the same one-sided
-information: if `f` is holomorphic on `ball c R` with `re f ≤ M` there, then for `k ≥ 1` and
-`‖z - c‖ ≤ r < R`,
-`‖f^{(k)}(z)‖ ≤ 2 k! R (M - re (f c)) / (R - r) ^ (k + 1)`.
-At `z = c` this is Carathéodory's coefficient inequality `‖a_k‖ R ^ k ≤ 2 (M - re a₀)` for the
-Taylor coefficients `a_k = f^{(k)}(c) / k!`. Such bounds turn an upper bound on `re log F` into
-bounds on the logarithmic derivative `F' / F` and its derivatives, as in Landau's local
+The derivative form of the theorem bounds every derivative of $`f` by the same one-sided
+information: if $`f` is holomorphic on $`\operatorname{ball}(c, R)` with $`re f \le M` there, then
+for $`k \ge 1` and $`\|z - c\| \le r < R`,
+$`\|f^{(k)}(z)\| \le 2 k! R (M - re (f c)) / (R - r)^{k + 1}`. At $`z = c` this is Carathéodory's
+coefficient inequality $`\|a_k\| R^k \le 2 (M - re a_0)` for the Taylor coefficients
+$`a_k = f^{(k)}(c) / k!`. Such bounds turn an upper bound on $`\operatorname{re} \log F` into bounds
+on the logarithmic derivative $`F' / F` and its derivatives, as in Landau's local
 logarithmic-derivative lemma.
 
-A one-sided bound `Re h ≤ C R ^ s` on the circles `‖z‖ = R` for arbitrarily large `R` forces an
-entire `h` to be a polynomial of degree at most `⌊s⌋₊`: Borel–Carathéodory turns it into a norm
-bound on the circles of half the radius, and Cauchy's estimates finish. This is the
-polynomial-degree step of the finite-order Hadamard factorization, where `h` is a logarithm of the
-Hadamard quotient and the circles are those on which the canonical product is bounded below.
+A one-sided bound $`\operatorname{Re} h \le C R^s` on the circles $`\|z\| = R` for arbitrarily large
+$`R` forces an entire $`h` to be a polynomial of degree at most $`\lfloor s\rfloor_+`:
+Borel–Carathéodory turns it into a norm bound on the circles of half the radius, and Cauchy's
+estimates finish. This is the polynomial-degree step of the finite-order Hadamard factorization,
+where $`h` is a logarithm of the Hadamard quotient and the circles are those on which the canonical
+product is bounded below.
 
-For a nonvanishing holomorphic function on an open disc, a relative norm bound by `M`
-also bounds its logarithmic derivative by the same coefficient times `log M`. Boundary and
+For a nonvanishing holomorphic function on an open disc, a relative norm bound by $`M`
+also bounds its logarithmic derivative by the same coefficient times $`\log M`. Boundary and
 exterior values are unrestricted.
 
 ## Main results
 
-* `Differentiable.isBigO_of_cexp_isBigO`: polynomial growth of an entire logarithm.
-* `Differentiable.exists_eq_polynomial_eval_of_frequently_re_le_rpow`: an entire function with
-  real part at most `C R ^ s` on circles of arbitrarily large radius `R` is a polynomial of
-  degree at most `⌊s⌋₊`.
-* `Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_re_le`: the derivative bound on a closed
-  disc from a real-part bound on its boundary circle.
-* `Complex.norm_iteratedDeriv_le_borelCaratheodory`: the derivative form of the
+* {forward}`Differentiable.isBigO_of_cexp_isBigO`: polynomial growth of an entire logarithm.
+* {forward}`Differentiable.exists_eq_polynomial_eval_of_frequently_re_le_rpow`: an entire function
+  with real part at most $`C R^s` on circles of arbitrarily large radius $`R` is a polynomial of
+  degree at most $`\lfloor s\rfloor_+`.
+* {forward}`Complex.norm_iteratedDeriv_le_of_forall_mem_sphere_re_le`: the derivative bound on a
+  closed disc from a real-part bound on its boundary circle.
+* {forward}`Complex.norm_iteratedDeriv_le_borelCaratheodory`: the derivative form of the
   Borel–Carathéodory inequality on an open disc.
-* `Complex.norm_iteratedDeriv_mul_pow_le_of_forall_mem_ball_re_le`: Carathéodory's coefficient
-  inequality.
-* `Complex.norm_deriv_le_of_forall_mem_ball_re_le`: the first-derivative bound for a function
-  vanishing at the centre, in the form used for logarithmic derivatives.
-* `Complex.norm_logDeriv_le_of_forall_mem_ball_norm_le_mul`: the logarithmic-derivative estimate
-  from a relative norm bound.
+* {forward}`Complex.norm_iteratedDeriv_mul_pow_le_of_forall_mem_ball_re_le`: Carathéodory's
+  coefficient inequality.
+* {forward}`Complex.norm_deriv_le_of_forall_mem_ball_re_le`: the first-derivative bound for a
+  function vanishing at the centre, in the form used for logarithmic derivatives.
+* {forward}`Complex.norm_logDeriv_le_of_forall_mem_ball_norm_le_mul`: the logarithmic-derivative
+  estimate from a relative norm bound.
 
 ## Implementation notes
 
-Write `f^{(k)}(z)` as `k!` times the circle average of `K f` with the Cauchy kernel
-`K w = (w - c) / (w - z) ^ (k + 1)` on `sphere c ρ`
-(`DiffContOnCl.iteratedDeriv_eq_factorial_smul_circleAverage`). Since `f = 2 re f - conj f`, and
-the average of `K` against the conjugate of any holomorphic function vanishes for `k ≥ 1` (on the
-circle, `conj K` agrees with a rational function that is holomorphic on the closed disc and
-vanishes at `c`), the average of `K f` equals `-2` times the average of `K (M - re f)`. As
-`M - re f ≥ 0`, its norm is at most `sup ‖K‖ ≤ ρ / (ρ - ‖z - c‖) ^ (k + 1)` times the average of
-`M - re f`, which is `M - re (f c)` by the mean value property.
+Write $`f^{(k)}(z)` as $`k!` times the circle average of $`K f` with the Cauchy kernel
+$`K w = (w - c) / (w - z)^{k + 1}` on $`\operatorname{sphere}(c, \rho)`
+({name}`DiffContOnCl.iteratedDeriv_eq_factorial_smul_circleAverage`). Since
+$`f = 2 \operatorname{re} f - \operatorname{conj} f`, and the average of $`K` against the conjugate
+of any holomorphic function vanishes for $`k \ge 1` (on the circle, $`\operatorname{conj}(K)` agrees
+with a rational function that is holomorphic on the closed disc and vanishes at $`c`), the average
+of $`K f` equals $`-2` times the average of $`K (M - \operatorname{re} f)`. As $`M - re f \ge 0`,
+its norm is at most $`\sup \|K\| \le \rho / (\rho - \|z - c\|)^{k + 1}` times the average of
+{forward_lean (ns := Complex)}`M - re f`, which is $`M - \operatorname{re}(f(c))` by the mean value
+property.
 
 ## References
 
-* H. L. Montgomery and R. C. Vaughan, *Multiplicative Number Theory I*, Chapter 6, §6.1.
-* A. Kontorovich, T. Tao et al., *The Prime Number Theorem and more* (PNT+), blueprint,
-  Theorem 5.3.2, for the weaker bound `16 M R ^ 2 / (R - r) ^ 3` at `k = 1`, `f c = 0`.
-* A. Kupers, *Lectures on complex analysis*, Theorem 14.1.1 and Lemmas 14.1.4 and 14.1.5: the
+* H. L. Montgomery and R. C. Vaughan, _Multiplicative Number Theory I_, Chapter 6, §6.1.
+* A. Kontorovich, T. Tao et al., _The Prime Number Theorem and more_ (PNT+), blueprint,
+  Theorem 5.3.2, for the weaker bound $`16 M R^2 / (R - r)^3` at $`k = 1`, $`f(c) = 0`.
+* A. Kupers, _Lectures on complex analysis_, Theorem 14.1.1 and Lemmas 14.1.4 and 14.1.5: the
   polynomial-degree step of the finite-order Hadamard factorization, through Borel–Carathéodory
   and Cauchy's estimates on circles where the canonical product is bounded below.
-* `Growth.lean` and `Order.lean` in
-  [PrimeNumberTheoremAnd, revision df0ccba](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/df0ccba486bb86e273ecab565b6ab222c37f8320/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization),
-  where this step is part of `hadamard_factorization_of_growth`.
-  `Differentiable.exists_eq_polynomial_eval_of_frequently_re_le_rpow` is adapted from it, stated
-  for an arbitrary entire function and only on an unbounded set of circles.
+* [Growth.lean](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/df0ccba486bb86e273ecab565b6ab222c37f8320/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Growth.lean)
+  and [Order.lean][Order] in [PrimeNumberTheoremAnd, revision
+  df0ccba](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/df0ccba486bb86e273ecab565b6ab222c37f8320/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization),
+  where this step is part of the source's Hadamard factorization theorem from growth bounds.
+  {forward}`Differentiable.exists_eq_polynomial_eval_of_frequently_re_le_rpow` is adapted from it,
+  stated for an arbitrary entire function and only on an unbounded set of circles.
+
+[Order]: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/df0ccba486bb86e273ecab565b6ab222c37f8320/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/HadamardFactorization/Order.lean
 -/
 
 public section
 
 open Complex Filter Bornology Topology Asymptotics
 
-/-- **Maximum modulus for the real part of an entire logarithm.** A bound `B` on
-`‖Complex.exp (H z)‖` over the circle of radius `R` bounds `Re (H w)` by `log B` on the open disk
-it encloses. -/
+/-- *Maximum modulus for the real part of an entire logarithm.* A bound {lean}`B` on
+$`\|\exp(H(z))\|` over the circle of radius {lean}`R` bounds $`\operatorname{Re}(H(w))` by
+{lean}`log B` on the open disk it encloses. -/
 theorem Differentiable.re_le_log_of_forall_mem_sphere_norm_cexp_le {H : ℂ → ℂ}
     (hH : Differentiable ℂ H) {R B : ℝ} (hB : 0 < B)
     (h : ∀ z ∈ Metric.sphere (0 : ℂ) R, ‖Complex.exp (H z)‖ ≤ B)
@@ -160,10 +169,10 @@ theorem Differentiable.isBigO_of_cexp_isBigO {H : ℂ → ℂ} (hH : Differentia
     _ ≤ A * ‖z‖ ^ p + 2 * 2 ^ p * ‖z‖ ^ p := by linarith
     _ = (A + 2 * 2 ^ p) * ‖z‖ ^ p := by ring
 
-/-- **Polynomial rigidity from real-part growth on circles.** If the real part of an entire
-function `h` is at most `C R ^ s` on the circles `‖z‖ = R` for arbitrarily large `R`, then `h` is a
-polynomial of degree at most `⌊s⌋₊`. Only an unbounded set of radii is needed, such as the good
-circles of the finite-order Hadamard factorization. -/
+/-- *Polynomial rigidity from real-part growth on circles.* If the real part of an entire function
+{lean}`h` is at most $`C R^s` on the circles $`\|z\| = R` for arbitrarily large $`R`, then {lean}`h`
+is a polynomial of degree at most $`\lfloor s\rfloor_+`. Only an unbounded set of radii is needed,
+such as the good circles of the finite-order Hadamard factorization. -/
 theorem Differentiable.exists_eq_polynomial_eval_of_frequently_re_le_rpow {h : ℂ → ℂ}
     (hh : Differentiable ℂ h) {C s : ℝ}
     (hre : ∃ᶠ R in atTop, ∀ z ∈ Metric.sphere (0 : ℂ) R, (h z).re ≤ C * R ^ s) :
@@ -207,8 +216,9 @@ namespace Complex
 
 variable {f : ℂ → ℂ} {c z : ℂ} {ρ : ℝ} {k : ℕ}
 
-/-- Against the Cauchy kernel `(w - c) / (w - z) ^ (k + 1)` with `k ≥ 1`, a holomorphic `f` has
-the same circle average as `-2 (M - re f)`, for every real `M`: write `f = 2 re f - conj f`. -/
+/-- Against the Cauchy kernel $`(w - c) / (w - z)^{k + 1}` with $`k \ge 1`, a holomorphic {lean}`f`
+has the same circle average as $`-2 (M - \operatorname{re} f)`, for every real {lean}`M`: write
+$`f = 2 \operatorname{re} f - \operatorname{conj} f`. -/
 private theorem circleAverage_div_sub_pow_mul_eq_neg_two_mul (hf : DiffContOnCl ℂ f (ball c ρ))
     (hk : 1 ≤ k) (hz : z ∈ ball c ρ) (M : ℝ) :
     circleAverage (fun w ↦ (w - c) / (w - z) ^ (k + 1) * f w) c ρ =
@@ -236,10 +246,10 @@ private theorem circleAverage_div_sub_pow_mul_eq_neg_two_mul (hf : DiffContOnCl 
   rw [hdecomp, circleAverage_fun_sub h₁ h₂, circleAverage_fun_smul, smul_eq_mul,
     h₃.circleAverage_div_sub_pow_mul_conj_eq_zero hk hz, sub_zero]
 
-/-- **Derivative form of the Borel–Carathéodory inequality on a closed disc.** Let `f` be
-holomorphic on `ball c ρ` and continuous on its closure, with `re (f w) ≤ M` on `sphere c ρ`. For
-`k ≥ 1` and `z ∈ ball c ρ`,
-`‖f^{(k)}(z)‖ ≤ 2 k! ρ (M - re (f c)) / (ρ - ‖z - c‖) ^ (k + 1)`. -/
+/-- *Derivative form of the Borel–Carathéodory inequality on a closed disc.* Let {lean}`f` be
+holomorphic on {lean}`ball c ρ` and continuous on its closure, with $`\operatorname{re}(f(w)) \le M`
+on {lean}`sphere c ρ`. For $`k \ge 1` and {lean}`z ∈ ball c ρ`,
+$`\|f^{(k)}(z)\| \le 2 k! \rho (M - re (f c)) / (\rho - \|z - c\|)^{k + 1}`. -/
 theorem norm_iteratedDeriv_le_of_forall_mem_sphere_re_le {M : ℝ}
     (hf : DiffContOnCl ℂ f (ball c ρ)) (hM : ∀ w ∈ sphere c ρ, (f w).re ≤ M) (hk : 1 ≤ k)
     (hz : z ∈ ball c ρ) :
@@ -292,12 +302,13 @@ theorem norm_iteratedDeriv_le_of_forall_mem_sphere_re_le {M : ℝ}
       simp only [B]
       ring
 
-/-- **Derivative form of the Borel–Carathéodory inequality.** Let `f` be holomorphic on
-`ball c R` with `re (f w) ≤ M` there. For `k ≥ 1`, `r < R` and `‖z - c‖ ≤ r`,
-`‖f^{(k)}(z)‖ ≤ 2 k! R (M - re (f c)) / (R - r) ^ (k + 1)`.
+/-- *Derivative form of the Borel–Carathéodory inequality.* Let {lean}`f` be holomorphic on
+{lean}`ball c R` with $`\operatorname{re}(f(w)) \le M` there. For $`k \ge 1`, $`r < R` and
+$`\|z - c\| \le r`, $`\|f^{(k)}(z)\| \le 2 k! R (M - re (f c)) / (R - r)^{k + 1}`.
 
-The bound is sharp: for `M > 0`, the function `w ↦ -2 M (w - c) / (R - (w - c))` has real part
-below `M` on `ball c R`, vanishes at `c`, and attains the bound at `z = c + r` for every `k`. -/
+The bound is sharp: for $`M > 0`, the function $`w \mapsto -2 M (w - c) / (R - (w - c))` has real
+part below {lean}`M` on {lean}`ball c R`, vanishes at {lean}`c`, and attains the bound at
+$`z = c + r` for every {lean}`k`. -/
 theorem norm_iteratedDeriv_le_borelCaratheodory {R M r : ℝ}
     (hf : DifferentiableOn ℂ f (ball c R)) (hM : ∀ w ∈ ball c R, (f w).re ≤ M) (hk : 1 ≤ k)
     (hrR : r < R) (hz : ‖z - c‖ ≤ r) :
@@ -326,9 +337,9 @@ theorem norm_iteratedDeriv_le_borelCaratheodory {R M r : ℝ}
     exact (h₁.div h₂ (pow_ne_zero _ (sub_pos.2 hrR).ne')).tendsto.mono_left nhdsWithin_le_nhds
   exact ge_of_tendsto hlim (eventually_of_mem (Ioo_mem_nhdsLT hrR) hbound)
 
-/-- **Carathéodory's coefficient inequality.** Let `f` be holomorphic on `ball c R`, `0 < R`, with
-`re (f w) ≤ M` there. For `k ≥ 1`, the Taylor coefficient `a_k = f^{(k)}(c) / k!` satisfies
-`‖a_k‖ R ^ k ≤ 2 (M - re (f c))`. -/
+/-- *Carathéodory's coefficient inequality.* Let {lean}`f` be holomorphic on {lean}`ball c R`,
+$`0 < R`, with $`\operatorname{re}(f(w)) \le M` there. For $`k \ge 1`, the Taylor coefficient
+$`a_k = f^{(k)}(c) / k!` satisfies $`\|a_k\| R^k \le 2 (M - re (f c))`. -/
 theorem norm_iteratedDeriv_mul_pow_le_of_forall_mem_ball_re_le {R M : ℝ}
     (hf : DifferentiableOn ℂ f (ball c R)) (hM : ∀ w ∈ ball c R, (f w).re ≤ M) (hk : 1 ≤ k)
     (hR : 0 < R) :
@@ -342,10 +353,11 @@ theorem norm_iteratedDeriv_mul_pow_le_of_forall_mem_ball_re_le {R M : ℝ}
 
 end Complex
 
-/-- **Derivative bound from a one-sided real-part bound.** Let `g` be holomorphic on
-`ball z₀ r` with `g z₀ = 0` and `re (g w) ≤ A` there. Then at every `z` with
-`‖z - z₀‖ < r`, `‖deriv g z‖ ≤ 4 (r + ‖z - z₀‖) / (r - ‖z - z₀‖) ^ 2 * A`. This is a weakened
-`k = 1` case of `Complex.norm_iteratedDeriv_le_borelCaratheodory`. -/
+/-- *Derivative bound from a one-sided real-part bound.* Let {lean}`g` be holomorphic on
+{lean}`ball z₀ r` with {lean}`g z₀ = 0` and $`\operatorname{re}(g(w)) \le A` there. Then at every
+{lean}`z` with $`\|z - z_0\| < r`,
+{lean}`‖deriv g z‖ ≤ 4 * (r + ‖z - z₀‖) / (r - ‖z - z₀‖) ^ 2 * A`. This is a weakened $`k = 1` case
+of {name}`Complex.norm_iteratedDeriv_le_borelCaratheodory`. -/
 theorem Complex.norm_deriv_le_of_forall_mem_ball_re_le {g : ℂ → ℂ} {z₀ : ℂ} {r A : ℝ}
     (hg : DifferentiableOn ℂ g (ball z₀ r)) (hg₀ : g z₀ = 0)
     (hre : ∀ w ∈ ball z₀ r, (g w).re ≤ A) {z : ℂ} (hz : ‖z - z₀‖ < r) :
@@ -358,8 +370,8 @@ theorem Complex.norm_deriv_le_of_forall_mem_ball_re_le {g : ℂ → ℂ} {z₀ :
   rw [div_mul_eq_mul_div]
   exact div_le_div_of_nonneg_right (by nlinarith [norm_nonneg (z - z₀)]) (by positivity)
 
-/-- A nonvanishing holomorphic function on an open disc with relative norm bound `M` has
-logarithmic derivative bounded by `4 (r + ‖z-z₀‖) / (r - ‖z-z₀‖)² log M` inside the disc.
+/-- A nonvanishing holomorphic function on an open disc with relative norm bound {lean}`M` has
+logarithmic derivative bounded by $`4 (r + \|z-z_0\|) / (r - \|z-z_0\|)^2 \log M` inside the disc.
 No condition on its boundary or exterior values is required. -/
 theorem Complex.norm_logDeriv_le_of_forall_mem_ball_norm_le_mul {B : ℂ → ℂ} {z₀ z : ℂ} {r M : ℝ}
     (hB : DifferentiableOn ℂ B (ball z₀ r))

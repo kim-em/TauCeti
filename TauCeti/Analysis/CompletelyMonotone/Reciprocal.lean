@@ -7,29 +7,34 @@ module
 
 public import TauCeti.Analysis.CompletelyMonotone.Basic
 import Mathlib.Analysis.Calculus.IteratedDeriv.WithinZpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reciprocal building blocks are completely monotone
 
-This file adds a second family of concrete completely monotone functions, alongside the
-exponentials `t ↦ e^{-x t}` already in `TauCeti.Analysis.CompletelyMonotone.Basic`: the
-**reciprocals of affine functions** `t ↦ (a + t)⁻¹` with `a > 0`.
+This file adds a second family of concrete completely monotone functions, alongside the exponentials
+$`t \mapsto e^{-x t}` already in {module}`TauCeti.Analysis.CompletelyMonotone.Basic`: the
+*reciprocals of affine functions* $`t \mapsto (a + t)^{-1}` with $`a > 0`.
 
-These are the resolvent kernels `t ↦ (λ + t)⁻¹` of semigroup theory, and they are among the basic
-Stieltjes (resolvent) kernels appearing in Stieltjes representations. The function `t ↦ 1/(1 + t)`
-is the special case `a = 1`; its representing measure `e^{-x} dx` is the exponential distribution.
+These are the resolvent kernels $`t \mapsto (\lambda + t)^{-1}` of semigroup theory, and they are
+among the basic Stieltjes (resolvent) kernels appearing in Stieltjes representations. The function
+$`t \mapsto 1/(1 + t)` is the special case $`a = 1`; its representing measure $`e^{-x} dx` is the
+exponential distribution.
 
 ## Main declarations
 
-* `TauCeti.isCompletelyMonotone_inv_const_add`: for `a > 0`, the reciprocal `t ↦ (a + t)⁻¹` is
-  completely monotone.
-* `TauCeti.isCompletelyMonotone_one_div_const_add`: the `t ↦ 1 / (a + t)` phrasing of the same
-  resolvent kernel.
-* `TauCeti.isCompletelyMonotone_one_div_one_add`: the special case `t ↦ 1 / (1 + t)`.
+* {forward}`TauCeti.isCompletelyMonotone_inv_const_add`: for $`a > 0`, the reciprocal
+  $`t \mapsto (a + t)^{-1}` is completely monotone.
+* {forward}`TauCeti.isCompletelyMonotone_one_div_const_add`: the $`t \mapsto 1 / (a + t)` phrasing
+  of the same resolvent kernel.
+* {forward}`TauCeti.isCompletelyMonotone_one_div_one_add`: the special case
+  $`t \mapsto 1 / (1 + t)`.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_
   (de Gruyter, 2nd ed. 2012).
 -/
 
@@ -40,8 +45,8 @@ open scoped ContDiff Nat
 
 namespace TauCeti
 
-/-- For `a > 0`, the reciprocal `t ↦ (a + t)⁻¹` is completely monotone. This is the resolvent
-kernel `t ↦ (λ + t)⁻¹` of semigroup theory. -/
+/-- For $`a > 0`, the reciprocal $`t \mapsto (a + t)^{-1}` is completely monotone. This is the
+resolvent kernel $`t \mapsto (\lambda + t)^{-1}` of semigroup theory. -/
 theorem isCompletelyMonotone_inv_const_add {a : ℝ} (ha : 0 < a) :
     IsCompletelyMonotone (fun t => (a + t)⁻¹) := by
   have hpos : ∀ t : ℝ, 0 ≤ t → 0 < a + t := fun t ht => by linarith
@@ -78,14 +83,14 @@ theorem isCompletelyMonotone_inv_const_add {a : ℝ} (ha : 0 < a) :
   rw [hrw]
   exact mul_nonneg (mul_nonneg (sq_nonneg _) (Nat.cast_nonneg _)) hzpow
 
-/-- For `a > 0`, the reciprocal `t ↦ 1 / (a + t)` is completely monotone. This is the `1 / (a + t)`
-phrasing of the resolvent kernel `isCompletelyMonotone_inv_const_add`. -/
+/-- For $`a > 0`, the reciprocal $`t \mapsto 1 / (a + t)` is completely monotone. This is the
+$`1 / (a + t)` phrasing of the resolvent kernel {name}`isCompletelyMonotone_inv_const_add`. -/
 theorem isCompletelyMonotone_one_div_const_add {a : ℝ} (ha : 0 < a) :
     IsCompletelyMonotone (fun t => 1 / (a + t)) := by
   simpa only [one_div] using isCompletelyMonotone_inv_const_add ha
 
-/-- The function `t ↦ 1 / (1 + t)` is completely monotone. Its representing
-measure under Bernstein's theorem is the exponential distribution `e^{-x} dx`. -/
+/-- The function $`t \mapsto 1 / (1 + t)` is completely monotone. Its representing
+measure under Bernstein's theorem is the exponential distribution $`e^{-x} dx`. -/
 theorem isCompletelyMonotone_one_div_one_add :
     IsCompletelyMonotone (fun t => 1 / (1 + t)) :=
   isCompletelyMonotone_one_div_const_add one_pos

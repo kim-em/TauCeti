@@ -8,41 +8,47 @@ module
 public import TauCeti.Analysis.CompletelyMonotone.Stieltjes.CompleteBernstein
 import TauCeti.Analysis.CompletelyMonotone.Stieltjes.Holomorphic
 import TauCeti.Analysis.CompletelyMonotone.Stieltjes.Pick
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reciprocals of Stieltjes and complete Bernstein functions
 
-A function is Stieltjes exactly when its reciprocal agrees on `(0, ∞)` with a complete Bernstein
-function.  Equivalently, if `f` is complete Bernstein then so is its *conjugate*
-`f*(t) = t / f(t)`.  This is the third correspondence between the two classes, alongside
-`f ↦ t f(t)` and `f ↦ f(t⁻¹)`.
+A function is Stieltjes exactly when its reciprocal agrees on $`(0, \infty)` with a complete
+Bernstein function. Equivalently, if $`f` is complete Bernstein then so is its _conjugate_
+$`f\cdot(t) = t / f(t)`. This is the third correspondence between the two classes, alongside
+$`f \mapsto t f(t)` and $`f \mapsto f(t^{-1})`.
 
-The proof is analytic.  A complete Bernstein function `f` with data `μ, a, b` is `t S(t)` for the
-complex Stieltjes transform `S` of the same data, and `S` maps the upper half-plane into the
-closed lower half-plane.  Unless the data vanish, `S` has no zero on the slit plane, so
-`t / f(t) = S(t)⁻¹` extends holomorphically to the slit plane and maps the upper half-plane into
-its closure.  The Pick characterization then produces the complete Bernstein function.
+The proof is analytic. A complete Bernstein function $`f` with data $`\mu, a, b` is $`t S(t)` for
+the complex Stieltjes transform $`S` of the same data, and $`S` maps the upper half-plane into the
+closed lower half-plane. Unless the data vanish, $`S` has no zero on the slit plane, so
+$`t / f(t) = S(t)^{-1}` extends holomorphically to the slit plane and maps the upper half-plane into
+its closure. The Pick characterization then produces the complete Bernstein function.
 
-No nonvanishing hypothesis is needed: zero data represent the zero function, whose reciprocal
-and conjugate are again zero because `0⁻¹ = 0`.  So the statements here generalize the classical
+No nonvanishing hypothesis is needed: zero data represent the zero function, whose reciprocal and
+conjugate are again zero because $`0^{-1} = 0`. So the statements here generalize the classical
 correspondence for nonzero functions to include the zero function, via Lean's convention
-`0⁻¹ = 0`.  Since `t ↦ f(t)⁻¹` only sees `f` on `(0, ∞)`, recovering that `f` itself is complete
-Bernstein also needs right-continuity at `0`, which pins down `f 0`.
+$`0^{-1} = 0`. Since $`t \mapsto f(t)^{-1}` only sees $`f` on $`(0, \infty)`, recovering that $`f`
+itself is complete Bernstein also needs right-continuity at $`0`, which pins down $`f(0)`.
 
 ## Main declarations
 
-* `TauCeti.IsCompleteBernsteinFunction.exists_isCompleteBernsteinFunction_eqOn_div`: the
-  conjugate `t ↦ t / f(t)` of a complete Bernstein function is complete Bernstein on `(0, ∞)`.
-* `TauCeti.IsCompleteBernsteinFunction.isStieltjesFunction_inv`: the reciprocal of a complete
-  Bernstein function is Stieltjes.
-* `TauCeti.isStieltjesFunction_iff_exists_isCompleteBernsteinFunction_eqOn_inv`: `f` is Stieltjes
-  exactly when `t ↦ f(t)⁻¹` on `(0, ∞)` extends to a complete Bernstein function.
-* `TauCeti.isCompleteBernsteinFunction_iff_continuousWithinAt_isStieltjesFunction_inv`: `f` is
-  complete Bernstein exactly when it is right-continuous at `0` and `t ↦ f(t)⁻¹` is Stieltjes.
+* {forward}`TauCeti.IsCompleteBernsteinFunction.exists_isCompleteBernsteinFunction_eqOn_div`: the
+  conjugate $`t \mapsto t / f(t)` of a complete Bernstein function is complete Bernstein on
+  $`(0, \infty)`.
+* {forward}`TauCeti.IsCompleteBernsteinFunction.isStieltjesFunction_inv`: the reciprocal of a
+  complete Bernstein function is Stieltjes.
+* {forward}`TauCeti.isStieltjesFunction_iff_exists_isCompleteBernsteinFunction_eqOn_inv`: $`f` is
+  Stieltjes exactly when $`t \mapsto f(t)^{-1}` on $`(0, \infty)` extends to a complete Bernstein
+  function.
+* {forward}`TauCeti.isCompleteBernsteinFunction_iff_continuousWithinAt_isStieltjesFunction_inv`:
+  $`f` is complete Bernstein exactly when it is right-continuous at $`0` and $`t \mapsto f(t)^{-1}`
+  is Stieltjes.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*,
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_,
   de Gruyter, 2nd ed. (2012), Chapter 7.
 -/
 
@@ -57,9 +63,9 @@ namespace TauCeti
 
 variable {f : ℝ → ℝ}
 
-/-- **The conjugate of a complete Bernstein function** (Schilling--Song--Vondraček,
-Chapter 7).  If `f` is complete Bernstein, then `t ↦ t / f(t)` on `(0, ∞)` extends to a
-complete Bernstein function on `[0, ∞)`. -/
+/-- *The conjugate of a complete Bernstein function* (Schilling--Song--Vondraček, Chapter 7). If
+{lean}`f` is complete Bernstein, then $`t \mapsto t / f(t)` on $`(0, \infty)` extends to a complete
+Bernstein function on $`[0, \infty)`. -/
 theorem IsCompleteBernsteinFunction.exists_isCompleteBernsteinFunction_eqOn_div
     (hf : IsCompleteBernsteinFunction f) :
     ∃ g : ℝ → ℝ, IsCompleteBernsteinFunction g ∧ EqOn g (fun t => t / f t) (Ioi 0) := by
@@ -85,7 +91,7 @@ theorem IsCompleteBernsteinFunction.exists_isCompleteBernsteinFunction_eqOn_div
   rw [Pi.inv_apply, inv_im]
   exact div_nonneg (neg_nonneg.mpr hSim) (normSq_nonneg _)
 
-/-- **The reciprocal of a complete Bernstein function is Stieltjes.** -/
+/-- *The reciprocal of a complete Bernstein function is Stieltjes.* -/
 theorem IsCompleteBernsteinFunction.isStieltjesFunction_inv
     (hf : IsCompleteBernsteinFunction f) : IsStieltjesFunction (fun t => (f t)⁻¹) := by
   obtain ⟨g, hg, hgf⟩ := hf.exists_isCompleteBernsteinFunction_eqOn_div
@@ -93,9 +99,9 @@ theorem IsCompleteBernsteinFunction.isStieltjesFunction_inv
     ⟨g, hg, fun t ht => ?_⟩
   simp only [hgf ht, div_eq_mul_inv]
 
-/-- **Stieltjes functions and complete Bernstein functions under reciprocals.**  A function `f`
-is Stieltjes exactly when `t ↦ f(t)⁻¹` on `(0, ∞)` extends to a complete Bernstein function on
-`[0, ∞)`. -/
+/-- *Stieltjes functions and complete Bernstein functions under reciprocals.* A function {lean}`f`
+is Stieltjes exactly when $`t \mapsto f(t)^{-1}` on $`(0, \infty)` extends to a complete Bernstein
+function on $`[0, \infty)`. -/
 theorem isStieltjesFunction_iff_exists_isCompleteBernsteinFunction_eqOn_inv :
     IsStieltjesFunction f ↔
       ∃ g : ℝ → ℝ, IsCompleteBernsteinFunction g ∧ EqOn g (fun t => (f t)⁻¹) (Ioi 0) := by
@@ -110,11 +116,11 @@ theorem isStieltjesFunction_iff_exists_isCompleteBernsteinFunction_eqOn_inv :
     refine hg.isStieltjesFunction_inv.congr fun t ht => ?_
     simp only [hgf ht, inv_inv]
 
-/-- **Complete Bernstein functions are the reciprocals of Stieltjes functions**
-(Schilling--Song--Vondraček, Chapter 7).  A function `f` is complete Bernstein exactly when it is
-right-continuous at `0` and `t ↦ f(t)⁻¹` is Stieltjes.  The continuity condition recovers `f 0`,
-which the reciprocal does not see; no nonvanishing hypothesis is needed, since for the zero
-function both sides hold. -/
+/-- *Complete Bernstein functions are the reciprocals of Stieltjes functions*
+(Schilling--Song--Vondraček, Chapter 7). A function {lean}`f` is complete Bernstein exactly when it
+is right-continuous at $`0` and $`t \mapsto f(t)^{-1}` is Stieltjes. The continuity condition
+recovers {lean}`f 0`, which the reciprocal does not see; no nonvanishing hypothesis is needed, since
+for the zero function both sides hold. -/
 theorem isCompleteBernsteinFunction_iff_continuousWithinAt_isStieltjesFunction_inv (f : ℝ → ℝ) :
     IsCompleteBernsteinFunction f ↔
       ContinuousWithinAt f (Ici 0) 0 ∧ IsStieltjesFunction (fun t => (f t)⁻¹) := by

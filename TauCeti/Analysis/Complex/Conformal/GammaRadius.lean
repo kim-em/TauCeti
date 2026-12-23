@@ -9,55 +9,64 @@ public import Mathlib.NumberTheory.LSeries.RiemannZeta
 import Mathlib.NumberTheory.LSeries.Dirichlet
 import TauCeti.Analysis.SpecialFunctions.Gamma.Taylor.Series
 import TauCeti.NumberTheory.LSeries.RiemannZeta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The explicit Gamma conformal radius and its odd-zeta expansion
 
-For an integer `N ≥ 2`, the holomorphic universal covering map of `ℂ \ μ_N` based at the origin has
-conformal radius
-`γ_N = 16 ^ (1 / N) * Γ(1 + 1 / (2N)) ^ 2 * Γ(1 - 1 / N) / (Γ(1 - 1 / (2N)) ^ 2 * Γ(1 + 1 / N))`.
-This file defines `TauCeti.gammaRadius` by that real Gamma formula and develops its analytic
-identities and effective asymptotic expansion in powers of `1 / N`:
+For an integer $`N \ge 2`, the holomorphic universal covering map of $`\mathbb{C} \setminus \mu_N`
+based at the origin has conformal radius
+$`\gamma_N = 16^{1 / N} \cdot \Gamma(1 + 1 / (2N))^2 \cdot \Gamma(1 - 1 / N) / (\Gamma(1 - 1 / (2N))^2 \cdot \Gamma(1 + 1 / N))`.
+This file defines {forward}`TauCeti.gammaRadius` by that real Gamma formula and develops its
+analytic identities and effective asymptotic expansion in powers of $`1 / N`:
 
-* Legendre's duplication formula rewrites `gammaRadius N` for `N ≥ 2` without the `16 ^ (1 / N)`
-  prefactor as `Γ((N - 1) / (2N)) ^ 2 * Γ(1 + 1 / N) / (Γ((N + 1) / (2N)) ^ 2 * Γ(1 - 1 / N))`,
-  from which the closed values at `N = 2` and `N = 3` follow.
-* Combining the Taylor series of `log (Γ(1 + x))` at `x = ±1 / (2N)` and `x = ±1 / N` cancels
-  Euler's constant and all even zeta values, leaving an absolutely convergent series of positive
-  odd-zeta terms for `log (gammaRadius N) - (log 16) / N`.
+* Legendre's duplication formula rewrites {forward_lean (ns := TauCeti)}`gammaRadius N` for
+  $`N \ge 2` without the $`16^{1 / N}` prefactor as
+  $`\Gamma((N - 1) / (2N))^2 \cdot \Gamma(1 + 1 / N) / (\Gamma((N + 1) / (2N))^2 \cdot \Gamma(1 - 1 / N))`,
+  from which the closed values at $`N = 2` and $`N = 3` follow.
+* Combining the Taylor series of $`\log (\Gamma(1 + x))` at $`x = \pm1 / (2N)` and $`x = \pm1 / N`
+  cancels Euler's constant and all even zeta values, leaving an absolutely convergent series of
+  positive odd-zeta terms for $`\log(\operatorname{gammaRadius}(N)) - (\log 16) / N`.
 * Exponentiating that positive series yields both the strict lower bound
-  `16 ^ (1 / N) * (1 + Re ζ(3) / (2N ^ 3) + 3 Re ζ(5) / (8N ^ 5)) < gammaRadius N` and an explicit
-  `O(N ^ (-6))` upper bound with constant `3`.
+  $`16^{1 / N} \cdot (1 + \operatorname{Re} \zeta(3) / (2N^3) + 3 \operatorname{Re} \zeta(5) / (8N^5)) < \operatorname{gammaRadius}(N)`
+  and an explicit $`O(N^{-6})` upper bound with constant $`3`.
 
-Outside `N ≥ 2`, `gammaRadius N` is only the totalized real expression: `gammaRadius 1 = 0`
-because `Γ(0) = 0`, and `gammaRadius 0 = 1` by division-by-zero totalization; neither value has a
-uniformization meaning.
+Outside $`N \ge 2`, {forward_lean (ns := TauCeti)}`gammaRadius N` is only the totalized real
+expression: {forward_lean (ns := TauCeti)}`gammaRadius 1 = 0` because $`\Gamma(0) = 0`, and
+{forward_lean (ns := TauCeti)}`gammaRadius 0 = 1` by division-by-zero totalization; neither value
+has a uniformization meaning.
 
 ## Main definitions
 
-* `TauCeti.gammaRadius`: the explicit real Gamma formula for `γ_N`.
+* {forward}`TauCeti.gammaRadius`: the explicit real Gamma formula for $`\gamma_N`.
 
 ## Main results
 
-* `TauCeti.gammaRadius_zero` and `TauCeti.gammaRadius_one`: totalized values `1` and `0` at
-  `N = 0` and `N = 1`.
-* `TauCeti.gammaRadius_pos`: `0 < gammaRadius N` for `N ≠ 1`.
-* `TauCeti.gammaRadius_eq_div`: the alternative Gamma quotient formula for `N ≠ 0`.
-* `TauCeti.tendsto_gammaRadius_atTop`: `gammaRadius N → 1` as `N → ∞`.
-* `TauCeti.gammaRadius_two` and `TauCeti.gammaRadius_three`: closed values
-  `Γ(1 / 4) ^ 4 / (4 * π ^ 2)` and `Γ(1 / 6) ^ 3 / (12 * π ^ (3 / 2))`.
-* `TauCeti.hasSum_log_gammaRadius_sub_div` and `TauCeti.log_gammaRadius_eq_div_add_tsum`: the
-  odd-zeta power series for `log (gammaRadius N)` when `N ≠ 1`.
-* `TauCeti.div_lt_log_gammaRadius`, `TauCeti.log_gammaRadius_pos`, and
-  `TauCeti.one_lt_gammaRadius`: for `2 ≤ N`, `(log 16) / N < log (gammaRadius N)`,
-  `0 < log (gammaRadius N)`, and `1 < gammaRadius N`.
-* `TauCeti.mul_lt_gammaRadius`, `TauCeti.gammaRadius_le_mul_add`, and
-  `TauCeti.exists_pos_forall_gammaRadius_eq`: the positive `O(N ^ (-6))` remainder expansion of
-  `gammaRadius N`.
+* {forward}`TauCeti.gammaRadius_zero` and {forward}`TauCeti.gammaRadius_one`: totalized values $`1`
+  and $`0` at $`N = 0` and $`N = 1`.
+* {forward}`TauCeti.gammaRadius_pos`: {forward_lean (ns := TauCeti)}`0 < gammaRadius N` for
+  $`N \ne 1`.
+* {forward}`TauCeti.gammaRadius_eq_div`: the alternative Gamma quotient formula for $`N \ne 0`.
+* {forward}`TauCeti.tendsto_gammaRadius_atTop`: $`\operatorname{gammaRadius}(N) \to 1` as
+  $`N \to \infty`.
+* {forward}`TauCeti.gammaRadius_two` and {forward}`TauCeti.gammaRadius_three`: closed values
+  $`\Gamma(1 / 4)^4 / (4 \cdot \pi^2)` and $`\Gamma(1 / 6)^3 / (12 \cdot \pi^{3 / 2})`.
+* {forward}`TauCeti.hasSum_log_gammaRadius_sub_div` and
+  {forward}`TauCeti.log_gammaRadius_eq_div_add_tsum`: the odd-zeta power series for
+  $`\log(\operatorname{gammaRadius}(N))` when $`N \ne 1`.
+* {forward}`TauCeti.div_lt_log_gammaRadius`, {forward}`TauCeti.log_gammaRadius_pos`, and
+  {forward}`TauCeti.one_lt_gammaRadius`: for $`2 \le N`,
+  $`(\log 16) / N < \log(\operatorname{gammaRadius}(N))`,
+  $`0 < \log(\operatorname{gammaRadius}(N))`, and {forward_lean (ns := TauCeti)}`1 < gammaRadius N`.
+* {forward}`TauCeti.mul_lt_gammaRadius`, {forward}`TauCeti.gammaRadius_le_mul_add`, and
+  {forward}`TauCeti.exists_pos_forall_gammaRadius_eq`: the positive $`O(N^{-6})` remainder expansion
+  of {forward_lean (ns := TauCeti)}`gammaRadius N`.
 
 ## References
 
-* F. Calegari, V. Dimitrov and Y. Tang, *The unbounded denominators conjecture*,
+* F. Calegari, V. Dimitrov and Y. Tang, _The unbounded denominators conjecture_,
   J. Amer. Math. Soc. 38 (2025), Theorem 5.1.4, equation (5.1.6), and Example 5.1.22.
 -/
 
@@ -68,33 +77,33 @@ namespace TauCeti
 open Filter
 open scoped Topology
 
-/-- The explicit real Gamma expression for the conformal radius at `0` of the complement of the
-`N`th roots of unity when `2 ≤ N`. For `N < 2` it is only the totalized arithmetic expression
-(`gammaRadius 1 = 0` via `Real.Gamma 0 = 0`, and `gammaRadius 0 = 1` via `1 / 0 = 0`) and carries
-no geometric meaning. -/
+/-- The explicit real Gamma expression for the conformal radius at $`0` of the complement of the
+{lean}`N`th roots of unity when $`2 \le N`. For $`N < 2` it is only the totalized arithmetic
+expression ({lean}`gammaRadius 1 = 0` via {lean}`Real.Gamma 0 = 0`, and {lean}`gammaRadius 0 = 1`
+via $`1 / 0 = 0`) and carries no geometric meaning. -/
 noncomputable def gammaRadius (N : ℕ) : ℝ :=
   (16 : ℝ) ^ (1 / (N : ℝ)) * Real.Gamma (1 + 1 / (2 * (N : ℝ))) ^ 2 *
     Real.Gamma (1 - 1 / (N : ℝ)) /
     (Real.Gamma (1 - 1 / (2 * (N : ℝ))) ^ 2 * Real.Gamma (1 + 1 / (N : ℝ)))
 
-/-- The defining formula of `TauCeti.gammaRadius`. -/
+/-- The defining formula of {name}`TauCeti.gammaRadius`. -/
 theorem gammaRadius_def (N : ℕ) :
     gammaRadius N =
       (16 : ℝ) ^ (1 / (N : ℝ)) * Real.Gamma (1 + 1 / (2 * (N : ℝ))) ^ 2 *
         Real.Gamma (1 - 1 / (N : ℝ)) /
         (Real.Gamma (1 - 1 / (2 * (N : ℝ))) ^ 2 * Real.Gamma (1 + 1 / (N : ℝ))) := (rfl)
 
-/-- At `N = 0`, division-by-zero totalization gives `gammaRadius 0 = 1`. -/
+/-- At $`N = 0`, division-by-zero totalization gives {lean}`gammaRadius 0 = 1`. -/
 @[simp]
 theorem gammaRadius_zero : gammaRadius 0 = 1 := by
   simp [gammaRadius_def]
 
-/-- At `N = 1`, the totalized expression vanishes because `Real.Gamma 0 = 0`. -/
+/-- At $`N = 1`, the totalized expression vanishes because {lean}`Real.Gamma 0 = 0`. -/
 @[simp]
 theorem gammaRadius_one : gammaRadius 1 = 0 := by
   simp [gammaRadius_def]
 
-/-- For every `N ≠ 1`, `gammaRadius N` is strictly positive. -/
+/-- For every $`N \ne 1`, {lean}`gammaRadius N` is strictly positive. -/
 theorem gammaRadius_pos {N : ℕ} (hN : N ≠ 1) : 0 < gammaRadius N := by
   rcases eq_or_ne N 0 with rfl | hN0
   · simp
@@ -152,9 +161,10 @@ private theorem gammaRadius_eq_div_of_two_le {N : ℕ} (hN : 2 ≤ N) :
     _ = Real.Gamma ((1 - x) / 2) ^ 2 * Real.Gamma (1 + x) *
           (Real.Gamma ((1 - x) / 2 + 1 / 2) ^ 2 * Real.Gamma (1 + x)) := by ring
 
-/-- **Alternative Gamma formula for `gammaRadius`** (via Legendre's duplication formula):
-for `N ≠ 0`,
-`gammaRadius N = Γ((N - 1) / (2N)) ^ 2 * Γ(1 + 1 / N) / (Γ((N + 1) / (2N)) ^ 2 * Γ(1 - 1 / N))`. -/
+/-- *Alternative Gamma formula for {name}`gammaRadius`* (via Legendre's duplication formula): for
+$`N \ne 0`,
+$`\operatorname{gammaRadius}(N) = \Gamma((N - 1) / (2N))^2 \cdot \Gamma(1 + 1 / N) / (\Gamma((N + 1) / (2N))^2 \cdot \Gamma(1 - 1 / N))`.
+-/
 theorem gammaRadius_eq_div {N : ℕ} (hN : N ≠ 0) :
     gammaRadius N =
       Real.Gamma (((N : ℝ) - 1) / (2 * (N : ℝ))) ^ 2 * Real.Gamma (1 + 1 / (N : ℝ)) /
@@ -163,7 +173,7 @@ theorem gammaRadius_eq_div {N : ℕ} (hN : N ≠ 0) :
   · simp
   · exact gammaRadius_eq_div_of_two_le (by omega)
 
-/-- As `N → ∞`, `gammaRadius N` tends to `1`. -/
+/-- As $`N \to \infty`, {forward_lean}`gammaRadius N` tends to $`1`. -/
 theorem tendsto_gammaRadius_atTop : Tendsto gammaRadius atTop (𝓝 1) := by
   let g : ℝ → ℝ := fun x ↦
     (16 : ℝ) ^ x * Real.Gamma (1 + x / 2) ^ 2 * Real.Gamma (1 - x) /
@@ -192,7 +202,7 @@ theorem tendsto_gammaRadius_atTop : Tendsto gammaRadius atTop (𝓝 1) := by
   dsimp [g, Function.comp_apply]
   rw [gammaRadius_def, div_div, mul_comm (N : ℝ) 2]
 
-/-- The exact value `gammaRadius 2 = Γ(1 / 4) ^ 4 / (4 * π ^ 2)`. -/
+/-- The exact value $`\operatorname{gammaRadius}(2) = \Gamma(1 / 4)^4 / (4 \cdot \pi^2)`. -/
 theorem gammaRadius_two : gammaRadius 2 = Real.Gamma (1 / 4) ^ 4 / (4 * Real.pi ^ 2) := by
   rw [gammaRadius_eq_div (by norm_num)]
   have ha1 : (((2 : ℕ) : ℝ) - 1) / (2 * ((2 : ℕ) : ℝ)) = 1 / 4 := by norm_num
@@ -221,7 +231,7 @@ theorem gammaRadius_two : gammaRadius 2 = Real.Gamma (1 / 4) ^ 4 / (4 * Real.pi 
   rw [h32, div_eq_div_iff (by positivity) (by positivity)]
   linear_combination -Real.Gamma (1 / 4) ^ 2 * Real.Gamma (1 / 2) * hsq
 
-/-- The exact value `gammaRadius 3 = Γ(1 / 6) ^ 3 / (12 * π ^ (3 / 2))`. -/
+/-- The exact value $`\operatorname{gammaRadius}(3) = \Gamma(1 / 6)^3 / (12 \cdot \pi^{3 / 2})`. -/
 theorem gammaRadius_three :
     gammaRadius 3 = Real.Gamma (1 / 6) ^ 3 / (12 * Real.pi ^ ((3 : ℝ) / 2)) := by
   rw [gammaRadius_eq_div (by norm_num)]
@@ -250,7 +260,7 @@ theorem gammaRadius_three :
   rw [h43, div_eq_div_iff (by positivity) (by positivity)]
   linear_combination -hcube
 
-/-! ### Odd-zeta series for `log (gammaRadius N)` -/
+/-! ### Odd-zeta series for $`\log(\operatorname{gammaRadius}(N))` -/
 
 private noncomputable def oddZetaRadiusTerm (N k : ℕ) : ℝ :=
   (2 ^ (2 * k + 2) - 1 : ℝ) * (riemannZeta (2 * k + 3)).re /
@@ -371,9 +381,10 @@ private theorem hasSum_log_gammaRadius_sub_div_of_two_le {N : ℕ} (hN : 2 ≤ N
     · exact combinedLogGammaTerm_even hev
     · exact False.elim (hj ⟨k, rfl⟩)
 
-/-- **Odd-zeta series for `log (gammaRadius N)`**: for every `N ≠ 1`,
-`log (gammaRadius N) - (log 16) / N` is the sum of the odd-zeta series
-`∑_{k ≥ 0} (2 ^ (2k + 2) - 1) Re(ζ(2k + 3)) / (2 ^ (2k + 1) (2k + 3) N ^ (2k + 3))`. -/
+/-- *Odd-zeta series for $`\log(\operatorname{gammaRadius}(N))`*: for every $`N \ne 1`,
+$`\log(\operatorname{gammaRadius}(N)) - (\log 16) / N` is the sum of the odd-zeta series
+$`\sum_{k \ge 0} (2^{2k + 2} - 1) \operatorname{Re}(\zeta(2k + 3)) / (2^{2k + 1} (2k + 3) N^{2k + 3})`.
+-/
 theorem hasSum_log_gammaRadius_sub_div {N : ℕ} (hN : N ≠ 1) :
     HasSum (fun k : ℕ ↦
       (2 ^ (2 * k + 2) - 1 : ℝ) * (riemannZeta (2 * k + 3)).re /
@@ -385,7 +396,7 @@ theorem hasSum_log_gammaRadius_sub_div {N : ℕ} (hN : N ≠ 1) :
     rw [zero_pow (by omega), mul_zero, div_zero]
   · exact hasSum_log_gammaRadius_sub_div_of_two_le (by omega)
 
-/-- **Odd-zeta series for `log (gammaRadius N)`**, written with `tsum`. -/
+/-- *Odd-zeta series for $`\log(\operatorname{gammaRadius}(N))`*, written with {name}`tsum`. -/
 theorem log_gammaRadius_eq_div_add_tsum {N : ℕ} (hN : N ≠ 1) :
     Real.log (gammaRadius N) =
       Real.log 16 / (N : ℝ) +
@@ -394,7 +405,8 @@ theorem log_gammaRadius_eq_div_add_tsum {N : ℕ} (hN : N ≠ 1) :
   have h := (hasSum_log_gammaRadius_sub_div hN).tsum_eq
   linarith
 
-/-- For `2 ≤ N`, `log (gammaRadius N)` strictly exceeds its leading term `(log 16) / N`. -/
+/-- For $`2 \le N`, $`\log(\operatorname{gammaRadius}(N))` strictly exceeds its leading term
+$`(\log 16) / N`. -/
 theorem div_lt_log_gammaRadius {N : ℕ} (hN : 2 ≤ N) :
     Real.log 16 / (N : ℝ) < Real.log (gammaRadius N) := by
   have hhs : HasSum (oddZetaRadiusTerm N) (Real.log (gammaRadius N) - Real.log 16 / (N : ℝ)) :=
@@ -403,18 +415,18 @@ theorem div_lt_log_gammaRadius {N : ℕ} (hN : 2 ≤ N) :
     hhs.summable.tsum_pos (fun k ↦ (oddZetaRadiusTerm_pos hN k).le) 0 (oddZetaRadiusTerm_pos hN 0)
   linarith [hhs.tsum_eq]
 
-/-- For `2 ≤ N`, `log (gammaRadius N)` is strictly positive. -/
+/-- For $`2 \le N`, $`\log(\operatorname{gammaRadius}(N))` is strictly positive. -/
 theorem log_gammaRadius_pos {N : ℕ} (hN : 2 ≤ N) : 0 < Real.log (gammaRadius N) := by
   have hN0 : 0 < (N : ℝ) := by exact_mod_cast (by omega : 0 < N)
   have h16 : 0 < Real.log 16 / (N : ℝ) := div_pos (Real.log_pos (by norm_num)) hN0
   exact h16.trans (div_lt_log_gammaRadius hN)
 
-/-- For `2 ≤ N`, `1 < gammaRadius N`. -/
+/-- For $`2 \le N`, {lean}`1 < gammaRadius N`. -/
 theorem one_lt_gammaRadius {N : ℕ} (hN : 2 ≤ N) : 1 < gammaRadius N := by
   have hpos : 0 < gammaRadius N := gammaRadius_pos (by omega)
   simpa using (Real.lt_log_iff_exp_lt hpos).mp (log_gammaRadius_pos hN)
 
-/-! ### Effective positive `O(N ^ (-6))` expansion -/
+/-! ### Effective positive $`O(N^{-6})` expansion -/
 
 private theorem oddZetaRadiusTerm_zero (N : ℕ) :
     oddZetaRadiusTerm N 0 = (riemannZeta 3).re / (2 * (N : ℝ) ^ 3) := by
@@ -560,8 +572,8 @@ private theorem log_gammaRadius_sub_div_le {N : ℕ} (hN : 2 ≤ N) :
         rw [← add_div, ← add_div]
         exact div_le_div_of_nonneg_right (by norm_num) (by positivity)
 
-/-- **Strict lower bound for `gammaRadius N`** (positivity of the `O(N ^ (-6))` remainder in
-Calegari–Dimitrov–Tang (5.1.6)): for `2 ≤ N`, `gammaRadius N` strictly exceeds its two-term
+/-- *Strict lower bound for {lean}`gammaRadius N`* (positivity of the $`O(N^{-6})` remainder in
+Calegari–Dimitrov–Tang (5.1.6)): for $`2 \le N`, {lean}`gammaRadius N` strictly exceeds its two-term
 odd-zeta truncation. -/
 theorem mul_lt_gammaRadius {N : ℕ} (hN : 2 ≤ N) :
     (16 : ℝ) ^ (1 / (N : ℝ)) *
@@ -614,9 +626,9 @@ private theorem gammaRadius_le_mul_add_of_two_le {N : ℕ} (hN : 2 ≤ N) :
   rw [gammaRadius_eq_rpow_mul_exp hN, ← oddZetaRadiusTerm_zero, ← oddZetaRadiusTerm_one]
   exact mul_le_mul_of_nonneg_left htot (Real.rpow_pos_of_pos (by norm_num) _).le
 
-/-- **Effective upper bound for `gammaRadius N`**: for every `N : ℕ` (nontrivially for `2 ≤ N`, and
-by totalization at `N = 0, 1`), the remainder after the `N ^ (-3)` and `N ^ (-5)` odd-zeta terms is
-at most `3 / N ^ 6`. -/
+/-- *Effective upper bound for {lean}`gammaRadius N`*: for every $`N : \mathbb{N}` (nontrivially for
+$`2 \le N`, and by totalization at $`N = 0, 1`), the remainder after the $`N^{-3}` and $`N^{-5}`
+odd-zeta terms is at most $`3 / N^6`. -/
 theorem gammaRadius_le_mul_add (N : ℕ) :
     gammaRadius N ≤
       (16 : ℝ) ^ (1 / (N : ℝ)) *
@@ -632,11 +644,12 @@ theorem gammaRadius_le_mul_add (N : ℕ) :
     positivity
   · exact gammaRadius_le_mul_add_of_two_le (by omega)
 
-/-- **Positive asymptotic expansion of `gammaRadius N`** (Calegari–Dimitrov–Tang (5.1.6)):
-there is an absolute positive constant `C` (independent of `N`) such that for every `N ≥ 2`,
-`gammaRadius N = 16 ^ (1 / N) * (1 + Re ζ(3) / (2N ^ 3) + 3 Re ζ(5) / (8N ^ 5) + E)` with
-`0 < E ≤ C / N ^ 6`. See `TauCeti.mul_lt_gammaRadius` and `TauCeti.gammaRadius_le_mul_add` for the
-explicit constant `C = 3`. -/
+/-- *Positive asymptotic expansion of {forward_lean}`gammaRadius N`* (Calegari–Dimitrov–Tang
+(5.1.6)): there is an absolute positive constant $`C` (independent of $`N`) such that for every
+$`N \ge 2`,
+$`\operatorname{gammaRadius}(N) = 16^{1 / N} \cdot (1 + \operatorname{Re} \zeta(3) / (2N^3) + 3 \operatorname{Re} \zeta(5) / (8N^5) + E)`
+with $`0 < E \le C / N^6`. See {name}`TauCeti.mul_lt_gammaRadius` and
+{name}`TauCeti.gammaRadius_le_mul_add` for the explicit constant $`C = 3`. -/
 theorem exists_pos_forall_gammaRadius_eq :
     ∃ C : ℝ, 0 < C ∧ ∀ N : ℕ, 2 ≤ N → ∃ E : ℝ, 0 < E ∧ E ≤ C / (N : ℝ) ^ 6 ∧
       gammaRadius N = (16 : ℝ) ^ (1 / (N : ℝ)) *

@@ -12,44 +12,58 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.Analysis.InnerProductSpace.Basic
 import Mathlib.Tactic.Field
 import TauCeti.Algebra.Order.Field.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bernstein ellipses
 
-We define `bernsteinEllipse` by the sum of distances to its foci. Its openness, nesting,
-real interval inclusion and Joukowski membership are given by `isOpen_bernsteinEllipse`,
-`bernsteinEllipse_mono`, `ofReal_mem_bernsteinEllipse_of_mem_Icc` and
-`joukowski_mem_bernsteinEllipse_iff`; by `joukowski_mem_bernsteinEllipse_iff_of_ne_zero`, for
-`1 ≤ ρ` the nonzero points with Joukowski image in the ellipse form the annulus
-`ρ⁻¹ < ‖w‖ < ρ`. The parameter can be inverted by `bernsteinEllipse_inv`, and the nesting and
-Joukowski criteria use `strictMonoOn_add_inv` for the focal-distance threshold. For `1 ≤ ρ`,
-`ofReal_mem_bernsteinEllipse_iff` and `ofReal_mul_I_mem_bernsteinEllipse_iff` give exact
-membership criteria for real points `α` with `1 ≤ α` and imaginary points `β * Complex.I` with
-`0 ≤ β`, respectively. Analyticity on Bernstein ellipses controls the decay of Chebyshev
-coefficients and the convergence rate of polynomial approximation (Trefethen, Chapter 8).
-`norm_eval_le_of_mem_bernsteinEllipse` proves Bernstein’s polynomial bound using
-`Complex.exists_one_le_norm_and_joukowski_eq` and the exterior growth estimate
-`Polynomial.norm_eval_joukowski_le_of_one_le_norm` from the maximum modulus principle. The
-ellipse of parameter `1` is empty (`bernsteinEllipse_one`), and the ellipse of parameter `ρ ≥ 1`
-is the union of the ellipses of smaller parameters `s > 1` (`exists_lt_mem_bernsteinEllipse`).
+We define {forward (full := TauCeti.bernsteinEllipse)}`bernsteinEllipse` by the sum of distances to
+its foci. Its openness, nesting, real interval inclusion and Joukowski membership are given by
+{forward (full := TauCeti.isOpen_bernsteinEllipse)}`isOpen_bernsteinEllipse`,
+{forward (full := TauCeti.bernsteinEllipse_mono)}`bernsteinEllipse_mono`,
+{forward (full := TauCeti.ofReal_mem_bernsteinEllipse_of_mem_Icc)}`ofReal_mem_bernsteinEllipse_of_mem_Icc`
+and
+{forward (full := TauCeti.joukowski_mem_bernsteinEllipse_iff)}`joukowski_mem_bernsteinEllipse_iff`;
+by
+{forward (full := TauCeti.joukowski_mem_bernsteinEllipse_iff_of_ne_zero)}`joukowski_mem_bernsteinEllipse_iff_of_ne_zero`,
+for $`1 \le \rho` the nonzero points with Joukowski image in the ellipse form the annulus
+$`\rho^{-1} < \|w\| < \rho`. The parameter can be inverted by
+{forward (full := TauCeti.bernsteinEllipse_inv)}`bernsteinEllipse_inv`, and the nesting and
+Joukowski criteria use {name (full := TauCeti.strictMonoOn_add_inv)}`strictMonoOn_add_inv` for the
+focal-distance threshold. For $`1 \le \rho`,
+{forward (full := TauCeti.ofReal_mem_bernsteinEllipse_iff)}`ofReal_mem_bernsteinEllipse_iff` and
+{forward (full := TauCeti.ofReal_mul_I_mem_bernsteinEllipse_iff)}`ofReal_mul_I_mem_bernsteinEllipse_iff`
+give exact membership criteria for real points $`\alpha` with $`1 \le \alpha` and imaginary points
+{forward_lean}`β * Complex.I` with $`0 \le \beta`, respectively. Analyticity on Bernstein ellipses
+controls the decay of Chebyshev coefficients and the convergence rate of polynomial approximation
+(Trefethen, Chapter 8).
+{forward (full := TauCeti.norm_eval_le_of_mem_bernsteinEllipse)}`norm_eval_le_of_mem_bernsteinEllipse`
+proves Bernstein’s polynomial bound using {forward}`Complex.exists_one_le_norm_and_joukowski_eq` and
+the exterior growth estimate {forward}`Polynomial.norm_eval_joukowski_le_of_one_le_norm` from the
+maximum modulus principle. The ellipse of parameter $`1` is empty
+({forward (full := TauCeti.bernsteinEllipse_one)}`bernsteinEllipse_one`), and the ellipse of
+parameter $`\rho \ge 1` is the union of the ellipses of smaller parameters $`s > 1`
+({forward (full := TauCeti.exists_lt_mem_bernsteinEllipse)}`exists_lt_mem_bernsteinEllipse`).
 
 ## References
 
-* L. N. Trefethen, *Approximation Theory and Approximation Practice*, Chapter 8.
+* L. N. Trefethen, _Approximation Theory and Approximation Practice_, Chapter 8.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The open Bernstein ellipse with foci `1` and `-1` in `ℂ` is the strict sublevel set
-of the sum of focal distances at `ρ + ρ⁻¹`.
-Use `mem_bernsteinEllipse_iff` to simplify membership without unfolding the set itself. -/
+/-- The open Bernstein ellipse with foci $`1` and $`-1` in $`\mathbb{C}` is the strict sublevel set
+of the sum of focal distances at $`\rho + \rho^{-1}`.
+Use {forward}`mem_bernsteinEllipse_iff` to simplify membership without unfolding the set itself. -/
 def bernsteinEllipse (ρ : ℝ) : Set ℂ :=
   {z | ‖z - 1‖ + ‖z + 1‖ < ρ + ρ⁻¹}
 
-/-- A point belongs to `bernsteinEllipse ρ` if and only if its distances to the two foci
-sum to less than `ρ + ρ⁻¹`. -/
+/-- A point belongs to {lean}`bernsteinEllipse ρ` if and only if its distances to the two foci
+sum to less than $`\rho + \rho^{-1}`. -/
 @[simp] theorem mem_bernsteinEllipse_iff {ρ : ℝ} {z : ℂ} :
     z ∈ bernsteinEllipse ρ ↔ ‖z - 1‖ + ‖z + 1‖ < ρ + ρ⁻¹ :=
   Iff.rfl
@@ -59,18 +73,18 @@ sum to less than `ρ + ρ⁻¹`. -/
   ext z
   simp only [mem_bernsteinEllipse_iff, inv_inv, add_comm ρ⁻¹ ρ]
 
-/-- The strict focal-distance inequality defining `bernsteinEllipse ρ` gives an open set. -/
+/-- The strict focal-distance inequality defining {lean}`bernsteinEllipse ρ` gives an open set. -/
 theorem isOpen_bernsteinEllipse (ρ : ℝ) : IsOpen (bernsteinEllipse ρ) :=
   isOpen_lt (by fun_prop) continuous_const
 
-/-- Bernstein ellipses are nested as their parameter increases from `1`. -/
+/-- Bernstein ellipses are nested as their parameter increases from $`1`. -/
 theorem bernsteinEllipse_mono {ρ σ : ℝ} (hρ : 1 ≤ ρ) (hρσ : ρ ≤ σ) :
     bernsteinEllipse ρ ⊆ bernsteinEllipse σ := by
   intro z hz
   rw [mem_bernsteinEllipse_iff] at hz ⊢
   exact hz.trans_le (strictMonoOn_add_inv.monotoneOn hρ (hρ.trans hρσ) hρσ)
 
-/-- Every real point in `[-1, 1]` lies in the Bernstein ellipse of parameter `ρ > 1`. -/
+/-- Every real point in $`[-1, 1]` lies in the Bernstein ellipse of parameter $`\rho > 1`. -/
 theorem ofReal_mem_bernsteinEllipse_of_mem_Icc {ρ x : ℝ} (hρ : 1 < ρ)
     (hx : x ∈ Set.Icc (-1) 1) : (x : ℂ) ∈ bernsteinEllipse ρ := by
   have hbound : (1 : ℝ) + 1⁻¹ < ρ + ρ⁻¹ :=
@@ -82,8 +96,8 @@ theorem ofReal_mem_bernsteinEllipse_of_mem_Icc {ρ x : ℝ} (hρ : 1 < ρ)
   rw [inv_one] at hbound
   linarith only [hbound]
 
-/-- For `1 ≤ ρ` and `1 ≤ ‖w‖`, the Joukowski image of `w` is in the Bernstein ellipse
-exactly when `‖w‖ < ρ`. -/
+/-- For $`1 \le \rho` and $`1 \le \|w\|`, the Joukowski image of {lean}`w` is in the Bernstein
+ellipse exactly when $`\|w\| < \rho`. -/
 @[simp high] theorem joukowski_mem_bernsteinEllipse_iff {ρ : ℝ} {w : ℂ}
     (hρ : 1 ≤ ρ) (hw : 1 ≤ ‖w‖) :
     (w + w⁻¹) / 2 ∈ bernsteinEllipse ρ ↔ ‖w‖ < ρ := by
@@ -103,8 +117,8 @@ exactly when `‖w‖ < ρ`. -/
   rw [hquot]
   exact strictMonoOn_add_inv.lt_iff_lt hw hρ
 
-/-- For `1 ≤ ρ` and `w ≠ 0`, the Joukowski image of `w` is in the Bernstein ellipse exactly
-when `w` lies in the open annulus `ρ⁻¹ < ‖w‖ < ρ`. -/
+/-- For $`1 \le \rho` and $`w \ne 0`, the Joukowski image of {lean}`w` is in the Bernstein ellipse
+exactly when {lean}`w` lies in the open annulus $`\rho^{-1} < \|w\| < \rho`. -/
 theorem joukowski_mem_bernsteinEllipse_iff_of_ne_zero {ρ : ℝ} {w : ℂ}
     (hρ : 1 ≤ ρ) (hw : w ≠ 0) :
     (w + w⁻¹) / 2 ∈ bernsteinEllipse ρ ↔ ρ⁻¹ < ‖w‖ ∧ ‖w‖ < ρ := by
@@ -120,8 +134,8 @@ theorem joukowski_mem_bernsteinEllipse_iff_of_ne_zero {ρ : ℝ} {w : ℂ}
     rw [hJ, joukowski_mem_bernsteinEllipse_iff hρ h1', norm_inv, inv_lt_comm₀ hw₀ hρ₀]
     exact ⟨fun h ↦ ⟨h, h1.trans_le hρ⟩, And.left⟩
 
-/-- For `1 ≤ α`, the sum of the focal distances at `α` is `2 * α`, so membership in
-`bernsteinEllipse ρ` is equivalent to `2 * α < ρ + ρ⁻¹`. -/
+/-- For $`1 \le \alpha`, the sum of the focal distances at {lean}`α` is $`2 \cdot \alpha`, so
+membership in {lean}`bernsteinEllipse ρ` is equivalent to $`2 \cdot \alpha < \rho + \rho^{-1}`. -/
 theorem ofReal_mem_bernsteinEllipse_iff_two_mul_lt {ρ α : ℝ} (hα : 1 ≤ α) :
     (α : ℂ) ∈ bernsteinEllipse ρ ↔ 2 * α < ρ + ρ⁻¹ := by
   have hα₀ : 0 ≤ α := zero_le_one.trans hα
@@ -132,8 +146,8 @@ theorem ofReal_mem_bernsteinEllipse_iff_two_mul_lt {ρ α : ℝ} (hα : 1 ≤ α
     ring
   rw [mem_bernsteinEllipse_iff, hnorm]
 
-/-- For `1 ≤ ρ` and `1 ≤ α`, the real point `α` belongs to `bernsteinEllipse ρ`
-exactly when `α + Real.sqrt (α ^ 2 - 1) < ρ`. -/
+/-- For $`1 \le \rho` and $`1 \le \alpha`, the real point {lean}`α` belongs to
+{lean}`bernsteinEllipse ρ` exactly when {lean}`α + Real.sqrt (α ^ 2 - 1) < ρ`. -/
 @[simp high] theorem ofReal_mem_bernsteinEllipse_iff {ρ α : ℝ} (hρ : 1 ≤ ρ) (hα : 1 ≤ α) :
     (α : ℂ) ∈ bernsteinEllipse ρ ↔ α + Real.sqrt (α ^ 2 - 1) < ρ := by
   have hρ₀ : 0 < ρ := zero_lt_one.trans_le hρ
@@ -150,8 +164,8 @@ exactly when `α + Real.sqrt (α ^ 2 - 1) < ρ`. -/
     have hpos : 0 < ρ - α := (Real.sqrt_nonneg _).trans_lt h
     exact hsq.mpr ((Real.sqrt_lt' hpos).mp h)
 
-/-- For `1 ≤ ρ` and `0 ≤ β`, the imaginary point `β * Complex.I` belongs to
-`bernsteinEllipse ρ` exactly when `β + Real.sqrt (β ^ 2 + 1) < ρ`. -/
+/-- For $`1 \le \rho` and $`0 \le \beta`, the imaginary point {lean}`β * Complex.I` belongs to
+{lean}`bernsteinEllipse ρ` exactly when {lean}`β + Real.sqrt (β ^ 2 + 1) < ρ`. -/
 @[simp high] theorem ofReal_mul_I_mem_bernsteinEllipse_iff {ρ β : ℝ} (hρ : 1 ≤ ρ) (hβ : 0 ≤ β) :
     (β : ℂ) * Complex.I ∈ bernsteinEllipse ρ ↔ β + Real.sqrt (β ^ 2 + 1) < ρ := by
   have hminus : ‖(β : ℂ) * Complex.I - 1‖ = Real.sqrt (β ^ 2 + 1) := by
@@ -189,8 +203,8 @@ theorem _root_.Complex.exists_one_le_norm_and_joukowski_eq (z : ℂ) :
       · exact norm_pos_iff.mpr hne
     · rw [inv_inv, add_comm, heq]
 
-/-- A polynomial bounded by `M` on `[-1, 1]` grows at most as `‖w‖ ^ d * M` at
-the Joukowski image of `w` outside the open unit disk, where `d` bounds its degree. -/
+/-- A polynomial bounded by {lean}`M` on $`[-1, 1]` grows at most as $`\|w\|^d \cdot M` at
+the Joukowski image of {lean}`w` outside the open unit disk, where {lean}`d` bounds its degree. -/
 theorem _root_.Polynomial.norm_eval_joukowski_le_of_one_le_norm (p : Polynomial ℂ)
     {d : ℕ} (hp : p.natDegree ≤ d) {M : ℝ}
     (hM : ∀ x ∈ Set.Icc (-1 : ℝ) 1, ‖p.eval (x : ℂ)‖ ≤ M)
@@ -223,8 +237,8 @@ theorem _root_.Polynomial.norm_eval_joukowski_le_of_one_le_norm (p : Polynomial 
   simpa only [hq (inv_ne_zero hwne), inv_inv, add_comm w⁻¹ w, norm_mul, norm_pow, norm_inv] using
     Complex.norm_le_of_forall_mem_frontier_norm_le Metric.isBounded_ball hd.diffContOnCl hb hv
 
-/-- Bernstein’s lemma: if a complex polynomial of degree at most `d` is bounded by `M`
-on `[-1, 1]`, it is bounded by `ρ ^ d * M` on `bernsteinEllipse ρ` for `1 ≤ ρ`
+/-- Bernstein’s lemma: if a complex polynomial of degree at most {lean}`d` is bounded by {lean}`M`
+on $`[-1, 1]`, it is bounded by $`\rho^d \cdot M` on {lean}`bernsteinEllipse ρ` for $`1 \le \rho`
 (Trefethen, proof of Theorem 8.3). -/
 theorem norm_eval_le_of_mem_bernsteinEllipse {ρ : ℝ} (hρ : 1 ≤ ρ) {d : ℕ}
     {p : Polynomial ℂ} (hp : p.natDegree ≤ d) {M : ℝ}
@@ -238,8 +252,8 @@ theorem norm_eval_le_of_mem_bernsteinEllipse {ρ : ℝ} (hρ : 1 ≤ ρ) {d : �
     ‖p.eval ((w + w⁻¹) / 2)‖ ≤ ‖w‖ ^ d * M := p.norm_eval_joukowski_le_of_one_le_norm hp hM hw
     _ ≤ ρ ^ d * M := by gcongr
 
-/-- The sum of the focal distances of any point is at least `2`, the distance between the foci,
-so the Bernstein ellipse of parameter `1` is empty. -/
+/-- The sum of the focal distances of any point is at least $`2`, the distance between the foci,
+so the Bernstein ellipse of parameter $`1` is empty. -/
 @[simp] theorem bernsteinEllipse_one : bernsteinEllipse 1 = ∅ := by
   ext z
   simp only [mem_bernsteinEllipse_iff, inv_one, Set.mem_empty_iff_false, iff_false, not_lt]
@@ -247,8 +261,8 @@ so the Bernstein ellipse of parameter `1` is empty. -/
   rw [add_sub_sub_cancel, one_add_one_eq_two, Complex.norm_two] at h
   linarith only [h]
 
-/-- Every point of the Bernstein ellipse of parameter `ρ ≥ 1` lies in the Bernstein ellipse of
-some parameter `s` with `1 < s < ρ`. -/
+/-- Every point of the Bernstein ellipse of parameter $`\rho \ge 1` lies in the Bernstein ellipse of
+some parameter $`s` with $`1 < s < \rho`. -/
 theorem exists_lt_mem_bernsteinEllipse {ρ : ℝ} (hρ : 1 ≤ ρ) {z : ℂ}
     (hz : z ∈ bernsteinEllipse ρ) : ∃ s, 1 < s ∧ s < ρ ∧ z ∈ bernsteinEllipse s := by
   have hρ1 : 1 < ρ := hρ.lt_of_ne fun h ↦ by simp [← h] at hz

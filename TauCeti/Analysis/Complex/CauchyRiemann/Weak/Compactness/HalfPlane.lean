@@ -20,74 +20,85 @@ import TauCeti.Analysis.Sobolev.Local.Wkp.Norm
 import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness for the nonlinear Cauchy–Riemann equation up to a totally real boundary
 
-Let `Ω ⊆ ℂ` be open, write `z = s + i t` and `H = Ω ∩ {0 ≤ t}`, and let `V` be a
-finite-dimensional real inner product space with an isometric involution `R`, whose fixed space
-`Fix R` is the space of boundary values (for `V = ℂⁿ`, coordinatewise conjugation and
-`Fix R = ℝⁿ`). This file proves the planar boundary case of McDuff–Salamon, Theorem B.4.2 with
-Remark B.4.3, for domain-dependent structures and inhomogeneous terms.
+Let $`\Omega \subseteq \mathbb{C}` be open, write $`z = s + i t` and $`H = \Omega \cap \{0 \le t\}`,
+and let $`V` be a finite-dimensional real inner product space with an isometric involution $`R`,
+whose fixed space $`\operatorname{Fix} R` is the space of boundary values (for $`V = \mathbb{C}^n`,
+coordinatewise conjugation and $`\operatorname{Fix} R = \mathbb{R}^n`). This file proves the planar
+boundary case of McDuff–Salamon, Theorem B.4.2 with Remark B.4.3, for domain-dependent structures
+and inhomogeneous terms.
 
-Let `p > 2`, possibly `p = ∞`, and let `u n` be weak solutions on `H` of
-`∂ₛu + J n (z, u) ∂ₜu = η n (z, u)` with `J n (z, u n z)² = -1` almost everywhere, the boundary
-condition `u n s ∈ Fix R` for real `s ∈ Ω`, and `J n (s, u n s)` anticommuting with `R` there.
-Suppose that the images under the `u n` of every compact `K ⊆ H` lie in one compact set, and that
-on the upper half `W⁺ = W ∩ {0 < t}` of every open `W` with compact closure in `Ω` their weak
-derivatives are bounded in `Lᵖ(W⁺)`.
+Let $`p > 2`, possibly $`p = \infty`, and let $`u(n)` be weak solutions on $`H` of
+$`\partial_s u + J(n)(z, u)\, \partial_t u = \eta(n)(z, u)` with $`J n (z, u n z)^2 = -1` almost
+everywhere, the boundary condition $`u n s \in \operatorname{Fix} R` for real $`s \in \Omega`, and
+$`J(n)(s, u(n)(s))` anticommuting with $`R` there. Suppose that the images under the $`u(n)` of
+every compact $`K \subseteq H` lie in one compact set, and that on the upper half
+$`W^+ = W \cap \{0 < t\}` of every open $`W` with compact closure in $`\Omega` their weak
+derivatives are bounded in $`L^p(W^+)`.
 
-* *Uniform estimates.* If `p < ∞` and the derivatives of orders at most `ℓ` of the data are
-  bounded on compact sets uniformly in `n`, then the `u n` are bounded in `W^{ℓ+1,p}` on the
-  closed upper part `U ∩ {0 ≤ t}` of every `U` with compact closure in `Ω`
-  (`TauCeti.exists_eLpNormWkp_le_of_isWeakCauchyRiemannOn_halfPlane`).
-* *Compactness.* If `ℓ ≥ 1` and the data converge in `C^ℓ` on compact sets to `J₀` and `η₀`, a
-  subsequence of the `u n` converges in `C^ℓ` on compact subsets of `H`, including compact sets
-  meeting the real axis, to a map `v` of class `C^ℓ` on `H` that solves the limiting equation on
-  `H` and satisfies the boundary condition `v s ∈ Fix R`
-  (`TauCeti.exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_halfPlane`).
-  Derivatives on `H` are the derivatives within `H`, which determine the maps at the points of
-  the real axis because `H` is a set of unique differentiability.
+* _Uniform estimates._ If $`p < \infty` and the derivatives of orders at most $`\mathcal{l}` of the
+  data are bounded on compact sets uniformly in $`n`, then the $`u(n)` are bounded in
+  $`W^{\mathcal{l}+1,p}` on the closed upper part $`U \cap \{0 \le t\}` of every $`U` with compact
+  closure in $`\Omega` ({forward}`TauCeti.exists_eLpNormWkp_le_of_isWeakCauchyRiemannOn_halfPlane`).
+* _Compactness._ If $`\mathcal{l} \ge 1` and the data converge in $`C^{\mathcal{l}}` on compact sets
+  to $`J_0` and $`\eta_0`, a subsequence of the $`u(n)` converges in $`C^{\mathcal{l}}` on compact
+  subsets of $`H`, including compact sets meeting the real axis, to a map $`v` of class
+  $`C^{\mathcal{l}}` on $`H` that solves the limiting equation on $`H` and satisfies the boundary
+  condition $`v s \in \operatorname{Fix} R`
+  ({forward}`TauCeti.exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_halfPlane`).
+  Derivatives on $`H` are the derivatives within $`H`, which determine the maps at the points of the
+  real axis because $`H` is a set of unique differentiability.
 
-The fixed space of `R` is closed, which is why the boundary condition survives the limit. In
-adapted coordinates along a totally real submanifold this is the closedness of the submanifold
-that McDuff–Salamon's theorem requires: for the open boundary arc `(0, 1) ⊆ ℝ` the constants
-`1 / (m + 2)` converge to `0`, which leaves it
-(`TauCeti.HolomorphicCompactness.not_mapsTo_zero_ofReal_image_Ioo`).
+The fixed space of $`R` is closed, which is why the boundary condition survives the limit. In
+adapted coordinates along a totally real submanifold this is the closedness of the submanifold that
+McDuff–Salamon's theorem requires: for the open boundary arc $`(0, 1) \subseteq \mathbb{R}` the
+constants $`1 / (m + 2)` converge to $`0`, which leaves it
+({name (scope := "TauCeti.Analysis.Complex.HolomorphicFunctions.CompactnessExamples")}`TauCeti.HolomorphicCompactness.not_mapsTo_zero_ofReal_image_Ioo`).
 
 ## The argument
 
 For the estimates, the domain may be replaced by a conjugation-invariant open set with the same
-closed upper part (`TauCeti.exists_isOpen_mapsTo_conj_inter_setOf_im_nonneg_eq`), since every
-hypothesis only sees `H`. For `U` with compact closure in such an `Ω`, choose a
-conjugation-invariant open `Ω₁` with `closure U ⊆ Ω₁` and compact closure in `Ω`. The image and
-gradient bounds bound the `u n` in `W^{1,p}(Ω₁ ∩ {0 ≤ t})`, the graphs of the `u n` over
-`Ω₁ ∩ {0 ≤ t}` lie in one compact set, on which the data are bounded in `C^ℓ` uniformly in `n`,
-and the estimates for families up to the real axis
-(`TauCeti.exists_eLpNormWkp_succ_le_of_isWeakCauchyRiemannOn_halfPlane`) bound the `u n` in
-`W^{ℓ+1,p}(U ∩ {0 ≤ t})`.
+closed upper part ({name}`TauCeti.exists_isOpen_mapsTo_conj_inter_setOf_im_nonneg_eq`), since every
+hypothesis only sees $`H`. For $`U` with compact closure in such an $`\Omega`, choose a
+conjugation-invariant open $`\Omega_1` with $`\operatorname{closure}(U) \subseteq \Omega_1` and
+compact closure in $`\Omega`. The image and gradient bounds bound the $`u(n)` in
+$`W^{1,p}(\Omega_1 \cap \{0 \le t\})`, the graphs of the $`u(n)` over $`\Omega_1 \cap \{0 \le t\}`
+lie in one compact set, on which the data are bounded in $`C^{\mathcal{l}}` uniformly in $`n`, and
+the estimates for families up to the real axis
+({name}`TauCeti.exists_eLpNormWkp_succ_le_of_isWeakCauchyRiemannOn_halfPlane`) bound the $`u(n)` in
+$`W^{\ell+1,p}(U \cap \{0 \le t\})`.
 
-For compactness, the estimates are applied at a finite exponent `2 < q ≤ p`, where `C^ℓ`
-convergence bounds the data in `C^ℓ` on compact sets. Rellich's theorem up to the real axis with
-classical derivatives, in its vector-valued form in the namespace `Module.Basis`,
-`exists_subseq_memWkpLoc_inter_setOf_im_nonneg_tendstoLocallyUniformlyOn_iteratedFDeriv`,
-then gives the subsequence and the limit. Each `u n` is `C^ℓ` on `H` by the boundary bootstrap
-(`TauCeti.memWkpLoc_of_isWeakCauchyRiemannOn_halfPlane`) and Morrey's embedding up to the axis.
-On the interior `Ω ∩ {0 < t}` the limit solves the limiting equation by the interior compactness
-theorem `TauCeti.exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn`, applied to the
-subsequence, whose limit agrees with `v` there; with the `C¹` regularity of `v` up to the axis
-this is the weak equation on `H`.
+For compactness, the estimates are applied at a finite exponent $`2 < q \le p`, where
+$`C^{\mathcal{l}}` convergence bounds the data in $`C^{\mathcal{l}}` on compact sets. Rellich's
+theorem up to the real axis with classical derivatives, in its vector-valued form in the namespace
+{name}`Module.Basis`,
+{name (full := Module.Basis.exists_subseq_memWkpLoc_inter_setOf_im_nonneg_tendstoLocallyUniformlyOn_iteratedFDeriv)}`exists_subseq_memWkpLoc_inter_setOf_im_nonneg_tendstoLocallyUniformlyOn_iteratedFDeriv`,
+then gives the subsequence and the limit. Each $`u(n)` is $`C^{\mathcal{l}}` on $`H` by the boundary
+bootstrap ({name}`TauCeti.memWkpLoc_of_isWeakCauchyRiemannOn_halfPlane`) and Morrey's embedding up
+to the axis. On the interior $`\Omega \cap \{0 < t\}` the limit solves the limiting equation by the
+interior compactness theorem
+{name}`TauCeti.exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn`, applied to the
+subsequence, whose limit agrees with $`v` there; with the $`C^1` regularity of $`v` up to the axis
+this is the weak equation on $`H`.
 
 ## Main results
 
-* `TauCeti.exists_eLpNormWkp_le_of_isWeakCauchyRiemannOn_halfPlane`: uniform `W^{ℓ+1,p}` estimates
-  up to a totally real boundary for sequences of solutions with `C^ℓ`-bounded data.
-* `TauCeti.exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_halfPlane`:
-  compactness up to a totally real boundary for data converging in `C^ℓ`, `ℓ ≥ 1`.
+* {forward}`TauCeti.exists_eLpNormWkp_le_of_isWeakCauchyRiemannOn_halfPlane`: uniform
+  $`W^{\mathcal{l}+1,p}` estimates up to a totally real boundary for sequences of solutions with
+  $`C^{\mathcal{l}}`-bounded data.
+* {forward}`TauCeti.exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_halfPlane`:
+  compactness up to a totally real boundary for data converging in $`C^{\mathcal{l}}`,
+  $`\mathcal{l} \ge 1`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem 4.1.1 and Appendix B.4 (Theorem B.4.2 and Remark B.4.3).
 -/
 
@@ -104,8 +115,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
 
 omit [FiniteDimensional ℝ V] in
 /-- The base of the uniform estimates up to the real axis: images of compact subsets of
-`Ω ∩ {0 ≤ im}` in one compact set and bounds for the weak derivatives in `Lᵖ` on upper halves
-give bounds in `W^{1,p}(W ∩ {0 ≤ im})` for every `W` with compact closure in `Ω`. -/
+$`\Omega \cap \{0 \le \operatorname{im}\}` in one compact set and bounds for the weak derivatives in
+$`L^p` on upper halves give bounds in $`W^{1,p}(W \cap \{0 \le \operatorname{im}\})` for every
+{lean}`W` with compact closure in {lean}`Ω`. -/
 private theorem exists_eLpNormWkp_one_le_halfPlane {κ : Type*} {p : ℝ≥0∞} {Ω : Opens ℂ}
     {u : κ → ℂ → V}
     (hu : ∀ n, ContinuousOn (u n) ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
@@ -143,7 +155,7 @@ private theorem exists_eLpNormWkp_one_le_halfPlane {κ : Type*} {p : ℝ≥0∞}
       fun z hz => hr _ (hK'u n ⟨subset_closure hz.1, hz.2⟩))) hDc
 
 /-- The uniform estimates up to the real axis on a conjugation-invariant domain, from bounds in
-`W^{1,q}` on the closed upper parts of relatively compact open subsets of `Ω`. -/
+$`W^{1,q}` on the closed upper parts of relatively compact open subsets of {lean}`Ω`. -/
 private theorem exists_eLpNormWkp_le_of_isWeakCauchyRiemannOn_halfPlane_of_mapsTo {κ : Type*}
     {q : ℝ≥0} (hq : 2 < q) {ℓ : ℕ} {Ω : Opens ℂ} (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     {R : V ≃ₗᵢ[ℝ] V} (hR : Involutive R) {J : κ → ℂ → V → V →L[ℝ] V} {η : κ → ℂ → V → V}
@@ -190,16 +202,20 @@ private theorem exists_eLpNormWkp_le_of_isWeakCauchyRiemannOn_halfPlane_of_mapsT
   · exact (hBη' n i hi _ (hg n z hz)).trans
       ((le_max_right _ _).trans (Real.le_coe_toNNReal _))
 
-/-- **Uniform estimates up to a totally real boundary** (McDuff–Salamon, Theorem B.4.2 and
-Remark B.4.3, planar boundary case). Let `2 < p < ∞` and `ℓ : ℕ`, and let `R` be an isometric
-involution of `V`. Let `J n` and `η n` be of class `C^ℓ` jointly in `(z, x)`, with derivatives of
-orders at most `ℓ` bounded on each compact set uniformly in `n`, and let `u n` be weak solutions on
-`H = Ω ∩ {0 ≤ im}` of `∂ₛu + J n (z, u) ∂ₜu = η n (z, u)` with `J n (z, u n z)² = -1` almost
-everywhere, such that for real `s ∈ Ω` the value `u n s` is fixed by `R` and `J n (s, u n s)`
-anticommutes with `R`. Suppose that the images under the `u n` of each compact `K ⊆ H` lie in one
-compact set and that, on the upper half `W⁺` of each open `W` with compact closure in `Ω`, their
-weak derivatives are bounded in `Lᵖ(W⁺)`. Then on the closed upper part `U ∩ {0 ≤ im}` of every
-`U` with compact closure in `Ω` the `u n` are bounded in `W^{ℓ+1,p}`. -/
+/-- *Uniform estimates up to a totally real boundary* (McDuff–Salamon, Theorem B.4.2 and Remark
+B.4.3, planar boundary case). Let $`2 < p < \infty` and $`\mathcal{l} : \mathbb{N}`, and let
+{lean}`R` be an isometric involution of {lean}`V`. Let $`J(n)` and $`\eta n` be of class
+$`C^{\mathcal{l}}` jointly in $`(z, x)`, with derivatives of orders at most {lean}`ℓ` bounded on
+each compact set uniformly in $`n`, and let $`u(n)` be weak solutions on
+$`H = \Omega \cap \{0 \le \operatorname{im}\}` of
+$`\partial_s u + J(n)(z, u)\, \partial_t u = \eta(n)(z, u)` with $`J n (z, u n z)^2 = -1` almost
+everywhere, such that for real $`s \in \Omega` the value $`u(n)(s)` is fixed by {lean}`R` and
+$`J(n)(s, u(n)(s))` anticommutes with {lean}`R`. Suppose that the images under the $`u(n)` of each
+compact $`K \subseteq H` lie in one compact set and that, on the upper half $`W^+` of each open $`W`
+with compact closure in {lean}`Ω`, their weak derivatives are bounded in $`L^p(W^+)`. Then on the
+closed upper part $`U \cap \{0 \le \operatorname{im}\}` of every {lean}`U` with compact closure in
+{lean}`Ω` the $`u(n)` are bounded in $`W^{\mathcal{l}+1,p}`.
+-/
 theorem exists_eLpNormWkp_le_of_isWeakCauchyRiemannOn_halfPlane {κ : Type*} {p : ℝ≥0∞}
     (hp : 2 < p) (hp' : p ≠ ⊤) {ℓ : ℕ} {Ω : Opens ℂ} {R : V ≃ₗᵢ[ℝ] V} (hR : Involutive R)
     {J : κ → ℂ → V → V →L[ℝ] V} {η : κ → ℂ → V → V} {u : κ → ℂ → V}
@@ -260,8 +276,9 @@ theorem exists_eLpNormWkp_le_of_isWeakCauchyRiemannOn_halfPlane {κ : Type*} {p 
 
 /-! ### Compactness -/
 
-/-- A weak solution up to a totally real boundary for finite `p > 2` and data of class `C^ℓ`
-agrees on `Ω ∩ {0 ≤ im}` with a map of class `C^ℓ` on an open neighbourhood of `Ω ∩ {0 ≤ im}`. -/
+/-- A weak solution up to a totally real boundary for finite $`p > 2` and data of class
+$`C^{\mathcal{l}}` agrees on $`\Omega \cap \{0 \le \operatorname{im}\}` with a map of class
+$`C^{\mathcal{l}}` on an open neighbourhood of $`\Omega \cap \{0 \le \operatorname{im}\}`. -/
 private theorem exists_contDiffOn_eqOn_of_isWeakCauchyRiemannOn_halfPlane {p : ℝ≥0∞} (hp : 2 < p)
     (hp' : p ≠ ⊤) {ℓ : ℕ} {Ω : Opens ℂ} {R : V ≃ₗᵢ[ℝ] V} (hR : Involutive R)
     {J : ℂ → V → V →L[ℝ] V} {η : ℂ → V → V} {u : ℂ → V}
@@ -279,11 +296,12 @@ private theorem exists_contDiffOn_eqOn_of_isWeakCauchyRiemannOn_halfPlane {p : �
   exact ⟨W, hHW, g, hg, Measure.eqOn_of_ae_eq hug hu.continuousOn (hg.continuousOn.mono hHW)
     (subset_closure_interior_inter_setOf_im_nonneg Ω.isOpen)⟩
 
-/-- **Passage to the limit in the equation up to the real axis.** If solutions `u n` with the
-hypotheses of interior compactness on `Ω ∩ {0 < im}` converge pointwise on `Ω ∩ {0 ≤ im}` to a
-map `v` of class `C^ℓ` there, `ℓ ≥ 1`, then `v` solves the limiting equation on `Ω ∩ {0 ≤ im}`.
-On the interior this is the interior compactness theorem, whose limit along a further subsequence
-agrees with `v`. -/
+/-- *Passage to the limit in the equation up to the real axis.* If solutions $`u(n)` with the
+hypotheses of interior compactness on $`\Omega \cap \{0 < \operatorname{im}\}` converge pointwise on
+$`\Omega \cap \{0 \le \operatorname{im}\}` to a map {lean}`v` of class $`C^{\mathcal{l}}` there,
+$`\mathcal{l} \ge 1`, then {lean}`v` solves the limiting equation on
+$`\Omega \cap \{0 \le \operatorname{im}\}`. On the interior this is the interior compactness
+theorem, whose limit along a further subsequence agrees with {lean}`v`. -/
 private theorem isWeakCauchyRiemannOn_halfPlane_of_tendsto {p : ℝ≥0∞} (hp : 2 < p) {ℓ : ℕ}
     (hℓ : 1 ≤ ℓ) {Ω : Opens ℂ} {J : ℕ → ℂ → V → V →L[ℝ] V} {η : ℕ → ℂ → V → V}
     {J₀ : ℂ → V → V →L[ℝ] V} {η₀ : ℂ → V → V} {u : ℕ → ℂ → V} {v : ℂ → V}
@@ -330,20 +348,22 @@ private theorem isWeakCauchyRiemannOn_halfPlane_of_tendsto {p : ℝ≥0∞} (hp 
   rw [interior_inter_setOf_im_nonneg Ω.isOpen, ← Opens.coe_upperHalf]
   exact hw.congr hwv
 
-/-- **Compactness for the nonlinear Cauchy–Riemann equation up to a totally real boundary**
-(McDuff–Salamon, Theorem B.4.2 and Remark B.4.3, planar boundary case). Let `p > 2`, possibly
-`p = ∞`, and `ℓ ≥ 1`, and let `R` be an isometric involution of `V`. Let `J n` and `η n` be of
-class `C^ℓ` jointly in `(z, x)`, converging to `J₀` and `η₀` in `C^ℓ` on compact subsets of
-`ℂ × V`: their derivatives of orders at most `ℓ` converge locally uniformly. Let `u n` be weak
-solutions on `H = Ω ∩ {0 ≤ im}` of `∂ₛu + J n (z, u) ∂ₜu = η n (z, u)` with
-`J n (z, u n z)² = -1` almost everywhere, such that for real `s ∈ Ω` the value `u n s` is fixed
-by `R` and `J n (s, u n s)` anticommutes with `R`. Suppose that the images under the `u n` of
-each compact `K ⊆ H` lie in one compact set and that, on the upper half `W⁺` of each open `W` with
-compact closure in `Ω`, their weak derivatives are bounded in `Lᵖ(W⁺)`. Then a subsequence
-`u (φ n)` converges in `C^ℓ` on compact subsets of `H`, including compact sets meeting the real
-axis, to a map `v` of class `C^ℓ` on `H` that solves the limiting equation
-`∂ₛv + J₀ (z, v) ∂ₜv = η₀ (z, v)` on `H` and whose values `v s` at real `s ∈ Ω` are fixed by
-`R`. -/
+/-- *Compactness for the nonlinear Cauchy–Riemann equation up to a totally real boundary*
+(McDuff–Salamon, Theorem B.4.2 and Remark B.4.3, planar boundary case). Let $`p > 2`, possibly
+$`p = \infty`, and $`\mathcal{l} \ge 1`, and let {lean}`R` be an isometric involution of {lean}`V`.
+Let $`J(n)` and $`\eta n` be of class $`C^{\mathcal{l}}` jointly in $`(z, x)`, converging to
+{lean}`J₀` and {lean}`η₀` in $`C^{\mathcal{l}}` on compact subsets of $`\mathbb{C} \times V`: their
+derivatives of orders at most {lean}`ℓ` converge locally uniformly. Let $`u(n)` be weak solutions on
+$`H = \Omega \cap \{0 \le \operatorname{im}\}` of
+$`\partial_s u + J(n)(z, u)\, \partial_t u = \eta(n)(z, u)` with $`J n (z, u n z)^2 = -1` almost
+everywhere, such that for real $`s \in \Omega` the value $`u(n)(s)` is fixed by {lean}`R` and
+$`J(n)(s, u(n)(s))` anticommutes with {lean}`R`. Suppose that the images under the $`u(n)` of each
+compact $`K \subseteq H` lie in one compact set and that, on the upper half $`W^+` of each open $`W`
+with compact closure in {lean}`Ω`, their weak derivatives are bounded in $`L^p(W^+)`. Then a
+subsequence $`u(\varphi(n))` converges in $`C^{\mathcal{l}}` on compact subsets of $`H`, including
+compact sets meeting the real axis, to a map $`v` of class $`C^{\mathcal{l}}` on $`H` that solves
+the limiting equation $`\partial_s v + J_0(z, v)\, \partial_t v = \eta_0(z, v)` on $`H` and whose
+values $`v(s)` at real $`s \in \Omega` are fixed by {lean}`R`. -/
 theorem exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_halfPlane
     {p : ℝ≥0∞} (hp : 2 < p) {ℓ : ℕ} (hℓ : 1 ≤ ℓ) {Ω : Opens ℂ}
     {R : V ≃ₗᵢ[ℝ] V} (hR : Involutive R) {J : ℕ → ℂ → V → V →L[ℝ] V} {η : ℕ → ℂ → V → V}

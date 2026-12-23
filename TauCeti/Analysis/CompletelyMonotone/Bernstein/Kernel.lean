@@ -8,35 +8,38 @@ module
 public import TauCeti.Analysis.CompletelyMonotone.Bernstein.HausdorffBernsteinWidder
 public import TauCeti.Analysis.CompletelyMonotone.Laplace.Measurability
 public import Mathlib.Probability.Kernel.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurable Bernstein measures and their kernel form
 
 The Hausdorff--Bernstein--Widder theorem and its basic representing-measure API live in
-`TauCeti.Analysis.CompletelyMonotone.Bernstein.HausdorffBernsteinWidder`. This file shows that
-the Bernstein measure depends **measurably** on a parameter: a family `a ↦ f a` of completely
-monotone functions whose values at the natural numbers are measurable in `a` has Bernstein
-measures forming a `ProbabilityTheory.Kernel`.
+{module}`TauCeti.Analysis.CompletelyMonotone.Bernstein.HausdorffBernsteinWidder`. This file shows
+that the Bernstein measure depends *measurably* on a parameter: a family $`a \mapsto f a` of
+completely monotone functions whose values at the natural numbers are measurable in $`a` has
+Bernstein measures forming a {name}`ProbabilityTheory.Kernel`.
 
 Measurability is not a selection statement. The representing measure is unique, so the family
-`a ↦ bernsteinMeasure (f a)` is already determined; what has to be proved is that this
-particular family is measurable, and that is
-`TauCeti.measurable_of_measurable_laplaceTransform_natCast`, applied to the identity
-`laplaceTransform (bernsteinMeasure (f a)) n = f a n`.
+$`a \mapsto \operatorname{bernsteinMeasure}(f(a))` is already determined; what has to be proved is
+that this particular family is measurable, and that is
+{name}`TauCeti.measurable_of_measurable_laplaceTransform_natCast`, applied to the identity
+$`\operatorname{laplaceTransform}(\operatorname{bernsteinMeasure}(f(a)), n) = f(a, n)`.
 
 ## Main declarations
 
-* `TauCeti.measurable_bernsteinMeasure`: measurable dependence on a parameter.
-* `TauCeti.bernsteinMeasureKernel`: the resulting kernel, with its finiteness criterion.
-* `TauCeti.exists_isContinuousCompletelyMonotoneOnIoi_ae_eq`: a family that is completely
-  monotone and bounded by `1` at `0` only almost everywhere agrees almost everywhere with one that
+* {forward}`TauCeti.measurable_bernsteinMeasure`: measurable dependence on a parameter.
+* {forward}`TauCeti.bernsteinMeasureKernel`: the resulting kernel, with its finiteness criterion.
+* {forward}`TauCeti.exists_isContinuousCompletelyMonotoneOnIoi_ae_eq`: a family that is completely
+  monotone and bounded by $`1` at $`0` only almost everywhere agrees almost everywhere with one that
   is so everywhere, as the kernel requires.
 
 ## References
 
 The finite-measure representation is the Hausdorff--Bernstein--Widder theorem, after
-S. Bernstein (1928) and D. V. Widder, *The Laplace Transform*, Chapter IV; see also
-R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions* (de Gruyter, 2nd ed. 2012),
+S. Bernstein (1928) and D. V. Widder, _The Laplace Transform_, Chapter IV; see also
+R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions_ (de Gruyter, 2nd ed. 2012),
 Theorem 1.4.
 -/
 
@@ -49,13 +52,13 @@ namespace TauCeti
 
 variable {α : Type*} [MeasurableSpace α] {F : α → ℝ → ℝ}
 
-/-- **The Bernstein measure depends measurably on a parameter.** If every member of a family of
-functions is continuous on `[0, ∞)` and completely monotone on `(0, ∞)`, and if the family is
-measurable in the parameter at each natural number, then the family of Bernstein measures is
-measurable for the Giry σ-algebra.
+/-- *The Bernstein measure depends measurably on a parameter.* If every member of a family of
+functions is continuous on $`[0, \infty)` and completely monotone on $`(0, \infty)`, and if the
+family is measurable in the parameter at each natural number, then the family of Bernstein measures
+is measurable for the Giry σ-algebra.
 
-Only the values at natural numbers enter, because a finite measure on `ℝ≥0` is already determined
-by its Laplace transform there. -/
+Only the values at natural numbers enter, because a finite measure on $`\mathbb{R}\ge0` is already
+determined by its Laplace transform there. -/
 theorem measurable_bernsteinMeasure (hcm : ∀ a, IsContinuousCompletelyMonotoneOnIoi (F a))
     (hmeas : ∀ n : ℕ, Measurable fun a => F a (n : ℝ)) :
     Measurable fun a => bernsteinMeasure (F a) := by
@@ -67,9 +70,9 @@ theorem measurable_bernsteinMeasure (hcm : ∀ a, IsContinuousCompletelyMonotone
   rw [hrw]
   exact hmeas n
 
-/-- **The Bernstein kernel of a measurable family.** The Bernstein representing measures of a
+/-- *The Bernstein kernel of a measurable family.* The Bernstein representing measures of a
 measurable family of completely monotone functions assemble into a kernel from the parameter
-space to `ℝ≥0`. -/
+space to $`\mathbb{R}\ge0`. -/
 noncomputable def bernsteinMeasureKernel (F : α → ℝ → ℝ)
     (hcm : ∀ a, IsContinuousCompletelyMonotoneOnIoi (F a))
     (hmeas : ∀ n : ℕ, Measurable fun a => F a (n : ℝ)) : Kernel α ℝ≥0 :=
@@ -89,7 +92,7 @@ theorem representsLaplace_bernsteinMeasureKernel
   rw [bernsteinMeasureKernel_apply]
   exact representsLaplace_bernsteinMeasure (hcm a)
 
-/-- The Bernstein kernel is finite as soon as the values of the family at `0` are bounded; those
+/-- The Bernstein kernel is finite as soon as the values of the family at $`0` are bounded; those
 values are exactly the fibre masses. -/
 theorem isFiniteKernel_bernsteinMeasureKernel
     (hcm : ∀ a, IsContinuousCompletelyMonotoneOnIoi (F a))
@@ -108,14 +111,15 @@ theorem isMarkovKernel_bernsteinMeasureKernel
   rw [bernsteinMeasureKernel_apply]
   exact isProbabilityMeasure_bernsteinMeasure (hcm a) (hone a)
 
-/-- **Correcting a family on a null set.** Let `F` be a family of functions, indexed by a measure
-space, whose evaluations at the natural numbers are measurable in the parameter, and which for
-almost every parameter is continuous on `[0, ∞)`, completely monotone on `(0, ∞)` and bounded by
-`1` at `0`. Then some family `g` agreeing with `F` almost everywhere has these properties at
-*every* parameter and still has measurable evaluations at the natural numbers. These are the
-hypotheses of `bernsteinMeasureKernel` and `isFiniteKernel_bernsteinMeasureKernel`.
+/-- *Correcting a family on a null set.* Let {lean}`F` be a family of functions, indexed by a
+measure space, whose evaluations at the natural numbers are measurable in the parameter, and which
+for almost every parameter is continuous on $`[0, \infty)`, completely monotone on $`(0, \infty)`
+and bounded by $`1` at $`0`. Then some family $`g` agreeing with {lean}`F` almost everywhere has
+these properties at _every_ parameter and still has measurable evaluations at the natural numbers.
+These are the hypotheses of {name}`bernsteinMeasureKernel` and
+{name}`isFiniteKernel_bernsteinMeasureKernel`.
 
-The family `g` is `F` on a measurable set of full measure and `0` off it. -/
+The family $`g` is {lean}`F` on a measurable set of full measure and $`0` off it. -/
 theorem exists_isContinuousCompletelyMonotoneOnIoi_ae_eq {ν : Measure α} (F : α → ℝ → ℝ)
     (hF : ∀ᵐ a ∂ν, IsContinuousCompletelyMonotoneOnIoi (F a) ∧ F a 0 ≤ 1)
     (hmeas : ∀ n : ℕ, Measurable fun a => F a (n : ℝ)) :

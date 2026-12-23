@@ -6,23 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Half-sum and half-difference phases on the circle
 
-The map `(α, γ) ↦ (e^{i(α + γ)/2}, e^{i(α - γ)/2})` sends the rectangle
-`[0, 2π) × [-2π, 2π)` bijectively onto `Circle × Circle`. The product of the two phases is
-`e^{iα}`, which determines `α ∈ [0, 2π)`; the first phase then determines `γ / 2 ∈ [-π, π)`.
-This is the phase part of Euler coordinates on `SU(2)` and on `SU(1, 1)`, whose Euler elements
-have the two phases as the arguments of their top-row entries.
+The map $`(\alpha, \gamma) \mapsto (e^{i(\alpha + \gamma)/2}, e^{i(\alpha - \gamma)/2})` sends the
+rectangle $`[0, 2\pi) \times [-2\pi, 2\pi)` bijectively onto {lean}`Circle × Circle`. The product of
+the two phases is $`e^{i\alpha}`, which determines $`\alpha \in [0, 2\pi)`; the first phase then
+determines $`\gamma / 2 \in [-\pi, \pi)`. This is the phase part of Euler coordinates on
+$`\operatorname{SU}(2)` and on $`\operatorname{SU}(1, 1)`, whose Euler elements have the two phases
+as the arguments of their top-row entries.
 
 ## Main results
 
-* `Circle.exists_exp_add_half_and_sub_half`, `Circle.injOn_exp_add_half_sub_half`,
-  `Circle.bijOn_exp_add_half_sub_half`: the half-sum and half-difference phase map is a bijection
-  from `[0, 2π) × [-2π, 2π)` onto `Circle × Circle`.
+* {forward}`Circle.exists_exp_add_half_and_sub_half`, {forward}`Circle.injOn_exp_add_half_sub_half`,
+  {forward}`Circle.bijOn_exp_add_half_sub_half`: the half-sum and half-difference phase map is a
+  bijection from $`[0, 2\pi) \times [-2\pi, 2\pi)` onto {lean}`Circle × Circle`.
 
-The argument is ported from lean-SFVK, `SFVKMathlib/Analysis/Complex/EulerPhases.lean`.
+The argument is ported from lean-SFVK, the file SFVKMathlib/Analysis/Complex/EulerPhases.lean.
 -/
 
 public section
@@ -31,14 +35,14 @@ open Set Real
 
 namespace Circle
 
-/-- `γ / 2 ∈ [-π, π)` exactly when `γ ∈ [-2π, 2π)`. -/
+/-- $`\gamma / 2 \in [-\pi, \pi)` exactly when $`\gamma \in [-2\pi, 2\pi)`. -/
 private theorem half_mem_Ico_neg_pi_pi {γ : ℝ} :
     γ / 2 ∈ Ico (-π) π ↔ γ ∈ Ico (-(2 * π)) (2 * π) := by
   simp only [mem_Ico]
   constructor <;> rintro ⟨h₁, h₂⟩ <;> constructor <;> linarith
 
-/-- **The half-angle phases are onto.** Every pair of phases is attained by a half-sum and a
-half-difference of angles `α ∈ [0, 2π)`, `γ ∈ [-2π, 2π)`. -/
+/-- *The half-angle phases are onto.* Every pair of phases is attained by a half-sum and a
+half-difference of angles $`\alpha \in [0, 2\pi)`, $`\gamma \in [-2\pi, 2\pi)`. -/
 theorem exists_exp_add_half_and_sub_half (z w : Circle) :
     ∃ α ∈ Ico 0 (2 * π), ∃ γ ∈ Ico (-(2 * π)) (2 * π),
       exp ((α + γ) / 2) = z ∧ exp ((α - γ) / 2) = w := by
@@ -60,7 +64,7 @@ theorem exists_exp_add_half_and_sub_half (z w : Circle) :
   rw [mul_div_cancel_left₀ _ (two_ne_zero : (2 : ℝ) ≠ 0)]
   simpa only [two_mul π, neg_add_cancel_left] using hδ
 
-/-- **The half-angle phases are injective** on `[0, 2π) × [-2π, 2π)`: the half-sum and
+/-- *The half-angle phases are injective* on $`[0, 2\pi) \times [-2\pi, 2\pi)`: the half-sum and
 half-difference phases determine both angles. -/
 theorem injOn_exp_add_half_sub_half :
     InjOn (fun p : ℝ × ℝ ↦ (exp ((p.1 + p.2) / 2), exp ((p.1 - p.2) / 2)))
@@ -81,8 +85,8 @@ theorem injOn_exp_add_half_sub_half :
       (by simpa only [add_div, exp_add, mul_right_inj] using hpA)
   exact Prod.ext rfl (by linarith)
 
-/-- **The half-angle phase map is a bijection** from `[0, 2π) × [-2π, 2π)` onto
-`Circle × Circle`. -/
+/-- *The half-angle phase map is a bijection* from $`[0, 2\pi) \times [-2\pi, 2\pi)` onto
+{lean}`Circle × Circle`. -/
 theorem bijOn_exp_add_half_sub_half :
     BijOn (fun p : ℝ × ℝ ↦ (exp ((p.1 + p.2) / 2), exp ((p.1 - p.2) / 2)))
       (Ico 0 (2 * π) ×ˢ Ico (-(2 * π)) (2 * π)) univ := by

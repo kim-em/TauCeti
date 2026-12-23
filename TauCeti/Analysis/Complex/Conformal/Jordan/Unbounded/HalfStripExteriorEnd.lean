@@ -16,51 +16,56 @@ import TauCeti.Analysis.Complex.Conformal.ImageSimplyConnected
 import TauCeti.Analysis.Complex.Conformal.LocalFrontier
 import TauCeti.Analysis.Complex.Conformal.Reflection.Principle
 import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Half-strip-exterior ends of an inverted coordinate
 
-Let `f` be a conformal map of the upper half-plane onto an unbounded domain with several accesses
-to infinity, and let `g = (f - q)⁻¹` be its inverted coordinate, continuous on the closed upper
-half-plane and injective away from its zeros.  The real zeros of `g` are the boundary parameters at
-which `f` tends to infinity.
+Let $`f` be a conformal map of the upper half-plane onto an unbounded domain with several accesses
+to infinity, and let $`g = (f - q)^{-1}` be its inverted coordinate, continuous on the closed upper
+half-plane and injective away from its zeros.  The real zeros of $`g` are the boundary parameters at
+which $`f` tends to infinity.
 
-This file treats a zero `x` of `g` at which the domain ends in the exterior of a half-strip: `f`
-maps the points of the upper half-plane near `x` into the far part
-`E = {ρ < ‖w - c‖, re ((w - c) / b) < 0 ∨ im ((w - c) / b) ∉ [0, π]}` of the exterior of the closed
-half-strip `{0 ≤ re ((w - c) / b), 0 ≤ im ((w - c) / b) ≤ π}`, and `E` lies in the image of `f`.
-This is an end of opening `2 * π`, between two parallel sides pointing the same way.  Then the
-recovered map `q + g⁻¹` is continuous and injective on a closed upper half-disc about `x` with `x`
-removed, tends to infinity at `x`, and far out maps the open upper half-disc exactly onto the
-exterior of the half-strip.  These are the local conditions at a vertex at infinity of opening
-`2 * π`, with turning exponent `-3`, in the Schwarz--Christoffel formula
-`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_boundary`, so they apply to
-polygonal domains with several ends, one of which is of this kind.
+This file treats a zero $`x` of $`g` at which the domain ends in the exterior of a half-strip: $`f`
+maps the points of the upper half-plane near $`x` into the far part
+$`E = \{\rho < \|w - c\|,\ \operatorname{re}((w - c) / b) < 0 \lor \operatorname{im}((w - c) / b) \notin [0, \pi]\}`
+of the exterior of the closed half-strip
+$`\{0 \le \operatorname{re}((w - c) / b),\ 0 \le \operatorname{im}((w - c) / b) \le \pi\}`, and $`E`
+lies in the image of $`f`. This is an end of opening $`2 \cdot \pi`, between two parallel sides
+pointing the same way. Then the recovered map $`q + g^{-1}` is continuous and injective on a closed
+upper half-disc about $`x` with $`x` removed, tends to infinity at $`x`, and far out maps the open
+upper half-disc exactly onto the exterior of the half-strip. These are the local conditions at a
+vertex at infinity of opening $`2 \cdot \pi`, with turning exponent $`-3`, in the
+Schwarz--Christoffel formula
+{name (scope := "TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Formula")}`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_boundary`,
+so they apply to polygonal domains with several ends, one of which is of this kind.
 
-With several accesses to infinity, `g` is only injective away from its zeros, so it is not clear a
-priori that `x` is the only zero nearby.  Unlike the sector and parallel-sided ends, the exterior
-of a half-strip has no elementary straightening coordinate in which reflection would isolate the
-zero.  Instead the argument is topological.  Near `x` the nonzero real boundary values of
-`q + g⁻¹` lie on the two bounding rays of the half-strip.  Between two zeros of `g` there would be
-a zero-free real interval, on which `q + g⁻¹` would run injectively along one ray and tend to
-infinity at both ends, which is impossible.  The description of the far image then follows
-because the exterior of a half-strip is preconnected at infinity
-(`TauCeti.isPreconnectedAtInfinityIn_halfStripExterior`), while the bounded image of a semicircle
-about `x` separates the image of the half-disc from the image of the rest of the upper
+With several accesses to infinity, $`g` is only injective away from its zeros, so it is not clear a
+priori that $`x` is the only zero nearby. Unlike the sector and parallel-sided ends, the exterior of
+a half-strip has no elementary straightening coordinate in which reflection would isolate the zero.
+Instead the argument is topological. Near $`x` the nonzero real boundary values of $`q + g^{-1}` lie
+on the two bounding rays of the half-strip. Between two zeros of $`g` there would be a zero-free
+real interval, on which $`q + g^{-1}` would run injectively along one ray and tend to infinity at
+both ends, which is impossible. The description of the far image then follows because the exterior
+of a half-strip is preconnected at infinity
+({name}`TauCeti.isPreconnectedAtInfinityIn_halfStripExterior`), while the bounded image of a
+semicircle about $`x` separates the image of the half-disc from the image of the rest of the upper
 half-plane.
 
 ## Main results
 
-* `TauCeti.exists_ball_halfStripExterior_end_of_inverted_coordinate`: at a zero of the inverted
-  coordinate whose end is the exterior of a half-strip, the recovered map satisfies the local
-  conditions at a vertex at infinity of opening `2 * π`.
+* {forward}`TauCeti.exists_ball_halfStripExterior_end_of_inverted_coordinate`: at a zero of the
+  inverted coordinate whose end is the exterior of a half-strip, the recovered map satisfies the
+  local conditions at a vertex at infinity of opening $`2 \cdot \pi`.
 
 ## References
 
 * C. Carathéodory, Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung,
   Math. Ann. 73 (1913).
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Springer, 1992, Ch. 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Springer, 1992, Ch. 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -70,9 +75,9 @@ open Bornology Complex Filter Function Metric Set Topology UpperHalfPlane
 namespace TauCeti
 
 /-- A continuous injective map of an open interval into the two rays
-`{0 ≤ re ζ, im ζ ∈ {0, π}}` cannot tend to infinity at both ends.  Indeed, by connectedness it
-stays on one ray, along which its real part is injective, hence strictly monotone, while it tends
-to `+∞` at both ends. -/
+$`\{0 \le \operatorname{re} \zeta,\ \operatorname{im} \zeta \in \{0, \pi\}\}` cannot tend to
+infinity at both ends. Indeed, by connectedness it stays on one ray, along which its real part is
+injective, hence strictly monotone, while it tends to $`+\infty` at both ends. -/
 private theorem false_of_injOn_rays_of_tendsto {φ : ℝ → ℂ} {a b : ℝ} (hab : a < b)
     (hc : ContinuousOn φ (Ioo a b)) (hi : InjOn φ (Ioo a b))
     (hφ : ∀ u ∈ Ioo a b, 0 ≤ (φ u).re ∧ ((φ u).im = 0 ∨ (φ u).im = Real.pi))
@@ -117,11 +122,12 @@ private theorem false_of_injOn_rays_of_tendsto {φ : ℝ → ℂ} {a b : ℝ} (h
 variable {f g : ℂ → ℂ} {q : ℂ}
 
 /-- Near a zero of the inverted coordinate whose end is the far part
-`E = {ρ < ‖w - c‖, re ((w - c) / b) < 0 ∨ im ((w - c) / b) ∉ [0, π]}` of the exterior of a
-half-strip, a nonzero real boundary value `w = q + g⁻¹` far from `c` lies on one of the two
-bounding rays: `ζ = (w - c) / b` has `0 ≤ re ζ` and `im ζ ∈ {0, π}`.  Indeed `w` is a limit of
-values of `f` in `E` but not itself a value of `f`, so `ζ` lies on the frontier of the closed
-half-strip, and far out that frontier consists of the two rays. -/
+$`E = \{\rho < \|w - c\|,\ \operatorname{re}((w - c) / b) < 0 \lor \operatorname{im}((w - c) / b) \notin [0, \pi]\}`
+of the exterior of a half-strip, a nonzero real boundary value $`w = q + g^{-1}` far from {lean}`c`
+lies on one of the two bounding rays: $`\zeta = (w - c) / b` has $`0 \le re \zeta` and
+$`\operatorname{im} \zeta \in \{0, \pi\}`. Indeed $`w` is a limit of values of {lean}`f` in $`E` but
+not itself a value of {lean}`f`, so $`\zeta` lies on the frontier of the closed half-strip, and far
+out that frontier consists of the two rays. -/
 private theorem re_nonneg_and_im_eq_zero_or_eq_pi_of_inverted_coordinate
     (hgc : ContinuousOn g {z : ℂ | 0 ≤ z.im})
     (hgf : EqOn g (fun z => (f z - q)⁻¹) upperHalfPlaneSet)
@@ -232,9 +238,9 @@ private theorem false_of_inverted_coordinate_eq_zero_of_rays
       nhdsWithin_le_nhds, ?_⟩
     filter_upwards [Ioo_mem_nhdsLT (hat.trans hta)] with s hs using hgap s hs
 
-/-- Near a zero `x` of the inverted coordinate whose end is the far part `E` of the exterior of a
-half-strip, `f` maps an upper half-disc about `x` into `E`, and `x` is the only zero of `g` on that
-half-disc. -/
+/-- Near a zero {lean}`x` of the inverted coordinate whose end is the far part $`E` of the exterior
+of a half-strip, {lean}`f` maps an upper half-disc about {lean}`x` into $`E`, and {lean}`x` is the
+only zero of {lean}`g` on that half-disc. -/
 private theorem exists_ball_eq_of_inverted_coordinate_eq_zero
     (hgc : ContinuousOn g {z : ℂ | 0 ≤ z.im}) (hgd : DifferentiableOn ℂ g upperHalfPlaneSet)
     (hgf : EqOn g (fun z => (f z - q)⁻¹) upperHalfPlaneSet)
@@ -272,11 +278,11 @@ private theorem exists_ball_eq_of_inverted_coordinate_eq_zero
   · exact (false_of_inverted_coordinate_eq_zero_of_rays hgc hgd hgne hgi hb hray h
       (mem_ball_self hr) hz hx hgz).elim
 
-/-- Far from `c`, the end `E` lies in the image under `F = q + g⁻¹` of an upper half-disc
-`A` about `x`, provided `f` maps `A` into `E` and `F` is bounded on the bounding semicircle.
-Indeed far out `E` lies in a preconnected subset of `E` avoiding the image of the semicircle,
-which meets `F '' A`, lies in the image of the upper half-plane, and is therefore not separated by
-the semicircle from `F '' A`. -/
+/-- Far from {lean}`c`, the end $`E` lies in the image under $`F = q + g^{-1}` of an upper half-disc
+$`A` about {lean}`x`, provided {lean}`f` maps $`A` into $`E` and $`F` is bounded on the bounding
+semicircle. Indeed far out $`E` lies in a preconnected subset of $`E` avoiding the image of the
+semicircle, which meets $`F '' A`, lies in the image of the upper half-plane, and is therefore not
+separated by the semicircle from $`F '' A`. -/
 private theorem exists_lt_norm_mem_image_ball_of_halfStripExterior
     (hgc : ContinuousOn g {z : ℂ | 0 ≤ z.im}) (hgd : DifferentiableOn ℂ g upperHalfPlaneSet)
     (hgf : EqOn g (fun z => (f z - q)⁻¹) upperHalfPlaneSet)
@@ -335,20 +341,21 @@ private theorem exists_lt_norm_mem_image_ball_of_halfStripExterior
   rw [mem_compl_iff, mem_closedBall, dist_eq_norm, not_le]
   exact (le_max_right _ _).trans_lt hw
 
-/-- **The end condition at a half-strip-exterior end.**  Let `g = (f - q)⁻¹` be the inverted
-coordinate of a map `f` of the upper half-plane: `g` is continuous on the closed upper
-half-plane, holomorphic and nonzero in its interior, and injective away from its zeros.  Let `x`
-be a real zero of `g`, and suppose that `f` maps the points of the upper half-plane near `x` into
-the far part `E = {ρ < ‖w - c‖, re ((w - c) / b) < 0 ∨ im ((w - c) / b) ∉ [0, π]}` of the
-exterior of a closed half-strip, and that `E` lies in the image of `f`.  Then on a closed upper
-half-disc about `x` with `x` removed, the recovered map `F = q + g⁻¹` is continuous and
-injective, it tends to infinity at `x`, and far from `c` the image under `F` of the open upper
-half-disc is exactly the exterior of the closed half-strip
-`{0 ≤ re ((w - c) / b), 0 ≤ im ((w - c) / b) ≤ π}`.
+/-- *The end condition at a half-strip-exterior end.* Let $`g = (f - q)^{-1}` be the inverted
+coordinate of a map {lean}`f` of the upper half-plane: {lean}`g` is continuous on the closed upper
+half-plane, holomorphic and nonzero in its interior, and injective away from its zeros. Let
+{lean}`x` be a real zero of {lean}`g`, and suppose that {lean}`f` maps the points of the upper
+half-plane near {lean}`x` into the far part
+$`E = \{\rho < \|w - c\|,\ \operatorname{re}((w - c) / b) < 0 \lor \operatorname{im}((w - c) / b) \notin [0, \pi]\}`
+of the exterior of a closed half-strip, and that $`E` lies in the image of {lean}`f`. Then on a
+closed upper half-disc about {lean}`x` with {lean}`x` removed, the recovered map $`F = q + g^{-1}`
+is continuous and injective, it tends to infinity at {lean}`x`, and far from {lean}`c` the image
+under $`F` of the open upper half-disc is exactly the exterior of the closed half-strip
+$`\{0 \le \operatorname{re}((w - c) / b),\ 0 \le \operatorname{im}((w - c) / b) \le \pi\}`.
 
 These are the local conditions of
-`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_boundary` for `F` at a
-vertex at infinity of opening `2 * π`, with turning exponent `-3`. -/
+{name (scope := "TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Formula")}`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_boundary`
+for $`F` at a vertex at infinity of opening $`2 \cdot \pi`, with turning exponent $`-3`. -/
 theorem exists_ball_halfStripExterior_end_of_inverted_coordinate
     (hgc : ContinuousOn g {z : ℂ | 0 ≤ z.im}) (hgd : DifferentiableOn ℂ g upperHalfPlaneSet)
     (hgf : EqOn g (fun z => (f z - q)⁻¹) upperHalfPlaneSet)

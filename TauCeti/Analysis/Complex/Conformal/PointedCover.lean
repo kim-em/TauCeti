@@ -17,48 +17,58 @@ import TauCeti.Analysis.Complex.Conformal.UnitDisc.Automorphism.Rotation
 import TauCeti.Analysis.Complex.UnitDisc.Basic
 import TauCeti.Analysis.Convex.SimplyConnected
 import TauCeti.Topology.Covering.Homeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pointed holomorphic universal covers by the unit disc
 
-A *pointed cover* of a plane set `Ω` at `a ∈ Ω` is a holomorphic map `F` of the unit disc onto
-`Ω` with `F 0 = a` that is a topological covering map `Complex.UnitDisc → Ω`. Since the disc is
-simply connected, such an `F` is a universal cover of `Ω`. This file records the comparison
-theory of these covers, which holds for every `Ω` admitting one; the existence of a pointed cover
-of a hyperbolic plane domain is the uniformization theorem and is not proved here.
+A _pointed cover_ of a plane set $`\Omega` at $`a \in \Omega` is a holomorphic map $`F` of the unit
+disc onto $`\Omega` with $`F(0) = a` that is a topological covering map
+{forward_lean}`Complex.UnitDisc → Ω`. Since the disc is simply connected, such an $`F` is a
+universal cover of $`\Omega`. This file records the comparison theory of these covers, which holds
+for every $`\Omega` admitting one; the existence of a pointed cover of a hyperbolic plane domain is
+the uniformization theorem and is not proved here.
 
-The cover is stored as a scalar function `ℂ → ℂ`, so that `deriv` and the other one-variable
-tools apply to it directly. Off the unit disc it takes the base value `a`, so a pointed cover is
-determined by its values on the disc (`PointedCover.ext`). Covers are compared on the unit disc,
-and lifts through a cover on their source set `U`.
+The cover is stored as a scalar function $`\mathbb{C} \to \mathbb{C}`, so that {name}`deriv` and the
+other one-variable tools apply to it directly. Off the unit disc it takes the base value $`a`, so a
+pointed cover is determined by its values on the disc
+({forward (full := TauCeti.PointedCover.ext)}`PointedCover.ext`). Covers are compared on the unit
+disc, and lifts through a cover on their source set $`U`.
 
 ## Main declarations
 
-* `TauCeti.PointedCover Ω a`: a based holomorphic covering map of `Ω` by the unit disc.
-* `TauCeti.PointedCover.ext`: two pointed covers that agree on the unit disc are equal.
-* `TauCeti.PointedCover.coverMap`: the cover as a covering map `Complex.UnitDisc → Ω`.
-* `TauCeti.PointedCover.deriv_ne_zero`: a pointed cover has nonvanishing derivative on the disc.
-* `TauCeti.PointedCover.exists_differentiableOn_lift`: a holomorphic map of a simply connected
-  open set `U` into `Ω` lifts through a pointed cover to a holomorphic map of `U` into the disc,
-  with any prescribed lift of one value; `PointedCover.exists_differentiableOn_lift_ball` is the
-  based lift of a holomorphic disc map.
-* `TauCeti.PointedCover.eqOn_of_comp_eqOn`: two continuous lifts of the same map on a
-  preconnected set `U` that agree at one point agree on `U`.
-* `TauCeti.PointedCover.rotate`: precomposing a pointed cover with a rotation of the disc gives a
-  pointed cover.
-* `TauCeti.PointedCover.existsUnique_eqOn_comp_const_mul`: two pointed covers of `Ω` at `a`
-  differ by a unique rotation of the source disc.
-* `TauCeti.PointedCover.norm_deriv_toFun_zero_eq`: consequently all pointed covers of `Ω` at `a`
-  have the same derivative norm at the origin, so this norm is an invariant of `(Ω, a)`.
-* `TauCeti.PointedCover.ofBall`: for `0 < r`, the affine map `z ↦ c + r * z` is a pointed cover
-  of the disc `ball c r` at `c`.
+* {forward_lean}`TauCeti.PointedCover Ω a`: a based holomorphic covering map of $`\Omega` by the
+  unit disc.
+* {forward}`TauCeti.PointedCover.ext`: two pointed covers that agree on the unit disc are equal.
+* {forward}`TauCeti.PointedCover.coverMap`: the cover as a covering map
+  {forward_lean}`Complex.UnitDisc → Ω`.
+* {forward}`TauCeti.PointedCover.deriv_ne_zero`: a pointed cover has nonvanishing derivative on the
+  disc.
+* {forward}`TauCeti.PointedCover.exists_differentiableOn_lift`: a holomorphic map of a simply
+  connected open set $`U` into $`\Omega` lifts through a pointed cover to a holomorphic map of $`U`
+  into the disc, with any prescribed lift of one value;
+  {forward (full := TauCeti.PointedCover.exists_differentiableOn_lift_ball)}`PointedCover.exists_differentiableOn_lift_ball`
+  is the based lift of a holomorphic disc map.
+* {forward}`TauCeti.PointedCover.eqOn_of_comp_eqOn`: two continuous lifts of the same map on a
+  preconnected set $`U` that agree at one point agree on $`U`.
+* {forward}`TauCeti.PointedCover.rotate`: precomposing a pointed cover with a rotation of the disc
+  gives a pointed cover.
+* {forward}`TauCeti.PointedCover.existsUnique_eqOn_comp_const_mul`: two pointed covers of $`\Omega`
+  at $`a` differ by a unique rotation of the source disc.
+* {forward}`TauCeti.PointedCover.norm_deriv_toFun_zero_eq`: consequently all pointed covers of
+  $`\Omega` at $`a` have the same derivative norm at the origin, so this norm is an invariant of
+  $`(\Omega, a)`.
+* {forward}`TauCeti.PointedCover.ofBall`: for $`0 < r`, the affine map $`z \mapsto c + r \cdot z` is
+  a pointed cover of the disc $`\operatorname{ball}(c, r)` at $`c`.
 
 ## References
 
-* F. Calegari, V. Dimitrov, Y. Tang, *The unbounded denominators conjecture*, J. Amer. Math.
+* F. Calegari, V. Dimitrov, Y. Tang, _The unbounded denominators conjecture_, J. Amer. Math.
   Soc. 38 (2025), 627–702, §5.1, p. 668 (the normalization of the universal cover after
   Lemma 5.1.2).
-* A. Hatcher, *Algebraic Topology*, Propositions 1.33 and 1.34 (lifting of maps through
+* A. Hatcher, _Algebraic Topology_, Propositions 1.33 and 1.34 (lifting of maps through
   covering spaces).
 -/
 
@@ -69,24 +79,25 @@ namespace TauCeti
 open _root_.Complex Metric Set Filter
 open scoped Topology
 
-/-- A *pointed cover* of `Ω ⊆ ℂ` at `a`: a holomorphic map `toFun` of the unit disc into `Ω`,
-sending `0` to `a`, that is a covering map of `Complex.UnitDisc` onto the subtype `Ω`.
+/-- A _pointed cover_ of $`\Omega \subseteq \mathbb{C}` at {lean}`a`: a holomorphic map
+{forward (full := TauCeti.PointedCover.toFun)}`toFun` of the unit disc into {lean}`Ω`, sending $`0`
+to {lean}`a`, that is a covering map of {name}`Complex.UnitDisc` onto the subtype {lean}`Ω`.
 
-Off the unit disc, `toFun` takes the base value `a`, so the cover is determined by its values on
-the disc. -/
+Off the unit disc, {forward (full := TauCeti.PointedCover.toFun)}`toFun` takes the base value
+{lean}`a`, so the cover is determined by its values on the disc. -/
 structure PointedCover (Ω : Set ℂ) (a : ℂ) where
   /-- The scalar representative of the cover. -/
   toFun : ℂ → ℂ
   /-- The cover is holomorphic on the unit disc. -/
   differentiableOn : DifferentiableOn ℂ toFun (ball 0 1)
-  /-- The cover maps the unit disc into `Ω`. -/
+  /-- The cover maps the unit disc into {lean}`Ω`. -/
   mapsTo : MapsTo toFun (ball 0 1) Ω
   /-- The cover sends the origin to the base point. -/
   map_zero : toFun 0 = a
-  /-- The cover is a covering map of `Complex.UnitDisc` over the subtype `Ω`. -/
+  /-- The cover is a covering map of {name}`Complex.UnitDisc` over the subtype {lean}`Ω`. -/
   isCoveringMap : IsCoveringMap fun z : UnitDisc ↦
     (⟨toFun z, mapsTo (mem_ball_zero_iff.2 z.norm_lt_one)⟩ : Ω)
-  /-- The cover maps the unit disc onto `Ω`. -/
+  /-- The cover maps the unit disc onto {lean}`Ω`. -/
   surjOn : SurjOn toFun (ball 0 1) Ω
   /-- Off the unit disc, the cover takes the base value. -/
   toFun_of_notMem : ∀ z ∉ ball (0 : ℂ) 1, toFun z = a
@@ -97,7 +108,7 @@ variable {Ω : Set ℂ} {a : ℂ} (F : PointedCover Ω a)
 
 attribute [simp] map_zero
 
-/-- Two pointed covers of `Ω` at `a` that agree on the unit disc are equal. -/
+/-- Two pointed covers of {lean}`Ω` at {lean}`a` that agree on the unit disc are equal. -/
 @[ext (iff := false)]
 theorem ext {F G : PointedCover Ω a} (h : EqOn F.toFun G.toFun (ball 0 1)) : F = G := by
   have hfg : F.toFun = G.toFun := funext fun z ↦ by
@@ -109,15 +120,16 @@ theorem ext {F G : PointedCover Ω a} (h : EqOn F.toFun G.toFun (ball 0 1)) : F 
   cases hfg
   rfl
 
-/-- Two pointed covers of `Ω` at `a` are equal if and only if they agree on the unit disc. -/
+/-- Two pointed covers of {lean}`Ω` at {lean}`a` are equal if and only if they agree on the unit
+disc. -/
 theorem ext_iff {F G : PointedCover Ω a} : F = G ↔ EqOn F.toFun G.toFun (ball 0 1) :=
   ⟨fun h ↦ h ▸ eqOn_refl _ _, ext⟩
 
-/-- The base point of a pointed cover lies in `Ω`. -/
+/-- The base point of a pointed cover lies in {lean}`Ω`. -/
 theorem base_mem (F : PointedCover Ω a) : a ∈ Ω :=
   F.map_zero ▸ F.mapsTo (mem_ball_self one_pos)
 
-/-- A pointed cover as a map from `Complex.UnitDisc` to the subtype `Ω`. -/
+/-- A pointed cover as a map from {name}`Complex.UnitDisc` to the subtype {lean}`Ω`. -/
 def coverMap (z : UnitDisc) : Ω :=
   ⟨F.toFun z, F.mapsTo (mem_ball_zero_iff.2 z.norm_lt_one)⟩
 
@@ -125,11 +137,11 @@ def coverMap (z : UnitDisc) : Ω :=
 theorem coe_coverMap (z : UnitDisc) : (F.coverMap z : ℂ) = F.toFun z :=
   (rfl)
 
-/-- The map `Complex.UnitDisc → Ω` of a pointed cover is a covering map. -/
+/-- The map {lean}`Complex.UnitDisc → Ω` of a pointed cover is a covering map. -/
 theorem isCoveringMap_coverMap : IsCoveringMap F.coverMap :=
   F.isCoveringMap
 
-/-- The map `Complex.UnitDisc → Ω` of a pointed cover is surjective. -/
+/-- The map {lean}`Complex.UnitDisc → Ω` of a pointed cover is surjective. -/
 theorem coverMap_surjective : Function.Surjective F.coverMap := fun w ↦ by
   obtain ⟨z, hz, hzw⟩ := F.surjOn w.property
   exact ⟨UnitDisc.mk z (mem_ball_zero_iff.1 hz), Subtype.ext hzw⟩
@@ -149,9 +161,9 @@ theorem deriv_ne_zero {z : ℂ} (hz : z ∈ ball (0 : ℂ) 1) : deriv F.toFun z 
     (x₂ := UnitDisc.mk y (mem_ball_zero_iff.1 hy.2)) hy.1 (Subtype.ext hxy)
   simpa using congrArg ((↑) : UnitDisc → ℂ) this
 
-/-- **Uniqueness of lifts.** Two continuous maps of a preconnected set `U` into the unit disc
-whose composites with a pointed cover agree on `U`, and which agree at one point of `U`, agree on
-all of `U`. -/
+/-- *Uniqueness of lifts.* Two continuous maps of a preconnected set {lean}`U` into the unit disc
+whose composites with a pointed cover agree on {lean}`U`, and which agree at one point of {lean}`U`,
+agree on all of {lean}`U`. -/
 theorem eqOn_of_comp_eqOn {X : Type*} [TopologicalSpace X] {U : Set X} (hU : IsPreconnected U)
     {l₁ l₂ : X → ℂ} (h₁ : ContinuousOn l₁ U) (h₂ : ContinuousOn l₂ U)
     (hm₁ : MapsTo l₁ U (ball 0 1)) (hm₂ : MapsTo l₂ U (ball 0 1))
@@ -165,9 +177,9 @@ theorem eqOn_of_comp_eqOn {X : Type*} [TopologicalSpace X] {U : Set X} (hU : IsP
     (funext fun z ↦ Subtype.ext (he z.property)) ⟨z₀, hz₀⟩ (UnitDisc.coe_injective h₀)
   exact fun z hz ↦ congrArg (fun g : U → UnitDisc ↦ (g ⟨z, hz⟩ : ℂ)) this
 
-/-- **Continuous lifting.** A continuous map `f` of a simply connected open set `U` into `Ω`
-lifts through a pointed cover of `Ω` to a continuous map of `U` into the unit disc, taking a
-prescribed value `w₀` over `f z₀` at `z₀`. -/
+/-- *Continuous lifting.* A continuous map {lean}`f` of a simply connected open set {lean}`U` into
+{lean}`Ω` lifts through a pointed cover of {lean}`Ω` to a continuous map of {lean}`U` into the unit
+disc, taking a prescribed value {lean}`w₀` over {lean}`f z₀` at {lean}`z₀`. -/
 theorem exists_continuousOn_lift {X : Type*} [TopologicalSpace X] [LocallyPathConnectedSpace X]
     {U : Set X} (hUo : IsOpen U) (hU : IsSimplyConnected U) {f : X → ℂ} (hf : ContinuousOn f U)
     (hfU : MapsTo f U Ω) {z₀ : X} {w₀ : ℂ} (hz₀ : z₀ ∈ U) (hw₀ : w₀ ∈ ball (0 : ℂ) 1)
@@ -193,8 +205,8 @@ theorem exists_continuousOn_lift {X : Type*} [TopologicalSpace X] [LocallyPathCo
   · rw [Function.comp_apply, hlL z hz]
     exact congrArg Subtype.val (congrFun hL ⟨z, hz⟩)
 
-/-- **Holomorphy of lifts.** A continuous lift into the unit disc, through a pointed cover, of a
-holomorphic map on a set `U` is holomorphic on `U`. -/
+/-- *Holomorphy of lifts.* A continuous lift into the unit disc, through a pointed cover, of a
+holomorphic map on a set {lean}`U` is holomorphic on {lean}`U`. -/
 theorem differentiableOn_of_comp_eqOn {U : Set ℂ} {f l : ℂ → ℂ}
     (hf : DifferentiableOn ℂ f U) (hl : ContinuousOn l U) (hm : MapsTo l U (ball 0 1))
     (he : EqOn (F.toFun ∘ l) f U) : DifferentiableOn ℂ l U := by
@@ -208,10 +220,10 @@ theorem differentiableOn_of_comp_eqOn {U : Set ℂ} {f l : ℂ → ℂ}
     hz).differentiableWithinAt
   simpa only [nhdsWithin_univ] using (hl z hz).tendsto
 
-/-- **Holomorphic lifting.** A holomorphic map `f` of a simply connected open set `U` into `Ω`
-lifts through a pointed cover of `Ω` to a holomorphic map of `U` into the unit disc, taking a
-prescribed value `w₀` over `f z₀` at `z₀`. On a preconnected `U` this lift is unique on `U`, by
-`PointedCover.eqOn_of_comp_eqOn`. -/
+/-- *Holomorphic lifting.* A holomorphic map {lean}`f` of a simply connected open set {lean}`U` into
+{lean}`Ω` lifts through a pointed cover of {lean}`Ω` to a holomorphic map of {lean}`U` into the unit
+disc, taking a prescribed value {lean}`w₀` over {lean}`f z₀` at {lean}`z₀`. On a preconnected
+{lean}`U` this lift is unique on {lean}`U`, by {name}`PointedCover.eqOn_of_comp_eqOn`. -/
 theorem exists_differentiableOn_lift {U : Set ℂ} (hUo : IsOpen U) (hU : IsSimplyConnected U)
     {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f U) (hfU : MapsTo f U Ω) {z₀ w₀ : ℂ} (hz₀ : z₀ ∈ U)
     (hw₀ : w₀ ∈ ball (0 : ℂ) 1) (hfz₀ : F.toFun w₀ = f z₀) :
@@ -221,9 +233,10 @@ theorem exists_differentiableOn_lift {U : Set ℂ} (hUo : IsOpen U) (hU : IsSimp
     F.exists_continuousOn_lift hUo hU hf.continuousOn hfU hz₀ hw₀ hfz₀
   exact ⟨l, F.differentiableOn_of_comp_eqOn hf hl hm he, hm, hl₀, he⟩
 
-/-- **Based holomorphic lifting.** A holomorphic map `f` of the unit disc into `Ω` with
-`f 0 = a` lifts through a pointed cover of `Ω` at `a` to a holomorphic self-map of the unit disc
-fixing `0`. This lift is unique on the unit disc, by `PointedCover.eqOn_of_comp_eqOn`. -/
+/-- *Based holomorphic lifting.* A holomorphic map {lean}`f` of the unit disc into {lean}`Ω` with
+{lean}`f 0 = a` lifts through a pointed cover of {lean}`Ω` at {lean}`a` to a holomorphic self-map of
+the unit disc fixing $`0`. This lift is unique on the unit disc, by
+{name}`PointedCover.eqOn_of_comp_eqOn`. -/
 theorem exists_differentiableOn_lift_ball {f : ℂ → ℂ} (hf : DifferentiableOn ℂ f (ball 0 1))
     (hfΩ : MapsTo f (ball 0 1) Ω) (hf₀ : f 0 = a) :
     ∃ l : ℂ → ℂ, DifferentiableOn ℂ l (ball 0 1) ∧ MapsTo l (ball 0 1) (ball 0 1) ∧ l 0 = 0 ∧
@@ -232,8 +245,8 @@ theorem exists_differentiableOn_lift_ball {f : ℂ → ℂ} (hf : Differentiable
   F.exists_differentiableOn_lift isOpen_ball ((convex_ball 0 1).isSimplyConnected ⟨0, h₀⟩) hf
     hfΩ h₀ h₀ (F.map_zero.trans hf₀.symm)
 
-/-- Precomposing a pointed cover with the rotation `z ↦ u * z` of the unit disc, for `u` on the
-unit circle, gives a pointed cover. -/
+/-- Precomposing a pointed cover with the rotation $`z \mapsto u \cdot z` of the unit disc, for
+{lean}`u` on the unit circle, gives a pointed cover. -/
 def rotate (u : Circle) : PointedCover Ω a where
   toFun z := F.toFun (u * z)
   differentiableOn := F.differentiableOn.comp (by fun_prop)
@@ -253,9 +266,9 @@ def rotate (u : Circle) : PointedCover Ω a where
 theorem rotate_toFun (u : Circle) : (F.rotate u).toFun = fun z ↦ F.toFun (u * z) :=
   (rfl)
 
-/-- **Uniqueness of pointed covers.** Two pointed covers `F` and `G` of `Ω` at `a` differ by a
-unique rotation of the source disc: there is exactly one `ζ` with `‖ζ‖ = 1` and
-`G z = F (ζ * z)` on the unit disc. -/
+/-- *Uniqueness of pointed covers.* Two pointed covers {lean}`F` and {lean}`G` of {lean}`Ω` at
+{lean}`a` differ by a unique rotation of the source disc: there is exactly one $`\zeta` with
+$`\|\zeta\| = 1` and $`G(z) = F(\zeta \cdot z)` on the unit disc. -/
 theorem existsUnique_eqOn_comp_const_mul (G : PointedCover Ω a) :
     ∃! ζ : ℂ, ‖ζ‖ = 1 ∧ EqOn G.toFun (fun z ↦ F.toFun (ζ * z)) (ball 0 1) := by
   have h₀ : (0 : ℂ) ∈ ball (0 : ℂ) 1 := mem_ball_self one_pos
@@ -284,7 +297,7 @@ theorem existsUnique_eqOn_comp_const_mul (G : PointedCover Ω a) :
   have hhalf : (2⁻¹ : ℂ) ∈ ball (0 : ℂ) 1 := by norm_num [mem_ball_zero_iff]
   simpa using hζc hhalf
 
-/-- All pointed covers of `Ω` at `a` have the same derivative norm at the origin. -/
+/-- All pointed covers of {lean}`Ω` at {lean}`a` have the same derivative norm at the origin. -/
 theorem norm_deriv_toFun_zero_eq (G : PointedCover Ω a) :
     ‖deriv G.toFun 0‖ = ‖deriv F.toFun 0‖ := by
   -- The two covers differ by a rotation of the source disc.
@@ -294,8 +307,8 @@ theorem norm_deriv_toFun_zero_eq (G : PointedCover Ω a) :
   rw [hev.deriv_eq, deriv_comp_mul_left]
   simp [hζ]
 
-/-- For `0 < r`, the affine map `z ↦ c + r * z` on the unit disc is a pointed cover of the disc
-`ball c r` at its centre. -/
+/-- For $`0 < r`, the affine map $`z \mapsto c + r \cdot z` on the unit disc is a pointed cover of
+the disc {lean}`ball c r` at its centre. -/
 noncomputable def ofBall (c : ℂ) {r : ℝ} (hr : 0 < r) : PointedCover (ball c r) c :=
   -- Mathlib's affine homeomorphism of `ball 0 1` onto `ball c r` is `z ↦ c + r * z`.
   let f := OpenPartialHomeomorph.unitBallBall c r hr
@@ -320,7 +333,7 @@ noncomputable def ofBall (c : ℂ) {r : ℝ} (hr : 0 < r) : PointedCover (ball c
       exact ⟨f.symm w, hm, (hb _ hm).trans (f.right_inv (ht ▸ hw))⟩
     toFun_of_notMem _ hz := by simp [indicator_of_notMem hz] }
 
-/-- On the unit disc, `PointedCover.ofBall c hr` is `z ↦ c + r * z`. -/
+/-- On the unit disc, {lean}`PointedCover.ofBall c hr` is $`z \mapsto c + r \cdot z`. -/
 @[simp]
 theorem ofBall_toFun (c : ℂ) {r : ℝ} (hr : 0 < r) {z : ℂ} (hz : z ∈ ball (0 : ℂ) 1) :
     (ofBall c hr).toFun z = c + r * z :=

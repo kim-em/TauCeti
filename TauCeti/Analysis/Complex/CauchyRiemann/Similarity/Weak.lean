@@ -19,66 +19,75 @@ import TauCeti.Geometry.Symplectic.Complex.Module.Conjugacy
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import TauCeti.MeasureTheory.Function.RankOne
 import TauCeti.Topology.Algebra.Module.Equiv.RestrictScalars
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The similarity principle for weak solutions with Sobolev coefficients
 
-Let `V` be a finite-dimensional complex normed space, `Ω ⊆ ℂ` open and `2 < p < ∞`. Let
-`J ∈ W^{1,p}_loc(Ω; End_ℝ V)` be continuous with `J² = -1` on `Ω`, let `C ∈ Lᵖ_loc(Ω; End_ℝ V)`,
-and let `ξ` be a weak solution of the linear Cauchy–Riemann equation
+Let $`V` be a finite-dimensional complex normed space, $`\Omega \subseteq \mathbb{C}` open and
+$`2 < p < \infty`. Let $`J \in W^{1,p}_{\mathrm{loc}}(\Omega; \operatorname{End}_{\mathbb{R}} V)` be
+continuous with $`J^2 = -1` on $`\Omega`, let
+$`C \in L^p_{\mathrm{loc}}(\Omega; \operatorname{End}_{\mathbb{R}} V)`, and let $`\xi` be a weak
+solution of the linear Cauchy–Riemann equation
 
-`∂ₛξ + J ∂ₜξ + C ξ = 0`
+$`\partial_s \xi + J \partial_t \xi + C \xi = 0`
 
-on `Ω` in the sense of `TauCeti.IsWeakLinearCauchyRiemannOn`: `ξ` is continuous on `Ω` with a weak
-derivative in `Lᵖ_loc`, and the equation holds almost everywhere. The **similarity principle**
-(Carleman; McDuff–Salamon, Theorem 2.3.5) says that near every point `z₀ ∈ Ω` the solution factors
-as `ξ = Φ σ`, with `Φ` a continuous `W^{1,p}_loc` family of real-linear automorphisms of `V`
-satisfying `J Φ = Φ i`, and `σ` holomorphic
-(`TauCeti.exists_similarity_of_isWeakLinearCauchyRiemannOn`). So `ξ` has a similarity
-factorization at every point of `Ω`
-(`TauCeti.hasSimilarityFactorizationAt_of_isWeakLinearCauchyRiemannOn`) and inherits the zero
-structure of a holomorphic map: unique continuation from a zero of infinite order
-(`TauCeti.eqOn_zero_of_isWeakLinearCauchyRiemannOn_of_forall_isBigO`) or from a nonempty open
-subset (`TauCeti.eqOn_zero_of_isWeakLinearCauchyRiemannOn_of_eqOn_zero`), and isolated zeros
-(`TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_isWeakLinearCauchyRiemannOn`). These consequences
-allow `p = ∞`, and the last three need only a finite-dimensional real normed space `V`, read in a
-complex Euclidean model. This extends `TauCeti.exists_similarity_of_hasWeakConjWirtingerDerivOn`,
-for the constant structure `J = i`, to a variable `J`, and adds the `W^{1,p}_loc` regularity of
-the factor `Φ`.
+on $`\Omega` in the sense of {name}`TauCeti.IsWeakLinearCauchyRiemannOn`: $`\xi` is continuous on
+$`\Omega` with a weak derivative in $`L^p_{\mathrm{loc}}`, and the equation holds almost everywhere.
+The *similarity principle* (Carleman; McDuff–Salamon, Theorem 2.3.5) says that near every point
+$`z_0 \in \Omega` the solution factors as $`\xi = \Phi \sigma`, with $`\Phi` a continuous
+$`W^{1,p}_{\mathrm{loc}}` family of real-linear automorphisms of $`V` satisfying $`J \Phi = \Phi i`,
+and $`\sigma` holomorphic ({forward}`TauCeti.exists_similarity_of_isWeakLinearCauchyRiemannOn`). So
+$`\xi` has a similarity factorization at every point of $`\Omega`
+({forward}`TauCeti.hasSimilarityFactorizationAt_of_isWeakLinearCauchyRiemannOn`) and inherits the
+zero structure of a holomorphic map: unique continuation from a zero of infinite order
+({forward}`TauCeti.eqOn_zero_of_isWeakLinearCauchyRiemannOn_of_forall_isBigO`) or from a nonempty
+open subset ({forward}`TauCeti.eqOn_zero_of_isWeakLinearCauchyRiemannOn_of_eqOn_zero`), and isolated
+zeros ({forward}`TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_isWeakLinearCauchyRiemannOn`). These
+consequences allow $`p = \infty`, and the last three need only a finite-dimensional real normed
+space $`V`, read in a complex Euclidean model. This extends
+{name}`TauCeti.exists_similarity_of_hasWeakConjWirtingerDerivOn`, for the constant structure
+$`J = i`, to a variable $`J`, and adds the $`W^{1,p}_{\mathrm{loc}}` regularity of the factor
+$`\Phi`.
 
 The proof has two steps.
 
-* The standard frame of `TauCeti.Analysis.Complex.CauchyRiemann.StandardFrame` turns the equation
-  near `z₀` into one for the constant structure `i`, with a new coefficient that is still `Lᵖ_loc`
-  (`TauCeti.isWeakLinearCauchyRiemannOn_iff_standardFrame`).
-* For the structure `i`, as in the classical case, the real-linear term `C ξ` is absorbed into a
-  complex-linear coefficient `D` with `D ξ = C ξ` that is `Lᵖ` with `C`, a rank-one map built in a
-  Euclidean model of `V` (`MeasureTheory.MemLp.exists_memLp_clm_apply_eq`), and the Cauchy
-  integral equation `Ψ = 1 + T (½ Ψ D)` is solved on a closed disc
-  (`TauCeti.exists_eq_two_inv_smul_one_add_cauchyTransform_comp_of_memLp`). Since `D` is only
-  `Lᵖ`, the disc is taken so small that the `Lᵖ` norm of `D` on it is small. The solution
-  `Ψ = 1 + T g`, with `g = ½ Ψ D ∈ Lᵖ`, is continuous, invertible, and lies in `W^{1,p}_loc` with
-  `bar∂Ψ = g` (`TauCeti.memWkpLoc_one_cauchyTransform_of_memLp_of_finiteDimensional`). The weak
-  Leibniz rule for products of `W^{1,p}_loc` maps, `p > 2`, gives
-  `bar∂(Ψ ξ) = Ψ (bar∂ξ + ½ D ξ) = Ψ (bar∂ξ + ½ C ξ) = 0` weakly, so `σ = Ψ ξ` is holomorphic
-  by Weyl's lemma, and `ξ = Ψ⁻¹ σ`.
+* The standard frame of {module}`TauCeti.Analysis.Complex.CauchyRiemann.StandardFrame` turns the
+  equation near $`z_0` into one for the constant structure $`i`, with a new coefficient that is
+  still $`L^p_{\mathrm{loc}}` ({name}`TauCeti.isWeakLinearCauchyRiemannOn_iff_standardFrame`).
+* For the structure $`i`, as in the classical case, the real-linear term $`C \xi` is absorbed into a
+  complex-linear coefficient $`D` with $`D \xi = C \xi` that is $`L^p` with $`C`, a rank-one map
+  built in a Euclidean model of $`V` ({name}`MeasureTheory.MemLp.exists_memLp_clm_apply_eq`), and
+  the Cauchy integral equation $`\Psi = 1 + T(\tfrac{1}{2} \Psi D)` is solved on a closed disc
+  ({name}`TauCeti.exists_eq_two_inv_smul_one_add_cauchyTransform_comp_of_memLp`). Since $`D` is only
+  $`L^p`, the disc is taken so small that the $`L^p` norm of $`D` on it is small. The solution
+  $`\Psi = 1 + T g`, with $`g = \tfrac{1}{2} \Psi D \in L^p`, is continuous, invertible, and lies in
+  $`W^{1,p}_{\mathrm{loc}}` with $`\bar\partial \Psi = g`
+  ({name}`TauCeti.memWkpLoc_one_cauchyTransform_of_memLp_of_finiteDimensional`). The weak Leibniz
+  rule for products of $`W^{1,p}_{\mathrm{loc}}` maps, $`p > 2`, gives
+  $`\bar\partial(\Psi \xi) = \Psi (\bar\partial \xi + \tfrac{1}{2} D \xi) = \Psi (\bar\partial \xi + \tfrac{1}{2} C \xi) = 0`
+  weakly, so $`\sigma = \Psi \xi` is holomorphic by Weyl's lemma, and $`\xi = \Psi^{-1} \sigma`.
 
 ## Main results
 
-* `TauCeti.exists_similarity_of_isWeakLinearCauchyRiemannOn`: the local factorization `ξ = Φ σ`.
-* `TauCeti.hasSimilarityFactorizationAt_of_isWeakLinearCauchyRiemannOn`: the factorization in the
-  form consumed by `TauCeti.Analysis.Complex.CauchyRiemann.UniqueContinuation`.
-* `TauCeti.eqOn_zero_of_isWeakLinearCauchyRiemannOn_of_forall_isBigO`: unique continuation from a
-  zero of infinite order.
-* `TauCeti.eqOn_zero_of_isWeakLinearCauchyRiemannOn_of_eqOn_zero`: unique continuation from a
-  nonempty open subset.
-* `TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_isWeakLinearCauchyRiemannOn`: isolated zeros.
-* `TauCeti.exists_isTheta_pow_of_isWeakLinearCauchyRiemannOn`: each zero has a finite positive
-  order `m`, with `‖ξ z‖` comparable to `‖z - z₀‖ ^ m`.
+* {forward}`TauCeti.exists_similarity_of_isWeakLinearCauchyRiemannOn`: the local factorization
+  $`\xi = \Phi \sigma`.
+* {forward}`TauCeti.hasSimilarityFactorizationAt_of_isWeakLinearCauchyRiemannOn`: the factorization
+  in the form consumed by {module}`TauCeti.Analysis.Complex.CauchyRiemann.UniqueContinuation`.
+* {forward}`TauCeti.eqOn_zero_of_isWeakLinearCauchyRiemannOn_of_forall_isBigO`: unique continuation
+  from a zero of infinite order.
+* {forward}`TauCeti.eqOn_zero_of_isWeakLinearCauchyRiemannOn_of_eqOn_zero`: unique continuation from
+  a nonempty open subset.
+* {forward}`TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_isWeakLinearCauchyRiemannOn`: isolated
+  zeros.
+* {forward}`TauCeti.exists_isTheta_pow_of_isWeakLinearCauchyRiemannOn`: each zero has a finite
+  positive order $`m`, with $`\|\xi z\|` comparable to $`\|z - z_0\|^m`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem 2.3.5 (the Carleman similarity principle) and its proof.
 -/
 
@@ -97,9 +106,10 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimension
   {Ω : Opens ℂ} {C : ℂ → V →L[ℝ] V} {ξ : ℂ → V} {z₀ : ℂ}
 
 omit [FiniteDimensional ℂ V] in
-/-- The combination `∂ₛ + i ∂ₜ` of the weak derivative of `ξ + T ξ` vanishes where `ξ` solves
-`∂ₛξ + i ∂ₜξ + C ξ = 0` and `T` has a weak derivative `DT` with `DT 1 + i DT i = 2 G`, for
-`bar∂T = G = ½ (1 + T) D` with `D ξ = C ξ`. -/
+/-- The combination $`\partial_s + i \partial_t` of the weak derivative of $`\xi + T \xi` vanishes
+where $`\xi` solves $`\partial_s \xi + i \partial_t \xi + C \xi = 0` and {lean}`T` has a weak
+derivative {lean}`DT` with $`DT(1) + i \, DT(i) = 2 G`, for
+$`\bar\partial T = G = \tfrac{1}{2} (1 + T) D` with $`D \xi = C \xi`. -/
 private theorem add_I_smul_eq_zero {T G D : V →L[ℂ] V} {C : V →L[ℝ] V} {Dξ : ℂ →L[ℝ] V}
     {DT : ℂ →L[ℝ] V →L[ℂ] V} {x : V} (heq : Dξ 1 + I • Dξ I + C x = 0)
     (hT : DT 1 + I • DT I = (2 : ℂ) • G) (hG : G = (2 : ℂ)⁻¹ • (1 + T).comp D)
@@ -114,10 +124,12 @@ private theorem add_I_smul_eq_zero {T G D : V →L[ℂ] V} {C : V →L[ℝ] V} {
     map_sub, map_neg, map_smul]
   module
 
-/-- **The holomorphic factor.** Let `ξ` solve `∂ₛξ + i ∂ₜξ + C ξ = 0` weakly on an open set `U`,
-`2 < p < ∞`, and let `g ∈ Lᵖ` be supported in a closed disc, with continuous Cauchy transform and
-`g = ½ (1 + T g) D` on `U` for a field `D` with `D ξ = C ξ`. Then `(1 + T g) ξ` is holomorphic on
-`U`: by the weak Leibniz rule, `bar∂ ((1 + T g) ξ) = bar∂ξ + g ξ + T g (bar∂ξ)`, which vanishes. -/
+/-- *The holomorphic factor.* Let {lean}`ξ` solve $`\partial_s \xi + i \partial_t \xi + C \xi = 0`
+weakly on an open set {lean}`U`, $`2 < p < \infty`, and let $`g \in L^p` be supported in a closed
+disc, with continuous Cauchy transform and $`g = \tfrac{1}{2} (1 + T g) D` on {lean}`U` for a field
+{lean}`D` with $`D \xi = C \xi`. Then $`(1 + T g) \xi` is holomorphic on {lean}`U`: by the weak
+Leibniz rule, $`\bar\partial ((1 + T g) \xi) = \bar\partial \xi + g \xi + T g (\bar\partial \xi)`,
+which vanishes. -/
 private theorem differentiableOn_one_add_cauchyTransform_apply {p : ℝ≥0} (hp : 2 < p)
     {U : Opens ℂ}
     (hξ : IsWeakLinearCauchyRiemannOn p U (fun _ ↦ I • ContinuousLinearMap.id ℝ V) C ξ)
@@ -159,10 +171,10 @@ private theorem differentiableOn_one_add_cauchyTransform_apply {p : ℝ≥0} (hp
     linear_combination (norm := module) (2⁻¹ : ℂ) • h
   exact hzero.differentiableOn ((continuous_const.add hTg).continuousOn.clm_apply hξc)
 
-/-- **The similarity principle for the standard structure.** A weak solution of
-`∂ₛξ + i ∂ₜξ + C ξ = 0` on `Ω`, with `C ∈ Lᵖ_loc`, `2 < p < ∞`, is mapped to a holomorphic map
-`σ = Ψ ξ` near every point of `Ω` by a continuous `W^{1,p}_loc` family `Ψ` of invertible
-complex-linear maps. -/
+/-- *The similarity principle for the standard structure.* A weak solution of
+$`\partial_s \xi + i \partial_t \xi + C \xi = 0` on {lean}`Ω`, with $`C \in L^p_{\mathrm{loc}}`,
+$`2 < p < \infty`, is mapped to a holomorphic map $`\sigma = \Psi \xi` near every point of {lean}`Ω`
+by a continuous $`W^{1,p}_{\mathrm{loc}}` family $`\Psi` of invertible complex-linear maps. -/
 private theorem exists_similarity_of_isWeakLinearCauchyRiemannOn_I_smul {p : ℝ≥0} (hp : 2 < p)
     (hC : MemLpLoc p Ω C)
     (hξ : IsWeakLinearCauchyRiemannOn p Ω (fun _ ↦ I • ContinuousLinearMap.id ℝ V) C ξ)
@@ -221,12 +233,14 @@ private theorem exists_similarity_of_isWeakLinearCauchyRiemannOn_I_smul {p : ℝ
 
 /-! ### A variable complex structure -/
 
-/-- **The similarity principle** (Carleman) for weak solutions. Let `2 < p < ∞`, let
-`J ∈ W^{1,p}_loc` be continuous on an open set `Ω` with `J² = -1` there, let `C ∈ Lᵖ_loc`, and let
-`ξ` solve `∂ₛξ + J ∂ₜξ + C ξ = 0` weakly on `Ω`. Then every point `z₀ ∈ Ω` is the centre of a disc
-in `Ω` on which `ξ = Φ σ`, with `Φ` a continuous `W^{1,p}_loc` family of invertible real-linear
-maps satisfying `J Φ = Φ i`, and `σ` holomorphic. In particular `σ (z₀) = 0` exactly when
-`ξ (z₀) = 0`. -/
+/-- *The similarity principle* (Carleman) for weak solutions. Let $`2 < p < \infty`, let
+$`J \in W^{1,p}_{\mathrm{loc}}` be continuous on an open set {lean}`Ω` with $`J^2 = -1` there, let
+$`C \in L^p_{\mathrm{loc}}`, and let {lean}`ξ` solve
+$`\partial_s \xi + J \partial_t \xi + C \xi = 0` weakly on {lean}`Ω`. Then every point
+$`z_0 \in \Omega` is the centre of a disc in {lean}`Ω` on which $`\xi = \Phi \sigma`, with $`\Phi` a
+continuous $`W^{1,p}_{\mathrm{loc}}` family of invertible real-linear maps satisfying
+$`J \Phi = \Phi i`, and $`\sigma` holomorphic. In particular $`\sigma (z_0) = 0` exactly when
+{lean}`ξ (z₀) = 0`. -/
 theorem exists_similarity_of_isWeakLinearCauchyRiemannOn {p : ℝ≥0∞} (hp : 2 < p) (hp_top : p ≠ ∞)
     {J : ℂ → V →L[ℝ] V}
     (hJ : MemWkpLoc p Ω 1 J) (hJc : ContinuousOn J Ω)
@@ -283,9 +297,9 @@ theorem exists_similarity_of_isWeakLinearCauchyRiemannOn {p : ℝ≥0∞} (hp : 
       ContinuousLinearMap.coe_restrictScalars', ← h]
     exact (ContinuousLinearMap.apply_ringInverse_apply (hu z (hrΩ₁ hz)) (ξ z)).symm
 
-/-- A weak solution of `∂ₛξ + J ∂ₜξ + C ξ = 0` on an open set `Ω`, with `2 < p ≤ ∞`,
-`J ∈ W^{1,p}_loc` continuous with `J² = -1` on `Ω` and `C ∈ Lᵖ_loc`, has a similarity
-factorization at every point of `Ω`. -/
+/-- A weak solution of $`\partial_s \xi + J \partial_t \xi + C \xi = 0` on an open set {lean}`Ω`,
+with $`2 < p \le \infty`, $`J \in W^{1,p}_{\mathrm{loc}}` continuous with $`J^2 = -1` on {lean}`Ω`
+and $`C \in L^p_{\mathrm{loc}}`, has a similarity factorization at every point of {lean}`Ω`. -/
 theorem hasSimilarityFactorizationAt_of_isWeakLinearCauchyRiemannOn {p : ℝ≥0∞} (hp : 2 < p)
     {J : ℂ → V →L[ℝ] V} (hJ : MemWkpLoc p Ω 1 J) (hJc : ContinuousOn J Ω)
     (hJ2 : ∀ z ∈ Ω, J z ∘L J z = -ContinuousLinearMap.id ℝ V) (hC : MemLpLoc p Ω C)
@@ -309,9 +323,9 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
   {p : ℝ≥0∞} {Ω : Opens ℂ} {J C : ℂ → V →L[ℝ] V} {ξ : ℂ → V} {z₀ : ℂ}
 
 /-- A weak solution with values in a finite-dimensional real normed space, read in a complex
-Euclidean model `e : V ≃ ℂⁿ`, has a similarity factorization at every point of `Ω`, provided
-`Ω` is nonempty, `2 < p ≤ ∞`, `J ∈ W^{1,p}_loc` is continuous with `J² = -1` on `Ω` and
-`C ∈ Lᵖ_loc`. -/
+Euclidean model $`e : V \simeq \mathbb{C}^n`, has a similarity factorization at every point of
+{lean}`Ω`, provided {lean}`Ω` is nonempty, $`2 < p \le \infty`, $`J \in W^{1,p}_{\mathrm{loc}}` is
+continuous with $`J^2 = -1` on {lean}`Ω` and $`C \in L^p_{\mathrm{loc}}`. -/
 private theorem exists_continuousLinearEquiv_hasSimilarityFactorizationAt (hp : 2 < p)
     (hJ : MemWkpLoc p Ω 1 J) (hJc : ContinuousOn J Ω)
     (hJ2 : ∀ z ∈ Ω, J z ∘L J z = -ContinuousLinearMap.id ℝ V) (hC : MemLpLoc p Ω C)
@@ -338,10 +352,11 @@ private theorem exists_continuousLinearEquiv_hasSimilarityFactorizationAt (hp : 
     · exact ContinuousLinearMap.ext (hL _)
     · simp [hL]
 
-/-- **Unique continuation** for weak solutions. On a connected open set `Ω`, a weak solution of
-`∂ₛξ + J ∂ₜξ + C ξ = 0` with values in a finite-dimensional real normed space, with
-`2 < p ≤ ∞`, `J ∈ W^{1,p}_loc` continuous with `J² = -1` on `Ω` and `C ∈ Lᵖ_loc`, that vanishes
-to infinite order at one point of `Ω` vanishes on `Ω`. -/
+/-- *Unique continuation* for weak solutions. On a connected open set {lean}`Ω`, a weak solution of
+$`\partial_s \xi + J \partial_t \xi + C \xi = 0` with values in a finite-dimensional real normed
+space, with $`2 < p \le \infty`, $`J \in W^{1,p}_{\mathrm{loc}}` continuous with $`J^2 = -1` on
+{lean}`Ω` and $`C \in L^p_{\mathrm{loc}}`, that vanishes to infinite order at one point of {lean}`Ω`
+vanishes on {lean}`Ω`. -/
 theorem eqOn_zero_of_isWeakLinearCauchyRiemannOn_of_forall_isBigO (hp : 2 < p)
     (hΩc : IsPreconnected (Ω : Set ℂ)) (hJ : MemWkpLoc p Ω 1 J)
     (hJc : ContinuousOn J Ω) (hJ2 : ∀ z ∈ Ω, J z ∘L J z = -ContinuousLinearMap.id ℝ V)
@@ -355,10 +370,11 @@ theorem eqOn_zero_of_isWeakLinearCauchyRiemannOn_of_forall_isBigO (hp : 2 < p)
   intro z hz
   simpa using h hz
 
-/-- **Unique continuation** for weak solutions. On a connected open set `Ω`, a weak solution of
-`∂ₛξ + J ∂ₜξ + C ξ = 0` with values in a finite-dimensional real normed space, with
-`2 < p ≤ ∞`, `J ∈ W^{1,p}_loc` continuous with `J² = -1` on `Ω` and `C ∈ Lᵖ_loc`, that vanishes
-on a nonempty open subset of `Ω` vanishes on `Ω`. -/
+/-- *Unique continuation* for weak solutions. On a connected open set {lean}`Ω`, a weak solution of
+$`\partial_s \xi + J \partial_t \xi + C \xi = 0` with values in a finite-dimensional real normed
+space, with $`2 < p \le \infty`, $`J \in W^{1,p}_{\mathrm{loc}}` continuous with $`J^2 = -1` on
+{lean}`Ω` and $`C \in L^p_{\mathrm{loc}}`, that vanishes on a nonempty open subset of {lean}`Ω`
+vanishes on {lean}`Ω`. -/
 theorem eqOn_zero_of_isWeakLinearCauchyRiemannOn_of_eqOn_zero (hp : 2 < p)
     (hΩc : IsPreconnected (Ω : Set ℂ)) (hJ : MemWkpLoc p Ω 1 J)
     (hJc : ContinuousOn J Ω) (hJ2 : ∀ z ∈ Ω, J z ∘L J z = -ContinuousLinearMap.id ℝ V)
@@ -372,10 +388,11 @@ theorem eqOn_zero_of_isWeakLinearCauchyRiemannOn_of_eqOn_zero (hp : 2 < p)
   intro z hz
   simpa using h hz
 
-/-- **Isolated zeros** of weak solutions. On a connected open set `Ω`, the zeros of a weak
-solution of `∂ₛξ + J ∂ₜξ + C ξ = 0` with values in a finite-dimensional real normed space, with
-`2 < p ≤ ∞`, `J ∈ W^{1,p}_loc` continuous with `J² = -1` on `Ω` and `C ∈ Lᵖ_loc`, that is not
-identically zero on `Ω` form a discrete subset of `Ω`. -/
+/-- *Isolated zeros* of weak solutions. On a connected open set {lean}`Ω`, the zeros of a weak
+solution of $`\partial_s \xi + J \partial_t \xi + C \xi = 0` with values in a finite-dimensional
+real normed space, with $`2 < p \le \infty`, $`J \in W^{1,p}_{\mathrm{loc}}` continuous with
+$`J^2 = -1` on {lean}`Ω` and $`C \in L^p_{\mathrm{loc}}`, that is not identically zero on {lean}`Ω`
+form a discrete subset of {lean}`Ω`. -/
 theorem setOf_ne_zero_mem_codiscreteWithin_of_isWeakLinearCauchyRiemannOn (hp : 2 < p)
     (hΩc : IsPreconnected (Ω : Set ℂ)) (hJ : MemWkpLoc p Ω 1 J)
     (hJc : ContinuousOn J Ω) (hJ2 : ∀ z ∈ Ω, J z ∘L J z = -ContinuousLinearMap.id ℝ V)
@@ -387,11 +404,12 @@ theorem setOf_ne_zero_mem_codiscreteWithin_of_isWeakLinearCauchyRiemannOn (hp : 
     (e.continuous.comp_continuousOn hξ.continuousOn) (fun z hz _ ↦ he z hz) (by simpa using hne)
   simpa using h
 
-/-- **Positive orders** for weak solutions. On a connected open set `Ω`, let `ξ` be a weak solution
-of `∂ₛξ + J ∂ₜξ + C ξ = 0` with values in a finite-dimensional real normed space, with
-`2 < p ≤ ∞`, `J ∈ W^{1,p}_loc` continuous with `J² = -1` on `Ω` and `C ∈ Lᵖ_loc`, that is not
-identically zero on `Ω`. Then each zero `z₀ ∈ Ω` of `ξ` has a finite positive order `m`: `‖ξ z‖`
-is comparable to `‖z - z₀‖ ^ m` near `z₀`. -/
+/-- *Positive orders* for weak solutions. On a connected open set {lean}`Ω`, let {lean}`ξ` be a weak
+solution of $`\partial_s \xi + J \partial_t \xi + C \xi = 0` with values in a finite-dimensional
+real normed space, with $`2 < p \le \infty`, $`J \in W^{1,p}_{\mathrm{loc}}` continuous with
+$`J^2 = -1` on {lean}`Ω` and $`C \in L^p_{\mathrm{loc}}`, that is not identically zero on {lean}`Ω`.
+Then each zero $`z_0 \in \Omega` of {lean}`ξ` has a finite positive order $`m`: $`\|\xi z\|` is
+comparable to $`\|z - z_0\|^m` near {lean}`z₀`. -/
 theorem exists_isTheta_pow_of_isWeakLinearCauchyRiemannOn (hp : 2 < p)
     (hΩc : IsPreconnected (Ω : Set ℂ)) (hJ : MemWkpLoc p Ω 1 J)
     (hJc : ContinuousOn J Ω) (hJ2 : ∀ z ∈ Ω, J z ∘L J z = -ContinuousLinearMap.id ℝ V)

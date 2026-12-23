@@ -20,101 +20,114 @@ import TauCeti.Analysis.Sobolev.Local.Wkp.Norm
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
 import TauCeti.Data.ENNReal.Holder
 import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform estimates and compactness for the nonlinear Cauchy–Riemann equation in the plane
 
-Let `Ω ⊆ ℂ` be open, write `z = s + i t`, and let `V` be a finite-dimensional real normed space.
-This file proves the planar interior case of McDuff–Salamon, Theorem B.4.2 with Remark B.4.3, for
-domain-dependent structures and inhomogeneous terms. Let `p > 2` and `ℓ : ℕ`, and let
-`u n : ℂ → V` be weak solutions `TauCeti.IsWeakCauchyRiemannOn p Ω (J n) (η n) (u n)` of
+Let $`\Omega \subseteq \mathbb{C}` be open, write $`z = s + i t`, and let $`V` be a
+finite-dimensional real normed space. This file proves the planar interior case of McDuff–Salamon,
+Theorem B.4.2 with Remark B.4.3, for domain-dependent structures and inhomogeneous terms. Let
+$`p > 2` and $`\mathcal{l} : \mathbb{N}`, and let $`u n : \mathbb{C} \to V` be weak solutions
+{forward_lean}`TauCeti.IsWeakCauchyRiemannOn p Ω (J n) (η n) (u n)` of
 
-`∂ₛu + J n (z, u) ∂ₜu = η n (z, u)`,
+$`\partial_s u + J n(z, u)\, \partial_t u = \eta n(z, u)`,
 
-where `J n` and `η n` are of class `C^ℓ` jointly in `(z, x)`, with `J n (z, u n z)² = -1`.
-Suppose that the images under the `u n` of every compact `K ⊆ Ω` lie in one compact set, and that
-their weak derivatives are bounded in `Lᵖ(W)` on every open `W` with compact closure in `Ω`.
+where $`J n` and $`\eta n` are of class $`C^{\mathcal{l}}` jointly in $`(z, x)`, with
+$`J n (z, u n z)^2 = -1`. Suppose that the images under the $`u n` of every compact
+$`K \subseteq \Omega` lie in one compact set, and that their weak derivatives are bounded in
+$`L^p(W)` on every open $`W` with compact closure in $`\Omega`.
 
-* *Uniform estimates.* If `p < ∞` and the derivatives of orders at most `ℓ` of the data are
-  bounded on compact sets uniformly in `n`, then the `u n` are bounded in `W^{ℓ+1,p}(U)` for
-  every `U` with compact closure in `Ω` (`TauCeti.exists_eLpNormWkp_le_of_isWeakCauchyRiemannOn`).
-* *Compactness.* If `ℓ ≥ 1` and the data converge in `C^ℓ` on compact sets to `J` and `η`, a
-  subsequence of the `u n` converges in `C^ℓ` on compact subsets of `Ω` to a solution `v` of the
-  limiting equation `TauCeti.IsWeakCauchyRiemannOn p Ω J η v`
-  (`TauCeti.exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn`). Here `p = ∞` is
-  allowed: the hypotheses for `p` give those for the finite exponent `min p 3`.
-* *Smooth data.* If the data are smooth and converge in `C^∞` on compact sets, a subsequence
-  converges in `C^∞` on compact subsets of `Ω` to a smooth solution of the limiting equation
-  (`TauCeti.exists_subseq_forall_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn`). Both cases
-  are combined for `1 ≤ ℓ ≤ ∞`, with orders read in `ℕ∞`, in
-  `TauCeti.exists_subseq_forall_le_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn`.
-* *Gradient bounds* (McDuff–Salamon, Theorem 4.1.1). In the compactness theorem for `ℓ ≥ 1` and
-  data converging in `C^ℓ`, and in the one for smooth data converging in `C^∞` (in particular fixed
-  smooth data), a bound on `‖du n‖` on each compact subset of `Ω`, uniform in `n`, may replace the
-  `Lᵖ` bound on the weak derivatives
-  (`exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_norm_fderiv_le` and
-  `exists_subseq_forall_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_norm_fderiv_le`).
+* _Uniform estimates._ If $`p < \infty` and the derivatives of orders at most $`\mathcal{l}` of the
+  data are bounded on compact sets uniformly in $`n`, then the $`u n` are bounded in
+  $`W^{\mathcal{l}+1,p}(U)` for every $`U` with compact closure in $`\Omega`
+  ({forward}`TauCeti.exists_eLpNormWkp_le_of_isWeakCauchyRiemannOn`).
+* _Compactness._ If $`\mathcal{l} \ge 1` and the data converge in $`C^{\mathcal{l}}` on compact sets
+  to $`J` and $`\eta`, a subsequence of the $`u n` converges in $`C^{\mathcal{l}}` on compact
+  subsets of $`\Omega` to a solution $`v` of the limiting equation in the sense of
+  {name}`TauCeti.IsWeakCauchyRiemannOn` (exponent $`p`, domain $`\Omega`, data $`J` and $`\eta`, map
+  $`v`) ({forward}`TauCeti.exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn`). Here
+  $`p = \infty` is allowed: the hypotheses for $`p` give those for the finite exponent
+  {forward_lean}`min p 3`.
+* _Smooth data._ If the data are smooth and converge in $`C^{\infty}` on compact sets, a subsequence
+  converges in $`C^{\infty}` on compact subsets of $`\Omega` to a smooth solution of the limiting
+  equation
+  ({forward}`TauCeti.exists_subseq_forall_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn`). Both
+  cases are combined for $`1 \le \mathcal{l} \le \infty`, with orders read in {lean}`ℕ∞`, in
+  {forward}`TauCeti.exists_subseq_forall_le_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn`.
+* _Gradient bounds_ (McDuff–Salamon, Theorem 4.1.1). In the compactness theorem for
+  $`\mathcal{l} \ge 1` and data converging in $`C^{\mathcal{l}}`, and in the one for smooth data
+  converging in $`C^{\infty}` (in particular fixed smooth data), a bound on $`\|du n\|` on each
+  compact subset of $`\Omega`, uniform in $`n`, may replace the $`L^p` bound on the weak derivatives
+  ({forward (full := TauCeti.exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_norm_fderiv_le)}`exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_norm_fderiv_le`
+  and
+  {forward (full := TauCeti.exists_subseq_forall_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_norm_fderiv_le)}`exists_subseq_forall_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_norm_fderiv_le`).
 
 ## The argument
 
 The estimate is proved by induction on the order, as in the qualitative bootstrapping
-`TauCeti.memWkpLoc_of_isWeakCauchyRiemannOn`. If the `u n` are bounded in `W^{m+1,p}` on a set `W`
-with compact closure in `Ω`, with `m + 1 ≤ ℓ`, then so are the graphs `z ↦ (z, u n z)`, whose
-values over `W` lie in a fixed compact set, on which the derivatives of the data are bounded
-uniformly in `n`. The composition bound `TauCeti.exists_eLpNormWkp_succ_comp_le_of_norm_le`, whose
-constant depends on the composed map only through such a bound, bounds the frozen coefficients
-`A n z = J n z (u n z)` and `f n z = η n z (u n z)` in `W^{m+1,p}` on a smaller set `W₁`. The
-interior estimate of order `m + 1` for `∂ₛu + A ∂ₜu = f`
-(`TauCeti.exists_eLpNormWkp_succ_le_of_isWeakCauchyRiemannOn`, which is
-`TauCeti.crInteriorEstimate` with `S = 0` and `q = p`, read on a Euclidean model of `V`), whose
-constant depends on the coefficient only through a bound for its norm, then bounds the `u n` in
-`W^{m+2,p}` on every `U` with compact closure in `W₁`.
+{name}`TauCeti.memWkpLoc_of_isWeakCauchyRiemannOn`. If the $`u n` are bounded in $`W^{m+1,p}` on a
+set $`W` with compact closure in $`\Omega`, with $`m + 1 \le \mathcal{l}`, then so are the graphs
+$`z \mapsto (z, u n z)`, whose values over $`W` lie in a fixed compact set, on which the derivatives
+of the data are bounded uniformly in $`n`. The composition bound
+{name}`TauCeti.exists_eLpNormWkp_succ_comp_le_of_norm_le`, whose constant depends on the composed
+map only through such a bound, bounds the frozen coefficients $`A(n, z) = J(n, z, u(n, z))` and
+$`f(n, z) = \eta(n, z, u(n, z))` in $`W^{m+1,p}` on a smaller set $`W_1`. The interior estimate of
+order $`m + 1` for $`\partial_s u + A\, \partial_t u = f`
+({forward}`TauCeti.exists_eLpNormWkp_succ_le_of_isWeakCauchyRiemannOn`, which is
+{name}`TauCeti.crInteriorEstimate` with $`S = 0` and $`q = p`, read on a Euclidean model of $`V`),
+whose constant depends on the coefficient only through a bound for its norm, then bounds the $`u n`
+in $`W^{m+2,p}` on every $`U` with compact closure in $`W_1`.
 
-For compactness, `C^ℓ` convergence of the data bounds their derivatives on compact sets uniformly
-in `n` (`TauCeti.exists_forall_norm_iteratedFDeriv_le_of_tendstoLocallyUniformly`), so the
-uniform estimate applies.
-The bounds in `W^{ℓ+1,p}` are bounds in the spaces `TauCeti.Wkp`
-(`TauCeti.exists_wkp_norm_le_eLpNormWkp`), and Rellich's theorem with classical derivatives
-(`Module.Basis.exists_subseq_memWkpLoc_tendstoLocallyUniformlyOn_iteratedFDeriv`) gives a
-subsequence converging in `C^ℓ` on compact subsets. Each `u n` is `C^ℓ` by
-`TauCeti.contDiffOn_of_isWeakCauchyRiemannOn` and solves its equation pointwise
-(`TauCeti.isWeakCauchyRiemannOn_iff_of_contDiffOn`); for `ℓ ≥ 1` the pointwise equations pass to
-the limit.
+For compactness, $`C^{\mathcal{l}}` convergence of the data bounds their derivatives on compact sets
+uniformly in $`n` ({name}`TauCeti.exists_forall_norm_iteratedFDeriv_le_of_tendstoLocallyUniformly`),
+so the uniform estimate applies. The bounds in $`W^{\mathcal{l}+1,p}` are bounds in the spaces
+{name}`TauCeti.Wkp` ({name}`TauCeti.exists_wkp_norm_le_eLpNormWkp`), and Rellich's theorem with
+classical derivatives
+({name}`Module.Basis.exists_subseq_memWkpLoc_tendstoLocallyUniformlyOn_iteratedFDeriv`) gives a
+subsequence converging in $`C^{\mathcal{l}}` on compact subsets. Each $`u n` is $`C^{\mathcal{l}}`
+by {name}`TauCeti.contDiffOn_of_isWeakCauchyRiemannOn` and solves its equation pointwise
+({name}`TauCeti.isWeakCauchyRiemannOn_iff_of_contDiffOn`); for $`\mathcal{l} \ge 1` the pointwise
+equations pass to the limit.
 
-For smooth data, every subsequence has, for each `ℓ`, a further subsequence converging in `C^ℓ`,
-so a diagonal extraction
-(`IsOpen.exists_strictMono_forall_tendstoLocallyUniformlyOn_iteratedFDeriv`) gives one subsequence
-converging in every order to a smooth map. It solves the limiting equation because it agrees on
-`Ω` with the limit given by the case `ℓ = 1` along a further subsequence.
+For smooth data, every subsequence has, for each $`\mathcal{l}`, a further subsequence converging in
+$`C^{\mathcal{l}}`, so a diagonal extraction
+({name}`IsOpen.exists_strictMono_forall_tendstoLocallyUniformlyOn_iteratedFDeriv`) gives one
+subsequence converging in every order to a smooth map. It solves the limiting equation because it
+agrees on $`\Omega` with the limit given by the case $`\mathcal{l} = 1` along a further subsequence.
 
-Under gradient bounds each `u n` is `C¹` on `Ω`, so its classical derivative is a weak
-derivative, and a pointwise bound on compact sets bounds it in `Lᵖ` on sets of finite measure.
+Under gradient bounds each $`u n` is $`C^1` on $`\Omega`, so its classical derivative is a weak
+derivative, and a pointwise bound on compact sets bounds it in $`L^p` on sets of finite measure.
 
 ## Main results
 
-* `TauCeti.exists_eLpNormWkp_succ_le_of_isWeakCauchyRiemannOn`: the interior estimates for the
-  linear equation `∂ₛu + A ∂ₜu = f` on a finite-dimensional normed space, uniform in bounded sets
-  of coefficients.
-* `TauCeti.exists_eLpNormWkp_le_of_isWeakCauchyRiemannOn`: uniform `W^{ℓ+1,p}` estimates for
-  sequences of solutions with `C^ℓ`-bounded data.
-* `TauCeti.exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn`: a subsequence
-  converges in `C^ℓ` on compact subsets to a solution of the limiting equation.
-* `forall_le_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_tendstoLocallyUniformlyOn`:
+* {forward}`TauCeti.exists_eLpNormWkp_succ_le_of_isWeakCauchyRiemannOn`: the interior estimates for
+  the linear equation $`\partial_s u + A\, \partial_t u = f` on a finite-dimensional normed space,
+  uniform in bounded sets of coefficients.
+* {forward}`TauCeti.exists_eLpNormWkp_le_of_isWeakCauchyRiemannOn`: uniform $`W^{\mathcal{l}+1,p}`
+  estimates for sequences of solutions with $`C^{\mathcal{l}}`-bounded data.
+* {forward}`TauCeti.exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn`: a subsequence
+  converges in $`C^{\mathcal{l}}` on compact subsets to a solution of the limiting equation.
+* {forward (full := TauCeti.forall_le_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_tendstoLocallyUniformlyOn)}`forall_le_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_tendstoLocallyUniformlyOn`:
   when a locally uniform limit is given, the Sobolev bounds and derivative convergence hold for the
-  full sequence, and the limit is a `C^ℓ` solution of the limiting equation.
-* `TauCeti.forall_le_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_contDiffOn`: the same
-  conclusions for data that are only `C^ℓ` on an open product `S ×ˢ T`, read through cutoffs `c`
-  and `d` that are the identity on `Ω` and on a compact set containing the values.
-* `TauCeti.exists_subseq_forall_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn`: for smooth
-  data converging in `C^∞`, a subsequence converges in `C^∞` on compact subsets to a smooth
-  solution of the limiting equation.
-* `exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_norm_fderiv_le` and
-  `exists_subseq_forall_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_norm_fderiv_le`:
+  full sequence, and the limit is a $`C^{\mathcal{l}}` solution of the limiting equation.
+* {forward}`TauCeti.forall_le_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_contDiffOn`: the
+  same conclusions for data that are only $`C^{\mathcal{l}}` on an open product
+  {forward_lean}`S ×ˢ T`, read through cutoffs $`c` and $`d` that are the identity on $`\Omega` and
+  on a compact set containing the values.
+* {forward}`TauCeti.exists_subseq_forall_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn`: for
+  smooth data converging in $`C^{\infty}`, a subsequence converges in $`C^{\infty}` on compact
+  subsets to a smooth solution of the limiting equation.
+* {forward (full := TauCeti.exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_norm_fderiv_le)}`exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_norm_fderiv_le`
+  and
+  {forward (full := TauCeti.exists_subseq_forall_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_norm_fderiv_le)}`exists_subseq_forall_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_norm_fderiv_le`:
   the same conclusions under pointwise gradient bounds on compact sets.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Theorem 4.1.1 and Appendix B.4 (Theorems B.4.1 and B.4.2 and Remark B.4.3).
 -/
 
@@ -130,12 +143,14 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 
 /-! ### The linear equation -/
 
-/-- **Interior estimates for `∂ₛu + A ∂ₜu = f`.** Let `V` be a finite-dimensional real normed
-space, `p > 2` finite and `k : ℕ`, and let `U` have compact closure contained in `Ω`. For every `M`
-there is a constant `C` such that every weak solution `u` on `Ω` of `∂ₛu + A ∂ₜu = f` with
-`A² = -1`, `‖A‖_{W^{max k 1, p}(Ω)} ≤ M` and `f ∈ W^{k,p}_loc(Ω)` satisfies
-`‖u‖_{W^{k+1,p}(U)} ≤ C (‖f‖_{W^{k,p}(Ω)} + ‖u‖_{Lᵖ(Ω)})`. This is `TauCeti.crInteriorEstimate`
-with `S = 0` and `q = p`, applied on a Euclidean model of `V`. -/
+/-- *Interior estimates for $`\partial_s u + A\, \partial_t u = f`.* Let {lean}`V` be a
+finite-dimensional real normed space, $`p > 2` finite and $`k : \mathbb{N}`, and let {lean}`U` have
+compact closure contained in {lean}`Ω`. For every {lean}`M` there is a constant $`C` such that every
+weak solution $`u` on {lean}`Ω` of $`\partial_s u + A\, \partial_t u = f` with $`A^2 = -1`,
+$`\|A\|_{W^{\max(k, 1), p}(\Omega)} \le M` and $`f \in W^{k,p}_{\mathrm{loc}}(\Omega)` satisfies
+$`\|u\|_{W^{k+1,p}(U)} \le C (\|f\|_{W^{k,p}(\Omega)} + \|u\|_{L^p(\Omega)})`. This is
+{name}`TauCeti.crInteriorEstimate` with $`S = 0` and $`q = p`, applied on a Euclidean model of
+{lean}`V`. -/
 theorem exists_eLpNormWkp_succ_le_of_isWeakCauchyRiemannOn {p : ℝ≥0} (hp : 2 < p) (k : ℕ)
     {U : Set ℂ} (hUc : IsCompact (closure U)) (hUΩ : closure U ⊆ Ω) (M : ℝ≥0) :
     ∃ C : ℝ≥0, ∀ (A : ℂ → V →L[ℝ] V) (f u : ℂ → V),
@@ -189,9 +204,9 @@ theorem exists_eLpNormWkp_succ_le_of_isWeakCauchyRiemannOn {p : ℝ≥0} (hp : 2
 
 /-! ### Uniform estimates -/
 
-/-- The step of the uniform estimates: bounds for the `u n` in `W^{m+1,p}` on every set with
-compact closure in `Ω` give bounds in `W^{m+2,p}`, for data of class `C^{m+1}` whose derivatives
-of orders at most `m + 1` are bounded on compact sets uniformly in `n`. -/
+/-- The step of the uniform estimates: bounds for the $`u n` in $`W^{m+1,p}` on every set with
+compact closure in {lean}`Ω` give bounds in $`W^{m+2,p}`, for data of class $`C^{m+1}` whose
+derivatives of orders at most $`m + 1` are bounded on compact sets uniformly in $`n`. -/
 private theorem exists_eLpNormWkp_add_two_le {p : ℝ≥0} (hp : 2 < p) {m : ℕ}
     {J : ℕ → ℂ → V → V →L[ℝ] V} {η : ℕ → ℂ → V → V} {u : ℕ → ℂ → V}
     (hJ : ∀ n, ContDiff ℝ (m + 1) (fun x : ℂ × V => J n x.1 x.2))
@@ -249,8 +264,9 @@ private theorem exists_eLpNormWkp_add_two_le {p : ℝ≥0} (hp : 2 < p) {m : ℕ
   exact eLpNorm_le_eLpNormWkp.trans ((eLpNormWkp_mono_set hW₁le).trans (hR n))
 
 omit [FiniteDimensional ℝ V] in
-/-- The base of the uniform estimates: images of compact sets in one compact set and bounds for
-the weak derivatives in `Lᵖ` give bounds in `W^{1,p}(U)` for `U` with compact closure in `Ω`. -/
+/-- The base of the uniform estimates: images of compact sets in one compact set and bounds for the
+weak derivatives in $`L^p` give bounds in $`W^{1,p}(U)` for {lean}`U` with compact closure in
+{lean}`Ω`. -/
 private theorem exists_eLpNormWkp_one_le {p : ℝ≥0∞} {u : ℕ → ℂ → V}
     (hu : ∀ n, ContinuousOn (u n) Ω)
     (hK : ∀ K ⊆ (Ω : Set ℂ), IsCompact K → ∃ K' : Set V, IsCompact K' ∧ ∀ n, MapsTo (u n) K K')
@@ -274,15 +290,16 @@ private theorem exists_eLpNormWkp_one_le {p : ℝ≥0∞} {u : ℕ → ℂ → V
     ((ae_restrict_mem W.isOpen.measurableSet).mono
       fun z hz => hr _ (hK'u n (subset_closure hz)))) hDc
 
-/-- **Uniform estimates for the nonlinear Cauchy–Riemann equation** (McDuff–Salamon,
-Theorem B.4.2 and Remark B.4.3, planar interior case). Let `2 < p < ∞` and `ℓ : ℕ`. Let
-`J n : ℂ → V → End V` and `η n : ℂ → V → V` be of class `C^ℓ` jointly in `(z, x)`, with
-derivatives of orders at most `ℓ` bounded on each compact set uniformly in `n`, and let `u n` be
-weak solutions of `∂ₛu + J n (z, u) ∂ₜu = η n (z, u)` on `Ω` with `J n (z, u n z)² = -1` almost
-everywhere. Suppose that the images under the `u n` of each compact `K ⊆ Ω` lie in one compact
-set, and that on each open `W` with compact closure in `Ω` the weak derivatives of the `u n` are
-bounded in `Lᵖ(W)`. Then on every `U` with compact closure in `Ω` the `u n` are bounded in
-`W^{ℓ+1,p}(U)`. -/
+/-- *Uniform estimates for the nonlinear Cauchy–Riemann equation* (McDuff–Salamon, Theorem B.4.2 and
+Remark B.4.3, planar interior case). Let $`2 < p < \infty` and $`\mathcal{l} : \mathbb{N}`. Let
+$`J n : \mathbb{C} \to V \to \operatorname{End} V` and $`\eta n : \mathbb{C} \to V \to V` be of
+class $`C^{\mathcal{l}}` jointly in $`(z, x)`, with derivatives of orders at most {lean}`ℓ` bounded
+on each compact set uniformly in $`n`, and let $`u n` be weak solutions of
+$`\partial_s u + J n(z, u)\, \partial_t u = \eta n(z, u)` on {lean}`Ω` with $`J n (z, u n z)^2 = -1`
+almost everywhere. Suppose that the images under the $`u n` of each compact $`K \subseteq \Omega`
+lie in one compact set, and that on each open $`W` with compact closure in {lean}`Ω` the weak
+derivatives of the $`u n` are bounded in $`L^p(W)`. Then on every {lean}`U` with compact closure in
+{lean}`Ω` the $`u n` are bounded in $`W^{\mathcal{l}+1,p}(U)`. -/
 theorem exists_eLpNormWkp_le_of_isWeakCauchyRiemannOn {p : ℝ≥0∞} (hp : 2 < p) (hp' : p ≠ ⊤)
     {ℓ : ℕ} {J : ℕ → ℂ → V → V →L[ℝ] V} {η : ℕ → ℂ → V → V} {u : ℕ → ℂ → V}
     (hJ : ∀ n, ContDiff ℝ ℓ (fun x : ℂ × V => J n x.1 x.2))
@@ -318,8 +335,9 @@ theorem exists_eLpNormWkp_le_of_isWeakCauchyRiemannOn {p : ℝ≥0∞} (hp : 2 <
 /-! ### Compactness -/
 
 omit [FiniteDimensional ℝ V] in
-/-- If the derivatives of order `0` of continuous maps `g n` converge locally uniformly to those
-of `g₀`, then `g₀` is continuous and `g (φ n) → g₀` locally uniformly along every `φ → ∞`. -/
+/-- If the derivatives of order $`0` of continuous maps $`g n` converge locally uniformly to those
+of {lean}`g₀`, then {lean}`g₀` is continuous and $`g(\varphi(n)) \to g_0` locally uniformly along
+every $`\varphi \to \infty`. -/
 private theorem continuous_and_tendstoLocallyUniformly_comp {G : Type*} [NormedAddCommGroup G]
     [NormedSpace ℝ G] {g : ℕ → ℂ × V → G} {g₀ : ℂ × V → G} (hg : ∀ n, Continuous (g n))
     (h : TendstoLocallyUniformly (fun n => iteratedFDeriv ℝ 0 (g n)) (iteratedFDeriv ℝ 0 g₀)
@@ -329,10 +347,10 @@ private theorem continuous_and_tendstoLocallyUniformly_comp {G : Type*} [NormedA
     (tendstoLocallyUniformlyOn_univ.2 h))
   exact ⟨h0.continuous (.of_forall hg), h0.comp_tendsto hφ⟩
 
-/-- **Passage to the limit in the equation.** If `C¹` solutions `u n` of the equations for
-`(J n, η n)` converge pointwise on `Ω` with their derivatives to a `C¹` map `v`, and the frozen
-coefficients converge pointwise to those of `(J, η)` along `v`, then `v` solves the equation for
-`(J, η)`. -/
+/-- *Passage to the limit in the equation.* If $`C^1` solutions $`u n` of the equations for
+$`(J n, \eta n)` converge pointwise on {lean}`Ω` with their derivatives to a $`C^1` map {lean}`v`,
+and the frozen coefficients converge pointwise to those of $`(J, \eta)` along {lean}`v`, then
+{lean}`v` solves the equation for $`(J, \eta)`. -/
 private theorem isWeakCauchyRiemannOn_of_tendsto {p : ℝ≥0∞} {J : ℕ → ℂ → V → V →L[ℝ] V}
     {η : ℕ → ℂ → V → V} {J₀ : ℂ → V → V →L[ℝ] V} {η₀ : ℂ → V → V} {u : ℕ → ℂ → V}
     {v : ℂ → V} (hu : ∀ n, ContDiffOn ℝ 1 (u n) Ω)
@@ -351,9 +369,10 @@ private theorem isWeakCauchyRiemannOn_of_tendsto {p : ℝ≥0∞} {J : ℕ → �
     _).comp ((hJ z hz).prodMk_nhds (hD z hz I)))).congr fun n => ?_) (hη z hz)
   exact heq n
 
-/-- The compactness part for a finite exponent: under the hypotheses of the uniform estimates,
-with data bounded in `C^ℓ` on compact sets, a subsequence of the `u n` converges in `C^ℓ` on
-compact subsets of `Ω` to a map of class `C^ℓ` on `Ω`, by Rellich's theorem. -/
+/-- The compactness part for a finite exponent: under the hypotheses of the uniform estimates, with
+data bounded in $`C^{\mathcal{l}}` on compact sets, a subsequence of the $`u n` converges in
+$`C^{\mathcal{l}}` on compact subsets of {lean}`Ω` to a map of class $`C^{\mathcal{l}}` on
+{lean}`Ω`, by Rellich's theorem. -/
 private theorem exists_subseq_tendstoLocallyUniformlyOn_iteratedFDeriv {p : ℝ≥0∞} (hp : 2 < p)
     (hp' : p ≠ ⊤) {ℓ : ℕ} {J : ℕ → ℂ → V → V →L[ℝ] V} {η : ℕ → ℂ → V → V} {u : ℕ → ℂ → V}
     (hJ : ∀ n, ContDiff ℝ ℓ (fun x : ℂ × V => J n x.1 x.2))
@@ -377,15 +396,17 @@ private theorem exists_subseq_tendstoLocallyUniformlyOn_iteratedFDeriv {p : ℝ�
         hK hd hWc hWΩ).elim fun _ hR => (Module.finBasis ℝ V).exists_forall_wkp_repr_le i hR
   exact ⟨φ, v, hφ, hv, hconv u (fun n => (hu n).continuousOn) fun n => .rfl⟩
 
-/-- **Compactness for the nonlinear Cauchy–Riemann equation** (McDuff–Salamon, Theorem B.4.2
-and Remark B.4.3, planar interior case). Let `p > 2`, possibly `p = ∞`, and `ℓ ≥ 1`. Let `J n`
-and `η n` be of class `C^ℓ` jointly in `(z, x)`, converging to `J₀` and `η₀` in `C^ℓ` on compact
-subsets of `ℂ × V`: their derivatives of orders at most `ℓ` converge locally uniformly. Let `u n`
-be weak solutions on `Ω` of `∂ₛu + J n (z, u) ∂ₜu = η n (z, u)` with `J n (z, u n z)² = -1`
-almost everywhere, such that the images under the `u n` of each compact `K ⊆ Ω` lie in one
-compact set and, on each open `W` with compact closure in `Ω`, their weak derivatives are bounded
-in `Lᵖ(W)`. Then a subsequence `u (φ n)` converges in `C^ℓ` on compact subsets of `Ω` to a map
-`v`, of class `C^ℓ` on `Ω`, that solves the limiting equation `∂ₛv + J₀ (z, v) ∂ₜv = η₀ (z, v)`.
+/-- *Compactness for the nonlinear Cauchy–Riemann equation* (McDuff–Salamon, Theorem B.4.2 and
+Remark B.4.3, planar interior case). Let $`p > 2`, possibly $`p = \infty`, and $`\mathcal{l} \ge 1`.
+Let $`J n` and $`\eta n` be of class $`C^{\mathcal{l}}` jointly in $`(z, x)`, converging to
+{lean}`J₀` and {lean}`η₀` in $`C^{\mathcal{l}}` on compact subsets of $`\mathbb{C} \times V`: their
+derivatives of orders at most {lean}`ℓ` converge locally uniformly. Let $`u n` be weak solutions on
+{lean}`Ω` of $`\partial_s u + J n(z, u)\, \partial_t u = \eta n(z, u)` with $`J n (z, u n z)^2 = -1`
+almost everywhere, such that the images under the $`u n` of each compact $`K \subseteq \Omega` lie
+in one compact set and, on each open $`W` with compact closure in {lean}`Ω`, their weak derivatives
+are bounded in $`L^p(W)`. Then a subsequence $`u(\varphi(n))` converges in $`C^{\mathcal{l}}` on
+compact subsets of {lean}`Ω` to a map $`v`, of class $`C^{\mathcal{l}}` on {lean}`Ω`, that solves
+the limiting equation $`\partial_s v + J_0(z, v)\, \partial_t v = \eta_0(z, v)`.
 -/
 theorem exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn {p : ℝ≥0∞}
     (hp : 2 < p) {ℓ : ℕ} (hℓ : 1 ≤ ℓ) {J : ℕ → ℂ → V → V →L[ℝ] V}
@@ -446,15 +467,17 @@ theorem exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn {p : �
   simpa [Function.comp_def, iteratedFDeriv_one_apply] using
     ((continuous_eval_const (fun _ : Fin 1 => w)).tendsto _).comp ((hconv 1 hℓ).tendsto_at hz)
 
-/-- **Smooth compactness for the nonlinear Cauchy–Riemann equation** (McDuff–Salamon, Theorem
-B.4.2 and Remark B.4.3, planar interior case, for smooth data). Let `p > 2`, possibly `p = ∞`. Let
-`J n` and `η n` be smooth jointly in `(z, x)`, converging to `J₀` and `η₀` in `C^∞` on compact
-subsets of `ℂ × V`: their derivatives of every order converge locally uniformly. Let `u n` be weak
-solutions on `Ω` of `∂ₛu + J n (z, u) ∂ₜu = η n (z, u)` with `J n (z, u n z)² = -1` almost
-everywhere, such that the images under the `u n` of each compact `K ⊆ Ω` lie in one compact set
-and, on each open `W` with compact closure in `Ω`, their weak derivatives are bounded in `Lᵖ(W)`.
-Then a subsequence `u (φ n)` converges in `C^∞` on compact subsets of `Ω` to a map `v`, smooth on
-`Ω`, that solves the limiting equation `∂ₛv + J₀ (z, v) ∂ₜv = η₀ (z, v)`. -/
+/-- *Smooth compactness for the nonlinear Cauchy–Riemann equation* (McDuff–Salamon, Theorem B.4.2
+and Remark B.4.3, planar interior case, for smooth data). Let $`p > 2`, possibly $`p = \infty`. Let
+$`J n` and $`\eta n` be smooth jointly in $`(z, x)`, converging to {lean}`J₀` and {lean}`η₀` in
+$`C^{\infty}` on compact subsets of $`\mathbb{C} \times V`: their derivatives of every order
+converge locally uniformly. Let $`u n` be weak solutions on {lean}`Ω` of
+$`\partial_s u + J n(z, u)\, \partial_t u = \eta n(z, u)` with $`J n (z, u n z)^2 = -1` almost
+everywhere, such that the images under the $`u n` of each compact $`K \subseteq \Omega` lie in one
+compact set and, on each open $`W` with compact closure in {lean}`Ω`, their weak derivatives are
+bounded in $`L^p(W)`. Then a subsequence $`u(\varphi(n))` converges in $`C^{\infty}` on compact
+subsets of {lean}`Ω` to a map $`v`, smooth on {lean}`Ω`, that solves the limiting equation
+$`\partial_s v + J_0(z, v)\, \partial_t v = \eta_0(z, v)`. -/
 theorem exists_subseq_forall_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn {p : ℝ≥0∞}
     (hp : 2 < p) {J : ℕ → ℂ → V → V →L[ℝ] V} {η : ℕ → ℂ → V → V} {J₀ : ℂ → V → V →L[ℝ] V}
     {η₀ : ℂ → V → V} {u : ℕ → ℂ → V}
@@ -498,13 +521,15 @@ theorem exists_subseq_forall_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn 
       hψ'.tendsto_atTop).tendsto_at hz)
   exact ⟨σ, v, hσ, hv, hw.congr hvw, hconv⟩
 
-/-- **Compactness for the nonlinear Cauchy–Riemann equation, any order** (McDuff–Salamon, Theorem
-B.4.2 and Remark B.4.3, planar interior case). For `1 ≤ ℓ ≤ ∞` and data of class `C^ℓ` converging
-in `C^ℓ` on compact subsets of `ℂ × V`, a subsequence of the solutions converges in `C^ℓ` on compact
-subsets of `Ω` to a solution of the limiting equation of class `C^ℓ` on `Ω`. This combines
-`TauCeti.exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn` for finite `ℓ` and
-`TauCeti.exists_subseq_forall_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn` for `ℓ = ∞`,
-with the orders `k ≤ ℓ` read in `ℕ∞`. -/
+/-- *Compactness for the nonlinear Cauchy–Riemann equation, any order* (McDuff–Salamon, Theorem
+B.4.2 and Remark B.4.3, planar interior case). For $`1 \le \mathcal{l} \le \infty` and data of class
+$`C^{\mathcal{l}}` converging in $`C^{\mathcal{l}}` on compact subsets of $`\mathbb{C} \times V`, a
+subsequence of the solutions converges in $`C^{\mathcal{l}}` on compact subsets of {lean}`Ω` to a
+solution of the limiting equation of class $`C^{\mathcal{l}}` on {lean}`Ω`. This combines
+{name}`TauCeti.exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn` for finite
+{lean}`ℓ` and
+{name}`TauCeti.exists_subseq_forall_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn` for
+$`\mathcal{l} = \infty`, with the orders $`k \le \mathcal{l}` read in {lean}`ℕ∞`. -/
 theorem exists_subseq_forall_le_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn {p : ℝ≥0∞}
     (hp : 2 < p) {ℓ : ℕ∞} (hℓ : 1 ≤ ℓ) {J : ℕ → ℂ → V → V →L[ℝ] V} {η : ℕ → ℂ → V → V}
     {J₀ : ℂ → V → V →L[ℝ] V} {η₀ : ℂ → V → V} {u : ℕ → ℂ → V}
@@ -540,11 +565,11 @@ theorem exists_subseq_forall_le_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemann
 /-! ### Gradient bounds -/
 
 omit [FiniteDimensional ℝ V] in
-/-- **Gradient bounds bound the weak derivatives in `Lᵖ`.** If the maps `u n` are `C¹` on `Ω` and
-their classical derivatives are bounded on each compact subset of `Ω` uniformly in `n`, then on each
-open `W` with compact closure in `Ω` the `u n` have weak derivatives bounded in `Lᵖ(W)` uniformly
-in `n`, namely their classical derivatives. This is the derivative hypothesis of the compactness
-theorems above. -/
+/-- *Gradient bounds bound the weak derivatives in $`L^p`.* If the maps $`u n` are $`C^1` on
+{lean}`Ω` and their classical derivatives are bounded on each compact subset of {lean}`Ω` uniformly
+in $`n`, then on each open {lean}`W` with compact closure in {lean}`Ω` the $`u n` have weak
+derivatives bounded in $`L^p(W)` uniformly in $`n`, namely their classical derivatives. This is the
+derivative hypothesis of the compactness theorems above. -/
 theorem exists_forall_hasWeakFDerivOn_eLpNorm_le_of_norm_fderiv_le [CompleteSpace V] {p : ℝ≥0∞}
     {u : ℕ → ℂ → V}
     (hu : ∀ n, ContDiffOn ℝ 1 (u n) Ω)
@@ -561,10 +586,11 @@ theorem exists_forall_hasWeakFDerivOn_eLpNorm_le_of_norm_fderiv_le [CompleteSpac
       W.isOpen.measurableSet)
     ((ae_restrict_mem W.isOpen.measurableSet).mono fun z hz => hC n z (subset_closure hz))⟩⟩
 
-/-- **`C^ℓ` compactness under gradient bounds.** The compactness theorem
-`TauCeti.exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn` for `ℓ ≥ 1` and data
-converging in `C^ℓ`, with the `Lᵖ` bound on the weak derivatives replaced by a bound on `‖du n‖` on
-each compact `K ⊆ Ω`, uniform in `n`. -/
+/-- *$`C^{\mathcal{l}}` compactness under gradient bounds.* The compactness theorem
+{name}`TauCeti.exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn` for
+$`\mathcal{l} \ge 1` and data converging in $`C^{\mathcal{l}}`, with the $`L^p` bound on the weak
+derivatives replaced by a bound on $`\|du n\|` on each compact $`K \subseteq \Omega`, uniform in
+$`n`. -/
 theorem exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_norm_fderiv_le
     {p : ℝ≥0∞} (hp : 2 < p) {ℓ : ℕ} (hℓ : 1 ≤ ℓ) {J : ℕ → ℂ → V → V →L[ℝ] V}
     {η : ℕ → ℂ → V → V} {J₀ : ℂ → V → V →L[ℝ] V} {η₀ : ℂ → V → V} {u : ℕ → ℂ → V}
@@ -590,14 +616,16 @@ theorem exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_norm
         (hη n).contDiffOn (fun _ _ => mem_univ _) (hJ2 n) (hu n)).of_le
         (by exact_mod_cast hℓ)) hC)
 
-/-- **Full-sequence convergence to a given limit.** Let `2 < p < ∞` and `1 ≤ ℓ`, let the data
-`J n`, `η n` be `C^ℓ` and converge in `C^ℓ` to `J₀`, `η₀`, and let the solutions `u n` of
-`∂ₛu + J n ∂ₜu = η n` on `Ω` stay in compact sets over compact subsets of `Ω` and have weak
-derivatives uniformly bounded in `Lᵖ` on relatively compact open subsets. If the `u n` converge
-locally uniformly on `Ω` to `v`, then the whole sequence is bounded in `W^(ℓ+1,p)` on every set
-with compact closure in `Ω`, `v` is `C^ℓ` on `Ω` and solves the limiting equation
-`∂ₛv + J₀ ∂ₜv = η₀`, and the derivatives of the `u n` through order `ℓ` converge locally
-uniformly on `Ω` to those of `v`. -/
+/-- *Full-sequence convergence to a given limit.* Let $`2 < p < \infty` and $`1 \le \mathcal{l}`,
+let the data $`J n`, $`\eta n` be $`C^{\mathcal{l}}` and converge in $`C^{\mathcal{l}}` to
+{lean}`J₀`, {lean}`η₀`, and let the solutions $`u n` of
+$`\partial_s u + J n\, \partial_t u = \eta n` on {lean}`Ω` stay in compact sets over compact subsets
+of {lean}`Ω` and have weak derivatives uniformly bounded in $`L^p` on relatively compact open
+subsets. If the $`u n` converge locally uniformly on {lean}`Ω` to {lean}`v`, then the whole sequence
+is bounded in $`W^{\mathcal{l}+1,p}` on every set with compact closure in {lean}`Ω`, {lean}`v` is
+$`C^{\mathcal{l}}` on {lean}`Ω` and solves the limiting equation
+$`\partial_s v + J_0\, \partial_t v = \eta_0`, and the derivatives of the $`u n` through order
+{lean}`ℓ` converge locally uniformly on {lean}`Ω` to those of {lean}`v`. -/
 theorem forall_le_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_tendstoLocallyUniformlyOn
     {Ω : Opens ℂ} {p : ℝ≥0∞} (hp : 2 < p) (hp' : p ≠ ⊤) {ℓ : ℕ} (hℓ : 1 ≤ ℓ)
     {J : ℕ → ℂ → V → V →L[ℝ] V} {η : ℕ → ℂ → V → V}
@@ -650,16 +678,18 @@ theorem forall_le_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_tendstoL
   exact ⟨hv, hvsol, fun k hk ↦ tendstoLocallyUniformlyOn_of_forall_exists_subseq
     Ω.isOpen.isLocallyClosed fun ψ hψ ↦ (hsub ψ hψ).imp fun _ h ↦ ⟨h.1, h.2.2.2 k hk⟩⟩
 
-/-- **Full-sequence convergence for data on an open product.** This is
-`forall_le_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_tendstoLocallyUniformlyOn` for
-data `F n`, `G n` that are `C^ℓ` only on an open product `S ×ˢ T` and converge in `C^ℓ` there to
-`F₀`, `G₀`, with `F n z (u n z)` almost everywhere a complex structure on `Ω`. The solutions
-`u n` take values in a compact `K` over `Ω`, and on each open set with compact closure in `Ω` the
-weak derivatives of the `u n` are bounded in `Lᵖ` uniformly in `n`. `C^ℓ` maps `c : ℂ → S` and
-`d : V → T` that are the identity on `Ω` and on `K` extend the data to all of `ℂ × V` without
-changing the equations on `Ω`. The conclusions are those of the global-data version: uniform
-`W^(ℓ+1,p)` bounds on sets with compact closure in `Ω`, `C^ℓ` regularity of `v` and the limiting
-equation on `Ω`, and locally uniform convergence on `Ω` of the derivatives through order `ℓ`. -/
+/-- *Full-sequence convergence for data on an open product.* This is
+{name}`forall_le_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_tendstoLocallyUniformlyOn`
+for data $`F n`, $`G n` that are $`C^{\mathcal{l}}` only on an open product {lean}`S ×ˢ T` and
+converge in $`C^{\mathcal{l}}` there to {lean}`F₀`, {lean}`G₀`, with $`F(n, z, u(n, z))` almost
+everywhere a complex structure on {lean}`Ω`. The solutions $`u n` take values in a compact {lean}`K`
+over {lean}`Ω`, and on each open set with compact closure in {lean}`Ω` the weak derivatives of the
+$`u n` are bounded in $`L^p` uniformly in $`n`. $`C^{\mathcal{l}}` maps $`c : \mathbb{C} \to S` and
+$`d : V \to T` that are the identity on {lean}`Ω` and on {lean}`K` extend the data to all of
+$`\mathbb{C} \times V` without changing the equations on {lean}`Ω`. The conclusions are those of the
+global-data version: uniform $`W^{\mathcal{l}+1,p}` bounds on sets with compact closure in
+{lean}`Ω`, $`C^{\mathcal{l}}` regularity of {lean}`v` and the limiting equation on {lean}`Ω`, and
+locally uniform convergence on {lean}`Ω` of the derivatives through order {lean}`ℓ`. -/
 theorem forall_le_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_contDiffOn
     {p : ℝ≥0∞} (hp : 2 < p) (hp' : p ≠ ⊤) {ℓ : ℕ} (hℓ : 1 ≤ ℓ)
     {S : Set ℂ} (hS : IsOpen S) {T : Set V} (hT : IsOpen T)
@@ -716,20 +746,22 @@ theorem forall_le_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_contDiff
   exact ⟨hBd, hv, (isWeakCauchyRiemannOn_comp_eqOn_id_iff hcId
     fun _ hz ↦ hdId (hvK hz)).1 hvsol, ht⟩
 
-/-- **Compactness under gradient bounds** (McDuff–Salamon, Theorem 4.1.1, planar case). Let
-`p > 2`, possibly `p = ∞`. Let `J n` and `η n` be smooth jointly in `(z, x)`, converging to `J₀`
-and `η₀` in `C^∞` on compact subsets of `ℂ × V`; fixed data `J` and `η` are the constant sequences,
-by `TauCeti.tendstoLocallyUniformly_const`. Let `u n` be weak solutions on `Ω` of
-`∂ₛu + J n (z, u) ∂ₜu = η n (z, u)` with `J n (z, u n z)² = -1` almost everywhere, such that the
-images under the `u n` of each compact `K ⊆ Ω` lie in one compact set and `‖du n‖` is bounded on
-each compact `K ⊆ Ω` uniformly in `n`. Then a subsequence `u (φ n)` converges in `C^∞` on compact
-subsets of `Ω` to a map `v`, smooth on `Ω`, that solves the limiting equation
-`∂ₛv + J₀ (z, v) ∂ₜv = η₀ (z, v)`.
+/-- *Compactness under gradient bounds* (McDuff–Salamon, Theorem 4.1.1, planar case). Let $`p > 2`,
+possibly $`p = \infty`. Let $`J n` and $`\eta n` be smooth jointly in $`(z, x)`, converging to
+{lean}`J₀` and {lean}`η₀` in $`C^{\infty}` on compact subsets of $`\mathbb{C} \times V`; fixed data
+{lean}`J` and {lean}`η` are the constant sequences, by
+{name}`TauCeti.tendstoLocallyUniformly_const`. Let $`u n` be weak solutions on {lean}`Ω` of
+$`\partial_s u + J n(z, u)\, \partial_t u = \eta n(z, u)` with $`J n (z, u n z)^2 = -1` almost
+everywhere, such that the images under the $`u n` of each compact $`K \subseteq \Omega` lie in one
+compact set and $`\|du n\|` is bounded on each compact $`K \subseteq \Omega` uniformly in $`n`. Then
+a subsequence $`u(\varphi(n))` converges in $`C^{\infty}` on compact subsets of {lean}`Ω` to a map
+$`v`, smooth on {lean}`Ω`, that solves the limiting equation
+$`\partial_s v + J_0(z, v)\, \partial_t v = \eta_0(z, v)`.
 
-The image bound is needed: for `J = i` and `η = 0` on the unit disc, the constant solutions `m`
-satisfy the gradient bound, but their images lie in no fixed compact set
-(`TauCeti.Analysis.Complex.CauchyRiemann.Weak.Compactness.Checks`). The maps `z ↦ z / m` satisfy
-both bounds and converge with every derivative to the solution `0`. -/
+The image bound is needed: for $`J = i` and $`\eta = 0` on the unit disc, the constant solutions
+$`m` satisfy the gradient bound, but their images lie in no fixed compact set
+({module -checked}`TauCeti.Analysis.Complex.CauchyRiemann.Weak.Compactness.Checks`). The maps
+$`z \mapsto z / m` satisfy both bounds and converge with every derivative to the solution $`0`. -/
 theorem
     exists_subseq_forall_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_of_norm_fderiv_le
     {p : ℝ≥0∞} (hp : 2 < p) {J : ℕ → ℂ → V → V →L[ℝ] V} {η : ℕ → ℂ → V → V}

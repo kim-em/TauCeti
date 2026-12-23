@@ -7,48 +7,55 @@ module
 
 public import TauCeti.Analysis.Complex.Pick.Nevanlinna
 public import TauCeti.Analysis.CompletelyMonotone.Stieltjes.CompleteBernstein
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete Bernstein functions from a Nevanlinna representation off the positive half-axis
 
 A Nevanlinna representation
 
-`F(z) = c + b z + ∫ x, (1 + x z) / (x - z) ∂ρ`
+$`F(z) = c + b z + \int \frac{1 + x z}{x - z} \, d\rho(x)`
 
-with a finite measure `ρ` carried by `(-∞, 0]` restricts on `(0, ∞)` to a real function, and this
-file converts such data into complete-Bernstein representing data whenever that restriction is
-nonnegative.
+with a finite measure $`\rho` carried by $`(-\infty, 0]` restricts on $`(0, \infty)` to a real
+function, and this file converts such data into complete-Bernstein representing data whenever that
+restriction is nonnegative.
 
-Reflecting `ρ` to the finite measure `ν` on `ℝ≥0` obtained by pushing forward along `x ↦ -x`, the
-kernel becomes `(t y - 1) / (t + y) = t - (1 + t ^ 2) / (t + y)`, so the representation reads
+Reflecting $`\rho` to the finite measure $`\nu` on $`\mathbb{R}\ge0` obtained by pushing forward
+along $`x \mapsto -x`, the kernel becomes $`(t y - 1) / (t + y) = t - (1 + t^2) / (t + y)`, so the
+representation reads
 
-`f(t) = c + (b + ν(ℝ≥0)) t - (1 + t ^ 2) ∫ y, (t + y)⁻¹ ∂ν`.
+$`f(t) = c + (b + \nu(\mathbb{R}_{\ge 0})) t - (1 + t^2) \int (t + y)^{-1} \, d\nu(y)`.
 
-Nonnegativity of `f` on `(0, ∞)` bounds the Stieltjes transform `∫ y, (t + y)⁻¹ ∂ν` by an affine
-function of `t`, and letting `t` decrease to zero turns that bound into the finiteness of
-`∫ y, y⁻¹ ∂ν`, the pivot of the whole argument: it forbids an atom of `ν` at `0`, it makes the
-weighted measure `μ = (1 + y ^ 2) y⁻¹ ν` satisfy the Stieltjes weight condition, and it makes the
-constant `c - ∫ y, y⁻¹ ∂ν` nonnegative.  The pointwise identity
+Nonnegativity of $`f` on $`(0, \infty)` bounds the Stieltjes transform
+$`\int (t + y)^{-1} \, d\nu(y)` by an affine function of $`t`, and letting $`t` decrease to zero
+turns that bound into the finiteness of $`\int y^{-1} \, d\nu(y)`, the pivot of the whole argument:
+it forbids an atom of $`\nu` at $`0`, it makes the weighted measure $`\mu = (1 + y^2) y^{-1} \nu`
+satisfy the Stieltjes weight condition, and it makes the constant $`c - \int y^{-1} \, d\nu(y)`
+nonnegative. The pointwise identity
 
-`(1 + y ^ 2) y⁻¹ · t / (t + y) = y⁻¹ + t - (1 + t ^ 2) / (t + y)`  (`y > 0`)
+$`(1 + y^2) y^{-1} \cdot t / (t + y) = y^{-1} + t - (1 + t^2) / (t + y)`  ($`y > 0`)
 
-then rewrites the representation as `f(t) = (c - ∫ y, y⁻¹ ∂ν) + b t + ∫ y, t / (t + y) ∂μ`, which
-is the complete-Bernstein form.
+then rewrites the representation as
+$`f(t) = \left(c - \int y^{-1} \, d\nu(y)\right) + b t + \int \frac{t}{t + y} \, d\mu(y)`, which is
+the complete-Bernstein form.
 
 This is the half of the analytic characterization of complete Bernstein functions that starts from
 the Nevanlinna data; the converse, that a complete Bernstein function extends to a Pick function on
-the slit plane, is `TauCeti.IsCompleteBernsteinFunction.exists_analyticOnNhd_slitPlane`.
+the slit plane, is
+{name (scope := "TauCeti.Analysis.CompletelyMonotone.Stieltjes.Holomorphic")}`TauCeti.IsCompleteBernsteinFunction.exists_analyticOnNhd_slitPlane`.
 
 ## Main declarations
 
-* `TauCeti.exists_isCompleteBernsteinFunction_eqOn_of_eq_integral_reflected_nevanlinnaKernel`: the
-  reflected form of the conversion, for a measure on `ℝ≥0`.
-* `TauCeti.exists_isCompleteBernsteinFunction_eqOn_of_eq_integral_nevanlinnaKernel`: the
-  conversion, for Nevanlinna data on `ℝ` carried by `(-∞, 0]`.
+* {forward}`TauCeti.exists_isCompleteBernsteinFunction_eqOn_of_eq_integral_reflected_nevanlinnaKernel`:
+  the reflected form of the conversion, for a measure on $`\mathbb{R}\ge0`.
+* {forward}`TauCeti.exists_isCompleteBernsteinFunction_eqOn_of_eq_integral_nevanlinnaKernel`: the
+  conversion, for Nevanlinna data on $`\mathbb{R}` carried by $`(-\infty, 0]`.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*,
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_,
   de Gruyter, 2nd ed. (2012), Theorem 6.2.
 -/
 
@@ -62,21 +69,21 @@ open scoped ENNReal NNReal
 namespace TauCeti
 
 /-- The algebraic identity behind the conversion: the complete-Bernstein kernel weighted by the
-Stieltjes density `(1 + y ^ 2) / y` differs from the reflected Nevanlinna kernel by `y⁻¹`. -/
+Stieltjes density $`(1 + y^2) / y` differs from the reflected Nevanlinna kernel by $`y^{-1}`. -/
 private lemma one_add_sq_div_mul_div_add_eq (t : ℝ) {y : ℝ} (hy : y ≠ 0) (hty : t + y ≠ 0) :
     (1 + y ^ 2) / y * (t / (t + y)) = y⁻¹ + (t * y - 1) / (t + y) := by
   field_simp
   ring
 
 /-- The reflected Nevanlinna kernel is a constant minus a multiple of the Stieltjes kernel:
-`(t y - 1) / (t + y) = t - (1 + t ^ 2) (t + y)⁻¹`. -/
+$`(t y - 1) / (t + y) = t - (1 + t^2) (t + y)^{-1}`. -/
 private lemma reflected_nevanlinnaKernel_eq (t : ℝ) {y : ℝ} (hty : t + y ≠ 0) :
     (t * y - 1) / (t + y) = t - (1 + t ^ 2) * (t + y)⁻¹ := by
   field_simp
   ring
 
-/-- The reflected Nevanlinna kernel is integrable against a finite measure on `ℝ≥0`, since it
-differs from the Stieltjes kernel `(t + y)⁻¹` by an affine change. -/
+/-- The reflected Nevanlinna kernel is integrable against a finite measure on $`\mathbb{R}\ge0`,
+since it differs from the Stieltjes kernel $`(t + y)^{-1}` by an affine change. -/
 private lemma integrable_reflected_nevanlinnaKernel (ν : Measure ℝ≥0) [IsFiniteMeasure ν] {t : ℝ}
     (ht : 0 < t) : Integrable (fun y : ℝ≥0 => (t * y - 1) / (t + y)) ν :=
   ((integrable_const t).sub ((integrable_inv_add (integrable_stieltjesWeight ν) ht).const_mul
@@ -85,7 +92,7 @@ private lemma integrable_reflected_nevanlinnaKernel (ν : Measure ℝ≥0) [IsFi
       exact (reflected_nevanlinnaKernel_eq t (by positivity)).symm)
 
 /-- The reflected Nevanlinna integral splits into a constant and a multiple of the Stieltjes
-transform: `(t y - 1) / (t + y) = t - (1 + t ^ 2) (t + y)⁻¹`. -/
+transform: $`(t y - 1) / (t + y) = t - (1 + t^2) (t + y)^{-1}`. -/
 private lemma integral_reflected_nevanlinnaKernel (ν : Measure ℝ≥0) [IsFiniteMeasure ν] {t : ℝ}
     (ht : 0 < t) : ∫ y : ℝ≥0, (t * y - 1) / (t + y) ∂ν =
       ν.real univ * t - (1 + t ^ 2) * ∫ y : ℝ≥0, (t + (y : ℝ))⁻¹ ∂ν := by
@@ -95,12 +102,13 @@ private lemma integral_reflected_nevanlinnaKernel (ν : Measure ℝ≥0) [IsFini
     ((integrable_inv_add (integrable_stieltjesWeight ν) ht).const_mul _), integral_const_mul,
     integral_const, smul_eq_mul]
 
-/-- **Complete Bernstein functions from reflected Nevanlinna data.** A function that agrees on
-`(0, ∞)` with `c + b t + ∫ y, (t y - 1) / (t + y) ∂ν`, for a finite measure `ν` on `ℝ≥0` and
-`b ≥ 0`, and is nonnegative there, agrees on `(0, ∞)` with a complete Bernstein function.
+/-- *Complete Bernstein functions from reflected Nevanlinna data.* A function that agrees on
+$`(0, \infty)` with $`c + b t + \int \frac{t y - 1}{t + y} \, d\nu(y)`, for a finite measure
+{lean}`ν` on $`\mathbb{R}\ge0` and $`b \ge 0`, and is nonnegative there, agrees on $`(0, \infty)`
+with a complete Bernstein function.
 
-The integrand is the Nevanlinna kernel `(1 + x t) / (x - t)` after the reflection `x = -y` that
-carries `(-∞, 0]` onto `ℝ≥0`. -/
+The integrand is the Nevanlinna kernel $`\frac{1 + x t}{x - t}` after the reflection $`x = -y` that
+carries $`(-\infty, 0]` onto $`\mathbb{R}\ge0`. -/
 theorem exists_isCompleteBernsteinFunction_eqOn_of_eq_integral_reflected_nevanlinnaKernel
     {ν : Measure ℝ≥0}
     [IsFiniteMeasure ν] {b c : ℝ} (hb : 0 ≤ b) {f : ℝ → ℝ}
@@ -156,18 +164,19 @@ theorem exists_isCompleteBernsteinFunction_eqOn_of_eq_integral_reflected_nevanli
     Real.coe_toNNReal _ hb, hμdef, integral_withDensity_eq_integral_smul (by fun_prop), hkey]
   ring
 
-/-- The reflection `x = -y` transporting the Nevanlinna kernel to `ℝ≥0`: negating numerator and
-denominator turns the reflected kernel back into `(1 + x t) / (x - t)`. -/
+/-- The reflection $`x = -y` transporting the Nevanlinna kernel to $`\mathbb{R}\ge0`: negating
+numerator and denominator turns the reflected kernel back into $`\frac{1 + x t}{x - t}`. -/
 private lemma mul_neg_sub_one_div_add_neg_eq (t : ℝ) {x : ℝ} (hxt : x - t ≠ 0) :
     (t * -x - 1) / (t + -x) = (1 + x * t) / (x - t) := by
   have hx : t + -x ≠ 0 := fun h => hxt (by linarith)
   rw [div_eq_div_iff hx hxt]
   ring
 
-/-- **Complete Bernstein functions from a Nevanlinna representation off the positive half-axis.**
-A function that agrees on `(0, ∞)` with the Nevanlinna transform `b t + ∫ x, (1 + x t) / (x - t) ∂ρ
-+ c` of a nonnegative coefficient `b` and a finite measure `ρ` giving no mass to `(0, ∞)`, and is
-nonnegative there, agrees on `(0, ∞)` with a complete Bernstein function. -/
+/-- *Complete Bernstein functions from a Nevanlinna representation off the positive half-axis.* A
+function that agrees on $`(0, \infty)` with the Nevanlinna transform
+$`b t + \int \frac{1 + x t}{x - t} \, d\rho(x) + c` of a nonnegative coefficient {lean}`b` and a
+finite measure {lean}`ρ` giving no mass to $`(0, \infty)`, and is nonnegative there, agrees on
+$`(0, \infty)` with a complete Bernstein function. -/
 theorem exists_isCompleteBernsteinFunction_eqOn_of_eq_integral_nevanlinnaKernel
     {ρ : Measure ℝ} [IsFiniteMeasure ρ] (hρ : ρ (Ioi 0) = 0) {b c : ℝ} (hb : 0 ≤ b) {f : ℝ → ℝ}
     (hf : ∀ t : ℝ, 0 < t →

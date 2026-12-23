@@ -9,45 +9,51 @@ public import TauCeti.Analysis.Complex.CauchyRiemann.Weak
 public import TauCeti.Analysis.Sobolev.WeakDeriv.WithLp
 public import TauCeti.Geometry.Symplectic.Floer.Graph.Basic
 import TauCeti.LinearAlgebra.Complex.LinearPart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak solutions and their graphs
 
-Let `J : ℂ × V → V →L[ℝ] V` be a field of real-linear endomorphisms and
-`X : ℂ × V → ℂ →L[ℝ] V` a one-form, both depending on a domain point `z` and a target point `x`.
-Gromov's structure `TauCeti.Floer.graphStructure J X` on the Euclidean product
-`WithLp 2 (ℂ × V)` sends `(ξ, v)` at `(z, x)` to `(i ξ, J(z, x)(v - X(z, x) ξ) + X(z, x)(i ξ))`.
-This file proves the weak form of Gromov's graph construction: a map `u : ℂ → V` is a weak
-solution of the inhomogeneous equation
+Let $`J`, a map on $`\mathbb{C} \times V` whose values are continuous real-linear maps from $`V` to
+$`V`, be a field of real-linear endomorphisms and $`X`, a map on $`\mathbb{C} \times V` whose values
+are continuous real-linear maps from $`\mathbb{C}` to $`V`, a one-form, both depending on a domain
+point $`z` and a target point $`x`. Gromov's structure {name}`TauCeti.Floer.graphStructure` built
+from $`J` and $`X` on the Euclidean product {forward_lean}`WithLp 2 (ℂ × V)` sends $`(\xi, v)` at
+$`(z, x)` to $`(i \xi, J(z, x)(v - X(z, x) \xi) + X(z, x)(i \xi))`. This file proves the weak form
+of Gromov's graph construction: a map $`u : \mathbb{C} \to V` is a weak solution of the
+inhomogeneous equation
 
-`∂ₛu + J(z, u) ∂ₜu = X(z, u) 1 + J(z, u) (X(z, u) i)`
+$`\partial_s u + J(z, u)\, \partial_t u = X(z, u)\, 1 + J(z, u)(X(z, u)\, i)`
 
-on a set `U` exactly when its graph `z ↦ (z, u z)` is a weak solution of the homogeneous equation
-for Gromov's structure on `U`. No hypothesis on `J` or `X` is needed, and the exponent is
-arbitrary.
+on a set $`U` exactly when its graph $`z \mapsto (z, u z)` is a weak solution of the homogeneous
+equation for Gromov's structure on $`U`. No hypothesis on $`J` or $`X` is needed, and the exponent
+is arbitrary.
 
-The equivalence holds for any identification `e` of `ℂ × V` with a Banach space and any field of
-structures on it which, at graph points, turns the homogeneous equation for the graph derivative
-`e ∘ (id, D)` into the inhomogeneous equation for `D`. The Euclidean product is one such
-identification; the plain product `ℂ × V`, the model space of product charts on a product of
-manifolds, is another.
+The equivalence holds for any identification $`e` of $`\mathbb{C} \times V` with a Banach space and
+any field of structures on it which, at graph points, turns the homogeneous equation for the graph
+derivative $`e \circ (id, D)` into the inhomogeneous equation for $`D`. The Euclidean product is one
+such identification; the plain product $`\mathbb{C} \times V`, the model space of product charts on
+a product of manifolds, is another.
 
 ## Main results
 
-* `TauCeti.isWeakCauchyRiemannOn_graph_iff`: the graph equivalence for an arbitrary identification
-  of the product and an arbitrary field satisfying the pointwise condition.
-* `TauCeti.isWeakCauchyRiemannOn_toLp_prodMk_graphStructure_iff`: the graph equivalence for the
-  weak Cauchy–Riemann equation on an arbitrary set `U ⊆ ℂ`, so on open sets and on half-discs.
-* `TauCeti.isWeakCauchyRiemannOn_toLp_prodMk_graphStructure_iff_of_contDiffOn`: for `u` of class
-  `C¹` on an open set, with `J(z, u)` and `X(z, u)` continuous and `J(z, u)² = -1`, the weak
-  graph equation is the pointwise graph equation `∂ₜU = J'(U) ∂ₛU` of
-  `TauCeti.Floer.fderiv_toLp_prodMk_I_eq_graphStructure_iff`.
+* {forward}`TauCeti.isWeakCauchyRiemannOn_graph_iff`: the graph equivalence for an arbitrary
+  identification of the product and an arbitrary field satisfying the pointwise condition.
+* {forward}`TauCeti.isWeakCauchyRiemannOn_toLp_prodMk_graphStructure_iff`: the graph equivalence for
+  the weak Cauchy–Riemann equation on an arbitrary set $`U \subseteq \mathbb{C}`, so on open sets
+  and on half-discs.
+* {forward}`TauCeti.isWeakCauchyRiemannOn_toLp_prodMk_graphStructure_iff_of_contDiffOn`: for $`u` of
+  class $`C^1` on an open set, with $`J(z, u)` and $`X(z, u)` continuous and $`J(z, u)^2 = -1`, the
+  weak graph equation is the pointwise graph equation $`\partial_t U = J'(U)\, \partial_s U` of
+  {name}`TauCeti.Floer.fderiv_toLp_prodMk_I_eq_graphStructure_iff`.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. 82 (1985),
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. 82 (1985),
   307–347.
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 8.1 and Appendix B.4.
 -/
 
@@ -65,16 +71,17 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {p : ENNReal} {U : Set ℂ} {Ω : Opens ℂ}
   {J : ℂ × V → V →L[ℝ] V} {X : ℂ × V → ℂ →L[ℝ] V} {u : ℂ → V}
 
-/-- **Graphs of weak solutions, for any identification of the product.** Let `e` identify
-`ℂ × V` with a Banach space `W`, and let `K` be a field of endomorphisms of `W` such that, at
-every point `z` of `U` and for every candidate derivative `D` of `u` at `z`, the homogeneous
-equation `e (1, D 1) + K(z, e (z, u z)) e (i, D i) = 0` for the graph derivative `e ∘ (id, D)`
-is the inhomogeneous equation `D 1 + J(z, u z) (D i) = η(z, u z)`. Then, on `U` and for any
-exponent, `u` is a weak solution of the inhomogeneous equation exactly when its graph
-`z ↦ e (z, u z)` is a weak solution of the homogeneous equation for `K`. The graph has weak
-derivative `e ∘ (id, D)` for each weak derivative `D` of `u`
-(`TauCeti.hasWeakFDerivOn_graph_iff`), and conversely `u` is the second component of `e⁻¹` applied
-to the graph. -/
+/-- *Graphs of weak solutions, for any identification of the product.* Let {lean}`e` identify
+$`\mathbb{C} \times V` with a Banach space {lean}`W`, and let {lean}`K` be a field of endomorphisms
+of {lean}`W` such that, at every point $`z` of {lean}`U` and for every candidate derivative $`D` of
+{lean}`u` at $`z`, the homogeneous equation $`e(1, D(1)) + K(z, e(z, u(z)))\, e(i, D(i)) = 0` for
+the graph derivative $`e \circ (id, D)` is the inhomogeneous equation
+$`D 1 + J(z, u z) (D i) = \eta(z, u z)`. Then, on {lean}`U` and for any exponent, {lean}`u` is a
+weak solution of the inhomogeneous equation exactly when its graph {lean}`fun z ↦ e (z, u z)` is a
+weak solution of the homogeneous equation for {lean}`K`. The graph has weak derivative
+$`e \circ (id, D)` for each weak derivative $`D` of {lean}`u`
+({name}`TauCeti.hasWeakFDerivOn_graph_iff`), and conversely {lean}`u` is the second component of
+$`e^{-1}` applied to the graph. -/
 theorem isWeakCauchyRiemannOn_graph_iff [CompleteSpace V] {W : Type*} [NormedAddCommGroup W]
     [NormedSpace ℝ W] [CompleteSpace W] (e : (ℂ × V) ≃L[ℝ] W) {K : ℂ → W → W →L[ℝ] W}
     {J : ℂ → V → V →L[ℝ] V} {η : ℂ → V → V}
@@ -119,7 +126,7 @@ theorem isWeakCauchyRiemannOn_graph_iff [CompleteSpace V] {W : Type*} [NormedAdd
       exact (hK z hzU (D z)).2 hz
 
 /-- The pointwise algebra: the homogeneous equation for Gromov's structure at a graph point, with
-the graph derivative `(id, D)`, is the inhomogeneous equation for `D`. -/
+the graph derivative $`(\operatorname{id}, D)`, is the inhomogeneous equation for {lean}`D`. -/
 private theorem toLp_add_graphStructure_eq_zero_iff (D : ℂ →L[ℝ] V) (z : ℂ) (x : V) :
     WithLp.toLp 2 (1, D 1) + Floer.graphStructure J X (WithLp.toLp 2 (z, x))
         (WithLp.toLp 2 (I, D I)) = 0 ↔
@@ -131,12 +138,13 @@ private theorem toLp_add_graphStructure_eq_zero_iff (D : ℂ →L[ℝ] V) (z : �
   refine Iff.trans ?_ sub_eq_zero
   abel_nf
 
-/-- **Gromov's graph construction for weak solutions.** On any set `U ⊆ ℂ` and for any exponent,
-`u` is a weak solution of `∂ₛu + J(z, u) ∂ₜu = X(z, u) 1 + J(z, u) (X(z, u) i)` exactly when its
-graph `z ↦ (z, u z)` is a weak solution of the homogeneous equation for Gromov's structure
-`TauCeti.Floer.graphStructure J X`. No hypothesis on `J` or `X` is needed: the graph has weak
-derivative `(id, D)` for each weak derivative `D` of `u`, and the equation for `(id, D)` is the
-inhomogeneous equation for `D` pointwise. -/
+/-- *Gromov's graph construction for weak solutions.* On any set $`U \subseteq \mathbb{C}` and for
+any exponent, {lean}`u` is a weak solution of
+$`\partial_s u + J(z, u)\, \partial_t u = X(z, u)\, 1 + J(z, u)(X(z, u)\, i)` exactly when its graph
+$`z \mapsto (z, u z)` is a weak solution of the homogeneous equation for Gromov's structure
+{lean}`TauCeti.Floer.graphStructure J X`. No hypothesis on {lean}`J` or {lean}`X` is needed: the
+graph has weak derivative $`(\operatorname{id}, D)` for each weak derivative $`D` of {lean}`u`, and
+the equation for $`(\operatorname{id}, D)` is the inhomogeneous equation for $`D` pointwise. -/
 theorem isWeakCauchyRiemannOn_toLp_prodMk_graphStructure_iff [CompleteSpace V] :
     IsWeakCauchyRiemannOn p U (fun _ q ↦ Floer.graphStructure J X q) (fun _ _ ↦ 0)
         (fun z ↦ WithLp.toLp 2 (z, u z)) ↔
@@ -147,11 +155,11 @@ theorem isWeakCauchyRiemannOn_toLp_prodMk_graphStructure_iff [CompleteSpace V] :
       simpa only [WithLp.prodContinuousLinearEquiv_symm_apply] using
         toLp_add_graphStructure_eq_zero_iff D z (u z)
 
-/-- **The `C¹` comparison for graphs.** For `u` of class `C¹` on an open set `Ω`, with `J(z, u)`
-and `X(z, u)` continuous on `Ω` and `J(z, u)² = -1` there, the graph is a weak solution of the
-homogeneous equation for Gromov's structure, for any exponent, exactly when it solves
-`∂ₜU = J'(U) ∂ₛU` at every point of `Ω`, the pointwise graph equation of
-`TauCeti.Floer.fderiv_toLp_prodMk_I_eq_graphStructure_iff`. -/
+/-- *The $`C^1` comparison for graphs.* For {lean}`u` of class $`C^1` on an open set {lean}`Ω`, with
+$`J(z, u)` and $`X(z, u)` continuous on {lean}`Ω` and $`J(z, u)^2 = -1` there, the graph is a weak
+solution of the homogeneous equation for Gromov's structure, for any exponent, exactly when it
+solves $`\partial_t U = J'(U)\, \partial_s U` at every point of {lean}`Ω`, the pointwise graph
+equation of {name}`TauCeti.Floer.fderiv_toLp_prodMk_I_eq_graphStructure_iff`. -/
 theorem isWeakCauchyRiemannOn_toLp_prodMk_graphStructure_iff_of_contDiffOn [CompleteSpace V]
     (hu : ContDiffOn ℝ 1 u Ω) (hJ : ContinuousOn (fun z ↦ J (z, u z)) Ω)
     (hX : ContinuousOn (fun z ↦ X (z, u z)) Ω)

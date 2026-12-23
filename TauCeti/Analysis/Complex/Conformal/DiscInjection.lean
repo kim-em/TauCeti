@@ -9,54 +9,62 @@ public import TauCeti.Analysis.Complex.Conformal.SquareRoots
 import TauCeti.Analysis.Complex.Conformal.ImageSimplyConnected
 import TauCeti.Analysis.Complex.Conformal.Moebius
 import Mathlib.Analysis.Normed.Module.Connected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A proper domain with holomorphic square roots injects holomorphically into the unit disc
 
 The first step of the Riemann mapping theorem: the competing family is nonempty. Every open,
-*proper* subset of `ℂ` with holomorphic square roots (`TauCeti.HasHolomorphicSquareRoots`) — in
-particular every simply connected one — admits an injective holomorphic map into the open unit
-disc.
+_proper_ subset of $`\mathbb{C}` with holomorphic square roots
+({name}`TauCeti.HasHolomorphicSquareRoots`) — in particular every simply connected one — admits an
+injective holomorphic map into the open unit disc.
 
-This is the classical square-root construction. Pick `a ∉ U`. On `U` the nonvanishing function
-`z - a` has a holomorphic square root `h`; when `U` is simply connected this is
-`TauCeti.exists_differentiableOn_pow_eq` at `n = 2`, constructed as `exp (L / 2)` from the upgraded
-holomorphic logarithm branch `L`, not from Mathlib's continuous root branch. Then:
+This is the classical square-root construction. Pick $`a \notin U`. On $`U` the nonvanishing
+function $`z - a` has a holomorphic square root $`h`; when $`U` is simply connected this is
+{name (scope := "TauCeti.Analysis.Complex.BranchLogRoot")}`TauCeti.exists_differentiableOn_pow_eq`
+at $`n = 2`, constructed as $`\exp (L / 2)` from the upgraded holomorphic logarithm branch $`L`, not
+from Mathlib's continuous root branch. Then:
 
-* `h` is injective, since `h z₁ = h z₂` forces `z₁ - a = z₂ - a` after squaring;
-* `h '' U` is open (open mapping theorem: `h` is injective, hence nonconstant near each point of
-  the open `U`), so it contains a ball `ball w₀ r`;
-* `-h z` **avoids** that ball for every `z ∈ U`: otherwise `-h z = h z'`, and squaring gives
-  `z' = z`, hence `h z = -h z` and so `h z = 0`, which is impossible;
-* therefore `r ≤ ‖h z + w₀‖` throughout `U`.
+* $`h` is injective, since $`h z_1 = h z_2` forces $`z_1 - a = z_2 - a` after squaring;
+* $`h '' U` is open (open mapping theorem: $`h` is injective, hence nonconstant near each point of
+  the open $`U`), so it contains a ball $`\operatorname{ball}(w_0, r)`;
+* $`-h(z)` *avoids* that ball for every $`z \in U`: otherwise $`-h(z) = h(z')`, and squaring gives
+  $`z' = z`, hence $`h(z) = -h(z)` and so $`h(z) = 0`, which is impossible;
+* therefore $`r \le \|h z + w_0\|` throughout $`U`.
 
-Inverting, `z ↦ (r/2) / (h z + w₀)` is holomorphic, injective, and bounded by `1/2`. Halving `r`
-is what makes the bound **strict**, landing in the open disc rather than its closure.
+Inverting, $`z \mapsto (r/2) / (h z + w_0)` is holomorphic, injective, and bounded by $`1/2`.
+Halving $`r` is what makes the bound *strict*, landing in the open disc rather than its closure.
 
 ## Attribution
 
 Two pieces of prior Mathlib work stand behind this file, both © Yury Kudryashov.
 
-*The construction.* This follows the in-tree Mathlib proof of the same step,
-`Complex.exists_mapsTo_unitBall_injOn_deriv_ne_zero` (`Mathlib.Analysis.Complex.RiemannMapping`):
-the same plan — pick `a ∉ U`, take a holomorphic square root of `z - a`, obtain an open image ball,
-observe that `-h` avoids it, and invert. That lemma is present in this checkout but is **not
-exported from its module** (it carries no `public` marker under the module system, so an importer
-cannot name it — a direct reference elaborates to `Unknown constant`, while a public lemma from the
-same file resolves), which is why this file re-derives the construction rather than reusing it.
+_The construction._ This follows the in-tree Mathlib proof of the same step,
+{name (scope := "Mathlib.Analysis.Complex.RiemannMapping")}`Complex.exists_mapsTo_unitBall_injOn_deriv_ne_zero`
+({module -checked}`Mathlib.Analysis.Complex.RiemannMapping`): the same plan — pick $`a \notin U`,
+take a holomorphic square root of $`z - a`, obtain an open image ball, observe that $`-h` avoids it,
+and invert. That lemma is present in this checkout but is *not exported from its module* (it carries
+no {lit}`public` marker under the module system, so an importer cannot name it — a direct
+reference elaborates to {lit}`Unknown constant`, while a public lemma from the same file resolves),
+which is why this file re-derives the construction rather than reusing it.
 
-*The square root it rests on.* The branch used here comes from
-`TauCeti.exists_differentiableOn_pow_eq`, which derives the root as `exp (L / n)` from the
-holomorphic upgrade of Mathlib's continuous *logarithm* branch
-`Complex.exists_continuousOn_eqOn_exp_comp` (`Mathlib.Analysis.Complex.BranchLogRoot`); Mathlib's
-continuous root API `Complex.exists_continuousOn_pow_eq` is not used. The existence half of this
-step is therefore Mathlib's; the sibling file `BranchLogRoot.lean` records that debt in detail.
+_The square root it rests on._ The branch used here comes from
+{name (scope := "TauCeti.Analysis.Complex.BranchLogRoot")}`TauCeti.exists_differentiableOn_pow_eq`,
+which derives the root as $`\exp (L / n)` from the holomorphic upgrade of Mathlib's continuous
+_logarithm_ branch
+{name (scope := "Mathlib.Analysis.Complex.BranchLogRoot")}`Complex.exists_continuousOn_eqOn_exp_comp`
+({module}`Mathlib.Analysis.Complex.BranchLogRoot`); Mathlib's continuous root API
+{name (scope := "Mathlib.Analysis.Complex.BranchLogRoot")}`Complex.exists_continuousOn_pow_eq` is
+not used. The existence half of this step is therefore Mathlib's; the sibling file
+{module}`TauCeti.Analysis.Complex.BranchLogRoot` records that debt in detail.
 
 ## Main statements
 
-* `TauCeti.exists_differentiableOn_injOn_mapsTo_unitBall` — the nonempty-family step.
-* `TauCeti.exists_differentiableOn_injOn_mapsTo_unitBall_apply_eq_zero` — the same step for the
-  **normalized** family, whose members fix a chosen base point. This is the form the maximization
+* {forward}`TauCeti.exists_differentiableOn_injOn_mapsTo_unitBall` — the nonempty-family step.
+* {forward}`TauCeti.exists_differentiableOn_injOn_mapsTo_unitBall_apply_eq_zero` — the same step for
+  the *normalized* family, whose members fix a chosen base point. This is the form the maximization
   argument of the Riemann mapping theorem consumes.
 -/
 
@@ -66,10 +74,10 @@ namespace TauCeti
 
 open Complex Set Metric
 
-/-- **A holomorphic square root of `z - a`.** On a set `U` with holomorphic square roots and
-avoiding `a` the function `z - a` is nonvanishing, so it has a holomorphic square root. Squaring
-such a root recovers `z - a`, which pins down `z` because `a` is fixed, so `z ↦ h z ^ 2` is
-injective on `U`; and `h` is nonvanishing, because its square is. -/
+/-- *A holomorphic square root of $`z - a`.* On a set {lean}`U` with holomorphic square roots and
+avoiding {lean}`a` the function $`z - a` is nonvanishing, so it has a holomorphic square root.
+Squaring such a root recovers $`z - a`, which pins down $`z` because {lean}`a` is fixed, so
+$`z \mapsto h z^2` is injective on {lean}`U`; and $`h` is nonvanishing, because its square is. -/
 private lemma exists_sq_eq_sub_injOn_ne_zero {U : Set ℂ} (hUs : HasHolomorphicSquareRoots U)
     {a : ℂ} (ha : a ∉ U) :
     ∃ h : ℂ → ℂ, DifferentiableOn ℂ h U ∧ (∀ z ∈ U, h z ^ 2 = z - a) ∧
@@ -88,10 +96,11 @@ private lemma exists_sq_eq_sub_injOn_ne_zero {U : Set ℂ} (hUs : HasHolomorphic
   · have hza : z - a = 0 := by rw [← hsq z hz, hz0]; ring
     exact ha (by rwa [sub_eq_zero.mp hza] at hz)
 
-/-- **A square-injective function avoids its own negation, quantitatively.** If squaring `h` is
-injective on `U` and `h` is nonvanishing there, and a ball of radius `r` about `w₀` lies inside
-`h '' U`, then `-h z` stays outside that ball for every `z ∈ U`: otherwise `-h z = h z'` for some
-`z' ∈ U`, and equal squares force `z' = z`, hence `h z = 0`. -/
+/-- *A square-injective function avoids its own negation, quantitatively.* If squaring {lean}`h` is
+injective on {lean}`U` and {lean}`h` is nonvanishing there, and a ball of radius {lean}`r` about
+{lean}`w₀` lies inside $`h '' U`, then {lean}`-h z` stays outside that ball for every $`z \in U`:
+otherwise $`-h(z) = h(z')` for some $`z' \in U`, and equal squares force $`z' = z`, hence
+{lean}`h z = 0`. -/
 private lemma le_norm_add_of_ball_subset_image {U : Set ℂ} {h : ℂ → ℂ} {w₀ : ℂ} {r : ℝ}
     (hsq_inj : Set.InjOn (fun z => h z ^ 2) U) (hne : ∀ z ∈ U, h z ≠ 0)
     (hball : ball w₀ r ⊆ h '' U) :
@@ -108,10 +117,10 @@ private lemma le_norm_add_of_ball_subset_image {U : Set ℂ} {h : ℂ → ℂ} {
   rw [hzz] at hz'eq
   exact hne z hz (by linear_combination hz'eq / 2)
 
-/-- **A proper open set with holomorphic square roots injects into the unit disc.** The Riemann
-mapping theorem's competing family — injective holomorphic maps `U → 𝔻` — is nonempty. A simply
-connected open set has holomorphic square roots
-(`IsSimplyConnected.hasHolomorphicSquareRoots`). -/
+/-- *A proper open set with holomorphic square roots injects into the unit disc.* The Riemann
+mapping theorem's competing family — injective holomorphic maps $`U \to \mathbb{D}` — is nonempty. A
+simply connected open set has holomorphic square roots
+({name}`IsSimplyConnected.hasHolomorphicSquareRoots`). -/
 theorem exists_differentiableOn_injOn_mapsTo_unitBall {U : Set ℂ}
     (hUs : HasHolomorphicSquareRoots U) (hUo : IsOpen U) (hUne : U ≠ univ) :
     ∃ f : ℂ → ℂ, DifferentiableOn ℂ f U ∧ InjOn f U ∧ MapsTo f U (ball (0 : ℂ) 1) := by
@@ -156,24 +165,24 @@ theorem exists_differentiableOn_injOn_mapsTo_unitBall {U : Set ℂ}
       abs_of_pos hrhalf, div_lt_one hpos]
     linarith
 
-/-- **The normalized competing family is nonempty.** The maximization step ranges over injective
-holomorphic maps `U → 𝔻` that *fix a chosen base point* `z₀`, so the nonemptiness it needs is this
-one, not the bare version above.
+/-- *The normalized competing family is nonempty.* The maximization step ranges over injective
+holomorphic maps $`U \to \mathbb{D}` that _fix a chosen base point_ {lean}`z₀`, so the nonemptiness
+it needs is this one, not the bare version above.
 
 The normalization is the textbook one: post-compose with the disc automorphism centred at
-`c = f z₀`, `w ↦ (w - c) / (1 - conj c * w)`. That is the disc-automorphism API
-`TauCeti.unitDiscMoebius` and its scalar formula, so this step consumes it rather than substituting
-a weaker correction:
+$`c = f z_0`, $`w \mapsto (w - c) / (1 - \operatorname{conj}(c) \cdot w)`. That is the
+disc-automorphism API {name}`TauCeti.unitDiscMoebius` and its scalar formula, so this step consumes
+it rather than substituting a weaker correction:
 
-* holomorphy — `TauCeti.differentiableOn_unitDiscMoebiusFormula_of_norm_lt_one`;
-* self-map of `𝔻` — `TauCeti.mapsTo_ball_unitDiscMoebiusFormula_of_norm_lt_one`;
-* injectivity on `𝔻` — the factor centred at `-c` is a left inverse
-  (`TauCeti.leftInvOn_unitDiscMoebiusFormula_of_norm_lt_one`).
+* holomorphy — {name}`TauCeti.differentiableOn_unitDiscMoebiusFormula_of_norm_lt_one`;
+* self-map of $`\mathbb{D}` — {name}`TauCeti.mapsTo_ball_unitDiscMoebiusFormula_of_norm_lt_one`;
+* injectivity on $`\mathbb{D}` — the factor centred at $`-c` is a left inverse
+  ({name}`TauCeti.leftInvOn_unitDiscMoebiusFormula_of_norm_lt_one`).
 
-Each is stated for a scalar centre of norm `< 1`, which is exactly what `f z₀ ∈ 𝔻` supplies, so no
-passage through the bundled `Complex.UnitDisc` is needed. The Moebius factor is onto `𝔻`, which the
-uniqueness half of the Riemann mapping theorem will need; the *nonempty normalized family*
-obligation proved here uses only the three properties above. -/
+Each is stated for a scalar centre of norm $`< 1`, which is exactly what $`f z_0 \in \mathbb{D}`
+supplies, so no passage through the bundled {name}`Complex.UnitDisc` is needed. The Moebius factor
+is onto $`\mathbb{D}`, which the uniqueness half of the Riemann mapping theorem will need; the
+_nonempty normalized family_ obligation proved here uses only the three properties above. -/
 theorem exists_differentiableOn_injOn_mapsTo_unitBall_apply_eq_zero {U : Set ℂ}
     (hUs : HasHolomorphicSquareRoots U) (hUo : IsOpen U) (hUne : U ≠ univ) {z₀ : ℂ}
     (hz₀ : z₀ ∈ U) :

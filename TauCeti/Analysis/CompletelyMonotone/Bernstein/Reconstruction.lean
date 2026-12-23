@@ -10,28 +10,32 @@ public import TauCeti.Analysis.CompletelyMonotone.Bernstein.Measures
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Analysis.CompletelyMonotone.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reconstruction from the Chafaï measures
 
 Integration by parts against the alternating derivatives of a completely monotone function
-expresses `f x - L` as the Bernstein kernel integral against each rescaled measure of
-order at least two. Here `L` is the limit of `f` at infinity. The proof uses integrability
+expresses $`f(x) - L` as the Bernstein kernel integral against each rescaled measure of
+order at least two. Here $`L` is the limit of $`f` at infinity. The proof uses integrability
 of the Chafaï densities to show that the boundary terms vanish.
 
 ## Main declarations
 
-* `TauCeti.bernsteinKernel_chafaiRescaling_of_nonneg` gives the pointwise formula for the
+* {forward}`TauCeti.bernsteinKernel_chafaiRescaling_of_nonneg` gives the pointwise formula for the
   kernel pulled back along the rescaling at a nonnegative source point.
-* `TauCeti.chafaiRescaled_integral_bernsteinKernel` expresses the kernel integral against the
-  rescaled measure as an integral against the original Chafaï measure.
-* `TauCeti.chafaiRescaled_integral_bernsteinKernel_eq_sub_tendsto_atTop`: Chafaï
-  reconstruction identity `f x - L = ∫ bernsteinKernel ∂chafaiRescaled`.
+* {forward}`TauCeti.chafaiRescaled_integral_bernsteinKernel` expresses the kernel integral against
+  the rescaled measure as an integral against the original Chafaï measure.
+* {forward}`TauCeti.chafaiRescaled_integral_bernsteinKernel_eq_sub_tendsto_atTop`: Chafaï
+  reconstruction identity
+  $`f(x) - L = \int \operatorname{bernsteinKernel} \, \partial\operatorname{chafaiRescaled}`.
 
 ## References
 
-* D. Chafaï, *Aspects of the Bernstein theorem* (2013).
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions* (de Gruyter, 2nd ed. 2012), Ch. 1.
+* D. Chafaï, _Aspects of the Bernstein theorem_ (2013).
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions_ (de Gruyter, 2nd ed. 2012), Ch. 1.
 -/
 
 public section
@@ -42,7 +46,7 @@ open scoped ContDiff NNReal Topology
 namespace TauCeti
 
 /-- On nonnegative source points, pulling the Bernstein kernel back along the Chafaï rescaling
-gives the classical finite-order kernel `(max (1 - x / t) 0) ^ (n - 1)`. -/
+gives the classical finite-order kernel {lean}`(max (1 - x / t) 0) ^ (n - 1)`. -/
 lemma bernsteinKernel_chafaiRescaling_of_nonneg {n : ℕ} (hn : 2 ≤ n) (x : ℝ) {t : ℝ} (ht : 0 ≤ t) :
     bernsteinKernel n x (chafaiRescaling n t : ℝ) = (max (1 - x / t) 0) ^ (n - 1) := by
   rcases ht.eq_or_lt with rfl | ht
@@ -58,8 +62,8 @@ lemma bernsteinKernel_chafaiRescaling_of_nonneg {n : ℕ} (hn : 2 ≤ n) (x : �
   field_simp [hn1, ht.ne']
 
 /-- Characteristic pairing of the rescaled Chafaï measure with the Bernstein kernel: integrating
-`p ↦ φ_n(x,p)` against `chafaiRescaled f n` is the same as integrating its Chafaï-rescaling
-pullback against the original Chafaï measure. -/
+$`p \mapsto \varphi_n(x,p)` against {lean}`chafaiRescaled f n` is the same as integrating its
+Chafaï-rescaling pullback against the original Chafaï measure. -/
 @[simp]
 lemma chafaiRescaled_integral_bernsteinKernel (f : ℝ → ℝ) (n : ℕ) (x : ℝ) :
     ∫ p, bernsteinKernel n x (p : ℝ) ∂(chafaiRescaled f n) =
@@ -105,8 +109,8 @@ private lemma chafai_kernel_density_eq (f : ℝ → ℝ) (n : ℕ) (hn : 2 ≤ n
           iteratedDerivWithin n f (Ici 0) t := by ring
     _ = _ := by rw [key]
 
-/-- For `k ≠ 0`, dividing by `k!` and multiplying by `k` is dividing by `(k - 1)!`. This is the
-coefficient bookkeeping produced by differentiating the order-`k` kernel. -/
+/-- For $`k \ne 0`, dividing by $`k!` and multiplying by {lean}`k` is dividing by $`(k - 1)!`. This
+is the coefficient bookkeeping produced by differentiating the order-{lean}`k` kernel. -/
 private lemma div_factorial_mul_natCast {k : ℕ} (hk : k ≠ 0) (c z : ℝ) :
     c / ↑k.factorial * ((k : ℝ) * z) = c / ↑(k - 1).factorial * z := by
   have hfact : k.factorial = k * (k - 1).factorial := (Nat.mul_factorial_pred hk).symm
@@ -161,8 +165,8 @@ private lemma ibp_finite_interval (f : ℝ → ℝ) (hcm : IsCompletelyMonotone 
     intervalIntegral.integral_congr_ae (ae_of_all _ fun t _ => by rw [hu'_eq])
   simpa only [hu0, zero_mul, sub_zero, hderiv_integral] using hibp
 
-/-- Pointwise lower bound for the density on `Icc (T/2) T`: at each such point `t`,
-`chafaiDensity f k` is at least the constant `(1/(k-1)!)·(T/2)^(k-1)·h T`. -/
+/-- Pointwise lower bound for the density on {lean}`Icc (T/2) T`: at each such point {lean}`t`,
+{lean}`chafaiDensity f k` is at least the constant $`(1/(k-1)!)\cdot(T/2)^{k-1}\cdot h T`. -/
 private lemma chafaiDensity_ge_const_on_Icc (f : ℝ → ℝ) (k : ℕ) (h : ℝ → ℝ)
     (T : ℝ) (hhT_nonneg : 0 ≤ h T) {t : ℝ} (ht : t ∈ Icc (T / 2) T) (hT_le_ht : h T ≤ h t)
     (h_density_eq_t :
@@ -187,8 +191,8 @@ private lemma chafaiDensity_ge_const_on_Icc (f : ℝ → ℝ) (k : ℕ) (h : ℝ
           mul_le_mul_of_nonneg_left hT_le_ht hright_nonneg
 
 /-- Interval-integral form of the tail lower bound: integrating the pointwise bound
-`chafaiDensity_ge_const_on_Icc` over `[T/2, T]` gives
-`(1/(k-1)!)·(T/2)^k·h T ≤ ∫ t in T/2..T, chafaiDensity f k t`. -/
+{name}`chafaiDensity_ge_const_on_Icc` over $`[T/2, T]` gives
+{lean}`(1 / ↑((k - 1).factorial)) * (T / 2) ^ k * h T ≤ ∫ t in T/2..T, chafaiDensity f k t`. -/
 private lemma const_le_intervalIntegral_chafaiDensity (f : ℝ → ℝ) (k : ℕ) (hk : k ≠ 0)
     (h : ℝ → ℝ) (h_antitone : AntitoneOn h (Ici 0)) (T : ℝ) (hT_nonneg : 0 ≤ T) (h_density_eq :
       ∀ t ∈ Icc (T / 2) T,
@@ -219,8 +223,9 @@ private lemma const_le_intervalIntegral_chafaiDensity (f : ℝ → ℝ) (k : ℕ
   rwa [hconst_eq] at hmono_int
 
 /-- Boundary-term tail estimate, the engine of
-`tendsto_sub_pow_mul_normalized_iteratedDerivWithin`: `(T-x)^k · h T` is
-eventually squeezed by a multiple of the vanishing density tail `∫_{Ioi (T/2)}`. -/
+{forward}`TauCeti.tendsto_sub_pow_mul_normalized_iteratedDerivWithin`: $`(T-x)^k \cdot h T` is
+eventually squeezed by a multiple of the vanishing density tail $`\int_{\operatorname{Ioi}(T/2)}`.
+-/
 private lemma density_tail_lower_bound_eventually (f : ℝ → ℝ)
     (hcm : IsCompletelyMonotone f) (k : ℕ) (hk : k ≠ 0) (x : ℝ)
     (h : ℝ → ℝ) (h_nonneg : ∀ T, 0 ≤ T → 0 ≤ h T) (h_antitone : AntitoneOn h (Ici 0))
@@ -272,11 +277,11 @@ private lemma density_tail_lower_bound_eventually (f : ℝ → ℝ)
     _ = ((4 : ℝ) ^ k * ↑((k - 1).factorial)) *
           ∫ t in Ioi (T / 2), chafaiDensity f k t := by ring
 
-/-- **The weighted normalized derivative vanishes at infinity.** Let `f` be completely monotone,
-let `k` be a nonzero order and let `x` be any real shift. Writing `h T` for the normalized
-derivative
-`(-1) ^ k * iteratedDerivWithin k f (Ici 0) T`, the products `(T - x) ^ k * h T` tend to `0` as
-`T → ∞`. -/
+/-- *The weighted normalized derivative vanishes at infinity.* Let {lean}`f` be completely monotone,
+let {lean}`k` be a nonzero order and let {lean}`x` be any real shift. Writing $`h(T)` for the
+normalized derivative
+$`(-1)^k \cdot \operatorname{iteratedDerivWithin}(k, f, \operatorname{Ici}(0), T)`, the products
+$`(T - x)^k \cdot h(T)` tend to $`0` as $`T \to \infty`. -/
 private lemma tendsto_sub_pow_mul_normalized_iteratedDerivWithin (f : ℝ → ℝ)
     (hcm : IsCompletelyMonotone f) (k : ℕ) (hk : k ≠ 0) (x : ℝ) :
     Tendsto (fun T => (T - x) ^ k * ((-1 : ℝ) ^ k * iteratedDerivWithin k f (Ici 0) T))
@@ -309,9 +314,9 @@ private lemma tendsto_sub_pow_mul_normalized_iteratedDerivWithin (f : ℝ → �
   -- squeeze between nonnegativity and the vanishing tail bound
   exact squeeze_zero' hnonneg_event hupper hupper_tendsto
 
-/-- **The shifted order-`k` kernel is dominated by the Chafaï density.** For `0 ≤ x ≤ t` the
-kernel built from `(t - x) ^ (k - 1)` is nonnegative and bounded by the density built from
-`t ^ (k - 1)`. -/
+/-- *The shifted order-{lean}`k` kernel is dominated by the Chafaï density.* For $`0 \le x \le t`
+the kernel built from $`(t - x)^{k - 1}` is nonnegative and bounded by the density built from
+$`t^{k - 1}`. -/
 private lemma norm_ibp_kernel_le_chafaiDensity (f : ℝ → ℝ)
     {k : ℕ} (hk0 : k ≠ 0) {x t : ℝ} (hx : 0 ≤ x) (ht : x ≤ t)
     (hcm_sign : 0 ≤ (-1 : ℝ) ^ k * iteratedDerivWithin k f (Ici 0) t) :
@@ -361,7 +366,7 @@ private lemma ibp_kernel_integrableOn (f : ℝ → ℝ) (hcm : IsCompletelyMonot
     exact ae_of_all _ fun t ht => norm_ibp_kernel_le_chafaiDensity f hk0 hx (le_of_lt ht)
       (hcm.neg_one_pow_mul_iteratedDerivWithin_nonneg k (le_trans hx (le_of_lt ht)))
 
-/-- Raising the sign exponent of the order-`k` kernel by one negates its integral. -/
+/-- Raising the sign exponent of the order-{lean}`k` kernel by one negates its integral. -/
 private lemma intervalIntegral_neg_one_pow_succ_kernel (f : ℝ → ℝ) (k : ℕ) (x T : ℝ) :
     ∫ t in x..T, (-1 : ℝ) ^ (k + 1) / ↑(k - 1).factorial * (t - x) ^ (k - 1) *
         iteratedDerivWithin k f (Ici 0) t =
@@ -372,10 +377,10 @@ private lemma intervalIntegral_neg_one_pow_succ_kernel (f : ℝ → ℝ) (k : �
   rw [pow_succ (-1 : ℝ) k]
   ring
 
-/-- For a completely monotone `f` with limit `L` at infinity, `0 ≤ x` and `k ≠ 0`, the order-`k`
-kernel identity implies the order-`k + 1` one: if the order-`k` kernel integrates against the
-`k`-th derivative to `f x - L` on `(x, ∞)`, then so does the order-`k + 1` kernel against the
-`(k + 1)`-st derivative. -/
+/-- For a completely monotone {lean}`f` with limit {lean}`L` at infinity, $`0 \le x` and $`k \ne 0`,
+the order-{lean}`k` kernel identity implies the order-$`k + 1` one: if the order-{lean}`k` kernel
+integrates against the {lean}`k`-th derivative to {lean}`f x - L` on $`(x, \infty)`, then so does
+the order-$`k + 1` kernel against the $`(k + 1)`-st derivative. -/
 private lemma chafai_repeated_ibp_succ (f : ℝ → ℝ) (hcm : IsCompletelyMonotone f)
     (k : ℕ) (hk : k ≠ 0) (x : ℝ) (hx : 0 ≤ x) (L : ℝ)
     (ih : ∫ t in Ioi x, (-1 : ℝ) ^ k / ↑(k - 1).factorial * (t - x) ^ (k - 1) *
@@ -419,11 +424,11 @@ private lemma chafai_repeated_ibp_succ (f : ℝ → ℝ) (hcm : IsCompletelyMono
     ((intervalIntegral_tendsto_integral_Ioi x hintkp1 tendsto_id).congr
       (fun T => by simp [id])) htend_via_ibp
 
-/-- **Repeated integration by parts for a completely monotone function.** For `n ≥ 1`, `0 ≤ x`
-and `f` tending to `L` at infinity, integrating the order-`n` kernel
-`(-1) ^ n / (n - 1)! * (t - x) ^ (n - 1)` against the `n`-th derivative of `f` over `(x, ∞)`
-recovers `f x - L`. This is the analytic identity behind the Chafaï reconstruction of `f` from
-its derivatives. -/
+/-- *Repeated integration by parts for a completely monotone function.* For $`n \ge 1`, $`0 \le x`
+and {lean}`f` tending to {lean}`L` at infinity, integrating the order-{lean}`n` kernel
+$`(-1)^n / (n - 1)! \cdot (t - x)^{n - 1}` against the {lean}`n`-th derivative of {lean}`f` over
+$`(x, \infty)` recovers {lean}`f x - L`. This is the analytic identity behind the Chafaï
+reconstruction of {lean}`f` from its derivatives. -/
 private lemma chafai_repeated_ibp (f : ℝ → ℝ) (hcm : IsCompletelyMonotone f)
     (n : ℕ) (hn : 1 ≤ n) (x : ℝ) (hx : 0 ≤ x) (L : ℝ) (hL : Tendsto f atTop (nhds L)) :
     ∫ t in Ioi x, (-1 : ℝ) ^ n / ↑(n - 1).factorial *
@@ -439,9 +444,9 @@ private lemma chafai_repeated_ibp (f : ℝ → ℝ) (hcm : IsCompletelyMonotone 
       simp only [show k + 1 - 1 = k by omega]
       exact chafai_repeated_ibp_succ f hcm k hk x hx L (ih hk1)
 
-/-- **Chafaï reconstruction identity.** If `f` is completely monotone with limit `L` at infinity,
-then for every `n ≥ 2` and `x ≥ 0`,
-`∫ p, bernsteinKernel n x (p : ℝ) ∂(chafaiRescaled f n) = f x - L`. -/
+/-- *Chafaï reconstruction identity.* If {lean}`f` is completely monotone with limit {lean}`L` at
+infinity, then for every $`n \ge 2` and $`x \ge 0`,
+{lean}`∫ p, bernsteinKernel n x (p : ℝ) ∂(chafaiRescaled f n) = f x - L`. -/
 lemma chafaiRescaled_integral_bernsteinKernel_eq_sub_tendsto_atTop
     (f : ℝ → ℝ) (hcm : IsCompletelyMonotone f) (n : ℕ) (hn : 2 ≤ n) (x : ℝ) (hx : 0 ≤ x)
     (L : ℝ) (hL : Tendsto f atTop (nhds L)) :

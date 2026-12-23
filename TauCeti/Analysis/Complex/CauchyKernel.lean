@@ -16,32 +16,38 @@ import TauCeti.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import TauCeti.MeasureTheory.Function.Lp.Translation
 import TauCeti.MeasureTheory.Function.Lp.Dilation
 import TauCeti.MeasureTheory.Measure.Haar.ComplexRotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Planar Cauchy kernel estimates
 
 The complex reciprocal and its norm are locally integrable. Their integrals over a disk admit a
 uniform bound in terms of the radius when the pole lies in that disk, and the integral of the
-reciprocal over any set is bounded by `2π` plus the measure of the set, uniformly in the pole.
-The truncated kernel is in `L^q` for `q < 2`, and compact truncation also gives local `L¹`
+reciprocal over any set is bounded by $`2\pi` plus the measure of the set, uniformly in the pole.
+The truncated kernel is in $`L^q` for $`q < 2`, and compact truncation also gives local $`L^1`
 continuity as the pole varies. The Cauchy integral of complex data splits into the integrals of
-their real and imaginary parts. For a bounded plane set `Δ` and an a.e.-strongly measurable map
-`g` that is a.e. bounded on `Δ`, `z ↦ (z - ξ)⁻¹ • g z` is integrable on `Δ`
-(`TauCeti.integrableOn_sub_inv_smul_of_isBounded`), and when integrable on `Δ`, excising
-`closedBall ξ ε` changes its integral by at most `2π M ε` whenever `‖g‖ ≤ M` a.e. on
-`Δ ∩ closedBall ξ ε` (`TauCeti.norm_setIntegral_sdiff_closedBall_sub_integral_sub_inv_smul_le`).
+their real and imaginary parts. For a bounded plane set $`\Delta` and an a.e.-strongly measurable
+map $`g` that is a.e. bounded on $`\Delta`, $`z \mapsto (z - \xi)^{-1} \cdot g z` is integrable on
+$`\Delta` ({forward}`TauCeti.integrableOn_sub_inv_smul_of_isBounded`), and when integrable on
+$`\Delta`, excising $`\operatorname{closedBall}(\xi, \varepsilon)` changes its integral by at most
+$`2\pi M \varepsilon` whenever $`\|g\| \le M` a.e. on
+$`\Delta \cap \operatorname{closedBall}(\xi, \varepsilon)`
+({forward}`TauCeti.norm_setIntegral_sdiff_closedBall_sub_integral_sub_inv_smul_le`).
 
-The difference of the kernels at two poles also belongs to `L^q` for `1 < q < 2`
-(`TauCeti.memLp_sub_inv_sub_inv`). Each inverse-distance singularity is locally in `L^q`
-for `q < 2`, and inverse-square decay of the difference at infinity is in `L^q` for `1 < q`.
-The unit-separation pointwise bound is `TauCeti.norm_sub_inv_sub_inv_zero_one_le_of_two_le_norm`.
-For distinct poles, translation, rotation and dilation give the exact scaling law
-(`TauCeti.eLpNorm_sub_inv_sub_inv`).
+The difference of the kernels at two poles also belongs to $`L^q` for $`1 < q < 2`
+({forward}`TauCeti.memLp_sub_inv_sub_inv`). Each inverse-distance singularity is locally in $`L^q`
+for $`q < 2`, and inverse-square decay of the difference at infinity is in $`L^q` for $`1 < q`. The
+unit-separation pointwise bound is
+{forward}`TauCeti.norm_sub_inv_sub_inv_zero_one_le_of_two_le_norm`. For distinct poles, translation,
+rotation and dilation give the exact scaling law ({forward}`TauCeti.eLpNorm_sub_inv_sub_inv`).
 
 ## References
 
-* Li and Zhong, §11.1, equations (11.5)–(11.6), as formalized in
-  [Wu Xiaobin's quasiconformal analysis development](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/LiZhongQC/Ch02/S11_IntegralOperators.lean#L605).
+* Li and Zhong, §11.1, equations (11.5)–(11.6), as formalized in [Wu Xiaobin's quasiconformal
+  analysis
+  development](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/LiZhongQC/Ch02/S11_IntegralOperators.lean#L605).
 -/
 
 public section
@@ -53,7 +59,8 @@ open scoped Topology
 
 namespace Complex
 
-/-- The kernel `z ↦ (w - z)⁻¹` of the Cauchy transform is locally integrable on `ℂ`. -/
+/-- The kernel $`z \mapsto (w - z)^{-1}` of the Cauchy transform is locally integrable on
+$`\mathbb{C}`. -/
 theorem locallyIntegrable_sub_inv (w : ℂ) :
     LocallyIntegrable (fun z : ℂ => (w - z)⁻¹) volume := by
   refine (TauCeti.locallyIntegrable_norm_sub_rpow (mu := volume) (s := -1) (by simp) w).mono
@@ -61,7 +68,7 @@ theorem locallyIntegrable_sub_inv (w : ℂ) :
   rw [norm_inv, Real.norm_eq_abs, abs_of_nonneg (Real.rpow_nonneg (norm_nonneg _) _),
     Real.rpow_neg_one]
 
-/-- The Cauchy kernel `z ↦ z⁻¹` is locally integrable on `ℂ`. -/
+/-- The Cauchy kernel $`z \mapsto z^{-1}` is locally integrable on $`\mathbb{C}`. -/
 theorem locallyIntegrable_inv : LocallyIntegrable (fun z : ℂ => z⁻¹) volume := by
   convert (locallyIntegrable_sub_inv 0).neg using 1
   ext z
@@ -71,7 +78,7 @@ end Complex
 
 namespace TauCeti
 
-/-- The reciprocal kernel cut off outside the closed disk of radius `R`. -/
+/-- The reciprocal kernel cut off outside the closed disk of radius {lean}`R`. -/
 def truncatedCauchyKernel (R : ℝ) : ℂ → ℂ := (closedBall 0 R).indicator (fun z ↦ z⁻¹)
 
 /-- The cutoff kernel is the indicator of the reciprocal on its closed disk. -/
@@ -87,7 +94,7 @@ theorem integrable_truncatedCauchyKernel (R : ℝ) : Integrable (truncatedCauchy
   (integrable_indicator_iff isClosed_closedBall.measurableSet).mpr
     (Complex.locallyIntegrable_inv.integrableOn_isCompact (isCompact_closedBall 0 R))
 
-/-- The truncated reciprocal kernel belongs to `L^q` for every `q < 2`. No positivity
+/-- The truncated reciprocal kernel belongs to $`L^q` for every $`q < 2`. No positivity
 assumption on the cutoff radius is needed. -/
 theorem memLp_truncatedCauchyKernel {q : ENNReal} (hq : q < 2) (R : ℝ) :
     MemLp (truncatedCauchyKernel R) q volume := by
@@ -109,7 +116,7 @@ theorem memLp_truncatedCauchyKernel {q : ENNReal} (hq : q < 2) (R : ℝ) :
     (integrableOn_norm_rpow_ball (mu := volume) (E := ℂ) (s := -q.toReal) (R := R)
       (by simpa using (neg_lt_neg hqreal)))
 
-/-- The inverse-distance integral over a disk centered at its pole is `2πR`. -/
+/-- The inverse-distance integral over a disk centered at its pole is $`2\pi R`. -/
 theorem integral_norm_sub_inv_closedBall {R : ℝ} (hR : 0 ≤ R) (w : ℂ) :
     (∫ z in closedBall w R, ‖z - w‖⁻¹) = 2 * Real.pi * R := by
   rw [volume.restrict_closedBall_eq_restrict_ball w R]
@@ -117,8 +124,8 @@ theorem integral_norm_sub_inv_closedBall {R : ℝ} (hR : 0 ≤ R) (w : ℂ) :
   norm_num [Complex.finrank_real_complex, Complex.volume_real_ball 0 zero_le_one] at h
   simpa only [Real.rpow_neg_one, norm_sub_rev, Real.rpow_one, div_one] using h
 
-/-- A pole in a concentric output disk of radius `R` contributes at most `2π(r + R)`
-to the inverse-distance integral over an input disk of radius `r`. -/
+/-- A pole in a concentric output disk of radius {lean}`R` contributes at most $`2\pi(r + R)`
+to the inverse-distance integral over an input disk of radius {lean}`r`. -/
 theorem integral_norm_sub_inv_closedBall_le_add {w c : ℂ} {r R : ℝ} (hr : 0 ≤ r)
     (hw : w ∈ closedBall c R) :
     (∫ z in closedBall c r, ‖z - w‖⁻¹) ≤ 2 * Real.pi * (r + R) := by
@@ -137,15 +144,18 @@ theorem integral_norm_sub_inv_closedBall_le_add {w c : ℂ} {r R : ℝ} (hr : 0 
         exact hsub.eventuallySubset
     _ = 2 * Real.pi * (r + R) := integral_norm_sub_inv_closedBall (add_nonneg hr hR) w
 
-/-- A pole in a disk of radius `R` contributes at most `4πR` to its inverse-distance integral. -/
+/-- A pole in a disk of radius {lean}`R` contributes at most $`4\pi R` to its inverse-distance
+integral.
+-/
 theorem integral_norm_sub_inv_closedBall_le {w c : ℂ} {R : ℝ}
     (hw : w ∈ closedBall c R) :
     (∫ z in closedBall c R, ‖z - w‖⁻¹) ≤ 4 * Real.pi * R := by
   convert integral_norm_sub_inv_closedBall_le_add (dist_nonneg.trans (mem_closedBall.mp hw)) hw
     using 1; ring
 
-/-- The integral of `‖(w - z)⁻¹‖` over a set `s` is at most `2π + |s|`, uniformly in the pole `z`;
-in particular the reciprocal kernel is integrable over every set of finite measure. -/
+/-- The integral of $`\|(w - z)^{-1}\|` over a set {lean}`s` is at most $`2\pi + |s|`, uniformly in
+the pole {lean}`z`; in particular the reciprocal kernel is integrable over every set of finite
+measure. -/
 theorem setLIntegral_enorm_sub_inv_le (s : Set ℂ) (z : ℂ) :
     ∫⁻ w in s, ‖(w - z)⁻¹‖ₑ ≤ ENNReal.ofReal (2 * Real.pi) + volume s := by
   have hpt (w : ℂ) :
@@ -175,7 +185,7 @@ theorem setLIntegral_enorm_sub_inv_le (s : Set ℂ) (z : ℂ) :
     _ = ENNReal.ofReal (2 * Real.pi) + volume s := by
         rw [lintegral_indicator measurableSet_closedBall, hball]
 
-/-- The `L¹` norm of the truncated reciprocal kernel is `2πR`. -/
+/-- The $`L^1` norm of the truncated reciprocal kernel is $`2\pi R`. -/
 theorem integral_norm_truncatedCauchyKernel {R : ℝ} (hR : 0 ≤ R) :
     (∫ z : ℂ, ‖truncatedCauchyKernel R z‖) = 2 * Real.pi * R := by
   have heq : (fun z : ℂ ↦ ‖truncatedCauchyKernel R z‖) =
@@ -185,7 +195,7 @@ theorem integral_norm_truncatedCauchyKernel {R : ℝ} (hR : 0 ≤ R) :
   rw [heq, integral_indicator isClosed_closedBall.measurableSet]
   simpa only [sub_zero] using integral_norm_sub_inv_closedBall hR (0 : ℂ)
 
-/-- Moving the pole continuously gives local `L¹` convergence of the complex reciprocal kernel. -/
+/-- Moving the pole continuously gives local $`L^1` convergence of the complex reciprocal kernel. -/
 theorem tendsto_integral_norm_sub_inv_sub_sub_inv_closedBall {ι : Type*} {l : Filter ι}
     {wn : ι → ℂ} {w : ℂ} (hw : Tendsto wn l (𝓝 w)) (c : ℂ) (R : ℝ) :
     Tendsto (fun n ↦ ∫ z in closedBall c R, ‖(z - wn n)⁻¹ - (z - w)⁻¹‖) l (𝓝 0) := by
@@ -236,9 +246,9 @@ theorem integral_sub_inv_mul_eq_re_add_I_mul_im {f : ℂ → ℂ}
   simp_rw [heq]
   rw [integral_add hRe (hIm.const_mul Complex.I), integral_const_mul]
 
-/-- On a bounded plane set `Δ`, `z ↦ (z - ξ)⁻¹ • g z` is integrable whenever `g` is almost
-everywhere strongly measurable on `Δ` and `‖g z‖ ≤ M` almost everywhere with respect to
-`volume.restrict Δ`. -/
+/-- On a bounded plane set {lean}`Δ`, $`z \mapsto (z - \xi)^{-1} \cdot g z` is integrable whenever
+{lean}`g` is almost everywhere strongly measurable on {lean}`Δ` and $`\|g z\| \le M` almost
+everywhere with respect to {lean}`volume.restrict Δ`. -/
 theorem integrableOn_sub_inv_smul_of_isBounded {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
     {Δ : Set ℂ} (hbounded : IsBounded Δ) {g : ℂ → E}
     (hg : AEStronglyMeasurable g (volume.restrict Δ)) {M : ℝ}
@@ -253,9 +263,11 @@ theorem integrableOn_sub_inv_smul_of_isBounded {E : Type*} [NormedAddCommGroup E
     heq ▸ (hinv_cl.mono_set subset_closure).neg
   exact hinv.smul_bdd (max M 0) hg (hM.mono fun z hz ↦ hz.trans (le_max_left _ _))
 
-/-- **Deleted-disk area bound (`2π M ε`).** Whenever `z ↦ (z - ξ)⁻¹ • g z` is integrable on `Δ`
-and `‖g z‖ ≤ M` (`M ≥ 0`) almost everywhere with respect to `volume.restrict (Δ ∩ closedBall ξ ε)`,
-excising `closedBall ξ ε` (`ε ≥ 0`) changes the set integral over `Δ` by at most `2 * π * M * ε`. -/
+/-- *Deleted-disk area bound ($`2\pi M \varepsilon`).* Whenever
+$`z \mapsto (z - \xi)^{-1} \cdot g z` is integrable on {lean}`Δ` and $`\|g z\| \le M` ($`M \ge 0`)
+almost everywhere with respect to {lean}`volume.restrict (Δ ∩ closedBall ξ ε)`, excising
+{lean}`closedBall ξ ε` ($`\varepsilon \ge 0`) changes the set integral over {lean}`Δ` by at most
+$`2 \cdot \pi \cdot M \cdot \varepsilon`. -/
 theorem norm_setIntegral_sdiff_closedBall_sub_integral_sub_inv_smul_le {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E] {Δ : Set ℂ} {g : ℂ → E}
     (ξ : ℂ) {M ε : ℝ} (hM0 : 0 ≤ M) (hε : 0 ≤ ε)
@@ -294,7 +306,7 @@ private theorem measurable_sub_inv_sub_inv (z w : ℂ) :
     Measurable (fun x : ℂ ↦ (z - x)⁻¹ - (w - x)⁻¹) := by
   fun_prop
 
-/-- At distance at least two from zero, the difference of the Cauchy kernels at `0` and `1`
+/-- At distance at least two from zero, the difference of the Cauchy kernels at $`0` and $`1`
 is bounded by twice the inverse square of that distance. -/
 theorem norm_sub_inv_sub_inv_zero_one_le_of_two_le_norm {x : ℂ} (hx₂ : 2 ≤ ‖x‖) :
     ‖(0 - x)⁻¹ - (1 - x)⁻¹‖ ≤ 2 * (‖x‖ ^ (2 : ℕ))⁻¹ := by
@@ -362,7 +374,7 @@ private theorem memLp_sub_inv_sub_inv_zero_one {q : ℝ} (hq₁ : 1 < q) (hq₂ 
   exact integrableOn_union.2 ⟨hnear, integrableOn_norm_sub_inv_sub_inv_one_rpow_compl hq₁⟩
 
 /-- The seminorm of the difference of two Cauchy kernels is that of the unit-separation
-difference times the distance between the poles to the power `2 / q.toReal - 1`. -/
+difference times the distance between the poles to the power {lean}`2 / q.toReal - 1`. -/
 theorem eLpNorm_sub_inv_sub_inv {z w : ℂ} (hzw : z ≠ w) (q : ℝ≥0∞) :
     eLpNorm (fun x : ℂ ↦ (z - x)⁻¹ - (w - x)⁻¹) q volume =
       ENNReal.ofReal (‖z - w‖ ^ (2 / q.toReal - 1)) *
@@ -408,7 +420,7 @@ theorem eLpNorm_sub_inv_sub_inv {z w : ℂ} (hzw : z ≠ w) (q : ℝ≥0∞) :
   have hrev : r = ‖z - w‖ := by rw [hr_def, ha_def, norm_sub_rev w z]
   simp [hrev, u, Complex.finrank_real_complex, sub_eq_add_neg, add_comm]
 
-/-- For `1 < q < 2`, the difference of any two planar Cauchy kernels is in `L^q`. -/
+/-- For $`1 < q < 2`, the difference of any two planar Cauchy kernels is in $`L^q`. -/
 theorem memLp_sub_inv_sub_inv {q : ℝ} (hq₁ : 1 < q) (hq₂ : q < 2) (z w : ℂ) :
     MemLp (fun x : ℂ ↦ (z - x)⁻¹ - (w - x)⁻¹) (ENNReal.ofReal q) volume := by
   rcases eq_or_ne z w with rfl | hzw

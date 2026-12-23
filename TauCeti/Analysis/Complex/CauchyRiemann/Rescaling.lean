@@ -9,17 +9,20 @@ public import Mathlib.Analysis.Calculus.FDeriv.Basic
 public import Mathlib.Analysis.Complex.Basic
 import TauCeti.Analysis.Calculus.FDeriv.Comp
 import TauCeti.LinearAlgebra.Complex.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling the parameter of a solution of the Cauchy–Riemann equation
 
-For a real normed space `F` and an endomorphism `A` of `F` with `A² = -1`, a map `u : ℂ → F`
-solves the Cauchy–Riemann equation `∂ₛu + A ∂ₜu = 0` at a point `z = s + i t` when
-`Du(z) 1 + A (Du(z) i) = 0`. This holds exactly when `Du(z)` intertwines multiplication by `i` with
-`A` (`LinearMap.forall_apply_I_mul_eq_iff`), so it survives every complex-linear change of the
-parameter: `z ↦ u (c z)` solves it at `w` whenever `u` solves it at `c w`
-(`TauCeti.cauchyRiemann_comp_mul_left`). For `|c| = 1` this is a rotation of the parameter, as for
-a `J`-holomorphic disc read in a rotated normal frame.
+For a real normed space $`F` and an endomorphism $`A` of $`F` with $`A^2 = -1`, a map
+$`u : \mathbb{C} \to F` solves the Cauchy–Riemann equation $`\partial_s u + A \partial_t u = 0` at a
+point $`z = s + i t` when $`Du(z)(1) + A(Du(z)(i)) = 0`. This holds exactly when $`Du(z)`
+intertwines multiplication by $`i` with $`A` ({name}`LinearMap.forall_apply_I_mul_eq_iff`), so it
+survives every complex-linear change of the parameter: $`z \mapsto u(c z)` solves it at $`w`
+whenever $`u` solves it at $`c w` ({forward}`TauCeti.cauchyRiemann_comp_mul_left`). For $`|c| = 1`
+this is a rotation of the parameter, as for a $`J`-holomorphic disc read in a rotated normal frame.
 -/
 
 public section
@@ -30,9 +33,9 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Rescaling the parameter of a pseudoholomorphic map.** If `u : ℂ → F` solves the
-Cauchy–Riemann equation `∂ₛu + A ∂ₜu = 0` at `c w`, for an endomorphism `A` with `A² = -1`, then
-`z ↦ u (c z)` solves the same equation at `w`. -/
+/-- *Rescaling the parameter of a pseudoholomorphic map.* If $`u : \mathbb{C} \to F` solves the
+Cauchy–Riemann equation $`\partial_s u + A \partial_t u = 0` at $`c w`, for an endomorphism
+{lean}`A` with $`A^2 = -1`, then $`z \mapsto u(c z)` solves the same equation at {lean}`w`. -/
 theorem cauchyRiemann_comp_mul_left {u : ℂ → F} {A : F →L[ℝ] F} {c w : ℂ}
     (hA : ∀ v, A (A v) = -v) (hCR : fderiv ℝ u (c * w) 1 + A (fderiv ℝ u (c * w) I) = 0) :
     fderiv ℝ (fun z ↦ u (c * z)) w 1 + A (fderiv ℝ (fun z ↦ u (c * z)) w I) = 0 := by

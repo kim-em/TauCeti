@@ -12,43 +12,48 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import TauCeti.Analysis.Complex.RealDeriv
 import TauCeti.Analysis.Sobolev.Local.ChainRule
 import TauCeti.Analysis.Sobolev.WeakDeriv.ChainRule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak Cauchy–Riemann equation under changes of the target
 
-The weak equation `TauCeti.IsWeakCauchyRiemannOn p U J η u`, that is
-`∂ₛu + J(z, u) ∂ₜu = η(z, u)` weakly on `U ⊆ ℂ`, is invariant under nonlinear `C¹` changes of
-coordinates in the target, provided `J` and `η` are transported along. If `ψ` is `C¹` on an open
-set containing `u '' U`, the weak chain rule gives `ψ ∘ u` the weak derivative
-`dψ(u) ∘ D`, and applying `dψ(u)` to `D 1 + J D I = η` gives the equation for `ψ ∘ u` with any
-field `J'` intertwined with `J` by `dψ(u)` and the term `dψ(u) η`. No invertibility of `ψ` is
-needed for this direction. For a `C¹` diffeomorphism `Ψ` between open sets the transported field
-is `Ψ_* J = dΨ ∘ J ∘ dΨ⁻¹` and the equation is equivalent before and after the change. The
-domain-dependent form, for `z ↦ Φ(z, u z)`, picks up the partial derivative of `Φ` in `z` as an
-extra inhomogeneous term; this is the form used by graph constructions and by the reduction of
-elliptic bootstrapping to coordinates.
+The weak equation {name}`TauCeti.IsWeakCauchyRiemannOn` with arguments $`p, U, J, \eta, u`, that is
+$`\partial_s u + J(z, u) \partial_t u = \eta(z, u)` weakly on $`U \subseteq \mathbb{C}`, is
+invariant under nonlinear $`C^1` changes of coordinates in the target, provided $`J` and $`\eta` are
+transported along. If $`\psi` is $`C^1` on an open set containing $`u '' U`, the weak chain rule
+gives $`\psi \circ u` the weak derivative $`d\psi(u) \circ D`, and applying $`d\psi(u)` to
+$`D 1 + J D I = \eta` gives the equation for $`\psi \circ u` with any field $`J'` intertwined with
+$`J` by $`d\psi(u)` and the term $`d\psi(u)\, \eta`. No invertibility of $`\psi` is needed for this
+direction. For a $`C^1` diffeomorphism $`\Psi` between open sets the transported field is
+$`\Psi_* J = d\Psi \circ J \circ d\Psi^{-1}` and the equation is equivalent before and after the
+change. The domain-dependent form, for $`z \mapsto \Phi(z, u z)`, picks up the partial derivative of
+$`\Phi` in $`z` as an extra inhomogeneous term; this is the form used by graph constructions and by
+the reduction of elliptic bootstrapping to coordinates.
 
-Since the predicate takes the weak derivative on `interior U` and the `Lᵖ` bounds on compact
-subsets of `U`, every statement applies verbatim to half-discs.
+Since the predicate takes the weak derivative on $`\operatorname{interior}(U)` and the $`L^p` bounds
+on compact subsets of $`U`, every statement applies verbatim to half-discs.
 
 ## Main results
 
-* `TauCeti.IsWeakCauchyRiemannOn.contDiffOn_comp_of_intertwine`: composition with a `C¹` map
-  intertwining `J` with a field `J'`.
-* `TauCeti.isWeakCauchyRiemannOn_iff_openPartialHomeomorph_comp`: invariance under `C¹`
-  diffeomorphisms of the target. The field `Ψ_* J` is `OpenPartialHomeomorph.pullbackEnd` along
-  `Ψ.symm` and the term `Ψ_* η` is Mathlib's `VectorField.pullback` along `Ψ.symm`.
-* `ContinuousLinearEquiv.isWeakCauchyRiemannOn_iff_comp`: invariance under continuous
-  linear equivalences `A` of the target, which transport `J` to `A ∘ J ∘ A⁻¹`.
-* `TauCeti.IsWeakCauchyRiemannOn.contDiffOn_comp_graph_of_intertwine`: domain-dependent changes
-  of target coordinates `z ↦ Φ(z, u z)`.
-* `TauCeti.IsWeakCauchyRiemannOn.conj_comp`: complex conjugation transports the standard
-  structure `i` to `-i`; together with `TauCeti.not_isWeakCauchyRiemannOn_conj` this shows that
-  the transport of `J` cannot be dropped.
+* {forward}`TauCeti.IsWeakCauchyRiemannOn.contDiffOn_comp_of_intertwine`: composition with a $`C^1`
+  map intertwining $`J` with a field $`J'`.
+* {forward}`TauCeti.isWeakCauchyRiemannOn_iff_openPartialHomeomorph_comp`: invariance under $`C^1`
+  diffeomorphisms of the target. The field $`\Psi_* J` is {name}`OpenPartialHomeomorph.pullbackEnd`
+  along $`\Psi^{-1}` and the term $`\Psi_* \eta` is Mathlib's {name}`VectorField.pullback` along
+  $`\Psi^{-1}`.
+* {forward}`ContinuousLinearEquiv.isWeakCauchyRiemannOn_iff_comp`: invariance under continuous
+  linear equivalences $`A` of the target, which transport $`J` to $`A \circ J \circ A^{-1}`.
+* {forward}`TauCeti.IsWeakCauchyRiemannOn.contDiffOn_comp_graph_of_intertwine`: domain-dependent
+  changes of target coordinates $`z \mapsto \Phi(z, u z)`.
+* {forward}`TauCeti.IsWeakCauchyRiemannOn.conj_comp`: complex conjugation transports the standard
+  structure $`i` to $`-i`; together with {name}`TauCeti.not_isWeakCauchyRiemannOn_conj` this shows
+  that the transport of $`J` cannot be dropped.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 3.1 and Appendix B.4.
 -/
 
@@ -64,14 +69,16 @@ variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddComm
 
 namespace TauCeti
 
-/-! ### Composition with `C¹` maps -/
+/-! ### Composition with $`C^1` maps -/
 
-/-- **Transport along a `C¹` map of the target.** Let `u` be a weak solution on `U` and let `ψ` be
-`C¹` on an open set `O` containing `u '' U`. If a field `J'` and a term `η'` on `W` satisfy, for
-almost every `z` in the interior of `U`, `J'(z, ψ(u z)) ∘ dψ(u z) = dψ(u z) ∘ J(z, u z)` and
-`η'(z, ψ(u z)) = dψ(u z) (η(z, u z))`, then `ψ ∘ u` is a weak solution for `J'` and `η'`. The
-weak derivative of `ψ ∘ u` is `dψ(u) ∘ D` by the weak chain rule, and the equation is
-`dψ(u)` applied to `D 1 + J D I = η`. No invertibility of `ψ` is needed. -/
+/-- *Transport along a $`C^1` map of the target.* Let {lean}`u` be a weak solution on {lean}`U` and
+let {lean}`ψ` be $`C^1` on an open set {lean}`O` containing $`u '' U`. If a field {lean}`J'` and a
+term {lean}`η'` on {lean}`W` satisfy, for almost every $`z` in the interior of {lean}`U`,
+$`J'(z, \psi(u(z))) \circ d\psi(u(z)) = d\psi(u(z)) \circ J(z, u(z))` and
+$`\eta'(z, \psi(u(z))) = d\psi(u(z))(\eta(z, u(z)))`, then $`\psi \circ u` is a weak solution for
+{lean}`J'` and {lean}`η'`. The weak derivative of $`\psi \circ u` is $`d\psi(u) \circ D` by the weak
+chain rule, and the equation is $`d\psi(u)` applied to $`D 1 + J D I = \eta`. No invertibility of
+{lean}`ψ` is needed. -/
 theorem IsWeakCauchyRiemannOn.contDiffOn_comp_of_intertwine [CompleteSpace W] {ψ : V → W}
     {O : Set V} (h : IsWeakCauchyRiemannOn p U J η u) (hO : IsOpen O)
     (hψ : ContDiffOn ℝ 1 ψ O) (huO : MapsTo u U O)
@@ -100,13 +107,15 @@ section Diffeomorphism
 
 variable {Ψ : OpenPartialHomeomorph V W}
 
-/-- **Invariance under `C¹` diffeomorphisms of the target, forward direction.** If `Ψ` is a `C¹`
-open partial homeomorphism with `C¹` inverse whose source contains `u '' U`, and `u` is a weak
-solution for `J` and `η`, then `Ψ ∘ u` is a weak solution for `Ψ_* J` and `Ψ_* η`. The
-transported field `Ψ_* J = dΨ ∘ J ∘ dΨ⁻¹` is the pullback `Ψ.symm.pullbackEnd (J z)` along the
-inverse, and the transported term `Ψ_* η = dΨ η` is Mathlib's vector field pullback
-`VectorField.pullback ℝ Ψ.symm (η z)` along the inverse. Wherever `J(z, u z)` squares to `-1`,
-so does `Ψ_* J` at `(z, Ψ (u z))` (`OpenPartialHomeomorph.pullbackEnd_apply_pullbackEnd_apply`). -/
+/-- *Invariance under $`C^1` diffeomorphisms of the target, forward direction.* If {lean}`Ψ` is a
+$`C^1` open partial homeomorphism with $`C^1` inverse whose source contains $`u '' U`, and {lean}`u`
+is a weak solution for {lean}`J` and {lean}`η`, then $`\Psi \circ u` is a weak solution for
+$`\Psi_* J` and $`\Psi_* \eta`. The transported field $`\Psi_* J = d\Psi \circ J \circ d\Psi^{-1}`
+is the pullback {lean}`fun z => Ψ.symm.pullbackEnd (J z)` along the inverse, and the transported
+term $`\Psi_* \eta = d\Psi\, \eta` is Mathlib's vector field pullback
+{lean}`fun z => VectorField.pullback ℝ Ψ.symm (η z)` along the inverse. Wherever $`J(z, u(z))`
+squares to $`-1`, so does $`\Psi_* J` at $`(z, \Psi(u(z)))`
+({name}`OpenPartialHomeomorph.pullbackEnd_apply_pullbackEnd_apply`). -/
 theorem IsWeakCauchyRiemannOn.openPartialHomeomorph_comp [CompleteSpace W]
     (h : IsWeakCauchyRiemannOn p U J η u) (hΨ : ContDiffOn ℝ 1 Ψ Ψ.source)
     (hΨs : ContDiffOn ℝ 1 Ψ.symm Ψ.target) (huΨ : MapsTo u U Ψ.source) :
@@ -122,10 +131,11 @@ theorem IsWeakCauchyRiemannOn.openPartialHomeomorph_comp [CompleteSpace W]
   · exact Ψ.symm_pullbackEnd_comp_fderiv (J z) hx hd hds
   · exact Ψ.vectorFieldPullback_symm_apply (η z) hx hd hds
 
-/-- **Invariance under `C¹` diffeomorphisms of the target.** For a `C¹` open partial
-homeomorphism `Ψ` with `C¹` inverse whose source contains `u '' U`, `u` is a weak solution for
-`J` and `η` exactly when `Ψ ∘ u` is a weak solution for `Ψ_* J` and `Ψ_* η`. The reverse
-direction is the forward one for `Ψ.symm`, since `Ψ.symm ∘ Ψ ∘ u = u` on `U`. -/
+/-- *Invariance under $`C^1` diffeomorphisms of the target.* For a $`C^1` open partial homeomorphism
+{lean}`Ψ` with $`C^1` inverse whose source contains $`u '' U`, {lean}`u` is a weak solution for
+{lean}`J` and {lean}`η` exactly when $`\Psi \circ u` is a weak solution for $`\Psi_* J` and
+$`\Psi_* \eta`. The reverse direction is the forward one for {lean}`Ψ.symm`, since
+{lean}`Ψ.symm ∘ Ψ ∘ u = u` on {lean}`U`. -/
 theorem isWeakCauchyRiemannOn_iff_openPartialHomeomorph_comp [CompleteSpace V] [CompleteSpace W]
     (hΨ : ContDiffOn ℝ 1 Ψ Ψ.source) (hΨs : ContDiffOn ℝ 1 Ψ.symm Ψ.target)
     (huΨ : MapsTo u U Ψ.source) :
@@ -152,9 +162,10 @@ end Diffeomorphism
 
 /-! ### Linear changes of the target -/
 
-/-- **Invariance under linear changes of the target.** For a continuous linear equivalence
-`A : V ≃L[ℝ] W`, `u` is a weak solution for `J` and `η` exactly when `A ∘ u` is a weak solution
-for `A ∘ J ∘ A⁻¹` and `A ∘ η ∘ A⁻¹`. Each side makes its codomain complete, hence both. -/
+/-- *Invariance under linear changes of the target.* For a continuous linear equivalence
+{lean}`A : V ≃L[ℝ] W`, {lean}`u` is a weak solution for {lean}`J` and {lean}`η` exactly when
+$`A \circ u` is a weak solution for $`A \circ J \circ A^{-1}` and $`A \circ \eta \circ A^{-1}`. Each
+side makes its codomain complete, hence both. -/
 theorem _root_.ContinuousLinearEquiv.isWeakCauchyRiemannOn_iff_comp (A : V ≃L[ℝ] W) :
     IsWeakCauchyRiemannOn p U J η u ↔ IsWeakCauchyRiemannOn p U
       (fun z y => (A : V →L[ℝ] W).comp ((J z (A.symm y)).comp (A.symm : W →L[ℝ] V)))
@@ -175,13 +186,15 @@ theorem _root_.ContinuousLinearEquiv.isWeakCauchyRiemannOn_iff_comp (A : V ≃L[
 
 /-! ### Domain-dependent changes of target coordinates -/
 
-/-- **Domain-dependent change of target coordinates.** Let `u` be a weak solution on `U` and let
-`Φ : ℂ × V → W` be `C¹` on an open set containing the graph of `u` over `U`. Write
-`∂ₓΦ = dΦ(z, u z) ∘ inr` and `∂_zΦ = dΦ(z, u z) ∘ inl` for the partial derivatives along the
-graph. If, for almost every `z` in the interior of `U`, `J'(z, Φ(z, u z)) ∘ ∂ₓΦ = ∂ₓΦ ∘ J(z, u z)`
-and `η'(z, Φ(z, u z)) = ∂ₓΦ (η(z, u z)) + ∂_zΦ 1 + J'(z, Φ(z, u z)) (∂_zΦ I)`, then
-`z ↦ Φ(z, u z)` is a weak solution for `J'` and `η'`. The extra terms come from the derivative of
-`Φ` in the domain variable. -/
+/-- *Domain-dependent change of target coordinates.* Let {lean}`u` be a weak solution on {lean}`U`
+and let $`\Phi : \mathbb{C} \times V \to W` be $`C^1` on an open set containing the graph of
+{lean}`u` over {lean}`U`. Write $`\partial_x\Phi = d\Phi(z, u(z)) \circ \operatorname{inr}` and
+$`\partial_z\Phi = d\Phi(z, u(z)) \circ \operatorname{inl}` for the partial derivatives along the
+graph. If, for almost every $`z` in the interior of {lean}`U`,
+$`J'(z, \Phi(z, u(z))) \circ \partial_x\Phi = \partial_x\Phi \circ J(z, u(z))` and
+$`\eta'(z, \Phi(z, u(z))) = \partial_x\Phi(\eta(z, u(z))) + \partial_z\Phi(1) + J'(z, \Phi(z, u(z)))(\partial_z\Phi(I))`,
+then $`z \mapsto \Phi(z, u z)` is a weak solution for {lean}`J'` and {lean}`η'`. The extra terms
+come from the derivative of {lean}`Φ` in the domain variable. -/
 theorem IsWeakCauchyRiemannOn.contDiffOn_comp_graph_of_intertwine [CompleteSpace W]
     {Φ : ℂ × V → W} {O : Set (ℂ × V)} (h : IsWeakCauchyRiemannOn p U J η u) (hO : IsOpen O)
     (hΦ : ContDiffOn ℝ 1 Φ O) (huO : ∀ z ∈ U, (z, u z) ∈ O)
@@ -218,11 +231,11 @@ theorem IsWeakCauchyRiemannOn.contDiffOn_comp_graph_of_intertwine [CompleteSpace
 
 section Checks
 
-/-- **Conjugation reverses the standard structure.** If `u : ℂ → ℂ` solves the homogeneous
-equation for `J = i`, then `conj ∘ u` solves the homogeneous equation for `J = -i`: the
-derivative of conjugation intertwines `i` with `-i`. Since conjugation itself does not solve the
-equation for `i` (`TauCeti.not_isWeakCauchyRiemannOn_conj`), the transport of `J` in
-`TauCeti.IsWeakCauchyRiemannOn.contDiffOn_comp_of_intertwine` cannot be dropped. -/
+/-- *Conjugation reverses the standard structure.* If $`u : \mathbb{C} \to \mathbb{C}` solves the
+homogeneous equation for $`J = i`, then {lean}`conj ∘ u` solves the homogeneous equation for
+$`J = -i`: the derivative of conjugation intertwines $`i` with $`-i`. Since conjugation itself does
+not solve the equation for $`i` ({name}`TauCeti.not_isWeakCauchyRiemannOn_conj`), the transport of
+$`J` in {name}`TauCeti.IsWeakCauchyRiemannOn.contDiffOn_comp_of_intertwine` cannot be dropped. -/
 theorem IsWeakCauchyRiemannOn.conj_comp {u : ℂ → ℂ}
     (h : IsWeakCauchyRiemannOn p U (fun _ _ => I • ContinuousLinearMap.id ℝ ℂ) (fun _ _ => 0) u) :
     IsWeakCauchyRiemannOn p U (fun _ _ => (-I) • ContinuousLinearMap.id ℝ ℂ) (fun _ _ => 0)

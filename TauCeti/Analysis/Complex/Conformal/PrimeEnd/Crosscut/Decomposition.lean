@@ -10,47 +10,54 @@ public import TauCeti.Analysis.Complex.PlaneSeparation.Inside
 public import TauCeti.Topology.JordanCurve.Path
 import TauCeti.Analysis.Normed.Module.FilledHull
 import Mathlib.LinearAlgebra.Complex.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cutting a closed Jordan domain along a crosscut
 
-Let `τ` be a crosscut of a bounded open set `U ⊆ ℂ` whose frontier is a Jordan curve.
-The endpoints split the frontier into two arcs `α` and `β`. The sets
-`range τ ∪ range α` and `range τ ∪ range β` are Jordan curves; their filled hulls cover
-`closure U` and meet exactly along `range τ`. Each hull meets `frontier U` in its original
-boundary arc. This gives the single-cut step for subdividing discs into closed cells with
-identified common edges and boundary arcs. Schoenflies identifies each cell with a closed disc.
+Let $`\tau` be a crosscut of a bounded open set $`U \subseteq \mathbb{C}` whose frontier is a Jordan
+curve. The endpoints split the frontier into two arcs $`\alpha` and $`\beta`. The sets
+$`\operatorname{range}(\tau) \cup \operatorname{range}(\alpha)` and
+$`\operatorname{range}(\tau) \cup \operatorname{range}(\beta)` are Jordan curves; their filled hulls
+cover $`\operatorname{closure}(U)` and meet exactly along $`\operatorname{range}(\tau)`. Each hull
+meets $`\operatorname{frontier}(U)` in its original boundary arc. This gives the single-cut step for
+subdividing discs into closed cells with identified common edges and boundary arcs. Schoenflies
+identifies each cell with a closed disc.
 
 ## The argument
 
-Each inside is a connected component of `U \ range τ`, by the Jordan complementary-component
-theorem. Their closures meet the original frontier in different arcs, so they are distinct.
-The crosscut two-side theorem then shows that they exhaust `U \ range τ`.
-For two closed proper subsets `A` and `B` covering `closure U` with `A ∩ B ⊆ range τ`,
-each inside is preconnected and misses `A ∩ B`, so it lies in `A` or in `B`. Taking closures
-puts each filled hull in one piece. Both hulls cannot lie in the same piece, since together
-they cover `closure U` and both pieces are proper subsets. Thus the pieces are the two hulls.
+Each inside is a connected component of $`U \setminus \operatorname{range}(\tau)`, by the Jordan
+complementary-component theorem. Their closures meet the original frontier in different arcs, so
+they are distinct. The crosscut two-side theorem then shows that they exhaust
+$`U \setminus \operatorname{range}(\tau)`. For two closed proper subsets $`A` and $`B` covering
+$`\operatorname{closure}(U)` with $`A \cap B \subseteq \operatorname{range}(\tau)`, each inside is
+preconnected and misses $`A \cap B`, so it lies in $`A` or in $`B`. Taking closures puts each filled
+hull in one piece. Both hulls cannot lie in the same piece, since together they cover
+$`\operatorname{closure}(U)` and both pieces are proper subsets. Thus the pieces are the two hulls.
 
 ## Main results
 
-* `Path.IsCrosscut.filledHull_range_union_range_inter_frontier`: for a bounded open Jordan
+* {forward}`Path.IsCrosscut.filledHull_range_union_range_inter_frontier`: for a bounded open Jordan
   domain, intersection with the old frontier for any frontier path between the crosscut endpoints.
-* `Path.IsCrosscut.filledHull_union_filledHull_eq_closure` and
-  `Path.IsCrosscut.filledHull_inter_filledHull_eq_range`: decomposition for given complementary
-  injective boundary paths.
-* `Path.IsCrosscut.exists_filledHull_union_filledHull_eq_closure`: existence of such paths.
-* `Path.IsCrosscut.exists_filledHull_union_filledHull_eq_closedBall`: the disc specialization.
-* `Path.IsCrosscut.eq_filledHull_and_eq_filledHull_or_of_union_eq_closure`: uniqueness up to
-  exchanging the two filled hulls for given complementary boundary paths.
-* `Path.IsCrosscut.exists_eq_filledHull_of_union_eq_closure` and
-  `Path.IsCrosscut.exists_eq_filledHull_of_union_eq_closedBall`: these are the only pieces. If
-  `closure U` is the union of two closed proper subsets whose intersection is contained in
-  the crosscut, they are the two filled hulls of complementary boundary paths.
+* {forward}`Path.IsCrosscut.filledHull_union_filledHull_eq_closure` and
+  {forward}`Path.IsCrosscut.filledHull_inter_filledHull_eq_range`: decomposition for given
+  complementary injective boundary paths.
+* {forward}`Path.IsCrosscut.exists_filledHull_union_filledHull_eq_closure`: existence of such paths.
+* {forward}`Path.IsCrosscut.exists_filledHull_union_filledHull_eq_closedBall`: the disc
+  specialization.
+* {forward}`Path.IsCrosscut.eq_filledHull_and_eq_filledHull_or_of_union_eq_closure`: uniqueness up
+  to exchanging the two filled hulls for given complementary boundary paths.
+* {forward}`Path.IsCrosscut.exists_eq_filledHull_of_union_eq_closure` and
+  {forward}`Path.IsCrosscut.exists_eq_filledHull_of_union_eq_closedBall`: these are the only pieces.
+  If $`\operatorname{closure}(U)` is the union of two closed proper subsets whose intersection is
+  contained in the crosscut, they are the two filled hulls of complementary boundary paths.
 
 ## References
 
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Chapter 2.
-* M. H. A. Newman, *Elements of the Topology of Plane Sets of Points*, Chapter V.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Chapter 2.
+* M. H. A. Newman, _Elements of the Topology of Plane Sets of Points_, Chapter V.
 -/
 
 public section
@@ -61,7 +68,7 @@ namespace Path
 
 variable {x y : ℂ} {τ : Path x y} {U : Set ℂ}
 
-/-- For an open set `U`, an injective path in `frontier U` with the same endpoints as a
+/-- For an open set {lean}`U`, an injective path in {lean}`frontier U` with the same endpoints as a
 crosscut closes it to a Jordan curve. -/
 theorem IsCrosscut.isJordanCurve_range_union_range (hτ : IsCrosscut τ U) (hUo : IsOpen U)
     {α : Path x y} (hα : Injective α) (hαf : range α ⊆ frontier U) :
@@ -117,8 +124,8 @@ private theorem mem_filledHull_sdiff_of_mem (hUo : IsOpen U) {α : Path x y}
     p ∈ filledHull (range τ ∪ range α) \ (range τ ∪ range α) :=
   ⟨hp, sdiff_range_subset_compl hUo hαf hpU⟩
 
-/-- In a bounded open Jordan domain `U`, the filled hull of a crosscut and any path in
-`frontier U` between its endpoints meets `frontier U` exactly in the range of that path.
+/-- In a bounded open Jordan domain {lean}`U`, the filled hull of a crosscut and any path in
+{lean}`frontier U` between its endpoints meets {lean}`frontier U` exactly in the range of that path.
 No injectivity of the boundary path is needed. -/
 theorem IsCrosscut.filledHull_range_union_range_inter_frontier (hτ : IsCrosscut τ U)
     (hUo : IsOpen U) (hUb : Bornology.IsBounded U) (hUJ : IsJordanCurve (frontier U))
@@ -284,8 +291,9 @@ theorem IsCrosscut.exists_filledHull_union_filledHull_eq_closure (hτ : IsCrossc
     hτ.filledHull_inter_filledHull_eq_range hUo hUb hUJ hα hβ
       (hu ▸ subset_union_left) (hu ▸ subset_union_right) hi⟩
 
-/-- The filled hull of a disc crosscut and a path in `sphere c r` with the same endpoints
-meets `sphere c r` exactly in the range of that path. The crosscut forces the radius positive. -/
+/-- The filled hull of a disc crosscut and a path in {lean}`sphere c r` with the same endpoints
+meets {lean}`sphere c r` exactly in the range of that path. The crosscut forces the radius positive.
+-/
 theorem IsCrosscut.filledHull_range_union_range_inter_sphere {c : ℂ} {r : ℝ}
     (hτ : IsCrosscut τ (ball c r)) {α : Path x y} (hαs : range α ⊆ sphere c r) :
     filledHull (range τ ∪ range α) ∩ sphere c r = range α := by
@@ -294,16 +302,16 @@ theorem IsCrosscut.filledHull_range_union_range_inter_sphere {c : ℂ} {r : ℝ}
   simpa only [hfr] using hτ.filledHull_range_union_range_inter_frontier isOpen_ball
     isBounded_ball (hfr.symm ▸ isJordanCurve_sphere c hr) (hfr.symm ▸ hαs)
 
-/-- An injective path in `sphere c r` with the same endpoints as a crosscut of `ball c r`
-closes it to a Jordan curve. The crosscut forces the radius positive. -/
+/-- An injective path in {lean}`sphere c r` with the same endpoints as a crosscut of
+{lean}`ball c r` closes it to a Jordan curve. The crosscut forces the radius positive. -/
 theorem IsCrosscut.isJordanCurve_range_union_range_of_subset_sphere {c : ℂ} {r : ℝ}
     (hτ : IsCrosscut τ (ball c r)) {α : Path x y} (hα : Injective α)
     (hαs : range α ⊆ sphere c r) : IsJordanCurve (range τ ∪ range α) := by
   have hfr := frontier_ball c hτ.radius_pos.ne'
   exact hτ.isJordanCurve_range_union_range isOpen_ball hα (hfr.symm ▸ hαs)
 
-/-- Two injective paths in `sphere c r` between a disc crosscut's endpoints, meeting
-exactly there, close it to filled hulls covering `closedBall c r`.
+/-- Two injective paths in {lean}`sphere c r` between a disc crosscut's endpoints, meeting
+exactly there, close it to filled hulls covering {lean}`closedBall c r`.
 No radius assumption is needed. -/
 theorem IsCrosscut.filledHull_union_filledHull_eq_closedBall {c : ℂ} {r : ℝ}
     (hτ : IsCrosscut τ (ball c r)) {α β : Path x y} (hα : Injective α) (hβ : Injective β)
@@ -316,7 +324,7 @@ theorem IsCrosscut.filledHull_union_filledHull_eq_closedBall {c : ℂ} {r : ℝ}
     hτ.filledHull_union_filledHull_eq_closure isOpen_ball isBounded_ball
       (hfr.symm ▸ isJordanCurve_sphere c hr) hα hβ (hfr.symm ▸ hαs) (hfr.symm ▸ hβs) hαβi
 
-/-- Two injective paths in `sphere c r` between a disc crosscut's endpoints, meeting
+/-- Two injective paths in {lean}`sphere c r` between a disc crosscut's endpoints, meeting
 exactly there, determine filled hulls meeting along the crosscut. No radius assumption is needed. -/
 theorem IsCrosscut.filledHull_inter_filledHull_eq_range_of_subset_sphere {c : ℂ} {r : ℝ}
     (hτ : IsCrosscut τ (ball c r)) {α β : Path x y} (hα : Injective α) (hβ : Injective β)
@@ -383,7 +391,7 @@ theorem IsCrosscut.eq_filledHull_and_eq_filledHull_or_of_union_eq_closure (hτ :
   · exact (hBne (Subset.antisymm (hAB ▸ subset_union_right)
       (hcover ▸ union_subset h₁ h₂))).elim
 
-/-- **The closed pieces of a crosscut.** If two closed proper subsets cover the closure of a
+/-- *The closed pieces of a crosscut.* If two closed proper subsets cover the closure of a
 bounded open Jordan domain and intersect only on a crosscut, they are the filled hulls obtained
 by adjoining complementary injective frontier paths to the crosscut. The paths cover the
 frontier and meet exactly at the crosscut endpoints. -/
@@ -420,7 +428,7 @@ theorem IsCrosscut.eq_filledHull_and_eq_filledHull_or_of_union_eq_closedBall {c 
     (closure_ball c hr.ne' ▸ hAB) hAB' (closure_ball c hr.ne' ▸ hAne)
     (closure_ball c hr.ne' ▸ hBne)
 
-/-- **The closed pieces of a disc crosscut.** Two closed proper subsets covering a closed disc
+/-- *The closed pieces of a disc crosscut.* Two closed proper subsets covering a closed disc
 and intersecting only on a crosscut are its two filled hulls, bounded by the crosscut and
 complementary injective sphere paths. These paths cover the sphere and meet exactly at the
 crosscut endpoints. No radius assumption is needed. -/

@@ -11,53 +11,61 @@ import Mathlib.Analysis.Calculus.ParametricIntegral
 import TauCeti.Analysis.Complex.RealIdentity
 import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The holomorphic extension of a Stieltjes function
 
 A Stieltjes representation
 
-`f(t) = a / t + b + ∫ x, (t + x)⁻¹ ∂μ`
+$`f(t) = a / t + b + \int (t + x)^{-1} \, d\mu(x)`
 
-makes sense for every complex `z` off the closed negative half-axis: on the slit plane
-`ℂ ∖ (-∞, 0]` the kernel `(z + x)⁻¹` is dominated by a multiple of the Stieltjes weight
-`(1 + x)⁻¹`, locally uniformly in `z`.  The resulting complex Stieltjes transform
-`TauCeti.stieltjesExtension μ a b` is holomorphic on the slit plane, restricts to `f` on
-`(0, ∞)`, is symmetric under complex conjugation, and has imaginary part
+makes sense for every complex $`z` off the closed negative half-axis: on the slit plane
+$`\mathbb{C} \setminus (-\infty, 0]` the kernel $`(z + x)^{-1}` is dominated by a multiple of the
+Stieltjes weight $`(1 + x)^{-1}`, locally uniformly in $`z`. The resulting complex Stieltjes
+transform {forward_lean}`TauCeti.stieltjesExtension μ a b` is holomorphic on the slit plane,
+restricts to $`f` on $`(0, \infty)`, is symmetric under complex conjugation, and has imaginary part
 
-`Im F(z) = -Im z * (a / |z|² + ∫ x, |z + x|⁻² ∂μ)`,
+$`\operatorname{Im} F(z) = -\operatorname{Im} z \cdot \left(a / |z|^2 + \int |z + x|^{-2} \, d\mu(x)\right)`,
 
-so that `Im z * Im F(z) ≤ 0`: a Stieltjes function extends to a holomorphic function mapping the
-upper half-plane into the closed lower half-plane.  Multiplying by `z`, a complete Bernstein
-function extends holomorphically to the slit plane with `0 ≤ Im z * Im G(z)`, i.e. to a Pick
-function.  These are the forward halves of the analytic characterizations of Stieltjes and
-complete Bernstein functions.  By the identity theorem, the extension is the only holomorphic
-function on the slit plane that agrees with `f` on `(0, ∞)`.
+so that $`\operatorname{Im} z \cdot \operatorname{Im} F(z) \le 0`: a Stieltjes function extends to a
+holomorphic function mapping the upper half-plane into the closed lower half-plane. Multiplying by
+$`z`, a complete Bernstein function extends holomorphically to the slit plane with
+$`0 \le \operatorname{Im} z \cdot \operatorname{Im} G(z)`, i.e. to a Pick function. These are the
+forward halves of the analytic characterizations of Stieltjes and complete Bernstein functions. By
+the identity theorem, the extension is the only holomorphic function on the slit plane that agrees
+with $`f` on $`(0, \infty)`.
 
 ## Main declarations
 
-* `TauCeti.stieltjesExtension`: the complex Stieltjes transform of representing data.
-* `TauCeti.integrable_inv_add_of_mem_slitPlane`: the complex Stieltjes kernel is integrable at
-  every point of the slit plane.
-* `TauCeti.hasDerivAt_stieltjesExtension` and `TauCeti.analyticOnNhd_stieltjesExtension`: the
-  transform is holomorphic on the slit plane, with derivative `-a / z² - ∫ x, (z + x)⁻² ∂μ`.
-* `TauCeti.stieltjesExtension_conj`: the transform commutes with complex conjugation.
-* `TauCeti.stieltjesExtension_eq_zero_iff`: the transform vanishes somewhere on the slit plane
-  only when its data is zero.
-* `TauCeti.im_stieltjesExtension` and `TauCeti.im_mul_im_stieltjesExtension_nonpos`: the
-  imaginary part and its sign; `TauCeti.im_mul_stieltjesExtension` and
-  `TauCeti.im_mul_im_mul_stieltjesExtension_nonneg` do the same for `z ↦ z F(z)`.
-* `TauCeti.RepresentsStieltjes.stieltjesExtension_ofReal` and
-  `TauCeti.RepresentsStieltjes.eqOn_stieltjesExtension`: the transform extends the represented
-  function, and is its only holomorphic extension to the slit plane.
-* `TauCeti.IsStieltjesFunction.exists_analyticOnNhd_slitPlane`: a Stieltjes function extends
-  holomorphically to the slit plane with `Im z * Im F(z) ≤ 0`.
-* `TauCeti.IsCompleteBernsteinFunction.exists_analyticOnNhd_slitPlane`: a complete Bernstein
-  function extends holomorphically to the slit plane with `0 ≤ Im z * Im G(z)`.
+* {forward}`TauCeti.stieltjesExtension`: the complex Stieltjes transform of representing data.
+* {forward}`TauCeti.integrable_inv_add_of_mem_slitPlane`: the complex Stieltjes kernel is integrable
+  at every point of the slit plane.
+* {forward}`TauCeti.hasDerivAt_stieltjesExtension` and
+  {forward}`TauCeti.analyticOnNhd_stieltjesExtension`: the transform is holomorphic on the slit
+  plane, with derivative $`-a / z^2 - \int (z + x)^{-2} \, d\mu(x)`.
+* {forward}`TauCeti.stieltjesExtension_conj`: the transform commutes with complex conjugation.
+* {forward}`TauCeti.stieltjesExtension_eq_zero_iff`: the transform vanishes somewhere on the slit
+  plane only when its data is zero.
+* {forward}`TauCeti.im_stieltjesExtension` and
+  {forward}`TauCeti.im_mul_im_stieltjesExtension_nonpos`: the imaginary part and its sign;
+  {forward}`TauCeti.im_mul_stieltjesExtension` and
+  {forward}`TauCeti.im_mul_im_mul_stieltjesExtension_nonneg` do the same for $`z \mapsto z F(z)`.
+* {forward}`TauCeti.RepresentsStieltjes.stieltjesExtension_ofReal` and
+  {forward}`TauCeti.RepresentsStieltjes.eqOn_stieltjesExtension`: the transform extends the
+  represented function, and is its only holomorphic extension to the slit plane.
+* {forward}`TauCeti.IsStieltjesFunction.exists_analyticOnNhd_slitPlane`: a Stieltjes function
+  extends holomorphically to the slit plane with
+  $`\operatorname{Im} z \cdot \operatorname{Im} F(z) \le 0`.
+* {forward}`TauCeti.IsCompleteBernsteinFunction.exists_analyticOnNhd_slitPlane`: a complete
+  Bernstein function extends holomorphically to the slit plane with
+  $`0 \le \operatorname{Im} z \cdot \operatorname{Im} G(z)`.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*,
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_,
   de Gruyter, 2nd ed. (2012), Theorem 6.2 and Chapter 7.
 -/
 
@@ -72,8 +80,8 @@ namespace TauCeti
 
 variable {μ : Measure ℝ≥0} {a b : ℝ≥0} {f : ℝ → ℝ} {z : ℂ}
 
-/-- The complex Stieltjes kernel `(z + x)⁻¹` is integrable against a measure carrying an
-integrable Stieltjes weight, at every point `z` of the slit plane. -/
+/-- The complex Stieltjes kernel $`(z + x)^{-1}` is integrable against a measure carrying an
+integrable Stieltjes weight, at every point {lean}`z` of the slit plane. -/
 theorem integrable_inv_add_of_mem_slitPlane (hμ : Integrable stieltjesWeight μ)
     (hz : z ∈ slitPlane) : Integrable (fun x : ℝ≥0 => (z + ((x : ℝ) : ℂ))⁻¹) μ := by
   obtain ⟨c, hc, hbound⟩ := exists_pos_forall_mem_ball_mul_one_add_le_norm_add hz
@@ -101,7 +109,7 @@ theorem integrable_inv_add_iff (hz : z ∈ slitPlane) :
     _ ≤ (1 + ‖z‖) * ‖z + ((x : ℝ) : ℂ)‖⁻¹ := by gcongr
 
 /-- The complex Stieltjes integral is complex differentiable on the slit plane, with derivative
-`-∫ x, (z + x)⁻² ∂μ`. -/
+$`-\int (z + x)^{-2} \, d\mu(x)`. -/
 theorem hasDerivAt_integral_inv_add (hμ : Integrable stieltjesWeight μ) (hz : z ∈ slitPlane) :
     HasDerivAt (fun w : ℂ => ∫ x, (w + ((x : ℝ) : ℂ))⁻¹ ∂μ)
       (-∫ x, ((z + ((x : ℝ) : ℂ)) ^ 2)⁻¹ ∂μ) z := by
@@ -127,14 +135,15 @@ theorem hasDerivAt_integral_inv_add (hμ : Integrable stieltjesWeight μ) (hz : 
   · exact (((hasDerivAt_id w).add_const ((x : ℝ) : ℂ)).inv (hne w hw x)).congr_deriv
       (by simp [div_eq_mul_inv])
 
-/-- The **complex Stieltjes transform** of representing data `μ, a, b`:
-`z ↦ a / z + b + ∫ x, (z + x)⁻¹ ∂μ`.  It is meaningful on the slit plane `ℂ ∖ (-∞, 0]`, where it
-is the holomorphic extension of the Stieltjes function represented by `μ, a, b`. -/
+/-- The *complex Stieltjes transform* of representing data $`\mu, a, b`:
+$`z \mapsto a / z + b + \int (z + x)^{-1} \, d\mu(x)`. It is meaningful on the slit plane
+$`\mathbb{C} \setminus (-\infty, 0]`, where it is the holomorphic extension of the Stieltjes
+function represented by $`\mu, a, b`. -/
 def stieltjesExtension (μ : Measure ℝ≥0) (a b : ℝ≥0) (z : ℂ) : ℂ :=
   ((a : ℝ) : ℂ) / z + ((b : ℝ) : ℂ) + ∫ x, (z + ((x : ℝ) : ℂ))⁻¹ ∂μ
 
 /-- The complex Stieltjes transform is complex differentiable at every point of the slit plane,
-with derivative `-a / z² - ∫ x, (z + x)⁻² ∂μ`. -/
+with derivative $`-a / z^2 - \int (z + x)^{-2} \, d\mu(x)`. -/
 theorem hasDerivAt_stieltjesExtension (hμ : Integrable stieltjesWeight μ) (hz : z ∈ slitPlane) :
     HasDerivAt (stieltjesExtension μ a b)
       (-((a : ℝ) : ℂ) / z ^ 2 - ∫ x, ((z + ((x : ℝ) : ℂ)) ^ 2)⁻¹ ∂μ) z := by
@@ -146,14 +155,14 @@ theorem hasDerivAt_stieltjesExtension (hμ : Integrable stieltjesWeight μ) (hz 
   refine hsum.congr_of_eventuallyEq (Eventually.of_forall fun w => ?_)
   rw [stieltjesExtension, Pi.add_apply]
 
-/-- The complex Stieltjes transform of the zero measure is `a / z + b`. -/
+/-- The complex Stieltjes transform of the zero measure is $`a / z + b`. -/
 @[simp]
 theorem stieltjesExtension_zero_measure (a b : ℝ≥0) (z : ℂ) :
     stieltjesExtension 0 a b z = ((a : ℝ) : ℂ) / z + ((b : ℝ) : ℂ) := by
   rw [stieltjesExtension, integral_zero_measure, add_zero]
 
-/-- On the slit plane, if the Stieltjes weight is not `μ`-integrable then the complex Stieltjes
-transform of `μ` is `a / z + b`, that of the zero measure. -/
+/-- On the slit plane, if the Stieltjes weight is not {lean}`μ`-integrable then the complex
+Stieltjes transform of {lean}`μ` is $`a / z + b`, that of the zero measure. -/
 theorem stieltjesExtension_of_not_integrable (hμ : ¬Integrable stieltjesWeight μ)
     (hz : z ∈ slitPlane) :
     stieltjesExtension μ a b z = ((a : ℝ) : ℂ) / z + ((b : ℝ) : ℂ) := by
@@ -185,14 +194,14 @@ theorem stieltjesExtension_conj (μ : Measure ℝ≥0) (a b : ℝ≥0) (z : ℂ)
   simp only [stieltjesExtension, map_add, map_div₀, conj_ofReal, ← integral_conj,
     map_inv₀]
 
-/-- For real `z` (`z.im = 0`) the transform is real. -/
+/-- For real {lean}`z` ({lean}`z.im = 0`) the transform is real. -/
 theorem im_stieltjesExtension_eq_zero_of_im_eq_zero (him : z.im = 0) :
     (stieltjesExtension μ a b z).im = 0 :=
   conj_eq_iff_im.mp (by rw [← stieltjesExtension_conj, conj_eq_iff_im.mpr him])
 
-/-- **The imaginary part of the complex Stieltjes transform**:
-`Im F(z) = -Im z * (a / |z|² + ∫ x, |z + x|⁻² ∂μ)` when the Stieltjes weight is
-`μ`-integrable. -/
+/-- *The imaginary part of the complex Stieltjes transform*:
+$`\operatorname{Im} F(z) = -\operatorname{Im} z \cdot \left(a / |z|^2 + \int |z + x|^{-2} \, d\mu(x)\right)`
+when the Stieltjes weight is {lean}`μ`-integrable. -/
 theorem im_stieltjesExtension (hμ : Integrable stieltjesWeight μ) :
     (stieltjesExtension μ a b z).im =
       -z.im * ((a : ℝ) / normSq z + ∫ x, (normSq (z + ((x : ℝ) : ℂ)))⁻¹ ∂μ) := by
@@ -212,8 +221,9 @@ theorem im_stieltjesExtension (hμ : Integrable stieltjesWeight μ) :
     ofReal_im]
   ring
 
-/-- **A Stieltjes transform maps the upper half-plane into the closed lower half-plane**, and the
-lower half-plane into the closed upper one: `Im z * Im F(z) ≤ 0`. -/
+/-- *A Stieltjes transform maps the upper half-plane into the closed lower half-plane*, and the
+lower half-plane into the closed upper one:
+$`\operatorname{Im} z \cdot \operatorname{Im} F(z) \le 0`. -/
 theorem im_mul_im_stieltjesExtension_nonpos (μ : Measure ℝ≥0) (a b : ℝ≥0) (z : ℂ) :
     z.im * (stieltjesExtension μ a b z).im ≤ 0 := by
   by_cases hz : z ∈ slitPlane
@@ -231,9 +241,9 @@ theorem im_mul_im_stieltjesExtension_nonpos (μ : Measure ℝ≥0) (a b : ℝ≥
   · rw [stieltjesExtension_of_not_integrable hμ hz, ← stieltjesExtension_zero_measure]
     exact key 0 integrable_zero_measure
 
-/-- The imaginary part of `z` times the complex Stieltjes transform:
-`Im (z F(z)) = Im z * (b + ∫ x, x / |z + x|² ∂μ)` when the Stieltjes weight is
-`μ`-integrable. -/
+/-- The imaginary part of {lean}`z` times the complex Stieltjes transform:
+$`\operatorname{Im} (z F(z)) = \operatorname{Im} z \cdot \left(b + \int x / |z + x|^2 \, d\mu(x)\right)`
+when the Stieltjes weight is {lean}`μ`-integrable. -/
 theorem im_mul_stieltjesExtension (hμ : Integrable stieltjesWeight μ) :
     (z * stieltjesExtension μ a b z).im =
       z.im * ((b : ℝ) + ∫ x, (x : ℝ) / normSq (z + ((x : ℝ) : ℂ)) ∂μ) := by
@@ -262,8 +272,8 @@ theorem im_mul_stieltjesExtension (hμ : Integrable stieltjesWeight μ) :
     ofReal_im, mul_comm z, im_ofReal_mul]
   ring
 
-/-- `Im z * Im (z F(z)) ≥ 0`: `z ↦ z F(z)` maps the upper half-plane into the closed upper
-half-plane. -/
+/-- $`\operatorname{Im} z \cdot \operatorname{Im} (z F(z)) \ge 0`: $`z \mapsto z F(z)` maps the
+upper half-plane into the closed upper half-plane. -/
 theorem im_mul_im_mul_stieltjesExtension_nonneg (μ : Measure ℝ≥0) (a b : ℝ≥0) (z : ℂ) :
     0 ≤ z.im * (z * stieltjesExtension μ a b z).im := by
   by_cases hz : z ∈ slitPlane
@@ -281,8 +291,9 @@ theorem im_mul_im_mul_stieltjesExtension_nonneg (μ : Measure ℝ≥0) (a b : �
   · rw [stieltjesExtension_of_not_integrable hμ hz, ← stieltjesExtension_zero_measure]
     exact key 0 integrable_zero_measure
 
-/-- **The complex Stieltjes transform vanishes only for zero data.**  At a point of the slit
-plane, `a / z + b + ∫ x, (z + x)⁻¹ ∂μ` is zero exactly when `a`, `b` and `μ` all are. -/
+/-- *The complex Stieltjes transform vanishes only for zero data.* At a point of the slit plane,
+{lean}`a / z + b + ∫ x, (z + x)⁻¹ ∂μ` is zero exactly when {lean}`a`, {lean}`b` and {lean}`μ` all
+are. -/
 theorem stieltjesExtension_eq_zero_iff (hμ : Integrable stieltjesWeight μ) (hz : z ∈ slitPlane) :
     stieltjesExtension μ a b z = 0 ↔ a = 0 ∧ b = 0 ∧ μ = 0 := by
   refine ⟨fun h => ?_, fun ⟨ha, hb, hμ0⟩ => by simp [stieltjesExtension, ha, hb, hμ0]⟩
@@ -337,8 +348,8 @@ theorem stieltjesExtension_eq_zero_iff (hμ : Integrable stieltjesWeight μ) (hz
 
 namespace RepresentsStieltjes
 
-/-- The complex Stieltjes transform of a Stieltjes representation of `f` extends `f`: it agrees
-with `f` on `(0, ∞)`. -/
+/-- The complex Stieltjes transform of a Stieltjes representation of {lean}`f` extends {lean}`f`: it
+agrees with {lean}`f` on $`(0, \infty)`. -/
 -- This is not a simp lemma: `f` does not occur on the left-hand side, so simp cannot infer it.
 theorem stieltjesExtension_ofReal (h : RepresentsStieltjes μ a b f) {t : ℝ} (ht : 0 < t) :
     stieltjesExtension μ a b t = f t := by
@@ -346,8 +357,8 @@ theorem stieltjesExtension_ofReal (h : RepresentsStieltjes μ a b f) {t : ℝ} (
   push_cast [← integral_complex_ofReal]
   congr 1
 
-/-- **Uniqueness of the holomorphic extension.**  A function holomorphic on the slit plane that
-agrees on `(0, ∞)` with a represented Stieltjes function is its complex Stieltjes transform. -/
+/-- *Uniqueness of the holomorphic extension.* A function holomorphic on the slit plane that agrees
+on $`(0, \infty)` with a represented Stieltjes function is its complex Stieltjes transform. -/
 theorem eqOn_stieltjesExtension (h : RepresentsStieltjes μ a b f) {F : ℂ → ℂ}
     (hF : AnalyticOnNhd ℂ F slitPlane) (hFf : ∀ t : ℝ, 0 < t → F t = f t) :
     EqOn F (stieltjesExtension μ a b) slitPlane :=
@@ -356,9 +367,10 @@ theorem eqOn_stieltjesExtension (h : RepresentsStieltjes μ a b f) {F : ℂ → 
 
 end RepresentsStieltjes
 
-/-- **A Stieltjes function extends holomorphically to the slit plane** `ℂ ∖ (-∞, 0]`, and the
-extension satisfies `Im z * Im F(z) ≤ 0`: it maps the upper half-plane into the closed lower
-half-plane. -/
+/-- *A Stieltjes function extends holomorphically to the slit plane*
+$`\mathbb{C} \setminus (-\infty, 0]`, and the extension satisfies
+$`\operatorname{Im} z \cdot \operatorname{Im} F(z) \le 0`: it maps the upper half-plane into the
+closed lower half-plane. -/
 theorem IsStieltjesFunction.exists_analyticOnNhd_slitPlane (hf : IsStieltjesFunction f) :
     ∃ F : ℂ → ℂ, AnalyticOnNhd ℂ F slitPlane ∧ (∀ t : ℝ, 0 < t → F t = f t) ∧
       ∀ z ∈ slitPlane, z.im * (F z).im ≤ 0 := by
@@ -367,8 +379,8 @@ theorem IsStieltjesFunction.exists_analyticOnNhd_slitPlane (hf : IsStieltjesFunc
     fun t ht => h.stieltjesExtension_ofReal ht,
     fun z _ => im_mul_im_stieltjesExtension_nonpos μ a b z⟩
 
-/-- On `(0, ∞)` a complete Bernstein function is `t` times the complex Stieltjes transform of its
-representing data. -/
+/-- On $`(0, \infty)` a complete Bernstein function is {lean}`t` times the complex Stieltjes
+transform of its representing data. -/
 -- This is not a simp lemma: `f` does not occur on the left-hand side, so simp cannot infer it.
 theorem RepresentsCompleteBernstein.ofReal_mul_stieltjesExtension
     (h : RepresentsCompleteBernstein μ a b f) {t : ℝ} (ht : 0 < t) :
@@ -376,9 +388,10 @@ theorem RepresentsCompleteBernstein.ofReal_mul_stieltjesExtension
   rw [h.representsStieltjes_div.stieltjesExtension_ofReal ht, ← ofReal_mul,
     mul_div_cancel₀ _ ht.ne']
 
-/-- **A complete Bernstein function extends holomorphically to the slit plane** `ℂ ∖ (-∞, 0]`,
-and the extension satisfies `0 ≤ Im z * Im G(z)`: it maps the upper half-plane into the closed
-upper half-plane. -/
+/-- *A complete Bernstein function extends holomorphically to the slit plane*
+$`\mathbb{C} \setminus (-\infty, 0]`, and the extension satisfies
+$`0 \le \operatorname{Im} z \cdot \operatorname{Im} G(z)`: it maps the upper half-plane into the
+closed upper half-plane. -/
 theorem IsCompleteBernsteinFunction.exists_analyticOnNhd_slitPlane
     (hf : IsCompleteBernsteinFunction f) :
     ∃ G : ℂ → ℂ, AnalyticOnNhd ℂ G slitPlane ∧ (∀ t : ℝ, 0 < t → G t = f t) ∧

@@ -7,32 +7,37 @@ module
 
 public import TauCeti.Analysis.CompletelyMonotone.Basic
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite mixtures of completely monotone exponential functions
 
 The extreme rays of the cone of completely monotone functions are the exponential functions
-`t ↦ exp (-p * t)` with `p ≥ 0`. This file develops their finite positive mixtures. It packages
-a finite mixture both as an explicit sum and as the Laplace transform of the corresponding
-finite sum of weighted Dirac measures.
+$`t \mapsto \exp (-p \cdot t)` with $`p \ge 0`. This file develops their finite positive mixtures.
+It packages a finite mixture both as an explicit sum and as the Laplace transform of the
+corresponding finite sum of weighted Dirac measures.
 
 This is the finite-support case of the measure representation in Bernstein's theorem. In
-particular, a single atom of unit weight at `p = 1` represents `t ↦ exp (-t)`.
+particular, a single atom of unit weight at $`p = 1` represents $`t \mapsto \exp (-t)`.
 
 ## Main declarations
 
-* `TauCeti.finiteExponentialMixture`: a finite positive mixture of exponential extreme rays.
-* `TauCeti.finiteExponentialMixtureMeasure`: the corresponding finite sum of weighted Dirac
-  measures on `ℝ≥0`.
-* `TauCeti.isCompletelyMonotone_finiteExponentialMixture`: every finite exponential mixture is
-  completely monotone.
-* `TauCeti.finiteExponentialMixture_eq_integral`: the explicit sum is the Laplace transform of
-  its discrete representing measure.
-* `TauCeti.integral_exp_neg_mul_dirac_one`: the example `exp (-t) ↔ δ₁`.
+* {forward}`TauCeti.finiteExponentialMixture`: a finite positive mixture of exponential extreme
+  rays.
+* {forward}`TauCeti.finiteExponentialMixtureMeasure`: the corresponding finite sum of weighted Dirac
+  measures on $`\mathbb{R}\ge0`.
+* {forward}`TauCeti.isCompletelyMonotone_finiteExponentialMixture`: every finite exponential mixture
+  is completely monotone.
+* {forward}`TauCeti.finiteExponentialMixture_eq_integral`: the explicit sum is the Laplace transform
+  of its discrete representing measure.
+* {forward}`TauCeti.integral_exp_neg_mul_dirac_one`: the example
+  $`\exp (-t) \leftrightarrow \delta_1`.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_
   (de Gruyter, 2nd ed. 2012), Chapter 1.
 -/
 
@@ -43,9 +48,9 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- A finite positive mixture of the exponential extreme rays `t ↦ exp (-p * t)`.
+/-- A finite positive mixture of the exponential extreme rays $`t \mapsto \exp (-p \cdot t)`.
 
-The weights and rates are indexed by a finset. Both take values in `ℝ≥0`, making their
+The weights and rates are indexed by a finset. Both take values in $`\mathbb{R}\ge0`, making their
 nonnegativity intrinsic to the data. -/
 noncomputable def finiteExponentialMixture {ι : Type*} (s : Finset ι) (w p : ι → ℝ≥0) (t : ℝ) : ℝ :=
   ∑ i ∈ s, (w i : ℝ) * Real.exp (-(p i : ℝ) * t)
@@ -75,7 +80,7 @@ theorem isCompletelyMonotone_finiteExponentialMixture {ι : Type*} (s : Finset �
   exact hweighted.congr fun t _ => by
     simp [Pi.smul_apply, smul_eq_mul]
 
-/-- The finite positive measure that places weight `w i` at each rate `p i`.
+/-- The finite positive measure that places weight $`w(i)` at each rate $`p(i)`.
 
 Repeated rates are intentionally allowed: measure addition combines their weights. -/
 noncomputable def finiteExponentialMixtureMeasure {ι : Type*} (s : Finset ι)
@@ -118,14 +123,15 @@ theorem finiteExponentialMixture_eq_integral {ι : Type*} (s : Finset ι) (w p :
   · intro i _
     exact (integrable_dirac (by simp)).smul_measure (by simp)
 
-/-- The Laplace transform of the unit Dirac mass at `1` is `t ↦ exp (-t)`.
+/-- The Laplace transform of the unit Dirac mass at $`1` is $`t \mapsto \exp (-t)`.
 
 This is the basic discrete representing-measure example for Bernstein's theorem. -/
 theorem integral_exp_neg_mul_dirac_one (t : ℝ) :
     (∫ q : ℝ≥0, Real.exp (-t * (q : ℝ)) ∂Measure.dirac 1) = Real.exp (-t) := by
   simp
 
-/-- The exponential `t ↦ exp (-t)` is the unit-weight, unit-rate finite exponential mixture. -/
+/-- The exponential $`t \mapsto \exp (-t)` is the unit-weight, unit-rate finite exponential mixture.
+-/
 theorem finiteExponentialMixture_singleton_one (t : ℝ) :
     finiteExponentialMixture ({()} : Finset Unit) (fun _ => 1) (fun _ => 1) t =
       Real.exp (-t) := by

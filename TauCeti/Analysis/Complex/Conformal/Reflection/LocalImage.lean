@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 
+set_option doc.verso true
+
 /-!
 # Local images of real-symmetric complex coordinates
 
@@ -24,8 +26,8 @@ coordinates compactifying logarithmic Schwarz--Christoffel ends.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Chapter 2.
+* L. Ahlfors, _Complex Analysis_, Chapter 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Chapter 2.
 -/
 
 public section
@@ -54,10 +56,10 @@ theorem eventually_im_pos_iff_of_conj (hf : HasStrictDerivAt f (d : ℂ) (x : �
   rcases abs_le.mp hbound with ⟨hl, hu⟩
   cases abs_cases z.im <;> constructor <;> intro <;> nlinarith
 
-/-- A real-symmetric complex map with positive real strict derivative is injective on a
-disc of radius less than any prescribed `R > 0`, and on that disc it preserves the sign of the
-upper-half-plane condition. Inside a sufficiently small target disc, its image of the source
-upper half-disc is exactly the target upper half-disc. The discs are centred at `x` and `f x`;
+/-- A real-symmetric complex map with positive real strict derivative is injective on a disc of
+radius less than any prescribed $`R > 0`, and on that disc it preserves the sign of the
+upper-half-plane condition. Inside a sufficiently small target disc, its image of the source upper
+half-disc is exactly the target upper half-disc. The discs are centred at {lean}`x` and {lean}`f x`;
 no image or half-plane preservation hypothesis is required. -/
 theorem exists_ball_image_inter_upperHalfPlane_of_conj
     (hf : HasStrictDerivAt f (d : ℂ) (x : ℂ)) (hd : 0 < d)

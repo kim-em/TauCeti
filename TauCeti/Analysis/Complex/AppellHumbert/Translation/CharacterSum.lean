@@ -6,43 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Complex.AppellHumbert.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Character-weighted sums of normalised translates
 
-Let `D` be an Appell–Humbert datum for a subgroup `L` of a complex normed space `V`, and `b` a
-continuous complex linear endomorphism with `E (b u, w) + E (u, b w) = E (u, w)` and `E (b l, m)`
-an integer for `l, m ∈ L`, so that the normalised translations `N_x = D.normalizedTranslate b x` by
-points of `L` compose without a phase
-(`TauCeti.AppellHumbertData.normalizedTranslate_normalizedTranslate_of_mem`). Let `A` be an
-additive endomorphism of `V` and `A⁻¹ L = L.comap A` the preimage of `L`.
+Let $`D` be an Appell–Humbert datum for a subgroup $`L` of a complex normed space $`V`, and $`b` a
+continuous complex linear endomorphism with $`E(b(u), w) + E(u, b(w)) = E(u, w)` and $`E(b(l), m)`
+an integer for $`l, m \in L`, so that the normalised translations $`N_x` by points of $`L` compose
+without a phase ({name}`TauCeti.AppellHumbertData.normalizedTranslate_normalizedTranslate_of_mem`).
+Let $`A` be an additive endomorphism of $`V` and $`A^{-1} L`, given by {name}`Submodule.comap` of
+$`L` along $`A`, the preimage of $`L`.
 
-For a function `f` fixed by every `N_{A l}` with `l ∈ L ∩ A⁻¹ L`:
+For a function $`f` fixed by every $`N_{A l}` with $`l \in L \cap A^{-1} L`:
 
-* `N_{A k} f = N_{A k'} f` whenever `A (k - k'), A k' ∈ L` and `k - k' ∈ L`
-  (`TauCeti.AppellHumbertData.normalizedTranslate_map_eq_of_sub_mem`);
-* for a character `ξ` of `A⁻¹ L ⧸ (A⁻¹ L ∩ L)`, the character-weighted `finsum`
-  `s = ∑ᶠ_{z} ξ (-z) N_{A k (z)} f` over that quotient, for any choice of representatives `k (z)`,
-  satisfies `N_{A y} s = ξ (y) s` for `y ∈ A⁻¹ L`, so it is an eigenvector when it is nonzero
-  (`TauCeti.AppellHumbertData.normalizedTranslate_finsum_eq_smul`). The `finsum` is the ordinary
-  weighted sum when the quotient is finite and `0` when it is infinite. When `A L ⊆ L`, the
-  quotient is `A⁻¹ L ⧸ L`.
+* $`N_{A k} f = N_{A k'} f` whenever $`A (k - k'), A k' \in L` and $`k - k' \in L`
+  ({forward}`TauCeti.AppellHumbertData.normalizedTranslate_map_eq_of_sub_mem`);
+* for a character $`\xi` of $`A^{-1} L / (A^{-1} L \cap L)`, the character-weighted {name}`finsum`
+  $`s = \sum_{z} \xi(-z) N_{A k(z)} f` over that quotient, for any choice of representatives
+  $`k(z)`, satisfies $`N_{A y} s = \xi (y) s` for $`y \in A^{-1} L`, so it is an eigenvector when it
+  is nonzero ({forward}`TauCeti.AppellHumbertData.normalizedTranslate_finsum_eq_smul`). The
+  {name}`finsum` is the ordinary weighted sum when the quotient is finite and $`0` when it is
+  infinite. When $`A L \subseteq L`, the quotient is $`A^{-1} L / L`.
 
-For a Hermitian action, `b = F (β)` and `A = F (a)`
-(`TauCeti.IsHermitianAction.normalizedTranslate_finsum_eq_smul`).
+For a Hermitian action, $`b = F (\beta)` and $`A = F(a)`
+({name (scope := "TauCeti.Analysis.Complex.AppellHumbert.HermitianAction")}`TauCeti.IsHermitianAction.normalizedTranslate_finsum_eq_smul`).
 
 ## Main results
 
-* `TauCeti.AppellHumbertData.normalizedTranslate_map_eq_of_sub_mem`: independence of
+* {forward}`TauCeti.AppellHumbertData.normalizedTranslate_map_eq_of_sub_mem`: independence of
   representatives.
-* `TauCeti.AppellHumbertData.normalizedTranslate_finsum_eq_smul`: the character-weighted `finsum`
-  of translates transforms by `ξ`.
+* {forward}`TauCeti.AppellHumbertData.normalizedTranslate_finsum_eq_smul`: the character-weighted
+  {name}`finsum` of translates transforms by $`\xi`.
 
 ## References
 
-* These statements appear for Hermitian actions as
-  `New.ThetaTori.IsHermitianAction.normShift_sum_eq_char_smul` in
-  `Lib/Shimura/GoodReduction/GaussSums` of the folder `grh` of
+* These statements appear for Hermitian actions as the source's lemma that the character-weighted
+  sum of normalised shifts is a scalar multiple in
+  [Lib/Shimura/GoodReduction/GaussSums](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/Lib/Shimura/GoodReduction/GaussSums.lean)
+  of the folder
+  [grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh) of
   https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
 -/
 
@@ -56,11 +61,11 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {L : Submodule �
   (hint : ∀ l m : L, ∃ n : ℤ, D.riemannForm (b l) m = n) {A : V →ₗ[ℤ] V} {f : V → ℂ}
 
 include hadj hint in
-/-- **The translate of an invariant function does not depend on representatives.** Let `b` be a
-continuous complex linear endomorphism with the adjoint-half law `E (b u, w) + E (u, b w) =
-E (u, w)` and `E (b l, m)` integral on `L`, and let `f` be fixed by the normalised translations
-`N_{A l}` with `l ∈ L ∩ A⁻¹ L`. Then `N_{A k} f = N_{A k'} f` whenever `A (k - k'), A k' ∈ L` and
-`k - k' ∈ L`. -/
+/-- *The translate of an invariant function does not depend on representatives.* Let {lean}`b` be a
+continuous complex linear endomorphism with the adjoint-half law
+$`E(b(u), w) + E(u, b(w)) = E(u, w)` and $`E(b(l), m)` integral on {lean}`L`, and let {lean}`f` be
+fixed by the normalised translations $`N_{A l}` with $`l \in L \cap A^{-1} L`. Then
+$`N_{A k} f = N_{A k'} f` whenever $`A (k - k'), A k' \in L` and $`k - k' \in L`. -/
 theorem normalizedTranslate_map_eq_of_sub_mem
     (hf : ∀ l ∈ L, A l ∈ L → D.normalizedTranslate b (A l) f = f) {k k' : V} (hA : A (k - k') ∈ L)
     (hk' : A k' ∈ L) (hkk' : k - k' ∈ L) :
@@ -72,8 +77,8 @@ theorem normalizedTranslate_map_eq_of_sub_mem
   exact Submodule.mem_one.mpr ⟨n, by rw [algebraMap_int_eq, eq_intCast]; exact hn.symm⟩
 
 include hadj hint in
-/-- One term of the weighted sum: `N_{A y} (ξ (-z) N_{A k z} f)` is
-`ξ (y) ξ (-(z + y)) N_{A k (z + y)} f` for a choice `k` of representatives. -/
+/-- One term of the weighted sum: $`N_{A y} (\xi (-z) N_{A k z} f)` is
+$`\xi (y) \xi (-(z + y)) N_{A k (z + y)} f` for a choice {lean}`k` of representatives. -/
 private theorem normalizedTranslate_smul_normalizedTranslate_rep
     (hf : ∀ l ∈ L, A l ∈ L → D.normalizedTranslate b (A l) f = f)
     (ξ : AddChar (L.comap A ⧸ L.submoduleOf (L.comap A)) ℂ)
@@ -99,15 +104,17 @@ private theorem normalizedTranslate_smul_normalizedTranslate_rep
       (hmem (y + k z - k _)) (hmem _) hd, hchar, smul_smul]
 
 include hadj hint in
-/-- **The character-weighted sum of translates transforms by the character.** Let `b` be a
-continuous complex linear endomorphism with the adjoint-half law `E (b u, w) + E (u, b w) =
-E (u, w)` and `E (b l, m)` integral on `L`, let `A` be additive with preimage
-`A⁻¹ L = {y : A y ∈ L}`, let `f` be fixed by the normalised translations `N_{A l}` with
-`l ∈ L ∩ A⁻¹ L`, and `ξ` a character of `A⁻¹ L ⧸ (A⁻¹ L ∩ L)`. Then the character-weighted `finsum`
-`s = ∑ᶠ_{z} ξ (-z) N_{A k (z)} f`, for any choice `k (z) ∈ A⁻¹ L` of representatives (the terms do
-not depend on it, `TauCeti.AppellHumbertData.normalizedTranslate_map_eq_of_sub_mem`), satisfies
-`N_{A y} s = ξ (y) s` for every `y ∈ A⁻¹ L`, so `s` is an eigenvector when it is nonzero. The
-`finsum` is the ordinary weighted sum when the quotient is finite and `0` when it is infinite. -/
+/-- *The character-weighted sum of translates transforms by the character.* Let {lean}`b` be a
+continuous complex linear endomorphism with the adjoint-half law
+$`E(b(u), w) + E(u, b(w)) = E(u, w)` and $`E(b(l), m)` integral on {lean}`L`, let {lean}`A` be
+additive with preimage $`A^{-1} L = \{y : A(y) \in L\}`, let {lean}`f` be fixed by the normalised
+translations $`N_{A l}` with $`l \in L \cap A^{-1} L`, and {lean}`ξ` a character of
+$`A^{-1} L / (A^{-1} L \cap L)`. Then the character-weighted {name}`finsum`
+$`s = \sum_{z} \xi(-z) N_{A k(z)} f`, for any choice $`k (z) \in A^{-1} L` of representatives (the
+terms do not depend on it, {name}`TauCeti.AppellHumbertData.normalizedTranslate_map_eq_of_sub_mem`),
+satisfies $`N_{A y} s = \xi (y) s` for every $`y \in A^{-1} L`, so $`s` is an eigenvector when it is
+nonzero. The {name}`finsum` is the ordinary weighted sum when the quotient is finite and $`0` when
+it is infinite. -/
 theorem normalizedTranslate_finsum_eq_smul
     (hf : ∀ l ∈ L, A l ∈ L → D.normalizedTranslate b (A l) f = f)
     (ξ : AddChar (L.comap A ⧸ L.submoduleOf (L.comap A)) ℂ)

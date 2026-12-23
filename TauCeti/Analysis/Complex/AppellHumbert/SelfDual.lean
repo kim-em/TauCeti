@@ -12,74 +12,81 @@ import TauCeti.Algebra.Module.ZLattice.Basic
 import TauCeti.Algebra.Module.ZLattice.BilinFormDual
 import TauCeti.LinearAlgebra.BilinearForm.Dual.Lattice
 import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Theta functions of a self-dual lattice, and the basis of their translates
 
-Let `D = (B, χ)` be an Appell–Humbert datum for a subgroup `M` of a complex normed space `V`, with
-Riemann form `E` and twisted translations `T_a` (`TauCeti.AppellHumbertData`), and let `f` be a
-theta function of `D`.
+Let $`D = (B, \chi)` be an Appell–Humbert datum for a subgroup $`M` of a complex normed space $`V`,
+with Riemann form $`E` and twisted translations $`T_a` ({name}`TauCeti.AppellHumbertData`), and let
+$`f` be a theta function of $`D`.
 
-**Translates as joint eigenvectors.** For `m ∈ M` the translate `T_a f` is an eigenvector of `T_m`,
-with eigenvalue `exp (2πi E (a, m)) χ (m)`
-(`TauCeti.AppellHumbertData.twistedTranslate_twistedTranslate_eq_smul_of_mem_thetaSpace`). The
-eigenvalues of `T_a f` and `T_b f` agree for all `m` exactly when `a - b` lies in the dual `M^⊥` of
-`M` for `E`. So, if `f ≠ 0`, translates by vectors that are pairwise incongruent modulo `M^⊥` are
-linearly independent (`TauCeti.AppellHumbertData.linearIndependent_twistedTranslate`).
+*Translates as joint eigenvectors.* For $`m \in M` the translate $`T_a f` is an eigenvector of
+$`T_m`, with eigenvalue $`\exp(2 \pi i E(a, m)) \chi(m)`
+({name}`TauCeti.AppellHumbertData.twistedTranslate_twistedTranslate_eq_smul_of_mem_thetaSpace`). The
+eigenvalues of $`T_a f` and $`T_b f` agree for all $`m` exactly when $`a - b` lies in the dual
+$`M^{\perp}` of $`M` for $`E`. So, if $`f \ne 0`, translates by vectors that are pairwise
+incongruent modulo $`M^{\perp}` are linearly independent
+({forward}`TauCeti.AppellHumbertData.linearIndependent_twistedTranslate`).
 
-**Translates span.** Let `L ≤ M` be a full lattice, `E` positive and `f ≠ 0`. The translates of `f`
-by the dual `L^⊥` of `L` are theta functions of the restriction of `D` to `L`, and they only
-depend on the translation vector modulo `M` up to a scalar. By the irreducibility of the theta
-functions under the translations by `L^⊥`, the translates of `f` by vectors meeting every class of
-`L^⊥` modulo `M` span the theta functions of the restriction
-(`TauCeti.AppellHumbertData.IsPositive.span_twistedTranslate_eq_thetaSpace_restrict`).
+*Translates span.* Let $`L \le M` be a full lattice, $`E` positive and $`f \ne 0`. The translates of
+$`f` by the dual $`L^{\perp}` of $`L` are theta functions of the restriction of $`D` to $`L`, and
+they only depend on the translation vector modulo $`M` up to a scalar. By the irreducibility of the
+theta functions under the translations by $`L^{\perp}`, the translates of $`f` by vectors meeting
+every class of $`L^{\perp}` modulo $`M` span the theta functions of the restriction
+({forward}`TauCeti.AppellHumbertData.IsPositive.span_twistedTranslate_eq_thetaSpace_restrict`).
 
-**Self-dual lattices.** By Frobenius' dimension formula the theta functions of a positive datum for
-a full lattice `M` form a line exactly when `M^⊥ ≤ M`, that is when `M` is its own dual
-(`TauCeti.AppellHumbertData.IsPositive.finrank_thetaSpace_eq_one_iff`). In that case the two
-statements above say that the translates `T_a ϑ` of a generator `ϑ` of the line, for `a` in a set
-of representatives of `L^⊥` modulo `M`, form a basis of the theta functions of the restriction to
-`L`, whose dimension is therefore the index of `M` in `L^⊥`
-(`TauCeti.AppellHumbertData.IsPositive.finrank_thetaSpace_restrict`). These translates are the
-theta coordinates of the torus `V ⧸ L` attached to the self-dual lattice `M`. The normalised
-translates `N_a ϑ` (`TauCeti.AppellHumbertData.normalizedTranslate`) are multiples of the `T_a ϑ`
-by scalars of absolute value `1`, so the same holds for them.
+*Self-dual lattices.* By Frobenius' dimension formula the theta functions of a positive datum for a
+full lattice $`M` form a line exactly when $`M^{\perp} \le M`, that is when $`M` is its own dual
+({forward}`TauCeti.AppellHumbertData.IsPositive.finrank_thetaSpace_eq_one_iff`). In that case the
+two statements above say that the translates $`T_a \vartheta` of a generator $`\vartheta` of the
+line, for $`a` in a set of representatives of $`L^{\perp}` modulo $`M`, form a basis of the theta
+functions of the restriction to $`L`, whose dimension is therefore the index of $`M` in $`L^{\perp}`
+({forward}`TauCeti.AppellHumbertData.IsPositive.finrank_thetaSpace_restrict`). These translates are
+the theta coordinates of the torus $`V / L` attached to the self-dual lattice $`M`. The normalised
+translates $`N_a \vartheta` ({name}`TauCeti.AppellHumbertData.normalizedTranslate`) are multiples of
+the $`T_a \vartheta` by scalars of absolute value $`1`, so the same holds for them.
 
-**Symmetry.** If moreover `χ² = 1`, as for the canonical multiplier
-(`TauCeti.AppellHumbertData.semichar_ofCanonicalSemichar_apply_sq_eq_one`), then `z ↦ f (-z)` is a
-theta function of `D` whenever `f` is (`TauCeti.AppellHumbertData.comp_neg_mem_thetaSpace`), so on
-the line of a self-dual lattice it is `ε f` for a sign `ε`
-(`TauCeti.AppellHumbertData.IsPositive.exists_sq_eq_one_and_forall_apply_neg`), and the theta
-coordinates satisfy `(N_a f) (-z) = ε (N_(-a) f) (z)`
-(`TauCeti.AppellHumbertData.IsPositive.exists_sq_eq_one_and_forall_normalizedTranslate_apply_neg`).
+*Symmetry.* If moreover $`\chi^2 = 1`, as for the canonical multiplier
+({name}`TauCeti.AppellHumbertData.semichar_ofCanonicalSemichar_apply_sq_eq_one`), then
+$`z \mapsto f (-z)` is a theta function of $`D` whenever $`f` is
+({name}`TauCeti.AppellHumbertData.comp_neg_mem_thetaSpace`), so on the line of a self-dual lattice
+it is $`\varepsilon f` for a sign $`\varepsilon`
+({forward}`TauCeti.AppellHumbertData.IsPositive.exists_sq_eq_one_and_forall_apply_neg`), and the
+theta coordinates satisfy $`(N_a f) (-z) = \varepsilon (N_{-a} f) (z)`
+({forward}`TauCeti.AppellHumbertData.IsPositive.exists_sq_eq_one_and_forall_normalizedTranslate_apply_neg`).
 
 ## Main results
 
-* `TauCeti.AppellHumbertData.linearIndependent_twistedTranslate`: translates of a nonzero theta
-  function by vectors pairwise incongruent modulo `M^⊥` are linearly independent.
-* `TauCeti.AppellHumbertData.IsPositive.span_twistedTranslate_eq_thetaSpace_restrict`: for a
-  positive datum and a full lattice `L ≤ M`, translates of a nonzero theta function by vectors of
-  `L^⊥` meeting every class modulo `M` span the theta functions of the restriction to `L`.
-* `TauCeti.AppellHumbertData.IsPositive.finrank_thetaSpace_eq_one_iff`: the theta functions of a
-  positive datum for a full lattice `M` form a line if and only if `M^⊥ ≤ M`.
-* `TauCeti.AppellHumbertData.IsPositive.finrank_thetaSpace_restrict`: if `M^⊥ ≤ M`, the theta
-  functions of the restriction to a full lattice `L ≤ M` have dimension `[L^⊥ : M]`.
-* `TauCeti.AppellHumbertData.IsPositive.exists_sq_eq_one_and_forall_apply_neg`,
-  `TauCeti.AppellHumbertData.IsPositive.exists_sq_eq_one_and_forall_normalizedTranslate_apply_neg`:
-  if `M^⊥ ≤ M` and `χ² = 1`, a sign `ε` has `f (-z) = ε f (z)` and
-  `(N_a f) (-z) = ε (N_(-a) f) (z)` for all theta functions `f`.
+* {forward}`TauCeti.AppellHumbertData.linearIndependent_twistedTranslate`: translates of a nonzero
+  theta function by vectors pairwise incongruent modulo $`M^{\perp}` are linearly independent.
+* {forward}`TauCeti.AppellHumbertData.IsPositive.span_twistedTranslate_eq_thetaSpace_restrict`: for
+  a positive datum and a full lattice $`L \le M`, translates of a nonzero theta function by vectors
+  of $`L^{\perp}` meeting every class modulo $`M` span the theta functions of the restriction to
+  $`L`.
+* {forward}`TauCeti.AppellHumbertData.IsPositive.finrank_thetaSpace_eq_one_iff`: the theta functions
+  of a positive datum for a full lattice $`M` form a line if and only if $`M^{\perp} \le M`.
+* {forward}`TauCeti.AppellHumbertData.IsPositive.finrank_thetaSpace_restrict`: if
+  $`M^{\perp} \le M`, the theta functions of the restriction to a full lattice $`L \le M` have
+  dimension {forward_lean}`[L^⊥ : M]`.
+* {forward}`TauCeti.AppellHumbertData.IsPositive.exists_sq_eq_one_and_forall_apply_neg`,
+  {forward}`TauCeti.AppellHumbertData.IsPositive.exists_sq_eq_one_and_forall_normalizedTranslate_apply_neg`:
+  if $`M^{\perp} \le M` and $`\chi^2 = 1`, a sign $`\varepsilon` has $`f (-z) = \varepsilon f (z)`
+  and $`(N_a f) (-z) = \varepsilon (N_{-a} f) (z)` for all theta functions $`f`.
 
 ## References
 
-* Compare `New.ThetaTori.PeriodMap.exists_generator_thetaSpace`,
-  `New.ThetaTori.PeriodMap.thetaCoord` and `New.ThetaTori.PeriodMap.exists_thetaCoord_sign_smul`
-  (`Lib/Shimura/ThetaModuli/PELThetaTori`, in the folder `grh` of
-  https://github.com/lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207,
-  Apache 2.0, Copyright 2026 Anthropic, PBC), cited for the theta coordinates of a polarised
-  period map; this file is about any Appell–Humbert datum for a self-dual lattice.
-* D. Mumford, *On the equations defining abelian varieties I*, Invent. Math. 1 (1966), 287–354,
+* Compare the source's lemma giving a generator of the theta space, the source's definition of the
+  theta coordinates and the source's lemma on the sign of the theta coordinates (the source file
+  Lib/Shimura/ThetaModuli/PELThetaTori, in the folder grh of https://github.com/lsernau/grh-lean,
+  commit 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), cited
+  for the theta coordinates of a polarised period map; this file is about any Appell–Humbert datum
+  for a self-dual lattice.
+* D. Mumford, _On the equations defining abelian varieties I_, Invent. Math. 1 (1966), 287–354,
   for theta structures and the Heisenberg group of a line bundle.
-* C. Birkenhake, H. Lange, *Complex Abelian Varieties*, 2nd ed., Grundlehren 302, Springer, 2004,
+* C. Birkenhake, H. Lange, _Complex Abelian Varieties_, 2nd ed., Grundlehren 302, Springer, 2004,
   Chapters 3 and 6.
 -/
 
@@ -95,10 +102,10 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {L M : Submodule
 
 /-! ### Translates of a theta function as joint eigenvectors -/
 
-/-- **Independence of the translates.** Twisted translates of a nonzero theta function `f` of a
-datum for `M`, by vectors `a i` that are pairwise incongruent modulo the dual `M^⊥` of `M` for the
-Riemann form, are linearly independent: they are joint eigenvectors of the translations by `M`
-with pairwise distinct systems of eigenvalues. -/
+/-- *Independence of the translates.* Twisted translates of a nonzero theta function {lean}`f` of a
+datum for {lean}`M`, by vectors $`a_i` that are pairwise incongruent modulo the dual $`M^{\perp}` of
+{lean}`M` for the Riemann form, are linearly independent: they are joint eigenvectors of the
+translations by {lean}`M` with pairwise distinct systems of eigenvalues. -/
 theorem linearIndependent_twistedTranslate (hf : f ∈ D.thetaSpace) (hf_ne : f ≠ 0) {ι : Type*}
     {a : ι → V} (ha : ∀ i j, a i - a j ∈ D.riemannForm.dualSubmodule M → i = j) :
     LinearIndependent ℂ fun i ↦ D.twistedTranslate (a i) f := by
@@ -115,10 +122,11 @@ theorem linearIndependent_twistedTranslate (hf : f ∈ D.thetaSpace) (hf_ne : f 
 
 /-! ### Translates span the theta functions of a sublattice -/
 
-/-- **The translates span.** Let `D` be a positive datum for `M`, `L ≤ M` a full lattice and `f` a
-nonzero theta function of `D`. If the vectors `a i` lie in the dual `L^⊥` of `L` for the Riemann
-form and meet every class of `L^⊥` modulo `M`, then the twisted translates `T_(a i) f` span the
-theta functions of the restriction of `D` to `L`. -/
+/-- *The translates span.* Let {lean}`D` be a positive datum for {lean}`M`, $`L \le M` a full
+lattice and {lean}`f` a nonzero theta function of {lean}`D`. If the vectors $`a_i` lie in the dual
+$`L^{\perp}` of {lean}`L` for the Riemann form and meet every class of $`L^{\perp}` modulo
+{lean}`M`, then the twisted translates $`T_{a i} f` span the theta functions of the restriction of
+{lean}`D` to {lean}`L`. -/
 theorem IsPositive.span_twistedTranslate_eq_thetaSpace_restrict [FiniteDimensional ℂ V]
     [DiscreteTopology L] [IsZLattice ℝ L] (hD : D.IsPositive) (h : L ≤ M) (hf : f ∈ D.thetaSpace)
     (hf_ne : f ≠ 0) {ι : Type*} {a : ι → V}
@@ -141,19 +149,20 @@ theorem IsPositive.span_twistedTranslate_eq_thetaSpace_restrict [FiniteDimension
 
 /-! ### Self-dual lattices -/
 
-/-- **The theta functions of a self-dual lattice form a line.** For a positive datum for a full
-lattice `M`, the space of theta functions has dimension `1` if and only if the dual `M^⊥` of `M`
-for the Riemann form lies in `M`, that is `M^⊥ = M`. -/
+/-- *The theta functions of a self-dual lattice form a line.* For a positive datum for a full
+lattice {lean}`M`, the space of theta functions has dimension $`1` if and only if the dual
+$`M^{\perp}` of {lean}`M` for the Riemann form lies in {lean}`M`, that is $`M^{\perp} = M`. -/
 theorem IsPositive.finrank_thetaSpace_eq_one_iff [FiniteDimensional ℂ V] [DiscreteTopology M]
     [IsZLattice ℝ M] (hD : D.IsPositive) :
     finrank ℂ D.thetaSpace = 1 ↔ D.riemannForm.dualSubmodule M ≤ M := by
   rw [← Submodule.toAddSubgroup_le, ← AddSubgroup.relIndex_eq_one, ← hD.finrank_thetaSpace_sq]
   simp
 
-/-- **The dimension of the theta functions of a sublattice of a self-dual lattice.** Let `D` be a
-positive datum for `M` with `M^⊥ ≤ M`, the dual for the Riemann form, and let `L ≤ M` be a full
-lattice; then `M`, which lies between `L` and `L^⊥`, is a full lattice as well. The theta functions
-of the restriction of `D` to `L` have dimension `[L^⊥ : M]`. -/
+/-- *The dimension of the theta functions of a sublattice of a self-dual lattice.* Let {lean}`D` be
+a positive datum for {lean}`M` with $`M^{\perp} \le M`, the dual for the Riemann form, and let
+$`L \le M` be a full lattice; then {lean}`M`, which lies between {lean}`L` and $`L^{\perp}`, is a
+full lattice as well. The theta functions of the restriction of {lean}`D` to {lean}`L` have
+dimension {forward_lean}`[L^⊥ : M]`. -/
 theorem IsPositive.finrank_thetaSpace_restrict [FiniteDimensional ℂ V] [DiscreteTopology L]
     [IsZLattice ℝ L] (hD : D.IsPositive) (hM : D.riemannForm.dualSubmodule M ≤ M) (h : L ≤ M) :
     finrank ℂ (D.restrict h).thetaSpace =
@@ -184,9 +193,10 @@ theorem IsPositive.finrank_thetaSpace_restrict [FiniteDimensional ℂ V] [Discre
 
 /-! ### Symmetry -/
 
-/-- **The sign of a self-dual lattice.** Let `D` be a positive datum for a full lattice `M` with
-`M^⊥ ≤ M`, the dual for the Riemann form, whose semicharacter has square `1`. Then there is a sign
-`ε` such that every theta function `f` of `D` satisfies `f (-z) = ε f (z)`. -/
+/-- *The sign of a self-dual lattice.* Let {lean}`D` be a positive datum for a full lattice
+{lean}`M` with $`M^{\perp} \le M`, the dual for the Riemann form, whose semicharacter has square
+$`1`. Then there is a sign $`\varepsilon` such that every theta function $`f` of {lean}`D` satisfies
+$`f (-z) = \varepsilon f (z)`. -/
 theorem IsPositive.exists_sq_eq_one_and_forall_apply_neg [FiniteDimensional ℂ V]
     [DiscreteTopology M] [IsZLattice ℝ M] (hD : D.IsPositive)
     (hM : D.riemannForm.dualSubmodule M ≤ M) (hχ : ∀ m : M, D.semichar m ^ 2 = 1) :
@@ -207,10 +217,11 @@ theorem IsPositive.exists_sq_eq_one_and_forall_apply_neg [FiniteDimensional ℂ 
     obtain rfl : f = c • (g : V → ℂ) := (congrArg Subtype.val hc).symm
     simp [hε', mul_left_comm]
 
-/-- **The theta coordinates of a self-dual lattice under `z ↦ -z`.** Let `D` be a positive datum
-for a full lattice `M` with `M^⊥ ≤ M`, the dual for the Riemann form, whose semicharacter has
-square `1`. Then there is a sign `ε` such that the normalised translates of every theta function
-`f` of `D` satisfy `(N_a f) (-z) = ε (N_(-a) f) (z)`, for every `b`. For `b = 0` the normalised
+/-- *The theta coordinates of a self-dual lattice under $`z \mapsto -z`.* Let {lean}`D` be a
+positive datum for a full lattice {lean}`M` with $`M^{\perp} \le M`, the dual for the Riemann form,
+whose semicharacter has square $`1`. Then there is a sign $`\varepsilon` such that the normalised
+translates of every theta function $`f` of {lean}`D` satisfy
+$`(N_a f) (-z) = \varepsilon (N_{-a} f) (z)`, for every $`b`. For $`b = 0` the normalised
 translations are the twisted translations. -/
 theorem IsPositive.exists_sq_eq_one_and_forall_normalizedTranslate_apply_neg
     [FiniteDimensional ℂ V] [DiscreteTopology M] [IsZLattice ℝ M] (hD : D.IsPositive)

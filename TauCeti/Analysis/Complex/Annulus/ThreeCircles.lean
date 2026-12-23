@@ -12,56 +12,63 @@ public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.Complex.AbsMax
 import TauCeti.Analysis.Complex.Annulus.Basic
 import TauCeti.Analysis.Complex.VerticalStrip.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hadamard's three-circles theorem
 
-Let `0 < r₁ < r₃` and let `f : ℂ → E` be holomorphic on the open annulus `r₁ < ‖z - z₀‖ < r₃` and
-continuous on its closure, the closed annulus `r₁ ≤ ‖z - z₀‖ ≤ r₃`. Write `M r` for the supremum
-of `‖f‖` on the circle `sphere z₀ r`, spelled `⨆ w : sphere z₀ r, ‖f w‖`. Hadamard's
-three-circles theorem is the inequality `M r₂ ≤ M r₁ ^ (1 - θ) * M r₃ ^ θ` for `r₁ ≤ r₂ ≤ r₃`,
-with `θ = log (r₂ / r₁) / log (r₃ / r₁)`. If `f` is not identically zero then every `M r` is
-positive, and the inequality says that `log (M r)` is a convex function of `log r`.
+Let $`0 < r_1 < r_3` and let $`f : \mathbb{C} \to E` be holomorphic on the open annulus
+$`r_1 < \|z - z_0\| < r_3` and continuous on its closure, the closed annulus
+$`r_1 \le \|z - z_0\| \le r_3`. Write $`M(r)` for the supremum of $`\|f\|` on the circle
+$`\operatorname{sphere}(z_0, r)`, spelled $`\sup_{w \in \operatorname{sphere}(z_0, r)} \|f(w)\|`.
+Hadamard's three-circles theorem is the inequality
+$`M(r_2) \le M(r_1)^{1 - \theta} \cdot M(r_3)^{\theta}` for $`r_1 \le r_2 \le r_3`, with
+$`\theta = \log (r_2 / r_1) / \log (r_3 / r_1)`. If $`f` is not identically zero then every $`M(r)`
+is positive, and the inequality says that $`\log(M(r))` is a convex function of $`\log r`.
 
-The hypothesis on `f` is `DiffContOnCl ℂ f (ball z₀ r₃ \ closedBall z₀ r₁)`: differentiability on
-the open annulus and continuity on its closure. For `0 ≤ r₁ < r₃` that closure is the closed
-annulus (`TauCeti.Complex.closure_ball_diff_closedBall`). For `r₁ = r₃` the open annulus and its
-closure are empty and the hypothesis says nothing about `f`, not even on the circle of radius
-`r₁`; the two inequalities are stated for `r₁ ≤ r₃` and are trivial in that case, whereas the
-vanishing and positivity statements are about the closure of the open annulus and not about the
-set `r₁ ≤ ‖z - z₀‖ ≤ r₃`.
+The hypothesis on $`f` is
+$`\operatorname{DiffContOnCl}(\mathbb{C}, f, \operatorname{ball}(z_0, r_3) \setminus \operatorname{closedBall}(z_0, r_1))`:
+differentiability on the open annulus and continuity on its closure. For $`0 \le r_1 < r_3` that
+closure is the closed annulus ({name}`TauCeti.Complex.closure_ball_diff_closedBall`). For
+$`r_1 = r_3` the open annulus and its closure are empty and the hypothesis says nothing about $`f`,
+not even on the circle of radius $`r_1`; the two inequalities are stated for $`r_1 \le r_3` and are
+trivial in that case, whereas the vanishing and positivity statements are about the closure of the
+open annulus and not about the set $`r_1 \le \|z - z_0\| \le r_3`.
 
 The proof applies Mathlib's three-lines theorem
-`Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip'` to `w ↦ f (z₀ + exp w)`
-on the strip `log r₁ ≤ re w ≤ log r₃`, which the translated exponential `w ↦ z₀ + exp w` maps
-onto the closed annulus.
+{name}`Complex.HadamardThreeLines.norm_le_interp_of_mem_verticalClosedStrip'` to
+$`w \mapsto f(z_0 + \exp w)` on the strip $`\log r_1 \le re w \le \log r_3`, which the translated
+exponential $`w \mapsto z_0 + \exp w` maps onto the closed annulus.
 
 ## Main results
 
-* `TauCeti.Complex.norm_le_rpow_mul_rpow_of_diffContOnCl_annulus`: the pointwise form, with
-  arbitrary bounds for `‖f‖` on the two boundary circles.
-* `TauCeti.Complex.iSup_norm_sphere_le_rpow_mul_rpow`: the three-circles inequality for the
+* {forward}`TauCeti.Complex.norm_le_rpow_mul_rpow_of_diffContOnCl_annulus`: the pointwise form, with
+  arbitrary bounds for $`\|f\|` on the two boundary circles.
+* {forward}`TauCeti.Complex.iSup_norm_sphere_le_rpow_mul_rpow`: the three-circles inequality for the
   suprema over circles.
-* `TauCeti.Complex.eqOn_zero_closure_of_iSup_norm_sphere_eq_zero`,
-  `TauCeti.Complex.iSup_norm_sphere_pos`: if the supremum vanishes on one circle of positive
-  radius `r` with `r₁ ≤ r ≤ r₃` then `f` vanishes on the closure of the open annulus; if `f` is
-  not identically zero on that closure, every such supremum is positive.
-* `DiffContOnCl.convexOn_log_iSup_norm_sphere`: `t ↦ log (M (exp t))` is convex on the set of `t`
-  with `r₁ ≤ exp t ≤ r₃`.
+* {forward}`TauCeti.Complex.eqOn_zero_closure_of_iSup_norm_sphere_eq_zero`,
+  {forward}`TauCeti.Complex.iSup_norm_sphere_pos`: if the supremum vanishes on one circle of
+  positive radius $`r` with $`r_1 \le r \le r_3` then $`f` vanishes on the closure of the open
+  annulus; if $`f` is not identically zero on that closure, every such supremum is positive.
+* {forward}`DiffContOnCl.convexOn_log_iSup_norm_sphere`: $`t \mapsto \log(M(\exp t))` is convex on
+  the set of $`t` with $`r_1 \le \exp t \le r_3`.
 
-The maximum modulus principle on a disc in terms of `M` is
-`DiffContOnCl.norm_le_iSup_norm_sphere_of_mem_closedBall`, in `TauCeti.Analysis.Complex.AbsMax`.
+The maximum modulus principle on a disc in terms of $`M` is
+{name}`DiffContOnCl.norm_le_iSup_norm_sphere_of_mem_closedBall`, in
+{module}`TauCeti.Analysis.Complex.AbsMax`.
 
-No hypothesis is placed on `f` off the closure of the annulus, so the functions `(z - z₀) ^ k`
-with `k < 0`, which are equality cases, are covered. The exponent is `log`-linear in the radius:
-for `f z = z - z₀` and the radii `1, 2, 4` the inequality is the equality
-`2 = 1 ^ (1/2) * 4 ^ (1/2)`, whereas the exponent `(r₂ - r₁) / (r₃ - r₁) = 1/3` would give the
-false bound `2 ≤ 4 ^ (1/3)`.
+No hypothesis is placed on $`f` off the closure of the annulus, so the functions $`(z - z_0)^k`
+with $`k < 0`, which are equality cases, are covered. The exponent is $`\log`-linear in the radius:
+for $`f z = z - z_0` and the radii $`1, 2, 4` the inequality is the equality
+$`2 = 1^{1/2} \cdot 4^{1/2}`, whereas the exponent $`(r_2 - r_1) / (r_3 - r_1) = 1/3` would give the
+false bound $`2 \le 4^{1/3}`.
 
 ## References
 
-* J. Hadamard, *Sur les fonctions entières*, Bull. Soc. Math. France 24 (1896)
-* E. C. Titchmarsh, *The Theory of Functions*, second edition, section 5.3
+* J. Hadamard, _Sur les fonctions entières_, Bull. Soc. Math. France 24 (1896)
+* E. C. Titchmarsh, _The Theory of Functions_, second edition, section 5.3
 -/
 
 public section
@@ -73,12 +80,14 @@ namespace TauCeti.Complex
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {f : ℂ → E} {z₀ z : ℂ}
   {r r₁ r₂ r₃ a b : ℝ}
 
-/-- **Hadamard's three-circles theorem**, pointwise form. Let `0 < r₁` and let `f` be holomorphic
-on the open annulus `r₁ < ‖z - z₀‖ < r₃` and continuous on its closure. If `‖f‖ ≤ a` on the circle
-of radius `r₁` and `‖f‖ ≤ b` on the circle of radius `r₃`, then at every point `z` with
-`r₁ ≤ ‖z - z₀‖ ≤ r₃` we have `‖f z‖ ≤ a ^ (1 - θ) * b ^ θ`, where
-`θ = log (‖z - z₀‖ / r₁) / log (r₃ / r₁)`. For `r₁ = r₃` the closure of the open annulus is empty,
-`θ = 0`, and the conclusion is the hypothesis `‖f z‖ ≤ a` on the circle of radius `r₁`. -/
+/-- *Hadamard's three-circles theorem*, pointwise form. Let $`0 < r_1` and let {lean}`f` be
+holomorphic on the open annulus $`r_1 < \|z - z_0\| < r_3` and continuous on its closure. If
+$`\|f\| \le a` on the circle of radius {lean}`r₁` and $`\|f\| \le b` on the circle of radius
+{lean}`r₃`, then at every point {lean}`z` with $`r_1 \le \|z - z_0\| \le r_3` we have
+$`\|f(z)\| \le a^{1 - \theta} \cdot b^{\theta}`, where
+$`\theta = \log (\|z - z_0\| / r_1) / \log (r_3 / r_1)`. For $`r_1 = r_3` the closure of the open
+annulus is empty, $`\theta = 0`, and the conclusion is the hypothesis {lean}`‖f z‖ ≤ a` on the
+circle of radius {lean}`r₁`. -/
 theorem norm_le_rpow_mul_rpow_of_diffContOnCl_annulus (hr₁ : 0 < r₁)
     (hf : DiffContOnCl ℂ f (ball z₀ r₃ \ closedBall z₀ r₁))
     (ha : ∀ w ∈ sphere z₀ r₁, ‖f w‖ ≤ a) (hb : ∀ w ∈ sphere z₀ r₃, ‖f w‖ ≤ b)
@@ -115,11 +124,12 @@ theorem norm_le_rpow_mul_rpow_of_diffContOnCl_annulus (hr₁ : 0 < r₁)
   simpa [exp_log hne, log_re, Real.log_div (norm_ne_zero_iff.2 hne) hr₁.ne',
     Real.log_div hr₃.ne' hr₁.ne'] using key
 
-/-- **Hadamard's three-circles theorem.** Let `0 < r₁` and let `f` be holomorphic on the open
-annulus `r₁ < ‖z - z₀‖ < r₃` and continuous on its closure. Then for `r₁ ≤ r₂ ≤ r₃` the suprema
-`M r` of `‖f‖` over the circles `sphere z₀ r` satisfy `M r₂ ≤ M r₁ ^ (1 - θ) * M r₃ ^ θ` with
-`θ = log (r₂ / r₁) / log (r₃ / r₁)`. For `r₁ = r₃` the closure of the open annulus is empty,
-`θ = 0`, and the inequality reads `M r₁ ≤ M r₁`. -/
+/-- *Hadamard's three-circles theorem.* Let $`0 < r_1` and let {lean}`f` be holomorphic on the open
+annulus $`r_1 < \|z - z_0\| < r_3` and continuous on its closure. Then for $`r_1 \le r_2 \le r_3`
+the suprema $`M(r)` of $`\|f\|` over the circles $`\operatorname{sphere}(z_0, r)` satisfy
+$`M(r_2) \le M(r_1)^{1 - \theta} \cdot M(r_3)^{\theta}` with
+$`\theta = \log (r_2 / r_1) / \log (r_3 / r_1)`. For $`r_1 = r_3` the closure of the open annulus is
+empty, $`\theta = 0`, and the inequality reads $`M r_1 \le M r_1`. -/
 theorem iSup_norm_sphere_le_rpow_mul_rpow (hr₁ : 0 < r₁)
     (hf : DiffContOnCl ℂ f (ball z₀ r₃ \ closedBall z₀ r₁)) (h₁₂ : r₁ ≤ r₂) (h₂₃ : r₂ ≤ r₃) :
     ⨆ w : sphere z₀ r₂, ‖f w‖ ≤
@@ -140,8 +150,8 @@ theorem iSup_norm_sphere_le_rpow_mul_rpow (hr₁ : 0 < r₁)
     (hM h.le le_rfl) (h₁₂.trans_eq hw.symm) (hw.trans_le h₂₃)
   rwa [hw] at key
 
-/-- The case `0 < r₁` of `eqOn_zero_closure_of_iSup_norm_sphere_eq_zero`, by the three-circles
-inequality on the two sub-annuli cut out by the circle of radius `r`. -/
+/-- The case $`0 < r_1` of {forward}`eqOn_zero_closure_of_iSup_norm_sphere_eq_zero`, by the
+three-circles inequality on the two sub-annuli cut out by the circle of radius {lean}`r`. -/
 private theorem eqOn_zero_closure_of_pos (hr₁ : 0 < r₁)
     (hf : DiffContOnCl ℂ f (ball z₀ r₃ \ closedBall z₀ r₁)) (h₁ : r₁ ≤ r) (h₃ : r ≤ r₃)
     (h0 : ⨆ w : sphere z₀ r, ‖f w‖ = 0) :
@@ -170,13 +180,13 @@ private theorem eqOn_zero_closure_of_pos (hr₁ : 0 < r₁)
       rwa [h0, Real.zero_rpow hθ, zero_mul] at key
   exact norm_le_zero_iff.1 (hzM.trans hle)
 
-/-- If `f` is holomorphic on the open annulus `r₁ < ‖z - z₀‖ < r₃` and continuous on its closure,
-and the supremum of `‖f‖` over one circle `sphere z₀ r` with `0 < r` and `r₁ ≤ r ≤ r₃` is zero,
-then `f` vanishes on the closure of the open annulus. The circle may be one of the two boundary
-circles, where the identity theorem does not apply. The inner radius `r₁` may be zero or negative,
-when the annulus is a punctured disc or a disc; the circle of radius `0` is excluded, as
-`f z = z - z₀` shows. For `r₁ = r₃` the closure of the open annulus is empty and the statement is
-vacuous: nothing is claimed on the circle of radius `r₁`. -/
+/-- If {lean}`f` is holomorphic on the open annulus $`r_1 < \|z - z_0\| < r_3` and continuous on its
+closure, and the supremum of $`\|f\|` over one circle {lean}`sphere z₀ r` with $`0 < r` and
+$`r_1 \le r \le r_3` is zero, then {lean}`f` vanishes on the closure of the open annulus. The circle
+may be one of the two boundary circles, where the identity theorem does not apply. The inner radius
+{lean}`r₁` may be zero or negative, when the annulus is a punctured disc or a disc; the circle of
+radius $`0` is excluded, as $`f z = z - z_0` shows. For $`r_1 = r_3` the closure of the open annulus
+is empty and the statement is vacuous: nothing is claimed on the circle of radius {lean}`r₁`. -/
 theorem eqOn_zero_closure_of_iSup_norm_sphere_eq_zero (hr : 0 < r)
     (hf : DiffContOnCl ℂ f (ball z₀ r₃ \ closedBall z₀ r₁)) (h₁ : r₁ ≤ r) (h₃ : r ≤ r₃)
     (h0 : ⨆ w : sphere z₀ r, ‖f w‖ = 0) :
@@ -195,10 +205,10 @@ theorem eqOn_zero_closure_of_iSup_norm_sphere_eq_zero (hr : 0 < r)
     (sphere_subset_closure_ball_diff_closedBall hs.le ((min_le_left _ _).trans_lt hz₃)
       (min_le_left _ _) hz₃.le (mem_sphere_iff_norm.2 rfl))
 
-/-- If `f` is holomorphic on the open annulus `r₁ < ‖z - z₀‖ < r₃`, continuous on its closure and
-not identically zero on that closure, then the supremum of `‖f‖` over every circle `sphere z₀ r`
-with `0 < r` and `r₁ ≤ r ≤ r₃` is positive. The hypothesis `hne` forces `r₁ < r₃`, since the
-closure is empty otherwise. -/
+/-- If {lean}`f` is holomorphic on the open annulus $`r_1 < \|z - z_0\| < r_3`, continuous on its
+closure and not identically zero on that closure, then the supremum of $`\|f\|` over every circle
+{lean}`sphere z₀ r` with $`0 < r` and $`r_1 \le r \le r_3` is positive. The hypothesis {lean}`hne`
+forces $`r_1 < r_3`, since the closure is empty otherwise. -/
 theorem iSup_norm_sphere_pos (hr : 0 < r)
     (hf : DiffContOnCl ℂ f (ball z₀ r₃ \ closedBall z₀ r₁)) (h₁ : r₁ ≤ r) (h₃ : r ≤ r₃)
     (hne : ∃ z ∈ closure (ball z₀ r₃ \ closedBall z₀ r₁), f z ≠ 0) :
@@ -207,9 +217,10 @@ theorem iSup_norm_sphere_pos (hr : 0 < r)
   exact (Real.iSup_nonneg fun _ => norm_nonneg _).lt_of_ne' fun h0 =>
     hfz (eqOn_zero_closure_of_iSup_norm_sphere_eq_zero hr hf h₁ h₃ h0 hz)
 
-/-- The convexity inequality of `DiffContOnCl.convexOn_log_iSup_norm_sphere` between two radii
-`exp x < exp y`, for a function satisfying `DiffContOnCl` on the annulus between them. If `f`
-vanishes on the closure of that annulus, the three suprema are `0` and so are their logarithms. -/
+/-- The convexity inequality of {forward}`DiffContOnCl.convexOn_log_iSup_norm_sphere` between two
+radii $`\exp x < \exp y`, for a function satisfying {name}`DiffContOnCl` on the annulus between
+them. If {lean}`f` vanishes on the closure of that annulus, the three suprema are $`0` and so are
+their logarithms. -/
 private theorem log_iSup_norm_sphere_exp_le {x y : ℝ} (hxy : x < y)
     (hf : DiffContOnCl ℂ f (ball z₀ (Real.exp y) \ closedBall z₀ (Real.exp x)))
     (ha : 0 < a) (hb : 0 < b) (hab : a + b = 1) :
@@ -249,13 +260,14 @@ private theorem log_iSup_norm_sphere_exp_le {x y : ℝ} (hxy : x < y)
 
 end TauCeti.Complex
 
-/-- **Hadamard's three-circles theorem**, convexity form. If `f` is holomorphic on the open
-annulus `r₁ < ‖z - z₀‖ < r₃` and continuous on its closure, then the logarithm of the supremum of
-`‖f‖` over `sphere z₀ r` is a convex function of `log r`: the function
-`t ↦ log (⨆ w : sphere z₀ (exp t), ‖f w‖)` is convex on the set of `t` with `r₁ ≤ exp t ≤ r₃`.
-That set is `[log r₁, log r₃]` for `0 < r₁`, and `(-∞, log r₃]` for `r₁ ≤ 0 < r₃`, when the annulus
-is a punctured disc or a disc. No condition is placed on the radii, and `f` may vanish
-identically: the supremum is then `0` on every circle involved, and `Real.log 0 = 0`. -/
+/-- *Hadamard's three-circles theorem*, convexity form. If {lean}`f` is holomorphic on the open
+annulus $`r_1 < \|z - z_0\| < r_3` and continuous on its closure, then the logarithm of the supremum
+of $`\|f\|` over $`\operatorname{sphere}(z_0, r)` is a convex function of $`\log r`: the function
+{lean}`fun t : ℝ ↦ Real.log (⨆ w : sphere z₀ (Real.exp t), ‖f w‖)` is convex on the set of $`t` with
+$`r_1 \le \exp t \le r_3`. That set is {lean}`[log r₁, log r₃]` for $`0 < r_1`, and
+$`(-\infty, \log r_3]` for $`r_1 \le 0 < r_3`, when the annulus is a punctured disc or a disc. No
+condition is placed on the radii, and {lean}`f` may vanish identically: the supremum is then $`0` on
+every circle involved, and {lean}`Real.log 0 = 0`. -/
 theorem DiffContOnCl.convexOn_log_iSup_norm_sphere {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] {f : ℂ → E} {z₀ : ℂ} {r₁ r₃ : ℝ}
     (hf : DiffContOnCl ℂ f (ball z₀ r₃ \ closedBall z₀ r₁)) :

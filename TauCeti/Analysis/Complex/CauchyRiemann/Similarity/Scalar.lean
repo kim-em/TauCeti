@@ -10,11 +10,13 @@ public import TauCeti.Analysis.Complex.Wirtinger.Similarity.Basic
 public import TauCeti.Analysis.Sobolev.Local.Norm
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 
+set_option doc.verso true
+
 /-!
 # Scalar and weak vector similarity
 
-On the complex line, the smooth equation `bar∂ f = a f` is the weak vector equation with
-`J = i` and zeroth-order term multiplication by `-2a`. The factor from the scalar integrating
+On the complex line, the smooth equation $`\bar\partial f = a f` is the weak vector equation with
+$`J = i` and zeroth-order term multiplication by $`-2a`. The factor from the scalar integrating
 potential is multiplication by its exponential, which is locally Sobolev and takes values
 in units. Weak vector similarity gives a factorization with the same analytic order as the
 scalar one.
@@ -36,8 +38,8 @@ local notation "C" a => (fun z : ℂ ↦ (-(2 : ℂ) * a z) • ContinuousLinear
 local notation "Φ" g => (fun z : ℂ ↦ exp (g z) • ContinuousLinearMap.id ℝ ℂ)
 local notation "σ" g:max f:max => (fun z : ℂ ↦ exp (-g z) * f z)
 
-/-- A classical scalar solution `bar∂ f = a f` is exactly a weak linear solution with the
-constant structure `i` and multiplication by `-2a` as the zeroth-order coefficient. -/
+/-- A classical scalar solution $`\bar\partial f = a f` is exactly a weak linear solution with the
+constant structure $`i` and multiplication by $`-2a` as the zeroth-order coefficient. -/
 theorem isWeakLinearCauchyRiemannOn_scalar_iff
     (hf : ContDiffOn ℝ 1 f Ω) (ha : ContinuousOn a Ω) :
     IsWeakLinearCauchyRiemannOn p Ω (fun _ ↦ J) (C a) f ↔
@@ -61,7 +63,7 @@ private theorem scalar_similarity_apply (g f : ℂ → ℂ) (z : ℂ) :
   simp [← mul_assoc, ← exp_add]
 
 /-- The exponential from the scalar integrating potential gives the scalar solution a
-factorization in the weak vector form. The exponential has finite `W^{1,p}` norm on the disc,
+factorization in the weak vector form. The exponential has finite $`W^{1,p}` norm on the disc,
 where its multiplication map is invertible and commutes with the complex structure. -/
 theorem exists_scalar_exp_similarity_of_conjWirtingerDeriv_apply_one_eq_mul
     (hk : 1 ≤ k) (ha : ContDiffOn ℝ k a Ω) (hf : DifferentiableOn ℝ f Ω)

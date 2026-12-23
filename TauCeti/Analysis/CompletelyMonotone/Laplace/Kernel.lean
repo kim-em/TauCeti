@@ -7,25 +7,30 @@ module
 
 public import Mathlib.MeasureTheory.Integral.BoundedContinuousFunction
 public import Mathlib.Probability.Kernel.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Laplace kernel on `ℝ≥0`
+# The Laplace kernel on $`\mathbb{R}\ge0`
 
-The exponential kernel `p ↦ e^{-xp}` of the Laplace transform on `ℝ≥0`, as a plain function
-and as a bundled bounded continuous function, together with its basic bounds and its
-integrability against finite measures. Its extended-nonnegative-valued integral against a measure
-is `TauCeti.laplaceTransformENN`. Applying this transform fibrewise to a transition kernel gives
-`ProbabilityTheory.Kernel.laplaceTransform`. This lightweight module is shared by the Chafaï
-approximating-measure machinery and the Laplace-representation theory, which otherwise do not
+The exponential kernel $`p \mapsto e^{-xp}` of the Laplace transform on $`\mathbb{R}\ge0`, as a
+plain function and as a bundled bounded continuous function, together with its basic bounds and its
+integrability against finite measures. Its extended-nonnegative-valued integral against a measure is
+{forward}`TauCeti.laplaceTransformENN`. Applying this transform fibrewise to a transition kernel
+gives {forward}`ProbabilityTheory.Kernel.laplaceTransform`. This lightweight module is shared by the
+Chafaï approximating-measure machinery and the Laplace-representation theory, which otherwise do not
 depend on each other.
 
 ## Main declarations
 
-* `TauCeti.laplaceKernelBoundedContinuous`: the kernel as a bounded continuous function.
-* `TauCeti.integrable_exp_neg_mul`: the kernel is integrable against any finite measure.
-* `TauCeti.laplaceTransformENN`: the extended-nonnegative-valued Laplace transform of a measure.
-* `ProbabilityTheory.Kernel.laplaceTransform`: the fibrewise Laplace transform
-  `q ↦ ∫⁻ p, exp (-t p) ∂(κ q)` of a transition kernel `κ` into `ℝ≥0`.
+* {forward}`TauCeti.laplaceKernelBoundedContinuous`: the kernel as a bounded continuous function.
+* {forward}`TauCeti.integrable_exp_neg_mul`: the kernel is integrable against any finite measure.
+* {forward}`TauCeti.laplaceTransformENN`: the extended-nonnegative-valued Laplace transform of a
+  measure.
+* {forward}`ProbabilityTheory.Kernel.laplaceTransform`: the fibrewise Laplace transform
+  $`q \mapsto \int^{-} \exp(-t p) \, \partial(\kappa(q))` of a transition kernel $`\kappa` into
+  $`\mathbb{R}\ge0`.
 -/
 
 public section
@@ -35,7 +40,7 @@ open scoped BoundedContinuousFunction ENNReal NNReal Topology
 
 namespace NNReal
 
-/-- For fixed nonnegative `p`, the Laplace kernel is antitone in its real parameter. -/
+/-- For fixed nonnegative {lean}`p`, the Laplace kernel is antitone in its real parameter. -/
 lemma exp_neg_mul_antitone (p : ℝ≥0) :
     Antitone fun t : ℝ => Real.exp (-t * (p : ℝ)) :=
   fun _ _ htu => Real.exp_le_exp.mpr (by gcongr)
@@ -44,37 +49,39 @@ end NNReal
 
 namespace TauCeti
 
-/-- The Laplace kernel `p ↦ e^{-tp}` is continuous in the coordinate variable. -/
+/-- The Laplace kernel $`p \mapsto e^{-tp}` is continuous in the coordinate variable. -/
 lemma continuous_exp_neg_mul (t : ℝ) :
     Continuous fun x : ℝ≥0 => Real.exp (-(t * (x : ℝ))) := by
   fun_prop
 
-/-- For `0 ≤ x` the Laplace kernel is bounded by `1` on `ℝ≥0`. -/
+/-- For $`0 \le x` the Laplace kernel is bounded by $`1` on $`\mathbb{R}\ge0`. -/
 lemma exp_neg_mul_le_one {x : ℝ} (hx : 0 ≤ x) (p : ℝ≥0) :
     Real.exp (-(x * (p : ℝ))) ≤ 1 :=
   Real.exp_le_one_iff.mpr <| neg_nonpos.mpr <| by positivity
 
 /-- The Laplace kernel as a bundled bounded continuous test function of the nonnegative
-variable `p`, for fixed nonnegative `x`. -/
+variable $`p`, for fixed nonnegative {lean}`x`. -/
 noncomputable def laplaceKernelBoundedContinuous {x : ℝ} (hx : 0 ≤ x) : ℝ≥0 →ᵇ ℝ :=
   .ofNormedAddCommGroup (fun p => Real.exp (-(x * (p : ℝ)))) (continuous_exp_neg_mul x) 1
     fun p => by simpa [Real.norm_eq_abs] using exp_neg_mul_le_one hx p
 
-/-- The bundled Laplace kernel evaluates to the usual exponential kernel on `ℝ≥0`. -/
+/-- The bundled Laplace kernel evaluates to the usual exponential kernel on $`\mathbb{R}\ge0`. -/
 @[simp]
 lemma laplaceKernelBoundedContinuous_apply {x : ℝ} (hx : 0 ≤ x) (p : ℝ≥0) :
     laplaceKernelBoundedContinuous hx p = Real.exp (-(x * (p : ℝ))) :=
   (rfl)
 
-/-- **The Laplace kernel is integrable against a finite measure.** For `0 ≤ x` the kernel
-`p ↦ e^{-xp}` is bounded and continuous on `ℝ≥0`, hence integrable against any finite measure. -/
+/-- *The Laplace kernel is integrable against a finite measure.* For $`0 \le x` the kernel
+$`p \mapsto e^{-xp}` is bounded and continuous on $`\mathbb{R}\ge0`, hence integrable against any
+finite measure. -/
 lemma integrable_exp_neg_mul (μ : Measure ℝ≥0) [IsFiniteMeasure μ] {x : ℝ} (hx : 0 ≤ x) :
     Integrable (fun p : ℝ≥0 => Real.exp (-(x * (p : ℝ)))) μ := by
   have h := (laplaceKernelBoundedContinuous hx).integrable μ
   rwa [funext (laplaceKernelBoundedContinuous_apply hx)] at h
 
-/-- Monotone convergence for the exponentially damped functions `exp (-(ε n * x)) * q x`, where
-`ε n` decreases to `0` and `q` is almost everywhere measurable. -/
+/-- Monotone convergence for the exponentially damped functions
+$`\exp(-(\varepsilon(n) \cdot x)) \cdot q(x)`, where $`\varepsilon n` decreases to $`0` and
+{lean}`q` is almost everywhere measurable. -/
 lemma tendsto_lintegral_ofReal_exp_mul {σ : Measure ℝ≥0} {q : ℝ≥0 → ℝ} {ε : ℕ → ℝ}
     (hε : Antitone ε) (hε₀ : Tendsto ε atTop (𝓝 0)) (hq_meas : AEMeasurable q σ) :
     Tendsto (fun n => ∫⁻ x, ENNReal.ofReal (Real.exp (-(ε n * (x : ℝ))) * q x) ∂σ)
@@ -106,16 +113,16 @@ lemma tendsto_lintegral_ofReal_exp_mul {σ : Measure ℝ≥0} {q : ℝ≥0 → �
 
 section Transform
 
-/-- The extended-nonnegative-valued Laplace transform of a measure on `ℝ≥0`. -/
+/-- The extended-nonnegative-valued Laplace transform of a measure on $`\mathbb{R}\ge0`. -/
 noncomputable def laplaceTransformENN (μ : Measure ℝ≥0) (t : ℝ≥0) : ℝ≥0∞ :=
   ∫⁻ p, ENNReal.ofReal (Real.exp (-(t : ℝ) * (p : ℝ))) ∂μ
 
-/-- The defining formula for `TauCeti.laplaceTransformENN`. -/
+/-- The defining formula for {name}`TauCeti.laplaceTransformENN`. -/
 theorem laplaceTransformENN_apply (μ : Measure ℝ≥0) (t : ℝ≥0) :
     laplaceTransformENN μ t = ∫⁻ p, ENNReal.ofReal (Real.exp (-(t : ℝ) * (p : ℝ))) ∂μ :=
   (rfl)
 
-/-- At time `0`, the extended-nonnegative-valued Laplace transform is the total mass. -/
+/-- At time $`0`, the extended-nonnegative-valued Laplace transform is the total mass. -/
 @[simp]
 theorem laplaceTransformENN_zero (μ : Measure ℝ≥0) :
     laplaceTransformENN μ 0 = μ Set.univ := by
@@ -149,13 +156,13 @@ namespace ProbabilityTheory.Kernel
 
 variable {V : Type*} [MeasurableSpace V]
 
-/-- The **fibrewise Laplace transform** of a kernel `κ` from `V` to `ℝ≥0`: the function
-`q ↦ ∫⁻ p, exp (-t p) ∂(κ q)` on `V`. -/
+/-- The *fibrewise Laplace transform* of a kernel {lean}`κ` from {lean}`V` to $`\mathbb{R}\ge0`: the
+function $`q \mapsto \int^{-} \exp(-t p) \, \partial(\kappa(q))` on {lean}`V`. -/
 noncomputable def laplaceTransform (κ : Kernel V ℝ≥0) (t : ℝ≥0) (q : V) :
     ℝ≥0∞ :=
   TauCeti.laplaceTransformENN (κ q) t
 
-/-- The defining formula for `ProbabilityTheory.Kernel.laplaceTransform`. -/
+/-- The defining formula for {name}`ProbabilityTheory.Kernel.laplaceTransform`. -/
 theorem laplaceTransform_apply (κ : Kernel V ℝ≥0) (t : ℝ≥0) (q : V) :
     laplaceTransform κ t q = TauCeti.laplaceTransformENN (κ q) t :=
   (rfl)
@@ -167,7 +174,7 @@ theorem measurable_laplaceTransform (κ : Kernel V ℝ≥0) (t : ℝ≥0) :
   unfold laplaceTransform TauCeti.laplaceTransformENN
   fun_prop
 
-/-- At time `0`, the fibrewise Laplace transform is the total mass of the fibre. -/
+/-- At time $`0`, the fibrewise Laplace transform is the total mass of the fibre. -/
 @[simp]
 theorem laplaceTransform_zero (κ : Kernel V ℝ≥0) (q : V) :
     laplaceTransform κ 0 q = κ q Set.univ := by
@@ -178,7 +185,7 @@ theorem laplaceTransform_antitone (κ : Kernel V ℝ≥0) (q : V) :
     Antitone fun t => laplaceTransform κ t q :=
   TauCeti.laplaceTransformENN_antitone (κ q)
 
-/-- A Markov kernel has fibrewise Laplace transform `1` at time `0`. -/
+/-- A Markov kernel has fibrewise Laplace transform $`1` at time $`0`. -/
 @[simp]
 theorem laplaceTransform_zero_of_isMarkovKernel (κ : Kernel V ℝ≥0)
     [IsMarkovKernel κ] :

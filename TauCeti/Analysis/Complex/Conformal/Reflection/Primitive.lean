@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Star
 import Mathlib.Analysis.Calculus.MeanValue
 
+set_option doc.verso true
+
 /-!
 # Conjugation symmetry of normalized holomorphic primitives
 
@@ -19,7 +21,7 @@ regularized integrand to its primitive.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Chapter 4, Section 3.
+* L. Ahlfors, _Complex Analysis_, Chapter 4, Section 3.
 -/
 
 public section
@@ -30,8 +32,8 @@ open scoped ComplexConjugate
 namespace TauCeti
 
 /-- A holomorphic primitive of a conjugation-symmetric derivative on a connected domain has
-conjugation-symmetric increments: `f (conj z) - f (conj w) = conj (f z - f w)`. At a real base
-point `w = p`, this says that `f - f p` commutes with conjugation. -/
+conjugation-symmetric increments: {lean}`f (conj z) - f (conj w) = conj (f z - f w)`. At a real base
+point $`w = p`, this says that $`f - f(p)` commutes with conjugation. -/
 theorem sub_conj_eq_conj_sub_of_deriv_conj {f : ℂ → ℂ} {Ω : Set ℂ}
     (hΩopen : IsOpen Ω) (hΩconn : IsPreconnected Ω) (hΩ : MapsTo conj Ω Ω)
     (hf : DifferentiableOn ℂ f Ω)

@@ -15,40 +15,45 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 import TauCeti.Analysis.Calculus.ParametricIntegral.Basic
 import TauCeti.Analysis.ODE.ScalarLinear.Vanishing
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fourier modes of the operator `∂s + i ∂t - ν(s)` on the cylinder
+# Fourier modes of the operator $`\partial s + i \partial t - \nu(s)` on the cylinder
 
-Let `f : ℝ × ℝ → ℂ` be a `C¹` function of period one in the second variable, a function on the
-cylinder `ℝ × S¹`, and let `ν : ℝ → ℝ` be continuous. If `f` solves
+Let $`f : \mathbb{R} \times \mathbb{R} \to \mathbb{C}` be a $`C^1` function of period one in the
+second variable, a function on the cylinder $`\mathbb{R} \times S^1`, and let
+$`\nu : \mathbb{R} \to \mathbb{R}` be continuous. If $`f` solves
 
-`∂s f + i ∂t f = ν(s) f`,
+$`\partial s f + i \partial t f = \nu(s) f`,
 
-then each Fourier coefficient of its slices, `bₖ(s) = ∫₀¹ e^{-2πikt} f(s, t) dt`, solves the
-scalar linear equation `bₖ' = (ν(s) + 2πk) bₖ`, with the coefficient
-`TauCeti.fourierModeCoeff ν k` of the `k`-th Fourier mode
-(`TauCeti.hasDerivAt_fourierCoeffOn_of_cauchyRiemann`), since `∂t` multiplies the `k`-th
-coefficient by `2πik`. Such a solution vanishes identically as soon as it is square integrable on
-a half-line where it cannot decay (`TauCeti.eq_zero_of_hasDerivAt_of_integrableOn_Ioi`) or
-bounded on a half-line where it must grow exponentially
-(`TauCeti.eq_zero_of_hasDerivAt_of_bounded_Iic`); by Parseval's identity, square integrability of
-`f` on `S × [0, 1]` passes to each `bₖ` on `S`
-(`TauCeti.integrableOn_norm_fourierCoeffOn_slice_sq`). Since a continuous function on the circle is
-determined by its Fourier coefficients (`TauCeti.eq_zero_of_fourierCoeffOn_slice_eq_zero`), this
-gives a vanishing theorem for `f`: if `ν ≤ c < 2π` near `-∞` and `ν ≥ 0` near `+∞`, and `f` is
-bounded near `-∞` and square integrable near `+∞`, then `f = 0`
-(`TauCeti.eq_zero_of_cauchyRiemann_of_bounded_of_integrableOn`). The modes `k ≤ -1` grow
-exponentially at `-∞`, and the modes `k ≥ 0` cannot decay at `+∞`.
+then each Fourier coefficient of its slices, $`b_k(s) = \int_0^1 e^{-2\pi i k t} f(s, t)\, dt`,
+solves the scalar linear equation $`b_k' = (\nu(s) + 2\pi k) b_k`, with the coefficient
+{forward_lean}`TauCeti.fourierModeCoeff ν k` of the $`k`-th Fourier mode
+({forward}`TauCeti.hasDerivAt_fourierCoeffOn_of_cauchyRiemann`), since $`\partial t` multiplies the
+$`k`-th coefficient by $`2\pi i k`. Such a solution vanishes identically as soon as it is square
+integrable on a half-line where it cannot decay
+({name}`TauCeti.eq_zero_of_hasDerivAt_of_integrableOn_Ioi`) or bounded on a half-line where it must
+grow exponentially ({name}`TauCeti.eq_zero_of_hasDerivAt_of_bounded_Iic`); by Parseval's identity,
+square integrability of $`f` on $`S \times [0, 1]` passes to each $`b_k` on $`S`
+({forward}`TauCeti.integrableOn_norm_fourierCoeffOn_slice_sq`). Since a continuous function on the
+circle is determined by its Fourier coefficients
+({forward}`TauCeti.eq_zero_of_fourierCoeffOn_slice_eq_zero`), this gives a vanishing theorem for
+$`f`: if $`\nu \le c < 2\pi` near $`-\infty` and $`\nu \ge 0` near $`+\infty`, and $`f` is bounded
+near $`-\infty` and square integrable near $`+\infty`, then $`f = 0`
+({forward}`TauCeti.eq_zero_of_cauchyRiemann_of_bounded_of_integrableOn`). The modes $`k \le -1` grow
+exponentially at $`-\infty`, and the modes $`k \ge 0` cannot decay at $`+\infty`.
 
 This is the vanishing statement for the kernel of the linearized operator of a Floer plane for a
-quadratic Hamiltonian, read on the end of the plane, where the operator is `∂s + i ∂t` minus a
-multiple of a cutoff function of `s` alone.
+quadratic Hamiltonian, read on the end of the plane, where the operator is
+$`\partial s + i \partial t` minus a multiple of a cutoff function of $`s` alone.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. 7 (1999), Lecture 2, on the operators `∂s + J ∂t + S(s)` on the cylinder and their
-  Fourier modes.
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. 7 (1999), Lecture 2, on the operators $`\partial s + J \partial t + S(s)` on the
+  cylinder and their Fourier modes.
 -/
 
 public section
@@ -64,8 +69,9 @@ section Modes
 
 variable {f : ℝ × ℝ → ℂ}
 
-/-- The `k`-th Fourier coefficient of the slices `t ↦ f(s, t)` of a `C¹` function is
-differentiable in `s`, with derivative the `k`-th coefficient of the slices of `∂s f`. -/
+/-- The {lean}`k`-th Fourier coefficient of the slices $`t \mapsto f(s, t)` of a $`C^1` function is
+differentiable in {lean}`s`, with derivative the {lean}`k`-th coefficient of the slices of
+$`\partial s f`. -/
 theorem hasDerivAt_fourierCoeffOn_slice (hf : ContDiff ℝ 1 f) (k : ℤ) (s : ℝ) :
     HasDerivAt (fun s ↦ AddCircle.fourierCoeffOn zero_lt_one (fun t ↦ f (s, t)) k)
       (AddCircle.fourierCoeffOn zero_lt_one (fun t ↦ fderiv ℝ f (s, t) (1, 0)) k) s := by
@@ -82,9 +88,9 @@ theorem hasDerivAt_fourierCoeffOn_slice (hf : ContDiff ℝ 1 f) (k : ℤ) (s : �
     ((hf.differentiable one_ne_zero) (s, t)).hasFDerivAt.comp_hasDerivAt s
       ((hasDerivAt_id' s).prodMk (hasDerivAt_const s t))
 
-/-- **The `∂t` derivative multiplies the Fourier coefficients by `2πik`.** For a `C¹` function of
-period one in the second variable, the `k`-th Fourier coefficient of the slices of `∂t f` is
-`2πik` times that of the slices of `f`. -/
+/-- *The $`\partial t` derivative multiplies the Fourier coefficients by $`2\pi i k`.* For a $`C^1`
+function of period one in the second variable, the {lean}`k`-th Fourier coefficient of the slices of
+$`\partial t f` is $`2\pi i k` times that of the slices of {lean}`f`. -/
 theorem fourierCoeffOn_slice_fderiv_snd (hf : ContDiff ℝ 1 f)
     (hper : ∀ s t, f (s, t + 1) = f (s, t)) (k : ℤ) (s : ℝ) :
     AddCircle.fourierCoeffOn zero_lt_one (fun t ↦ fderiv ℝ f (s, t) (0, 1)) k =
@@ -102,9 +108,10 @@ theorem fourierCoeffOn_slice_fderiv_snd (hf : ContDiff ℝ 1 f)
   rw [hd, pow_one, ofReal_one, div_one] at h
   convert h using 2 <;> simp
 
-/-- **The Fourier modes of a solution of `∂s f + i ∂t f = ν(s) f`.** For a `C¹` function `f` of
-period one in the second variable with `∂s f + i ∂t f = ν(s) f`, the `k`-th Fourier coefficient
-`bₖ(s)` of its slices solves `bₖ' = (ν(s) + 2πk) bₖ`. -/
+/-- *The Fourier modes of a solution of $`\partial s f + i \partial t f = \nu(s) f`.* For a $`C^1`
+function {lean}`f` of period one in the second variable with
+$`\partial s f + i \partial t f = \nu(s) f`, the {lean}`k`-th Fourier coefficient $`b_k(s)` of its
+slices solves $`b_k' = (\nu(s) + 2\pi k) b_k`. -/
 theorem hasDerivAt_fourierCoeffOn_of_cauchyRiemann (hf : ContDiff ℝ 1 f)
     (hper : ∀ s t, f (s, t + 1) = f (s, t)) {ν : ℝ → ℝ}
     (hν : ∀ z, fderiv ℝ f z (1, 0) + I * fderiv ℝ f z (0, 1) = ν z.1 * f z) (k : ℤ) (s : ℝ) :
@@ -138,10 +145,10 @@ section Vanishing
 
 variable {f : ℝ × ℝ → ℂ}
 
-/-- **Square integrability of the Fourier coefficients of the slices.** For a continuous `f`,
-square integrability on `S × [0, 1]` gives square integrability on `S` of each Fourier coefficient
-of the slices `t ↦ f(s, t)`, since by Parseval's identity one coefficient is at most the mean
-square of the slice. -/
+/-- *Square integrability of the Fourier coefficients of the slices.* For a continuous {lean}`f`,
+square integrability on $`S \times [0, 1]` gives square integrability on {lean}`S` of each Fourier
+coefficient of the slices $`t \mapsto f(s, t)`, since by Parseval's identity one coefficient is at
+most the mean square of the slice. -/
 theorem integrableOn_norm_fourierCoeffOn_slice_sq (hf : Continuous f) {S : Set ℝ}
     (hS : MeasurableSet S) (hi : IntegrableOn (fun z ↦ ‖f z‖ ^ 2) (S ×ˢ Icc 0 1)) (k : ℤ) :
     IntegrableOn (fun s ↦ ‖AddCircle.fourierCoeffOn zero_lt_one (fun t ↦ f (s, t)) k‖ ^ 2) S := by
@@ -167,8 +174,8 @@ theorem integrableOn_norm_fourierCoeffOn_slice_sq (hf : Continuous f) {S : Set �
   rw [sub_zero, inv_one, one_smul, intervalIntegral.integral_of_le zero_le_one,
     integral_Icc_eq_integral_Ioc]
 
-/-- **Fourier uniqueness on the cylinder.** A continuous function of period one in the second
-variable whose slices have vanishing Fourier coefficients on `[0, 1]` vanishes. -/
+/-- *Fourier uniqueness on the cylinder.* A continuous function of period one in the second
+variable whose slices have vanishing Fourier coefficients on $`[0, 1]` vanishes. -/
 theorem eq_zero_of_fourierCoeffOn_slice_eq_zero (hf : Continuous f)
     (hper : ∀ s t, f (s, t + 1) = f (s, t))
     (h : ∀ k s, AddCircle.fourierCoeffOn zero_lt_one (fun t ↦ f (s, t)) k = 0) : f = 0 := by
@@ -185,10 +192,12 @@ theorem eq_zero_of_fourierCoeffOn_slice_eq_zero (hf : Continuous f)
   simp only [mul_one, Int.fract_add_floor] at h2
   simpa [h2] using h
 
-/-- **Vanishing of solutions of `∂s f + i ∂t f = ν(s) f` bounded at `-∞`.** Let `f` be a `C¹`
-function of period one in the second variable with `∂s f + i ∂t f = ν(s) f` for a continuous `ν`
-with `ν ≤ c` on `(-∞, s₁]` for some `c < 2π` and `ν ≥ 0` on `[s₂, ∞)`. If `f` is bounded on
-`(-∞, s₁] × ℝ` and square integrable on `(s₂, ∞) × [0, 1]`, then `f = 0`. -/
+/-- *Vanishing of solutions of $`\partial s f + i \partial t f = \nu(s) f` bounded at $`-\infty`.*
+Let {lean}`f` be a $`C^1` function of period one in the second variable with
+$`\partial s f + i \partial t f = \nu(s) f` for a continuous {lean}`ν` with $`\nu \le c` on
+$`(-\infty, s_1]` for some $`c < 2\pi` and $`\nu \ge 0` on $`[s_2, \infty)`. If {lean}`f` is bounded
+on $`(-\infty, s_1] \times \mathbb{R}` and square integrable on $`(s_2, \infty) \times [0, 1]`, then
+$`f = 0`. -/
 theorem eq_zero_of_cauchyRiemann_of_bounded_of_integrableOn (hf : ContDiff ℝ 1 f)
     (hper : ∀ s t, f (s, t + 1) = f (s, t)) {ν : ℝ → ℝ} (hνc : Continuous ν)
     (hν : ∀ z, fderiv ℝ f z (1, 0) + I * fderiv ℝ f z (0, 1) = ν z.1 * f z) {s₁ s₂ c : ℝ}

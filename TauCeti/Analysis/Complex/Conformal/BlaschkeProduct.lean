@@ -11,71 +11,78 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.Analysis.Complex.Polynomial.ConjugateReflection
 import TauCeti.Analysis.Meromorphic.Order
 import TauCeti.Data.Multiset.Fintype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary-compatible Blaschke factors and finite Blaschke products
 
-For a parameter `a` in the closed unit disc, the **Blaschke factor** is
-`b_a(z) = (z - a) / (1 - conj a * z)` when `‖a‖ < 1` and the constant `-a` when `‖a‖ = 1`.
-The boundary formula is the removable extension of the same rational expression: for
-`‖a‖ = 1` and `z ≠ a` one has `(z - a) / (1 - conj a * z) = -a`, whereas Lean's totalized
-division would assign the value `0` at `z = a`.  Every such factor is analytic on a
-neighbourhood of the closed unit disc and has modulus one on the unit circle; an interior factor
-maps the open disc into itself and vanishes in the closed unit disc exactly at `a`, while a
-boundary factor is a unimodular constant.
+For a parameter $`a` in the closed unit disc, the *Blaschke factor* is
+$`b_a(z) = (z - a) / (1 - \operatorname{conj}(a) \cdot z)` when $`\|a\| < 1` and the constant $`-a`
+when $`\|a\| = 1`. The boundary formula is the removable extension of the same rational expression:
+for $`\|a\| = 1` and $`z \ne a` one has $`(z - a) / (1 - \operatorname{conj}(a) \cdot z) = -a`,
+whereas Lean's totalized division would assign the value $`0` at $`z = a`. Every such factor is
+analytic on a neighbourhood of the closed unit disc and has modulus one on the unit circle; an
+interior factor maps the open disc into itself and vanishes in the closed unit disc exactly at $`a`,
+while a boundary factor is a unimodular constant.
 
-A **finite Blaschke product** is `B(z) = ∏ i, b_(a i)(z) ^ n i` for a finite family of
-parameters `a i` in the closed unit disc with multiplicities `n i`.  It is analytic near the
+A *finite Blaschke product* is $`B(z) = \prod_i b_{a(i)}(z)^{n(i)}` for a finite family of
+parameters $`a(i)` in the closed unit disc with multiplicities $`n(i)`.  It is analytic near the
 closed unit disc, has modulus one on the unit circle, maps the open disc into the closed disc, and
 maps it into the open disc exactly when some interior parameter has positive multiplicity.
 
 These products are the boundary-compatible zero-removal factors used in Nevanlinna's quotient
 representation of a function holomorphic near the closed disc: on the open disc, the interior
-factor is the existing disc automorphism `TauCeti.unitDiscMoebius` and the reciprocal of
-Mathlib's canonical factor `Complex.canonicalFactor 1 a`.
+factor is the existing disc automorphism {name}`TauCeti.unitDiscMoebius` and the reciprocal of
+Mathlib's canonical factor {forward_lean}`Complex.canonicalFactor 1 a`.
 
-On the open disc alone, `TauCeti.IsFiniteBlaschkeProduct f n` says that `f` is a unimodular
-constant times `n` interior Blaschke factors, counted with multiplicity, so that `n` is its degree.
-This is the form in which finite Blaschke products enter the Schur algorithm. Such products are
-closed under multiplication, and composing one with a disc automorphism `blaschkeFactor γ`,
-`‖γ‖ < 1`, gives one of the same degree. For the latter, the zeros of `blaschkeFactor γ ∘ f` are
-the roots of the polynomial `c * ∏ i, (z - a i) - γ * ∏ i, (1 - conj (a i) * z)`, which has degree
-`n` and all of its roots in the open disc, and the denominator is its reflection in the unit
-circle.
+On the open disc alone, {forward_lean}`TauCeti.IsFiniteBlaschkeProduct f n` says that $`f` is a
+unimodular constant times $`n` interior Blaschke factors, counted with multiplicity, so that $`n` is
+its degree. This is the form in which finite Blaschke products enter the Schur algorithm. Such
+products are closed under multiplication, and composing one with a disc automorphism
+{forward_lean (ns := TauCeti.IsFiniteBlaschkeProduct)}`blaschkeFactor γ`, $`\|\gamma\| < 1`, gives
+one of the same degree. For the latter, the zeros of
+{forward_lean (ns := TauCeti.IsFiniteBlaschkeProduct)}`blaschkeFactor γ ∘ f` are the roots of the
+polynomial $`c \prod_i (z - a(i)) - \gamma \prod_i (1 - \overline{a(i)} z)`, which has degree $`n`
+and all of its roots in the open disc, and the denominator is its reflection in the unit circle.
 
 ## Main definitions
 
-* `TauCeti.blaschkeFactor a`: the boundary-compatible Blaschke factor with parameter `a`.
-* `TauCeti.blaschkeProduct a n`: the finite Blaschke product with parameters `a` and
-  multiplicities `n`.
-* `TauCeti.IsFiniteBlaschkeProduct f n`: on the open unit disc, `f` is a finite Blaschke product
-  of degree `n`.
+* {forward_lean}`TauCeti.blaschkeFactor a`: the boundary-compatible Blaschke factor with parameter
+  $`a`.
+* {forward}`TauCeti.blaschkeProduct` applied to $`a` and $`n`: the finite Blaschke product with
+  parameters $`a` and multiplicities $`n`.
+* {forward_lean}`TauCeti.IsFiniteBlaschkeProduct f n`: on the open unit disc, $`f` is a finite
+  Blaschke product of degree $`n`.
 
 ## Main results
 
-* `TauCeti.blaschkeFactor_eq_div`: for `‖a‖ ≤ 1`, the factor agrees with the rational
+* {forward}`TauCeti.blaschkeFactor_eq_div`: for $`\|a\| \le 1`, the factor agrees with the rational
   expression wherever its denominator is nonzero.
-* `TauCeti.coe_unitDiscMoebius_eq_blaschkeFactor`,
-  `TauCeti.blaschkeFactor_eq_inv_canonicalFactor`, and
-  `TauCeti.blaschkeFactor_div_eq_inv_canonicalFactor`: comparison with the native disc automorphism
-  and with Mathlib's canonical factor (at radius `1` and general radius `r > 0`).
-* `TauCeti.norm_blaschkeProduct_eq_one`: finite Blaschke products are unimodular on the unit
-  circle.
-* `TauCeti.norm_blaschkeProduct_lt_one_iff`: on the open disc, a finite Blaschke product has
-  modulus less than one exactly when some interior parameter has positive multiplicity.
-* `TauCeti.blaschkeProduct_eq_zero_iff`: the zeros of a finite Blaschke product in the closed
-  disc are its interior parameters of positive multiplicity.
-* `TauCeti.analyticOnNhd_blaschkeProduct_div` and
-  `AnalyticOnNhd.exists_blaschkeProduct_div_mul_eq`: analyticity of rescaled Blaschke products and
-  Blaschke factorization on `closedBall 0 r` when `g` has no zeros on `sphere 0 r`.
-* `TauCeti.IsFiniteBlaschkeProduct.mul` and `TauCeti.IsFiniteBlaschkeProduct.blaschkeFactor_comp`:
-  degrees add under multiplication and are preserved by composition with a disc automorphism.
-* `TauCeti.IsFiniteBlaschkeProduct.exists_eqOn_blaschkeFactor_mul`: a zero in the disc splits off
-  a Blaschke factor.
+* {forward}`TauCeti.coe_unitDiscMoebius_eq_blaschkeFactor`,
+  {forward}`TauCeti.blaschkeFactor_eq_inv_canonicalFactor`, and
+  {forward}`TauCeti.blaschkeFactor_div_eq_inv_canonicalFactor`: comparison with the native disc
+  automorphism and with Mathlib's canonical factor (at radius $`1` and general radius $`r > 0`).
+* {forward}`TauCeti.norm_blaschkeProduct_eq_one`: finite Blaschke products are unimodular on the
+  unit circle.
+* {forward}`TauCeti.norm_blaschkeProduct_lt_one_iff`: on the open disc, a finite Blaschke product
+  has modulus less than one exactly when some interior parameter has positive multiplicity.
+* {forward}`TauCeti.blaschkeProduct_eq_zero_iff`: the zeros of a finite Blaschke product in the
+  closed disc are its interior parameters of positive multiplicity.
+* {forward}`TauCeti.analyticOnNhd_blaschkeProduct_div` and
+  {forward}`AnalyticOnNhd.exists_blaschkeProduct_div_mul_eq`: analyticity of rescaled Blaschke
+  products and Blaschke factorization on $`\operatorname{closedBall}(0, r)` when $`g` has no zeros
+  on $`\operatorname{sphere}(0, r)`.
+* {forward}`TauCeti.IsFiniteBlaschkeProduct.mul` and
+  {forward}`TauCeti.IsFiniteBlaschkeProduct.blaschkeFactor_comp`: degrees add under multiplication
+  and are preserved by composition with a disc automorphism.
+* {forward}`TauCeti.IsFiniteBlaschkeProduct.exists_eqOn_blaschkeFactor_mul`: a zero in the disc
+  splits off a Blaschke factor.
 
 ## References
 
-* F. Calegari, V. Dimitrov and Y. Tang, *The unbounded denominators conjecture*,
+* F. Calegari, V. Dimitrov and Y. Tang, _The unbounded denominators conjecture_,
   J. Amer. Math. Soc. 38 (2025), proof of Lemma 2.3.1.
 -/
 
@@ -88,10 +95,10 @@ open scoped ComplexConjugate
 
 /-! ### Blaschke factors -/
 
-/-- The boundary-compatible Blaschke factor with parameter `a`: it is
-`z ↦ (z - a) / (1 - conj a * z)` when `‖a‖ < 1` and the constant `-a` otherwise.  For `‖a‖ = 1`
-this constant is the removable extension of the same rational expression
-(see `TauCeti.blaschkeFactor_eq_div`).  Parameters of norm greater than one are not intended. -/
+/-- The boundary-compatible Blaschke factor with parameter {lean}`a`: it is
+{lean}`fun z ↦ (z - a) / (1 - conj a * z)` when $`\|a\| < 1` and the constant $`-a` otherwise. For
+$`\|a\| = 1` this constant is the removable extension of the same rational expression (see
+{forward}`TauCeti.blaschkeFactor_eq_div`). Parameters of norm greater than one are not intended. -/
 noncomputable def blaschkeFactor (a z : ℂ) : ℂ :=
   if ‖a‖ < 1 then (z - a) / (1 - conj a * z) else -a
 
@@ -102,11 +109,11 @@ lemma blaschkeFactor_of_norm_lt_one (ha : ‖a‖ < 1) (z : ℂ) :
     blaschkeFactor a z = (z - a) / (1 - conj a * z) :=
   ite_eq_left ha
 
-/-- A Blaschke factor whose parameter has norm at least one is the constant `-a`. -/
+/-- A Blaschke factor whose parameter has norm at least one is the constant $`-a`. -/
 lemma blaschkeFactor_of_one_le_norm (ha : 1 ≤ ‖a‖) (z : ℂ) : blaschkeFactor a z = -a :=
   ite_eq_right ha.not_gt
 
-/-- A boundary Blaschke factor is the constant `-a`. -/
+/-- A boundary Blaschke factor is the constant $`-a`. -/
 lemma blaschkeFactor_of_norm_eq_one (ha : ‖a‖ = 1) (z : ℂ) : blaschkeFactor a z = -a :=
   blaschkeFactor_of_one_le_norm ha.ge z
 
@@ -116,8 +123,8 @@ lemma blaschkeFactor_zero (z : ℂ) : blaschkeFactor 0 z = z := by
   simp [blaschkeFactor_of_norm_lt_one (a := 0) (by simp)]
 
 /-- For a parameter in the closed unit disc, the Blaschke factor agrees with the rational
-expression `(z - a) / (1 - conj a * z)` wherever its denominator is nonzero.  For `‖a‖ = 1`
-this says that the constant `-a` is the removable extension of that expression. -/
+expression {lean}`(z - a) / (1 - conj a * z)` wherever its denominator is nonzero.  For $`\|a\| = 1`
+this says that the constant $`-a` is the removable extension of that expression. -/
 lemma blaschkeFactor_eq_div (ha : ‖a‖ ≤ 1) (hz : 1 - conj a * z ≠ 0) :
     blaschkeFactor a z = (z - a) / (1 - conj a * z) := by
   rcases ha.lt_or_eq with ha | ha
@@ -127,13 +134,13 @@ lemma blaschkeFactor_eq_div (ha : ‖a‖ ≤ 1) (hz : 1 - conj a * z ≠ 0) :
     linear_combination z * h
 
 /-- On the open unit disc, the Blaschke factor with an interior parameter is the native disc
-automorphism `TauCeti.unitDiscMoebius`. -/
+automorphism {name}`TauCeti.unitDiscMoebius`. -/
 lemma coe_unitDiscMoebius_eq_blaschkeFactor (a z : Complex.UnitDisc) :
     (unitDiscMoebius a z : ℂ) = blaschkeFactor a z := by
   rw [coe_unitDiscMoebius, blaschkeFactor_of_norm_lt_one a.norm_lt_one]
 
 /-- For an interior parameter, the Blaschke factor is the reciprocal of Mathlib's canonical
-factor `Complex.canonicalFactor 1 a`. -/
+factor {lean}`Complex.canonicalFactor 1 a`. -/
 lemma blaschkeFactor_eq_inv_canonicalFactor (ha : ‖a‖ < 1) :
     blaschkeFactor a = (canonicalFactor 1 a)⁻¹ := by
   ext z
@@ -192,8 +199,8 @@ lemma analyticOnNhd_blaschkeFactor (a : ℂ) :
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
-/-- The finite Blaschke product `z ↦ ∏ i, blaschkeFactor (a i) z ^ n i` with parameters `a i` and
-multiplicities `n i`. -/
+/-- The finite Blaschke product {lean}`fun z ↦ ∏ i, blaschkeFactor (a i) z ^ n i` with parameters
+$`a(i)` and multiplicities $`n(i)`. -/
 noncomputable def blaschkeProduct (a : ι → ℂ) (n : ι → ℕ) (z : ℂ) : ℂ :=
   ∏ i, blaschkeFactor (a i) z ^ n i
 
@@ -202,7 +209,7 @@ lemma blaschkeProduct_apply (a : ι → ℂ) (n : ι → ℕ) (z : ℂ) :
     blaschkeProduct a n z = ∏ i, blaschkeFactor (a i) z ^ n i :=
   (rfl)
 
-/-- The finite Blaschke product of an empty family is `1`. -/
+/-- The finite Blaschke product of an empty family is $`1`. -/
 @[simp]
 lemma blaschkeProduct_of_isEmpty [IsEmpty ι] (a : ι → ℂ) (n : ι → ℕ) :
     blaschkeProduct a n = 1 := by
@@ -216,8 +223,8 @@ lemma blaschkeProduct_sumElim (a : ι → ℂ) (n : ι → ℕ) (b : κ → ℂ)
   ext z
   simp [blaschkeProduct_apply, Fintype.prod_sum_type]
 
-/-- The finite Blaschke product of two concatenated `Fin`-indexed families is the product of their
-finite Blaschke products. -/
+/-- The finite Blaschke product of two concatenated {name}`Fin`-indexed families is the product of
+their finite Blaschke products. -/
 lemma blaschkeProduct_finAppend {k l : ℕ} (a : Fin k → ℂ) (n : Fin k → ℕ) (b : Fin l → ℂ)
     (m : Fin l → ℕ) :
     blaschkeProduct (Fin.append a b) (Fin.append n m) =
@@ -285,9 +292,9 @@ lemma blaschkeProduct_eq_zero_iff (hz : ‖z‖ ≤ 1) :
   simp [blaschkeProduct_apply, Finset.prod_eq_zero_iff, pow_eq_zero_iff',
     blaschkeFactor_eq_zero_iff hz, and_comm]
 
-/-- For an interior parameter `u ∈ ball 0 r` (`0 < r`), the rescaled Blaschke factor
-`z ↦ blaschkeFactor (u / r) (z / r)` is the reciprocal of Mathlib's canonical factor
-`Complex.canonicalFactor r u`. -/
+/-- For an interior parameter {lean}`u ∈ ball 0 r` ($`0 < r`), the rescaled Blaschke factor
+{lean}`fun z ↦ blaschkeFactor (u / r) (z / r)` is the reciprocal of Mathlib's canonical factor
+{lean}`Complex.canonicalFactor r u`. -/
 lemma blaschkeFactor_div_eq_inv_canonicalFactor {u : ℂ} {r : ℝ} (hu : u ∈ ball 0 r) (z : ℂ) :
     blaschkeFactor (u / r) (z / r) = (canonicalFactor r u z)⁻¹ := by
   have hr : 0 < r := pos_of_mem_ball hu
@@ -302,8 +309,9 @@ lemma blaschkeFactor_div_eq_inv_canonicalFactor {u : ℂ} {r : ℝ} (hu : u ∈ 
   rw [blaschkeFactor_of_norm_lt_one hur, canonicalFactor_apply, inv_div,
     ← mul_div_mul_left _ _ (pow_ne_zero 2 hr0), hnum, hden]
 
-/-- For any `c : ℂ`, the rescaled Blaschke product `z ↦ blaschkeProduct a n (z / c)` is analytic on
-a neighbourhood of `closedBall 0 ‖c‖`. -/
+/-- For any $`c : \mathbb{C}`, the rescaled Blaschke product
+{lean}`fun z ↦ blaschkeProduct a n (z / c)` is analytic on a neighbourhood of
+{lean}`closedBall 0 ‖c‖`. -/
 lemma analyticOnNhd_blaschkeProduct_div (a : ι → ℂ) (n : ι → ℕ) (c : ℂ) :
     AnalyticOnNhd ℂ (fun z ↦ blaschkeProduct a n (z / c)) (closedBall 0 ‖c‖) := by
   intro z hz
@@ -315,42 +323,43 @@ lemma analyticOnNhd_blaschkeProduct_div (a : ι → ℂ) (n : ι → ℕ) (c : �
 
 /-! ### Finite Blaschke products on the open disc -/
 
-/-- `f` is a finite Blaschke product of degree `n` on the open unit disc: there it equals
-`z ↦ c * ∏ i, blaschkeFactor (a i) z`, that is `c * ∏ i, (z - a i) / (1 - conj (a i) * z)`, for a
-constant `c` of modulus one and `n` parameters `a i` in the open unit disc.  The values of `f` off
-the open disc play no role.  Degree `0` means a constant of modulus one on the disc. -/
+/-- {lean}`f` is a finite Blaschke product of degree {lean}`n` on the open unit disc: there it
+equals $`z \mapsto c \prod_i \operatorname{blaschkeFactor}(a(i), z)`, that is
+$`c \prod_i \frac{z - a(i)}{1 - \overline{a(i)} z}`, for a constant $`c` of modulus one and
+{lean}`n` parameters $`a(i)` in the open unit disc. The values of {lean}`f` off the open disc play
+no role. Degree $`0` means a constant of modulus one on the disc. -/
 def IsFiniteBlaschkeProduct (f : ℂ → ℂ) (n : ℕ) : Prop :=
   ∃ (c : ℂ) (a : Fin n → ℂ), ‖c‖ = 1 ∧ (∀ i, ‖a i‖ < 1) ∧
     EqOn f (fun z ↦ c * ∏ i, blaschkeFactor (a i) z) (ball 0 1)
 
 variable {f g : ℂ → ℂ} {m : ℕ}
 
-/-- The defining property of a finite Blaschke product of degree `n` on the open unit disc. -/
+/-- The defining property of a finite Blaschke product of degree {lean}`n` on the open unit disc. -/
 theorem isFiniteBlaschkeProduct_iff {n : ℕ} :
     IsFiniteBlaschkeProduct f n ↔ ∃ (c : ℂ) (a : Fin n → ℂ), ‖c‖ = 1 ∧ (∀ i, ‖a i‖ < 1) ∧
       EqOn f (fun z ↦ c * ∏ i, blaschkeFactor (a i) z) (ball 0 1) :=
   Iff.rfl
 
-/-- A function agreeing on the open unit disc with a finite Blaschke product of degree `n` is one
-of degree `n`. -/
+/-- A function agreeing on the open unit disc with a finite Blaschke product of degree {lean}`n` is
+one of degree {lean}`n`. -/
 theorem IsFiniteBlaschkeProduct.congr {n : ℕ} (hf : IsFiniteBlaschkeProduct f n)
     (h : EqOn f g (ball 0 1)) : IsFiniteBlaschkeProduct g n := by
   obtain ⟨c, a, hc, ha, hf⟩ := hf
   exact ⟨c, a, hc, ha, h.symm.trans hf⟩
 
-/-- The finite Blaschke products of degree `0` are the functions that are constant of modulus one
+/-- The finite Blaschke products of degree $`0` are the functions that are constant of modulus one
 on the open unit disc. -/
 theorem isFiniteBlaschkeProduct_zero_iff :
     IsFiniteBlaschkeProduct f 0 ↔ ∃ c : ℂ, ‖c‖ = 1 ∧ EqOn f (fun _ ↦ c) (ball 0 1) := by
   simp [isFiniteBlaschkeProduct_iff]
 
-/-- A Blaschke factor with an interior parameter is a finite Blaschke product of degree `1`. -/
+/-- A Blaschke factor with an interior parameter is a finite Blaschke product of degree $`1`. -/
 theorem isFiniteBlaschkeProduct_blaschkeFactor {a : ℂ} (ha : ‖a‖ < 1) :
     IsFiniteBlaschkeProduct (blaschkeFactor a) 1 :=
   ⟨1, fun _ ↦ a, norm_one, fun _ ↦ ha, fun z _ ↦ by simp⟩
 
-/-- The product of finite Blaschke products of degrees `m` and `n` is a finite Blaschke product of
-degree `m + n`. -/
+/-- The product of finite Blaschke products of degrees {lean}`m` and {lean}`n` is a finite Blaschke
+product of degree $`m + n`. -/
 theorem IsFiniteBlaschkeProduct.mul {n : ℕ} (hf : IsFiniteBlaschkeProduct f m)
     (hg : IsFiniteBlaschkeProduct g n) : IsFiniteBlaschkeProduct (f * g) (m + n) := by
   obtain ⟨c, a, hc, ha, hf⟩ := hf
@@ -390,8 +399,9 @@ theorem IsFiniteBlaschkeProduct.mapsTo {n : ℕ} (hf : IsFiniteBlaschkeProduct f
     rw [hf hz, hc]
   · exact (hf.norm_apply_lt_one hn hz).le
 
-/-- If a finite Blaschke product of degree `n + 1` vanishes at a point `w` of the open unit disc,
-it is the Blaschke factor at `w` times a finite Blaschke product of degree `n` on the disc. -/
+/-- If a finite Blaschke product of degree $`n + 1` vanishes at a point {lean}`w` of the open unit
+disc, it is the Blaschke factor at {lean}`w` times a finite Blaschke product of degree {lean}`n` on
+the disc. -/
 theorem IsFiniteBlaschkeProduct.exists_eqOn_blaschkeFactor_mul {n : ℕ}
     (hf : IsFiniteBlaschkeProduct f (n + 1)) {w : ℂ} (hw : w ∈ ball 0 1) (h : f w = 0) :
     ∃ g, IsFiniteBlaschkeProduct g n ∧ EqOn f (fun z ↦ blaschkeFactor w z * g z) (ball 0 1) := by
@@ -406,9 +416,10 @@ theorem IsFiniteBlaschkeProduct.exists_eqOn_blaschkeFactor_mul {n : ℕ}
   simp only [hf hz, Fin.prod_univ_succAbove _ i]
   ring
 
-/-- For a constant `c` of modulus one, parameters `a i` in the open unit disc and `‖γ‖ < 1`, every
-solution `w` of `c * ∏ i, (w - a i) = γ * ∏ i, (1 - conj (a i) * w)` lies in the open unit disc:
-for `‖w‖ ≥ 1` the left side has the larger modulus. -/
+/-- For a constant {lean}`c` of modulus one, parameters $`a(i)` in the open unit disc and
+$`\|\gamma\| < 1`, every solution {lean}`w` of
+{lean}`c * ∏ i, (w - a i) = γ * ∏ i, (1 - conj (a i) * w)` lies in the open unit disc: for
+$`\|w\| \ge 1` the left side has the larger modulus. -/
 private theorem norm_lt_one_of_mul_prod_eq {c γ w : ℂ} (hc : ‖c‖ = 1) (hγ : ‖γ‖ < 1)
     {a : Fin m → ℂ} (ha : ∀ i, ‖a i‖ < 1)
     (hw : c * ∏ i, (w - a i) = γ * ∏ i, (1 - conj (a i) * w)) : ‖w‖ < 1 := by
@@ -430,9 +441,9 @@ private theorem norm_lt_one_of_mul_prod_eq {c γ w : ℂ} (hc : ‖c‖ = 1) (h�
   exact hlt.false
 
 open Polynomial in
-/-- For a constant `c` of modulus one, parameters `a i` in the open unit disc and `‖γ‖ < 1`, the
-polynomial `c * ∏ i, (z - a i) - γ * ∏ i, (1 - conj (a i) * z)` has degree exactly `m`, and all of
-its roots lie in the open unit disc. -/
+/-- For a constant {lean}`c` of modulus one, parameters $`a(i)` in the open unit disc and
+$`\|\gamma\| < 1`, the polynomial $`c \prod_i (z - a(i)) - \gamma \prod_i (1 - \overline{a(i)} z)`
+has degree exactly {lean}`m`, and all of its roots lie in the open unit disc. -/
 private theorem exists_mul_prod_sub_mul_prod_eq {c γ : ℂ} (hc : ‖c‖ = 1) (hγ : ‖γ‖ < 1)
     {a : Fin m → ℂ} (ha : ∀ i, ‖a i‖ < 1) :
     ∃ (l : ℂ) (b : Fin m → ℂ), l ≠ 0 ∧ (∀ j, ‖b j‖ < 1) ∧ ∀ z : ℂ,
@@ -481,9 +492,10 @@ private theorem exists_mul_prod_sub_mul_prod_eq {c γ : ℂ} (hc : ‖c‖ = 1) 
       eval_mul, eval_C, eval_multiset_prod, ← hb, Multiset.map_map]
     simp [Finset.prod_eq_multiset_prod, Function.comp_def]
 
-/-- The reflected identity: for `c`, `γ`, `a`, `l` and `b` as in
-`exists_mul_prod_sub_mul_prod_eq`, the denominator `∏ i, (1 - conj (a i) * z) - conj γ * c *
-∏ i, (z - a i)` is `c * conj l * ∏ j, (1 - conj (b j) * z)`. -/
+/-- The reflected identity: for {lean}`c`, {lean}`γ`, {lean}`a`, {lean}`l` and {lean}`b` as in
+{name}`exists_mul_prod_sub_mul_prod_eq`, the denominator
+{lean}`∏ i, (1 - conj (a i) * z) - conj γ * c * ∏ i, (z - a i)` is
+{lean}`c * conj l * ∏ j, (1 - conj (b j) * z)`. -/
 private theorem prod_sub_mul_prod_eq {c γ l : ℂ} (hc : ‖c‖ = 1) {a b : Fin m → ℂ}
     (h : ∀ z : ℂ, c * ∏ i, (z - a i) - γ * ∏ i, (1 - conj (a i) * z) = l * ∏ j, (z - b j))
     (z : ℂ) :
@@ -505,8 +517,8 @@ private theorem prod_sub_mul_prod_eq {c γ l : ℂ} (hc : ‖c‖ = 1) {a b : Fi
   linear_combination (c * z ^ m) * hw - h1 + conj γ * c * h2 + c * conj l * h3 -
     z ^ m * conj (∏ i, ((conj z)⁻¹ - a i)) * hcc
 
-/-- Composing a finite Blaschke product of degree `m` with the disc automorphism
-`blaschkeFactor γ`, `‖γ‖ < 1`, gives a finite Blaschke product of degree `m`. -/
+/-- Composing a finite Blaschke product of degree {lean}`m` with the disc automorphism
+{lean}`blaschkeFactor γ`, $`\|\gamma\| < 1`, gives a finite Blaschke product of degree {lean}`m`. -/
 theorem IsFiniteBlaschkeProduct.blaschkeFactor_comp (hf : IsFiniteBlaschkeProduct f m)
     {γ : ℂ} (hγ : ‖γ‖ < 1) : IsFiniteBlaschkeProduct (fun z ↦ blaschkeFactor γ (f z)) m := by
   obtain ⟨c, a, hc, ha, hf⟩ := hf
@@ -544,10 +556,12 @@ end TauCeti
 
 open Complex Filter Metric Set Topology
 
-/-- **Blaschke factorization on a disc of radius `r`.** If `g` is analytic on a neighbourhood of
-`closedBall 0 r` and has no zeros on `sphere 0 r`, then `g` factors on `closedBall 0 r` as
-`g z = blaschkeProduct a n (z / r) * G z`, where `a` is a finite family of interior parameters
-(`‖a i‖ < 1`) and `G` is analytic and zero-free on `closedBall 0 r`. -/
+/-- *Blaschke factorization on a disc of radius {lean}`r`.* If {lean}`g` is analytic on a
+neighbourhood of {lean}`closedBall 0 r` and has no zeros on {lean}`sphere 0 r`, then {lean}`g`
+factors on {lean}`closedBall 0 r` as
+$`g(z) = \operatorname{blaschkeProduct}(a, n, z / r) \cdot G(z)`, where $`a` is a finite family of
+interior parameters ($`\|a i\| < 1`) and $`G` is analytic and zero-free on {lean}`closedBall 0 r`.
+-/
 theorem AnalyticOnNhd.exists_blaschkeProduct_div_mul_eq {g : ℂ → ℂ} {r : ℝ}
     (hg : AnalyticOnNhd ℂ g (closedBall 0 r)) (hs : ∀ w ∈ sphere 0 r, g w ≠ 0) :
     ∃ (ι : Type) (_ : Fintype ι) (a : ι → ℂ) (n : ι → ℕ) (G : ℂ → ℂ),

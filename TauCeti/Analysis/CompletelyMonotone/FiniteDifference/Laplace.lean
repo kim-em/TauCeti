@@ -13,69 +13,76 @@ public import TauCeti.Analysis.CompletelyMonotone.FiniteDifference.Mollify
 import TauCeti.Analysis.CompletelyMonotone.Bernstein.Theorem
 import TauCeti.MeasureTheory.Measure.Prokhorov
 import TauCeti.MeasureTheory.Measure.Tight.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hausdorff--Bernstein--Widder theorem in finite-difference form
 
-Bernstein's theorem in the form
-`TauCeti.exists_representsLaplace_of_isCompletelyMonotone` takes a completely monotone function,
-that is a *smooth* one with alternating iterated derivatives, and produces a finite measure on
-`ℝ≥0` whose Laplace transform it is. The hypothesis available in applications is the
-finite-difference one of `TauCeti.IsDifferenceCompletelyMonotone`, which carries no smoothness:
-what one can check about the mass of a family of measures, or about a function built from
-positive-definiteness data, is that its mixed forward differences alternate in sign.
+Bernstein's theorem in the form {name}`TauCeti.exists_representsLaplace_of_isCompletelyMonotone`
+takes a completely monotone function, that is a _smooth_ one with alternating iterated derivatives,
+and produces a finite measure on $`\mathbb{R}\ge0` whose Laplace transform it is. The hypothesis
+available in applications is the finite-difference one of
+{name}`TauCeti.IsDifferenceCompletelyMonotone`, which carries no smoothness: what one can check
+about the mass of a family of measures, or about a function built from positive-definiteness data,
+is that its mixed forward differences alternate in sign.
 
 This file closes the gap between the two, in both directions.
 
 Feeding the smoothing of
-`TauCeti.IsDifferenceCompletelyMonotone.exists_isCompletelyMonotone_between_shift` into Bernstein's
-theorem bridges them up to an arbitrarily small shift of the argument: a function on `[0, ∞)`
-all of whose mixed forward differences alternate is squeezed, for every `ε > 0`, between
-the shift `f (· + ε)` and `f` by the Laplace transform of a finite measure
-(`TauCeti.IsDifferenceCompletelyMonotone.exists_isFiniteMeasure_laplaceTransform_between_shift`).
+{name}`TauCeti.IsDifferenceCompletelyMonotone.exists_isCompletelyMonotone_between_shift` into
+Bernstein's theorem bridges them up to an arbitrarily small shift of the argument: a function on
+$`[0, \infty)` all of whose mixed forward differences alternate is squeezed, for every
+$`\varepsilon > 0`, between the shift $`f (\cdot + \varepsilon)` and $`f` by the Laplace transform
+of a finite measure
+({forward}`TauCeti.IsDifferenceCompletelyMonotone.exists_isFiniteMeasure_laplaceTransform_between_shift`).
 
-Compactness alone does not remove the shift, because the finite-difference hypothesis says
-nothing about the behaviour of `f` at the endpoint: the indicator `f 0 = 1`, `f t = 0` for
-`t ≠ 0` has every mixed difference with nonnegative steps of the required sign on `[0, ∞)` —
-with all steps positive, the only surviving term of `Δ_{h₁} ⋯ Δ_{hₙ} f` at a point of `[0, ∞)` is
-`(-1)ⁿ f 0` at the origin — while no finite positive measure has it as its Laplace transform.
-Right-continuity at `0` is enough: it makes the Laplace gaps uniformly small, so Prokhorov gives a
-weak cluster point. The squeeze is closed at `0` by the assumed right-continuity and at positive
-parameters by continuity of the cluster point's Laplace transform.
+Compactness alone does not remove the shift, because the finite-difference hypothesis says nothing
+about the behaviour of $`f` at the endpoint: the indicator $`f(0) = 1`, $`f(t) = 0` for $`t \ne 0`
+has every mixed difference with nonnegative steps of the required sign on $`[0, \infty)` — with all
+steps positive, the only surviving term of $`\Delta_{h_1} \cdots \Delta_{h_n} f` at a point of
+$`[0, \infty)` is $`(-1)^n f 0` at the origin — while no finite positive measure has it as its
+Laplace transform. Right-continuity at $`0` is enough: it makes the Laplace gaps uniformly small, so
+Prokhorov gives a weak cluster point. The squeeze is closed at $`0` by the assumed right-continuity
+and at positive parameters by continuity of the cluster point's Laplace transform.
 
 For the converse, positive shifts of a continuous completely monotone function satisfy the
-finite-difference condition by the smooth equivalence in `FiniteDifference/Basic.lean`; closure
-under pointwise limits removes the shift. Applying this to a finite measure's Laplace transform
-gives the easy direction.
+finite-difference condition by the smooth equivalence in
+{module}`TauCeti.Analysis.CompletelyMonotone.FiniteDifference.Basic`; closure under pointwise limits
+removes the shift. Applying this to a finite measure's Laplace transform gives the easy direction.
 
-Together the two directions say that the finite-difference notion plus right-continuity at zero
-is *equivalent* to the derivative notion of
-`TauCeti.IsContinuousCompletelyMonotoneOnIoi` — no smoothness needs to be assumed, only
-concluded. `TauCeti.IsDifferenceCompletelyMonotone.isContinuousCompletelyMonotoneOnIoi` is the
-form in which applications use it: `TauCeti.bernsteinMeasureKernel` takes the derivative
-predicate as a hypothesis, and the representation API for `TauCeti.bernsteinMeasure` uses it.
+Together the two directions say that the finite-difference notion plus right-continuity at zero is
+_equivalent_ to the derivative notion of {name}`TauCeti.IsContinuousCompletelyMonotoneOnIoi` — no
+smoothness needs to be assumed, only concluded.
+{forward}`TauCeti.IsDifferenceCompletelyMonotone.isContinuousCompletelyMonotoneOnIoi` is the form in
+which applications use it:
+{name (scope := "TauCeti.Analysis.CompletelyMonotone.Bernstein.Kernel")}`TauCeti.bernsteinMeasureKernel`
+takes the derivative predicate as a hypothesis, and the representation API for
+{name (scope := "TauCeti.Analysis.CompletelyMonotone.Bernstein.HausdorffBernsteinWidder")}`TauCeti.bernsteinMeasure`
+uses it.
 
 ## Main declarations
 
-* `TauCeti.IsDifferenceCompletelyMonotone.exists_isFiniteMeasure_laplaceTransform_between_shift`:
+* {forward}`TauCeti.IsDifferenceCompletelyMonotone.exists_isFiniteMeasure_laplaceTransform_between_shift`:
   the approximate Laplace representation of a finite-difference completely monotone function.
-* `TauCeti.isDifferenceCompletelyMonotone_laplaceTransform` and
-  `TauCeti.RepresentsLaplace.isDifferenceCompletelyMonotone`: the easy direction, that a Laplace
-  transform of a finite measure has alternating mixed differences.
-* `TauCeti.exists_representsLaplace_of_isDifferenceCompletelyMonotone_of_continuousWithinAt`:
-  **the representation theorem**, that a function right-continuous at zero with alternating mixed
+* {forward}`TauCeti.isDifferenceCompletelyMonotone_laplaceTransform` and
+  {forward}`TauCeti.RepresentsLaplace.isDifferenceCompletelyMonotone`: the easy direction, that a
+  Laplace transform of a finite measure has alternating mixed differences.
+* {forward}`TauCeti.exists_representsLaplace_of_isDifferenceCompletelyMonotone_of_continuousWithinAt`:
+  *the representation theorem*, that a function right-continuous at zero with alternating mixed
   differences is the Laplace transform of a finite measure.
-* `TauCeti.hausdorff_bernstein_widder_difference`: the resulting characterization of the
-  Laplace transforms of finite measures on `ℝ≥0`.
-* `TauCeti.hausdorff_bernstein_widder_difference_existsUnique`: its unique-existence form.
+* {forward}`TauCeti.hausdorff_bernstein_widder_difference`: the resulting characterization of the
+  Laplace transforms of finite measures on $`\mathbb{R}\ge0`.
+* {forward}`TauCeti.hausdorff_bernstein_widder_difference_existsUnique`: its unique-existence form.
 * The endpoint-continuity equivalence between the two complete-monotonicity predicates and
-  `TauCeti.IsDifferenceCompletelyMonotone.isContinuousCompletelyMonotoneOnIoi`: the two notions
-  of complete monotonicity agree under right-continuity at zero.
+  {forward}`TauCeti.IsDifferenceCompletelyMonotone.isContinuousCompletelyMonotoneOnIoi`: the two
+  notions of complete monotonicity agree under right-continuity at zero.
 
 ## References
 
-* D. V. Widder, *The Laplace Transform* (Princeton, 1941), Chapter IV.
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984).
+* D. V. Widder, _The Laplace Transform_ (Princeton, 1941), Chapter IV.
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984).
 -/
 
 public section
@@ -89,14 +96,15 @@ variable {f : ℝ → ℝ}
 
 /-! ## Approximate representation from the finite-difference hypothesis -/
 
-/-- **Approximate Bernstein representation.** A function that is completely monotone in the
-finite-difference sense is squeezed, for every `ε > 0`, between
-`f (· + ε)` and `f` by the Laplace transform of a finite positive measure on `ℝ≥0`.
+/-- *Approximate Bernstein representation.* A function that is completely monotone in the
+finite-difference sense is squeezed, for every $`\varepsilon > 0`, between
+$`f (\cdot + \varepsilon)` and {lean}`f` by the Laplace transform of a finite positive measure on
+$`\mathbb{R}\ge0`.
 
-A Bernstein representation of `f` itself does not follow from these measures by compactness
-alone: the hypothesis leaves the value at the endpoint free, so it needs right-continuity of `f`
-at `0`, which is what
-`TauCeti.exists_representsLaplace_of_isDifferenceCompletelyMonotone_of_continuousWithinAt`
+A Bernstein representation of {lean}`f` itself does not follow from these measures by compactness
+alone: the hypothesis leaves the value at the endpoint free, so it needs right-continuity of
+{lean}`f` at $`0`, which is what
+{forward}`TauCeti.exists_representsLaplace_of_isDifferenceCompletelyMonotone_of_continuousWithinAt`
 adds. -/
 theorem IsDifferenceCompletelyMonotone.exists_isFiniteMeasure_laplaceTransform_between_shift
     (hf : IsDifferenceCompletelyMonotone f) {ε : ℝ} (hε : 0 < ε) :
@@ -110,9 +118,9 @@ theorem IsDifferenceCompletelyMonotone.exists_isFiniteMeasure_laplaceTransform_b
 
 /-! ## The easy direction: Laplace transforms have alternating mixed differences -/
 
-/-- A function continuous on `[0, ∞)` and completely monotone on `(0, ∞)` is completely monotone
-in the finite-difference sense. Positive shifts are smooth completely monotone functions, and the
-finite-difference predicate passes to their pointwise limit. -/
+/-- A function continuous on $`[0, \infty)` and completely monotone on $`(0, \infty)` is completely
+monotone in the finite-difference sense. Positive shifts are smooth completely monotone functions,
+and the finite-difference predicate passes to their pointwise limit. -/
 theorem IsContinuousCompletelyMonotoneOnIoi.isDifferenceCompletelyMonotone
     (hf : IsContinuousCompletelyMonotoneOnIoi f) : IsDifferenceCompletelyMonotone f := by
   refine isDifferenceCompletelyMonotone_of_tendsto (L := atTop)
@@ -130,9 +138,9 @@ theorem IsContinuousCompletelyMonotoneOnIoi.isDifferenceCompletelyMonotone
     simpa only [Function.comp_def] using
       (hf.continuousOn.continuousWithinAt (mem_Ici.mpr hu)).tendsto.comp ha
 
-/-- **The Laplace transform of a finite measure is completely monotone in the finite-difference
-sense.** Every mixed forward difference with nonnegative steps has the sign `(-1)ⁿ`, because it
-is `(-1)ⁿ` times the integral of a nonnegative function. -/
+/-- *The Laplace transform of a finite measure is completely monotone in the finite-difference
+sense.* Every mixed forward difference with nonnegative steps has the sign $`(-1)^n`, because it
+is $`(-1)^n` times the integral of a nonnegative function. -/
 theorem isDifferenceCompletelyMonotone_laplaceTransform (μ : Measure ℝ≥0) [IsFiniteMeasure μ] :
     IsDifferenceCompletelyMonotone (laplaceTransform μ) :=
   (isContinuousCompletelyMonotoneOnIoi_laplaceTransform μ).isDifferenceCompletelyMonotone
@@ -145,14 +153,14 @@ theorem RepresentsLaplace.isDifferenceCompletelyMonotone {μ : Measure ℝ≥0}
 
 /-! ## Tightness of the approximating measures -/
 
-/-- **The approximating measures of a finite-difference completely monotone function that is
-right-continuous at zero are uniformly tight.** The mass a member of the family puts outside a
-large ball is bounded, by
-`TauCeti.measure_compl_closedBall_le_sub_laplaceTransform_div`, by its Laplace gap
-`μ.real univ - laplaceTransform μ x`, and the squeeze bounds that gap by `f 0 - f (x + aₙ)`.
-Choosing `x` so small that `f` has barely dropped by `2x` makes the estimate uniform over all
-shifts `aₙ ≤ x`; the finitely many larger shifts are handled by
-`TauCeti.isTightMeasureSet_range_of_finite`. -/
+/-- *The approximating measures of a finite-difference completely monotone function that is
+right-continuous at zero are uniformly tight.* The mass a member of the family puts outside a large
+ball is bounded, by {name}`TauCeti.measure_compl_closedBall_le_sub_laplaceTransform_div`, by its
+Laplace gap
+$`\operatorname{real}(\mu, \operatorname{univ}) - \operatorname{laplaceTransform}(\mu, x)`, and the
+squeeze bounds that gap by $`f 0 - f (x + a_n)`. Choosing $`x` so small that {lean}`f` has barely
+dropped by $`2x` makes the estimate uniform over all shifts $`a_n \le x`; the finitely many larger
+shifts are handled by {name}`TauCeti.isTightMeasureSet_range_of_finite`. -/
 private lemma isTightMeasureSet_range_of_laplaceTransform_between_shift
     (hf : IsDifferenceCompletelyMonotone f) (hcont : ContinuousWithinAt f (Ici 0) 0)
     {a : ℕ → ℝ} (ha_pos : ∀ n, 0 < a n) (ha : Tendsto a atTop (𝓝 0))
@@ -216,8 +224,9 @@ private lemma isTightMeasureSet_range_of_laplaceTransform_between_shift
 
 /-! ## The representation theorem -/
 
-/-- For a finite measure `μ₀`: if `f u ≤ laplaceTransform μ₀ s` whenever `0 ≤ s < u`, and `f` is
-right-continuous at `0`, then `f t ≤ laplaceTransform μ₀ t` for every `0 ≤ t`. -/
+/-- For a finite measure {lean}`μ₀`: if $`f(u) \le \operatorname{laplaceTransform}(\mu_0, s)`
+whenever $`0 \le s < u`, and {lean}`f` is right-continuous at $`0`, then
+{lean}`f t ≤ laplaceTransform μ₀ t` for every $`0 \le t`. -/
 private theorem f_le_laplaceTransform_of_forall_lt {μ₀ : Measure ℝ≥0} [IsFiniteMeasure μ₀]
     (hcont : ContinuousWithinAt f (Ici 0) 0)
     (hlower : ∀ s : ℝ, 0 ≤ s → ∀ u : ℝ, s < u → f u ≤ laplaceTransform μ₀ s)
@@ -240,9 +249,9 @@ private theorem f_le_laplaceTransform_of_forall_lt {μ₀ : Measure ℝ≥0} [Is
       (eventually_mem_nhdsWithin.mono fun s (hs : s ∈ Ico (0 : ℝ) t) =>
         hlower s hs.1 t hs.2)
 
-/-- **The existence half of the Hausdorff--Bernstein--Widder theorem in finite-difference form.**
-A function right-continuous at zero all of whose mixed forward differences with nonnegative steps
-have the sign `(-1)ⁿ` is the Laplace transform of a finite positive measure on `ℝ≥0`. -/
+/-- *The existence half of the Hausdorff--Bernstein--Widder theorem in finite-difference form.* A
+function right-continuous at zero all of whose mixed forward differences with nonnegative steps have
+the sign $`(-1)^n` is the Laplace transform of a finite positive measure on $`\mathbb{R}\ge0`. -/
 theorem exists_representsLaplace_of_isDifferenceCompletelyMonotone_of_continuousWithinAt
     (hf : IsDifferenceCompletelyMonotone f) (hcont : ContinuousWithinAt f (Ici 0) 0) :
     ∃ μ : Measure ℝ≥0, RepresentsLaplace μ f := by
@@ -293,12 +302,14 @@ theorem exists_representsLaplace_of_isDifferenceCompletelyMonotone_of_continuous
     f_le_laplaceTransform_of_forall_lt hcont hlower ht
   exact le_antisymm hft hupper
 
-/-- **The Hausdorff--Bernstein--Widder theorem in finite-difference form.** A function has
+/-- *The Hausdorff--Bernstein--Widder theorem in finite-difference form.* A function has
 alternating mixed forward differences and is right-continuous at zero if and only if it is the
-Laplace transform of a finite positive measure on `ℝ≥0`.
+Laplace transform of a finite positive measure on $`\mathbb{R}\ge0`.
 
-Compare `TauCeti.hausdorff_bernstein_widder`, which states the same representation equivalence
-using the derivative-based complete-monotonicity hypothesis. -/
+Compare
+{name (scope := "TauCeti.Analysis.CompletelyMonotone.Bernstein.HausdorffBernsteinWidder")}`TauCeti.hausdorff_bernstein_widder`,
+which states the same representation equivalence using the derivative-based complete-monotonicity
+hypothesis. -/
 theorem hausdorff_bernstein_widder_difference (f : ℝ → ℝ) :
     (IsDifferenceCompletelyMonotone f ∧ ContinuousWithinAt f (Ici 0) 0)
       ↔ ∃ μ : Measure ℝ≥0, RepresentsLaplace μ f := by
@@ -317,10 +328,10 @@ theorem hausdorff_bernstein_widder_difference_existsUnique (f : ℝ → ℝ) :
   exact ⟨fun ⟨μ, hμ⟩ => ⟨μ, hμ, fun ν hν => hν.unique hμ⟩,
     fun ⟨μ, hμ, _⟩ => ⟨μ, hμ⟩⟩
 
-/-- **The two notions of complete monotonicity agree under endpoint continuity.** Complete
-monotonicity in the derivative sense on `(0, ∞)`, together with continuity on `[0, ∞)`, is
-equivalent to the sign condition on all mixed forward differences plus right-continuity at zero.
-Compare `TauCeti.isCompletelyMonotone_iff_isDifferenceCompletelyMonotone`, which assumes
+/-- *The two notions of complete monotonicity agree under endpoint continuity.* Complete
+monotonicity in the derivative sense on $`(0, \infty)`, together with continuity on $`[0, \infty)`,
+is equivalent to the sign condition on all mixed forward differences plus right-continuity at zero.
+Compare {name}`TauCeti.isCompletelyMonotone_iff_isDifferenceCompletelyMonotone`, which assumes
 smoothness; here smoothness is a conclusion. -/
 theorem
     isContinuousCompletelyMonotoneOnIoi_iff_isDifferenceCompletelyMonotone_and_continuousWithinAt
@@ -334,12 +345,17 @@ theorem
     exists_representsLaplace_of_isDifferenceCompletelyMonotone_of_continuousWithinAt hf hcont
   exact hμ.isContinuousCompletelyMonotoneOnIoi
 
-/-- **From finite differences to derivatives.** This is the form in which applications use the
-equivalence: `TauCeti.bernsteinMeasureKernel` takes
-`TauCeti.IsContinuousCompletelyMonotoneOnIoi` as a hypothesis, and the representation lemmas
-`TauCeti.representsLaplace_bernsteinMeasure` and `TauCeti.laplaceTransform_bernsteinMeasure` use
-it for `TauCeti.bernsteinMeasure`, while what is checkable in practice is the finite-difference
-condition. -/
+/-- *From finite differences to derivatives.* This is the form in which applications use the
+equivalence:
+{name (scope := "TauCeti.Analysis.CompletelyMonotone.Bernstein.Kernel")}`TauCeti.bernsteinMeasureKernel`
+takes {name}`TauCeti.IsContinuousCompletelyMonotoneOnIoi` as a hypothesis, and the representation
+lemmas
+{name (scope := "TauCeti.Analysis.CompletelyMonotone.Bernstein.HausdorffBernsteinWidder")}`TauCeti.representsLaplace_bernsteinMeasure`
+and
+{name (scope := "TauCeti.Analysis.CompletelyMonotone.Bernstein.HausdorffBernsteinWidder")}`TauCeti.laplaceTransform_bernsteinMeasure`
+use it for
+{name (scope := "TauCeti.Analysis.CompletelyMonotone.Bernstein.HausdorffBernsteinWidder")}`TauCeti.bernsteinMeasure`,
+while what is checkable in practice is the finite-difference condition. -/
 theorem IsDifferenceCompletelyMonotone.isContinuousCompletelyMonotoneOnIoi
     (hf : IsDifferenceCompletelyMonotone f) (hcont : ContinuousWithinAt f (Ici 0) 0) :
     IsContinuousCompletelyMonotoneOnIoi f := by

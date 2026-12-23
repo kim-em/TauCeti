@@ -12,50 +12,62 @@ import TauCeti.Analysis.Normed.Group.SummableNormInvRpow
 import TauCeti.Analysis.SpecialFunctions.Integrals.PosLog
 import TauCeti.Analysis.SpecialFunctions.Log.PosLog
 import TauCeti.Topology.Algebra.InfiniteSum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cartan's good-circle estimate for Weierstrass primary products
 
-Let `p` be a genus and `p ≤ τ ≤ p + 1`, and let `a : ι → ℂ` be a family with
-`∑' i, ‖a i‖⁻¹ ^ τ < ∞`. Every dyadic interval `(R, 2 * R]`, `R > 0`, contains a radius `r` such
-that on the whole circle `‖z‖ = r` the genus-`p` primary product is bounded below:
-`exp (-(C * r ^ τ)) ≤ ‖∏' i, E_p(z / a i)‖`, with the explicit constant
-`C = ((log 2 + 12 * sqrt 6 + p) * 4 ^ τ + p + 2) * ∑' i, ‖a i‖⁻¹ ^ τ`
-(`Complex.exists_mem_Ioc_forall_norm_eq_exp_neg_le_norm_tprod_weierstrassFactor_div`).
-This is the minimum-modulus step of finite-order Hadamard factorization: with a growth bound on
-`f` of order below `τ`, it bounds the real part of the entire logarithm of `f / (z ^ m * P)` above
-by `O(r ^ τ)` on these circles.
+Let $`p` be a genus and $`p \le \tau \le p + 1`, and let $`a : \iota \to \mathbb{C}` be a family
+with $`\sum_i (\|a(i)\|^{-1})^{\tau} < \infty`. Every dyadic interval $`(R, 2 \cdot R]`, $`R > 0`,
+contains a radius $`r` such that on the whole circle $`\|z\| = r` the genus-$`p` primary product is
+bounded below: $`\exp(-(C \cdot r^{\tau})) \le \|\prod_i E_p(z / a(i))\|`, with the explicit
+constant
+$`C = ((\log 2 + 12 \cdot \sqrt{6} + p) \cdot 4^{\tau} + p + 2) \cdot \sum_i (\|a(i)\|^{-1})^{\tau}`
+({forward}`Complex.exists_mem_Ioc_forall_norm_eq_exp_neg_le_norm_tprod_weierstrassFactor_div`). This
+is the minimum-modulus step of finite-order Hadamard factorization: with a growth bound on $`f` of
+order below $`\tau`, it bounds the real part of the entire logarithm of $`f / (z^m \cdot P)` above
+by $`O(r^{\tau})` on these circles.
 
-The proof splits the zeros at `4 * R`. A far zero has `‖z / a‖ ≤ 1 / 2`, where
-`-log ‖E_p w‖ ≤ 2 * ‖w‖ ^ (p + 1) ≤ 2 * ‖w‖ ^ τ`. A near zero contributes at most
-`log⁺ (1 / |1 - r / ‖a‖|) + p * (1 + (r / ‖a‖) ^ τ)`
-(`Complex.neg_log_norm_one_sub_le_posLog_one_div_abs_one_sub_norm` and the whole-plane bound
-`Complex.neg_log_norm_weierstrassFactor_le_mul_max`). There are only finitely many near zeros,
-at most `(4 * R) ^ τ * ∑' i, ‖a i‖⁻¹ ^ τ` (`Summable.finite_setOf_ne_zero_norm_le` and
-`Summable.card_le_rpow_mul_tsum`), and Cartan's averaging over `(R, 2 * R]`
-(`Finset.exists_mem_Ioc_notMem_sum_mul_posLog_one_div_abs_one_sub_div_le`) chooses `r` away from
-their moduli with the sum of their logarithmic singularities at most a universal constant times
+The proof splits the zeros at $`4 \cdot R`. A far zero has $`\|z / a\| \le 1 / 2`, where
+$`-\log \|E_p(w)\| \le 2 \cdot \|w\|^{p + 1} \le 2 \cdot \|w\|^{\tau}`. A near zero contributes at
+most $`\log^+ (1 / |1 - r / \|a\||) + p \cdot (1 + (r / \|a\|)^{\tau})`
+({name}`Complex.neg_log_norm_one_sub_le_posLog_one_div_abs_one_sub_norm` and the whole-plane bound
+{name}`Complex.neg_log_norm_weierstrassFactor_le_mul_max`). There are only finitely many near zeros,
+at most $`(4 \cdot R)^{\tau} \cdot \sum_i (\|a(i)\|^{-1})^{\tau}`
+({name}`Summable.finite_setOf_ne_zero_norm_le` and {name}`Summable.card_le_rpow_mul_tsum`), and
+Cartan's averaging over $`(R, 2 \cdot R]`
+({name}`Finset.exists_mem_Ioc_notMem_sum_mul_posLog_one_div_abs_one_sub_div_le`) chooses $`r` away
+from their moduli with the sum of their logarithmic singularities at most a universal constant times
 their number. The bound holds for every finite partial product, hence for the unordered product.
 
-Indices with `a i = 0` contribute the unit factor `E_p 0 = 1`. With natural multiplicities
-`m` and `∑' i, m i * ‖a i‖⁻¹ ^ τ < ∞`, the same estimate holds for the weighted product
-`∏' i, E_p(z / a i) ^ m i`, with `∑' i, m i * ‖a i‖⁻¹ ^ τ` in the constant
-(`Complex.exists_mem_Ioc_forall_norm_eq_exp_neg_le_norm_tprod_weierstrassFactor_div_pow`); it is
-the product over `Σ i, Fin (m i)` (`Complex.tprod_weierstrassFactor_div_pow_eq_sigma`).
+Indices with $`a(i) = 0` contribute the unit factor $`E_p 0 = 1`. With natural multiplicities $`m`
+and $`\sum_i m(i) \cdot (\|a(i)\|^{-1})^{\tau} < \infty`, the same estimate holds for the weighted
+product $`\prod_i E_p(z / a(i))^{m(i)}`, with $`\sum_i m(i) \cdot (\|a(i)\|^{-1})^{\tau}` in the
+constant
+({forward}`Complex.exists_mem_Ioc_forall_norm_eq_exp_neg_le_norm_tprod_weierstrassFactor_div_pow`);
+it is the product over $`\Sigma_i \operatorname{Fin}(m(i))`
+({name}`Complex.tprod_weierstrassFactor_div_pow_eq_sigma`).
 
 ## Provenance
 
-Adapted from Matteo Cipollina's `CartanBound.lean`, `CartanInverseFactorBound.lean` and
-`CartanMajorantBound.lean` in
-[PrimeNumberTheoremAnd, revision df0ccba](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/df0ccba486bb86e273ecab565b6ab222c37f8320/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex),
-which state the near-zero factor bound and the majorant sum over a divisor-indexed zero
-enumeration with the weight `(1 + r) ^ τ`. Here the estimate is stated for an arbitrary index
-family and directly for the product, with the weight `r ^ τ`.
+Adapted from Matteo Cipollina's [CartanBound.lean][CartanBound],
+[CartanInverseFactorBound.lean][CartanInverseFactorBound] and
+[CartanMajorantBound.lean][CartanMajorantBound] in [PrimeNumberTheoremAnd, revision
+df0ccba](https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/tree/df0ccba486bb86e273ecab565b6ab222c37f8320/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex),
+which state the near-zero factor bound and the majorant sum over a divisor-indexed zero enumeration
+with the weight $`(1 + r)^{\tau}`. Here the estimate is stated for an arbitrary index family and
+directly for the product, with the weight $`r^{\tau}`.
 
 ## References
 
-* B. Ya. Levin, *Distribution of Zeros of Entire Functions*, Chapter I, §§7 and 10.
-* A. Kupers, *Complex analysis* lecture notes, Lemmas 14.1.4 and 14.1.5.
+* B. Ya. Levin, _Distribution of Zeros of Entire Functions_, Chapter I, §§7 and 10.
+* A. Kupers, _Complex analysis_ lecture notes, Lemmas 14.1.4 and 14.1.5.
+
+[CartanBound]: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/df0ccba486bb86e273ecab565b6ab222c37f8320/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanBound.lean
+[CartanInverseFactorBound]: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/df0ccba486bb86e273ecab565b6ab222c37f8320/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanInverseFactorBound.lean
+[CartanMajorantBound]: https://github.com/AlexKontorovich/PrimeNumberTheoremAnd/blob/df0ccba486bb86e273ecab565b6ab222c37f8320/PrimeNumberTheoremAnd/Mathlib/Analysis/Complex/CartanMajorantBound.lean
 -/
 
 public section
@@ -64,7 +76,7 @@ open Filter Topology
 
 namespace Complex
 
-/-- The lower bound for one rescaled factor on the circle `‖z‖ = r`, split at `4 * R`. -/
+/-- The lower bound for one rescaled factor on the circle $`\|z\| = r`, split at $`4 \cdot R`. -/
 private lemma neg_log_norm_weierstrassFactor_div_le (p : ℕ) {τ R r : ℝ} (hpτ : (p : ℝ) ≤ τ)
     (hτp : τ ≤ p + 1) (hr : r ≤ 2 * R) {a z : ℂ} (hz : ‖z‖ = r) (hra : r ≠ ‖a‖) :
     weierstrassFactor p (z / a) ≠ 0 ∧ -Real.log ‖weierstrassFactor p (z / a)‖ ≤
@@ -104,7 +116,7 @@ private lemma neg_log_norm_weierstrassFactor_div_le (p : ℕ) {τ R r : ℝ} (hp
     rw [hw] at h2
     linarith [mul_nonneg hp hx]
 
-/-- The good-circle bound for every finite partial product, once the radius `r` avoids the
+/-- The good-circle bound for every finite partial product, once the radius {lean}`r` avoids the
 moduli of the near zeros and controls the sum of their logarithmic singularities. -/
 private lemma exp_neg_le_norm_prod_weierstrassFactor_div {ι : Type*} (p : ℕ) {τ R r : ℝ}
     (hpτ : (p : ℝ) ≤ τ) (hτp : τ ≤ p + 1) {a : ι → ℂ} (ha : Summable fun i ↦ ‖a i‖⁻¹ ^ τ)
@@ -148,15 +160,16 @@ private lemma exp_neg_le_norm_prod_weierstrassFactor_div {ι : Type*} (p : ℕ) 
       rw [← Real.exp_log (norm_pos_iff.mpr (hfac i).1), Real.exp_le_exp]
       linarith [(hfac i).2]
 
-/-- **Cartan's good-circle estimate.** Let `p ≤ τ ≤ p + 1` and `∑' i, ‖a i‖⁻¹ ^ τ < ∞`. Every
-interval `(R, 2 * R]` with `R > 0` contains a radius `r` on whose circle the genus-`p` primary
-product satisfies `exp (-(C * r ^ τ)) ≤ ‖∏' i, E_p(z / a i)‖`, where
-`C = ((log 2 + 12 * sqrt 6 + p) * 4 ^ τ + p + 2) * ∑' i, ‖a i‖⁻¹ ^ τ`.
+/-- *Cartan's good-circle estimate.* Let $`p \le \tau \le p + 1` and
+$`\sum_i (\|a(i)\|^{-1})^{\tau} < \infty`. Every interval $`(R, 2 \cdot R]` with $`R > 0` contains a
+radius $`r` on whose circle the genus-{lean}`p` primary product satisfies
+$`\exp(-(C \cdot r^{\tau})) \le \|\prod_i E_p(z / a(i))\|`, where
+$`C = ((\log 2 + 12 \cdot \sqrt{6} + p) \cdot 4^{\tau} + p + 2) \cdot \sum_i (\|a(i)\|^{-1})^{\tau}`.
 
-Both bounds on `τ` are needed; take the single zero `a = 1`. For genus `0` and `τ = 2`, at
-`z = r` we have `-log (1 - r) ≥ r > C * r ^ 2` once `2 * R < 1 / C`. For genus `1` and `τ = 0`,
-at `z = -r` we have `-log ‖E_1 (-r)‖ = r - log (1 + r)`, which exceeds the constant `C` once `R`
-is large. -/
+Both bounds on {lean}`τ` are needed; take the single zero $`a = 1`. For genus $`0` and $`\tau = 2`,
+at $`z = r` we have $`-\log (1 - r) \ge r > C \cdot r^2` once $`2 \cdot R < 1 / C`. For genus $`1`
+and $`\tau = 0`, at $`z = -r` we have $`-\log \|E_1 (-r)\| = r - \log (1 + r)`, which exceeds the
+constant $`C` once {lean}`R` is large. -/
 theorem exists_mem_Ioc_forall_norm_eq_exp_neg_le_norm_tprod_weierstrassFactor_div {ι : Type*}
     (p : ℕ) {τ : ℝ} (hpτ : (p : ℝ) ≤ τ) (hτp : τ ≤ p + 1) {a : ι → ℂ}
     (ha : Summable fun i ↦ ‖a i‖⁻¹ ^ τ) {R : ℝ} (hR : 0 < R) :
@@ -192,11 +205,13 @@ theorem exists_mem_Ioc_forall_norm_eq_exp_neg_le_norm_tprod_weierstrassFactor_di
     have : 0 ≤ ∑' i, ‖a i‖⁻¹ ^ τ := tsum_nonneg fun i ↦ by positivity
     positivity
 
-/-- **Cartan's good-circle estimate with multiplicities.** Let `p ≤ τ ≤ p + 1` and let natural
-multiplicities `m` satisfy `∑' i, m i * ‖a i‖⁻¹ ^ τ < ∞`. Every interval `(R, 2 * R]` with
-`R > 0` contains a radius `r` on whose circle the weighted genus-`p` primary product satisfies
-`exp (-(C * r ^ τ)) ≤ ‖∏' i, E_p(z / a i) ^ m i‖`, where
-`C = ((log 2 + 12 * sqrt 6 + p) * 4 ^ τ + p + 2) * ∑' i, m i * ‖a i‖⁻¹ ^ τ`. -/
+/-- *Cartan's good-circle estimate with multiplicities.* Let $`p \le \tau \le p + 1` and let natural
+multiplicities {lean}`m` satisfy $`\sum_i m(i) \cdot (\|a(i)\|^{-1})^{\tau} < \infty`. Every
+interval $`(R, 2 \cdot R]` with $`R > 0` contains a radius $`r` on whose circle the weighted
+genus-{lean}`p` primary product satisfies
+$`\exp(-(C \cdot r^{\tau})) \le \|\prod_i E_p(z / a(i))^{m(i)}\|`, where
+$`C = ((\log 2 + 12 \cdot \sqrt{6} + p) \cdot 4^{\tau} + p + 2) \cdot \sum_i m(i) \cdot (\|a(i)\|^{-1})^{\tau}`.
+-/
 theorem exists_mem_Ioc_forall_norm_eq_exp_neg_le_norm_tprod_weierstrassFactor_div_pow
     {ι : Type*} (p : ℕ) {τ : ℝ} (hpτ : (p : ℝ) ≤ τ) (hτp : τ ≤ p + 1) {a : ι → ℂ} {m : ι → ℕ}
     (ha : Summable fun i ↦ (m i : ℝ) * ‖a i‖⁻¹ ^ τ) {R : ℝ} (hR : 0 < R) :

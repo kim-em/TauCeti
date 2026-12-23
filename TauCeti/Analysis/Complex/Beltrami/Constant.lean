@@ -11,17 +11,22 @@ import TauCeti.Analysis.Complex.Conformal.EntireInjection
 import TauCeti.Analysis.Complex.Wirtinger.Weyl
 import TauCeti.Analysis.Sobolev.WeakDeriv.MeasurePreserving
 import TauCeti.MeasureTheory.Measure.Haar.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized weak solutions of the constant Beltrami equation
 
-For `Complex.normSq a ≠ 1`, the normalized solution is the real-linear homeomorphism
-`z ↦ (z + a * conj z) / (1 + a)` from `Beltrami.Normalization`. Its actual weak real derivative
-is the same real-linear map. It belongs to every native local Sobolev class `MemW1pLoc p ⊤`.
-In particular, for `‖a‖ < 1` it is the normalized locally `W¹,²` solution.
-Every weak derivative witness is locally `Lᵖ` by
-`MemW1pLoc.memLpLoc_of_hasWeakFDerivOn`; continuous linear evaluation then gives locally
-`Lᵖ` real matrix entries.
+For {forward_lean}`Complex.normSq a ≠ 1`, the normalized solution is the real-linear homeomorphism
+$`z \mapsto (z + a \operatorname{conj}(z)) / (1 + a)` from
+{module}`TauCeti.Analysis.Complex.Beltrami.Normalization`. Its actual weak real derivative is the
+same real-linear map. It belongs to every native local Sobolev class
+{name (full := TauCeti.MemW1pLoc)}`MemW1pLoc` with exponent $`p` and order $`\top`. In particular,
+for $`\|a\| < 1` it is the normalized locally $`W^{1,2}` solution. Every weak derivative witness is
+locally $`L^p` by
+{name (full := TauCeti.MemW1pLoc.memLpLoc_of_hasWeakFDerivOn)}`MemW1pLoc.memLpLoc_of_hasWeakFDerivOn`;
+continuous linear evaluation then gives locally $`L^p` real matrix entries.
 
 Precomposing a continuous weak solution by the inverse normalized Beltrami map removes the
 constant coefficient. The weak chain rule and Weyl's lemma make this composite entire.
@@ -36,10 +41,14 @@ public Li-Zhong QC formalization, copyright 2026 Wu Xiaobin, distributed under A
 The present proofs use Tau Ceti's native weak derivatives and Sobolev classes independently
 of the source's quasiconformal interfaces.
 
-* [Fixed original source](https://github.com/xiaodaonaoyangyang-prog/Li-Zhong-QC-formalization/tree/1c0d5473c020b66ed5106331a38a61536760b9b2)
-  and [complete Apache-2.0 license](https://github.com/xiaodaonaoyangyang-prog/Li-Zhong-QC-formalization/blob/1c0d5473c020b66ed5106331a38a61536760b9b2/LICENSE).
-* [Public plane uniqueness](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/LiZhongQC/Ch02/S13_Representation.lean#L4696)
-  and [provenance](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/LiZhongQC/PROVENANCE_EXTENSION.md).
+* [Fixed original
+  source](https://github.com/xiaodaonaoyangyang-prog/Li-Zhong-QC-formalization/tree/1c0d5473c020b66ed5106331a38a61536760b9b2)
+  and [complete Apache-2.0
+  license](https://github.com/xiaodaonaoyangyang-prog/Li-Zhong-QC-formalization/blob/1c0d5473c020b66ed5106331a38a61536760b9b2/LICENSE).
+* [Public plane
+  uniqueness](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/LiZhongQC/Ch02/S13_Representation.lean#L4696)
+  and
+  [provenance](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/External/LiZhongQC/PROVENANCE_EXTENSION.md).
 -/
 
 public noncomputable section
@@ -49,7 +58,8 @@ open scoped ComplexConjugate ENNReal
 
 namespace TauCeti.Beltrami
 
-/-- The normalized Beltrami map has the constant real weak derivative `normalizedLinearMap a`. -/
+/-- The normalized Beltrami map has the constant real weak derivative {lean}`normalizedLinearMap a`.
+-/
 theorem hasWeakFDerivOn_normalizedLinearEquiv (a : ℂ) (ha : Complex.normSq a ≠ 1) :
     HasWeakFDerivOn volume ⊤ (normalizedLinearEquiv a ha) (fun _ => normalizedLinearMap a) := by
   apply hasWeakFDerivOn_of_eqOn_continuousLinearMap
@@ -66,7 +76,7 @@ end TauCeti.Beltrami
 namespace TauCeti
 
 /-- A continuous weak solution of the constant Beltrami equation becomes entire after
-precomposition by the inverse normalized Beltrami map, for `Complex.normSq a ≠ 1`. -/
+precomposition by the inverse normalized Beltrami map, for {lean}`Complex.normSq a ≠ 1`. -/
 theorem HasWeakFDerivOn.differentiable_comp_beltramiNormalizedLinearEquiv_symm
     {f : ℂ → ℂ} {U : ℂ → ℂ →L[ℝ] ℂ} (hf : HasWeakFDerivOn volume ⊤ f U)
     (hc : Continuous f) {a : ℂ} (ha : Complex.normSq a ≠ 1)
@@ -131,8 +141,9 @@ end Homeomorph
 
 namespace TauCeti.Beltrami
 
-/-- For a nondegenerate constant coefficient and every exponent `p`, exactly one normalized
-plane homeomorphism belongs to `W¹,ᵖ_loc` and satisfies the weak Beltrami equation. -/
+/-- For a nondegenerate constant coefficient and every exponent {lean}`p`, exactly one normalized
+plane homeomorphism belongs to $`W^{1,p}_{\mathrm{loc}}` and satisfies the weak Beltrami equation.
+-/
 theorem existsUnique_normalized_memW1pLoc {a : ℂ} (ha : Complex.normSq a ≠ 1) (p : ℝ≥0∞) :
     ∃! f : ℂ ≃ₜ ℂ, f 0 = 0 ∧ f 1 = 1 ∧ MemW1pLoc p ⊤ f volume ∧
       ∃ U : ℂ → ℂ →L[ℝ] ℂ, HasWeakFDerivOn volume ⊤ f U ∧

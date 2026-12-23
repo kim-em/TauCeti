@@ -11,46 +11,57 @@ import TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.PartialDerivativ
 import TauCeti.Analysis.Complex.OperatorNorm
 import TauCeti.Analysis.Distribution.TestFunction.Inner
 import TauCeti.Data.ENNReal.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interior regularity of every order for real Cauchy–Riemann equations with Sobolev coefficients
 
-Let `Ω ⊆ ℂ` be open, write `z = s + i t`, and let `V` be a finite-dimensional real inner product
-space. For coefficients `J ∈ W^{1,p}_loc(Ω; End V)` with `J² = -1` and `S ∈ Lᵖ_loc(Ω; End V)`,
-`p > 2`, consider a weak solution `ξ ∈ L^q_loc` of
+Let $`\Omega \subseteq \mathbb{C}` be open, write $`z = s + i t`, and let $`V` be a
+finite-dimensional real inner product space. For coefficients
+$`J \in W^{1,p}_{\mathrm{loc}}(\Omega; \operatorname{End} V)` with $`J^2 = -1` and
+$`S \in L^p_{\mathrm{loc}}(\Omega; \operatorname{End} V)`, $`p > 2`, consider a weak solution
+$`\xi \in L^q_{\mathrm{loc}}` of
 
-`∂_s ξ + J ∂_t ξ + S ξ = η`
+$`\partial_s \xi + J \partial_t \xi + S \xi = \eta`
 
-in the sense of `TauCeti.IsWeakCRSolution`, with `1/p + 1/q < 1` and `q ≤ p`. This file proves
-that `ξ` gains one derivative over `η` at every order: if `J, S ∈ W^{k,p}_loc` and
-`η ∈ W^{k,q}_loc`, then `ξ ∈ W^{k+1,q}_loc` (`TauCeti.IsWeakCRSolution.memWkpLoc_succ`). This is
+in the sense of {name}`TauCeti.IsWeakCRSolution`, with $`1/p + 1/q < 1` and $`q \le p`. This file
+proves that $`\xi` gains one derivative over $`\eta` at every order: if
+$`J, S \in W^{k,p}_{\mathrm{loc}}` and $`\eta \in W^{k,q}_{\mathrm{loc}}`, then
+$`\xi \in W^{k+1,q}_{\mathrm{loc}}` ({forward}`TauCeti.IsWeakCRSolution.memWkpLoc_succ`). This is
 the weak regularity statement of McDuff–Salamon, Proposition B.4.9, with a zeroth-order term: for
-`J ∈ W^{ℓ,p}_loc` and `S ∈ W^{m,p}_loc` with `m ≤ ℓ` it applies at every order `k ≤ m`. The case
-`k = 0` is `TauCeti.IsWeakCRSolution.memWkpLoc_one_of_le`.
+$`J \in W^{\ell,p}_{\mathrm{loc}}` and $`S \in W^{m,p}_{\mathrm{loc}}` with $`m \le \mathcal{l}` it
+applies at every order $`k \le m`. The case $`k = 0` is
+{name}`TauCeti.IsWeakCRSolution.memWkpLoc_one_of_le`.
 
-The induction runs through the `t`-derivative alone. For `ξ ∈ W^{1,q}_loc` the `t`-derivative of
-the equation is again a real Cauchy–Riemann equation,
+The induction runs through the $`t`-derivative alone. For $`\xi \in W^{1,q}_{\mathrm{loc}}` the
+$`t`-derivative of the equation is again a real Cauchy–Riemann equation,
 
-`∂_s (∂_t ξ) + J ∂_t (∂_t ξ) + (S + ∂_t J) ∂_t ξ = ∂_t η - (∂_t S) ξ`,
+$`\partial_s (\partial_t \xi) + J \partial_t (\partial_t \xi) + (S + \partial_t J) \partial_t \xi = \partial_t \eta - (\partial_t S) \xi`,
 
-which holds weakly (`TauCeti.IsWeakCRSolution.apply_I_of_hasWeakFDerivOn`) with only one weak
-derivative of `ξ`, `J` and `S`. It is the case `e = i` of the differentiated equation
-`TauCeti.IsSobolevCRCoefficients.isWeakCRSolution_partial`, with the term `(∂_t J) ∂_t ξ` moved
-into the zeroth-order coefficient. It is the second row of McDuff–Salamon's differentiated system
-`TauCeti.ae_differentiated_cauchyRiemann`; unlike the first row, it does not involve `∂_s ∂_t J`.
-The coefficient `S + ∂_t J` is in `W^{k-1,p}_loc` when `J, S ∈ W^{k,p}_loc`, so the induction
-hypothesis gives `∂_t ξ ∈ W^{k,q}_loc`. The `s`-derivative is then read off the equation,
-`∂_s ξ = η - J ∂_t ξ - S ξ`, whose right side is in `W^{k,q}_loc` by the mixed-exponent products
-`TauCeti.MemWkpLoc.clm_apply_succ`.
+which holds weakly ({forward}`TauCeti.IsWeakCRSolution.apply_I_of_hasWeakFDerivOn`) with only one
+weak derivative of $`\xi`, $`J` and $`S`. It is the case $`e = i` of the differentiated equation
+{name}`TauCeti.IsSobolevCRCoefficients.isWeakCRSolution_partial`, with the term
+$`(\partial_t J) \partial_t \xi` moved into the zeroth-order coefficient. It is the second row of
+McDuff–Salamon's differentiated system
+{name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.Differentiated")}`TauCeti.ae_differentiated_cauchyRiemann`;
+unlike the first row, it does not involve $`\partial_s \partial_t J`. The coefficient
+$`S + \partial_t J` is in $`W^{k-1,p}_{\mathrm{loc}}` when $`J, S \in W^{k,p}_{\mathrm{loc}}`, so
+the induction hypothesis gives $`\partial_t \xi \in W^{k,q}_{\mathrm{loc}}`. The $`s`-derivative is
+then read off the equation, $`\partial_s \xi = \eta - J \partial_t \xi - S \xi`, whose right side is
+in $`W^{k,q}_{\mathrm{loc}}` by the mixed-exponent products
+{name}`TauCeti.MemWkpLoc.clm_apply_succ`.
 
 ## Main results
 
-* `TauCeti.IsWeakCRSolution.apply_I_of_hasWeakFDerivOn`: the weak equation for `∂_t ξ`.
-* `TauCeti.IsWeakCRSolution.memWkpLoc_succ`: interior `W^{k+1,q}` regularity.
+* {forward}`TauCeti.IsWeakCRSolution.apply_I_of_hasWeakFDerivOn`: the weak equation for
+  $`\partial_t \xi`.
+* {forward}`TauCeti.IsWeakCRSolution.memWkpLoc_succ`: interior $`W^{k+1,q}` regularity.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4, Proposition B.4.9.
 -/
 
@@ -66,12 +77,15 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteS
 
 namespace IsWeakCRSolution
 
-/-- **The equation for `∂_t ξ`.** Let `ξ` be a weak solution of `∂_s ξ + J ∂_t ξ + S ξ = η` on
-`Ω` with Sobolev coefficients, `1/p + 1/q ≤ 1` and `p, q` finite. Suppose that `ξ` has a weak
-derivative `Dξ ∈ L^q_loc`, that `S` has a weak derivative `DS ∈ Lᵖ_loc`, and that `η` has a weak
-derivative `Dη`. Then `∂_t ξ = Dξ · I` is a weak solution of
+/-- *The equation for $`\partial_t \xi`.* Let {lean}`ξ` be a weak solution of
+$`\partial_s \xi + J \partial_t \xi + S \xi = \eta` on {lean}`Ω` with Sobolev coefficients,
+$`1/p + 1/q \le 1` and $`p, q` finite. Suppose that {lean}`ξ` has a weak derivative
+$`D\xi \in L^q_{\mathrm{loc}}`, that {lean}`S` has a weak derivative $`DS \in L^p_{\mathrm{loc}}`,
+and that {lean}`η` has a weak derivative {lean}`Dη`. Then $`\partial_t \xi = D\xi \cdot I` is a weak
+solution of
 
-`∂_s (∂_t ξ) + J ∂_t (∂_t ξ) + (S + ∂_t J) ∂_t ξ = ∂_t η - (∂_t S) ξ`. -/
+$`\partial_s (\partial_t \xi) + J \partial_t (\partial_t \xi) + (S + \partial_t J) \partial_t \xi = \partial_t \eta - (\partial_t S) \xi`.
+-/
 theorem apply_I_of_hasWeakFDerivOn [FiniteDimensional ℝ V] {p q : ℝ≥0∞}
     (h : IsWeakCRSolution q Ω J DJ S ξ η) (hc : IsSobolevCRCoefficients p Ω J DJ S)
     (hpq : p⁻¹ + q⁻¹ ≤ 1) (hp : p ≠ ⊤) (hq : q ≠ ⊤) {DS : ℂ → ℂ →L[ℝ] V →L[ℝ] V}
@@ -89,12 +103,14 @@ theorem apply_I_of_hasWeakFDerivOn [FiniteDimensional ℝ V] {p q : ℝ≥0∞}
   exact (isWeakCRSolution_congr_ae .rfl .rfl .rfl .rfl
     (.of_forall fun z => by abel)).1 hT
 
-/-- **Interior `W^{k+1,q}` regularity** (McDuff–Salamon, Proposition B.4.9). Let `p > 2`, let
-`J ∈ W^{1,p}_loc` with `J² = -1` and `S ∈ Lᵖ_loc`, and let `ξ ∈ L^q_loc` be a weak solution of
-`∂_s ξ + J ∂_t ξ + S ξ = η` with `1/p + 1/q < 1` and `q ≤ p`. If moreover `J, S ∈ W^{k,p}_loc` and
-`η ∈ W^{k,q}_loc`, then `ξ ∈ W^{k+1,q}_loc`.
+/-- *Interior $`W^{k+1,q}` regularity* (McDuff–Salamon, Proposition B.4.9). Let $`p > 2`, let
+$`J \in W^{1,p}_{\mathrm{loc}}` with $`J^2 = -1` and $`S \in L^p_{\mathrm{loc}}`, and let
+$`\xi \in L^q_{\mathrm{loc}}` be a weak solution of
+$`\partial_s \xi + J \partial_t \xi + S \xi = \eta` with $`1/p + 1/q < 1` and $`q \le p`. If
+moreover $`J, S \in W^{k,p}_{\mathrm{loc}}` and $`\eta \in W^{k,q}_{\mathrm{loc}}`, then
+$`\xi \in W^{k+1,q}_{\mathrm{loc}}`.
 
-For `k = 0` this is `TauCeti.IsWeakCRSolution.memWkpLoc_one_of_le` with `r = q`. -/
+For $`k = 0` this is {name}`TauCeti.IsWeakCRSolution.memWkpLoc_one_of_le` with $`r = q`. -/
 theorem memWkpLoc_succ [FiniteDimensional ℝ V] {p q : ℝ≥0} {k : ℕ}
     (h : IsWeakCRSolution q Ω J DJ S ξ η) (hc : IsSobolevCRCoefficients p Ω J DJ S)
     (hp : 2 < p) (hJ2 : ∀ᵐ z ∂volume.restrict Ω, J z * J z = -1)

@@ -7,11 +7,13 @@ module
 
 public import TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.Annihilator.Basic
 
+set_option doc.verso true
+
 /-!
 # Regularity for an inhomogeneous real Cauchy–Riemann equation
 
-A smooth forcing term is absorbed into a homogeneous equation for the pair `(u, 1)`.
-The regularity of weak solutions of the resulting equation gives the regularity of `u`.
+A smooth forcing term is absorbed into a homogeneous equation for the pair $`(u, 1)`.
+The regularity of weak solutions of the resulting equation gives the regularity of $`u`.
 -/
 
 public noncomputable section
@@ -21,8 +23,8 @@ open scoped ContDiff ENNReal
 
 namespace TauCeti
 
-/-- A locally `L^q` weak solution of a real Cauchy–Riemann equation with a `C^ℓ` forcing term
-agrees almost everywhere with a `C^ℓ` function for every `q > 1`. -/
+/-- A locally $`L^q` weak solution of a real Cauchy–Riemann equation with a $`C^{\mathcal{l}}`
+forcing term agrees almost everywhere with a $`C^{\mathcal{l}}` function for every $`q > 1`. -/
 theorem exists_contDiffOn_ae_eq_of_hasWeakFDerivOn_cauchyRiemann_eq
     {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
     {Ω : Opens ℂ} {J S : ℂ → V →L[ℝ] V} {ℓ : ℕ∞}

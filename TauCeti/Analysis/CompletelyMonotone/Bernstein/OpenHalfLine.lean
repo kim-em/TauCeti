@@ -12,43 +12,48 @@ import Mathlib.Analysis.SpecialFunctions.ImproperIntegrals
 import Mathlib.MeasureTheory.Integral.ExpDecay
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import TauCeti.Analysis.CompletelyMonotone.Bernstein.Theorem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hausdorff--Bernstein--Widder theorem on the open half-line
 
-A function completely monotone on the *open* half-line `(0, ∞)` is the Laplace transform of a
-unique positive measure on `ℝ≥0`, and that measure need not be finite: the reciprocal
-`t ↦ 1 / t` is completely monotone on `(0, ∞)` and is represented by Lebesgue measure. The
-finite-measure statement, `TauCeti.hausdorff_bernstein_widder`, is the strictly stronger
-conclusion drawn from the strictly stronger hypothesis of continuity up to the boundary point
-`0`; this file records what survives when that boundary hypothesis is dropped.
+A function completely monotone on the _open_ half-line $`(0, \infty)` is the Laplace transform of a
+unique positive measure on $`\mathbb{R}\ge0`, and that measure need not be finite: the reciprocal
+$`t \mapsto 1 / t` is completely monotone on $`(0, \infty)` and is represented by Lebesgue measure.
+The finite-measure statement,
+{name (scope := "TauCeti.Analysis.CompletelyMonotone.Bernstein.HausdorffBernsteinWidder")}`TauCeti.hausdorff_bernstein_widder`,
+is the strictly stronger conclusion drawn from the strictly stronger hypothesis of continuity up to
+the boundary point $`0`; this file records what survives when that boundary hypothesis is dropped.
 
-The representation predicate is `TauCeti.RepresentsLaplaceOnIoi`, which replaces the finiteness
-clause of `TauCeti.RepresentsLaplace` by integrability of the exponential kernel at every
-positive parameter -- exactly what makes the transform a genuine Bochner integral rather than the
-junk value of a non-integrable one.
+The representation predicate is {name}`TauCeti.RepresentsLaplaceOnIoi`, which replaces the
+finiteness clause of {name}`TauCeti.RepresentsLaplace` by integrability of the exponential kernel at
+every positive parameter -- exactly what makes the transform a genuine Bochner integral rather than
+the junk value of a non-integrable one.
 
 The proof is an exponential-tilt bookkeeping argument on top of Bernstein's theorem. For each
-`a > 0` the shift `t ↦ f (t + a)` is completely monotone on the closed half-line, so it has a
-finite representing measure `σ a`; the tilted measures `e^{a p} · σ a` are then all equal, and
-their common value is the representing measure of `f` itself. Uniqueness runs the tilt backwards:
-tilting by `e^{-p}` turns any representing measure into a finite one, where the Laplace transform
-is already known to determine the measure.
+$`a > 0` the shift $`t \mapsto f (t + a)` is completely monotone on the closed half-line, so it has
+a finite representing measure $`\sigma a`; the tilted measures $`e^{a p} \cdot \sigma a` are then
+all equal, and their common value is the representing measure of $`f` itself. Uniqueness runs the
+tilt backwards: tilting by $`e^{-p}` turns any representing measure into a finite one, where the
+Laplace transform is already known to determine the measure.
 
 ## Main declarations
 
-* `TauCeti.RepresentsLaplaceOnIoi.unique`: at most one measure represents a given function.
-* `TauCeti.exists_representsLaplaceOnIoi_of_isCompletelyMonotoneOnIoi`: the existence half.
-* `TauCeti.hausdorff_bernstein_widder_onIoi`,
-  `TauCeti.hausdorff_bernstein_widder_onIoi_existsUnique`: the headline equivalence.
-* `TauCeti.representsLaplaceOnIoi_one_div`, `TauCeti.isCompletelyMonotoneOnIoi_one_div`, and
-  `TauCeti.measure_univ_map_toNNReal_volume_restrict_Ioi`: the reciprocal `t ↦ 1 / t`, its
-  representing measure, and the fact that this measure is infinite.
+* {forward}`TauCeti.RepresentsLaplaceOnIoi.unique`: at most one measure represents a given function.
+* {forward}`TauCeti.exists_representsLaplaceOnIoi_of_isCompletelyMonotoneOnIoi`: the existence half.
+* {forward}`TauCeti.hausdorff_bernstein_widder_onIoi`,
+  {forward}`TauCeti.hausdorff_bernstein_widder_onIoi_existsUnique`: the headline equivalence.
+* {forward}`TauCeti.representsLaplaceOnIoi_one_div`,
+  {forward}`TauCeti.isCompletelyMonotoneOnIoi_one_div`, and
+  {forward}`TauCeti.measure_univ_map_toNNReal_volume_restrict_Ioi`: the reciprocal
+  $`t \mapsto 1 / t`, its representing measure, and the fact that this measure is infinite.
 
 ## References
 
-D. V. Widder, *The Laplace Transform* (Princeton, 1941), Chapter IV, Theorem 12a; see also
-R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions* (de Gruyter, 2nd ed. 2012),
+D. V. Widder, _The Laplace Transform_ (Princeton, 1941), Chapter IV, Theorem 12a; see also
+R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions_ (de Gruyter, 2nd ed. 2012),
 Theorem 1.4 and its remark on the open half-line.
 -/
 
@@ -61,13 +66,14 @@ namespace TauCeti
 
 variable {f : ℝ → ℝ} {μ ν : Measure ℝ≥0}
 
-/-! ## Exponential tilts of measures on `ℝ≥0`
+/-! ## Exponential tilts of measures on $`\mathbb{R}\ge0`
 
-Tilting a measure by the density `p ↦ e^{a p}` shifts its Laplace transform by `a`. This is the
-only device the proofs below need, so it stays private to this file.
+Tilting a measure by the density $`p \mapsto e^{a p}` shifts its Laplace transform by $`a`. This is
+the only device the proofs below need, so it stays private to this file.
 -/
 
-/-- The exponential density `p ↦ e^{a p}` on `ℝ≥0`, valued in `ℝ≥0`. -/
+/-- The exponential density $`p \mapsto e^{a p}` on $`\mathbb{R}\ge0`, valued in $`\mathbb{R}\ge0`.
+-/
 private noncomputable def expWeight (a : ℝ) (p : ℝ≥0) : ℝ≥0 :=
   (Real.exp (a * (p : ℝ))).toNNReal
 
@@ -88,11 +94,11 @@ private lemma expWeight_mul (a b : ℝ) (p : ℝ≥0) :
   rw [← Real.exp_add]
   ring_nf
 
-/-- The measure `μ` tilted by the exponential density `p ↦ e^{a p}`. -/
+/-- The measure {lean}`μ` tilted by the exponential density $`p \mapsto e^{a p}`. -/
 private noncomputable def expTilt (a : ℝ) (μ : Measure ℝ≥0) : Measure ℝ≥0 :=
   μ.withDensity fun p => (expWeight a p : ℝ≥0∞)
 
-/-- Tilting by the exponent `0` does nothing. -/
+/-- Tilting by the exponent $`0` does nothing. -/
 private lemma expTilt_zero (μ : Measure ℝ≥0) : expTilt 0 μ = μ := by
   have h : (fun p : ℝ≥0 => ((expWeight 0 p : ℝ≥0) : ℝ≥0∞)) = 1 := by
     funext p
@@ -128,7 +134,7 @@ private lemma exp_mul_exp_neg_mul (a t : ℝ) (p : ℝ≥0) :
   congr 1
   ring
 
-/-- Tilting by `e^{a p}` translates the Laplace transform by `a`. -/
+/-- Tilting by $`e^{a p}` translates the Laplace transform by {lean}`a`. -/
 private lemma laplaceTransform_expTilt (a t : ℝ) (μ : Measure ℝ≥0) :
     laplaceTransform (expTilt a μ) t = laplaceTransform μ (t - a) := by
   rw [laplaceTransform_apply, laplaceTransform_apply, integral_expTilt]
@@ -142,7 +148,7 @@ private lemma integrable_exp_neg_mul_expTilt_iff (a t : ℝ) (μ : Measure ℝ�
   rw [integrable_expTilt_iff]
   simp only [exp_mul_exp_neg_mul]
 
-/-- A tilt by a nonpositive exponent has density at most `1`, so it preserves finiteness. -/
+/-- A tilt by a nonpositive exponent has density at most $`1`, so it preserves finiteness. -/
 private lemma isFiniteMeasure_expTilt_of_nonpos (μ : Measure ℝ≥0) [IsFiniteMeasure μ] {a : ℝ}
     (ha : a ≤ 0) : IsFiniteMeasure (expTilt a μ) := by
   have hint : Integrable (fun _ : ℝ≥0 => (1 : ℝ)) (expTilt a μ) := by
@@ -154,7 +160,7 @@ private lemma isFiniteMeasure_expTilt_of_nonpos (μ : Measure ℝ≥0) [IsFinite
 
 /-! ## Uniqueness -/
 
-/-- Tilting a representing measure by `e^{-p}` produces a finite measure. -/
+/-- Tilting a representing measure by $`e^{-p}` produces a finite measure. -/
 private lemma isFiniteMeasure_expTilt_neg_one (h : RepresentsLaplaceOnIoi μ f) :
     IsFiniteMeasure (expTilt (-1) μ) := by
   have hint : Integrable (fun _ : ℝ≥0 => (1 : ℝ)) (expTilt (-1) μ) := by
@@ -164,9 +170,9 @@ private lemma isFiniteMeasure_expTilt_neg_one (h : RepresentsLaplaceOnIoi μ f) 
   · exact absurd h' one_ne_zero
   · exact h'
 
-/-- **A function has at most one open-half-line representing measure.** Tilting by `e^{-p}`
+/-- *A function has at most one open-half-line representing measure.* Tilting by $`e^{-p}`
 reduces the statement to the finite-measure uniqueness theorem
-`TauCeti.Measure.ext_of_forall_laplaceTransform_natCast_eq`. -/
+{name}`TauCeti.Measure.ext_of_forall_laplaceTransform_natCast_eq`. -/
 protected lemma RepresentsLaplaceOnIoi.unique
     (hμ : RepresentsLaplaceOnIoi μ f) (hν : RepresentsLaplaceOnIoi ν f) : μ = ν := by
   have _ := isFiniteMeasure_expTilt_neg_one hμ
@@ -185,8 +191,8 @@ protected lemma RepresentsLaplaceOnIoi.unique
 
 /-! ## Existence -/
 
-/-- Two shifts `t ↦ f (t + a)` and `t ↦ f (t + b)` of the same function, with `a ≤ b`, have
-representing measures whose tilts by `e^{a p}` and `e^{b p}` agree. -/
+/-- Two shifts $`t \mapsto f (t + a)` and $`t \mapsto f (t + b)` of the same function, with
+$`a \le b`, have representing measures whose tilts by $`e^{a p}` and $`e^{b p}` agree. -/
 private lemma expTilt_eq_of_representsLaplace_shift {a b : ℝ} (hab : a ≤ b)
     (hμ : RepresentsLaplace μ fun t => f (t + a))
     (hν : RepresentsLaplace ν fun t => f (t + b)) :
@@ -204,13 +210,13 @@ private lemma expTilt_eq_of_representsLaplace_shift {a b : ℝ} (hab : a ≤ b)
   congr 1
   ring
 
-/-- **Existence half of the open-half-line Hausdorff--Bernstein--Widder theorem.** A function
-completely monotone on `(0, ∞)` is the Laplace transform of a positive -- possibly infinite --
-measure on `ℝ≥0`.
+/-- *Existence half of the open-half-line Hausdorff--Bernstein--Widder theorem.* A function
+completely monotone on $`(0, \infty)` is the Laplace transform of a positive -- possibly infinite --
+measure on $`\mathbb{R}\ge0`.
 
-The positive shifts `t ↦ f (t + a)` are completely monotone on the closed half-line, so
-Bernstein's theorem gives them finite representing measures `σ a`; tilting `σ a` by `e^{a p}`
-undoes the shift, and the resulting measure does not depend on `a`. -/
+The positive shifts $`t \mapsto f (t + a)` are completely monotone on the closed half-line, so
+Bernstein's theorem gives them finite representing measures $`\sigma a`; tilting $`\sigma a` by
+$`e^{a p}` undoes the shift, and the resulting measure does not depend on $`a`. -/
 theorem exists_representsLaplaceOnIoi_of_isCompletelyMonotoneOnIoi
     (hf : IsCompletelyMonotoneOnIoi f) : ∃ μ : Measure ℝ≥0, RepresentsLaplaceOnIoi μ f := by
   have hex : ∀ a : ℝ, ∃ σ : Measure ℝ≥0, 0 < a → RepresentsLaplace σ fun t => f (t + a) := by
@@ -241,12 +247,13 @@ theorem exists_representsLaplaceOnIoi_of_isCompletelyMonotoneOnIoi
 
 /-! ## The headline equivalence -/
 
-/-- **The Hausdorff--Bernstein--Widder theorem on the open half-line.** A function is completely
-monotone on `(0, ∞)` if and only if it is the Laplace transform of a positive measure on `ℝ≥0`,
-integrable against the exponential kernel at every positive parameter.
+/-- *The Hausdorff--Bernstein--Widder theorem on the open half-line.* A function is completely
+monotone on $`(0, \infty)` if and only if it is the Laplace transform of a positive measure on
+$`\mathbb{R}\ge0`, integrable against the exponential kernel at every positive parameter.
 
-Compare `TauCeti.hausdorff_bernstein_widder`, which adds continuity at `0` to the hypotheses and
-gets a *finite* measure in return. -/
+Compare
+{name (scope := "TauCeti.Analysis.CompletelyMonotone.Bernstein.HausdorffBernsteinWidder")}`TauCeti.hausdorff_bernstein_widder`,
+which adds continuity at $`0` to the hypotheses and gets a _finite_ measure in return. -/
 theorem hausdorff_bernstein_widder_onIoi (f : ℝ → ℝ) :
     IsCompletelyMonotoneOnIoi f ↔ ∃ μ : Measure ℝ≥0, RepresentsLaplaceOnIoi μ f :=
   ⟨exists_representsLaplaceOnIoi_of_isCompletelyMonotoneOnIoi,
@@ -260,19 +267,21 @@ theorem hausdorff_bernstein_widder_onIoi_existsUnique (f : ℝ → ℝ) :
 
 /-! ## The reciprocal, and an infinite representing measure
 
-`t ↦ 1 / t` is the standard witness that the open-half-line theorem cannot return a finite
-measure: its representing measure is Lebesgue measure on `(0, ∞)`, pushed to `ℝ≥0`.
+$`t \mapsto 1 / t` is the standard witness that the open-half-line theorem cannot return a finite
+measure: its representing measure is Lebesgue measure on $`(0, \infty)`, pushed to
+$`\mathbb{R}\ge0`.
 -/
 
-/-- Lebesgue measure on `(0, ∞)`, pushed forward to `ℝ≥0`, is infinite. -/
+/-- Lebesgue measure on $`(0, \infty)`, pushed forward to $`\mathbb{R}\ge0`, is infinite. -/
 theorem measure_univ_map_toNNReal_volume_restrict_Ioi :
     ((volume.restrict (Ioi (0 : ℝ))).map Real.toNNReal) univ = ∞ := by
   rw [Measure.map_apply continuous_real_toNNReal.measurable MeasurableSet.univ,
     preimage_univ, Measure.restrict_apply_univ, Real.volume_Ioi]
 
-/-- **The reciprocal is the Laplace transform of Lebesgue measure**: `1 / t = ∫₀^∞ e^{-tx} dx`
-for `t > 0`. By `TauCeti.measure_univ_map_toNNReal_volume_restrict_Ioi` the representing measure
-is infinite, so this is genuinely outside the reach of the finite-measure theorem. -/
+/-- *The reciprocal is the Laplace transform of Lebesgue measure*:
+$`1 / t = \int_0^\infty e^{-tx} \, dx` for $`t > 0`. By
+{name}`TauCeti.measure_univ_map_toNNReal_volume_restrict_Ioi` the representing measure is infinite,
+so this is genuinely outside the reach of the finite-measure theorem. -/
 theorem representsLaplaceOnIoi_one_div :
     RepresentsLaplaceOnIoi ((volume.restrict (Ioi (0 : ℝ))).map Real.toNNReal)
       fun t : ℝ => 1 / t := by
@@ -297,7 +306,7 @@ theorem representsLaplaceOnIoi_one_div :
     rw [mul_zero, integral_exp_neg_Ioi_zero, smul_eq_mul, mul_one]
     exact one_div t
 
-/-- The reciprocal is completely monotone on `(0, ∞)`, read off from its Laplace
+/-- The reciprocal is completely monotone on $`(0, \infty)`, read off from its Laplace
 representation. -/
 theorem isCompletelyMonotoneOnIoi_one_div : IsCompletelyMonotoneOnIoi fun t : ℝ => 1 / t :=
   representsLaplaceOnIoi_one_div.isCompletelyMonotoneOnIoi

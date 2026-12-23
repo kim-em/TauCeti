@@ -7,48 +7,52 @@ module
 
 public import TauCeti.Analysis.CompletelyMonotone.Closure
 public import Mathlib.Analysis.Calculus.Deriv.Shift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete monotonicity is closed under nonnegative affine reparametrization
 
-This file extends the closure API of `TauCeti.IsCompletelyMonotone` (sums, nonnegative scalar
-multiples, products and differentiation, in `TauCeti.Analysis.CompletelyMonotone.Basic` and
-`TauCeti.Analysis.CompletelyMonotone.Closure`) with closure under **reparametrizing the
-argument by a nonnegative affine map** `t ↦ c · t + a` (`c, a ≥ 0`).
+This file extends the closure API of {name}`TauCeti.IsCompletelyMonotone` (sums, nonnegative scalar
+multiples, products and differentiation, in {module}`TauCeti.Analysis.CompletelyMonotone.Basic` and
+{module}`TauCeti.Analysis.CompletelyMonotone.Closure`) with closure under *reparametrizing the
+argument by a nonnegative affine map* $`t \mapsto c \cdot t + a` ($`c, a \ge 0`).
 
-Both nonnegativity conditions are essential and are exactly what keeps the reparametrized
-argument inside `[0, ∞)`, where the sign-alternation of `f` lives: scaling `t ↦ c · t` needs
-`c ≥ 0` so that `c · t ≥ 0`, and it multiplies the `n`-th alternating derivative by the
-nonnegative factor `cⁿ`; shifting `t ↦ t + a` needs `a ≥ 0` so that `t + a ≥ 0`, and it leaves
-the alternating derivative unchanged, only evaluated further to the right. A negative scaling
-`c < 0` reflects the half-line and turns complete monotonicity into absolute monotonicity, so
-the sign condition genuinely fails; a negative shift `a < 0` samples `f` to the left of `0`,
+Both nonnegativity conditions are essential and are exactly what keeps the reparametrized argument
+inside $`[0, \infty)`, where the sign-alternation of $`f` lives: scaling $`t \mapsto c \cdot t`
+needs $`c \ge 0` so that $`c \cdot t \ge 0`, and it multiplies the $`n`-th alternating derivative by
+the nonnegative factor $`c^n`; shifting $`t \mapsto t + a` needs $`a \ge 0` so that $`t + a \ge 0`,
+and it leaves the alternating derivative unchanged, only evaluated further to the right. A negative
+scaling $`c < 0` reflects the half-line and turns complete monotonicity into absolute monotonicity,
+so the sign condition genuinely fails; a negative shift $`a < 0` samples $`f` to the left of $`0`,
 where nothing is assumed.
 
-The scaling step is a direct consequence of Mathlib's `iteratedDerivWithin_comp_const_smul`; the
-shift step uses `iteratedDerivWithin_comp_add_const`, whose reparametrized set `a +ᵥ [0, ∞)` is
-`[a, ∞)`, and there the alternating derivative of `f` agrees with its value within `[0, ∞)`
-because `f` is smooth across the interior of the half-line. Combining the two gives the general
-nonnegative affine reparametrization.
+The scaling step is a direct consequence of Mathlib's {name}`iteratedDerivWithin_comp_const_smul`;
+the shift step uses {name}`iteratedDerivWithin_comp_add_const`, whose reparametrized set
+$`a +ᵥ [0, \infty)` is $`[a, \infty)`, and there the alternating derivative of $`f` agrees with its
+value within $`[0, \infty)` because $`f` is smooth across the interior of the half-line. Combining
+the two gives the general nonnegative affine reparametrization.
 
 These closure lemmas manufacture new completely monotone functions from old: for instance
-`t ↦ e^{-x (c t + a)}` is completely monotone whenever `x, c, a ≥ 0`, and every resolvent kernel
-`t ↦ (λ + t)⁻¹` reparametrized by a nonnegative affine map stays completely monotone.
+$`t \mapsto e^{-x (c t + a)}` is completely monotone whenever $`x, c, a \ge 0`, and every resolvent
+kernel $`t \mapsto (\lambda + t)^{-1}` reparametrized by a nonnegative affine map stays completely
+monotone.
 
 ## Main declarations
 
-* `TauCeti.IsCompletelyMonotone.comp_const_mul`: if `f` is completely monotone and `0 ≤ c`, then
-  `t ↦ f (c · t)` is completely monotone.
-* `TauCeti.IsCompletelyMonotone.comp_add_const`: if `f` is completely monotone and `0 ≤ a`, then
-  `t ↦ f (t + a)` is completely monotone.
-* `TauCeti.IsCompletelyMonotone.sub_comp_add_const`: if `f` is completely monotone and `0 ≤ a`,
-  then `t ↦ f t - f (t + a)` is completely monotone.
-* `TauCeti.IsCompletelyMonotone.comp_affine`: if `f` is completely monotone and `0 ≤ c`, `0 ≤ a`,
-  then `t ↦ f (c · t + a)` is completely monotone.
+* {forward}`TauCeti.IsCompletelyMonotone.comp_const_mul`: if $`f` is completely monotone and
+  $`0 \le c`, then $`t \mapsto f (c \cdot t)` is completely monotone.
+* {forward}`TauCeti.IsCompletelyMonotone.comp_add_const`: if $`f` is completely monotone and
+  $`0 \le a`, then $`t \mapsto f (t + a)` is completely monotone.
+* {forward}`TauCeti.IsCompletelyMonotone.sub_comp_add_const`: if $`f` is completely monotone and
+  $`0 \le a`, then $`t \mapsto f t - f (t + a)` is completely monotone.
+* {forward}`TauCeti.IsCompletelyMonotone.comp_affine`: if $`f` is completely monotone and
+  $`0 \le c`, $`0 \le a`, then $`t \mapsto f (c \cdot t + a)` is completely monotone.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_
   (de Gruyter, 2nd ed. 2012).
 -/
 
@@ -63,9 +67,9 @@ namespace IsCompletelyMonotone
 
 variable {f : ℝ → ℝ}
 
-/-- Completely monotone functions are closed under scaling the argument by a nonnegative
-constant: if `f` is completely monotone and `0 ≤ c`, then `t ↦ f (c · t)` is completely
-monotone. The `n`-th alternating derivative is multiplied by the nonnegative factor `cⁿ`. -/
+/-- Completely monotone functions are closed under scaling the argument by a nonnegative constant:
+if {lean}`f` is completely monotone and $`0 \le c`, then $`t \mapsto f (c \cdot t)` is completely
+monotone. The $`n`-th alternating derivative is multiplied by the nonnegative factor $`c^n`. -/
 theorem comp_const_mul (hf : IsCompletelyMonotone f) {c : ℝ} (hc : 0 ≤ c) :
     IsCompletelyMonotone (fun t => f (c * t)) := by
   have hmaps : Set.MapsTo (c * ·) (Ici (0 : ℝ)) (Ici 0) := fun t ht =>
@@ -80,7 +84,7 @@ theorem comp_const_mul (hf : IsCompletelyMonotone f) {c : ℝ} (hc : 0 ≤ c) :
   rw [key]
   exact mul_nonneg (pow_nonneg hc n) hsign
 
-/-- Iterated derivatives within `[0, ∞)` are compatible with a nonnegative shift of the
+/-- Iterated derivatives within $`[0, \infty)` are compatible with a nonnegative shift of the
 argument. -/
 theorem iteratedDerivWithin_Ici_comp_add_const (n : ℕ) (hs : ContDiffOn ℝ n f (Ici 0)) {a t : ℝ}
     (ha : 0 ≤ a) (ht : 0 ≤ t) :
@@ -103,8 +107,8 @@ theorem iteratedDerivWithin_Ici_comp_add_const (n : ℕ) (hs : ContDiffOn ℝ n 
         (mem_Ici.mpr (by linarith)),
       iteratedDerivWithin_eq_iteratedDeriv (uniqueDiffOn_Ici 0) hcat (mem_Ici.mpr h0.le)]
 
-/-- Completely monotone functions are closed under shifting the argument by a nonnegative
-constant: if `f` is completely monotone and `0 ≤ a`, then `t ↦ f (t + a)` is completely
+/-- Completely monotone functions are closed under shifting the argument by a nonnegative constant:
+if {lean}`f` is completely monotone and $`0 \le a`, then $`t \mapsto f (t + a)` is completely
 monotone. The alternating derivative is unchanged, evaluated at the shifted point. -/
 theorem comp_add_const (hf : IsCompletelyMonotone f) {a : ℝ} (ha : 0 ≤ a) :
     IsCompletelyMonotone (fun t => f (t + a)) := by
@@ -116,8 +120,8 @@ theorem comp_add_const (hf : IsCompletelyMonotone f) {a : ℝ} (ha : 0 ≤ a) :
   exact hf.neg_one_pow_mul_iteratedDerivWithin_nonneg n (add_nonneg ht ha)
 
 /-- The forward difference of a completely monotone function, with the sign reversed, is again
-completely monotone: every alternating derivative `(-1)ⁿ f⁽ⁿ⁾` is itself completely monotone,
-hence nonincreasing, which is exactly the sign condition for `t ↦ f t - f (t + a)`. -/
+completely monotone: every alternating derivative $`(-1)^n f^{(n)}` is itself completely monotone,
+hence nonincreasing, which is exactly the sign condition for $`t \mapsto f t - f (t + a)`. -/
 theorem sub_comp_add_const (hf : IsCompletelyMonotone f) {a : ℝ} (ha : 0 ≤ a) :
     IsCompletelyMonotone (fun t => f t - f (t + a)) := by
   have hshift : IsCompletelyMonotone (fun t => f (t + a)) := hf.comp_add_const ha
@@ -136,8 +140,8 @@ theorem sub_comp_add_const (hf : IsCompletelyMonotone f) {a : ℝ} (ha : 0 ≤ a
   exact hcm.antitoneOn (mem_Ici.mpr ht) (mem_Ici.mpr (by linarith)) (by linarith)
 
 /-- Completely monotone functions are closed under nonnegative affine reparametrization of the
-argument: if `f` is completely monotone and `0 ≤ c`, `0 ≤ a`, then `t ↦ f (c · t + a)` is
-completely monotone. -/
+argument: if {lean}`f` is completely monotone and $`0 \le c`, $`0 \le a`, then
+$`t \mapsto f (c \cdot t + a)` is completely monotone. -/
 theorem comp_affine (hf : IsCompletelyMonotone f) {c a : ℝ} (hc : 0 ≤ c) (ha : 0 ≤ a) :
     IsCompletelyMonotone (fun t => f (c * t + a)) :=
   (hf.comp_add_const ha).comp_const_mul hc

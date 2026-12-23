@@ -7,38 +7,41 @@ module
 
 public import TauCeti.Analysis.CompletelyMonotone.FiniteDifference.Basic
 public import TauCeti.Topology.Order.LeftRight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete monotonicity in the finite-difference sense, from rational data
 
-`TauCeti.IsDifferenceCompletelyMonotone` quantifies over *all* lists of nonnegative real steps and
-all nonnegative real base points. A construction that produces a candidate function as a countable
-limit — for instance a fibrewise Radon--Nikodym density, which is only defined up to a null set —
-can verify the sign condition on a countable set of data and no more. This file closes that gap:
-for a function that is continuous from the right on `[0, ∞)`, the sign condition on **rational
-lists at rational base points** already implies the full predicate
-(`TauCeti.isDifferenceCompletelyMonotone_of_forall_rat`).
+{name}`TauCeti.IsDifferenceCompletelyMonotone` quantifies over _all_ lists of nonnegative real steps
+and all nonnegative real base points. A construction that produces a candidate function as a
+countable limit — for instance a fibrewise Radon--Nikodym density, which is only defined up to a
+null set — can verify the sign condition on a countable set of data and no more. This file closes
+that gap: for a function that is continuous from the right on $`[0, \infty)`, the sign condition on
+*rational lists at rational base points* already implies the full predicate
+({forward}`TauCeti.isDifferenceCompletelyMonotone_of_forall_rat`).
 
 No density argument in several variables is needed. The steps are freed one at a time, each one
-costing a single one-variable limit: if every mixed difference of `f` along `l ++ m` alternates
-whenever the extra step is rational, then the signed difference along `l ++ m` is nonincreasing
+costing a single one-variable limit: if every mixed difference of $`f` along $`l ++ m` alternates
+whenever the extra step is rational, then the signed difference along $`l ++ m` is nonincreasing
 along rational increments, hence — being right-continuous — nonincreasing outright, which is the
-sign condition for one further *real* step. The permutation invariance of a mixed difference
-(`TauCeti.fwdDiffList_eq_of_perm`) is what lets the new step be peeled off the front.
+sign condition for one further _real_ step. The permutation invariance of a mixed difference
+({name}`TauCeti.fwdDiffList_eq_of_perm`) is what lets the new step be peeled off the front.
 
 The right-continuity hypothesis is doing real work: rational data say nothing whatsoever about the
-value of `f` at an irrational point, so lowering `f` there below zero leaves every rational datum
+value of $`f` at an irrational point, so lowering $`f` there below zero leaves every rational datum
 untouched while destroying the sign condition for the empty list of steps.
 
 ## Main declarations
 
-* `TauCeti.tendsto_fwdDiffList_nhdsGT`: a mixed forward difference of a right-continuous function
-  is right-continuous.
-* `TauCeti.isDifferenceCompletelyMonotone_of_forall_rat`: rational data suffice.
+* {forward}`TauCeti.tendsto_fwdDiffList_nhdsGT`: a mixed forward difference of a right-continuous
+  function is right-continuous.
+* {forward}`TauCeti.isDifferenceCompletelyMonotone_of_forall_rat`: rational data suffice.
 
 ## References
 
-* D. V. Widder, *The Laplace Transform* (Princeton, 1941), Chapter IV.
+* D. V. Widder, _The Laplace Transform_ (Princeton, 1941), Chapter IV.
 -/
 
 public section
@@ -50,8 +53,8 @@ namespace TauCeti
 
 variable {f : ℝ → ℝ}
 
-/-- **A mixed forward difference of a right-continuous function is right-continuous.** The steps
-are assumed nonnegative so that the shifted base points stay in `[0, ∞)`, where the hypothesis
+/-- *A mixed forward difference of a right-continuous function is right-continuous.* The steps
+are assumed nonnegative so that the shifted base points stay in $`[0, \infty)`, where the hypothesis
 lives. -/
 theorem tendsto_fwdDiffList_nhdsGT
     (hf : ∀ u : ℝ, 0 ≤ u → Tendsto f (𝓝[>] u) (𝓝 (f u))) {l : List ℝ}
@@ -96,7 +99,8 @@ private theorem sign_fwdDiffList_map_ratCast
   simpa using hrat l hl (r n) (by exact_mod_cast (ht.trans (hr n).le))
 
 /-- The inductive step of the freeing of the real steps: given the sign condition for the lists
-`l.map Rat.cast ++ m` with `l` rational, it holds for `l.map Rat.cast ++ h :: m`. -/
+{lean}`l.map Rat.cast ++ m` with {lean}`l` rational, it holds for {lean}`l.map Rat.cast ++ h :: m`.
+-/
 private theorem sign_fwdDiffList_cons_step
     (hcont : ∀ u : ℝ, 0 ≤ u → Tendsto f (𝓝[>] u) (𝓝 (f u)))
     {h : ℝ} (hh : 0 ≤ h) {m : List ℝ} (hmrest : ∀ k ∈ m, 0 ≤ k)
@@ -146,15 +150,15 @@ private theorem sign_fwdDiffList_cons_step
   rw [← hΦ, hlenm, hpow]
   nlinarith [hreal]
 
-/-- **Rational data suffice for complete monotonicity in the finite-difference sense.** A function
-that is continuous from the right at every point of `[0, ∞)` and whose mixed forward differences
-along lists of nonnegative *rational* steps alternate at every nonnegative *rational* base point is
-completely monotone in the finite-difference sense.
+/-- *Rational data suffice for complete monotonicity in the finite-difference sense.* A function
+that is continuous from the right at every point of $`[0, \infty)` and whose mixed forward
+differences along lists of nonnegative _rational_ steps alternate at every nonnegative _rational_
+base point is completely monotone in the finite-difference sense.
 
 This is the form in which a fibrewise construction verifies the hypothesis of the
 Hausdorff--Bernstein--Widder theorem: countably many almost-everywhere statements can be
 intersected, whereas the uncountable family of conditions packaged in
-`TauCeti.IsDifferenceCompletelyMonotone` cannot. -/
+{name}`TauCeti.IsDifferenceCompletelyMonotone` cannot. -/
 theorem isDifferenceCompletelyMonotone_of_forall_rat
     (hcont : ∀ u : ℝ, 0 ≤ u → Tendsto f (𝓝[>] u) (𝓝 (f u)))
     (hrat : ∀ l : List ℚ, (∀ h ∈ l, 0 ≤ h) → ∀ s : ℚ, 0 ≤ s →

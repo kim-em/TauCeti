@@ -14,53 +14,56 @@ import TauCeti.Analysis.Complex.Conformal.Jordan.Unbounded.BoundaryPrevertex
 import TauCeti.Analysis.Complex.Conformal.Jordan.Unbounded.ParallelEnd
 import TauCeti.Analysis.Complex.Conformal.Reflection.Principle
 import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distinct accesses to infinity lie in distinct ends
 
-Let `f` be a conformal map of the upper half-plane onto an unbounded domain `U`, and let
-`g = (f - q)⁻¹` be its inverted coordinate, continuous on the closed upper half-plane.  The real
-zeros of `g` are the boundary parameters at which `f` tends to infinity, and near each of them `f`
-takes its values in a single end of `U`
-(`TauCeti.exists_eventually_mem_of_inverted_coordinate_eq_zero`).
+Let $`f` be a conformal map of the upper half-plane onto an unbounded domain $`U`, and let
+$`g = (f - q)^{-1}` be its inverted coordinate, continuous on the closed upper half-plane. The real
+zeros of $`g` are the boundary parameters at which $`f` tends to infinity, and near each of them
+$`f` takes its values in a single end of $`U`
+({name}`TauCeti.exists_eventually_mem_of_inverted_coordinate_eq_zero`).
 
 This file shows that two distinct zeros cannot share an end, provided the end is preconnected at
-infinity inside `U` (`TauCeti.IsPreconnectedAtInfinityIn`): outside each bounded set, far out it
-lies in a preconnected subset of `U`, as the far part of a half-strip or of a sector of opening
-less than `2 * π` contained in `U` does.  The argument is a crosscut argument.  Two real
-parameters on either side of one zero at which `g` does not vanish (they exist because a zero-free
+infinity inside $`U` ({name}`TauCeti.IsPreconnectedAtInfinityIn`): outside each bounded set, far out
+it lies in a preconnected subset of $`U`, as the far part of a half-strip or of a sector of opening
+less than $`2 \cdot \pi` contained in $`U` does. The argument is a crosscut argument. Two real
+parameters on either side of one zero at which $`g` does not vanish (they exist because a zero-free
 holomorphic function cannot vanish on a whole boundary interval,
-`TauCeti.exists_lt_lt_ne_zero_of_ne_zero`) span a semicircle in the closed upper half-plane on
-which `g` is bounded away from zero, so `f` is bounded there.  The far part of the end avoids the
-image of that semicircle, so its preimage under `f`, being preconnected, lies on one side of the
+{name}`TauCeti.exists_lt_lt_ne_zero_of_ne_zero`) span a semicircle in the closed upper half-plane on
+which $`g` is bounded away from zero, so $`f` is bounded there. The far part of the end avoids the
+image of that semicircle, so its preimage under $`f`, being preconnected, lies on one side of the
 semicircle, and it cannot contain points near both zeros.
 
-Consequently the zeros of `g` are matched injectively to the ends of `U`; when there are only
-finitely many ends, as for a polygonal domain, `g` has only finitely many zeros.  This is the
+Consequently the zeros of $`g` are matched injectively to the ends of $`U`; when there are only
+finitely many ends, as for a polygonal domain, $`g` has only finitely many zeros. This is the
 bookkeeping that attaches one vertex at infinity of the Schwarz--Christoffel formula
-`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_boundary` to each end of a
-polygonal domain with several ends.
+{name (scope := "TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Formula")}`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_boundary`
+to each end of a polygonal domain with several ends.
 
-Conversely, if `g` has a nonzero limit at infinity and the assigned ends are unbounded subsets
-of `U`, every end is reached by a real zero of `g`.
+Conversely, if $`g` has a nonzero limit at infinity and the assigned ends are unbounded subsets
+of $`U`, every end is reached by a real zero of $`g`.
 
 ## Main results
 
-* `TauCeti.eq_of_eventually_mem_of_inverted_coordinate_eq_zero`: two zeros of the inverted
-  coordinate near which `f` takes values in the same end coincide.
-* `TauCeti.exists_injective_end_of_inverted_coordinate_eq_zero`: the zeros of the inverted
+* {forward}`TauCeti.eq_of_eventually_mem_of_inverted_coordinate_eq_zero`: two zeros of the inverted
+  coordinate near which $`f` takes values in the same end coincide.
+* {forward}`TauCeti.exists_injective_end_of_inverted_coordinate_eq_zero`: the zeros of the inverted
   coordinate are matched injectively to the ends.
-* `TauCeti.finite_setOf_inverted_coordinate_eq_zero`: with finitely many ends, the inverted
+* {forward}`TauCeti.finite_setOf_inverted_coordinate_eq_zero`: with finitely many ends, the inverted
   coordinate has finitely many zeros.
 
-* `TauCeti.surjective_of_eventually_mem_end`: an assignment to disjoint unbounded ends is
+* {forward}`TauCeti.surjective_of_eventually_mem_end`: an assignment to disjoint unbounded ends is
   surjective when the inverted coordinate has a nonzero limit at infinity.
 
 ## References
 
 * C. Carathéodory, Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung,
   Math. Ann. 73 (1913).
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Springer, 1992, Ch. 2.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Springer, 1992, Ch. 2.
 -/
 
 public section
@@ -71,8 +74,9 @@ namespace TauCeti
 
 variable {f g : ℂ → ℂ} {q : ℂ} {U : Set ℂ}
 
-/-- The semicircle in the closed upper half-plane over a real interval `[y₁, y₂]` at whose ends the
-inverted coordinate `g = (f - q)⁻¹` is nonzero is a crosscut on which `f` is bounded. -/
+/-- The semicircle in the closed upper half-plane over a real interval $`[y_1, y_2]` at whose ends
+the inverted coordinate $`g = (f - q)^{-1}` is nonzero is a crosscut on which {lean}`f` is bounded.
+-/
 private theorem exists_norm_le_on_sphere_of_inverted_coordinate
     (hgc : ContinuousOn g {z : ℂ | 0 ≤ z.im})
     (hgf : EqOn g (fun z => (f z - q)⁻¹) upperHalfPlaneSet)
@@ -97,11 +101,12 @@ private theorem exists_norm_le_on_sphere_of_inverted_coordinate
   calc ‖f z‖ = ‖q + (g z)⁻¹‖ := by rw [eq_add_inv_of_inverted_coordinate hgf hzH]
     _ ≤ ‖q‖ + M := (norm_add_le _ _).trans (by gcongr; exact hM z ⟨hz, le_of_lt hzH⟩)
 
-/-- **Distinct accesses to infinity lie in distinct ends.**  Let `f` be injective on the upper
-half-plane, with inverted coordinate `g = (f - q)⁻¹` continuous on the closed upper half-plane and
-holomorphic and nonzero in its interior.  Let `E` be preconnected at infinity inside the image of
-`f`: outside each bounded set, far out `E` lies in a preconnected subset of that image.  If near
-two real zeros `x` and `x'` of `g` the map `f` takes its values in `E`, then `x = x'`. -/
+/-- *Distinct accesses to infinity lie in distinct ends.* Let {lean}`f` be injective on the upper
+half-plane, with inverted coordinate $`g = (f - q)^{-1}` continuous on the closed upper half-plane
+and holomorphic and nonzero in its interior. Let {lean}`E` be preconnected at infinity inside the
+image of {lean}`f`: outside each bounded set, far out {lean}`E` lies in a preconnected subset of
+that image. If near two real zeros {lean}`x` and {lean}`x'` of {lean}`g` the map {lean}`f` takes its
+values in {lean}`E`, then $`x = x'`. -/
 theorem eq_of_eventually_mem_of_inverted_coordinate_eq_zero
     (hgc : ContinuousOn g {z : ℂ | 0 ≤ z.im}) (hgd : DifferentiableOn ℂ g upperHalfPlaneSet)
     (hgf : EqOn g (fun z => (f z - q)⁻¹) upperHalfPlaneSet)
@@ -164,12 +169,12 @@ theorem eq_of_eventually_mem_of_inverted_coordinate_eq_zero
     ⟨z, ⟨f z, hzC, hinv hzD.2⟩, hzD.1⟩) ⟨f z', hzC', hinv hz'H⟩
   exact hz'm (ball_subset_closedBall hsub)
 
-/-- **The zeros of the inverted coordinate are matched injectively to the ends.**  Let `f` be a
-bijection of the upper half-plane onto `U` whose inverted coordinate `g = (f - q)⁻¹` is continuous
-on the closed upper half-plane and holomorphic and nonzero in its interior.  Suppose that far out
-`U` is covered by pairwise disjoint open ends `E i`, each preconnected at infinity inside `U`.  Then
-there is an injective assignment of an end to each real zero `x` of `g` such that near `x` the map
-`f` takes its values in the assigned end. -/
+/-- *The zeros of the inverted coordinate are matched injectively to the ends.* Let {lean}`f` be a
+bijection of the upper half-plane onto {lean}`U` whose inverted coordinate $`g = (f - q)^{-1}` is
+continuous on the closed upper half-plane and holomorphic and nonzero in its interior. Suppose that
+far out {lean}`U` is covered by pairwise disjoint open ends $`E_i`, each preconnected at infinity
+inside {lean}`U`. Then there is an injective assignment of an end to each real zero $`x` of
+{lean}`g` such that near $`x` the map {lean}`f` takes its values in the assigned end. -/
 theorem exists_injective_end_of_inverted_coordinate_eq_zero {ι : Type*} {E : ι → Set ℂ} {R : ℝ}
     (hgc : ContinuousOn g {z : ℂ | 0 ≤ z.im}) (hgd : DifferentiableOn ℂ g upperHalfPlaneSet)
     (hgf : EqOn g (fun z => (f z - q)⁻¹) upperHalfPlaneSet)
@@ -186,8 +191,8 @@ theorem exists_injective_end_of_inverted_coordinate_eq_zero {ι : Type*} {E : ι
   exact eq_of_eventually_mem_of_inverted_coordinate_eq_zero hgc hgd hgf hgne hfU.injOn
     (hfU.image_eq ▸ hE (φ x)) x.property x'.property (hφ x) (h ▸ hφ x')
 
-/-- **Finitely many ends give finitely many accesses to infinity.**  Under the hypotheses of
-`TauCeti.exists_injective_end_of_inverted_coordinate_eq_zero`, if there are only finitely many
+/-- *Finitely many ends give finitely many accesses to infinity.*  Under the hypotheses of
+{name}`TauCeti.exists_injective_end_of_inverted_coordinate_eq_zero`, if there are only finitely many
 ends, then the inverted coordinate has only finitely many real zeros. -/
 theorem finite_setOf_inverted_coordinate_eq_zero {ι : Type*} [Finite ι] {E : ι → Set ℂ} {R : ℝ}
     (hgc : ContinuousOn g {z : ℂ | 0 ≤ z.im}) (hgd : DifferentiableOn ℂ g upperHalfPlaneSet)
@@ -202,10 +207,11 @@ theorem finite_setOf_inverted_coordinate_eq_zero {ι : Type*} [Finite ι] {E : �
   have : Finite {x : ℝ // g x = 0} := Finite.of_injective φ hφ
   exact Set.toFinite _
 
-/-- **Every end is reached.**  Let `g` be continuous on the closed upper half-plane and nonzero in
-the open one, with a nonzero limit at infinity, and let `F = q + g⁻¹` map the upper half-plane onto
-`U`.  If the real zeros of `g` are assigned to pairwise disjoint unbounded ends `E k ⊆ U` so that
-near each zero `F` takes its values in the assigned end, then every end is assigned to some zero. -/
+/-- *Every end is reached.* Let {lean}`g` be continuous on the closed upper half-plane and nonzero
+in the open one, with a nonzero limit at infinity, and let $`F = q + g^{-1}` map the upper
+half-plane onto {lean}`U`. If the real zeros of {lean}`g` are assigned to pairwise disjoint
+unbounded ends $`E k \subseteq U` so that near each zero $`F` takes its values in the assigned end,
+then every end is assigned to some zero. -/
 theorem surjective_of_eventually_mem_end {κ : Type*} {g : ℂ → ℂ} {q c₀ : ℂ} {U : Set ℂ}
     (hgc : ContinuousOn g {z : ℂ | 0 ≤ z.im}) (hgne : ∀ z ∈ upperHalfPlaneSet, g z ≠ 0)
     (hginf : Tendsto g (cobounded ℂ ⊓ 𝓟 {z : ℂ | 0 ≤ z.im}) (𝓝 c₀)) (hc₀ : c₀ ≠ 0)

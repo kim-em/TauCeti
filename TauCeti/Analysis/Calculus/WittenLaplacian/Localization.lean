@@ -15,111 +15,125 @@ import TauCeti.Analysis.Calculus.LineDeriv.IntegrationByParts
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localization of the Witten Laplacian on Euclidean space
 
 This file proves the two estimates with which the spectrum of the Witten Laplacian
-`Δ_t = d_t d_t^* + d_t^* d_t` of a function `f` on `ℝ^ι` is localized near the critical points of
-`f` as `t → ∞`. Forms are written, as in `TauCeti.Analysis.Calculus.WittenLaplacian.Basic`, as
-functions `φ : (ι → ℝ) → Finset ι → ℝ` giving the coefficients of `dx^s`, paired pointwise by
-`⟨φ, ψ⟩ = ∑ s, φ s * ψ s`, and integrated against Lebesgue measure.
+$`\Delta_t = d_t d_t^* + d_t^* d_t` of a function $`f` on $`\mathbb{R}^{\iota}` is localized near
+the critical points of $`f` as $`t \to \infty`. Forms are written, as in
+{module}`TauCeti.Analysis.Calculus.WittenLaplacian.Basic`, as functions
+$`\varphi : (\iota \to \mathbb{R}) \to \operatorname{Finset}(\iota) \to \mathbb{R}` giving the
+coefficients of $`dx^s`, paired pointwise by
+$`\langle \varphi, \psi \rangle = \sum_s \varphi(s) \psi(s)`, and integrated against Lebesgue
+measure.
 
-**The IMS localization formula.** By Witten's frame formula
-`TauCeti.euclideanWittenLaplacian_apply`, `Δ_t` is the coefficientwise Laplacian `Δ = -∑ᵢ ∂ᵢ²`
-plus an endomorphism of the fibre at each point. Only `Δ` fails to commute with multiplication by
-a function `J`, so
-`Δ_t (J φ) = J Δ_t φ - 2 ∑ᵢ ∂ᵢJ ∂ᵢφ + (ΔJ) φ`
-(`TauCeti.euclideanWittenLaplacian_smul_apply`). If `∑ₐ Jₐ² = 1` near a point, the first-order
-terms cancel after summing `Jₐ Δ_t (Jₐ φ)` over `a`, and
+*The IMS localization formula.* By Witten's frame formula
+{name}`TauCeti.euclideanWittenLaplacian_apply`, $`\Delta_t` is the coefficientwise Laplacian
+$`\Delta = -\sum_i \partial_i^2` plus an endomorphism of the fibre at each point. Only $`\Delta`
+fails to commute with multiplication by a function $`J`, so
+$`\Delta_t (J \varphi) = J \Delta_t \varphi - 2 \sum_i \partial_i J \, \partial_i \varphi + (\Delta J) \varphi`
+({forward}`TauCeti.euclideanWittenLaplacian_smul_apply`). If $`\sum_a J_a^2 = 1` near a point, the
+first-order terms cancel after summing $`J_a \Delta_t (J_a \varphi)` over $`a`, and
 
-`∑ₐ Jₐ Δ_t (Jₐ φ) = Δ_t φ + (∑ₐ |∇Jₐ|²) φ`
+$`\sum_a J_a \Delta_t (J_a \varphi) = \Delta_t \varphi + \left(\sum_a |\nabla J_a|^2\right) \varphi`
 
-(`TauCeti.sum_smul_euclideanWittenLaplacian_smul_apply`). Integrated against `φ`, this splits the
-quadratic form of `Δ_t` along a partition of unity, at the cost of the bounded potential
-`∑ₐ |∇Jₐ|²`, which does not depend on `t`
-(`TauCeti.integral_sum_euclideanWittenLaplacian_mul_eq`).
+({forward}`TauCeti.sum_smul_euclideanWittenLaplacian_smul_apply`). Integrated against $`\varphi`,
+this splits the quadratic form of $`\Delta_t` along a partition of unity, at the cost of the bounded
+potential $`\sum_a |\nabla J_a|^2`, which does not depend on $`t`
+({forward}`TauCeti.integral_sum_euclideanWittenLaplacian_mul_eq`).
 
-**The lower bound away from the critical points.** The fibre endomorphism of the frame formula
-is `t² |df|² + t ∑_{i,j} Hess f(∂ᵢ, ∂ⱼ) ⁅εᵢ, ιⱼ⁆`, and each `⁅εᵢ, ιⱼ⁆` has quadratic form bounded by
-`1` (`Module.Basis.abs_sum_lie_exteriorCreation_exteriorContraction_apply_mul_le`). As the
-quadratic form of `Δ` is the nonnegative Dirichlet energy on compactly supported forms
-(`TauCeti.integral_sum_neg_fderiv_fderiv_apply_mul_eq_integral_sum_sq`), for every compactly
-supported `C²` form `φ`
+*The lower bound away from the critical points.* The fibre endomorphism of the frame formula is
+$`t^2 |df|^2 + t \sum_{i,j} \operatorname{Hess} f(\partial_i, \partial_j) [\varepsilon_i, \iota_j]`,
+and each $`[\varepsilon_i, \iota_j]` has quadratic form bounded by $`1`
+({name}`Module.Basis.abs_sum_lie_exteriorCreation_exteriorContraction_apply_mul_le`). As the
+quadratic form of $`\Delta` is the nonnegative Dirichlet energy on compactly supported forms
+({name}`TauCeti.integral_sum_neg_fderiv_fderiv_apply_mul_eq_integral_sum_sq`), for every compactly
+supported $`C^2` form $`\varphi`
 
-`∫ (t² |df|² - |t| ∑_{i,j} |∂ᵢ∂ⱼf|) |φ|² ≤ ∫ ⟨Δ_t φ, φ⟩`
+$`\int \left(t^2 |df|^2 - |t| \sum_{i,j} |\partial_i \partial_j f|\right) |\varphi|^2 \le \int \langle \Delta_t \varphi, \varphi \rangle`
 
-(`TauCeti.integral_mul_sum_sq_le_integral_sum_euclideanWittenLaplacian_mul`), integrating the
-pointwise bound
-`TauCeti.sum_sum_neg_fderiv_fderiv_mul_add_mul_sum_sq_le_sum_euclideanWittenLaplacian_mul`.
-Where `|df|² ≥ c` and `∑_{i,j} |∂ᵢ∂ⱼf| ≤ h` on the support of `φ`, the quadratic form of `Δ_t` is
-therefore at least `t² c - |t| h` times `∫ |φ|²`, which grows quadratically in `t` as soon as
-`c > 0` (`TauCeti.mul_integral_sum_sq_le_integral_sum_euclideanWittenLaplacian_mul`).
+({forward}`TauCeti.integral_mul_sum_sq_le_integral_sum_euclideanWittenLaplacian_mul`), integrating
+the pointwise bound
+{forward}`TauCeti.sum_sum_neg_fderiv_fderiv_mul_add_mul_sum_sq_le_sum_euclideanWittenLaplacian_mul`.
+Where $`|df|^2 \ge c` and $`\sum_{i,j} |\partial_i \partial_j f| \le h` on the support of
+$`\varphi`, the quadratic form of $`\Delta_t` is therefore at least $`t^2 c - |t| h` times
+$`\int |\varphi|^2`, which grows quadratically in $`t` as soon as $`c > 0`
+({forward}`TauCeti.mul_integral_sum_sq_le_integral_sum_euclideanWittenLaplacian_mul`).
 
-**Comparing two functions.** By the same frame formula, the Witten Laplacians of two functions `f`
-and `g` differ by the fibre endomorphism `t² (|df|² - |dg|²) + t ∑_{i,j} (∂ᵢ∂ⱼf - ∂ᵢ∂ⱼg) ⁅εᵢ, ιⱼ⁆`.
-So wherever `|dg|² ≤ |df|²` and `∑_{i,j} |∂ᵢ∂ⱼf - ∂ᵢ∂ⱼg| ≤ e` on the support of a form `φ`,
+*Comparing two functions.* By the same frame formula, the Witten Laplacians of two functions $`f`
+and $`g` differ by the fibre endomorphism
+$`t^2 (|df|^2 - |dg|^2) + t \sum_{i,j} (\partial_i \partial_j f - \partial_i \partial_j g) [\varepsilon_i, \iota_j]`.
+So wherever $`|dg|^2 \le |df|^2` and
+$`\sum_{i,j} |\partial_i \partial_j f - \partial_i \partial_j g| \le e` on the support of a form
+$`\varphi`,
 
-`∫ ⟨Δ_t^g φ, φ⟩ - |t| e ‖φ‖² ≤ ∫ ⟨Δ_t^f φ, φ⟩`
+$`\int \langle \Delta_t^g \varphi, \varphi \rangle - |t| e \|\varphi\|^2 \le \int \langle \Delta_t^f \varphi, \varphi \rangle`
 
-(`integral_sum_euclideanWittenLaplacian_mul_sub_le_integral_sum_euclideanWittenLaplacian_mul`).
-This compares `Δ_t` near a critical point with the harmonic oscillator of a quadratic model that
-agrees with `f` only up to its Taylor remainder.
+({forward (full := TauCeti.integral_sum_euclideanWittenLaplacian_mul_sub_le_integral_sum_euclideanWittenLaplacian_mul)}`integral_sum_euclideanWittenLaplacian_mul_sub_le_integral_sum_euclideanWittenLaplacian_mul`).
+This compares $`\Delta_t` near a critical point with the harmonic oscillator of a quadratic model
+that agrees with $`f` only up to its Taylor remainder.
 
-In the integrated statements only `φ` has to be `C²` everywhere; `f` and the `Jₐ` need only be
-`C²` at the points of the support of `φ`.
+In the integrated statements only $`\varphi` has to be $`C^2` everywhere; $`f` and the $`J_a` need
+only be $`C^2` at the points of the support of $`\varphi`.
 
 These are the two inputs of Witten's localization argument: for a partition of unity with one
-function supported away from the critical points and one near each critical point, they compare
-the low-lying spectrum of `Δ_t` with the harmonic-oscillator models at the critical points, which
-are computed in `TauCeti.Analysis.Calculus.WittenLaplacian.Quadratic`. That spectral comparison
-itself is not carried out here.
+function supported away from the critical points and one near each critical point, they compare the
+low-lying spectrum of $`\Delta_t` with the harmonic-oscillator models at the critical points, which
+are computed in {module -checked}`TauCeti.Analysis.Calculus.WittenLaplacian.Quadratic`. That
+spectral comparison itself is not carried out here.
 
-**Forms with disjoint supports.** As `Δ_t` is a local operator, it does not mix forms with disjoint
-supports: the pointwise energy of a combination `∑ⱼ cⱼ vⱼ` of such forms is `∑ⱼ cⱼ²` times the
-pointwise energies of the `vⱼ`
-(`TauCeti.sum_euclideanWittenLaplacian_sum_smul_mul_of_notMem_tsupport`). So if the quadratic form
-of `Δ_t` is at most `ε` times the squared norm on each of finitely many linearly independent such
-forms, it is so on their span
-(`TauCeti.exists_finrank_eq_forall_integral_sum_euclideanWittenLaplacian_mul_le`). This is how
-quasimodes at different critical points combine into a low-energy space.
+*Forms with disjoint supports.* As $`\Delta_t` is a local operator, it does not mix forms with
+disjoint supports: the pointwise energy of a combination $`\sum_j c_j v_j` of such forms is
+$`\sum_j c_j^2` times the pointwise energies of the $`v_j`
+({forward}`TauCeti.sum_euclideanWittenLaplacian_sum_smul_mul_of_notMem_tsupport`). So if the
+quadratic form of $`\Delta_t` is at most $`\varepsilon` times the squared norm on each of finitely
+many linearly independent such forms, it is so on their span
+({forward}`TauCeti.exists_finrank_eq_forall_integral_sum_euclideanWittenLaplacian_mul_le`). This is
+how quasimodes at different critical points combine into a low-energy space.
 
 ## Main results
 
-* `TauCeti.euclideanWittenLaplacian_smul_apply`: the Leibniz rule for `Δ_t (J φ)`.
-* `TauCeti.sum_smul_euclideanWittenLaplacian_smul_apply`: the pointwise IMS localization formula.
-* `TauCeti.integral_sum_euclideanWittenLaplacian_mul_eq`: the IMS localization formula for the
-  quadratic form of `Δ_t`.
-* `TauCeti.sum_sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul` and
-  `TauCeti.sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul`: lower bounds for the
-  localized pieces give a lower bound for the quadratic form of `Δ_t`;
-  `TauCeti.add_sum_sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul` and
-  `TauCeti.sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul_of_sq_add_sum_sq_eq_one`
-  are the bounds for a partition of unity `J₀, (J p)_{p ∈ P}` at a finite set of points.
-* `TauCeti.sum_sum_neg_fderiv_fderiv_mul_add_mul_sum_sq_le_sum_euclideanWittenLaplacian_mul`: the
-  pointwise lower bound for `⟨Δ_t φ, φ⟩`.
-* `TauCeti.integral_mul_sum_sq_le_integral_sum_euclideanWittenLaplacian_mul` and
-  `TauCeti.mul_integral_sum_sq_le_integral_sum_euclideanWittenLaplacian_mul`: lower bounds for the
-  quadratic form of `Δ_t` by the potential `t² |df|² - |t| |Hess f|`, and
-  `TauCeti.mul_mul_integral_sum_sq_le_integral_sum_euclideanWittenLaplacian_mul_of_add_le_mul`:
-  the bound `t κ ‖φ‖²` once `κ + h ≤ t c`.
-* `TauCeti.sum_euclideanWittenLaplacian_mul_add_mul_sum_sq_le_sum_euclideanWittenLaplacian_mul`
+* {forward}`TauCeti.euclideanWittenLaplacian_smul_apply`: the Leibniz rule for
+  $`\Delta_t (J \varphi)`.
+* {forward}`TauCeti.sum_smul_euclideanWittenLaplacian_smul_apply`: the pointwise IMS localization
+  formula.
+* {forward}`TauCeti.integral_sum_euclideanWittenLaplacian_mul_eq`: the IMS localization formula for
+  the quadratic form of $`\Delta_t`.
+* {forward}`TauCeti.sum_sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul` and
+  {forward}`TauCeti.sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul`: lower bounds for
+  the localized pieces give a lower bound for the quadratic form of $`\Delta_t`;
+  {forward}`TauCeti.add_sum_sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul` and
+  {forward}`TauCeti.sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul_of_sq_add_sum_sq_eq_one`
+  are the bounds for a partition of unity $`J_0, (J p)_{p \in P}` at a finite set of points.
+* {forward}`TauCeti.sum_sum_neg_fderiv_fderiv_mul_add_mul_sum_sq_le_sum_euclideanWittenLaplacian_mul`:
+  the pointwise lower bound for $`\langle\Delta_t \varphi, \varphi\rangle`.
+* {forward}`TauCeti.integral_mul_sum_sq_le_integral_sum_euclideanWittenLaplacian_mul` and
+  {forward}`TauCeti.mul_integral_sum_sq_le_integral_sum_euclideanWittenLaplacian_mul`: lower bounds
+  for the quadratic form of $`\Delta_t` by the potential
+  $`t^2 |df|^2 - |t| |\operatorname{Hess} f|`, and
+  {forward}`TauCeti.mul_mul_integral_sum_sq_le_integral_sum_euclideanWittenLaplacian_mul_of_add_le_mul`:
+  the bound $`t \kappa \|\varphi\|^2` once $`\kappa + h \le t c`.
+* {forward}`TauCeti.sum_euclideanWittenLaplacian_mul_add_mul_sum_sq_le_sum_euclideanWittenLaplacian_mul`
   and
-  `integral_sum_euclideanWittenLaplacian_mul_sub_le_integral_sum_euclideanWittenLaplacian_mul`:
+  {forward (full := TauCeti.integral_sum_euclideanWittenLaplacian_mul_sub_le_integral_sum_euclideanWittenLaplacian_mul)}`integral_sum_euclideanWittenLaplacian_mul_sub_le_integral_sum_euclideanWittenLaplacian_mul`:
   comparison of the Witten Laplacians of two functions, pointwise and integrated.
-* `TauCeti.sum_euclideanWittenLaplacian_sum_smul_mul_of_notMem_tsupport`: `Δ_t` does not mix forms
-  with disjoint supports.
-* `TauCeti.exists_finrank_eq_forall_integral_sum_euclideanWittenLaplacian_mul_le`: an upper bound
-  for the quadratic form of `Δ_t` on forms with disjoint supports extends to their span.
+* {forward}`TauCeti.sum_euclideanWittenLaplacian_sum_smul_mul_of_notMem_tsupport`: $`\Delta_t` does
+  not mix forms with disjoint supports.
+* {forward}`TauCeti.exists_finrank_eq_forall_integral_sum_euclideanWittenLaplacian_mul_le`: an upper
+  bound for the quadratic form of $`\Delta_t` on forms with disjoint supports extends to their span.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692, §2.
-* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, *Schrödinger Operators*, Texts and
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692, §2.
+* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, _Schrödinger Operators_, Texts and
   Monographs in Physics, Springer (1987), Chapter 3 (the IMS localization formula) and Chapter 11
   (its application to the Witten Laplacian).
 * B. Helffer and J. Sjöstrand, *Puits multiples en mécanique semi-classique IV: étude du
-  complexe de Witten*, Comm. Partial Differential Equations **10** (1985), 245–340.
+  complexe de Witten*, Comm. Partial Differential Equations *10* (1985), 245–340.
 -/
 
 public section
@@ -133,12 +147,14 @@ variable {ι : Type*} [Fintype ι] [LinearOrder ι]
 
 /-! ### The Leibniz rule and the IMS formula -/
 
-/-- **The Witten Laplacian of a product with a function.** For `f`, `J` and a form `φ` that are
-`C²` at `x`,
+/-- *The Witten Laplacian of a product with a function.* For {lean}`f`, {lean}`J` and a form
+{lean}`φ` that are $`C^2` at {lean}`x`,
 
-`Δ_t (J φ) = J Δ_t φ - 2 ∑ᵢ ∂ᵢJ ∂ᵢφ - (∑ᵢ ∂ᵢ²J) φ`
+$`\Delta_t (J \varphi) = J \Delta_t \varphi - 2 \sum_i \partial_i J \, \partial_i \varphi - \left(\sum_i \partial_i^2 J\right) \varphi`
 
-at `x`: only the second-order part `-∑ᵢ ∂ᵢ²` of `Δ_t` fails to commute with `J`. -/
+at {lean}`x`: only the second-order part $`-\sum_i \partial_i^2` of $`\Delta_t` fails to commute
+with {lean}`J`.
+-/
 theorem euclideanWittenLaplacian_smul_apply {f J : (ι → ℝ) → ℝ} {φ : (ι → ℝ) → Finset ι → ℝ}
     {x : ι → ℝ} (hf : ContDiffAt ℝ 2 f x) (hJ : ContDiffAt ℝ 2 J x) (hφ : ContDiffAt ℝ 2 φ x)
     (t : ℝ) :
@@ -170,12 +186,13 @@ theorem euclideanWittenLaplacian_smul_apply {f J : (ι → ℝ) → ℝ} {φ : (
     ← Finset.smul_sum, ← Finset.smul_sum, ← Finset.sum_smul, smul_add]
   abel
 
-/-- **The IMS localization formula.** Let `(Jₐ)_{a ∈ A}` be functions that are `C²` at `x` with
-`∑ₐ Jₐ² = 1` near `x`. Then for `f` and a form `φ` that are `C²` at `x`,
+/-- *The IMS localization formula.* Let $`(J_a)_{a \in A}` be functions that are $`C^2` at {lean}`x`
+with $`\sum_a J_a^2 = 1` near {lean}`x`. Then for {lean}`f` and a form {lean}`φ` that are $`C^2` at
+{lean}`x`,
 
-`∑ₐ Jₐ Δ_t (Jₐ φ) = Δ_t φ + (∑ₐ |∇Jₐ|²) φ`
+$`\sum_a J_a \Delta_t (J_a \varphi) = \Delta_t \varphi + \left(\sum_a |\nabla J_a|^2\right) \varphi`
 
-at `x`. The localization error `∑ₐ |∇Jₐ|²` does not depend on `t`. -/
+at {lean}`x`. The localization error $`\sum_a |\nabla J_a|^2` does not depend on {lean}`t`. -/
 theorem sum_smul_euclideanWittenLaplacian_smul_apply {α : Type*} {A : Finset α}
     {J : α → (ι → ℝ) → ℝ} {f : (ι → ℝ) → ℝ} {φ : (ι → ℝ) → Finset ι → ℝ} {x : ι → ℝ}
     (hf : ContDiffAt ℝ 2 f x) (hJ : ∀ a ∈ A, ContDiffAt ℝ 2 (J a) x) (hφ : ContDiffAt ℝ 2 φ x)
@@ -229,11 +246,13 @@ theorem sum_smul_euclideanWittenLaplacian_smul_apply {α : Type*} {A : Finset α
 
 /-! ### The IMS formula for the quadratic form -/
 
-/-- **The IMS localization formula for the quadratic form of the Witten Laplacian.** Let `φ` be a
-compactly supported `C²` form, and let `f` and a finite family of functions `(Jₐ)_{a ∈ A}` be `C²`
-at every point of the support of `φ`, with `∑ₐ Jₐ² = 1` wherever `φ` does not vanish. Then
+/-- *The IMS localization formula for the quadratic form of the Witten Laplacian.* Let {lean}`φ` be
+a compactly supported $`C^2` form, and let {lean}`f` and a finite family of functions
+$`(J_a)_{a \in A}` be $`C^2` at every point of the support of {lean}`φ`, with $`\sum_a J_a^2 = 1`
+wherever {lean}`φ` does not vanish. Then
 
-`∫ ⟨Δ_t φ, φ⟩ = ∑ₐ ∫ ⟨Δ_t (Jₐ φ), Jₐ φ⟩ - ∫ (∑ₐ |∇Jₐ|²) |φ|²`. -/
+$`\int \langle \Delta_t \varphi, \varphi \rangle = \sum_a \int \langle \Delta_t (J_a \varphi), J_a \varphi \rangle - \int \left(\sum_a |\nabla J_a|^2\right) |\varphi|^2`.
+-/
 theorem integral_sum_euclideanWittenLaplacian_mul_eq {α : Type*} {A : Finset α}
     {J : α → (ι → ℝ) → ℝ} {f : (ι → ℝ) → ℝ} {φ : (ι → ℝ) → Finset ι → ℝ}
     (hf : ∀ x ∈ tsupport φ, ContDiffAt ℝ 2 f x)
@@ -285,10 +304,11 @@ theorem integral_sum_euclideanWittenLaplacian_mul_eq {α : Type*} {A : Finset α
   rw [← integral_finsetSum A hint, integral_congr_ae (Eventually.of_forall hpt), integral_add hP hQ,
     add_sub_cancel_right]
 
-/-- **The lower bound of IMS localization.** Under the hypotheses of
-`TauCeti.integral_sum_euclideanWittenLaplacian_mul_eq`, suppose that `∑ₐ |∇Jₐ|² ≤ K` wherever `φ`
-does not vanish, and that the quadratic form of `Δ_t` at each localized piece `Jₐ φ` is at least
-`Bₐ`. Then `∑ₐ Bₐ - K ∫ |φ|² ≤ ∫ ⟨Δ_t φ, φ⟩`. -/
+/-- *The lower bound of IMS localization.* Under the hypotheses of
+{name}`TauCeti.integral_sum_euclideanWittenLaplacian_mul_eq`, suppose that
+$`\sum_a |\nabla J_a|^2 \le K` wherever {lean}`φ` does not vanish, and that the quadratic form of
+$`\Delta_t` at each localized piece $`J_a \varphi` is at least $`B_a`. Then
+$`\sum_a B_a - K \int |\varphi|^2 \le \int \langle \Delta_t \varphi, \varphi \rangle`. -/
 theorem sum_sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul {α : Type*}
     {A : Finset α} {J : α → (ι → ℝ) → ℝ} {f : (ι → ℝ) → ℝ} {φ : (ι → ℝ) → Finset ι → ℝ}
     (hf : ∀ x ∈ tsupport φ, ContDiffAt ℝ 2 f x)
@@ -311,17 +331,18 @@ theorem sum_sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul {α : 
     · simp [hx]
     exact mul_le_mul_of_nonneg_right (hK x hx) (Finset.sum_nonneg fun _ _ ↦ sq_nonneg _)
 
-/-- A form of degree `m` has no component at a multi-index `S` of another cardinality, so omitting
-that component does not change its pointwise squared norm. -/
+/-- A form of degree {lean}`m` has no component at a multi-index {lean}`S` of another cardinality,
+so omitting that component does not change its pointwise squared norm. -/
 theorem sum_erase_sq_eq_sum_sq_of_card_ne {φ : (ι → ℝ) → Finset ι → ℝ} {m : ℕ}
     (hφ : ∀ x s, φ x s ≠ 0 → s.card = m) {S : Finset ι} (hS : S.card ≠ m) (x : ι → ℝ) :
     ∑ s ∈ Finset.univ.erase S, φ x s ^ 2 = ∑ s, φ x s ^ 2 :=
   Finset.sum_erase _ (by rw [not_imp_comm.1 (hφ x S) hS, sq, mul_zero])
 
-/-- **A uniform lower bound from IMS localization.** Under the hypotheses of
-`TauCeti.sum_sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul`, if the quadratic form
-of `Δ_t` at every localized piece `Jₐ φ` is at least `κ` times its squared norm, then
-`(κ - K) ∫ |φ|² ≤ ∫ ⟨Δ_t φ, φ⟩`: the squared norms of the pieces add up to that of `φ`. -/
+/-- *A uniform lower bound from IMS localization.* Under the hypotheses of
+{name}`TauCeti.sum_sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul`, if the quadratic
+form of $`\Delta_t` at every localized piece $`J_a \varphi` is at least {lean}`κ` times its squared
+norm, then $`(\kappa - K) \int |\varphi|^2 \le \int \langle \Delta_t \varphi, \varphi \rangle`: the
+squared norms of the pieces add up to that of {lean}`φ`. -/
 theorem sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul {α : Type*}
     {A : Finset α} {J : α → (ι → ℝ) → ℝ} {f : (ι → ℝ) → ℝ} {φ : (ι → ℝ) → Finset ι → ℝ}
     (hf : ∀ x ∈ tsupport φ, ContDiffAt ℝ 2 f x)
@@ -348,13 +369,13 @@ theorem sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul {α : Type
   simp only [hsq, ← Finset.mul_sum, hN] at key
   linarith
 
-/-- **The lower bound of IMS localization at a finite set of points.** Let `J₀` and `J p`
-(`p ∈ P`) be `C²` on the support of `φ`, with `J₀² + ∑ₚ (J p)² = 1` and
-`∑ᵢ (∂ᵢJ₀)² + ∑ₚ ∑ᵢ (∂ᵢ J p)² ≤ K` wherever `φ` does not vanish. Lower bounds `B₀` and `B p` for
-the quadratic forms of `Δ_t` at the pieces `J₀ φ` and `J p φ` give the lower bound
-`B₀ + ∑ₚ B p - K ‖φ‖²` at `φ`. This is
-`TauCeti.sum_sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul` for the partition of
-unity indexed by `P.insertNone`, with `none` for `J₀`. -/
+/-- *The lower bound of IMS localization at a finite set of points.* Let {lean}`J₀` and $`J(p)`
+($`p \in P`) be $`C^2` on the support of {lean}`φ`, with $`J_0^2 + \sum_p (J(p))^2 = 1` and
+$`\sum_i (\partial_i J_0)^2 + \sum_p \sum_i (\partial_i J(p))^2 \le K` wherever {lean}`φ` does not
+vanish. Lower bounds {lean}`B₀` and $`B(p)` for the quadratic forms of $`\Delta_t` at the pieces
+$`J_0 \varphi` and $`J p \varphi` give the lower bound $`B_0 + \sum_p B(p) - K \|\varphi\|^2` at
+{lean}`φ`. This is {name}`TauCeti.sum_sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul`
+for the partition of unity indexed by {lean}`P.insertNone`, with {name}`none` for {lean}`J₀`. -/
 theorem add_sum_sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul
     {f : (ι → ℝ) → ℝ} {φ : (ι → ℝ) → Finset ι → ℝ} {P : Finset (ι → ℝ)} {J₀ : (ι → ℝ) → ℝ}
     {J : (ι → ℝ) → (ι → ℝ) → ℝ} (hf : ∀ x ∈ tsupport φ, ContDiffAt ℝ 2 f x)
@@ -375,12 +396,13 @@ theorem add_sum_sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul
       (fun x hx ↦ by simpa [Finset.sum_insertNone] using hK x hx)
       (by rintro (_ | p) hp; exacts [h₀, hB p (Finset.some_mem_insertNone.1 hp)])
 
-/-- **A uniform lower bound from IMS localization at a finite set of points.** Under the hypotheses
-of `TauCeti.add_sum_sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul`, if the
-quadratic form of `Δ_t` at `J₀ φ` and at every `J p φ` is at least `κ` times its squared norm, then
-`(κ - K) ∫ |φ|² ≤ ∫ ⟨Δ_t φ, φ⟩`. This is
-`TauCeti.sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul` for the partition of unity
-indexed by `P.insertNone`, with `none` for `J₀`. -/
+/-- *A uniform lower bound from IMS localization at a finite set of points.* Under the hypotheses of
+{name}`TauCeti.add_sum_sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul`, if the
+quadratic form of $`\Delta_t` at $`J_0 \varphi` and at every $`J p \varphi` is at least {lean}`κ`
+times its squared norm, then
+$`(\kappa - K) \int |\varphi|^2 \le \int \langle \Delta_t \varphi, \varphi \rangle`. This is
+{name}`TauCeti.sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul` for the partition of
+unity indexed by {lean}`P.insertNone`, with {name}`none` for {lean}`J₀`. -/
 theorem sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul_of_sq_add_sum_sq_eq_one
     {f : (ι → ℝ) → ℝ} {φ : (ι → ℝ) → Finset ι → ℝ} {P : Finset (ι → ℝ)} {J₀ : (ι → ℝ) → ℝ}
     {J : (ι → ℝ) → (ι → ℝ) → ℝ} (hf : ∀ x ∈ tsupport φ, ContDiffAt ℝ 2 f x)
@@ -405,8 +427,8 @@ theorem sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul_of_sq_add_
 /-! ### The lower bound away from the critical points -/
 
 omit [LinearOrder ι] in
-/-- The potential `t² |df|² - |t| ∑_{i,j} |∂ᵢ∂ⱼf|` of a function `f` that is `C²` at `x` is
-continuous at `x`. -/
+/-- The potential $`t^2 |df|^2 - |t| \sum_{i,j} |\partial_i \partial_j f|` of a function {lean}`f`
+that is $`C^2` at {lean}`x` is continuous at {lean}`x`. -/
 private theorem continuousAt_mul_sum_fderiv_apply_sq_sub_mul_sum_sum_abs_fderiv_fderiv_apply
     [DecidableEq ι] {f : (ι → ℝ) → ℝ} {x : ι → ℝ} (hf : ContDiffAt ℝ 2 f x) (t : ℝ) :
     ContinuousAt (fun y ↦ t ^ 2 * ∑ i, fderiv ℝ f y (Pi.single i 1) ^ 2 -
@@ -418,13 +440,17 @@ private theorem continuousAt_mul_sum_fderiv_apply_sq_sub_mul_sum_sum_abs_fderiv_
       (continuousAt_const.mul (tendsto_finsetSum _ fun i _ ↦ tendsto_finsetSum _ fun j _ ↦
         ((hf₂.clm_apply continuousAt_const).clm_apply continuousAt_const).abs))
 
-/-- **The pointwise lower bound for the pairing of the Witten Laplacian with a form.** For `f` and
-a form `φ` that are `C²` at `x`,
+/-- *The pointwise lower bound for the pairing of the Witten Laplacian with a form.* For {lean}`f`
+and a form {lean}`φ` that are $`C^2` at {lean}`x`,
 
-`∑ᵢ ⟨-∂ᵢ²φ, φ⟩ + (t² |df|² - |t| ∑_{i,j} |∂ᵢ∂ⱼf|) |φ|² ≤ ⟨Δ_t φ, φ⟩`
+$`\sum_i \langle -\partial_i^2 \varphi, \varphi \rangle + \left(t^2 |df|^2 - |t| \sum_{i,j} |\partial_i \partial_j f|\right) |\varphi|^2 \le \langle \Delta_t \varphi, \varphi \rangle`
 
-at `x`. By Witten's frame formula, `⟨Δ_t φ, φ⟩` is `∑ᵢ ⟨-∂ᵢ²φ, φ⟩ + t² |df|² |φ|²` plus `t` times
-`⟨∑_{i,j} ∂ᵢ∂ⱼf ⁅εᵢ, ιⱼ⁆ φ, φ⟩`, and the last pairing is bounded by `(∑_{i,j} |∂ᵢ∂ⱼf|) |φ|²`. -/
+at {lean}`x`. By Witten's frame formula, $`\langle\Delta_t \varphi, \varphi\rangle` is
+$`\sum_i \langle -\partial_i^2 \varphi, \varphi \rangle + t^2 |df|^2 |\varphi|^2` plus {lean}`t`
+times
+$`\langle \sum_{i,j} \partial_i \partial_j f \, [\varepsilon_i, \iota_j] \varphi, \varphi \rangle`,
+and the last pairing is bounded by $`\left(\sum_{i,j} |\partial_i \partial_j f|\right) |\varphi|^2`.
+-/
 theorem sum_sum_neg_fderiv_fderiv_mul_add_mul_sum_sq_le_sum_euclideanWittenLaplacian_mul
     {f : (ι → ℝ) → ℝ} {φ : (ι → ℝ) → Finset ι → ℝ} {x : ι → ℝ} (hf : ContDiffAt ℝ 2 f x)
     (hφ : ContDiffAt ℝ 2 φ x) (t : ℝ) :
@@ -447,14 +473,16 @@ theorem sum_sum_neg_fderiv_fderiv_mul_add_mul_sum_sq_le_sum_euclideanWittenLapla
       _ ≤ _ := mul_le_mul_of_nonneg_left hHT (abs_nonneg t)
   linarith
 
-/-- **A lower bound for the quadratic form of the Witten Laplacian.** For a compactly supported
-`C²` form `φ` on `ℝ^ι` and a function `f` that is `C²` at every point of the support of `φ`,
+/-- *A lower bound for the quadratic form of the Witten Laplacian.* For a compactly supported $`C^2`
+form {lean}`φ` on $`\mathbb{R}^{\iota}` and a function {lean}`f` that is $`C^2` at every point of
+the support of {lean}`φ`,
 
-`∫ (t² |df|² - |t| ∑_{i,j} |∂ᵢ∂ⱼf|) |φ|² ≤ ∫ ⟨Δ_t φ, φ⟩`,
+$`\int \left(t^2 |df|^2 - |t| \sum_{i,j} |\partial_i \partial_j f|\right) |\varphi|^2 \le \int \langle \Delta_t \varphi, \varphi \rangle`,
 
-with `|df|² = ∑ᵢ (∂ᵢf)²` and `|φ|² = ∑ s, φ s ²`. The potential on the left is the fibre part of
-Witten's frame formula, bounded below using `|⟨⁅εᵢ, ιⱼ⁆ v, v⟩| ≤ |v|²`; the coefficientwise
-Laplacian contributes the nonnegative Dirichlet energy `∑ᵢ ∫ |∂ᵢφ|²`. -/
+with $`|df|^2 = \sum_i (\partial_i f)^2` and $`|\varphi|^2 = \sum_s \varphi(s)^2`. The potential on
+the left is the fibre part of Witten's frame formula, bounded below using
+$`|\langle [\varepsilon_i, \iota_j] v, v \rangle| \le |v|^2`; the coefficientwise Laplacian
+contributes the nonnegative Dirichlet energy $`\sum_i \int |\partial_i \varphi|^2`. -/
 theorem integral_mul_sum_sq_le_integral_sum_euclideanWittenLaplacian_mul {f : (ι → ℝ) → ℝ}
     {φ : (ι → ℝ) → Finset ι → ℝ} (hf : ∀ x ∈ tsupport φ, ContDiffAt ℝ 2 f x)
     (hφ : ContDiff ℝ 2 φ) (hφc : HasCompactSupport φ) (t : ℝ) :
@@ -498,14 +526,15 @@ theorem integral_mul_sum_sq_le_integral_sum_euclideanWittenLaplacian_mul {f : (�
     _ = ∫ x, (K x + V x * ∑ s, φ x s ^ 2) := (integral_add hKi hV).symm
     _ ≤ _ := integral_mono (hKi.add hV) hP hpt
 
-/-- **The Witten Laplacian is large away from the critical points.** Let `φ` be a compactly
-supported `C²` form and `f` a function that is `C²` at every point of the support of `φ`. If
-`|df|² ≥ c` and `∑_{i,j} |∂ᵢ∂ⱼf| ≤ h` wherever `φ` does not vanish, then
+/-- *The Witten Laplacian is large away from the critical points.* Let {lean}`φ` be a compactly
+supported $`C^2` form and {lean}`f` a function that is $`C^2` at every point of the support of
+{lean}`φ`. If $`|df|^2 \ge c` and $`\sum_{i,j} |\partial_i \partial_j f| \le h` wherever {lean}`φ`
+does not vanish, then
 
-`(t² c - |t| h) ∫ |φ|² ≤ ∫ ⟨Δ_t φ, φ⟩`.
+$`(t^2 c - |t| h) \int |\varphi|^2 \le \int \langle \Delta_t \varphi, \varphi \rangle`.
 
-When `c > 0` the constant grows like `t²`, so forms supported away from the critical points of `f`
-do not contribute to the low-lying spectrum of `Δ_t` for large `t`. -/
+When $`c > 0` the constant grows like $`t^2`, so forms supported away from the critical points of
+{lean}`f` do not contribute to the low-lying spectrum of $`\Delta_t` for large {lean}`t`. -/
 theorem mul_integral_sum_sq_le_integral_sum_euclideanWittenLaplacian_mul {f : (ι → ℝ) → ℝ}
     {φ : (ι → ℝ) → Finset ι → ℝ} (hf : ∀ x ∈ tsupport φ, ContDiffAt ℝ 2 f x)
     (hφ : ContDiff ℝ 2 φ) (hφc : HasCompactSupport φ) {c h : ℝ}
@@ -528,9 +557,10 @@ theorem mul_integral_sum_sq_le_integral_sum_euclideanWittenLaplacian_mul {f : (�
   have := hh x hx
   gcongr
 
-/-- **The Witten Laplacian is large away from the critical points, for large `t`.** Under the
-hypotheses of `TauCeti.mul_integral_sum_sq_le_integral_sum_euclideanWittenLaplacian_mul`, if
-`t ≥ 0` and `κ + h ≤ t c`, then `t κ ∫ |φ|² ≤ ∫ ⟨Δ_t φ, φ⟩`. -/
+/-- *The Witten Laplacian is large away from the critical points, for large {lean}`t`.* Under the
+hypotheses of {name}`TauCeti.mul_integral_sum_sq_le_integral_sum_euclideanWittenLaplacian_mul`, if
+$`t \ge 0` and $`\kappa + h \le t c`, then
+$`t \kappa \int |\varphi|^2 \le \int \langle \Delta_t \varphi, \varphi \rangle`. -/
 theorem mul_mul_integral_sum_sq_le_integral_sum_euclideanWittenLaplacian_mul_of_add_le_mul
     {f : (ι → ℝ) → ℝ} {φ : (ι → ℝ) → Finset ι → ℝ} (hf : ∀ x ∈ tsupport φ, ContDiffAt ℝ 2 f x)
     (hφ : ContDiff ℝ 2 φ) (hφc : HasCompactSupport φ) {c h : ℝ}
@@ -547,13 +577,15 @@ theorem mul_mul_integral_sum_sq_le_integral_sum_euclideanWittenLaplacian_mul_of_
 
 /-! ### Comparing the Witten Laplacians of two functions -/
 
-/-- **Comparison of the Witten Laplacians of two functions, pointwise.** For functions `f`, `g` and
-a form `φ` that are `C²` at `x`,
+/-- *Comparison of the Witten Laplacians of two functions, pointwise.* For functions {lean}`f`,
+{lean}`g` and a form {lean}`φ` that are $`C^2` at {lean}`x`,
 
-`⟨Δ_t^g φ, φ⟩ + (t² (|df|² - |dg|²) - |t| ∑_{i,j} |∂ᵢ∂ⱼf - ∂ᵢ∂ⱼg|) |φ|² ≤ ⟨Δ_t^f φ, φ⟩`
+$`\langle \Delta_t^g \varphi, \varphi \rangle + \left(t^2 (|df|^2 - |dg|^2) - |t| \sum_{i,j} |\partial_i \partial_j f - \partial_i \partial_j g|\right) |\varphi|^2 \le \langle \Delta_t^f \varphi, \varphi \rangle`
 
-at `x`: by Witten's frame formula the two pairings differ by `t² (|df|² - |dg|²) |φ|²` and `t`
-times the pairing of `φ` with `∑_{i,j} (∂ᵢ∂ⱼf - ∂ᵢ∂ⱼg) ⁅εᵢ, ιⱼ⁆ φ`. -/
+at {lean}`x`: by Witten's frame formula the two pairings differ by
+$`t^2 (|df|^2 - |dg|^2) |\varphi|^2` and {lean}`t` times the pairing of {lean}`φ` with
+$`\sum_{i,j} (\partial_i \partial_j f - \partial_i \partial_j g) [\varepsilon_i, \iota_j] \varphi`.
+-/
 theorem sum_euclideanWittenLaplacian_mul_add_mul_sum_sq_le_sum_euclideanWittenLaplacian_mul
     {f g : (ι → ℝ) → ℝ} {φ : (ι → ℝ) → Finset ι → ℝ} {x : ι → ℝ} (hf : ContDiffAt ℝ 2 f x)
     (hg : ContDiffAt ℝ 2 g x) (hφ : ContDiffAt ℝ 2 φ x) (t : ℝ) :
@@ -574,11 +606,13 @@ theorem sum_euclideanWittenLaplacian_mul_add_mul_sum_sq_le_sum_euclideanWittenLa
     (abs_nonneg t)))
   linarith
 
-/-- **Comparison of the Witten Laplacians of two functions.** Let `φ` be a compactly supported
-`C²` form and `f`, `g` functions that are `C²` at every point of the support of `φ`. If, wherever
-`φ` does not vanish, `|dg|² ≤ |df|²` and `∑_{i,j} |∂ᵢ∂ⱼf - ∂ᵢ∂ⱼg| ≤ e`, then
+/-- *Comparison of the Witten Laplacians of two functions.* Let {lean}`φ` be a compactly supported
+$`C^2` form and {lean}`f`, {lean}`g` functions that are $`C^2` at every point of the support of
+{lean}`φ`. If, wherever {lean}`φ` does not vanish, $`|dg|^2 \le |df|^2` and
+$`\sum_{i,j} |\partial_i \partial_j f - \partial_i \partial_j g| \le e`, then
 
-`∫ ⟨Δ_t^g φ, φ⟩ - |t| e ∫ |φ|² ≤ ∫ ⟨Δ_t^f φ, φ⟩`. -/
+$`\int \langle \Delta_t^g \varphi, \varphi \rangle - |t| e \int |\varphi|^2 \le \int \langle \Delta_t^f \varphi, \varphi \rangle`.
+-/
 theorem integral_sum_euclideanWittenLaplacian_mul_sub_le_integral_sum_euclideanWittenLaplacian_mul
     {f g : (ι → ℝ) → ℝ} {φ : (ι → ℝ) → Finset ι → ℝ} (hf : ∀ x ∈ tsupport φ, ContDiffAt ℝ 2 f x)
     (hg : ∀ x ∈ tsupport φ, ContDiffAt ℝ 2 g x) (hφ : ContDiff ℝ 2 φ) (hφc : HasCompactSupport φ)
@@ -616,9 +650,10 @@ section Disjoint
 
 variable {κ : Type*} [Fintype κ] {v : κ → (ι → ℝ) → Finset ι → ℝ}
 
-/-- **The Witten Laplacian does not mix forms with disjoint supports.** If `x` lies in the
-topological support of at most one of the forms `v j`, the pointwise energy of `∑ⱼ cⱼ vⱼ` at `x`
-is `∑ⱼ cⱼ²` times the pointwise energies of the `v j`, since `Δ_t` is a local operator. -/
+/-- *The Witten Laplacian does not mix forms with disjoint supports.* If {lean}`x` lies in the
+topological support of at most one of the forms $`v(j)`, the pointwise energy of $`\sum_j c_j v_j`
+at {lean}`x` is $`\sum_j c_j^2` times the pointwise energies of the $`v(j)`, since $`\Delta_t` is a
+local operator. -/
 theorem sum_euclideanWittenLaplacian_sum_smul_mul_of_notMem_tsupport (f : (ι → ℝ) → ℝ) (t : ℝ)
     (c : κ → ℝ) {x : ι → ℝ} (hv : ∀ i j, i ≠ j → x ∈ tsupport (v i) → x ∉ tsupport (v j)) :
     ∑ s, euclideanWittenLaplacian f t (∑ j, c j • v j) x s * (∑ j, c j • v j) x s =
@@ -631,10 +666,10 @@ theorem sum_euclideanWittenLaplacian_sum_smul_mul_of_notMem_tsupport (f : (ι �
       rw [((EventuallyEq.refl _ f).euclideanWittenLaplacian h t).eq_of_nhds, h.eq_of_nhds])
     c hv
 
-/-- **The span of forms with disjoint supports.** Let `v j` be linearly independent smooth
-compactly supported forms of degree `m` with pairwise disjoint supports, on each of which the
-quadratic form of `Δ_t` is at most `ε` times the squared norm. Then their span has dimension the
-number of the `v j`, and on every element of it the quadratic form is at most `ε` times the
+/-- *The span of forms with disjoint supports.* Let $`v(j)` be linearly independent smooth compactly
+supported forms of degree {lean}`m` with pairwise disjoint supports, on each of which the quadratic
+form of $`\Delta_t` is at most {lean}`ε` times the squared norm. Then their span has dimension the
+number of the $`v(j)`, and on every element of it the quadratic form is at most {lean}`ε` times the
 squared norm. -/
 theorem exists_finrank_eq_forall_integral_sum_euclideanWittenLaplacian_mul_le
     {f : (ι → ℝ) → ℝ} {t ε : ℝ} {m : ℕ}

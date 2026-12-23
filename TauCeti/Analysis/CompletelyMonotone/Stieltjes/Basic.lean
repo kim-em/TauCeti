@@ -6,19 +6,22 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stieltjes functions
 
-A Stieltjes function on `(0, ∞)` is a function with a representation
+A Stieltjes function on $`(0, \infty)` is a function with a representation
 
-`f(t) = a / t + b + ∫ x, 1 / (t + x) ∂μ`,
+$`f(t) = \frac{a}{t} + b + \int \frac{1}{t + x} \, d\mu(x)`,
 
-where `a` and `b` are nonnegative and `μ` is a positive measure on `ℝ≥0` satisfying
-`μ {0} = 0` and `∫ (1 + x)⁻¹ ∂μ < ∞`.  Removing the atom at zero makes the singular coefficient
-`a` canonical.  The weighted integrability condition is the standard sharp condition: the
-representing measure need not be finite, but it makes the transform finite at every positive
-parameter.  Values outside `(0, ∞)` are deliberately unconstrained.
+where $`a` and $`b` are nonnegative and $`\mu` is a positive measure on $`\mathbb{R}\ge0` satisfying
+$`\mu(\{0\}) = 0` and $`\int (1 + x)^{-1} \, d\mu(x) < \infty`. Removing the atom at zero makes the
+singular coefficient $`a` canonical. The weighted integrability condition is the standard sharp
+condition: the representing measure need not be finite, but it makes the transform finite at every
+positive parameter. Values outside $`(0, \infty)` are deliberately unconstrained.
 
 This file introduces the representation predicate and the function class, proves that the
 defining integral is genuinely integrable at every positive parameter, and develops the basic
@@ -27,24 +30,24 @@ Stieltjes/Bernstein-function correspondences.
 
 ## Main declarations
 
-* `TauCeti.RepresentsStieltjes`: a measure and two nonnegative coefficients represent a function
-  by the Stieltjes formula on `(0, ∞)`.
-* `TauCeti.IsStieltjesFunction`: existence of a Stieltjes representation.
-* `TauCeti.measurable_stieltjesWeight` and `TauCeti.integrable_stieltjesWeight`: the weight is
-  measurable, and every finite measure satisfies the weight condition.
-* `TauCeti.integrable_stieltjesWeight_of_integrable_div`: if the transform kernel `t / (t + x)` is
-  integrable for some `t > 0`, so is the weight.
-* `TauCeti.lintegral_inv_le_of_eventually_integral_inv_add_le`: a bound on the Stieltjes
-  transform of a Stieltjes measure on `ℝ≥0` near the origin, tending to `c`, bounds
-  `∫ y, y⁻¹ ∂ν` by `c`.
-* `TauCeti.IsStieltjesFunction.add`, `TauCeti.IsStieltjesFunction.smul`: Stieltjes functions form
-  a convex cone.
-* `TauCeti.isStieltjesFunction_const`, `TauCeti.isStieltjesFunction_inv`,
-  `TauCeti.isStieltjesFunction_inv_const_add`: the basic examples.
+* {forward}`TauCeti.RepresentsStieltjes`: a measure and two nonnegative coefficients represent a
+  function by the Stieltjes formula on $`(0, \infty)`.
+* {forward}`TauCeti.IsStieltjesFunction`: existence of a Stieltjes representation.
+* {forward}`TauCeti.measurable_stieltjesWeight` and {forward}`TauCeti.integrable_stieltjesWeight`:
+  the weight is measurable, and every finite measure satisfies the weight condition.
+* {forward}`TauCeti.integrable_stieltjesWeight_of_integrable_div`: if the transform kernel
+  $`t / (t + x)` is integrable for some $`t > 0`, so is the weight.
+* {forward}`TauCeti.lintegral_inv_le_of_eventually_integral_inv_add_le`: a bound on the Stieltjes
+  transform of a Stieltjes measure on $`\mathbb{R}\ge0` near the origin, tending to $`c`, bounds
+  $`\int y^{-1} \, d\nu(y)` by $`c`.
+* {forward}`TauCeti.IsStieltjesFunction.add`, {forward}`TauCeti.IsStieltjesFunction.smul`: Stieltjes
+  functions form a convex cone.
+* {forward}`TauCeti.isStieltjesFunction_const`, {forward}`TauCeti.isStieltjesFunction_inv`,
+  {forward}`TauCeti.isStieltjesFunction_inv_const_add`: the basic examples.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*,
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_,
   2nd ed., Definition 2.1 and Theorem 2.2.
 -/
 
@@ -65,13 +68,13 @@ def stieltjesWeight (x : ℝ≥0) : ℝ := (1 + x)⁻¹
 lemma stieltjesWeight_apply (x : ℝ≥0) : stieltjesWeight x = (1 + (x : ℝ))⁻¹ :=
   (rfl)
 
-/-- A measure `μ` with coefficients `a, b ≥ 0` represents `f` as a Stieltjes function if its
-standard weight is integrable and the Stieltjes formula holds on `(0, ∞)`. -/
+/-- A measure {lean}`μ` with coefficients $`a, b \ge 0` represents {lean}`f` as a Stieltjes function
+if its standard weight is integrable and the Stieltjes formula holds on $`(0, \infty)`. -/
 def RepresentsStieltjes (μ : Measure ℝ≥0) (a b : ℝ≥0) (f : ℝ → ℝ) : Prop :=
   μ {0} = 0 ∧ Integrable stieltjesWeight μ ∧
       ∀ t : ℝ, 0 < t → f t = (a : ℝ) / t + (b : ℝ) + ∫ x, (t + (x : ℝ))⁻¹ ∂μ
 
-/-- Characterization of `RepresentsStieltjes` without unfolding its body. -/
+/-- Characterization of {name}`RepresentsStieltjes` without unfolding its body. -/
 theorem representsStieltjes_iff {μ : Measure ℝ≥0} {a b : ℝ≥0} {f : ℝ → ℝ} :
     RepresentsStieltjes μ a b f ↔
       μ {0} = 0 ∧ Integrable stieltjesWeight μ ∧
@@ -84,7 +87,7 @@ theorem measurable_stieltjesWeight : Measurable stieltjesWeight := by
   rw [funext stieltjesWeight_apply]
   fun_prop
 
-/-- The standard Stieltjes weight is bounded by `1`, so it is integrable against every finite
+/-- The standard Stieltjes weight is bounded by $`1`, so it is integrable against every finite
 measure. -/
 theorem integrable_stieltjesWeight (μ : Measure ℝ≥0) [IsFiniteMeasure μ] :
     Integrable stieltjesWeight μ := by
@@ -102,8 +105,8 @@ theorem integrable_inv_add {μ : Measure ℝ≥0} (hμ : Integrable stieltjesWei
   nlinarith [mul_le_mul_of_nonneg_left (le_max_right 1 t⁻¹) ht.le,
     mul_le_mul_of_nonneg_left (le_max_left 1 t⁻¹) hx, mul_inv_cancel₀ ht.ne']
 
-/-- If the transform kernel `x ↦ t / (t + x)` is integrable for some `t > 0`, then so is the
-Stieltjes weight `x ↦ (1 + x)⁻¹`. -/
+/-- If the transform kernel $`x \mapsto t / (t + x)` is integrable for some $`t > 0`, then so is the
+Stieltjes weight $`x \mapsto (1 + x)^{-1}`. -/
 theorem integrable_stieltjesWeight_of_integrable_div {μ : Measure ℝ≥0} {t : ℝ} (ht : 0 < t)
     (h : Integrable (fun x : ℝ≥0 => t / (t + x)) μ) : Integrable stieltjesWeight μ := by
   refine (h.const_mul (max 1 t⁻¹)).mono' ?_ (ae_of_all _ fun x => ?_)
@@ -121,10 +124,11 @@ theorem integrable_stieltjesWeight_of_integrable_div {μ : Measure ℝ≥0} {t :
     refine div_nonneg ?_ (by positivity)
     nlinarith [mul_nonneg hx (sub_nonneg.2 hM2), mul_nonneg ht.le (sub_nonneg.2 hM1)]
 
-/-- If the Stieltjes transform of a measure on `ℝ≥0` satisfying the standard weighted
-integrability condition is bounded near `0⁺` by a function `g` tending to `c` there, then
-`∫ y, y⁻¹ ∂ν ≤ c`.  The bound is stated as a lower Lebesgue integral because `y ↦ y⁻¹` is
-unbounded, and the conclusion carries in particular the finiteness of that integral. -/
+/-- If the Stieltjes transform of a measure on $`\mathbb{R}\ge0` satisfying the standard weighted
+integrability condition is bounded near $`0^+` by a function {lean}`g` tending to {lean}`c` there,
+then {lean}`∫ y : ℝ≥0, (y : ℝ)⁻¹ ∂ν ≤ c`. The bound is stated as a lower Lebesgue integral because
+$`y \mapsto y^{-1}` is unbounded, and the conclusion carries in particular the finiteness of that
+integral. -/
 theorem lintegral_inv_le_of_eventually_integral_inv_add_le {ν : Measure ℝ≥0}
     (hν : Integrable stieltjesWeight ν) {g : ℝ → ℝ} {c : ℝ} (hg : Tendsto g (𝓝[>] 0) (𝓝 c))
     (h : ∀ᶠ t in 𝓝[>] 0, (∫ y : ℝ≥0, (t + (y : ℝ))⁻¹ ∂ν) ≤ g t) :
@@ -164,12 +168,13 @@ lemma eq_div_add_add_integral_inv_add (h : RepresentsStieltjes μ a b f) {t : �
     f t = (a : ℝ) / t + (b : ℝ) + ∫ x : ℝ≥0, (t + (x : ℝ))⁻¹ ∂μ :=
   h.2.2 t ht
 
-/-- A represented Stieltjes function is nonnegative on `(0, ∞)`. -/
+/-- A represented Stieltjes function is nonnegative on $`(0, \infty)`. -/
 lemma nonneg (h : RepresentsStieltjes μ a b f) {t : ℝ} (ht : 0 < t) : 0 ≤ f t := by
   rw [h.eq_div_add_add_integral_inv_add ht]
   positivity
 
-/-- A Stieltjes representation depends only on the represented function's values on `(0, ∞)`. -/
+/-- A Stieltjes representation depends only on the represented function's values on $`(0, \infty)`.
+-/
 lemma congr (h : RepresentsStieltjes μ a b f) (hfg : EqOn g f (Ioi 0)) :
     RepresentsStieltjes μ a b g := by
   refine ⟨h.measure_singleton_zero, h.integrable_weight, fun t ht => ?_⟩
@@ -201,7 +206,7 @@ lemma smul (h : RepresentsStieltjes μ a b f) {r : ℝ} (hr : 0 ≤ r) :
 end RepresentsStieltjes
 
 /-- A real function is a Stieltjes function if it has a standard Stieltjes representation on
-`(0, ∞)`. -/
+$`(0, \infty)`. -/
 def IsStieltjesFunction (f : ℝ → ℝ) : Prop :=
   ∃ a b : ℝ≥0, ∃ μ : Measure ℝ≥0, RepresentsStieltjes μ a b f
 
@@ -215,13 +220,13 @@ namespace IsStieltjesFunction
 
 variable {f g : ℝ → ℝ}
 
-/-- A Stieltjes function is nonnegative on `(0, ∞)`. -/
+/-- A Stieltjes function is nonnegative on $`(0, \infty)`. -/
 @[grind =>]
 lemma nonneg (hf : IsStieltjesFunction f) {t : ℝ} (ht : 0 < t) : 0 ≤ f t := by
   obtain ⟨a, b, μ, hμ⟩ := hf
   exact hμ.nonneg ht
 
-/-- The Stieltjes property depends only on values on `(0, ∞)`. -/
+/-- The Stieltjes property depends only on values on $`(0, \infty)`. -/
 lemma congr (hf : IsStieltjesFunction f) (hfg : EqOn g f (Ioi 0)) : IsStieltjesFunction g := by
   obtain ⟨a, b, μ, hμ⟩ := hf
   exact ⟨a, b, μ, hμ.congr hfg⟩
@@ -252,14 +257,15 @@ theorem isStieltjesFunction_const {b : ℝ} (hb : 0 ≤ b) :
 theorem isStieltjesFunction_zero : IsStieltjesFunction (fun _ : ℝ => 0) := by
   simpa using isStieltjesFunction_const le_rfl
 
-/-- The reciprocal `t ↦ t⁻¹` is Stieltjes; it is the singular coefficient with zero measure. -/
+/-- The reciprocal $`t \mapsto t^{-1}` is Stieltjes; it is the singular coefficient with zero
+measure. -/
 theorem isStieltjesFunction_inv : IsStieltjesFunction (fun t : ℝ => t⁻¹) := by
   refine ⟨1, 0, 0, ?_⟩
   refine ⟨by simp, integrable_zero_measure, fun t _ => ?_⟩
   simp [div_eq_mul_inv]
 
-/-- For `x ≥ 0`, the shifted reciprocal `t ↦ (t + x)⁻¹` is Stieltjes.  At `x = 0` it is the
-singular term; for `0 < x` it is represented by the Dirac mass at `x`. -/
+/-- For $`x \ge 0`, the shifted reciprocal $`t \mapsto (t + x)^{-1}` is Stieltjes. At $`x = 0` it is
+the singular term; for $`0 < x` it is represented by the Dirac mass at {lean}`x`. -/
 theorem isStieltjesFunction_inv_const_add {x : ℝ} (hx : 0 ≤ x) :
     IsStieltjesFunction (fun t : ℝ => (x + t)⁻¹) := by
   rcases hx.eq_or_lt with rfl | hxpos

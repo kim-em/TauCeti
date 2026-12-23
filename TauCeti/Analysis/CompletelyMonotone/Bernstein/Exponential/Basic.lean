@@ -8,53 +8,57 @@ module
 public import TauCeti.Analysis.CompletelyMonotone.Composition
 public import TauCeti.Analysis.CompletelyMonotone.Limits
 public import TauCeti.Analysis.SpecialFunctions.Exp.Recovery
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bernstein functions are the exponents of completely monotone semigroups
 
-`TauCeti.IsBernsteinFunction.isContinuousCompletelyMonotoneOnIoi_exp_neg_mul` produces, from a
-Bernstein function `f`, the completely monotone functions `t ↦ e^{-x f(t)}` for every `x ≥ 0` —
-the Laplace transforms of the subprobability convolution semigroup subordinate to `f`.  This
-file proves the converse, so that the two classes determine each other:
+{name}`TauCeti.IsBernsteinFunction.isContinuousCompletelyMonotoneOnIoi_exp_neg_mul` produces, from a
+Bernstein function $`f`, the completely monotone functions $`t \mapsto e^{-x f(t)}` for every
+$`x \ge 0` — the Laplace transforms of the subprobability convolution semigroup subordinate to $`f`.
+This file proves the converse, so that the two classes determine each other:
 
-**`f` is a Bernstein function if and only if `f` is nonnegative on `[0, ∞)` and, for every
-`x > 0`, `e^{-x f}` is continuous on `[0, ∞)` and completely monotone on `(0, ∞)`.**
+*$`f` is a Bernstein function if and only if $`f` is nonnegative on $`[0, \infty)` and, for every
+$`x > 0`, $`e^{-x f}` is continuous on $`[0, \infty)` and completely monotone on $`(0, \infty)`.*
 
 This is the standard correspondence between the two classes, and the form in which Bernstein
-functions enter probability theory: `e^{-x f}` completely monotone for all `x > 0` says exactly
-that `f` is the Laplace exponent of a possibly killed subordinator, the killing rate being
-`f 0`, which this library allows to be positive.
+functions enter probability theory: $`e^{-x f}` completely monotone for all $`x > 0` says exactly
+that $`f` is the Laplace exponent of a possibly killed subordinator, the killing rate being
+$`f(0)`, which this library allows to be positive.
 
-Quantifying over *all* `x > 0` is essential, and the proof shows why: differentiating
-`t ↦ e^{-x f(t)}` gives the exact identity
+Quantifying over _all_ $`x > 0` is essential, and the proof shows why: differentiating
+$`t \mapsto e^{-x f(t)}` gives the exact identity
 
-`- x⁻¹ · (e^{-x f})'(t) = f'(t) · e^{-x f(t)}`,
+$`- x^{-1} \cdot (e^{-x f})'(t) = f'(t) \cdot e^{-x f(t)}`,
 
-so the left-hand side is completely monotone by
-`TauCeti.IsCompletelyMonotoneOnIoi.neg_deriv`, and letting `x ↓ 0` along `x = 1 / (n + 1)` makes
-the right-hand side converge pointwise to `f'`.  Complete monotonicity survives that limit by
-`TauCeti.isCompletelyMonotoneOnIoi_of_tendsto`, which is the whole content: a single `x` says far
-less, since it constrains only one member of the family.
+so the left-hand side is completely monotone by {name}`TauCeti.IsCompletelyMonotoneOnIoi.neg_deriv`,
+and letting $`x \downarrow 0` along $`x = 1 / (n + 1)` makes the right-hand side converge pointwise
+to $`f'`. Complete monotonicity survives that limit by
+{name}`TauCeti.isCompletelyMonotoneOnIoi_of_tendsto`, which is the whole content: a single $`x` says
+far less, since it constrains only one member of the family.
 
-The remaining hypotheses of `TauCeti.IsBernsteinFunction` are recovered from the exponentials
-rather than assumed, through `TauCeti.contDiffOn_exp_const_mul_iff`: smoothness of `f`
-on `(0, ∞)` comes from that of `e^{-x f}`, and only right-continuity of `f` at `0` is left to
-hypothesize, the rest of its continuity on `[0, ∞)` following from the smoothness.
-Nonnegativity of `f` is genuinely independent — the constant `-1` has `e^{x}` for its
-exponentials, and constants are completely monotone.
+The remaining hypotheses of {name}`TauCeti.IsBernsteinFunction` are recovered from the exponentials
+rather than assumed, through {name}`TauCeti.contDiffOn_exp_const_mul_iff`: smoothness of $`f` on
+$`(0, \infty)` comes from that of $`e^{-x f}`, and only right-continuity of $`f` at $`0` is left to
+hypothesize, the rest of its continuity on $`[0, \infty)` following from the smoothness.
+Nonnegativity of $`f` is genuinely independent — the constant $`-1` has $`e^x` for its exponentials,
+and constants are completely monotone.
 
 ## Main declarations
 
-* `TauCeti.isCompletelyMonotoneOnIoi_deriv_mul_exp_neg_mul`: for `x > 0`, the function
-  `t ↦ f'(t) · e^{-x f(t)}` is completely monotone on `(0, ∞)` whenever `e^{-x f}` is.
-* `TauCeti.isBernsteinFunction_of_forall_isCompletelyMonotoneOnIoi_exp_neg_mul`: the converse
-  direction, that the family of exponentials forces `f` to be a Bernstein function.
-* `isBernsteinFunction_iff_nonneg_and_forall_isContinuousCompletelyMonotoneOnIoi_exp_neg_mul`: the
-  resulting characterization of Bernstein functions.
+* {forward}`TauCeti.isCompletelyMonotoneOnIoi_deriv_mul_exp_neg_mul`: for $`x > 0`, the function
+  $`t \mapsto f'(t) \cdot e^{-x f(t)}` is completely monotone on $`(0, \infty)` whenever $`e^{-x f}`
+  is.
+* {forward}`TauCeti.isBernsteinFunction_of_forall_isCompletelyMonotoneOnIoi_exp_neg_mul`: the
+  converse direction, that the family of exponentials forces $`f` to be a Bernstein function.
+* {forward (full := TauCeti.isBernsteinFunction_iff_nonneg_and_forall_isContinuousCompletelyMonotoneOnIoi_exp_neg_mul)}`isBernsteinFunction_iff_nonneg_and_forall_isContinuousCompletelyMonotoneOnIoi_exp_neg_mul`:
+  the resulting characterization of Bernstein functions.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_
   (de Gruyter, 2nd ed. 2012), Theorem 3.7.
 -/
 
@@ -67,9 +71,9 @@ namespace TauCeti
 
 variable {f : ℝ → ℝ}
 
-/-- The derivative of `f` weighted by an exponential.  If `e^{-x f}` is completely monotone on
-`(0, ∞)` for some `x > 0`, then so is `t ↦ f'(t) · e^{-x f(t)}`, because that function is
-`-x⁻¹` times the derivative of `e^{-x f}`. -/
+/-- The derivative of {lean}`f` weighted by an exponential. If $`e^{-x f}` is completely monotone on
+$`(0, \infty)` for some $`x > 0`, then so is $`t \mapsto f'(t) \cdot e^{-x f(t)}`, because that
+function is $`-x^{-1}` times the derivative of $`e^{-x f}`. -/
 theorem isCompletelyMonotoneOnIoi_deriv_mul_exp_neg_mul {x : ℝ} (hx : 0 < x)
     (h : IsCompletelyMonotoneOnIoi fun t => Real.exp (-x * f t)) :
     IsCompletelyMonotoneOnIoi fun t => deriv f t * Real.exp (-x * f t) := by
@@ -83,14 +87,14 @@ theorem isCompletelyMonotoneOnIoi_deriv_mul_exp_neg_mul {x : ℝ} (hx : 0 < x)
   rw [Pi.smul_apply, smul_eq_mul, hexp.deriv]
   field_simp
 
-/-- **The exponentials of a Bernstein function determine it.**  If `f` is nonnegative on `[0, ∞)`,
-right-continuous at `0`, and `e^{-x f}` is completely monotone on `(0, ∞)` for every `x > 0`,
-then `f` is a Bernstein function.
+/-- *The exponentials of a Bernstein function determine it.* If {lean}`f` is nonnegative on
+$`[0, \infty)`, right-continuous at $`0`, and $`e^{-x f}` is completely monotone on $`(0, \infty)`
+for every $`x > 0`, then {lean}`f` is a Bernstein function.
 
 This is the converse of
-`TauCeti.IsBernsteinFunction.isContinuousCompletelyMonotoneOnIoi_exp_neg_mul`; smoothness of `f`
-on `(0, ∞)` is not assumed, but deduced from the exponential at `x = 1`, and with it continuity
-of `f` away from the endpoint. -/
+{name}`TauCeti.IsBernsteinFunction.isContinuousCompletelyMonotoneOnIoi_exp_neg_mul`; smoothness of
+{lean}`f` on $`(0, \infty)` is not assumed, but deduced from the exponential at $`x = 1`, and with
+it continuity of {lean}`f` away from the endpoint. -/
 theorem isBernsteinFunction_of_forall_isCompletelyMonotoneOnIoi_exp_neg_mul
     (hzero : ContinuousWithinAt f (Ici 0) 0) (hnonneg : ∀ t : ℝ, 0 ≤ t → 0 ≤ f t)
     (h : ∀ x : ℝ, 0 < x → IsCompletelyMonotoneOnIoi fun t => Real.exp (-x * f t)) :
@@ -111,12 +115,12 @@ theorem isBernsteinFunction_of_forall_isCompletelyMonotoneOnIoi_exp_neg_mul
   have hc : Continuous fun y : ℝ => deriv f u * Real.exp (-y * f u) := by fun_prop
   simpa [Function.comp_def] using (hc.tendsto 0).comp tendsto_one_div_add_atTop_nhds_zero_nat
 
-/-- **The characterization of Bernstein functions by complete monotonicity of their
-exponentials.**  A function is a Bernstein function exactly when it is nonnegative on `[0, ∞)` and
-each `e^{-x f}`, `x > 0`, is completely monotone on `(0, ∞)` and continuous on `[0, ∞)`.
+/-- *The characterization of Bernstein functions by complete monotonicity of their exponentials.* A
+function is a Bernstein function exactly when it is nonnegative on $`[0, \infty)` and each
+$`e^{-x f}`, $`x > 0`, is completely monotone on $`(0, \infty)` and continuous on $`[0, \infty)`.
 
-Continuity of `f` itself is not part of the right-hand side: it is recovered from continuity of
-one exponential.  Nonnegativity is not: the constant `-1` satisfies every other clause. -/
+Continuity of {lean}`f` itself is not part of the right-hand side: it is recovered from continuity
+of one exponential. Nonnegativity is not: the constant $`-1` satisfies every other clause. -/
 theorem isBernsteinFunction_iff_nonneg_and_forall_isContinuousCompletelyMonotoneOnIoi_exp_neg_mul :
     IsBernsteinFunction f ↔
       (∀ t : ℝ, 0 ≤ t → 0 ≤ f t) ∧

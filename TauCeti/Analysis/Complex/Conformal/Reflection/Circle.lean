@@ -6,3 +6,5 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Complex.Conformal.Reflection.Circle.Principle
+
+set_option doc.verso true

@@ -14,22 +14,29 @@ import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.FDeriv.Det.Basic
 import TauCeti.Analysis.Complex.SmoothExtension
 import TauCeti.LinearAlgebra.Complex.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of a compactly supported amplitude through a holomorphic chart
 
-`TauCeti.exists_bounded_transported_amplitude` changes variables in an oscillatory integral along
-a normalized holomorphic chart `e` of `ℂⁿ`, such as the inverse chart produced by
-`TauCeti.exists_bounded_analytic_inverse_chart`. An amplitude `a` supported in
-`closedBall 0 (ρ / 32)` is replaced by `b = χ • (J • a ∘ ψ)`, where `ψ` is a smooth extension of
-`e.symm` with uniformly bounded derivatives, `J` is its real Jacobian determinant and `χ` is a
-cutoff. Then `∫ p • a = ∫ q • b` whenever `p = q ∘ e` on the source of `e`. The new amplitude has
-`b 0 = a 0`, support in `closedBall 0 (ρ / 8)` and derivatives bounded by `C * S`, uniformly in
-the chart and the amplitude. On the target, the real Jacobian of the holomorphic map `e.symm` is
-the squared modulus of its complex determinant, so no absolute value is needed.
+{forward}`TauCeti.exists_bounded_transported_amplitude` changes variables in an oscillatory integral
+along a normalized holomorphic chart $`e` of $`\mathbb{C}^n`, such as the inverse chart produced by
+{name (scope := "TauCeti.Analysis.Calculus.InverseFunctionTheorem.Holomorphic")}`TauCeti.exists_bounded_analytic_inverse_chart`.
+An amplitude $`a` supported in $`\operatorname{closedBall}(0, \rho / 32)` is replaced by
+$`b = \chi \cdot (J \cdot a \circ \psi)`, where $`\psi` is a smooth extension of $`e^{-1}` with
+uniformly bounded derivatives, $`J` is its real Jacobian determinant and $`\chi` is a cutoff. Then
+$`\int p \cdot a = \int q \cdot b` whenever $`p = q \circ e` on the source of $`e`. The new
+amplitude has $`b(0) = a(0)`, support in $`\operatorname{closedBall}(0, \rho / 8)` and derivatives
+bounded by $`C \cdot S`, uniformly in the chart and the amplitude. On the target, the real Jacobian
+of the holomorphic map $`e^{-1}` is the squared modulus of its complex determinant, so no absolute
+value is needed.
 
-In the holomorphic stationary-phase theorem `TauCeti.stationaryPhase_leadingTerm`, this moves the
-part of the amplitude near the critical point into the Morse coordinates of the phase.
+In the holomorphic stationary-phase theorem
+{name (scope := "TauCeti.Analysis.Fourier.StationaryPhase.LeadingTerm")}`TauCeti.stationaryPhase_leadingTerm`,
+this moves the part of the amplitude near the critical point into the Morse coordinates of the
+phase.
 -/
 
 public section

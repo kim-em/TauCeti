@@ -12,62 +12,77 @@ import TauCeti.Analysis.Complex.Wirtinger.HalfPlaneAdjoint.Basic
 import TauCeti.Analysis.Complex.Wirtinger.HalfPlaneAdjoint.Dual
 import TauCeti.Analysis.Distribution.TestFunction.Inner
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak solutions of real Cauchy–Riemann equations on half-discs with a boundary condition
 
-Let `Ω ⊆ ℂ` be open, write `z = s + i t`, and consider the part `Ω ∩ {0 ≤ t}` of `Ω` in the
-closed upper half-plane. Let `V` be a real inner product space, `Λ ⊆ V` a real subspace (the
-space of boundary values of the test functions, `ℝⁿ ⊆ ℂⁿ` in the local model of a totally real
-boundary condition) and `J, S : ℂ → (V →L[ℝ] V)` coefficient fields, with `DJ` standing for the
-(weak) derivative of `J`. This file defines the weak form of `∂_s ξ + J ∂_t ξ + S ξ = η` on
-`Ω ∩ {0 < t}` with the boundary condition carried by `Λ`,
-`TauCeti.IsWeakCRSolutionHalf q Ω Λ J DJ S ξ η`: `ξ` is locally `L^q` and `η` locally
-integrable on `Ω ∩ {0 ≤ t}`, and for every test function `φ ∈ 𝓓(Ω, V)` with `φ(s) ∈ Λ` for real
-`s` the pairing `⟪D* φ, ξ⟫` is integrable on `{0 < t}` with
+Let $`\Omega \subseteq \mathbb{C}` be open, write $`z = s + i t`, and consider the part
+$`\Omega \cap \{0 \le t\}` of $`\Omega` in the closed upper half-plane. Let $`V` be a real inner
+product space, $`\Lambda \subseteq V` a real subspace (the space of boundary values of the test
+functions, $`\mathbb{R}^n \subseteq \mathbb{C}^n` in the local model of a totally real boundary
+condition) and $`J, S` (maps from $`\mathbb{C}` to continuous $`\mathbb{R}`-linear endomorphisms of
+$`V`) coefficient fields, with $`DJ` standing for the (weak) derivative of $`J`. This file defines
+the weak form of $`\partial_s \xi + J \partial_t \xi + S \xi = \eta` on $`\Omega \cap \{0 < t\}`
+with the boundary condition carried by $`\Lambda`, {forward}`TauCeti.IsWeakCRSolutionHalf` applied
+to q, Ω, Λ, J, DJ, S, ξ, η: $`\xi` is locally $`L^q` and $`\eta` locally integrable on
+$`\Omega \cap \{0 \le t\}`, and for every test function $`\varphi \in \mathcal{D}(\Omega, V)` with
+$`\varphi(s) \in \Lambda` for real $`s` the pairing $`\langle D^* \varphi, \xi \rangle` is
+integrable on $`\{0 < t\}` with
 
-`∫_{0 < t} ⟪D* φ, ξ⟫ = ∫_{0 < t} ⟪φ, η⟫`,
+$`\int_{0 < t} \langle D^* \varphi, \xi \rangle = \int_{0 < t} \langle \varphi, \eta \rangle`,
 
-where `D* φ = -∂_s φ - Jᵀ ∂_t φ - (∂_t J)ᵀ φ + Sᵀ φ` is `TauCeti.crFormalAdjoint J DJ S`. The test
-functions are compactly supported in `Ω` but are not required to vanish on `ℝ`; only their values
-there are restricted. This is McDuff–Salamon's weak equation (B.4.3), with the zeroth-order term
-added, in the normalization of the interior weak equation `TauCeti.IsWeakCRSolution`.
+where
+$`D^* \varphi = -\partial_s \varphi - J^T \partial_t \varphi - (\partial_t J)^T \varphi + S^T \varphi`
+is {name}`TauCeti.crFormalAdjoint` applied to J, DJ and S. The test functions are compactly
+supported in $`\Omega` but are not required to vanish on $`\mathbb{R}`; only their values there are
+restricted. This is McDuff–Salamon's weak equation (B.4.3), with the zeroth-order term added, in the
+normalization of the interior weak equation {name}`TauCeti.IsWeakCRSolution`.
 
-No condition on `ξ` along `ℝ` is part of the definition. By Green's formula the boundary term of
-a classical solution is `∫_ℝ ⟪φ(s), J(s) ξ(s)⟫ ds`, so restricting the test functions to
-`φ(s) ∈ Λ` weakly imposes `⟪Λ, J(s) ξ(s)⟫ = 0`, that is `J(s) ξ(s) ∈ Λᗮ`. This is the boundary
-condition `ξ(s) ∈ Λ` exactly when `J(s)⁻¹ Λᗮ = Λ`, for instance when `J(s)` is invertible and
-`V = Λ ⊕ J(s) Λ` is an orthogonal decomposition, as for `J(s) = i` and `Λ = ℝⁿ ⊆ ℂⁿ` (the case of
-McDuff–Salamon and of the Checks below). For general `(J, Λ)` the two conditions differ: `Λ = ⊥`
-imposes nothing.
+No condition on $`\xi` along $`\mathbb{R}` is part of the definition. By Green's formula the
+boundary term of a classical solution is
+$`\int_{\mathbb{R}} \langle \varphi(s), J(s) \xi(s) \rangle \, ds`, so restricting the test
+functions to $`\varphi(s) \in \Lambda` weakly imposes $`\langle \Lambda, J(s) \xi(s) \rangle = 0`,
+that is $`J(s) \xi(s) \in \Lambda^\perp`. This is the boundary condition $`\xi(s) \in \Lambda`
+exactly when $`J(s)^{-1} \Lambda^\perp = \Lambda`, for instance when $`J(s)` is invertible and
+$`V = \Lambda \oplus J(s) \Lambda` is an orthogonal decomposition, as for $`J(s) = i` and
+$`\Lambda = \mathbb{R}^n \subseteq \mathbb{C}^n` (the case of McDuff–Salamon and of the Checks
+below). For general $`(J, \Lambda)` the two conditions differ: $`\Lambda = \bot` imposes nothing.
 
 ## Main results
 
-* Linearity in `(ξ, η)` (`TauCeti.IsWeakCRSolutionHalf.add`, `.const_smul`, `.neg`, `.sub`,
-  `TauCeti.isWeakCRSolutionHalf_zero`), restriction to open sets with smaller part in
-  `{0 ≤ t}` (`TauCeti.IsWeakCRSolutionHalf.mono`), lowering the exponent
-  (`TauCeti.IsWeakCRSolutionHalf.mono_exponent`) and invariance under changes of the data on
-  null subsets of `Ω ∩ {0 ≤ t}` (`TauCeti.isWeakCRSolutionHalf_congr_ae`).
-* `TauCeti.IsWeakCRSolutionHalf.isWeakCRSolution`: a weak solution up to the boundary is a weak
-  solution of the interior equation on the open upper part `Ω ∩ {0 < t}`.
-* `TauCeti.isWeakCRSolutionHalf_of_contDiffOn`: for `C¹` coefficients `J` with `DJ = fderiv ℝ J`
-  and continuous `S`, a `C¹` field `ξ` solving the equation classically on `Ω ∩ {0 < t}`, with
-  `⟪Λ, J(s) ξ(s)⟫ = 0` for real `s ∈ Ω`, is a weak solution;
-  `TauCeti.isWeakCRSolutionHalf_of_contDiffOn_of_mem` is the case `ξ(s) ∈ Λ`, `⟪Λ, J(s) Λ⟫ = 0`.
-  Conversely (`TauCeti.isWeakCRSolutionHalf_iff_of_contDiffOn`), for finite-dimensional `V` and
-  `η` continuous on `Ω ∩ {0 < t}`, a `C¹` weak solution solves the equation classically on
-  `Ω ∩ {0 < t}` and satisfies `J(s) ξ(s) ∈ Λᗮ` on `ℝ ∩ Ω`.
-* Checks for `V = ℂ`, `J = i`, `S = 0`, `Λ = ℝ` on any open `Ω` (meeting `ℝ` for the negative
-  checks): `ξ = z` is a weak solution of the homogeneous
-  equation (`TauCeti.isWeakCRSolutionHalf_id`); the constant `ξ = i`, which solves the equation
-  in the interior but violates the boundary condition, is not
-  (`TauCeti.not_isWeakCRSolutionHalf_const_I`); and without the restriction on the boundary
-  values of the test functions even the constant `ξ = 1` would fail
-  (`TauCeti.exists_setIntegral_inner_crFormalAdjoint_one_ne_zero`).
+* Linearity in $`(\xi, \eta)` ({forward}`TauCeti.IsWeakCRSolutionHalf.add`,
+  {forward}`TauCeti.IsWeakCRSolutionHalf.const_smul`, {forward}`TauCeti.IsWeakCRSolutionHalf.neg`,
+  {forward}`TauCeti.IsWeakCRSolutionHalf.sub`, {forward}`TauCeti.isWeakCRSolutionHalf_zero`),
+  restriction to open sets with smaller part in $`\{0 \le t\}`
+  ({forward}`TauCeti.IsWeakCRSolutionHalf.mono`), lowering the exponent
+  ({forward}`TauCeti.IsWeakCRSolutionHalf.mono_exponent`) and invariance under changes of the data
+  on null subsets of $`\Omega \cap \{0 \le t\}` ({forward}`TauCeti.isWeakCRSolutionHalf_congr_ae`).
+* {forward}`TauCeti.IsWeakCRSolutionHalf.isWeakCRSolution`: a weak solution up to the boundary is a
+  weak solution of the interior equation on the open upper part $`\Omega \cap \{0 < t\}`.
+* {forward}`TauCeti.isWeakCRSolutionHalf_of_contDiffOn`: for $`C^1` coefficients $`J` with
+  $`DJ = \operatorname{fderiv}(\mathbb{R}, J)` and continuous $`S`, a $`C^1` field $`\xi` solving
+  the equation classically on $`\Omega \cap \{0 < t\}`, with
+  $`\langle \Lambda, J(s) \xi(s) \rangle = 0` for real $`s \in \Omega`, is a weak solution;
+  {forward}`TauCeti.isWeakCRSolutionHalf_of_contDiffOn_of_mem` is the case $`\xi(s) \in \Lambda`,
+  $`\langle \Lambda, J(s) \Lambda \rangle = 0`. Conversely
+  ({forward}`TauCeti.isWeakCRSolutionHalf_iff_of_contDiffOn`), for finite-dimensional $`V` and
+  $`\eta` continuous on $`\Omega \cap \{0 < t\}`, a $`C^1` weak solution solves the equation
+  classically on $`\Omega \cap \{0 < t\}` and satisfies $`J(s) \xi(s) \in \Lambda^\perp` on
+  $`\mathbb{R} \cap \Omega`.
+* Checks for $`V = \mathbb{C}`, $`J = i`, $`S = 0`, $`\Lambda = \mathbb{R}` on any open $`\Omega`
+  (meeting $`\mathbb{R}` for the negative checks): $`\xi = z` is a weak solution of the homogeneous
+  equation ({forward}`TauCeti.isWeakCRSolutionHalf_id`); the constant $`\xi = i`, which solves the
+  equation in the interior but violates the boundary condition, is not
+  ({forward}`TauCeti.not_isWeakCRSolutionHalf_const_I`); and without the restriction on the boundary
+  values of the test functions even the constant $`\xi = 1` would fail
+  ({forward}`TauCeti.exists_setIntegral_inner_crFormalAdjoint_one_ne_zero`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4, equation (B.4.3) and Lemma B.4.6.
 -/
 
@@ -82,21 +97,24 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteS
   {Ω Ω' : Opens ℂ} {Λ : Submodule ℝ V} {q r : ℝ≥0∞}
   {J J' S S' : ℂ → V →L[ℝ] V} {DJ DJ' : ℂ → ℂ →L[ℝ] V →L[ℝ] V} {ξ ξ' η η' : ℂ → V}
 
-/-- `IsWeakCRSolutionHalf q Ω Λ J DJ S ξ η` says that `ξ` is a **weak solution up to the real
-axis** of `∂_s ξ + J ∂_t ξ + S ξ = η` on `Ω ∩ {0 ≤ t}`, with `DJ` standing for the weak
-derivative of `J` and `Λ` the subspace of admissible boundary values of the test functions: `ξ` is
-locally `L^q` and `η` is locally integrable on `Ω ∩ {0 ≤ t}`, and for every test function
-`φ ∈ 𝓓(Ω, V)` taking values in `Λ` on `ℝ` the pairing `⟪D* φ, ξ⟫` is integrable on the upper
-half-plane with
+/-- {lean}`IsWeakCRSolutionHalf q Ω Λ J DJ S ξ η` says that {lean}`ξ` is a *weak solution up to the
+real axis* of $`\partial_s \xi + J \partial_t \xi + S \xi = \eta` on $`\Omega \cap \{0 \le t\}`,
+with {lean}`DJ` standing for the weak derivative of {lean}`J` and {lean}`Λ` the subspace of
+admissible boundary values of the test functions: {lean}`ξ` is locally $`L^q` and {lean}`η` is
+locally integrable on $`\Omega \cap \{0 \le t\}`, and for every test function
+$`\varphi \in \mathcal{D}(\Omega, V)` taking values in {lean}`Λ` on $`\mathbb{R}` the pairing
+$`\langle D^* \varphi, \xi \rangle` is integrable on the upper half-plane with
 
-`∫_{0 < t} ⟪D* φ, ξ⟫ = ∫_{0 < t} ⟪φ, η⟫`,
+$`\int_{0 < t} \langle D^* \varphi, \xi \rangle = \int_{0 < t} \langle \varphi, \eta \rangle`,
 
-where `D*` is `TauCeti.crFormalAdjoint J DJ S`. The test functions need not vanish on `ℝ`. Through
-the boundary term `∫_ℝ ⟪φ(s), J(s) ξ(s)⟫ ds` of Green's formula this weakly imposes
-`⟪Λ, J(s) ξ(s)⟫ = 0` on `ℝ ∩ Ω`, which is the boundary condition `ξ(s) ∈ Λ` when
-`J(s)⁻¹ Λᗮ = Λ` (for instance `J(s) = i` and `Λ = ℝⁿ ⊆ ℂⁿ`). As for
-`TauCeti.IsWeakCRSolution`, the integrability is part of the definition and the coefficients are
-unconstrained. -/
+where $`D^*` is {lean}`TauCeti.crFormalAdjoint J DJ S`. The test functions need not vanish on
+$`\mathbb{R}`. Through the boundary term
+$`\int_{\mathbb{R}} \langle \varphi(s), J(s) \xi(s) \rangle \, ds` of Green's formula this weakly
+imposes $`\langle \Lambda, J(s) \xi(s) \rangle = 0` on $`\mathbb{R} \cap \Omega`, which is the
+boundary condition $`\xi(s) \in \Lambda` when $`J(s)^{-1} \Lambda^\perp = \Lambda` (for instance
+$`J(s) = i` and $`\Lambda = \mathbb{R}^n \subseteq \mathbb{C}^n`). As for
+{name}`TauCeti.IsWeakCRSolution`, the integrability is part of the definition and the coefficients
+are unconstrained. -/
 def IsWeakCRSolutionHalf (q : ℝ≥0∞) (Ω : Opens ℂ) (Λ : Submodule ℝ V) (J : ℂ → V →L[ℝ] V)
     (DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V) (S : ℂ → V →L[ℝ] V) (ξ η : ℂ → V) : Prop :=
   MemLpLoc q ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) ξ ∧
@@ -106,7 +124,7 @@ def IsWeakCRSolutionHalf (q : ℝ≥0∞) (Ω : Opens ℂ) (Λ : Submodule ℝ V
         ∫ z in {z : ℂ | 0 < z.im}, ⟪crFormalAdjoint J DJ S φ z, ξ z⟫_ℝ =
           ∫ z in {z : ℂ | 0 < z.im}, ⟪(φ : ℂ → V) z, η z⟫_ℝ
 
-/-- The constructor-and-eliminator form of `TauCeti.IsWeakCRSolutionHalf`. -/
+/-- The constructor-and-eliminator form of {name}`TauCeti.IsWeakCRSolutionHalf`. -/
 theorem isWeakCRSolutionHalf_iff : IsWeakCRSolutionHalf q Ω Λ J DJ S ξ η ↔
     MemLpLoc q ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) ξ ∧
       LocallyIntegrableOn η ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) ∧
@@ -118,7 +136,7 @@ theorem isWeakCRSolutionHalf_iff : IsWeakCRSolutionHalf q Ω Λ J DJ S ξ η ↔
 
 namespace IsWeakCRSolutionHalf
 
-/-- A weak solution up to the boundary is locally `L^q` up to the boundary. -/
+/-- A weak solution up to the boundary is locally $`L^q` up to the boundary. -/
 theorem memLpLoc (h : IsWeakCRSolutionHalf q Ω Λ J DJ S ξ η) :
     MemLpLoc q ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) ξ := h.1
 
@@ -148,9 +166,10 @@ theorem setIntegral_inner_crFormalAdjoint (h : IsWeakCRSolutionHalf q Ω Λ J DJ
       ∫ z in {z : ℂ | 0 < z.im}, ⟪(φ : ℂ → V) z, η z⟫_ℝ :=
   (h.2.2 φ hφ).2
 
-/-- A weak solution on `Ω` is a weak solution on every open set `Ω'` whose part in the closed
-upper half-plane lies in that of `Ω`, with the same boundary condition: a test function on `Ω'`
-agrees near `{0 ≤ t}` with its product by a cutoff, which is a test function on `Ω`. -/
+/-- A weak solution on {lean}`Ω` is a weak solution on every open set {lean}`Ω'` whose part in the
+closed upper half-plane lies in that of {lean}`Ω`, with the same boundary condition: a test function
+on {lean}`Ω'` agrees near $`\{0 \le t\}` with its product by a cutoff, which is a test function on
+{lean}`Ω`. -/
 theorem mono (h : IsWeakCRSolutionHalf q Ω Λ J DJ S ξ η)
     (hΩ : (Ω' : Set ℂ) ∩ {z | 0 ≤ z.im} ⊆ (Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) :
     IsWeakCRSolutionHalf q Ω' Λ J DJ S ξ η := by
@@ -178,12 +197,12 @@ theorem mono (h : IsWeakCRSolutionHalf q Ω Λ J DJ S ξ η)
     rwa [setIntegral_congr_fun hH fun z hz => hadj hz,
       setIntegral_congr_fun hH fun z hz => hrhs hz] at heq⟩
 
-/-- A weak solution for the exponent `q` is a weak solution for every smaller exponent. -/
+/-- A weak solution for the exponent {lean}`q` is a weak solution for every smaller exponent. -/
 theorem mono_exponent (h : IsWeakCRSolutionHalf q Ω Λ J DJ S ξ η) (hrq : r ≤ q) :
     IsWeakCRSolutionHalf r Ω Λ J DJ S ξ η :=
   ⟨h.memLpLoc.mono_exponent hrq, h.locallyIntegrableOn, h.2.2⟩
 
-/-- The weak equation up to the boundary is homogeneous in `(ξ, η)`. -/
+/-- The weak equation up to the boundary is homogeneous in $`(\xi, \eta)`. -/
 theorem const_smul (h : IsWeakCRSolutionHalf q Ω Λ J DJ S ξ η) (c : ℝ) :
     IsWeakCRSolutionHalf q Ω Λ J DJ S (c • ξ) (c • η) := by
   refine ⟨h.memLpLoc.const_smul c, h.locallyIntegrableOn.smul c, fun φ hφ => ⟨?_, ?_⟩⟩
@@ -192,12 +211,12 @@ theorem const_smul (h : IsWeakCRSolutionHalf q Ω Λ J DJ S ξ η) (c : ℝ) :
   · simp only [Pi.smul_apply, inner_smul_right, integral_const_mul,
       h.setIntegral_inner_crFormalAdjoint φ hφ]
 
-/-- The weak equation up to the boundary is compatible with negation of `(ξ, η)`. -/
+/-- The weak equation up to the boundary is compatible with negation of $`(\xi, \eta)`. -/
 theorem neg (h : IsWeakCRSolutionHalf q Ω Λ J DJ S ξ η) :
     IsWeakCRSolutionHalf q Ω Λ J DJ S (-ξ) (-η) := by
   simpa using h.const_smul (-1)
 
-/-- The weak equation up to the boundary is additive in `(ξ, η)`. -/
+/-- The weak equation up to the boundary is additive in $`(\xi, \eta)`. -/
 theorem add (h : IsWeakCRSolutionHalf q Ω Λ J DJ S ξ η)
     (h' : IsWeakCRSolutionHalf q Ω Λ J DJ S ξ' η') :
     IsWeakCRSolutionHalf q Ω Λ J DJ S (ξ + ξ') (η + η') := by
@@ -212,15 +231,16 @@ theorem add (h : IsWeakCRSolutionHalf q Ω Λ J DJ S ξ η)
       integral_add (h.integrableOn_inner φ) (h'.integrableOn_inner φ),
       h.setIntegral_inner_crFormalAdjoint φ hφ, h'.setIntegral_inner_crFormalAdjoint φ hφ]
 
-/-- The weak equation up to the boundary is compatible with subtraction of `(ξ, η)`. -/
+/-- The weak equation up to the boundary is compatible with subtraction of $`(\xi, \eta)`. -/
 theorem sub (h : IsWeakCRSolutionHalf q Ω Λ J DJ S ξ η)
     (h' : IsWeakCRSolutionHalf q Ω Λ J DJ S ξ' η') :
     IsWeakCRSolutionHalf q Ω Λ J DJ S (ξ - ξ') (η - η') := by
   simpa [sub_eq_add_neg] using h.add h'.neg
 
-/-- **Restriction to the interior.** A weak solution up to the boundary is a weak solution of the
-interior equation `TauCeti.IsWeakCRSolution` on the open upper part `Ω ∩ {0 < t}`: a test
-function supported there vanishes on `ℝ`, so it is admissible for every boundary condition. -/
+/-- *Restriction to the interior.* A weak solution up to the boundary is a weak solution of the
+interior equation {name}`TauCeti.IsWeakCRSolution` on the open upper part $`\Omega \cap \{0 < t\}`:
+a test function supported there vanishes on $`\mathbb{R}`, so it is admissible for every boundary
+condition. -/
 theorem isWeakCRSolution (h : IsWeakCRSolutionHalf q Ω Λ J DJ S ξ η) :
     IsWeakCRSolution q Ω.upperHalf J DJ S ξ η := by
   have hsub : (Ω.upperHalf : Set ℂ) ⊆ (Ω : Set ℂ) ∩ {z | 0 ≤ z.im} :=
@@ -251,13 +271,14 @@ theorem isWeakCRSolution (h : IsWeakCRSolutionHalf q Ω Λ J DJ S ξ η) :
 
 end IsWeakCRSolutionHalf
 
-/-- `ξ = 0` is a weak solution of the homogeneous equation for every boundary condition. -/
+/-- $`\xi = 0` is a weak solution of the homogeneous equation for every boundary condition. -/
 @[simp]
 theorem isWeakCRSolutionHalf_zero : IsWeakCRSolutionHalf q Ω Λ J DJ S 0 0 :=
   ⟨memLpLoc_zero, locallyIntegrableOn_zero, fun φ _ => by simp⟩
 
-/-- Replacing the coefficients, the solution or the right-hand side by functions agreeing with
-them almost everywhere on `Ω ∩ {0 ≤ t}` does not change the weak equation up to the boundary. -/
+/-- Replacing the coefficients, the solution or the right-hand side by functions agreeing with them
+almost everywhere on $`\Omega \cap \{0 \le t\}` does not change the weak equation up to the
+boundary. -/
 theorem isWeakCRSolutionHalf_congr_ae
     (hJ : J =ᵐ[volume.restrict ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im})] J')
     (hDJ : DJ =ᵐ[volume.restrict ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im})] DJ')
@@ -290,12 +311,14 @@ theorem isWeakCRSolutionHalf_congr_ae
 
 /-! ### Classical solutions -/
 
-/-- **Classical solutions are weak solutions up to the boundary.** Let `J` be `C¹` on `Ω`, with
-`DJ = fderiv ℝ J`, and `S` continuous on `Ω`. If `ξ` is `C¹` on `Ω`, solves
-`∂_s ξ + J ∂_t ξ + S ξ = η` on `Ω ∩ {0 < t}`, and `⟪Λ, J(s) ξ(s)⟫ = 0` on `ℝ ∩ Ω`, then `ξ` is a
-weak solution up to the boundary for every exponent `q`: the boundary term
-`∫_ℝ ⟪φ(s), J(s) ξ(s)⟫ ds` of Green's formula vanishes because the admissible test functions
-take values in `Λ` on `ℝ`. -/
+/-- *Classical solutions are weak solutions up to the boundary.* Let {lean}`J` be $`C^1` on
+{lean}`Ω`, with $`DJ = \operatorname{fderiv}(\mathbb{R}, J)`, and {lean}`S` continuous on {lean}`Ω`.
+If {lean}`ξ` is $`C^1` on {lean}`Ω`, solves $`\partial_s \xi + J \partial_t \xi + S \xi = \eta` on
+$`\Omega \cap \{0 < t\}`, and $`\langle \Lambda, J(s) \xi(s) \rangle = 0` on
+$`\mathbb{R} \cap \Omega`, then {lean}`ξ` is a weak solution up to the boundary for every exponent
+{lean}`q`: the boundary term $`\int_{\mathbb{R}} \langle \varphi(s), J(s) \xi(s) \rangle \, ds` of
+Green's formula vanishes because the admissible test functions take values in {lean}`Λ` on
+$`\mathbb{R}`. -/
 theorem isWeakCRSolutionHalf_of_contDiffOn (hJ : ContDiffOn ℝ 1 J Ω) (hS : ContinuousOn S Ω)
     (hξ : ContDiffOn ℝ 1 ξ Ω)
     (hη : ∀ z ∈ Ω.upperHalf, fderiv ℝ ξ z 1 + J z (fderiv ℝ ξ z I) + S z (ξ z) = η z)
@@ -328,8 +351,9 @@ theorem isWeakCRSolutionHalf_of_contDiffOn (hJ : ContDiffOn ℝ 1 J Ω) (hS : Co
   · simp only [← hη z (Opens.mem_upperHalf.2 ⟨hzΩ, hz⟩)]
   · simp [image_eq_zero_of_notMem_tsupport fun h => hzΩ (φ.tsupport_subset h)]
 
-/-- **Classical solutions are weak solutions up to the boundary**, for the boundary condition
-`ξ(s) ∈ Λ` on `ℝ ∩ Ω` and coefficients with `⟪Λ, J(s) Λ⟫ = 0` there. -/
+/-- *Classical solutions are weak solutions up to the boundary*, for the boundary condition
+$`\xi(s) \in \Lambda` on $`\mathbb{R} \cap \Omega` and coefficients with
+$`\langle \Lambda, J(s) \Lambda \rangle = 0` there. -/
 theorem isWeakCRSolutionHalf_of_contDiffOn_of_mem (hJ : ContDiffOn ℝ 1 J Ω)
     (hS : ContinuousOn S Ω) (hξ : ContDiffOn ℝ 1 ξ Ω)
     (hη : ∀ z ∈ Ω.upperHalf, fderiv ℝ ξ z 1 + J z (fderiv ℝ ξ z I) + S z (ξ z) = η z)
@@ -338,12 +362,14 @@ theorem isWeakCRSolutionHalf_of_contDiffOn_of_mem (hJ : ContDiffOn ℝ 1 J Ω)
     IsWeakCRSolutionHalf q Ω Λ J (fderiv ℝ J) S ξ η :=
   isWeakCRSolutionHalf_of_contDiffOn hJ hS hξ hη fun s hs v hv => hJΛ s hs v hv _ (hξΛ s hs)
 
-/-- **Classical solutions up to the boundary.** For `C¹` coefficients `J` on `Ω`, with
-`DJ = fderiv ℝ J`, continuous `S`, a `C¹` field `ξ` and a right-hand side `η` continuous on
-`Ω ∩ {0 < t}`, the weak equation up to the boundary is the classical equation
-`∂_s ξ + J ∂_t ξ + S ξ = η` on `Ω ∩ {0 < t}` together with the boundary condition
-`⟪Λ, J(s) ξ(s)⟫ = 0`, that is `J(s) ξ(s) ∈ Λᗮ`, on `ℝ ∩ Ω`, for every exponent `q`. The boundary
-condition is recovered by testing against bumps `ψ • v` with `v ∈ Λ`. -/
+/-- *Classical solutions up to the boundary.* For $`C^1` coefficients {lean}`J` on {lean}`Ω`, with
+$`DJ = \operatorname{fderiv}(\mathbb{R}, J)`, continuous {lean}`S`, a $`C^1` field {lean}`ξ` and a
+right-hand side {lean}`η` continuous on $`\Omega \cap \{0 < t\}`, the weak equation up to the
+boundary is the classical equation $`\partial_s \xi + J \partial_t \xi + S \xi = \eta` on
+$`\Omega \cap \{0 < t\}` together with the boundary condition
+$`\langle \Lambda, J(s) \xi(s) \rangle = 0`, that is $`J(s) \xi(s) \in \Lambda^\perp`, on
+$`\mathbb{R} \cap \Omega`, for every exponent {lean}`q`. The boundary condition is recovered by
+testing against bumps $`\psi \cdot v` with $`v \in \Lambda`. -/
 theorem isWeakCRSolutionHalf_iff_of_contDiffOn [FiniteDimensional ℝ V] (hJ : ContDiffOn ℝ 1 J Ω)
     (hS : ContinuousOn S Ω) (hξ : ContDiffOn ℝ 1 ξ Ω) (hη : ContinuousOn η Ω.upperHalf) :
     IsWeakCRSolutionHalf q Ω Λ J (fderiv ℝ J) S ξ η ↔
@@ -379,11 +405,11 @@ theorem isWeakCRSolutionHalf_iff_of_contDiffOn [FiniteDimensional ℝ V] (hJ : C
   refine (integral_congr_ae (.of_forall fun s => ?_)).trans h1
   exact real_inner_comm _ _
 
-/-! ### Checks: `J = i`, `S = 0` and the real boundary condition -/
+/-! ### Checks: $`J = i`, $`S = 0` and the real boundary condition -/
 
-/-- **Check: `ξ = z` is a weak solution.** For `J = i`, `S = 0` and the real boundary condition,
-the identity `ξ(z) = z` is holomorphic and real on `ℝ`, so it solves the homogeneous weak equation
-up to the boundary on every open set. -/
+/-- *Check: $`\xi = z` is a weak solution.* For $`J = i`, $`S = 0` and the real boundary condition,
+the identity $`\xi(z) = z` is holomorphic and real on $`\mathbb{R}`, so it solves the homogeneous
+weak equation up to the boundary on every open set. -/
 theorem isWeakCRSolutionHalf_id :
     IsWeakCRSolutionHalf q Ω (Submodule.span ℝ {(1 : ℂ)})
       (fun _ => I • ContinuousLinearMap.id ℝ ℂ) 0 0 id 0 := by
@@ -396,11 +422,12 @@ theorem isWeakCRSolutionHalf_id :
   obtain ⟨a, rfl⟩ := Submodule.mem_span_singleton.1 hv
   simp
 
-/-- **Check: the boundary condition is encoded by the test functions.** For `J = i`, `S = 0` and
-the real boundary condition on an open set meeting `ℝ`, the constant `ξ = i` solves
-`∂_s ξ + i ∂_t ξ = 0` in the interior but is not real on `ℝ`, and it is not a weak solution up to
-the boundary: the boundary condition of `TauCeti.isWeakCRSolutionHalf_iff_of_contDiffOn` fails,
-since `⟪1, i · i⟫ = -1`. -/
+/-- *Check: the boundary condition is encoded by the test functions.* For $`J = i`, $`S = 0` and the
+real boundary condition on an open set meeting $`\mathbb{R}`, the constant $`\xi = i` solves
+$`\partial_s \xi + i \partial_t \xi = 0` in the interior but is not real on $`\mathbb{R}`, and it is
+not a weak solution up to the boundary: the boundary condition of
+{name}`TauCeti.isWeakCRSolutionHalf_iff_of_contDiffOn` fails, since
+$`\langle 1, i \cdot i \rangle = -1`. -/
 theorem not_isWeakCRSolutionHalf_const_I (hΩ : ∃ s : ℝ, (s : ℂ) ∈ Ω) :
     ¬ IsWeakCRSolutionHalf q Ω (Submodule.span ℝ {(1 : ℂ)})
       (fun _ => I • ContinuousLinearMap.id ℝ ℂ) 0 0 (fun _ => I) 0 := by
@@ -412,11 +439,12 @@ theorem not_isWeakCRSolutionHalf_const_I (hΩ : ∃ s : ℝ, (s : ℂ) ∈ Ω) :
     (by simpa [← Pi.zero_def] using h)).2 s hs 1 (Submodule.mem_span_singleton_self 1)
   simp at h'
 
-/-- **Check: the test functions must be restricted on `ℝ`.** For `J = i` and `S = 0` on an open
-set meeting `ℝ`, the constant `ξ = 1` is holomorphic and real on `ℝ`, but the weak identity
-`∫ ⟪D* φ, 1⟫ = 0` fails for some test function: otherwise `ξ = 1` would be a weak solution for
-the boundary subspace `⊤`, and the boundary condition of
-`TauCeti.isWeakCRSolutionHalf_iff_of_contDiffOn` would give `⟪i, i · 1⟫ = 0`. -/
+/-- *Check: the test functions must be restricted on $`\mathbb{R}`.* For $`J = i` and $`S = 0` on an
+open set meeting $`\mathbb{R}`, the constant $`\xi = 1` is holomorphic and real on $`\mathbb{R}`,
+but the weak identity $`\int \langle D^* \varphi, 1 \rangle = 0` fails for some test function:
+otherwise $`\xi = 1` would be a weak solution for the boundary subspace {lean}`(⊤ : Submodule ℝ ℂ)`,
+and the boundary condition of {name}`TauCeti.isWeakCRSolutionHalf_iff_of_contDiffOn` would give
+$`\langle i, i \cdot 1 \rangle = 0`. -/
 theorem exists_setIntegral_inner_crFormalAdjoint_one_ne_zero (hΩ : ∃ s : ℝ, (s : ℂ) ∈ Ω) :
     ∃ φ : 𝓓(Ω, ℂ), ∫ z in {z : ℂ | 0 < z.im},
       ⟪crFormalAdjoint (fun _ => I • ContinuousLinearMap.id ℝ ℂ) 0 0 φ z, 1⟫_ℝ ≠ 0 := by

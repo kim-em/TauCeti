@@ -10,32 +10,35 @@ public import TauCeti.Analysis.Complex.Conformal.ShortCrosscut
 import TauCeti.Analysis.Complex.Conformal.Crosscut.Arc
 import TauCeti.Analysis.Complex.Conformal.Crosscut.Jordan
 import TauCeti.Topology.JordanCurve.SmallArc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small Jordan curves through image crosscuts
 
-Let `f` be a conformal map of a disc onto a bounded domain whose frontier is a Jordan curve. The
-length--area method supplies, at every point `ζ` of the source circle, arbitrarily small circular
-crosscuts with short images. This file closes such an image crosscut along the frontier of the image
-domain and proves that the resulting Jordan curve is arbitrarily small.
+Let $`f` be a conformal map of a disc onto a bounded domain whose frontier is a Jordan curve. The
+length--area method supplies, at every point $`\zeta` of the source circle, arbitrarily small
+circular crosscuts with short images. This file closes such an image crosscut along the frontier of
+the image domain and proves that the resulting Jordan curve is arbitrarily small.
 
 There are two cases. If the two boundary ends of the closed image crosscut coincide, the crosscut
 itself is a Jordan curve by
-`TauCeti.isJordanCurve_closure_image_ball_inter_sphere_of_subsingleton`. Otherwise the crosscut is
-an arc between two nearby points of the image frontier. The quantitative Jordan-curve theorem
-`TauCeti.IsJordanCurve.exists_pos_forall_exists_path_injective_diam_le` joins those points by a
-small injective path along the frontier, and
-the distinct-end closing theorem from `Conformal/Crosscut/Arc.lean` closes the two arcs into a
-Jordan curve. In both cases the curve lies in the closure of the image domain and contains the
-closed image crosscut.
+{name}`TauCeti.isJordanCurve_closure_image_ball_inter_sphere_of_subsingleton`. Otherwise the
+crosscut is an arc between two nearby points of the image frontier. The quantitative Jordan-curve
+theorem {name}`TauCeti.IsJordanCurve.exists_pos_forall_exists_path_injective_diam_le` joins those
+points by a small injective path along the frontier, and the distinct-end closing theorem from
+{module}`TauCeti.Analysis.Complex.Conformal.Crosscut.Arc` closes the two arcs into a Jordan curve.
+In both cases the curve lies in the closure of the image domain and contains the closed image
+crosscut.
 
 ## Main result
 
-* `TauCeti.exists_isJordanCurve_superset_closure_image_ball_inter_sphere_diam_le` -- below every
-  prescribed radius, a short image crosscut lies on an arbitrarily small Jordan curve contained in
-  the closure of the image domain.
-* `TauCeti.exists_isJordanCurve_superset_closure_image_ball_inter_sphere_diam_le_of_isBounded` --
-  the bounded-image form used for a Riemann map.
+* {forward}`TauCeti.exists_isJordanCurve_superset_closure_image_ball_inter_sphere_diam_le` -- below
+  every prescribed radius, a short image crosscut lies on an arbitrarily small Jordan curve
+  contained in the closure of the image domain.
+* {forward}`TauCeti.exists_isJordanCurve_superset_closure_image_ball_inter_sphere_diam_le_of_isBounded`
+  -- the bounded-image form used for a Riemann map.
 
 ## Context
 
@@ -49,10 +52,10 @@ Pommerenke, Section 2.2--2.3, and Duren, Chapter 3.
 
 ## References
 
-* C. Caratheodory, *Ueber die gegenseitige Beziehung der Raender bei der konformen Abbildung*,
-  Math. Ann. **73** (1913).
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Sections 2.2--2.3.
-* P. L. Duren, *Univalent Functions*, Chapter 3.
+* C. Caratheodory, _Ueber die gegenseitige Beziehung der Raender bei der konformen Abbildung_,
+  Math. Ann. *73* (1913).
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Sections 2.2--2.3.
+* P. L. Duren, _Univalent Functions_, Chapter 3.
 -/
 
 public section
@@ -63,19 +66,20 @@ open Bornology Complex MeasureTheory Metric Set
 
 variable {f : ℂ → ℂ} {c ζ : ℂ} {r : ℝ}
 
-/-- **A short image crosscut lies on a small Jordan curve.** Let `f` be holomorphic and injective
-on `ball c r`, with finite Dirichlet integral and Jordan-curve frontier. For every `ε > 0`, every
-boundary point `ζ` of the disc, and every radius bound `R > 0`, there is a genuine circular
-crosscut of radius `ρ < R` whose closed image is contained in a Jordan curve `J` satisfying
+/-- *A short image crosscut lies on a small Jordan curve.* Let {lean}`f` be holomorphic and
+injective on {lean}`ball c r`, with finite Dirichlet integral and Jordan-curve frontier. For every
+$`\varepsilon > 0`, every boundary point {lean}`ζ` of the disc, and every radius bound $`R > 0`,
+there is a genuine circular crosscut of radius $`\rho < R` whose closed image is contained in a
+Jordan curve $`J` satisfying
 
-* `J ⊆ closure (f '' ball c r)`, and
-* `Metric.diam J ≤ ε`.
+* $`J \subseteq \operatorname{closure}(f '' \operatorname{ball}(c, r))`, and
+* {name}`Metric.diam` of $`J` is at most {lean}`ε`.
 
-The closed image crosscut may itself be the Jordan curve: this is the case in which its two ends
-on `frontier (f '' ball c r)` coincide. When the ends are distinct, `J` is the union of the closed
-image crosscut and a small injective path along that frontier.
+The closed image crosscut may itself be the Jordan curve: this is the case in which its two ends on
+{lean}`frontier (f '' ball c r)` coincide. When the ends are distinct, $`J` is the union of the
+closed image crosscut and a small injective path along that frontier.
 
-No assertion is made about which component of the complement of `J` contains the crosscut
+No assertion is made about which component of the complement of $`J` contains the crosscut
 neighbourhood. Identifying that component is the planar-separation input still needed by the
 Caratheodory boundary correspondence. -/
 theorem exists_isJordanCurve_superset_closure_image_ball_inter_sphere_diam_le
@@ -136,7 +140,7 @@ theorem exists_isJordanCurve_superset_closure_image_ball_inter_sphere_diam_le
       _ ≤ κ + ε / 2 := add_le_add hcross hγdiam
       _ ≤ ε := by linarith
 
-/-- **The bounded-image form of the small-Jordan-curve theorem.** A holomorphic injection of a
+/-- *The bounded-image form of the small-Jordan-curve theorem.* A holomorphic injection of a
 disc onto a bounded domain has finite Dirichlet integral by the conformal area formula, so for
 every positive tolerance and radius bound, some closed image crosscut can be chosen on a Jordan
 curve in the closure of the image domain whose diameter is at most the tolerance.

@@ -7,24 +7,30 @@ module
 
 public import Mathlib.Topology.Path
 public import TauCeti.Analysis.Complex.Circle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semicircle paths on the unit circle
 
-This file packages the upper and lower semicircle paths from `1` to `-1` in `ℂ` together with
-their shared real-part parameter `TauCeti.circleParam : sphere (0 : ℂ) 1 → unitInterval`.
+This file packages the upper and lower semicircle paths from $`1` to $`-1` in $`\mathbb{C}` together
+with their shared real-part parameter
+{forward_lean}`(TauCeti.circleParam : Metric.sphere (0 : ℂ) 1 → unitInterval)`.
 
 ## Main declarations
 
-* `TauCeti.semicircleCoord`: the affine homeomorphism `t ↦ 1 - 2 * t` from `unitInterval` onto
-  `[-1, 1]`.
-* `TauCeti.upperSemicirclePath`, `TauCeti.lowerSemicirclePath`: the upper and lower semicircle
-  paths from `1` to `-1` in `ℂ`, both injective, covering `sphere (0 : ℂ) 1` and meeting only
-  at `{1, -1}`.
-* `TauCeti.circleParam`: the semicircle parameter `(1 - u.re) / 2 ∈ unitInterval` on
-  `sphere (0 : ℂ) 1`, inverting both semicircle paths.
-* `TauCeti.mem_range_upperSemicirclePath_iff`, `TauCeti.mem_range_lowerSemicirclePath_iff`:
-  characterizations of the upper and lower semicircles by the sign of the imaginary part.
+* {forward}`TauCeti.semicircleCoord`: the affine homeomorphism $`t \mapsto 1 - 2 \cdot t` from
+  {name}`unitInterval` onto $`[-1, 1]`.
+* {forward}`TauCeti.upperSemicirclePath`, {forward}`TauCeti.lowerSemicirclePath`: the upper and
+  lower semicircle paths from $`1` to $`-1` in $`\mathbb{C}`, both injective, covering
+  $`\operatorname{sphere}(0 : \mathbb{C}, 1)` and meeting only at $`\{1, -1\}`.
+* {forward}`TauCeti.circleParam`: the semicircle parameter
+  $`(1 - \operatorname{re}(u)) / 2 \in \operatorname{unitInterval}` on
+  $`\operatorname{sphere}(0 : \mathbb{C}, 1)`, inverting both semicircle paths.
+* {forward}`TauCeti.mem_range_upperSemicirclePath_iff`,
+  {forward}`TauCeti.mem_range_lowerSemicirclePath_iff`: characterizations of the upper and lower
+  semicircles by the sign of the imaginary part.
 -/
 
 public section
@@ -35,7 +41,8 @@ namespace TauCeti
 
 open Complex Metric Set
 
-/-- The affine homeomorphism `t ↦ 1 - 2 * t` from `unitInterval` onto `[-1, 1]`. -/
+/-- The affine homeomorphism $`t \mapsto 1 - 2 \cdot t` from {name}`unitInterval` onto $`[-1, 1]`.
+-/
 def semicircleCoord : unitInterval ≃ₜ Set.Icc (-1 : ℝ) 1 :=
   unitInterval.symmHomeomorph.trans (iccHomeoI (-1 : ℝ) 1 (by norm_num)).symm
 
@@ -59,7 +66,7 @@ theorem coe_semicircleCoord_zero : (semicircleCoord 0 : ℝ) = 1 := by
 theorem coe_semicircleCoord_one : (semicircleCoord 1 : ℝ) = -1 := by
   simp [coe_semicircleCoord]; norm_num
 
-/-- The upper semicircle path from `1` to `-1` in `ℂ`. -/
+/-- The upper semicircle path from $`1` to $`-1` in $`\mathbb{C}`. -/
 def upperSemicirclePath : Path (1 : ℂ) (-1 : ℂ) where
   toFun t := Circle.upperSemicircle (semicircleCoord t)
   continuous_toFun := continuous_subtypeVal.comp
@@ -67,7 +74,7 @@ def upperSemicirclePath : Path (1 : ℂ) (-1 : ℂ) where
   source' := Complex.ext (by simp) (by simp)
   target' := Complex.ext (by simp) (by simp)
 
-/-- The lower semicircle path from `1` to `-1` in `ℂ`. -/
+/-- The lower semicircle path from $`1` to $`-1` in $`\mathbb{C}`. -/
 def lowerSemicirclePath : Path (1 : ℂ) (-1 : ℂ) :=
   (upperSemicirclePath.map Complex.continuous_conj).cast (by simp) (by simp)
 
@@ -131,7 +138,7 @@ theorem range_upperSemicirclePath_union_lowerSemicirclePath :
   · exact Or.inr ⟨semicircleCoord.symm x, by
       simpa [lowerSemicirclePath_apply] using congrArg Subtype.val hx⟩
 
-/-- The upper and lower semicircle paths meet only at `1` and `-1`. -/
+/-- The upper and lower semicircle paths meet only at $`1` and $`-1`. -/
 theorem range_upperSemicirclePath_inter_lowerSemicirclePath :
     range upperSemicirclePath ∩ range lowerSemicirclePath = {1, -1} := by
   refine Subset.antisymm ?_ ?_
@@ -147,7 +154,8 @@ theorem range_upperSemicirclePath_inter_lowerSemicirclePath :
     · exact ⟨upperSemicirclePath.source_mem_range, lowerSemicirclePath.source_mem_range⟩
     · exact ⟨upperSemicirclePath.target_mem_range, lowerSemicirclePath.target_mem_range⟩
 
-/-- The semicircle parameter `(1 - u.re) / 2 ∈ unitInterval` on the unit circle. -/
+/-- The semicircle parameter {lean}`((1 - (u : ℂ).re) / 2 : ℝ) ∈ unitInterval` on the unit circle.
+-/
 def circleParam (u : sphere (0 : ℂ) 1) : unitInterval :=
   semicircleCoord.symm ⟨(u : ℂ).re, abs_le.1 (by simpa using abs_re_le_norm (u : ℂ))⟩
 
@@ -175,7 +183,7 @@ theorem circleParam_lowerSemicirclePath (t : unitInterval) :
     circleParam ⟨lowerSemicirclePath t, lowerSemicirclePath_mem_sphere t⟩ = t :=
   semicircleCoord.injective (Subtype.ext (by simp [lowerSemicirclePath_apply]))
 
-/-- Complex conjugation leaves `TauCeti.circleParam` invariant. -/
+/-- Complex conjugation leaves {name}`TauCeti.circleParam` invariant. -/
 @[simp]
 theorem circleParam_conj (u : sphere (0 : ℂ) 1) :
     circleParam ⟨starRingEnd ℂ (u : ℂ), by simp⟩ = circleParam u := by
@@ -203,14 +211,14 @@ theorem lowerSemicirclePath_circleParam {u : sphere (0 : ℂ) 1} (hu : (u : ℂ)
   rw [lowerSemicirclePath_eq_conj, ← circleParam_conj u, upperSemicirclePath_circleParam hu']
   simp [u']
 
-/-- A complex number lies on `TauCeti.upperSemicirclePath` iff it lies on the unit circle with
+/-- A complex number lies on {name}`TauCeti.upperSemicirclePath` iff it lies on the unit circle with
 nonnegative imaginary part. -/
 theorem mem_range_upperSemicirclePath_iff {z : ℂ} :
     z ∈ range upperSemicirclePath ↔ z ∈ sphere (0 : ℂ) 1 ∧ 0 ≤ z.im :=
   ⟨fun ⟨t, ht⟩ ↦ ht ▸ ⟨upperSemicirclePath_mem_sphere t, upperSemicirclePath_im_nonneg t⟩,
    fun ⟨hz, him⟩ ↦ ⟨circleParam ⟨z, hz⟩, upperSemicirclePath_circleParam him⟩⟩
 
-/-- A complex number lies on `TauCeti.lowerSemicirclePath` iff it lies on the unit circle with
+/-- A complex number lies on {name}`TauCeti.lowerSemicirclePath` iff it lies on the unit circle with
 nonpositive imaginary part. -/
 theorem mem_range_lowerSemicirclePath_iff {z : ℂ} :
     z ∈ range lowerSemicirclePath ↔ z ∈ sphere (0 : ℂ) 1 ∧ z.im ≤ 0 :=

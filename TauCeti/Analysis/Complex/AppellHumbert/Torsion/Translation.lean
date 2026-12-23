@@ -8,24 +8,32 @@ module
 public import TauCeti.Algebra.Module.Torsion.Int
 public import TauCeti.Analysis.Complex.AppellHumbert.Positive
 public import TauCeti.Analysis.Complex.AppellHumbert.Translation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting ample Appell–Humbert data by torsion points
 
-Twisting by any unitary character `ψ` of `L` keeps a positive datum positive
-(`TauCeti.AppellHumbertData.IsPositive.add_ofAddChar`). Twisting an Appell–Humbert datum `D` of
-ample type (`TauCeti.AppellHumbertData.IsAmpleType`) by a
-unitary character `ψ` of `L` of finite order preserves being of ample type
-(`TauCeti.AppellHumbertData.IsAmpleType.add_ofAddChar`). In particular, so does twisting by the
-Riemann character `D.riemannChar w` of a torsion point `w ∈ L.torsionPoints`
-(`TauCeti.AppellHumbertData.IsAmpleType.add_ofAddChar_riemannChar`).
+Twisting by any unitary character $`\psi` of $`L` keeps a positive datum positive
+({forward}`TauCeti.AppellHumbertData.IsPositive.add_ofAddChar`). Twisting an Appell–Humbert datum
+$`D` of ample type ({name}`TauCeti.AppellHumbertData.IsAmpleType`) by a unitary character $`\psi` of
+$`L` of finite order preserves being of ample type
+({forward}`TauCeti.AppellHumbertData.IsAmpleType.add_ofAddChar`). In particular, so does twisting by
+the Riemann character $`\operatorname{riemannChar}(D, w)` of a torsion point $`w` with $`w` in
+{name}`Submodule.torsionPoints` of $`L`
+({forward}`TauCeti.AppellHumbertData.IsAmpleType.add_ofAddChar_riemannChar`).
 
 ## Provenance
 
-Adapted from the ampleness step of `New.ThetaTori.mul_shift_mem_sizes`
-(file `src/Lib/Shimura/GoodReduction/TorsionSizes.lean`) in grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026
+Adapted from the ampleness step of [New.ThetaTori.mul\_shift\_mem\_sizes][TorsionSizes-159]
+(file [src/Lib/Shimura/GoodReduction/TorsionSizes.lean][TorsionSizes]) in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
 Anthropic, PBC).
+
+[TorsionSizes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/GoodReduction/TorsionSizes.lean
+[TorsionSizes-159]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/GoodReduction/TorsionSizes.lean#L159
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section

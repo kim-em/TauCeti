@@ -12,23 +12,26 @@ import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.MeasureTheory.Measure.Dirac
 import TauCeti.MeasureTheory.Measure.NNReal
 import TauCeti.MeasureTheory.Measure.Stieltjes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mass functions and Laplace integration by parts
 
-The mass function of a measure on `ℝ≥0` is its mass below a real threshold, extended by zero
-to negative thresholds. For locally finite measures it is nonnegative, nondecreasing and
-measurable. Integrability of a single exponential kernel implies local finiteness; the measure
-need not have finite total mass.
+The mass function of a measure on $`\mathbb{R}\ge0` is its mass below a real threshold, extended by
+zero to negative thresholds. For locally finite measures it is nonnegative, nondecreasing and
+measurable. Integrability of a single exponential kernel implies local finiteness; the measure need
+not have finite total mass.
 
 The main result transfers the Laplace transform from the measure to its mass function:
-`laplaceTransform μ t = t * ∫ v in Ioi 0, massFunction μ v * exp (-(t * v))`.
-The weighted mass function is integrable whenever the original kernel is integrable and `t > 0`.
+{forward_lean (ns := TauCeti)}`laplaceTransform μ t = t * ∫ v in Set.Ioi 0, massFunction μ v * Real.exp (-(t * v))`.
+The weighted mass function is integrable whenever the original kernel is integrable and $`t > 0`.
 This is the integration-by-parts formula used to compare Laplace asymptotics with growth of
 cumulative masses, including renewal measures.
 
-The formula follows J. Korevaar, *Tauberian Theory: A Century of Developments* (2004),
-§IV.7, equation (7.2), by integrating the exponential over the region `p ≤ v` and using Fubini.
+The formula follows J. Korevaar, _Tauberian Theory: A Century of Developments_ (2004),
+§IV.7, equation (7.2), by integrating the exponential over the region $`p \le v` and using Fubini.
 -/
 
 public section
@@ -40,9 +43,9 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- The cumulative mass of a measure on `ℝ≥0`, viewed as a function on `ℝ`. Negative thresholds
-give zero. An infinite mass also gives zero by the convention for `Measure.real`; local
-finiteness prevents this at nonnegative thresholds. -/
+/-- The cumulative mass of a measure on $`\mathbb{R}\ge0`, viewed as a function on $`\mathbb{R}`.
+Negative thresholds give zero. An infinite mass also gives zero by the convention for
+{name}`Measure.real`; local finiteness prevents this at nonnegative thresholds. -/
 def massFunction (μ : Measure ℝ≥0) (x : ℝ) : ℝ :=
   μ.real {p : ℝ≥0 | (p : ℝ) ≤ x}
 
@@ -115,8 +118,8 @@ theorem continuousWithinAt_massFunction (μ : Measure ℝ≥0) [IsFiniteMeasureO
     rw [Measure.cumulativeStieltjes_apply, massFunction_eq_map_real_Iic]
 
 /-- An exponential upper bound for cumulative mass in terms of a Laplace transform. At
-`t = x⁻¹` the factor is the constant `exp 1`; see
-`massFunction_le_exp_one_mul_laplaceTransform_inv`. -/
+$`t = x^{-1}` the factor is the constant $`\exp 1`; see
+{forward}`massFunction_le_exp_one_mul_laplaceTransform_inv`. -/
 theorem massFunction_le_exp_mul_laplaceTransform {μ : Measure ℝ≥0} {t : ℝ} (ht : 0 ≤ t)
     (hμ : Integrable (fun p : ℝ≥0 ↦ Real.exp (-(t * (p : ℝ)))) μ) (x : ℝ) :
     massFunction μ x ≤ Real.exp (t * x) * laplaceTransform μ t := by
@@ -132,10 +135,10 @@ theorem massFunction_le_exp_mul_laplaceTransform {μ : Measure ℝ≥0} {t : ℝ
   simpa only [← mul_assoc, ← Real.exp_add, add_neg_cancel, Real.exp_zero, one_mul,
     ← massFunction_def, ← laplaceTransform_apply] using hscaled
 
-/-- At parameter `x⁻¹`, cumulative mass up to `x` is at most `exp 1` times the Laplace
-transform. The bound is the case `t = x⁻¹` of `massFunction_le_exp_mul_laplaceTransform` for
-`x > 0`. No sign condition is needed: for `x < 0` the mass vanishes, and at `x = 0` the
-parameter is `0`, where the factor `exp 0 = 1` is below `exp 1`. -/
+/-- At parameter $`x^{-1}`, cumulative mass up to {lean}`x` is at most $`\exp 1` times the Laplace
+transform. The bound is the case $`t = x^{-1}` of {name}`massFunction_le_exp_mul_laplaceTransform`
+for $`x > 0`. No sign condition is needed: for $`x < 0` the mass vanishes, and at $`x = 0` the
+parameter is $`0`, where the factor $`\exp 0 = 1` is below $`\exp 1`. -/
 theorem massFunction_le_exp_one_mul_laplaceTransform_inv {μ : Measure ℝ≥0} {x : ℝ}
     (hμ : Integrable (fun p : ℝ≥0 ↦ Real.exp (-(x⁻¹ * (p : ℝ)))) μ) :
     massFunction μ x ≤ Real.exp 1 * laplaceTransform μ x⁻¹ := by
@@ -200,7 +203,7 @@ theorem integrableOn_massFunction_mul_exp_neg_mul {μ : Measure ℝ≥0} {t : �
   have hi := (integrable_massFunction_kernel ht hμ).integral_prod_right
   exact hi.congr (.of_forall fun v ↦ integral_massFunction_kernel_left μ t v)
 
-/-- **Laplace integration by parts.** At a positive parameter with integrable exponential
+/-- *Laplace integration by parts.* At a positive parameter with integrable exponential
 kernel, the Laplace–Stieltjes transform is the parameter times the ordinary Laplace integral
 of the mass function. No assumption of finite total mass is required. -/
 theorem laplaceTransform_eq_mul_integral_massFunction {μ : Measure ℝ≥0} {t : ℝ} (ht : 0 < t)

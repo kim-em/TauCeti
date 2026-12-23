@@ -15,38 +15,43 @@ import TauCeti.Logic.Function.Update
 import TauCeti.Topology.MetricSpace.CoboundedImage
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The pre-Schwarzian at an end of opening `2 * π`
+# The pre-Schwarzian at an end of opening $`2 \cdot \pi`
 
-Let `f` map the upper half-plane conformally onto a domain `U`, extend to a continuous injection
-of the closed upper half-plane, and tend to infinity at infinity.  Suppose that far out `U`
-coincides with the exterior of the closed half-strip `{0 ≤ re ζ, 0 ≤ im ζ ≤ π}` in the coordinate
-`ζ = (z - c) / b`: the two unbounded sides of `U` are parallel rays pointing in the same
-direction, and `U` surrounds the half-strip between them, so its end at infinity has opening
-`2 * π`.  Then `z * f''(z) / f'(z) → 1` as `z` tends to infinity in the upper half-plane
-(`TauCeti.tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_halfStripExterior`).
+Let $`f` map the upper half-plane conformally onto a domain $`U`, extend to a continuous injection
+of the closed upper half-plane, and tend to infinity at infinity. Suppose that far out $`U`
+coincides with the exterior of the closed half-strip
+$`\{0 \le \operatorname{re} \zeta,\ 0 \le \operatorname{im} \zeta \le \pi\}` in the coordinate
+$`\zeta = (z - c) / b`: the two unbounded sides of $`U` are parallel rays pointing in the same
+direction, and $`U` surrounds the half-strip between them, so its end at infinity has opening
+$`2 \cdot \pi`. Then $`z \cdot f''(z) / f'(z) \to 1` as $`z` tends to infinity in the upper
+half-plane ({forward}`TauCeti.tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_halfStripExterior`).
 
 Unlike a sector or a half-strip, the exterior of a half-strip has no elementary straightening
-coordinate.  Instead `f` is compared with the explicit model map `ζ ↦ ζ ^ 2 / 2 - log ζ + π * I`,
-which carries the far part of the closed upper half-plane injectively into that exterior, with
-the far positive and negative real axes going to the two sides.  The comparison map
-`f⁻¹ ∘ (c + b * model)` fixes infinity, is real on the far real axis, and so is conformal across
-infinity by Schwarz reflection; the model has `ζ * model''(ζ) / model'(ζ) → 1`, and
-`TauCeti.tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_comp_neg_inv` transfers this limit
-to `f`.  For a Schwarz--Christoffel map the limit is the sum of the finite turning exponents.
+coordinate. Instead $`f` is compared with the explicit model map
+$`\zeta \mapsto \zeta^2 / 2 - \log \zeta + \pi \cdot I`, which carries the far part of the closed
+upper half-plane injectively into that exterior, with the far positive and negative real axes going
+to the two sides. The comparison map $`f^{-1} \circ (c + b \cdot \operatorname{model})` fixes
+infinity, is real on the far real axis, and so is conformal across infinity by Schwarz reflection;
+the model has $`\zeta \cdot \operatorname{model}''(\zeta) / \operatorname{model}'(\zeta) \to 1`, and
+{name}`TauCeti.tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_eqOn_comp_neg_inv` transfers this
+limit to $`f`. For a Schwarz--Christoffel map the limit is the sum of the finite turning exponents.
 
-The comparison only uses `f` far out, so it applies equally to an end of opening `2 * π` at a
-finite real prevertex `x`.  If `f` tends to infinity at `x` and far out the image of a small upper
-half-disc about `x` is the exterior of the half-strip, then reading `f` in the coordinate
-`ζ ↦ x - ζ⁻¹` gives an end at infinity of the same kind, and the pre-Schwarzian residue at `x` is
-`(z - x) * f''(z) / f'(z) → -3`
-(`TauCeti.tendsto_sub_mul_logDeriv_deriv_nhdsWithin_of_halfStripExterior`).
+The comparison only uses $`f` far out, so it applies equally to an end of opening $`2 \cdot \pi` at
+a finite real prevertex $`x`. If $`f` tends to infinity at $`x` and far out the image of a small
+upper half-disc about $`x` is the exterior of the half-strip, then reading $`f` in the coordinate
+$`\zeta \mapsto x - \zeta^{-1}` gives an end at infinity of the same kind, and the pre-Schwarzian
+residue at $`x` is $`(z - x) \cdot f''(z) / f'(z) \to -3`
+({forward}`TauCeti.tendsto_sub_mul_logDeriv_deriv_nhdsWithin_of_halfStripExterior`).
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -57,7 +62,7 @@ namespace TauCeti
 
 /-! ### The model map -/
 
-/-- The model map of an end of opening `2 * π`. -/
+/-- The model map of an end of opening $`2 \cdot \pi`. -/
 private noncomputable def model (ζ : ℂ) : ℂ := ζ ^ 2 / 2 - log ζ + Real.pi * Complex.I
 
 private theorem re_model (ζ : ℂ) :
@@ -68,8 +73,8 @@ private theorem im_model (ζ : ℂ) : (model ζ).im = ζ.re * ζ.im - ζ.arg + R
   simp [model, sq, log_im]
   ring
 
-/-- On the closed upper half-plane, outside the disc of radius `2`, and to the right of
-`re ζ = 1`, the model has imaginary part at least `π`, strictly more off the axis. -/
+/-- On the closed upper half-plane, outside the disc of radius $`2`, and to the right of
+{lean}`re ζ = 1`, the model has imaginary part at least $`\pi`, strictly more off the axis. -/
 private theorem im_model_ge {ζ : ℂ} (him : 0 ≤ ζ.im) (hre : 1 ≤ ζ.re) (hζ : 2 ≤ ‖ζ‖) :
     Real.pi + (1 - Real.pi / 4) * ζ.im ≤ (model ζ).im := by
   -- Jordan's inequality `arg ζ ≤ π / 2 * sin (arg ζ)`, with `sin (arg ζ) = im ζ / ‖ζ‖`.
@@ -82,8 +87,8 @@ private theorem im_model_ge {ζ : ℂ} (him : 0 ≤ ζ.im) (hre : 1 ≤ ζ.re) (
   rw [im_model]
   nlinarith
 
-/-- To the left of `re ζ = -1` the model has imaginary part at most `0`, strictly less off the
-axis. -/
+/-- To the left of {lean}`re ζ = -1` the model has imaginary part at most $`0`, strictly less off
+the axis. -/
 private theorem im_model_le {ζ : ℂ} (him : 0 ≤ ζ.im) (hre : ζ.re ≤ -1) (hζ : 2 ≤ ‖ζ‖) :
     (model ζ).im ≤ -((1 - Real.pi / 4) * ζ.im) := by
   have harg : Real.pi / 2 < ζ.arg := by
@@ -98,8 +103,8 @@ private theorem im_model_le {ζ : ℂ} (him : 0 ≤ ζ.im) (hre : ζ.re ≤ -1) 
   rw [im_model]
   nlinarith
 
-/-- In the vertical strip `|re ζ| ≤ 1`, outside the disc of radius `2`, the model has negative
-real part. -/
+/-- In the vertical strip {lean}`|re ζ| ≤ 1`, outside the disc of radius $`2`, the model has
+negative real part. -/
 private theorem re_model_neg {ζ : ℂ} (hre : |ζ.re| ≤ 1) (hζ : 2 ≤ ‖ζ‖) : (model ζ).re < 0 := by
   have hsq : ‖ζ‖ ^ 2 = ζ.re ^ 2 + ζ.im ^ 2 := by rw [← normSq_eq_norm_sq, normSq_apply]; ring
   have hre2 : ζ.re ^ 2 ≤ 1 := by nlinarith [abs_nonneg ζ.re, sq_abs ζ.re]
@@ -108,7 +113,7 @@ private theorem re_model_neg {ζ : ℂ} (hre : |ζ.re| ≤ 1) (hζ : 2 ≤ ‖ζ
   nlinarith
 
 /-- The model carries the far part of the open upper half-plane into the exterior of the closed
-half-strip `{0 ≤ re, 0 ≤ im ≤ π}`. -/
+half-strip $`\{0 \le \operatorname{re},\ 0 \le \operatorname{im} \le \pi\}`. -/
 private theorem model_mem_exterior {ζ : ℂ} (him : 0 < ζ.im) (hζ : 2 ≤ ‖ζ‖) :
     (model ζ).re < 0 ∨ (model ζ).im ∉ Icc 0 Real.pi := by
   have hπ : 0 < 1 - Real.pi / 4 := by linarith [Real.pi_lt_four]
@@ -120,7 +125,8 @@ private theorem model_mem_exterior {ζ : ℂ} (him : 0 < ζ.im) (hζ : 2 ≤ ‖
     exact Or.inr fun h => by nlinarith [h.1]
   exact Or.inl (re_model_neg (abs_le.mpr ⟨by linarith, by linarith⟩) hζ)
 
-/-- The model carries the far real axis into the closed half-strip `{0 ≤ re, 0 ≤ im ≤ π}`. -/
+/-- The model carries the far real axis into the closed half-strip
+$`\{0 \le \operatorname{re},\ 0 \le \operatorname{im} \le \pi\}`. -/
 private theorem model_mem_halfStrip {ζ : ℂ} (him : ζ.im = 0) (hζ : 2 ≤ ‖ζ‖) :
     0 ≤ (model ζ).re ∧ (model ζ).im ∈ Icc 0 Real.pi := by
   have hn : ‖ζ‖ = |ζ.re| := by
@@ -168,7 +174,8 @@ private theorem tendsto_const_add_mul_model {c b : ℂ} (hb : b ≠ 0) :
   rw [sub_neg_eq_add, add_comm, norm_neg, norm_mul] at h
   nlinarith [norm_model_ge hζ, norm_nonneg b]
 
-/-- The logarithm is `1 / 2`-Lipschitz on the convex set `{4 ≤ re ζ + im ζ, 0 ≤ im ζ}`. -/
+/-- The logarithm is $`1 / 2`-Lipschitz on the convex set
+$`\{4 \le \operatorname{re} \zeta + \operatorname{im} \zeta,\ 0 \le \operatorname{im} \zeta\}`. -/
 private theorem norm_log_sub_log_le_of_re_add_im {z w : ℂ}
     (hz : 4 ≤ z.re + z.im ∧ 0 ≤ z.im) (hw : 4 ≤ w.re + w.im ∧ 0 ≤ w.im) :
     ‖log z - log w‖ ≤ 1 / 2 * ‖z - w‖ := by
@@ -189,8 +196,9 @@ private theorem norm_log_sub_log_le_of_re_add_im {z w : ℂ}
   rw [norm_inv]
   exact inv_le_of_inv_le₀ (by norm_num) (by linarith [hnorm ζ hζ])
 
-/-- The logarithm is `1 / 2`-Lipschitz on the convex set `{4 ≤ im ζ - re ζ, 0 ≤ im ζ}`, where it
-is `π * I` plus the holomorphic function `ζ ↦ log (-ζ)`. -/
+/-- The logarithm is $`1 / 2`-Lipschitz on the convex set
+$`\{4 \le \operatorname{im} \zeta - \operatorname{re} \zeta,\ 0 \le \operatorname{im} \zeta\}`,
+where it is $`\pi \cdot I` plus the holomorphic function $`\zeta \mapsto \log (-\zeta)`. -/
 private theorem norm_log_sub_log_le_of_im_sub_re {z w : ℂ}
     (hz : 4 ≤ z.im - z.re ∧ 0 ≤ z.im) (hw : 4 ≤ w.im - w.re ∧ 0 ≤ w.im) :
     ‖log z - log w‖ ≤ 1 / 2 * ‖z - w‖ := by
@@ -221,8 +229,8 @@ private theorem norm_log_sub_log_le_of_im_sub_re {z w : ℂ}
   have h := hP.norm_image_sub_le_of_norm_hasDerivWithin_le hderiv hbound hw hz
   rwa [hlog z hz, hlog w hw, add_sub_add_right_eq_sub]
 
-/-- **Injectivity of the model.**  The model is injective on the closed upper half-plane outside
-the disc of radius `8`: points on opposite sides of the imaginary axis are separated by the
+/-- *Injectivity of the model.*  The model is injective on the closed upper half-plane outside
+the disc of radius $`8`: points on opposite sides of the imaginary axis are separated by the
 imaginary part, and on each of two overlapping convex half-planes the logarithm is too small to
 cancel the quadratic term. -/
 private theorem injOn_model : InjOn model {ζ : ℂ | 0 ≤ ζ.im ∧ 8 ≤ ‖ζ‖} := by
@@ -280,14 +288,14 @@ private theorem injOn_model : InjOn model {ζ : ℂ | 0 ≤ ζ.im ∧ 8 ≤ ‖�
   · exact hopp hz hw (hz₁ hm).1 (hw₂ hp).1 heq
   · exact absurd (hw₁ hm).2 hp
 
-/-- The model is holomorphic on the slit plane, with derivative `ζ - ζ⁻¹`. -/
+/-- The model is holomorphic on the slit plane, with derivative $`\zeta - \zeta^{-1}`. -/
 private theorem hasDerivAt_model {ζ : ℂ} (hζ : ζ ∈ slitPlane) :
     HasDerivAt model (ζ - ζ⁻¹) ζ := by
   have h1 : HasDerivAt (fun z : ℂ => z ^ 2 / 2) ζ ζ := by
     simpa using (hasDerivAt_pow 2 ζ).div_const 2
   exact (h1.sub (Complex.hasDerivAt_log hζ)).add_const ((Real.pi : ℂ) * Complex.I)
 
-/-- The model is continuous along the closed upper half-plane away from `0`. -/
+/-- The model is continuous along the closed upper half-plane away from $`0`. -/
 private theorem continuousWithinAt_model {ζ : ℂ} (hζ : ζ ≠ 0) :
     ContinuousWithinAt model {z : ℂ | 0 ≤ z.im} ζ := by
   have hlog : ContinuousWithinAt log {z : ℂ | 0 ≤ z.im} ζ := by
@@ -298,7 +306,8 @@ private theorem continuousWithinAt_model {ζ : ℂ} (hζ : ζ ≠ 0) :
       exact Complex.ext h hre.2
   exact (((continuous_pow 2).continuousWithinAt.div_const 2).sub hlog).add continuousWithinAt_const
 
-/-- The model's derivative `ζ - ζ⁻¹` vanishes only at `ζ = ±1`, off the upper half-plane. -/
+/-- The model's derivative $`\zeta - \zeta^{-1}` vanishes only at $`\zeta = \pm1`, off the upper
+half-plane. -/
 private theorem sq_sub_one_ne_zero {ζ : ℂ} (hζ : 0 < ζ.im) : ζ ^ 2 - 1 ≠ 0 := fun h => by
   have : (ζ - 1) * (ζ + 1) = 0 := by linear_combination h
   rcases mul_eq_zero.mp this with h | h <;>
@@ -306,7 +315,8 @@ private theorem sq_sub_one_ne_zero {ζ : ℂ} (hζ : 0 < ζ.im) : ζ ^ 2 - 1 ≠
       simp at this
       simp [this] at hζ
 
-/-- The residue asymptotic of the model's pre-Schwarzian: `ζ * model''(ζ) / model'(ζ) → 1`. -/
+/-- The residue asymptotic of the model's pre-Schwarzian:
+$`\zeta \cdot \operatorname{model}''(\zeta) / \operatorname{model}'(\zeta) \to 1`. -/
 private theorem tendsto_mul_logDeriv_deriv_const_add_mul_model {c b : ℂ} (hb : b ≠ 0) :
     Tendsto (fun ζ : ℂ => ζ * logDeriv (deriv fun ζ => c + b * model ζ) ζ)
       (cobounded ℂ ⊓ 𝓟 upperHalfPlaneSet) (𝓝 1) := by
@@ -333,8 +343,8 @@ private theorem tendsto_mul_logDeriv_deriv_const_add_mul_model {c b : ℂ} (hb :
   rw [(logDeriv_congr_nhds hd).eq_of_nhds, logDeriv_apply, hdd.deriv]
   field_simp
 
-/-- For `s` in a small punctured ball, `-s⁻¹` lies outside the disc of radius `8` and the
-affine image `b * model (-s⁻¹)` exceeds any prescribed bound `D`. -/
+/-- For $`s` in a small punctured ball, $`-s^{-1}` lies outside the disc of radius $`8` and the
+affine image $`b \cdot \operatorname{model}(-s^{-1})` exceeds any prescribed bound {lean}`D`. -/
 private theorem exists_ball_norm_mul_model_gt {b : ℂ} (hb : b ≠ 0) (D : ℝ) :
     ∃ r > 0, ∀ s ∈ ball (0 : ℂ) r, s ≠ 0 → 8 ≤ ‖-s⁻¹‖ ∧ D < ‖b * model (-s⁻¹)‖ := by
   have hbpos : 0 < ‖b‖ := norm_pos_iff.mpr hb
@@ -358,7 +368,7 @@ private theorem exists_ball_norm_mul_model_gt {b : ℂ} (hb : b ≠ 0) (D : ℝ)
 
 variable {U : Set ℂ} {f : ℂ → ℂ}
 
-/-- The model values `c + b * model (-s⁻¹)` are continuous in `s ≠ 0` on the closed upper
+/-- The model values {lean}`c + b * model (-s⁻¹)` are continuous in $`s \ne 0` on the closed upper
 half-plane. -/
 private theorem continuousWithinAt_const_add_mul_model_neg_inv {c b s : ℂ} (hs : s ≠ 0) :
     ContinuousWithinAt (fun s : ℂ => c + b * model (-s⁻¹)) {z : ℂ | 0 ≤ z.im} s := by
@@ -368,8 +378,8 @@ private theorem continuousWithinAt_const_add_mul_model_neg_inv {c b s : ℂ} (hs
       (continuousWithinAt_model (by simpa using hs)) hinv.continuousWithinAt
       fun z hz => im_neg_inv_nonneg.mpr hz))
 
-/-- If the model values `c + b * model (-s⁻¹)` above the real axis lie in a closed set `S`, then
-so do the model values on the real axis, by approaching from above. -/
+/-- If the model values {lean}`c + b * model (-s⁻¹)` above the real axis lie in a closed set
+{lean}`S`, then so do the model values on the real axis, by approaching from above. -/
 private theorem const_add_mul_model_neg_inv_mem_of_isClosed {c b : ℂ} {S : Set ℂ} {r : ℝ}
     (hS : IsClosed S)
     (hUp : ∀ s ∈ ball (0 : ℂ) r, 0 < s.im → c + b * model (-s⁻¹) ∈ S) :
@@ -389,11 +399,12 @@ private theorem const_add_mul_model_neg_inv_mem_of_isClosed {c b : ℂ} {S : Set
   · filter_upwards [self_mem_nhdsWithin] with z hz
     exact hUp z hz.1 hz.2
 
-/-- Near `s = 0`, on the punctured ball `‖-s⁻¹‖ ≥ 8`, and for `s` in the closed upper half-disc the
-model values `c + b * model (-s⁻¹)` are values of `f` on the part of the upper half-plane outside
-the disc of radius `R` exactly when `0 < s.im`: they are in the image for `0 < s.im` and not in
-it for `s.im = 0`, `s ≠ 0`. They are never values of `f` on the closed far part within the
-closed disc of radius `R`. -/
+/-- Near $`s = 0`, on the punctured ball $`\|-s^{-1}\| \ge 8`, and for $`s` in the closed upper
+half-disc the model values $`c + b \cdot \operatorname{model}(-s^{-1})` are values of {lean}`f` on
+the part of the upper half-plane outside the disc of radius {lean}`R` exactly when
+$`0 < \operatorname{im} s`: they are in the image for $`0 < \operatorname{im} s` and not in it for
+$`\operatorname{im} s = 0`, $`s \ne 0`. They are never values of {lean}`f` on the closed far part
+within the closed disc of radius {lean}`R`. -/
 private theorem exists_ball_model_values {R ρ : ℝ} {c b : ℂ} (hb : b ≠ 0)
     (hfc : ContinuousOn f ({z : ℂ | 0 ≤ z.im} ∩ {z | R ≤ ‖z‖}))
     (hU : ∀ z : ℂ, ρ < ‖z - c‖ → (z ∈ f '' (upperHalfPlaneSet ∩ {z | R < ‖z‖}) ↔
@@ -432,11 +443,12 @@ private theorem exists_ball_model_values {R ρ : ℝ} {c b : ℂ} (hb : b ≠ 0)
     rw [hzq] at hbd
     exact lt_irrefl _ ((hbd.trans (le_max_right _ _)).trans_lt (hfar' s hs hs0))
 
-/-- The comparison map `s ↦ -(f⁻¹ (c + b * model (-s⁻¹)))⁻¹`, filled in by `0` at `0`, is
-continuous on the closed upper half-disc `ball 0 r ∩ {0 ≤ im}`, where `A` is closed, `f` is
-continuous on `A`, `f⁻¹ = invFunOn f A` is continuous on `f '' A`, and the model values for
-`s ≠ 0` lie in `f '' A` with nonzero preimage. Continuity at `0` uses that `f⁻¹` diverges at
-infinity, which follows from `A` closed and `f` continuous. -/
+/-- The comparison map $`s \mapsto -(f^{-1}(c + b \cdot \operatorname{model}(-s^{-1})))^{-1}`,
+filled in by $`0` at $`0`, is continuous on the closed upper half-disc
+{lean}`ball (0 : ℂ) r ∩ {z : ℂ | 0 ≤ z.im}`, where {lean}`A` is closed, {lean}`f` is continuous on
+{lean}`A`, {lean}`f⁻¹ = invFunOn f A` is continuous on $`f '' A`, and the model values for
+$`s \ne 0` lie in $`f '' A` with nonzero preimage. Continuity at $`0` uses that $`f^{-1}` diverges
+at infinity, which follows from {lean}`A` closed and {lean}`f` continuous. -/
 private theorem continuousOn_update_neg_inv_invFunOn {A : Set ℂ} {c b : ℂ} {r : ℝ}
     (hb : b ≠ 0) (hA : IsClosed A) (hfc : ContinuousOn f A)
     (hφc : ContinuousOn (invFunOn f A) (f '' A))
@@ -462,8 +474,8 @@ private theorem continuousOn_update_neg_inv_invFunOn {A : Set ℂ} {c b : ℂ} {
     have hφ := (tendsto_invFunOn_cobounded_cocompact hA hfc).mono_right cobounded_eq_cocompact.ge
     simpa using (tendsto_inv₀_cobounded.comp (hφ.comp hq)).neg
 
-/-- The comparison map is holomorphic on the open upper half-disc, where `f⁻¹` agrees with the
-holomorphic inverse of `f` on the open set `T`. -/
+/-- The comparison map is holomorphic on the open upper half-disc, where $`f^{-1}` agrees with the
+holomorphic inverse of {lean}`f` on the open set {lean}`T`. -/
 private theorem differentiableOn_update_neg_inv_invFunOn {A T : Set ℂ} {c b : ℂ} {r : ℝ}
     (hT : IsOpen T) (hf : DifferentiableOn ℂ f T) (hfi : InjOn f T)
     (hφU : ∀ y ∈ f '' T, invFunOn f A y ∈ T ∧ invFunOn f A y = invFunOn f T y)
@@ -486,8 +498,8 @@ private theorem differentiableOn_update_neg_inv_invFunOn {A T : Set ℂ} {c b : 
     exact hφ0 s hs.1 hs.2.le (hH s hs.2)
   · rw [update_of_ne (hH s hs.2), (hφU _ (hUp s hs.1 hs.2)).2]
 
-/-- The comparison map is injective on the closed upper half-disc: `f⁻¹` is injective on the
-image of `A` and the model is injective far out. -/
+/-- The comparison map is injective on the closed upper half-disc: $`f^{-1}` is injective on the
+image of {lean}`A` and the model is injective far out. -/
 private theorem injOn_update_neg_inv_invFunOn {A : Set ℂ} {c b : ℂ} {r : ℝ} (hb : b ≠ 0)
     (hfar : ∀ s ∈ ball (0 : ℂ) r, s ≠ 0 → 8 ≤ ‖-s⁻¹‖)
     (hfAq : ∀ s ∈ ball (0 : ℂ) r, 0 ≤ s.im → s ≠ 0 → c + b * model (-s⁻¹) ∈ f '' A)
@@ -506,16 +518,19 @@ private theorem injOn_update_neg_inv_invFunOn {A : Set ℂ} {c b : ℂ} {r : ℝ
   simpa using injOn_model (hmem s₁ hs₁.1 hs₁.2) (hmem s₂ hs₂.1 hs₂.2)
     (mul_left_cancel₀ hb (add_left_cancel hq))
 
-/-- **The comparison map.**  Let `f` be holomorphic on the part of the upper half-plane outside
-the closed disc of radius `R ≥ 0`, continuous and injective on the closure of that part, and tend
-to infinity at infinity, and let its image coincide far from `c` with the exterior of the closed
-half-strip `{0 ≤ re ((z - c) / b), 0 ≤ im ((z - c) / b) ≤ π}`.  In the coordinate `s ↦ -s⁻¹` at
-infinity the map `f⁻¹ ∘ (c + b * model)` is then a function `g` with `g 0 = 0` which is continuous
-and injective up to a real segment through `0`, holomorphic and upper half-plane valued above it,
-and real on it.
+/-- *The comparison map.* Let {lean}`f` be holomorphic on the part of the upper half-plane outside
+the closed disc of radius $`R \ge 0`, continuous and injective on the closure of that part, and tend
+to infinity at infinity, and let its image coincide far from {lean}`c` with the exterior of the
+closed half-strip
+$`\{0 \le \operatorname{re}((z - c) / b),\ 0 \le \operatorname{im}((z - c) / b) \le \pi\}`. In the
+coordinate $`s \mapsto -s^{-1}` at infinity the map
+$`f^{-1} \circ (c + b \cdot \operatorname{model})` is then a function $`g` with $`g(0) = 0` which is
+continuous and injective up to a real segment through $`0`, holomorphic and upper half-plane valued
+above it, and real on it.
 
-Only the far part of `f` matters, so the same comparison serves a map of the whole upper half-plane
-(`R = 0`) and a map near a finite prevertex, read in the coordinate `z ↦ x - z⁻¹`. -/
+Only the far part of {lean}`f` matters, so the same comparison serves a map of the whole upper
+half-plane ($`R = 0`) and a map near a finite prevertex, read in the coordinate
+$`z \mapsto x - z^{-1}`. -/
 private theorem exists_comparison_of_halfStripExterior {R ρ : ℝ} {c b : ℂ} (hR : 0 ≤ R)
     (hb : b ≠ 0) (hf : DifferentiableOn ℂ f (upperHalfPlaneSet ∩ {z | R < ‖z‖}))
     (hfc : ContinuousOn f ({z : ℂ | 0 ≤ z.im} ∩ {z | R ≤ ‖z‖}))
@@ -585,7 +600,8 @@ private theorem exists_comparison_of_halfStripExterior {R ρ : ℝ} {c b : ℂ} 
     rw [update_of_ne (hH s hs.2)]
     exact im_neg_inv_pos.mpr (hφU _ (hUp s hs.1 hs.2)).1.1
 
-/-- The model's derivative `b * (ζ - ζ⁻¹)` does not vanish on the upper half-plane. -/
+/-- The model's derivative $`b \cdot (\zeta - \zeta^{-1})` does not vanish on the upper half-plane.
+-/
 private theorem deriv_const_add_mul_model_ne_zero {c b : ℂ} (hb : b ≠ 0) {ζ : ℂ}
     (hζ : ζ ∈ upperHalfPlaneSet) : deriv (fun ζ => c + b * model ζ) ζ ≠ 0 := by
   rw [(((hasDerivAt_model (mem_slitPlane_iff.mpr (Or.inr (ne_of_gt hζ)))).const_mul b).const_add
@@ -595,14 +611,15 @@ private theorem deriv_const_add_mul_model_ne_zero {c b : ℂ} (hb : b ≠ 0) {ζ
   field_simp at h
   linear_combination h
 
-/-- **The pre-Schwarzian at an end of opening `2 * π`.**  Let `f` map the upper half-plane
-holomorphically onto `U`, extend to a continuous injection of the closed upper half-plane, and
-tend to infinity at infinity, and let `U` coincide far from `c` with the exterior of the closed
-half-strip `{0 ≤ re ((z - c) / b), 0 ≤ im ((z - c) / b) ≤ π}`.  Then `z * f''(z) / f'(z) → 1` as
-`z` tends to infinity in the upper half-plane.
+/-- *The pre-Schwarzian at an end of opening $`2 \cdot \pi`.* Let {lean}`f` map the upper half-plane
+holomorphically onto {lean}`U`, extend to a continuous injection of the closed upper half-plane, and
+tend to infinity at infinity, and let {lean}`U` coincide far from {lean}`c` with the exterior of the
+closed half-strip
+$`\{0 \le \operatorname{re}((z - c) / b),\ 0 \le \operatorname{im}((z - c) / b) \le \pi\}`. Then
+$`z \cdot f''(z) / f'(z) \to 1` as $`z` tends to infinity in the upper half-plane.
 
-So the two parallel unbounded sides of `U` bound a vertex at infinity of opening `2 * π`, and for
-a Schwarz--Christoffel map the finite turning exponents then sum to `1`. -/
+So the two parallel unbounded sides of {lean}`U` bound a vertex at infinity of opening
+$`2 \cdot \pi`, and for a Schwarz--Christoffel map the finite turning exponents then sum to $`1`. -/
 theorem tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_halfStripExterior {ρ : ℝ} {c b : ℂ}
     (hb : b ≠ 0) (hf : DifferentiableOn ℂ f upperHalfPlaneSet)
     (hfc : ContinuousOn f {z : ℂ | 0 ≤ z.im}) (hfi : InjOn f {z : ℂ | 0 ≤ z.im})
@@ -625,10 +642,11 @@ theorem tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_halfStripExterior {ρ : 
     (fun ζ hζ => deriv_const_add_mul_model_ne_zero hb hζ)
     (tendsto_mul_logDeriv_deriv_const_add_mul_model hb) hgq hg0 hcont hholo hreal hupper hinj
 
-/-- The coordinate change `ζ ↦ x - ζ⁻¹` carries the far part of the closed upper half-plane into
-the closed upper half-disc about `x` with `x` removed, and the open far parts onto the open
-upper half-disc. It is continuous and injective on the closed far part, holomorphic on the open
-far part, and sends infinity to `x` within the closed upper half-plane. -/
+/-- The coordinate change $`\zeta \mapsto x - \zeta^{-1}` carries the far part of the closed upper
+half-plane into the closed upper half-disc about {lean}`x` with {lean}`x` removed, and the open far
+parts onto the open upper half-disc. It is continuous and injective on the closed far part,
+holomorphic on the open far part, and sends infinity to {lean}`x` within the closed upper
+half-plane. -/
 private theorem sub_inv_coordinate_change {x r : ℝ} (hr : 0 < r) :
     MapsTo (fun ζ : ℂ => (x : ℂ) - ζ⁻¹) ({z : ℂ | 0 ≤ z.im} ∩ {z | r⁻¹ ≤ ‖z‖})
       ((closedBall (x : ℂ) r ∩ {z : ℂ | 0 ≤ z.im}) \ {(x : ℂ)}) ∧
@@ -679,16 +697,17 @@ private theorem sub_inv_coordinate_change {x r : ℝ} (hr : 0 < r) :
       exact ⟨(hmA hζ).1.2, (hmA hζ).2⟩
   exact ⟨hmA, hmT, hmc, hmd, hmi, hmp⟩
 
-/-- **The pre-Schwarzian residue at a finite prevertex of an end of opening `2 * π`.**  Let `f`
-be holomorphic on the upper half of the disc of radius `r` about a real point `x`, continuous and
-injective on the closed upper half-disc with `x` removed, and tend to infinity at `x`.  Suppose
-that far from `c` the image of the open upper half-disc coincides with the exterior of the closed
-half-strip `{0 ≤ re ((z - c) / b), 0 ≤ im ((z - c) / b) ≤ π}`.  Then
-`(z - x) * f''(z) / f'(z) → -3` as `z` tends to `x` in the upper half-plane.
+/-- *The pre-Schwarzian residue at a finite prevertex of an end of opening $`2 \cdot \pi`.* Let
+{lean}`f` be holomorphic on the upper half of the disc of radius {lean}`r` about a real point
+{lean}`x`, continuous and injective on the closed upper half-disc with {lean}`x` removed, and tend
+to infinity at {lean}`x`. Suppose that far from {lean}`c` the image of the open upper half-disc
+coincides with the exterior of the closed half-strip
+$`\{0 \le \operatorname{re}((z - c) / b),\ 0 \le \operatorname{im}((z - c) / b) \le \pi\}`. Then
+$`(z - x) \cdot f''(z) / f'(z) \to -3` as $`z` tends to {lean}`x` in the upper half-plane.
 
-So the prevertex `x` represents a vertex at infinity of opening `2 * π`, and its turning exponent
-is `-3`.  This is the finite-prevertex counterpart of
-`TauCeti.tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_halfStripExterior`. -/
+So the prevertex {lean}`x` represents a vertex at infinity of opening $`2 \cdot \pi`, and its
+turning exponent is $`-3`. This is the finite-prevertex counterpart of
+{name}`TauCeti.tendsto_mul_logDeriv_deriv_upperHalfPlaneSet_of_halfStripExterior`. -/
 theorem tendsto_sub_mul_logDeriv_deriv_nhdsWithin_of_halfStripExterior {x r ρ : ℝ} {c b : ℂ}
     (hr : 0 < r) (hb : b ≠ 0) (hf : DifferentiableOn ℂ f (ball (x : ℂ) r ∩ upperHalfPlaneSet))
     (hfc : ContinuousOn f ((closedBall (x : ℂ) r ∩ {z : ℂ | 0 ≤ z.im}) \ {(x : ℂ)}))

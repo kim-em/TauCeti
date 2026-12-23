@@ -12,49 +12,53 @@ public import Mathlib.Topology.DiscreteSubset
 import Mathlib.Analysis.PSeries
 import TauCeti.Analysis.Complex.CanonicalProduct.PrimaryProduct
 import TauCeti.Analysis.PSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank bounds of subsets of the complex plane
 
-A set `Λ ⊆ ℂ` has *rank bound* `p` (`Set.HasRankBound Λ p`) when the series
-`∑ λ ∈ Λ \ {0}, ‖λ‖ ^ -(p + 1)` converges. This is the convergence condition under which the
-canonical product of genus `p` over `Λ` converges to an entire function with simple zeros
-exactly at `Λ`. The series runs over the subtype of nonzero points, so the origin is excluded
-and a set carries no enumeration multiplicities. A set has finite rank when it has some rank
-bound, and its rank is the least one.
+A set $`\Lambda \subseteq \mathbb{C}` has _rank bound_ $`p` ({forward_lean}`Set.HasRankBound Λ p`)
+when the series $`\sum_{\lambda \in \Lambda \setminus \{0\}} \|\lambda\|^{-(p + 1)}` converges. This
+is the convergence condition under which the canonical product of genus $`p` over $`\Lambda`
+converges to an entire function with simple zeros exactly at $`\Lambda`. The series runs over the
+subtype of nonzero points, so the origin is excluded and a set carries no enumeration
+multiplicities. A set has finite rank when it has some rank bound, and its rank is the least one.
 
-Finite rank is a growth condition on the counting function `R ↦ #(Λ ∩ closedBall 0 R)`: among sets
-with finitely many points in each disk, the sets of finite rank are those whose counting function
-is bounded by a polynomial in `R`. The exponents do not match exactly: rank bound `p` gives
-counting exponent `p + 1`, and counting exponent `B` gives every rank bound `p` with `B < p + 1`.
-The integers show that the strict inequality is needed, since they have counting exponent `1` but
-no rank bound `0`.
+Finite rank is a growth condition on the counting function
+$`R \mapsto \#(\Lambda \cap \operatorname{closedBall}(0, R))`: among sets with finitely many points
+in each disk, the sets of finite rank are those whose counting function is bounded by a polynomial
+in $`R`. The exponents do not match exactly: rank bound $`p` gives counting exponent $`p + 1`, and
+counting exponent $`B` gives every rank bound $`p` with $`B < p + 1`. The integers show that the
+strict inequality is needed, since they have counting exponent $`1` but no rank bound $`0`.
 
 ## Main results
 
-* `Set.HasRankBound.subset`, `Set.HasRankBound.mono_exponent`: rank bounds pass to subsets and
-  to larger exponents.
-* `Set.HasRankBound.countable`: a rank-bounded set is countable.
-* `Set.HasRankBound.finite_inter_closedBall`: a rank-bounded set has finitely many points in each
-  closed disk about the origin.
-* `Set.HasRankBound.compl_mem_codiscrete`, `Set.HasRankBound.isClosed`,
-  `Set.HasRankBound.isDiscrete`: a rank-bounded set is closed and discrete, so no sequence of
-  other points of it converges to a point (`Set.not_hasRankBound_range_of_tendsto`).
-* `Set.HasRankBound.ncard_inter_closedBall_le`: rank bound `p` gives at most
-  `1 + S * R ^ (p + 1)` points in the closed disk of radius `R`.
-* `Set.hasRankBound_of_ncard_inter_closedBall_le`: conversely, if the points in the disk of radius
-  `R` number eventually at most `C * R ^ B`, then `Λ` has rank bound `p` for every `p + 1 > B`.
-* `Set.exists_hasRankBound_iff`: a set with finitely many points in each disk has finite rank
-  exactly when the number of its points in the disk of radius `R` grows polynomially in `R`.
-* `Set.hasRankBound_range_iff`: for an injective family, the rank bound is summability of the
-  family's inverse powers, the origin contributing the junk value `0⁻¹ = 0`.
-* `Set.hasRankBound_range_intCast_iff`: the integers have rank bound `p` exactly when `0 < p`, so
-  their rank is `1`.
+* {forward}`Set.HasRankBound.subset`, {forward}`Set.HasRankBound.mono_exponent`: rank bounds pass to
+  subsets and to larger exponents.
+* {forward}`Set.HasRankBound.countable`: a rank-bounded set is countable.
+* {forward}`Set.HasRankBound.finite_inter_closedBall`: a rank-bounded set has finitely many points
+  in each closed disk about the origin.
+* {forward}`Set.HasRankBound.compl_mem_codiscrete`, {forward}`Set.HasRankBound.isClosed`,
+  {forward}`Set.HasRankBound.isDiscrete`: a rank-bounded set is closed and discrete, so no sequence
+  of other points of it converges to a point ({forward}`Set.not_hasRankBound_range_of_tendsto`).
+* {forward}`Set.HasRankBound.ncard_inter_closedBall_le`: rank bound $`p` gives at most
+  $`1 + S \cdot R^{p + 1}` points in the closed disk of radius $`R`.
+* {forward}`Set.hasRankBound_of_ncard_inter_closedBall_le`: conversely, if the points in the disk of
+  radius $`R` number eventually at most $`C \cdot R^B`, then $`\Lambda` has rank bound $`p` for
+  every $`p + 1 > B`.
+* {forward}`Set.exists_hasRankBound_iff`: a set with finitely many points in each disk has finite
+  rank exactly when the number of its points in the disk of radius $`R` grows polynomially in $`R`.
+* {forward}`Set.hasRankBound_range_iff`: for an injective family, the rank bound is summability of
+  the family's inverse powers, the origin contributing the junk value $`0^{-1} = 0`.
+* {forward}`Set.hasRankBound_range_intCast_iff`: the integers have rank bound $`p` exactly when
+  $`0 < p`, so their rank is $`1`.
 
 ## References
 
 * R. Beuzart-Plessis, Y. Liu, W. Zhang, X. Zhu, *Isolation of cuspidal spectrum, with application
-  to the Gan–Gross–Prasad conjecture*, Ann. of Math. (2) **194** (2021), §2.1, Definition 2.1.
+  to the Gan–Gross–Prasad conjecture*, Ann. of Math. (2) *194* (2021), §2.1, Definition 2.1.
 -/
 
 public section
@@ -63,8 +67,8 @@ open Filter Metric Topology
 
 namespace Set
 
-/-- A set `Λ ⊆ ℂ` has rank bound `p` when the inverse `(p + 1)`-st powers of the norms of its
-nonzero points are summable. -/
+/-- A set $`\Lambda \subseteq \mathbb{C}` has rank bound {lean}`p` when the inverse $`(p + 1)`-st
+powers of the norms of its nonzero points are summable. -/
 def HasRankBound (Λ : Set ℂ) (p : ℕ) : Prop :=
   Summable fun w : ↥(Λ \ {0}) ↦ (‖(w : ℂ)‖ ^ (p + 1))⁻¹
 
@@ -75,8 +79,8 @@ theorem hasRankBound_def :
     Λ.HasRankBound p ↔ Summable fun w : ↥(Λ \ {0}) ↦ (‖(w : ℂ)‖ ^ (p + 1))⁻¹ :=
   Iff.rfl
 
-/-- The rank bound as summability over all of `Λ`: the origin contributes the junk value
-`0⁻¹ = 0`. -/
+/-- The rank bound as summability over all of {lean}`Λ`: the origin contributes the junk value
+$`0^{-1} = 0`. -/
 theorem hasRankBound_iff_summable :
     Λ.HasRankBound p ↔ Summable fun w : Λ ↦ (‖(w : ℂ)‖ ^ (p + 1))⁻¹ := by
   refine (inclusion_injective (sdiff_subset (s := Λ) (t := {0}))).summable_iff
@@ -94,8 +98,8 @@ theorem hasRankBound_range_iff {ι : Type*} {a : ι → ℂ} (ha : Function.Inje
   exact ((Equiv.ofInjective a ha).summable_iff
     (f := fun w : range a ↦ (‖(w : ℂ)‖ ^ (p + 1))⁻¹)).symm
 
-/-- A rank bound gives summability of `(R / ‖w‖) ^ (p + 1)` over the nonzero points `w` for
-every real `R`, the convergence hypothesis of the genus-`p` primary product. -/
+/-- A rank bound gives summability of $`(R / \|w\|)^{p + 1}` over the nonzero points $`w` for
+every real {lean}`R`, the convergence hypothesis of the genus-{lean}`p` primary product. -/
 theorem HasRankBound.summable_div_pow (h : Λ.HasRankBound p) (R : ℝ) :
     Summable fun w : ↥(Λ \ {0}) ↦ (R / ‖(w : ℂ)‖) ^ (p + 1) := by
   rw [hasRankBound_def] at h
@@ -156,8 +160,8 @@ theorem HasRankBound.finite_inter_closedBall (h : Λ.HasRankBound p) (R : ℝ) :
   · exact Or.inr hz
   · exact Or.inl ⟨⟨z, hzΛ, hz⟩, not_lt.mpr (mem_closedBall_zero_iff.mp hzR), rfl⟩
 
-/-- The integers have rank bound `p` exactly when `0 < p`: the harmonic series over `ℤ` diverges
-and the series of inverse squares converges, so their rank is `1`. -/
+/-- The integers have rank bound {lean}`p` exactly when $`0 < p`: the harmonic series over
+$`\mathbb{Z}` diverges and the series of inverse squares converges, so their rank is $`1`. -/
 theorem hasRankBound_range_intCast_iff :
     (range ((↑) : ℤ → ℂ)).HasRankBound p ↔ 0 < p := by
   rw [hasRankBound_range_iff Int.cast_injective]
@@ -170,7 +174,7 @@ theorem hasRankBound_range_intCast_iff :
 /-! ### Discreteness -/
 
 /-- The complement of a rank-bounded set is codiscrete: each point has a neighbourhood, an open disk
-about the origin, meeting `Λ` in finitely many points. -/
+about the origin, meeting {lean}`Λ` in finitely many points. -/
 theorem HasRankBound.compl_mem_codiscrete (h : Λ.HasRankBound p) : Λᶜ ∈ codiscrete ℂ := by
   rw [codiscrete, codiscreteWithin_iff_locallyFiniteComplementWithin]
   intro z _
@@ -188,8 +192,8 @@ theorem HasRankBound.isClosed (h : Λ.HasRankBound p) : IsClosed Λ :=
 theorem HasRankBound.isDiscrete (h : Λ.HasRankBound p) : IsDiscrete Λ :=
   (compl_mem_codiscrete_iff.mp h.compl_mem_codiscrete).2
 
-/-- The range of a sequence converging to `z` through points eventually different from `z` has no
-rank bound: a rank-bounded set is closed and discrete. -/
+/-- The range of a sequence converging to {lean}`z` through points eventually different from
+{lean}`z` has no rank bound: a rank-bounded set is closed and discrete. -/
 theorem not_hasRankBound_range_of_tendsto {u : ℕ → ℂ} {z : ℂ} (hu : ∀ᶠ n in atTop, u n ≠ z)
     (hlim : Tendsto u atTop (𝓝 z)) : ¬(range u).HasRankBound p := by
   intro h
@@ -201,16 +205,19 @@ theorem not_hasRankBound_range_of_tendsto {u : ℕ → ℂ} {z : ℂ} (hu : ∀�
 
 /-! ### Counting points in disks -/
 
-/-- If `Λ` has finitely many points in the closed disk of radius `R`, then finitely many nonzero
-points of `Λ` have norm at most `R`. -/
+/-- If {lean}`Λ` has finitely many points in the closed disk of radius {lean}`R`, then finitely many
+nonzero points of {lean}`Λ` have norm at most {lean}`R`. -/
 private theorem finite_setOf_norm_le {R : ℝ} (hfin : (Λ ∩ closedBall 0 R).Finite) :
     {w : ↥(Λ \ {0}) | ‖(w : ℂ)‖ ≤ R}.Finite :=
   Finite.of_finite_image (hfin.subset
     (by rintro _ ⟨w, hw, rfl⟩; exact ⟨w.property.1, mem_closedBall_zero_iff.mpr hw⟩))
     Subtype.val_injective.injOn
 
-/-- A set with rank bound `p` has at most `1 + S * R ^ (p + 1)` points in the closed disk of
-radius `R ≥ 0`, where `S = ∑ λ ∈ Λ \ {0}, ‖λ‖ ^ -(p + 1)`; the `1` accounts for the origin. -/
+/-- A set with rank bound {lean}`p` has at most $`1 + S \cdot R^{p + 1}` points in the closed disk
+of radius $`R \ge 0`, where
+$`S = \sum_{\lambda \in \Lambda \setminus \{0\}} \|\lambda\|^{-(p + 1)}`; the $`1` accounts for the
+origin.
+-/
 theorem HasRankBound.ncard_inter_closedBall_le (h : Λ.HasRankBound p) {R : ℝ} (hR : 0 ≤ R) :
     ((Λ ∩ closedBall 0 R).ncard : ℝ) ≤
       1 + (∑' w : ↥(Λ \ {0}), (‖(w : ℂ)‖ ^ (p + 1))⁻¹) * R ^ (p + 1) := by
@@ -240,9 +247,9 @@ theorem HasRankBound.ncard_inter_closedBall_le (h : Λ.HasRankBound p) {R : ℝ}
   have hcard' : ((Λ ∩ closedBall 0 R).ncard : ℝ) ≤ N.ncard + 1 := by exact_mod_cast hcard
   linarith
 
-/-- If `Λ` has finitely many points in each closed disk about the origin, and the number of its
-points in the disk of radius `R` is eventually at most `C * R ^ B` with `B < p + 1`, then `Λ` has
-rank bound `p`. -/
+/-- If {lean}`Λ` has finitely many points in each closed disk about the origin, and the number of
+its points in the disk of radius $`R` is eventually at most $`C \cdot R^B` with $`B < p + 1`, then
+{lean}`Λ` has rank bound {lean}`p`. -/
 theorem hasRankBound_of_ncard_inter_closedBall_le {C B : ℝ}
     (hfin : ∀ R, (Λ ∩ closedBall 0 R).Finite) (hB : B < p + 1)
     (hcount : ∀ᶠ R in atTop, ((Λ ∩ closedBall 0 R).ncard : ℝ) ≤ C * R ^ B) :
@@ -274,7 +281,7 @@ theorem hasRankBound_of_ncard_inter_closedBall_le {C B : ℝ}
   norm_cast
 
 /-- A set with finitely many points in each closed disk about the origin has finite rank exactly
-when the number of its points in the disk of radius `R` is bounded by a polynomial in `R`. -/
+when the number of its points in the disk of radius $`R` is bounded by a polynomial in $`R`. -/
 theorem exists_hasRankBound_iff (hfin : ∀ R, (Λ ∩ closedBall 0 R).Finite) :
     (∃ p, Λ.HasRankBound p) ↔
       ∃ C : ℝ, ∃ d : ℕ, ∀ R, 0 ≤ R → ((Λ ∩ closedBall 0 R).ncard : ℝ) ≤ C * (1 + R) ^ d := by

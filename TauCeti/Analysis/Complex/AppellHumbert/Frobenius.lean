@@ -22,102 +22,124 @@ import Mathlib.LinearAlgebra.FreeModule.Finite.Quotient
 import TauCeti.Algebra.Module.Lattice
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Analysis.Fourier.Torus.ZLattice.Mean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius' dimension formula for theta functions
 
-Let `D = (B, χ)` be an Appell–Humbert datum for a full lattice `L` in a finite-dimensional complex
-normed space `V`, with positive Riemann form `E` (`TauCeti.AppellHumbertData.IsPositive`), and let
-`Θ = Θ (B, χ)` be its space of theta functions. Let `L^⊥ = {v : E (v, l) ∈ ℤ for all l ∈ L}` be the
-dual of `L` for `E` (`D.riemannForm.dualSubmodule L`). The twisted translations `U_a` by `a ∈ L^⊥`
-preserve `Θ` (`TauCeti.AppellHumbertData.twistedTranslateEnd`). This file proves:
+Let $`D = (B, \chi)` be an Appell–Humbert datum for a full lattice $`L` in a finite-dimensional
+complex normed space $`V`, with positive Riemann form $`E`
+({name}`TauCeti.AppellHumbertData.IsPositive`), and let $`\Theta = \Theta (B, \chi)` be its space of
+theta functions. Let $`L^\perp = \{v : E(v, l) \in \mathbb{Z} \text{ for all } l \in L\}` be the
+dual of $`L` for $`E` ({name}`LinearMap.BilinForm.dualSubmodule` of
+{name}`TauCeti.AppellHumbertData.riemannForm`). The twisted translations $`U_a` by
+$`a \in L^\perp` preserve $`\Theta` ({name}`TauCeti.AppellHumbertData.twistedTranslateEnd`). This
+file proves:
 
-* `Θ` is finite-dimensional and not zero
-  (`TauCeti.AppellHumbertData.IsPositive.finiteDimensional_thetaSpace`,
-  `TauCeti.AppellHumbertData.IsPositive.finrank_thetaSpace_pos`);
-* for any nondegenerate Riemann form, `L` has finite index in `L^⊥`
-  (`TauCeti.AppellHumbertData.finite_dualQuotient`); this and the double duality `L = (L^⊥)^⊥`
-  used below are the general facts
-  `LinearMap.BilinForm.finite_quotient_dualSubmodule` and
-  `LinearMap.BilinForm.dualSubmodule_flip_dualSubmodule_of_isZLattice` for the Riemann form;
-* the restrictions of the `U_a`, `a ∈ L^⊥`, span `End_ℂ (Θ)`, and those attached to representatives
-  of `L^⊥ / L` are linearly independent
-  (`TauCeti.AppellHumbertData.IsPositive.span_range_twistedTranslateEnd_eq_top`,
-  `TauCeti.AppellHumbertData.IsPositive.linearIndependent_twistedTranslateEnd_out`);
-* **Frobenius' dimension formula** `(dim Θ)² = [L^⊥ : L]`, that is `|L^⊥ / L| = (dim Θ)²`
-  (`TauCeti.AppellHumbertData.IsPositive.finrank_thetaSpace_sq`,
-  `TauCeti.AppellHumbertData.IsPositive.natCard_dualQuotient`); in particular, twisting by a
-  unitary character does not change `dim Θ`
-  (`TauCeti.AppellHumbertData.IsPositive.finrank_thetaSpace_add_ofAddChar`);
-* **irreducibility**: a space of functions that contains the translates `U_a f`, `a ∈ L^⊥`, of one
-  nonzero theta function contains `Θ`, and an endomorphism of `Θ` that commutes with all `U_a` is a
-  scalar (`TauCeti.AppellHumbertData.IsPositive.thetaSpace_le_of_twistedTranslate_mem`,
-  `TauCeti.AppellHumbertData.IsPositive.exists_eq_smul_one_of_commute`);
-* some `N ≥ 1`, for example `[L^⊥ : L]`, has `N L^⊥ ⊆ L`, again for any nondegenerate Riemann form
-  (`TauCeti.AppellHumbertData.relIndex_ne_zero_and_nsmul_relIndex_mem`), and for any such `N` the
-  order of `L^⊥ / L` is a unit of every commutative semiring in which `N` is one
-  (`TauCeti.AppellHumbertData.isUnit_natCard_dualQuotient_of_nsmul_mem`); for any datum `D'` and
-  torsion point `t`, some torsion point `u` has `D.riemannForm u = D'.riemannForm t`
-  (`TauCeti.AppellHumbertData.exists_torsionPoint_riemannForm_eq`);
-* for a positive datum whose semicharacter has order dividing `n ≠ 0`, `g ^ (4 * n)` lies in the
-  span of the twisted translates of `z ↦ g (2 • z) ^ n` by the dual lattice of `(4 * n) • D`
-  (`TauCeti.AppellHumbertData.IsPositive.pow_mem_span_twistedTranslate_comp_two_smul_pow`).
+* $`\Theta` is finite-dimensional and not zero
+  ({forward}`TauCeti.AppellHumbertData.IsPositive.finiteDimensional_thetaSpace`,
+  {forward}`TauCeti.AppellHumbertData.IsPositive.finrank_thetaSpace_pos`);
+* for any nondegenerate Riemann form, $`L` has finite index in $`L^\perp`
+  ({forward}`TauCeti.AppellHumbertData.finite_dualQuotient`); this and the double duality
+  $`L = (L^\perp)^\perp` used below are the general facts
+  {name}`LinearMap.BilinForm.finite_quotient_dualSubmodule` and
+  {name}`LinearMap.BilinForm.dualSubmodule_flip_dualSubmodule_of_isZLattice` for the Riemann form;
+* the restrictions of the $`U_a`, $`a \in L^\perp`, span
+  $`\operatorname{End}_{\mathbb{C}} (\Theta)`, and those attached to representatives of
+  $`L^\perp / L` are linearly independent
+  ({forward}`TauCeti.AppellHumbertData.IsPositive.span_range_twistedTranslateEnd_eq_top`,
+  {forward}`TauCeti.AppellHumbertData.IsPositive.linearIndependent_twistedTranslateEnd_out`);
+* *Frobenius' dimension formula* $`(\dim \Theta)^2 = [L^\perp : L]`, that is
+  $`|L^\perp / L| = (\dim \Theta)^2`
+  ({forward}`TauCeti.AppellHumbertData.IsPositive.finrank_thetaSpace_sq`,
+  {forward}`TauCeti.AppellHumbertData.IsPositive.natCard_dualQuotient`); in particular, twisting by
+  a unitary character does not change $`\dim \Theta`
+  ({forward}`TauCeti.AppellHumbertData.IsPositive.finrank_thetaSpace_add_ofAddChar`);
+* *irreducibility*: a space of functions that contains the translates $`U_a f`, $`a \in L^\perp`, of
+  one nonzero theta function contains $`\Theta`, and an endomorphism of $`\Theta` that commutes with
+  all $`U_a` is a scalar
+  ({forward}`TauCeti.AppellHumbertData.IsPositive.thetaSpace_le_of_twistedTranslate_mem`,
+  {forward}`TauCeti.AppellHumbertData.IsPositive.exists_eq_smul_one_of_commute`);
+* some $`N \ge 1`, for example {forward_lean}`[L^⊥ : L]`, has $`N L^\perp \subseteq L`, again for
+  any nondegenerate Riemann form
+  ({forward}`TauCeti.AppellHumbertData.relIndex_ne_zero_and_nsmul_relIndex_mem`), and for any such
+  $`N` the order of $`L^\perp / L` is a unit of every commutative semiring in which $`N` is one
+  ({forward}`TauCeti.AppellHumbertData.isUnit_natCard_dualQuotient_of_nsmul_mem`); for any datum
+  $`D'` and torsion point $`t`, some torsion point $`u` has
+  $`\operatorname{riemannForm}_D(u) = \operatorname{riemannForm}_{D'}(t)`
+  ({forward}`TauCeti.AppellHumbertData.exists_torsionPoint_riemannForm_eq`);
+* for a positive datum whose semicharacter has order dividing $`n \ne 0`, $`g^{4 \cdot n}` lies in
+  the span of the twisted translates of $`z \mapsto g (2 \cdot z)^n` by the dual lattice of
+  $`(4 \cdot n) \cdot D`
+  ({forward}`TauCeti.AppellHumbertData.IsPositive.pow_mem_span_twistedTranslate_comp_two_smul_pow`).
 
-No symplectic basis of `L` enters the statements or the proofs.
+No symplectic basis of $`L` enters the statements or the proofs.
 
 ## Method
 
-The upper bound comes from a pairing. For theta functions `f, g` and `b ∈ V`, the function
-`x ↦ exp (-B₁ (b, b) / 2) conj ((U_x f) (0)) (U_x g) (b)`, with `B₁` the complex bilinear part of
-`B`, is `L`-periodic in `x`; let `m (f, g, b)` be its mean over the torus `V ⧸ L`
-(`TauCeti.ZLattice.torusMean`), computed in the coordinates of a basis of `L`. It is holomorphic
-in `b`, and `m (g, f, -b) = conj (m (f, g, b))`. For tuples `s`, `t` of theta functions,
-`m (s, t, 0) = 0` therefore forces `m (t, s, ·) = 0` by Liouville's theorem applied to
-`exp (-|m (t, s, b)|²)`. If moreover `m (U_a s, t, 0) = 0` for every
-`a ∈ L^⊥`, the Fourier coefficients of `x ↦ ∑ᵢ conj ((U_x tᵢ) (0)) (U_x sᵢ) (b)` all vanish, so this
-function does too, and evaluating gives `∑ᵢ conj (tᵢ (y)) sᵢ = 0`. For a basis `s` of `Θ` this
-shows that `t ↦ (q ↦ m (U_q s, t, 0))` embeds `Θⁿ`, `n = dim Θ`, in the functions on `L^⊥ / L`;
-so `n² ≤ [L^⊥ : L]`.
+The upper bound comes from a pairing. For theta functions $`f, g` and $`b \in V`, the function
+$`x \mapsto \exp(-B_1(b, b) / 2) \, \operatorname{conj}((U_x f)(0)) \, (U_x g)(b)`, with $`B_1` the
+complex bilinear part of $`B`, is $`L`-periodic in $`x`; let $`m(f, g, b)` be its mean over the
+torus $`V / L` ({name}`TauCeti.ZLattice.torusMean`), computed in the coordinates of a basis of $`L`.
+It is holomorphic in $`b`, and $`m(g, f, -b) = \operatorname{conj}(m(f, g, b))`. For tuples $`s`,
+$`t` of theta functions, $`m(s, t, 0) = 0` therefore forces $`m (t, s, \cdot) = 0` by Liouville's
+theorem applied to $`\exp(-|m(t, s, b)|^2)`. If moreover $`m(U_a s, t, 0) = 0` for every
+$`a \in L^\perp`, the Fourier coefficients of
+$`x \mapsto \sum_i \operatorname{conj}((U_x t_i)(0)) \, (U_x s_i)(b)` all vanish, so this function
+does too, and evaluating gives $`\sum_i \operatorname{conj}(t_i(y)) \, s_i = 0`. For a basis $`s` of
+$`\Theta` this shows that $`t \mapsto (q \mapsto m(U_q s, t, 0))` embeds $`\Theta^n`,
+$`n = \dim \Theta`, in the functions on $`L^\perp / L`; so $`n^2 \le [L^\perp : L]`.
 
-The lower bound: conjugation by `U_y`, `y ∈ L^⊥`, multiplies `U_a` by the character
-`exp (2πi E (y, a))` of `y`, and distinct classes of `L^⊥ / L` give distinct characters, as `L` is
-the dual of `L^⊥`. Eigenvectors for distinct characters are linearly independent
-(`linearIndependent_of_forall_mul_mul_eq_smul`), so
-`[L^⊥ : L] ≤ dim End (Θ) = n²`. Equality makes the translations a basis of `End (Θ)`, which gives
-the spanning statement, irreducibility and Schur's lemma.
+The lower bound: conjugation by $`U_y`, $`y \in L^\perp`, multiplies $`U_a` by the character
+$`\exp(2 \pi i E(y, a))` of $`y`, and distinct classes of $`L^\perp / L` give distinct characters,
+as $`L` is the dual of $`L^\perp`. Eigenvectors for distinct characters are linearly independent
+({name (full := TauCeti.linearIndependent_of_forall_mul_mul_eq_smul)}`linearIndependent_of_forall_mul_mul_eq_smul`),
+so $`[L^\perp : L] \le \dim \operatorname{End}(\Theta) = n^2`. Equality makes the translations a
+basis of $`\operatorname{End} (\Theta)`, which gives the spanning statement, irreducibility and
+Schur's lemma.
 
 ## Provenance
 
-The results and the method are adapted from `New.IsAppellHumbert.finrank_sq_eq_relIndex`,
-`New.IsAppellHumbert.exists_injective_to_dual_quotient`, `New.IsAppellHumbert.finite_thetaSpace`,
-`New.IsAppellHumbert.linearIndependent_thetaShiftEnd_out`,
-`New.IsAppellHumbert.relIndex_dualLattice_eq_finrank_end`,
-`New.IsAppellHumbert.span_range_thetaShiftEnd_eq_top`, `New.IsAppellHumbert.finrank_thetaSpace_sq`,
-`New.IsAppellHumbert.thetaSpace_le_of_thetaShift_mem`, `New.IsAppellHumbert.schur_lemma`,
-`New.IsAppellHumbert.exists_nsmul_mem_of_mem_dualLattice` and the private pairing lemmas of the file
-`src/Lib/Shimura/ComplexTheta/DimensionFormula.lean`, from `New.IsPosRiemann.isDualFamily`
-(file `src/Lib/Shimura/ComplexTheta/AppellHumbertData.lean`), and
-`TauCeti.AppellHumbertData.exists_torsionPoint_riemannForm_eq` and
-`TauCeti.AppellHumbertData.IsPositive.pow_mem_span_twistedTranslate_comp_two_smul_pow`
-from the proofs
-of `New.ThetaTori.LatticeForm.HasShiftBound.of_isPosRiemann_sub` and
-`New.ThetaTori.bddAbove_of_mem_sizes` (file `src/Lib/Shimura/GoodReduction/TorsionSizes.lean`), in
-grh-lean (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026
-Anthropic, PBC).
-The source takes means over `V ⧸ L` with its Haar probability measure and Fourier uniqueness from
-its own Stone–Weierstrass argument; here the means are integrals over the unit cube in the
-coordinates of a basis of `L` (`TauCeti.ZLattice.torusMean`), and Fourier uniqueness
-(`TauCeti.ZLattice.eq_zero_of_forall_torusMean_exp_mul_eq_zero`) is that of Mathlib's
-`mFourierBasis`. The holomorphy of the mean is `TauCeti.analyticAt_integral_smul`.
+The results and the method are adapted from the source's theorem equating the squared dimension with
+the relative index, its theorem giving an injection into the functions on the dual quotient, its
+finiteness theorem for the space of theta functions, its linear independence of the theta shift
+endomorphisms at representatives, its identification of the relative index of the dual lattice with
+the dimension of the endomorphisms, its theorem that the theta shift endomorphisms span all
+endomorphisms, its dimension formula for the space of theta functions, its irreducibility theorem,
+its Schur lemma, its theorem that a multiple of every element of the dual lattice lies in the
+lattice and the private pairing lemmas of the file
+[src/Lib/Shimura/ComplexTheta/DimensionFormula.lean][DimensionFormula], from the source's duality
+lemma for positive Riemann forms (file
+[src/Lib/Shimura/ComplexTheta/AppellHumbertData.lean][AppellHumbertData]), and
+{forward}`TauCeti.AppellHumbertData.exists_torsionPoint_riemannForm_eq` and
+{forward}`TauCeti.AppellHumbertData.IsPositive.pow_mem_span_twistedTranslate_comp_two_smul_pow` from
+the proofs of [New.ThetaTori.LatticeForm.HasShiftBound.of_isPosRiemann_sub][TorsionSizes-402]
+and the source's boundedness lemma for torsion sizes (file
+[src/Lib/Shimura/GoodReduction/TorsionSizes.lean][TorsionSizes]), in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC). The source takes means over $`V / L` with its Haar probability measure and Fourier
+uniqueness from its own Stone–Weierstrass argument; here the means are integrals over the unit cube
+in the coordinates of a basis of $`L` ({name}`TauCeti.ZLattice.torusMean`), and Fourier uniqueness
+({name}`TauCeti.ZLattice.eq_zero_of_forall_torusMean_exp_mul_eq_zero`) is that of Mathlib's
+{name (full := UnitAddTorus.mFourierBasis)}`mFourierBasis`. The holomorphy of the mean is
+{name}`TauCeti.analyticAt_integral_smul`.
 
 ## References
 
-* G. Frobenius, *Über die Grundlagen der Theorie der Jacobischen Functionen*, J. Reine Angew. Math.
+* G. Frobenius, _Über die Grundlagen der Theorie der Jacobischen Functionen_, J. Reine Angew. Math.
   97 (1884), 16–48.
-* C. Birkenhake, H. Lange, *Complex Abelian Varieties*, 2nd ed., Grundlehren 302, Springer, 2004,
+* C. Birkenhake, H. Lange, _Complex Abelian Varieties_, 2nd ed., Grundlehren 302, Springer, 2004,
   3.2.7, 4.1.5 and 6.4.
-* D. Bump, A. Pekker, *On the dimension of theta functions*, Proc. Amer. Math. Soc. 130 (2002),
+* D. Bump, A. Pekker, _On the dimension of theta functions_, Proc. Amer. Math. Soc. 130 (2002),
   3473–3481.
+
+[DimensionFormula]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ComplexTheta/DimensionFormula.lean
+[AppellHumbertData]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ComplexTheta/AppellHumbertData.lean
+[TorsionSizes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/GoodReduction/TorsionSizes.lean
+[TorsionSizes-402]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/GoodReduction/TorsionSizes.lean#L402
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -132,16 +154,16 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] {L : Submodule �
 
 /-! ### The pairing integrand -/
 
-/-- The integrand `exp (-B₁ (b, b) / 2) conj ((U_x f) (0)) (U_x g) (b)` of the pairing of `f` and
-`g` at `b`, as a function of `x`. -/
+/-- The integrand $`\exp(-B_1(b, b) / 2) \, \operatorname{conj}((U_x f)(0)) \, (U_x g)(b)` of the
+pairing of {lean}`f` and {lean}`g` at {lean}`b`, as a function of {lean}`x`. -/
 private noncomputable def pairingIntegrand (f g : V → ℂ) (b x : V) : ℂ :=
   exp (-(D.complexBilinearPart b b / 2)) *
     (conj (D.twistedTranslate x f 0) * D.twistedTranslate x g b)
 
 variable {D}
 
-/-- The pairing integrand of theta functions is periodic in `x`: translating `x` by `l ∈ L`
-multiplies both translates by the same scalar of modulus one. -/
+/-- The pairing integrand of theta functions is periodic in {lean}`x`: translating {lean}`x` by
+$`l \in L` multiplies both translates by the same scalar of modulus one. -/
 private theorem pairingIntegrand_add {f g : V → ℂ} (hf : f ∈ D.thetaSpace) (hg : g ∈ D.thetaSpace)
     (b x : V) (l : L) :
     D.pairingIntegrand f g b (x + l) = D.pairingIntegrand f g b x := by
@@ -155,7 +177,7 @@ private theorem pairingIntegrand_add {f g : V → ℂ} (hf : f ∈ D.thetaSpace)
   simp only [pairingIntegrand, twistedTranslate_add_eq_smul_of_mem_thetaSpace hf,
     twistedTranslate_add_eq_smul_of_mem_thetaSpace hg, Pi.smul_apply, smul_eq_mul, key]
 
-/-- The pairing integrand of continuous functions is continuous in `x`. -/
+/-- The pairing integrand of continuous functions is continuous in $`x`. -/
 private theorem continuous_pairingIntegrand {f g : V → ℂ} (hf : Continuous f) (hg : Continuous g)
     (b : V) : Continuous (D.pairingIntegrand f g b) := by
   have h : D.pairingIntegrand f g b = fun x ↦ exp (-(D.complexBilinearPart b b / 2)) *
@@ -166,8 +188,8 @@ private theorem continuous_pairingIntegrand {f g : V → ℂ} (hf : Continuous f
   rw [h]
   fun_prop
 
-/-- **Conjugate symmetry of the pairing integrand**: exchanging `f` and `g` and replacing `b` by
-`-b` conjugates the integrand, translated by `b`. -/
+/-- *Conjugate symmetry of the pairing integrand*: exchanging {lean}`f` and {lean}`g` and replacing
+{lean}`b` by $`-b` conjugates the integrand, translated by {lean}`b`. -/
 private theorem pairingIntegrand_neg_add (f g : V → ℂ) (b x : V) :
     D.pairingIntegrand g f (-b) (x + b) = conj (D.pairingIntegrand f g b x) := by
   -- The exponents agree: their difference is `i (2 Im (B₁ (b, b)) / 2 - Im B (b, b))` = 0.
@@ -218,9 +240,9 @@ private theorem pairingIntegrand_smul_right (c : ℂ) (f g : V → ℂ) (b : V) 
   simp only [pairingIntegrand, map_smul, Pi.smul_apply, smul_eq_mul]
   ring
 
-/-- Translating the second function by `a` and moving `b` to `b - a` multiplies the pairing
-integrand by the character `exp (2πi E (a, x))`, up to a constant that does not depend on the
-functions. -/
+/-- Translating the second function by {lean}`a` and moving {lean}`b` to $`b - a` multiplies the
+pairing integrand by the character $`\exp(2 \pi i E(a, x))`, up to a constant that does not depend
+on the functions. -/
 private theorem exists_pairingIntegrand_twistedTranslate_right (a b : V) :
     ∃ κ : ℂ, κ ≠ 0 ∧ ∀ (f g : V → ℂ) (x : V),
       D.pairingIntegrand f (D.twistedTranslate a g) (b - a) x =
@@ -234,8 +256,8 @@ private theorem exists_pairingIntegrand_twistedTranslate_right (a b : V) :
   push_cast
   field_simp
 
-/-- At `b = z - y` and `x = y`, the pairing integrand is `conj (f y) g z` up to a constant that does
-not depend on the functions. -/
+/-- At $`b = z - y` and $`x = y`, the pairing integrand is $`\operatorname{conj}(f(y), g, z)` up to
+a constant that does not depend on the functions. -/
 private theorem exists_pairingIntegrand_sub_self (y z : V) :
     ∃ κ : ℂ, κ ≠ 0 ∧ ∀ f g : V → ℂ,
       D.pairingIntegrand f g (z - y) y = κ * (conj (f y) * g z) := by
@@ -251,8 +273,8 @@ section Pairing
 
 variable [FiniteDimensional ℂ V] [DiscreteTopology L] [IsZLattice ℝ L]
 
-/-- The pairing mean of theta functions is holomorphic in `b`: it is the integral of a weight
-against a function that is jointly holomorphic in `b` and in parameters depending continuously on
+/-- The pairing mean of theta functions is holomorphic in $`b`: it is the integral of a weight
+against a function that is jointly holomorphic in $`b` and in parameters depending continuously on
 the point of the cube. -/
 private theorem differentiable_torusMean_pairingIntegrand {f g : V → ℂ} (hf : f ∈ D.thetaSpace)
     (hg : g ∈ D.thetaSpace) :
@@ -308,7 +330,7 @@ private theorem differentiable_torusMean_pairingIntegrand {f g : V → ℂ} (hf 
     (hψ.comp hclamp) (fun φ ↦ mem_image_of_mem ψ (hclampQ φ))
     (fun y _ ↦ hF.differentiableOn.analyticAt_of_finiteDimensional univ_mem) hint).differentiableAt
 
-/-- **Conjugate symmetry of the pairing mean.** -/
+/-- *Conjugate symmetry of the pairing mean.* -/
 private theorem torusMean_pairingIntegrand_neg {f g : V → ℂ} (hf : f ∈ D.thetaSpace)
     (hg : g ∈ D.thetaSpace) (b : V) :
     ZLattice.torusMean L (D.pairingIntegrand g f (-b)) =
@@ -317,14 +339,14 @@ private theorem torusMean_pairingIntegrand_neg {f g : V → ℂ} (hf : f ∈ D.t
   simp only [pairingIntegrand_neg_add, ZLattice.torusMean_def]
   exact integral_conj
 
-/-- The pairing mean `∑ᵢ m (sᵢ, tᵢ, b)` of two tuples of functions. -/
+/-- The pairing mean $`\sum_i m(s_i, t_i, b)` of two tuples of functions. -/
 private noncomputable def tupleMean {κ : Type*} [Fintype κ] (s t : κ → V → ℂ) (b : V) : ℂ :=
   ∑ i, ZLattice.torusMean L (D.pairingIntegrand (s i) (t i) b)
 
 variable {κ : Type*} [Fintype κ]
 
-/-- **Liouville's theorem for the pairing mean**: if `m (s, t, 0) = 0`, then `m (t, s, ·)`
-vanishes identically, since `exp (-|m (t, s, b)|²)` is entire and bounded. -/
+/-- *Liouville's theorem for the pairing mean*: if $`m(s, t, 0) = 0`, then $`m (t, s, \cdot)`
+vanishes identically, since $`\exp(-|m(t, s, b)|^2)` is entire and bounded. -/
 private theorem tupleMean_eq_zero_of_eq_zero {s t : κ → V → ℂ} (hs : ∀ i, s i ∈ D.thetaSpace)
     (ht : ∀ i, t i ∈ D.thetaSpace) (h0 : D.tupleMean s t 0 = 0) (b : V) :
     D.tupleMean t s b = 0 := by
@@ -353,8 +375,9 @@ private theorem tupleMean_eq_zero_of_eq_zero {s t : κ → V → ℂ} (hs : ∀ 
   rw [h_norm, h_norm, h0', norm_zero] at this
   simpa using this
 
-/-- **The key vanishing statement.** For a positive datum and tuples `s`, `t` of theta functions, if
-`m (U_a s, t, 0) = 0` for every `a ∈ L^⊥`, then `∑ᵢ conj (tᵢ y) sᵢ = 0` for every `y`. -/
+/-- *The key vanishing statement.* For a positive datum and tuples {lean}`s`, {lean}`t` of theta
+functions, if $`m(U_a s, t, 0) = 0` for every $`a \in L^\perp`, then
+$`\sum_i \operatorname{conj}(t_i(y)) \, s_i = 0` for every {lean}`y`. -/
 private theorem IsPositive.sum_conj_smul_eq_zero (hD : D.IsPositive) {s t : κ → V → ℂ}
     (hs : ∀ i, s i ∈ D.thetaSpace) (ht : ∀ i, t i ∈ D.thetaSpace)
     (h : ∀ a ∈ D.riemannForm.dualSubmodule L,
@@ -399,16 +422,16 @@ section Dimension
 variable [FiniteDimensional ℂ V] [DiscreteTopology L] [IsZLattice ℝ L]
 
 variable (D) in
-/-- The quotient `L^⊥ / L` of the dual of `L` for the Riemann form by `L`. -/
+/-- The quotient $`L^\perp / L` of the dual of {lean}`L` for the Riemann form by {lean}`L`. -/
 abbrev DualQuotient : Type _ :=
   D.riemannForm.dualSubmodule L ⧸ (L.submoduleOf (D.riemannForm.dualSubmodule L)).toAddSubgroup
 
-/-- For a nondegenerate Riemann form, `L` has finite index in its dual `L^⊥`. -/
+/-- For a nondegenerate Riemann form, {lean}`L` has finite index in its dual $`L^\perp`. -/
 theorem finite_dualQuotient (hE : D.riemannForm.Nondegenerate) : Finite D.DualQuotient :=
   D.riemannForm.finite_quotient_dualSubmodule hE L D.le_dualSubmodule
 
-/-- The map `t ↦ (q ↦ m (U_q s, t, 0))` from tuples of theta functions to the functions on
-`L^⊥ / L`, for a tuple `s` of theta functions. -/
+/-- The map $`t \mapsto (q \mapsto m(U_q s, t, 0))` from tuples of theta functions to the functions
+on $`L^\perp / L`, for a tuple {lean}`s` of theta functions. -/
 private noncomputable def dualPairing {κ : Type*} [Fintype κ] (s : κ → D.thetaSpace) :
     (κ → D.thetaSpace) →ₗ[ℂ] (D.DualQuotient → ℂ) where
   toFun t q := D.tupleMean (fun i ↦ D.twistedTranslate (q.out : V) (s i)) (fun i ↦ t i) 0
@@ -427,8 +450,8 @@ private noncomputable def dualPairing {κ : Type*} [Fintype κ] (s : κ → D.th
     simp only [tupleMean, Pi.smul_apply, Submodule.coe_smul, RingHom.id_apply, smul_eq_mul,
       Finset.mul_sum, pairingIntegrand_smul_right, ZLattice.torusMean_const_mul]
 
-/-- For a positive datum and a linearly independent tuple `s` of theta functions, the map
-`t ↦ (q ↦ m (U_q s, t, 0))` is injective. -/
+/-- For a positive datum and a linearly independent tuple {lean}`s` of theta functions, the map
+$`t \mapsto (q \mapsto m(U_q s, t, 0))` is injective. -/
 private theorem IsPositive.injective_dualPairing (hD : D.IsPositive) {κ : Type*} [Fintype κ]
     {s : κ → D.thetaSpace} (hs : LinearIndependent ℂ s) : Function.Injective (dualPairing s) := by
   refine (injective_iff_map_eq_zero _).mpr fun t ht ↦ ?_
@@ -455,7 +478,7 @@ private theorem IsPositive.injective_dualPairing (hD : D.IsPositive) {κ : Type*
     Subtype.ext (by simpa using h_sum)
   simpa using Fintype.linearIndependent_iff.mp hs _ h_sum' i
 
-/-- **Finiteness**: the theta functions of a positive datum form a finite-dimensional space. -/
+/-- *Finiteness*: the theta functions of a positive datum form a finite-dimensional space. -/
 theorem IsPositive.finiteDimensional_thetaSpace (hD : D.IsPositive) :
     FiniteDimensional ℂ D.thetaSpace := by
   obtain ⟨f, hf, hf_ne⟩ := hD.exists_mem_thetaSpace_ne_zero
@@ -471,9 +494,9 @@ theorem IsPositive.finrank_thetaSpace_pos (hD : D.IsPositive) : 0 < finrank ℂ 
   have := hD.finiteDimensional_thetaSpace
   exact finrank_pos_iff_exists_ne_zero.mpr ⟨⟨f, hf⟩, by simpa using hf_ne⟩
 
-/-- **Independence of the translations.** For a positive datum, the twisted translations by
-representatives of the classes of `L^⊥ / L` are linearly independent endomorphisms of the space of
-theta functions. -/
+/-- *Independence of the translations.* For a positive datum, the twisted translations by
+representatives of the classes of $`L^\perp / L` are linearly independent endomorphisms of the space
+of theta functions. -/
 theorem IsPositive.linearIndependent_twistedTranslateEnd_out (hD : D.IsPositive) :
     LinearIndependent ℂ fun q : D.DualQuotient ↦ D.twistedTranslateEnd q.out := by
   -- `U_q` is an eigenvector of conjugation `A ↦ U_(-y) A U_y` by `U_y`, `y ∈ L^⊥`, for the
@@ -521,8 +544,8 @@ theorem IsPositive.linearIndependent_twistedTranslateEnd_out (hD : D.IsPositive)
     exact hw ((mul_eq_zero.mp h1).resolve_left (exp_ne_zero _))
   exact linearIndependent_of_forall_mul_mul_eq_smul e_inj h_ne h_eigen
 
-/-- For a positive datum, the index of `L` in its dual is the dimension of the endomorphisms of the
-space of theta functions. -/
+/-- For a positive datum, the index of {lean}`L` in its dual is the dimension of the endomorphisms
+of the space of theta functions. -/
 theorem IsPositive.relIndex_eq_finrank_end (hD : D.IsPositive) :
     L.toAddSubgroup.relIndex (D.riemannForm.dualSubmodule L).toAddSubgroup =
       finrank ℂ (Module.End ℂ D.thetaSpace) := by
@@ -539,7 +562,7 @@ theorem IsPositive.relIndex_eq_finrank_end (hD : D.IsPositive) :
   rw [← Submodule.natCard_quotient_submoduleOf, Nat.card_eq_fintype_card]
   exact card_le.antisymm le_card
 
-/-- **The translations span the endomorphisms.** For a positive datum, the twisted translations
+/-- *The translations span the endomorphisms.* For a positive datum, the twisted translations
 by the dual lattice span the endomorphisms of the space of theta functions. -/
 theorem IsPositive.span_range_twistedTranslateEnd_eq_top (hD : D.IsPositive) :
     Submodule.span ℂ (range D.twistedTranslateEnd) = ⊤ := by
@@ -554,17 +577,17 @@ theorem IsPositive.span_range_twistedTranslateEnd_eq_top (hD : D.IsPositive) :
     (A := D.twistedTranslateEnd) (r := fun q : D.DualQuotient ↦ q.out)
     hD.linearIndependent_twistedTranslateEnd_out card_eq
 
-/-- **Frobenius' dimension formula.** For an Appell–Humbert datum with positive Riemann form, the
-square of the dimension of the space of theta functions is the index of `L` in its dual for the
-Riemann form: `(dim Θ)² = [L^⊥ : L]`. -/
+/-- *Frobenius' dimension formula.* For an Appell–Humbert datum with positive Riemann form, the
+square of the dimension of the space of theta functions is the index of {lean}`L` in its dual for
+the Riemann form: $`(\dim \Theta)^2 = [L^\perp : L]`. -/
 theorem IsPositive.finrank_thetaSpace_sq (hD : D.IsPositive) :
     finrank ℂ D.thetaSpace ^ 2 =
       L.toAddSubgroup.relIndex (D.riemannForm.dualSubmodule L).toAddSubgroup := by
   have := hD.finiteDimensional_thetaSpace
   rw [hD.relIndex_eq_finrank_end, Module.finrank_linearMap, sq]
 
-/-- **Frobenius' dimension formula** as an order: for a positive datum, `L^⊥ / L` has
-`(dim Θ)²` elements. -/
+/-- *Frobenius' dimension formula* as an order: for a positive datum, $`L^\perp / L` has
+$`(\dim \Theta)^2` elements. -/
 theorem IsPositive.natCard_dualQuotient (hD : D.IsPositive) :
     Nat.card D.DualQuotient = finrank ℂ D.thetaSpace ^ 2 := by
   rw [hD.finrank_thetaSpace_sq, Submodule.natCard_quotient_submoduleOf]
@@ -578,8 +601,8 @@ theorem IsPositive.finrank_thetaSpace_add_ofAddChar (hD : D.IsPositive) (ψ : Ad
   rw [(hD.add_ofAddChar ψ).finrank_thetaSpace_sq, hD.finrank_thetaSpace_sq, map_add,
     riemannForm_ofAddChar, add_zero]
 
-/-- **Irreducibility.** For a positive datum, a complex space of functions that contains the
-twisted translates `U_a f`, `a ∈ L^⊥`, of one nonzero theta function `f` contains every theta
+/-- *Irreducibility.* For a positive datum, a complex space of functions that contains the twisted
+translates $`U_a f`, $`a \in L^\perp`, of one nonzero theta function {lean}`f` contains every theta
 function. -/
 theorem IsPositive.thetaSpace_le_of_twistedTranslate_mem (hD : D.IsPositive) {f : V → ℂ}
     (hf : f ∈ D.thetaSpace) (hf_ne : f ≠ 0) (S : Submodule ℂ (V → ℂ))
@@ -603,7 +626,7 @@ theorem IsPositive.thetaSpace_le_of_twistedTranslate_mem (hD : D.IsPositive) {f 
       exact hS a a.property))
   rwa [hW, hA] at hA_mem
 
-/-- **Schur's lemma.** For a positive datum, an endomorphism of the space of theta functions that
+/-- *Schur's lemma.* For a positive datum, an endomorphism of the space of theta functions that
 commutes with the twisted translations by the dual lattice is a scalar. -/
 theorem IsPositive.exists_eq_smul_one_of_commute (hD : D.IsPositive)
     {T : Module.End ℂ D.thetaSpace}
@@ -615,7 +638,8 @@ theorem IsPositive.exists_eq_smul_one_of_commute (hD : D.IsPositive)
   exact (Algebra.IsCentral.mem_center_iff ℂ).mp
     (Subalgebra.mem_center_iff.mpr fun A ↦ (central A).eq)
 
-/-- For a nondegenerate Riemann form, the index `N = [L^⊥ : L]` is positive and `N L^⊥ ⊆ L`. -/
+/-- For a nondegenerate Riemann form, the index {forward_lean}`N = [L^⊥ : L]` is positive and
+$`N L^\perp \subseteq L`. -/
 theorem relIndex_ne_zero_and_nsmul_relIndex_mem (hE : D.riemannForm.Nondegenerate) :
     L.toAddSubgroup.relIndex (D.riemannForm.dualSubmodule L).toAddSubgroup ≠ 0 ∧
       ∀ a ∈ D.riemannForm.dualSubmodule L,
@@ -623,8 +647,8 @@ theorem relIndex_ne_zero_and_nsmul_relIndex_mem (hE : D.riemannForm.Nondegenerat
   ⟨D.riemannForm.relIndex_dualSubmodule_ne_zero hE L D.le_dualSubmodule,
     fun _ ha ↦ L.toAddSubgroup.nsmul_relIndex_mem ha⟩
 
-/-- For a nondegenerate Riemann form, if `N L^⊥ ⊆ L` and `N` is a unit of `O`, then so is the
-order of `L^⊥ / L`, which divides a power of `N`. -/
+/-- For a nondegenerate Riemann form, if $`N L^\perp \subseteq L` and {lean}`N` is a unit of
+{lean}`O`, then so is the order of $`L^\perp / L`, which divides a power of {lean}`N`. -/
 theorem isUnit_natCard_dualQuotient_of_nsmul_mem (hE : D.riemannForm.Nondegenerate)
     {O : Type*} [CommSemiring O] {N : ℕ} (hN : IsUnit (N : O))
     (hNL : ∀ a ∈ D.riemannForm.dualSubmodule L, N • a ∈ L) :
@@ -637,8 +661,9 @@ theorem isUnit_natCard_dualQuotient_of_nsmul_mem (hE : D.riemannForm.Nondegenera
     rw [← QuotientAddGroup.mk_nsmul, QuotientAddGroup.eq_zero_iff]
     simpa [Submodule.submoduleOf] using hNL a a.property
 
-/-- For a datum `D` with nondegenerate Riemann form on a full lattice, any datum `D'` and a torsion
-point `t`, there is a torsion point `u` with `D.riemannForm u = D'.riemannForm t`. -/
+/-- For a datum {lean}`D` with nondegenerate Riemann form on a full lattice, any datum {lean}`D'`
+and a torsion point {lean}`t`, there is a torsion point $`u` with
+$`\operatorname{riemannForm}_D(u) = \operatorname{riemannForm}_{D'}(t)`. -/
 theorem exists_torsionPoint_riemannForm_eq (hE : D.riemannForm.Nondegenerate)
     (D' : AppellHumbertData L) (t : L.torsionPoints) :
     ∃ u : L.torsionPoints, ∀ y : V, D.riemannForm u y = D'.riemannForm t y := by
@@ -654,9 +679,9 @@ theorem exists_torsionPoint_riemannForm_eq (hE : D.riemannForm.Nondegenerate)
   exact ⟨⟨u₀, Submodule.mem_torsionPoints_iff.mpr
     ⟨_ * r, mul_ne_zero hN hr, by simpa [mul_smul] using hNL _ h_dual⟩⟩, hu₀⟩
 
-/-- For a positive datum `D` with semicharacter of order dividing `n ≠ 0` on a full lattice `L` and
-`g ∈ D.thetaSpace`, `g ^ (4 * n)` lies in the `ℂ`-span of the twisted translates of
-`z ↦ g (2 • z) ^ n` by the dual lattice of `(4 * n) • D`. -/
+/-- For a positive datum {lean}`D` with semicharacter of order dividing $`n \ne 0` on a full lattice
+{lean}`L` and {lean}`g ∈ D.thetaSpace`, $`g^{4 \cdot n}` lies in the $`\mathbb{C}`-span of the
+twisted translates of $`z \mapsto g (2 \cdot z)^n` by the dual lattice of $`(4 \cdot n) \cdot D`. -/
 theorem IsPositive.pow_mem_span_twistedTranslate_comp_two_smul_pow (hD : D.IsPositive) {g : V → ℂ}
     {n : ℕ} (hn : n ≠ 0) (hχn : ∀ l : L, D.semichar l ^ n = 1) (hg : g ∈ D.thetaSpace) :
     g ^ (4 * n) ∈ Submodule.span ℂ

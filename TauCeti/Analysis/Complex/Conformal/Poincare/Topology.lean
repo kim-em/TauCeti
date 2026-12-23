@@ -8,54 +8,64 @@ module
 public import TauCeti.Analysis.Complex.Conformal.Poincare.MetricSpace
 public import TauCeti.Analysis.SpecialFunctions.Artanh
 public import Mathlib.Topology.MetricSpace.ProperSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poincaré disc carries the Euclidean topology and is a proper metric space
 
-`Poincare/MetricSpace.lean` equips the type synonym `TauCeti.PoincareDisc` of
-`Complex.UnitDisc` with the hyperbolic (Poincaré) distance `TauCeti.hyperbolicDist` as a
-`MetricSpace` instance. That instance says nothing yet about how the resulting topology
-compares with the Euclidean subspace topology of the disc, nor whether the metric is complete.
-This file settles both.
+{module}`TauCeti.Analysis.Complex.Conformal.Poincare.MetricSpace` equips the type synonym
+{name}`TauCeti.PoincareDisc` of {name}`Complex.UnitDisc` with the hyperbolic (Poincaré) distance
+{name}`TauCeti.hyperbolicDist` as a {name}`MetricSpace` instance. That instance says nothing yet
+about how the resulting topology compares with the Euclidean subspace topology of the disc, nor
+whether the metric is complete. This file settles both.
 
-The comparison rests on two elementary estimates for the pseudo-hyperbolic expression
-`p = pseudoHyperbolicExpr z w = ‖(z - w) / (1 - conj w * z)‖`, of which the hyperbolic distance
-is the reparametrisation `Real.artanh p`:
+The comparison rests on two elementary estimates for the pseudo-hyperbolic expression $`p` =
+{forward_lean (ns := TauCeti)}`pseudoHyperbolicExpr z w` =
+$`\left\|\frac{z - w}{1 - \overline{w} z}\right\|`, of which the hyperbolic distance is the
+reparametrisation {forward_lean}`Real.artanh p`:
 
-* the Moebius denominator has norm at most `2` on the disc, so `‖z - w‖ ≤ 2 * p`, which makes
-  the identity map from the Poincaré disc to the Euclidean disc Lipschitz-like near the
+* the Moebius denominator has norm at most $`2` on the disc, so $`\|z - w\| \le 2 \cdot p`, which
+  makes the identity map from the Poincaré disc to the Euclidean disc Lipschitz-like near the
   diagonal;
-* `p` depends continuously on `(z, w)` — that is `TauCeti.continuousOn_pseudoHyperbolicExpr`,
-  from `TauCeti/Analysis/Complex/Conformal/PseudoHyperbolic.lean` — and `Real.artanh` is
-  continuous on `(-1, 1)` — that is
-  `Real.continuousOn_artanh`, from `TauCeti/Analysis/SpecialFunctions/Artanh.lean` — so the
-  hyperbolic distance is jointly continuous for the Euclidean topology.
+* $`p` depends continuously on $`(z, w)` — that is
+  {name}`TauCeti.continuousOn_pseudoHyperbolicExpr`, from
+  {module}`TauCeti.Analysis.Complex.Conformal.PseudoHyperbolic` — and {name}`Real.artanh` is
+  continuous on $`(-1, 1)` — that is {name}`Real.continuousOn_artanh`, from
+  {module}`TauCeti.Analysis.SpecialFunctions.Artanh` — so the hyperbolic distance is jointly
+  continuous for the Euclidean topology.
 
-Properness comes from a compact exhaustion: a closed hyperbolic ball around `x` of radius `r`
-is contained in the closed Euclidean disc of radius `Real.tanh (r + hyperbolicDist x 0)`, whose
-radius is strictly less than one, so it is a closed subset of a compact subset of the open disc.
+Properness comes from a compact exhaustion: a closed hyperbolic ball around $`x` of radius $`r` is
+contained in the closed Euclidean disc of radius
+{forward_lean (ns := TauCeti.PoincareDisc)}`Real.tanh (r + hyperbolicDist x 0)`, whose radius is
+strictly less than one, so it is a closed subset of a compact subset of the open disc.
 
 ## Main declarations
 
-* `TauCeti.continuousOn_hyperbolicDist` — the hyperbolic distance is jointly continuous on
-  `ball 0 1 ×ˢ ball 0 1`.
-* `TauCeti.norm_sub_le_two_mul_pseudoHyperbolicExpr` — the Euclidean distance of two disc
+* {forward}`TauCeti.continuousOn_hyperbolicDist` — the hyperbolic distance is jointly continuous on
+  {lean}`Metric.ball (0 : ℂ) 1 ×ˢ Metric.ball (0 : ℂ) 1`.
+* {forward}`TauCeti.norm_sub_le_two_mul_pseudoHyperbolicExpr` — the Euclidean distance of two disc
   points is at most twice their pseudo-hyperbolic expression.
-* `TauCeti.hyperbolicDist_zero_le_iff_norm_le_tanh` — the closed hyperbolic ball about the
-  origin of radius `r` is the closed Euclidean ball of radius `Real.tanh r`.
-* `TauCeti.PoincareDisc.toUnitDiscHomeomorph` — the identification of the Poincaré disc with
-  `Complex.UnitDisc` is a homeomorphism; the `simp` lemmas `toUnitDiscHomeomorph_apply` and
-  `toUnitDiscHomeomorph_symm_apply` characterise both directions, so consumers never need to
-  unfold the definition, whose body is deliberately not exposed.
-* `TauCeti.PoincareDisc.instProperSpace` — the Poincaré disc is a proper metric space, hence
-  complete and locally compact.
+* {forward}`TauCeti.hyperbolicDist_zero_le_iff_norm_le_tanh` — the closed hyperbolic ball about the
+  origin of radius $`r` is the closed Euclidean ball of radius {forward_lean}`Real.tanh r`.
+* {forward}`TauCeti.PoincareDisc.toUnitDiscHomeomorph` — the identification of the Poincaré disc
+  with {name}`Complex.UnitDisc` is a homeomorphism; the {tactic}`simp` lemmas
+  {forward (full := TauCeti.PoincareDisc.toUnitDiscHomeomorph_apply)}`toUnitDiscHomeomorph_apply`
+  and
+  {forward (full := TauCeti.PoincareDisc.toUnitDiscHomeomorph_symm_apply)}`toUnitDiscHomeomorph_symm_apply`
+  characterise both directions, so consumers never need to unfold the definition, whose body is
+  deliberately not exposed.
+* {forward}`TauCeti.PoincareDisc.instProperSpace` — the Poincaré disc is a proper metric space,
+  hence complete and locally compact.
 
 These results describe the topological side of the Poincaré metric: with the homeomorphism in
 hand, the hyperbolic metric may be used interchangeably with the Euclidean one for topological
 purposes, and completeness is what makes the Poincaré disc a usable model of the hyperbolic
 plane. It reuses Tau Ceti's pseudo-hyperbolic and hyperbolic-distance API. Mathlib has the
-hyperbolic metric on the upper half-plane (`Analysis/Complex/UpperHalfPlane`), but no Poincaré
-metric on the disc.
+hyperbolic metric on the upper half-plane
+({module -checked}`Mathlib.Analysis.Complex.UpperHalfPlane.Metric`), but no Poincaré metric on the
+disc.
 -/
 
 public section
@@ -68,7 +78,8 @@ open scoped ComplexConjugate Topology
 /-! ### Comparison of the Euclidean and pseudo-hyperbolic distances -/
 
 /-- The Euclidean distance between two points of the open unit disc is at most twice their
-pseudo-hyperbolic expression: the Moebius denominator `1 - conj w * z` has norm at most `2`. -/
+pseudo-hyperbolic expression: the Moebius denominator {lean}`1 - conj w * z` has norm at most $`2`.
+-/
 lemma norm_sub_le_two_mul_pseudoHyperbolicExpr {z w : ℂ} (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
     ‖z - w‖ ≤ 2 * pseudoHyperbolicExpr z w := by
   have hden : (1 : ℂ) - (starRingEnd ℂ) w * z ≠ 0 :=
@@ -85,7 +96,7 @@ lemma norm_sub_le_two_mul_pseudoHyperbolicExpr {z w : ℂ} (hz : ‖z‖ < 1) (h
 /-! ### Joint continuity of the hyperbolic distance -/
 
 /-- The hyperbolic distance is jointly continuous on the product of two copies of the open unit
-disc, for the Euclidean topology of `ℂ`. -/
+disc, for the Euclidean topology of $`\mathbb{C}`. -/
 lemma continuousOn_hyperbolicDist :
     ContinuousOn (fun p : ℂ × ℂ => hyperbolicDist p.1 p.2)
       (ball (0 : ℂ) 1 ×ˢ ball (0 : ℂ) 1) := by
@@ -94,7 +105,7 @@ lemma continuousOn_hyperbolicDist :
       pseudoHyperbolicExpr_lt_one_of_mem_ball hp.1 hp.2⟩) fun p _ => hyperbolicDist_def p.1 p.2
 
 /-- For a fixed base point, the hyperbolic distance is a continuous function on
-`Complex.UnitDisc` with its Euclidean subspace topology. -/
+{name}`Complex.UnitDisc` with its Euclidean subspace topology. -/
 lemma continuous_hyperbolicDist_unitDisc (w : Complex.UnitDisc) :
     Continuous fun z : Complex.UnitDisc => hyperbolicDist (z : ℂ) (w : ℂ) :=
   continuousOn_hyperbolicDist.comp_continuous
@@ -103,9 +114,9 @@ lemma continuous_hyperbolicDist_unitDisc (w : Complex.UnitDisc) :
 
 /-! ### Hyperbolic balls about the origin -/
 
-/-- A point of the open unit disc lies within hyperbolic distance `r` of the origin exactly when
-its Euclidean norm is at most `Real.tanh r`: the closed hyperbolic ball about the origin is the
-closed Euclidean ball of radius `Real.tanh r`. -/
+/-- A point of the open unit disc lies within hyperbolic distance {lean}`r` of the origin exactly
+when its Euclidean norm is at most {lean}`Real.tanh r`: the closed hyperbolic ball about the origin
+is the closed Euclidean ball of radius {lean}`Real.tanh r`. -/
 lemma hyperbolicDist_zero_le_iff_norm_le_tanh {z : ℂ} (hz : ‖z‖ < 1) (r : ℝ) :
     hyperbolicDist z 0 ≤ r ↔ ‖z‖ ≤ Real.tanh r := by
   have hz' : (-1 : ℝ) < ‖z‖ := by linarith [norm_nonneg z]
@@ -123,9 +134,9 @@ lemma hyperbolicDist_zero_le_iff_norm_le_tanh {z : ℂ} (hz : ‖z‖ < 1) (r : 
 
 namespace PoincareDisc
 
-/-- The identity map from the Poincaré disc to `Complex.UnitDisc` is continuous: two points at
-small hyperbolic distance are at small Euclidean distance, since `‖z - w‖ ≤ 2 * p` while the
-hyperbolic distance is the increasing reparametrisation `Real.artanh p`. -/
+/-- The identity map from the Poincaré disc to {name}`Complex.UnitDisc` is continuous: two points at
+small hyperbolic distance are at small Euclidean distance, since $`\|z - w\| \le 2 \cdot p` while
+the hyperbolic distance is the increasing reparametrisation {forward_lean}`Real.artanh p`. -/
 theorem continuous_toUnitDisc :
     Continuous (toUnitDisc : PoincareDisc → Complex.UnitDisc) := by
   rw [Complex.UnitDisc.isEmbedding_coe.isInducing.continuous_iff, Metric.continuous_iff]
@@ -148,7 +159,7 @@ theorem continuous_toUnitDisc :
   simp only [Function.comp_apply, dist_eq_norm]
   linarith
 
-/-- The identity map from `Complex.UnitDisc` to the Poincaré disc is continuous, because the
+/-- The identity map from {name}`Complex.UnitDisc` to the Poincaré disc is continuous, because the
 hyperbolic distance to a fixed point is a continuous function for the Euclidean topology and
 vanishes at that point. -/
 theorem _root_.Complex.UnitDisc.continuous_toPoincare :
@@ -158,12 +169,12 @@ theorem _root_.Complex.UnitDisc.continuous_toPoincare :
   rw [hyperbolicDist_self] at h
   simpa only [dist_eq, toUnitDisc_toPoincare] using h.eventually_lt_const hε
 
-/-- **The Poincaré disc carries the Euclidean topology.** The identification of the Poincaré
-disc with `Complex.UnitDisc` is a homeomorphism, so the hyperbolic metric may be used
+/-- *The Poincaré disc carries the Euclidean topology.* The identification of the Poincaré
+disc with {name}`Complex.UnitDisc` is a homeomorphism, so the hyperbolic metric may be used
 interchangeably with the Euclidean one for topological purposes.
 
-The body is not exposed: the two `simp` lemmas below characterise both directions, so consumers
-never depend on how the homeomorphism is assembled. -/
+The body is not exposed: the two {tactic}`simp` lemmas below characterise both directions, so
+consumers never depend on how the homeomorphism is assembled. -/
 def toUnitDiscHomeomorph : PoincareDisc ≃ₜ Complex.UnitDisc where
   toEquiv := toUnitDisc
   continuous_toFun := continuous_toUnitDisc
@@ -172,12 +183,12 @@ def toUnitDiscHomeomorph : PoincareDisc ≃ₜ Complex.UnitDisc where
 -- The parenthesised `(rfl)` proofs elaborate against the unexposed body, which a bare `rfl`
 -- in an exported theorem may not do.
 
-/-- The homeomorphism acts as the identification `PoincareDisc.toUnitDisc`. -/
+/-- The homeomorphism acts as the identification {name}`PoincareDisc.toUnitDisc`. -/
 @[simp]
 lemma toUnitDiscHomeomorph_apply (z : PoincareDisc) :
     toUnitDiscHomeomorph z = toUnitDisc z := (rfl)
 
-/-- The inverse homeomorphism acts as the identification `Complex.UnitDisc.toPoincare`. -/
+/-- The inverse homeomorphism acts as the identification {name}`Complex.UnitDisc.toPoincare`. -/
 @[simp]
 lemma toUnitDiscHomeomorph_symm_apply (z : Complex.UnitDisc) :
     toUnitDiscHomeomorph.symm z = Complex.UnitDisc.toPoincare z := (rfl)
@@ -186,13 +197,13 @@ end PoincareDisc
 
 /-! ### Properness of the Poincaré metric -/
 
-/-- **The Poincaré disc is a proper metric space.** A closed hyperbolic ball of radius `r` about
-`x` consists of points at hyperbolic distance at most `r + hyperbolicDist x 0` from the origin,
-hence of Euclidean norm at most `Real.tanh (r + hyperbolicDist x 0) < 1`; it is therefore a
-closed subset of a compact subset of the open disc.
+/-- *The Poincaré disc is a proper metric space.* A closed hyperbolic ball of radius $`r` about $`x`
+consists of points at hyperbolic distance at most {forward_lean}`r + hyperbolicDist x 0` from the
+origin, hence of Euclidean norm at most {forward_lean}`Real.tanh (r + hyperbolicDist x 0) < 1`; it
+is therefore a closed subset of a compact subset of the open disc.
 
 Concretely, every bounded hyperbolic ball is contained in a Euclidean subdisc of radius strictly
-less than one. Together with the instances Mathlib derives from `ProperSpace`, this makes the
+less than one. Together with the instances Mathlib derives from {name}`ProperSpace`, this makes the
 Poincaré disc a complete and locally compact metric space. -/
 instance PoincareDisc.instProperSpace : ProperSpace PoincareDisc where
   isCompact_closedBall x r := by
@@ -220,8 +231,8 @@ instance PoincareDisc.instProperSpace : ProperSpace PoincareDisc where
 
 /-! ### Completeness and local compactness
 
-Mathlib derives `CompleteSpace` and `LocallyCompactSpace` from `ProperSpace`; we record that
-those instances are indeed found for the Poincaré disc. -/
+Mathlib derives {name}`CompleteSpace` and {name}`LocallyCompactSpace` from {name}`ProperSpace`; we
+record that those instances are indeed found for the Poincaré disc. -/
 
 example : CompleteSpace PoincareDisc := inferInstance
 

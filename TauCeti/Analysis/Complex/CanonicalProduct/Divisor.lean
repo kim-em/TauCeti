@@ -9,38 +9,45 @@ public import TauCeti.Analysis.Complex.CanonicalProduct.LogDeriv
 public import TauCeti.Analysis.Complex.CanonicalProduct.Weighted
 public import TauCeti.Analysis.Meromorphic.Divisor
 import TauCeti.Analysis.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The genus-one product of a native zero divisor
 
-The product `TauCeti.divisorProductOne f` uses Mathlib's whole-plane divisor support as
-its index type and the divisor's natural values as multiplicities. For an entire `f` with
-`f 0 ≠ 0` and weighted inverse-square summability of its zeros, it is entire, normalized at
-zero, and has exactly the divisor of `f`.
+The product {forward_lean}`TauCeti.divisorProductOne f` uses Mathlib's whole-plane divisor support
+as its index type and the divisor's natural values as multiplicities. For an entire $`f` with
+$`f 0 \ne 0` and weighted inverse-square summability of its zeros, it is entire, normalized at zero,
+and has exactly the divisor of $`f`.
 
 Its logarithmic derivative is the classical paired sum
-`∑' ρ, mρ * (1 / (z - ρ) + 1 / ρ)`. Under total division, the paired series is absolutely
-convergent at every point `z : ℂ` from weighted inverse-square summability alone; when `0` is
-off the divisor support, it converges locally uniformly on the complement of the support to the
-logarithmic derivative of the product (for an entire `f` with `f 0 ≠ 0`, `0` lies off the support
-by `AnalyticAt.notMem_divisor_support_of_ne_zero`). Consequently, for every `s : ℂ`, summability of
-`mρ * Re (1 / (s - ρ))` is equivalent to summability of `mρ * Re (1 / ρ)`
-(`summable_divisor_toNat_mul_re_one_div_sub_iff`); when all positive-multiplicity support points
-have bounded real part (`|Re ρ| ≤ B`), `Re (1 / ρ) = Re ρ / ‖ρ‖ ^ 2` gains an extra factor of
-`‖ρ‖⁻¹`, so both real-part series converge separately. When `ρ.re ≤ s.re` on positive-multiplicity
-support points (or outside a finite set `S`), the corresponding summands `mρ * Re (1 / (s - ρ))`
-are nonnegative, so the full `tsum` `∑' ρ, mρ * Re (1 / (s - ρ))` is nonnegative and, when
-summable, dominates the finite subsum over `S`. This constructs the product and
-logarithmic-derivative ingredients of Hadamard
-factorization without assuming an enumeration of the zeros or choosing a representative for the
-divisor.
+$`\sum_{\rho} m_{\rho} \cdot (1 / (z - \rho) + 1 / \rho)`. Under total division, the paired series
+is absolutely convergent at every point $`z : \mathbb{C}` from weighted inverse-square summability
+alone; when $`0` is off the divisor support, it converges locally uniformly on the complement of the
+support to the logarithmic derivative of the product (for an entire $`f` with $`f 0 \ne 0`, $`0`
+lies off the support by {name}`AnalyticAt.notMem_divisor_support_of_ne_zero`). Consequently, for
+every $`s : \mathbb{C}`, summability of $`m_{\rho} \cdot \operatorname{Re} (1 / (s - \rho))` is
+equivalent to summability of $`m_{\rho} \cdot \operatorname{Re} (1 / \rho)`
+({forward (full := TauCeti.summable_divisor_toNat_mul_re_one_div_sub_iff)}`summable_divisor_toNat_mul_re_one_div_sub_iff`);
+when all positive-multiplicity support points have bounded real part
+($`|\operatorname{Re} \rho| \le B`),
+$`\operatorname{Re} (1 / \rho) = \operatorname{Re} \rho / \|\rho\|^2` gains an extra factor of
+$`\|\rho\|^{-1}`, so both real-part series converge separately. When
+$`\operatorname{Re} \rho \le \operatorname{Re} s` on positive-multiplicity support points (or
+outside a finite set $`S`), the corresponding summands
+$`m_{\rho} \cdot \operatorname{Re} (1 / (s - \rho))` are nonnegative, so the full {name}`tsum`
+$`\sum_{\rho} m_{\rho} \cdot \operatorname{Re} (1 / (s - \rho))` is nonnegative and, when summable,
+dominates the finite subsum over $`S`. This constructs the product and logarithmic-derivative
+ingredients of Hadamard factorization without assuming an enumeration of the zeros or choosing a
+representative for the divisor.
 
-A function with zero divisor, such as `exp (c s)`, has product `1`, and the product of `1 - s` is
-the single factor `E₁(s)`.
+A function with zero divisor, such as $`\exp(c(s))`, has product $`1`, and the product of $`1 - s`
+is the single factor $`E_1(s)`.
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Chapter 11.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Chapter 11.
 -/
 
 public section
@@ -67,13 +74,13 @@ theorem divisorProductOne_eq (f : ℂ → ℂ) :
       weierstrassFactor 1 ((ρ : ℂ)⁻¹ * z) ^ (MeromorphicOn.divisor f Set.univ ρ).toNat :=
   funext (divisorProductOne_def f)
 
-/-- Points of the divisor support are nonzero when `0` is off the support. -/
+/-- Points of the divisor support are nonzero when $`0` is off the support. -/
 private theorem coe_ne_zero_of_mem_divisor_support {f : ℂ → ℂ}
     (h0 : (0 : ℂ) ∉ (MeromorphicOn.divisor f Set.univ).support)
     (ρ : (MeromorphicOn.divisor f Set.univ).support) : (ρ : ℂ) ≠ 0 :=
   fun heq ↦ h0 (heq ▸ ρ.property)
 
-/-- Off the divisor support, no slope `ρ⁻¹` of the product is a root at `z`. -/
+/-- Off the divisor support, no slope $`\rho^{-1}` of the product is a root at {lean}`z`. -/
 private theorem inv_mul_ne_one_of_notMem_divisor_support {f : ℂ → ℂ}
     (h0 : (0 : ℂ) ∉ (MeromorphicOn.divisor f Set.univ).support) {z : ℂ}
     (hz : z ∉ (MeromorphicOn.divisor f Set.univ).support)
@@ -113,21 +120,21 @@ theorem divisorProductOne_eq_tprod (f : ℂ → ℂ) (z : ℂ) :
 theorem divisorProductOne_zero (f : ℂ → ℂ) : divisorProductOne f 0 = 1 := by
   simp [divisorProductOne_def]
 
-/-- The genus-one product of a function with zero whole-plane divisor is `1`. -/
+/-- The genus-one product of a function with zero whole-plane divisor is $`1`. -/
 theorem divisorProductOne_eq_one_of_divisor_eq_zero {f : ℂ → ℂ}
     (hf : MeromorphicOn.divisor f Set.univ = 0) : divisorProductOne f = fun _ ↦ 1 := by
   funext z
   rw [divisorProductOne_eq_tprod]
   exact (tprod_congr fun ρ ↦ by simp [hf]).trans tprod_one
 
-/-- The genus-one product of the zero-free function `exp (c s)` is `1`. -/
+/-- The genus-one product of the zero-free function $`\exp(c(s))` is $`1`. -/
 theorem divisorProductOne_cexp_mul (c : ℂ) :
     divisorProductOne (fun s ↦ exp (c * s)) = fun _ ↦ 1 := by
   refine divisorProductOne_eq_one_of_divisor_eq_zero ?_
   ext ρ
   exact AnalyticAt.divisor_apply_eq_zero (f := fun s ↦ exp (c * s)) (by fun_prop) (exp_ne_zero _)
 
-/-- The genus-one product of `1 - s` is the single factor `E₁(s)`. -/
+/-- The genus-one product of $`1 - s` is the single factor $`E_1(s)`. -/
 theorem divisorProductOne_one_sub :
     divisorProductOne (fun s ↦ 1 - s) = weierstrassFactor 1 := by
   funext s
@@ -235,7 +242,7 @@ end TauCeti
 namespace TauCeti
 
 /-- The classical paired divisor series is absolutely convergent at every point, using total
-division at `ρ = 0` and `ρ = z`. -/
+division at $`\rho = 0` and $`\rho = z`. -/
 theorem summable_norm_natCast_divisor_mul_one_div_sub_add_one_div {f : ℂ → ℂ}
     (hsum : Summable (fun ρ : (MeromorphicOn.divisor f Set.univ).support ↦
       ((MeromorphicOn.divisor f Set.univ ρ).toNat : ℝ) * ‖(ρ : ℂ)⁻¹‖ ^ 2)) (z : ℂ) :
@@ -304,8 +311,9 @@ end
 /-! ### Vertical-strip real-part summability and positivity -/
 
 /-- Under weighted inverse-square summability, if all positive-multiplicity points of the
-whole-plane divisor have bounded real part (`|ρ.re| ≤ B`), then the real-part series
-`ρ ↦ m_ρ * Re (1 / ρ)` is summable on the divisor support. -/
+whole-plane divisor have bounded real part ($`|\operatorname{Re} \rho| \le B`), then the real-part
+series $`\rho \mapsto m_{\rho} \cdot \operatorname{Re} (1 / \rho)` is summable on the divisor
+support. -/
 theorem summable_divisor_toNat_mul_re_one_div {f : ℂ → ℂ}
     (hsum : Summable (fun ρ : (MeromorphicOn.divisor f Set.univ).support ↦
       ((MeromorphicOn.divisor f Set.univ ρ).toNat : ℝ) * ‖(ρ : ℂ)⁻¹‖ ^ 2))
@@ -325,9 +333,10 @@ theorem summable_divisor_toNat_mul_re_one_div {f : ℂ → ℂ}
           simp only [norm_inv, inv_pow]
           ring
 
-/-- Under weighted inverse-square summability, for every `s : ℂ` the unsubtracted real-part series
-`ρ ↦ m_ρ * Re (1 / (s - ρ))` is summable on the divisor support if and only if
-`ρ ↦ m_ρ * Re (1 / ρ)` is summable. -/
+/-- Under weighted inverse-square summability, for every $`s : \mathbb{C}` the unsubtracted
+real-part series $`\rho \mapsto m_{\rho} \cdot \operatorname{Re} (1 / (s - \rho))` is summable on
+the divisor support if and only if $`\rho \mapsto m_{\rho} \cdot \operatorname{Re} (1 / \rho)` is
+summable. -/
 theorem summable_divisor_toNat_mul_re_one_div_sub_iff {f : ℂ → ℂ}
     (hsum : Summable (fun ρ : (MeromorphicOn.divisor f Set.univ).support ↦
       ((MeromorphicOn.divisor f Set.univ ρ).toNat : ℝ) * ‖(ρ : ℂ)⁻¹‖ ^ 2)) (s : ℂ) :
@@ -341,8 +350,9 @@ theorem summable_divisor_toNat_mul_re_one_div_sub_iff {f : ℂ → ℂ}
     fun hinv ↦ (hpair.sub hinv).congr fun ρ ↦ by simp; ring⟩
 
 /-- Under weighted inverse-square summability, if all positive-multiplicity points of the
-whole-plane divisor have bounded real part (`|ρ.re| ≤ B`), then the unsubtracted real-part series
-`ρ ↦ m_ρ * Re (1 / (s - ρ))` is summable on the divisor support for every `s : ℂ`. -/
+whole-plane divisor have bounded real part ($`|\operatorname{Re} \rho| \le B`), then the
+unsubtracted real-part series $`\rho \mapsto m_{\rho} \cdot \operatorname{Re} (1 / (s - \rho))` is
+summable on the divisor support for every $`s : \mathbb{C}`. -/
 theorem summable_divisor_toNat_mul_re_one_div_sub {f : ℂ → ℂ}
     (hsum : Summable (fun ρ : (MeromorphicOn.divisor f Set.univ).support ↦
       ((MeromorphicOn.divisor f Set.univ ρ).toNat : ℝ) * ‖(ρ : ℂ)⁻¹‖ ^ 2))
@@ -352,8 +362,9 @@ theorem summable_divisor_toNat_mul_re_one_div_sub {f : ℂ → ℂ}
   (summable_divisor_toNat_mul_re_one_div_sub_iff hsum s).mpr
     (summable_divisor_toNat_mul_re_one_div hsum hre)
 
-/-- A weighted summand `m_ρ Re (1 / (s - ρ))` over the divisor of `f` on `U` is nonnegative
-if `Re ρ ≤ Re s` whenever `ρ` has positive multiplicity. -/
+/-- A weighted summand $`m_{\rho} \operatorname{Re} (1 / (s - \rho))` over the divisor of {lean}`f`
+on {lean}`U` is nonnegative if $`\operatorname{Re} \rho \le \operatorname{Re} s` whenever {lean}`ρ`
+has positive multiplicity. -/
 theorem divisor_toNat_mul_re_one_div_sub_nonneg {f : ℂ → ℂ} {U : Set ℂ} {s ρ : ℂ}
     (hle : 0 < MeromorphicOn.divisor f U ρ → ρ.re ≤ s.re) :
     0 ≤ ((MeromorphicOn.divisor f U ρ).toNat : ℝ) * (1 / (s - ρ)).re := by
@@ -363,16 +374,18 @@ theorem divisor_toNat_mul_re_one_div_sub_nonneg {f : ℂ → ℂ} {U : Set ℂ} 
     rw [one_div, Complex.inv_re_nonneg, sub_re, sub_nonneg]
     exact hle hd
 
-/-- A weighted summand `m_ρ Re (1 / (s - ρ))` at a point `ρ` of positive multiplicity of the divisor
-of `f` on `U` is positive if `Re ρ < Re s`. -/
+/-- A weighted summand $`m_{\rho} \operatorname{Re} (1 / (s - \rho))` at a point {lean}`ρ` of
+positive multiplicity of the divisor of {lean}`f` on {lean}`U` is positive if
+$`\operatorname{Re} \rho < \operatorname{Re} s`. -/
 theorem divisor_toNat_mul_re_one_div_sub_pos {f : ℂ → ℂ} {U : Set ℂ} {s ρ : ℂ}
     (hρ : 0 < MeromorphicOn.divisor f U ρ) (hre : ρ.re < s.re) :
     0 < ((MeromorphicOn.divisor f U ρ).toNat : ℝ) * (1 / (s - ρ)).re := by
   refine mul_pos (Nat.cast_pos.mpr (Int.pos_iff_toNat_pos.mp hρ)) ?_
   rwa [one_div, Complex.inv_re_pos, sub_re, sub_pos]
 
-/-- At any `s : ℂ` whose real part is at least that of every positive-multiplicity point of the
-divisor of `f` on `U`, the `tsum` `∑' ρ, m_ρ * Re (1 / (s - ρ))` over the divisor support is
+/-- At any $`s : \mathbb{C}` whose real part is at least that of every positive-multiplicity point
+of the divisor of {lean}`f` on {lean}`U`, the {name}`tsum`
+$`\sum_{\rho} m_{\rho} \cdot \operatorname{Re} (1 / (s - \rho))` over the divisor support is
 nonnegative. -/
 theorem tsum_divisor_toNat_mul_re_one_div_sub_nonneg {f : ℂ → ℂ} {U : Set ℂ} {s : ℂ}
     (hle : ∀ ρ : ℂ, 0 < MeromorphicOn.divisor f U ρ → ρ.re ≤ s.re) :
@@ -380,9 +393,11 @@ theorem tsum_divisor_toNat_mul_re_one_div_sub_nonneg {f : ℂ → ℂ} {U : Set 
       ((MeromorphicOn.divisor f U ρ).toNat : ℝ) * (1 / (s - ρ)).re :=
   tsum_nonneg fun ρ ↦ divisor_toNat_mul_re_one_div_sub_nonneg (hle ρ)
 
-/-- When `ρ ↦ m_ρ * Re (1 / (s - ρ))` is summable on the whole-plane divisor support of `f` and
-every positive-multiplicity point outside `S : Finset ℂ` has real part at most `Re s`, the finite
-subsum over `S` is bounded above by the full support `tsum` `∑' ρ, m_ρ * Re (1 / (s - ρ))`. -/
+/-- When $`\rho \mapsto m_{\rho} \cdot \operatorname{Re} (1 / (s - \rho))` is summable on the
+whole-plane divisor support of {lean}`f` and every positive-multiplicity point outside
+{lean}`S : Finset ℂ` has real part at most $`\operatorname{Re} s`, the finite subsum over {lean}`S`
+is bounded above by the full support {name}`tsum`
+$`\sum_{\rho} m_{\rho} \cdot \operatorname{Re} (1 / (s - \rho))`. -/
 theorem sum_divisor_toNat_mul_re_one_div_sub_le_tsum {f : ℂ → ℂ} {s : ℂ}
     (hsum : Summable (fun ρ : (MeromorphicOn.divisor f Set.univ).support ↦
       ((MeromorphicOn.divisor f Set.univ ρ).toNat : ℝ) * (1 / (s - ρ)).re))

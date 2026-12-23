@@ -9,73 +9,78 @@ public import TauCeti.Analysis.Calculus.WittenLaplacian.Gap
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The gap of the Witten Laplacian at nondegenerate critical points
 
-`TauCeti.Analysis.Calculus.WittenLaplacian.Gap` proves Witten's localization estimate for a
-function `f` on `ℝ^ι` that is *exactly* a diagonal quadratic model near each of its critical points.
-This file removes that assumption from the linear-in-`t` gap: it is enough that each critical
-point `p` is nondegenerate with Hessian `∑ᵢ aᵢ vᵢ wᵢ`, diagonal in the coordinates of `ℝ^ι`. The
-quadratic model is then only the second-order Taylor approximation of `f` at `p`, and the
-remainder is controlled on a small ball.
+{module}`TauCeti.Analysis.Calculus.WittenLaplacian.Gap` proves Witten's localization estimate for a
+function $`f` on $`\mathbb{R}^{\iota}` that is _exactly_ a diagonal quadratic model near each of its
+critical points. This file removes that assumption from the linear-in-$`t` gap: it is enough that
+each critical point $`p` is nondegenerate with Hessian $`\sum_i a_i v_i w_i`, diagonal in the
+coordinates of $`\mathbb{R}^{\iota}`. The quadratic model is then only the second-order Taylor
+approximation of $`f` at $`p`, and the remainder is controlled on a small ball.
 
-**Near a critical point.** By the comparison of the Witten Laplacians of two functions
-(`integral_sum_euclideanWittenLaplacian_mul_sub_le_integral_sum_euclideanWittenLaplacian_mul`)
-with the translated quadratic model `y ↦ ∑ᵢ aᵢ (yᵢ - pᵢ)² / 2` and its harmonic-oscillator gap, a
-form supported where `|df(x)|² ≥ ∑ᵢ aᵢ² (xᵢ - pᵢ)²` and the Hessian of `f` is within `e` of
-`diag(a)` satisfies
+*Near a critical point.* By the comparison of the Witten Laplacians of two functions
+({name (full := TauCeti.integral_sum_euclideanWittenLaplacian_mul_sub_le_integral_sum_euclideanWittenLaplacian_mul)}`integral_sum_euclideanWittenLaplacian_mul_sub_le_integral_sum_euclideanWittenLaplacian_mul`)
+with the translated quadratic model $`y \mapsto \sum_i a_i (y_i - p_i)^2 / 2` and its
+harmonic-oscillator gap, a form supported where $`|df(x)|^2 \ge \sum_i a_i^2 (x_i - p_i)^2` and the
+Hessian of $`f` is within $`e` of $`\operatorname{diag}(a)` satisfies
 
-`2 t c ‖φ_{≠ s₀}‖² - t e ‖φ‖² ≤ ∫ ⟨Δ_t φ, φ⟩`
+$`2 t c \|\varphi_{\ne s_0}\|^2 - t e \|\varphi\|^2 \le \int \langle \Delta_t \varphi, \varphi \rangle`
 
-(`TauCeti.two_mul_mul_integral_sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul`),
-where `c ≤ |aᵢ|` for all `i` and `φ_{≠ s₀}` omits the component in the degree `s₀ = {i | aᵢ < 0}`
-of the Morse index. At a nondegenerate critical point with Hessian `diag(a)`, Taylor's theorem
-gives both hypotheses on a small ball for the slightly weakened model `θ a`, `θ < 1`, with `e`
-small plus `(1 - θ) ∑ᵢ |aᵢ|` (`TauCeti.eventually_sum_mul_sq_le_and_sum_sum_abs_sub_le`): the
-gradient of `f` is `diag(a) (x - p)` up to `o(|x - p|)` and the Hessian is continuous.
+({forward}`TauCeti.two_mul_mul_integral_sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul`),
+where $`c \le |a_i|` for all $`i` and $`\varphi_{\ne s_0}` omits the component in the degree
+{forward_lean}`s₀ = {i | aᵢ < 0}` of the Morse index. At a nondegenerate critical point with Hessian
+$`\operatorname{diag}(a)`, Taylor's theorem gives both hypotheses on a small ball for the slightly
+weakened model $`\theta a`, $`\theta < 1`, with $`e` small plus $`(1 - \theta) \sum_i |a_i|`
+({forward}`TauCeti.eventually_sum_mul_sq_le_and_sum_sum_abs_sub_le`): the gradient of $`f` is
+$`\operatorname{diag}(a) (x - p)` up to $`o(|x - p|)` and the Hessian is continuous.
 
-**The gap.** Combining these local bounds with the bound away from the critical points by IMS
+*The gap.* Combining these local bounds with the bound away from the critical points by IMS
 localization
-(`TauCeti.sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul_of_sq_add_sum_sq_eq_one`)
-gives the gap: if `f` is `C²`, the points of a finite set `P` are critical points with diagonal
-Hessians with every `|aᵢ| ≥ c > 0`, every critical point within distance `ρ` of `P` lies in `P`,
-and at distance more than `ρ` from `P` the gradient is bounded below and the Hessian bounded
-above, then in every degree `m` that is no Morse index the quadratic form of `Δ_t` is at least
-`t c ‖φ‖²` for all large `t`
-(`exists_forall_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul_of_fderiv_eq_zero`).
-The localization scale is dictated by the Taylor remainders, so it may be smaller than `ρ`; between
-the two scales the gradient does not vanish on a compact set and is bounded below there
-(`TauCeti.exists_pos_forall_le_sum_fderiv_apply_single_sq_and_le`). If `f` is exactly the
-quadratic model near each point of `P`, then the point is its only critical point nearby, which
+({name}`TauCeti.sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul_of_sq_add_sum_sq_eq_one`)
+gives the gap: if $`f` is $`C^2`, the points of a finite set $`P` are critical points with diagonal
+Hessians with every $`|a_i| \ge c > 0`, every critical point within distance $`\rho` of $`P` lies in
+$`P`, and at distance more than $`\rho` from $`P` the gradient is bounded below and the Hessian
+bounded above, then in every degree $`m` that is no Morse index the quadratic form of $`\Delta_t` is
+at least $`t c \|\varphi\|^2` for all large $`t`
+({forward (full := TauCeti.exists_forall_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul_of_fderiv_eq_zero)}`exists_forall_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul_of_fderiv_eq_zero`).
+The localization scale is dictated by the Taylor remainders, so it may be smaller than $`\rho`;
+between the two scales the gradient does not vanish on a compact set and is bounded below there
+({forward}`TauCeti.exists_pos_forall_le_sum_fderiv_apply_single_sq_and_le`). If $`f` is exactly the
+quadratic model near each point of $`P`, then the point is its only critical point nearby, which
 gives the gap for exact models
-(`TauCeti.exists_forall_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul`). As in
-`TauCeti.Analysis.Calculus.WittenLaplacian.Gap`, the statements concern the quadratic form on
-compactly supported forms, not the spectrum of a self-adjoint realization of `Δ_t`.
+({forward}`TauCeti.exists_forall_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul`). As in
+{module}`TauCeti.Analysis.Calculus.WittenLaplacian.Gap`, the statements concern the quadratic form
+on compactly supported forms, not the spectrum of a self-adjoint realization of $`\Delta_t`.
 
 ## Main results
 
-* `TauCeti.eventually_sum_sq_fderiv_apply_single_sub_le`: at a twice differentiable critical point
-  with Hessian `∑ᵢ aᵢ vᵢ wᵢ`, the gradient is `(aᵢ (xᵢ - pᵢ))ᵢ` up to `o(|x - p|)`.
-* `TauCeti.eventually_sum_mul_sq_le_sum_fderiv_apply_single_sq` and
-  `TauCeti.eventually_sum_mul_sq_le_and_sum_sum_abs_sub_le`: if moreover every `|aᵢ| ≥ c > 0`, then
-  near `p` the gradient is at least that of the weakened model `θ a` for `θ² < 1`, and the Hessian
-  is close to `diag(θ a)`.
-* `TauCeti.exists_pos_forall_le_sum_fderiv_apply_single_sq_and_le`: if the critical points of a
-  `C²` function near a finite set `P` lie in `P`, then a lower bound for the gradient and an upper
-  bound for the Hessian far from `P` extend, with other constants, to any positive distance
-  from `P`.
-* `TauCeti.two_mul_mul_integral_sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul`:
-  the harmonic-oscillator gap for forms supported where `f` is close to a quadratic model.
-* `exists_forall_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul_of_fderiv_eq_zero`:
-  the gap `t c ‖φ‖²` for large `t` in a degree that is no Morse index.
-* `TauCeti.exists_forall_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul`: the same gap
-  when `f` is exactly a quadratic model near its critical points.
+* {forward}`TauCeti.eventually_sum_sq_fderiv_apply_single_sub_le`: at a twice differentiable
+  critical point with Hessian $`\sum_i a_i v_i w_i`, the gradient is $`(a_i (x_i - p_i))_i` up to
+  $`o(|x - p|)`.
+* {forward}`TauCeti.eventually_sum_mul_sq_le_sum_fderiv_apply_single_sq` and
+  {forward}`TauCeti.eventually_sum_mul_sq_le_and_sum_sum_abs_sub_le`: if moreover every
+  $`|a_i| \ge c > 0`, then near $`p` the gradient is at least that of the weakened model $`\theta a`
+  for $`\theta^2 < 1`, and the Hessian is close to $`\operatorname{diag}(\theta(a))`.
+* {forward}`TauCeti.exists_pos_forall_le_sum_fderiv_apply_single_sq_and_le`: if the critical points
+  of a $`C^2` function near a finite set $`P` lie in $`P`, then a lower bound for the gradient and
+  an upper bound for the Hessian far from $`P` extend, with other constants, to any positive
+  distance from $`P`.
+* {forward}`TauCeti.two_mul_mul_integral_sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul`:
+  the harmonic-oscillator gap for forms supported where $`f` is close to a quadratic model.
+* {forward (full := TauCeti.exists_forall_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul_of_fderiv_eq_zero)}`exists_forall_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul_of_fderiv_eq_zero`:
+  the gap $`t c \|\varphi\|^2` for large $`t` in a degree that is no Morse index.
+* {forward}`TauCeti.exists_forall_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul`: the
+  same gap when $`f` is exactly a quadratic model near its critical points.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692, §2.
-* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, *Schrödinger Operators*, Texts and
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692, §2.
+* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, _Schrödinger Operators_, Texts and
   Monographs in Physics, Springer (1987), Chapter 11 (Witten's proof of the Morse inequalities,
   where the quadratic model is the Taylor approximation of the function at its critical points).
 -/
@@ -96,9 +101,10 @@ section Taylor
 
 variable [DecidableEq ι] {f : (ι → ℝ) → ℝ} {a p : ι → ℝ}
 
-/-- At a critical point `p` at which `fderiv ℝ f` is differentiable, with Hessian `∑ᵢ aᵢ vᵢ wᵢ`,
-the gradient of `f` is `(aᵢ (xᵢ - pᵢ))ᵢ` up to `o(|x - p|)`: for every `ε > 0`, near `p`,
-`∑ᵢ (∂ᵢf(x) - aᵢ (xᵢ - pᵢ))² ≤ ε ∑ᵢ (xᵢ - pᵢ)²`. -/
+/-- At a critical point {lean}`p` at which {lean}`fderiv ℝ f` is differentiable, with Hessian
+$`\sum_i a_i v_i w_i`, the gradient of {lean}`f` is $`(a_i (x_i - p_i))_i` up to $`o(|x - p|)`: for
+every $`\varepsilon > 0`, near {lean}`p`,
+$`\sum_i (\partial_i f(x) - a_i (x_i - p_i))^2 \le \varepsilon \sum_i (x_i - p_i)^2`. -/
 theorem eventually_sum_sq_fderiv_apply_single_sub_le (hf : DifferentiableAt ℝ (fderiv ℝ f) p)
     (hp : fderiv ℝ f p = 0) (ha : ∀ v w, fderiv ℝ (fderiv ℝ f) p v w = ∑ i, a i * v i * w i)
     {ε : ℝ} (hε : 0 < ε) :
@@ -143,9 +149,10 @@ theorem eventually_sum_sq_fderiv_apply_single_sub_le (hf : DifferentiableAt ℝ 
       rw [Real.sq_sqrt hs] at h'
       exact mul_le_mul hnδ h' (sq_nonneg _) hε.le
 
-/-- At a critical point `p` at which `fderiv ℝ f` is differentiable, with Hessian `∑ᵢ aᵢ vᵢ wᵢ`,
-where every `|aᵢ| ≥ c > 0`, the gradient of `f` is at least `θ` times that of the quadratic model
-near `p` for every `θ² < 1`: `∑ᵢ (θ aᵢ (xᵢ - pᵢ))² ≤ |df(x)|²`. -/
+/-- At a critical point {lean}`p` at which {lean}`fderiv ℝ f` is differentiable, with Hessian
+$`\sum_i a_i v_i w_i`, where every $`|a_i| \ge c > 0`, the gradient of {lean}`f` is at least
+{lean}`θ` times that of the quadratic model near {lean}`p` for every $`\theta^2 < 1`:
+$`\sum_i (\theta a_i (x_i - p_i))^2 \le |df(x)|^2`. -/
 theorem eventually_sum_mul_sq_le_sum_fderiv_apply_single_sq
     (hf : DifferentiableAt ℝ (fderiv ℝ f) p)
     (hp : fderiv ℝ f p = 0) (ha : ∀ v w, fderiv ℝ (fderiv ℝ f) p v w = ∑ i, a i * v i * w i)
@@ -183,10 +190,11 @@ theorem eventually_sum_mul_sq_le_sum_fderiv_apply_single_sq
   rw [hθη]
   nlinarith
 
-/-- Near a `C²` critical point `p` with Hessian `∑ᵢ aᵢ vᵢ wᵢ`, where every `|aᵢ| ≥ c > 0`, the
-function `f` satisfies the hypotheses of the gap near the weakened quadratic model with
-coefficients `θ aᵢ`, `0 ≤ θ < 1`: its gradient is at least that of the model, and its Hessian is
-within `η + (1 - θ) ∑ᵢ |aᵢ|` of `diag(θ a)`, for any `η > 0`. -/
+/-- Near a $`C^2` critical point {lean}`p` with Hessian $`\sum_i a_i v_i w_i`, where every
+$`|a_i| \ge c > 0`, the function {lean}`f` satisfies the hypotheses of the gap near the weakened
+quadratic model with coefficients $`\theta a_i`, $`0 \le \theta < 1`: its gradient is at least that
+of the model, and its Hessian is within $`\eta + (1 - \theta) \sum_i |a_i|` of
+$`\operatorname{diag}(\theta(a))`, for any $`\eta > 0`. -/
 theorem eventually_sum_mul_sq_le_and_sum_sum_abs_sub_le (hf : ContDiffAt ℝ 2 f p)
     (hp : fderiv ℝ f p = 0) (ha : ∀ v w, fderiv ℝ (fderiv ℝ f) p v w = ∑ i, a i * v i * w i)
     {c : ℝ} (hc : 0 < c) (hca : ∀ i, c ≤ |a i|) {θ : ℝ} (hθ₀ : 0 ≤ θ) (hθ₁ : θ < 1) {η : ℝ}
@@ -238,10 +246,10 @@ section Isolated
 
 variable [DecidableEq ι]
 
-/-- If the critical points of a `C²` function `f` within distance `ρ` of a finite set `P` all lie
-in `P`, then lower bounds for the gradient and upper bounds for the Hessian of `f` at distance more
-than `ρ` from `P` extend to distance more than any `ρ' > 0`: in between, the gradient does not
-vanish on a compact set. -/
+/-- If the critical points of a $`C^2` function {lean}`f` within distance {lean}`ρ` of a finite set
+{lean}`P` all lie in {lean}`P`, then lower bounds for the gradient and upper bounds for the Hessian
+of {lean}`f` at distance more than {lean}`ρ` from {lean}`P` extend to distance more than any
+$`\rho' > 0`: in between, the gradient does not vanish on a compact set. -/
 theorem exists_pos_forall_le_sum_fderiv_apply_single_sq_and_le {f : (ι → ℝ) → ℝ}
     (hf : ContDiff ℝ 2 f) {P : Finset (ι → ℝ)} {ρ : ℝ}
     (hcrit : ∀ x, fderiv ℝ f x = 0 → (∃ p ∈ P, dist x p ≤ ρ) → x ∈ P) {c₀ : ℝ} (hc₀ : 0 < c₀)
@@ -290,17 +298,19 @@ variable [LinearOrder ι]
 
 /-! ### The gap near a quadratic model -/
 
-/-- **The harmonic-oscillator gap near a quadratic model.** Let `φ` be a compactly supported `C²`
-form and `f` a function that is `C²` at every point of the support of `φ`. Suppose that wherever `φ`
-does not vanish, the gradient of `f` is at least that of the quadratic model
-`y ↦ ∑ᵢ aᵢ (yᵢ - pᵢ)² / 2`, that is `∑ᵢ aᵢ² (xᵢ - pᵢ)² ≤ |df(x)|²`, and the Hessian of `f` is within
-`e` of `diag(a)`, that is `∑_{i,j} |∂ᵢ∂ⱼf(x) - aᵢ δᵢⱼ| ≤ e`. If `c ≤ |aᵢ|` for every `i` and
-`t ≥ 0`, then
+/-- *The harmonic-oscillator gap near a quadratic model.* Let {lean}`φ` be a compactly supported
+$`C^2` form and {lean}`f` a function that is $`C^2` at every point of the support of {lean}`φ`.
+Suppose that wherever {lean}`φ` does not vanish, the gradient of {lean}`f` is at least that of the
+quadratic model $`y \mapsto \sum_i a_i (y_i - p_i)^2 / 2`, that is
+$`\sum_i a_i^2 (x_i - p_i)^2 \le |df(x)|^2`, and the Hessian of {lean}`f` is within {lean}`e` of
+$`\operatorname{diag}(a)`, that is
+$`\sum_{i,j} |\partial_i \partial_j f(x) - a_i \delta_{ij}| \le e`. If $`c \le |a_i|` for every $`i`
+and $`t \ge 0`, then
 
-`2 t c ‖φ_{≠ s₀}‖² - t e ‖φ‖² ≤ ∫ ⟨Δ_t φ, φ⟩`,
+$`2 t c \|\varphi_{\ne s_0}\|^2 - t e \|\varphi\|^2 \le \int \langle \Delta_t \varphi, \varphi \rangle`,
 
-where `φ_{≠ s₀}` omits the component at the multi-index `s₀ = {i | aᵢ < 0}`, whose cardinality is
-the Morse index of the model. -/
+where $`\varphi_{\ne s_0}` omits the component at the multi-index {forward_lean}`s₀ = {i | aᵢ < 0}`,
+whose cardinality is the Morse index of the model. -/
 theorem two_mul_mul_integral_sub_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul
     {f : (ι → ℝ) → ℝ} {φ : (ι → ℝ) → Finset ι → ℝ} {a p : ι → ℝ} {t c e : ℝ} (ht : 0 ≤ t)
     (hc : ∀ i, c ≤ |a i|) (hf : ∀ x ∈ tsupport φ, ContDiffAt ℝ 2 f x) (hφ : ContDiff ℝ 2 φ)
@@ -329,7 +339,7 @@ theorem two_mul_mul_integral_sub_mul_integral_le_integral_sum_euclideanWittenLap
 
 /-! ### The gap at nondegenerate critical points -/
 
-/-- A factor `θ ∈ [7/8, 1)` so close to `1` that `(1 - θ) S ≤ c / 8`. -/
+/-- A factor $`\theta \in [7/8, 1)` so close to $`1` that $`(1 - \theta) S \le c / 8`. -/
 private theorem exists_le_lt_one_mul_le {S c : ℝ} (hS : 0 ≤ S) (hc : 0 < c) :
     ∃ θ : ℝ, 7 / 8 ≤ θ ∧ θ < 1 ∧ (1 - θ) * S ≤ c / 8 := by
   have hδ : 0 < c / (8 * (S + c)) := by positivity
@@ -341,9 +351,10 @@ private theorem exists_le_lt_one_mul_le {S c : ℝ} (hS : 0 ≤ S) (hc : 0 < c) 
   · rw [sub_sub_cancel, div_mul_eq_mul_div, div_le_div_iff₀ (by positivity) (by norm_num)]
     nlinarith
 
-/-- Under the hypotheses of the gap at nondegenerate critical points, there is a radius `r > 0`
-that separates the points of `P` and on which the hypotheses of the gap near the weakened model
-`θ a p` hold around every `p ∈ P`, with error at most `c / 4` when `(1 - θ) ∑ₚ ∑ᵢ |a p i| ≤ c / 8`.
+/-- Under the hypotheses of the gap at nondegenerate critical points, there is a radius $`r > 0`
+that separates the points of {lean}`P` and on which the hypotheses of the gap near the weakened
+model $`\theta a p` hold around every $`p \in P`, with error at most $`c / 4` when
+$`(1 - \theta) \sum_p \sum_i |a(p, i)| \le c / 8`.
 -/
 private theorem exists_pos_forall_mem_ball_and_two_mul_le_dist {f : (ι → ℝ) → ℝ}
     (hf : ContDiff ℝ 2 f) {P : Finset (ι → ℝ)} (hP : ∀ p ∈ P, fderiv ℝ f p = 0)
@@ -380,10 +391,11 @@ private theorem exists_pos_forall_mem_ball_and_two_mul_le_dist {f : (ι → ℝ)
     · filter_upwards [Ioo_mem_nhdsGT (half_pos (dist_pos.2 hpq))] with r hr _
       linarith [hr.2]
 
-/-- The gap at one critical point in a degree `m` that is not its Morse index: let `c ≤ |aᵢ|` for
-every `i`, with `0 < c`, and `0 ≤ t`. If the form `ψ` of degree `m` is supported where `f` satisfies
-the hypotheses of the gap near the weakened model `θ a`, with `7/8 ≤ θ` and error at most `c / 4`,
-then its energy is at least `3 t c / 2` times its squared norm. -/
+/-- The gap at one critical point in a degree {lean}`m` that is not its Morse index: let
+$`c \le |a_i|` for every $`i`, with $`0 < c`, and $`0 \le t`. If the form {lean}`ψ` of degree
+{lean}`m` is supported where {lean}`f` satisfies the hypotheses of the gap near the weakened model
+$`\theta a`, with $`7/8 \le \theta` and error at most $`c / 4`, then its energy is at least
+{lean}`3 * t * c / 2` times its squared norm. -/
 private theorem three_div_two_mul_mul_integral_le_of_card_ne
     {f : (ι → ℝ) → ℝ} (hf : ContDiff ℝ 2 f) {ψ : (ι → ℝ) → Finset ι → ℝ} (hψ : ContDiff ℝ 2 ψ)
     (hψc : HasCompactSupport ψ) {m : ℕ} (hψm : ∀ x s, ψ x s ≠ 0 → s.card = m) {a p : ι → ℝ}
@@ -416,14 +428,16 @@ private theorem three_div_two_mul_mul_integral_le_of_card_ne
     nlinarith [mul_nonneg (mul_nonneg ht (sub_nonneg.2 hθ₀)) hc.le, mul_nonneg ht (sub_nonneg.2 he)]
   nlinarith [mul_le_mul_of_nonneg_right hcoef hN]
 
-/-- **The gap of the Witten Laplacian in a degree that is no Morse index, for nondegenerate
-critical points.** Let `f` be a `C²` function on `ℝ^ι` and `P` a finite set of critical points of
-`f` at which the Hessian is diagonal, `∑ᵢ a p i vᵢ wᵢ`, with every `|a p i| ≥ c > 0`, so that the
-Morse index of `p` is the number of negative `a p i`. Suppose that every critical point of `f`
-within distance `ρ` of `P` lies in `P`, and that at distance more than `ρ` from `P` the gradient
-of `f` is bounded below, `|df|² ≥ c₀ > 0`, and its Hessian bounded above, `∑_{i,j} |∂ᵢ∂ⱼf| ≤ h`.
-If `m` is not the Morse index of any `p ∈ P`, then for all large `t` the quadratic form of the
-Witten Laplacian is at least `t c ‖φ‖²` on compactly supported `C²` forms `φ` of degree `m`. -/
+/-- *The gap of the Witten Laplacian in a degree that is no Morse index, for nondegenerate critical
+points.* Let {lean}`f` be a $`C^2` function on $`\mathbb{R}^{\iota}` and {lean}`P` a finite set of
+critical points of {lean}`f` at which the Hessian is diagonal, $`\sum_i a(p, i) v_i w_i`, with every
+$`|a p i| \ge c > 0`, so that the Morse index of $`p` is the number of negative $`a(p, i)`. Suppose
+that every critical point of {lean}`f` within distance {lean}`ρ` of {lean}`P` lies in {lean}`P`, and
+that at distance more than {lean}`ρ` from {lean}`P` the gradient of {lean}`f` is bounded below,
+$`|df|^2 \ge c_0 > 0`, and its Hessian bounded above, $`\sum_{i,j} |\partial_i \partial_j f| \le h`.
+If {lean}`m` is not the Morse index of any $`p \in P`, then for all large $`t` the quadratic form of
+the Witten Laplacian is at least $`t c \|\varphi\|^2` on compactly supported $`C^2` forms $`\varphi`
+of degree {lean}`m`. -/
 theorem exists_forall_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul_of_fderiv_eq_zero
     {f : (ι → ℝ) → ℝ} (hf : ContDiff ℝ 2 f) {P : Finset (ι → ℝ)}
     (hP : ∀ p ∈ P, fderiv ℝ f p = 0) {a : (ι → ℝ) → ι → ℝ}
@@ -483,16 +497,18 @@ theorem exists_forall_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul_
       (fun x s hx ↦ hφm x s (right_ne_zero_of_mul hx)) (hm p hp) (hca p hp) hc hθ₀ le_rfl ht₀
       (fun x hx ↦ ((hrQ p hp).1 x (hball x hx)).1) (fun x hx ↦ ((hrQ p hp).1 x (hball x hx)).2)
 
-/-- **The gap of the Witten Laplacian in a degree that is no Morse index, for exact quadratic
-models.** Let `f` be a `C²` function on `ℝ^ι` and `P` a finite set of points. Suppose that on the
-ball of radius `r` around each `p ∈ P`, `f` is the quadratic model
-`y ↦ f p + ∑ᵢ a p i (yᵢ - pᵢ)² / 2` with every `|a p i| ≥ c > 0`, so that `p` is a nondegenerate
-critical point whose Morse index is the number of negative `a p i`, and that outside the balls of
-radius `ρ < r` around the points of `P`, `|df|² ≥ c₀ > 0` and `∑_{i,j} |∂ᵢ∂ⱼf| ≤ h`. If `m` is not
-the Morse index of any `p ∈ P`, then for all large `t` the quadratic form of the Witten Laplacian
-is at least `t c ‖φ‖²` on compactly supported `C²` forms `φ` of degree `m`. This is the case of
-`exists_forall_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul_of_fderiv_eq_zero` in
-which `p` is the only critical point of `f` in the ball of radius `r` around `p`. -/
+/-- *The gap of the Witten Laplacian in a degree that is no Morse index, for exact quadratic
+models.* Let {lean}`f` be a $`C^2` function on $`\mathbb{R}^{\iota}` and {lean}`P` a finite set of
+points. Suppose that on the ball of radius {lean}`r` around each $`p \in P`, {lean}`f` is the
+quadratic model $`y \mapsto f(p) + \sum_i a(p, i) (y_i - p_i)^2 / 2` with every
+$`|a p i| \ge c > 0`, so that $`p` is a nondegenerate critical point whose Morse index is the number
+of negative $`a(p, i)`, and that outside the balls of radius $`\rho < r` around the points of
+{lean}`P`, $`|df|^2 \ge c_0 > 0` and $`\sum_{i,j} |\partial_i \partial_j f| \le h`. If {lean}`m` is
+not the Morse index of any $`p \in P`, then for all large $`t` the quadratic form of the Witten
+Laplacian is at least $`t c \|\varphi\|^2` on compactly supported $`C^2` forms $`\varphi` of degree
+{lean}`m`. This is the case of
+{name}`exists_forall_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul_of_fderiv_eq_zero` in
+which $`p` is the only critical point of {lean}`f` in the ball of radius {lean}`r` around $`p`. -/
 theorem exists_forall_mul_integral_le_integral_sum_euclideanWittenLaplacian_mul
     {f : (ι → ℝ) → ℝ} (hf : ContDiff ℝ 2 f) {P : Finset (ι → ℝ)} {ρ r : ℝ} (hr : 0 < r)
     (hρr : ρ < r) {a : (ι → ℝ) → ι → ℝ}

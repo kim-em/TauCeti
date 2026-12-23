@@ -10,42 +10,46 @@ public import TauCeti.Analysis.Complex.Conformal.Jordan.Unbounded
 import Mathlib.Analysis.Convex.PathConnected
 import TauCeti.Analysis.Normed.Field.Inversion
 import TauCeti.Topology.LocallyConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverted polygonal frontiers are locally connected
 
-The frontier of a polygonal domain with several vertices at infinity, such as a strip, is a
-finite union of closed segments and closed rays. On the Riemann sphere such a frontier can pass
-through infinity several times, as the two boundary lines of a strip do, and then it is not a
-Jordan curve; so local connectedness is proved here without the Jordan property. Inverting the
-domain about an exterior point `q`, `z ↦ (z - q)⁻¹`, gives a bounded domain whose frontier is the
-inverted frontier together with `0`, the image of infinity. Each inverted segment is an arc,
-and each inverted ray, closed up by `0`, is an arc ending at `0`. A finite union of arcs is
-locally connected, so the inverted frontier is locally connected.
+The frontier of a polygonal domain with several vertices at infinity, such as a strip, is a finite
+union of closed segments and closed rays. On the Riemann sphere such a frontier can pass through
+infinity several times, as the two boundary lines of a strip do, and then it is not a Jordan curve;
+so local connectedness is proved here without the Jordan property. Inverting the domain about an
+exterior point $`q`, $`z \mapsto (z - q)^{-1}`, gives a bounded domain whose frontier is the
+inverted frontier together with $`0`, the image of infinity. Each inverted segment is an arc, and
+each inverted ray, closed up by $`0`, is an arc ending at $`0`. A finite union of arcs is locally
+connected, so the inverted frontier is locally connected.
 
-This is the boundary hypothesis of Carathéodory's continuity theorem for the inverted domain, in
-the form required by
-`TauCeti.exists_bijOn_upperHalfPlaneSet_of_locallyConnectedSpace_frontier_image_inv_sub`. Together
-they give an unbounded simply connected domain with such a frontier an upper-half-plane Riemann map
-whose inverted coordinate is continuous on the closed half-plane.
+This is the boundary hypothesis of Carathéodory's continuity theorem for the inverted domain, in the
+form required by
+{name (scope := "TauCeti.Analysis.Complex.Conformal.Jordan.Unbounded.LocallyConnectedBoundary")}`TauCeti.exists_bijOn_upperHalfPlaneSet_of_locallyConnectedSpace_frontier_image_inv_sub`.
+Together they give an unbounded simply connected domain with such a frontier an upper-half-plane
+Riemann map whose inverted coordinate is continuous on the closed half-plane.
 
 ## Main statements
 
-* `TauCeti.locallyConnectedSpace_insert_zero_image_inv_sub_union_segment_ray`: a finite union of
-  closed segments and closed rays avoiding `q`, inverted about `q` and closed up by `0`, is locally
-  connected.
-* `TauCeti.locallyConnectedSpace_frontier_image_inv_sub_of_frontier_eq`: an unbounded open set
-  whose frontier is a finite union of closed segments and closed rays has locally connected
+* {forward}`TauCeti.locallyConnectedSpace_insert_zero_image_inv_sub_union_segment_ray`: a finite
+  union of closed segments and closed rays avoiding $`q`, inverted about $`q` and closed up by $`0`,
+  is locally connected.
+* {forward}`TauCeti.locallyConnectedSpace_frontier_image_inv_sub_of_frontier_eq`: an unbounded open
+  set whose frontier is a finite union of closed segments and closed rays has locally connected
   frontier after inversion about a point outside its closure.
-* `TauCeti.continuousOn_inv_sub_lineMap`, `TauCeti.insert_zero_image_inv_sub_ray_eq`,
-  `TauCeti.continuousOn_div_ray`: continuous parametrizations by `[0, 1]` of an inverted closed
-  segment and of an inverted closed ray closed up by `0`.
+* {forward}`TauCeti.continuousOn_inv_sub_lineMap`,
+  {forward}`TauCeti.insert_zero_image_inv_sub_ray_eq`, {forward}`TauCeti.continuousOn_div_ray`:
+  continuous parametrizations by $`[0, 1]` of an inverted closed segment and of an inverted closed
+  ray closed up by $`0`.
 
 ## References
 
 * C. Carathéodory, Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung,
   Math. Ann. 73 (1913).
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Springer, 1992, Ch. 2.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Springer, 1992, Ch. 2.
 -/
 
 public section
@@ -56,16 +60,16 @@ namespace TauCeti
 
 variable {q : ℂ}
 
-/-- The inverted affine parametrization of a closed segment avoiding `q` is continuous on
-`[0, 1]`. -/
+/-- The inverted affine parametrization of a closed segment avoiding {lean}`q` is continuous on
+$`[0, 1]`. -/
 theorem continuousOn_inv_sub_lineMap {x y : ℂ} (hq : q ∉ segment ℝ x y) :
     ContinuousOn (fun s : ℝ => (AffineMap.lineMap x y s - q)⁻¹) (Icc 0 1) := by
   refine ContinuousOn.inv₀ (by fun_prop) fun s hs h => hq ?_
   rw [segment_eq_image_lineMap]
   exact ⟨s, hs, (sub_eq_zero.mp h)⟩
 
-/-- On a closed ray `p + t * d`, `t ≥ 0`, the inverted point at parameter `t = (1 - s) / s` is
-`s / (s * (p - q) + (1 - s) * d)`. -/
+/-- On a closed ray $`p + t \cdot d`, $`t \ge 0`, the inverted point at parameter $`t = (1 - s) / s`
+is $`s / (s \cdot (p - q) + (1 - s) \cdot d)`. -/
 private theorem div_eq_inv_sub_ray {p d : ℂ} {s : ℝ} (hs : s ≠ 0) :
     (s : ℂ) / (s * (p - q) + (1 - s) * d) = (p + (((1 - s) / s : ℝ) : ℂ) * d - q)⁻¹ := by
   have hs' : (s : ℂ) ≠ 0 := ofReal_ne_zero.mpr hs
@@ -75,8 +79,9 @@ private theorem div_eq_inv_sub_ray {p d : ℂ} {s : ℝ} (hs : s ≠ 0) :
   field_simp
   ring
 
-/-- Inverting a closed ray avoiding `q` about `q` and adding `0`, the image of its point at
-infinity, gives the image of `[0, 1]` under `s ↦ s / (s * (p - q) + (1 - s) * d)`. -/
+/-- Inverting a closed ray avoiding {lean}`q` about {lean}`q` and adding $`0`, the image of its
+point at infinity, gives the image of $`[0, 1]` under
+$`s \mapsto s / (s \cdot (p - q) + (1 - s) \cdot d)`. -/
 theorem insert_zero_image_inv_sub_ray_eq {p d : ℂ} :
     insert 0 ((fun z : ℂ => (z - q)⁻¹) '' ((fun t : ℝ => p + (t : ℂ) * d) '' Ici 0)) =
       (fun s : ℝ => (s : ℂ) / (s * (p - q) + (1 - s) * d)) '' Icc 0 1 := by
@@ -96,9 +101,9 @@ theorem insert_zero_image_inv_sub_ray_eq {p d : ℂ} :
     refine mem_insert_of_mem _ ⟨_, ⟨(1 - s) / s, ?_, rfl⟩, (div_eq_inv_sub_ray hs0.ne').symm⟩
     exact div_nonneg (by linarith [hs.2]) hs0.le
 
-/-- The parametrization `s ↦ s / (s * (p - q) + (1 - s) * d)` of an inverted closed ray avoiding
-`q` is continuous on `[0, 1]`: its denominator is `d ≠ 0` at `s = 0`, and `s` times a nonzero
-difference `p + t * d - q` for `s > 0`. -/
+/-- The parametrization $`s \mapsto s / (s \cdot (p - q) + (1 - s) \cdot d)` of an inverted closed
+ray avoiding {lean}`q` is continuous on $`[0, 1]`: its denominator is $`d \ne 0` at $`s = 0`, and
+$`s` times a nonzero difference $`p + t \cdot d - q` for $`s > 0`. -/
 theorem continuousOn_div_ray {p d : ℂ} (hd : d ≠ 0)
     (hq : q ∉ (fun t : ℝ => p + (t : ℂ) * d) '' Ici 0) :
     ContinuousOn (fun s : ℝ => (s : ℂ) / (s * (p - q) + (1 - s) * d)) (Icc 0 1) := by
@@ -110,10 +115,11 @@ theorem continuousOn_div_ray {p d : ℂ} (hd : d ≠ 0)
   rw [h, div_zero, eq_comm, inv_eq_zero, sub_eq_zero] at h'
   exact h'
 
-/-- **Inverted segments and rays are locally connected.** Let `S` be the union of finitely many
-closed segments `[x i, y i]` and finitely many closed rays `p k + t * d k`, `t ≥ 0`, `d k ≠ 0`, and
-let `q ∉ S`. Then the inversion of `S` about `q`, together with `0`, the image of infinity, is
-locally connected: it is a finite union of arcs, the inverted rays all ending at `0`. -/
+/-- *Inverted segments and rays are locally connected.* Let $`S` be the union of finitely many
+closed segments $`[x(i), y(i)]` and finitely many closed rays $`p(k) + t \cdot d(k)`, $`t \ge 0`,
+$`d k \ne 0`, and let $`q \notin S`. Then the inversion of $`S` about {lean}`q`, together with $`0`,
+the image of infinity, is locally connected: it is a finite union of arcs, the inverted rays all
+ending at $`0`. -/
 theorem locallyConnectedSpace_insert_zero_image_inv_sub_union_segment_ray {ι κ : Type*}
     [Finite ι] [Finite κ] (x y : ι → ℂ) (p d : κ → ℂ) (hd : ∀ k, d k ≠ 0)
     (hq : q ∉ (⋃ i, segment ℝ (x i) (y i)) ∪ ⋃ k, (fun t : ℝ => p k + (t : ℂ) * d k) '' Ici 0) :
@@ -157,10 +163,11 @@ theorem locallyConnectedSpace_insert_zero_image_inv_sub_union_segment_ray {ι κ
   exact (locallyFinite_of_finite _).locallyConnectedSpace_iUnion fun j =>
     (isCompact_Icc.image_of_continuousOn (hγ j)).isClosed
 
-/-- **Polygonal frontiers are locally connected after inversion.** Let `U` be an unbounded
-set whose frontier is the union of finitely many closed segments `[x i, y i]` and finitely many
-closed rays `p k + t * d k`, `t ≥ 0`, `d k ≠ 0`, and let `q ∉ closure U`. Then the inversion of `U`
-about `q` has locally connected frontier, even when `U` has several ends at infinity. -/
+/-- *Polygonal frontiers are locally connected after inversion.* Let {lean}`U` be an unbounded set
+whose frontier is the union of finitely many closed segments $`[x(i), y(i)]` and finitely many
+closed rays $`p(k) + t \cdot d(k)`, $`t \ge 0`, $`d k \ne 0`, and let {lean}`q ∉ closure U`. Then
+the inversion of {lean}`U` about {lean}`q` has locally connected frontier, even when {lean}`U` has
+several ends at infinity. -/
 theorem locallyConnectedSpace_frontier_image_inv_sub_of_frontier_eq {ι κ : Type*} [Finite ι]
     [Finite κ] {U : Set ℂ} (hq : q ∉ closure U) (hUb : ¬IsBounded U)
     {x y : ι → ℂ} {p d : κ → ℂ} (hd : ∀ k, d k ≠ 0)

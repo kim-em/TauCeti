@@ -13,44 +13,50 @@ import TauCeti.Analysis.Complex.Inversion
 import TauCeti.Analysis.Normed.Field.Inversion
 import TauCeti.Analysis.Normed.Module.FilledHull
 import TauCeti.Logic.Equiv.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Carathéodory's theorem for both complementary domains of a Jordan curve
 
-A Jordan curve `C ⊆ ℂ` has exactly two complementary components: its inside `filledHull C \ C`
-and its outside `(filledHull C)ᶜ`. This file shows that the inside is a conformal image of the open
-unit disc and the outside a conformal image of the exterior `(closedBall 0 1)ᶜ` of the closed unit
-disc, and that these maps extend to homeomorphisms of the closed disc onto `filledHull C`, the
-closure of the inside, and of the closed exterior `(ball 0 1)ᶜ` onto `(filledHull C \ C)ᶜ`, the
-closure of the outside, the unit circle going onto `C` in both cases.
+A Jordan curve $`C \subseteq \mathbb{C}` has exactly two complementary components: its inside
+$`\operatorname{filledHull}(C) \setminus C` and its outside $`\operatorname{filledHull}(C)^c`. This
+file shows that the inside is a conformal image of the open unit disc and the outside a conformal
+image of the exterior {lean}`(Metric.closedBall (0 : ℂ) 1)ᶜ` of the closed unit disc, and that these
+maps extend to homeomorphisms of the closed disc onto $`\operatorname{filledHull}(C)`, the closure
+of the inside, and of the closed exterior {lean}`(Metric.ball (0 : ℂ) 1)ᶜ` onto
+$`(\operatorname{filledHull}(C) \setminus C)^c`, the closure of the outside, the unit circle going
+onto $`C` in both cases.
 
-* For the inside, the closed unit disc is homeomorphic to `filledHull C`, the closure of the inside,
-  by a map that is holomorphic on the open disc and sends its centre to any prescribed point of the
-  inside. This is Carathéodory's theorem for the Jordan domain `filledHull C \ C`, and in
-  particular the closed-disc form of the Schoenflies theorem.
-* For the outside, the closed exterior `(ball 0 1)ᶜ` of the unit disc is homeomorphic to
-  `(filledHull C \ C)ᶜ`, the closure of the outside, by a map that is holomorphic off the closed
-  disc and tends to infinity at infinity. Inverting the outside about a point `p` of the inside,
-  `z ↦ (z - p)⁻¹`, and adding `0`, the image of infinity, gives a bounded Jordan domain bounded by
-  the inverted curve
-  (`TauCeti.IsJordanCurve.isJordanDomain_insert_zero_image_inv_sub_compl_filledHull`); the
-  exterior map is read back from its Riemann map normalized at `0`.
+* For the inside, the closed unit disc is homeomorphic to $`\operatorname{filledHull}(C)`, the
+  closure of the inside, by a map that is holomorphic on the open disc and sends its centre to any
+  prescribed point of the inside. This is Carathéodory's theorem for the Jordan domain
+  $`\operatorname{filledHull}(C) \setminus C`, and in particular the closed-disc form of the
+  Schoenflies theorem.
+* For the outside, the closed exterior {lean}`(Metric.ball (0 : ℂ) 1)ᶜ` of the unit disc is
+  homeomorphic to $`(\operatorname{filledHull}(C) \setminus C)^c`, the closure of the outside, by a
+  map that is holomorphic off the closed disc and tends to infinity at infinity. Inverting the
+  outside about a point $`p` of the inside, $`z \mapsto (z - p)^{-1}`, and adding $`0`, the image of
+  infinity, gives a bounded Jordan domain bounded by the inverted curve
+  ({name}`TauCeti.IsJordanCurve.isJordanDomain_insert_zero_image_inv_sub_compl_filledHull`); the
+  exterior map is read back from its Riemann map normalized at $`0`.
 
 ## Main results
 
-* `TauCeti.IsJordanCurve.exists_homeomorph_closedBall_filledHull` — the inside of a Jordan curve
-  is the image of the disc under a holomorphic bijection that extends to a homeomorphism of the
-  closed disc onto `filledHull C`, carrying the circle onto `C`.
-* `TauCeti.IsJordanCurve.exists_homeomorph_compl_ball_compl_filledHull_sdiff` — the outside of a
-  Jordan curve is the image of the exterior of the disc under a holomorphic bijection that tends to
-  infinity at infinity and extends to a homeomorphism of the closed exterior onto the complement
-  of the inside, carrying the circle onto `C`.
+* {forward}`TauCeti.IsJordanCurve.exists_homeomorph_closedBall_filledHull` — the inside of a Jordan
+  curve is the image of the disc under a holomorphic bijection that extends to a homeomorphism of
+  the closed disc onto $`\operatorname{filledHull}(C)`, carrying the circle onto $`C`.
+* {forward}`TauCeti.IsJordanCurve.exists_homeomorph_compl_ball_compl_filledHull_sdiff` — the outside
+  of a Jordan curve is the image of the exterior of the disc under a holomorphic bijection that
+  tends to infinity at infinity and extends to a homeomorphism of the closed exterior onto the
+  complement of the inside, carrying the circle onto $`C`.
 
 ## References
 
-* C. Carathéodory, *Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung*,
-  Math. Ann. **73** (1913).
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Springer, 1992, Theorem 2.6.
+* C. Carathéodory, _Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung_,
+  Math. Ann. *73* (1913).
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Springer, 1992, Theorem 2.6.
 -/
 
 public section
@@ -63,10 +69,11 @@ variable {C : Set ℂ} {p : ℂ}
 
 /-! ## The inside -/
 
-/-- **Carathéodory's theorem for the inside of a Jordan curve.** For a Jordan curve `C ⊆ ℂ` and a
-point `p` of its inside `filledHull C \ C`, there is a map `g`, holomorphic on the open unit disc
-with `g 0 = p`, carrying the disc bijectively onto the inside and the unit circle bijectively onto
-`C`, which restricts to a homeomorphism of the closed disc onto `filledHull C`. -/
+/-- *Carathéodory's theorem for the inside of a Jordan curve.* For a Jordan curve
+$`C \subseteq \mathbb{C}` and a point {lean}`p` of its inside {lean}`filledHull C \ C`, there is a
+map $`g`, holomorphic on the open unit disc with $`g(0) = p`, carrying the disc bijectively onto the
+inside and the unit circle bijectively onto {lean}`C`, which restricts to a homeomorphism of the
+closed disc onto {lean}`filledHull C`. -/
 theorem IsJordanCurve.exists_homeomorph_closedBall_filledHull (hC : IsJordanCurve C)
     (hp : p ∈ filledHull C \ C) :
     ∃ g : ℂ → ℂ, ContinuousOn g (closedBall 0 1) ∧ DifferentiableOn ℂ g (ball 0 1) ∧
@@ -84,12 +91,12 @@ theorem IsJordanCurve.exists_homeomorph_closedBall_filledHull (hC : IsJordanCurv
 
 /-! ## The outside -/
 
-/-- **Carathéodory's theorem for the outside of a Jordan curve.** For a Jordan curve `C ⊆ ℂ` there
-is a map `h`, holomorphic off the closed unit disc and tending to infinity at infinity, carrying the
-exterior of the closed disc bijectively onto the outside `(filledHull C)ᶜ` and the unit circle
-bijectively onto `C`, which restricts to a homeomorphism of the closed exterior `(ball 0 1)ᶜ` onto
-the complement of the inside, the closure of the outside
-(`TauCeti.IsJordanCurve.closure_compl_filledHull`). -/
+/-- *Carathéodory's theorem for the outside of a Jordan curve.* For a Jordan curve
+$`C \subseteq \mathbb{C}` there is a map $`h`, holomorphic off the closed unit disc and tending to
+infinity at infinity, carrying the exterior of the closed disc bijectively onto the outside
+{lean}`(filledHull C)ᶜ` and the unit circle bijectively onto {lean}`C`, which restricts to a
+homeomorphism of the closed exterior {lean}`(ball 0 1)ᶜ` onto the complement of the inside, the
+closure of the outside ({name}`TauCeti.IsJordanCurve.closure_compl_filledHull`). -/
 theorem IsJordanCurve.exists_homeomorph_compl_ball_compl_filledHull_sdiff (hC : IsJordanCurve C) :
     ∃ h : ℂ → ℂ, ContinuousOn h (ball 0 1)ᶜ ∧ DifferentiableOn ℂ h (closedBall 0 1)ᶜ ∧
       BijOn h (closedBall 0 1)ᶜ (filledHull C)ᶜ ∧ BijOn h (sphere 0 1) C ∧

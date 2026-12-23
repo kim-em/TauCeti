@@ -12,35 +12,39 @@ public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Inhomogeneous.F
 public import TauCeti.Geometry.Symplectic.Manifold.JHolomorphic
 import TauCeti.LinearAlgebra.Complex.Module
 import Mathlib.Analysis.Complex.CauchyIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak Cauchy–Riemann equation: comparisons
 
-This file compares the planar weak equation `TauCeti.IsWeakCauchyRiemannOn` of
-`TauCeti.Analysis.Complex.CauchyRiemann.Weak` with three existing notions.
+This file compares the planar weak equation {name}`TauCeti.IsWeakCauchyRiemannOn` of
+{module}`TauCeti.Analysis.Complex.CauchyRiemann.Weak` with three existing notions.
 
-* `TauCeti.isWeakCauchyRiemannOn_iff_isPseudoholomorphicOn`: for a smooth almost complex
-  structure `J` on a finite-dimensional real normed space `V`, the standard structure `i` on the
-  domain `ℂ`, and `u` of class `C¹` on an open set, the homogeneous weak equation with the field
-  `J(u)` is Tau Ceti's `IsPseudoholomorphicOn`. Testing on `∂ₛ` suffices because the two
-  coordinate vectors are related by `i`; `LinearMap.forall_apply_I_mul_eq_iff` is the linear
-  algebra.
-* `TauCeti.IsWeakCauchyRiemannOn.hasWeakConjWirtingerDerivOn`: for the constant structure `i` on
-  a complex space, a weak solution has weak conjugate Wirtinger derivative `η(z, u)/2`; in
-  particular the homogeneous equation is `\bar∂u = 0` weakly. Conversely
-  (`TauCeti.isWeakCauchyRiemannOn_I_smul_id_iff`), on an open set a continuous `W^{1,p}_loc` map
-  with this weak conjugate Wirtinger derivative is a weak solution, so for the constant structure
-  the weak equation is exactly `\bar∂u = η(z, u)/2` weakly
-  (`TauCeti.isWeakCauchyRiemannOn_I_smul_id_zero_iff` for `η = 0`).
-  In particular a holomorphic map on an open set is a weak solution of the homogeneous equation
-  with every exponent (`DifferentiableOn.isWeakCauchyRiemannOn`).
-* `TauCeti.isWeakCauchyRiemannOn_floer_iff`: Floer's equation
-  `∂ₛu + J(u)(∂ₜu - X(u)) = 0` is the inhomogeneous equation whose term is twice the value on
-  `∂ₛ` of the normalized Floer forcing term `TauCeti.InhomogeneousTerm.floer`, namely `J X`.
+* {forward}`TauCeti.isWeakCauchyRiemannOn_iff_isPseudoholomorphicOn`: for a smooth almost complex
+  structure $`J` on a finite-dimensional real normed space $`V`, the standard structure $`i` on the
+  domain $`\mathbb{C}`, and $`u` of class $`C^1` on an open set, the homogeneous weak equation with
+  the field $`J(u)` is Tau Ceti's {name}`TauCeti.IsPseudoholomorphicOn`. Testing on $`\partial_s`
+  suffices because the two coordinate vectors are related by $`i`;
+  {name}`LinearMap.forall_apply_I_mul_eq_iff` is the linear algebra.
+* {forward}`TauCeti.IsWeakCauchyRiemannOn.hasWeakConjWirtingerDerivOn`: for the constant structure
+  $`i` on a complex space, a weak solution has weak conjugate Wirtinger derivative $`\eta(z, u)/2`;
+  in particular the homogeneous equation is $`\bar\partial u = 0` weakly. Conversely
+  ({forward}`TauCeti.isWeakCauchyRiemannOn_I_smul_id_iff`), on an open set a continuous
+  $`W^{1,p}_{\mathrm{loc}}` map with this weak conjugate Wirtinger derivative is a weak solution, so
+  for the constant structure the weak equation is exactly $`\bar\partial u = \eta(z, u)/2` weakly
+  ({forward}`TauCeti.isWeakCauchyRiemannOn_I_smul_id_zero_iff` for $`\eta = 0`). In particular a
+  holomorphic map on an open set is a weak solution of the homogeneous equation with every exponent
+  ({forward}`DifferentiableOn.isWeakCauchyRiemannOn`).
+* {forward}`TauCeti.isWeakCauchyRiemannOn_floer_iff`: Floer's equation
+  $`\partial_s u + J(u)(\partial_t u - X(u)) = 0` is the inhomogeneous equation whose term is twice
+  the value on $`\partial_s` of the normalized Floer forcing term
+  {name}`TauCeti.InhomogeneousTerm.floer`, namely $`J X`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Sections 2.1 and 8.1.
 -/
 
@@ -58,10 +62,10 @@ section Pseudoholomorphic
 
 variable [FiniteDimensional ℝ V]
 
-/-- **Comparison with `IsPseudoholomorphicOn`.** For a smooth almost complex structure `J` on a
-finite-dimensional space `V`, the standard structure on `ℂ`, and `u` of class `C¹` on an open set
-`Ω`, the homogeneous weak equation for the field `J(u)`, for any exponent, is pseudoholomorphy of
-`u` on `Ω`. -/
+/-- *Comparison with {name}`IsPseudoholomorphicOn`.* For a smooth almost complex structure {lean}`J`
+on a finite-dimensional space {lean}`V`, the standard structure on $`\mathbb{C}`, and {lean}`u` of
+class $`C^1` on an open set {lean}`Ω`, the homogeneous weak equation for the field $`J(u)`, for any
+exponent, is pseudoholomorphy of {lean}`u` on {lean}`Ω`. -/
 theorem isWeakCauchyRiemannOn_iff_isPseudoholomorphicOn
     (J : SmoothAlmostComplexStructure 𝓘(ℝ, V) V) (hu : ContDiffOn ℝ 1 u Ω) :
     IsWeakCauchyRiemannOn p Ω (fun _ x => J.toEndomorphism x) (fun _ _ => 0) u ↔
@@ -101,9 +105,9 @@ section Wirtinger
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℂ F] {η : ℂ → F → F} {w : ℂ → F}
 
-/-- **The constant structure `i`.** For multiplication by `i` on a complex space, a weak solution
-of the equation with inhomogeneous term `η` has weak conjugate Wirtinger derivative
-`η(z, w(z))/2`, the normalization `\bar∂ = (∂ₛ + i ∂ₜ)/2`. -/
+/-- *The constant structure $`i`.* For multiplication by $`i` on a complex space, a weak solution
+of the equation with inhomogeneous term {lean}`η` has weak conjugate Wirtinger derivative
+$`\eta(z, w(z))/2`, the normalization $`\bar\partial = (\partial_s + i \partial_t)/2`. -/
 theorem IsWeakCauchyRiemannOn.hasWeakConjWirtingerDerivOn
     (h : IsWeakCauchyRiemannOn p Ω (fun _ _ => I • ContinuousLinearMap.id ℝ F) η w) :
     HasWeakConjWirtingerDerivOn volume Ω w (fun z => (2 : ℂ)⁻¹ • η z (w z)) := by
@@ -113,7 +117,8 @@ theorem IsWeakCauchyRiemannOn.hasWeakConjWirtingerDerivOn
   rw [← hz]
   simp
 
-/-- For the constant structure `i`, the homogeneous weak equation gives `\bar∂w = 0` weakly. -/
+/-- For the constant structure $`i`, the homogeneous weak equation gives $`\bar\partial w = 0`
+weakly. -/
 theorem IsWeakCauchyRiemannOn.hasWeakConjWirtingerDerivOn_zero
     (h : IsWeakCauchyRiemannOn p Ω (fun _ _ => I • ContinuousLinearMap.id ℝ F) (fun _ _ => 0) w) :
     HasWeakConjWirtingerDerivOn volume Ω w 0 := by
@@ -121,11 +126,11 @@ theorem IsWeakCauchyRiemannOn.hasWeakConjWirtingerDerivOn_zero
   simp only [smul_zero] at h'
   exact h'
 
-/-- **The constant structure `i`, characterized.** For multiplication by `i` on a complex space
-and an open set `Ω`, a map is a weak solution with inhomogeneous term `η` exactly when it is
-continuous, of class `W^{1,p}_loc` on `Ω`, and has weak conjugate Wirtinger derivative
-`η(z, w(z))/2`. The converse direction uses that a weak Fréchet derivative determines the weak
-conjugate Wirtinger derivative, which is unique almost everywhere. -/
+/-- *The constant structure $`i`, characterized.* For multiplication by $`i` on a complex space and
+an open set {lean}`Ω`, a map is a weak solution with inhomogeneous term {lean}`η` exactly when it is
+continuous, of class $`W^{1,p}_{\mathrm{loc}}` on {lean}`Ω`, and has weak conjugate Wirtinger
+derivative $`\eta(z, w(z))/2`. The converse direction uses that a weak Fréchet derivative determines
+the weak conjugate Wirtinger derivative, which is unique almost everywhere. -/
 theorem isWeakCauchyRiemannOn_I_smul_id_iff :
     IsWeakCauchyRiemannOn p Ω (fun _ _ => I • ContinuousLinearMap.id ℝ F) η w ↔
       ContinuousOn w Ω ∧ MemWkpLoc p Ω 1 w ∧
@@ -139,9 +144,9 @@ theorem isWeakCauchyRiemannOn_I_smul_id_iff :
   have h2 : (2 : ℂ)⁻¹ ≠ 0 := by norm_num
   simpa using smul_right_injective F h2 hz
 
-/-- **`\bar∂w = 0` weakly.** For multiplication by `i` on a complex space and an open set `Ω`,
-the homogeneous weak equation says exactly that `w` is continuous, of class `W^{1,p}_loc` on `Ω`,
-and satisfies `\bar∂w = 0` weakly. -/
+/-- *$`\bar\partial w = 0` weakly.* For multiplication by $`i` on a complex space and an open set
+{lean}`Ω`, the homogeneous weak equation says exactly that {lean}`w` is continuous, of class
+$`W^{1,p}_{\mathrm{loc}}` on {lean}`Ω`, and satisfies $`\bar\partial w = 0` weakly. -/
 theorem isWeakCauchyRiemannOn_I_smul_id_zero_iff :
     IsWeakCauchyRiemannOn p Ω (fun _ _ => I • ContinuousLinearMap.id ℝ F) (fun _ _ => 0) w ↔
       ContinuousOn w Ω ∧ MemWkpLoc p Ω 1 w ∧ HasWeakConjWirtingerDerivOn volume Ω w 0 := by
@@ -149,10 +154,10 @@ theorem isWeakCauchyRiemannOn_I_smul_id_zero_iff :
   simp only [smul_zero]
   rfl
 
-/-- **Holomorphic maps are weak solutions.** A holomorphic map on an open set `Ω`, with values
-in a complete complex normed space, solves the homogeneous weak equation for the structure
-`J = i` with every exponent: it is `C¹`, hence `W^{1,p}_loc`, and satisfies `\bar∂w = 0`, so
-`TauCeti.isWeakCauchyRiemannOn_I_smul_id_zero_iff` applies. -/
+/-- *Holomorphic maps are weak solutions.* A holomorphic map on an open set {lean}`Ω`, with values
+in a complete complex normed space, solves the homogeneous weak equation for the structure $`J = i`
+with every exponent: it is $`C^1`, hence $`W^{1,p}_{\mathrm{loc}}`, and satisfies
+$`\bar\partial w = 0`, so {name}`TauCeti.isWeakCauchyRiemannOn_I_smul_id_zero_iff` applies. -/
 theorem _root_.DifferentiableOn.isWeakCauchyRiemannOn [CompleteSpace F]
     (hw : DifferentiableOn ℂ w Ω) :
     IsWeakCauchyRiemannOn p Ω (fun _ _ => I • ContinuousLinearMap.id ℝ F) (fun _ _ => 0) w :=
@@ -168,10 +173,10 @@ variable {n : ℕ∞}
   (J : ContMDiffAlmostComplexStructureFamily 𝓘(ℝ, V) V 𝓘(ℝ, ℝ × ℝ) (ℝ × ℝ) n)
   (X : (ℝ × ℝ) × V → V) (hX : ContDiff ℝ n X)
 
-/-- **Floer's equation.** With the planar field of a domain-dependent structure `J` on the strip
-coordinates `(s, t)`, the inhomogeneous equation whose term is twice the value on `∂ₛ` of the
-normalized Floer forcing term is Floer's equation `∂ₛu + J(u)(∂ₜu - X(u)) = 0`. The term is
-`2 · ½ J X = J X`. -/
+/-- *Floer's equation.* With the planar field of a domain-dependent structure {lean}`J` on the strip
+coordinates $`(s, t)`, the inhomogeneous equation whose term is twice the value on $`\partial_s` of
+the normalized Floer forcing term is Floer's equation
+$`\partial_s u + J(u)(\partial_t u - X(u)) = 0`. The term is $`2 \cdot \tfrac{1}{2} J X = J X`. -/
 theorem isWeakCauchyRiemannOn_floer_iff :
     IsWeakCauchyRiemannOn p Ω
         (fun z x => show V →L[ℝ] V from J.toEndomorphism ((z.re, z.im), x))

@@ -7,31 +7,35 @@ module
 
 public import TauCeti.Analysis.Complex.CanonicalProduct.Convergence
 public import Mathlib.Analysis.Meromorphic.Divisor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Genus-one products with prescribed weighted zeros
 
-Let `S ⊆ ℂ \ {0}` carry natural multiplicities `m : S → ℕ` with
-`∑ ρ, m ρ / ‖ρ‖² < ∞`. The genus-one product
+Let $`S \subseteq \mathbb{C} \setminus \{0\}` carry natural multiplicities $`m : S \to \mathbb{N}`
+with $`\sum_{\rho} m(\rho) / \|\rho\|^2 < \infty`. The genus-one product
 
-`P(z) = ∏' ρ : S, E₁(z / ρ) ^ m ρ`
+$`P(z) = \prod_{\rho \in S} E_1(z / \rho)^{m(\rho)}`
 
 converges locally uniformly on the plane, both as written and over the repeated index
-`Σ ρ : S, Fin (m ρ)`, to an entire function with `P 0 = 1` whose analytic order is `m ρ` at each
-`ρ ∈ S` and zero elsewhere (`Complex.analyticOrderAt_tprod_weierstrassFactor_one_inv_mul_pow`);
-its native divisor has the same values. Zero multiplicities are allowed: such points contribute
-the factor `1`. No enumeration of `S`, countability or compact finiteness is assumed; the
-summability alone controls the product.
+$`\Sigma_{\rho \in S} \operatorname{Fin}(m(\rho))`, to an entire function with $`P(0) = 1` whose
+analytic order is $`m \rho` at each $`\rho \in S` and zero elsewhere
+({forward}`Complex.analyticOrderAt_tprod_weierstrassFactor_one_inv_mul_pow`); its native divisor has
+the same values. Zero multiplicities are allowed: such points contribute the factor $`1`. No
+enumeration of $`S`, countability or compact finiteness is assumed; the summability alone controls
+the product.
 
-The divisor-input form `TauCeti.exists_entire_genusOne_product_of_divisor` takes a nonnegative
-native divisor `D` on the plane with `D 0 = 0` and `∑ ρ, D ρ / ‖ρ‖² < ∞` and produces a
-normalized entire function whose native divisor is exactly `D`. This realizes, for instance,
-the divisor of any entire function nonzero at the origin whose zeros have convergent
-inverse-square sum, without a growth hypothesis.
+The divisor-input form {forward}`TauCeti.exists_entire_genusOne_product_of_divisor` takes a
+nonnegative native divisor $`D` on the plane with $`D(0) = 0` and
+$`\sum_{\rho} D(\rho) / \|\rho\|^2 < \infty` and produces a normalized entire function whose native
+divisor is exactly $`D`. This realizes, for instance, the divisor of any entire function nonzero at
+the origin whose zeros have convergent inverse-square sum, without a growth hypothesis.
 
 ## References
 
-* A. Rainer, *Advanced Complex Analysis*, Theorem 14.3.
+* A. Rainer, _Advanced Complex Analysis_, Theorem 14.3.
 -/
 
 public section
@@ -45,7 +49,7 @@ variable {S : Set ℂ} (m : S → ℕ) (hsum : Summable (fun ρ : S ↦ (m ρ : 
 include hsum
 
 open scoped Classical in
-/-- The analytic order of the genus-one product over a weighted point set avoiding `0` is the
+/-- The analytic order of the genus-one product over a weighted point set avoiding $`0` is the
 prescribed multiplicity on the set and zero off it. -/
 theorem analyticOrderAt_tprod_weierstrassFactor_one_inv_mul_pow (hzero : (0 : ℂ) ∉ S) (z : ℂ) :
     analyticOrderAt (fun w ↦ ∏' ρ : S, weierstrassFactor 1 ((ρ : ℂ)⁻¹ * w) ^ m ρ) z =
@@ -65,7 +69,7 @@ theorem analyticOrderAt_tprod_weierstrassFactor_one_inv_mul_pow (hzero : (0 : �
     exact hz (((inv_mul_eq_one₀ hρ0).mp hρ) ▸ ρ.property)
 
 open scoped Classical in
-/-- The native divisor of the genus-one product over a weighted point set avoiding `0` is the
+/-- The native divisor of the genus-one product over a weighted point set avoiding $`0` is the
 prescribed multiplicity on the set and zero off it. -/
 theorem divisor_tprod_weierstrassFactor_one_inv_mul_pow (hzero : (0 : ℂ) ∉ S) (z : ℂ) :
     MeromorphicOn.divisor (fun w ↦ ∏' ρ : S, weierstrassFactor 1 ((ρ : ℂ)⁻¹ * w) ^ m ρ)
@@ -83,11 +87,12 @@ namespace TauCeti
 open Complex
 
 open scoped Classical in
-/-- **Genus-one product with prescribed weighted zeros.** For `S ⊆ ℂ \ {0}` with natural
-multiplicities `m` satisfying `∑ ρ, m ρ / ‖ρ‖² < ∞`, the products `∏ E₁(z / ρ) ^ m ρ` over `S`
-and `∏ E₁(z / ρ)` over the repeated index `Σ ρ : S, Fin (m ρ)` converge locally uniformly on the
-plane to one entire function `F` with `F 0 = 1`, whose analytic order and native divisor are
-`m ρ` at each `ρ ∈ S` and zero elsewhere. -/
+/-- *Genus-one product with prescribed weighted zeros.* For
+$`S \subseteq \mathbb{C} \setminus \{0\}` with natural multiplicities {lean}`m` satisfying
+$`\sum_{\rho} m(\rho) / \|\rho\|^2 < \infty`, the products $`\prod E_1(z / \rho)^{m(\rho)}` over
+{lean}`S` and $`\prod E_1(z / \rho)` over the repeated index {lean}`Σ ρ : S, Fin (m ρ)` converge
+locally uniformly on the plane to one entire function $`F` with $`F(0) = 1`, whose analytic order
+and native divisor are $`m \rho` at each $`\rho \in S` and zero elsewhere. -/
 theorem exists_entire_genusOne_product (S : Set ℂ) (m : S → ℕ) (hzero : (0 : ℂ) ∉ S)
     (hsum : Summable (fun ρ : S ↦ (m ρ : ℝ) / ‖(ρ : ℂ)‖ ^ 2)) :
     ∃ F : ℂ → ℂ,
@@ -106,10 +111,10 @@ theorem exists_entire_genusOne_product (S : Set ℂ) (m : S → ℕ) (hzero : (0
     fun z ↦ ⟨analyticOrderAt_tprod_weierstrassFactor_one_inv_mul_pow m hsum hzero z,
       divisor_tprod_weierstrassFactor_one_inv_mul_pow m hsum hzero z⟩⟩
 
-/-- **Divisor realization by a genus-one product.** A nonnegative native divisor `D` on the
-plane with `D 0 = 0` and `∑ ρ, D ρ / ‖ρ‖² < ∞` is the native divisor of the normalized entire
-function `∏ E₁(z / ρ) ^ D ρ`, the product over the support of `D` converging locally uniformly on
-the plane. -/
+/-- *Divisor realization by a genus-one product.* A nonnegative native divisor {lean}`D` on the
+plane with {lean}`D 0 = 0` and $`\sum_{\rho} D(\rho) / \|\rho\|^2 < \infty` is the native divisor of
+the normalized entire function $`\prod E_1(z / \rho)^{D(\rho)}`, the product over the support of
+{lean}`D` converging locally uniformly on the plane. -/
 theorem exists_entire_genusOne_product_of_divisor
     (D : Function.locallyFinsuppWithin (Set.univ : Set ℂ) ℤ) (hD : 0 ≤ D) (hDzero : D 0 = 0)
     (hsum : Summable (fun ρ : D.support ↦ (D ρ : ℝ) / ‖(ρ : ℂ)‖ ^ 2)) :

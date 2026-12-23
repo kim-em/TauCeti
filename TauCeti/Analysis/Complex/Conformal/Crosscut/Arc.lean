@@ -10,53 +10,60 @@ public import TauCeti.Topology.JordanCurve.Basic
 import TauCeti.Analysis.Complex.Conformal.Crosscut.Endpoints
 import TauCeti.Analysis.Complex.Conformal.Crosscut.Image
 import TauCeti.Topology.JordanCurve.Path
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The distinct-end case of an image crosscut
 
 A genuine circular crosscut of a disc is carried by a conformal map to a simple open arc in the
 image domain, and when its image has finite length
-`TauCeti.exists_path_range_eq_closure_image_ball_inter_sphere_of_injOn` packages the closure of
-that arc as a path whose only possible repetition is a common value of its two endpoints.
-`Conformal/Crosscut/Jordan.lean` settles the branch in which that repetition happens — the two ends
-coincide and the closed image crosscut is a Jordan curve. This file settles the other branch.
+{name}`TauCeti.exists_path_range_eq_closure_image_ball_inter_sphere_of_injOn` packages the closure
+of that arc as a path whose only possible repetition is a common value of its two endpoints.
+{module -checked}`TauCeti.Analysis.Complex.Conformal.Crosscut.Jordan` settles the branch in which
+that repetition happens — the two ends coincide and the closed image crosscut is a Jordan curve.
+This file settles the other branch.
 
-If the closed image crosscut meets the boundary of the image domain in more than one point, the
-path has no repetition at all: it is injective, so the closed image crosscut is an **arc**, the
-range of an injective path, and its two endpoints are precisely the two points where it meets
-`frontier (f '' ball c r)`
-(`TauCeti.exists_injective_path_range_eq_closure_image_ball_inter_sphere_of_not_subsingleton`).
-The hypothesis is the exact negation of the one `Conformal/Crosscut/Jordan.lean` runs on, so
-between them the two files describe the closed image crosscut in every case.
+If the closed image crosscut meets the boundary of the image domain in more than one point, the path
+has no repetition at all: it is injective, so the closed image crosscut is an *arc*, the range of an
+injective path, and its two endpoints are precisely the two points where it meets
+$`\operatorname{frontier}(f '' \operatorname{ball}(c, r))`
+({forward}`TauCeti.exists_injective_path_range_eq_closure_image_ball_inter_sphere_of_not_subsingleton`).
+The hypothesis is the exact negation of the one
+{module -checked}`TauCeti.Analysis.Complex.Conformal.Crosscut.Jordan` runs on, so between them the
+two files describe the closed image crosscut in every case.
 
 ## Which two points the arc ends at
 
-`Conformal/Crosscut/BoundaryEnds.lean` already knows that the boundary piece
-`frontier (f '' ball c r) ∩ closure (f '' (ball c r ∩ sphere ζ ρ))` is a pair, but it does not say
-which pair, and that is exactly what is needed here: the hypothesis on the boundary piece has to be
-converted into a statement about the *path*. The identification comes from
-`TauCeti.frontier_inter_closure_image_inter_sphere_eq_biUnion_clusterSetOn`, which writes the
-boundary piece as the union of the cluster sets of `f` over `sphere c r ∩ sphere ζ ρ` — the two
-angular ends of the crosscut, by `TauCeti.sphere_inter_sphere_eq_pair_circleMap` — together with
-the two endpoint limits the path theorem hands out, which
-`TauCeti.clusterSetOn_eq_singleton_of_tendsto` turns into those cluster sets. So the boundary piece
-is `{u, v}` for `u` and `v` the endpoints of the path, and the hypothesis that it is not a
-subsingleton says exactly `u ≠ v`.
+{module -checked}`TauCeti.Analysis.Complex.Conformal.Crosscut.BoundaryEnds` already knows that the
+boundary piece
+$`\operatorname{frontier}(f '' \operatorname{ball}(c, r)) \cap \operatorname{closure}(f '' (\operatorname{ball}(c, r) \cap \operatorname{sphere}(\zeta, \rho)))`
+is a pair, but it does not say which pair, and that is exactly what is needed here: the hypothesis
+on the boundary piece has to be converted into a statement about the _path_. The identification
+comes from {name}`TauCeti.frontier_inter_closure_image_inter_sphere_eq_biUnion_clusterSetOn`, which
+writes the boundary piece as the union of the cluster sets of $`f` over
+$`\operatorname{sphere}(c, r) \cap \operatorname{sphere}(\zeta, \rho)` — the two angular ends of the
+crosscut, by {name}`TauCeti.sphere_inter_sphere_eq_pair_circleMap` — together with the two endpoint
+limits the path theorem hands out, which {name}`TauCeti.clusterSetOn_eq_singleton_of_tendsto` turns
+into those cluster sets. So the boundary piece is {forward_lean}`({u, v} : Set ℂ)` for $`u` and $`v`
+the endpoints of the path, and the hypothesis that it is not a subsingleton says exactly $`u \ne v`.
 
 ## Closing the arc up
 
-The point of producing an arc is that an arc can be closed into a Jordan curve. Any arc `B` of the
-image boundary running between the same two ends meets the closed image crosscut only there —
-`B` lies in `frontier (f '' ball c r)`, so the intersection lies in the boundary piece `{u, v}` —
-and `TauCeti.isJordanCurve_range_union_range_of_inter_eq_pair` glues the two arcs along those two
+The point of producing an arc is that an arc can be closed into a Jordan curve. Any arc $`B` of the
+image boundary running between the same two ends meets the closed image crosscut only there — $`B`
+lies in $`\operatorname{frontier}(f '' \operatorname{ball}(c, r))`, so the intersection lies in the
+boundary piece {forward_lean}`({u, v} : Set ℂ)` — and
+{name}`TauCeti.isJordanCurve_range_union_range_of_inter_eq_pair` glues the two arcs along those two
 points. That is
-`exists_forall_isJordanCurve_closure_image_ball_inter_sphere_union_range_of_not_subsingleton`.
+{forward (full := TauCeti.exists_forall_isJordanCurve_closure_image_ball_inter_sphere_union_range_of_not_subsingleton)}`exists_forall_isJordanCurve_closure_image_ball_inter_sphere_union_range_of_not_subsingleton`.
 
 In the Jordan-domain case of Carathéodory's boundary correspondence the boundary arcs come from
-`TauCeti.IsJordanCurve.exists_pos_forall_exists_diam_le` of
-`TauCeti/Topology/JordanCurve/SmallArc.lean`, and one of them is small because the two ends are
-close, by
-`TauCeti.exists_frontier_inter_closure_image_ball_inter_sphere_eq_pair_dist_le_of_isBounded`.
+{name (scope := "TauCeti.Topology.JordanCurve.SmallArc")}`TauCeti.IsJordanCurve.exists_pos_forall_exists_diam_le`
+of {module -checked}`TauCeti.Topology.JordanCurve.SmallArc`, and one of them is small because the
+two ends are close, by
+{name (scope := "TauCeti.Analysis.Complex.Conformal.Crosscut.BoundaryEnds")}`TauCeti.exists_frontier_inter_closure_image_ball_inter_sphere_eq_pair_dist_le_of_isBounded`.
 Which arc of the boundary to take, and which of the two pieces the crosscut cuts the domain into is
 enclosed by the resulting Jordan curve, is a planar separation question and is not settled here; the
 statement below is deliberately universally quantified over the boundary arc, and asserts nothing
@@ -64,18 +71,18 @@ about the region the curve encloses.
 
 ## Main results
 
-* `TauCeti.exists_injective_path_range_eq_closure_image_ball_inter_sphere_of_not_subsingleton` —
-  a finite-length image crosscut meeting the image boundary in more than one point closes to an
+* {forward}`TauCeti.exists_injective_path_range_eq_closure_image_ball_inter_sphere_of_not_subsingleton`
+  — a finite-length image crosscut meeting the image boundary in more than one point closes to an
   arc, whose two endpoints are exactly the two points of that meeting.
-* `exists_forall_isJordanCurve_closure_image_ball_inter_sphere_union_range_of_not_subsingleton` —
-  that arc together with any arc of the image boundary joining its two ends is a Jordan curve.
+* {forward (full := TauCeti.exists_forall_isJordanCurve_closure_image_ball_inter_sphere_union_range_of_not_subsingleton)}`exists_forall_isJordanCurve_closure_image_ball_inter_sphere_union_range_of_not_subsingleton`
+  — that arc together with any arc of the image boundary joining its two ends is a Jordan curve.
 
 ## References
 
-* C. Carathéodory, *Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung*,
-  Math. Ann. **73** (1913).
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, §2.2–2.3.
-* P. L. Duren, *Univalent Functions*, Ch. 3.
+* C. Carathéodory, _Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung_,
+  Math. Ann. *73* (1913).
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, §2.2–2.3.
+* P. L. Duren, _Univalent Functions_, Ch. 3.
 -/
 
 public section
@@ -89,26 +96,26 @@ variable {f : ℂ → ℂ} {c ζ : ℂ} {r ρ : ℝ}
 
 /-! ## The closed image crosscut as an arc -/
 
-/-- **A finite-length image crosscut with two boundary ends closes to an arc.**
-Let `f` be holomorphic and injective on `ball c r`, and let `ball c r ∩ sphere ζ ρ` be a genuine
-circular crosscut at a boundary point `ζ` whose image has finite length. If the boundary piece
+/-- *A finite-length image crosscut with two boundary ends closes to an arc.* Let {lean}`f` be
+holomorphic and injective on {lean}`ball c r`, and let {lean}`ball c r ∩ sphere ζ ρ` be a genuine
+circular crosscut at a boundary point {lean}`ζ` whose image has finite length. If the boundary piece
 
-`frontier (f '' ball c r) ∩ closure (f '' (ball c r ∩ sphere ζ ρ))`
+{lean}`frontier (f '' ball c r) ∩ closure (f '' (ball c r ∩ sphere ζ ρ))`
 
-has more than one point, then it is a pair `{u, v}` of distinct points and the closure of the image
-crosscut is the range of an injective path from `u` to `v`.
+has more than one point, then it is a pair {forward_lean}`({u, v} : Set ℂ)` of distinct points and
+the closure of the image crosscut is the range of an injective path from $`u` to $`v`.
 
 The hypothesis is the exact negation of the one
-`TauCeti.isJordanCurve_closure_image_ball_inter_sphere_of_subsingleton` runs on, and, like it, it
-is deliberately stated on the boundary piece rather than presuming the planar separation argument
-that would decide which of the two branches occurs.
+{name (scope := "TauCeti.Analysis.Complex.Conformal.Crosscut.Jordan")}`TauCeti.isJordanCurve_closure_image_ball_inter_sphere_of_subsingleton`
+runs on, and, like it, it is deliberately stated on the boundary piece rather than presuming the
+planar separation argument that would decide which of the two branches occurs.
 
 Only two things have to be added to the path theorem
-`TauCeti.exists_path_range_eq_closure_image_ball_inter_sphere_of_injOn`. First, the boundary piece
-is identified with the pair of endpoints of that path, by writing it as the union of the cluster
-sets at the two angular ends of the crosscut and evaluating those cluster sets at the endpoint
-limits the path theorem supplies. Second, that identification turns the hypothesis into `u ≠ v`,
-which excludes the only repetition the path theorem leaves open. -/
+{name}`TauCeti.exists_path_range_eq_closure_image_ball_inter_sphere_of_injOn`. First, the boundary
+piece is identified with the pair of endpoints of that path, by writing it as the union of the
+cluster sets at the two angular ends of the crosscut and evaluating those cluster sets at the
+endpoint limits the path theorem supplies. Second, that identification turns the hypothesis into
+$`u \ne v`, which excludes the only repetition the path theorem leaves open. -/
 theorem exists_injective_path_range_eq_closure_image_ball_inter_sphere_of_not_subsingleton
     (hζ : dist ζ c = r) (hρ : 0 < ρ) (hρr : ρ < 2 * r)
     (hf : DifferentiableOn ℂ f (ball c r)) (hinj : InjOn f (ball c r))
@@ -157,23 +164,25 @@ theorem exists_injective_path_range_eq_closure_image_ball_inter_sphere_of_not_su
 
 /-! ## Closing the arc with an arc of the image boundary -/
 
-/-- **A finite-length image crosscut with two boundary ends closes to a Jordan curve against any
-arc of the image boundary joining them.** Under the hypotheses of
-`TauCeti.exists_injective_path_range_eq_closure_image_ball_inter_sphere_of_not_subsingleton`, the
-boundary piece is a pair `{u, v}` of distinct points, and for *every* injective path `δ` from `u`
-to `v` whose range lies on `frontier (f '' ball c r)` the union
+/-- *A finite-length image crosscut with two boundary ends closes to a Jordan curve against any arc
+of the image boundary joining them.* Under the hypotheses of
+{name}`TauCeti.exists_injective_path_range_eq_closure_image_ball_inter_sphere_of_not_subsingleton`,
+the boundary piece is a pair {forward_lean}`({u, v} : Set ℂ)` of distinct points, and for _every_
+injective path $`\delta` from $`u` to $`v` whose range lies on {lean}`frontier (f '' ball c r)` the
+union
 
-`closure (f '' (ball c r ∩ sphere ζ ρ)) ∪ range δ`
+$`\operatorname{closure}(f '' (\operatorname{ball}(c, r) \cap \operatorname{sphere}(\zeta, \rho))) \cup \operatorname{range}(\delta)`
 
 is a Jordan curve.
 
-The two arcs meet exactly in `{u, v}`: an intersection point lies on the image boundary because it
-lies on `range δ`, and on the closed image crosscut because it lies on the other arc, so it lies in
-the boundary piece; conversely `u` and `v` are endpoints of both. That is precisely the hypothesis
-of `TauCeti.isJordanCurve_range_union_range_of_inter_eq_pair`.
+The two arcs meet exactly in {forward_lean}`({u, v} : Set ℂ)`: an intersection point lies on the
+image boundary because it lies on {forward_lean}`range δ`, and on the closed image crosscut because
+it lies on the other arc, so it lies in the boundary piece; conversely $`u` and $`v` are endpoints
+of both. That is precisely the hypothesis of
+{name}`TauCeti.isJordanCurve_range_union_range_of_inter_eq_pair`.
 
-Nothing is claimed about which of the two arcs the image boundary is cut into by `u` and `v` should
-be used, nor about the region the resulting Jordan curve encloses: both are planar separation
+Nothing is claimed about which of the two arcs the image boundary is cut into by $`u` and $`v`
+should be used, nor about the region the resulting Jordan curve encloses: both are planar separation
 questions. What the statement supplies is that whichever arc a separation argument selects, the
 closed curve it produces is a Jordan curve. -/
 theorem exists_forall_isJordanCurve_closure_image_ball_inter_sphere_union_range_of_not_subsingleton

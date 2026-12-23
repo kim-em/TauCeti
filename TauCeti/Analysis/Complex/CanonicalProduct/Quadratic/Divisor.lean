@@ -8,26 +8,31 @@ module
 public import TauCeti.Analysis.Complex.CanonicalProduct.Divisor
 import TauCeti.Analysis.Complex.Basic
 import TauCeti.Analysis.Complex.CanonicalProduct.Quadratic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Paired quadratic divisor product for even entire functions with imaginary zeros
 
-When an even entire function `g` with `g 0 ≠ 0` has all its zeros on the imaginary axis, pairing
-opposite roots `±ρ` collapses `TauCeti.divisorProductOne g z` into a product of paired quadratic
-factors `1 + z ^ 2 / (Im ρ) ^ 2` over the upper half-plane
-(`TauCeti.divisorProductOne_eq_tprod_im_pos`), which can be flattened into a `0`-padded `ℕ`-indexed
-sequence (`TauCeti.exists_paired_seq_divisorProductOne`).
+When an even entire function $`g` with $`g 0 \ne 0` has all its zeros on the imaginary axis, pairing
+opposite roots $`\pm\rho` collapses {forward_lean}`TauCeti.divisorProductOne g z` into a product of
+paired quadratic factors $`1 + z^2 / (\operatorname{Im} \rho)^2` over the upper half-plane
+({forward}`TauCeti.divisorProductOne_eq_tprod_im_pos`), which can be flattened into a $`0`-padded
+$`\mathbb{N}`-indexed sequence ({forward}`TauCeti.exists_paired_seq_divisorProductOne`).
 
 ## Main results
 
-* `TauCeti.divisorProductOne_eq_tprod_im_pos`: regroups `divisorProductOne g z` over
-  `{ρ ∈ d.support | 0 < ρ.im}`.
-* `TauCeti.exists_paired_seq_divisorProductOne`: represents `divisorProductOne g` by a nonnegative
-  sequence `γ : ℕ → ℝ` with `Summable (fun n ↦ (γ n)⁻¹ ^ 2)`.
+* {forward}`TauCeti.divisorProductOne_eq_tprod_im_pos`: regroups
+  {forward_lean (ns := TauCeti)}`divisorProductOne g z` over
+  $`\{\rho \in \operatorname{supp}(d) \mid 0 < \operatorname{Im} \rho\}`.
+* {forward}`TauCeti.exists_paired_seq_divisorProductOne`: represents
+  {forward_lean (ns := TauCeti)}`divisorProductOne g` by a nonnegative sequence
+  $`\gamma : \mathbb{N} \to \mathbb{R}` with $`n \mapsto (\gamma(n)^{-1})^2` summable.
 
 ## References
 
-* Z. Yun and W. Zhang, *Shtukas and the Taylor expansion of L-functions*, Ann. of Math. (2) **186**
+* Z. Yun and W. Zhang, _Shtukas and the Taylor expansion of L-functions_, Ann. of Math. (2) *186*
   (2017), no. 3, 767–911, Appendix B.1, (B.3), p. 902.
 -/
 
@@ -38,8 +43,9 @@ open scoped BigOperators
 
 namespace TauCeti
 
-/-- Grouping each upper-half-plane zero `ρ` (`Im ρ > 0`) of an even entire function `g` with `-ρ`
-rewrites `divisorProductOne g z` as a product over `{ρ ∈ d.support | 0 < ρ.im}`. -/
+/-- Grouping each upper-half-plane zero $`\rho` ($`\operatorname{Im} \rho > 0`) of an even entire
+function {lean}`g` with $`-\rho` rewrites {lean}`divisorProductOne g z` as a product over
+$`\{\rho \in \operatorname{supp}(d) \mid 0 < \operatorname{Im} \rho\}`. -/
 theorem divisorProductOne_eq_tprod_im_pos {g : ℂ → ℂ} (hg : Differentiable ℂ g)
     (hg0 : g 0 ≠ 0) (heven : g.Even) (hzeros : ∀ z : ℂ, g z = 0 → z.re = 0)
     (hsum : Summable (fun ρ : (MeromorphicOn.divisor g Set.univ).support ↦
@@ -96,9 +102,9 @@ theorem divisorProductOne_eq_tprod_im_pos {g : ℂ → ℂ} (hg : Differentiable
         exact weierstrassFactor_one_left_inv_mul_pow_mul_neg_inv_mul_pow
           (Set.mem_ofPred.1 (hsupp_re ρ.property.1)) (d ρ.val).toNat z
 
-/-- Every entire even function `g` with `g 0 ≠ 0`, zeros on the imaginary axis, and inverse-square
-summable divisor has `divisorProductOne g` represented by a nonnegative sequence `γ : ℕ → ℝ` with
-`Summable (fun n ↦ (γ n)⁻¹ ^ 2)`. -/
+/-- Every entire even function {lean}`g` with {lean}`g 0 ≠ 0`, zeros on the imaginary axis, and
+inverse-square summable divisor has {lean}`divisorProductOne g` represented by a nonnegative
+sequence $`\gamma : \mathbb{N} \to \mathbb{R}` with $`n \mapsto (\gamma(n)^{-1})^2` summable. -/
 theorem exists_paired_seq_divisorProductOne {g : ℂ → ℂ} (hg : Differentiable ℂ g)
     (hg0 : g 0 ≠ 0) (heven : g.Even) (hzeros : ∀ z : ℂ, g z = 0 → z.re = 0)
     (hsum : Summable (fun ρ : (MeromorphicOn.divisor g Set.univ).support ↦

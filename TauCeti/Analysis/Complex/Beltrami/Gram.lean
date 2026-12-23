@@ -10,6 +10,9 @@ import TauCeti.Analysis.Complex.NormSq
 import TauCeti.Analysis.InnerProductSpace.Nondegenerate
 import TauCeti.LinearAlgebra.BilinearForm.Basic
 import TauCeti.LinearAlgebra.Complex.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Beltrami coefficients of planar Gram forms
@@ -24,29 +27,30 @@ by a positive factor, which preserves the coefficient.
 
 ## Main declarations
 
-* `LinearMap.BilinForm.apply_self_eq_beltramiScale_mul` gives the decomposition.
-  `LinearMap.BilinForm.beltrami_decomposition_unique` gives uniqueness.
-* `LinearMap.BilinForm.beltramiCoeff_eq_iff_exists_pos_smul` identifies the positive rays.
-* `LinearMap.BilinForm.beltramiScale_smul` and `LinearMap.BilinForm.beltramiCoeff_smul`
-  describe positive rescaling.
-* `LinearMap.BilinForm.beltramiScale_compl₁₂_mul` and
-  `LinearMap.BilinForm.beltramiCoeff_compl₁₂_mul` transport the canonical parameters
+* {forward}`LinearMap.BilinForm.apply_self_eq_beltramiScale_mul` gives the decomposition.
+  {forward}`LinearMap.BilinForm.beltrami_decomposition_unique` gives uniqueness.
+* {forward}`LinearMap.BilinForm.beltramiCoeff_eq_iff_exists_pos_smul` identifies the positive rays.
+* {forward}`LinearMap.BilinForm.beltramiScale_smul` and
+  {forward}`LinearMap.BilinForm.beltramiCoeff_smul` describe positive rescaling.
+* {forward}`LinearMap.BilinForm.beltramiScale_compl₁₂_mul` and
+  {forward}`LinearMap.BilinForm.beltramiCoeff_compl₁₂_mul` transport the canonical parameters
   under complex multiplication on the domain.
-* `LinearMap.bilinFormBeltramiScale_innerₗ_compl₁₂` and
-  `LinearMap.bilinFormBeltramiCoeff_innerₗ_compl₁₂` describe a Euclidean pullback.
-  `LinearMap.bilinFormBeltramiCoeff_smul_innerₗ_compl₁₂` allows a positive multiple
+* {forward}`LinearMap.bilinFormBeltramiScale_innerₗ_compl₁₂` and
+  {forward}`LinearMap.bilinFormBeltramiCoeff_innerₗ_compl₁₂` describe a Euclidean pullback.
+  {forward}`LinearMap.bilinFormBeltramiCoeff_smul_innerₗ_compl₁₂` allows a positive multiple
   of the Euclidean target form.
 
 ## References
 
-* Y. Imayoshi and M. Taniguchi, *An Introduction to Teichmüller Spaces*, §1.5.1, formula (1.10).
+* Y. Imayoshi and M. Taniguchi, _An Introduction to Teichmüller Spaces_, §1.5.1, formula (1.10).
 * The explicit Gram formula is adapted from the public
   [MetricBeltramiGram](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Teichmuller/MetricBeltramiGram.lean)
-  and [RawMetricGram](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Teichmuller/RawMetricGram.lean)
+  and
+  [RawMetricGram](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Teichmuller/RawMetricGram.lean)
   developments. The proportionality criterion is adapted from
   [RawMetricGramProportional](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LowDimensionalTopology/Geometry/Teichmuller/RawMetricGramProportional.lean).
-  These sources are distributed under the
-  [Apache 2.0 license](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LICENSE).
+  These sources are distributed under the [Apache 2.0
+  license](https://github.com/shuxuezhuyi/lean-low-dimensional-topology/blob/32410dd4a6d25ba4f63e21e4a71680a7dfb45d85/LICENSE).
 -/
 
 public noncomputable section
@@ -65,7 +69,7 @@ private def gramDenominator : ℝ :=
 def beltramiScale : ℝ := gramDenominator B / 4
 
 /-- The coefficient of a planar form in its Beltrami representation, given by the
-Gram entries in the real basis `1, I`. -/
+Gram entries in the real basis $`1, I`. -/
 def beltramiCoeff : ℂ :=
   (((B 1 1 - B I I : ℝ) : ℂ) + 2 * I * (B 1 I : ℂ)) / (gramDenominator B : ℂ)
 
@@ -75,7 +79,7 @@ theorem beltramiScale_def :
   rfl
 
 /-- Explicit Gram formula for the coefficient, with the conjugation convention
-`z ↦ z + μ * conj z`. -/
+$`z \mapsto z + \mu \cdot \overline{z}`. -/
 theorem beltramiCoeff_def :
     B.beltramiCoeff = (((B 1 1 - B I I : ℝ) : ℂ) + 2 * I * (B 1 I : ℂ)) /
       ((B 1 1 + B I I + 2 * Real.sqrt (B 1 1 * B I I - B 1 I ^ 2) : ℝ) : ℂ) := by
@@ -273,13 +277,13 @@ private theorem beltrami_params_compl₁₂_mul (hs : B.IsSymm) (hp : B.toQuadra
   obtain ⟨hscale', hμ'⟩ := beltrami_decomposition_unique C hs' hscale hμ hdiag
   exact ⟨hscale'.symm, hμ'.symm⟩
 
-/-- Pullback by multiplication by `a` multiplies the scale by `‖a‖ ^ 2`. -/
+/-- Pullback by multiplication by {lean}`a` multiplies the scale by $`\|a\|^2`. -/
 theorem beltramiScale_compl₁₂_mul (hs : B.IsSymm) (hp : B.toQuadraticMap.PosDef)
     (a : ℂ) :
     beltramiScale (B.compl₁₂ (mul ℝ ℂ a) (mul ℝ ℂ a)) = B.beltramiScale * ‖a‖ ^ 2 :=
   (B.beltrami_params_compl₁₂_mul hs hp a).1
 
-/-- Pullback by multiplication by `a` changes the coefficient by `conj a / a`. -/
+/-- Pullback by multiplication by {lean}`a` changes the coefficient by {lean}`conj a / a`. -/
 theorem beltramiCoeff_compl₁₂_mul (hs : B.IsSymm) (hp : B.toQuadraticMap.PosDef)
     (a : ℂ) :
     beltramiCoeff (B.compl₁₂ (mul ℝ ℂ a) (mul ℝ ℂ a)) = (conj a / a) * B.beltramiCoeff :=

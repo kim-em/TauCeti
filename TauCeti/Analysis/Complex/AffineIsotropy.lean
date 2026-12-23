@@ -11,28 +11,34 @@ import TauCeti.Analysis.Normed.Module.InvariantConst
 import TauCeti.LinearAlgebra.AffineSpace.AffineEquiv
 import Mathlib.Algebra.Polynomial.Roots
 import Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite isotropy of maps of the sphere fixing `∞`
+# Finite isotropy of maps of the sphere fixing $`\infty`
 
-Write the Riemann sphere as `OnePoint ℂ`. The Möbius transformations fixing `∞` are the complex
-affine automorphisms `z ↦ a z + b` of `ℂ`, the group `ℂ ≃ᵃ[ℂ] ℂ`, and a continuous map of the
-sphere is a continuous map `u : ℂ → X` with a limit `y` at infinity.
-Its *isotropy* is the set of affine automorphisms `f` with `u ∘ f = u`.
+Write the Riemann sphere as $`\operatorname{OnePoint}(\mathbb{C})`. The Möbius transformations
+fixing $`\infty` are the complex affine automorphisms $`z \mapsto a z + b` of $`\mathbb{C}`, the
+group {lean}`ℂ ≃ᵃ[ℂ] ℂ`, and a continuous map of the sphere is a continuous map
+$`u : \mathbb{C} \to X` with a limit $`y` at infinity. Its _isotropy_ is the set of affine
+automorphisms $`f` with $`u \circ f = u`.
 
-The main result, `Continuous.finite_setOf_comp_eq_iff`, says that for a continuous map `u : ℂ → X`
-to a Hausdorff space with a limit at infinity, the isotropy is finite exactly when `u` is not
-invariant under all rotations `z ↦ z₀ + e^{iθ} (z - z₀)` about any centre `z₀`.
+The main result, {forward}`Continuous.finite_setOf_comp_eq_iff`, says that for a continuous map
+$`u : \mathbb{C} \to X` to a Hausdorff space with a limit at infinity, the isotropy is finite
+exactly when $`u` is not invariant under all rotations $`z \mapsto z_0 + e^{i\theta} (z - z_0)`
+about any centre $`z_0`.
 
-A translation in the isotropy, or a scaling with `|a| ≠ 1`, forces `u` to be constant
-(`Function.Periodic.apply_eq_of_tendsto`, `TauCeti.apply_eq_of_forall_apply_add_smul_sub_eq`).
-So, unless `u` is rotation invariant, the isotropy consists of rotations; two of them about
-different centres would have a nontrivial translation as commutator, so they share one centre.
-Their angles form a closed proper subgroup of `ℝ` containing `2π`, which is cyclic
-(`AddSubgroup.dense_or_isCyclic`), so the rotation factors are roots of unity of a fixed order.
+A translation in the isotropy, or a scaling with $`|a| \ne 1`, forces $`u` to be constant
+({name}`Function.Periodic.apply_eq_of_tendsto`,
+{name}`TauCeti.apply_eq_of_forall_apply_add_smul_sub_eq`). So, unless $`u` is rotation invariant,
+the isotropy consists of rotations; two of them about different centres would have a nontrivial
+translation as commutator, so they share one centre. Their angles form a closed proper subgroup of
+$`\mathbb{R}` containing $`2\pi`, which is cyclic ({name}`AddSubgroup.dense_or_isCyclic`), so the
+rotation factors are roots of unity of a fixed order.
 
 No regularity beyond continuity is used. For pseudoholomorphic spheres, where rotation invariance
-forces constancy, see `TauCeti.Geometry.Symplectic.JHolomorphic.Isotropy`.
+forces constancy, see {module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.Isotropy`.
 -/
 
 public section
@@ -55,7 +61,7 @@ private theorem forall_apply_rotation_eq_of_forall_eq {c : X} (h : ∀ z, u z = 
 
 variable [T2Space X]
 
-/-- Unless `u` is rotation invariant, its isotropy contains no nonzero translation. -/
+/-- Unless {lean}`u` is rotation invariant, its isotropy contains no nonzero translation. -/
 private theorem eq_zero_of_forall_apply_add_eq {y : X} (hy : Tendsto u (cocompact ℂ) (𝓝 y))
     (hrot : ∀ z₀ : ℂ, ¬ ∀ (θ : ℝ) z, u (z₀ + Complex.exp (θ * Complex.I) * (z - z₀)) = u z)
     {t : ℂ} (ht : ∀ w, u (t + w) = u w) : t = 0 :=
@@ -63,8 +69,8 @@ private theorem eq_zero_of_forall_apply_add_eq {y : X} (hy : Tendsto u (cocompac
     (Function.Periodic.apply_eq_of_tendsto (fun w ↦ by rw [add_comm, ht]) ht0
       (by rwa [Metric.cobounded_eq_cocompact])) 0
 
-/-- Unless `u` is rotation invariant, an element of its isotropy has a linear coefficient of norm
-`1`, and it is the identity if that coefficient is `1`. -/
+/-- Unless {lean}`u` is rotation invariant, an element of its isotropy has a linear coefficient of
+norm $`1`, and it is the identity if that coefficient is $`1`. -/
 private theorem norm_linear_one_eq_one_of_forall_apply_eq (hu : Continuous u) {y : X}
     (hy : Tendsto u (cocompact ℂ) (𝓝 y))
     (hrot : ∀ z₀ : ℂ, ¬ ∀ (θ : ℝ) z, u (z₀ + Complex.exp (θ * Complex.I) * (z - z₀)) = u z)
@@ -98,7 +104,7 @@ private theorem norm_linear_one_eq_one_of_forall_apply_eq (hu : Continuous u) {y
       field_simp
       ring
 
-/-- Unless `u` is rotation invariant, every element of its isotropy commutes with a given
+/-- Unless {lean}`u` is rotation invariant, every element of its isotropy commutes with a given
 nontrivial one, so it is a rotation about the same centre. -/
 private theorem apply_eq_add_linear_one_mul_sub_of_forall_apply_eq {y : X}
     (hy : Tendsto u (cocompact ℂ) (𝓝 y))
@@ -153,7 +159,8 @@ private theorem infinite_setOf_comp_eq_of_forall {z₀ : ℂ}
     rw [Function.comp_apply, AffineEquiv.homothetyUnitsMulHom_apply_ring, Units.val_mk0, hrot]
 
 omit [TopologicalSpace X] [T2Space X] in
-/-- The angles `θ` of the rotations about `z₀` that fix `u`, an additive subgroup of `ℝ`. -/
+/-- The angles $`\theta` of the rotations about {lean}`z₀` that fix {lean}`u`, an additive subgroup
+of $`\mathbb{R}`. -/
 private def rotationAngles (u : ℂ → X) (z₀ : ℂ) : AddSubgroup ℝ where
   carrier := {θ | ∀ z, u (z₀ + Complex.exp (θ * Complex.I) * (z - z₀)) = u z}
   zero_mem' := fun z ↦ by simp
@@ -186,9 +193,9 @@ private theorem isClosed_rotationAngles (hu : Continuous u) (z₀ : ℂ) :
   rw [this]
   exact isClosed_iInter fun z ↦ isClosed_eq (hu.comp (by fun_prop)) continuous_const
 
-/-- Unless a continuous map is invariant under all rotations about `z₀`, the factors `c` of the
-rotations `z ↦ z₀ + c (z - z₀)` fixing it are roots of unity of a common order: their angles form
-a closed proper subgroup of `ℝ`, which is cyclic and contains `2π`. -/
+/-- Unless a continuous map is invariant under all rotations about {lean}`z₀`, the factors $`c` of
+the rotations $`z \mapsto z_0 + c (z - z_0)` fixing it are roots of unity of a common order: their
+angles form a closed proper subgroup of $`\mathbb{R}`, which is cyclic and contains $`2\pi`. -/
 private theorem exists_pos_forall_pow_eq_one (hu : Continuous u) {z₀ : ℂ}
     (hrot : ¬ ∀ (θ : ℝ) z, u (z₀ + Complex.exp (θ * Complex.I) * (z - z₀)) = u z) :
     ∃ N : ℕ, 0 < N ∧ ∀ c : ℂ, ‖c‖ = 1 → (∀ z, u (z₀ + c * (z - z₀)) = u z) → c ^ N = 1 := by
@@ -231,10 +238,11 @@ open TauCeti
 
 variable {X : Type*} [TopologicalSpace X] [T2Space X] {u : ℂ → X}
 
-/-- **Finite isotropy of maps of the sphere fixing `∞`.** Let `u : ℂ → X` be a continuous map to a
-Hausdorff space with a limit at infinity, a map of the sphere `OnePoint ℂ`. Its isotropy, the set
-of complex affine automorphisms `f` of `ℂ` with `u ∘ f = u`, is finite exactly when `u` is not
-invariant under all rotations `z ↦ z₀ + e^{iθ} (z - z₀)` about any point `z₀`. -/
+/-- *Finite isotropy of maps of the sphere fixing $`\infty`.* Let $`u : \mathbb{C} \to X` be a
+continuous map to a Hausdorff space with a limit at infinity, a map of the sphere
+$`\operatorname{OnePoint}(\mathbb{C})`. Its isotropy, the set of complex affine automorphisms $`f`
+of $`\mathbb{C}` with $`u \circ f = u`, is finite exactly when {lean}`u` is not invariant under all
+rotations $`z \mapsto z_0 + e^{i\theta} (z - z_0)` about any point $`z_0`. -/
 theorem finite_setOf_comp_eq_iff (hu : Continuous u) {y : X}
     (hy : Tendsto u (cocompact ℂ) (𝓝 y)) :
     {f : ℂ ≃ᵃ[ℂ] ℂ | u ∘ f = u}.Finite ↔

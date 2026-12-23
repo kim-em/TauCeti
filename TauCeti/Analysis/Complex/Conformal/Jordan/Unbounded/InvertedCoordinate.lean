@@ -10,22 +10,25 @@ public import Mathlib.Analysis.Calculus.FDeriv.Mul
 public import Mathlib.Analysis.Complex.UpperHalfPlane.Basic
 
 import Mathlib.Topology.Bornology.BoundedOperation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the centre of an inverted boundary coordinate
 
 A conformal map onto an unbounded domain can be controlled at all of its accesses to infinity by
-a bounded coordinate `g = (f - q)⁻¹`, where `q` is any point outside the closure of the domain.
+a bounded coordinate $`g = (f - q)^{-1}`, where $`q` is any point outside the closure of the domain.
 Local geometry at one access, however, is naturally expressed by inversion about a geometric
-centre `c`, followed by a nonzero scale `b`.
+centre $`c`, followed by a nonzero scale $`b`.
 
 The linear fractional change
 
-`g ↦ b * g / (1 + (q - c) * g)`
+$`g \mapsto b \cdot g / (1 + (q - c) \cdot g)`
 
-turns the first coordinate into `b / (f - c)`.  This file records that identity together with the
+turns the first coordinate into $`b / (f - c)`.  This file records that identity together with the
 continuity, holomorphy, zero-set, and injectivity properties needed to change coordinates at a
-boundary prevertex.  In particular, near a boundary zero of `g` the denominator is automatically
+boundary prevertex.  In particular, near a boundary zero of $`g` the denominator is automatically
 nonzero, so the recentered coordinate remains continuous up to the boundary and holomorphic in the
 upper half-plane.
 
@@ -34,13 +37,15 @@ vertices at infinity of a polygonal domain.
 
 ## Main results
 
-* `TauCeti.recenterInvertedCoordinate` is the linear fractional change of inverted coordinate.
-* `TauCeti.recenterInvertedCoordinate_eq_div` identifies it with inversion about the new centre.
-* `TauCeti.exists_ball_lt_norm_of_inverted_coordinate`: near a zero, the nonzero values
+* {forward}`TauCeti.recenterInvertedCoordinate` is the linear fractional change of inverted
+  coordinate.
+* {forward}`TauCeti.recenterInvertedCoordinate_eq_div` identifies it with inversion about the new
+  centre.
+* {forward}`TauCeti.exists_ball_lt_norm_of_inverted_coordinate`: near a zero, the nonzero values
   of the inverted coordinate correspond to points far from any given centre.
-* `TauCeti.add_inv_notMem_image_of_inverted_coordinate`: a nonzero real boundary value of the
-  inverted coordinate is not a value of the original map.
-* `TauCeti.exists_ball_recenterInvertedCoordinate` supplies all analytic properties near a
+* {forward}`TauCeti.add_inv_notMem_image_of_inverted_coordinate`: a nonzero real boundary value of
+  the inverted coordinate is not a value of the original map.
+* {forward}`TauCeti.exists_ball_recenterInvertedCoordinate` supplies all analytic properties near a
   boundary zero.
 -/
 
@@ -50,9 +55,10 @@ open Bornology Complex Filter Function Metric Set Topology UpperHalfPlane
 
 namespace TauCeti
 
-/-- Change an inverted coordinate centred at `q` into one centred at `c`, with scale `b`.
+/-- Change an inverted coordinate centred at {lean}`q` into one centred at {lean}`c`, with scale
+{lean}`b`.
 
-When `g = (f - q)⁻¹`, this is `b / (f - c)` wherever `f ≠ q`. -/
+When $`g = (f - q)^{-1}`, this is $`b / (f - c)` wherever $`f \ne q`. -/
 noncomputable def recenterInvertedCoordinate (q c b : ℂ) (g : ℂ → ℂ) (z : ℂ) : ℂ :=
   b * g z / (1 + (q - c) * g z)
 
@@ -62,8 +68,8 @@ theorem recenterInvertedCoordinate_apply (q c b : ℂ) (g : ℂ → ℂ) (z : �
     recenterInvertedCoordinate q c b g z = b * g z / (1 + (q - c) * g z) :=
   (rfl)
 
-/-- If `g z` is the inversion `(w - q)⁻¹` of a value `w ≠ q`, its recentering is the scaled
-inversion `b / (w - c)`. -/
+/-- If {lean}`g z` is the inversion $`(w - q)^{-1}` of a value $`w \ne q`, its recentering is the
+scaled inversion $`b / (w - c)`. -/
 theorem recenterInvertedCoordinate_eq_div {g : ℂ → ℂ} {q c b z w : ℂ}
     (hgw : g z = (w - q)⁻¹) (hw : w ≠ q) :
     recenterInvertedCoordinate q c b g z = b / (w - c) := by
@@ -116,8 +122,8 @@ theorem exists_ball_recenterInvertedCoordinate_denominator_ne {S : Set ℂ} {g :
     Metric.mem_nhdsWithin_iff.mp (hcont.tendsto.eventually_ne (b₂ := 0) (by simp [hx]))
   exact ⟨r, hr, fun _ hz => hball hz⟩
 
-/-- Near a zero of an inverted coordinate continuous within `S`, the points `q + g⁻¹` at which `g`
-does not vanish are far from any given centre `c`. -/
+/-- Near a zero of an inverted coordinate continuous within {lean}`S`, the points $`q + g^{-1}` at
+which {lean}`g` does not vanish are far from any given centre {lean}`c`. -/
 theorem exists_ball_lt_norm_of_inverted_coordinate {S : Set ℂ} {g : ℂ → ℂ} {x q : ℂ}
     (hgc : ContinuousWithinAt g S x) (hx : g x = 0) (c : ℂ) (R : ℝ) :
     ∃ r > 0, ∀ z ∈ ball x r ∩ S, g z ≠ 0 → R < ‖q + (g z)⁻¹ - c‖ := by
@@ -131,8 +137,8 @@ theorem exists_ball_lt_norm_of_inverted_coordinate {S : Set ℂ} {g : ℂ → �
     ((tendsto_norm_cobounded_atTop.comp hfar).eventually_gt_atTop R)
   exact ⟨r, hr, fun z hz hgz => h ⟨hz.1, hz.2, hgz⟩⟩
 
-/-- A nonzero real boundary value `q + g⁻¹` of an inverted coordinate `g = (f - q)⁻¹`, injective
-away from its zeros, is not a value of `f` on the upper half-plane. -/
+/-- A nonzero real boundary value $`q + g^{-1}` of an inverted coordinate $`g = (f - q)^{-1}`,
+injective away from its zeros, is not a value of {lean}`f` on the upper half-plane. -/
 theorem add_inv_notMem_image_of_inverted_coordinate {f g : ℂ → ℂ} {q : ℂ}
     (hgf : EqOn g (fun z => (f z - q)⁻¹) upperHalfPlaneSet)
     (hgi : InjOn g {z : ℂ | 0 ≤ z.im ∧ g z ≠ 0}) {z : ℂ} (hz0 : z.im = 0) (hgz : g z ≠ 0) :
@@ -141,16 +147,16 @@ theorem add_inv_notMem_image_of_inverted_coordinate {f g : ℂ → ℂ} {q : ℂ
   have hgy : g y = g z := by simp [hgf hy, hyz]
   exact hy.ne' (hgi ⟨hy.le, hgy ▸ hgz⟩ ⟨hz0.ge, hgz⟩ hgy ▸ hz0)
 
-/-- **A recentered coordinate near a boundary prevertex.** Suppose `g = (f - q)⁻¹` in the upper
+/-- *A recentered coordinate near a boundary prevertex.* Suppose $`g = (f - q)^{-1}` in the upper
 half-plane, is continuous on the closed upper half-plane and holomorphic and nonzero in its
-interior, and vanishes at a real boundary point `x`. For every new centre `c` and nonzero scale
-`b`, there is a radius `r > 0` such that on the open disc of radius `r` about `x` intersected
-with the closed upper half-plane the recentered coordinate
+interior, and vanishes at a real boundary point {lean}`x`. For every new centre {lean}`c` and
+nonzero scale {lean}`b`, there is a radius $`r > 0` such that on the open disc of radius $`r` about
+{lean}`x` intersected with the closed upper half-plane the recentered coordinate
 
-`b * g / (1 + (q - c) * g)`
+$`b \cdot g / (1 + (q - c) \cdot g)`
 
-has no pole, is continuous, and vanishes at `x`; on the part of that disc inside the open upper
-half-plane it is holomorphic and nonzero and agrees with `b / (f - c)`. -/
+has no pole, is continuous, and vanishes at {lean}`x`; on the part of that disc inside the open
+upper half-plane it is holomorphic and nonzero and agrees with $`b / (f - c)`. -/
 theorem exists_ball_recenterInvertedCoordinate {f g : ℂ → ℂ} {q c b : ℂ} {x : ℝ}
     (hgc : ContinuousOn g {z : ℂ | 0 ≤ z.im})
     (hgd : DifferentiableOn ℂ g upperHalfPlaneSet)

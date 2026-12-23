@@ -19,6 +19,9 @@ import TauCeti.Analysis.Complex.Conformal.RiemannMapping.Normalization
 import TauCeti.Analysis.Normed.Module.Ball.Cut
 import TauCeti.Topology.MetricSpace.Cut
 import TauCeti.Topology.UniformlyLocallyConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Carathéodory's continuity theorem
@@ -29,79 +32,91 @@ a Jordan curve.
 
 ## The argument
 
-Fix a point `ζ` of the bounding circle and a tolerance `ε`. The **crosscut neighbourhoods**
-`ball c r ∩ ball ζ ρ` shrink to `ζ`, so by the Cauchy criterion
-`TauCeti.subsingleton_clusterSetOn_of_forall_exists` it is enough to make the image of one of them
-have diameter at most `ε`. Four inputs combine to do that, at a radius `ρ` chosen by the
-length–area method:
+Fix a point $`\zeta` of the bounding circle and a tolerance $`\varepsilon`. The *crosscut
+neighbourhoods* $`\operatorname{ball}(c, r) \cap \operatorname{ball}(\zeta, \rho)` shrink to
+$`\zeta`, so by the Cauchy criterion {name}`TauCeti.subsingleton_clusterSetOn_of_forall_exists` it
+is enough to make the image of one of them have diameter at most $`\varepsilon`. Four inputs combine
+to do that, at a radius $`\rho` chosen by the length–area method:
 
-* **a small set along the crosscut.** The boundary is compact, so local connectedness is uniform
-  (`IsCompact.isUniformlyLocallyConnected`), and
-  `TauCeti.exists_isCompact_superset_image_ball_inter_sphere_diam_le` produces, at some radius `ρ`
-  below any prescribed bound, a compact set `K` of diameter at most `ε` consisting of the closed
-  image crosscut and a small connected piece of the image boundary joining its two ends;
-* **the far side stays wide.** `TauCeti.exists_pos_forall_le_diam_image_sdiff_closedBall`, applied
-  at the point `ζ` off the disc (so that the far side at radius `0` is the whole disc), gives a
-  `d > 0` below which the image of the far side `ball c r \ closedBall ζ ρ` never shrinks, for every
-  small `ρ`; taking `K` narrower than `d` makes it narrower than the far side;
-* **both sides of the cut are connected.** The near side `ball c r ∩ ball ζ ρ` is an intersection of
-  two discs, hence convex (`TauCeti.isConnected_ball_inter_ball`); the far side
-  `ball c r \ closedBall ζ ρ` is connected by the Möbius reduction
-  `TauCeti.isConnected_ball_diff_closedBall`;
-* **`K` minus a crosscut point is preconnected**, as the construction of `K` guarantees, so the
+* *a small set along the crosscut.* The boundary is compact, so local connectedness is uniform
+  ({name}`IsCompact.isUniformlyLocallyConnected`), and
+  {name}`TauCeti.exists_isCompact_superset_image_ball_inter_sphere_diam_le` produces, at some radius
+  $`\rho` below any prescribed bound, a compact set $`K` of diameter at most $`\varepsilon`
+  consisting of the closed image crosscut and a small connected piece of the image boundary joining
+  its two ends;
+* *the far side stays wide.* {name}`TauCeti.exists_pos_forall_le_diam_image_sdiff_closedBall`,
+  applied at the point $`\zeta` off the disc (so that the far side at radius $`0` is the whole
+  disc), gives a $`d > 0` below which the image of the far side
+  $`\operatorname{ball}(c, r) \setminus \operatorname{closedBall}(\zeta, \rho)` never shrinks, for
+  every small $`\rho`; taking $`K` narrower than $`d` makes it narrower than the far side;
+* *both sides of the cut are connected.* The near side
+  $`\operatorname{ball}(c, r) \cap \operatorname{ball}(\zeta, \rho)` is an intersection of two
+  discs, hence convex ({name}`TauCeti.isConnected_ball_inter_ball`); the far side
+  $`\operatorname{ball}(c, r) \setminus \operatorname{closedBall}(\zeta, \rho)` is connected by the
+  Möbius reduction {name}`TauCeti.isConnected_ball_diff_closedBall`;
+* *$`K` minus a crosscut point is preconnected*, as the construction of $`K` guarantees, so the
   winding-number two-sidedness theorem applies directly. No plane-separation hypothesis is needed.
 
-`TauCeti.image_inter_ball_subset_filledHull_of_diam_lt_of_isPreconnected_sdiff_singleton`
-then puts the *near* side inside `filledHull K` — the far side cannot be the enclosed one, being
-wider than `K` — and `TauCeti.diam_le_diam_of_subset_filledHull` reads that enclosure as the width
-bound `diam (f '' (ball c r ∩ ball ζ ρ)) ≤ diam K ≤ ε`. Since this holds at every boundary point,
-the extension theorem `TauCeti.exists_continuousOn_closure_eqOn_of_isBounded` assembles the
-continuous extension on `closedBall c r`.
+{name}`TauCeti.image_inter_ball_subset_filledHull_of_diam_lt_of_isPreconnected_sdiff_singleton` then
+puts the _near_ side inside $`\operatorname{filledHull}(K)` — the far side cannot be the enclosed
+one, being wider than $`K` — and {name}`TauCeti.diam_le_diam_of_subset_filledHull` reads that
+enclosure as the width bound
+$`\operatorname{diam}(f '' (\operatorname{ball}(c, r) \cap \operatorname{ball}(\zeta, \rho))) \le \operatorname{diam} K \le \varepsilon`.
+Since this holds at every boundary point, the extension theorem
+{name}`TauCeti.exists_continuousOn_closure_eqOn_of_isBounded` assembles the continuous extension on
+$`\operatorname{closedBall}(c, r)`.
 
 Conversely, a continuous extension carries the locally connected circle onto the boundary of the
-image (`TauCeti.IsJordanDomain.locallyConnectedSpace_frontier_image`), so local connectedness of
-the boundary is also necessary.
+image ({name}`TauCeti.IsJordanDomain.locallyConnectedSpace_frontier_image`), so local connectedness
+of the boundary is also necessary.
 
 ## What is not claimed
 
-**Injectivity of the extension is not established**, and no statement below asserts it: it fails
-in general, for instance for a slit disc, whose boundary is locally connected. For a Jordan domain
-the boundary correspondence is a homeomorphism of the closures; given injectivity on the bounding
-circle, `TauCeti.closureHomeomorph` of `Conformal/BoundaryCorrespondence.lean` upgrades the
-extension to that homeomorphism, and `TauCeti.injOn_closure_of_injOn_frontier` of
-`Conformal/ClusterSet.lean` reduces injectivity on the closed disc to injectivity on the circle;
-producing the latter is a separate Jordan-curve argument whose analytic half is
-`TauCeti.not_eqOn_const_inter_sphere_of_injOn` of `Conformal/ArcConstancy.lean`.
+*Injectivity of the extension is not established*, and no statement below asserts it: it fails in
+general, for instance for a slit disc, whose boundary is locally connected. For a Jordan domain the
+boundary correspondence is a homeomorphism of the closures; given injectivity on the bounding
+circle, {name}`TauCeti.closureHomeomorph` of
+{module}`TauCeti.Analysis.Complex.Conformal.BoundaryCorrespondence` upgrades the extension to that
+homeomorphism, and
+{name (scope := "TauCeti.Analysis.Complex.Conformal.ClusterSet")}`TauCeti.injOn_closure_of_injOn_frontier`
+of {module}`TauCeti.Analysis.Complex.Conformal.ClusterSet` reduces injectivity on the closed disc to
+injectivity on the circle; producing the latter is a separate Jordan-curve argument whose analytic
+half is
+{name (scope := "TauCeti.Analysis.Complex.Conformal.ArcConstancy")}`TauCeti.not_eqOn_const_inter_sphere_of_injOn`
+of {module -checked}`TauCeti.Analysis.Complex.Conformal.ArcConstancy`.
 
-Nor is the *converse* route through `Conformal/Crosscut/BoundarySplit.lean` taken: the enclosure
-route used here asks only that the near side fall inside a small set, whereas that route asks
-which arc of the image boundary the near side clings to.
+Nor is the _converse_ route through
+{module -checked}`TauCeti.Analysis.Complex.Conformal.Crosscut.BoundarySplit` taken: the enclosure
+route used here asks only that the near side fall inside a small set, whereas that route asks which
+arc of the image boundary the near side clings to.
 
 ## Main results
 
-* `TauCeti.exists_diam_image_ball_inter_ball_le_of_locallyConnectedSpace_frontier` — the crosscut
-  neighbourhoods at a boundary point have images of arbitrarily small diameter.
-* `TauCeti.subsingleton_clusterSetOn_of_locallyConnectedSpace_frontier` and
-  `TauCeti.exists_tendsto_nhdsWithin_of_locallyConnectedSpace_frontier` — such a map has at most
-  one boundary cluster value at each point of the bounding circle, hence a boundary limit there.
-* `TauCeti.exists_continuousOn_closedBall_eqOn_of_locallyConnectedSpace_frontier` —
-  **Carathéodory's continuity theorem**: it extends continuously to the closed disc.
-* `TauCeti.exists_continuousOn_closedBall_eqOn_iff_locallyConnectedSpace_frontier` — the
+* {forward}`TauCeti.exists_diam_image_ball_inter_ball_le_of_locallyConnectedSpace_frontier` — the
+  crosscut neighbourhoods at a boundary point have images of arbitrarily small diameter.
+* {forward}`TauCeti.subsingleton_clusterSetOn_of_locallyConnectedSpace_frontier` and
+  {forward}`TauCeti.exists_tendsto_nhdsWithin_of_locallyConnectedSpace_frontier` — such a map has at
+  most one boundary cluster value at each point of the bounding circle, hence a boundary limit
+  there.
+* {forward}`TauCeti.exists_continuousOn_closedBall_eqOn_of_locallyConnectedSpace_frontier` —
+  *Carathéodory's continuity theorem*: it extends continuously to the closed disc.
+* {forward}`TauCeti.exists_continuousOn_closedBall_eqOn_iff_locallyConnectedSpace_frontier` — the
   continuity theorem as a characterization of local connectedness of the boundary.
-* `TauCeti.exists_continuousOn_closedBall_bijOn_ball_of_locallyConnectedSpace_frontier` — a
+* {forward}`TauCeti.exists_continuousOn_closedBall_bijOn_ball_of_locallyConnectedSpace_frontier` — a
   bounded simply connected domain with locally connected boundary is the image of the disc under a
   holomorphic bijection continuous up to the closed disc;
-  `TauCeti.exists_continuousOn_closedBall_bijOn_ball_of_locallyConnectedSpace_frontier_of_mem`
+  {forward}`TauCeti.exists_continuousOn_closedBall_bijOn_ball_of_locallyConnectedSpace_frontier_of_mem`
   sends the centre of the disc to a prescribed point of the domain.
-* `TauCeti.exists_continuousOn_closedBall_bijOn_ball_of_isJordanCurve_frontier` — the same for a
-  bounded domain with Jordan-curve boundary, the form the Jordan-domain correspondence starts from.
+* {forward}`TauCeti.exists_continuousOn_closedBall_bijOn_ball_of_isJordanCurve_frontier` — the same
+  for a bounded domain with Jordan-curve boundary, the form the Jordan-domain correspondence starts
+  from.
 
 ## References
 
-* C. Carathéodory, *Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung*,
-  Math. Ann. **73** (1913), 305–320.
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Theorem 2.1 and §2.2–2.3.
-* P. L. Duren, *Univalent Functions*, Theorem 3.1.
+* C. Carathéodory, _Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung_,
+  Math. Ann. *73* (1913), 305–320.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Theorem 2.1 and §2.2–2.3.
+* P. L. Duren, _Univalent Functions_, Theorem 3.1.
 -/
 
 public section
@@ -114,11 +129,14 @@ variable {f : ℂ → ℂ} {c ζ : ℂ} {r : ℝ}
 
 /-! ## The crosscut neighbourhoods have small images -/
 
-/-- **The image of a crosscut neighbourhood can be made arbitrarily small.** Let `f` be holomorphic
-and injective on `ball c r`, with bounded image whose boundary is locally connected, and let `ζ`
-lie on the bounding circle. For every `ε > 0` there is a crosscut radius `ρ > 0` with
+/-- *The image of a crosscut neighbourhood can be made arbitrarily small.* Let {lean}`f` be
+holomorphic and injective on {lean}`ball c r`, with bounded image whose boundary is locally
+connected, and let {lean}`ζ` lie on the bounding circle. For every $`\varepsilon > 0` there is a
+crosscut radius $`\rho > 0` with
 
-> `Metric.diam (f '' (ball c r ∩ ball ζ ρ)) ≤ ε`. -/
+>
+$`\operatorname{diam}(f(\operatorname{ball}(c, r) \cap \operatorname{ball}(\zeta, \rho))) \le \varepsilon`.
+-/
 theorem exists_diam_image_ball_inter_ball_le_of_locallyConnectedSpace_frontier
     (hf : DifferentiableOn ℂ f (ball c r)) (hinj : InjOn f (ball c r))
     (hb : IsBounded (f '' ball c r)) [LocallyConnectedSpace (frontier (f '' ball c r))]
@@ -175,10 +193,10 @@ theorem exists_diam_image_ball_inter_ball_le_of_locallyConnectedSpace_frontier
 
 /-! ## The boundary limit -/
 
-/-- **Such a map has at most one cluster value at each point of the bounding circle.** Let `f` be
-holomorphic and injective on `ball c r`, with bounded image whose boundary is locally connected.
-Then the cluster set of `f` from inside the disc at any point `ζ` of the bounding circle is a
-subsingleton. -/
+/-- *Such a map has at most one cluster value at each point of the bounding circle.* Let {lean}`f`
+be holomorphic and injective on {lean}`ball c r`, with bounded image whose boundary is locally
+connected. Then the cluster set of {lean}`f` from inside the disc at any point {lean}`ζ` of the
+bounding circle is a subsingleton. -/
 theorem subsingleton_clusterSetOn_of_locallyConnectedSpace_frontier
     (hf : DifferentiableOn ℂ f (ball c r)) (hinj : InjOn f (ball c r))
     (hb : IsBounded (f '' ball c r)) [LocallyConnectedSpace (frontier (f '' ball c r))]
@@ -193,9 +211,9 @@ theorem subsingleton_clusterSetOn_of_locallyConnectedSpace_frontier
     (hb.subset (image_mono inter_subset_left))
     (mem_image_of_mem f hx) (mem_image_of_mem f hy)).trans hdiam⟩
 
-/-- **Such a map has a boundary limit at each point of the bounding circle.** The values of `f`
-converge as the argument approaches `ζ` from inside the disc. This is the pointwise form of
-`TauCeti.exists_continuousOn_closedBall_eqOn_of_locallyConnectedSpace_frontier`. -/
+/-- *Such a map has a boundary limit at each point of the bounding circle.* The values of {lean}`f`
+converge as the argument approaches {lean}`ζ` from inside the disc. This is the pointwise form of
+{forward}`TauCeti.exists_continuousOn_closedBall_eqOn_of_locallyConnectedSpace_frontier`. -/
 theorem exists_tendsto_nhdsWithin_of_locallyConnectedSpace_frontier
     (hf : DifferentiableOn ℂ f (ball c r)) (hinj : InjOn f (ball c r))
     (hb : IsBounded (f '' ball c r)) [LocallyConnectedSpace (frontier (f '' ball c r))]
@@ -210,7 +228,7 @@ theorem exists_tendsto_nhdsWithin_of_locallyConnectedSpace_frontier
     (by rw [closure_ball c hr.ne']; exact mem_closedBall.mpr hζ.le)
     (subsingleton_clusterSetOn_of_locallyConnectedSpace_frontier hf hinj hb hζ)
 
-/-- **Carathéodory's continuity theorem.** A holomorphic injection of a disc onto a bounded region
+/-- *Carathéodory's continuity theorem.* A holomorphic injection of a disc onto a bounded region
 whose boundary is locally connected extends continuously to the closed disc.
 
 No injectivity is claimed for the extension on the circle, and none is needed for continuity. -/
@@ -227,7 +245,7 @@ theorem exists_continuousOn_closedBall_eqOn_of_locallyConnectedSpace_frontier
       (mem_sphere.mp (by rwa [frontier_ball c hr.ne'] at hw))
   rwa [closure_ball c hr.ne'] at h
 
-/-- **Carathéodory's continuity theorem, as a characterization.** A holomorphic injection of a disc
+/-- *Carathéodory's continuity theorem, as a characterization.* A holomorphic injection of a disc
 onto a bounded region extends continuously to the closed disc if and only if the boundary of the
 region is locally connected. -/
 theorem exists_continuousOn_closedBall_eqOn_iff_locallyConnectedSpace_frontier
@@ -247,9 +265,10 @@ theorem exists_continuousOn_closedBall_eqOn_iff_locallyConnectedSpace_frontier
 
 /-! ## The Riemann-map form -/
 
-/-- **A bounded simply connected domain with locally connected boundary is the image of the disc
-under a holomorphic bijection continuous up to the closed disc, sending the centre to any
-prescribed point of the domain.** No hypothesis that `Ω ≠ ℂ` is needed, `ℂ` being unbounded. -/
+/-- *A bounded simply connected domain with locally connected boundary is the image of the disc
+under a holomorphic bijection continuous up to the closed disc, sending the centre to any prescribed
+point of the domain.* No hypothesis that $`\Omega \ne \mathbb{C}` is needed, $`\mathbb{C}` being
+unbounded. -/
 theorem exists_continuousOn_closedBall_bijOn_ball_of_locallyConnectedSpace_frontier_of_mem
     {Ω : Set ℂ} (hΩo : IsOpen Ω) (hΩs : IsSimplyConnected Ω) (hΩb : IsBounded Ω)
     [LocallyConnectedSpace (frontier Ω)] {p : ℂ} (hp : p ∈ Ω) :
@@ -280,9 +299,9 @@ theorem exists_continuousOn_closedBall_bijOn_ball_of_locallyConnectedSpace_front
   exact ⟨G, hGc, hgd.congr fun _ hz => hGeq hz, hgbij.congr fun _ hz => (hGeq hz).symm,
     (hGeq (mem_ball_self one_pos)).trans hg0⟩
 
-/-- **A bounded simply connected domain with locally connected boundary is the image of the disc
-under a holomorphic bijection continuous up to the closed disc.** No hypothesis that `Ω ≠ ℂ` is
-needed, `ℂ` being unbounded. -/
+/-- *A bounded simply connected domain with locally connected boundary is the image of the disc
+under a holomorphic bijection continuous up to the closed disc.* No hypothesis that
+$`\Omega \ne \mathbb{C}` is needed, $`\mathbb{C}` being unbounded. -/
 theorem exists_continuousOn_closedBall_bijOn_ball_of_locallyConnectedSpace_frontier {Ω : Set ℂ}
     (hΩo : IsOpen Ω) (hΩs : IsSimplyConnected Ω) (hΩb : IsBounded Ω)
     [LocallyConnectedSpace (frontier Ω)] :
@@ -294,8 +313,8 @@ theorem exists_continuousOn_closedBall_bijOn_ball_of_locallyConnectedSpace_front
       hΩb hp
   ⟨g, hgc, hgd, hgbij⟩
 
-/-- **A bounded Jordan domain is the image of the disc under a holomorphic bijection continuous up
-to the closed disc.** This is the form the Carathéodory boundary correspondence for Jordan domains
+/-- *A bounded Jordan domain is the image of the disc under a holomorphic bijection continuous up
+to the closed disc.* This is the form the Carathéodory boundary correspondence for Jordan domains
 is stated in, minus the injectivity of the boundary values. -/
 theorem exists_continuousOn_closedBall_bijOn_ball_of_isJordanCurve_frontier {Ω : Set ℂ}
     (hΩo : IsOpen Ω) (hΩc : IsConnected Ω) (hΩb : IsBounded Ω)

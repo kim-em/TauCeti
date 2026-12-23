@@ -8,39 +8,47 @@ module
 public import TauCeti.Analysis.Complex.AppellHumbert.Torsion.NormBall
 import TauCeti.Algebra.Module.ZLattice.BilinFormDual
 import TauCeti.Analysis.Complex.NoZeroDivisors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Good reduction at the trivial valuation
 
-Let `L` be a full lattice in a finite-dimensional complex normed space `V`, and let `1` be the
-trivial valuation of `ℂ`, which is `1` on every nonzero number. The sizes
-(`TauCeti.AppellHumbertData.thetaSize`) of a function `f : V → ℂ` at this valuation are `1` where
-`f` does not vanish and `0` where it does, so a nonzero continuous function, which does not vanish
-at every torsion point, has theta norm `1` in every degree. As a product of nonzero theta functions
-is nonzero, the theta norm is then multiplicative, and every datum of ample type for `L` has good
-reduction at the trivial valuation (`TauCeti.AppellHumbertData.HasGoodReduction`) with every level
-`r ≥ 2`.
+Let $`L` be a full lattice in a finite-dimensional complex normed space $`V`, and let $`1` be the
+trivial valuation of $`\mathbb{C}`, which is $`1` on every nonzero number. The sizes
+({name}`TauCeti.AppellHumbertData.thetaSize`) of a function $`f : V \to \mathbb{C}` at this
+valuation are $`1` where $`f` does not vanish and $`0` where it does, so a nonzero continuous
+function, which does not vanish at every torsion point, has theta norm $`1` in every degree. As a
+product of nonzero theta functions is nonzero, the theta norm is then multiplicative, and every
+datum of ample type for $`L` has good reduction at the trivial valuation
+({name}`TauCeti.AppellHumbertData.HasGoodReduction`) with every level $`r \ge 2`.
 
 ## Main results
 
-* `TauCeti.AppellHumbertData.thetaNorm_one_le_one`: every function has theta norm at most `1` at
-  the trivial valuation.
-* `TauCeti.AppellHumbertData.thetaNorm_one_eq_one`: a nonzero continuous function has theta norm
-  `1` at the trivial valuation.
-* `TauCeti.AppellHumbertData.mem_normBall_one`: at the trivial valuation, the ball of a nonzero
-  continuous function consists of all theta functions.
-* `TauCeti.AppellHumbertData.hasMultiplicativeThetaNorm_one`: the theta norm on a full lattice is
-  multiplicative at the trivial valuation.
-* `TauCeti.AppellHumbertData.IsAmpleType.hasGoodReduction_one`: a datum of ample type for a full
-  lattice has good reduction at the trivial valuation with every level `r ≥ 2`.
+* {forward}`TauCeti.AppellHumbertData.thetaNorm_one_le_one`: every function has theta norm at most
+  $`1` at the trivial valuation.
+* {forward}`TauCeti.AppellHumbertData.thetaNorm_one_eq_one`: a nonzero continuous function has theta
+  norm $`1` at the trivial valuation.
+* {forward}`TauCeti.AppellHumbertData.mem_normBall_one`: at the trivial valuation, the ball of a
+  nonzero continuous function consists of all theta functions.
+* {forward}`TauCeti.AppellHumbertData.hasMultiplicativeThetaNorm_one`: the theta norm on a full
+  lattice is multiplicative at the trivial valuation.
+* {forward}`TauCeti.AppellHumbertData.IsAmpleType.hasGoodReduction_one`: a datum of ample type for a
+  full lattice has good reduction at the trivial valuation with every level $`r \ge 2`.
 
 ## References
 
-* Ported from `New.ThetaTori.PeriodMap.hasGoodReduction_one` in
-  `src/Lib/Shimura/ThetaModuli/PELThetaTori.lean` of
-  https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6` (Apache 2.0;
-  descended from https://github.com/lsernau/grh-lean), where it is stated for the datum of a
-  polarized period map; here it is stated for every datum of ample type on a full lattice.
+* Ported from [New.ThetaTori.PeriodMap.hasGoodReduction\_one][PELThetaTori-968] in
+  [src/Lib/Shimura/ThetaModuli/PELThetaTori.lean][PELThetaTori] of
+  https://github.com/leanprover-community/riemann-hypothesis at commit
+  [bc0e48a9c6][riemannhypothesis-bc0e48a] (Apache 2.0; descended from
+  https://github.com/lsernau/grh-lean), where it is stated for the datum of a polarized period map;
+  here it is stated for every datum of ample type on a full lattice.
+
+[PELThetaTori]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/ThetaModuli/PELThetaTori.lean
+[PELThetaTori-968]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Shimura/ThetaModuli/PELThetaTori.lean#L968
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -57,13 +65,13 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimension
   {f g : V → ℂ}
 
 omit [FiniteDimensional ℂ V] [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- At the trivial valuation, every function has theta norm at most `1` in every degree, as its
-sizes are at most `1`. -/
+/-- At the trivial valuation, every function has theta norm at most $`1` in every degree, as its
+sizes are at most $`1`. -/
 theorem thetaNorm_one_le_one (B : V →L[ℝ] V →L[ℂ] ℂ) (f : V → ℂ) : thetaNorm L 1 B f ≤ 1 :=
   thetaNorm_le_iff.mpr fun _ ↦ ENNReal.coe_le_one_iff.mpr
     (by rw [thetaSize_apply]; exact Valuation.one_apply_le_one _)
 
-/-- At the trivial valuation, a nonzero continuous function has theta norm `1` in every degree. -/
+/-- At the trivial valuation, a nonzero continuous function has theta norm $`1` in every degree. -/
 theorem thetaNorm_one_eq_one (hf : Continuous f) (hf0 : f ≠ 0) : thetaNorm L 1 B f = 1 := by
   obtain ⟨x, hx⟩ : ∃ x : L.torsionPoints, f x ≠ 0 := by
     by_contra! h
@@ -72,8 +80,8 @@ theorem thetaNorm_one_eq_one (hf : Continuous f) (hf0 : f ≠ 0) : thetaNorm L 1
   rw [thetaSize_apply, Valuation.one_apply_of_ne_zero (mul_ne_zero (Complex.exp_ne_zero _) hx),
     ENNReal.coe_one]
 
-/-- At the trivial valuation, the ball of a nonzero continuous function `f` consists of all theta
-functions. -/
+/-- At the trivial valuation, the ball of a nonzero continuous function {lean}`f` consists of all
+theta functions. -/
 theorem mem_normBall_one {D : AppellHumbertData L} (hf : Continuous f) (hf0 : f ≠ 0) :
     g ∈ D.normBall 1 f ↔ g ∈ D.thetaSpace := by
   refine mem_normBall.trans ⟨And.left, fun hg ↦ ⟨hg, ?_⟩⟩
@@ -104,8 +112,8 @@ theorem hasMultiplicativeThetaNorm_one : HasMultiplicativeThetaNorm L (1 : Valua
   rw [thetaNorm_one_eq_one hf'.continuous hf0, thetaNorm_one_eq_one hg'.continuous hg0,
     thetaNorm_one_eq_one (hf'.mul hg').continuous hfg, one_mul]
 
-/-- **Good reduction at the trivial valuation.** A datum of ample type for a full lattice has good
-reduction at the trivial valuation of `ℂ` with every level `r ≥ 2`. -/
+/-- *Good reduction at the trivial valuation.* A datum of ample type for a full lattice has good
+reduction at the trivial valuation of $`\mathbb{C}` with every level $`r \ge 2`. -/
 theorem IsAmpleType.hasGoodReduction_one {D : AppellHumbertData L} (hD : D.IsAmpleType) {r : ℕ}
     (hr : 1 < r) : D.HasGoodReduction 1 r where
   toIsAmpleType := hD

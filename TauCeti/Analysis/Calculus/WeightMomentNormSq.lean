@@ -26,28 +26,34 @@ Let $`E` be a real inner product space, $`W \subseteq E` a subspace, $`\nu \in E
 for $`i` in a finite type $`\iota`, weights. In symplectic slice coordinates near an orbit, the norm
 square of a torus moment map is the polynomial
 
-`p(η, z) = ‖u(η, z)‖²`, with residual `u(η, z) = ν + η + ∑ ‖zᵢ‖² wᵢ`,
+$`p(\eta, z) = \|u(\eta, z)\|^2`, with residual $`u(\eta, z) = \nu + \eta + \sum \|z_i\|^2 w_i`,
 
 on $`W \times \mathbb{C}^{\iota}`. This file computes its first and second derivatives and describes
 its critical points. These are shared by its Łojasiewicz inequality
-(`TauCeti.exists_mul_abs_sub_pow_three_le_norm_fderiv_pow_four`) and its minimal degeneracy
-(`TauCeti.morseIndex_norm_add_sum_smul_sq` and the surrounding results).
+({name (scope := "TauCeti.Analysis.Calculus.Lojasiewicz.WeightMomentNormSq")}`TauCeti.exists_mul_abs_sub_pow_three_le_norm_fderiv_pow_four`)
+and its minimal degeneracy
+({name (scope := "TauCeti.Analysis.Calculus.Morse.WeightMomentNormSq")}`TauCeti.morseIndex_norm_add_sum_smul_sq`
+and the surrounding results).
 
 * *The derivatives.* The polynomial $`p` is smooth
   ({forward}`TauCeti.contDiff_norm_add_sum_smul_sq`). The differential of $`p` is
-  `v ↦ 2 ⟪u, v.1 + ∑ 2 ⟪zᵢ, vᵢ⟫ wᵢ⟫` ({forward}`TauCeti.fderiv_norm_add_sum_smul_sq_apply`), and its
-  second derivative along $`v` is `2 ‖v.1 + ∑ 2 ⟪zᵢ, vᵢ⟫ wᵢ‖² + 4 ∑ ‖vᵢ‖² ⟪u, wᵢ⟫`
+  $`v \mapsto 2 \langle u, \operatorname{fst}(v) + \sum 2 \langle z_i, v_i \rangle w_i \rangle`
+  ({forward}`TauCeti.fderiv_norm_add_sum_smul_sq_apply`), and its second derivative along $`v` is
+  $`2 \|\operatorname{fst}(v) + \sum 2 \langle z_i, v_i \rangle w_i\|^2 + 4 \sum \|v_i\|^2 \langle u, w_i \rangle`
   ({forward}`TauCeti.fderiv_fderiv_norm_add_sum_smul_sq_apply`).
-* *The critical set.* $`x` is critical exactly when $`u(x) \bot W` and `⟪u(x), wᵢ⟫ zᵢ = 0` for every
-  $`i` ({forward}`TauCeti.fderiv_norm_add_sum_smul_sq_eq_zero_iff`). Near a critical point $`x_0`,
-  with residual $`b = u(x_0)`, the critical points are exactly the points with $`u(x) = b` and
-  $`z_i = 0` whenever `⟪b, wᵢ⟫ ≠ 0`
+* *The critical set.* $`x` is critical exactly when $`u(x) \bot W` and
+  $`\langle u(x), w_i \rangle z_i = 0` for every $`i`
+  ({forward}`TauCeti.fderiv_norm_add_sum_smul_sq_eq_zero_iff`). Near a critical point $`x_0`, with
+  residual $`b = u(x_0)`, the critical points are exactly the points with $`u(x) = b` and $`z_i = 0`
+  whenever $`\langle b, w_i \rangle \ne 0`
   ({forward}`TauCeti.eventually_fderiv_norm_add_sum_smul_sq_eq_zero_iff`); in particular the
   critical value is locally constant.
-* *The expansion at a critical point.* `p(x) = p(x₀) + ‖u(x) - b‖² + 2 ∑ ‖zᵢ‖² ⟪b, wᵢ⟫`
+* *The expansion at a critical point.*
+  $`p(x) = p(x_0) + \|u(x) - b\|^2 + 2 \sum \|z_i\|^2 \langle b, w_i \rangle`
   ({forward}`TauCeti.norm_add_sum_smul_sq_eq_of_fderiv_eq_zero`).
 
-Here $`\mathbb{C}` is a real inner product space, `⟪z, z'⟫ = re (conj z * z')`.
+Here $`\mathbb{C}` is a real inner product space,
+$`\langle z, z' \rangle = \operatorname{re}(\operatorname{conj}(z) \cdot z')`.
 -/
 
 public section
@@ -64,8 +70,9 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type
 
 /-! ## The residual and its derivatives -/
 
-/-- The continuous bilinear map `(x, y) ↦ ∑ ⟪xᵢ, yᵢ⟫ wᵢ` on $`W \times \mathbb{C}^{\iota}`, whose
-diagonal is the quadratic part `∑ ‖zᵢ‖² wᵢ` of the residual. -/
+/-- The continuous bilinear map $`(x, y) \mapsto \sum \langle x_i, y_i \rangle w_i` on
+$`W \times \mathbb{C}^{\iota}`, whose diagonal is the quadratic part $`\sum \|z_i\|^2 w_i` of the
+residual. -/
 private def quadPart (W : Submodule ℝ E) (w : ι → E) :
     (W × (ι → ℂ)) →L[ℝ] (W × (ι → ℂ)) →L[ℝ] E :=
   ∑ i, (ContinuousLinearMap.compL ℝ (W × (ι → ℂ)) ℝ E
@@ -85,7 +92,8 @@ private theorem quadPart_apply (W : Submodule ℝ E) (w : ι → E) (x y : W × 
 private abbrev linPart (W : Submodule ℝ E) : (W × (ι → ℂ)) →L[ℝ] E :=
   W.subtypeL.comp (ContinuousLinearMap.fst ℝ W (ι → ℂ))
 
-/-- The residual `u(η, z) = ν + η + ∑ ‖zᵢ‖² wᵢ` is affine plus the diagonal of {name}`quadPart`. -/
+/-- The residual $`u(\eta, z) = \nu + \eta + \sum \|z_i\|^2 w_i` is affine plus the diagonal of
+{name}`quadPart`. -/
 private theorem residual_eq (W : Submodule ℝ E) (ν : E) (w : ι → E) :
     (fun x : W × (ι → ℂ) ↦ ν + x.1 + ∑ i, ‖x.2 i‖ ^ 2 • w i) =
       fun x ↦ ν + linPart W x + quadPart W w x x := by
@@ -105,7 +113,8 @@ private theorem contDiff_residual (W : Submodule ℝ E) (ν : E) (w : ι → E) 
   exact (contDiff_const.add (linPart W).contDiff).add
     ((quadPart W w).contDiff.clm_apply contDiff_id)
 
-/-- The derivative of the residual: `Du(x) v = v.1 + ∑ 2 ⟪xᵢ, vᵢ⟫ wᵢ`. -/
+/-- The derivative of the residual:
+$`Du(x)(v) = \operatorname{fst}(v) + \sum 2 \langle x_i, v_i \rangle w_i`. -/
 private theorem fderiv_residual_apply (W : Submodule ℝ E) (ν : E) (w : ι → E)
     (x v : W × (ι → ℂ)) :
     fderiv ℝ (fun x : W × (ι → ℂ) ↦ ν + x.1 + ∑ i, ‖x.2 i‖ ^ 2 • w i) x v =
@@ -117,7 +126,7 @@ private theorem fderiv_residual_apply (W : Submodule ℝ E) (ν : E) (w : ι →
     real_inner_comm (v.2 _)]
   exact congrArg (_ + ·) (Finset.sum_congr rfl fun i _ ↦ by rw [two_mul])
 
-/-- The second derivative of the residual: `D²u(x)(v, v) = 2 ∑ ‖vᵢ‖² wᵢ`. -/
+/-- The second derivative of the residual: $`D^2u(x)(v, v) = 2 \sum \|v_i\|^2 w_i`. -/
 private theorem fderiv_fderiv_residual_apply (W : Submodule ℝ E) (ν : E) (w : ι → E)
     (x v : W × (ι → ℂ)) :
     fderiv ℝ (fderiv ℝ fun x : W × (ι → ℂ) ↦ ν + x.1 + ∑ i, ‖x.2 i‖ ^ 2 • w i) x v v =
@@ -137,7 +146,7 @@ private theorem fderiv_fderiv_residual_apply (W : Submodule ℝ E) (ν : E) (w :
     real_inner_self_eq_norm_sq, ← Finset.sum_add_distrib, ← add_smul, two_mul]
 
 /-- At a vector $`c \bot W`, the residual difference pairs only with the weights:
-`⟪c, u x - u y⟫ = ∑ (‖xᵢ‖² - ‖yᵢ‖²) ⟪c, wᵢ⟫`. -/
+$`\langle c, u(x) - u(y) \rangle = \sum (\|x_i\|^2 - \|y_i\|^2) \langle c, w_i \rangle`. -/
 private theorem inner_residual_sub_residual {c : E} (hc : c ∈ Wᗮ) (x y : W × (ι → ℂ)) :
     ⟪c, (ν + x.1 + ∑ i, ‖x.2 i‖ ^ 2 • w i) - (ν + y.1 + ∑ i, ‖y.2 i‖ ^ 2 • w i)⟫ =
       ∑ i, (‖x.2 i‖ ^ 2 - ‖y.2 i‖ ^ 2) * ⟪c, w i⟫ := by
@@ -151,15 +160,15 @@ private theorem inner_residual_sub_residual {c : E} (hc : c ∈ Wᗮ) (x y : W �
 
 /-! ### The derivatives -/
 
-/-- The norm square `p(η, z) = ‖u(η, z)‖²` of a weight moment map, with residual
-`u(η, z) = ν + η + ∑ ‖zᵢ‖² wᵢ`, is smooth. -/
+/-- The norm square $`p(\eta, z) = \|u(\eta, z)\|^2` of a weight moment map, with residual
+$`u(\eta, z) = \nu + \eta + \sum \|z_i\|^2 w_i`, is smooth. -/
 theorem contDiff_norm_add_sum_smul_sq {n : WithTop ℕ∞} :
     ContDiff ℝ n fun x : W × (ι → ℂ) ↦ ‖ν + x.1 + ∑ i, ‖x.2 i‖ ^ 2 • w i‖ ^ 2 :=
   (contDiff_norm_sq ℝ).comp (contDiff_residual W ν w)
 
 /-- *The derivative of the norm square of a weight moment map.* The differential of
-`p(η, z) = ‖u(η, z)‖²`, with residual `u(η, z) = ν + η + ∑ ‖zᵢ‖² wᵢ`, is
-`v ↦ 2 ⟪u, v.1 + ∑ 2 ⟪zᵢ, vᵢ⟫ wᵢ⟫`. -/
+$`p(\eta, z) = \|u(\eta, z)\|^2`, with residual $`u(\eta, z) = \nu + \eta + \sum \|z_i\|^2 w_i`, is
+$`v \mapsto 2 \langle u, \operatorname{fst}(v) + \sum 2 \langle z_i, v_i \rangle w_i \rangle`. -/
 theorem fderiv_norm_add_sum_smul_sq_apply (x v : W × (ι → ℂ)) :
     fderiv ℝ (fun x : W × (ι → ℂ) ↦ ‖ν + x.1 + ∑ i, ‖x.2 i‖ ^ 2 • w i‖ ^ 2) x v =
       2 * ⟪ν + x.1 + ∑ i, ‖x.2 i‖ ^ 2 • w i, v.1 + ∑ i, (2 * ⟪x.2 i, v.2 i⟫) • w i⟫ := by
@@ -169,8 +178,10 @@ theorem fderiv_norm_add_sum_smul_sq_apply (x v : W × (ι → ℂ)) :
     innerSL_apply_apply, nsmul_eq_mul, Nat.cast_ofNat]
 
 /-- *The second derivative of the norm square of a weight moment map.* At every point
-$`x = (\eta, z)`, with residual $`u = u(x)`, the second derivative of `p = ‖u‖²` along {lean}`v` is
-`2 ‖v.1 + ∑ 2 ⟪zᵢ, vᵢ⟫ wᵢ‖² + 4 ∑ ‖vᵢ‖² ⟪u, wᵢ⟫`. -/
+$`x = (\eta, z)`, with residual $`u = u(x)`, the second derivative of $`p = \|u\|^2` along {lean}`v`
+is
+$`2 \|\operatorname{fst}(v) + \sum 2 \langle z_i, v_i \rangle w_i\|^2 + 4 \sum \|v_i\|^2 \langle u, w_i \rangle`.
+-/
 theorem fderiv_fderiv_norm_add_sum_smul_sq_apply (x v : W × (ι → ℂ)) :
     fderiv ℝ (fderiv ℝ fun x : W × (ι → ℂ) ↦ ‖ν + x.1 + ∑ i, ‖x.2 i‖ ^ 2 • w i‖ ^ 2) x v v =
       2 * ‖(v.1 : E) + ∑ i, (2 * ⟪x.2 i, v.2 i⟫) • w i‖ ^ 2 +
@@ -187,8 +198,8 @@ theorem fderiv_fderiv_norm_add_sum_smul_sq_apply (x v : W × (ι → ℂ)) :
 
 
 /-- *The critical points of the norm square of a weight moment map.* A point $`x = (\eta, z)` is
-critical for `p = ‖u‖²`, `u = ν + η + ∑ ‖zᵢ‖² wᵢ`, exactly when $`u \bot W` and, for each $`i`,
-`⟪u, wᵢ⟫ = 0` or $`z_i = 0`. -/
+critical for $`p = \|u\|^2`, $`u = \nu + \eta + \sum \|z_i\|^2 w_i`, exactly when $`u \bot W` and,
+for each $`i`, $`\langle u, w_i \rangle = 0` or $`z_i = 0`. -/
 theorem fderiv_norm_add_sum_smul_sq_eq_zero_iff (x : W × (ι → ℂ)) :
     fderiv ℝ (fun x : W × (ι → ℂ) ↦ ‖ν + x.1 + ∑ i, ‖x.2 i‖ ^ 2 • w i‖ ^ 2) x = 0 ↔
       ν + x.1 + ∑ i, ‖x.2 i‖ ^ 2 • w i ∈ Wᗮ ∧
@@ -223,10 +234,10 @@ theorem fderiv_norm_add_sum_smul_sq_eq_zero_iff (x : W × (ι → ℂ)) :
     · ring
     · rcases hi i with h | h <;> simp [h]
 
-/-- *The critical set near a critical point.* Near a critical point {lean}`x₀` of `p = ‖u‖²`, with
-residual $`b = u(x_0)`, the critical points of $`p` are exactly the points $`x` with $`u(x) = b` and
-$`z_i = 0` whenever `⟪b, wᵢ⟫ ≠ 0`. In particular $`p` is constant, equal to `‖b‖²`, on the critical
-points near {lean}`x₀`. -/
+/-- *The critical set near a critical point.* Near a critical point {lean}`x₀` of $`p = \|u\|^2`,
+with residual $`b = u(x_0)`, the critical points of $`p` are exactly the points $`x` with
+$`u(x) = b` and $`z_i = 0` whenever $`\langle b, w_i \rangle \ne 0`. In particular $`p` is constant,
+equal to $`\|b\|^2`, on the critical points near {lean}`x₀`. -/
 theorem eventually_fderiv_norm_add_sum_smul_sq_eq_zero_iff {x₀ : W × (ι → ℂ)}
     (hx₀ : fderiv ℝ (fun x : W × (ι → ℂ) ↦ ‖ν + x.1 + ∑ i, ‖x.2 i‖ ^ 2 • w i‖ ^ 2) x₀ = 0) :
     ∀ᶠ x in 𝓝 x₀,
@@ -282,8 +293,8 @@ theorem eventually_fderiv_norm_add_sum_smul_sq_eq_zero_iff {x₀ : W × (ι → 
 /-! ### The expansion at a critical point -/
 
 /-- *The norm square of a weight moment map at a critical point.* If {lean}`x₀` is a critical point
-of `p = ‖u‖²`, with residual $`b = u(x_0)`, then for every {lean}`x`,
-`p(x) = p(x₀) + ‖u(x) - b‖² + 2 ∑ ‖zᵢ‖² ⟪b, wᵢ⟫`. -/
+of $`p = \|u\|^2`, with residual $`b = u(x_0)`, then for every {lean}`x`,
+$`p(x) = p(x_0) + \|u(x) - b\|^2 + 2 \sum \|z_i\|^2 \langle b, w_i \rangle`. -/
 theorem norm_add_sum_smul_sq_eq_of_fderiv_eq_zero {x₀ : W × (ι → ℂ)}
     (hx₀ : fderiv ℝ (fun x : W × (ι → ℂ) ↦ ‖ν + x.1 + ∑ i, ‖x.2 i‖ ^ 2 • w i‖ ^ 2) x₀ = 0)
     (x : W × (ι → ℂ)) :

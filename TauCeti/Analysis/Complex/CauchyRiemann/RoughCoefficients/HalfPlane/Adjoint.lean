@@ -11,18 +11,20 @@ import TauCeti.Analysis.Distribution.TestFunction.LinearEquiv
 import TauCeti.Analysis.Sobolev.Local.ChangeOfVariables
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
 
+set_option doc.verso true
+
 /-!
 # The tangentially reflected adjoint equation on the upper half-plane
 
-The reflection `z ↦ -conj z` changes the sign of the tangential derivative. It preserves
-upper half-plane measure and carries tests with boundary values in a fixed real subspace
-to tests with the same boundary condition. The weak adjoint equation becomes a weak
-Cauchy–Riemann equation with reflected coefficients and reflected forcing. The homogeneous
-case identifies the annihilator of the range on boundary-constrained tests.
+The reflection $`z \mapsto -\overline{z}` changes the sign of the tangential derivative. It
+preserves upper half-plane measure and carries tests with boundary values in a fixed real subspace
+to tests with the same boundary condition. The weak adjoint equation becomes a weak Cauchy–Riemann
+equation with reflected coefficients and reflected forcing. The homogeneous case identifies the
+annihilator of the range on boundary-constrained tests.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix C.1 and the proof of Theorem C.2.3, boundary case.
 -/
 
@@ -62,10 +64,10 @@ private theorem upperHalfPlane_pairing_crReflectedAdjoint_iff (φ η ζ : ℂ �
   rw [hH] at hi hleft hright
   rw [hg, hi, hleft, hright]
 
-/-- The upper half-plane adjoint pairing with forcing `ζ` is equivalent to the weak
-Cauchy–Riemann equation for the tangentially reflected fields and adjoint coefficients.
-The tests take values in `Λ` at the real axis. The paired field `η` is locally `L^q` and
-the forcing `ζ` is locally integrable up to the axis. Each adjoint test pairing must be
+/-- The upper half-plane adjoint pairing with forcing {lean}`ζ` is equivalent to the weak
+Cauchy–Riemann equation for the tangentially reflected fields and adjoint coefficients. The tests
+take values in {lean}`Λ` at the real axis. The paired field {lean}`η` is locally $`L^q` and the
+forcing {lean}`ζ` is locally integrable up to the axis. Each adjoint test pairing must be
 integrable. -/
 theorem forall_setIntegral_inner_eq_iff_isWeakCRSolutionHalf_crReflectedAdjoint
     (Λ : Submodule ℝ V) (hΩ : ∀ z, z ∈ Ω' ↔ -conj z ∈ Ω) {η ζ : ℂ → V}
@@ -109,7 +111,7 @@ theorem forall_setIntegral_inner_eq_iff_isWeakCRSolutionHalf_crReflectedAdjoint
     exact (upperHalfPlane_pairing_crReflectedAdjoint_iff φ η ζ).1 hh
 
 /-- A field annihilates the upper half-plane pairings with Cauchy–Riemann derivatives of tests
-taking boundary values in `Λ` exactly when its tangential reflection solves the homogeneous
+taking boundary values in {lean}`Λ` exactly when its tangential reflection solves the homogeneous
 weak equation for the reflected adjoint coefficients. -/
 theorem forall_setIntegral_inner_eq_zero_iff_isWeakCRSolutionHalf_crReflectedAdjoint
     (Λ : Submodule ℝ V) (hΩ : ∀ z, z ∈ Ω' ↔ -conj z ∈ Ω) {η : ℂ → V}

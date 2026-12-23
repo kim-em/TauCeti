@@ -10,31 +10,35 @@ public import TauCeti.Analysis.Complex.Approximation.BernsteinEllipse
 import Mathlib.Analysis.Calculus.Deriv.Polynomial
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bernstein's converse: geometric polynomial approximation gives analyticity
 
-If a function `f : ℝ → ℂ` has polynomial approximations `q n` of degree at most `n` with
-`‖f x - q n x‖ ≤ C ρ⁻ⁿ` on `[-1, 1]`, then `f` extends analytically to the open Bernstein ellipse
-`bernsteinEllipse ρ` (`TauCeti.exists_analyticOnNhd_of_geometric_polyApprox`). For `ρ = 1` the
-ellipse is empty and the statement is void.
+If a function $`f : \mathbb{R} \to \mathbb{C}` has polynomial approximations $`q(n)` of degree at
+most $`n` with $`\|f x - q n x\| \le C \rho^{-n}` on $`[-1, 1]`, then $`f` extends analytically to
+the open Bernstein ellipse {forward_lean (ns := TauCeti)}`bernsteinEllipse ρ`
+({forward}`TauCeti.exists_analyticOnNhd_of_geometric_polyApprox`). For $`\rho = 1` the ellipse is
+empty and the statement is void.
 
-The extension is the telescoping series `q 0 + ∑ₙ (q (n + 1) - q n)`. The difference
-`q (n + 1) - q n` has degree at most `n + 1` and is bounded by `2 C ρ⁻ⁿ` on `[-1, 1]`, so by
-Bernstein's lemma (`TauCeti.norm_eval_le_of_mem_bernsteinEllipse`) it is bounded by
-`2 C s (s / ρ)ⁿ` on the ellipse of parameter `s`. For `1 ≤ s < ρ` these bounds are summable, so
-the series converges uniformly on each smaller ellipse, and its sum is holomorphic there
-(`Complex.differentiableOn_tsum_of_summable_norm`). Every point of the ellipse of parameter `ρ`
-lies in a smaller one (`TauCeti.exists_lt_mem_bernsteinEllipse`). On `[-1, 1]` the partial sums
-are the approximations `q n`, which converge to `f`.
+The extension is the telescoping series $`q(0) + \sum_n (q(n + 1) - q(n))`. The difference
+$`q(n + 1) - q(n)` has degree at most $`n + 1` and is bounded by $`2 C \rho^{-n}` on $`[-1, 1]`, so
+by Bernstein's lemma ({name}`TauCeti.norm_eval_le_of_mem_bernsteinEllipse`) it is bounded by
+$`2 C s (s / \rho)^n` on the ellipse of parameter $`s`. For $`1 \le s < \rho` these bounds are
+summable, so the series converges uniformly on each smaller ellipse, and its sum is holomorphic
+there ({name}`Complex.differentiableOn_tsum_of_summable_norm`). Every point of the ellipse of
+parameter $`\rho` lies in a smaller one ({name}`TauCeti.exists_lt_mem_bernsteinEllipse`). On
+$`[-1, 1]` the partial sums are the approximations $`q(n)`, which converge to $`f`.
 
 ## Main results
 
-* `TauCeti.exists_analyticOnNhd_of_geometric_polyApprox`: **Bernstein's converse**.
+* {forward}`TauCeti.exists_analyticOnNhd_of_geometric_polyApprox`: *Bernstein's converse*.
 
 ## References
 
-* L. N. Trefethen, *Approximation Theory and Approximation Practice*, extended ed., SIAM, 2019,
+* L. N. Trefethen, _Approximation Theory and Approximation Practice_, extended ed., SIAM, 2019,
   Theorem 8.3.
 -/
 
@@ -46,8 +50,9 @@ open Polynomial Set Filter Topology
 
 variable {f : ℝ → ℂ} {ρ C : ℝ} {q : ℕ → ℂ[X]}
 
-/-- Under geometric approximation with ratio `ρ ≥ 1`, the difference of consecutive approximations
-is bounded by `2 C s (s / ρ)ⁿ` on the Bernstein ellipse of parameter `s ≥ 1`. -/
+/-- Under geometric approximation with ratio $`\rho \ge 1`, the difference of consecutive
+approximations is bounded by $`2 C s (s / \rho)^n` on the Bernstein ellipse of parameter $`s \ge 1`.
+-/
 private theorem norm_eval_succ_sub_eval_le (hρ : 1 ≤ ρ) (hdeg : ∀ n, (q n).natDegree ≤ n)
     (happrox : ∀ n, ∀ x ∈ Icc (-1 : ℝ) 1, ‖f x - (q n).eval (x : ℂ)‖ ≤ C / ρ ^ n) {s : ℝ}
     (hs : 1 ≤ s) {z : ℂ} (hz : z ∈ bernsteinEllipse s) (n : ℕ) :
@@ -73,9 +78,10 @@ private theorem norm_eval_succ_sub_eval_le (hρ : 1 ≤ ρ) (hdeg : ∀ n, (q n)
   rw [div_pow, pow_succ]
   field_simp
 
-/-- **Bernstein's converse.** If polynomials `q n` of degree at most `n` approximate
-`f : ℝ → ℂ` on `[-1, 1]` with error at most `C / ρ ^ n`, `ρ ≥ 1`, then `f` extends to a function
-analytic on the open Bernstein ellipse `bernsteinEllipse ρ`. For `ρ = 1` the ellipse is empty. -/
+/-- *Bernstein's converse.* If polynomials $`q(n)` of degree at most $`n` approximate
+$`f : \mathbb{R} \to \mathbb{C}` on $`[-1, 1]` with error at most $`C / \rho^n`, $`\rho \ge 1`, then
+{lean}`f` extends to a function analytic on the open Bernstein ellipse {lean}`bernsteinEllipse ρ`.
+For $`\rho = 1` the ellipse is empty. -/
 theorem exists_analyticOnNhd_of_geometric_polyApprox (hρ : 1 ≤ ρ) (q : ℕ → ℂ[X])
     (hdeg : ∀ n, (q n).natDegree ≤ n)
     (happrox : ∀ n, ∀ x ∈ Icc (-1 : ℝ) 1, ‖f x - (q n).eval (x : ℂ)‖ ≤ C / ρ ^ n) :

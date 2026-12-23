@@ -7,104 +7,115 @@ module
 
 public import TauCeti.Analysis.Complex.AppellHumbert.SchurOrthogonality
 import TauCeti.Analysis.Complex.Circle.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riemann's theta relation for products of theta functions
 
-Let `B k`, `k ∈ K`, be finitely many forms on a complex normed space `V` (continuous, real linear
-in the first and complex linear in the second variable), `B'` such a form on a complex normed
-space `W`, and let `A k : W → V` be continuous complex linear maps and `c k ∈ V` vectors. The
-family `(A, c)` is a **Riemann tuple** from `B` to `B'` (`TauCeti.IsRiemannTuple`) if
+Let $`B k`, $`k \in K`, be finitely many forms on a complex normed space $`V` (continuous, real
+linear in the first and complex linear in the second variable), $`B'` such a form on a complex
+normed space $`W`, and let $`A k : W \to V` be continuous complex linear maps and $`c k \in V`
+vectors. The family $`(A, c)` is a *Riemann tuple* from $`B` to $`B'`
+({forward}`TauCeti.IsRiemannTuple`) if
 
-`∑ k, B k (A k u, A k z) = B' (u, z)` and `∑ k, B k (A k u, c k) = 0` for all `u, z ∈ W`.
+$`\sum_k B k (A k u, A k z) = B' (u, z)` and $`\sum_k B k (A k u, c k) = 0` for all $`u, z \in W`.
 
-The first condition says that `B'` is the sum of the pull-backs of the `B k`, the second that the
-affine map `z ↦ (A k z + c k)_k` has its translation part orthogonal to its linear part. Two
+The first condition says that $`B'` is the sum of the pull-backs of the $`B k`, the second that the
+affine map $`z \mapsto (A k z + c k)_k` has its translation part orthogonal to its linear part. Two
 cases to keep in mind:
 
-* a ring `R` with involution acting on `V` by `F`, with `F (star a)` the adjoint of `F (a)` for a
-  form `B`, and elements `a k, b k ∈ R` with `∑ k, star (a k) * a k = r`, a natural number, and
-  `∑ k, star (a k) * b k = 0`: then `(F (a k), F (b k) w)_k` is a Riemann tuple from `B` to
-  `r • B` for every `w ∈ V` (`TauCeti.IsRiemannTuple.of_sum_star_mul`);
-* `W = Vⁿ` with the form `r (B (u₁, z₁) + ⋯ + B (uₙ, zₙ))` and `A k u = ∑ i, m k i • u i` for an
-  integral matrix `m` whose columns are pairwise orthogonal of square length `r`, with `c = 0`.
-  For `n = 4` and `r = 4`, twice the orthogonal matrix with entries `±1/2` of Riemann's theta
-  formula is such a matrix. This case is not formalized here.
+* a ring $`R` with involution acting on $`V` by $`F`, with $`F(\operatorname{star}(a))` the adjoint
+  of $`F(a)` for a form $`B`, and elements $`a k, b k \in R` with
+  $`\sum_k \operatorname{star}(a k) \cdot a k = r`, a natural number, and
+  $`\sum_k \operatorname{star}(a k) \cdot b k = 0`: then $`(F (a k), F (b k) w)_k` is a Riemann
+  tuple from $`B` to $`r \cdot B` for every $`w \in V`
+  ({forward}`TauCeti.IsRiemannTuple.of_sum_star_mul`);
+* $`W = V^n` with the form $`r (B (u_1, z_1) + \cdots + B (u_n, z_n))` and
+  $`A k u = \sum_i m k i \bullet u i` for an integral matrix $`m` whose columns are pairwise
+  orthogonal of square length $`r`, with $`c = 0`. For $`n = 4` and $`r = 4`, twice the orthogonal
+  matrix with entries $`\pm1/2` of Riemann's theta formula is such a matrix. This case is not
+  formalized here.
 
-For functions `f k : V → ℂ`, the **product along the tuple** is `z ↦ ∏ k, f k (A k z + c k)`.
+For functions $`f k : V \to \mathbb{C}`, the *product along the tuple* is
+$`z \mapsto \prod_k f k (A k z + c k)`.
 
-* The twisted translation of the product is the product of the twisted translations: for data
-  `D k` with forms `B k` and `D'` with form `B'`,
-  `T'_u (z ↦ ∏ k, f k (A k z + c k)) = (z ↦ ∏ k, (T_(A k u) (f k)) (A k z + c k))`
-  (`TauCeti.IsRiemannTuple.twistedTranslate_prod`). The corresponding normalized translations
-  also distribute over the product when the linear maps intertwine the normalizing
-  endomorphisms at `u` (`TauCeti.IsRiemannTuple.normalizedTranslate_prod`).
-* If each `A k` maps the lattice `L` of `D'` into the lattice of `D k`, the semicharacter of `D'`
-  is `l ↦ ∏ k, χ_k (A k l)`, and each `f k` is a theta function of `D k`, then the product is a
-  theta function of `D'` (`TauCeti.IsRiemannTuple.prod_mem_thetaSpace`). When all
-  semicharacters are the canonical ones `l ↦ exp (π i E (l, b l))` for endomorphisms intertwined
-  on the lattice, the semicharacter condition holds automatically
-  (`TauCeti.IsRiemannTuple.prod_mem_thetaSpace_of_semichar_eq_circleExp`).
+* The twisted translation of the product is the product of the twisted translations: for data $`D k`
+  with forms $`B k` and $`D'` with form $`B'`,
+  $`T'_u (z \mapsto \prod_k f k (A k z + c k)) = (z \mapsto \prod_k (T_{A k u} (f k)) (A k z + c k))`
+  ({forward}`TauCeti.IsRiemannTuple.twistedTranslate_prod`). The corresponding normalized
+  translations also distribute over the product when the linear maps intertwine the normalizing
+  endomorphisms at $`u` ({forward}`TauCeti.IsRiemannTuple.normalizedTranslate_prod`).
+* If each $`A k` maps the lattice $`L` of $`D'` into the lattice of $`D k`, the semicharacter of
+  $`D'` is $`l \mapsto \prod_k \chi_k (A k l)`, and each $`f k` is a theta function of $`D k`, then
+  the product is a theta function of $`D'` ({forward}`TauCeti.IsRiemannTuple.prod_mem_thetaSpace`).
+  When all semicharacters are the canonical ones $`l \mapsto \exp(\pi i E (l, b l))` for
+  endomorphisms intertwined on the lattice, the semicharacter condition holds automatically
+  ({forward}`TauCeti.IsRiemannTuple.prod_mem_thetaSpace_of_semichar_eq_circleExp`).
 * Along a Riemann tuple, the Riemann form of the target is the sum of the pulled-back Riemann
-  forms (`TauCeti.IsRiemannTuple.riemannForm_eq_sum`).
-* **Riemann's theta relation.** Let `D'` be positive, for a full lattice `L` in a
-  finite-dimensional space, with theta functions of dimension `n`, and let `a : T → L^⊥` be a
-  finite family whose classes modulo `L` are permuted by translation by every element of the dual
-  `L^⊥`. For two Riemann tuples `(A, c)` and `(A', c')` to `B'`, with functions `f k` and `g j`
-  whose products are theta functions of `D'`, and all `z, w ∈ W`,
+  forms ({forward}`TauCeti.IsRiemannTuple.riemannForm_eq_sum`).
+* *Riemann's theta relation.* Let $`D'` be positive, for a full lattice $`L` in a finite-dimensional
+  space, with theta functions of dimension $`n`, and let $`a : T \to L^\perp` be a finite family
+  whose classes modulo $`L` are permuted by translation by every element of the dual $`L^\perp`. For
+  two Riemann tuples $`(A, c)` and $`(A', c')` to $`B'`, with functions $`f k` and $`g j` whose
+  products are theta functions of $`D'`, and all $`z, w \in W`,
 
-  `n · ∑ s, (∏ j, (T_(-A' j a_s) (g j)) (A' j z + c' j)) · ∏ k, (T_(A k a_s) (f k)) (A k w + c k)`
-  `= |T| · (∏ k, f k (A k z + c k)) · ∏ j, g j (A' j w + c' j)`
+  $`n \cdot \sum_s \left(\prod_j (T_{-A' j a_s} (g j)) (A' j z + c' j)\right) \cdot \prod_k (T_{A k a_s} (f k)) (A k w + c k)`
+  $`= |T| \cdot \left(\prod_k f k (A k z + c k)\right) \cdot \prod_j g j (A' j w + c' j)`
 
-  (`TauCeti.AppellHumbertData.IsPositive.finrank_mul_sum_prod_twistedTranslate_mul_prod`). It
-  exchanges the two tuples: the sum pairs the product along `(A', c')` at `z` of translates of the
-  `g j` with the product along `(A, c)` at `w` of translates of the `f k`, and `n` times the sum
-  equals `|T|` times the product of the `f k` along `(A, c)` at `z` times the product of the `g j`
-  along `(A', c')` at `w`.
+  ({forward}`TauCeti.AppellHumbertData.IsPositive.finrank_mul_sum_prod_twistedTranslate_mul_prod`).
+  It exchanges the two tuples: the sum pairs the product along $`(A', c')` at $`z` of translates of
+  the $`g j` with the product along $`(A, c)` at $`w` of translates of the $`f k`, and $`n` times
+  the sum equals $`|T|` times the product of the $`f k` along $`(A, c)` at $`z` times the product of
+  the $`g j` along $`(A', c')` at $`w`.
 
-The relation is Schur orthogonality for the twisted translates of theta functions of `D'`
-(`TauCeti.AppellHumbertData.IsPositive.finrank_mul_sum_twistedTranslate_mul_twistedTranslate`),
-applied to the two products and rewritten with the first statement. When the `f k` and `g j` are
-translates of one theta function, the translates on the left are of the same kind, and the
-relation becomes an identity between products of such translates, of the kind of Riemann's theta
-formula; this specialisation is not formalized here.
+The relation is Schur orthogonality for the twisted translates of theta functions of $`D'`
+({name}`TauCeti.AppellHumbertData.IsPositive.finrank_mul_sum_twistedTranslate_mul_twistedTranslate`),
+applied to the two products and rewritten with the first statement. When the $`f k` and $`g j` are
+translates of one theta function, the translates on the left are of the same kind, and the relation
+becomes an identity between products of such translates, of the kind of Riemann's theta formula;
+this specialisation is not formalized here.
 
 ## Main declarations
 
-* `TauCeti.IsRiemannTuple`: Riemann tuples of linear maps and vectors between forms.
-* `TauCeti.IsRiemannTuple.of_sum_star_mul`: the Riemann tuples of a ring with involution acting
-  with adjoints.
-* `TauCeti.IsRiemannTuple.sum_apply_add_apply_div_two`: the exponents of the factors of
+* {forward}`TauCeti.IsRiemannTuple`: Riemann tuples of linear maps and vectors between forms.
+* {forward}`TauCeti.IsRiemannTuple.of_sum_star_mul`: the Riemann tuples of a ring with involution
+  acting with adjoints.
+* {forward}`TauCeti.IsRiemannTuple.sum_apply_add_apply_div_two`: the exponents of the factors of
   automorphy add up along a Riemann tuple.
-* `TauCeti.IsRiemannTuple.twistedTranslate_prod` and
-  `TauCeti.IsRiemannTuple.normalizedTranslate_prod`: translation of a product along a Riemann
-  tuple.
-* `TauCeti.IsRiemannTuple.prod_mem_thetaSpace`: a product of theta functions along a Riemann
-  tuple is a theta function.
-* `TauCeti.AppellHumbertData.IsPositive.finrank_mul_sum_prod_twistedTranslate_mul_prod`:
+* {forward}`TauCeti.IsRiemannTuple.twistedTranslate_prod` and
+  {forward}`TauCeti.IsRiemannTuple.normalizedTranslate_prod`: translation of a product along a
+  Riemann tuple.
+* {forward}`TauCeti.IsRiemannTuple.prod_mem_thetaSpace`: a product of theta functions along a
+  Riemann tuple is a theta function.
+* {forward}`TauCeti.AppellHumbertData.IsPositive.finrank_mul_sum_prod_twistedTranslate_mul_prod`:
   Riemann's theta relation for products along two Riemann tuples.
 
 ## References
 
-* Compare `New.ThetaTori.ThetaTorus.IsRiemannTuple`, `New.ThetaTori.ThetaTorus.thetaProduct`,
-  `New.ThetaTori.ThetaTorus.thetaShift_thetaProduct` and
-  `New.ThetaTori.ThetaTorus.riemann_relation` (`Lib/Shimura/ThetaNormality/RiemannRelation`, in
-  the folder `grh` of https://github.com/lsernau/grh-lean, commit
+* Compare the source's structure IsRiemannTuple, its definition thetaProduct,
+  its lemma on the theta shift of a theta product and
+  its theorem on the Riemann relation (the file Lib/Shimura/ThetaNormality/RiemannRelation, in
+  the folder grh of https://github.com/lsernau/grh-lean, commit
   72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC), cited for
   the relation between products of theta coordinates of a theta torus; this file is about
   products of arbitrary functions along linear maps between forms.
-* `TauCeti.IsRiemannTuple.prod_mem_thetaSpace_of_semichar_eq_circleExp` is adapted from the
-  canonical-semicharacter variant in TauCetiProject/TauCeti#50680 by sqrt-of-2. That PR's
-  normalized translation identity follows `New.Parameters.normalizedShift_prod_comp_of_mem_lattice`
-  (`New/Derivatives/Vacuum/TightFrames.lean` in grh-lean at the same commit).
-* C.-L. Chai, *Riemann's theta formula* (2014), Theorem 1.2.
+* {forward}`TauCeti.IsRiemannTuple.prod_mem_thetaSpace_of_semichar_eq_circleExp` is adapted from the
+  canonical-semicharacter variant in TauCetiProject/TauCeti#50680 by sqrt-of-2. That PR's normalized
+  translation identity follows the source's lemma on normalized shifts of products composed with
+  lattice translations ([New/Derivatives/Vacuum/TightFrames.lean][TightFrames] in grh-lean at the
+  same commit).
+* C.-L. Chai, _Riemann's theta formula_ (2014), Theorem 1.2.
 * A. Nagano, *On Riemann type relations for theta functions on bounded symmetric domains of
   type I*, arXiv 2301.09243 (2023), Theorem 1.1.
-* D. Mumford, *On the equations defining abelian varieties I*, Invent. Math. 1 (1966), 287–354,
+* D. Mumford, _On the equations defining abelian varieties I_, Invent. Math. 1 (1966), 287–354,
   §3.
-* G. Kempf, *Linear systems on abelian varieties*, Amer. J. Math. 111 (1989), 65–94.
-* C. Birkenhake, H. Lange, *Complex Abelian Varieties*, 2nd ed., Grundlehren 302, Springer, 2004,
+* G. Kempf, _Linear systems on abelian varieties_, Amer. J. Math. 111 (1989), 65–94.
+* C. Birkenhake, H. Lange, _Complex Abelian Varieties_, 2nd ed., Grundlehren 302, Springer, 2004,
   Chapter 7 (equations for abelian varieties).
+
+[TightFrames]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/TightFrames.lean
 -/
 
 public section
@@ -117,25 +128,26 @@ namespace TauCeti
 variable {V W : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [NormedAddCommGroup W]
   [NormedSpace ℂ W] {K : Type*} [Fintype K]
 
-/-- A **Riemann tuple** from a family of forms `B k` on `V` to a form `B'` on `W`: continuous
-complex linear maps `A k : W → V` and vectors `c k ∈ V` such that `B'` is the sum of the pull-backs
-of the `B k` along the `A k`, and `∑ k, B k (A k u, c k) = 0` for all `u`. For the action `F` of a
-ring with involution with adjoints for `B`, elements with `∑ k, star (a k) * a k = r` and
-`∑ k, star (a k) * b k = 0` give the Riemann tuple `(F (a k), F (b k) w)` from `B` to `r • B`
-(`TauCeti.IsRiemannTuple.of_sum_star_mul`). -/
+/-- A *Riemann tuple* from a family of forms $`B k` on {lean}`V` to a form {lean}`B'` on {lean}`W`:
+continuous complex linear maps $`A k : W \to V` and vectors $`c k \in V` such that {lean}`B'` is the
+sum of the pull-backs of the $`B k` along the $`A k`, and $`\sum_k B k (A k u, c k) = 0` for all
+$`u`. For the action $`F` of a ring with involution with adjoints for {lean}`B`, elements with
+$`\sum_k \operatorname{star}(a k) \cdot a k = r` and
+$`\sum_k \operatorname{star}(a k) \cdot b k = 0` give the Riemann tuple $`(F(a k), F(b k)(w))` from
+{lean}`B` to $`r \cdot B` ({forward}`TauCeti.IsRiemannTuple.of_sum_star_mul`). -/
 @[mk_iff]
 structure IsRiemannTuple (B : K → V →L[ℝ] V →L[ℂ] ℂ) (B' : W →L[ℝ] W →L[ℂ] ℂ)
     (A : K → W →L[ℂ] V) (c : K → V) : Prop where
-  /-- `B'` is the sum of the pull-backs of the `B k` along the `A k`. -/
+  /-- {lean}`B'` is the sum of the pull-backs of the $`B k` along the $`A k`. -/
   sum_apply_map_map (u z : W) : ∑ k, B k (A k u) (A k z) = B' u z
-  /-- The vectors `c k` are jointly orthogonal to the images of the `A k`. -/
+  /-- The vectors $`c k` are jointly orthogonal to the images of the $`A k`. -/
   sum_apply_map (u : W) : ∑ k, B k (A k u) (c k) = 0
 
-/-- **The Riemann tuples of a ring with involution.** Let a semiring `R` with a map `star` act on
-`V` by `F`, with `F (star a)` the adjoint of `F (a)` for the form `B`, and let `a k, b k ∈ R`
-satisfy `∑ k, star (a k) * a k = r`, a natural number, and `∑ k, star (a k) * b k = 0`. Then for
-every `w ∈ V` the maps `F (a k)` and the vectors `F (b k) w` are a Riemann tuple from `B` to
-`r • B`. -/
+/-- *The Riemann tuples of a ring with involution.* Let a semiring {lean}`R` with a map {name}`star`
+act on {lean}`V` by {lean}`F`, with $`F(\operatorname{star}(a))` the adjoint of $`F(a)` for the form
+{lean}`B`, and let $`a k, b k \in R` satisfy {lean}`∑ k, star (a k) * a k = r`, a natural number,
+and {lean}`∑ k, star (a k) * b k = 0`. Then for every $`w \in V` the maps $`F(a k)` and the vectors
+$`F(b k)(w)` are a Riemann tuple from {lean}`B` to $`r \cdot B`. -/
 theorem IsRiemannTuple.of_sum_star_mul {R : Type*} [Semiring R] [Star R]
     {F : R →+* (V →L[ℂ] V)} {B : V →L[ℝ] V →L[ℂ] ℂ}
     (hadj : ∀ (a : R) (u v : V), B (F a u) v = B u (F (star a) v)) {a b : K → R} {r : ℕ}
@@ -149,7 +161,9 @@ theorem IsRiemannTuple.of_sum_star_mul {R : Type*} [Semiring R] [Star R]
 namespace IsRiemannTuple
 
 /-- The exponents of the factors of automorphy along a Riemann tuple add up to the exponent for
-`B'`: `∑ k, (B k (A k u, A k z + c k) + B k (A k u, A k u) / 2) = B' (u, z) + B' (u, u) / 2`. -/
+{lean}`B'`:
+$`\sum_k \left(B k (A k u, A k z + c k) + B k (A k u, A k u) / 2\right) = B' (u, z) + B' (u, u) / 2`.
+-/
 theorem sum_apply_add_apply_div_two {B : K → V →L[ℝ] V →L[ℂ] ℂ} {B' : W →L[ℝ] W →L[ℂ] ℂ}
     {A : K → W →L[ℂ] V} {c : K → V} (h : IsRiemannTuple B B' A c) (u z : W) :
     ∑ k, (B k (A k u) (A k z + c k) + B k (A k u) (A k u) / 2) = B' u z + B' u u / 2 := by
@@ -167,10 +181,10 @@ theorem riemannForm_eq_sum {B : K → V →L[ℝ] V →L[ℂ] ℂ} {B' : W →L[
 variable {M : K → Submodule ℤ V} {L : Submodule ℤ W} {D : ∀ k, AppellHumbertData (M k)}
   {D' : AppellHumbertData L} {A : K → W →L[ℂ] V} {c : K → V}
 
-/-- **Twisted translation of a product along a Riemann tuple.** For a Riemann tuple `(A, c)` from
-the forms of the data `D k` to the form of `D'`, the twisted translation for `D'` by `u` of the
-product `z ↦ ∏ k, f k (A k z + c k)` is the product of the twisted translations for `D k` by
-`A k u` of the factors. -/
+/-- *Twisted translation of a product along a Riemann tuple.* For a Riemann tuple $`(A, c)` from the
+forms of the data $`D k` to the form of {lean}`D'`, the twisted translation for {lean}`D'` by
+{lean}`u` of the product $`z \mapsto \prod_k f k (A k z + c k)` is the product of the twisted
+translations for $`D k` by $`A k u` of the factors. -/
 theorem twistedTranslate_prod (h : IsRiemannTuple (fun k ↦ (D k).form) D'.form A c) (u : W)
     (f : K → V → ℂ) :
     D'.twistedTranslate u (fun z ↦ ∏ k, f k (A k z + c k)) =
@@ -181,8 +195,8 @@ theorem twistedTranslate_prod (h : IsRiemannTuple (fun k ↦ (D k).form) D'.form
   rw [h.sum_apply_add_apply_div_two u z]
   simp only [map_add, add_right_comm]
 
-/-- Normalized translation distributes over a product along a Riemann tuple when the linear
-maps intertwine the normalizing endomorphisms at the translation vector `u`. Neither `u` nor
+/-- Normalized translation distributes over a product along a Riemann tuple when the linear maps
+intertwine the normalizing endomorphisms at the translation vector {lean}`u`. Neither {lean}`u` nor
 its images need to be periods, and the functions can be arbitrary. -/
 theorem normalizedTranslate_prod (h : IsRiemannTuple (fun k ↦ (D k).form) D'.form A c)
     (b : W →L[ℂ] W) (b' : K → V →L[ℂ] V) (u : W) (f : K → V → ℂ)
@@ -198,11 +212,11 @@ theorem normalizedTranslate_prod (h : IsRiemannTuple (fun k ↦ (D k).form) D'.f
     smul_eq_mul, hphase, Circle.coe_exp, Complex.ofReal_sum, Finset.sum_mul, Complex.exp_sum,
     Finset.prod_inv_distrib, Finset.prod_mul_distrib]
 
-/-- **A product of theta functions along a Riemann tuple is a theta function.** Let `(A, c)` be a
-Riemann tuple from the forms of the data `D k` to the form of `D'`, such that each `A k` maps the
-lattice `L` of `D'` into the lattice of `D k` and the semicharacter of `D'` is
-`l ↦ ∏ k, χ_k (A k l)`. If each `f k` is a theta function of `D k`, then
-`z ↦ ∏ k, f k (A k z + c k)` is a theta function of `D'`. -/
+/-- *A product of theta functions along a Riemann tuple is a theta function.* Let $`(A, c)` be a
+Riemann tuple from the forms of the data $`D k` to the form of {lean}`D'`, such that each $`A k`
+maps the lattice {lean}`L` of {lean}`D'` into the lattice of $`D k` and the semicharacter of
+{lean}`D'` is $`l \mapsto \prod_k \chi_k (A k l)`. If each $`f k` is a theta function of $`D k`,
+then $`z \mapsto \prod_k f k (A k z + c k)` is a theta function of {lean}`D'`. -/
 theorem prod_mem_thetaSpace (h : IsRiemannTuple (fun k ↦ (D k).form) D'.form A c)
     (hA : ∀ k, ∀ l ∈ L, A k l ∈ M k)
     (hχ : ∀ l : L, D'.semichar l = ∏ k, (D k).semichar ⟨A k l, hA k l l.property⟩) {f : K → V → ℂ}
@@ -223,11 +237,11 @@ theorem prod_mem_thetaSpace (h : IsRiemannTuple (fun k ↦ (D k).form) D'.form A
   simp only [hk, AppellHumbertData.factor_def, Finset.prod_mul_distrib, ← exp_sum, hχ']
   rw [h.sum_apply_add_apply_div_two l z]
 
-/-- **Theta products along a Riemann tuple, canonical semicharacters.** Let `(A, c)` be a Riemann
-tuple with each `A k` mapping the lattice of `D'` into that of `D k` and intertwining `b` with
-`b' k` on the lattice. If the semicharacters of `D'` and of the `D k` are the canonical ones
-`l ↦ exp (π i E (l, b l))`, a product of theta functions along the tuple is a theta function
-of `D'`. -/
+/-- *Theta products along a Riemann tuple, canonical semicharacters.* Let $`(A, c)` be a Riemann
+tuple with each $`A k` mapping the lattice of {lean}`D'` into that of $`D k` and intertwining
+{lean}`b` with $`b' k` on the lattice. If the semicharacters of {lean}`D'` and of the $`D k` are the
+canonical ones $`l \mapsto \exp(\pi i E (l, b l))`, a product of theta functions along the tuple is
+a theta function of {lean}`D'`. -/
 theorem prod_mem_thetaSpace_of_semichar_eq_circleExp
     (h : IsRiemannTuple (fun k ↦ (D k).form) D'.form A c)
     (hA : ∀ k, ∀ l ∈ L, A k l ∈ M k) (b : W →L[ℂ] W) (b' : K → V →L[ℂ] V)
@@ -252,15 +266,15 @@ variable {M : K → Submodule ℤ V} {L : Submodule ℤ W} {D : ∀ k, AppellHum
   {K' : Type*} [Fintype K'] {M' : K' → Submodule ℤ V} {E : ∀ j, AppellHumbertData (M' j)}
   {A' : K' → W →L[ℂ] V} {c' : K' → V}
 
-/-- **Riemann's theta relation for products along two Riemann tuples.** Let `D'` be a positive
-Appell–Humbert datum for a full lattice `L`, with space of theta functions of dimension `n`, and
-let `a : T → L^⊥` be a finite family such that translation by every `t ∈ L^⊥` permutes the
-classes of the `a_s` modulo `L`. Let `(A, c)` and `(A', c')` be Riemann tuples to the form of `D'`,
-from the forms of data `D k` and `E j`, and let `f k`, `g j` be functions whose products
-`z ↦ ∏ k, f k (A k z + c k)` and `z ↦ ∏ j, g j (A' j z + c' j)` are theta functions of `D'`. Then
-for all `z, w`,
-`n · ∑ s, (∏ j, (T_(-A' j a_s) (g j)) (A' j z + c' j)) · ∏ k, (T_(A k a_s) (f k)) (A k w + c k)`
-is `|T| · (∏ k, f k (A k z + c k)) · ∏ j, g j (A' j w + c' j)`. -/
+/-- *Riemann's theta relation for products along two Riemann tuples.* Let {lean}`D'` be a positive
+Appell–Humbert datum for a full lattice {lean}`L`, with space of theta functions of dimension $`n`,
+and let {lean}`a : T → L^⊥` be a finite family such that translation by every $`t \in L^\perp`
+permutes the classes of the $`a_s` modulo {lean}`L`. Let $`(A, c)` and $`(A', c')` be Riemann tuples
+to the form of {lean}`D'`, from the forms of data $`D k` and $`E j`, and let $`f k`, $`g j` be
+functions whose products $`z \mapsto \prod_k f k (A k z + c k)` and
+$`z \mapsto \prod_j g j (A' j z + c' j)` are theta functions of {lean}`D'`. Then for all $`z, w`,
+$`n \cdot \sum_s \left(\prod_j (T_{-A' j a_s} (g j)) (A' j z + c' j)\right) \cdot \prod_k (T_{A k a_s} (f k)) (A k w + c k)`
+is $`|T| \cdot \left(\prod_k f k (A k z + c k)\right) \cdot \prod_j g j (A' j w + c' j)`. -/
 theorem IsPositive.finrank_mul_sum_prod_twistedTranslate_mul_prod [FiniteDimensional ℂ W]
     [DiscreteTopology L] [IsZLattice ℝ L] (hD' : D'.IsPositive) {T : Type*} [Fintype T]
     (a : T → D'.riemannForm.dualSubmodule L)

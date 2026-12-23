@@ -8,51 +8,56 @@ module
 public import TauCeti.Analysis.CompletelyMonotone.Stieltjes.CompleteBernstein
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Analysis.CompletelyMonotone.Laplace.Representation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniqueness of the Stieltjes and complete Bernstein representations
 
 A Stieltjes function determines the data representing it: if
 
-`f t = a / t + b + ∫ (t + x)⁻¹ dμ(x)` for all `t > 0`
+$`f(t) = a / t + b + \int (t + x)^{-1} \, d\mu(x)` for all $`t > 0`
 
-with `a, b ≥ 0` and `μ` a measure on `ℝ≥0` without an atom at the origin whose standard weight
-`x ↦ (1 + x)⁻¹` is integrable, then `a`, `b` and `μ` are uniquely determined by `f`.  This is the
-uniqueness half of the Stieltjes representation, and it transfers verbatim to complete Bernstein
-functions through `TauCeti.RepresentsCompleteBernstein.representsStieltjes_div`.
+with $`a, b \ge 0` and $`\mu` a measure on $`\mathbb{R}\ge0` without an atom at the origin whose
+standard weight $`x \mapsto (1 + x)^{-1}` is integrable, then $`a`, $`b` and $`\mu` are uniquely
+determined by $`f`. This is the uniqueness half of the Stieltjes representation, and it transfers
+verbatim to complete Bernstein functions through
+{name}`TauCeti.RepresentsCompleteBernstein.representsStieltjes_div`.
 
 The three pieces of data are separated one at a time.
 
-* The coefficient `b` is the limit of `f` at `+∞`, because the Stieltjes integral vanishes there
-  (`TauCeti.tendsto_integral_inv_add_atTop_nhds_zero`) and so does `a / t`.
-* The singular coefficient `a` is the mass that the measure `a • δ₀ + μ` puts at the origin, since
-  `a / t` is exactly the Stieltjes integral of `a • δ₀`.  So once `b` is known, the whole
-  representation is the Stieltjes transform of a single measure, and it remains to show that a
-  measure is determined by its Stieltjes transform.
-* That determinacy (`TauCeti.Measure.ext_of_integral_inv_add_eventuallyEq`) reduces to Laplace
-  determinacy for finite measures.  Differentiating the Stieltjes transform `n` times at `t = 1`
-  (`TauCeti.iteratedDeriv_integral_inv_add`) recovers the numbers `∫ (1 + x)^{-1-n} dμ`, which are
-  the values at the natural numbers of the Laplace transform of the finite measure obtained by
-  weighting `μ` with `(1 + x)⁻¹` and pushing it forward along `x ↦ log (1 + x)`.  A finite measure
-  on `ℝ≥0` is determined by those values
-  (`TauCeti.Measure.ext_of_forall_laplaceTransform_natCast_eq`), and both the pushforward and the
-  weighting are invertible.
+* The coefficient $`b` is the limit of $`f` at $`+\infty`, because the Stieltjes integral vanishes
+  there ({forward}`TauCeti.tendsto_integral_inv_add_atTop_nhds_zero`) and so does $`a / t`.
+* The singular coefficient $`a` is the mass that the measure $`a \cdot \delta_0 + \mu` puts at the
+  origin, since $`a / t` is exactly the Stieltjes integral of $`a \cdot \delta_0`. So once $`b` is
+  known, the whole representation is the Stieltjes transform of a single measure, and it remains to
+  show that a measure is determined by its Stieltjes transform.
+* That determinacy ({forward}`TauCeti.Measure.ext_of_integral_inv_add_eventuallyEq`) reduces to
+  Laplace determinacy for finite measures. Differentiating the Stieltjes transform $`n` times at
+  $`t = 1` ({name}`TauCeti.iteratedDeriv_integral_inv_add`) recovers the numbers
+  $`\int (1 + x)^{-1-n} \, d\mu`, which are the values at the natural numbers of the Laplace
+  transform of the finite measure obtained by weighting $`\mu` with $`(1 + x)^{-1}` and pushing it
+  forward along $`x \mapsto \log (1 + x)`. A finite measure on $`\mathbb{R}\ge0` is determined by
+  those values ({name}`TauCeti.Measure.ext_of_forall_laplaceTransform_natCast_eq`), and both the
+  pushforward and the weighting are invertible.
 
 ## Main declarations
 
-* `TauCeti.tendsto_integral_inv_add_atTop_nhds_zero`: a Stieltjes transform vanishes at `+∞`.
-* `TauCeti.Measure.ext_of_integral_inv_add_eventuallyEq`: **a measure on `ℝ≥0` with integrable
-  Stieltjes weight is determined by the germ of its Stieltjes transform at `1`.**
-* `TauCeti.RepresentsStieltjes.unique` and
-  `TauCeti.IsStieltjesFunction.existsUnique_representsStieltjes`: **uniqueness of the Stieltjes
-  representation.**
-* `TauCeti.RepresentsCompleteBernstein.unique` and
-  `TauCeti.IsCompleteBernsteinFunction.existsUnique_representsCompleteBernstein`: uniqueness of
-  the complete Bernstein representation.
+* {forward}`TauCeti.tendsto_integral_inv_add_atTop_nhds_zero`: a Stieltjes transform vanishes at
+  $`+\infty`.
+* {forward}`TauCeti.Measure.ext_of_integral_inv_add_eventuallyEq`: *a measure on $`\mathbb{R}\ge0`
+  with integrable Stieltjes weight is determined by the germ of its Stieltjes transform at $`1`.*
+* {forward}`TauCeti.RepresentsStieltjes.unique` and
+  {forward}`TauCeti.IsStieltjesFunction.existsUnique_representsStieltjes`: *uniqueness of the
+  Stieltjes representation.*
+* {forward}`TauCeti.RepresentsCompleteBernstein.unique` and
+  {forward}`TauCeti.IsCompleteBernsteinFunction.existsUnique_representsCompleteBernstein`:
+  uniqueness of the complete Bernstein representation.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*,
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_,
   de Gruyter, 2nd ed. (2012), Theorem 2.2 and Theorem 6.2.
 -/
 
@@ -69,8 +74,8 @@ variable {μ ν : Measure ℝ≥0}
 
 /-! ## The Stieltjes transform at infinity -/
 
-/-- **A Stieltjes transform vanishes at infinity.** The integrand `(t + x)⁻¹` is dominated by the
-standard Stieltjes weight once `t ≥ 1`, and tends to `0` pointwise. -/
+/-- *A Stieltjes transform vanishes at infinity.* The integrand $`(t + x)^{-1}` is dominated by the
+standard Stieltjes weight once $`t \ge 1`, and tends to $`0` pointwise. -/
 theorem tendsto_integral_inv_add_atTop_nhds_zero (hμ : Integrable stieltjesWeight μ) :
     Tendsto (fun t : ℝ => ∫ x : ℝ≥0, (t + (x : ℝ))⁻¹ ∂μ) atTop (𝓝 0) := by
   have hzero : (0 : ℝ) = ∫ _x : ℝ≥0, (0 : ℝ) ∂μ := by simp
@@ -91,15 +96,15 @@ theorem tendsto_integral_inv_add_atTop_nhds_zero (hμ : Integrable stieltjesWeig
 
 /-! ## Determinacy of a measure by its Stieltjes transform
 
-The Stieltjes weight is turned into an exponential by the substitution `y = log (1 + x)`, whose
-inverse is `x = exp y - 1`; both are recorded as self-maps of `ℝ≥0`, so that the transported
-measure is again a measure on `ℝ≥0`.
+The Stieltjes weight is turned into an exponential by the substitution $`y = \log (1 + x)`, whose
+inverse is $`x = \exp y - 1`; both are recorded as self-maps of $`\mathbb{R}\ge0`, so that the
+transported measure is again a measure on $`\mathbb{R}\ge0`.
 -/
 
-/-- The substitution `x ↦ log (1 + x)`, as a self-map of `ℝ≥0`. -/
+/-- The substitution $`x \mapsto \log (1 + x)`, as a self-map of $`\mathbb{R}\ge0`. -/
 private def logAddOne (x : ℝ≥0) : ℝ≥0 := Real.toNNReal (Real.log (1 + (x : ℝ)))
 
-/-- The inverse substitution `y ↦ exp y - 1`, as a self-map of `ℝ≥0`. -/
+/-- The inverse substitution $`y \mapsto \exp y - 1`, as a self-map of $`\mathbb{R}\ge0`. -/
 private def expSubOne (y : ℝ≥0) : ℝ≥0 := Real.toNNReal (Real.exp (y : ℝ) - 1)
 
 private lemma coe_logAddOne (x : ℝ≥0) : (logAddOne x : ℝ) = Real.log (1 + (x : ℝ)) :=
@@ -120,7 +125,7 @@ private lemma expSubOne_logAddOne (x : ℝ≥0) : expSubOne (logAddOne x) = x :=
 /-- The density turning a measure with integrable Stieltjes weight into a finite measure. -/
 private def weightDensity (x : ℝ≥0) : ℝ≥0∞ := ENNReal.ofReal (1 + (x : ℝ))⁻¹
 
-/-- The density undoing `TauCeti.weightDensity`. -/
+/-- The density undoing {name}`TauCeti.weightDensity`. -/
 private def weightDensityInv (x : ℝ≥0) : ℝ≥0∞ := ENNReal.ofReal (1 + (x : ℝ))
 
 private lemma weightDensity_apply (x : ℝ≥0) :
@@ -144,8 +149,8 @@ private lemma weightDensity_mul_weightDensityInv : weightDensity * weightDensity
     ← ENNReal.ofReal_mul (inv_nonneg.mpr h1x.le), inv_mul_cancel₀ h1x.ne',
     ENNReal.ofReal_one, Pi.one_apply]
 
-/-- Weighting by `TauCeti.weightDensity` is undone by weighting by
-`TauCeti.weightDensityInv`. -/
+/-- Weighting by {name}`TauCeti.weightDensity` is undone by weighting by
+{name}`TauCeti.weightDensityInv`. -/
 private lemma withDensity_weightDensity_weightDensityInv (m : Measure ℝ≥0) :
     (m.withDensity weightDensity).withDensity weightDensityInv = m := by
   rw [← withDensity_mul _ measurable_weightDensity measurable_weightDensityInv,
@@ -160,9 +165,9 @@ private lemma isFiniteMeasure_withDensity_weightDensity (hμ : Integrable stielt
   simpa only [weightDensity_apply, stieltjesWeight_apply] using
     (hasFiniteIntegral_iff_ofReal hnn).1 hμ.2
 
-/-- The Laplace transform at a natural number of the measure obtained from `μ` by weighting with
-the Stieltjes weight and substituting `y = log (1 + x)` is the Stieltjes moment
-`∫ (1 + x)^{-1-n} dμ`. -/
+/-- The Laplace transform at a natural number of the measure obtained from {lean}`μ` by weighting
+with the Stieltjes weight and substituting $`y = \log (1 + x)` is the Stieltjes moment
+$`\int (1 + x)^{-1-n} \, d\mu`. -/
 private lemma laplaceTransform_map_logAddOne_withDensity (n : ℕ) :
     laplaceTransform ((μ.withDensity weightDensity).map logAddOne) (n : ℝ)
       = ∫ x : ℝ≥0, (1 + (x : ℝ)) ^ (-1 - (n : ℤ)) ∂μ := by
@@ -182,8 +187,8 @@ private lemma laplaceTransform_map_logAddOne_withDensity (n : ℕ) :
   rw [weightDensity_apply, smul_eq_mul, ENNReal.toReal_ofReal (inv_nonneg.mpr h1x.le), hexp,
     hsplit, zpow_add₀ h1x.ne', zpow_neg_one]
 
-/-- **A measure on `ℝ≥0` whose Stieltjes weight is integrable is determined by the germ of its
-Stieltjes transform at `1`.** -/
+/-- *A measure on $`\mathbb{R}\ge0` whose Stieltjes weight is integrable is determined by the germ
+of its Stieltjes transform at $`1`.* -/
 theorem Measure.ext_of_integral_inv_add_eventuallyEq (hμ : Integrable stieltjesWeight μ)
     (hν : Integrable stieltjesWeight ν)
     (h : (fun t : ℝ => ∫ x : ℝ≥0, (t + (x : ℝ))⁻¹ ∂μ) =ᶠ[𝓝 (1 : ℝ)]
@@ -227,9 +232,9 @@ transform.
 
 variable {a b c d : ℝ≥0} {f : ℝ → ℝ}
 
-/-- The measure recording a Stieltjes representation as a single Stieltjes transform: the
-singular coefficient `a` becomes an atom at the origin, where `x ↦ (t + x)⁻¹` takes the value
-`t⁻¹`. -/
+/-- The measure recording a Stieltjes representation as a single Stieltjes transform: the singular
+coefficient {lean}`a` becomes an atom at the origin, where $`x \mapsto (t + x)^{-1}` takes the value
+$`t^{-1}`. -/
 private def atomize (μ : Measure ℝ≥0) (a : ℝ≥0) : Measure ℝ≥0 :=
   (a : ℝ≥0∞) • Measure.dirac 0 + μ
 
@@ -262,7 +267,7 @@ private lemma restrict_compl_atomize (hμ : μ {0} = 0) (a : ℝ≥0) :
   rw [atomize, Measure.restrict_add, hdirac,
     Measure.restrict_eq_self_of_ae_mem (by simpa [ae_iff] using hμ), zero_add]
 
-/-- **Uniqueness of the Stieltjes representation.** A Stieltjes function determines its singular
+/-- *Uniqueness of the Stieltjes representation.* A Stieltjes function determines its singular
 coefficient, its additive constant, and its representing measure. -/
 protected theorem RepresentsStieltjes.unique (hf : RepresentsStieltjes μ a b f)
     (hg : RepresentsStieltjes ν c d f) :
@@ -304,7 +309,7 @@ protected theorem RepresentsStieltjes.unique (hf : RepresentsStieltjes μ a b f)
     rwa [restrict_compl_atomize hf.measure_singleton_zero,
       restrict_compl_atomize hg.measure_singleton_zero] at hrest
 
-/-- **Uniqueness of the complete Bernstein representation.** A complete Bernstein function
+/-- *Uniqueness of the complete Bernstein representation.* A complete Bernstein function
 determines its two coefficients and its representing measure, because dividing by the parameter
 turns it into a Stieltjes function with the same data. -/
 protected theorem RepresentsCompleteBernstein.unique (hf : RepresentsCompleteBernstein μ a b f)
@@ -312,8 +317,8 @@ protected theorem RepresentsCompleteBernstein.unique (hf : RepresentsCompleteBer
     a = c ∧ b = d ∧ μ = ν :=
   hf.representsStieltjes_div.unique hg.representsStieltjes_div
 
-/-- **The Stieltjes representation theorem, uniqueness form.** A Stieltjes function has exactly
-one representing triple `(a, b, μ)`. -/
+/-- *The Stieltjes representation theorem, uniqueness form.* A Stieltjes function has exactly
+one representing triple $`(a, b, \mu)`. -/
 theorem IsStieltjesFunction.existsUnique_representsStieltjes (hf : IsStieltjesFunction f) :
     ∃! p : ℝ≥0 × ℝ≥0 × Measure ℝ≥0, RepresentsStieltjes p.2.2 p.1 p.2.1 f := by
   obtain ⟨a, b, μ, hμ⟩ := isStieltjesFunction_iff.mp hf
@@ -323,8 +328,8 @@ theorem IsStieltjesFunction.existsUnique_representsStieltjes (hf : IsStieltjesFu
   simp only [Prod.mk.injEq]
   exact ⟨hac, hbd, hμν⟩
 
-/-- **The complete Bernstein representation theorem, uniqueness form.** A complete Bernstein
-function has exactly one representing triple `(a, b, μ)`. -/
+/-- *The complete Bernstein representation theorem, uniqueness form.* A complete Bernstein
+function has exactly one representing triple $`(a, b, \mu)`. -/
 theorem IsCompleteBernsteinFunction.existsUnique_representsCompleteBernstein
     (hf : IsCompleteBernsteinFunction f) :
     ∃! p : ℝ≥0 × ℝ≥0 × Measure ℝ≥0, RepresentsCompleteBernstein p.2.2 p.1 p.2.1 f := by

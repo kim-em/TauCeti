@@ -9,25 +9,32 @@ public import TauCeti.Analysis.Complex.Conformal.Reflection.Basic
 public import TauCeti.Geometry.Euclidean.Inversion
 import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.Calculus.FDeriv.Add
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugating a holomorphic map by circle reflections
 
 This file develops the analytic operation used to transport Schwarz reflection from a line to a
-circle. Given source and target circles, `circleReflectionConjugate` reflects the argument in the
-source circle, applies a map, and reflects its value in the target circle. Although each circle
-reflection is antiholomorphic, their composite around a holomorphic map is holomorphic away from
-the source centre and points mapped to the target centre.
+circle. Given source and target circles,
+{forward (full := TauCeti.circleReflectionConjugate)}`circleReflectionConjugate` reflects the
+argument in the source circle, applies a map, and reflects its value in the target circle. Although
+each circle reflection is antiholomorphic, their composite around a holomorphic map is holomorphic
+away from the source centre and points mapped to the target centre.
 
-The main result, `differentiableOn_circleReflectionConjugate`, proves this holomorphy transfer on
-an arbitrary set. The proof reduces circle inversion to conjugation followed by a holomorphic
-fractional-linear coordinate, then uses the conjugation-composition lemma from
-`Reflection/Basic.lean`. The accompanying involution theorem records that applying the operation
-again recovers the original map when both radii are nonzero.
+The main result,
+{forward (full := TauCeti.differentiableOn_circleReflectionConjugate)}`differentiableOn_circleReflectionConjugate`,
+proves this holomorphy transfer on an arbitrary set. The proof reduces circle inversion to
+conjugation followed by a holomorphic fractional-linear coordinate, then uses the
+conjugation-composition lemma from {module}`TauCeti.Analysis.Complex.Conformal.Reflection.Basic`.
+The accompanying involution theorem records that applying the operation again recovers the original
+map when both radii are nonzero.
 
 It is the analytic input to the circle case of the Schwarz reflection principle, proved by Möbius
-reduction in `Reflection/Circle/Principle.lean`. The construction follows the
-standard circle-reflection formula; see Ahlfors, *Complex Analysis*, Chapters 4--6.
+reduction in {module -checked}`TauCeti.Analysis.Complex.Conformal.Reflection.Circle.Principle`. The
+construction follows the standard circle-reflection formula; see Ahlfors, _Complex Analysis_,
+Chapters 4--6.
 -/
 
 public section
@@ -39,10 +46,10 @@ open scoped ComplexConjugate
 
 /-- Conjugate a map by reflections in a source circle and a target circle.
 
-The source circle has centre `c` and radius `r`, and the target circle has centre `d` and radius
-`s`. Thus the value at `z` is `R_{d,s} (f (R_{c,r} z))`, where `R` denotes Euclidean inversion.
-The definition is total; analytic results exclude the centres where the inversion formula has a
-pole. -/
+The source circle has centre {lean}`c` and radius {lean}`r`, and the target circle has centre
+{lean}`d` and radius {lean}`s`. Thus the value at {lean}`z` is $`R_{d,s} (f (R_{c,r} z))`, where
+$`R` denotes Euclidean inversion. The definition is total; analytic results exclude the centres
+where the inversion formula has a pole. -/
 noncomputable def circleReflectionConjugate (c : ℂ) (r : ℝ) (d : ℂ) (s : ℝ)
     (f : ℂ → ℂ) (z : ℂ) : ℂ :=
   inversion d s (f (inversion c r z))
@@ -87,7 +94,7 @@ theorem circleReflectionConjugate_circleReflectionConjugate (c : ℂ) {r : ℝ} 
     inversion_inversion _ hs]
 
 /-- The holomorphic coordinate whose complex conjugate is reflection in the circle centred at
-`c` with radius `r`. -/
+{lean}`c` with radius {lean}`r`. -/
 private noncomputable def circleReflectionCoord (c : ℂ) (r : ℝ) (z : ℂ) : ℂ :=
   (starRingEnd ℂ) c + (r : ℂ) ^ 2 / (z - c)
 
@@ -108,10 +115,10 @@ private lemma differentiableOn_circleReflectionCoord {c : ℂ} {r : ℝ} {S : Se
 /-- Conjugating a holomorphic map by source and target circle reflections is holomorphic away
 from the inversion centres.
 
-When both radii are nonzero, the set `S` is mapped into the original holomorphy domain `Ω` by
-source reflection, and the two nonincidence hypotheses remove the poles of the source and target
-inversions. These hypotheses are unnecessary when either radius is zero, since the conjugate is
-then constant. -/
+When both radii are nonzero, the set {lean}`S` is mapped into the original holomorphy domain
+{lean}`Ω` by source reflection, and the two nonincidence hypotheses remove the poles of the source
+and target inversions. These hypotheses are unnecessary when either radius is zero, since the
+conjugate is then constant. -/
 theorem differentiableOn_circleReflectionConjugate {c : ℂ} {r : ℝ} {d : ℂ} {s : ℝ}
     {f : ℂ → ℂ} {Ω S : Set ℂ}
     (hf : r ≠ 0 ∧ s ≠ 0 → DifferentiableOn ℂ f Ω)

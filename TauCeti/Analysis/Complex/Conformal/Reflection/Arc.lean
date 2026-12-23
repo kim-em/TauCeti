@@ -10,30 +10,34 @@ public import TauCeti.Analysis.Complex.Conformal.Reflection.Principle
 import TauCeti.Analysis.Complex.Conformal.Inverse.Function
 import TauCeti.Analysis.Complex.Conformal.LocalDegree
 import TauCeti.Analysis.Complex.Conformal.Reflection.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwarz reflection principle across an analytic arc
 
 This file transports the real-axis Schwarz reflection principle through biholomorphic coordinate
-charts. An `OpenPartialHomeomorph ℂ ℂ` whose forward map is holomorphic on its source is a
+charts. An {lean}`OpenPartialHomeomorph ℂ ℂ` whose forward map is holomorphic on its source is a
 biholomorphic chart: injectivity and the holomorphic inverse theorem make its inverse holomorphic
 on the target. The inverse image of the real axis under such a chart is therefore locally a
 real-analytic arc.
 
-For source and target charts `e` and `d`, `chartedSchwarzReflection e d f` straightens the source
-arc with `e`, applies `d` to the values, uses real-axis reflection in the two coordinate domains,
-and then maps back with `d.symm`. The coordinate domains are assumed invariant under conjugation.
-The main theorem proves that this explicit extension is holomorphic throughout `e.source`; its
-packaged form also records agreement with the original branch and the induced reflection
-symmetry. If the original branch is injective up to the source arc and maps the positive side of
-that arc to the positive side of the target arc, the extension is injective, so its derivative
-vanishes nowhere on `e.source`, the points of the source arc included.
+For source and target charts $`e` and $`d`,
+{forward_lean (ns := TauCeti)}`chartedSchwarzReflection e d f` straightens the source arc with $`e`,
+applies $`d` to the values, uses real-axis reflection in the two coordinate domains, and then maps
+back with {name}`OpenPartialHomeomorph.symm` of $`d`. The coordinate domains are assumed invariant
+under conjugation. The main theorem proves that this explicit extension is holomorphic throughout
+the source of $`e`; its packaged form also records agreement with the original branch and the
+induced reflection symmetry. If the original branch is injective up to the source arc and maps the
+positive side of that arc to the positive side of the target arc, the extension is injective, so its
+derivative vanishes nowhere on `e.source`, the points of the source arc included.
 
 This is the Schwarz reflection principle across an analytic arc. It follows the standard reduction
 of reflection across an analytic arc to reflection across the real axis; see Ahlfors, *Complex
 Analysis*, Chapters 4--6. The underlying real-axis theorems are
-`TauCeti.differentiableOn_schwarzReflection_of_symmetric` and
-`TauCeti.injOn_schwarzReflection_of_symmetric`.
+{name}`TauCeti.differentiableOn_schwarzReflection_of_symmetric` and
+{name}`TauCeti.injOn_schwarzReflection_of_symmetric`.
 -/
 
 public section
@@ -47,10 +51,10 @@ variable (e d : OpenPartialHomeomorph ℂ ℂ) (f : ℂ → ℂ)
 
 /-- The Schwarz-reflection extension transported through source and target biholomorphic charts.
 
-The source chart `e` straightens the source arc, and the target chart `d` straightens the target
-arc. Thus the middle function in real-axis coordinates is `w ↦ d (f (e.symm w))`. The definition
-is total, while its characteristic properties only concern the sources and targets of the two
-partial homeomorphisms. -/
+The source chart {lean}`e` straightens the source arc, and the target chart {lean}`d` straightens
+the target arc. Thus the middle function in real-axis coordinates is
+{lean}`fun w ↦ d (f (e.symm w))`. The definition is total, while its characteristic properties only
+concern the sources and targets of the two partial homeomorphisms. -/
 noncomputable def chartedSchwarzReflection (z : ℂ) : ℂ :=
   d.symm
     (schwarzReflection (fun w => d (f (e.symm w))) (e z))
@@ -153,15 +157,15 @@ private theorem apply_im_eq_zero_in_coordinates
   apply hf (e.symm w) (e.map_target hw)
   simpa only [e.right_inv hw] using him
 
-/-- **Schwarz reflection across an analytic arc.** Let `e` and `d` be holomorphic open partial
-homeomorphisms whose coordinate domains are invariant under conjugation. If `f` is continuous on
-the closed positive side of the source arc, holomorphic on its open positive side, maps that side
-into the source of `d`, and maps the arc into the target arc, then its charted Schwarz-reflection
-extension is holomorphic throughout the source of `e`.
+/-- *Schwarz reflection across an analytic arc.* Let {lean}`e` and {lean}`d` be holomorphic open
+partial homeomorphisms whose coordinate domains are invariant under conjugation. If {lean}`f` is
+continuous on the closed positive side of the source arc, holomorphic on its open positive side,
+maps that side into the source of {lean}`d`, and maps the arc into the target arc, then its charted
+Schwarz-reflection extension is holomorphic throughout the source of {lean}`e`.
 
-The source and target arcs are the inverse images of the real axis under `e` and `d`. Holomorphy
-of the inverse charts is a consequence of holomorphy and injectivity of their forward maps, so it
-is not imposed as an additional hypothesis. -/
+The source and target arcs are the inverse images of the real axis under {lean}`e` and {lean}`d`.
+Holomorphy of the inverse charts is a consequence of holomorphy and injectivity of their forward
+maps, so it is not imposed as an additional hypothesis. -/
 theorem differentiableOn_chartedSchwarzReflection_of_symmetric
     (he : DifferentiableOn ℂ e e.source) (hd : DifferentiableOn ℂ d d.source)
     (he_symm : MapsTo (starRingEnd ℂ) e.target e.target)
@@ -206,10 +210,10 @@ theorem chartedSchwarzReflection_sourceReflection
     schwarzReflection_conj (f := g) (e z) hgreal, chartedSchwarzReflection_def,
     d.right_inv hreflected]
 
-/-- **Packaged Schwarz reflection across an analytic arc.** Under the hypotheses of
-`differentiableOn_chartedSchwarzReflection_of_symmetric`, there is a holomorphic extension that
-agrees with the original function on the closed positive side and intertwines the source and
-target reflections induced by the charts. The witness is `chartedSchwarzReflection e d f`. -/
+/-- *Packaged Schwarz reflection across an analytic arc.* Under the hypotheses of
+{name}`differentiableOn_chartedSchwarzReflection_of_symmetric`, there is a holomorphic extension
+that agrees with the original function on the closed positive side and intertwines the source and
+target reflections induced by the charts. The witness is {lean}`chartedSchwarzReflection e d f`. -/
 theorem exists_differentiableOn_eqOn_chartedReflection_of_symmetric
     (he : DifferentiableOn ℂ e e.source) (hd : DifferentiableOn ℂ d d.source)
     (he_symm : MapsTo (starRingEnd ℂ) e.target e.target)
@@ -232,11 +236,11 @@ theorem exists_differentiableOn_eqOn_chartedReflection_of_symmetric
   · intro z hz
     exact chartedSchwarzReflection_sourceReflection e d f he_symm hd_symm hf_maps hf_real hz
 
-/-- **Charted Schwarz reflection of an injective branch is injective.** Suppose that `f` maps the
-closed positive side of the source arc into the source of `d`, maps the open positive side into the
-open positive side of the target arc and the source arc into the closed positive side, and is
-injective on the closed positive side. Then its charted Schwarz-reflection extension is injective
-on the whole source of `e`. -/
+/-- *Charted Schwarz reflection of an injective branch is injective.* Suppose that {lean}`f` maps
+the closed positive side of the source arc into the source of {lean}`d`, maps the open positive side
+into the open positive side of the target arc and the source arc into the closed positive side, and
+is injective on the closed positive side. Then its charted Schwarz-reflection extension is injective
+on the whole source of {lean}`e`. -/
 theorem injOn_chartedSchwarzReflection_of_symmetric
     (he_symm : MapsTo (starRingEnd ℂ) e.target e.target)
     (hd_symm : MapsTo (starRingEnd ℂ) d.target d.target)
@@ -266,11 +270,11 @@ theorem injOn_chartedSchwarzReflection_of_symmetric
   exact e.injOn hz hz' (hS (e.map_source hz) (e.map_source hz')
     (d.symm.injOn (hmaps (e.map_source hz)) (hmaps (e.map_source hz')) h))
 
-/-- **Charted Schwarz reflection of an injective branch has nonvanishing derivative.** Under the
-hypotheses of `differentiableOn_chartedSchwarzReflection_of_symmetric` and
-`injOn_chartedSchwarzReflection_of_symmetric`, the derivative of the extension vanishes nowhere on
-the source of `e`. This includes the points of the source arc, where `f` itself is only assumed
-continuous from the positive side. -/
+/-- *Charted Schwarz reflection of an injective branch has nonvanishing derivative.* Under the
+hypotheses of {name}`differentiableOn_chartedSchwarzReflection_of_symmetric` and
+{name}`injOn_chartedSchwarzReflection_of_symmetric`, the derivative of the extension vanishes
+nowhere on the source of {lean}`e`. This includes the points of the source arc, where {lean}`f`
+itself is only assumed continuous from the positive side. -/
 theorem deriv_chartedSchwarzReflection_ne_zero
     (he : DifferentiableOn ℂ e e.source) (hd : DifferentiableOn ℂ d d.source)
     (he_symm : MapsTo (starRingEnd ℂ) e.target e.target)

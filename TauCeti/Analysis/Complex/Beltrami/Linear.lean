@@ -16,46 +16,52 @@ import Mathlib.LinearAlgebra.Complex.Determinant
 import TauCeti.Analysis.Complex.Wirtinger.LinearDistortion
 import TauCeti.LinearAlgebra.Complex.Module
 import TauCeti.Analysis.Complex.Conformal.PseudoHyperbolic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar Beltrami coordinates and the affine normalizer
 
-The affine map `z ↦ z + μ conj z` normalizes an almost complex structure on the oriented real
-plane. Its real determinant is `1 - ‖μ‖²`; hence the open unit disc is the nondegenerate positive
-component. The scalar coordinate of a tame almost complex structure is the value at one of its
-native Cayley transform. The general Cayley equivalence and its finite-regularity family
-calculus are reused rather than reconstructed.
+The affine map $`z \mapsto z + \mu \operatorname{conj}(z)` normalizes an almost complex structure on
+the oriented real plane. Its real determinant is $`1 - \|\mu\|^2`; hence the open unit disc is the
+nondegenerate positive component. The scalar coordinate of a tame almost complex structure is the
+value at one of its native Cayley transform. The general Cayley equivalence and its
+finite-regularity family calculus are reused rather than reconstructed.
 
-A real-linear map `A` intertwines a tame structure `J` with multiplication by `i` exactly when it
-is a complex multiple of the affine normalizer. For the differential of `f` at `z` this is the
-pointwise Beltrami equation `\bar∂f(z) = μ_J ∂f(z)`
-(`TauCeti.Beltrami.isComplexLinear_iff_conjWirtingerDeriv_eq`). The coefficient vanishes exactly
-at the standard structure (`TauCeti.Beltrami.coefficientEquiv_eq_zero_iff`). A real-linear `K`
-with `K² = -1` and `K 1 ≠ -i`, tame or not, is likewise intertwined with `i` by the affine
-normalizer of `(i - K 1) / (conj (K 1) - i)` (`TauCeti.Beltrami.linearMap_apply_eq_I_mul`).
+A real-linear map $`A` intertwines a tame structure $`J` with multiplication by $`i` exactly when it
+is a complex multiple of the affine normalizer. For the differential of $`f` at $`z` this is the
+pointwise Beltrami equation $`\bar\partial f(z) = \mu_J \partial f(z)`
+({forward}`TauCeti.Beltrami.isComplexLinear_iff_conjWirtingerDeriv_eq`). The coefficient vanishes
+exactly at the standard structure ({forward}`TauCeti.Beltrami.coefficientEquiv_eq_zero_iff`). A
+real-linear $`K` with $`K^2 = -1` and $`K 1 \ne -i`, tame or not, is likewise intertwined with $`i`
+by the affine normalizer of $`(i - K(1)) / (\operatorname{conj}(K(1)) - i)`
+({forward}`TauCeti.Beltrami.linearMap_apply_eq_I_mul`).
 
-The coefficient is read off from the single value `J 1`: `μ_J (conj (J 1) - i) = i - J 1`, so
-`|μ_J| = |J 1 - i| / |J 1 + i| ≤ |J 1 - i|` (`TauCeti.Beltrami.norm_coefficientEquiv`,
-`TauCeti.Beltrami.norm_coefficientEquiv_le`). When the structure sits on the target instead, a
-differential is complex linear from `i` to `J` exactly when `\bar∂f(z) = -μ_J conj (∂f(z))`
-(`TauCeti.Beltrami.isComplexLinear_ofComplexModule_iff_conjWirtingerDeriv_eq`). This is the
+The coefficient is read off from the single value $`J(1)`:
+$`\mu_J(\operatorname{conj}(J(1)) - i) = i - J(1)`, so
+$`|\mu_J| = |J 1 - i| / |J 1 + i| \le |J 1 - i|` ({forward}`TauCeti.Beltrami.norm_coefficientEquiv`,
+{forward}`TauCeti.Beltrami.norm_coefficientEquiv_le`). When the structure sits on the target
+instead, a differential is complex linear from $`i` to $`J` exactly when
+$`\bar\partial f(z) = -\mu_J \operatorname{conj}(\partial f(z))`
+({forward}`TauCeti.Beltrami.isComplexLinear_ofComplexModule_iff_conjWirtingerDeriv_eq`). This is the
 equation satisfied by a map into a plane carrying a varying complex structure, such as the
 projection of a pseudoholomorphic curve to the base of normal coordinates. Since the standard area
-form pulls back to `|∂f|² - |\bar∂f|²` on the coordinate frame
-(`TauCeti.Beltrami.stdComplexSymplecticForm_fderiv_apply_one_fderiv_apply_I`), such a map preserves
-orientation, with area factor `(1 - |μ_J|²) |∂f|²`
-(`TauCeti.Beltrami.stdComplexSymplecticForm_fderiv_apply_one_fderiv_apply_I_of_isComplexLinear`).
-In terms of `J 1` alone it satisfies `|\bar∂f| ≤ |J 1 - i| |∂f|`
-(`TauCeti.Beltrami.norm_conjWirtingerDeriv_le_of_isComplexLinear`), and its area factor is at
-least `(1 - |J 1 - i|²) |∂f|²`
-(`TauCeti.Beltrami.mul_normSq_le_stdComplexSymplecticForm_fderiv_of_isComplexLinear`).
+form pulls back to $`|\partial f|^2 - |\bar\partial f|^2` on the coordinate frame
+({forward}`TauCeti.Beltrami.stdComplexSymplecticForm_fderiv_apply_one_fderiv_apply_I`), such a map
+preserves orientation, with area factor $`(1 - |\mu_J|^2) |\partial f|^2`
+({forward}`TauCeti.Beltrami.stdComplexSymplecticForm_fderiv_apply_one_fderiv_apply_I_of_isComplexLinear`).
+In terms of $`J(1)` alone it satisfies $`|\bar\partial f| \le |J(1) - i| |\partial f|`
+({forward}`TauCeti.Beltrami.norm_conjWirtingerDeriv_le_of_isComplexLinear`), and its area factor is
+at least $`(1 - |J(1) - i|^2) |\partial f|^2`
+({forward}`TauCeti.Beltrami.mul_normSq_le_stdComplexSymplecticForm_fderiv_of_isComplexLinear`).
 
 This is the pointwise normalization used before solving the variable-coefficient Beltrami
 equation. It does not construct isothermal charts or assume a solution of that equation.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix E, for the Beltrami normalization in the surface integrability argument.
 -/
 
@@ -74,7 +80,7 @@ def linearMap (μ : ℂ) : ℂ →L[ℝ] ℂ :=
 @[simp]
 theorem linearMap_apply (μ z : ℂ) : linearMap μ z = z + μ * conj z := (rfl)
 
-/-- The affine normalizer is the real-linear map with Wirtinger parts `1` and `μ`. -/
+/-- The affine normalizer is the real-linear map with Wirtinger parts $`1` and {lean}`μ`. -/
 theorem linearMap_eq_wirtingerPartsCLM (μ : ℂ) : linearMap μ = wirtingerPartsCLM 1 μ := by
   ext z
   simp [mul_comm]
@@ -133,7 +139,8 @@ private theorem right_inverse (μ : ℂ) (hμ : Complex.normSq μ ≠ 1) :
   rw [map_smul, linearMap_sub_conj, smul_smul,
     inv_mul_cancel₀ (sub_ne_zero.mpr hμ.symm), one_smul]
 
-/-- The actual continuous real-linear equivalence of the affine Beltrami map for `normSq μ ≠ 1`. -/
+/-- The actual continuous real-linear equivalence of the affine Beltrami map for
+{lean}`normSq μ ≠ 1`. -/
 def linearEquiv (μ : ℂ) (hμ : Complex.normSq μ ≠ 1) : ℂ ≃L[ℝ] ℂ :=
   (LinearEquiv.ofBijective (linearMap μ).toLinearMap
     ⟨(left_inverse μ hμ).injective, (right_inverse μ hμ).surjective⟩).toContinuousLinearEquiv
@@ -156,13 +163,13 @@ theorem linearEquiv_symm_apply (μ : ℂ) (hμ : Complex.normSq μ ≠ 1) (z : �
   rw [linearEquiv_apply]
   simpa only [linearMap_apply] using (right_inverse μ hμ z).symm
 
-/-- The real matrix of the affine normalizer in the native `1,I` basis. -/
+/-- The real matrix of the affine normalizer in the native $`1,I` basis. -/
 theorem toMatrix_linearMap (μ : ℂ) :
     LinearMap.toMatrix Complex.basisOneI Complex.basisOneI (linearMap μ).toLinearMap =
       !![1 + μ.re, μ.im; μ.im, 1 - μ.re] := by
   simp [linearMap_eq_wirtingerPartsCLM, toMatrix_wirtingerPartsCLM]
 
-/-- The affine normalizer has the real Jacobian `1 - |μ|²`. -/
+/-- The affine normalizer has the real Jacobian $`1 - |\mu|^2`. -/
 theorem det_linearMap (μ : ℂ) : (linearMap μ).toLinearMap.det = 1 - Complex.normSq μ := by
   simp [linearMap_eq_wirtingerPartsCLM, Complex.normSq_eq_norm_sq]
 
@@ -211,7 +218,7 @@ theorem antilinear_apply {C : Module.End ℝ ℂ}
     Complex.real_smul]
   ring
 
-/-- The antilinear real endomorphism with scalar coefficient `μ`. -/
+/-- The antilinear real endomorphism with scalar coefficient {lean}`μ`. -/
 def antilinearMap (μ : ℂ) : ℂ →L[ℝ] ℂ :=
   μ • Complex.conjCLE.toContinuousLinearMap
 
@@ -281,7 +288,7 @@ theorem cayleyBallEquiv_symm_apply (μ : {μ : ℂ // ‖μ‖ < 1}) :
     (cayleyBallEquiv.symm μ).val = (antilinearMap μ.val).toLinearMap := (rfl)
 
 /-- The native tame Cayley chart, expressed by a single scalar Beltrami coefficient. Its domain
-is the positive orientation component; see `stdComplexSymplecticForm_tames_iff_im_pos`. -/
+is the positive orientation component; see {name}`stdComplexSymplecticForm_tames_iff_im_pos`. -/
 def coefficientEquiv :
     {J : AlmostComplexStructure ℂ // stdComplexSymplecticForm.Tames J} ≃
       {μ : ℂ // ‖μ‖ < 1} :=
@@ -296,7 +303,7 @@ theorem coefficientEquiv_apply (J : AlmostComplexStructure ℂ)
     SymplecticForm.Compatible.cayleyEquiv_apply_coe]
 
 /-- The affine map for the scalar Cayley coefficient actually intertwines the given structure
-with multiplication by `I`. -/
+with multiplication by {name}`I`. -/
 theorem linearMap_intertwines (J : AlmostComplexStructure ℂ)
     (hJ : stdComplexSymplecticForm.Tames J) (z : ℂ) :
     linearMap (coefficientEquiv ⟨J, hJ⟩).val (J z) =
@@ -322,10 +329,11 @@ theorem linearMap_intertwines (J : AlmostComplexStructure ℂ)
   apply J₀.injective
   simpa only [map_add, J₀.apply_apply, neg_add_rev, add_comm] using hh
 
-/-- **The affine normalizer of a complex structure of either orientation.** If a real-linear
-endomorphism `K` of the plane squares to `-1` and `K 1 ≠ -i`, then the affine normalizer of the
-coefficient `(i - K 1) / (conj (K 1) - i)` intertwines `K` with multiplication by `i`. Unlike
-`linearMap_intertwines`, `K` need not be tamed by the standard symplectic form. -/
+/-- *The affine normalizer of a complex structure of either orientation.* If a real-linear
+endomorphism {lean}`K` of the plane squares to $`-1` and $`K 1 \ne -i`, then the affine normalizer
+of the coefficient $`(i - K(1)) / (\operatorname{conj}(K(1)) - i)` intertwines {lean}`K` with
+multiplication by $`i`. Unlike {name}`linearMap_intertwines`, {lean}`K` need not be tamed by the
+standard symplectic form. -/
 theorem linearMap_apply_eq_I_mul {K : ℂ →L[ℝ] ℂ} (hK : ∀ v, K (K v) = -v) (hK1 : K 1 ≠ -I)
     (v : ℂ) :
     linearMap ((I - K 1) / (conj (K 1) - I)) (K v) =
@@ -368,8 +376,8 @@ theorem linearMap_apply_eq_I_mul {K : ℂ →L[ℝ] ℂ} (hK : ∀ v, K (K v) = 
   simp only [Complex.real_smul]
   ring
 
-/-- The real-linear coordinate change given by the coefficient makes `J` exactly standard.
-Applied to the value of a field at a chosen point, this is the normalization `μ(0) = 0`. -/
+/-- The real-linear coordinate change given by the coefficient makes {lean}`J` exactly standard.
+Applied to the value of a field at a chosen point, this is the normalization $`\mu(0) = 0`. -/
 theorem transport_linearEquiv_eq_std (J : AlmostComplexStructure ℂ)
     (hJ : stdComplexSymplecticForm.Tames J) :
     J.transport (linearEquiv (coefficientEquiv ⟨J, hJ⟩).val
@@ -433,8 +441,8 @@ private theorem normSq_coefficient_ne_one (J : AlmostComplexStructure ℂ)
     (Complex.UnitDisc.normSq_lt_one (Complex.UnitDisc.mk _
       (coefficientEquiv ⟨J, hJ⟩).property)).ne
 
-/-- A real-linear map intertwining `J` with `i` is a complex multiple of the affine normalizer of
-`J`, and conversely. -/
+/-- A real-linear map intertwining {lean}`J` with $`i` is a complex multiple of the affine
+normalizer of {lean}`J`, and conversely. -/
 private theorem isComplexLinear_iff_exists_eq_mul_linearMap (J : AlmostComplexStructure ℂ)
     (hJ : stdComplexSymplecticForm.Tames J) (A : ℂ →L[ℝ] ℂ) :
     IsComplexLinear J.toLinearMap (AlmostComplexStructure.ofComplexModule ℂ).toLinearMap
@@ -471,15 +479,15 @@ private theorem isComplexLinear_iff_exists_eq_mul_linearMap (J : AlmostComplexSt
     rw [h]
     ring
 
-/-- A real-linear map of the plane is determined by its values at `1` and `i`. -/
+/-- A real-linear map of the plane is determined by its values at $`1` and $`i`. -/
 private theorem apply_eq_re_mul_apply_one_add_im_mul_apply_I (A : ℂ →L[ℝ] ℂ) (z : ℂ) :
     A z = z.re * A 1 + z.im * A I := by
   simpa only [ContinuousLinearMap.coe_coe, Complex.real_smul] using
     A.toLinearMap.apply_eq_re_smul_one_add_im_smul_I z
 
-/-- **Pointwise Beltrami equation.** A real-linear map of the plane is complex linear from a tame
-structure `J` to `i` iff its antiholomorphic part is `μ_J` times its holomorphic part, in terms of
-the values `A 1` and `A i`: `A 1 + i A i = μ_J (A 1 - i A i)`. -/
+/-- *Pointwise Beltrami equation.* A real-linear map of the plane is complex linear from a tame
+structure {lean}`J` to $`i` iff its antiholomorphic part is $`\mu_J` times its holomorphic part, in
+terms of the values {lean}`A 1` and $`A(i)`: $`A(1) + i A(i) = \mu_J (A(1) - i A(i))`. -/
 theorem isComplexLinear_iff_apply_one_add_I_mul_apply_I (J : AlmostComplexStructure ℂ)
     (hJ : stdComplexSymplecticForm.Tames J) (A : ℂ →L[ℝ] ℂ) :
     IsComplexLinear J.toLinearMap (AlmostComplexStructure.ofComplexModule ℂ).toLinearMap
@@ -501,9 +509,10 @@ theorem isComplexLinear_iff_apply_one_add_I_mul_apply_I (J : AlmostComplexStruct
     linear_combination (norm := (ring_nf; simp only [I_sq]; ring_nf))
       ((2 : ℂ)⁻¹ * (↑v.re - ↑v.im * I)) * h + ((2 : ℂ)⁻¹ * (A 1 - I * A I)) * Complex.re_add_im v
 
-/-- **Pointwise Beltrami equation for a differential.** The real differential of `f` at `z` is
-complex linear from a tame structure `J` to `i` iff `\bar∂f(z) = μ_J ∂f(z)`. No
-differentiability is needed: both sides use the totalized derivative. -/
+/-- *Pointwise Beltrami equation for a differential.* The real differential of {lean}`f` at
+{lean}`z` is complex linear from a tame structure {lean}`J` to $`i` iff
+$`\bar\partial f(z) = \mu_J \partial f(z)`. No differentiability is needed: both sides use the
+totalized derivative. -/
 theorem isComplexLinear_iff_conjWirtingerDeriv_eq (J : AlmostComplexStructure ℂ)
     (hJ : stdComplexSymplecticForm.Tames J) (f : ℂ → ℂ) (z : ℂ) :
     IsComplexLinear J.toLinearMap (AlmostComplexStructure.ofComplexModule ℂ).toLinearMap
@@ -519,8 +528,8 @@ theorem isComplexLinear_iff_conjWirtingerDeriv_eq (J : AlmostComplexStructure �
   · intro h
     linear_combination 2 * h
 
-/-- The Wirtinger parts `A 1 + i A i` and `A 1 - i A i` of `A ∘ (z ↦ z + a conj z)`, in terms
-of those of `A`. -/
+/-- The Wirtinger parts $`A(1) + i A(i)` and $`A(1) - i A(i)` of
+$`A \circ (z \mapsto z + a \operatorname{conj}(z))`, in terms of those of {lean}`A`. -/
 private theorem comp_linearMap_apply_one_add_sub_I_mul_apply_I (A : ℂ →L[ℝ] ℂ) (a : ℂ) :
     A (linearMap a 1) + I * A (linearMap a I) =
         (A 1 + I * A I) + a * (A 1 - I * A I) ∧
@@ -535,11 +544,13 @@ private theorem comp_linearMap_apply_one_add_sub_I_mul_apply_I (A : ℂ →L[ℝ
   push_cast
   constructor <;> ring_nf <;> simp only [I_sq] <;> ring
 
-/-- **The coefficient after an affine change of coordinates.** Let `J` and `J'` be tame
-structures with Beltrami coefficients `μ` and `ν` related by `ν (1 - conj a μ) = μ - a`, that is,
-`ν = (μ - a) / (1 - conj a μ)`. Then a real-linear map `A` intertwines `J'` with `i` exactly
-when `A ∘ (z ↦ z + a conj z)` intertwines `J` with `i`. For `a = μ` the structure `J'` is the
-standard one, which is the normalization `μ(0) = 0` of `transport_linearEquiv_eq_std`. -/
+/-- *The coefficient after an affine change of coordinates.* Let {lean}`J` and {lean}`J'` be tame
+structures with Beltrami coefficients $`\mu` and $`\nu` related by
+$`\nu(1 - \operatorname{conj}(a, \mu)) = \mu - a`, that is,
+$`\nu = (\mu - a) / (1 - \operatorname{conj}(a, \mu))`. Then a real-linear map {lean}`A` intertwines
+{lean}`J'` with $`i` exactly when $`A \circ (z \mapsto z + a \operatorname{conj}(z))` intertwines
+{lean}`J` with $`i`. For $`a = \mu` the structure {lean}`J'` is the standard one, which is the
+normalization $`\mu(0) = 0` of {name}`transport_linearEquiv_eq_std`. -/
 theorem isComplexLinear_comp_linearMap_iff (J J' : AlmostComplexStructure ℂ)
     (hJ : stdComplexSymplecticForm.Tames J) (hJ' : stdComplexSymplecticForm.Tames J') {a : ℂ}
     (h : (coefficientEquiv ⟨J', hJ'⟩).val * (1 - conj a * (coefficientEquiv ⟨J, hJ⟩).val) =
@@ -597,8 +608,8 @@ theorem not_isLocalDiffeomorphAt_linearMap_one (z : ℂ) {n : WithTop ℕ∞} (h
 
 /-! ### The coefficient from the value at one, and the equation on the target -/
 
-/-- The coefficient of a tame structure is determined by the value `J 1`:
-`μ_J (conj (J 1) - i) = i - J 1`. -/
+/-- The coefficient of a tame structure is determined by the value {lean}`J 1`:
+$`\mu_J(\operatorname{conj}(J(1)) - i) = i - J(1)`. -/
 theorem coefficientEquiv_mul_conj_sub_I (J : AlmostComplexStructure ℂ)
     (hJ : stdComplexSymplecticForm.Tames J) :
     (coefficientEquiv ⟨J, hJ⟩).val * (conj (J 1) - I) = I - J 1 := by
@@ -606,8 +617,8 @@ theorem coefficientEquiv_mul_conj_sub_I (J : AlmostComplexStructure ℂ)
   simp only [linearMap_apply, map_one, mul_one] at h
   linear_combination h
 
-/-- The value `J 1` of a tame structure lies in the upper half plane, so it is at distance at
-least one from `-i`. -/
+/-- The value {lean}`J 1` of a tame structure lies in the upper half plane, so it is at distance at
+least one from $`-i`. -/
 theorem one_le_norm_apply_one_add_I (J : AlmostComplexStructure ℂ)
     (hJ : stdComplexSymplecticForm.Tames J) : 1 ≤ ‖J 1 + I‖ := by
   have him := (stdComplexSymplecticForm_tames_iff_im_pos J).1 hJ
@@ -615,7 +626,7 @@ theorem one_le_norm_apply_one_add_I (J : AlmostComplexStructure ℂ)
   rw [Complex.add_im, Complex.I_im, abs_of_pos (by linarith)] at h
   linarith
 
-/-- The modulus of the coefficient of a tame structure: `|μ_J| = |J 1 - i| / |J 1 + i|`. -/
+/-- The modulus of the coefficient of a tame structure: $`|\mu_J| = |J 1 - i| / |J 1 + i|`. -/
 theorem norm_coefficientEquiv (J : AlmostComplexStructure ℂ)
     (hJ : stdComplexSymplecticForm.Tames J) :
     ‖(coefficientEquiv ⟨J, hJ⟩).val‖ = ‖J 1 - I‖ / ‖J 1 + I‖ := by
@@ -626,17 +637,18 @@ theorem norm_coefficientEquiv (J : AlmostComplexStructure ℂ)
   rw [norm_mul, hc, ← norm_neg (I - J 1), neg_sub] at h
   rw [eq_div_iff hpos.ne', h]
 
-/-- The coefficient of a tame structure is at most the distance from `J 1` to `i`:
-`|μ_J| ≤ |J 1 - i|`. -/
+/-- The coefficient of a tame structure is at most the distance from {lean}`J 1` to $`i`:
+$`|\mu_J| \le |J 1 - i|`. -/
 theorem norm_coefficientEquiv_le (J : AlmostComplexStructure ℂ)
     (hJ : stdComplexSymplecticForm.Tames J) :
     ‖(coefficientEquiv ⟨J, hJ⟩).val‖ ≤ ‖J 1 - I‖ := by
   rw [norm_coefficientEquiv]
   exact div_le_self (norm_nonneg _) (one_le_norm_apply_one_add_I J hJ)
 
-/-- **Pointwise Beltrami equation on the target.** A real-linear map of the plane is complex linear
-from `i` to a tame structure `J` iff `A 1 + i A i = -μ_J conj (A 1 - i A i)`: composing with the
-affine normalizer of `J` must give a complex-linear map. -/
+/-- *Pointwise Beltrami equation on the target.* A real-linear map of the plane is complex linear
+from $`i` to a tame structure {lean}`J` iff
+$`A(1) + i A(i) = -\mu_J \operatorname{conj}(A(1) - i A(i))`: composing with the affine normalizer
+of {lean}`J` must give a complex-linear map. -/
 theorem isComplexLinear_ofComplexModule_iff_apply_one_add_I_mul_apply_I
     (J : AlmostComplexStructure ℂ) (hJ : stdComplexSymplecticForm.Tames J) (A : ℂ →L[ℝ] ℂ) :
     IsComplexLinear (AlmostComplexStructure.ofComplexModule ℂ).toLinearMap J.toLinearMap
@@ -661,9 +673,10 @@ theorem isComplexLinear_ofComplexModule_iff_apply_one_add_I_mul_apply_I
     linearEquiv_apply, zero_mul, map_sub, map_mul, Complex.conj_I]
   constructor <;> intro h <;> linear_combination h
 
-/-- **Pointwise Beltrami equation for a differential on the target.** The real differential of `f`
-at `z` is complex linear from `i` to a tame structure `J` iff `\bar∂f(z) = -μ_J conj (∂f(z))`. No
-differentiability is needed: both sides use the totalized derivative. -/
+/-- *Pointwise Beltrami equation for a differential on the target.* The real differential of
+{lean}`f` at {lean}`z` is complex linear from $`i` to a tame structure {lean}`J` iff
+$`\bar\partial f(z) = -\mu_J \operatorname{conj}(\partial f(z))`. No differentiability is needed:
+both sides use the totalized derivative. -/
 theorem isComplexLinear_ofComplexModule_iff_conjWirtingerDeriv_eq (J : AlmostComplexStructure ℂ)
     (hJ : stdComplexSymplecticForm.Tames J) (f : ℂ → ℂ) (z : ℂ) :
     IsComplexLinear (AlmostComplexStructure.ofComplexModule ℂ).toLinearMap J.toLinearMap
@@ -679,8 +692,8 @@ theorem isComplexLinear_ofComplexModule_iff_conjWirtingerDeriv_eq (J : AlmostCom
   · intro h
     linear_combination (2 : ℂ) * h
 
-/-- The standard area form on the image of the coordinate frame under the differential of `f` is
-`|∂f|² - |\bar∂f|²`. -/
+/-- The standard area form on the image of the coordinate frame under the differential of {lean}`f`
+is $`|\partial f|^2 - |\bar\partial f|^2`. -/
 theorem stdComplexSymplecticForm_fderiv_apply_one_fderiv_apply_I (f : ℂ → ℂ) (z : ℂ) :
     stdComplexSymplecticForm (fderiv ℝ f z 1) (fderiv ℝ f z I) =
       Complex.normSq (wirtingerDeriv f z 1) - Complex.normSq (conjWirtingerDeriv f z 1) := by
@@ -695,9 +708,10 @@ theorem stdComplexSymplecticForm_fderiv_apply_one_fderiv_apply_I (f : ℂ → �
     Complex.I_im, Complex.sub_re, Complex.sub_im]
   ring
 
-/-- **The projected area of a solution of the target Beltrami equation.** If the differential of
-`f` at `z` is complex linear from `i` to a tame structure `J`, then `f` preserves orientation
-there: the standard area form pulls back to `(1 - |μ_J|²) |∂f|² ≥ 0` on the coordinate frame. -/
+/-- *The projected area of a solution of the target Beltrami equation.* If the differential of
+{lean}`f` at {lean}`z` is complex linear from $`i` to a tame structure {lean}`J`, then {lean}`f`
+preserves orientation there: the standard area form pulls back to
+$`(1 - |\mu_J|^2) |\partial f|^2 \ge 0` on the coordinate frame. -/
 theorem stdComplexSymplecticForm_fderiv_apply_one_fderiv_apply_I_of_isComplexLinear
     (J : AlmostComplexStructure ℂ) (hJ : stdComplexSymplecticForm.Tames J) {f : ℂ → ℂ} {z : ℂ}
     (hf : IsComplexLinear (AlmostComplexStructure.ofComplexModule ℂ).toLinearMap J.toLinearMap
@@ -710,9 +724,9 @@ theorem stdComplexSymplecticForm_fderiv_apply_one_fderiv_apply_I_of_isComplexLin
   simp only [Complex.normSq_mul, Complex.normSq_neg, Complex.normSq_conj]
   ring
 
-/-- **Distortion of a solution of the target Beltrami equation.** If the differential of `f` at `z`
-is complex linear from `i` to a tame structure `J`, then
-`|\bar∂f(z)| |J 1 + i| = |J 1 - i| |∂f(z)|`. -/
+/-- *Distortion of a solution of the target Beltrami equation.* If the differential of {lean}`f` at
+{lean}`z` is complex linear from $`i` to a tame structure {lean}`J`, then
+$`|\bar\partial f(z)| |J(1) + i| = |J(1) - i| |\partial f(z)|`. -/
 theorem norm_conjWirtingerDeriv_mul_norm_apply_one_add_I_eq_of_isComplexLinear
     (J : AlmostComplexStructure ℂ) (hJ : stdComplexSymplecticForm.Tames J) {f : ℂ → ℂ} {z : ℂ}
     (hf : IsComplexLinear (AlmostComplexStructure.ofComplexModule ℂ).toLinearMap J.toLinearMap
@@ -723,8 +737,9 @@ theorem norm_conjWirtingerDeriv_mul_norm_apply_one_add_I_eq_of_isComplexLinear
     norm_neg, Complex.norm_conj, norm_coefficientEquiv]
   field_simp
 
-/-- **Pointwise distortion bound for the target Beltrami equation.** If the differential of `f` at
-`z` is complex linear from `i` to a tame structure `J`, then `|\bar∂f(z)| ≤ |J 1 - i| |∂f(z)|`. -/
+/-- *Pointwise distortion bound for the target Beltrami equation.* If the differential of {lean}`f`
+at {lean}`z` is complex linear from $`i` to a tame structure {lean}`J`, then
+$`|\bar\partial f(z)| \le |J(1) - i| |\partial f(z)|`. -/
 theorem norm_conjWirtingerDeriv_le_of_isComplexLinear (J : AlmostComplexStructure ℂ)
     (hJ : stdComplexSymplecticForm.Tames J) {f : ℂ → ℂ} {z : ℂ}
     (hf : IsComplexLinear (AlmostComplexStructure.ofComplexModule ℂ).toLinearMap J.toLinearMap
@@ -734,9 +749,11 @@ theorem norm_conjWirtingerDeriv_le_of_isComplexLinear (J : AlmostComplexStructur
     norm_neg, Complex.norm_conj]
   exact mul_le_mul_of_nonneg_right (norm_coefficientEquiv_le J hJ) (norm_nonneg _)
 
-/-- **Lower bound for the projected area of a solution of the target Beltrami equation.** If the
-differential of `f` at `z` is complex linear from `i` to a tame structure `J`, the standard area
-form pulls back to at least `(1 - |J 1 - i|²) |∂f(z)|²` on the coordinate frame. -/
+/-- *Lower bound for the projected area of a solution of the target Beltrami equation.* If the
+differential of {lean}`f` at {lean}`z` is complex linear from $`i` to a tame structure {lean}`J`,
+the standard area form pulls back to at least $`(1 - |J(1) - i|^2) |\partial f(z)|^2` on the
+coordinate frame.
+-/
 theorem mul_normSq_le_stdComplexSymplecticForm_fderiv_of_isComplexLinear
     (J : AlmostComplexStructure ℂ) (hJ : stdComplexSymplecticForm.Tames J) {f : ℂ → ℂ} {z : ℂ}
     (hf : IsComplexLinear (AlmostComplexStructure.ofComplexModule ℂ).toLinearMap J.toLinearMap

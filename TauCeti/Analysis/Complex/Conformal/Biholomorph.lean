@@ -9,30 +9,33 @@ public import Mathlib.Analysis.Complex.Conformal
 public import Mathlib.Topology.OpenPartialHomeomorph.Basic
 import TauCeti.Analysis.Complex.Conformal.ImageSimplyConnected
 import TauCeti.Analysis.Complex.Conformal.Inverse.Function
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective holomorphic maps as partial homeomorphisms
 
-An injective holomorphic map on an open subset of `ℂ` is a biholomorphism onto its image. This
-file packages that fact as an `OpenPartialHomeomorph ℂ ℂ`, so conformal-mapping results can carry
-their source, target, inverse, and topological equivalence in one existing Mathlib object.
+An injective holomorphic map on an open subset of $`\mathbb{C}` is a biholomorphism onto its image.
+This file packages that fact as an {lean}`OpenPartialHomeomorph ℂ ℂ`, so conformal-mapping results
+can carry their source, target, inverse, and topological equivalence in one existing Mathlib object.
 
-The forward map of `DifferentiableOn.toOpenPartialHomeomorph` is the original function, its source
-is the given open set, its target is the image, and its inverse is `Function.invFunOn`. The inverse
-is holomorphic by `DifferentiableOn.invFunOn`. Both directions are conformal: injectivity
-on an open neighbourhood forces the complex derivative to be nonzero, so Mathlib's
-`DifferentiableAt.conformalAt` applies.
+The forward map of {forward}`DifferentiableOn.toOpenPartialHomeomorph` is the original function, its
+source is the given open set, its target is the image, and its inverse is {name}`Function.invFunOn`.
+The inverse is holomorphic by {name}`DifferentiableOn.invFunOn`. Both directions are conformal:
+injectivity on an open neighbourhood forces the complex derivative to be nonzero, so Mathlib's
+{name}`DifferentiableAt.conformalAt` applies.
 
 This is the packaging prerequisite for the conformal companion to the Riemann mapping theorem: it
-derives the packaged equivalence and `ConformalAt` API from a holomorphic bijection.
+derives the packaged equivalence and {name}`ConformalAt` API from a holomorphic bijection.
 
 ## Main declarations
 
-* `DifferentiableOn.toOpenPartialHomeomorph` packages an injective holomorphic map.
-* `DifferentiableOn.toHomeomorphOfBijOn` packages a holomorphic bijection between open
+* {forward}`DifferentiableOn.toOpenPartialHomeomorph` packages an injective holomorphic map.
+* {forward}`DifferentiableOn.toHomeomorphOfBijOn` packages a holomorphic bijection between open
   sets as a homeomorphism of their subtypes.
-* `DifferentiableOn.conformalAt_of_isOpen_of_injOn` proves its pointwise conformality.
-* `DifferentiableOn.conformalAt_toOpenPartialHomeomorph_symm` proves conformality of the
+* {forward}`DifferentiableOn.conformalAt_of_isOpen_of_injOn` proves its pointwise conformality.
+* {forward}`DifferentiableOn.conformalAt_toOpenPartialHomeomorph_symm` proves conformality of the
   inverse.
 -/
 
@@ -47,8 +50,8 @@ variable {U : Set ℂ} {f : ℂ → ℂ}
 /-- Package an injective holomorphic map on an open set as an open partial homeomorphism onto its
 image.
 
-On the image, `Function.invFunOn f U` selects the unique preimage in `U`; no injectivity of `f`
-outside `U` is required. -/
+On the image, {lean}`Function.invFunOn f U` selects the unique preimage in {lean}`U`; no injectivity
+of {lean}`f` outside {lean}`U` is required. -/
 noncomputable def toOpenPartialHomeomorph
     (hf : DifferentiableOn ℂ f U) (hU : IsOpen U) (hinj : InjOn f U) :
     OpenPartialHomeomorph ℂ ℂ :=
@@ -88,7 +91,7 @@ theorem toOpenPartialHomeomorph_coe
   funext (DifferentiableOn.toOpenPartialHomeomorph_apply hf hU hinj)
 
 /-- The inverse of the partial homeomorphism associated to an injective holomorphic map is
-`Function.invFunOn` for the specified domain. -/
+{name}`Function.invFunOn` for the specified domain. -/
 @[simp]
 theorem toOpenPartialHomeomorph_symm_apply
     (hf : DifferentiableOn ℂ f U) (hU : IsOpen U) (hinj : InjOn f U) (w : ℂ) :
@@ -97,7 +100,7 @@ theorem toOpenPartialHomeomorph_symm_apply
   (rfl)
 
 /-- The underlying inverse function of the partial homeomorphism associated to an injective
-holomorphic map is `Function.invFunOn` for the specified domain. -/
+holomorphic map is {name}`Function.invFunOn` for the specified domain. -/
 @[simp]
 theorem toOpenPartialHomeomorph_coe_symm
     (hf : DifferentiableOn ℂ f U) (hU : IsOpen U) (hinj : InjOn f U) :
@@ -105,12 +108,12 @@ theorem toOpenPartialHomeomorph_coe_symm
       Function.invFunOn f U :=
   funext (DifferentiableOn.toOpenPartialHomeomorph_symm_apply hf hU hinj)
 
-/-- Package a holomorphic bijection from an open set `U` onto a set `V` as a homeomorphism between
-the corresponding subtypes.
+/-- Package a holomorphic bijection from an open set {lean}`U` onto a set {lean}`V` as a
+homeomorphism between the corresponding subtypes.
 
 This is the subtype equivalence carried by
-`DifferentiableOn.toOpenPartialHomeomorph`, with its target identified using the supplied
-`BijOn` hypothesis. -/
+{name}`DifferentiableOn.toOpenPartialHomeomorph`, with its target identified using the supplied
+{name}`BijOn` hypothesis. -/
 noncomputable def toHomeomorphOfBijOn {V : Set ℂ}
     (hf : DifferentiableOn ℂ f U) (hU : IsOpen U) (hbij : BijOn f U V) : U ≃ₜ V :=
   (DifferentiableOn.toOpenPartialHomeomorph hf hU hbij.injOn)
@@ -129,7 +132,7 @@ theorem toHomeomorphOfBijOn_apply {V : Set ℂ}
   (rfl)
 
 /-- The inverse homeomorphism induced by a holomorphic bijection applies as
-`Function.invFunOn`. -/
+{name}`Function.invFunOn`. -/
 @[simp]
 theorem toHomeomorphOfBijOn_symm_apply {V : Set ℂ}
     (hf : DifferentiableOn ℂ f U) (hU : IsOpen U) (hbij : BijOn f U V) (w : V) :

@@ -8,29 +8,33 @@ module
 public import TauCeti.Analysis.Complex.Conformal.Jordan.Approach
 public import TauCeti.Analysis.Complex.Conformal.PrimeEnd.Transport
 public import TauCeti.Analysis.Complex.Conformal.PrimeEnd.UnitDisc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The prime ends of a Jordan domain are the points of the circle
 
-Let `Ω` be a bounded domain whose frontier is a Jordan curve. By Carathéodory's theorem a Riemann
-map of the unit disc onto `Ω` extends to a homeomorphism `g` of the closed disc onto the closure
-of `Ω`. Such a map transports prime ends (`TauCeti.PrimeEnd.map`), and the prime ends of the disc
-are the points of the unit circle (`TauCeti.unitDiscPrimeEnd_bijective`). So `g` carries the
-radial prime end of the disc at each point of the circle to a prime end of `Ω`, and every prime end
-of `Ω` arises in this way from exactly one point of the circle. So the prime ends of `Ω` are in
-bijection with the points of the unit circle, which Carathéodory's extension identifies with the
-boundary points of `Ω`; this is the case that Carathéodory's theory of prime ends generalizes.
+Let $`\Omega` be a bounded domain whose frontier is a Jordan curve. By Carathéodory's theorem a
+Riemann map of the unit disc onto $`\Omega` extends to a homeomorphism $`g` of the closed disc onto
+the closure of $`\Omega`. Such a map transports prime ends ({name}`TauCeti.PrimeEnd.map`), and the
+prime ends of the disc are the points of the unit circle
+({name}`TauCeti.unitDiscPrimeEnd_bijective`). So $`g` carries the radial prime end of the disc at
+each point of the circle to a prime end of $`\Omega`, and every prime end of $`\Omega` arises in
+this way from exactly one point of the circle. So the prime ends of $`\Omega` are in bijection with
+the points of the unit circle, which Carathéodory's extension identifies with the boundary points of
+$`\Omega`; this is the case that Carathéodory's theory of prime ends generalizes.
 
 ## Main declarations
 
-* `TauCeti.exists_bijective_primeEnd_map_unitDiscPrimeEnd_of_isJordanCurve_frontier` -- the
+* {forward}`TauCeti.exists_bijective_primeEnd_map_unitDiscPrimeEnd_of_isJordanCurve_frontier` -- the
   extension of a Riemann map to the closed disc induces a bijection from the unit circle onto the
   prime ends of a bounded Jordan domain.
 
 ## References
 
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Sections 2.1 and 2.4.
-* C. Carathéodory, *Über die Begrenzung einfach zusammenhängender Gebiete*, Math. Ann. 73
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Sections 2.1 and 2.4.
+* C. Carathéodory, _Über die Begrenzung einfach zusammenhängender Gebiete_, Math. Ann. 73
   (1913).
 -/
 
@@ -42,11 +46,11 @@ open Bornology Function Metric Set
 
 namespace TauCeti
 
-/-- **The prime ends of a Jordan domain are the points of the circle.** Let `Ω` be a bounded
-domain whose frontier is a Jordan curve. There is a holomorphic bijection `g` of the unit disc onto
-`Ω` that is continuous and injective on the closed disc, and the map of prime ends it induces sends
-the radial prime ends of the disc at the points of the unit circle bijectively onto the prime ends
-of `Ω`. -/
+/-- *The prime ends of a Jordan domain are the points of the circle.* Let {lean}`Ω` be a bounded
+domain whose frontier is a Jordan curve. There is a holomorphic bijection $`g` of the unit disc onto
+{lean}`Ω` that is continuous and injective on the closed disc, and the map of prime ends it induces
+sends the radial prime ends of the disc at the points of the unit circle bijectively onto the prime
+ends of {lean}`Ω`. -/
 theorem exists_bijective_primeEnd_map_unitDiscPrimeEnd_of_isJordanCurve_frontier {Ω : Set ℂ}
     (hΩo : IsOpen Ω) (hΩc : IsConnected Ω) (hΩb : IsBounded Ω)
     (hΩJ : IsJordanCurve (frontier Ω)) :

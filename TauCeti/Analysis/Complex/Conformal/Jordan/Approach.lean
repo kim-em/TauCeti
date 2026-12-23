@@ -12,48 +12,55 @@ import TauCeti.Analysis.Complex.PlaneSeparation.Basic
 import TauCeti.Topology.JordanCurve.SmallArc
 import TauCeti.Topology.Frontier
 import TauCeti.Topology.Homeomorph.SetCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Preconnected approach regions for Jordan domains
 
 A Jordan domain has preconnected approach regions at every boundary point.
-The proof uses Janiszewski's theorem (`TauCeti.janiszewski`) and one arc
+The proof uses Janiszewski's theorem ({name}`TauCeti.janiszewski`) and one arc
 lemma, avoiding the Jordan curve theorem and Schoenflies.
 
-Given `a ∈ frontier U` with `U` a Jordan domain, take an open arc
-`W ⊆ frontier U ∩ ball a r` through `a` whose complement `frontier U \ W`
-is closed and preconnected.  Set `S := frontier U` and
-`T := sphere a r ∪ (frontier U \ W)`.  Then `S ∩ T = frontier U \ W` is
-preconnected, `S` does not separate points of `U`, and `T` does not
-separate points of `ball a ρ` for small `ρ`; Janiszewski puts both in one
-component of `(S ∪ T)ᶜ ⊆ U ∩ ball a r`.
+Given $`a \in \operatorname{frontier}(U)` with $`U` a Jordan domain, take an open arc
+$`W \subseteq \operatorname{frontier}(U) \cap \operatorname{ball}(a, r)` through $`a` whose
+complement $`\operatorname{frontier}(U) \setminus W` is closed and preconnected. Set
+$`S := \operatorname{frontier}(U)` and
+$`T := \operatorname{sphere}(a, r) \cup (\operatorname{frontier}(U) \setminus W)`. Then
+$`S \cap T = \operatorname{frontier}(U) \setminus W` is preconnected, $`S` does not separate points
+of $`U`, and $`T` does not separate points of $`\operatorname{ball}(a, \rho)` for small $`\rho`;
+Janiszewski puts both in one component of
+$`(S \cup T)^c \subseteq U \cap \operatorname{ball}(a, r)`.
 
-Combined with `injOn_closedBall_of_isPreconnected_image_approach` from
-`Inverse/BoundaryCluster.lean`, this gives injectivity on the closed disc
-for the Riemann map of a Jordan domain, and with `closureHomeomorph` from
-`BoundaryCorrespondence.lean`, the homeomorphism of closures.
+Combined with
+{name (full := TauCeti.injOn_closedBall_of_isPreconnected_image_approach)}`injOn_closedBall_of_isPreconnected_image_approach`
+from {module}`TauCeti.Analysis.Complex.Conformal.Inverse.BoundaryCluster`, this gives injectivity on
+the closed disc for the Riemann map of a Jordan domain, and with
+{forward_lean (ns := TauCeti.IsJordanDomain)}`closureHomeomorph` from
+{module}`TauCeti.Analysis.Complex.Conformal.BoundaryCorrespondence`, the homeomorphism of closures.
 
 ## Input
 
-* `TauCeti.IsJordanCurve.exists_isCompact_isPreconnected_notMem_sdiff_subset_ball`
-  (`JordanCurve/SmallArc.lean`) — a Jordan curve admits a compact preconnected
-  arc missing any given point, whose complement lies in a given ball.
+* {name}`TauCeti.IsJordanCurve.exists_isCompact_isPreconnected_notMem_sdiff_subset_ball` (the file
+  SmallArc.lean in the JordanCurve directory) — a Jordan curve admits a compact preconnected arc
+  missing any given point, whose complement lies in a given ball.
 
 ## Main results
 
-* `TauCeti.IsJordanDomain.isPreconnectedApproachAt`
+* {forward}`TauCeti.IsJordanDomain.isPreconnectedApproachAt`
   — a Jordan domain has preconnected approach regions at every boundary point.
-* `TauCeti.injOn_closedBall_of_isJordanCurve_frontier`
+* {forward}`TauCeti.injOn_closedBall_of_isJordanCurve_frontier`
   — injectivity on the closed disc for the Riemann map, Jordan case.
-* `TauCeti.exists_homeomorph_closedBall_closure_of_isJordanCurve_frontier`
-  — the Riemann map extends to a homeomorphism of the closures;
-  `TauCeti.exists_homeomorph_closedBall_closure_of_isJordanCurve_frontier_of_mem` also sends the
-  centre of the disc to a prescribed point of the domain.
+* {forward}`TauCeti.exists_homeomorph_closedBall_closure_of_isJordanCurve_frontier` — the Riemann
+  map extends to a homeomorphism of the closures;
+  {forward}`TauCeti.exists_homeomorph_closedBall_closure_of_isJordanCurve_frontier_of_mem` also
+  sends the centre of the disc to a prescribed point of the domain.
 
 ## References
 
-* C. Carathéodory, *Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung*,
-  Math. Ann. **73** (1913).
+* C. Carathéodory, _Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung_,
+  Math. Ann. *73* (1913).
 -/
 
 public section
@@ -66,8 +73,9 @@ namespace TauCeti
 
 variable {U : Set ℂ} {a : ℂ}
 
-/-- The connected component, in the complement of a set `F` containing the frontier of
-`U` and the sphere `sphere a r`, of a point of `U ∩ ball a r` stays inside `U ∩ ball a r`. -/
+/-- The connected component, in the complement of a set {lean}`F` containing the frontier of
+{lean}`U` and the sphere {lean}`sphere a r`, of a point of {lean}`U ∩ ball a r` stays inside
+{lean}`U ∩ ball a r`. -/
 private theorem connectedComponentIn_compl_subset_inter_ball {x₀ : ℂ} {r : ℝ}
     (hr : 0 < r) {F : Set ℂ} (hF : frontier U ∪ sphere a r ⊆ F)
     (hx₀U : x₀ ∈ U) (hx₀r : x₀ ∈ ball a r) :
@@ -76,9 +84,10 @@ private theorem connectedComponentIn_compl_subset_inter_ball {x₀ : ℂ} {r : �
     (connectedComponentIn_subset_of_frontier_subset hx₀r fun z hz =>
       hF (Or.inr (by rwa [frontier_ball _ hr.ne'] at hz)))
 
-/-- **Janiszewski step.**  Given an open arc `W` of the boundary through `a`,
-inside `ball a r`, with closed preconnected complement, the trace `U ∩ ball a δ`
-lies in one preconnected subset of `U ∩ ball a r` for some `δ > 0`. -/
+/-- *Janiszewski step.* Given an open arc {lean}`W` of the boundary through {lean}`a`, inside
+{lean}`ball a r`, with closed preconnected complement, the trace
+$`U \cap \operatorname{ball}(a, \delta)` lies in one preconnected subset of {lean}`U ∩ ball a r` for
+some $`\delta > 0`. -/
 private theorem IsJordanDomain.exists_isPreconnected_inter_ball_subset_of_arc
     (hU : IsJordanDomain U) {r : ℝ} (hr : 0 < r) {W : Set ℂ}
     (hWJ : W ⊆ frontier U ∩ ball a r) (haW : a ∈ W)
@@ -123,9 +132,10 @@ private theorem IsJordanDomain.exists_isPreconnected_inter_ball_subset_of_arc
   exact janiszewski isClosed_frontier (isClosed_sphere.union hclosed) hSb
     (isBounded_sphere.union (hSb.subset sdiff_subset)) (hST ▸ hpre) hSsep hTsep
 
-/-- **A Jordan domain is locally connected from within at each point.** For every outer radius
-`ε > 0` there is a smaller radius `δ > 0` and a preconnected subset of `U ∩ ball a ε` that contains
-the trace `U ∩ ball a δ` of the domain on the smaller ball. -/
+/-- *A Jordan domain is locally connected from within at each point.* For every outer radius
+$`\varepsilon > 0` there is a smaller radius $`\delta > 0` and a preconnected subset of
+{lean}`U ∩ ball a ε` that contains the trace $`U \cap \operatorname{ball}(a, \delta)` of the domain
+on the smaller ball. -/
 theorem IsJordanDomain.exists_isPreconnected_inter_ball_subset
     (hU : IsJordanDomain U) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∃ C ⊆ U ∩ ball a ε, IsPreconnected C ∧ U ∩ ball a δ ⊆ C := by
@@ -152,7 +162,7 @@ theorem IsJordanDomain.exists_isPreconnected_inter_ball_subset
   · rw [hcancel]; exact hScompact.isClosed
   · rw [hcancel]; exact hSpre
 
-/-- **A Jordan domain has preconnected approach regions at every point.** -/
+/-- *A Jordan domain has preconnected approach regions at every point.* -/
 theorem IsJordanDomain.isPreconnectedApproachAt
     (hU : IsJordanDomain U) : IsPreconnectedApproachAt U a :=
   isPreconnectedApproachAt_of_forall_exists_isPreconnected_superset
@@ -160,9 +170,9 @@ theorem IsJordanDomain.isPreconnectedApproachAt
 
 variable {f F : ℂ → ℂ} {c : ℂ} {r : ℝ}
 
-/-- **Conformal injectivity on the closed disc when the image is a Jordan
-domain.**  Feeds `IsJordanDomain.isPreconnectedApproachAt` into
-`injOn_closedBall_of_isPreconnected_image_approach`. -/
+/-- *Conformal injectivity on the closed disc when the image is a Jordan
+domain.*  Feeds {name}`IsJordanDomain.isPreconnectedApproachAt` into
+{name}`injOn_closedBall_of_isPreconnected_image_approach`. -/
 theorem IsJordanDomain.injOn_closedBall_of_conformal
     (hfd : DifferentiableOn ℂ f (ball c r))
     (hfi : InjOn f (ball c r))
@@ -173,9 +183,9 @@ theorem IsJordanDomain.injOn_closedBall_of_conformal
   injOn_closedBall_of_isPreconnected_image_approach hfd hfi hFc hFf
     fun _ _ => hJ.isPreconnectedApproachAt
 
-/-- **Boundary injectivity, Jordan case**, in the hypothesis shape of
-`TauCeti.exists_continuousOn_closedBall_eqOn_of_locallyConnectedSpace_frontier` with a Jordan-curve
-boundary. -/
+/-- *Boundary injectivity, Jordan case*, in the hypothesis shape of
+{name}`TauCeti.exists_continuousOn_closedBall_eqOn_of_locallyConnectedSpace_frontier` with a
+Jordan-curve boundary. -/
 theorem injOn_closedBall_of_isJordanCurve_frontier
     (hf : DifferentiableOn ℂ f (ball c r)) (hinj : InjOn f (ball c r))
     (hb : IsBounded (f '' ball c r)) (hJf : IsJordanCurve (frontier (f '' ball c r)))
@@ -192,8 +202,8 @@ theorem injOn_closedBall_of_isJordanCurve_frontier
       isJordanCurve_frontier := hJf }
   exact hJ.injOn_closedBall_of_conformal hf hinj hFc hFf
 
-/-- **The Riemann map of a Jordan domain extends to a homeomorphism of the
-closures**, with the centre of the disc sent to any prescribed point `p` of the domain. -/
+/-- *The Riemann map of a Jordan domain extends to a homeomorphism of the
+closures*, with the centre of the disc sent to any prescribed point {lean}`p` of the domain. -/
 theorem exists_homeomorph_closedBall_closure_of_isJordanCurve_frontier_of_mem {Ω : Set ℂ}
     (hΩo : IsOpen Ω) (hΩc : IsConnected Ω) (hΩb : IsBounded Ω)
     (hΩJ : IsJordanCurve (frontier Ω)) {p : ℂ} (hp : p ∈ Ω) :
@@ -219,8 +229,8 @@ theorem exists_homeomorph_closedBall_closure_of_isJordanCurve_frontier_of_mem {�
   simp only [Homeomorph.trans_apply, Homeomorph.setCongr_apply]
   exact coe_closureHomeomorph_apply isBounded_ball hgc' (fun _ _ => rfl) hgi' _
 
-/-- **The Riemann map of a Jordan domain extends to a homeomorphism of the
-closures.** -/
+/-- *The Riemann map of a Jordan domain extends to a homeomorphism of the
+closures.* -/
 theorem exists_homeomorph_closedBall_closure_of_isJordanCurve_frontier {Ω : Set ℂ}
     (hΩo : IsOpen Ω) (hΩc : IsConnected Ω) (hΩb : IsBounded Ω)
     (hΩJ : IsJordanCurve (frontier Ω)) :

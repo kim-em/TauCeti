@@ -22,7 +22,7 @@ set_option doc.verso true
 For a complex order $`\alpha` and a function $`f : \mathbb{R} \to E` with values in a complex normed
 space, the Weyl integral (the right-sided Liouville fractional integral) is
 
-`I^α_- f(x) = Γ(α)⁻¹ ∫_0^∞ t^(α - 1) f(x + t) dt = Γ(α)⁻¹ ∫_x^∞ (y - x)^(α - 1) f(y) dy`.
+$`I^{\alpha}_{-} f(x) = \Gamma(\alpha)^{-1} \int_0^{\infty} t^{\alpha - 1} f(x + t) dt = \Gamma(\alpha)^{-1} \int_x^{\infty} (y - x)^{\alpha - 1} f(y) dy`.
 
 It is meant for $`0 < \operatorname{Re} \alpha`. Since {name}`Complex.Gamma` vanishes at
 $`0, -1, -2, \ldots`, the operator is the junk value $`0` at those orders, and like every Bochner
@@ -44,7 +44,8 @@ of {name}`Complex.integral_cpow_mul_add_cpow`.
 
 ## Main definitions
 
-* `TauCeti.weylIntegral α f x`: the Weyl integral `I^α_- f(x)` of complex order $`\alpha`.
+* {forward_lean}`TauCeti.weylIntegral α f x`: the Weyl integral $`I^{\alpha}_{-} f(x)`
+  of complex order $`\alpha`.
 
 ## Main results
 
@@ -55,10 +56,11 @@ of {name}`Complex.integral_cpow_mul_add_cpow`.
   {name}`TauCeti.weylFractionalIntegral`.
 * {forward}`TauCeti.ae_integrableOn_weylIntegrand`: if
   $`\int_a^{\infty} \|f(y)\| y^{\operatorname{Re} \alpha - 1} dy < \infty` with $`a \ge 0`, the
-  integral defining `I^α_- f(x)` converges absolutely for almost every $`x > a`.
-* {forward}`TauCeti.weylIntegral_weylIntegral`: the semigroup law `I^α_- I^β_- f = I^(α + β)_- f`.
+  integral defining $`I^{\alpha}_{-} f(x)` converges absolutely for almost every $`x > a`.
+* {forward}`TauCeti.weylIntegral_weylIntegral`: the semigroup law
+  $`I^{\alpha}_{-} I^{\beta}_{-} f = I^{\alpha + \beta}_{-} f`.
 * {forward}`TauCeti.weylIntegral_cpow_neg`: the power pair
-  `I^α_- y^(-μ) = Γ(μ - α) / Γ(μ) x^(α - μ)` for
+  $`I^{\alpha}_{-} y^{-\mu} = \Gamma(\mu - \alpha) / \Gamma(\mu) x^{\alpha - \mu}` for
   $`0 < \operatorname{Re} \alpha < \operatorname{Re} \mu`.
 
 ## References
@@ -83,9 +85,9 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 /-- The *Weyl integral* of complex order {lean}`α`,
-`I^α_- f(x) = Γ(α)⁻¹ ∫_0^∞ t^(α - 1) f(x + t) dt`, the right-sided Liouville fractional integral. It
-is meant for $`0 < \operatorname{Re} \alpha`; see {forward}`TauCeti.ae_integrableOn_weylIntegrand`
-for the convergence of the defining integral. -/
+$`I^{\alpha}_{-} f(x) = \Gamma(\alpha)^{-1} \int_0^{\infty} t^{\alpha - 1} f(x + t) dt`, the
+right-sided Liouville fractional integral. It is meant for $`0 < \operatorname{Re} \alpha`; see
+{forward}`TauCeti.ae_integrableOn_weylIntegrand` for the convergence of the defining integral. -/
 def weylIntegral (α : ℂ) (f : ℝ → E) (x : ℝ) : E :=
   (Gamma α)⁻¹ • ∫ t in Ioi (0 : ℝ), (t : ℂ) ^ (α - 1) • f (x + t)
 
@@ -95,7 +97,7 @@ theorem weylIntegral_def (α : ℂ) (f : ℝ → E) (x : ℝ) :
   (rfl)
 
 /-- The Weyl integral as an integral over $`(x, \infty)`:
-`I^α_- f(x) = Γ(α)⁻¹ ∫_x^∞ (y - x)^(α - 1) f(y) dy`. -/
+$`I^{\alpha}_{-} f(x) = \Gamma(\alpha)^{-1} \int_x^{\infty} (y - x)^{\alpha - 1} f(y) dy`. -/
 theorem weylIntegral_eq_integral_Ioi (α : ℂ) (f : ℝ → E) (x : ℝ) :
     weylIntegral α f x =
       (Gamma α)⁻¹ • ∫ y in Ioi x, ((y - x : ℝ) : ℂ) ^ (α - 1) • f y := by
@@ -103,7 +105,7 @@ theorem weylIntegral_eq_integral_Ioi (α : ℂ) (f : ℝ → E) (x : ℝ) :
   simp only [add_sub_cancel_right, zero_add] at h
   simp only [weylIntegral_def, add_comm x, h]
 
-/-- The integral defining `I^α_- f(x)` converges absolutely exactly when its form over
+/-- The integral defining $`I^{\alpha}_{-} f(x)` converges absolutely exactly when its form over
 $`(x, \infty)` does. -/
 theorem integrableOn_weylIntegrand_iff {α : ℂ} {f : ℝ → E} {x : ℝ} :
     IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ (α - 1) • f (x + t)) (Ioi 0) ↔
@@ -117,50 +119,51 @@ theorem weylIntegral_comp_add_left (α : ℂ) (f : ℝ → E) (x y : ℝ) :
     weylIntegral α (fun t ↦ f (x + t)) y = weylIntegral α f (x + y) := by
   simp only [weylIntegral_def, add_assoc]
 
-/-- `I^α_- f(x)` depends only on the values of {lean}`f` on $`(x, \infty)`. -/
+/-- $`I^{\alpha}_{-} f(x)` depends only on the values of {lean}`f` on $`(x, \infty)`. -/
 theorem weylIntegral_congr {f g : ℝ → E} {x : ℝ} (h : EqOn f g (Ioi x)) (α : ℂ) :
     weylIntegral α f x = weylIntegral α g x := by
   rw [weylIntegral_eq_integral_Ioi, weylIntegral_eq_integral_Ioi]
   congr 1
   exact setIntegral_congr_fun measurableSet_Ioi fun y hy ↦ by simp only [h hy]
 
-/-- `I^α_-` maps the zero function to zero. -/
+/-- $`I^{\alpha}_{-}` maps the zero function to zero. -/
 @[simp]
 theorem weylIntegral_zero (α : ℂ) (x : ℝ) : weylIntegral α (0 : ℝ → E) x = 0 := by
   simp [weylIntegral_def]
 
-/-- `I^α_-` commutes with multiplication by a complex scalar. -/
+/-- $`I^{\alpha}_{-}` commutes with multiplication by a complex scalar. -/
 @[simp]
 theorem weylIntegral_const_smul (α c : ℂ) (f : ℝ → E) (x : ℝ) :
     weylIntegral α (c • f) x = c • weylIntegral α f x := by
   simp only [weylIntegral_def, Pi.smul_apply, smul_comm _ c, integral_smul]
 
-/-- `I^α_-` commutes with negation. -/
+/-- $`I^{\alpha}_{-}` commutes with negation. -/
 @[simp]
 theorem weylIntegral_neg (α : ℂ) (f : ℝ → E) (x : ℝ) :
     weylIntegral α (-f) x = -weylIntegral α f x := by
   simp [weylIntegral_def, integral_neg]
 
-/-- `I^α_-` is additive on functions for which both defining integrals converge. -/
+/-- $`I^{\alpha}_{-}` is additive on functions for which both defining integrals converge. -/
 theorem weylIntegral_add {f g : ℝ → E} {α : ℂ} {x : ℝ}
     (hf : IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ (α - 1) • f (x + t)) (Ioi 0))
     (hg : IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ (α - 1) • g (x + t)) (Ioi 0)) :
     weylIntegral α (f + g) x = weylIntegral α f x + weylIntegral α g x := by
   simp only [weylIntegral_def, Pi.add_apply, smul_add, integral_add hf hg]
 
-/-- `I^α_-` is additive on functions for which both defining integrals converge, so it commutes
-with subtraction on them. -/
+/-- $`I^{\alpha}_{-}` is additive on functions for which both defining integrals converge, so it
+commutes with subtraction on them. -/
 theorem weylIntegral_sub {f g : ℝ → E} {α : ℂ} {x : ℝ}
     (hf : IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ (α - 1) • f (x + t)) (Ioi 0))
     (hg : IntegrableOn (fun t : ℝ ↦ (t : ℂ) ^ (α - 1) • g (x + t)) (Ioi 0)) :
     weylIntegral α (f - g) x = weylIntegral α f x - weylIntegral α g x := by
   simp only [weylIntegral_def, Pi.sub_apply, smul_sub, integral_sub hf hg]
 
-/-- `I^1_- f(x) = ∫_x^∞ f`. -/
+/-- $`I^{1}_{-} f(x) = \int_x^{\infty} f`. -/
 theorem weylIntegral_one (f : ℝ → E) (x : ℝ) : weylIntegral 1 f x = ∫ y in Ioi x, f y := by
   simp [weylIntegral_eq_integral_Ioi]
 
-/-- At real order {lean}`a` the Weyl integral is `TauCeti.weylFractionalIntegral a`. -/
+/-- At real order {lean}`a` the Weyl integral is {name}`TauCeti.weylFractionalIntegral` of order
+$`a`. -/
 theorem weylIntegral_ofReal_eq_weylFractionalIntegral (a : ℝ) (f : ℝ → E) (c : ℝ) :
     weylIntegral (a : ℂ) f c = weylFractionalIntegral a f c := by
   rw [weylIntegral_eq_integral_Ioi, weylFractionalIntegral_def, Gamma_ofReal, ← ofReal_inv,
@@ -318,8 +321,8 @@ private theorem ae_integrableOn_Ioi_sub_cpow_smul (hα : 0 < α.re) {c b : ℝ} 
 
 /-- *Convergence of the Weyl integral.* If $`0 < \operatorname{Re} \alpha`, $`a \ge 0` and
 $`\int_a^{\infty} \|f(y)\| y^{\operatorname{Re} \alpha - 1} dy < \infty`, then for almost every
-$`x > a` the integral $`\int_0^{\infty} t^{\alpha - 1} f(x + t) dt` defining `I^α_- f(x)` converges
-absolutely. -/
+$`x > a` the integral $`\int_0^{\infty} t^{\alpha - 1} f(x + t) dt` defining $`I^{\alpha}_{-} f(x)`
+converges absolutely. -/
 theorem ae_integrableOn_weylIntegrand (hα : 0 < α.re) {a : ℝ} (ha : 0 ≤ a)
     (hf : IntegrableOn (fun y ↦ y ^ (α.re - 1) • f y) (Ioi a)) :
     ∀ᵐ x ∂volume.restrict (Ioi a),
@@ -415,7 +418,7 @@ private theorem integral_semigroupKernel_fst [CompleteSpace E] (α β : ℂ) (g 
 /-- *The semigroup law* of the Weyl integral: for $`0 < \operatorname{Re} \alpha`,
 $`0 < \operatorname{Re} \beta` and {lean}`f` a.e. strongly measurable on $`(x, \infty)` with
 $`\int_0^{\infty} t^{\operatorname{Re} \alpha + \operatorname{Re} \beta - 1} \|f(x + t)\| dt < \infty`,
-`I^α_- (I^β_- f)(x) = I^(α + β)_- f(x)`. -/
+$`I^{\alpha}_{-} (I^{\beta}_{-} f)(x) = I^{\alpha + \beta}_{-} f(x)`. -/
 theorem weylIntegral_weylIntegral (hα : 0 < α.re) (hβ : 0 < β.re) {x : ℝ} {f : ℝ → E}
     (hm : AEStronglyMeasurable f (volume.restrict (Ioi x)))
     (hf : IntegrableOn (fun t ↦ t ^ (α.re + β.re - 1) * ‖f (x + t)‖) (Ioi 0)) :
@@ -460,7 +463,8 @@ theorem weylIntegral_weylIntegral (hα : 0 < α.re) (hβ : 0 < β.re) {x : ℝ} 
 
 end Semigroup
 
-/-- The *power pair* `I^α_- y^(-μ) = Γ(μ - α) / Γ(μ) x^(α - μ)` for
+/-- The *power pair*
+$`I^{\alpha}_{-} y^{-\mu} = \Gamma(\mu - \alpha) / \Gamma(\mu) x^{\alpha - \mu}` for
 $`0 < \operatorname{Re} \alpha < \operatorname{Re} \mu` and $`x \ge 0`. At $`x = 0` both sides are
 $`0`: the defining integral of $`t^{\alpha - 1 - \mu}` diverges, and $`0^{\alpha - \mu} = 0`. -/
 theorem weylIntegral_cpow_neg {α μ : ℂ} (hα : 0 < α.re) (hαμ : α.re < μ.re) {x : ℝ}

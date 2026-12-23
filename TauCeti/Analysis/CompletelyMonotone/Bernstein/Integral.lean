@@ -7,37 +7,42 @@ module
 
 public import TauCeti.Analysis.CompletelyMonotone.Bernstein.Basic
 public import TauCeti.Analysis.Calculus.HalfLinePrimitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitives of completely monotone functions are Bernstein functions
 
-This file establishes one direction of the standard correspondence between completely monotone
-and Bernstein functions. If `f` is completely monotone on `(0, ∞)` and continuous on `[0, ∞)`,
-then
+This file establishes one direction of the standard correspondence between completely monotone and
+Bernstein functions. If $`f` is completely monotone on $`(0, \infty)` and continuous on
+$`[0, \infty)`, then
 
-`t ↦ ∫ x in 0..t, f x` for `t ≥ 0`
+$`t \mapsto \int_0^t f(x)\,dx` for $`t \ge 0`
 
-is a Bernstein function. Its derivative on `(0, ∞)` is `f`, so complete monotonicity of the
-derivative is inherited directly from `f`.
+is a Bernstein function. Its derivative on $`(0, \infty)` is $`f`, so complete monotonicity of the
+derivative is inherited directly from $`f`.
 
-The primitive is packaged as `TauCeti.halfLinePrimitive` (in
-`TauCeti.Analysis.Calculus.HalfLinePrimitive`), which integrates `f (max x 0)` so that the
-function is defined on all of `ℝ`; on `[0, ∞)` this agrees with `∫₀ᵗ f` by
-`TauCeti.halfLinePrimitive_eq_integral_of_nonneg`.
+The primitive is packaged as {name}`TauCeti.halfLinePrimitive` (in
+{module}`TauCeti.Analysis.Calculus.HalfLinePrimitive`), which integrates $`f(\max(x, 0))` so that
+the function is defined on all of $`\mathbb{R}`; on $`[0, \infty)` this agrees with $`\int_0^t f` by
+{name}`TauCeti.halfLinePrimitive_eq_integral_of_nonneg`.
 
 ## Main declarations
 
-* `TauCeti.IsCompletelyMonotoneOnIoi.isBernsteinFunction_halfLinePrimitive`: the primitive of a
-  function that is completely monotone on `(0, ∞)` and continuous on `[0, ∞)` is Bernstein.
-* `TauCeti.IsCompletelyMonotoneOnIoi.isBernsteinFunction_integral`: the same statement written
-  directly in terms of `∫ x in 0..t, f x`.
-* `TauCeti.IsCompletelyMonotone.isBernsteinFunction_halfLinePrimitive`,
-  `TauCeti.IsCompletelyMonotone.isBernsteinFunction_integral`: the corresponding statements for
-  the closed-half-line predicate `IsCompletelyMonotone`.
+* {forward}`TauCeti.IsCompletelyMonotoneOnIoi.isBernsteinFunction_halfLinePrimitive`: the primitive
+  of a function that is completely monotone on $`(0, \infty)` and continuous on $`[0, \infty)` is
+  Bernstein.
+* {forward}`TauCeti.IsCompletelyMonotoneOnIoi.isBernsteinFunction_integral`: the same statement
+  written directly in terms of $`\int_0^t f(x)\,dx`.
+* {forward}`TauCeti.IsCompletelyMonotone.isBernsteinFunction_halfLinePrimitive`,
+  {forward}`TauCeti.IsCompletelyMonotone.isBernsteinFunction_integral`: the corresponding statements
+  for the closed-half-line predicate
+  {forward_lean (ns := TauCeti.IsCompletelyMonotone)}`IsCompletelyMonotone`.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_
   (de Gruyter, 2nd ed. 2012), Chapter 3.
 -/
 
@@ -52,8 +57,8 @@ variable {f : ℝ → ℝ} {t : ℝ}
 
 namespace IsCompletelyMonotoneOnIoi
 
-/-- The primitive on `[0, ∞)` of a function that is completely monotone on `(0, ∞)` and
-continuous on `[0, ∞)` is a Bernstein function. -/
+/-- The primitive on $`[0, \infty)` of a function that is completely monotone on $`(0, \infty)` and
+continuous on $`[0, \infty)` is a Bernstein function. -/
 theorem isBernsteinFunction_halfLinePrimitive (hf : IsCompletelyMonotoneOnIoi f)
     (hcont : ContinuousOn f (Ici 0)) : IsBernsteinFunction (halfLinePrimitive f) := by
   have hloc : MeasureTheory.LocallyIntegrableOn f (Ici 0) :=
@@ -74,8 +79,8 @@ theorem isBernsteinFunction_halfLinePrimitive (hf : IsCompletelyMonotoneOnIoi f)
       hf.nonneg_of_continuousWithinAt (hcont 0 self_mem_Ici) (le_max_right x 0)
   · exact hf.congr hderiv
 
-/-- The primitive `t ↦ ∫₀ᵗ f` of a function that is completely monotone on `(0, ∞)` and
-continuous on `[0, ∞)` is a Bernstein function. -/
+/-- The primitive $`t \mapsto \int_0^t f` of a function that is completely monotone on
+$`(0, \infty)` and continuous on $`[0, \infty)` is a Bernstein function. -/
 theorem isBernsteinFunction_integral (hf : IsCompletelyMonotoneOnIoi f)
     (hcont : ContinuousOn f (Ici 0)) :
     IsBernsteinFunction fun t ↦ ∫ x in (0 : ℝ)..t, f x :=
@@ -86,12 +91,13 @@ end IsCompletelyMonotoneOnIoi
 
 namespace IsCompletelyMonotone
 
-/-- The primitive on `[0, ∞)` of a completely monotone function is a Bernstein function. -/
+/-- The primitive on $`[0, \infty)` of a completely monotone function is a Bernstein function. -/
 theorem isBernsteinFunction_halfLinePrimitive (hf : IsCompletelyMonotone f) :
     IsBernsteinFunction (halfLinePrimitive f) :=
   hf.isCompletelyMonotoneOnIoi.isBernsteinFunction_halfLinePrimitive hf.contDiffOn.continuousOn
 
-/-- The primitive `t ↦ ∫₀ᵗ f` of a completely monotone function is a Bernstein function. -/
+/-- The primitive $`t \mapsto \int_0^t f` of a completely monotone function is a Bernstein function.
+-/
 theorem isBernsteinFunction_integral (hf : IsCompletelyMonotone f) :
     IsBernsteinFunction fun t ↦ ∫ x in (0 : ℝ)..t, f x :=
   hf.isCompletelyMonotoneOnIoi.isBernsteinFunction_integral hf.contDiffOn.continuousOn

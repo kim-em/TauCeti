@@ -12,38 +12,43 @@ import TauCeti.Analysis.Complex.Conformal.Caratheodory
 import TauCeti.Analysis.Complex.Conformal.Inverse.Function
 import TauCeti.Analysis.Complex.Conformal.RiemannMapping.Uniqueness
 import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary correspondence of two conformal maps onto a Jordan domain
 
-Let `f` and `g` be holomorphic bijections of the upper half-plane onto the same bounded domain `U`
-whose frontier is a Jordan curve. Pair a real point `x` with a real point `y` when `f` at `x` and
-`g` at `y` have the same boundary limit. Then `g⁻¹ ∘ f` is an automorphism of the upper
-half-plane. Its boundary action is naturally defined on the extended real line, where a real
+Let $`f` and $`g` be holomorphic bijections of the upper half-plane onto the same bounded domain
+$`U` whose frontier is a Jordan curve. Pair a real point $`x` with a real point $`y` when $`f` at
+$`x` and $`g` at $`y` have the same boundary limit. Then $`g^{-1} \circ f` is an automorphism of the
+upper half-plane. Its boundary action is naturally defined on the extended real line, where a real
 Möbius transformation may send a finite point to infinity. In the Cayley coordinate
-`z ↦ (z - i) / (z + i)` it is a standard disc automorphism `w ↦ u * (w - c) / (1 - conj c * w)`.
+$`z \mapsto (z - i) / (z + i)` it is a standard disc automorphism
+$`w \mapsto u \cdot (w - c) / (1 - \overline{c} \cdot w)`.
 
 Two consequences are recorded. Paired points have equal cross-ratios
-`(x₁ - x₃) * (x₂ - x₄) / ((x₁ - x₄) * (x₂ - x₃))`. Three pairs `x ↦ x` force the Möbius map
-to be the identity, so if `f` and `g` have the same boundary limits at three distinct real points
-then `f = g`. This is the three-point normalization of conformal maps onto a Jordan domain.
-Distinct real points also have distinct boundary limits. For Schwarz--Christoffel maps these
-facts say that the prevertices of a polygon are determined up to a real Möbius transformation.
+$`(x_1 - x_3) \cdot (x_2 - x_4) / ((x_1 - x_4) \cdot (x_2 - x_3))`. Three pairs $`x \mapsto x` force
+the Möbius map to be the identity, so if $`f` and $`g` have the same boundary limits at three
+distinct real points then $`f = g`. This is the three-point normalization of conformal maps onto a
+Jordan domain. Distinct real points also have distinct boundary limits. For Schwarz--Christoffel
+maps these facts say that the prevertices of a polygon are determined up to a real Möbius
+transformation.
 
 ## Main results
 
-* `TauCeti.exists_sub_I_div_add_I_eq_unitDiscStandardAutomorphismFormula_of_tendsto` -- in Cayley
-  coordinates, the boundary correspondence is a disc automorphism.
-* `TauCeti.crossRatio_eq_of_tendsto_of_bijOn_upperHalfPlaneSet` -- the boundary correspondence
-  preserves cross-ratios.
-* `TauCeti.eqOn_upperHalfPlaneSet_of_tendsto_of_bijOn` -- two conformal maps onto a Jordan domain
-  with the same boundary limits at three distinct real points coincide.
-* `TauCeti.eq_of_tendsto_of_bijOn_upperHalfPlaneSet` -- a conformal map onto a Jordan domain has
-  distinct boundary limits at distinct real points.
+* {forward}`TauCeti.exists_sub_I_div_add_I_eq_unitDiscStandardAutomorphismFormula_of_tendsto` -- in
+  Cayley coordinates, the boundary correspondence is a disc automorphism.
+* {forward}`TauCeti.crossRatio_eq_of_tendsto_of_bijOn_upperHalfPlaneSet` -- the boundary
+  correspondence preserves cross-ratios.
+* {forward}`TauCeti.eqOn_upperHalfPlaneSet_of_tendsto_of_bijOn` -- two conformal maps onto a Jordan
+  domain with the same boundary limits at three distinct real points coincide.
+* {forward}`TauCeti.eq_of_tendsto_of_bijOn_upperHalfPlaneSet` -- a conformal map onto a Jordan
+  domain has distinct boundary limits at distinct real points.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Sections 1--2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Sections 1--2.
 * C. Carathéodory, Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung,
   Math. Ann. 73 (1913).
 -/
@@ -57,10 +62,10 @@ namespace TauCeti
 
 /-! ### Transport to the disc -/
 
-/-- **The two maps in a common disc picture.** Let `f` and `g` be holomorphic bijections of the
-upper half-plane onto a bounded Jordan domain `U`. Then `g` is `G` after the Cayley transform `C`,
-for some `G` continuous and injective on the closed unit disc, and `f` is `G ∘ M ∘ C` for a standard
-disc automorphism `M`. -/
+/-- *The two maps in a common disc picture.* Let {lean}`f` and {lean}`g` be holomorphic bijections
+of the upper half-plane onto a bounded Jordan domain {lean}`U`. Then {lean}`g` is $`G` after the
+Cayley transform $`C`, for some $`G` continuous and injective on the closed unit disc, and {lean}`f`
+is $`G \circ M \circ C` for a standard disc automorphism $`M`. -/
 private theorem exists_disc_factorization {U : Set ℂ} (hUb : IsBounded U)
     (hUJ : IsJordanCurve (frontier U)) {f g : ℂ → ℂ}
     (hf : DifferentiableOn ℂ f upperHalfPlaneSet) (hg : DifferentiableOn ℂ g upperHalfPlaneSet)
@@ -126,9 +131,9 @@ private theorem exists_disc_factorization {U : Set ℂ} (hUb : IsBounded U)
     rw [hGF (invFunOn_mem hy'), invFunOn_eq hy']
     simp only [comp_apply, hKC z hz]
 
-/-- In the disc picture of `exists_disc_factorization`, if `f` at `x` and `g` at `y` have the same
-limit along the upper half-plane, then the disc automorphism carries the Cayley transform of `x` to
-that of `y`. -/
+/-- In the disc picture of {name}`exists_disc_factorization`, if {lean}`f` at {lean}`x` and
+{lean}`g` at {lean}`y` have the same limit along the upper half-plane, then the disc automorphism
+carries the Cayley transform of {lean}`x` to that of {lean}`y`. -/
 private theorem sub_I_div_add_I_eq_of_factorization {u : Circle} {c : Complex.UnitDisc}
     {G f g : ℂ → ℂ} (hGc : ContinuousOn G (closedBall 0 1)) (hGi : InjOn G (closedBall 0 1))
     (hg' : ∀ z ∈ upperHalfPlaneSet, g z = G ((z - I) / (z + I)))
@@ -157,12 +162,12 @@ private theorem sub_I_div_add_I_eq_of_factorization {u : Circle} {c : Complex.Un
 
 /-! ### The boundary correspondence -/
 
-/-- **The boundary correspondence of two conformal maps is a Möbius transformation.** Let `f` and
-`g` be holomorphic bijections of the upper half-plane onto a bounded domain `U` whose frontier is a
-Jordan curve. There are `u` on the unit circle and `c` in the unit disc such that whenever `f` at
-the real point `x` and `g` at the real point `y` have the same limit along the upper half-plane,
-the Cayley transforms of `x` and `y` are related by the standard disc automorphism
-`w ↦ u * (w - c) / (1 - conj c * w)`. -/
+/-- *The boundary correspondence of two conformal maps is a Möbius transformation.* Let {lean}`f`
+and {lean}`g` be holomorphic bijections of the upper half-plane onto a bounded domain {lean}`U`
+whose frontier is a Jordan curve. There are $`u` on the unit circle and $`c` in the unit disc such
+that whenever {lean}`f` at the real point $`x` and {lean}`g` at the real point $`y` have the same
+limit along the upper half-plane, the Cayley transforms of $`x` and $`y` are related by the standard
+disc automorphism $`w \mapsto u \cdot (w - c) / (1 - \overline{c} \cdot w)`. -/
 theorem exists_sub_I_div_add_I_eq_unitDiscStandardAutomorphismFormula_of_tendsto {U : Set ℂ}
     (hUb : IsBounded U) (hUJ : IsJordanCurve (frontier U)) {f g : ℂ → ℂ}
     (hf : DifferentiableOn ℂ f upperHalfPlaneSet) (hg : DifferentiableOn ℂ g upperHalfPlaneSet)
@@ -176,11 +181,11 @@ theorem exists_sub_I_div_add_I_eq_unitDiscStandardAutomorphismFormula_of_tendsto
   obtain ⟨u, c, G, hGc, hGi, hg', hf'⟩ := exists_disc_factorization hUb hUJ hf hg hfU hgU
   exact ⟨u, c, fun x y w hx hy => sub_I_div_add_I_eq_of_factorization hGc hGi hg' hf' hx hy⟩
 
-/-- **The boundary correspondence of two conformal maps preserves cross-ratios.** Let `f` and `g`
-be holomorphic bijections of the upper half-plane onto a bounded domain `U` whose frontier is a
-Jordan curve. If `f` at `x i` and `g` at `y i` have the same limit `w i` along the upper
-half-plane for every index `i`, then the families `x` and `y` of real points have the same
-cross-ratios. -/
+/-- *The boundary correspondence of two conformal maps preserves cross-ratios.* Let {lean}`f` and
+{lean}`g` be holomorphic bijections of the upper half-plane onto a bounded domain {lean}`U` whose
+frontier is a Jordan curve. If {lean}`f` at {lean}`x i` and {lean}`g` at {lean}`y i` have the same
+limit {lean}`w i` along the upper half-plane for every index {lean}`i`, then the families {lean}`x`
+and {lean}`y` of real points have the same cross-ratios. -/
 theorem crossRatio_eq_of_tendsto_of_bijOn_upperHalfPlaneSet {U : Set ℂ} (hUb : IsBounded U)
     (hUJ : IsJordanCurve (frontier U)) {f g : ℂ → ℂ}
     (hf : DifferentiableOn ℂ f upperHalfPlaneSet) (hg : DifferentiableOn ℂ g upperHalfPlaneSet)
@@ -217,8 +222,8 @@ theorem crossRatio_eq_of_tendsto_of_bijOn_upperHalfPlaneSet {U : Set ℂ} (hUb :
   rw [← hC, ← hC, hm i, hm j, hm k, hm l]
   exact hM
 
-/-- **Three-point normalization of conformal maps onto a Jordan domain.** Two holomorphic
-bijections `f` and `g` of the upper half-plane onto a bounded domain whose frontier is a Jordan
+/-- *Three-point normalization of conformal maps onto a Jordan domain.* Two holomorphic bijections
+{lean}`f` and {lean}`g` of the upper half-plane onto a bounded domain whose frontier is a Jordan
 curve coincide on the upper half-plane as soon as, at each of three distinct real points, they have
 the same limit along the upper half-plane. -/
 theorem eqOn_upperHalfPlaneSet_of_tendsto_of_bijOn {U : Set ℂ} (hUb : IsBounded U)
@@ -250,7 +255,7 @@ theorem eqOn_upperHalfPlaneSet_of_tendsto_of_bijOn {U : Set ℂ} (hUb : IsBounde
   rw [(hf' z hz).2, hg' z hz, hc, hu]
   simp
 
-/-- **Distinct real points have distinct boundary limits.** If a holomorphic bijection of the upper
+/-- *Distinct real points have distinct boundary limits.* If a holomorphic bijection of the upper
 half-plane onto a bounded domain whose frontier is a Jordan curve has the same limit along the
 upper half-plane at two real points, then these points are equal. -/
 theorem eq_of_tendsto_of_bijOn_upperHalfPlaneSet {U : Set ℂ} (hUb : IsBounded U)

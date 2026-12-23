@@ -8,39 +8,43 @@ module
 public import TauCeti.Analysis.Complex.CauchyRiemann.Weak
 public import TauCeti.Analysis.Complex.PowSubstitution
 import TauCeti.Analysis.Sobolev.WeakDeriv.Removable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak Cauchy–Riemann solutions across a branch point
 
-Let `w : ℂ → V` read, after the substitution `y = x + zᵈ`, as a `C¹` map of `z`: `w (x + zᵈ) = U z`
-on a disc `B(0, ρ')`. Such a `w` is continuous at the branch point `x`
-(`TauCeti.continuousAt_of_forall_add_pow_eq`) and differentiable off it
-(`TauCeti.differentiableAt_of_forall_add_pow_eq`), and its derivative has the singularity
-`‖dw(y)‖ ≤ C ‖y - x‖ ^ (1 / d - 1)` of the branches through a power substitution
-(`TauCeti.norm_fderiv_add_pow_eq_mul_rpow`), which is `Lᵖ` near `x` for the exponent
-`p = 2 + 2 / d > 2` (`TauCeti.memLp_fderiv_ball_of_forall_add_pow_eq`). This file shows that a
-weak solution of the nonlinear Cauchy–Riemann equation `∂ₛw + J(z, w) ∂ₜw = η(z, w)` on the
-punctured disc `B(x, ρᵈ) \ {x}`, for `ρ < ρ'`, is then a weak solution on the whole disc
-`B(x, ρᵈ)`, with the exponent `2 + 2 / d`
-(`TauCeti.isWeakCauchyRiemannOn_ball_of_forall_add_pow_eq`): the point `x` carries no part of the
-weak derivative (`TauCeti.hasWeakFDerivOn_of_hasFDerivAt_off_countable`).
+Let $`w : \mathbb{C} \to V` read, after the substitution $`y = x + z^d`, as a $`C^1` map of $`z`:
+$`w (x + z^d) = U z` on a disc $`B(0, \rho')`. Such a $`w` is continuous at the branch point $`x`
+({name}`TauCeti.continuousAt_of_forall_add_pow_eq`) and differentiable off it
+({name}`TauCeti.differentiableAt_of_forall_add_pow_eq`), and its derivative has the singularity
+$`\|dw(y)\| \le C \|y - x\|^{1 / d - 1}` of the branches through a power substitution
+({name}`TauCeti.norm_fderiv_add_pow_eq_mul_rpow`), which is $`L^p` near $`x` for the exponent
+$`p = 2 + 2 / d > 2` ({name}`TauCeti.memLp_fderiv_ball_of_forall_add_pow_eq`). This file shows that
+a weak solution of the nonlinear Cauchy–Riemann equation
+$`\partial_s w + J(z, w) \partial_t w = \eta(z, w)` on the punctured disc
+$`B(x, \rho^d) \setminus \{x\}`, for $`\rho < \rho'`, is then a weak solution on the whole disc
+$`B(x, \rho^d)`, with the exponent $`2 + 2 / d`
+({forward}`TauCeti.isWeakCauchyRiemannOn_ball_of_forall_add_pow_eq`): the point $`x` carries no part
+of the weak derivative ({name}`TauCeti.hasWeakFDerivOn_of_hasFDerivAt_off_countable`).
 
-Since `p > 2`, interior elliptic regularity then makes `w` as regular as `J` and `η`
-(`TauCeti.contDiffOn_ball_and_fderiv_apply_one_add_eq_of_isWeakCauchyRiemannOn`). This is how a
-pseudoholomorphic curve `v` with `u = v ∘ π`, for a smooth curve `u` and a branched cover `π` of
-local degree `d`, extends across a branch value of `π`: in a chart in which `π` reads as
-`z ↦ zᵈ`, the coordinate expression of `v` is such a `w`. No energy bound is needed, unlike for
-the removal of an arbitrary finite-energy puncture
-(`TauCeti.SymplecticForm.exists_isWeakCauchyRiemannOn_update_of_finite_energy`).
+Since $`p > 2`, interior elliptic regularity then makes $`w` as regular as $`J` and $`\eta`
+({name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.Weak.Puncture")}`TauCeti.contDiffOn_ball_and_fderiv_apply_one_add_eq_of_isWeakCauchyRiemannOn`).
+This is how a pseudoholomorphic curve $`v` with $`u = v \circ \pi`, for a smooth curve $`u` and a
+branched cover $`\pi` of local degree $`d`, extends across a branch value of $`\pi`: in a chart in
+which $`\pi` reads as $`z \mapsto z^d`, the coordinate expression of $`v` is such a $`w`. No energy
+bound is needed, unlike for the removal of an arbitrary finite-energy puncture
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.WeakDerivative")}`TauCeti.SymplecticForm.exists_isWeakCauchyRiemannOn_update_of_finite_energy`).
 
 ## Main results
 
-* `TauCeti.isWeakCauchyRiemannOn_ball_of_forall_add_pow_eq`: a weak solution off the branch point
-  is a weak solution across it, with the exponent `2 + 2 / d`.
+* {forward}`TauCeti.isWeakCauchyRiemannOn_ball_of_forall_add_pow_eq`: a weak solution off the branch
+  point is a weak solution across it, with the exponent $`2 + 2 / d`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Proposition
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Proposition
   2.5.1 and its proof (the simple curve underlying a closed pseudoholomorphic curve).
 -/
 
@@ -54,10 +58,11 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {J : ℂ → V → V →L[ℝ] V} {η : ℂ → V → V} {w U : ℂ → V} {x : ℂ} {d : ℕ} {ρ ρ' : ℝ}
 
-/-- **A weak solution off a branch point is a weak solution across it.** Let `d ≠ 0` and
-`0 < ρ < ρ'`, and let `w (x + zᵈ) = U z` on the disc `B(0, ρ')`, for a map `U` of class `C¹` there.
-If `w` solves `∂ₛw + J(z, w) ∂ₜw = η(z, w)` weakly on the punctured disc `B(x, ρᵈ) \ {x}`, for some
-exponent, then it solves it weakly on the whole disc `B(x, ρᵈ)`, with the exponent `2 + 2 / d`. -/
+/-- *A weak solution off a branch point is a weak solution across it.* Let $`d \ne 0` and
+$`0 < \rho < \rho'`, and let $`w (x + z^d) = U z` on the disc $`B(0, \rho')`, for a map {lean}`U` of
+class $`C^1` there. If {lean}`w` solves $`\partial_s w + J(z, w) \partial_t w = \eta(z, w)` weakly
+on the punctured disc $`B(x, \rho^d) \setminus \{x\}`, for some exponent, then it solves it weakly
+on the whole disc $`B(x, \rho^d)`, with the exponent $`2 + 2 / d`. -/
 theorem isWeakCauchyRiemannOn_ball_of_forall_add_pow_eq [FiniteDimensional ℝ V] {q : ENNReal}
     (hd : d ≠ 0) (hρ : 0 < ρ) (hρρ' : ρ < ρ') (hU : ContDiffOn ℝ 1 U (ball 0 ρ'))
     (hw : ∀ z ∈ ball 0 ρ', w (x + z ^ d) = U z)

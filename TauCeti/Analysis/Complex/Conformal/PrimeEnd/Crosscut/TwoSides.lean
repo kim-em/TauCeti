@@ -10,15 +10,18 @@ import Mathlib.LinearAlgebra.Complex.FiniteDimensional
 import Mathlib.Topology.Compactification.OnePoint.Sphere
 import TauCeti.AlgebraicTopology.Singular.PuncturedSphereCover
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A crosscut has at most two sides
 
-If `γ` is a crosscut of a connected open set `U ⊆ ℂ`, then `U \ range γ` has at most two
-connected components. With the existence half `Path.IsCrosscut.not_isPreconnected_sdiff_range`,
-this shows that a crosscut of a simply connected domain cuts it into exactly two components, its
-two sides. Every point off the crosscut lies on one of the two sides, which is what the nesting
-condition of a prime-end chain compares.
+If $`\gamma` is a crosscut of a connected open set $`U \subseteq \mathbb{C}`, then
+{forward_lean}`U \ Set.range γ` has at most two connected components. With the existence half
+{name}`Path.IsCrosscut.not_isPreconnected_sdiff_range`, this shows that a crosscut of a simply
+connected domain cuts it into exactly two components, its two sides. Every point off the crosscut
+lies on one of the two sides, which is what the nesting condition of a prime-end chain compares.
 
 Simple connectivity is not needed for the upper bound: a radial segment across an annulus is a
 crosscut that leaves the annulus connected.
@@ -26,27 +29,29 @@ crosscut that leaves the annulus connected.
 ## The argument
 
 Move to the Riemann sphere through Mathlib's stereographic homeomorphism
-`onePointEquivSphereOfFinrankEq : OnePoint ℂ ≃ₜ S²`. There the image `A` of `U` and the complement
-`B` of the closed crosscut are open and path-connected: the complement of an arc in `S²` has
-vanishing reduced homology (`TauCeti.isZero_reducedSingularHomologyFunctor_sphere_compl_range_cube`,
-Hatcher, Proposition 2B.1(a)). The crosscut meets the complement of `U` exactly in its two
-endpoints, so `A ∪ B` is the sphere with these two points removed, and `A ∩ B` is the image of
-`U \ range γ`. By `TauCeti.enatCard_zerothHomotopy_inter_le_two`, which rests on the
-Mayer–Vietoris sequence, `A ∩ B` has at most two path components.
+{name}`onePointEquivSphereOfFinrankEq`, here of type
+{lean}`OnePoint ℂ ≃ₜ Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1`. There the image $`A` of $`U`
+and the complement $`B` of the closed crosscut are open and path-connected: the complement of an arc in $`S^2` has
+vanishing reduced homology
+({name}`TauCeti.isZero_reducedSingularHomologyFunctor_sphere_compl_range_cube`, Hatcher, Proposition
+2B.1(a)). The crosscut meets the complement of $`U` exactly in its two endpoints, so $`A \cup B` is
+the sphere with these two points removed, and $`A \cap B` is the image of
+{forward_lean}`U \ Set.range γ`. By {name}`TauCeti.enatCard_zerothHomotopy_inter_le_two`, which
+rests on the Mayer–Vietoris sequence, $`A \cap B` has at most two path components.
 
 ## Main results
 
-* `Path.IsCrosscut.enatCard_connectedComponents_sdiff_range_le_two` — a crosscut of a connected open
-  set cuts it into at most two components.
-* `Path.IsCrosscut.connectedComponentIn_eq_or_eq_of_separatesIn` — if a crosscut separates `z`
-  from `w`, every point off the crosscut lies in the component of `z` or in that of `w`.
-* `Path.IsCrosscut.natCard_connectedComponents_sdiff_range_eq_two` — a crosscut of a simply
+* {forward}`Path.IsCrosscut.enatCard_connectedComponents_sdiff_range_le_two` — a crosscut of a
+  connected open set cuts it into at most two components.
+* {forward}`Path.IsCrosscut.connectedComponentIn_eq_or_eq_of_separatesIn` — if a crosscut separates
+  $`z` from $`w`, every point off the crosscut lies in the component of $`z` or in that of $`w`.
+* {forward}`Path.IsCrosscut.natCard_connectedComponents_sdiff_range_eq_two` — a crosscut of a simply
   connected open set cuts it into exactly two components.
 
 ## References
 
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Chapter 2.
-* A. Hatcher, *Algebraic Topology*, Section 2.2 and Proposition 2B.1.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Chapter 2.
+* A. Hatcher, _Algebraic Topology_, Section 2.2 and Proposition 2B.1.
 -/
 
 public section
@@ -58,8 +63,8 @@ namespace Path
 
 variable {x y : ℂ} {γ : Path x y} {U : Set ℂ}
 
-/-- **A crosscut has at most two sides.** If `γ` is a crosscut of a preconnected open set
-`U ⊆ ℂ`, then `U \ range γ` has at most two connected components. -/
+/-- *A crosscut has at most two sides.* If {lean}`γ` is a crosscut of a preconnected open set
+$`U \subseteq \mathbb{C}`, then {lean}`U \ range γ` has at most two connected components. -/
 theorem IsCrosscut.enatCard_connectedComponents_sdiff_range_le_two (hγ : IsCrosscut γ U)
     (hUo : IsOpen U) (hUc : IsPreconnected U) :
     ENat.card (ConnectedComponents ↥(U \ range γ)) ≤ 2 := by
@@ -109,9 +114,9 @@ theorem IsCrosscut.enatCard_connectedComponents_sdiff_range_le_two (hγ : IsCros
     (ZerothHomotopy.toConnectedComponents_surjective (X := ↥(ι '' (U \ range γ)))))
   exact h₁.trans (h₂.trans hle)
 
-/-- **Every point off a crosscut lies on one of its two sides.** If a crosscut `γ` of a
-preconnected open set `U ⊆ ℂ` separates `z` from `w`, then each point of `U \ range γ` lies in the
-connected component of `z` or in that of `w`. -/
+/-- *Every point off a crosscut lies on one of its two sides.* If a crosscut {lean}`γ` of a
+preconnected open set $`U \subseteq \mathbb{C}` separates {lean}`z` from {lean}`w`, then each point
+of {lean}`U \ range γ` lies in the connected component of {lean}`z` or in that of {lean}`w`. -/
 theorem IsCrosscut.connectedComponentIn_eq_or_eq_of_separatesIn (hγ : IsCrosscut γ U)
     (hUo : IsOpen U) (hUc : IsPreconnected U) {z w v : ℂ} (hzw : γ.SeparatesIn U z w)
     (hv : v ∈ U \ range γ) :
@@ -132,8 +137,9 @@ theorem IsCrosscut.connectedComponentIn_eq_or_eq_of_separatesIn (hγ : IsCrosscu
   simp only [ENat.card_eq_coe_fintype_card, Fintype.card_fin] at this
   exact absurd this (by decide)
 
-/-- **A crosscut of a simply connected domain has exactly two sides.** If `γ` is a crosscut of a
-simply connected open set `U ⊆ ℂ`, then `U \ range γ` has exactly two connected components. -/
+/-- *A crosscut of a simply connected domain has exactly two sides.* If {lean}`γ` is a crosscut of a
+simply connected open set $`U \subseteq \mathbb{C}`, then {lean}`U \ range γ` has exactly two
+connected components. -/
 theorem IsCrosscut.natCard_connectedComponents_sdiff_range_eq_two (hγ : IsCrosscut γ U)
     (hUo : IsOpen U) (hUs : IsSimplyConnected U) :
     Nat.card (ConnectedComponents ↥(U \ range γ)) = 2 := by

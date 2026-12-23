@@ -32,9 +32,10 @@ a radial function $`F` on the real hyperbolic space $`\mathbb{H}^{m+1}` is a mul
 $`W^{m/2} G` read at $`u = \operatorname{cosh}(s)`, and in the same way the Abel transform of the
 Jacobi analysis with parameters $`(\alpha, -1/2)` is a multiple of $`W^{\alpha + 1/2} G`. Inverting
 $`W^a` inverts those transforms. Riemann–Liouville's fractional integral
-{name}`TauCeti.fractionalIntegral` is taken from the base point $`0` instead; for $`g` vanishing to the
-right of $`M` the two are related by the reflection $`w \mapsto M - w`, which depends on the choice
-of $`M`, so $`W^a` gets its own definition here.
+{name (scope := "TauCeti.Analysis.MellinTransform.FractionalIntegral")}`TauCeti.fractionalIntegral`
+is taken from the base point $`0` instead; for $`g` vanishing to the right of $`M` the two are
+related by the reflection $`w \mapsto M - w`, which depends on the choice of $`M`, so $`W^a` gets
+its own definition here.
 
 This file develops $`W^a` on the functions continuous on $`[c_0, \infty)` that vanish to the right
 of some $`M`. Such a function is integrated against the kernel only over $`(c, \infty)`, so
@@ -47,7 +48,8 @@ $`W^a` is a bijection of the smooth functions on $`[c_0, \infty)` that vanish to
 
 ## Main definitions
 
-* {forward}`TauCeti.weylFractionalIntegral` applied to $`a`, $`g` and $`c`: the Weyl fractional integral $`W^a g(c)`.
+* {forward}`TauCeti.weylFractionalIntegral` applied to $`a`, $`g` and $`c`: the Weyl fractional
+  integral $`W^a g(c)`.
 
 ## Main results
 

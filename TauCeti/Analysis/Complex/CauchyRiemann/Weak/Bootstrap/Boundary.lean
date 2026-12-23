@@ -22,66 +22,74 @@ import TauCeti.Analysis.Sobolev.Local.Locality
 import TauCeti.Analysis.Sobolev.Local.Morrey.HalfDisc
 import TauCeti.Analysis.InnerProductSpace.LinearIsometry
 import TauCeti.Data.ENNReal.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elliptic bootstrapping at a totally real boundary
 
-Let `Ω ⊆ ℂ` be open, write `z = s + i t` and `H = Ω ∩ {0 ≤ t}`, and let `V` be a
-finite-dimensional real inner product space with an isometric involution `R`, whose fixed space
-`Fix R` plays the role of the totally real boundary subspace (for `V = ℂⁿ`, coordinatewise
-conjugation and `Fix R = ℝⁿ`). Let `u` be a weak solution on `H` of the nonlinear Cauchy–Riemann
-equation
+Let $`\Omega \subseteq \mathbb{C}` be open, write $`z = s + i t` and $`H = \Omega \cap \{0 \le t\}`,
+and let $`V` be a finite-dimensional real inner product space with an isometric involution $`R`,
+whose fixed space $`\operatorname{Fix} R` plays the role of the totally real boundary subspace (for
+$`V = \mathbb{C}^n`, coordinatewise conjugation and $`\operatorname{Fix} R = \mathbb{R}^n`). Let
+$`u` be a weak solution on $`H` of the nonlinear Cauchy–Riemann equation
 
-`∂ₛu + J(z, u) ∂ₜu = η(z, u)`
+$`\partial_s u + J(z, u)\, \partial_t u = \eta(z, u)`
 
-in the sense of `TauCeti.IsWeakCauchyRiemannOn p H J η u`, for finite `p > 2`, with
-`J(z, u z)² = -1`, the boundary condition `u(s) ∈ Fix R` for real `s ∈ Ω`, and `J(s, u s)`
-anticommuting with `R` for real `s ∈ Ω` (for `R` the conjugation, this holds when `J(s, x) = i`
-for real `x`). If `J` and `η` are of class `C^ℓ` up to the axis near the graph of `u`, this file
-proves that `u ∈ W^{ℓ+1,p}_loc(H)`: the solution is as regular up to the boundary as in the
-interior. This is the planar boundary case of McDuff–Salamon, Theorem B.4.1, in the adapted
+in the sense of {name}`TauCeti.IsWeakCauchyRiemannOn` applied to p, H, J, η and u, for finite
+$`p > 2`, with $`J(z, u z)^2 = -1`, the boundary condition $`u(s) \in \operatorname{Fix} R` for real
+$`s \in \Omega`, and $`J(s, u(s))` anticommuting with $`R` for real $`s \in \Omega` (for $`R` the
+conjugation, this holds when $`J(s, x) = i` for real $`x`). If $`J` and $`\eta` are of class
+$`C^{\mathcal{l}}` up to the axis near the graph of $`u`, this file proves that
+$`u \in W^{\mathcal{l}+1,p}_{\mathrm{loc}}(H)`: the solution is as regular up to the boundary as in
+the interior. This is the planar boundary case of McDuff–Salamon, Theorem B.4.1, in the adapted
 coordinates of a totally real boundary condition.
 
-The proof is McDuff–Salamon's induction. If `u ∈ W^{m,p}_loc(H)` with `1 ≤ m ≤ ℓ`, then:
+The proof is McDuff–Salamon's induction. If $`u \in W^{m,p}_{\mathrm{loc}}(H)` with
+$`1 \le m \le \mathcal{l}`, then:
 
-* `u` solves the linear equation `∂ₛξ + A ∂ₜξ = η(z, u z)` up to the boundary with the frozen
-  coefficient `A(z) = J(z, u z)` (`TauCeti.exists_isWeakCRSolutionHalf_of_isWeakCauchyRiemannOn`);
-  its boundary hypothesis `⟪Fix R, A(s) u(s)⟫ = 0` holds because `A(s)` anticommutes with `R` and
-  `u(s)` is fixed by `R` (`LinearIsometry.inner_apply_eq_zero_of_anticomm`);
-* `A` and `η(z, u z)` are in `W^{m,p}_loc(H)` by the half-disc composition theorem
-  `TauCeti.MemWkpLoc.contDiffOn_comp_graph_succ_halfPlane`;
-* the reflection of `A` across the axis is a Sobolev coefficient on the doubled domain, because
-  `A(s)` anticommutes with `R` on the axis (`TauCeti.isSobolevCRCoefficients_crReflection`);
-* so the linear regularity up to the boundary, `TauCeti.IsWeakCRSolutionHalf.memWkpLoc_succ`,
-  gives `u ∈ W^{m+1,p}_loc(H)`.
+* $`u` solves the linear equation $`\partial_s \xi + A\, \partial_t \xi = \eta(z, u(z))` up to the
+  boundary with the frozen coefficient $`A(z) = J(z, u(z))`
+  ({name}`TauCeti.exists_isWeakCRSolutionHalf_of_isWeakCauchyRiemannOn`); its boundary hypothesis
+  $`\langle \operatorname{Fix} R, A(s) u(s) \rangle = 0` holds because $`A(s)` anticommutes with
+  $`R` and $`u(s)` is fixed by $`R` ({name}`LinearIsometry.inner_apply_eq_zero_of_anticomm`);
+* $`A` and $`\eta(z, u z)` are in $`W^{m,p}_{\mathrm{loc}}(H)` by the half-disc composition theorem
+  {name}`TauCeti.MemWkpLoc.contDiffOn_comp_graph_succ_halfPlane`;
+* the reflection of $`A` across the axis is a Sobolev coefficient on the doubled domain, because
+  $`A(s)` anticommutes with $`R` on the axis ({name}`TauCeti.isSobolevCRCoefficients_crReflection`);
+* so the linear regularity up to the boundary, {name}`TauCeti.IsWeakCRSolutionHalf.memWkpLoc_succ`,
+  gives $`u \in W^{m+1,p}_{\mathrm{loc}}(H)`.
 
-The reflection argument needs a domain invariant under conjugation. The general statement follows
-by localizing (`TauCeti.inter_setOf_im_nonneg_induction`): near the axis to discs centred on the
-axis, and away from it to the interior theorem `TauCeti.memWkpLoc_of_isWeakCauchyRiemannOn`.
+The reflection argument needs a domain invariant under conjugation. The general statement follows by
+localizing ({name}`TauCeti.inter_setOf_im_nonneg_induction`): near the axis to discs centred on the
+axis, and away from it to the interior theorem {name}`TauCeti.memWkpLoc_of_isWeakCauchyRiemannOn`.
 
 ## Main results
 
-* `TauCeti.memWkpLoc_of_isWeakCauchyRiemannOn_halfPlane`: a weak solution with a totally real
-  boundary condition is in `W^{ℓ+1,p}_loc` up to the boundary for `C^ℓ` data.
-* `TauCeti.forall_memWkpLoc_of_isWeakCauchyRiemannOn_halfPlane`: for smooth data it is in
-  `W^{k,p}_loc` up to the boundary for every `k`, also for `p = ∞`.
-* `TauCeti.contDiffOn_of_isWeakCauchyRiemannOn_halfPlane`: by Morrey's embedding up to the axis,
-  a weak solution is `C^ℓ` up to the boundary for `C^ℓ` data, `ℓ ≤ ∞`.
-* `TauCeti.memWkpLoc_of_isWeakCauchyRiemannOn_halfPlane_prod`: the same bootstrap in the adapted
-  coordinates `F × F` of a totally real submanifold, for a finite-dimensional normed space `F`,
-  with boundary values on the zero section `F × {0}` and the standard structure
-  `(v, w) ↦ (-w, v)` there.
-* `TauCeti.memWkpLoc_of_isWeakCauchyRiemannOn_halfPlane_slice`: the same bootstrap in adapted
-  coordinates depending on the real part of the domain variable, read through the slices of a
-  parameter-preserving partial homeomorphism `e`, as given by adapted charts of a totally real
+* {forward}`TauCeti.memWkpLoc_of_isWeakCauchyRiemannOn_halfPlane`: a weak solution with a totally
+  real boundary condition is in $`W^{\mathcal{l}+1,p}_{\mathrm{loc}}` up to the boundary for
+  $`C^{\mathcal{l}}` data.
+* {forward}`TauCeti.forall_memWkpLoc_of_isWeakCauchyRiemannOn_halfPlane`: for smooth data it is in
+  $`W^{k,p}_{\mathrm{loc}}` up to the boundary for every $`k`, also for $`p = \infty`.
+* {forward}`TauCeti.contDiffOn_of_isWeakCauchyRiemannOn_halfPlane`: by Morrey's embedding up to the
+  axis, a weak solution is $`C^{\mathcal{l}}` up to the boundary for $`C^{\mathcal{l}}` data,
+  $`\mathcal{l} \le \infty`.
+* {forward}`TauCeti.memWkpLoc_of_isWeakCauchyRiemannOn_halfPlane_prod`: the same bootstrap in the
+  adapted coordinates $`F \times F` of a totally real submanifold, for a finite-dimensional normed
+  space $`F`, with boundary values on the zero section $`F \times \{0\}` and the standard structure
+  $`(v, w) \mapsto (-w, v)` there.
+* {forward}`TauCeti.memWkpLoc_of_isWeakCauchyRiemannOn_halfPlane_slice`: the same bootstrap in
+  adapted coordinates depending on the real part of the domain variable, read through the slices of
+  a parameter-preserving partial homeomorphism $`e`, as given by adapted charts of a totally real
   submanifold for structures depending on the boundary point. The coordinate expression
-  `z ↦ e_{re z}⁻¹ (u z)` solves the transported equation
-  (`TauCeti.IsWeakCauchyRiemannOn.slice_symm_comp_re`), whose data are one derivative less regular
-  than `e`.
+  $`z \mapsto e_{\operatorname{re} z}^{-1}(u(z))` solves the transported equation
+  ({name}`TauCeti.IsWeakCauchyRiemannOn.slice_symm_comp_re`), whose data are one derivative less
+  regular than $`e`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4 (Theorem B.4.1 and Remark B.4.3).
 -/
 
@@ -139,13 +147,15 @@ private theorem memWkpLoc_of_isWeakCauchyRiemannOn_halfPlane_of_mapsTo
       (memWkpLoc_const 0)
       (hu.contDiffOn_comp_graph_succ_halfPlane hp2 h.continuousOn hW (hη.of_le hmℓ) huW)
 
-/-- **Elliptic bootstrapping at a totally real boundary** (McDuff–Salamon, Theorem B.4.1, the
-planar boundary case). Let `2 < p < ∞` and `ℓ : ℕ`, and let `R` be an isometric involution of `V`.
-Let `J` and `η` be of class `C^ℓ` jointly in `(z, x)` on `W ∩ {0 ≤ z.im}`, for an open set `W`
-containing the graph of `u` over `H = Ω ∩ {0 ≤ t}`, with `J(z, u z)² = -1` for almost every
-`z ∈ H`. Suppose that `u(s)` is fixed by `R` and that `J(s, u s)` anticommutes with `R` for real
-`s ∈ Ω`. A weak solution `u` on `H` of
-`∂ₛu + J(z, u) ∂ₜu = η(z, u)` then lies in `W^{ℓ+1,p}_loc(H)`. -/
+/-- *Elliptic bootstrapping at a totally real boundary* (McDuff–Salamon, Theorem B.4.1, the planar
+boundary case). Let $`2 < p < \infty` and $`\mathcal{l} : \mathbb{N}`, and let {lean}`R` be an
+isometric involution of {lean}`V`. Let {lean}`J` and {lean}`η` be of class $`C^{\mathcal{l}}`
+jointly in $`(z, x)` on $`W \cap \{0 \le \operatorname{im} z\}`, for an open set {lean}`W`
+containing the graph of {lean}`u` over $`H = \Omega \cap \{0 \le t\}`, with $`J(z, u z)^2 = -1` for
+almost every $`z \in H`. Suppose that $`u(s)` is fixed by {lean}`R` and that $`J(s, u(s))`
+anticommutes with {lean}`R` for real $`s \in \Omega`. A weak solution {lean}`u` on $`H` of
+$`\partial_s u + J(z, u)\, \partial_t u = \eta(z, u)` then lies in
+$`W^{\mathcal{l}+1,p}_{\mathrm{loc}}(H)`. -/
 theorem memWkpLoc_of_isWeakCauchyRiemannOn_halfPlane (hp : 2 < p) (hp' : p ≠ ⊤) {ℓ : ℕ}
     (hW : IsOpen W) (hJ : ContDiffOn ℝ ℓ (fun x : ℂ × V => J x.1 x.2) (W ∩ {x | 0 ≤ x.1.im}))
     (hη : ContDiffOn ℝ ℓ (fun x : ℂ × V => η x.1 x.2) (W ∩ {x | 0 ≤ x.1.im}))
@@ -175,12 +185,13 @@ theorem memWkpLoc_of_isWeakCauchyRiemannOn_halfPlane (hp : 2 < p) (hp' : p ≠ �
       (fun z hz => huW z (hB hz)) (ae_restrict_of_ae_restrict_of_subset hB hJ2) hR
       (fun s hs => huR s (hrΩ hs)) (fun s hs => hJR s (hrΩ hs)) (h.mono hB)
 
-/-- **Smoothness up to a totally real boundary** (McDuff–Salamon, Remark B.4.3, the planar
-boundary case). Under the hypotheses of `TauCeti.memWkpLoc_of_isWeakCauchyRiemannOn_halfPlane`
-with `J` and `η` smooth and `p > 2`, possibly `p = ∞`, a weak solution `u` on `H = Ω ∩ {0 ≤ t}`
-lies in `W^{k,p}_loc(H)` for every `k`. For `p = ∞` the solution is first bootstrapped at the
-finite exponent `3`, and `W^{k+1,3}` up to the axis embeds in `W^{k,∞}` up to the axis
-(`TauCeti.MemWkpLoc.memWkpLoc_top_inter_setOf_im_nonneg`). -/
+/-- *Smoothness up to a totally real boundary* (McDuff–Salamon, Remark B.4.3, the planar boundary
+case). Under the hypotheses of {name}`TauCeti.memWkpLoc_of_isWeakCauchyRiemannOn_halfPlane` with
+{lean}`J` and {lean}`η` smooth and $`p > 2`, possibly $`p = \infty`, a weak solution {lean}`u` on
+$`H = \Omega \cap \{0 \le t\}` lies in $`W^{k,p}_{\mathrm{loc}}(H)` for every {lean}`k`. For
+$`p = \infty` the solution is first bootstrapped at the finite exponent $`3`, and $`W^{k+1,3}` up to
+the axis embeds in $`W^{k,\infty}` up to the axis
+({name}`TauCeti.MemWkpLoc.memWkpLoc_top_inter_setOf_im_nonneg`). -/
 theorem forall_memWkpLoc_of_isWeakCauchyRiemannOn_halfPlane (hp : 2 < p)
     (hW : IsOpen W) (hJ : ContDiffOn ℝ ∞ (fun x : ℂ × V => J x.1 x.2) (W ∩ {x | 0 ≤ x.1.im}))
     (hη : ContDiffOn ℝ ∞ (fun x : ℂ × V => η x.1 x.2) (W ∩ {x | 0 ≤ x.1.im}))
@@ -202,11 +213,12 @@ theorem forall_memWkpLoc_of_isWeakCauchyRiemannOn_halfPlane (hp : 2 < p)
       (by norm_num)
   · exact (hfin hp hp' le_rfl k).of_succ
 
-/-- **Regularity of weak solutions up to a totally real boundary.** Under the hypotheses of
-`TauCeti.memWkpLoc_of_isWeakCauchyRiemannOn_halfPlane`, for `2 < p ≤ ∞` and `J` and `η` of class
-`C^ℓ`, `ℓ ≤ ∞`, up to the axis, a weak solution `u` is of class `C^ℓ` on `Ω ∩ {0 ≤ im z}`,
+/-- *Regularity of weak solutions up to a totally real boundary.* Under the hypotheses of
+{name}`TauCeti.memWkpLoc_of_isWeakCauchyRiemannOn_halfPlane`, for $`2 < p \le \infty` and {lean}`J`
+and {lean}`η` of class $`C^{\mathcal{l}}`, $`\mathcal{l} \le \infty`, up to the axis, a weak
+solution {lean}`u` is of class $`C^{\mathcal{l}}` on $`\Omega \cap \{0 \le \operatorname{im} z\}`,
 including at the points of the real axis. This is the boundary counterpart of
-`TauCeti.contDiffOn_of_isWeakCauchyRiemannOn`. -/
+{name}`TauCeti.contDiffOn_of_isWeakCauchyRiemannOn`. -/
 theorem contDiffOn_of_isWeakCauchyRiemannOn_halfPlane (hp : 2 < p) {ℓ : ℕ∞} (hW : IsOpen W)
     (hJ : ContDiffOn ℝ ℓ (fun x : ℂ × V => J x.1 x.2) (W ∩ {x | 0 ≤ x.1.im}))
     (hη : ContDiffOn ℝ ℓ (fun x : ℂ × V => η x.1 x.2) (W ∩ {x | 0 ≤ x.1.im}))
@@ -237,15 +249,20 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimension
   {W' : Set (ℂ × (F × F))} {J' : ℂ → F × F → (F × F) →L[ℝ] (F × F)} {η' : ℂ → F × F → F × F}
   {w : ℂ → F × F}
 
-/-- **Elliptic bootstrapping at a totally real boundary, in adapted coordinates.** Let
-`2 < p < ∞` and `ℓ : ℕ`, and let `F` be a finite-dimensional real normed space. On `F × F` the
-zero section `F × {0}` plays the role of `ℝⁿ ⊆ ℂⁿ` and `(v, w) ↦ (-w, v)` that of multiplication
-by `i`. Let `J'` and `η'` be of class `C^ℓ` jointly in `(z, x)` on `W' ∩ {0 ≤ z.im}`, for an open
-set `W'` containing the graph of `w` over `H = Ω ∩ {0 ≤ t}`, with `J'(z, w z)² = -1` for almost
-every `z ∈ H`. Suppose that, for real `s ∈ Ω`, `w(s)` lies on the zero section and `J'(s, w s)` is
-the standard structure. A weak solution `w` on `H` of `∂ₛw + J'(z, w) ∂ₜw = η'(z, w)` then lies in
-`W^{ℓ+1,p}_loc(H)`. These are the coordinates of the adapted charts of a totally real submanifold
-(`TauCeti.IsAdaptedChart`). -/
+/-- *Elliptic bootstrapping at a totally real boundary, in adapted coordinates.* Let
+$`2 < p < \infty` and $`\mathcal{l} : \mathbb{N}`, and let {lean}`F` be a finite-dimensional real
+normed space. On $`F \times F` the zero section $`F \times \{0\}` plays the role of
+$`\mathbb{R}^n \subseteq \mathbb{C}^n` and $`(v, w) \mapsto (-w, v)` that of multiplication by $`i`.
+Let {lean}`J'` and {lean}`η'` be of class $`C^{\mathcal{l}}` jointly in $`(z, x)` on
+$`W' \cap \{0 \le \operatorname{im} z\}`, for an open set {lean}`W'` containing the graph of
+{lean}`w` over $`H = \Omega \cap \{0 \le t\}`, with $`J'(z, w z)^2 = -1` for almost every
+$`z \in H`. Suppose that, for real $`s \in \Omega`, $`w(s)` lies on the zero section and
+$`J'(s, w(s))` is the standard structure. A weak solution {lean}`w` on $`H` of
+$`\partial_s w + J'(z, w)\, \partial_t w = \eta'(z, w)` then lies in
+$`W^{\mathcal{l}+1,p}_{\mathrm{loc}}(H)`. These are the coordinates of the adapted charts of a
+totally real submanifold
+({name (scope := "TauCeti.Geometry.Manifold.Complex.TotallyReal.AdaptedChart")}`TauCeti.IsAdaptedChart`).
+-/
 theorem memWkpLoc_of_isWeakCauchyRiemannOn_halfPlane_prod (hp : 2 < p) (hp' : p ≠ ⊤) {ℓ : ℕ}
     (hW : IsOpen W')
     (hJ : ContDiffOn ℝ ℓ (fun x : ℂ × (F × F) => J' x.1 x.2) (W' ∩ {x | 0 ≤ x.1.im}))
@@ -304,16 +321,19 @@ variable {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensi
   {U : Set (ℂ × G)} {J : ℂ → G → G →L[ℝ] G} {η : ℂ → G → G} {u : ℂ → G}
   {e : OpenPartialHomeomorph (ℝ × (F × F)) (ℝ × G)}
 
-/-- **Elliptic bootstrapping at a totally real boundary, in adapted coordinates depending on the
-real parameter.** Let `2 < p < ∞` and `m : ℕ`, and write `H = Ω ∩ {0 ≤ t}`. Let `J` and `η` be of
-class `Cᵐ` jointly in `(z, x)` on `U ∩ {0 ≤ z.im}`, for an open set `U` containing the graph of
-`u` over `H`, with `J(z, u z)² = -1` for almost every `z ∈ H`. Let `e` be a `C^(m+1)` partial
-homeomorphism of `ℝ × (F × F)` onto an open subset of `ℝ × G`, with `C^(m+1)` inverse, which
-preserves the first coordinate, with `(re z, u z)` in its target for `z ∈ H`. Suppose that, for
-real `s ∈ Ω`, the point `e_s⁻¹ (u s)` lies on the zero section `F × {0}` and the structure
-`J(s, ·)` pulled back by the slice `e_s` is the standard structure `(v, w) ↦ (-w, v)` there. A weak
-solution `u` on `H` of `∂ₛu + J(z, u) ∂ₜu = η(z, u)` then lies in `W^{m+1,p}_loc(H)`. The slices
-`e_s⁻¹` are adapted charts of a totally real submanifold for structures depending on `s`. -/
+/-- *Elliptic bootstrapping at a totally real boundary, in adapted coordinates depending on the real
+parameter.* Let $`2 < p < \infty` and $`m : \mathbb{N}`, and write $`H = \Omega \cap \{0 \le t\}`.
+Let {lean}`J` and {lean}`η` be of class $`C^m` jointly in $`(z, x)` on
+$`U \cap \{0 \le \operatorname{im} z\}`, for an open set {lean}`U` containing the graph of {lean}`u`
+over $`H`, with $`J(z, u z)^2 = -1` for almost every $`z \in H`. Let {lean}`e` be a $`C^{m+1}`
+partial homeomorphism of $`\mathbb{R} \times (F \times F)` onto an open subset of
+$`\mathbb{R} \times G`, with $`C^{m+1}` inverse, which preserves the first coordinate, with
+$`(\operatorname{re} z, u(z))` in its target for $`z \in H`. Suppose that, for real $`s \in \Omega`,
+the point $`e_s^{-1}(u(s))` lies on the zero section $`F \times \{0\}` and the structure
+$`J(s, \cdot)` pulled back by the slice $`e_s` is the standard structure $`(v, w) \mapsto (-w, v)`
+there. A weak solution {lean}`u` on $`H` of $`\partial_s u + J(z, u)\, \partial_t u = \eta(z, u)`
+then lies in $`W^{m+1,p}_{\mathrm{loc}}(H)`. The slices $`e_s^{-1}` are adapted charts of a totally
+real submanifold for structures depending on $`s`. -/
 theorem memWkpLoc_of_isWeakCauchyRiemannOn_halfPlane_slice (hp : 2 < p) (hp' : p ≠ ⊤) {m : ℕ}
     (hU : IsOpen U)
     (hJ : ContDiffOn ℝ m (fun x : ℂ × G => J x.1 x.2) (U ∩ {x | 0 ≤ x.1.im}))

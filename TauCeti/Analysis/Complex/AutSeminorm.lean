@@ -6,30 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Normed.Unbundled.MulRingSeminorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The seminorm of an automorphism of `ℂ`
+# The seminorm of an automorphism of $`\mathbb{C}`
 
-For a ring automorphism `σ` of `ℂ`, `Complex.autSeminorm σ` is the ring seminorm `x ↦ ‖σ x‖`: the
-absolute value composed with `σ`. Bounding `‖σ x‖` for every `σ` is how sizes of algebraic
-coefficients are measured, and this family of seminorms lets such bounds be phrased with
-`TauCeti.IsBoundedCombination`.
+For a ring automorphism $`\sigma` of $`\mathbb{C}`, {forward_lean}`Complex.autSeminorm σ` is the
+ring seminorm $`x \mapsto \|\sigma x\|`: the absolute value composed with $`\sigma`. Bounding
+$`\|\sigma x\|` for every $`\sigma` is how sizes of algebraic coefficients are measured, and this
+family of seminorms lets such bounds be phrased with
+{name (scope := "TauCeti.LinearAlgebra.Finsupp.BoundedCombination")}`TauCeti.IsBoundedCombination`.
 
 ## Main definitions
 
-* `Complex.autSeminorm σ`: the ring seminorm `x ↦ ‖σ x‖` on `ℂ`, with `Complex.autSeminorm_apply`.
+* {forward_lean}`Complex.autSeminorm σ`: the ring seminorm $`x \mapsto \|\sigma x\|` on
+  $`\mathbb{C}`, with {forward}`Complex.autSeminorm_apply`.
 -/
 
 public section
 
 namespace Complex
 
-/-- The ring seminorm `x ↦ ‖σ x‖` on `ℂ` attached to an automorphism `σ` of `ℂ`: the absolute value
-composed with `σ`. -/
+/-- The ring seminorm $`x \mapsto \|\sigma x\|` on $`\mathbb{C}` attached to an automorphism
+{lean}`σ` of $`\mathbb{C}`: the absolute value composed with {lean}`σ`. -/
 noncomputable def autSeminorm (σ : ℂ ≃+* ℂ) : RingSeminorm ℂ :=
   ((NormedField.toMulRingNorm ℂ).toMulRingSeminorm.comp σ.toRingHom).toRingSeminorm
 
-/-- The seminorm attached to `σ` evaluated at `x` is `‖σ x‖`. -/
+/-- The seminorm attached to {lean}`σ` evaluated at {lean}`x` is {lean}`‖σ x‖`. -/
 @[simp]
 theorem autSeminorm_apply (σ : ℂ ≃+* ℂ) (x : ℂ) : autSeminorm σ x = ‖σ x‖ := by
   simp [autSeminorm]

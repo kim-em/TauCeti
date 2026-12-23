@@ -7,53 +7,61 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 public import TauCeti.Analysis.CompletelyMonotone.Stieltjes.CompleteBernstein
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inversion of the parameter of Stieltjes and complete Bernstein functions
 
-The substitution `t ↦ t⁻¹` exchanges the two ends of `(0, ∞)`, and the Stieltjes class is
-stable under the normalized substitution `f ↦ (t ↦ f(t⁻¹) / t)`.  On representing data it acts by
-exchanging the singular coefficient `a` of `a / t` with the constant coefficient `b`, and by the
-measure transformation
+The substitution $`t \mapsto t^{-1}` exchanges the two ends of $`(0, \infty)`, and the Stieltjes
+class is stable under the normalized substitution $`f \mapsto (t \mapsto f(t^{-1}) / t)`. On
+representing data it acts by exchanging the singular coefficient $`a` of $`a / t` with the constant
+coefficient $`b`, and by the measure transformation
 
-`μ ↦ ν`, the image of `x⁻¹ μ(dx)` under `x ↦ x⁻¹`,
+$`\mu \mapsto \nu`, the image of $`x^{-1} \mu(dx)` under $`x \mapsto x^{-1}`,
 
-because for `x > 0` the kernels satisfy `(t⁻¹ + x)⁻¹ / t = x⁻¹ (t + x⁻¹)⁻¹`.  This measure
-transformation, `MeasureTheory.Measure.stieltjesInversion`, preserves the Stieltjes weight
-condition, never charges `0`, and is an involution on measures without an atom at `0`.
+because for $`x > 0` the kernels satisfy $`(t^{-1} + x)^{-1} / t = x^{-1} (t + x^{-1})^{-1}`. This
+measure transformation, {forward}`MeasureTheory.Measure.stieltjesInversion`, preserves the Stieltjes
+weight condition, never charges $`0`, and is an involution on measures without an atom at $`0`.
 Consequently the substitution is an involution of the Stieltjes class modulo equality on
-`(0, ∞)`.
+$`(0, \infty)`.
 
-Combined with the correspondence `f ↦ t f(t)` between Stieltjes and complete Bernstein functions,
-this yields two further standard dualities: `f` is Stieltjes exactly when `t ↦ f(t⁻¹)` on
-`(0, ∞)` extends to a complete Bernstein function, and for a complete Bernstein function `f`, the
-function `t ↦ t f(t⁻¹)` on `(0, ∞)` extends to a complete Bernstein function.
+Combined with the correspondence $`f \mapsto t f(t)` between Stieltjes and complete Bernstein
+functions, this yields two further standard dualities: $`f` is Stieltjes exactly when
+$`t \mapsto f(t^{-1})` on $`(0, \infty)` extends to a complete Bernstein function, and for a
+complete Bernstein function $`f`, the function $`t \mapsto t f(t^{-1})` on $`(0, \infty)` extends to
+a complete Bernstein function.
 
 ## Main declarations
 
-* `MeasureTheory.Measure.stieltjesInversion`: the measure transformation `μ ↦ (x⁻¹ • μ).inv`.
-* `MeasureTheory.Measure.integral_stieltjesInversion`,
-  `MeasureTheory.Measure.lintegral_stieltjesInversion` and
-  `MeasureTheory.Measure.integrable_stieltjesInversion_iff`: integration against the transformed
-  measure.
-* `MeasureTheory.Measure.stieltjesInversion_singleton_zero` and
-  `MeasureTheory.Measure.integrable_weight_stieltjesInversion_iff`: the transform never charges
-  `0` and preserves the Stieltjes weight condition.
-* `MeasureTheory.Measure.stieltjesInversion_stieltjesInversion`: the transformation is an
-  involution on measures without an atom at `0`.
-* `TauCeti.RepresentsStieltjes.comp_inv_div` and `TauCeti.representsStieltjes_comp_inv_div_iff`:
-  the effect of the substitution on representing data.
-* `TauCeti.IsStieltjesFunction.comp_inv_div` and `TauCeti.isStieltjesFunction_comp_inv_div_iff`:
-  the Stieltjes class is invariant under the substitution.
-* `TauCeti.isStieltjesFunction_iff_exists_isCompleteBernsteinFunction_eqOn_comp_inv`: `f` is
-  Stieltjes exactly when `t ↦ f(t⁻¹)` has a complete Bernstein extension.
-* `TauCeti.IsCompleteBernsteinFunction.exists_isCompleteBernsteinFunction_eqOn_mul_comp_inv`:
-  for a complete Bernstein function `f`, the function `t ↦ t f(t⁻¹)` on `(0, ∞)` has a complete
-  Bernstein extension.
+* {forward}`MeasureTheory.Measure.stieltjesInversion`: the measure transformation
+  $`\mu \mapsto (x^{-1} \cdot \mu)^{\operatorname{inv}}`, i.e. {name}`MeasureTheory.Measure.inv`
+  applied to $`x^{-1} \cdot \mu`.
+* {forward}`MeasureTheory.Measure.integral_stieltjesInversion`,
+  {forward}`MeasureTheory.Measure.lintegral_stieltjesInversion` and
+  {forward}`MeasureTheory.Measure.integrable_stieltjesInversion_iff`: integration against the
+  transformed measure.
+* {forward}`MeasureTheory.Measure.stieltjesInversion_singleton_zero` and
+  {forward}`MeasureTheory.Measure.integrable_weight_stieltjesInversion_iff`: the transform never
+  charges $`0` and preserves the Stieltjes weight condition.
+* {forward}`MeasureTheory.Measure.stieltjesInversion_stieltjesInversion`: the transformation is an
+  involution on measures without an atom at $`0`.
+* {forward}`TauCeti.RepresentsStieltjes.comp_inv_div` and
+  {forward}`TauCeti.representsStieltjes_comp_inv_div_iff`: the effect of the substitution on
+  representing data.
+* {forward}`TauCeti.IsStieltjesFunction.comp_inv_div` and
+  {forward}`TauCeti.isStieltjesFunction_comp_inv_div_iff`: the Stieltjes class is invariant under
+  the substitution.
+* {forward}`TauCeti.isStieltjesFunction_iff_exists_isCompleteBernsteinFunction_eqOn_comp_inv`: $`f`
+  is Stieltjes exactly when $`t \mapsto f(t^{-1})` has a complete Bernstein extension.
+* {forward}`TauCeti.IsCompleteBernsteinFunction.exists_isCompleteBernsteinFunction_eqOn_mul_comp_inv`:
+  for a complete Bernstein function $`f`, the function $`t \mapsto t f(t^{-1})` on $`(0, \infty)`
+  has a complete Bernstein extension.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*,
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_,
   de Gruyter, 2nd ed. (2012), Chapter 7.
 -/
 
@@ -66,15 +74,16 @@ open scoped ENNReal NNReal
 
 namespace MeasureTheory.Measure
 
-/-- The measure transformation dual to the substitution `t ↦ t⁻¹` in a Stieltjes
-representation: the image of the measure `x⁻¹ μ(dx)` under `x ↦ x⁻¹`.  The density `x⁻¹` is
-taken in `ℝ≥0`, so it vanishes at `x = 0` and the transformed measure never charges `0`. -/
+/-- The measure transformation dual to the substitution $`t \mapsto t^{-1}` in a Stieltjes
+representation: the image of the measure $`x^{-1} \mu(dx)` under $`x \mapsto x^{-1}`. The density
+$`x^{-1}` is taken in $`\mathbb{R}\ge0`, so it vanishes at $`x = 0` and the transformed measure
+never charges $`0`. -/
 def stieltjesInversion (μ : Measure ℝ≥0) : Measure ℝ≥0 :=
   (μ.withDensity fun x => ((x⁻¹ : ℝ≥0) : ℝ≥0∞)).inv
 
 variable {μ : Measure ℝ≥0}
 
-/-- Integration against `stieltjesInversion μ` in terms of `μ`. -/
+/-- Integration against {lean}`stieltjesInversion μ` in terms of {lean}`μ`. -/
 theorem integral_stieltjesInversion {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (g : ℝ≥0 → E) :
     ∫ y, g y ∂stieltjesInversion μ = ∫ x, ((x : ℝ)⁻¹) • g x⁻¹ ∂μ := by
@@ -82,14 +91,14 @@ theorem integral_stieltjesInversion {E : Type*} [NormedAddCommGroup E] [NormedSp
     integral_withDensity_eq_integral_smul (by fun_prop)]
   simp [NNReal.smul_def]
 
-/-- Lower Lebesgue integration against `stieltjesInversion μ` in terms of `μ`. -/
+/-- Lower Lebesgue integration against {lean}`stieltjesInversion μ` in terms of {lean}`μ`. -/
 theorem lintegral_stieltjesInversion (g : ℝ≥0 → ℝ≥0∞) (hg : Measurable g) :
     ∫⁻ y, g y ∂stieltjesInversion μ = ∫⁻ x, ((x⁻¹ : ℝ≥0) : ℝ≥0∞) * g x⁻¹ ∂μ := by
   rw [stieltjesInversion, Measure.inv, measurableEmbedding_inv.lintegral_map,
     lintegral_withDensity_eq_lintegral_mul _ (by fun_prop) (by fun_prop)]
   simp only [Pi.mul_apply]
 
-/-- Integrability against `stieltjesInversion μ` in terms of `μ`. -/
+/-- Integrability against {lean}`stieltjesInversion μ` in terms of {lean}`μ`. -/
 @[simp]
 theorem integrable_stieltjesInversion_iff {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {g : ℝ≥0 → E} :
@@ -99,14 +108,14 @@ theorem integrable_stieltjesInversion_iff {E : Type*} [NormedAddCommGroup E] [No
     integrable_withDensity_iff_integrable_smul (by fun_prop)]
   simp [NNReal.smul_def]
 
-/-- The transformed measure never charges `0`, because its density vanishes there. -/
+/-- The transformed measure never charges $`0`, because its density vanishes there. -/
 @[simp]
 theorem stieltjesInversion_singleton_zero : stieltjesInversion μ {0} = 0 := by
   rw [stieltjesInversion, Measure.inv_apply, Set.inv_singleton, inv_zero,
     withDensity_apply _ (measurableSet_singleton 0)]
   simp
 
-/-- Applying `stieltjesInversion` twice removes exactly the atom at `0`. -/
+/-- Applying {name}`stieltjesInversion` twice removes exactly the atom at $`0`. -/
 @[simp]
 theorem stieltjesInversion_stieltjesInversion_eq_restrict :
     stieltjesInversion (stieltjesInversion μ) = μ.restrict {0}ᶜ := by
@@ -121,15 +130,16 @@ theorem stieltjesInversion_stieltjesInversion_eq_restrict :
   simp only [inv_inv]
   rw [← mul_assoc, ← ENNReal.coe_mul, inv_mul_cancel₀ hx, ENNReal.coe_one, one_mul]
 
-/-- `stieltjesInversion` is an involution on measures without an atom at `0`. -/
+/-- {name}`stieltjesInversion` is an involution on measures without an atom at $`0`. -/
 theorem stieltjesInversion_stieltjesInversion (hμ : μ {0} = 0) :
     stieltjesInversion (stieltjesInversion μ) = μ := by
   rw [stieltjesInversion_stieltjesInversion_eq_restrict,
     Measure.restrict_eq_self_of_ae_mem]
   simpa only [mem_compl_iff] using measure_eq_zero_iff_ae_notMem.mp hμ
 
-/-- The transformed measure satisfies the Stieltjes weight condition exactly when the restriction
-of the original measure to `(0, ∞)` does.  Indeed `x⁻¹ (1 + x⁻¹)⁻¹ = (1 + x)⁻¹` for `x > 0`. -/
+/-- The transformed measure satisfies the Stieltjes weight condition exactly when the restriction of
+the original measure to $`(0, \infty)` does. Indeed $`x^{-1} (1 + x^{-1})^{-1} = (1 + x)^{-1}` for
+$`x > 0`. -/
 theorem integrable_weight_stieltjesInversion_iff_restrict :
     Integrable TauCeti.stieltjesWeight (stieltjesInversion μ) ↔
       Integrable TauCeti.stieltjesWeight (μ.restrict {0}ᶜ) := by
@@ -154,7 +164,7 @@ theorem integrable_weight_stieltjesInversion_iff_restrict :
     simp
 
 /-- The transformed measure satisfies the Stieltjes weight condition exactly when the original
-measure does, provided the latter has no atom at `0`. -/
+measure does, provided the latter has no atom at $`0`. -/
 theorem integrable_weight_stieltjesInversion_iff (hμ : μ {0} = 0) :
     Integrable TauCeti.stieltjesWeight (stieltjesInversion μ) ↔
       Integrable TauCeti.stieltjesWeight μ := by
@@ -170,9 +180,10 @@ namespace RepresentsStieltjes
 
 variable {a b : ℝ≥0} {f : ℝ → ℝ}
 
-/-- **Inversion of a Stieltjes representation.**  If `(μ, a, b)` represents `f`, then
-`t ↦ f(t⁻¹) / t` is represented by `(stieltjesInversion μ, b, a)`: the singular and constant
-coefficients are exchanged. -/
+/-- *Inversion of a Stieltjes representation.* If $`(\mu, a, b)` represents {lean}`f`, then
+$`t \mapsto f(t^{-1}) / t` is represented by
+{forward_lean (ns := MeasureTheory.Measure)}`(stieltjesInversion μ, b, a)`: the singular and
+constant coefficients are exchanged. -/
 theorem comp_inv_div (h : RepresentsStieltjes μ a b f) :
     RepresentsStieltjes μ.stieltjesInversion b a (fun t => f t⁻¹ / t) := by
   refine representsStieltjes_iff.mpr ⟨Measure.stieltjesInversion_singleton_zero,
@@ -196,9 +207,10 @@ theorem comp_inv_div (h : RepresentsStieltjes μ a b f) :
 
 end RepresentsStieltjes
 
-/-- The substitution `f ↦ (t ↦ f(t⁻¹) / t)` is reversible on representing data: `(ν, b, a)`
-represents `t ↦ f(t⁻¹) / t` exactly when `(stieltjesInversion ν, a, b)` represents `f`, for any
-`ν` without an atom at `0`. -/
+/-- The substitution $`f \mapsto (t \mapsto f(t^{-1}) / t)` is reversible on representing data:
+$`(\nu, b, a)` represents $`t \mapsto f(t^{-1}) / t` exactly when
+{forward_lean (ns := MeasureTheory.Measure)}`(stieltjesInversion ν, a, b)` represents {lean}`f`, for
+any {lean}`ν` without an atom at $`0`. -/
 @[simp]
 theorem representsStieltjes_comp_inv_div_iff {ν : Measure ℝ≥0} {a b : ℝ≥0} {f : ℝ → ℝ}
     (hν : ν {0} = 0) :
@@ -216,14 +228,14 @@ namespace IsStieltjesFunction
 
 variable {f : ℝ → ℝ}
 
-/-- If `f` is a Stieltjes function, then so is `t ↦ f(t⁻¹) / t`. -/
+/-- If {lean}`f` is a Stieltjes function, then so is $`t \mapsto f(t^{-1}) / t`. -/
 theorem comp_inv_div (hf : IsStieltjesFunction f) : IsStieltjesFunction (fun t => f t⁻¹ / t) := by
   obtain ⟨a, b, μ, hμ⟩ := isStieltjesFunction_iff.mp hf
   exact isStieltjesFunction_iff.mpr ⟨b, a, μ.stieltjesInversion, hμ.comp_inv_div⟩
 
 end IsStieltjesFunction
 
-/-- The Stieltjes class is invariant under the involution `f ↦ (t ↦ f(t⁻¹) / t)`. -/
+/-- The Stieltjes class is invariant under the involution $`f \mapsto (t \mapsto f(t^{-1}) / t)`. -/
 @[simp]
 theorem isStieltjesFunction_comp_inv_div_iff {f : ℝ → ℝ} :
     IsStieltjesFunction (fun t => f t⁻¹ / t) ↔ IsStieltjesFunction f := by
@@ -231,9 +243,9 @@ theorem isStieltjesFunction_comp_inv_div_iff {f : ℝ → ℝ} :
   have ht' : t ≠ 0 := (mem_Ioi.mp ht).ne'
   simp [ht']
 
-/-- **Stieltjes functions and complete Bernstein functions under inversion.**  A function `f` is
-Stieltjes exactly when `t ↦ f(t⁻¹)` on `(0, ∞)` extends to a complete Bernstein function on
-`[0, ∞)`. -/
+/-- *Stieltjes functions and complete Bernstein functions under inversion.* A function {lean}`f` is
+Stieltjes exactly when $`t \mapsto f(t^{-1})` on $`(0, \infty)` extends to a complete Bernstein
+function on $`[0, \infty)`. -/
 theorem isStieltjesFunction_iff_exists_isCompleteBernsteinFunction_eqOn_comp_inv
     {f : ℝ → ℝ} :
     IsStieltjesFunction f ↔
@@ -245,8 +257,9 @@ theorem isStieltjesFunction_iff_exists_isCompleteBernsteinFunction_eqOn_comp_inv
   · have ht' : t ≠ 0 := (mem_Ioi.mp ht).ne'
     simp [h ht, ht', mul_div_cancel₀]
 
-/-- **Duality of complete Bernstein functions.**  If `f` is a complete Bernstein function, then
-`t ↦ t f(t⁻¹)` on `(0, ∞)` extends to a complete Bernstein function on `[0, ∞)`. -/
+/-- *Duality of complete Bernstein functions.* If {lean}`f` is a complete Bernstein function, then
+$`t \mapsto t f(t^{-1})` on $`(0, \infty)` extends to a complete Bernstein function on
+$`[0, \infty)`. -/
 theorem IsCompleteBernsteinFunction.exists_isCompleteBernsteinFunction_eqOn_mul_comp_inv
     {f : ℝ → ℝ} (hf : IsCompleteBernsteinFunction f) :
     ∃ g : ℝ → ℝ, IsCompleteBernsteinFunction g ∧ EqOn g (fun t => t * f t⁻¹) (Ioi 0) := by

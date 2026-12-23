@@ -11,34 +11,37 @@ import Mathlib.Analysis.Complex.OpenMapping
 import Mathlib.Analysis.Complex.RemovableSingularity
 import TauCeti.Analysis.Calculus.DSlope.Basic
 import TauCeti.Analysis.Complex.Conformal.LocalDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Injective entire functions are affine
 
-An entire function `f : ℂ → ℂ` is injective exactly when it is an affine map `z ↦ a z + b` with
-`a ≠ 0` (`Differentiable.injective_iff_exists_eq_mul_add`). Thus the biholomorphisms of `ℂ` are
-the affine maps.
+An entire function $`f : \mathbb{C} \to \mathbb{C}` is injective exactly when it is an affine map
+$`z \mapsto a z + b` with $`a \ne 0` ({forward}`Differentiable.injective_iff_exists_eq_mul_add`).
+Thus the biholomorphisms of $`\mathbb{C}` are the affine maps.
 
 The argument is the classical one. By the open mapping theorem the image of the unit disc is a
-neighbourhood of `f 0`, which an injective `f` does not revisit outside the disc, so
-`w ↦ (f (1 / w) - f 0)⁻¹` is bounded on the punctured unit disc. Its removable singularity at `0`
-is a zero, since otherwise `f` would tend to a finite limit at infinity and be constant by
-Liouville's theorem. That function is injective near `0`, so its derivative at `0` does not
-vanish, which bounds `f` by a multiple of `‖z‖` at infinity. Liouville's theorem for functions
-of polynomial growth (`Differentiable.exists_eq_polynomial_eval_of_isBigO_pow`) then makes `f` a
-polynomial of degree at most one.
+neighbourhood of $`f(0)`, which an injective $`f` does not revisit outside the disc, so
+$`w \mapsto (f (1 / w) - f 0)^{-1}` is bounded on the punctured unit disc. Its removable singularity
+at $`0` is a zero, since otherwise $`f` would tend to a finite limit at infinity and be constant by
+Liouville's theorem. That function is injective near $`0`, so its derivative at $`0` does not
+vanish, which bounds $`f` by a multiple of $`\|z\|` at infinity. Liouville's theorem for functions
+of polynomial growth ({name}`Differentiable.exists_eq_polynomial_eval_of_isBigO_pow`) then makes
+$`f` a polynomial of degree at most one.
 
 ## Main results
 
-* `Differentiable.exists_eq_mul_add_of_injective`: an injective entire function is affine.
-* `Differentiable.injective_iff_exists_eq_mul_add`: an entire function is injective exactly when
-  it is a nonconstant affine map.
-* `Differentiable.injective_of_injOn_compl`: an entire function that is injective off a finite set
-  is injective.
+* {forward}`Differentiable.exists_eq_mul_add_of_injective`: an injective entire function is affine.
+* {forward}`Differentiable.injective_iff_exists_eq_mul_add`: an entire function is injective exactly
+  when it is a nonconstant affine map.
+* {forward}`Differentiable.injective_of_injOn_compl`: an entire function that is injective off a
+  finite set is injective.
 
 ## References
 
-* J. B. Conway, *Functions of One Complex Variable I*, Springer GTM 11, on the conformal
+* J. B. Conway, _Functions of One Complex Variable I_, Springer GTM 11, on the conformal
   automorphisms of the plane.
 -/
 
@@ -50,9 +53,9 @@ namespace Differentiable
 
 variable {f : ℂ → ℂ}
 
-/-- Off the unit disc an injective entire function stays a fixed distance away from its value
-at `0`: the image of the unit disc is an open neighbourhood of `f 0`, which the function does not
-enter again. -/
+/-- Off the unit disc an injective entire function stays a fixed distance away from its value at
+$`0`: the image of the unit disc is an open neighbourhood of {lean}`f 0`, which the function does
+not enter again. -/
 private theorem exists_pos_le_norm_sub_of_injective (hf : Differentiable ℂ f)
     (hinj : Injective f) : ∃ r > 0, ∀ z : ℂ, 1 ≤ ‖z‖ → r ≤ ‖f z - f 0‖ := by
   have hopen : IsOpenMap f := by
@@ -66,8 +69,8 @@ private theorem exists_pos_le_norm_sub_of_injective (hf : Differentiable ℂ f)
   rw [hinj hwz, mem_ball_zero_iff] at hw
   exact hz.not_gt hw
 
-/-- On the closed unit disc, a point `w ≠ 0` has `f (1 / w) ≠ f 0`, for `f` as in
-`exists_pos_le_norm_sub_of_injective`. -/
+/-- On the closed unit disc, a point $`w \ne 0` has {lean}`f (1 / w) ≠ f 0`, for {lean}`f` as in
+{name}`exists_pos_le_norm_sub_of_injective`. -/
 private theorem sub_ne_zero_of_norm_le_one {r : ℝ} (hr : 0 < r)
     (hfar : ∀ z : ℂ, 1 ≤ ‖z‖ → r ≤ ‖f z - f 0‖) {w : ℂ} (hw : w ≠ 0) (hw1 : ‖w‖ ≤ 1) :
     f w⁻¹ - f 0 ≠ 0 := by
@@ -75,17 +78,17 @@ private theorem sub_ne_zero_of_norm_le_one {r : ℝ} (hr : 0 < r)
   rw [norm_inv]
   exact (one_le_inv₀ (norm_pos_iff.2 hw)).2 hw1
 
-/-- The inverted function `w ↦ (f (1 / w) - f 0)⁻¹` is holomorphic on the punctured closed unit
-disc, for `f` as in `exists_pos_le_norm_sub_of_injective`. -/
+/-- The inverted function $`w \mapsto (f (1 / w) - f 0)^{-1}` is holomorphic on the punctured closed
+unit disc, for {lean}`f` as in {name}`exists_pos_le_norm_sub_of_injective`. -/
 private theorem differentiableAt_inv_sub (hf : Differentiable ℂ f) {r : ℝ} (hr : 0 < r)
     (hfar : ∀ z : ℂ, 1 ≤ ‖z‖ → r ≤ ‖f z - f 0‖) {w : ℂ} (hw : w ≠ 0) (hw1 : ‖w‖ ≤ 1) :
     DifferentiableAt ℂ (fun w => (f w⁻¹ - f 0)⁻¹) w :=
   (((hf w⁻¹).comp w (differentiableAt_inv hw)).sub_const (f 0)).inv
     (sub_ne_zero_of_norm_le_one hr hfar hw hw1)
 
-/-- The inverted function `w ↦ (f (1 / w) - f 0)⁻¹` tends to `0` at `0`: its removable
-singularity there is a zero. Otherwise `f` would have a finite limit at infinity, and so would be
-constant by Liouville's theorem. -/
+/-- The inverted function $`w \mapsto (f (1 / w) - f 0)^{-1}` tends to $`0` at $`0`: its removable
+singularity there is a zero. Otherwise {lean}`f` would have a finite limit at infinity, and so would
+be constant by Liouville's theorem. -/
 private theorem tendsto_inv_sub_nhdsNE_zero (hf : Differentiable ℂ f) (hinj : Injective f)
     {r : ℝ} (hr : 0 < r) (hfar : ∀ z : ℂ, 1 ≤ ‖z‖ → r ≤ ‖f z - f 0‖) :
     Tendsto (fun w => (f w⁻¹ - f 0)⁻¹) (𝓝[≠] 0) (𝓝 0) := by
@@ -116,8 +119,8 @@ private theorem tendsto_inv_sub_nhdsNE_zero (hf : Differentiable ℂ f) (hinj : 
   exact absurd (hinj ((hf.apply_eq_of_tendsto_cocompact 0 hlim).trans
     (hf.apply_eq_of_tendsto_cocompact 1 hlim).symm)) zero_ne_one
 
-/-- **Injective entire functions are affine.** An injective holomorphic map `f : ℂ → ℂ` is
-`z ↦ a z + b` for some `a ≠ 0`. -/
+/-- *Injective entire functions are affine.* An injective holomorphic map
+$`f : \mathbb{C} \to \mathbb{C}` is $`z \mapsto a z + b` for some $`a \ne 0`. -/
 theorem exists_eq_mul_add_of_injective (hf : Differentiable ℂ f) (hinj : Injective f) :
     ∃ a b : ℂ, a ≠ 0 ∧ ∀ z, f z = a * z + b := by
   obtain ⟨r, hr, hfar⟩ := exists_pos_le_norm_sub_of_injective hf hinj
@@ -169,8 +172,8 @@ theorem exists_eq_mul_add_of_injective (hf : Differentiable ℂ f) (hinj : Injec
   refine ⟨a, b, fun ha => zero_ne_one (hinj ?_), fun z => by simp [hfp]⟩
   simp [hfp, ha]
 
-/-- **The biholomorphisms of `ℂ` are the affine maps.** An entire function is injective exactly
-when it is `z ↦ a z + b` for some `a ≠ 0`. -/
+/-- *The biholomorphisms of $`\mathbb{C}` are the affine maps.* An entire function is injective
+exactly when it is $`z \mapsto a z + b` for some $`a \ne 0`. -/
 theorem injective_iff_exists_eq_mul_add (hf : Differentiable ℂ f) :
     Injective f ↔ ∃ a b : ℂ, a ≠ 0 ∧ ∀ z, f z = a * z + b := by
   refine ⟨hf.exists_eq_mul_add_of_injective, ?_⟩

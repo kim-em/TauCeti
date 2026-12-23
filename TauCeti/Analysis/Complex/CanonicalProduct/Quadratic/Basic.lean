@@ -13,27 +13,31 @@ import Mathlib.Topology.Algebra.InfiniteSum.Order
 import TauCeti.Analysis.Complex.CanonicalProduct.Quadratic.Factor
 import TauCeti.Topology.Algebra.InfiniteSum.Real
 import TauCeti.Topology.UniformSpace.UniformConvergence.Comp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Paired quadratic canonical products
 
-When zeros of an even entire function occur in opposite pairs `±i γ_n` (`γ_n > 0`), the genus-one
-Weierstrass factors multiply to paired quadratic factors `1 + z ^ 2 / γ_n ^ 2`. Under totalized
-division (`z ^ 2 / 0 = 0`), this expression automatically evaluates to `1` at padded `γ_n = 0`
-entries, avoiding conditional branching in convergence and coefficient proofs.
+When zeros of an even entire function occur in opposite pairs $`\pm i \gamma_n` ($`\gamma_n > 0`),
+the genus-one Weierstrass factors multiply to paired quadratic factors $`1 + z^2 / \gamma_n^2`.
+Under totalized division ($`z^2 / 0 = 0`), this expression automatically evaluates to $`1` at padded
+$`\gamma_n = 0` entries, avoiding conditional branching in convergence and coefficient proofs.
 
 ## Main results
 
-* `TauCeti.hasProdUniformlyOn_one_add_div_sq`, `TauCeti.hasProd_one_add_div_sq`, and
-  `TauCeti.tendstoUniformlyOn_mul_pow_one_add_div_sq`: compact uniform and pointwise convergence
-  from inverse-square summability `∑' n, (γ n)⁻¹ ^ 2 < ∞`.
-* `TauCeti.one_le_tprod_one_add_div_sq`: on `ℝ`, the paired product is real and at least `1` in
-  `ComplexOrder`.
-* `TauCeti.im_eq_zero_and_re_pos_of_eq_mul_pow_tprod_one_add_div_sq`: real positivity at a single
-  positive real point forces the leading constant of a paired quadratic product to be real and
-  strictly positive.
-* `TauCeti.exists_nat_seq_tprod_one_add_div_sq`: flattening an arbitrary inverse-square-summable
-  family with multiplicities into a `0`-padded `ℕ`-indexed sequence.
+* {forward}`TauCeti.hasProdUniformlyOn_one_add_div_sq`, {forward}`TauCeti.hasProd_one_add_div_sq`,
+  and {forward}`TauCeti.tendstoUniformlyOn_mul_pow_one_add_div_sq`: compact uniform and pointwise
+  convergence from inverse-square summability $`\sum_{n} (\gamma(n)^{-1})^2 < \infty`.
+* {forward}`TauCeti.one_le_tprod_one_add_div_sq`: on $`\mathbb{R}`, the paired product is real and
+  at least $`1` in the complex partial order {name}`Complex.partialOrder`.
+* {forward}`TauCeti.im_eq_zero_and_re_pos_of_eq_mul_pow_tprod_one_add_div_sq`: real positivity at a
+  single positive real point forces the leading constant of a paired quadratic product to be real
+  and strictly positive.
+* {forward}`TauCeti.exists_nat_seq_tprod_one_add_div_sq`: flattening an arbitrary
+  inverse-square-summable family with multiplicities into a $`0`-padded $`\mathbb{N}`-indexed
+  sequence.
 -/
 
 public section
@@ -43,8 +47,8 @@ open scoped BigOperators
 
 namespace TauCeti
 
-/-- Square-summability of `(γ n)⁻¹` yields uniform convergence on every compact set `K ⊆ ℂ` of the
-paired quadratic infinite product. -/
+/-- Square-summability of $`(\gamma n)^{-1}` yields uniform convergence on every compact set
+$`K \subseteq \mathbb{C}` of the paired quadratic infinite product. -/
 theorem hasProdUniformlyOn_one_add_div_sq {γ : ℕ → ℝ}
     (hsum : Summable (fun n : ℕ ↦ (γ n)⁻¹ ^ 2)) {K : Set ℂ} (hK : IsCompact K) :
     HasProdUniformlyOn (fun (n : ℕ) (z : ℂ) ↦ 1 + z ^ 2 / (γ n : ℂ) ^ 2)
@@ -66,7 +70,7 @@ theorem hasProdUniformlyOn_one_add_div_sq {γ : ℕ → ℝ}
       1 + ((((γ n)⁻¹ ^ 2 : ℝ) : ℂ)) * z ^ 2 := fun n ↦ one_add_div_sq_eq_one_add_inv_sq_mul (γ n)
   simpa only [← hcongr] using hp
 
-/-- Pointwise convergence of the paired quadratic infinite product at any `z : ℂ`. -/
+/-- Pointwise convergence of the paired quadratic infinite product at any $`z : \mathbb{C}`. -/
 theorem hasProd_one_add_div_sq {γ : ℕ → ℝ}
     (hsum : Summable (fun n : ℕ ↦ (γ n)⁻¹ ^ 2)) (z : ℂ) :
     HasProd (fun n : ℕ ↦ 1 + z ^ 2 / (γ n : ℂ) ^ 2)
@@ -77,8 +81,10 @@ theorem hasProd_one_add_div_sq {γ : ℕ → ℝ}
 section
 open scoped ComplexOrder
 
-/-- At any real point `x : ℝ`, the paired infinite product satisfies `1 ≤ ∏' n, ...` in
-`ComplexOrder` (in particular, its imaginary part is `0` and its real part is at least `1`). -/
+/-- At any real point $`x : \mathbb{R}`, the paired infinite product satisfies
+{lean}`(1 : ℂ) ≤ ∏' n : ℕ, (1 + (x : ℂ) ^ 2 / (γ n : ℂ) ^ 2)` in the complex partial order
+{name}`Complex.partialOrder` (in particular, its imaginary part is $`0` and its real part is at
+least $`1`). -/
 theorem one_le_tprod_one_add_div_sq {γ : ℕ → ℝ}
     (hsum : Summable (fun n : ℕ ↦ (γ n)⁻¹ ^ 2)) (x : ℝ) :
     (1 : ℂ) ≤ ∏' n : ℕ, (1 + (x : ℂ) ^ 2 / (γ n : ℂ) ^ 2) := by
@@ -98,9 +104,9 @@ theorem one_le_tprod_one_add_div_sq {γ : ℕ → ℝ}
 
 end
 
-/-- Evaluating `f z = a * z ^ m * ∏' n, (1 + z ^ 2 / (γ n) ^ 2)` at a single positive real point
-`x₀ > 0` where `f x₀` is real and strictly positive forces the leading constant `a` to be real
-and strictly positive. -/
+/-- Evaluating {lean}`∀ z : ℂ, f z = a * z ^ m * ∏' n, (1 + z ^ 2 / (γ n : ℂ) ^ 2)` at a single
+positive real point $`x_0 > 0` where {lean}`f x₀` is real and strictly positive forces the leading
+constant {lean}`a` to be real and strictly positive. -/
 theorem im_eq_zero_and_re_pos_of_eq_mul_pow_tprod_one_add_div_sq {f : ℂ → ℂ} {a : ℂ} {m : ℕ}
     {γ : ℕ → ℝ} (hsum : Summable (fun n ↦ (γ n)⁻¹ ^ 2))
     (hf_eq : ∀ z : ℂ, f z = a * z ^ m * ∏' n, (1 + z ^ 2 / (γ n : ℂ) ^ 2))
@@ -129,8 +135,9 @@ theorem im_eq_zero_and_re_pos_of_eq_mul_pow_tprod_one_add_div_sq {f : ℂ → �
     exact pos_of_mul_pos_left (h ▸ hre) hK_pos.le
   exact ⟨ha_im, ha_re⟩
 
-/-- Any product `∏' i : α, (1 + z ^ 2 / (y i) ^ 2) ^ (m i)` with `0 < y i` and
-`∑' i, m i * (y i)⁻¹ ^ 2 < ∞` can be flattened into an `ℕ`-indexed paired product padded by `0`. -/
+/-- Any product {lean}`fun z : ℂ ↦ ∏' i : α, (1 + z ^ 2 / (y i : ℂ) ^ 2) ^ (m i)` with
+{lean}`∀ i, 0 < y i` and {lean}`Summable (fun i ↦ (m i : ℝ) * (y i)⁻¹ ^ 2)` can be flattened into an
+$`\mathbb{N}`-indexed paired product padded by $`0`. -/
 theorem exists_nat_seq_tprod_one_add_div_sq {α : Type*} {y : α → ℝ} {m : α → ℕ}
     (hy : ∀ i, 0 < y i) (hsum : Summable (fun i ↦ (m i : ℝ) * (y i)⁻¹ ^ 2)) :
     ∃ γ : ℕ → ℝ, (∀ n, 0 ≤ γ n) ∧ Summable (fun n ↦ (γ n)⁻¹ ^ 2) ∧
@@ -178,8 +185,8 @@ theorem exists_nat_seq_tprod_one_add_div_sq {α : Type*} {y : α → ℝ} {m : �
     Multipliable.tprod_sigma' (fun _ ↦ Multipliable.of_finite) hmult_ι]
   simp only [tprod_fintype, Finset.prod_const, Finset.card_univ, Fintype.card_fin]
 
-/-- Multiplying the compactly uniformly convergent paired partial products by `a * z ^ m` preserves
-uniform convergence on any compact set `K ⊆ ℂ`. -/
+/-- Multiplying the compactly uniformly convergent paired partial products by $`a \cdot z^m`
+preserves uniform convergence on any compact set $`K \subseteq \mathbb{C}`. -/
 theorem tendstoUniformlyOn_mul_pow_one_add_div_sq (a : ℂ) (m : ℕ) {γ : ℕ → ℝ}
     (hsum : Summable (fun n ↦ (γ n)⁻¹ ^ 2)) {K : Set ℂ} (hK : IsCompact K) :
     TendstoUniformlyOn

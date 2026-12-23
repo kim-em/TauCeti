@@ -9,54 +9,59 @@ public import TauCeti.Analysis.Calculus.WittenLaplacian.Gap
 public import TauCeti.Analysis.Calculus.WittenLaplacian.Quasimode
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The low-energy forms of the Witten Laplacian are counted by the critical points
 
-Witten's analytic proof of the Morse inequalities shows that, for large `t`, the number of
-low-lying eigenvalues of the Witten Laplacian `Δ_t` (`TauCeti.euclideanWittenLaplacian`) in degree
-`m` is the number of critical points of Morse index `m`. This file proves the two halves of that
-count for the quadratic form of `Δ_t` on compactly supported forms, for a function `f` on `ℝ^ι`
-which near each point `p` of a finite separated set `P` is a diagonal quadratic model
-`y ↦ f p + ∑ᵢ a p i (yᵢ - pᵢ)² / 2` with every `|a p i| ≥ c > 0`, and whose gradient and Hessian
-are bounded below and above away from `P`. The Morse index of `p` is the number of negative
-`a p i`.
+Witten's analytic proof of the Morse inequalities shows that, for large $`t`, the number of
+low-lying eigenvalues of the Witten Laplacian $`\Delta_t` ({name}`TauCeti.euclideanWittenLaplacian`)
+in degree $`m` is the number of critical points of Morse index $`m`. This file proves the two halves
+of that count for the quadratic form of $`\Delta_t` on compactly supported forms, for a function
+$`f` on $`\mathbb{R}^{\iota}` which near each point $`p` of a finite separated set $`P` is a
+diagonal quadratic model $`y \mapsto f(p) + \sum_i a(p, i) (y_i - p_i)^2 / 2` with every
+$`|a p i| \ge c > 0`, and whose gradient and Hessian are bounded below and above away from $`P`. The
+Morse index of $`p` is the number of negative $`a(p, i)`.
 
-**The upper bound.** For large `t`, every space of compactly supported `C²` forms of degree `m` on
-which the quadratic form of `Δ_t` is at most `t c` times the squared norm has dimension at most the
-number `N` of points of `P` of index `m`
-(`TauCeti.exists_forall_rank_le_of_integral_sum_euclideanWittenLaplacian_mul_le`). Such a space
-meets the common kernel of the `N` linear functionals `φ ↦ ⟪J p φ, Ψ_{p,t}⟫`, the pairings of the
-localized pieces with the translated Gaussian ground states of the quadratic models, only in `0`:
-a nonzero form in that kernel has quadratic form at least `(2 t c - K) ‖φ‖²` by the gap above the
-ground states (`TauCeti.mul_integral_le_integral_sum_euclideanWittenLaplacian_mul_of_orthogonal`),
-which exceeds `t c ‖φ‖²` once `t c > K`. So the space embeds into `ℝ^N`.
+*The upper bound.* For large $`t`, every space of compactly supported $`C^2` forms of degree $`m` on
+which the quadratic form of $`\Delta_t` is at most $`t c` times the squared norm has dimension at
+most the number $`N` of points of $`P` of index $`m`
+({forward}`TauCeti.exists_forall_rank_le_of_integral_sum_euclideanWittenLaplacian_mul_le`). Such a
+space meets the common kernel of the $`N` linear functionals
+$`\varphi \mapsto \langle J(p)\,\varphi, \Psi_{p,t} \rangle`, the pairings of the localized pieces
+with the translated Gaussian ground states of the quadratic models, only in $`0`: a nonzero form in
+that kernel has quadratic form at least $`(2 t c - K) \|\varphi\|^2` by the gap above the ground
+states ({name}`TauCeti.mul_integral_le_integral_sum_euclideanWittenLaplacian_mul_of_orthogonal`),
+which exceeds $`t c \|\varphi\|^2` once $`t c > K`. So the space embeds into $`\mathbb{R}^N`.
 
-**The count.** The cut-off ground states at the points of index `m` span a space of dimension
-exactly `N` on which the quadratic form is small, by
-`TauCeti.exists_forall_exists_finrank_eq_forall_integral_sum_euclideanWittenLaplacian_mul_le`.
-Together, for all large `t`, `N` is the largest dimension of a space of compactly supported `C²`
-forms of degree `m` on which the quadratic form of `Δ_t` is at most `t c` times the squared norm
-(`TauCeti.exists_forall_isGreatest_rank_of_integral_sum_euclideanWittenLaplacian_mul_le`). For a
-self-adjoint realization of `Δ_t` whose quadratic form is the closure of this one, the min-max
-principle would turn this into the statement that `Δ_t` has exactly `N` eigenvalues below `t c`
-in degree `m`, counted with multiplicity; no such realization is constructed here.
+*The count.* The cut-off ground states at the points of index $`m` span a space of dimension exactly
+$`N` on which the quadratic form is small, by
+{name}`TauCeti.exists_forall_exists_finrank_eq_forall_integral_sum_euclideanWittenLaplacian_mul_le`.
+Together, for all large $`t`, $`N` is the largest dimension of a space of compactly supported $`C^2`
+forms of degree $`m` on which the quadratic form of $`\Delta_t` is at most $`t c` times the squared
+norm
+({forward}`TauCeti.exists_forall_isGreatest_rank_of_integral_sum_euclideanWittenLaplacian_mul_le`).
+For a self-adjoint realization of $`\Delta_t` whose quadratic form is the closure of this one, the
+min-max principle would turn this into the statement that $`\Delta_t` has exactly $`N` eigenvalues
+below $`t c` in degree $`m`, counted with multiplicity; no such realization is constructed here.
 
 ## Main results
 
-* `TauCeti.exists_forall_rank_le_of_integral_sum_euclideanWittenLaplacian_mul_le`: for large `t`,
-  a space of forms of degree `m` with quadratic form at most `t c ‖φ‖²` has dimension at most the
-  number of critical points of index `m`.
-* `TauCeti.exists_forall_isGreatest_rank_of_integral_sum_euclideanWittenLaplacian_mul_le`: for
-  large `t`, that number is the largest such dimension.
+* {forward}`TauCeti.exists_forall_rank_le_of_integral_sum_euclideanWittenLaplacian_mul_le`: for
+  large $`t`, a space of forms of degree $`m` with quadratic form at most $`t c \|\varphi\|^2` has
+  dimension at most the number of critical points of index $`m`.
+* {forward}`TauCeti.exists_forall_isGreatest_rank_of_integral_sum_euclideanWittenLaplacian_mul_le`:
+  for large $`t`, that number is the largest such dimension.
 
 ## References
 
-* E. Witten, *Supersymmetry and Morse theory*, J. Differential Geom. **17** (1982), 661–692, §2.
-* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, *Schrödinger Operators*, Texts and
+* E. Witten, _Supersymmetry and Morse theory_, J. Differential Geom. *17* (1982), 661–692, §2.
+* H. L. Cycon, R. G. Froese, W. Kirsch and B. Simon, _Schrödinger Operators_, Texts and
   Monographs in Physics, Springer (1987), Chapter 11 (Witten's proof of the Morse inequalities).
 * B. Helffer and J. Sjöstrand, *Puits multiples en mécanique semi-classique IV: étude du
-  complexe de Witten*, Comm. Partial Differential Equations **10** (1985), 245–340.
+  complexe de Witten*, Comm. Partial Differential Equations *10* (1985), 245–340.
 -/
 
 public section
@@ -70,8 +75,8 @@ namespace TauCeti
 variable {ι : Type*} [Fintype ι] [LinearOrder ι]
 
 /-- Under the hypotheses of
-`TauCeti.mul_integral_le_integral_sum_euclideanWittenLaplacian_mul_of_orthogonal`, a form whose
-quadratic form is at most `t c ‖φ‖²` vanishes once `t c > K`. -/
+{name}`TauCeti.mul_integral_le_integral_sum_euclideanWittenLaplacian_mul_of_orthogonal`, a form
+whose quadratic form is at most $`t c \|\varphi\|^2` vanishes once $`t c > K`. -/
 private theorem eq_zero_of_orthogonal_of_integral_sum_euclideanWittenLaplacian_mul_le
     {f : (ι → ℝ) → ℝ} {φ : (ι → ℝ) → Finset ι → ℝ} {P : Finset (ι → ℝ)} {J₀ : (ι → ℝ) → ℝ}
     {J : (ι → ℝ) → (ι → ℝ) → ℝ} {a : (ι → ℝ) → ι → ℝ} {b : (ι → ℝ) → ℝ} {t c c₀ h K : ℝ}
@@ -106,14 +111,15 @@ private theorem eq_zero_of_orthogonal_of_integral_sum_euclideanWittenLaplacian_m
     (fun y ↦ Finset.sum_nonneg fun _ _ ↦ sq_nonneg _) (x := x) ?_)
   exact (Finset.sum_pos' (fun _ _ ↦ sq_nonneg _) ⟨s, Finset.mem_univ s, sq_pos_iff.2 hs⟩).ne'
 
-/-- **At most as many low-energy forms as critical points.** Let `f` be a `C²` function on `ℝ^ι`
-and `P` a finite set of points at mutual distance at least `2 r`. Suppose that on the ball of
-radius `r` around each `p ∈ P`, `f` is the quadratic model `y ↦ f p + ∑ᵢ a p i (yᵢ - pᵢ)² / 2`
-with every `|a p i| ≥ c > 0`, and that outside the balls of radius `ρ < r` around the points of
-`P`, `|df|² ≥ c₀ > 0` and `∑_{i,j} |∂ᵢ∂ⱼf| ≤ h`. Then for all large `t`, every space `V` of
-compactly supported `C²` forms of degree `m` on which the quadratic form of the Witten Laplacian
-is at most `t c ‖φ‖²` has dimension at most the number of points of `P` of Morse index `m`, the
-number of negative `a p i`. -/
+/-- *At most as many low-energy forms as critical points.* Let {lean}`f` be a $`C^2` function on
+$`\mathbb{R}^{\iota}` and {lean}`P` a finite set of points at mutual distance at least
+{lean}`2 * r`. Suppose that on the ball of radius {lean}`r` around each $`p \in P`, {lean}`f` is the
+quadratic model $`y \mapsto f(p) + \sum_i a(p, i) (y_i - p_i)^2 / 2` with every
+$`|a p i| \ge c > 0`, and that outside the balls of radius $`\rho < r` around the points of
+{lean}`P`, $`|df|^2 \ge c_0 > 0` and $`\sum_{i,j} |\partial_i \partial_j f| \le h`. Then for all
+large $`t`, every space $`V` of compactly supported $`C^2` forms of degree {lean}`m` on which the
+quadratic form of the Witten Laplacian is at most $`t c \|\varphi\|^2` has dimension at most the
+number of points of {lean}`P` of Morse index {lean}`m`, the number of negative $`a(p, i)`. -/
 theorem exists_forall_rank_le_of_integral_sum_euclideanWittenLaplacian_mul_le
     {f : (ι → ℝ) → ℝ} (hf : ContDiff ℝ 2 f) {P : Finset (ι → ℝ)} {ρ r : ℝ} (hρ : 0 < ρ)
     (hρr : ρ < r) (hP : ∀ p ∈ P, ∀ q ∈ P, p ≠ q → 2 * r ≤ dist p q) {a : (ι → ℝ) → ι → ℝ}
@@ -178,11 +184,11 @@ theorem exists_forall_rank_le_of_integral_sum_euclideanWittenLaplacian_mul_le
   calc Module.rank ℝ V ≤ Module.rank ℝ (Pm → ℝ) := LinearMap.rank_le_of_injective L hL
     _ = Pm.card := by rw [rank_fun', Fintype.card_coe]
 
-/-- **The low-energy forms are counted by the critical points.** Under the hypotheses of
-`TauCeti.exists_forall_rank_le_of_integral_sum_euclideanWittenLaplacian_mul_le`, for all large `t`
-the largest dimension of a space of compactly supported `C²` forms of degree `m` on which the
-quadratic form of the Witten Laplacian is at most `t c ‖φ‖²` is the number of points of `P` of
-Morse index `m`. -/
+/-- *The low-energy forms are counted by the critical points.* Under the hypotheses of
+{name}`TauCeti.exists_forall_rank_le_of_integral_sum_euclideanWittenLaplacian_mul_le`, for all large
+$`t` the largest dimension of a space of compactly supported $`C^2` forms of degree {lean}`m` on
+which the quadratic form of the Witten Laplacian is at most $`t c \|\varphi\|^2` is the number of
+points of {lean}`P` of Morse index {lean}`m`. -/
 theorem exists_forall_isGreatest_rank_of_integral_sum_euclideanWittenLaplacian_mul_le
     {f : (ι → ℝ) → ℝ} (hf : ContDiff ℝ 2 f) {P : Finset (ι → ℝ)} {ρ r : ℝ} (hρ : 0 < ρ)
     (hρr : ρ < r) (hP : ∀ p ∈ P, ∀ q ∈ P, p ≠ q → 2 * r ≤ dist p q) {a : (ι → ℝ) → ι → ℝ}

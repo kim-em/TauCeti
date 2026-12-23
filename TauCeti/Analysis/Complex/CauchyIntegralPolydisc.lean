@@ -19,6 +19,9 @@ import Mathlib.Topology.ContinuousMap.Units
 import TauCeti.Analysis.Calculus.FDeriv.Pi.Basic
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Basic
 import TauCeti.Topology.Compactness.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cauchy integral formula on polydiscs and analyticity in several variables
@@ -27,89 +30,99 @@ This file proves the iterated Cauchy integral formula on a polydisc for continuo
 are complex differentiable in each variable separately, and deduces Osgood's lemma: such a function
 of finitely many complex variables is analytic. In particular a function on a finite-dimensional
 complex normed space which is complex differentiable on an open set is analytic there. Mathlib
-proves the one-variable cases (`DifferentiableOn.circleIntegral_sub_inv_smul`,
-`DifferentiableOn.analyticOnNhd`); the several-variable statements are the basic tools for
+proves the one-variable cases ({name}`DifferentiableOn.circleIntegral_sub_inv_smul`,
+{name}`DifferentiableOn.analyticOnNhd`); the several-variable statements are the basic tools for
 proving joint analyticity of functions defined by parameter-dependent integrals. The file ends with
 the first such statement: an integral over a compact family, in particular a contour integral,
 whose integrand is jointly analytic in a parameter and the integration variable is analytic in the
 parameter.
 
-A polydisc in `ℂⁿ` is the product `Set.univ.pi fun i => ball (c i) (R i)` of open discs, and its
-distinguished boundary is the torus `T(c, R)` of Mathlib's `torusIntegral`.
+A polydisc in $`\mathbb{C}^n` is the product $`\prod_i \operatorname{ball}(c(i), R(i))` of open
+discs, and its distinguished boundary is the torus $`T(c, R)` of Mathlib's {name}`torusIntegral`.
 
 ## Main results
 
-* `ContinuousOn.torusIntegral_prod_sub_inv_smul`: **the Cauchy integral formula on a
-  polydisc.** If `f : ℂⁿ → E` is continuous on the closed polydisc with center `c` and polyradius
-  `R` and complex differentiable in each variable separately, then for `w` in the open polydisc,
-  `∯ z in T(c, R), (∏ i, (z i - w i))⁻¹ • f z = (2πi)ⁿ • f w`.
-  `DifferentiableOn.torusIntegral_prod_sub_inv_smul` is the case of a jointly differentiable `f`.
-* `ContinuousOn.analyticAt_of_differentiableAt_update`,
-  `ContinuousOn.analyticOnNhd_of_differentiableAt_update`: **Osgood's lemma.** A function on
-  `ι → ℂ`, for a finite type `ι`, which is continuous on an open set and complex differentiable in
-  each variable separately there is analytic on it.
-* `TauCeti.analyticOnNhd_iff_continuousOn_and_differentiableAt_update`: on an open subset of
-  `ι → ℂ`, analyticity is equivalent to continuity together with separate complex
+* {forward}`ContinuousOn.torusIntegral_prod_sub_inv_smul`: *the Cauchy integral formula on a
+  polydisc.* If $`f : \mathbb{C}^n \to E` is continuous on the closed polydisc with center $`c` and
+  polyradius $`R` and complex differentiable in each variable separately, then for $`w` in the open
+  polydisc,
+  $`\oint_{z \in T(c, R)} \Big(\prod_i (z(i) - w(i))\Big)^{-1} \bullet f(z) = (2\pi i)^n \bullet f(w)`.
+  {forward}`DifferentiableOn.torusIntegral_prod_sub_inv_smul` is the case of a jointly
+  differentiable $`f`.
+* {forward}`ContinuousOn.analyticAt_of_differentiableAt_update`,
+  {forward}`ContinuousOn.analyticOnNhd_of_differentiableAt_update`: *Osgood's lemma.* A function on
+  $`\iota \to \mathbb{C}`, for a finite type $`\iota`, which is continuous on an open set and
+  complex differentiable in each variable separately there is analytic on it.
+* {forward}`TauCeti.analyticOnNhd_iff_continuousOn_and_differentiableAt_update`: on an open subset
+  of $`\iota \to \mathbb{C}`, analyticity is equivalent to continuity together with separate complex
   differentiability.
-* `TauCeti.analyticOnNhd_tsum_of_summable_norm`: a series of complex differentiable functions on an
-  open subset of `ι → ℂ`, dominated there by a summable series of constants, is analytic there.
-* `ContinuousOn.analyticAt_of_lineDifferentiableAt`: Osgood's lemma on a finite-dimensional
-  complex normed space, with differentiability along every complex line `w ↦ y + w • v`
-  (`LineDifferentiableAt`).
-* `DifferentiableOn.analyticAt_of_finiteDimensional`,
-  `DifferentiableOn.analyticOnNhd_of_finiteDimensional`: a function on a finite-dimensional complex
-  normed space which is complex differentiable on a neighbourhood of a point is analytic there.
-* `DifferentiableOn.contDiffOn_of_finiteDimensional`: such a function is `C^n` on an open set on
-  which it is complex differentiable, for every `n`.
-  `Differentiable.contDiff_of_finiteDimensional` and `Differentiable.fderiv_of_finiteDimensional`
-  are the corresponding statements for a function differentiable everywhere.
-* `TauCeti.analyticOnNhd_iff_differentiableOn_of_finiteDimensional`: on an open subset of a
+* {forward}`TauCeti.analyticOnNhd_tsum_of_summable_norm`: a series of complex differentiable
+  functions on an open subset of $`\iota \to \mathbb{C}`, dominated there by a summable series of
+  constants, is analytic there.
+* {forward}`ContinuousOn.analyticAt_of_lineDifferentiableAt`: Osgood's lemma on a finite-dimensional
+  complex normed space, with differentiability along every complex line $`w \mapsto y + w \cdot v`
+  ({name}`LineDifferentiableAt`).
+* {forward}`DifferentiableOn.analyticAt_of_finiteDimensional`,
+  {forward}`DifferentiableOn.analyticOnNhd_of_finiteDimensional`: a function on a finite-dimensional
+  complex normed space which is complex differentiable on a neighbourhood of a point is analytic
+  there.
+* {forward}`DifferentiableOn.contDiffOn_of_finiteDimensional`: such a function is $`C^n` on an open
+  set on which it is complex differentiable, for every $`n`.
+  {forward}`Differentiable.contDiff_of_finiteDimensional` and
+  {forward}`Differentiable.fderiv_of_finiteDimensional` are the corresponding statements for a
+  function differentiable everywhere.
+* {forward}`TauCeti.analyticOnNhd_iff_differentiableOn_of_finiteDimensional`: on an open subset of a
   finite-dimensional complex normed space, analyticity and complex differentiability agree.
-* `TauCeti.analyticAt_iff_eventually_differentiableAt_of_finiteDimensional`: on a
+* {forward}`TauCeti.analyticAt_iff_eventually_differentiableAt_of_finiteDimensional`: on a
   finite-dimensional complex normed space, analyticity at a point is equivalent to complex
   differentiability on a neighbourhood of that point.
-* `AnalyticAt.star_star`: on a finite-dimensional complex normed space with conjugations,
-  `star ∘ f ∘ star` is analytic at `star z` whenever `f` is analytic at `z`.
-* `TauCeti.hasFDerivAt_integral_smul_of_analyticAt`: an integral `q ↦ ∫ a, g a • f (q, φ a) ∂μ`,
-  with `g` integrable and `φ` continuous with values in a compact set `K`, whose integrand is
-  jointly analytic along `{p} × K` may be differentiated under the integral sign at `p`.
-* `TauCeti.analyticAt_integral_smul`: for a parameter in a finite-dimensional complex normed
-  space, such an integral is analytic in the parameter. Only analyticity near `{p} × K` is needed,
-  so the integrand may be singular elsewhere.
-* `TauCeti.hasFDerivAt_circleIntegral`: a contour integral `p ↦ ∮ ζ in C(c, R), f (p, ζ)` whose
-  integrand is jointly analytic along `{p} × sphere c |R|` may be differentiated under the
-  integral sign at `p`.
-* `TauCeti.analyticAt_circleIntegral`, `TauCeti.analyticOnNhd_circleIntegral`: **analytic
-  dependence on parameters.** For a parameter in a finite-dimensional complex normed space, such a
-  contour integral is analytic in the parameter.
+* {forward}`AnalyticAt.star_star`: on a finite-dimensional complex normed space with conjugations,
+  $`\operatorname{star} \circ f \circ \operatorname{star}` is analytic at $`\operatorname{star}(z)`
+  whenever $`f` is analytic at $`z`.
+* {forward}`TauCeti.hasFDerivAt_integral_smul_of_analyticAt`: an integral
+  $`q \mapsto \int g(a) \bullet f(q, \varphi(a)) \, d\mu(a)`, with $`g` integrable and $`\varphi`
+  continuous with values in a compact set $`K`, whose integrand is jointly analytic along
+  $`\{p\} \times K` may be differentiated under the integral sign at $`p`.
+* {forward}`TauCeti.analyticAt_integral_smul`: for a parameter in a finite-dimensional complex
+  normed space, such an integral is analytic in the parameter. Only analyticity near
+  $`\{p\} \times K` is needed, so the integrand may be singular elsewhere.
+* {forward}`TauCeti.hasFDerivAt_circleIntegral`: a contour integral
+  $`p \mapsto \oint_{\zeta \in C(c, R)} f(p, \zeta)` whose integrand is jointly analytic along
+  $`\{p\} \times \operatorname{sphere}(c, |R|)` may be differentiated under the integral sign at
+  $`p`.
+* {forward}`TauCeti.analyticAt_circleIntegral`, {forward}`TauCeti.analyticOnNhd_circleIntegral`:
+  *analytic dependence on parameters.* For a parameter in a finite-dimensional complex normed space,
+  such a contour integral is analytic in the parameter.
 
 ## The argument
 
-The Cauchy formula follows by induction on `n` from the one-variable formula, splitting off the
-first coordinate of the torus integral with `torusIntegral_succ`. The induction only uses
-continuity, for Fubini's theorem, and the one-variable formula for the slices of `f`, so separate
+The Cauchy formula follows by induction on $`n` from the one-variable formula, splitting off the
+first coordinate of the torus integral with {name}`torusIntegral_succ`. The induction only uses
+continuity, for Fubini's theorem, and the one-variable formula for the slices of $`f`, so separate
 differentiability suffices.
 
-For analyticity at `z`, choose a closed polydisc `closedBall z R` inside the domain and let `X` be
-the torus `∏ sphere (z i) R`. On the Banach algebra `C(X, ℂ)`, the Cauchy kernel
-`w ↦ (ζ ↦ ∏ i, (ζ i - w i))` is a polynomial in `w`, and it is a unit at `w = z`, so its inverse
-is analytic in `w` near `z` (`analyticAt_inverse`). Integrating against `f` over the torus is a
-continuous linear functional on `C(X, ℂ)`, so by the Cauchy formula `f` is a continuous linear
-image of an analytic function near `z`. This is the several-variable form of the argument in
-`TauCeti.Analysis.Polynomial.RootSum`. Since the Cauchy formula only needs continuity and separate
-differentiability, this proves Osgood's lemma; a function on a finite-dimensional space is
-transported to `Fin n → ℂ` along a basis.
+For analyticity at $`z`, choose a closed polydisc $`\operatorname{closedBall}(z, R)` inside the
+domain and let $`X` be the torus $`\prod_i \operatorname{sphere}(z(i), R)`. On the Banach algebra
+$`C(X, \mathbb{C})`, the Cauchy kernel
+$`w \mapsto \Big(\zeta \mapsto \prod_i (\zeta(i) - w(i))\Big)` is a polynomial in $`w`, and it is a
+unit at $`w = z`, so its inverse is analytic in $`w` near $`z` ({name}`analyticAt_inverse`).
+Integrating against $`f` over the torus is a continuous linear functional on $`C(X, \mathbb{C})`, so
+by the Cauchy formula $`f` is a continuous linear image of an analytic function near $`z`. This is
+the several-variable form of the argument in {module -checked}`TauCeti.Analysis.Polynomial.RootSum`.
+Since the Cauchy formula only needs continuity and separate differentiability, this proves Osgood's
+lemma; a function on a finite-dimensional space is transported to {forward_lean}`Fin n → ℂ` along a
+basis.
 
-For an integral depending on a parameter, the partial derivative of the integrand in the
-parameter is continuous, hence bounded uniformly near the compact set `K`, so Mathlib's theorem on
+For an integral depending on a parameter, the partial derivative of the integrand in the parameter
+is continuous, hence bounded uniformly near the compact set $`K`, so Mathlib's theorem on
 differentiation under the integral sign applies. Analyticity in a parameter from a
 finite-dimensional space then follows from complex differentiability on a neighbourhood. Contour
-integrals are the case of Lebesgue measure on `Ioc 0 (2π)`, the weight `deriv (circleMap c R)` and
-`φ = circleMap c R`.
+integrals are the case of Lebesgue measure on $`\operatorname{Ioc}(0, 2\pi)`, the weight
+{forward_lean}`deriv (circleMap c R)` and {forward_lean}`φ = circleMap c R`.
 
 ## References
 
-* L. Hörmander, *An Introduction to Complex Analysis in Several Variables*, §2.2.
+* L. Hörmander, _An Introduction to Complex Analysis in Several Variables_, §2.2.
 -/
 
 public section
@@ -122,8 +135,8 @@ namespace TauCeti
 
 section CauchyFormula
 
-/-- For nonnegative radii, a point of the torus `T(c, R)` lies on the product of the circles
-`sphere (c i) (R i)`. -/
+/-- For nonnegative radii, a point of the torus $`T(c, R)` lies on the product of the circles
+{lean}`sphere (c i) (R i)`. -/
 theorem torusMap_mem_pi_sphere {c : Fin n → ℂ} {R : Fin n → ℝ} (hR : ∀ i, 0 ≤ R i)
     (θ : Fin n → ℝ) : torusMap c R θ ∈ univ.pi fun i => sphere (c i) (R i) :=
   fun i _ => circleMap_mem_sphere (c i) (hR i) (θ i)
@@ -135,7 +148,7 @@ theorem norm_torusMap_apply_sub_center {c : Fin n → ℂ} {R : Fin n → ℝ}
     ‖torusMap c R θ i - c i‖ = R i := by
   simp [torusMap, abs_of_nonneg hR]
 
-/-- The parametrization `torusMap c R` of the torus `T(c, R)` is continuous. -/
+/-- The parametrization {lean}`torusMap c R` of the torus $`T(c, R)` is continuous. -/
 @[fun_prop]
 theorem continuous_torusMap (c : Fin n → ℂ) (R : Fin n → ℝ) :
     Continuous (torusMap c R) :=
@@ -159,12 +172,13 @@ private theorem torusIntegrable_prod_sub_inv_smul {f : (Fin n → ℂ) → E} {c
   · exact hf.comp_continuous (continuous_torusMap c R) fun θ i _ =>
       sphere_subset_closedBall (hmem θ i trivial)
 
-/-- **The Cauchy integral formula on a polydisc, for separately holomorphic functions.** Let `f` be
-continuous on the closed polydisc with center `c` and polyradius `R`, and complex differentiable
-in each variable separately: at every point `z` of the closed polydisc whose `i`-th coordinate lies
-in the open disc `ball (c i) (R i)`, the slice `x ↦ f (update z i x)` is complex differentiable at
-`z i`. Then for every `w` in the open polydisc, the integral of `(∏ i, (z i - w i))⁻¹ • f z` over
-the distinguished boundary `T(c, R)` is `(2πi)ⁿ • f w`. -/
+/-- *The Cauchy integral formula on a polydisc, for separately holomorphic functions.* Let {lean}`f`
+be continuous on the closed polydisc with center {lean}`c` and polyradius {lean}`R`, and complex
+differentiable in each variable separately: at every point $`z` of the closed polydisc whose $`i`-th
+coordinate lies in the open disc $`\operatorname{ball}(c(i), R(i))`, the slice
+$`x \mapsto f(\operatorname{update}(z, i, x))` is complex differentiable at $`z(i)`. Then for every
+{lean}`w` in the open polydisc, the integral of $`\Big(\prod_i (z(i) - w(i))\Big)^{-1} \bullet f(z)`
+over the distinguished boundary $`T(c, R)` is $`(2\pi i)^n \bullet f(w)`. -/
 theorem _root_.ContinuousOn.torusIntegral_prod_sub_inv_smul [CompleteSpace E]
     {f : (Fin n → ℂ) → E} {c w : Fin n → ℂ} {R : Fin n → ℝ}
     (hc : ContinuousOn f (univ.pi fun i => closedBall (c i) (R i)))
@@ -219,9 +233,10 @@ theorem _root_.ContinuousOn.torusIntegral_prod_sub_inv_smul [CompleteSpace E]
     rw [circleIntegral_sub_inv_smul_of_differentiable_on_off_countable countable_empty
       (hw 0 trivial) hcw hdw, Fin.cons_self_tail, smul_smul, pow_succ]
 
-/-- **The Cauchy integral formula on a polydisc.** If `f` is complex differentiable on the closed
-polydisc with center `c` and polyradius `R`, then for every `w` in the open polydisc, the integral
-of `(∏ i, (z i - w i))⁻¹ • f z` over the distinguished boundary `T(c, R)` is `(2πi)ⁿ • f w`. -/
+/-- *The Cauchy integral formula on a polydisc.* If {lean}`f` is complex differentiable on the
+closed polydisc with center {lean}`c` and polyradius {lean}`R`, then for every {lean}`w` in the open
+polydisc, the integral of $`\Big(\prod_i (z(i) - w(i))\Big)^{-1} \bullet f(z)` over the
+distinguished boundary $`T(c, R)` is $`(2\pi i)^n \bullet f(w)`. -/
 theorem _root_.DifferentiableOn.torusIntegral_prod_sub_inv_smul [CompleteSpace E]
     {f : (Fin n → ℂ) → E} {c w : Fin n → ℂ} {R : Fin n → ℝ}
     (hd : DifferentiableOn ℂ f (univ.pi fun i => closedBall (c i) (R i)))
@@ -238,8 +253,8 @@ section Analytic
 
 variable {z : Fin n → ℂ} {R : ℝ}
 
-/-- A function of `n` complex variables which is continuous on a closed polydisc and separately
-complex differentiable in each variable is analytic at the center of the polydisc. -/
+/-- A function of {lean}`n` complex variables which is continuous on a closed polydisc and
+separately complex differentiable in each variable is analytic at the center of the polydisc. -/
 private theorem analyticAt_of_continuousOn_closedBall_pi [CompleteSpace E] {f : (Fin n → ℂ) → E}
     (hR : 0 < R) (hc : ContinuousOn f (closedBall z R))
     (hd : ∀ y ∈ closedBall z R, ∀ i, y i ∈ ball (z i) R →
@@ -302,7 +317,7 @@ section Osgood
 variable [CompleteSpace E] {ι : Type*} [Fintype ι] [DecidableEq ι] {f : (ι → ℂ) → E}
   {s : Set (ι → ℂ)} {z : ι → ℂ}
 
-/-- **Osgood's lemma.** A function of finitely many complex variables which is continuous on a
+/-- *Osgood's lemma.* A function of finitely many complex variables which is continuous on a
 neighbourhood of a point and complex differentiable in each variable separately on that
 neighbourhood is analytic at the point. -/
 theorem _root_.ContinuousOn.analyticAt_of_differentiableAt_update (hc : ContinuousOn f s)
@@ -322,15 +337,15 @@ theorem _root_.ContinuousOn.analyticAt_of_differentiableAt_update (hc : Continuo
   have hf : (f ∘ M.symm) ∘ M = f := funext fun x => congrArg f (M.symm_apply_apply x)
   exact hf ▸ h.comp (M.analyticAt z)
 
-/-- **Osgood's lemma.** A function of finitely many complex variables which is continuous on an
+/-- *Osgood's lemma.* A function of finitely many complex variables which is continuous on an
 open set and complex differentiable in each variable separately on it is analytic on it. -/
 theorem _root_.ContinuousOn.analyticOnNhd_of_differentiableAt_update (hc : ContinuousOn f s)
     (hs : IsOpen s) (hd : ∀ y ∈ s, ∀ i, DifferentiableAt ℂ (fun x => f (update y i x)) (y i)) :
     AnalyticOnNhd ℂ f s :=
   fun _z hz => hc.analyticAt_of_differentiableAt_update (hs.mem_nhds hz) hd
 
-/-- On an open subset of `ι → ℂ`, a function is analytic if and only if it is continuous and complex
-differentiable in each variable separately. -/
+/-- On an open subset of $`\iota \to \mathbb{C}`, a function is analytic if and only if it is
+continuous and complex differentiable in each variable separately. -/
 theorem analyticOnNhd_iff_continuousOn_and_differentiableAt_update (hs : IsOpen s) :
     AnalyticOnNhd ℂ f s ↔ ContinuousOn f s ∧
       ∀ y ∈ s, ∀ i, DifferentiableAt ℂ (fun x => f (update y i x)) (y i) :=
@@ -341,7 +356,7 @@ omit [DecidableEq ι] in
 /-- A series of complex differentiable functions of finitely many complex variables that is
 dominated on an open set by a summable series of constants is analytic there: the sum is continuous
 by uniform convergence and complex differentiable in each variable separately by the one-variable
-theorem `differentiableOn_tsum_of_summable_norm`, so Osgood's lemma applies. -/
+theorem {name}`differentiableOn_tsum_of_summable_norm`, so Osgood's lemma applies. -/
 theorem analyticOnNhd_tsum_of_summable_norm {κ : Type*} {F : κ → (ι → ℂ) → E} {u : κ → ℝ}
     (hu : Summable u) (hF : ∀ k, DifferentiableOn ℂ (F k) s) (hs : IsOpen s)
     (hFu : ∀ k, ∀ y ∈ s, ‖F k y‖ ≤ u k) :
@@ -365,10 +380,10 @@ section FiniteDimensional
 variable [CompleteSpace E] {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
   [FiniteDimensional ℂ V] {f : V → E} {s : Set V} {z : V}
 
-/-- **Osgood's lemma** on a finite-dimensional complex normed space: a function which is continuous
-on a neighbourhood `s` of `z` and complex differentiable along every complex line through every
-point of `s` is analytic at `z`. This is the coordinate-free form of
-`ContinuousOn.analyticAt_of_differentiableAt_update`. -/
+/-- *Osgood's lemma* on a finite-dimensional complex normed space: a function which is continuous on
+a neighbourhood {lean}`s` of {lean}`z` and complex differentiable along every complex line through
+every point of {lean}`s` is analytic at {lean}`z`. This is the coordinate-free form of
+{name}`ContinuousOn.analyticAt_of_differentiableAt_update`. -/
 theorem _root_.ContinuousOn.analyticAt_of_lineDifferentiableAt (hc : ContinuousOn f s)
     (hs : s ∈ 𝓝 z) (hd : ∀ y ∈ s, ∀ v, LineDifferentiableAt ℂ f y v) : AnalyticAt ℂ f z := by
   classical
@@ -394,7 +409,7 @@ theorem _root_.ContinuousOn.analyticAt_of_lineDifferentiableAt (hc : ContinuousO
 
 /-- A function on a finite-dimensional complex normed space which is complex differentiable on a
 neighbourhood of a point is analytic at that point. This is the several-variable form of
-`DifferentiableOn.analyticAt`. -/
+{name}`DifferentiableOn.analyticAt`. -/
 theorem _root_.DifferentiableOn.analyticAt_of_finiteDimensional (hd : DifferentiableOn ℂ f s)
     (hs : s ∈ 𝓝 z) : AnalyticAt ℂ f z := by
   refine (hd.continuousOn.mono interior_subset).analyticAt_of_lineDifferentiableAt
@@ -402,27 +417,29 @@ theorem _root_.DifferentiableOn.analyticAt_of_finiteDimensional (hd : Differenti
       (hd.differentiableAt (mem_interior_iff_mem_nhds.1 hy)).lineDifferentiableAt
 
 /-- A function on a finite-dimensional complex normed space which is complex differentiable on an
-open set is analytic on it. This is the several-variable form of `DifferentiableOn.analyticOnNhd`.
+open set is analytic on it. This is the several-variable form of
+{name}`DifferentiableOn.analyticOnNhd`.
 -/
 theorem _root_.DifferentiableOn.analyticOnNhd_of_finiteDimensional (hd : DifferentiableOn ℂ f s)
     (hs : IsOpen s) : AnalyticOnNhd ℂ f s :=
   fun _z hz => hd.analyticAt_of_finiteDimensional (hs.mem_nhds hz)
 
 /-- A function on a finite-dimensional complex normed space which is complex differentiable on an
-open set is `C^n` on it for every `n`, including `n = ω`. This is the several-variable form of
-`DifferentiableOn.contDiffOn`. -/
+open set is $`C^n` on it for every {lean}`n`, including $`n = \omega`. This is the several-variable
+form of {name}`DifferentiableOn.contDiffOn`. -/
 theorem _root_.DifferentiableOn.contDiffOn_of_finiteDimensional {n : WithTop ℕ∞}
     (hd : DifferentiableOn ℂ f s) (hs : IsOpen s) : ContDiffOn ℂ n f s :=
   (hd.analyticOnNhd_of_finiteDimensional hs).contDiffOn_of_completeSpace
 
-/-- A complex differentiable function on a finite-dimensional complex normed space is `C^n` for
-every `n`, including `n = ω`. This is the several-variable form of `Differentiable.contDiff`. -/
+/-- A complex differentiable function on a finite-dimensional complex normed space is $`C^n` for
+every {lean}`n`, including $`n = \omega`. This is the several-variable form of
+{name}`Differentiable.contDiff`. -/
 theorem _root_.Differentiable.contDiff_of_finiteDimensional {n : WithTop ℕ∞}
     (hd : Differentiable ℂ f) : ContDiff ℂ n f :=
   contDiffOn_univ.mp (hd.differentiableOn.contDiffOn_of_finiteDimensional isOpen_univ)
 
-/-- The derivative of a complex differentiable function on a finite-dimensional complex normed
-space is complex differentiable. This is the several-variable form of `Differentiable.deriv`. -/
+/-- The derivative of a complex differentiable function on a finite-dimensional complex normed space
+is complex differentiable. This is the several-variable form of {name}`Differentiable.deriv`. -/
 theorem _root_.Differentiable.fderiv_of_finiteDimensional (hd : Differentiable ℂ f) :
     Differentiable ℂ (fderiv ℂ f) :=
   ((hd.contDiff_of_finiteDimensional (n := 2)).fderiv_right (m := 1) (by norm_num)).differentiable
@@ -430,14 +447,14 @@ theorem _root_.Differentiable.fderiv_of_finiteDimensional (hd : Differentiable �
 
 /-- On an open subset of a finite-dimensional complex normed space, a function is analytic if and
 only if it is complex differentiable. This is the several-variable form of
-`Complex.analyticOnNhd_iff_differentiableOn`. -/
+{name}`Complex.analyticOnNhd_iff_differentiableOn`. -/
 theorem analyticOnNhd_iff_differentiableOn_of_finiteDimensional (hs : IsOpen s) :
     AnalyticOnNhd ℂ f s ↔ DifferentiableOn ℂ f s :=
   ⟨AnalyticOnNhd.differentiableOn, fun hd => hd.analyticOnNhd_of_finiteDimensional hs⟩
 
 /-- On a finite-dimensional complex normed space, a function is analytic at a point if and only if
 it is complex differentiable on a neighbourhood of that point. This is the several-variable form of
-`Complex.analyticAt_iff_eventually_differentiableAt`. -/
+{name}`Complex.analyticAt_iff_eventually_differentiableAt`. -/
 theorem analyticAt_iff_eventually_differentiableAt_of_finiteDimensional :
     AnalyticAt ℂ f z ↔ ∀ᶠ w in 𝓝 z, DifferentiableAt ℂ f w :=
   ⟨fun h => h.eventually_analyticAt.mono fun _ hw => hw.differentiableAt,
@@ -446,7 +463,7 @@ theorem analyticAt_iff_eventually_differentiableAt_of_finiteDimensional :
 
 /-- A series of complex differentiable functions on an open subset of a finite-dimensional complex
 normed space, dominated there by a summable series of constants, is analytic there. This is the
-coordinate-free form of `TauCeti.analyticOnNhd_tsum_of_summable_norm`. -/
+coordinate-free form of {name}`TauCeti.analyticOnNhd_tsum_of_summable_norm`. -/
 theorem analyticOnNhd_tsum_of_summable_norm_of_finiteDimensional {κ : Type*} {F : κ → V → E}
     {u : κ → ℝ} (hu : Summable u) (hF : ∀ k, DifferentiableOn ℂ (F k) s) (hs : IsOpen s)
     (hFu : ∀ k, ∀ y ∈ s, ‖F k y‖ ≤ u k) :
@@ -459,9 +476,10 @@ theorem analyticOnNhd_tsum_of_summable_norm_of_finiteDimensional {κ : Type*} {F
   intro z hz
   simpa [Function.comp_def] using (h (e z) (by simpa using hz)).comp (e.analyticAt z)
 
-/-- If `f` is analytic at `z`, then `star ∘ f ∘ star` is analytic at `star z`, for a function on
-a finite-dimensional complex normed space with conjugations. This is the analytic form of
-`DifferentiableAt.star_star`; in one variable it is `AnalyticAt.conj_conj`. -/
+/-- If {lean}`f` is analytic at {lean}`z`, then {lean}`star ∘ f ∘ star` is analytic at
+{lean}`star z`, for a function on a finite-dimensional complex normed space with conjugations. This
+is the analytic form of {name}`DifferentiableAt.star_star`; in one variable it is
+{name (scope := "TauCeti.Analysis.Meromorphic.Conj")}`AnalyticAt.conj_conj`. -/
 theorem _root_.AnalyticAt.star_star [StarAddMonoid V] [StarModule ℂ V] [ContinuousStar V]
     [StarAddMonoid E] [StarModule ℂ E] [ContinuousStar E] (hf : AnalyticAt ℂ f z) :
     AnalyticAt ℂ (star ∘ f ∘ star) (star z) := by
@@ -483,10 +501,11 @@ variable {Y α : Type*} [NormedAddCommGroup Y] [NormedSpace ℂ Y] [MeasurableSp
   [TopologicalSpace α] [OpensMeasurableSpace α] {μ : Measure α}
   {f : V × Y → E} {φ : α → Y} {g : α → ℂ} {K : Set Y}
 
-/-- **Differentiation under the integral sign for a jointly analytic integrand.** If `f` is
-jointly analytic at every point of `{p} × K`, with `K` compact, and `φ` is a continuous map with
-values in `K`, then for every integrable weight `g` the integral `q ↦ ∫ a, g a • f (q, φ a) ∂μ`
-has derivative at `p` the integral of the partial derivatives of `f` in the parameter. -/
+/-- *Differentiation under the integral sign for a jointly analytic integrand.* If {lean}`f` is
+jointly analytic at every point of $`\{p\} \times K`, with {lean}`K` compact, and {lean}`φ` is a
+continuous map with values in {lean}`K`, then for every integrable weight {lean}`g` the integral
+$`q \mapsto \int g(a) \bullet f(q, \varphi(a)) \, d\mu(a)` has derivative at {lean}`p` the integral
+of the partial derivatives of {lean}`f` in the parameter. -/
 theorem hasFDerivAt_integral_smul_of_analyticAt {p : V} (hK : IsCompact K) (hφ : Continuous φ)
     (hφK : ∀ a, φ a ∈ K) (hf : ∀ y ∈ K, AnalyticAt ℂ f (p, y)) (hg : Integrable g μ) :
     HasFDerivAt (fun q ↦ ∫ a, g a • f (q, φ a) ∂μ)
@@ -549,9 +568,10 @@ theorem hasFDerivAt_integral_smul_of_analyticAt {p : V} (hK : IsCompact K) (hφ 
     exact (((hq _ (hφK a)).1.differentiableAt.hasFDerivAt).comp q
       (hasFDerivAt_prodMk_left q (φ a))).const_smul (g a)
 
-/-- **Analytic dependence of an integral on a parameter.** If `f` is jointly analytic at every
-point of `{p} × K`, with `K` compact, and `φ` is a continuous map with values in `K`, then for
-every integrable weight `g` the integral `q ↦ ∫ a, g a • f (q, φ a) ∂μ` is analytic at `p`. -/
+/-- *Analytic dependence of an integral on a parameter.* If {lean}`f` is jointly analytic at every
+point of $`\{p\} \times K`, with {lean}`K` compact, and {lean}`φ` is a continuous map with values in
+{lean}`K`, then for every integrable weight {lean}`g` the integral
+$`q \mapsto \int g(a) \bullet f(q, \varphi(a)) \, d\mu(a)` is analytic at {lean}`p`. -/
 theorem analyticAt_integral_smul [FiniteDimensional ℂ V] {p : V} (hK : IsCompact K)
     (hφ : Continuous φ) (hφK : ∀ a, φ a ∈ K) (hf : ∀ y ∈ K, AnalyticAt ℂ f (p, y))
     (hg : Integrable g μ) :
@@ -574,8 +594,8 @@ end Integral
 
 variable {f : V × ℂ → E} {c : ℂ} {R : ℝ}
 
-/-- The weight `deriv (circleMap c R)` of a contour integral over `C(c, R)` is integrable on
-`Ioc 0 (2π)`. -/
+/-- The weight {lean}`deriv (circleMap c R)` of a contour integral over $`C(c, R)` is integrable on
+$`\operatorname{Ioc}(0, 2\pi)`. -/
 private theorem integrable_deriv_circleMap (c : ℂ) (R : ℝ) :
     Integrable (deriv (circleMap c R)) (volume.restrict (Ioc 0 (2 * π))) := by
   have hderiv : Continuous (deriv (circleMap c R)) := by
@@ -583,9 +603,10 @@ private theorem integrable_deriv_circleMap (c : ℂ) (R : ℝ) :
     fun_prop
   exact (hderiv.integrableOn_Icc (a := 0) (b := 2 * π)).mono_set Ioc_subset_Icc_self
 
-/-- **Differentiation of a contour integral under the integral sign.** If `f` is jointly analytic
-at every point of `{p} × sphere c |R|`, then `q ↦ ∮ ζ in C(c, R), f (q, ζ)` has derivative at `p`
-the contour integral of the partial derivative of `f` in the parameter. -/
+/-- *Differentiation of a contour integral under the integral sign.* If {lean}`f` is jointly
+analytic at every point of $`\{p\} \times \operatorname{sphere}(c, |R|)`, then
+{lean}`fun q => ∮ ζ in C(c, R), f (q, ζ)` has derivative at {lean}`p` the contour integral of the
+partial derivative of {lean}`f` in the parameter. -/
 theorem hasFDerivAt_circleIntegral {p : V} (hf : ∀ ζ ∈ sphere c |R|, AnalyticAt ℂ f (p, ζ)) :
     HasFDerivAt (fun q => ∮ ζ in C(c, R), f (q, ζ))
       (∮ ζ in C(c, R), (fderiv ℂ f (p, ζ)).comp (ContinuousLinearMap.inl ℂ V ℂ)) p := by
@@ -595,17 +616,19 @@ theorem hasFDerivAt_circleIntegral {p : V} (hf : ∀ ζ ∈ sphere c |R|, Analyt
 
 variable [FiniteDimensional ℂ V]
 
-/-- **Analytic dependence of a contour integral on a parameter.** If `f` is jointly analytic at
-every point of `{p₀} × sphere c |R|`, then `p ↦ ∮ ζ in C(c, R), f (p, ζ)` is analytic at `p₀`. -/
+/-- *Analytic dependence of a contour integral on a parameter.* If {lean}`f` is jointly analytic at
+every point of $`\{p_0\} \times \operatorname{sphere}(c, |R|)`, then
+$`p \mapsto \oint_{\zeta \in C(c, R)} f(p, \zeta)` is analytic at {lean}`p₀`.
+-/
 theorem analyticAt_circleIntegral {p₀ : V} (hf : ∀ ζ ∈ sphere c |R|, AnalyticAt ℂ f (p₀, ζ)) :
     AnalyticAt ℂ (fun p => ∮ ζ in C(c, R), f (p, ζ)) p₀ := by
   simpa only [circleIntegral, intervalIntegral.integral_of_le Real.two_pi_pos.le] using
     analyticAt_integral_smul (isCompact_sphere c |R|) (continuous_circleMap c R)
       (circleMap_mem_sphere' c R) hf (integrable_deriv_circleMap c R)
 
-/-- **Analytic dependence of a contour integral on a parameter.** If `f` is jointly analytic on a
-neighbourhood of `s × sphere c |R|`, then `p ↦ ∮ ζ in C(c, R), f (p, ζ)` is analytic on a
-neighbourhood of `s`. -/
+/-- *Analytic dependence of a contour integral on a parameter.* If {lean}`f` is jointly analytic on
+a neighbourhood of {lean}`s × sphere c |R|`, then $`p \mapsto \oint_{\zeta \in C(c, R)} f(p, \zeta)`
+is analytic on a neighbourhood of {lean}`s`. -/
 theorem analyticOnNhd_circleIntegral {s : Set V} (hf : AnalyticOnNhd ℂ f (s ×ˢ sphere c |R|)) :
     AnalyticOnNhd ℂ (fun p => ∮ ζ in C(c, R), f (p, ζ)) s :=
   fun _p hp => analyticAt_circleIntegral fun _ζ hζ => hf _ ⟨hp, hζ⟩

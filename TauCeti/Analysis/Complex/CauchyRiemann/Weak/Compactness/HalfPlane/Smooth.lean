@@ -10,18 +10,20 @@ import TauCeti.Analysis.Calculus.Equicontinuity
 import TauCeti.Order.Filter.AtTopBot
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
 
+set_option doc.verso true
+
 /-!
 # Smooth compactness up to a totally real boundary
 
 For smooth Cauchy–Riemann data converging with all derivatives, the compactness theorem of
-McDuff and Salamon (*J-holomorphic Curves and Symplectic Topology*, Theorem B.4.2 and
+McDuff and Salamon (_J-holomorphic Curves and Symplectic Topology_, Theorem B.4.2 and
 Remark B.4.3) gives smooth convergence on compact subsets up to the boundary. In half-plane
 coordinates, derivatives at the real axis are taken within the closed upper part of the domain.
 
 As in the finite-order theorem
-`TauCeti.exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_halfPlane`,
+{name}`TauCeti.exists_subseq_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_halfPlane`,
 the boundary values of every solution lie in the fixed space of a single isometric involution
-`R`. At each real boundary point `s`, the coefficient `J n s (u n s)` anticommutes with `R`.
+$`R`. At each real boundary point $`s`, the coefficient $`J_n(s, u_n(s))` anticommutes with $`R`.
 -/
 
 public section
@@ -34,7 +36,7 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
 
 /-- For smoothly converging data in half-plane coordinates, a local compact image bound and a
-local `Lᵖ` bound on weak derivatives, with `p > 2`, give a single subsequence converging with
+local $`L^p` bound on weak derivatives, with $`p > 2`, give a single subsequence converging with
 all derivatives up to the real axis. The smooth limit solves the limiting equation and has
 boundary values in the fixed space of the same isometric involution. -/
 theorem exists_subseq_forall_tendstoLocallyUniformlyOn_of_isWeakCauchyRiemannOn_halfPlane

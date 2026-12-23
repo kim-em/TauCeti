@@ -14,69 +14,75 @@ public import TauCeti.Analysis.Complex.Basic
 public import TauCeti.Analysis.SpecialFunctions.Pow.Sector
 public import TauCeti.Topology.MetricSpace.Holder
 import TauCeti.Analysis.Complex.Circle.Rotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder boundary values of holomorphic functions on a disc
 
-Let `f` be complex differentiable on a disc `ball c R` and continuous on its closure, with values
-in a complex normed space, and let `0 ≤ α < 1`. If the boundary values of `f` are `α`-Hölder
-continuous on the circle `sphere c R` with constant `C`, then `f` is `α`-Hölder continuous on the
-whole closed disc, with constant `C / cos (α π / 2)`
-(`DiffContOnCl.holderOnWith_closedBall`). This is the theorem of Privalov and of Hardy and
-Littlewood on the boundary regularity of holomorphic functions: Hölder regularity on the boundary
-costs nothing in the interior. It is the boundary estimate behind the Hölder theory of the
-Cauchy–Riemann operator on the disc with totally real boundary conditions, where a holomorphic
-correction with prescribed Hölder boundary data has to be Hölder continuous up to the boundary.
+Let $`f` be complex differentiable on a disc $`\operatorname{ball}(c, R)` and continuous on its
+closure, with values in a complex normed space, and let $`0 \le \alpha < 1`. If the boundary values
+of $`f` are $`\alpha`-Hölder continuous on the circle $`\operatorname{sphere}(c, R)` with constant
+$`C`, then $`f` is $`\alpha`-Hölder continuous on the whole closed disc, with constant
+$`C / \cos(\alpha(\pi) / 2)` ({forward}`DiffContOnCl.holderOnWith_closedBall`). This is the theorem
+of Privalov and of Hardy and Littlewood on the boundary regularity of holomorphic functions: Hölder
+regularity on the boundary costs nothing in the interior. It is the boundary estimate behind the
+Hölder theory of the Cauchy–Riemann operator on the disc with totally real boundary conditions,
+where a holomorphic correction with prescribed Hölder boundary data has to be Hölder continuous up
+to the boundary.
 
-The exponent `1` is excluded, and the constant blows up as `α → 1`: Lipschitz boundary values do
-not make a holomorphic function Lipschitz on the closed disc.
+The exponent $`1` is excluded, and the constant blows up as $`\alpha \to 1`: Lipschitz boundary
+values do not make a holomorphic function Lipschitz on the closed disc.
 
-The same holds one derivative higher, which is the form used for `C^{1,α}` regularity up to the
-boundary. Let `f` be holomorphic on the open unit disc and continuous on the closed one, with
-values in a complex Banach space, and let `0 < α < 1`. Suppose that at each point `w` of the unit
-circle the boundary values have a derivative `v w` along the rotations, that is of
-`t ↦ f (e^{it} w)` at `t = 0`, and that `v` is `α`-Hölder on the circle. Then the tangential
-derivative `(I z) • f' z` extends to an `α`-Hölder function on the closed disc equal to `v` on the
-circle (`DiffContOnCl.exists_holderOnWith_closedBall_smul_deriv`), and so does `f'` itself, with
-boundary values `(I w)⁻¹ • v w` (`DiffContOnCl.exists_holderOnWith_closedBall_deriv`). Indeed, the
-difference quotients `(f (e^{it} z) - f z) / t` are holomorphic, within `C |t| ^ α` of `v` on the
-circle by the mean value inequality, and hence uniformly Cauchy on the closed disc by the maximum
-modulus principle; their limit is continuous on the closed disc and is the tangential derivative
-inside, so the first part of the file applies to it. Dividing by `I z` away from the centre, and
-using the boundedness of `f''` near the centre, gives the statement for `f'`.
+The same holds one derivative higher, which is the form used for $`C^{1,\alpha}` regularity up to
+the boundary. Let $`f` be holomorphic on the open unit disc and continuous on the closed one, with
+values in a complex Banach space, and let $`0 < \alpha < 1`. Suppose that at each point $`w` of the
+unit circle the boundary values have a derivative $`v(w)` along the rotations, that is of
+$`t \mapsto f (e^{it} w)` at $`t = 0`, and that $`v` is $`\alpha`-Hölder on the circle. Then the
+tangential derivative $`(I z) \cdot f' z` extends to an $`\alpha`-Hölder function on the closed disc
+equal to $`v` on the circle ({forward}`DiffContOnCl.exists_holderOnWith_closedBall_smul_deriv`), and
+so does $`f'` itself, with boundary values $`(I w)^{-1} \cdot v w`
+({forward}`DiffContOnCl.exists_holderOnWith_closedBall_deriv`). Indeed, the difference quotients
+$`(f (e^{it} z) - f z) / t` are holomorphic, within $`C |t|^{\alpha}` of $`v` on the circle by the
+mean value inequality, and hence uniformly Cauchy on the closed disc by the maximum modulus
+principle; their limit is continuous on the closed disc and is the tangential derivative inside, so
+the first part of the file applies to it. Dividing by $`I z` away from the centre, and using the
+boundedness of $`f''` near the centre, gives the statement for $`f'`.
 
-The proof uses no integral representation. Write `k = cos (α π / 2)`, which is positive for
-`α < 1`.
+The proof uses no integral representation. Write $`k = \cos(\alpha(\pi) / 2)`, which is positive for
+$`\alpha < 1`.
 
-* **A harmonic majorant at a boundary point.** For `w₀` on the unit circle and `z` in the closed
-  unit disc, `1 - conj w₀ * z` has nonnegative real part and norm `‖z - w₀‖`, so the holomorphic
-  function `(1 - conj w₀ * z) ^ α` has real part between `k ‖z - w₀‖ ^ α` and `‖z - w₀‖ ^ α`. If
-  `‖f w - f w₀‖ ≤ C ‖w - w₀‖ ^ α` on the circle, then `‖f - f w₀‖` is bounded on the circle by the
-  real part of `(C / k) (1 - conj w₀ * z) ^ α`, hence on the closed disc, by
-  `Complex.norm_le_re_of_forall_mem_frontier_norm_le_re`. This gives
-  `k ‖f z - f w₀‖ ≤ C ‖z - w₀‖ ^ α` between interior points and boundary points.
-* **Rotations.** For `‖u‖ = 1`, the function `z ↦ f (u z) - f z` vanishes at `0` and is bounded
-  by `C ‖u - 1‖ ^ α` on the circle, so by Schwarz's lemma it is bounded by `C ‖u - 1‖ ^ α ‖z‖` on
-  the closed disc.
-* **Rescaling.** For `0 < r ≤ 1`, the rotation bound shows that `ξ ↦ f (r ξ)` has `α`-Hölder
-  boundary values with constant `C r ^ α`, using `r ≤ r ^ α`. Applying the boundary-point
-  estimate to it, with `r = ‖z‖` and the boundary point `z / r`, compares `f z` with `f z'` for
-  every `z'` with `‖z'‖ ≤ ‖z‖`.
+* *A harmonic majorant at a boundary point.* For $`w_0` on the unit circle and $`z` in the closed
+  unit disc, $`1 - \operatorname{conj}(w_0) \cdot z` has nonnegative real part and norm
+  $`\|z - w_0\|`, so the holomorphic function $`(1 - \operatorname{conj}(w_0) \cdot z)^{\alpha}` has
+  real part between $`k \|z - w_0\|^{\alpha}` and $`\|z - w_0\|^{\alpha}`. If
+  $`\|f w - f w_0\| \le C \|w - w_0\|^{\alpha}` on the circle, then $`\|f - f w_0\|` is bounded on
+  the circle by the real part of $`(C / k) (1 - \operatorname{conj}(w_0) \cdot z)^{\alpha}`, hence
+  on the closed disc, by {name}`Complex.norm_le_re_of_forall_mem_frontier_norm_le_re`. This gives
+  $`k \|f z - f w_0\| \le C \|z - w_0\|^{\alpha}` between interior points and boundary points.
+* *Rotations.* For $`\|u\| = 1`, the function $`z \mapsto f(u z) - f(z)` vanishes at $`0` and is
+  bounded by $`C \|u - 1\|^{\alpha}` on the circle, so by Schwarz's lemma it is bounded by
+  $`C \|u - 1\|^{\alpha} \|z\|` on the closed disc.
+* *Rescaling.* For $`0 < r \le 1`, the rotation bound shows that $`\xi \mapsto f(r \xi)` has
+  $`\alpha`-Hölder boundary values with constant $`C r^{\alpha}`, using $`r \le r^{\alpha}`.
+  Applying the boundary-point estimate to it, with $`r = \|z\|` and the boundary point $`z / r`,
+  compares $`f(z)` with $`f(z')` for every $`z'` with $`\|z'\| \le \|z\|`.
 
 ## Main results
 
-* `DiffContOnCl.holderOnWith_closedBall`: Hölder boundary values give a Hölder function on the
-  closed disc.
-* `DiffContOnCl.exists_holderOnWith_closedBall_smul_deriv`: a Hölder tangential derivative on the
-  circle gives a Hölder tangential derivative on the closed unit disc.
-* `DiffContOnCl.exists_holderOnWith_closedBall_deriv`: a Hölder tangential derivative on the circle
-  gives a derivative that extends to a Hölder function on the closed unit disc.
+* {forward}`DiffContOnCl.holderOnWith_closedBall`: Hölder boundary values give a Hölder function on
+  the closed disc.
+* {forward}`DiffContOnCl.exists_holderOnWith_closedBall_smul_deriv`: a Hölder tangential derivative
+  on the circle gives a Hölder tangential derivative on the closed unit disc.
+* {forward}`DiffContOnCl.exists_holderOnWith_closedBall_deriv`: a Hölder tangential derivative on
+  the circle gives a derivative that extends to a Hölder function on the closed unit disc.
 
 ## References
 
-* G. H. Hardy and J. E. Littlewood, *Some properties of fractional integrals. II*, Math. Z. 34
+* G. H. Hardy and J. E. Littlewood, _Some properties of fractional integrals. II_, Math. Z. 34
   (1932), 403–439.
-* P. L. Duren, *Theory of Hᵖ Spaces*, Academic Press, 1970, Chapter 5 (mean growth and
+* P. L. Duren, _Theory of Hᵖ Spaces_, Academic Press, 1970, Chapter 5 (mean growth and
   smoothness: Hölder boundary values of holomorphic functions on the disc).
 -/
 
@@ -89,8 +95,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] {f : ℂ → E}
 
 namespace DiffContOnCl
 
-/-- The comparison function `(C / k) (1 - conj w₀ * z) ^ α` is differentiable on the open unit
-disc and continuous on the closed one. -/
+/-- The comparison function $`(C / k) (1 - \operatorname{conj}(w_0) \cdot z)^{\alpha}` is
+differentiable on the open unit disc and continuous on the closed one. -/
 private theorem diffContOnCl_cpow (w₀ : ℂ) (hw₀ : ‖w₀‖ = 1) {α : ℝ} (hα0 : 0 ≤ α) (a : ℂ) :
     DiffContOnCl ℂ (fun z ↦ a * (1 - conj w₀ * z) ^ (α : ℂ)) (ball (0 : ℂ) 1) := by
   rcases hα0.eq_or_lt with rfl | hα
@@ -107,10 +113,10 @@ private theorem diffContOnCl_cpow (w₀ : ℂ) (hw₀ : ‖w₀‖ = 1) {α : �
         (f := fun z : ℂ ↦ 1 - conj w₀ * z) (by fun_prop)
     exact (continuousAt_const.mul hcont).continuousWithinAt
 
-/-- **The boundary-point estimate.** If `f` is differentiable on the open unit disc and continuous
-on the closed one, and `‖f w - f w₀‖ ≤ C ‖w - w₀‖ ^ α` for `w` on the unit circle, where `w₀` is
-on the unit circle and `0 ≤ α < 1`, then `cos (α π / 2) ‖f z - f w₀‖ ≤ C ‖z - w₀‖ ^ α` on the
-closed unit disc. -/
+/-- *The boundary-point estimate.* If {lean}`f` is differentiable on the open unit disc and
+continuous on the closed one, and $`\|f w - f w_0\| \le C \|w - w_0\|^{\alpha}` for $`w` on the unit
+circle, where {lean}`w₀` is on the unit circle and $`0 \le \alpha < 1`, then
+$`\cos (\alpha \pi / 2) \|f z - f w_0\| \le C \|z - w_0\|^{\alpha}` on the closed unit disc. -/
 private theorem cos_mul_norm_sub_le_of_mem_sphere (hf : DiffContOnCl ℂ f (ball 0 1)) {α : ℝ}
     (hα0 : 0 ≤ α) (hα1 : α < 1) {C : ℝ≥0} {w₀ : ℂ} (hw₀ : ‖w₀‖ = 1)
     (h : ∀ w ∈ sphere (0 : ℂ) 1, ‖f w - f w₀‖ ≤ C * ‖w - w₀‖ ^ α) {z : ℂ}
@@ -142,9 +148,9 @@ private theorem cos_mul_norm_sub_le_of_mem_sphere (hf : DiffContOnCl ℂ f (ball
         mul_le_mul_of_nonneg_left (hmaj.trans (hre z hz).2) hk.le
     _ = C * ‖z - w₀‖ ^ α := by field_simp
 
-/-- **Rotations.** If `f` is differentiable on the open unit disc and continuous on the closed
-one, `‖u‖ = 1`, and `‖f (u w) - f w‖ ≤ M` for `w` on the unit circle, then
-`‖f (u z) - f z‖ ≤ M ‖z‖` on the closed unit disc, by Schwarz's lemma. -/
+/-- *Rotations.* If {lean}`f` is differentiable on the open unit disc and continuous on the closed
+one, $`\|u\| = 1`, and $`\|f (u w) - f w\| \le M` for $`w` on the unit circle, then
+$`\|f (u z) - f z\| \le M \|z\|` on the closed unit disc, by Schwarz's lemma. -/
 private theorem norm_sub_le_mul_norm_of_mem_sphere (hf : DiffContOnCl ℂ f (ball 0 1)) {u : ℂ}
     (hu : ‖u‖ = 1) {M : ℝ} (h : ∀ w ∈ sphere (0 : ℂ) 1, ‖f (u * w) - f w‖ ≤ M) {z : ℂ}
     (hz : z ∈ closedBall (0 : ℂ) 1) : ‖f (u * z) - f z‖ ≤ M * ‖z‖ := by
@@ -162,9 +168,9 @@ private theorem norm_sub_le_mul_norm_of_mem_sphere (hf : DiffContOnCl ℂ f (bal
     simpa using this
   · simpa [hz1] using h z (mem_sphere_zero_iff_norm.mpr hz1)
 
-/-- **Rescaling.** If `f` has `α`-Hölder boundary values on the unit circle with constant `C`, for
-`α ≤ 1`, then for `0 < r ≤ 1` the boundary values of `ξ ↦ f (r ξ)` are `α`-Hölder with constant
-`C r ^ α`. -/
+/-- *Rescaling.* If {lean}`f` has {lean}`α`-Hölder boundary values on the unit circle with constant
+{lean}`C`, for $`\alpha \le 1`, then for $`0 < r \le 1` the boundary values of
+$`\xi \mapsto f(r \xi)` are {lean}`α`-Hölder with constant $`C r^{\alpha}`. -/
 private theorem norm_sub_le_of_mem_sphere_mul (hf : DiffContOnCl ℂ f (ball 0 1)) {α : ℝ}
     (hα1 : α ≤ 1) {C : ℝ≥0}
     (h : ∀ w ∈ sphere (0 : ℂ) 1, ∀ w' ∈ sphere (0 : ℂ) 1, ‖f w - f w'‖ ≤ C * ‖w - w'‖ ^ α)
@@ -199,7 +205,7 @@ private theorem norm_sub_le_of_mem_sphere_mul (hf : DiffContOnCl ℂ f (ball 0 1
       exact Real.self_le_rpow_of_le_one hr.le hr1 hα1
     _ = C * r ^ α * ‖w - w₀‖ ^ α := by ring
 
-/-- The unit disc case of `DiffContOnCl.holderOnWith_closedBall`, stated with norms. -/
+/-- The unit disc case of {forward}`DiffContOnCl.holderOnWith_closedBall`, stated with norms. -/
 private theorem cos_mul_norm_sub_le (hf : DiffContOnCl ℂ f (ball 0 1)) {α : ℝ} (hα0 : 0 ≤ α)
     (hα1 : α < 1) {C : ℝ≥0}
     (h : ∀ w ∈ sphere (0 : ℂ) 1, ∀ w' ∈ sphere (0 : ℂ) 1, ‖f w - f w'‖ ≤ C * ‖w - w'‖ ^ α)
@@ -240,10 +246,11 @@ private theorem cos_mul_norm_sub_le (hf : DiffContOnCl ℂ f (ball 0 1)) {α : �
   push_cast
   rw [Real.coe_toNNReal _ hr.le, mul_assoc, ← Real.mul_rpow hr.le (norm_nonneg _), hdist]
 
-/-- **Privalov's theorem on a disc.** Let `f` be complex differentiable on `ball c R` and
-continuous on its closure, with values in a complex normed space, and let `0 ≤ α < 1`. If `f` is
-`α`-Hölder continuous on the circle `sphere c R` with constant `C`, then `f` is `α`-Hölder
-continuous on the closed disc `closedBall c R`, with constant `C / cos (α π / 2)`. -/
+/-- *Privalov's theorem on a disc.* Let {lean}`f` be complex differentiable on {lean}`ball c R` and
+continuous on its closure, with values in a complex normed space, and let $`0 \le \alpha < 1`. If
+{lean}`f` is {lean}`α`-Hölder continuous on the circle {lean}`sphere c R` with constant {lean}`C`,
+then {lean}`f` is {lean}`α`-Hölder continuous on the closed disc {lean}`closedBall c R`, with
+constant $`C / \cos(\alpha(\pi) / 2)`. -/
 theorem holderOnWith_closedBall {c : ℂ} {R : ℝ} {C α : ℝ≥0} (hf : DiffContOnCl ℂ f (ball c R))
     (hα : α < 1) (h : HolderOnWith C α f (sphere c R)) :
     HolderOnWith (C / (Real.cos (α * π / 2)).toNNReal) α f (closedBall c R) := by
@@ -299,9 +306,9 @@ section Deriv
 
 variable {v : ℂ → E} {C α : ℝ≥0}
 
-/-- Along the rotations of a boundary point `w`, `f (e^{it} w) - f w` differs from `t v(w)` by at
-most `C |t| ^ α |t|`, when `v` is the derivative of `f` along the rotations and is `α`-Hölder on
-the circle with constant `C`. -/
+/-- Along the rotations of a boundary point {lean}`w`, $`f (e^{it} w) - f w` differs from
+{lean}`t • v w` by at most $`C |t|^{\alpha} |t|`, when {lean}`v` is the derivative of {lean}`f`
+along the rotations and is {lean}`α`-Hölder on the circle with constant {lean}`C`. -/
 private theorem norm_sub_sub_smul_le
     (hv : ∀ w ∈ sphere (0 : ℂ) 1, HasDerivAt (fun t : ℝ ↦ f (exp (I * t) * w)) (v w) 0)
     (h : HolderOnWith C α v (sphere 0 1)) {w : ℂ} (hw : w ∈ sphere (0 : ℂ) 1) (t : ℝ) :
@@ -330,13 +337,14 @@ private theorem norm_sub_sub_smul_le
     _ ≤ C * |t| ^ (α : ℝ) * ‖t - 0‖ := this
     _ = C * |t| ^ (α : ℝ) * |t| := by rw [sub_zero, Real.norm_eq_abs]
 
-/-- The difference quotients of `f` along the rotation by the angle `t` are differentiable on the
-open unit disc and continuous on the closed one. -/
+/-- The difference quotients of {lean}`f` along the rotation by the angle {lean}`t` are
+differentiable on the open unit disc and continuous on the closed one. -/
 private theorem diffContOnCl_slope (hf : DiffContOnCl ℂ f (ball 0 1)) (t : ℝ) :
     DiffContOnCl ℂ (fun z ↦ (t : ℂ)⁻¹ • (f (exp (I * t) * z) - f z)) (ball 0 1) := by
   exact ((hf.comp_const_mul (norm_exp_I_mul_ofReal t).le).sub hf).const_smul _
 
-/-- On the circle, the difference quotients along the rotations are within `C |t| ^ α` of `v`. -/
+/-- On the circle, the difference quotients along the rotations are within $`C |t|^{\alpha}` of
+{lean}`v`. -/
 private theorem norm_slope_sub_le
     (hv : ∀ w ∈ sphere (0 : ℂ) 1, HasDerivAt (fun t : ℝ ↦ f (exp (I * t) * w)) (v w) 0)
     (h : HolderOnWith C α v (sphere 0 1)) {w : ℂ} (hw : w ∈ sphere (0 : ℂ) 1) {t : ℝ}
@@ -350,7 +358,7 @@ private theorem norm_slope_sub_le
         gcongr; exact norm_sub_sub_smul_le hv h hw t
     _ = C * |t| ^ (α : ℝ) := by field_simp
 
-/-- Inside the disc, the difference quotients along the rotations tend to `(I z) • f' z`. -/
+/-- Inside the disc, the difference quotients along the rotations tend to $`(I z) \cdot f' z`. -/
 private theorem tendsto_slope (hf : DiffContOnCl ℂ f (ball 0 1)) {z : ℂ}
     (hz : z ∈ ball (0 : ℂ) 1) :
     Tendsto (fun s : ℝ ↦ (s : ℂ)⁻¹ • (f (exp (I * s) * z) - f z)) (𝓝[≠] 0)
@@ -361,10 +369,10 @@ private theorem tendsto_slope (hf : DiffContOnCl ℂ f (ball 0 1)) {z : ℂ}
   refine hd.tendsto_slope.congr' (Filter.Eventually.of_forall fun s ↦ ?_)
   simp [slope_def_module, ← Complex.coe_smul]
 
-/-- Inside the disc, the difference quotients along the rotations are within `C |t| ^ α` of
-`(I z) • f' z`: two difference quotients differ on the circle, hence on the disc, by at most
-`C (|t| ^ α + |s| ^ α)`, and the second one tends to `(I z) • f' z` as `s → 0`, while
-`C |s| ^ α` tends to `0`. -/
+/-- Inside the disc, the difference quotients along the rotations are within $`C |t|^{\alpha}` of
+$`(I z) \cdot f' z`: two difference quotients differ on the circle, hence on the disc, by at most
+$`C (|t|^{\alpha} + |s|^{\alpha})`, and the second one tends to $`(I z) \cdot f' z` as $`s \to 0`,
+while $`C |s|^{\alpha}` tends to $`0`. -/
 private theorem norm_slope_sub_smul_deriv_le (hf : DiffContOnCl ℂ f (ball 0 1))
     (hv : ∀ w ∈ sphere (0 : ℂ) 1, HasDerivAt (fun t : ℝ ↦ f (exp (I * t) * w)) (v w) 0)
     (h : HolderOnWith C α v (sphere 0 1))
@@ -390,7 +398,7 @@ private theorem norm_slope_sub_smul_deriv_le (hf : DiffContOnCl ℂ f (ball 0 1)
     simpa using tendsto_const_nhds.add hpow
   exact le_of_tendsto_of_tendsto hlim hlim' (eventually_nhdsWithin_of_forall hcomp)
 
-/-- A function equal to `(I z) • f' z` on the open disc and to `v` on the circle is
+/-- A function equal to $`(I z) \cdot f' z` on the open disc and to {lean}`v` on the circle is
 differentiable on the open disc and continuous on the closed one: it is the uniform limit on the
 closed disc of the difference quotients along the rotations. -/
 private theorem diffContOnCl_of_eqOn [CompleteSpace E] (hf : DiffContOnCl ℂ f (ball 0 1))
@@ -420,13 +428,14 @@ private theorem diffContOnCl_of_eqOn [CompleteSpace E] (hf : DiffContOnCl ℂ f 
   refine hunif.continuousOn (Filter.Eventually.frequently (Filter.Eventually.of_forall fun s ↦ ?_))
   simpa [closure_ball (0 : ℂ) one_ne_zero] using (diffContOnCl_slope hf s).continuousOn
 
-/-- **Privalov's theorem for the tangential derivative.** Let `f` be complex differentiable on the
-open unit disc and continuous on the closed one, with values in a complex Banach space, and let
-`0 < α < 1`. Suppose that at every point `w` of the unit circle the boundary values of `f` have the
-derivative `v w` along the rotations, `t ↦ f (e^{it} w)` at `t = 0`, and that `v` is `α`-Hölder
-on the circle with constant `C`. Then the tangential derivative `(I z) • f' z` extends from the
-open disc to a function on the closed disc that equals `v` on the circle and is `α`-Hölder with
-constant `C / cos (α π / 2)`. -/
+/-- *Privalov's theorem for the tangential derivative.* Let {lean}`f` be complex differentiable on
+the open unit disc and continuous on the closed one, with values in a complex Banach space, and let
+$`0 < \alpha < 1`. Suppose that at every point $`w` of the unit circle the boundary values of
+{lean}`f` have the derivative $`v(w)` along the rotations, $`t \mapsto f (e^{it} w)` at $`t = 0`,
+and that {lean}`v` is {lean}`α`-Hölder on the circle with constant {lean}`C`. Then the tangential
+derivative $`(I z) \cdot f' z` extends from the open disc to a function on the closed disc that
+equals {lean}`v` on the circle and is {lean}`α`-Hölder with constant $`C / \cos(\alpha(\pi) / 2)`.
+-/
 theorem exists_holderOnWith_closedBall_smul_deriv [CompleteSpace E]
     (hf : DiffContOnCl ℂ f (ball 0 1))
     (hv : ∀ w ∈ sphere (0 : ℂ) 1, HasDerivAt (fun t : ℝ ↦ f (exp (I * t) * w)) (v w) 0)
@@ -448,7 +457,7 @@ theorem exists_holderOnWith_closedBall_smul_deriv [CompleteSpace E]
   rw [hgs x hx, hgs y hy]
   exact h.dist_le hx hy
 
-/-- On the closed disc of radius `3 / 4`, the derivative of a function holomorphic on the unit
+/-- On the closed disc of radius $`3 / 4`, the derivative of a function holomorphic on the unit
 disc is bounded and Lipschitz, with a common constant. -/
 private theorem exists_norm_deriv_sub_le [CompleteSpace E] (hf : DiffContOnCl ℂ f (ball 0 1)) :
     ∃ M : ℝ, (∀ x ∈ closedBall (0 : ℂ) (3 / 4), ∀ y ∈ closedBall (0 : ℂ) (3 / 4),
@@ -466,8 +475,8 @@ private theorem exists_norm_deriv_sub_le [CompleteSpace E] (hf : DiffContOnCl �
     (C := max M₀ M₁) (fun z hz ↦ hd.differentiableAt (isOpen_ball.mem_nhds (hsub hz)))
     (fun z hz ↦ (hM₁ z hz).trans (le_max_right _ _)) hy hx
 
-/-- On the annulus `1 / 2 ≤ ‖z‖ ≤ 1`, dividing a bounded `α`-Hölder function by `I z` keeps it
-`α`-Hölder between points at distance at most `1`. -/
+/-- On the annulus $`1 / 2 \le \|z\| \le 1`, dividing a bounded {lean}`α`-Hölder function by $`I z`
+keeps it {lean}`α`-Hölder between points at distance at most $`1`. -/
 private theorem norm_inv_smul_sub_inv_smul_le {g : ℂ → E} {K : ℝ≥0}
     (hg : HolderOnWith K α g (closedBall 0 1)) (hgbd : ∀ z ∈ closedBall (0 : ℂ) 1, ‖g z‖ ≤ K)
     (hα1 : α ≤ 1) {x y : ℂ} (hx : x ∈ closedBall (0 : ℂ) 1) (hy : y ∈ closedBall (0 : ℂ) 1)
@@ -501,9 +510,9 @@ private theorem norm_inv_smul_sub_inv_smul_le {g : ℂ → E} {K : ℝ≥0}
           · exact hgbd y hy
     _ = 6 * K * ‖x - y‖ ^ (α : ℝ) := by ring
 
-/-- **Gluing.** A function on the closed unit disc that is bounded and Lipschitz on the disc of
-radius `3 / 4`, and equals `(I z)⁻¹ • g z` on the annulus `1 / 2 ≤ ‖z‖ ≤ 1` for a bounded
-`α`-Hölder function `g`, is `α`-Hölder on the closed unit disc. -/
+/-- *Gluing.* A function on the closed unit disc that is bounded and Lipschitz on the disc of radius
+$`3 / 4`, and equals $`(I z)^{-1} \cdot g z` on the annulus $`1 / 2 \le \|z\| \le 1` for a bounded
+{lean}`α`-Hölder function {lean}`g`, is {lean}`α`-Hölder on the closed unit disc. -/
 private theorem exists_holderOnWith_of_eq_inv_smul {F φ g : ℂ → E} {K : ℝ≥0} {M : ℝ}
     (hα1 : α ≤ 1) (hg : HolderOnWith K α g (closedBall 0 1))
     (hgbd : ∀ z ∈ closedBall (0 : ℂ) 1, ‖g z‖ ≤ K)
@@ -555,12 +564,13 @@ private theorem exists_holderOnWith_of_eq_inv_smul {F φ g : ℂ → E} {K : ℝ
     push_cast
     linarith [norm_sub_le (F x) (F y), hFbd x hx, hFbd y hy]
 
-/-- **Privalov's theorem for the derivative.** Let `f` be complex differentiable on the open unit
-disc and continuous on the closed one, with values in a complex Banach space, and let
-`0 < α < 1`. Suppose that at every point `w` of the unit circle the boundary values of `f` have the
-derivative `v w` along the rotations, `t ↦ f (e^{it} w)` at `t = 0`, and that `v` is `α`-Hölder
-on the circle. Then the derivative `f'` of `f` extends from the open disc to an `α`-Hölder
-function on the closed disc, whose boundary values satisfy `(I w) • f' w = v w`. -/
+/-- *Privalov's theorem for the derivative.* Let {lean}`f` be complex differentiable on the open
+unit disc and continuous on the closed one, with values in a complex Banach space, and let
+$`0 < \alpha < 1`. Suppose that at every point $`w` of the unit circle the boundary values of
+{lean}`f` have the derivative $`v(w)` along the rotations, $`t \mapsto f (e^{it} w)` at $`t = 0`,
+and that {lean}`v` is {lean}`α`-Hölder on the circle. Then the derivative $`f'` of {lean}`f` extends
+from the open disc to an {lean}`α`-Hölder function on the closed disc, whose boundary values satisfy
+$`(I w) \cdot f' w = v w`. -/
 theorem exists_holderOnWith_closedBall_deriv [CompleteSpace E] (hf : DiffContOnCl ℂ f (ball 0 1))
     (hv : ∀ w ∈ sphere (0 : ℂ) 1, HasDerivAt (fun t : ℝ ↦ f (exp (I * t) * w)) (v w) 0)
     (hα0 : 0 < α) (hα1 : α < 1) (h : HolderOnWith C α v (sphere 0 1)) :

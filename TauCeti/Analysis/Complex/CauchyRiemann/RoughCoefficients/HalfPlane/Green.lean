@@ -9,42 +9,51 @@ public import TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.HalfPlane
 import TauCeti.Analysis.Sobolev.Local.Reflection.InnerIntegrationByParts
 import TauCeti.Analysis.Sobolev.WeakDeriv.Bilinear.Holder
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Green's formula up to the real axis for Sobolev solutions
 
-Let `Ω ⊆ ℂ` be open, write `z = s + i t` and `U = Ω ∩ {0 ≤ t}`, and let `V` be a
-finite-dimensional real inner product space. For coefficient fields `J, S : ℂ → (V →L[ℝ] V)`
-with weak derivative `DJ` of `J` on the open upper part `Ω ∩ {0 < t}`, and a field `ξ` with weak
-derivative `Dξ` there, all locally `Lᵖ` or `L^q` up to the axis, this file proves Green's formula
-on the upper half-plane
+Let $`\Omega \subseteq \mathbb{C}` be open, write $`z = s + i t` and $`U = \Omega \cap \{0 \le t\}`,
+and let $`V` be a finite-dimensional real inner product space. For coefficient fields $`J, S` from
+$`\mathbb{C}` to the continuous $`\mathbb{R}`-linear maps from $`V` to $`V` with weak derivative
+$`DJ` of $`J` on the open upper part $`\Omega \cap \{0 < t\}`, and a field $`\xi` with weak
+derivative $`D\xi` there, all locally $`L^p` or $`L^q` up to the axis, this file proves Green's
+formula on the upper half-plane
 
-`∫_{0 < t} ⟪D* φ, ξ⟫ = ∫_{0 < t} ⟪φ, Dξ 1 + J (Dξ I) + S ξ⟫`
+$`\int_{0 < t} \langle D^* \varphi, \xi \rangle = \int_{0 < t} \langle \varphi, D\xi(1) + J(D\xi(I)) + S \xi \rangle`
 
-for every test function `φ ∈ 𝓓(Ω, V)` with `⟪φ(s), J(s) ξ(s)⟫ = 0` on `ℝ ∩ Ω`, when `J ξ` is
-continuous on `U` (`TauCeti.setIntegral_im_pos_inner_crFormalAdjoint_of_hasWeakFDerivOn`). Here
-`D*` is the formal adjoint `TauCeti.crFormalAdjoint`. This is the Sobolev form of
-`TauCeti.setIntegral_im_pos_inner_crFormalAdjoint_of_inner_eq_zero`, which assumes `C¹` data. As a
-consequence (`TauCeti.isWeakCRSolutionHalf_iff_ae`), when `⟪Λ, J(s) ξ(s)⟫ = 0` on `ℝ ∩ Ω` the
-weak equation up to the boundary `TauCeti.IsWeakCRSolutionHalf` holds exactly when
-`Dξ 1 + J (Dξ I) + S ξ = η` almost everywhere on `Ω ∩ {0 < t}`.
+for every test function $`\varphi \in \mathcal{D}(\Omega, V)` with
+$`\langle \varphi(s), J(s) \xi(s) \rangle = 0` on $`\mathbb{R} \cap \Omega`, when $`J \xi` is
+continuous on $`U` ({forward}`TauCeti.setIntegral_im_pos_inner_crFormalAdjoint_of_hasWeakFDerivOn`).
+Here $`D^*` is the formal adjoint {name}`TauCeti.crFormalAdjoint`. This is the Sobolev form of
+{name (scope := "TauCeti.Analysis.Complex.Wirtinger.HalfPlaneAdjoint.Dual")}`TauCeti.setIntegral_im_pos_inner_crFormalAdjoint_of_inner_eq_zero`,
+which assumes $`C^1` data. As a consequence ({forward}`TauCeti.isWeakCRSolutionHalf_iff_ae`), when
+$`\langle \Lambda, J(s) \xi(s) \rangle = 0` on $`\mathbb{R} \cap \Omega` the weak equation up to the
+boundary {name}`TauCeti.IsWeakCRSolutionHalf` holds exactly when
+$`D\xi(1) + J(D\xi(I)) + S \xi = \eta` almost everywhere on $`\Omega \cap \{0 < t\}`.
 
-The derivative `∂_s` is tangent to the axis and produces no boundary term. For `∂_t`, the
-pairing `⟪φ, J ξ⟫` vanishes on the axis. Both cases are the integration by parts up to the axis
-against vector-valued test functions, `TestFunction.setIntegral_im_pos_inner_fderiv_eq_neg`.
+The derivative $`\partial_s` is tangent to the axis and produces no boundary term. For
+$`\partial_t`, the pairing $`\langle \varphi, J \xi \rangle` vanishes on the axis. Both cases are
+the integration by parts up to the axis against vector-valued test functions,
+{name}`TestFunction.setIntegral_im_pos_inner_fderiv_eq_neg`.
 
 ## Main results
 
-* `TauCeti.integrableOn_im_pos_inner_crFormalAdjoint_of_memLpLoc`: the pairing `⟪D* φ, ξ⟫` is
-  integrable on the upper half-plane for locally `Lᵖ` coefficients, and
-  `TauCeti.setIntegral_im_pos_inner_crFormalAdjoint_eq_terms` splits its integral into four terms.
-* `TauCeti.setIntegral_im_pos_inner_crFormalAdjoint_of_hasWeakFDerivOn`: Green's formula above.
-* `TauCeti.isWeakCRSolutionHalf_iff_ae`: the weak equation up to the boundary for Sobolev data
-  is the almost-everywhere equation in the open upper part, given the boundary condition.
+* {forward}`TauCeti.integrableOn_im_pos_inner_crFormalAdjoint_of_memLpLoc`: the pairing
+  $`\langle D^* \varphi, \xi \rangle` is integrable on the upper half-plane for locally $`L^p`
+  coefficients, and {forward}`TauCeti.setIntegral_im_pos_inner_crFormalAdjoint_eq_terms` splits its
+  integral into four terms.
+* {forward}`TauCeti.setIntegral_im_pos_inner_crFormalAdjoint_of_hasWeakFDerivOn`: Green's formula
+  above.
+* {forward}`TauCeti.isWeakCRSolutionHalf_iff_ae`: the weak equation up to the boundary for Sobolev
+  data is the almost-everywhere equation in the open upper part, given the boundary condition.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4, equation (B.4.3).
 -/
 
@@ -60,9 +69,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteS
   {ξ η : ℂ → V} {Dξ : ℂ → ℂ →L[ℝ] V} {Λ : Submodule ℝ V}
 
 omit [CompleteSpace V] in
-/-- The four terms of the pairing `⟪D* φ, ξ⟫` (see `TauCeti.inner_crFormalAdjoint`) are
-integrable on the upper half-plane for coefficients locally `Lᵖ` up to the axis and
-`1/p + 1/q ≤ 1`. -/
+/-- The four terms of the pairing $`\langle D^* \varphi, \xi \rangle` (see
+{name}`TauCeti.inner_crFormalAdjoint`) are integrable on the upper half-plane for coefficients
+locally $`L^p` up to the axis and $`1/p + 1/q \le 1`. -/
 private theorem integrableOn_im_pos_crFormalAdjoint_terms
     (hJp : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) J)
     (hDJp : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) DJ)
@@ -79,9 +88,10 @@ private theorem integrableOn_im_pos_crFormalAdjoint_terms
       ((hDJp.clm_comp (ContinuousLinearMap.apply ℝ (V →L[ℝ] V) I)).memLpLoc_one_clm_apply hξq hpq),
     φ.integrableOn_im_pos_inner_of_memLpLoc (hSp.memLpLoc_one_clm_apply hξq hpq)⟩
 
-/-- For coefficients `J`, `DJ`, `S` locally `Lᵖ` up to the axis and `1/p + 1/q ≤ 1`, the pairing
-`⟪D* φ, ξ⟫` of the weak equation up to the boundary is integrable on the upper half-plane for
-every field `ξ` locally `L^q` up to the axis. No relation between `J` and `DJ` is needed. -/
+/-- For coefficients {lean}`J`, {lean}`DJ`, {lean}`S` locally $`L^p` up to the axis and
+$`1/p + 1/q \le 1`, the pairing $`\langle D^* \varphi, \xi \rangle` of the weak equation up to the
+boundary is integrable on the upper half-plane for every field {lean}`ξ` locally $`L^q` up to the
+axis. No relation between {lean}`J` and {lean}`DJ` is needed. -/
 theorem integrableOn_im_pos_inner_crFormalAdjoint_of_memLpLoc
     (hJp : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) J)
     (hDJp : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) DJ)
@@ -92,8 +102,9 @@ theorem integrableOn_im_pos_inner_crFormalAdjoint_of_memLpLoc
   simp only [inner_crFormalAdjoint]
   exact ((t1.neg.sub t2).sub t3).add t4
 
-/-- The integral of `⟪D* φ, ξ⟫` over the upper half-plane splits into the integrals of its four
-terms, for coefficients locally `Lᵖ` up to the axis and `1/p + 1/q ≤ 1`. -/
+/-- The integral of $`\langle D^* \varphi, \xi \rangle` over the upper half-plane splits into the
+integrals of its four terms, for coefficients locally $`L^p` up to the axis and $`1/p + 1/q \le 1`.
+-/
 theorem setIntegral_im_pos_inner_crFormalAdjoint_eq_terms
     (hJp : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) J)
     (hDJp : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) DJ)
@@ -118,11 +129,14 @@ theorem setIntegral_im_pos_inner_crFormalAdjoint_eq_terms
 
 variable [FiniteDimensional ℝ V]
 
-/-- **Green's formula up to the real axis** for the real Cauchy–Riemann operator with Sobolev
-coefficients. Let `DJ` and `Dξ` be weak derivatives of `J` and `ξ` on the upper part of `Ω`, with
-`J`, `DJ`, `S` locally `Lᵖ` and `ξ`, `Dξ` locally `L^q` up to the axis, `1/p + 1/q ≤ 1` and
-`p, q` finite. If `J ξ` is continuous on `Ω ∩ {0 ≤ t}` and `⟪φ(s), J(s) ξ(s)⟫ = 0` on `ℝ ∩ Ω`,
-then `∫_{0 < t} ⟪D* φ, ξ⟫ = ∫_{0 < t} ⟪φ, Dξ 1 + J (Dξ I) + S ξ⟫`. -/
+/-- *Green's formula up to the real axis* for the real Cauchy–Riemann operator with Sobolev
+coefficients. Let {lean}`DJ` and {lean}`Dξ` be weak derivatives of {lean}`J` and {lean}`ξ` on the
+upper part of {lean}`Ω`, with {lean}`J`, {lean}`DJ`, {lean}`S` locally $`L^p` and {lean}`ξ`,
+{lean}`Dξ` locally $`L^q` up to the axis, $`1/p + 1/q \le 1` and $`p, q` finite. If $`J \xi` is
+continuous on $`\Omega \cap \{0 \le t\}` and $`\langle \varphi(s), J(s) \xi(s) \rangle = 0` on
+$`\mathbb{R} \cap \Omega`, then
+$`\int_{0 < t} \langle D^* \varphi, \xi \rangle = \int_{0 < t} \langle \varphi, D\xi(1) + J(D\xi(I)) + S \xi \rangle`.
+-/
 theorem setIntegral_im_pos_inner_crFormalAdjoint_of_hasWeakFDerivOn (hpq : p⁻¹ + q⁻¹ ≤ 1)
     (hp : p ≠ ⊤) (hq : q ≠ ⊤) (hJ : HasWeakFDerivOn volume Ω.upperHalf J DJ)
     (hJp : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) J)
@@ -172,11 +186,13 @@ theorem setIntegral_im_pos_inner_crFormalAdjoint_of_hasWeakFDerivOn (hpq : p⁻�
     integral_add i56 i4, integral_add i5 i6, h1, hI]
   ring
 
-/-- **Weak solutions up to the boundary with a weak derivative.** Under the hypotheses on `J`,
-`DJ`, `S`, `ξ` and `Dξ` of `TauCeti.setIntegral_im_pos_inner_crFormalAdjoint_of_hasWeakFDerivOn`
-and the boundary condition `⟪Λ, J(s) ξ(s)⟫ = 0` on `ℝ ∩ Ω`, the field `ξ` is a weak solution up
-to the boundary of `∂_s ξ + J ∂_t ξ + S ξ = η` exactly when `Dξ 1 + J (Dξ I) + S ξ = η` almost
-everywhere on `Ω ∩ {0 < t}`. -/
+/-- *Weak solutions up to the boundary with a weak derivative.* Under the hypotheses on {lean}`J`,
+{lean}`DJ`, {lean}`S`, {lean}`ξ` and {lean}`Dξ` of
+{name}`TauCeti.setIntegral_im_pos_inner_crFormalAdjoint_of_hasWeakFDerivOn` and the boundary
+condition $`\langle \Lambda, J(s) \xi(s) \rangle = 0` on $`\mathbb{R} \cap \Omega`, the field
+{lean}`ξ` is a weak solution up to the boundary of
+$`\partial_s \xi + J \partial_t \xi + S \xi = \eta` exactly when
+$`D\xi(1) + J(D\xi(I)) + S \xi = \eta` almost everywhere on $`\Omega \cap \{0 < t\}`. -/
 theorem isWeakCRSolutionHalf_iff_ae (hpq : p⁻¹ + q⁻¹ ≤ 1) (hp : p ≠ ⊤) (hq : q ≠ ⊤)
     (hJ : HasWeakFDerivOn volume Ω.upperHalf J DJ)
     (hJp : MemLpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) J)

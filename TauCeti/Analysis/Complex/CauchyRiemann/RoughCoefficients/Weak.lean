@@ -11,76 +11,87 @@ public import TauCeti.Analysis.Sobolev.Local.Basic
 import TauCeti.Analysis.Distribution.TestFunction.Inner
 import TauCeti.Analysis.Distribution.TestFunction.LineDeriv
 import TauCeti.Analysis.Sobolev.WeakDeriv.Bilinear.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak solutions of real Cauchy–Riemann equations with Sobolev coefficients
 
-Let `Ω ⊆ ℂ` be open, write `z = s + i t`, and let `V` be a finite-dimensional real inner product
-space. For coefficient fields `J, S : ℂ → (V →L[ℝ] V)` consider the real linear Cauchy–Riemann
-operator
+Let $`\Omega \subseteq \mathbb{C}` be open, write $`z = s + i t`, and let $`V` be a
+finite-dimensional real inner product space. For coefficient fields $`J, S` on $`\mathbb{C}` with
+values in the continuous $`\mathbb{R}`-linear maps from $`V` to $`V` consider the real linear
+Cauchy–Riemann operator
 
-`D ξ = ∂_s ξ + J ∂_t ξ + S ξ`.
+$`D \xi = \partial_s \xi + J \partial_t \xi + S \xi`.
 
-When `J` is only weakly differentiable, with weak derivative `DJ`, integration by parts against a
-smooth compactly supported `φ : ℂ → V` gives the formal adjoint
+When $`J` is only weakly differentiable, with weak derivative $`DJ`, integration by parts against a
+smooth compactly supported $`\varphi : \mathbb{C} \to V` gives the formal adjoint
 
-`D* φ = -∂_s φ - Jᵀ ∂_t φ - (∂_t J)ᵀ φ + Sᵀ φ`,
+$`D^* \varphi = -\partial_s \varphi - J^{T} \partial_t \varphi - (\partial_t J)^{T} \varphi + S^{T} \varphi`,
 
-where `ᵀ` is the Hilbert adjoint `ContinuousLinearMap.adjoint` and `∂_t J = DJ · I`. The
-`∂_t J` term comes from moving `∂_t` across the rough coefficient `J`; it cannot be omitted. This
-file defines `TauCeti.crFormalAdjoint` and the weak equation
+where $`{}^{T}` is the Hilbert adjoint {name}`ContinuousLinearMap.adjoint` and
+$`\partial_t J = DJ \cdot I`. The $`\partial_t J` term comes from moving $`\partial_t` across the
+rough coefficient $`J`; it cannot be omitted. This file defines {forward}`TauCeti.crFormalAdjoint`
+and the weak equation
 
-`TauCeti.IsWeakCRSolution q Ω J DJ S ξ η`: `ξ` is locally `L^q`, `η` is locally integrable, and
-for every test function `φ ∈ 𝓓(Ω, V)` the pairing `⟪D* φ, ξ⟫` is integrable with
-`∫ ⟪D* φ, ξ⟫ = ∫ ⟪φ, η⟫`.
+{forward}`TauCeti.IsWeakCRSolution` applied to q, Ω, J, DJ, S, ξ and η: $`\xi` is locally $`L^q`,
+$`\eta` is locally integrable, and for every test function $`\varphi \in \mathcal{D}(\Omega, V)` the
+pairing $`\langle D^* \varphi, \xi \rangle` is integrable with
+$`\int \langle D^* \varphi, \xi \rangle = \int \langle \varphi, \eta \rangle`.
 
-This is the weak formulation used for interior regularity of the real Cauchy–Riemann equation
-with Sobolev coefficients (McDuff–Salamon, §B.4). The weak equation itself makes no regularity
-assumption on the coefficients. The theorems consuming it take
-`TauCeti.IsSobolevCRCoefficients p Ω J DJ S`: `DJ` is a weak derivative of `J` on `Ω`, and `J`,
-`DJ` and `S` are locally `Lᵖ`. With a Hölder triple `1/p + 1/q = 1/r` and `1 ≤ r` every pairing
-in the weak equation is then integrable. For `p > 2` and `p/(p-1) < q`, the exponents of
-McDuff–Salamon's regularity theorem, `r > 1`. Neither continuity of `J` nor `J² = -1` is needed
-for the statements here.
+This is the weak formulation used for interior regularity of the real Cauchy–Riemann equation with
+Sobolev coefficients (McDuff–Salamon, §B.4). The weak equation itself makes no regularity assumption
+on the coefficients. The theorems consuming it take {forward}`TauCeti.IsSobolevCRCoefficients`
+applied to p, Ω, J, DJ and S: $`DJ` is a weak derivative of $`J` on $`\Omega`, and $`J`, $`DJ` and
+$`S` are locally $`L^p`. With a Hölder triple $`1/p + 1/q = 1/r` and $`1 \le r` every pairing in the
+weak equation is then integrable. For $`p > 2` and $`p/(p-1) < q`, the exponents of McDuff–Salamon's
+regularity theorem, $`r > 1`. Neither continuity of $`J` nor $`J^2 = -1` is needed for the
+statements here.
 
 ## Main results
 
-* `TauCeti.IsSobolevCRCoefficients.integral_inner_crFormalAdjoint`: Green's formula. If `ξ` has
-  a weak derivative `Dξ`, with `ξ` and `Dξ` locally `L^q`, then
-  `∫ ⟪D* φ, ξ⟫ = ∫ ⟪φ, Dξ 1 + J (Dξ I) + S ξ⟫`. The proof uses the weak Leibniz rule for `J ξ`
-  at the Hölder triple `(p, q, r)`.
-* `TauCeti.IsSobolevCRCoefficients.isWeakCRSolution_iff_ae`: for such `ξ`, the weak equation
-  holds exactly when `Dξ 1 + J (Dξ I) + S ξ = η` almost everywhere on `Ω`.
-* `TauCeti.IsSobolevCRCoefficients.isWeakLinearCauchyRiemannOn_iff`: the solutions of the linear
-  equation in the sense of `TauCeti.IsWeakLinearCauchyRiemannOn` are exactly the continuous weak
-  solutions of the homogeneous weak equation with a locally `L^q` weak derivative.
-* `TauCeti.isWeakCRSolution_iff_of_contDiffOn`: for `C¹` coefficients `J`, continuous `S`, `C¹`
-  `ξ` and continuous `η`, the weak equation with `DJ = fderiv ℝ J` is the classical equation
-  `∂_s ξ + J ∂_t ξ + S ξ = η` at every point of `Ω`. Its coefficients are Sobolev coefficients
-  for every exponent (`TauCeti.IsSobolevCRCoefficients.of_contDiffOn`).
-* `TauCeti.integrable_inner_crFormalAdjoint_of_memLpLoc`: for locally `Lᵖ` coefficients and
-  `1/p + 1/q ≤ 1` the pairing `⟪D* φ, ξ⟫` is integrable for every locally `L^q` field `ξ`, with no
-  relation between `J` and `DJ`.
-* `TauCeti.IsSobolevCRCoefficients.memLpLoc_deriv_apply`: the directional weak derivatives
-  `DJ · e` of the coefficient are locally `Lᵖ`; `TauCeti.IsSobolevCRCoefficients.add_zeroth`
-  changes the zeroth-order coefficient by a locally `Lᵖ` field, which adds its adjoint to the
-  formal adjoint (`TauCeti.crFormalAdjoint_add_zeroth`).
-* Linearity in `(ξ, η)` (`TauCeti.IsWeakCRSolution.add`, `.const_smul`, `.neg`, `.sub`), and
-  moving a locally `Lᵖ` term `A ξ` into the zeroth-order coefficient
-  (`TauCeti.IsWeakCRSolution.add_zeroth`),
-  restriction to open subsets (`TauCeti.IsWeakCRSolution.mono`,
-  `TauCeti.IsSobolevCRCoefficients.mono`), changing the exponent
-  (`TauCeti.IsWeakCRSolution.mono_exponent`, `TauCeti.IsWeakCRSolution.of_memLpLoc`) and
-  invariance under changes of `J`, `DJ`, `S`, `ξ` and `η` on null subsets of `Ω`
-  (`TauCeti.isWeakCRSolution_congr_ae`).
+* {forward}`TauCeti.IsSobolevCRCoefficients.integral_inner_crFormalAdjoint`: Green's formula. If
+  $`\xi` has a weak derivative $`D\xi`, with $`\xi` and $`D\xi` locally $`L^q`, then
+  $`\int \langle D^* \varphi, \xi \rangle = \int \langle \varphi, D\xi(1) + J(D\xi(I)) + S \xi \rangle`.
+  The proof uses the weak Leibniz rule for $`J \xi` at the Hölder triple $`(p, q, r)`.
+* {forward}`TauCeti.IsSobolevCRCoefficients.isWeakCRSolution_iff_ae`: for such $`\xi`, the weak
+  equation holds exactly when $`D\xi(1) + J(D\xi(I)) + S \xi = \eta` almost everywhere on $`\Omega`.
+* {forward}`TauCeti.IsSobolevCRCoefficients.isWeakLinearCauchyRiemannOn_iff`: the solutions of the
+  linear equation in the sense of {name}`TauCeti.IsWeakLinearCauchyRiemannOn` are exactly the
+  continuous weak solutions of the homogeneous weak equation with a locally $`L^q` weak derivative.
+* {forward}`TauCeti.isWeakCRSolution_iff_of_contDiffOn`: for $`C^1` coefficients $`J`, continuous
+  $`S`, $`C^1` $`\xi` and continuous $`\eta`, the weak equation with
+  $`DJ = \operatorname{fderiv}(\mathbb{R}, J)` is the classical equation
+  $`\partial_s \xi + J \partial_t \xi + S \xi = \eta` at every point of $`\Omega`. Its coefficients
+  are Sobolev coefficients for every exponent
+  ({forward}`TauCeti.IsSobolevCRCoefficients.of_contDiffOn`).
+* {forward}`TauCeti.integrable_inner_crFormalAdjoint_of_memLpLoc`: for locally $`L^p` coefficients
+  and $`1/p + 1/q \le 1` the pairing $`\langle D^* \varphi, \xi \rangle` is integrable for every
+  locally $`L^q` field $`\xi`, with no relation between $`J` and $`DJ`.
+* {forward}`TauCeti.IsSobolevCRCoefficients.memLpLoc_deriv_apply`: the directional weak derivatives
+  $`DJ \cdot e` of the coefficient are locally $`L^p`;
+  {forward}`TauCeti.IsSobolevCRCoefficients.add_zeroth` changes the zeroth-order coefficient by a
+  locally $`L^p` field, which adds its adjoint to the formal adjoint
+  ({forward}`TauCeti.crFormalAdjoint_add_zeroth`).
+* Linearity in $`(\xi, \eta)` ({forward}`TauCeti.IsWeakCRSolution.add`,
+  {forward}`TauCeti.IsWeakCRSolution.const_smul`, {forward}`TauCeti.IsWeakCRSolution.neg`,
+  {forward}`TauCeti.IsWeakCRSolution.sub`), and moving a locally $`L^p` term $`A \xi` into the
+  zeroth-order coefficient ({forward}`TauCeti.IsWeakCRSolution.add_zeroth`), restriction to open
+  subsets ({forward}`TauCeti.IsWeakCRSolution.mono`,
+  {forward}`TauCeti.IsSobolevCRCoefficients.mono`), changing the exponent
+  ({forward}`TauCeti.IsWeakCRSolution.mono_exponent`,
+  {forward}`TauCeti.IsWeakCRSolution.of_memLpLoc`) and invariance under changes of $`J`, $`DJ`,
+  $`S`, $`\xi` and $`\eta` on null subsets of $`\Omega`
+  ({forward}`TauCeti.isWeakCRSolution_congr_ae`).
 
 The proofs test against vector-valued test functions through the inner-product form of the weak
-derivative identity (`TauCeti.HasWeakLineDerivOn.integral_inner_lineDeriv_eq_neg`) and the
-fundamental lemma (`TauCeti.ae_eq_of_forall_integral_inner_eq`).
+derivative identity ({name}`TauCeti.HasWeakLineDerivOn.integral_inner_lineDeriv_eq_neg`) and the
+fundamental lemma ({name}`TauCeti.ae_eq_of_forall_integral_inner_eq`).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4 (Lemma B.4.6, Proposition B.4.9).
 -/
 
@@ -97,19 +108,21 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteS
   {Ω Ω' : Opens ℂ} {p q r : ℝ≥0∞}
   {J J' S S' : ℂ → V →L[ℝ] V} {DJ DJ' : ℂ → ℂ →L[ℝ] V →L[ℝ] V} {ξ ξ' η η' : ℂ → V}
 
-/-- The **formal adjoint** of the real Cauchy–Riemann operator `∂_s + J ∂_t + S`, whose
-coefficient `J` has (weak) derivative `DJ`, applied to `φ : ℂ → V`:
+/-- The *formal adjoint* of the real Cauchy–Riemann operator $`\partial_s + J \partial_t + S`, whose
+coefficient {lean}`J` has (weak) derivative {lean}`DJ`, applied to $`\varphi : \mathbb{C} \to V`:
 
-`D* φ = -∂_s φ - Jᵀ ∂_t φ - (∂_t J)ᵀ φ + Sᵀ φ`,
+$`D^* \varphi = -\partial_s \varphi - J^{T} \partial_t \varphi - (\partial_t J)^{T} \varphi + S^{T} \varphi`,
 
-with `∂_s = fderiv ℝ · · 1`, `∂_t = fderiv ℝ · · I`, `∂_t J = DJ · I` and `ᵀ` the Hilbert
-adjoint. It is meant for smooth `φ`; `J`, `DJ` and `S` may be arbitrary functions. -/
+with $`\partial_s` = {lean}`(fderiv ℝ · · 1 : (ℂ → V) → ℂ → V)`, $`\partial_t` =
+{lean}`(fderiv ℝ · · I : (ℂ → V) → ℂ → V)`, $`\partial_t J = DJ \cdot I` and $`{}^{T}` the Hilbert
+adjoint. It is meant for smooth {lean}`φ`; {lean}`J`, {lean}`DJ` and {lean}`S` may be arbitrary
+functions. -/
 def crFormalAdjoint (J : ℂ → V →L[ℝ] V) (DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V) (S : ℂ → V →L[ℝ] V)
     (φ : ℂ → V) (z : ℂ) : V :=
   -fderiv ℝ φ z 1 - ContinuousLinearMap.adjoint (J z) (fderiv ℝ φ z I) -
     ContinuousLinearMap.adjoint (DJ z I) (φ z) + ContinuousLinearMap.adjoint (S z) (φ z)
 
-/-- The pointwise defining equation of `TauCeti.crFormalAdjoint`. -/
+/-- The pointwise defining equation of {name}`TauCeti.crFormalAdjoint`. -/
 theorem crFormalAdjoint_def (φ : ℂ → V) (z : ℂ) :
     crFormalAdjoint J DJ S φ z =
       -fderiv ℝ φ z 1 - ContinuousLinearMap.adjoint (J z) (fderiv ℝ φ z I) -
@@ -124,13 +137,14 @@ theorem inner_crFormalAdjoint (φ : ℂ → V) (z : ℂ) (w : V) :
   simp only [crFormalAdjoint, inner_add_left, inner_sub_left, inner_neg_left,
     ContinuousLinearMap.adjoint_inner_left]
 
-/-- Adding a field `A` to the zeroth-order coefficient adds `Aᵀ φ` to the formal adjoint. -/
+/-- Adding a field {lean}`A` to the zeroth-order coefficient adds $`A^T \varphi` to the formal
+adjoint. -/
 theorem crFormalAdjoint_add_zeroth (A : ℂ → V →L[ℝ] V) (φ : ℂ → V) (z : ℂ) :
     crFormalAdjoint J DJ (fun z => S z + A z) φ z =
       crFormalAdjoint J DJ S φ z + ContinuousLinearMap.adjoint (A z) (φ z) := by
   rw [crFormalAdjoint_def, crFormalAdjoint_def, map_add, add_apply, add_assoc]
 
-/-- The pairing form of `TauCeti.crFormalAdjoint_add_zeroth`. -/
+/-- The pairing form of {name}`TauCeti.crFormalAdjoint_add_zeroth`. -/
 theorem inner_crFormalAdjoint_add_zeroth (A : ℂ → V →L[ℝ] V) (φ : ℂ → V) (z : ℂ) (w : V) :
     ⟪crFormalAdjoint J DJ (fun z => S z + A z) φ z, w⟫_ℝ =
       ⟪crFormalAdjoint J DJ S φ z, w⟫_ℝ + ⟪φ z, A z w⟫_ℝ := by
@@ -141,27 +155,31 @@ theorem crFormalAdjoint_of_notMem_tsupport {φ : ℂ → V} {z : ℂ} (hz : z �
     crFormalAdjoint J DJ S φ z = 0 := by
   simp [crFormalAdjoint, fderiv_of_notMem_tsupport ℝ hz, image_eq_zero_of_notMem_tsupport hz]
 
-/-- `IsWeakCRSolution q Ω J DJ S ξ η` says that `ξ` is a **weak solution** of
-`∂_s ξ + J ∂_t ξ + S ξ = η` on the open set `Ω`, with `DJ` standing for the weak derivative of
-`J`: `ξ` is locally `L^q` on `Ω`, `η` is locally integrable on `Ω`, and for every test function
-`φ ∈ 𝓓(Ω, V)` the pairing `⟪D* φ, ξ⟫` is integrable with
+/-- {lean}`IsWeakCRSolution q Ω J DJ S ξ η` says that {lean}`ξ` is a *weak solution* of
+$`\partial_s \xi + J \partial_t \xi + S \xi = \eta` on the open set {lean}`Ω`, with {lean}`DJ`
+standing for the weak derivative of {lean}`J`: {lean}`ξ` is locally $`L^q` on {lean}`Ω`, {lean}`η`
+is locally integrable on {lean}`Ω`, and for every test function
+$`\varphi \in \mathcal{D}(\Omega, V)` the pairing $`\langle D^* \varphi, \xi \rangle` is integrable
+with
 
-`∫ ⟪D* φ, ξ⟫ = ∫ ⟪φ, η⟫`,
+$`\int \langle D^* \varphi, \xi \rangle = \int \langle \varphi, \eta \rangle`,
 
-where `D*` is `TauCeti.crFormalAdjoint J DJ S`.
+where $`D^*` is {lean}`TauCeti.crFormalAdjoint J DJ S`.
 
-The integrability of `ξ`, `η` and `⟪D* φ, ξ⟫` is part of the definition, since the Bochner
-integral of a non-integrable function is `0`. The coefficients are unconstrained here; the
-theorems using the weak equation assume `TauCeti.IsSobolevCRCoefficients p Ω J DJ S` and the
-Hölder condition `p⁻¹ + q⁻¹ ≤ 1`, under which the pairing is automatically integrable for every
-locally `L^q` field `ξ` (`TauCeti.IsSobolevCRCoefficients.integrable_inner_crFormalAdjoint`). -/
+The integrability of {lean}`ξ`, {lean}`η` and $`\langle D^* \varphi, \xi \rangle` is part of the
+definition, since the Bochner integral of a non-integrable function is $`0`. The coefficients are
+unconstrained here; the theorems using the weak equation assume
+$`\operatorname{IsSobolevCRCoefficients}(p, \Omega, J, DJ, S)` and the Hölder condition
+$`p^{-1} + q^{-1} \le 1`, under which the pairing is automatically integrable for every locally
+$`L^q` field {lean}`ξ`
+({forward}`TauCeti.IsSobolevCRCoefficients.integrable_inner_crFormalAdjoint`). -/
 def IsWeakCRSolution (q : ℝ≥0∞) (Ω : Opens ℂ) (J : ℂ → V →L[ℝ] V)
     (DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V) (S : ℂ → V →L[ℝ] V) (ξ η : ℂ → V) : Prop :=
   MemLpLoc q Ω ξ ∧ LocallyIntegrableOn η Ω ∧
     ∀ φ : 𝓓(Ω, V), Integrable (fun z => ⟪crFormalAdjoint J DJ S φ z, ξ z⟫_ℝ) ∧
       ∫ z, ⟪crFormalAdjoint J DJ S φ z, ξ z⟫_ℝ = ∫ z, ⟪(φ : ℂ → V) z, η z⟫_ℝ
 
-/-- The constructor-and-eliminator form of `TauCeti.IsWeakCRSolution`. -/
+/-- The constructor-and-eliminator form of {name}`TauCeti.IsWeakCRSolution`. -/
 theorem isWeakCRSolution_iff : IsWeakCRSolution q Ω J DJ S ξ η ↔
     MemLpLoc q Ω ξ ∧ LocallyIntegrableOn η Ω ∧
       ∀ φ : 𝓓(Ω, V), Integrable (fun z => ⟪crFormalAdjoint J DJ S φ z, ξ z⟫_ℝ) ∧
@@ -170,7 +188,7 @@ theorem isWeakCRSolution_iff : IsWeakCRSolution q Ω J DJ S ξ η ↔
 
 namespace IsWeakCRSolution
 
-/-- A weak solution is locally `L^q`. -/
+/-- A weak solution is locally $`L^q`. -/
 theorem memLpLoc (h : IsWeakCRSolution q Ω J DJ S ξ η) : MemLpLoc q Ω ξ := h.1
 
 /-- The right-hand side of a weak equation is locally integrable. -/
@@ -185,24 +203,24 @@ theorem integrable_inner_crFormalAdjoint (h : IsWeakCRSolution q Ω J DJ S ξ η
 theorem integral_inner_crFormalAdjoint (h : IsWeakCRSolution q Ω J DJ S ξ η) (φ : 𝓓(Ω, V)) :
     ∫ z, ⟪crFormalAdjoint J DJ S φ z, ξ z⟫_ℝ = ∫ z, ⟪(φ : ℂ → V) z, η z⟫_ℝ := (h.2.2 φ).2
 
-/-- A weak solution on `Ω` is a weak solution on every open subset of `Ω`. -/
+/-- A weak solution on {lean}`Ω` is a weak solution on every open subset of {lean}`Ω`. -/
 theorem mono (h : IsWeakCRSolution q Ω J DJ S ξ η) (hΩ : Ω' ≤ Ω) :
     IsWeakCRSolution q Ω' J DJ S ξ η :=
   ⟨h.memLpLoc.mono_set hΩ, h.locallyIntegrableOn.mono_set hΩ, fun φ =>
     h.2.2 ⟨φ, φ.contDiff, φ.hasCompactSupport, φ.tsupport_subset.trans hΩ⟩⟩
 
-/-- A weak solution for the exponent `q` is a weak solution for every smaller exponent. -/
+/-- A weak solution for the exponent {lean}`q` is a weak solution for every smaller exponent. -/
 theorem mono_exponent (h : IsWeakCRSolution q Ω J DJ S ξ η) (hrq : r ≤ q) :
     IsWeakCRSolution r Ω J DJ S ξ η :=
   ⟨h.memLpLoc.mono_exponent hrq, h.locallyIntegrableOn, h.2.2⟩
 
-/-- A weak solution for the exponent `q` that is locally `Lʳ` is a weak solution for the
-exponent `r`: only the integrability of `ξ` depends on the exponent. -/
+/-- A weak solution for the exponent {lean}`q` that is locally $`L^r` is a weak solution for the
+exponent {lean}`r`: only the integrability of {lean}`ξ` depends on the exponent. -/
 theorem of_memLpLoc (h : IsWeakCRSolution q Ω J DJ S ξ η) (hr : MemLpLoc r Ω ξ) :
     IsWeakCRSolution r Ω J DJ S ξ η :=
   ⟨hr, h.2⟩
 
-/-- The weak equation is homogeneous in `(ξ, η)`. -/
+/-- The weak equation is homogeneous in $`(\xi, \eta)`. -/
 theorem const_smul (h : IsWeakCRSolution q Ω J DJ S ξ η) (c : ℝ) :
     IsWeakCRSolution q Ω J DJ S (c • ξ) (c • η) := by
   refine ⟨h.memLpLoc.const_smul c, h.locallyIntegrableOn.smul c, fun φ => ⟨?_, ?_⟩⟩
@@ -211,20 +229,20 @@ theorem const_smul (h : IsWeakCRSolution q Ω J DJ S ξ η) (c : ℝ) :
   · simp only [Pi.smul_apply, inner_smul_right, integral_const_mul,
       h.integral_inner_crFormalAdjoint φ]
 
-/-- The weak equation is compatible with negation of `(ξ, η)`. -/
+/-- The weak equation is compatible with negation of $`(\xi, \eta)`. -/
 theorem neg (h : IsWeakCRSolution q Ω J DJ S ξ η) : IsWeakCRSolution q Ω J DJ S (-ξ) (-η) := by
   simpa using h.const_smul (-1)
 
 end IsWeakCRSolution
 
-/-- `ξ = 0` is a weak solution of the homogeneous equation. -/
+/-- $`\xi = 0` is a weak solution of the homogeneous equation. -/
 @[simp]
 theorem isWeakCRSolution_zero : IsWeakCRSolution q Ω J DJ S 0 0 :=
   ⟨memLpLoc_zero, locallyIntegrableOn_zero, fun φ => by simp⟩
 
-/-- Replacing the coefficients, the solution or the right-hand side by functions agreeing with
-them almost everywhere on `Ω` does not change the weak equation: test functions vanish off `Ω`,
-so only values on `Ω` enter. -/
+/-- Replacing the coefficients, the solution or the right-hand side by functions agreeing with them
+almost everywhere on {lean}`Ω` does not change the weak equation: test functions vanish off
+{lean}`Ω`, so only values on {lean}`Ω` enter. -/
 theorem isWeakCRSolution_congr_ae (hJ : J =ᵐ[volume.restrict Ω] J')
     (hDJ : DJ =ᵐ[volume.restrict Ω] DJ') (hS : S =ᵐ[volume.restrict Ω] S')
     (hξ : ξ =ᵐ[volume.restrict Ω] ξ') (hη : η =ᵐ[volume.restrict Ω] η') :
@@ -249,46 +267,48 @@ theorem isWeakCRSolution_congr_ae (hJ : J =ᵐ[volume.restrict Ω] J')
 
 /-! ### Sobolev coefficients and Green's formula -/
 
-/-- `IsSobolevCRCoefficients p Ω J DJ S` says that the coefficients of the real Cauchy–Riemann
-operator `∂_s + J ∂_t + S` are of class `W^{1,p}` and `Lᵖ` locally on `Ω`: `DJ` is a weak
-derivative of `J` on `Ω`, and `J`, `DJ` and `S` are locally `Lᵖ` on `Ω`. -/
+/-- {lean}`IsSobolevCRCoefficients p Ω J DJ S` says that the coefficients of the real Cauchy–Riemann
+operator $`\partial_s + J \partial_t + S` are of class $`W^{1,p}` and $`L^p` locally on {lean}`Ω`:
+{lean}`DJ` is a weak derivative of {lean}`J` on {lean}`Ω`, and {lean}`J`, {lean}`DJ` and {lean}`S`
+are locally $`L^p` on {lean}`Ω`. -/
 structure IsSobolevCRCoefficients (p : ℝ≥0∞) (Ω : Opens ℂ) (J : ℂ → V →L[ℝ] V)
     (DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V) (S : ℂ → V →L[ℝ] V) : Prop where
-  /-- `DJ` is a weak derivative of `J` on `Ω`. -/
+  /-- {lean}`DJ` is a weak derivative of {lean}`J` on {lean}`Ω`. -/
   hasWeakFDerivOn : HasWeakFDerivOn volume Ω J DJ
-  /-- `J` is locally `Lᵖ` on `Ω`. -/
+  /-- {lean}`J` is locally $`L^p` on {lean}`Ω`. -/
   memLpLoc_coeff : MemLpLoc p Ω J
-  /-- The weak derivative of `J` is locally `Lᵖ` on `Ω`. -/
+  /-- The weak derivative of {lean}`J` is locally $`L^p` on {lean}`Ω`. -/
   memLpLoc_deriv : MemLpLoc p Ω DJ
-  /-- The zeroth-order coefficient is locally `Lᵖ` on `Ω`. -/
+  /-- The zeroth-order coefficient is locally $`L^p` on {lean}`Ω`. -/
   memLpLoc_zeroth : MemLpLoc p Ω S
 
 section Holder
 
 omit [CompleteSpace V] in
-/-- The directional weak derivatives `∂_e J = DJ · e` of the coefficient inherit local `Lᵖ`
-membership from `DJ`. -/
+/-- The directional weak derivatives $`\partial_e J = DJ \cdot e` of the coefficient inherit local
+$`L^p` membership from {lean}`DJ`. -/
 theorem IsSobolevCRCoefficients.memLpLoc_deriv_apply
     (hc : IsSobolevCRCoefficients p Ω J DJ S) (e : ℂ) : MemLpLoc p Ω (fun z => DJ z e) :=
   hc.memLpLoc_deriv.clm_comp (ContinuousLinearMap.apply ℝ (V →L[ℝ] V) e)
 
 omit [CompleteSpace V] in
-/-- Sobolev coefficients on `Ω` are Sobolev coefficients on every open subset of `Ω`. -/
+/-- Sobolev coefficients on {lean}`Ω` are Sobolev coefficients on every open subset of {lean}`Ω`. -/
 theorem IsSobolevCRCoefficients.mono (hc : IsSobolevCRCoefficients p Ω J DJ S) (hΩ : Ω' ≤ Ω) :
     IsSobolevCRCoefficients p Ω' J DJ S :=
   ⟨hc.hasWeakFDerivOn.mono hΩ, hc.memLpLoc_coeff.mono_set hΩ, hc.memLpLoc_deriv.mono_set hΩ,
     hc.memLpLoc_zeroth.mono_set hΩ⟩
 
 omit [CompleteSpace V] in
-/-- Adding a locally `Lᵖ` field to the zeroth-order coefficient preserves Sobolev coefficients. -/
+/-- Adding a locally $`L^p` field to the zeroth-order coefficient preserves Sobolev coefficients. -/
 theorem IsSobolevCRCoefficients.add_zeroth (hc : IsSobolevCRCoefficients p Ω J DJ S)
     {A : ℂ → V →L[ℝ] V} (hA : MemLpLoc p Ω A) :
     IsSobolevCRCoefficients p Ω J DJ (fun z => S z + A z) :=
   ⟨hc.hasWeakFDerivOn, hc.memLpLoc_coeff, hc.memLpLoc_deriv, hc.memLpLoc_zeroth.add hA⟩
 
 omit [CompleteSpace V] in
-/-- The four terms of the pairing `⟪D* φ, ξ⟫` (see `TauCeti.inner_crFormalAdjoint`) are
-integrable for locally `Lᵖ` coefficients under the Hölder condition `1/p + 1/q ≤ 1`. -/
+/-- The four terms of the pairing $`\langle D^* \varphi, \xi \rangle` (see
+{name}`TauCeti.inner_crFormalAdjoint`) are integrable for locally $`L^p` coefficients under the
+Hölder condition $`1/p + 1/q \le 1`. -/
 private theorem integrable_crFormalAdjoint_terms (hJ : MemLpLoc p Ω J) (hDJ : MemLpLoc p Ω DJ)
     (hS : MemLpLoc p Ω S) (hpq : p⁻¹ + q⁻¹ ≤ 1) (hξ : MemLpLoc q Ω ξ) (φ : 𝓓(Ω, V)) :
     Integrable (fun z => ⟪fderiv ℝ (φ : ℂ → V) z 1, ξ z⟫_ℝ) ∧
@@ -303,9 +323,10 @@ private theorem integrable_crFormalAdjoint_terms (hJ : MemLpLoc p Ω J) (hDJ : M
       ).locallyIntegrableOn_clm_apply hξ hpq hloc),
     φ.integrable_inner (hS.locallyIntegrableOn_clm_apply hξ hpq hloc)⟩
 
-/-- For locally `Lᵖ` coefficients `J`, `DJ`, `S` and the Hölder condition `1/p + 1/q ≤ 1`, the
-pairing `⟪D* φ, ξ⟫` of the weak equation is integrable for every locally `L^q` field `ξ`. No weak
-derivative relation between `J` and `DJ` is needed. -/
+/-- For locally $`L^p` coefficients {lean}`J`, {lean}`DJ`, {lean}`S` and the Hölder condition
+$`1/p + 1/q \le 1`, the pairing $`\langle D^* \varphi, \xi \rangle` of the weak equation is
+integrable for every locally $`L^q` field {lean}`ξ`. No weak derivative relation between {lean}`J`
+and {lean}`DJ` is needed. -/
 theorem integrable_inner_crFormalAdjoint_of_memLpLoc (hJ : MemLpLoc p Ω J)
     (hDJ : MemLpLoc p Ω DJ) (hS : MemLpLoc p Ω S) (hpq : p⁻¹ + q⁻¹ ≤ 1) (hξ : MemLpLoc q Ω ξ)
     (φ : 𝓓(Ω, V)) : Integrable (fun z => ⟪crFormalAdjoint J DJ S φ z, ξ z⟫_ℝ) := by
@@ -313,8 +334,9 @@ theorem integrable_inner_crFormalAdjoint_of_memLpLoc (hJ : MemLpLoc p Ω J)
   simp only [inner_crFormalAdjoint]
   exact ((h₁.neg.sub h₂).sub h₃).add h₄
 
-/-- Under Sobolev coefficients and the Hölder condition `1/p + 1/q ≤ 1`, the pairing
-`⟪D* φ, ξ⟫` of the weak equation is integrable for every locally `L^q` field `ξ`. -/
+/-- Under Sobolev coefficients and the Hölder condition $`1/p + 1/q \le 1`, the pairing
+$`\langle D^* \varphi, \xi \rangle` of the weak equation is integrable for every locally $`L^q`
+field {lean}`ξ`. -/
 theorem IsSobolevCRCoefficients.integrable_inner_crFormalAdjoint
     (hc : IsSobolevCRCoefficients p Ω J DJ S) (hpq : p⁻¹ + q⁻¹ ≤ 1)
     (hξ : MemLpLoc q Ω ξ) (φ : 𝓓(Ω, V)) :
@@ -322,7 +344,8 @@ theorem IsSobolevCRCoefficients.integrable_inner_crFormalAdjoint
   integrable_inner_crFormalAdjoint_of_memLpLoc hc.memLpLoc_coeff hc.memLpLoc_deriv
     hc.memLpLoc_zeroth hpq hξ φ
 
-/-- The integral of `⟪D* φ, ξ⟫` splits into the integrals of its four terms. -/
+/-- The integral of $`\langle D^* \varphi, \xi \rangle` splits into the integrals of its four terms.
+-/
 theorem IsSobolevCRCoefficients.integral_inner_crFormalAdjoint_eq_terms
     (hc : IsSobolevCRCoefficients p Ω J DJ S) (hpq : p⁻¹ + q⁻¹ ≤ 1)
     (hξ : MemLpLoc q Ω ξ) (φ : 𝓓(Ω, V)) :
@@ -335,13 +358,14 @@ theorem IsSobolevCRCoefficients.integral_inner_crFormalAdjoint_eq_terms
   rw [integral_add _ h₄, integral_sub _ h₃, integral_sub _ h₂, integral_neg]
   exacts [h₁.neg, h₁.neg.sub h₂, (h₁.neg.sub h₂).sub h₃]
 
-/-- **Green's formula** for the real Cauchy–Riemann operator with Sobolev coefficients. If `ξ`
-has weak derivative `Dξ` on `Ω`, with `ξ` and `Dξ` locally `L^q`, and `1/p + 1/q ≤ 1` with
-finite `p, q`, then for every test function `φ`,
+/-- *Green's formula* for the real Cauchy–Riemann operator with Sobolev coefficients. If {lean}`ξ`
+has weak derivative {lean}`Dξ` on {lean}`Ω`, with {lean}`ξ` and {lean}`Dξ` locally $`L^q`, and
+$`1/p + 1/q \le 1` with finite $`p, q`, then for every test function {lean}`φ`,
 
-`∫ ⟪D* φ, ξ⟫ = ∫ ⟪φ, Dξ 1 + J (Dξ I) + S ξ⟫`.
+$`\int \langle D^* \varphi, \xi \rangle = \int \langle \varphi, D\xi(1) + J(D\xi(I)) + S \xi \rangle`.
 
-The `∂_t J` term of `D*` cancels the derivative of `J` in the weak Leibniz rule for `J ξ`. -/
+The $`\partial_t J` term of $`D^*` cancels the derivative of {lean}`J` in the weak Leibniz rule for
+$`J \xi`. -/
 theorem IsSobolevCRCoefficients.integral_inner_crFormalAdjoint [FiniteDimensional ℝ V]
     (hc : IsSobolevCRCoefficients p Ω J DJ S) (hpq : p⁻¹ + q⁻¹ ≤ 1) (hp : p ≠ ⊤) (hq : q ≠ ⊤)
     {Dξ : ℂ → ℂ →L[ℝ] V} (hξ : HasWeakFDerivOn volume Ω ξ Dξ) (hξq : MemLpLoc q Ω ξ)
@@ -392,10 +416,10 @@ theorem IsSobolevCRCoefficients.integral_inner_crFormalAdjoint [FiniteDimensiona
   rw [hc.integral_inner_crFormalAdjoint_eq_terms hpq hξq φ, hrhs, hξ1, hJξI]
   ring
 
-/-- **Weak solutions with a weak derivative.** If `ξ` has weak derivative `Dξ` on `Ω`, with `ξ`
-and `Dξ` locally `L^q`, `1/p + 1/q ≤ 1` and `p, q` finite, then `ξ` is a weak solution of
-`∂_s ξ + J ∂_t ξ + S ξ = η` exactly when `Dξ 1 + J (Dξ I) + S ξ = η` almost everywhere on
-`Ω`. -/
+/-- *Weak solutions with a weak derivative.* If {lean}`ξ` has weak derivative {lean}`Dξ` on
+{lean}`Ω`, with {lean}`ξ` and {lean}`Dξ` locally $`L^q`, $`1/p + 1/q \le 1` and $`p, q` finite, then
+{lean}`ξ` is a weak solution of $`\partial_s \xi + J \partial_t \xi + S \xi = \eta` exactly when
+$`D\xi(1) + J(D\xi(I)) + S \xi = \eta` almost everywhere on {lean}`Ω`. -/
 theorem IsSobolevCRCoefficients.isWeakCRSolution_iff_ae [FiniteDimensional ℝ V]
     (hc : IsSobolevCRCoefficients p Ω J DJ S) (hpq : p⁻¹ + q⁻¹ ≤ 1) (hp : p ≠ ⊤) (hq : q ≠ ⊤)
     {Dξ : ℂ → ℂ →L[ℝ] V} (hξ : HasWeakFDerivOn volume Ω ξ Dξ) (hξq : MemLpLoc q Ω ξ)
@@ -417,11 +441,11 @@ theorem IsSobolevCRCoefficients.isWeakCRSolution_iff_ae [FiniteDimensional ℝ V
   · rw [hz hzΩ]
   · simp [image_eq_zero_of_notMem_tsupport fun h' => hzΩ (φ.tsupport_subset h')]
 
-/-- **Comparison with `TauCeti.IsWeakLinearCauchyRiemannOn`.** Under Sobolev coefficients,
-`1/p + 1/q ≤ 1` and finite `p, q`, a field `ξ` solves the linear equation
-`∂_s ξ + J ∂_t ξ + S ξ = 0` in the sense of `TauCeti.IsWeakLinearCauchyRiemannOn` exactly when it
-is continuous on `Ω`, is a weak solution of the homogeneous weak equation, and has a locally `L^q`
-weak derivative on `Ω`. -/
+/-- *Comparison with {name}`TauCeti.IsWeakLinearCauchyRiemannOn`.* Under Sobolev coefficients,
+$`1/p + 1/q \le 1` and finite $`p, q`, a field {lean}`ξ` solves the linear equation
+$`\partial_s \xi + J \partial_t \xi + S \xi = 0` in the sense of
+{name}`TauCeti.IsWeakLinearCauchyRiemannOn` exactly when it is continuous on {lean}`Ω`, is a weak
+solution of the homogeneous weak equation, and has a locally $`L^q` weak derivative on {lean}`Ω`. -/
 theorem IsSobolevCRCoefficients.isWeakLinearCauchyRiemannOn_iff [FiniteDimensional ℝ V]
     (hc : IsSobolevCRCoefficients p Ω J DJ S) (hpq : p⁻¹ + q⁻¹ ≤ 1) (hp : p ≠ ⊤) (hq : q ≠ ⊤) :
     IsWeakLinearCauchyRiemannOn q Ω J S ξ ↔ ContinuousOn ξ Ω ∧
@@ -441,7 +465,7 @@ end Holder
 
 namespace IsWeakCRSolution
 
-/-- The weak equation is additive in `(ξ, η)`. -/
+/-- The weak equation is additive in $`(\xi, \eta)`. -/
 theorem add (h : IsWeakCRSolution q Ω J DJ S ξ η) (h' : IsWeakCRSolution q Ω J DJ S ξ' η') :
     IsWeakCRSolution q Ω J DJ S (ξ + ξ') (η + η') := by
   refine ⟨h.memLpLoc.add h'.memLpLoc, h.locallyIntegrableOn.add h'.locallyIntegrableOn,
@@ -455,14 +479,15 @@ theorem add (h : IsWeakCRSolution q Ω J DJ S ξ η) (h' : IsWeakCRSolution q Ω
         (φ.integrable_inner h'.locallyIntegrableOn),
       h.integral_inner_crFormalAdjoint φ, h'.integral_inner_crFormalAdjoint φ]
 
-/-- The weak equation is compatible with subtraction of `(ξ, η)`. -/
+/-- The weak equation is compatible with subtraction of $`(\xi, \eta)`. -/
 theorem sub (h : IsWeakCRSolution q Ω J DJ S ξ η) (h' : IsWeakCRSolution q Ω J DJ S ξ' η') :
     IsWeakCRSolution q Ω J DJ S (ξ - ξ') (η - η') := by
   simpa [sub_eq_add_neg] using h.add h'.neg
 
-/-- **Moving a term into the zeroth-order coefficient.** If `ξ` is a weak solution of
-`∂_s ξ + J ∂_t ξ + S ξ = η` and `A` is locally `Lᵖ` with `1/p + 1/q ≤ 1`, then `ξ` is a weak
-solution of `∂_s ξ + J ∂_t ξ + (S + A) ξ = η + A ξ`. -/
+/-- *Moving a term into the zeroth-order coefficient.* If {lean}`ξ` is a weak solution of
+$`\partial_s \xi + J \partial_t \xi + S \xi = \eta` and {lean}`A` is locally $`L^p` with
+$`1/p + 1/q \le 1`, then {lean}`ξ` is a weak solution of
+$`\partial_s \xi + J \partial_t \xi + (S + A) \xi = \eta + A \xi`. -/
 theorem add_zeroth (h : IsWeakCRSolution q Ω J DJ S ξ η) {p : ℝ≥0∞} {A : ℂ → V →L[ℝ] V}
     (hA : MemLpLoc p Ω A) (hpq : p⁻¹ + q⁻¹ ≤ 1) :
     IsWeakCRSolution q Ω J DJ (fun z => S z + A z) ξ (fun z => η z + A z (ξ z)) := by
@@ -479,17 +504,19 @@ end IsWeakCRSolution
 
 /-! ### Comparison with the classical equation -/
 
-/-- **`C¹` coefficients are Sobolev coefficients.** A field `J` of class `C¹` on `Ω` and a
-continuous zeroth-order term `S` form Sobolev coefficients for every exponent `p`, with weak
-derivative the classical derivative `fderiv ℝ J`. -/
+/-- *$`C^1` coefficients are Sobolev coefficients.* A field {lean}`J` of class $`C^1` on {lean}`Ω`
+and a continuous zeroth-order term {lean}`S` form Sobolev coefficients for every exponent {lean}`p`,
+with weak derivative the classical derivative {lean}`fderiv ℝ J`. -/
 theorem IsSobolevCRCoefficients.of_contDiffOn (hJ : ContDiffOn ℝ 1 J Ω)
     (hS : ContinuousOn S Ω) (p : ℝ≥0∞) : IsSobolevCRCoefficients p Ω J (fderiv ℝ J) S := by
   have hJ' : ContinuousOn (fderiv ℝ J) Ω := hJ.continuousOn_fderiv_of_isOpen Ω.isOpen le_rfl
   exact ⟨hJ.hasWeakFDerivOn_fderiv, hJ.continuousOn.memLpLoc, hJ'.memLpLoc, hS.memLpLoc⟩
 
-/-- **Classical solutions.** For `C¹` coefficients `J` on `Ω`, with `DJ = fderiv ℝ J`, continuous
-`S`, a `C¹` field `ξ` and a continuous right-hand side `η`, the weak equation is the classical
-equation `∂_s ξ + J ∂_t ξ + S ξ = η` at every point of `Ω`, for every exponent `q`. -/
+/-- *Classical solutions.* For $`C^1` coefficients {lean}`J` on {lean}`Ω`, with
+$`DJ = \operatorname{fderiv}(\mathbb{R}, J)`, continuous {lean}`S`, a $`C^1` field {lean}`ξ` and a
+continuous right-hand side {lean}`η`, the weak equation is the classical equation
+$`\partial_s \xi + J \partial_t \xi + S \xi = \eta` at every point of {lean}`Ω`, for every exponent
+{lean}`q`. -/
 theorem isWeakCRSolution_iff_of_contDiffOn [FiniteDimensional ℝ V] (hJ : ContDiffOn ℝ 1 J Ω)
     (hS : ContinuousOn S Ω) (hξ : ContDiffOn ℝ 1 ξ Ω) (hη : ContinuousOn η Ω) :
     IsWeakCRSolution q Ω J (fderiv ℝ J) S ξ η ↔

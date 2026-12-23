@@ -11,50 +11,59 @@ import Mathlib.Algebra.Order.ToIntervalMod
 import TauCeti.Analysis.Complex.Conformal.LengthArea
 import TauCeti.Analysis.SpecialFunctions.Complex.CircleMap
 import TauCeti.MeasureTheory.Integral.DominatedIncrement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radial limits of a holomorphic map of finite length–area
 
-A holomorphic map `f` of the disc `ball c R` has a **radial limit** at the angle `θ` when
-`f (circleMap c r θ)` converges as `r` increases to `R`. This file proves that radial limits exist
-at almost every angle as soon as `‖deriv f‖` is integrable on the disc, and in particular as soon
-as `f` has a finite Dirichlet integral `∫⁻ z in ball c R, ‖deriv f z‖ₑ ^ 2`. By the area formula of
-`Conformal/Area.lean` this covers every holomorphic injection of the disc whose image has finite
-area, for instance a Riemann map onto a bounded domain.
+A holomorphic map $`f` of the disc $`\operatorname{ball}(c, R)` has a *radial limit* at the angle
+$`\theta` when $`f(\operatorname{circleMap}(c, r, \theta))` converges as $`r` increases to $`R`.
+This file proves that radial limits exist at almost every angle as soon as
+$`\|\operatorname{deriv} f\|` is integrable on the disc, and in particular as soon as $`f` has a
+finite Dirichlet integral $`\int_{\operatorname{ball}(c, R)} \|\operatorname{deriv} f(z)\|^2 \, dz`.
+By the area formula of {module}`TauCeti.Analysis.Complex.Conformal.Area` this covers every
+holomorphic injection of the disc whose image has finite area, for instance a Riemann map onto a
+bounded domain.
 
 This is the radial half of the length–area method. Its circular half, in
-`Conformal/LengthArea.lean`, makes the images of some circular arcs short; here the same plane
-integral, taken in polar coordinates with the angle outside, makes almost every *radius* have an
-image of finite length.
+{module}`TauCeti.Analysis.Complex.Conformal.LengthArea`, makes the images of some circular arcs
+short; here the same plane integral, taken in polar coordinates with the angle outside, makes almost
+every _radius_ have an image of finite length.
 
 ## The argument
 
-Fix `0 < a < R`. Along the radius at angle `θ` the derivative of `r ↦ f (circleMap c r θ)` has norm
-`‖deriv f (circleMap c r θ)‖`, so by the fundamental theorem of calculus the increments of `f` along
-the radius are dominated by the **radial length density** `r ↦ ‖deriv f (circleMap c r θ)‖ₑ`
-(`TauCeti.edist_comp_circleMap_le_lintegral_Ioc`, the chord bound
-`TauCeti.edist_comp_le_lintegral_Ioc` of `Conformal/LengthArea.lean` along the ray). On `Ioo a R`
-the factor `r / a` is at least `1`, so integrating the radial lengths over one period of angles is
-bounded, through polar Fubini `TauCeti.lintegral_Ioc_lintegral_Ioi_circleMap_eq_lintegral`, by `a⁻¹`
-times the plane integral of `‖deriv f‖ₑ` over the disc
-(`TauCeti.lintegral_Ioc_lintegral_Ioo_enorm_deriv_circleMap_le`). If that is finite, almost every
-radius has image of finite length; along such a radius `f` is uniformly continuous
-(`Set.OrdConnected.uniformContinuousOn_of_edist_le_setLIntegral`), hence Cauchy as `r → R`, and `ℂ`
-is complete.
+Fix $`0 < a < R`. Along the radius at angle $`\theta` the derivative of
+$`r \mapsto f(\operatorname{circleMap}(c, r, \theta))` has norm
+$`\|\operatorname{deriv} f(\operatorname{circleMap}(c, r, \theta))\|`, so by the fundamental theorem
+of calculus the increments of $`f` along the radius are dominated by the *radial length density*
+$`r \mapsto \|\operatorname{deriv} f(\operatorname{circleMap}(c, r, \theta))\|_e`
+({forward}`TauCeti.edist_comp_circleMap_le_lintegral_Ioc`, the chord bound
+{name}`TauCeti.edist_comp_le_lintegral_Ioc` of
+{module}`TauCeti.Analysis.Complex.Conformal.LengthArea` along the ray). On
+$`\operatorname{Ioo}(a, R)` the factor $`r / a` is at least $`1`, so integrating the radial lengths
+over one period of angles is bounded, through polar Fubini
+{name}`TauCeti.lintegral_Ioc_lintegral_Ioi_circleMap_eq_lintegral`, by $`a^{-1}` times the plane
+integral of $`\|\operatorname{deriv} f\|_e` over the disc
+({forward}`TauCeti.lintegral_Ioc_lintegral_Ioo_enorm_deriv_circleMap_le`). If that is finite, almost
+every radius has image of finite length; along such a radius $`f` is uniformly continuous
+({name}`Set.OrdConnected.uniformContinuousOn_of_edist_le_setLIntegral`), hence Cauchy as $`r \to R`,
+and $`\mathbb{C}` is complete.
 
 ## Main results
 
-* `TauCeti.edist_comp_circleMap_le_lintegral_Ioc` — the radial chord bound.
-* `TauCeti.ae_exists_tendsto_circleMap_of_lintegral_enorm_deriv_ne_top` — radial limits exist at
-  almost every angle when `‖deriv f‖` is integrable on the disc.
-* `TauCeti.ae_exists_tendsto_circleMap_of_lintegral_enorm_deriv_sq_ne_top` — the same for a finite
-  Dirichlet integral.
-* `TauCeti.ae_exists_tendsto_circleMap_of_injOn_of_volume_image_ne_top` — the same for a
+* {forward}`TauCeti.edist_comp_circleMap_le_lintegral_Ioc` — the radial chord bound.
+* {forward}`TauCeti.ae_exists_tendsto_circleMap_of_lintegral_enorm_deriv_ne_top` — radial limits
+  exist at almost every angle when $`\|\operatorname{deriv} f\|` is integrable on the disc.
+* {forward}`TauCeti.ae_exists_tendsto_circleMap_of_lintegral_enorm_deriv_sq_ne_top` — the same for a
+  finite Dirichlet integral.
+* {forward}`TauCeti.ae_exists_tendsto_circleMap_of_injOn_of_volume_image_ne_top` — the same for a
   holomorphic injection of the disc whose image has finite area, such as a bounded image.
 
 ## References
 
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, §2.2 (the length–area method).
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, §2.2 (the length–area method).
 -/
 
 public section
@@ -66,9 +75,9 @@ open scoped ENNReal Real
 
 variable {U : Set ℂ} {f : ℂ → ℂ} {c : ℂ} {R : ℝ}
 
-/-- **The radial chord bound.** If the segment of the ray at angle `θ` between the radii `a ≤ b`
-lies in an open set on which `f` is holomorphic, the images of its endpoints are at distance at
-most the integral of `‖deriv f‖` along it. -/
+/-- *The radial chord bound.* If the segment of the ray at angle {lean}`θ` between the radii
+$`a \le b` lies in an open set on which {lean}`f` is holomorphic, the images of its endpoints are at
+distance at most the integral of $`\|\operatorname{deriv} f\|` along it. -/
 theorem edist_comp_circleMap_le_lintegral_Ioc (hUo : IsOpen U) (hf : DifferentiableOn ℂ f U)
     (c : ℂ) (θ : ℝ) {a b : ℝ} (hab : a ≤ b) (hmemU : ∀ r ∈ Icc a b, circleMap c r θ ∈ U) :
     edist (f (circleMap c a θ)) (f (circleMap c b θ)) ≤
@@ -81,9 +90,10 @@ theorem edist_comp_circleMap_le_lintegral_Ioc (hUo : IsOpen U) (hf : Differentia
     exact continuous_const
   simpa [(hray _).deriv] using edist_comp_le_lintegral_Ioc hUo hf hrayC.contDiffOn hab hmemU
 
-/-- **The radial length–area inequality.** For `0 < a`, the lengths of the images of the radial
-segments from radius `a` to radius `R`, integrated over one period of angles, are at most `a⁻¹`
-times the plane integral of `‖deriv f‖ₑ` over the disc `ball c R`. -/
+/-- *The radial length–area inequality.* For $`0 < a`, the lengths of the images of the radial
+segments from radius {lean}`a` to radius {lean}`R`, integrated over one period of angles, are at
+most $`a^{-1}` times the plane integral of $`\|\operatorname{deriv} f\|_e` over the disc
+{lean}`ball c R`. -/
 theorem lintegral_Ioc_lintegral_Ioo_enorm_deriv_circleMap_le (c : ℂ) {a : ℝ} (ha : 0 < a)
     (R t : ℝ) :
     ∫⁻ θ in Ioc t (t + 2 * π), ∫⁻ r in Ioo a R, ‖deriv f (circleMap c r θ)‖ₑ ≤
@@ -108,9 +118,9 @@ theorem lintegral_Ioc_lintegral_Ioo_enorm_deriv_circleMap_le (c : ℂ) {a : ℝ}
           (ball c R).indicator (fun z => ‖deriv f z‖ₑ) (circleMap c r θ)) :=
         lintegral_mono_set fun r hr => ha.trans hr.1
 
-/-- **Radial limits exist almost everywhere** for a holomorphic map of a disc whose derivative is
-integrable on it: for almost every angle `θ`, `f (circleMap c r θ)` converges as `r` increases to
-`R`. -/
+/-- *Radial limits exist almost everywhere* for a holomorphic map of a disc whose derivative is
+integrable on it: for almost every angle $`\theta`, $`f(\operatorname{circleMap}(c, r, \theta))`
+converges as $`r` increases to {lean}`R`. -/
 theorem ae_exists_tendsto_circleMap_of_lintegral_enorm_deriv_ne_top
     (hf : DifferentiableOn ℂ f (ball c R)) (hR : 0 < R)
     (hfin : ∫⁻ z in ball c R, ‖deriv f z‖ₑ ≠ ⊤) :
@@ -143,9 +153,9 @@ theorem ae_exists_tendsto_circleMap_of_lintegral_enorm_deriv_ne_top
     (cauchy_nhds.mono nhdsWithin_le_nhds).map_of_le huc (le_principal_iff.2 (Ioo_mem_nhdsLT haR))
   exact cauchy_map_iff_exists_tendsto.1 hcau
 
-/-- **Radial limits exist almost everywhere** for a holomorphic map of a disc with a finite
-Dirichlet integral. On the disc, of finite area, square integrability of `‖deriv f‖` implies its
-integrability. -/
+/-- *Radial limits exist almost everywhere* for a holomorphic map of a disc with a finite Dirichlet
+integral. On the disc, of finite area, square integrability of $`\|\operatorname{deriv} f\|` implies
+its integrability. -/
 theorem ae_exists_tendsto_circleMap_of_lintegral_enorm_deriv_sq_ne_top
     (hf : DifferentiableOn ℂ f (ball c R)) (hR : 0 < R)
     (hfin : ∫⁻ z in ball c R, ‖deriv f z‖ₑ ^ 2 ≠ ⊤) :
@@ -160,10 +170,10 @@ theorem ae_exists_tendsto_circleMap_of_lintegral_enorm_deriv_sq_ne_top
   rw [lintegral_add_left measurable_const, setLIntegral_const, one_mul]
   exact ENNReal.add_ne_top.2 ⟨measure_ball_lt_top.ne, hfin⟩
 
-/-- **A conformal map of a disc onto a region of finite area has radial limits almost
-everywhere.** For a holomorphic injection `f` of `ball c R` whose image has finite area, in
-particular one with bounded image, `f (circleMap c r θ)` converges as `r` increases to `R` for
-almost every angle `θ`. -/
+/-- *A conformal map of a disc onto a region of finite area has radial limits almost everywhere.*
+For a holomorphic injection {lean}`f` of {lean}`ball c R` whose image has finite area, in particular
+one with bounded image, $`f(\operatorname{circleMap}(c, r, \theta))` converges as $`r` increases to
+{lean}`R` for almost every angle $`\theta`. -/
 theorem ae_exists_tendsto_circleMap_of_injOn_of_volume_image_ne_top
     (hf : DifferentiableOn ℂ f (ball c R)) (hR : 0 < R) (hinj : InjOn f (ball c R))
     (hvol : volume (f '' ball c R) ≠ ⊤) :

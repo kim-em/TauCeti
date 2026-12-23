@@ -20,68 +20,79 @@ import TauCeti.Data.ENNReal.Mul
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Estimates of every order up to the real axis for rough Cauchy–Riemann equations
 
-Let `Ω ⊆ ℂ` be an open set invariant under complex conjugation, write `z = s + i t` and
-`Ω⁺ = Ω ∩ {0 ≤ t}`, and let `V` be a finite-dimensional real inner product space with an isometric
-involution `R` whose fixed vectors lie in the boundary subspace `Λ` (for `V = ℂⁿ` with real
-boundary values, coordinatewise conjugation and `Λ = ℝⁿ`). For a weak solution `ξ` up to the real
-axis of
+Let $`\Omega \subseteq \mathbb{C}` be an open set invariant under complex conjugation, write
+$`z = s + i t` and $`\Omega^+ = \Omega \cap \{0 \le t\}`, and let $`V` be a finite-dimensional real
+inner product space with an isometric involution $`R` whose fixed vectors lie in the boundary
+subspace $`\Lambda` (for $`V = \mathbb{C}^n` with real boundary values, coordinatewise conjugation
+and $`\Lambda = \mathbb{R}^n`). For a weak solution $`\xi` up to the real axis of
 
-`∂_s ξ + J ∂_t ξ + S ξ = η`
+$`\partial_s \xi + J \partial_t \xi + S \xi = \eta`
 
-with boundary subspace `Λ`, in the sense of `TauCeti.IsWeakCRSolutionHalf`, with `J² = -1`,
-`p > 2`, `1/p + 1/q < 1` and `q ≤ p`, this file proves the estimate of every order `k` up to the
-boundary: for `U` with compact closure in `Ω`, and `U⁺ = U ∩ {0 ≤ t}`,
+with boundary subspace $`\Lambda`, in the sense of {name}`TauCeti.IsWeakCRSolutionHalf`, with
+$`J^2 = -1`, $`p > 2`, $`1/p + 1/q < 1` and $`q \le p`, this file proves the estimate of every order
+$`k` up to the boundary: for $`U` with compact closure in $`\Omega`, and
+$`U^+ = U \cap \{0 \le t\}`,
 
-`‖ξ‖_{W^{k+1,q}(U⁺)} ≤ C (‖η‖_{W^{k,q}(Ω⁺)} + ‖ξ‖_{L^q(Ω⁺)})`,
+$`\|\xi\|_{W^{k+1,q}(U^+)} \le C (\|\eta\|_{W^{k,q}(\Omega^+)} + \|\xi\|_{L^q(\Omega^+)})`,
 
-with one constant `C` for all coefficients `J`, `S` whose `W^{k,p}(Ω⁺)` norms, and the `W^{1,p}`
-norm of `J` (or of its reflection), are at most a given bound `M`. This is McDuff–Salamon,
-Proposition B.4.9, with a totally real boundary condition and a zeroth-order term, together with
-the uniformity in the coefficients that compactness for sequences of solutions needs. At `k = 0` it
-is the case `r = q` of `TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolutionHalf_of_le`, and the
-estimate accompanies the qualitative regularity `TauCeti.IsWeakCRSolutionHalf.memWkpLoc_succ`.
+with one constant $`C` for all coefficients $`J`, $`S` whose $`W^{k,p}(\Omega^+)` norms, and the
+$`W^{1,p}` norm of $`J` (or of its reflection), are at most a given bound $`M`. This is
+McDuff–Salamon, Proposition B.4.9, with a totally real boundary condition and a zeroth-order term,
+together with the uniformity in the coefficients that compactness for sequences of solutions needs.
+At $`k = 0` it is the case $`r = q` of
+{name}`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolutionHalf_of_le`, and the estimate accompanies
+the qualitative regularity {name}`TauCeti.IsWeakCRSolutionHalf.memWkpLoc_succ`.
 
 ## The argument
 
-The estimate is proved for the twisted reflection of `ξ` solving the reflected equation on `Ω`,
-by induction on `k`, following the qualitative induction
-`TauCeti.IsWeakCRSolution.memWkpLoc_succ_of_crReflection`. The quantitative induction mirrors the
-interior estimate `TauCeti.CRInteriorEstimate` and its step `TauCeti.CRInteriorEstimate.succ`, with
-the half-disc product bounds in place of the interior ones. For the step from `k` to `k + 1`, take
-nested open sets `U ⋐ W₂ ⋐ W₁ ⋐ W ⋐ W' ⋐ Ω`, all but `W₂` invariant under conjugation
-(`TauCeti.exists_mapsTo_conj_between_and_isCompact_closure`).
+The estimate is proved for the twisted reflection of $`\xi` solving the reflected equation on
+$`\Omega`, by induction on $`k`, following the qualitative induction
+{name}`TauCeti.IsWeakCRSolution.memWkpLoc_succ_of_crReflection`. The quantitative induction mirrors
+the interior estimate
+{name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.HigherOrder.Estimate")}`TauCeti.CRInteriorEstimate`
+and its step
+{name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.HigherOrder.Estimate")}`TauCeti.CRInteriorEstimate.succ`,
+with the half-disc product bounds in place of the interior ones. For the step from $`k` to $`k + 1`,
+take nested open sets $`U \Subset W_2 \Subset W_1 \Subset W \Subset W' \Subset \Omega`, all but
+$`W_2` invariant under conjugation
+({name}`TauCeti.exists_mapsTo_conj_between_and_isCompact_closure`).
 
-* The estimate of order `k` bounds `ξ` in `W^{k+1,q}(W'⁺)`.
-* *Tangential derivative.* The reflection of `∂_s ξ` solves the reflected equation with zeroth-order
-  coefficient `S + (∂_s J) J` and right side `∂_s η - (∂_s J) J (S ξ - η) - (∂_s S) ξ`
-  (`TauCeti.IsWeakCRSolution.crReflection_partial_one`). The half-disc product bounds
-  (`TauCeti.exists_eLpNormWkp_bilin_le_mul_eLpNormWkp_succ_halfPlane`) bound these data on `W₁⁺`,
-  so the estimate of order `k` on `W₁` bounds `∂_s ξ` in `W^{k+1,q}(W₂⁺)`.
-* *Normal derivative.* The equation gives `∂_t ξ = J (∂_s ξ + S ξ - η)`, which the product bound
-  `TauCeti.exists_eLpNormWkp_succ_clm_apply_le_halfPlane` controls in `W^{k+1,q}(U⁺)`.
+* The estimate of order $`k` bounds $`\xi` in $`W^{k+1,q}(W'^+)`.
+* _Tangential derivative._ The reflection of $`\partial_s \xi` solves the reflected equation with
+  zeroth-order coefficient $`S + (\partial_s J) J` and right side
+  $`\partial_s \eta - (\partial_s J) J (S \xi - \eta) - (\partial_s S) \xi`
+  ({name}`TauCeti.IsWeakCRSolution.crReflection_partial_one`). The half-disc product bounds
+  ({name}`TauCeti.exists_eLpNormWkp_bilin_le_mul_eLpNormWkp_succ_halfPlane`) bound these data on
+  $`W_1^+`, so the estimate of order $`k` on $`W_1` bounds $`\partial_s \xi` in $`W^{k+1,q}(W_2^+)`.
+* _Normal derivative._ The equation gives $`\partial_t \xi = J (\partial_s \xi + S \xi - \eta)`,
+  which the product bound {name}`TauCeti.exists_eLpNormWkp_succ_clm_apply_le_halfPlane` controls in
+  $`W^{k+1,q}(U^+)`.
 
-The two partial derivatives bound `ξ` in `W^{k+2,q}(U⁺)`
-(`TauCeti.eLpNormWkp_succ_le_eLpNorm_add_apply_one_add_apply_I`). The order-zero case is the
-interior estimate on `Ω` for the reflected equation, read back on `Ω⁺`
-(`TauCeti.eLpNormWkp_inter_le_of_twistedReflection`).
+The two partial derivatives bound $`\xi` in $`W^{k+2,q}(U^+)`
+({name}`TauCeti.eLpNormWkp_succ_le_eLpNorm_add_apply_one_add_apply_I`). The order-zero case is the
+interior estimate on $`\Omega` for the reflected equation, read back on $`\Omega^+`
+({name}`TauCeti.eLpNormWkp_inter_le_of_twistedReflection`).
 
 ## Main results
 
-* `TauCeti.exists_eLpNormWkp_succ_le_of_isWeakCRSolutionHalf`: the estimate of every order up to
-  the real axis, uniform over coefficients whose reflections are Sobolev coefficients with bounded
-  norms.
-* `TauCeti.exists_eLpNormWkp_succ_le_of_isWeakCRSolutionHalf_of_hasWeakFDerivOn`: the same with
-  hypotheses on the half-plane coefficients: `J` continuous up to the axis with weak derivative
-  `DJ`, anticommuting with `R` on the axis, and `‖J‖_{W^{max k 1, p}(Ω⁺)} ≤ M`,
-  `‖S‖_{W^{k,p}(Ω⁺)} ≤ M`.
+* {forward}`TauCeti.exists_eLpNormWkp_succ_le_of_isWeakCRSolutionHalf`: the estimate of every order
+  up to the real axis, uniform over coefficients whose reflections are Sobolev coefficients with
+  bounded norms.
+* {forward}`TauCeti.exists_eLpNormWkp_succ_le_of_isWeakCRSolutionHalf_of_hasWeakFDerivOn`: the same
+  with hypotheses on the half-plane coefficients: $`J` continuous up to the axis with weak
+  derivative $`DJ`, anticommuting with $`R` on the axis, and
+  $`\|J\|_{W^{\max(k, 1), p}(\Omega^+)} \le M`, $`\|S\|_{W^{k,p}(\Omega^+)} \le M`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4, Lemma B.4.6 and Proposition B.4.9.
 -/
 
@@ -96,12 +107,15 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteS
   {R : V ≃ₗᵢ[ℝ] V}
 
 variable (V) in
-/-- The estimate of order `k` up to the real axis with constant `C`, for reflected solutions:
-whenever the twisted reflection of `ξ` solves the reflected equation on `Ω`, the reflected
-coefficients are Sobolev coefficients on `Ω`, `J² = -1` on `Ω⁺`, the reflection of `J` has
-`W^{1,p}(Ω)` norm at most `M`, `J` and `S` have `W^{k,p}(Ω⁺)` norms at most `M`, and
-`η ∈ W^{k,q}_loc(Ω⁺)`, then `‖ξ‖_{W^{k+1,q}(U⁺)} ≤ C (‖η‖_{W^{k,q}(Ω⁺)} + ‖ξ‖_{L^q(Ω⁺)})`.
-This is the analogue up to the real axis of the interior `TauCeti.CRInteriorEstimate`. -/
+/-- The estimate of order {lean}`k` up to the real axis with constant {lean}`C`, for reflected
+solutions: whenever the twisted reflection of $`\xi` solves the reflected equation on {lean}`Ω`, the
+reflected coefficients are Sobolev coefficients on {lean}`Ω`, $`J^2 = -1` on $`\Omega^+`, the
+reflection of $`J` has $`W^{1,p}(\Omega)` norm at most {lean}`M`, $`J` and $`S` have
+$`W^{k,p}(\Omega^+)` norms at most {lean}`M`, and $`\eta \in W^{k,q}_{loc}(\Omega^+)`, then
+$`\|\xi\|_{W^{k+1,q}(U^+)} \le C (\|\eta\|_{W^{k,q}(\Omega^+)} + \|\xi\|_{L^q(\Omega^+)})`. This is
+the analogue up to the real axis of the interior
+{name (scope := "TauCeti.Analysis.Complex.CauchyRiemann.RoughCoefficients.HigherOrder.Estimate")}`TauCeti.CRInteriorEstimate`.
+-/
 private def CRReflectedBound (R : V ≃ₗᵢ[ℝ] V) (p q : ℝ≥0∞) (k : ℕ) (M : ℝ≥0) (Ω : Opens ℂ)
     (U : Set ℂ) (C : ℝ≥0) : Prop :=
   ∀ (J S : ℂ → V →L[ℝ] V) (DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V) (ξ η : ℂ → V),
@@ -122,14 +136,14 @@ private def CRReflectedBound (R : V ≃ₗᵢ[ℝ] V) (p q : ℝ≥0∞) (k : �
         eLpNorm ξ q (volume.restrict ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im})))
 
 variable (V) in
-/-- The uniform estimate of order `k` up to the real axis, for reflected solutions: some constant
-satisfies `CRReflectedBound`. -/
+/-- The uniform estimate of order {lean}`k` up to the real axis, for reflected solutions: some
+constant satisfies {name}`CRReflectedBound`. -/
 private def CRReflectedEstimate (R : V ≃ₗᵢ[ℝ] V) (p q : ℝ≥0∞) (k : ℕ) (M : ℝ≥0) (Ω : Opens ℂ)
     (U : Set ℂ) : Prop :=
   ∃ C : ℝ≥0, CRReflectedBound V R p q k M Ω U C
 
-/-- The estimate of order `0` for reflected solutions: the interior estimate on `Ω` for the
-reflected equation, read back on `Ω⁺`. -/
+/-- The estimate of order $`0` for reflected solutions: the interior estimate on {lean}`Ω` for the
+reflected equation, read back on $`\Omega^+`. -/
 private theorem crReflectedEstimate_zero [FiniteDimensional ℝ V] {p q : ℝ≥0} (hp : 2 < p)
     (hpq : (p : ℝ≥0∞)⁻¹ + (q : ℝ≥0∞)⁻¹ < 1) (hqp : q ≤ p) {Ω : Opens ℂ}
     (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) {U : Set ℂ} (hUc : IsCompact (closure U))
@@ -150,8 +164,9 @@ private theorem crReflectedEstimate_zero [FiniteDimensional ℝ V] {p q : ℝ≥
     gcongr
 
 omit [CompleteSpace V] in
-/-- The bound for the right side `∂_s η - M (S ξ - η) - (∂_s S) ξ` of the tangential step in
-`W^{k,q}(W₁)`, from bounds for its factors on a larger set `W` through the product bound `hCp`. -/
+/-- The bound for the right side $`\partial_s \eta - M (S \xi - \eta) - (\partial_s S) \xi` of the
+tangential step in $`W^{k,q}(W_1)`, from bounds for its factors on a larger set {lean}`W` through
+the product bound {lean}`hCp`. -/
 private theorem eLpNormWkp_tangential_rhs_le {p q : ℝ≥0∞} (hq1 : 1 ≤ q) {k : ℕ} {W₁ W : Set ℂ}
     {S Mf : ℂ → V →L[ℝ] V} {DS : ℂ → ℂ →L[ℝ] V →L[ℝ] V} {ξ η : ℂ → V} {Dη : ℂ → ℂ →L[ℝ] V}
     {Cp cM cσ M Ca : ℝ≥0} {A : ℝ≥0∞}
@@ -170,14 +185,16 @@ private theorem eLpNormWkp_tangential_rhs_le {p q : ℝ≥0∞} (hq1 : 1 ≤ q) 
   · exact ENNReal.le_coe_mul_of_le_mul_mul (hCp Mf fun z => S z (ξ z) - η z) hMf hSξη
   · exact ENNReal.le_coe_mul_of_le_mul_mul (hCp (fun z => DS z 1) ξ) hDS hX
 
-/-- **The tangential step, qualitatively.** Let the twisted reflection of `ξ` solve the reflected
-equation on the conjugation-invariant `Ω`, with reflected Sobolev coefficients, `J² = -1` on
-`Ω⁺`, `p > 2`, `1/p + 1/q < 1` and `q ≤ p`, and let `J, S ∈ W^{k+1,p}_loc(Ω⁺)` and
-`ξ, η ∈ W^{k+1,q}_loc(Ω⁺)`, with weak derivatives `Dξ`, `DS`, `Dη` on the open upper part. Then
-the reflection of `∂_s ξ` solves the reflected equation with zeroth-order coefficient
-`S + (∂_s J) J`, whose reflection is again a Sobolev coefficient, and right side
-`∂_s η - (∂_s J) J (S ξ - η) - (∂_s S) ξ ∈ W^{k,q}_loc(Ω⁺)`; and the normal derivative is
-`∂_t ξ = J (∂_s ξ + S ξ - η)` almost everywhere on `Ω⁺`. -/
+/-- *The tangential step, qualitatively.* Let the twisted reflection of {lean}`ξ` solve the
+reflected equation on the conjugation-invariant {lean}`Ω`, with reflected Sobolev coefficients,
+$`J^2 = -1` on $`\Omega^+`, $`p > 2`, $`1/p + 1/q < 1` and $`q \le p`, and let
+$`J, S \in W^{k+1,p}_{loc}(\Omega^+)` and $`\xi, \eta \in W^{k+1,q}_{loc}(\Omega^+)`, with weak
+derivatives {lean}`Dξ`, {lean}`DS`, {lean}`Dη` on the open upper part. Then the reflection of
+$`\partial_s \xi` solves the reflected equation with zeroth-order coefficient
+$`S + (\partial_s J) J`, whose reflection is again a Sobolev coefficient, and right side
+$`\partial_s \eta - (\partial_s J) J (S \xi - \eta) - (\partial_s S) \xi \in W^{k,q}_{loc}(\Omega^+)`;
+and the normal derivative is $`\partial_t \xi = J (\partial_s \xi + S \xi - \eta)` almost everywhere
+on $`\Omega^+`. -/
 private theorem crReflection_tangential_step [FiniteDimensional ℝ V] {p q : ℝ≥0} (hp : 2 < p)
     (hpq : (p : ℝ≥0∞)⁻¹ + (q : ℝ≥0∞)⁻¹ < 1) (hqp : q ≤ p) {k : ℕ} {Ω : Opens ℂ}
     (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) {J S : ℂ → V →L[ℝ] V} {DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V}
@@ -236,11 +253,12 @@ private theorem crReflection_tangential_step [FiniteDimensional ℝ V] {p q : �
     hΩ).2 hMf.memLpLoc)
   rwa [← Pi.add_def, ← crReflectionZeroth_add] at this
 
-/-- **The bound for the tangential derivative.** In the induction step, with `W₂ ⋐ W₁ ⋐ W ⊆ Ω`,
-the estimate `hCb` of order `k` on `W₁` applies to the tangential step of
-`crReflection_tangential_step`: its zeroth-order coefficient `S + (∂_s J) J` and its right side are
-bounded on `W₁⁺` through the product bounds `hCM` and `hCp`, so `∂_s ξ` is bounded in
-`W^{k+1,q}(W₂⁺)` by a multiple of `A`. -/
+/-- *The bound for the tangential derivative.* In the induction step, with
+$`W_2 \Subset W_1 \Subset W \subseteq \Omega`, the estimate {lean}`hCb` of order {lean}`k` on
+{lean}`W₁` applies to the tangential step of {name}`crReflection_tangential_step`: its zeroth-order
+coefficient $`S + (\partial_s J) J` and its right side are bounded on $`W_1^+` through the product
+bounds {lean}`hCM` and {lean}`hCp`, so $`\partial_s \xi` is bounded in $`W^{k+1,q}(W_2^+)` by a
+multiple of {lean}`A`. -/
 private theorem eLpNormWkp_partial_s_le {p q : ℝ≥0} (hp : 2 < p) (hq : 1 < q) {k : ℕ}
     {Ω W W₁ W₂ : Opens ℂ} (hWΩ : W ≤ Ω) (hW₁le : W₁ ≤ W) {M CM Cp Cb Ca cσ : ℝ≥0} {A : ℝ≥0∞}
     (hCM : ∀ f g : ℂ → V →L[ℝ] V,
@@ -317,10 +335,12 @@ private theorem eLpNormWkp_partial_s_le {p q : ℝ≥0} (hp : 2 < p) (hq : 1 < q
   exact mul_le_mul_right (ENNReal.add_le_coe_mul hη'W₁ hDξ1) _
 
 omit [CompleteSpace V] in
-/-- **Assembling the two partial derivatives.** If `‖ξ‖_{L^q(U)} ≤ Ca A`, the tangential
-derivative is bounded by `cS A` and `S ξ - η` by `cσ A` in `W^{k+1,q}(W₂)` with `U ⊆ W₂`, and the
-normal derivative is `∂_t ξ = J (∂_s ξ + S ξ - η)` on `U` with `‖J‖_{W^{k+1,p}(W₂)} ≤ M`, then the
-product bound `hCq` bounds `∂_t ξ` and the two partial derivatives bound `ξ` in `W^{k+2,q}(U)`. -/
+/-- *Assembling the two partial derivatives.* If $`\|\xi\|_{L^q(U)} \le \mathrm{Ca}\, A`, the
+tangential derivative is bounded by $`\operatorname{cS}(A)` and $`S \xi - \eta` by
+{lean}`(cσ : ℝ≥0∞) * A` in $`W^{k+1,q}(W_2)` with $`U \subseteq W_2`, and the normal derivative is
+$`\partial_t \xi = J (\partial_s \xi + S \xi - \eta)` on {lean}`U` with
+$`\|J\|_{W^{k+1,p}(W_2)} \le M`, then the product bound {lean}`hCq` bounds $`\partial_t \xi` and the
+two partial derivatives bound {lean}`ξ` in $`W^{k+2,q}(U)`. -/
 private theorem eLpNormWkp_succ_succ_le_of_partials {p q : ℝ≥0∞} (hq1 : 1 ≤ q) {k : ℕ}
     {U W₂ : Set ℂ} (hUW₂ : U ⊆ W₂) {J S : ℂ → V →L[ℝ] V} {ξ η : ℂ → V} {Dξ : ℂ → ℂ →L[ℝ] V}
     {Cq M Ca cS cσ : ℝ≥0} {A : ℝ≥0∞}
@@ -345,11 +365,12 @@ private theorem eLpNormWkp_succ_succ_le_of_partials {p q : ℝ≥0∞} (hq1 : 1 
     (ENNReal.coe_mul_le_coe_mul ((eLpNormWkp_mono_set hUW₂).trans h1))
     (ENNReal.coe_mul_le_coe_mul hT)))
 
-/-- **The estimate of order `k + 1` for one solution.** Given nested open sets
-`U ⊆ W₂ ≤ W₁ ≤ W ≤ W' ≤ Ω` and the constants of the estimates of order `k` (`hCa` on `W'`, `hCb` on
-`W₁`) and of the product bounds (`hCσ`, `hCM`, `hCp`, `hCq`) on them, a reflected solution with
-`J`, `S` bounded by `M` in `W^{k+1,p}(Ω⁺)` satisfies the estimate of order `k + 1` on `U⁺` with an
-explicit constant. -/
+/-- *The estimate of order $`k + 1` for one solution.* Given nested open sets
+$`U \subseteq W_2 \le W_1 \le W \le W' \le \Omega` and the constants of the estimates of order
+{lean}`k` ({lean}`hCa` on {lean}`W'`, {lean}`hCb` on {lean}`W₁`) and of the product bounds
+({lean}`hCσ`, {lean}`hCM`, {lean}`hCp`, {lean}`hCq`) on them, a reflected solution with {lean}`J`,
+{lean}`S` bounded by {lean}`M` in $`W^{k+1,p}(\Omega^+)` satisfies the estimate of order $`k + 1` on
+$`U^+` with an explicit constant. -/
 private theorem eLpNormWkp_succ_succ_le_of_crReflection [FiniteDimensional ℝ V] {p q : ℝ≥0}
     (hp : 2 < p) (hpq : (p : ℝ≥0∞)⁻¹ + (q : ℝ≥0∞)⁻¹ < 1) (hqp : q ≤ p) {k : ℕ}
     {Ω W' W W₁ W₂ : Opens ℂ} {U : Set ℂ} (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (hW'le : W' ≤ Ω)
@@ -427,8 +448,8 @@ private theorem eLpNormWkp_succ_succ_le_of_crReflection [FiniteDimensional ℝ V
     ((eLpNormWkp_mono_set (hH _ _ hW₂Ω)).trans hJM) h1
     ((eLpNormWkp_mono_set (hH _ _ (hW₂le.trans hW₁le))).trans hSξη)
 
-/-- **The induction step for reflected solutions.** If the estimate of order `k` holds for every
-conjugation-invariant open set and every bound, so does the estimate of order `k + 1`. -/
+/-- *The induction step for reflected solutions.* If the estimate of order {lean}`k` holds for every
+conjugation-invariant open set and every bound, so does the estimate of order $`k + 1`. -/
 private theorem crReflectedEstimate_succ [FiniteDimensional ℝ V] {p q : ℝ≥0} (hp : 2 < p)
     (hpq : (p : ℝ≥0∞)⁻¹ + (q : ℝ≥0∞)⁻¹ < 1) (hqp : q ≤ p) {k : ℕ}
     (hk : ∀ (Ω : Opens ℂ) (U : Set ℂ) (M : ℝ≥0), MapsTo (starRingEnd ℂ) Ω Ω →
@@ -464,7 +485,7 @@ private theorem crReflectedEstimate_succ [FiniteDimensional ℝ V] {p q : ℝ≥
     (subset_closure.trans hUW₂) hCa hCσ hCM hCp hCb hCq⟩
 
 /-- The estimate of every order for reflected solutions: induction on the order, from
-`crReflectedEstimate_zero` and `crReflectedEstimate_succ`. -/
+{name}`crReflectedEstimate_zero` and {name}`crReflectedEstimate_succ`. -/
 private theorem crReflectedEstimate [FiniteDimensional ℝ V] {p q : ℝ≥0} (hp : 2 < p)
     (hpq : (p : ℝ≥0∞)⁻¹ + (q : ℝ≥0∞)⁻¹ < 1) (hqp : q ≤ p) (k : ℕ) {Ω : Opens ℂ}
     (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) {U : Set ℂ} (hUc : IsCompact (closure U))
@@ -478,17 +499,20 @@ private theorem crReflectedEstimate [FiniteDimensional ℝ V] {p q : ℝ≥0} (h
 variable [FiniteDimensional ℝ V] (hR : Function.Involutive R)
 include hR
 
-/-- **The estimates of every order up to the real axis** (McDuff–Salamon, Lemma B.4.6 and
-Proposition B.4.9 with a totally real boundary condition). Let `Ω` be invariant under conjugation,
-`R` an isometric involution of the finite-dimensional space `V` whose fixed vectors lie in `Λ`,
-`p > 2`, `1/p + 1/q < 1` and `q ≤ p`, let `U` have compact closure in `Ω`, and let `M ≥ 0`. For
-every `k` there is a constant `C` such that for all coefficients `J`, `S` with `J² = -1` almost
-everywhere on `Ω ∩ {0 ≤ t}` whose reflections are Sobolev coefficients on `Ω`, with
-`‖crReflectionCoeff R J‖_{W^{1,p}(Ω)} ≤ M`, `‖J‖_{W^{k,p}(Ω ∩ {0 ≤ t})} ≤ M` and
-`‖S‖_{W^{k,p}(Ω ∩ {0 ≤ t})} ≤ M`, every weak solution `ξ ∈ L^q_loc` up to the real axis of
-`∂_s ξ + J ∂_t ξ + S ξ = η` with boundary subspace `Λ` and `η ∈ W^{k,q}_loc` up to the axis
-satisfies
-`‖ξ‖_{W^{k+1,q}(U ∩ {0 ≤ t})} ≤ C (‖η‖_{W^{k,q}(Ω ∩ {0 ≤ t})} + ‖ξ‖_{L^q(Ω ∩ {0 ≤ t})})`. -/
+/-- *The estimates of every order up to the real axis* (McDuff–Salamon, Lemma B.4.6 and Proposition
+B.4.9 with a totally real boundary condition). Let {lean}`Ω` be invariant under conjugation,
+{lean}`R` an isometric involution of the finite-dimensional space {lean}`V` whose fixed vectors lie
+in {lean}`Λ`, $`p > 2`, $`1/p + 1/q < 1` and $`q \le p`, let {lean}`U` have compact closure in
+{lean}`Ω`, and let $`M \ge 0`. For every {lean}`k` there is a constant $`C` such that for all
+coefficients $`J`, $`S` with $`J^2 = -1` almost everywhere on $`\Omega \cap \{0 \le t\}` whose
+reflections are Sobolev coefficients on {lean}`Ω`, with
+$`\|\operatorname{crReflectionCoeff}(R, J)\|_{W^{1,p}(\Omega)} \le M`,
+$`\|J\|_{W^{k,p}(\Omega \cap \{0 \le t\})} \le M` and
+$`\|S\|_{W^{k,p}(\Omega \cap \{0 \le t\})} \le M`, every weak solution $`\xi \in L^q_{loc}` up to
+the real axis of $`\partial_s \xi + J \partial_t \xi + S \xi = \eta` with boundary subspace
+{lean}`Λ` and $`\eta \in W^{k,q}_{loc}` up to the axis satisfies
+$`\|\xi\|_{W^{k+1,q}(U \cap \{0 \le t\})} \le C (\|\eta\|_{W^{k,q}(\Omega \cap \{0 \le t\})} + \|\xi\|_{L^q(\Omega \cap \{0 \le t\})})`.
+-/
 theorem exists_eLpNormWkp_succ_le_of_isWeakCRSolutionHalf {Ω : Opens ℂ} {Λ : Submodule ℝ V}
     (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (hΛ : ∀ v, R v = v → v ∈ Λ) {p q : ℝ≥0} (hp : 2 < p)
     (hpq : (p : ℝ≥0∞)⁻¹ + (q : ℝ≥0∞)⁻¹ < 1) (hqp : q ≤ p) (k : ℕ) {U : Set ℂ}
@@ -512,14 +536,17 @@ theorem exists_eLpNormWkp_succ_le_of_isWeakCRSolutionHalf {Ω : Opens ℂ} {Λ :
     ((memLpLoc_crReflectionDeriv_iff hΩ).1 hc.memLpLoc_deriv)
     ((memLpLoc_crReflectionZeroth_iff hΩ).1 hc.memLpLoc_zeroth) hpq.le) hc⟩
 
-/-- **The estimates of every order up to the real axis for Sobolev coefficients** (McDuff–Salamon,
+/-- *The estimates of every order up to the real axis for Sobolev coefficients* (McDuff–Salamon,
 Lemma B.4.6 and Proposition B.4.9 with a totally real boundary condition). Under the hypotheses of
-`TauCeti.exists_eLpNormWkp_succ_le_of_isWeakCRSolutionHalf`, the constant `C` applies to all
-coefficients `J`, `S` such that `J` is continuous on `Ω ∩ {0 ≤ t}` with weak derivative `DJ` on
-the open upper part and anticommutes with `R` on `Ω ∩ ℝ`, `J² = -1` almost everywhere on
-`Ω ∩ {0 ≤ t}`, `‖J‖_{W^{max k 1, p}(Ω ∩ {0 ≤ t})} ≤ M` and `‖S‖_{W^{k,p}(Ω ∩ {0 ≤ t})} ≤ M`: every
-weak solution `ξ ∈ L^q_loc` up to the real axis with `η ∈ W^{k,q}_loc` up to the axis satisfies
-`‖ξ‖_{W^{k+1,q}(U ∩ {0 ≤ t})} ≤ C (‖η‖_{W^{k,q}(Ω ∩ {0 ≤ t})} + ‖ξ‖_{L^q(Ω ∩ {0 ≤ t})})`. -/
+{name}`TauCeti.exists_eLpNormWkp_succ_le_of_isWeakCRSolutionHalf`, the constant $`C` applies to all
+coefficients $`J`, $`S` such that $`J` is continuous on $`\Omega \cap \{0 \le t\}` with weak
+derivative $`DJ` on the open upper part and anticommutes with {lean}`R` on
+$`\Omega \cap \mathbb{R}`, $`J^2 = -1` almost everywhere on $`\Omega \cap \{0 \le t\}`,
+$`\|J\|_{W^{\max(k, 1), p}(\Omega \cap \{0 \le t\})} \le M` and
+$`\|S\|_{W^{k,p}(\Omega \cap \{0 \le t\})} \le M`: every weak solution $`\xi \in L^q_{loc}` up to
+the real axis with $`\eta \in W^{k,q}_{loc}` up to the axis satisfies
+$`\|\xi\|_{W^{k+1,q}(U \cap \{0 \le t\})} \le C (\|\eta\|_{W^{k,q}(\Omega \cap \{0 \le t\})} + \|\xi\|_{L^q(\Omega \cap \{0 \le t\})})`.
+-/
 theorem exists_eLpNormWkp_succ_le_of_isWeakCRSolutionHalf_of_hasWeakFDerivOn {Ω : Opens ℂ}
     {Λ : Submodule ℝ V} (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (hΛ : ∀ v, R v = v → v ∈ Λ)
     {p q : ℝ≥0} (hp : 2 < p) (hpq : (p : ℝ≥0∞)⁻¹ + (q : ℝ≥0∞)⁻¹ < 1) (hqp : q ≤ p) (k : ℕ)

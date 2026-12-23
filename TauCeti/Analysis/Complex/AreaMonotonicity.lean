@@ -24,66 +24,75 @@ import TauCeti.MeasureTheory.Integral.PolarCoord
 import Mathlib.MeasureTheory.Measure.Haar.NormedSpace
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Analysis.SpecialFunctions.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotonicity for holomorphic curves
 
-Let `u` be a holomorphic map from an open set `U ⊆ ℂ` to a complex inner product space `E`, such
-as `ℂⁿ` with its standard symplectic form `ω(v, w) = Im ⟪v, w⟫`. The pullback `u*ω` is
-`‖u'‖² dx ∧ dy`, so `∫ ‖u'‖²` is the symplectic area of `u`, counted with multiplicity. This file
-proves the monotonicity theorem for such curves: if `u` passes through the centre `u z₀` of a
-ball of radius `r` and is proper over that ball, then its area inside the ball is at least
-`m π r²`, where `m ≥ 1` is the local multiplicity of `u` at `z₀`, the order of vanishing of
-`u - u z₀`. In particular the area is at least `π r²` even when `z₀` is a critical point of `u`.
+Let $`u` be a holomorphic map from an open set $`U \subseteq \mathbb{C}` to a complex inner product
+space $`E`, such as $`\mathbb{C}^n` with its standard symplectic form
+$`\omega(v, w) = \operatorname{Im} \langle v, w \rangle`. The pullback $`u\cdot\omega` is
+$`\|u'\|^2 \, dx \wedge dy`, so $`\int \|u'\|^2` is the symplectic area of $`u`, counted with
+multiplicity. This file proves the monotonicity theorem for such curves: if $`u` passes through the
+centre $`u z_0` of a ball of radius $`r` and is proper over that ball, then its area inside the ball
+is at least $`m \pi r^2`, where $`m \ge 1` is the local multiplicity of $`u` at $`z_0`, the order of
+vanishing of $`u - u z_0`. In particular the area is at least $`\pi r^2` even when $`z_0` is a
+critical point of $`u`.
 
-Properness over the ball is the hypothesis that the sets `{z ∈ U | ‖u z - u z₀‖ ≤ t}`, `t < r`,
-are compact. It holds, for instance, when `u` is a map from a closed Riemann surface which is
-holomorphic over the ball, and the preimage of the ball lies in a single coordinate chart,
-identified with the open set `U ⊆ ℂ`: for a map from `S² = ℂ ∪ {∞}` whose preimage of the ball
-avoids `∞`, `U` is that preimage. This is the form in which the monotonicity lemma enters
-Gromov's proof of the nonsqueezing theorem: a holomorphic sphere through the centre of a
-symplectically embedded ball, on which the almost complex structure is standard, has area at
-least that of a flat disc through the centre, once the preimage of the ball is read in a chart.
+Properness over the ball is the hypothesis that the sets
+$`\{z \in U \mid \|u(z) - u(z_0)\| \le t\}`, $`t < r`, are compact. It holds, for instance, when
+$`u` is a map from a closed Riemann surface which is holomorphic over the ball, and the preimage of
+the ball lies in a single coordinate chart, identified with the open set $`U \subseteq \mathbb{C}`:
+for a map from $`S^2 = \mathbb{C} \cup \{\infty\}` whose preimage of the ball avoids $`\infty`, $`U`
+is that preimage. This is the form in which the monotonicity lemma enters Gromov's proof of the
+nonsqueezing theorem: a holomorphic sphere through the centre of a symplectically embedded ball, on
+which the almost complex structure is standard, has area at least that of a flat disc through the
+centre, once the preimage of the ball is read in a chart.
 
 The proof has three steps.
 
-* **The monotonicity identity** (`TauCeti.setIntegral_mul_norm_deriv_sq_eq`). For a `C¹` cutoff `φ`,
-  integrating by parts against the compactly supported radial field
-  `φ(‖u - x₀‖²) ⟪u - x₀, u'⟫` gives
-  `∫_U φ(‖u - x₀‖²) ‖u'‖² = -∫_U φ'(‖u - x₀‖²) |⟪u - x₀, u'⟫|²`,
-  because the antiholomorphic Wirtinger derivative `(∂/∂x + i ∂/∂y) / 2` of `⟪u - x₀, u'⟫` is
-  `‖u'‖²` for holomorphic `u`. For nonincreasing `φ`, the Cauchy–Schwarz inequality
-  `|⟪u - x₀, u'⟫| ≤ ‖u - x₀‖ ‖u'‖` turns this into an inequality.
-* **Monotonicity** (`TauCeti.monotoneOn_setIntegral_mul_norm_deriv_sq_div_sq`). Applied to the
-  cutoffs `χ(· / t²)`, the inequality is the Euler inequality `2 I(t) ≤ t I'(t)` for the weighted
-  area `I(t) = ∫_U χ(‖u - x₀‖² / t²) ‖u'‖²`, so `I(t) / t²` is nondecreasing.
-* **The blow-up limit.** Near `z₀`, `u - u z₀ = (z - z₀) ^ m • g` with `g z₀ ≠ 0`. Rescaling by
-  `z = z₀ + s ζ` and `t = s ^ m`, the normalized weighted areas `I(s ^ m) / s ^ (2 m)` converge as
-  `s → 0` to the weighted area of the model branched cover `ζ ↦ ζ ^ m • g z₀`, which is
-  `m π ∫₀^∞ χ` by polar coordinates. Letting `χ` increase to the indicator of `[0, 1)` then
-  gives the bound on the area of the ball.
+* *The monotonicity identity* ({forward}`TauCeti.setIntegral_mul_norm_deriv_sq_eq`). For a $`C^1`
+  cutoff $`\varphi`, integrating by parts against the compactly supported radial field
+  $`\varphi(\|u - x_0\|^2) \langle u - x_0, u' \rangle` gives
+  $`\int_U \varphi(\|u - x_0\|^2) \|u'\|^2 = -\int_U \varphi'(\|u - x_0\|^2) |\langle u - x_0, u' \rangle|^2`,
+  because the antiholomorphic Wirtinger derivative
+  $`(\partial/\partial x + i \partial/\partial y) / 2` of $`\langle u - x_0, u' \rangle` is
+  $`\|u'\|^2` for holomorphic $`u`. For nonincreasing $`\varphi`, the Cauchy–Schwarz inequality
+  $`|\langle u - x_0, u' \rangle| \le \|u - x_0\| \|u'\|` turns this into an inequality.
+* *Monotonicity* ({forward}`TauCeti.monotoneOn_setIntegral_mul_norm_deriv_sq_div_sq`). Applied to
+  the cutoffs $`\chi(\cdot / t^2)`, the inequality is the Euler inequality $`2 I(t) \le t I'(t)` for
+  the weighted area $`I(t) = \int_U \chi(\|u - x_0\|^2 / t^2) \|u'\|^2`, so $`I(t) / t^2` is
+  nondecreasing.
+* *The blow-up limit.* Near $`z_0`, $`u - u z_0 = (z - z_0)^m \cdot g` with $`g z_0 \ne 0`.
+  Rescaling by $`z = z_0 + s \zeta` and $`t = s^m`, the normalized weighted areas
+  $`I(s^m) / s^{2 m}` converge as $`s \to 0` to the weighted area of the model branched cover
+  $`\zeta \mapsto \zeta^m \cdot g z_0`, which is $`m \pi \int_0^\infty \chi` by polar coordinates.
+  Letting $`\chi` increase to the indicator of $`[0, 1)` then gives the bound on the area of the
+  ball.
 
 ## Main results
 
-* `TauCeti.setIntegral_mul_norm_deriv_sq_eq`: the monotonicity identity.
-* `TauCeti.monotoneOn_setIntegral_mul_norm_deriv_sq_div_sq`: the weighted area divided by `t²` is
-  nondecreasing.
-* `TauCeti.monotoneOn_setIntegral_norm_deriv_sq_div_sq`: the area over the preimage of the ball of
-  radius `t` divided by `t²` is nondecreasing.
-* `TauCeti.integrableOn_norm_deriv_sq_sep_norm_sub_lt` and
-  `TauCeti.ofReal_setIntegral_norm_deriv_sq_eq_setLIntegral_enorm_deriv_sq`: the area over the
-  preimage of a ball is finite, and its Bochner and lower Lebesgue integral forms agree.
-* `TauCeti.ofReal_analyticOrderNatAt_mul_pi_mul_sq_le_setLIntegral_enorm_deriv_sq`: the area over
-  the ball of radius `r` is at least `m π r²`, for the local multiplicity `m`.
-* `TauCeti.ofReal_pi_mul_sq_le_setLIntegral_enorm_deriv_sq`: the area over the ball of radius `r`
-  is at least `π r²`.
+* {forward}`TauCeti.setIntegral_mul_norm_deriv_sq_eq`: the monotonicity identity.
+* {forward}`TauCeti.monotoneOn_setIntegral_mul_norm_deriv_sq_div_sq`: the weighted area divided by
+  $`t^2` is nondecreasing.
+* {forward}`TauCeti.monotoneOn_setIntegral_norm_deriv_sq_div_sq`: the area over the preimage of the
+  ball of radius $`t` divided by $`t^2` is nondecreasing.
+* {forward}`TauCeti.integrableOn_norm_deriv_sq_sep_norm_sub_lt` and
+  {forward}`TauCeti.ofReal_setIntegral_norm_deriv_sq_eq_setLIntegral_enorm_deriv_sq`: the area over
+  the preimage of a ball is finite, and its Bochner and lower Lebesgue integral forms agree.
+* {forward}`TauCeti.ofReal_analyticOrderNatAt_mul_pi_mul_sq_le_setLIntegral_enorm_deriv_sq`: the
+  area over the ball of radius $`r` is at least $`m \pi r^2`, for the local multiplicity $`m`.
+* {forward}`TauCeti.ofReal_pi_mul_sq_le_setLIntegral_enorm_deriv_sq`: the area over the ball of
+  radius $`r` is at least $`\pi r^2`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Chapter 4 (the monotonicity lemma) and Chapter 9
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Chapter 4 (the monotonicity lemma) and Chapter 9
   (Gromov's nonsqueezing theorem).
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. **82** (1985),
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. *82* (1985),
   307–347, §0.3.A (nonsqueezing).
 -/
 
@@ -96,36 +105,37 @@ open scoped Real InnerProductSpace
 
 namespace TauCeti
 
-/-- A function vanishing on `(ρ, ∞)` has vanishing derivative there. -/
+/-- A function vanishing on $`(\rho, \infty)` has vanishing derivative there. -/
 private theorem deriv_eq_zero_of_lt {φ : ℝ → ℝ} {ρ s : ℝ} (hφρ : ∀ s, ρ < s → φ s = 0)
     (hs : ρ < s) : deriv φ s = 0 :=
   (eventuallyEq_of_mem (Ioi_mem_nhds hs) fun x hx ↦ hφρ x hx).deriv_eq.trans (deriv_const _ _)
 
-/-- A point of `U` outside the sublevel set `{z ∈ U | f z ≤ ρ}` lies above level `ρ`. -/
+/-- A point of {lean}`U` outside the sublevel set {lean}`{z ∈ U | f z ≤ ρ}` lies above level
+{lean}`ρ`. -/
 private theorem lt_of_notMem_sep {U : Set ℂ} {f : ℂ → ℝ} {ρ : ℝ} {z : ℂ} (hz : z ∈ U)
     (hzK : z ∉ {z ∈ U | f z ≤ ρ}) : ρ < f z :=
   not_le.1 fun h ↦ hzK ⟨hz, h⟩
 
-/-- Beyond radius `t`, the squared ratio `a ^ 2 / t ^ 2` exceeds `1`. -/
+/-- Beyond radius {lean}`t`, the squared ratio $`a^2 / t^2` exceeds $`1`. -/
 private theorem one_lt_sq_div_sq {a t : ℝ} (ht : 0 < t) (h : t < a) : 1 < a ^ 2 / t ^ 2 :=
   (one_lt_div (by positivity)).2 (pow_lt_pow_left₀ h ht.le two_ne_zero)
 
-/-- From radius `t` on, the squared ratio `a ^ 2 / t ^ 2` is at least `1`. -/
+/-- From radius {lean}`t` on, the squared ratio $`a^2 / t^2` is at least $`1`. -/
 private theorem one_le_sq_div_sq {a t : ℝ} (ht : 0 < t) (h : t ≤ a) : 1 ≤ a ^ 2 / t ^ 2 :=
   (one_le_div (by positivity)).2 (pow_le_pow_left₀ ht.le h 2)
 
-/-- A nonincreasing cutoff vanishing on `(1, ∞)` is nonnegative. -/
+/-- A nonincreasing cutoff vanishing on $`(1, \infty)` is nonnegative. -/
 private theorem cutoff_nonneg {χ : ℝ → ℝ} (hχa : Antitone χ) (hχ1 : ∀ s, 1 < s → χ s = 0)
     (x : ℝ) : 0 ≤ χ x :=
   (hχ1 (max x 2) (by linarith [le_max_right x 2])) ▸ hχa (le_max_left x 2)
 
-/-- For `m ≠ 0`, the power `s ^ m` is below any positive level for `s` near `0`. -/
+/-- For $`m \ne 0`, the power $`s^m` is below any positive level for $`s` near $`0`. -/
 private theorem eventually_pow_lt {m : ℕ} (hm : m ≠ 0) {t : ℝ} (ht : 0 < t) :
     ∀ᶠ s in 𝓝 (0 : ℝ), s ^ m < t :=
   ((continuous_pow m).tendsto' 0 0 (zero_pow hm)).eventually (gt_mem_nhds ht)
 
-/-- A function continuous on `U` that vanishes off a compact subset `K ⊆ U` is integrable on
-`U`. -/
+/-- A function continuous on {lean}`U` that vanishes off a compact subset $`K \subseteq U` is
+integrable on {lean}`U`. -/
 private theorem integrableOn_of_sdiff_eq_zero {U K : Set ℂ} {f : ℂ → ℝ} (hU : MeasurableSet U)
     (hf : ContinuousOn f U) (hKU : K ⊆ U) (hK : IsCompact K) (h0 : ∀ z ∈ U \ K, f z = 0) :
     IntegrableOn f U :=
@@ -133,18 +143,18 @@ private theorem integrableOn_of_sdiff_eq_zero {U K : Set ℂ} {f : ℂ → ℝ} 
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
 
-/-- The radial field `φ (‖u‖²) ⟪u, u'⟫` of a holomorphic map `u`, cut off by `φ`. Integration by
-parts against it gives the monotonicity identity. -/
+/-- The radial field $`\varphi(\|u\|^2) \langle u, u' \rangle` of a holomorphic map {lean}`u`, cut
+off by {lean}`φ`. Integration by parts against it gives the monotonicity identity. -/
 private def radialField (φ : ℝ → ℝ) (u : ℂ → E) (z : ℂ) : ℂ :=
   ((φ (‖u z‖ ^ 2) : ℝ) : ℂ) * ⟪u z, deriv u z⟫_ℂ
 
-/-- The derivative of `TauCeti.radialField φ u` at `z` in the direction `v`. -/
+/-- The derivative of {lean}`TauCeti.radialField φ u` at {lean}`z` in the direction {lean}`v`. -/
 private def radialFieldDeriv (φ : ℝ → ℝ) (u : ℂ → E) (v z : ℂ) : ℂ :=
   (((deriv φ (‖u z‖ ^ 2) * (2 * re ⟪u z, v • deriv u z⟫_ℂ)) : ℝ) : ℂ) * ⟪u z, deriv u z⟫_ℂ +
     ((φ (‖u z‖ ^ 2) : ℝ) : ℂ) *
       (v * ⟪u z, deriv (deriv u) z⟫_ℂ + (starRingEnd ℂ) v * ((‖deriv u z‖ ^ 2 : ℝ) : ℂ))
 
-/-- The derivatives of the radial field at the points where `u` is holomorphic. -/
+/-- The derivatives of the radial field at the points where {lean}`u` is holomorphic. -/
 private theorem hasLineDerivAt_radialField {U : Set ℂ} {u : ℂ → E} {φ : ℝ → ℝ}
     (hU : IsOpen U) (hu : DifferentiableOn ℂ u U) (hφ : ContDiff ℝ 1 φ) {z : ℂ} (hz : z ∈ U)
     (v : ℂ) : HasLineDerivAt ℝ (radialField φ u) (radialFieldDeriv φ u v z) z v := by
@@ -183,9 +193,10 @@ private theorem hasLineDerivAt_radialField {U : Set ℂ} {u : ℂ → E} {φ : �
   unfold radialField radialFieldDeriv
   exact this
 
-/-- The radial field, cut off by a function `φ` vanishing on `(ρ, ∞)`, vanishes on `U` outside
-the compact sublevel set `K = {z ∈ U | ‖u z‖² ≤ ρ}`. So, extended by zero outside `K`, it has
-the line derivatives of `TauCeti.radialField` on `K` and vanishing ones off `K`. -/
+/-- The radial field, cut off by a function {lean}`φ` vanishing on $`(\rho, \infty)`, vanishes on
+{lean}`U` outside the compact sublevel set $`K = \{z \in U \mid \|u(z)\|^2 \le \rho\}`. So, extended
+by zero outside $`K`, it has the line derivatives of {name}`TauCeti.radialField` on $`K` and
+vanishing ones off $`K`. -/
 private theorem hasLineDerivAt_indicator_radialField {U : Set ℂ} {u : ℂ → E} {φ : ℝ → ℝ}
     {ρ : ℝ} (hU : IsOpen U) (hu : DifferentiableOn ℂ u U) (hφ : ContDiff ℝ 1 φ)
     (hφρ : ∀ s, ρ < s → φ s = 0) (hK : IsCompact {z ∈ U | ‖u z‖ ^ 2 ≤ ρ}) (v z : ℂ) :
@@ -236,8 +247,8 @@ private theorem integral_indicator_radialFieldDeriv {U : Set ℂ} {u : ℂ → E
   simpa using this
 
 omit [CompleteSpace E] in
-/-- The complex combination `D₁ + i Dᵢ` of the derivatives of the radial field in the directions
-`1` and `i`, that is twice its antiholomorphic Wirtinger derivative, is twice the real expression
+/-- The complex combination $`D_1 + i D_i` of the derivatives of the radial field in the directions
+$`1` and $`i`, that is twice its antiholomorphic Wirtinger derivative, is twice the real expression
 of the monotonicity identity. -/
 private theorem radialFieldDeriv_add_I_mul (φ : ℝ → ℝ) (u : ℂ → E) (z : ℂ) :
     radialFieldDeriv φ u 1 z + I * radialFieldDeriv φ u I z =
@@ -247,7 +258,7 @@ private theorem radialFieldDeriv_add_I_mul (φ : ℝ → ℝ) (u : ℂ → E) (z
   apply Complex.ext <;>
     simp [Complex.sq_norm, normSq_apply, mul_re, mul_im] <;> ring
 
-/-- **The monotonicity identity at the origin**, on the compact sublevel set. -/
+/-- *The monotonicity identity at the origin*, on the compact sublevel set. -/
 private theorem setIntegral_mul_norm_deriv_sq_eq_aux {U : Set ℂ} {u : ℂ → E} {φ : ℝ → ℝ} {ρ : ℝ}
     (hU : IsOpen U) (hu : DifferentiableOn ℂ u U) (hφ : ContDiff ℝ 1 φ)
     (hφρ : ∀ s, ρ < s → φ s = 0) (hK : IsCompact {z ∈ U | ‖u z‖ ^ 2 ≤ ρ}) :
@@ -286,14 +297,15 @@ private theorem setIntegral_mul_norm_deriv_sq_eq_aux {U : Set ℂ} {u : ℂ → 
   rw [integral_const_mul, integral_add hA hB] at hsum
   linarith
 
-/-- **The monotonicity identity for holomorphic curves.** Let `u` be holomorphic on an open set
-`U ⊆ ℂ` with values in a complex inner product space, `x₀` a point, and `φ` a `C¹` cutoff
-vanishing on `(ρ, ∞)` such that the sublevel set `{z ∈ U | ‖u z - x₀‖² ≤ ρ}` is compact. Then
+/-- *The monotonicity identity for holomorphic curves.* Let {lean}`u` be holomorphic on an open set
+$`U \subseteq \mathbb{C}` with values in a complex inner product space, {lean}`x₀` a point, and
+{lean}`φ` a $`C^1` cutoff vanishing on $`(\rho, \infty)` such that the sublevel set
+$`\{z \in U \mid \|u(z) - x_0\|^2 \le \rho\}` is compact. Then
 
-`∫_U φ(‖u - x₀‖²) ‖u'‖² = -∫_U φ'(‖u - x₀‖²) |⟪u - x₀, u'⟫|²`.
+$`\int_U \varphi(\|u - x_0\|^2) \|u'\|^2 = -\int_U \varphi'(\|u - x_0\|^2) |\langle u - x_0, u' \rangle|^2`.
 
-The left side is the area of `u` weighted by the cutoff, since `‖u'‖²` is the area density of a
-holomorphic map. -/
+The left side is the area of {lean}`u` weighted by the cutoff, since $`\|u'\|^2` is the area density
+of a holomorphic map. -/
 theorem setIntegral_mul_norm_deriv_sq_eq {U : Set ℂ} {u : ℂ → E} {x₀ : E} {φ : ℝ → ℝ} {ρ : ℝ}
     (hU : IsOpen U) (hu : DifferentiableOn ℂ u U) (hφ : ContDiff ℝ 1 φ)
     (hφρ : ∀ s, ρ < s → φ s = 0) (hK : IsCompact {z ∈ U | ‖u z - x₀‖ ^ 2 ≤ ρ}) :
@@ -311,8 +323,9 @@ theorem setIntegral_mul_norm_deriv_sq_eq {U : Set ℂ} {u : ℂ → E} {x₀ : E
   exact key
 
 /-- The monotonicity inequality: for a nonincreasing cutoff, the weighted area is at most
-`-∫_U φ'(‖u - x₀‖²) ‖u - x₀‖² ‖u'‖²`, by the Cauchy–Schwarz inequality
-`|⟪u - x₀, u'⟫| ≤ ‖u - x₀‖ ‖u'‖` in `TauCeti.setIntegral_mul_norm_deriv_sq_eq`. -/
+$`-\int_U \varphi'(\|u - x_0\|^2) \|u - x_0\|^2 \|u'\|^2`, by the Cauchy–Schwarz inequality
+$`|\langle u - x_0, u' \rangle| \le \|u - x_0\| \|u'\|` in
+{name}`TauCeti.setIntegral_mul_norm_deriv_sq_eq`. -/
 private theorem setIntegral_mul_norm_deriv_sq_le {U : Set ℂ} {u : ℂ → E} {x₀ : E} {φ : ℝ → ℝ}
     {ρ : ℝ} (hU : IsOpen U) (hu : DifferentiableOn ℂ u U) (hφ : ContDiff ℝ 1 φ)
     (hφa : Antitone φ) (hφρ : ∀ s, ρ < s → φ s = 0)
@@ -333,7 +346,7 @@ private theorem setIntegral_mul_norm_deriv_sq_le {U : Set ℂ} {u : ℂ → E} {
   rw [← mul_pow]
   exact pow_le_pow_left₀ (norm_nonneg _) (norm_inner_le_norm _ _) 2
 
-/-- The derivative of `t ↦ χ (a / t²)`. -/
+/-- The derivative of $`t \mapsto \chi (a / t^2)`. -/
 private theorem hasDerivAt_comp_div_sq {χ : ℝ → ℝ} (hχ : ContDiff ℝ 1 χ) (a : ℝ) {t : ℝ}
     (ht : t ≠ 0) :
     HasDerivAt (fun t ↦ χ (a / t ^ 2)) (deriv χ (a / t ^ 2) * (-2 * a / t ^ 3)) t := by
@@ -346,8 +359,8 @@ private theorem hasDerivAt_comp_div_sq {χ : ℝ → ℝ} (hχ : ContDiff ℝ 1 
       ring
   exact ((hχ.differentiable one_ne_zero) _).hasDerivAt.comp t h1
 
-/-- The cutoff area density `χ(‖u - x₀‖² / t²) ‖u'‖²` is integrable on `U` when the sublevel set
-`{z ∈ U | ‖u z - x₀‖ ≤ t}` is compact. -/
+/-- The cutoff area density $`\chi(\|u - x_0\|^2 / t^2) \|u'\|^2` is integrable on {lean}`U` when
+the sublevel set {lean}`{z ∈ U | ‖u z - x₀‖ ≤ t}` is compact. -/
 private theorem integrableOn_cutoff {U : Set ℂ} {u : ℂ → E} {x₀ : E} {χ : ℝ → ℝ} {t : ℝ}
     (hU : IsOpen U) (hu : DifferentiableOn ℂ u U) (hχ : Continuous χ)
     (hχ1 : ∀ s, 1 < s → χ s = 0) (ht : 0 < t) (hK : IsCompact {z ∈ U | ‖u z - x₀‖ ≤ t}) :
@@ -360,8 +373,9 @@ private theorem integrableOn_cutoff {U : Set ℂ} {u : ℂ → E} {x₀ : E} {χ
   simp [hχ1 _ (one_lt_sq_div_sq ht (lt_of_notMem_sep hz hzK))]
 
 omit [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] in
-/-- The bound on the `t`-derivative `χ'(f / t²) (-2 f / t³) N` of the weighted area density, for
-`0 ≤ f ≤ ρ²`, `|N| ≤ M` and `t₀ / 2 < t`, given a bound `C` for `χ'` on `[0, ρ² / (t₀ / 2)²]`. -/
+/-- The bound on the {lean}`t`-derivative $`\chi'(f / t^2) (-2 f / t^3) N` of the weighted area
+density, for $`0 \le f \le \rho^2`, $`|N| \le M` and $`t_0 / 2 < t`, given a bound {lean}`C` for
+$`\chi'` on $`[0, \rho^2 / (t_0 / 2)^2]`. -/
 private theorem abs_deriv_cutoff_le {χ : ℝ → ℝ} {C M ρ t₀ t f N : ℝ} (ht₀ : 0 < t₀)
     (ht : t₀ / 2 < t) (hf : 0 ≤ f) (hfρ : f ≤ ρ ^ 2) (hN : |N| ≤ M)
     (hC : ∀ x ∈ Icc 0 (ρ ^ 2 / (t₀ / 2) ^ 2), ‖deriv χ x‖ ≤ C) :
@@ -380,7 +394,8 @@ private theorem abs_deriv_cutoff_le {χ : ℝ → ℝ} {C M ρ t₀ t f N : ℝ}
   exact mul_le_mul (mul_le_mul h1 h2 (abs_nonneg _) hC0) hN (abs_nonneg _)
     (mul_nonneg hC0 (by positivity))
 
-/-- The weighted area `t ↦ ∫_U χ(‖u - x₀‖² / t²) ‖u'‖²` is differentiable on `(0, r)`. -/
+/-- The weighted area $`t \mapsto \int_U \chi(\|u - x_0\|^2 / t^2) \|u'\|^2` is differentiable on
+$`(0, r)`. -/
 private theorem hasDerivAt_integral_cutoff {U : Set ℂ} {u : ℂ → E} {x₀ : E} {χ : ℝ → ℝ}
     {r : ℝ} (hU : IsOpen U) (hu : DifferentiableOn ℂ u U) (hχ : ContDiff ℝ 1 χ)
     (hχ1 : ∀ s, 1 < s → χ s = 0)
@@ -425,8 +440,8 @@ private theorem hasDerivAt_integral_cutoff {U : Set ℂ} {u : ℂ → E} {x₀ :
       one_lt_sq_div_sq (by linarith [ht.1]) (ht.2.trans (lt_of_notMem_sep hz hzK))
     simp [indicator_of_notMem hzK, deriv_eq_zero_of_lt hχ1 h1]
 
-/-- The weighted area satisfies the Euler inequality `2 I(t) ≤ t I'(t)`: this is the monotonicity
-inequality `TauCeti.setIntegral_mul_norm_deriv_sq_le` for the cutoff `χ (· / t²)`. -/
+/-- The weighted area satisfies the Euler inequality $`2 I(t) \le t I'(t)`: this is the monotonicity
+inequality {name}`TauCeti.setIntegral_mul_norm_deriv_sq_le` for the cutoff $`\chi (\cdot / t^2)`. -/
 private theorem two_mul_integral_cutoff_le {U : Set ℂ} {u : ℂ → E} {x₀ : E} {χ : ℝ → ℝ}
     {t : ℝ} (hU : IsOpen U) (hu : DifferentiableOn ℂ u U) (hχ : ContDiff ℝ 1 χ)
     (hχa : Antitone χ) (hχ1 : ∀ s, 1 < s → χ s = 0) (ht : 0 < t)
@@ -456,12 +471,13 @@ private theorem two_mul_integral_cutoff_le {U : Set ℂ} {u : ℂ → E} {x₀ :
   rw [this]
   linarith
 
-/-- **Monotonicity of the weighted area of a holomorphic curve.** Let `u` be holomorphic on an
-open set `U ⊆ ℂ` and `x₀` a point such that the sublevel sets `{z ∈ U | ‖u z - x₀‖ ≤ t}`,
-`t < r`, are compact. For a nonincreasing `C¹` cutoff `χ` vanishing on `(1, ∞)`, the area of
-`u` weighted by `χ(‖u - x₀‖² / t²)`, divided by `t²`, is nondecreasing in `t ∈ (0, r)`. This is
-a smoothed form of the statement that the area of `u` in the ball of radius `t` around `x₀`,
-divided by the area `π t²` of a flat disc, is nondecreasing. -/
+/-- *Monotonicity of the weighted area of a holomorphic curve.* Let {lean}`u` be holomorphic on an
+open set $`U \subseteq \mathbb{C}` and {lean}`x₀` a point such that the sublevel sets
+$`\{z \in U \mid \|u(z) - x_0\| \le t\}`, $`t < r`, are compact. For a nonincreasing $`C^1` cutoff
+{lean}`χ` vanishing on $`(1, \infty)`, the area of {lean}`u` weighted by
+$`\chi(\|u - x_0\|^2 / t^2)`, divided by $`t^2`, is nondecreasing in $`t \in (0, r)`. This is a
+smoothed form of the statement that the area of {lean}`u` in the ball of radius $`t` around
+{lean}`x₀`, divided by the area $`\pi t^2` of a flat disc, is nondecreasing. -/
 theorem monotoneOn_setIntegral_mul_norm_deriv_sq_div_sq {U : Set ℂ} {u : ℂ → E} {x₀ : E}
     {χ : ℝ → ℝ} {r : ℝ} (hU : IsOpen U) (hu : DifferentiableOn ℂ u U) (hχ : ContDiff ℝ 1 χ)
     (hχa : Antitone χ) (hχ1 : ∀ s, 1 < s → χ s = 0)
@@ -476,7 +492,7 @@ theorem monotoneOn_setIntegral_mul_norm_deriv_sq_div_sq {U : Set ℂ} {u : ℂ �
   simpa [Real.rpow_two] using this
 
 omit [InnerProductSpace ℂ E] [CompleteSpace E] in
-/-- The preimage `{z ∈ U | ‖u z - x₀‖ < t}` of an open ball is measurable. -/
+/-- The preimage {lean}`{z ∈ U | ‖u z - x₀‖ < t}` of an open ball is measurable. -/
 private theorem measurableSet_sep_norm_sub_lt {U : Set ℂ} {u : ℂ → E} {x₀ : E} (hU : IsOpen U)
     (hu : ContinuousOn u U) (t : ℝ) : MeasurableSet {z ∈ U | ‖u z - x₀‖ < t} := by
   have : {z ∈ U | ‖u z - x₀‖ < t} = U ∩ (fun z ↦ ‖u z - x₀‖) ⁻¹' Iio t := by ext; simp
@@ -484,16 +500,16 @@ private theorem measurableSet_sep_norm_sub_lt {U : Set ℂ} {u : ℂ → E} {x�
   exact (ContinuousOn.isOpen_inter_preimage (by fun_prop) hU isOpen_Iio).measurableSet
 
 omit [InnerProductSpace ℂ E] [CompleteSpace E] in
-/-- A point of `U` outside the preimage `{z ∈ U | ‖u z - x₀‖ < t}` of the open ball of radius
-`t > 0` satisfies `1 ≤ ‖u z - x₀‖² / t²`. -/
+/-- A point of {lean}`U` outside the preimage {lean}`{z ∈ U | ‖u z - x₀‖ < t}` of the open ball of
+radius $`t > 0` satisfies $`1 \le \|u(z) - x_0\|^2 / t^2`. -/
 private theorem one_le_sq_div_sq_of_notMem {U : Set ℂ} {u : ℂ → E} {x₀ : E} {t : ℝ} {z : ℂ}
     (ht : 0 < t) (hz : z ∈ U) (hzS : z ∉ {z ∈ U | ‖u z - x₀‖ < t}) :
     1 ≤ ‖u z - x₀‖ ^ 2 / t ^ 2 :=
   one_le_sq_div_sq ht (not_lt.1 fun h ↦ hzS ⟨hz, h⟩)
 
-/-- The area density `‖u'‖²` of a holomorphic map `u` is integrable on the preimage
-`{z ∈ U | ‖u z - x₀‖ < t}` of the open ball of radius `t` around `x₀` when the sublevel set
-`{z ∈ U | ‖u z - x₀‖ ≤ t}` is compact. -/
+/-- The area density $`\|u'\|^2` of a holomorphic map {lean}`u` is integrable on the preimage
+{lean}`{z ∈ U | ‖u z - x₀‖ < t}` of the open ball of radius {lean}`t` around {lean}`x₀` when the
+sublevel set {lean}`{z ∈ U | ‖u z - x₀‖ ≤ t}` is compact. -/
 theorem integrableOn_norm_deriv_sq_sep_norm_sub_lt {U : Set ℂ} {u : ℂ → E} {x₀ : E} {t : ℝ}
     (hU : IsOpen U) (hu : DifferentiableOn ℂ u U) (hK : IsCompact {z ∈ U | ‖u z - x₀‖ ≤ t}) :
     IntegrableOn (fun z ↦ ‖deriv u z‖ ^ 2) {z ∈ U | ‖u z - x₀‖ < t} :=
@@ -501,10 +517,10 @@ theorem integrableOn_norm_deriv_sq_sep_norm_sub_lt {U : Set ℂ} {u : ℂ → E}
     fun z (hz : z ∈ {z ∈ U | ‖u z - x₀‖ ≤ t}) ↦ hz.1).integrableOn_compact hK).mono_set
     fun z (hz : z ∈ {z ∈ U | ‖u z - x₀‖ < t}) ↦ ⟨hz.1, hz.2.le⟩
 
-/-- When the sublevel set `{z ∈ U | ‖u z - x₀‖ ≤ t}` is compact, the area `∫ ‖u'‖²` of a
-holomorphic map `u` over the preimage of the open ball of radius `t` around `x₀` agrees with the
-lower Lebesgue integral `∫⁻ ‖u'‖ₑ²` used in
-`TauCeti.ofReal_pi_mul_sq_le_setLIntegral_enorm_deriv_sq`. -/
+/-- When the sublevel set {lean}`{z ∈ U | ‖u z - x₀‖ ≤ t}` is compact, the area $`\int \|u'\|^2` of
+a holomorphic map {lean}`u` over the preimage of the open ball of radius {lean}`t` around {lean}`x₀`
+agrees with the lower Lebesgue integral $`\int^{-} \|u'\|_{e}^2` used in
+{forward}`TauCeti.ofReal_pi_mul_sq_le_setLIntegral_enorm_deriv_sq`. -/
 theorem ofReal_setIntegral_norm_deriv_sq_eq_setLIntegral_enorm_deriv_sq {U : Set ℂ} {u : ℂ → E}
     {x₀ : E} {t : ℝ} (hU : IsOpen U) (hu : DifferentiableOn ℂ u U)
     (hK : IsCompact {z ∈ U | ‖u z - x₀‖ ≤ t}) :
@@ -514,8 +530,8 @@ theorem ofReal_setIntegral_norm_deriv_sq_eq_setLIntegral_enorm_deriv_sq {U : Set
     (Eventually.of_forall fun _ ↦ sq_nonneg _)]
   simp_rw [ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
 
-/-- The area density restricted to the preimage `{z ∈ U | ‖u z - x₀‖ < t}` of an open ball is
-integrable on `U` when the sublevel set `{z ∈ U | ‖u z - x₀‖ ≤ t}` is compact. -/
+/-- The area density restricted to the preimage {lean}`{z ∈ U | ‖u z - x₀‖ < t}` of an open ball is
+integrable on {lean}`U` when the sublevel set {lean}`{z ∈ U | ‖u z - x₀‖ ≤ t}` is compact. -/
 private theorem integrableOn_indicator_norm_deriv_sq {U : Set ℂ} {u : ℂ → E} {x₀ : E} {t : ℝ}
     (hU : IsOpen U) (hu : DifferentiableOn ℂ u U) (hK : IsCompact {z ∈ U | ‖u z - x₀‖ ≤ t}) :
     IntegrableOn ({z ∈ U | ‖u z - x₀‖ < t}.indicator fun z ↦ ‖deriv u z‖ ^ 2) U :=
@@ -523,8 +539,8 @@ private theorem integrableOn_indicator_norm_deriv_sq {U : Set ℂ} {u : ℂ → 
     (measurableSet_sep_norm_sub_lt hU hu.continuousOn t) |>.integrableOn
 
 omit [CompleteSpace E] in
-/-- The integral over `U` of the area density restricted to `{z ∈ U | ‖u z - x₀‖ < t}` is the
-area over that set. -/
+/-- The integral over {lean}`U` of the area density restricted to {lean}`{z ∈ U | ‖u z - x₀‖ < t}`
+is the area over that set. -/
 private theorem setIntegral_indicator_norm_deriv_sq {U : Set ℂ} {u : ℂ → E} {x₀ : E}
     (hU : IsOpen U) (hu : ContinuousOn u U) (t : ℝ) :
     ∫ z in U, {z ∈ U | ‖u z - x₀‖ < t}.indicator (fun z ↦ ‖deriv u z‖ ^ 2) z =
@@ -533,9 +549,9 @@ private theorem setIntegral_indicator_norm_deriv_sq {U : Set ℂ} {u : ℂ → E
     inter_eq_right.2 fun z (hz : z ∈ {z ∈ U | ‖u z - x₀‖ < t}) ↦ hz.1]
 
 omit [CompleteSpace E] in
-/-- At each point of `U`, the area density weighted by `χ(‖u - x₀‖² / t²)`, for a cutoff `χ ≤ 1`
-vanishing on `[1, ∞)`, is at most the area density restricted to the preimage of the open ball of
-radius `t`. -/
+/-- At each point of {lean}`U`, the area density weighted by $`\chi(\|u - x_0\|^2 / t^2)`, for a
+cutoff $`\chi \le 1` vanishing on $`[1, \infty)`, is at most the area density restricted to the
+preimage of the open ball of radius {lean}`t`. -/
 private theorem cutoff_mul_norm_deriv_sq_le_indicator {U : Set ℂ} {u : ℂ → E} {x₀ : E}
     {χ : ℝ → ℝ} {t : ℝ} {z : ℂ} (hχle : ∀ x, χ x ≤ 1) (hχ1 : ∀ s, 1 ≤ s → χ s = 0)
     (ht : 0 < t) (hz : z ∈ U) :
@@ -546,8 +562,9 @@ private theorem cutoff_mul_norm_deriv_sq_le_indicator {U : Set ℂ} {u : ℂ →
     exact mul_le_of_le_one_left (sq_nonneg _) (hχle _)
   · rw [indicator_of_notMem hzS, hχ1 _ (one_le_sq_div_sq_of_notMem ht hz hzS), zero_mul]
 
-/-- For a cutoff `0 ≤ χ ≤ 1` vanishing on `[1, ∞)`, the area weighted by `χ(‖u - x₀‖² / t²)` is
-at most the area over the preimage of the open ball of radius `t`. -/
+/-- For a cutoff $`0 \le \chi \le 1` vanishing on $`[1, \infty)`, the area weighted by
+$`\chi(\|u - x_0\|^2 / t^2)` is at most the area over the preimage of the open ball of radius
+{lean}`t`. -/
 private theorem setIntegral_cutoff_le_setIntegral {U : Set ℂ} {u : ℂ → E} {x₀ : E} {χ : ℝ → ℝ}
     {t : ℝ} (hU : IsOpen U) (hu : DifferentiableOn ℂ u U) (hχ : Continuous χ)
     (hχle : ∀ x, χ x ≤ 1) (hχ1 : ∀ s, 1 ≤ s → χ s = 0) (ht : 0 < t)
@@ -559,14 +576,16 @@ private theorem setIntegral_cutoff_le_setIntegral {U : Set ℂ} {u : ℂ → E} 
     (integrableOn_indicator_norm_deriv_sq hU hu hK) hU.measurableSet
     fun z hz ↦ cutoff_mul_norm_deriv_sq_le_indicator hχle hχ1 ht hz
 
-/-- The cutoffs `x ↦ smoothTransition ((1 - x) * (n + 1))` vanish on `[1, ∞)`. -/
+/-- The cutoffs $`x \mapsto \operatorname{smoothTransition}((1 - x)(n + 1))` vanish on
+$`[1, \infty)`. -/
 private theorem smoothTransition_one_sub_mul_eq_zero (n : ℕ) {x : ℝ} (hx : 1 ≤ x) :
     Real.smoothTransition ((1 - x) * (n + 1)) = 0 :=
   Real.smoothTransition.zero_of_nonpos
     (mul_nonpos_of_nonpos_of_nonneg (by linarith) (by positivity))
 
-/-- The areas weighted by the cutoffs `x ↦ smoothTransition ((1 - x) * (n + 1))` at radius `t`
-converge, as `n → ∞`, to the area over the preimage of the open ball of radius `t`. -/
+/-- The areas weighted by the cutoffs $`x \mapsto \operatorname{smoothTransition}((1 - x)(n + 1))`
+at radius {lean}`t` converge, as $`n \to \infty`, to the area over the preimage of the open ball of
+radius {lean}`t`. -/
 private theorem tendsto_setIntegral_smoothTransition {U : Set ℂ} {u : ℂ → E} {x₀ : E} {t : ℝ}
     (hU : IsOpen U) (hu : DifferentiableOn ℂ u U) (ht : 0 < t)
     (hK : IsCompact {z ∈ U | ‖u z - x₀‖ ≤ t}) :
@@ -602,10 +621,11 @@ private theorem tendsto_setIntegral_smoothTransition {U : Set ℂ} {u : ℂ → 
         rw [smoothTransition_one_sub_mul_eq_zero n (one_le_sq_div_sq_of_notMem ht hz hzS),
           zero_mul]
 
-/-- **Monotonicity of the area of a holomorphic curve.** Let `u` be holomorphic on an open set
-`U ⊆ ℂ` and `x₀` a point such that the sublevel sets `{z ∈ U | ‖u z - x₀‖ ≤ t}`, `t < r`, are
-compact. Then the area `∫ ‖u'‖²` of `u` over the preimage of the open ball of radius `t` around
-`x₀`, divided by `t²`, is nondecreasing in `t ∈ (0, r)`. -/
+/-- *Monotonicity of the area of a holomorphic curve.* Let {lean}`u` be holomorphic on an open set
+$`U \subseteq \mathbb{C}` and {lean}`x₀` a point such that the sublevel sets
+$`\{z \in U \mid \|u(z) - x_0\| \le t\}`, $`t < r`, are compact. Then the area $`\int \|u'\|^2` of
+{lean}`u` over the preimage of the open ball of radius $`t` around {lean}`x₀`, divided by $`t^2`, is
+nondecreasing in $`t \in (0, r)`. -/
 theorem monotoneOn_setIntegral_norm_deriv_sq_div_sq {U : Set ℂ} {u : ℂ → E} {x₀ : E} {r : ℝ}
     (hU : IsOpen U) (hu : DifferentiableOn ℂ u U)
     (hK : ∀ t < r, IsCompact {z ∈ U | ‖u z - x₀‖ ≤ t}) :
@@ -631,8 +651,10 @@ theorem monotoneOn_setIntegral_norm_deriv_sq_div_sq {U : Set ℂ} {u : ℂ → E
         (fun x hx ↦ smoothTransition_one_sub_mul_eq_zero n hx) ht.1 (hK t ht.2)) (by positivity))
 
 omit [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] in
-/-- The area of the model branched cover `ζ ↦ ζ ^ m • c`, weighted by a radial cutoff:
-`∫_ℂ χ((|ζ| ^ m a)²) (m |ζ| ^ (m - 1) a)² = m π ∫₀^∞ χ` for `a ≠ 0`. -/
+/-- The area of the model branched cover $`\zeta \mapsto \zeta^m \cdot c`, weighted by a radial
+cutoff:
+$`\int_{\mathbb{C}} \chi((|\zeta|^m a)^2) (m |\zeta|^{m - 1} a)^2 = m \pi \int_0^\infty \chi` for
+$`a \ne 0`. -/
 private theorem integral_model_branched_cover {χ : ℝ → ℝ} {m : ℕ} {a : ℝ} (ha : a ≠ 0) :
     ∫ ζ : ℂ, χ ((‖ζ‖ ^ m * a) ^ 2) * (m * ‖ζ‖ ^ (m - 1) * a) ^ 2 =
       m * π * ∫ s in Ioi 0, χ s := by
@@ -667,9 +689,9 @@ private theorem integral_model_branched_cover {χ : ℝ → ℝ} {m : ℕ} {a : 
   simp only [smul_eq_mul]
   field_simp
 
-/-- Near a point `z₀` at which `u - u z₀` vanishes to finite order `m`, a holomorphic `u` is
-`u z₀ + (z - z₀) ^ m • g z` with `g z₀ ≠ 0`, on a closed disc on which `g` and `g'` are
-continuous. -/
+/-- Near a point {lean}`z₀` at which $`u - u z_0` vanishes to finite order {lean}`m`, a holomorphic
+{lean}`u` is $`u z_0 + (z - z_0)^m \cdot g z` with $`g z_0 \ne 0`, on a closed disc on which $`g`
+and $`g'` are continuous. -/
 private theorem exists_closedBall_factorization {U : Set ℂ} {u : ℂ → E} {z₀ : ℂ}
     (hU : IsOpen U) (hu : DifferentiableOn ℂ u U) (hz₀ : z₀ ∈ U) {m : ℕ}
     (hm : analyticOrderAt (fun z ↦ u z - u z₀) z₀ = m) :
@@ -699,9 +721,10 @@ private theorem exists_closedBall_factorization {U : Set ℂ} {u : ℂ → E} {z
   rw [← deriv_sub_const (u z₀), hfz'.deriv_eq, hd.deriv, mul_one, add_comm]
 
 omit [CompleteSpace E] in
-/-- Rescaling the factorized map and its derivative at `z₀ + s ζ`: the squared norms of
-`(s ζ) ^ m • G₀` and of `m (s ζ) ^ (m - 1) • G₀ + (s ζ) ^ m • G₁` are `s ^ (2 m)` and
-`s ^ (2 m - 2)` times those of `ζ ^ m • G₀` and `m ζ ^ (m - 1) • G₀ + s ζ ^ m • G₁`. -/
+/-- Rescaling the factorized map and its derivative at $`z_0 + s \zeta`: the squared norms of
+$`(s \zeta)^m \cdot G_0` and of $`m (s \zeta)^{m - 1} \cdot G_0 + (s \zeta)^m \cdot G_1` are
+$`s^{2 m}` and $`s^{2 m - 2}` times those of $`\zeta^m \cdot G_0` and
+$`m \zeta^{m - 1} \cdot G_0 + s \zeta^m \cdot G_1`. -/
 private theorem norm_sq_rescale {m : ℕ} (hm : 1 ≤ m) {s : ℝ} (hs : 0 < s) (ζ : ℂ) (G₀ G₁ : E) :
     ‖(((s : ℂ) * ζ) ^ m) • G₀‖ ^ 2 / (s ^ m) ^ 2 = (‖ζ‖ ^ m * ‖G₀‖) ^ 2 ∧
       ‖((m : ℂ) * ((s : ℂ) * ζ) ^ (m - 1)) • G₀ + ((s : ℂ) * ζ) ^ m • G₁‖ ^ 2 *
@@ -723,21 +746,22 @@ private theorem norm_sq_rescale {m : ℕ} (hm : 1 ≤ m) {s : ℝ} (hs : 0 < s) 
     field_simp
     ring
 
-/-- The weighted area density of `u` at scale `s ^ m` around `z₀`, rescaled by `z = z₀ + s ζ`
-and normalized so that its integral is the normalized weighted area at radius `s ^ m`. -/
+/-- The weighted area density of {lean}`u` at scale $`s^m` around {lean}`z₀`, rescaled by
+$`z = z_0 + s \zeta` and normalized so that its integral is the normalized weighted area at radius
+$`s^m`. -/
 private def rescaledDensity (U : Set ℂ) (u : ℂ → E) (z₀ : ℂ) (χ : ℝ → ℝ) (m : ℕ) (s : ℝ)
     (ζ : ℂ) : ℝ :=
   U.indicator (fun z ↦ χ (‖u z - u z₀‖ ^ 2 / (s ^ m) ^ 2) * ‖deriv u z‖ ^ 2) (z₀ + s • ζ) *
     (s ^ 2 / (s ^ m) ^ 2)
 
-/-- The rescaled density of `TauCeti.rescaledDensity`, written through a factorization
-`u - u z₀ = (z - z₀) ^ m • g`; it is continuous in `s` down to `s = 0`. -/
+/-- The rescaled density of {name}`TauCeti.rescaledDensity`, written through a factorization
+$`u - u z_0 = (z - z_0)^m \cdot g`; it is continuous in {lean}`s` down to $`s = 0`. -/
 private def blowupProfile (g : ℂ → E) (z₀ : ℂ) (χ : ℝ → ℝ) (m : ℕ) (ζ : ℂ) (s : ℝ) : ℝ :=
   χ ((‖ζ‖ ^ m * ‖g (z₀ + s • ζ)‖) ^ 2) *
     ‖((m : ℂ) * ζ ^ (m - 1)) • g (z₀ + s • ζ) + ((s : ℂ) * ζ ^ m) • deriv g (z₀ + s • ζ)‖ ^ 2
 
 omit [CompleteSpace E] in
-/-- On the disc of a factorization `u - u z₀ = (z - z₀) ^ m • g`, the rescaled density is the
+/-- On the disc of a factorization $`u - u z_0 = (z - z_0)^m \cdot g`, the rescaled density is the
 blow-up profile. -/
 private theorem rescaledDensity_eq_blowupProfile {U : Set ℂ} {u : ℂ → E} {z₀ : ℂ}
     {χ : ℝ → ℝ} {m : ℕ} {g : ℂ → E} {δ : ℝ} (hm : 1 ≤ m) (hball : closedBall z₀ δ ⊆ U)
@@ -754,8 +778,8 @@ private theorem rescaledDensity_eq_blowupProfile {U : Set ℂ} {u : ℂ → E} {
   simp only [rescaledDensity, blowupProfile, indicator_of_mem (hball hz), hfu, hfdu, mul_assoc,
     h2, h1]
 
-/-- The rescaled density at scale `s` is integrable, with integral the normalized weighted area
-`(∫_U χ(‖u - u z₀‖² / t²) ‖u'‖²) / t²` at radius `t = s ^ m`. -/
+/-- The rescaled density at scale {lean}`s` is integrable, with integral the normalized weighted
+area $`\left(\int_U \chi(\|u - u(z_0)\|^2 / t^2) \|u'\|^2\right) / t^2` at radius $`t = s^m`. -/
 private theorem integral_rescaledDensity {U : Set ℂ} {u : ℂ → E} {z₀ : ℂ} {χ : ℝ → ℝ} {m : ℕ}
     {r : ℝ} (hU : IsOpen U) (hu : DifferentiableOn ℂ u U) (hχ : Continuous χ)
     (hχ1 : ∀ s, 1 < s → χ s = 0) (hK : ∀ t < r, IsCompact {z ∈ U | ‖u z - u z₀‖ ≤ t})
@@ -773,8 +797,8 @@ private theorem integral_rescaledDensity {U : Set ℂ} {u : ℂ → E} {z₀ : �
   field_simp
 
 omit [CompleteSpace E] in
-/-- As `s → 0`, the blow-up profile tends to the weighted area density of the model branched
-cover `ζ ↦ ζ ^ m • g z₀`. -/
+/-- As $`s \to 0`, the blow-up profile tends to the weighted area density of the model branched
+cover $`\zeta \mapsto \zeta^m \cdot g z_0`. -/
 private theorem tendsto_blowupProfile {g : ℂ → E} {z₀ : ℂ} {χ : ℝ → ℝ} {m : ℕ}
     (hχ : Continuous χ) (hg : ContinuousAt g z₀) (hdg : ContinuousAt (deriv g) z₀) (ζ : ℂ) :
     Tendsto (blowupProfile g z₀ χ m ζ) (𝓝 0)
@@ -794,8 +818,8 @@ private theorem tendsto_blowupProfile {g : ℂ → E} {z₀ : ℂ} {χ : ℝ →
   · simp only [zero_smul, add_zero, norm_smul, norm_mul, norm_pow, Complex.norm_natCast]
 
 omit [CompleteSpace E] in
-/-- A uniform bound on the blow-up profile for `‖ζ‖ ≤ R` and small `s`, from bounds on `g` and
-`g'` on the disc of the factorization. -/
+/-- A uniform bound on the blow-up profile for $`\|\zeta\| \le R` and small {lean}`s`, from bounds
+on {lean}`g` and $`g'` on the disc of the factorization. -/
 private theorem blowupProfile_le {g : ℂ → E} {z₀ : ℂ} {χ : ℝ → ℝ} {m : ℕ} {δ R Mg Mdg : ℝ}
     (hχa : Antitone χ) (hχ1 : ∀ s, 1 < s → χ s = 0)
     (hMg : ∀ z ∈ closedBall z₀ δ, ‖g z‖ ≤ Mg) (hMdg : ∀ z ∈ closedBall z₀ δ, ‖deriv g z‖ ≤ Mdg)
@@ -817,8 +841,8 @@ private theorem blowupProfile_le {g : ℂ → E} {z₀ : ℂ} {χ : ℝ → ℝ}
     calc s * ‖ζ‖ ^ m * ‖deriv g (z₀ + s • ζ)‖ ≤ 1 * R ^ m * Mdg := by gcongr
       _ = R ^ m * Mdg := by ring
 
-/-- **The blow-up limit**: on a ball of radius `R`, the integrals of the rescaled densities tend,
-as `s → 0`, to the integral of the weighted area density of the model branched cover. -/
+/-- *The blow-up limit*: on a ball of radius {lean}`R`, the integrals of the rescaled densities
+tend, as $`s \to 0`, to the integral of the weighted area density of the model branched cover. -/
 private theorem tendsto_setIntegral_rescaledDensity {U : Set ℂ} {u : ℂ → E} {z₀ : ℂ}
     {χ : ℝ → ℝ} {m : ℕ} {r R : ℝ} {g : ℂ → E} {δ : ℝ} (hU : IsOpen U)
     (hu : DifferentiableOn ℂ u U) (hχ : Continuous χ) (hχa : Antitone χ)
@@ -871,11 +895,13 @@ private theorem model_density_eq_zero {χ : ℝ → ℝ} (hχ1 : ∀ s, 1 < s �
       _ ≤ ‖ζ‖ ^ m * a := by gcongr; exact le_self_pow₀ h1 (by omega)
   simp [hχ1 _ (one_lt_pow₀ h3 two_ne_zero)]
 
-/-- **The blow-up at a point of multiplicity `m`.** If `u - u z₀` vanishes to order `m` at
-`z₀ ∈ U`, the normalized weighted area `(∫_U χ(‖u - u z₀‖² / t²) ‖u'‖²) / t²` is at least
-`m π ∫₀^∞ χ`, the normalized weighted area of the model branched cover `ζ ↦ ζ ^ m`. The
-normalized weighted area is nondecreasing in `t`, and as `t → 0` the rescalings
-`ζ ↦ (u (z₀ + t ^ (1 / m) ζ) - u z₀) / t` converge to `ζ ↦ ζ ^ m • g z₀`. -/
+/-- *The blow-up at a point of multiplicity $`m`.* If $`u - u z_0` vanishes to order $`m` at
+$`z_0 \in U`, the normalized weighted area
+$`\left(\int_U \chi(\|u - u(z_0)\|^2 / t^2) \|u'\|^2\right) / t^2` is at least
+$`m \pi \int_0^\infty \chi`, the normalized weighted area of the model branched cover
+$`\zeta \mapsto \zeta^m`. The normalized weighted area is nondecreasing in {lean}`t`, and as
+$`t \to 0` the rescalings $`\zeta \mapsto (u (z_0 + t^{1 / m} \zeta) - u z_0) / t` converge to
+$`\zeta \mapsto \zeta^m \cdot g z_0`. -/
 private theorem analyticOrderNatAt_mul_pi_mul_integral_le_integral_div_sq {U : Set ℂ} {u : ℂ → E}
     {z₀ : ℂ} {χ : ℝ → ℝ} {r t : ℝ} (hU : IsOpen U) (hu : DifferentiableOn ℂ u U) (hz₀ : z₀ ∈ U)
     (hχ : ContDiff ℝ 1 χ) (hχa : Antitone χ) (hχ1 : ∀ s, 1 < s → χ s = 0)
@@ -919,8 +945,9 @@ private theorem analyticOrderNatAt_mul_pi_mul_integral_le_integral_div_sq {U : S
     fun ζ hζ ↦ model_density_eq_zero hχ1 hm ha hζ, integral_model_branched_cover ha.ne'] at hle
 
 omit [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] in
-/-- The smooth cutoffs `s ↦ smoothTransition ((1 - s) / ε)`, equal to `1` on `(-∞, 1 - ε]` and to
-`0` on `[1, ∞)`, have integral at least `1 - ε` over `(0, ∞)`. -/
+/-- The smooth cutoffs {lean}`fun s : ℝ ↦ Real.smoothTransition ((1 - s) / ε)`, equal to $`1` on
+$`(-\infty, 1 - \varepsilon]` and to $`0` on $`[1, \infty)`, have integral at least
+$`1 - \varepsilon` over $`(0, \infty)`. -/
 private theorem sub_le_integral_smoothTransition {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) :
     1 - ε ≤ ∫ s in Ioi 0, Real.smoothTransition ((1 - s) / ε) := by
   have hc : Continuous fun s : ℝ ↦ Real.smoothTransition ((1 - s) / ε) := by fun_prop
@@ -941,8 +968,8 @@ private theorem sub_le_integral_smoothTransition {ε : ℝ} (hε : 0 < ε) (hε1
           (Eventually.of_forall fun _ ↦ Real.smoothTransition.nonneg _)
           (ae_of_all _ fun _ hx ↦ Ioc_subset_Ioi_self hx)
 
-/-- The area weighted by a cutoff `0 ≤ χ ≤ 1` vanishing on `(1, ∞)`, at a radius `t < r`, is at
-most the area over the preimage of the open ball of radius `r`. -/
+/-- The area weighted by a cutoff $`0 \le \chi \le 1` vanishing on $`(1, \infty)`, at a radius
+$`t < r`, is at most the area over the preimage of the open ball of radius {lean}`r`. -/
 private theorem ofReal_integral_cutoff_le_lintegral {U : Set ℂ} {u : ℂ → E} {x₀ : E}
     {χ : ℝ → ℝ} {r t : ℝ} (hU : IsOpen U) (hu : DifferentiableOn ℂ u U) (hχ : Continuous χ)
     (hχ0 : ∀ x, 0 ≤ χ x) (hχle : ∀ x, χ x ≤ 1) (hχ1 : ∀ s, 1 < s → χ s = 0)
@@ -968,9 +995,9 @@ private theorem ofReal_integral_cutoff_le_lintegral {U : Set ℂ} {u : ℂ → E
         rw [lintegral_indicator hS, Measure.restrict_restrict hS,
           inter_eq_left.2 fun z (hz : z ∈ S) ↦ hz.1]
 
-/-- For each `ε ∈ (0, 1)`, the area over the preimage of the ball of radius `r` is at least
-`m π (1 - ε)³ r²`: apply the blow-up bound to the cutoff `smoothTransition ((1 - s) / ε)` at
-radius `(1 - ε) r`. -/
+/-- For each $`\varepsilon \in (0, 1)`, the area over the preimage of the ball of radius {lean}`r`
+is at least $`m \pi (1 - \varepsilon)^3 r^2`: apply the blow-up bound to the cutoff
+$`\operatorname{smoothTransition}((1 - s) / \varepsilon)` at radius $`(1 - \varepsilon) r`. -/
 private theorem ofReal_analyticOrderNatAt_mul_pi_mul_le_lintegral_of_mem_Ioo {U : Set ℂ}
     {u : ℂ → E} {z₀ : ℂ} {r : ℝ} (hU : IsOpen U) (hu : DifferentiableOn ℂ u U) (hz₀ : z₀ ∈ U)
     (hr : 0 ≤ r)
@@ -1001,14 +1028,15 @@ private theorem ofReal_analyticOrderNatAt_mul_pi_mul_le_lintegral_of_mem_Ioo {U 
         gcongr
     _ ≤ _ := h2
 
-/-- **Monotonicity for holomorphic curves, with multiplicity.** Let `u` be holomorphic on an
-open set `U ⊆ ℂ` with values in a complex inner product space, and `z₀ ∈ U` a point such that
-the sets `{z ∈ U | ‖u z - u z₀‖ ≤ t}`, `t < r`, are compact; for instance `U ⊆ ℂ = S² \ {∞}` is
-the preimage of a ball of radius `r` around `u z₀` under a map from `S²` holomorphic over the
-ball, when that preimage avoids `∞`. Then the area of `u`
-over the preimage of that open ball is at least `m π r²`, where `m` is the order of vanishing of
-`u - u z₀` at `z₀`, its local multiplicity. The area is the integral of `‖u'‖²`, the pullback of
-the standard symplectic form by the holomorphic map `u`. -/
+/-- *Monotonicity for holomorphic curves, with multiplicity.* Let {lean}`u` be holomorphic on an
+open set $`U \subseteq \mathbb{C}` with values in a complex inner product space, and $`z_0 \in U` a
+point such that the sets $`\{z \in U \mid \|u(z) - u(z_0)\| \le t\}`, $`t < r`, are compact; for
+instance $`U \subseteq \mathbb{C} = S^2 \setminus \{\infty\}` is the preimage of a ball of radius
+{lean}`r` around {lean}`u z₀` under a map from $`S^2` holomorphic over the ball, when that preimage
+avoids $`\infty`. Then the area of {lean}`u` over the preimage of that open ball is at least
+$`m \pi r^2`, where $`m` is the order of vanishing of $`u - u z_0` at {lean}`z₀`, its local
+multiplicity. The area is the integral of $`\|u'\|^2`, the pullback of the standard symplectic form
+by the holomorphic map {lean}`u`. -/
 theorem ofReal_analyticOrderNatAt_mul_pi_mul_sq_le_setLIntegral_enorm_deriv_sq {U : Set ℂ}
     {u : ℂ → E} {z₀ : ℂ} {r : ℝ} (hU : IsOpen U) (hu : DifferentiableOn ℂ u U) (hz₀ : z₀ ∈ U)
     (hr : 0 ≤ r)
@@ -1026,11 +1054,11 @@ theorem ofReal_analyticOrderNatAt_mul_pi_mul_sq_le_setLIntegral_enorm_deriv_sq {
     filter_upwards [Ioo_mem_nhdsGT (show (0 : ℝ) < 1 from one_pos)] with ε hε using
       ofReal_analyticOrderNatAt_mul_pi_mul_le_lintegral_of_mem_Ioo hU hu hz₀ hr hK hε)
 
-/-- **Monotonicity for holomorphic curves.** Let `u` be holomorphic on an open set `U ⊆ ℂ` with
-values in a complex inner product space, and `z₀ ∈ U` a point such that the sets
-`{z ∈ U | ‖u z - u z₀‖ ≤ t}`, `t < r`, are compact. Then the area of `u` over the preimage of the
-open ball of radius `r` around `u z₀` is at least `π r²`, also when `z₀` is a critical point of
-`u`. -/
+/-- *Monotonicity for holomorphic curves.* Let {lean}`u` be holomorphic on an open set
+$`U \subseteq \mathbb{C}` with values in a complex inner product space, and $`z_0 \in U` a point
+such that the sets $`\{z \in U \mid \|u(z) - u(z_0)\| \le t\}`, $`t < r`, are compact. Then the area
+of {lean}`u` over the preimage of the open ball of radius {lean}`r` around {lean}`u z₀` is at least
+$`\pi r^2`, also when {lean}`z₀` is a critical point of {lean}`u`. -/
 theorem ofReal_pi_mul_sq_le_setLIntegral_enorm_deriv_sq {U : Set ℂ} {u : ℂ → E} {z₀ : ℂ} {r : ℝ}
     (hU : IsOpen U) (hu : DifferentiableOn ℂ u U) (hz₀ : z₀ ∈ U) (hr : 0 ≤ r)
     (hK : ∀ t < r, IsCompact {z ∈ U | ‖u z - u z₀‖ ≤ t}) :

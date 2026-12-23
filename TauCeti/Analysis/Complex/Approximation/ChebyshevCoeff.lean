@@ -9,34 +9,41 @@ public import TauCeti.Analysis.Complex.Approximation.BernsteinEllipse
 public import TauCeti.Analysis.Complex.Laurent.Basic
 public import TauCeti.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Series
 import TauCeti.Analysis.Complex.PowerSeries.FourierCoeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chebyshev coefficients of functions analytic on a Bernstein ellipse
 
-The Joukowski map `w ↦ (w + w⁻¹) / 2` sends the unit circle onto `[-1, 1]`, with
-`e^{iθ} ↦ cos θ`, and the open annulus `ρ⁻¹ < ‖w‖ < ρ` into the Bernstein ellipse
-`bernsteinEllipse ρ`. Under this substitution the Chebyshev series of `f` becomes the Laurent
-series of `w ↦ f ((w + w⁻¹) / 2)`, which is symmetric under `w ↦ w⁻¹`: for `k ≥ 1` the
-Chebyshev coefficient `a_k` is the sum of the Laurent coefficients of degrees `k` and `-k` on
-the unit circle (`TauCeti.chebyshevCoeff_eq_circleLaurentCoeff_add`).
+The Joukowski map $`w \mapsto (w + w^{-1}) / 2` sends the unit circle onto $`[-1, 1]`, with
+$`e^{i\theta} \mapsto \cos \theta`, and the open annulus $`\rho^{-1} < \|w\| < \rho` into the
+Bernstein ellipse {forward_lean (ns := TauCeti)}`bernsteinEllipse ρ`. Under this substitution the
+Chebyshev series of $`f` becomes the Laurent series of $`w \mapsto f ((w + w^{-1}) / 2)`, which is
+symmetric under $`w \mapsto w^{-1}`: for $`k \ge 1` the Chebyshev coefficient $`a_k` is the sum of
+the Laurent coefficients of degrees $`k` and $`-k` on the unit circle
+({forward}`TauCeti.chebyshevCoeff_eq_circleLaurentCoeff_add`).
 
-If `f` is complex differentiable and bounded by `M` on `bernsteinEllipse ρ`, `ρ > 1`, moving the
-circle of integration to radius `s` or `s⁻¹`, `1 < s < ρ`, bounds each of these Laurent
-coefficients by `M s⁻ᵏ`. Letting `s` tend to `ρ` gives the geometric decay
-`‖a_k‖ ≤ 2 M ρ⁻ᵏ` for `k ≥ 1`, and `‖a₀‖ ≤ M`
-(`TauCeti.norm_chebyshevCoeff_le_of_differentiableOn_bernsteinEllipse`). Summed over `k > n`,
-these bounds control the error of Chebyshev projection and interpolation of analytic functions.
+If $`f` is complex differentiable and bounded by $`M` on
+{forward_lean (ns := TauCeti)}`bernsteinEllipse ρ`, $`\rho > 1`, moving the circle of integration to
+radius $`s` or $`s^{-1}`, $`1 < s < \rho`, bounds each of these Laurent coefficients by $`M s^{-k}`.
+Letting $`s` tend to $`\rho` gives the geometric decay $`\|a_k\| \le 2 M \rho^{-k}` for $`k \ge 1`,
+and $`\|a_0\| \le M`
+({forward}`TauCeti.norm_chebyshevCoeff_le_of_differentiableOn_bernsteinEllipse`). Summed over
+$`k > n`, these bounds control the error of Chebyshev projection and interpolation of analytic
+functions.
 
 ## Main results
 
-* `TauCeti.chebyshevCoeff_eq_circleLaurentCoeff_add`: `a_k = b_k + b_{-k}` for `k ≥ 1`, where
-  `b_n` are the Laurent coefficients of `w ↦ g (Re w)` on the unit circle.
-* `TauCeti.norm_chebyshevCoeff_le_of_differentiableOn_bernsteinEllipse`: Trefethen's bound
-  `‖a_k‖ ≤ c_k M ρ⁻ᵏ`, with `c₀ = 1` and `c_k = 2` for `k ≥ 1`.
+* {forward}`TauCeti.chebyshevCoeff_eq_circleLaurentCoeff_add`: $`a_k = b_k + b_{-k}` for $`k \ge 1`,
+  where $`b_n` are the Laurent coefficients of $`w \mapsto g(\operatorname{Re} w)` on the unit
+  circle.
+* {forward}`TauCeti.norm_chebyshevCoeff_le_of_differentiableOn_bernsteinEllipse`: Trefethen's bound
+  $`\|a_k\| \le c_k M \rho^{-k}`, with $`c_0 = 1` and $`c_k = 2` for $`k \ge 1`.
 
 ## References
 
-* L. N. Trefethen, *Approximation Theory and Approximation Practice*, SIAM, 2013, Chapter 3
+* L. N. Trefethen, _Approximation Theory and Approximation Practice_, SIAM, 2013, Chapter 3
   (Chebyshev series as Laurent series) and Theorem 8.1.
 -/
 
@@ -49,8 +56,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- On the unit circle, the Laurent coefficient of degree `n` of `w ↦ g (Re w)` is the mean of
-`e^{-inθ} g (cos θ)` over `[0, 2π]`. -/
+/-- On the unit circle, the Laurent coefficient of degree {lean}`n` of
+$`w \mapsto g(\operatorname{Re} w)` is the mean of $`e^{-in\theta} g(\cos \theta)` over
+$`[0, 2\pi]`. -/
 private theorem circleLaurentCoeff_re_eq_integral (g : ℝ → E) (n : ℤ) :
     circleLaurentCoeff (fun w ↦ g w.re) 0 1 n =
       (((2 * π)⁻¹ : ℝ) : ℂ) • ∫ θ in (0 : ℝ)..2 * π,
@@ -61,10 +69,11 @@ private theorem circleLaurentCoeff_re_eq_integral (g : ℝ → E) (n : ℤ) :
   push_cast
   field_simp [I_ne_zero]
 
-/-- **Chebyshev coefficients as Laurent coefficients.** If `θ ↦ g (cos θ)` is integrable on
-`[0, π]` (for instance, if `g` is continuous on `[-1, 1]`) and `k ≠ 0`, the Chebyshev
-coefficient `a_k` of `g` is the sum of the Laurent coefficients of degrees `k` and `-k` of
-`w ↦ g (Re w)` on the unit circle, on which `Re w = (w + w⁻¹) / 2`. -/
+/-- *Chebyshev coefficients as Laurent coefficients.* If {lean}`fun θ ↦ g (Real.cos θ)` is
+integrable on $`[0, \pi]` (for instance, if {lean}`g` is continuous on $`[-1, 1]`) and $`k \ne 0`,
+the Chebyshev coefficient $`a_k` of {lean}`g` is the sum of the Laurent coefficients of degrees
+{lean}`k` and $`-k` of $`w \mapsto g(\operatorname{Re} w)` on the unit circle, on which
+$`\operatorname{Re} w = (w + w^{-1}) / 2`. -/
 theorem chebyshevCoeff_eq_circleLaurentCoeff_add {g : ℝ → E}
     (hg : IntervalIntegrable (fun θ ↦ g (Real.cos θ)) MeasureTheory.volume 0 π) {k : ℕ}
     (hk : k ≠ 0) :
@@ -112,10 +121,10 @@ theorem chebyshevCoeff_eq_circleLaurentCoeff_add {g : ℝ → E}
   congr 1
   field_simp
 
-/-- If `f` is complex differentiable and bounded by `M` on `bernsteinEllipse ρ`, then each Laurent
-coefficient of `w ↦ f ((w + w⁻¹) / 2)` on the unit circle obeys the Cauchy estimate on every
-circle of radius `R ∈ (ρ⁻¹, ρ)`, since the Joukowski map sends the annulus between radii `1`
-and `R` into the ellipse. -/
+/-- If {lean}`f` is complex differentiable and bounded by {lean}`M` on {lean}`bernsteinEllipse ρ`,
+then each Laurent coefficient of $`w \mapsto f ((w + w^{-1}) / 2)` on the unit circle obeys the
+Cauchy estimate on every circle of radius $`R \in (\rho^{-1}, \rho)`, since the Joukowski map sends
+the annulus between radii $`1` and {lean}`R` into the ellipse. -/
 private theorem norm_circleLaurentCoeff_joukowski_le {f : ℂ → E} {ρ M R : ℝ} (hρ : 1 < ρ)
     (hf : DifferentiableOn ℂ f (bernsteinEllipse ρ)) (hM : ∀ z ∈ bernsteinEllipse ρ, ‖f z‖ ≤ M)
     (hR₁ : ρ⁻¹ < R) (hR₂ : R < ρ) (n : ℤ) :
@@ -145,10 +154,10 @@ private theorem norm_circleLaurentCoeff_joukowski_le {f : ℂ → E} {ρ M R : �
   exact norm_circleLaurentCoeff_le hR₀.le (fun w hw ↦ (hmem w
     (by rwa [mem_sphere_zero_iff_norm.mp hw]) (by rwa [mem_sphere_zero_iff_norm.mp hw])).2) n
 
-/-- **Chebyshev coefficients of analytic functions** (Trefethen, Theorem 8.1). If `f` is complex
-differentiable on the Bernstein ellipse `bernsteinEllipse ρ`, `ρ > 1`, and bounded there by `M`,
-then the Chebyshev coefficients of its restriction to `[-1, 1]` satisfy `‖a₀‖ ≤ M` and
-`‖a_k‖ ≤ 2 M ρ⁻ᵏ` for `k ≥ 1`. -/
+/-- *Chebyshev coefficients of analytic functions* (Trefethen, Theorem 8.1). If {lean}`f` is complex
+differentiable on the Bernstein ellipse {lean}`bernsteinEllipse ρ`, $`\rho > 1`, and bounded there
+by {lean}`M`, then the Chebyshev coefficients of its restriction to $`[-1, 1]` satisfy
+$`\|a_0\| \le M` and $`\|a_k\| \le 2 M \rho^{-k}` for $`k \ge 1`. -/
 theorem norm_chebyshevCoeff_le_of_differentiableOn_bernsteinEllipse {f : ℂ → E} {ρ M : ℝ}
     (hρ : 1 < ρ) (hf : DifferentiableOn ℂ f (bernsteinEllipse ρ))
     (hM : ∀ z ∈ bernsteinEllipse ρ, ‖f z‖ ≤ M) (k : ℕ) :

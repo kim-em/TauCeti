@@ -8,31 +8,34 @@ module
 public import TauCeti.Analysis.CompletelyMonotone.Bernstein.HausdorffBernsteinWidder
 import TauCeti.Analysis.CompletelyMonotone.Bernstein.ExtremeRay
 import TauCeti.MeasureTheory.Measure.Atom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The extreme rays of the completely monotone cone
 
-The functions that are continuous on `[0, ∞)` and completely monotone on `(0, ∞)` form a convex
-cone. A nonzero function `f` in this cone spans an extreme ray exactly when it satisfies the
-decomposition condition: every decomposition `f = g + h` inside the cone, compared on `[0, ∞)`,
-has `g` a scalar multiple of `f`. This file shows that any `f` in the cone satisfying the
-decomposition condition (including `f = 0`) is `t ↦ f 0 * exp (-(t * p))` on `[0, ∞)` for some
-rate `p ≥ 0`: the exponentials are the only possible extreme rays. Conversely, every nonnegative
-multiple of an exponential satisfies the decomposition condition, so the condition singles out
-exactly the multiples of exponentials.
+The functions that are continuous on $`[0, \infty)` and completely monotone on $`(0, \infty)` form a
+convex cone. A nonzero function $`f` in this cone spans an extreme ray exactly when it satisfies the
+decomposition condition: every decomposition $`f = g + h` inside the cone, compared on
+$`[0, \infty)`, has $`g` a scalar multiple of $`f`. This file shows that any $`f` in the cone
+satisfying the decomposition condition (including $`f = 0`) is $`t \mapsto f(0) \exp(-(t p))` on
+$`[0, \infty)` for some rate $`p \ge 0`: the exponentials are the only possible extreme rays.
+Conversely, every nonnegative multiple of an exponential satisfies the decomposition condition, so
+the condition singles out exactly the multiples of exponentials.
 
 ## Main declarations
 
-* `TauCeti.IsContinuousCompletelyMonotoneOnIoi.exists_eq_mul_exp_neg_mul_of_extreme_ray`: a
+* {forward}`TauCeti.IsContinuousCompletelyMonotoneOnIoi.exists_eq_mul_exp_neg_mul_of_extreme_ray`: a
   completely monotone function satisfying the decomposition condition (in particular, one spanning
   an extreme ray) is a nonnegative multiple of an exponential.
-* `TauCeti.IsContinuousCompletelyMonotoneOnIoi.extreme_ray_iff_exists_eq_mul_exp_neg_mul`: a
-  completely monotone function satisfies the decomposition condition if and only if it is a
-  nonnegative multiple of an exponential on `[0, ∞)`.
+* {forward}`TauCeti.IsContinuousCompletelyMonotoneOnIoi.extreme_ray_iff_exists_eq_mul_exp_neg_mul`:
+  a completely monotone function satisfies the decomposition condition if and only if it is a
+  nonnegative multiple of an exponential on $`[0, \infty)`.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_
   (de Gruyter, 2nd ed. 2012), Chapter 1.
 -/
 
@@ -47,10 +50,11 @@ namespace IsContinuousCompletelyMonotoneOnIoi
 
 variable {f : ℝ → ℝ}
 
-/-- **Extreme rays of the completely monotone cone are exponential.** Let `f` be continuous on
-`[0, ∞)` and completely monotone on `(0, ∞)`, and suppose that whenever `f = g + h` on `[0, ∞)`
-with `g` and `h` of the same kind, `g` is a scalar multiple of `f` on `[0, ∞)`. Then
-`f t = f 0 * exp (-(t * p))` for all `t ≥ 0`, for some rate `p ≥ 0`. -/
+/-- *Extreme rays of the completely monotone cone are exponential.* Let {lean}`f` be continuous on
+$`[0, \infty)` and completely monotone on $`(0, \infty)`, and suppose that whenever $`f = g + h` on
+$`[0, \infty)` with $`g` and $`h` of the same kind, $`g` is a scalar multiple of {lean}`f` on
+$`[0, \infty)`. Then $`f(t) = f(0) \cdot \exp(-(t \cdot p))` for all $`t \ge 0`, for some rate
+$`p \ge 0`. -/
 theorem exists_eq_mul_exp_neg_mul_of_extreme_ray (hf : IsContinuousCompletelyMonotoneOnIoi f)
     (hext : ∀ g h : ℝ → ℝ, IsContinuousCompletelyMonotoneOnIoi g →
       IsContinuousCompletelyMonotoneOnIoi h → (∀ t : ℝ, 0 ≤ t → g t + h t = f t) →
@@ -87,11 +91,11 @@ theorem exists_eq_mul_exp_neg_mul_of_extreme_ray (hf : IsContinuousCompletelyMon
     ← measureReal_def, ← hμ.apply_zero] at hdirac
   exact ⟨p, fun t ht => (hμ.eq_laplaceTransform ht).trans (hdirac.eq_laplaceTransform ht).symm⟩
 
-/-- **The extreme rays of the completely monotone cone are exactly the exponential rays.** A
-function `f` that is continuous on `[0, ∞)` and completely monotone on `(0, ∞)` satisfies the
-decomposition condition (whenever `f = g + h` on `[0, ∞)` with `g` and `h` of the same kind, `g`
-is a scalar multiple of `f` on `[0, ∞)`) if and only if `f t = f 0 * exp (-(t * p))` for all
-`t ≥ 0`, for some rate `p ≥ 0`. -/
+/-- *The extreme rays of the completely monotone cone are exactly the exponential rays.* A function
+{lean}`f` that is continuous on $`[0, \infty)` and completely monotone on $`(0, \infty)` satisfies
+the decomposition condition (whenever $`f = g + h` on $`[0, \infty)` with $`g` and $`h` of the same
+kind, $`g` is a scalar multiple of {lean}`f` on $`[0, \infty)`) if and only if
+$`f(t) = f(0) \cdot \exp(-(t \cdot p))` for all $`t \ge 0`, for some rate $`p \ge 0`. -/
 theorem extreme_ray_iff_exists_eq_mul_exp_neg_mul (hf : IsContinuousCompletelyMonotoneOnIoi f) :
     (∀ g h : ℝ → ℝ, IsContinuousCompletelyMonotoneOnIoi g →
       IsContinuousCompletelyMonotoneOnIoi h → (∀ t : ℝ, 0 ≤ t → g t + h t = f t) →

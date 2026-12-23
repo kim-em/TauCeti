@@ -16,61 +16,71 @@ import TauCeti.Data.ENNReal.Holder
 import TauCeti.MeasureTheory.Function.Holder
 import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
 import TauCeti.Topology.Sets.Opens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interior estimates for real Cauchy–Riemann equations with Sobolev coefficients
 
-Let `Ω ⊆ ℂ` be open, write `z = s + i t`, and let `V` be a finite-dimensional real inner product
-space. For coefficients `J ∈ W^{1,p}(Ω; End V)` with `J² = -1` and `S ∈ Lᵖ(Ω; End V)`, `p > 2`,
-let `ξ ∈ L^q_loc` be a weak solution of
+Let $`\Omega \subseteq \mathbb{C}` be open, write $`z = s + i t`, and let $`V` be a
+finite-dimensional real inner product space. For coefficients
+$`J \in W^{1,p}(\Omega; \operatorname{End} V)` with $`J^2 = -1` and
+$`S \in L^p(\Omega; \operatorname{End} V)`, $`p > 2`, let $`\xi \in L^q_{\mathrm{loc}}` be a weak
+solution of
 
-`∂_s ξ + J ∂_t ξ + S ξ = η`
+$`\partial_s \xi + J \partial_t \xi + S \xi = \eta`
 
-in the sense of `TauCeti.IsWeakCRSolution`, with `η ∈ Lʳ_loc`, `1 < r < ∞` and
-`1/p + 1/q ≤ 1/r`. The order-zero lemma `TauCeti.IsWeakCRSolution.memWkpLoc_one` shows
-`ξ ∈ W^{1,r}_loc(Ω)`. This file proves the accompanying estimate (McDuff–Salamon, Lemma B.4.6):
-for every set `U` with compact closure in `Ω`,
+in the sense of {name}`TauCeti.IsWeakCRSolution`, with $`\eta \in L^r_{\mathrm{loc}}`,
+$`1 < r < \infty` and $`1/p + 1/q \le 1/r`. The order-zero lemma
+{name}`TauCeti.IsWeakCRSolution.memWkpLoc_one` shows $`\xi \in W^{1,r}_{\mathrm{loc}}(\Omega)`. This
+file proves the accompanying estimate (McDuff–Salamon, Lemma B.4.6): for every set $`U` with compact
+closure in $`\Omega`,
 
-`‖ξ‖_{W^{1,r}(U)} ≤ C (‖η‖_{Lʳ(Ω)} + ‖ξ‖_{L^q(Ω)})`,
+$`\|\xi\|_{W^{1,r}(U)} \le C (\|\eta\|_{L^r(\Omega)} + \|\xi\|_{L^q(\Omega)})`,
 
-where `C` depends only on `p`, `q`, `r`, `U`, `Ω`, `V` and a bound `M` for `‖J‖_{W^{1,p}(Ω)}`
-and `‖S‖_{Lᵖ(Ω)}` (`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolution`). The constant is
-chosen before the coefficients, so a single constant serves every pair `(J, S)` in a bounded set:
-this is the uniformity clause of the estimate at order zero.
+where $`C` depends only on $`p`, $`q`, $`r`, $`U`, $`\Omega`, $`V` and a bound $`M` for
+$`\|J\|_{W^{1,p}(\Omega)}` and $`\|S\|_{L^p(\Omega)}`
+({forward}`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolution`). The constant is chosen before the
+coefficients, so a single constant serves every pair $`(J, S)` in a bounded set: this is the
+uniformity clause of the estimate at order zero.
 
-Climbing the exponent ladder of `TauCeti.IsWeakCRSolution.memWkpLoc_one_of_le` with this estimate
-gives, for `1/p + 1/q < 1` and any `1 < r < ∞` with `r ≤ p`, the same bound
-`‖ξ‖_{W^{1,r}(U)} ≤ C (‖η‖_{Lʳ(Ω)} + ‖ξ‖_{L^q(Ω)})` without any relation between `q` and `r`
-(`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolution_of_le`), again uniformly in bounded
-`(J, S)`. Each rung applies the order-zero estimate at `1/r' = 1/p + 1/s` and then the local
-Sobolev or Morrey estimate
-(`TauCeti.exists_inv_le_inv_sub_and_eLpNorm_le_mul_eLpNormWkp_one`) on a smaller open
-set, so the rungs run through nested open sets `U ⋐ ⋯ ⋐ Ω`.
+Climbing the exponent ladder of {name}`TauCeti.IsWeakCRSolution.memWkpLoc_one_of_le` with this
+estimate gives, for $`1/p + 1/q < 1` and any $`1 < r < \infty` with $`r \le p`, the same bound
+$`\|\xi\|_{W^{1,r}(U)} \le C (\|\eta\|_{L^r(\Omega)} + \|\xi\|_{L^q(\Omega)})` without any relation
+between $`q` and $`r` ({forward}`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolution_of_le`), again
+uniformly in bounded $`(J, S)`. Each rung applies the order-zero estimate at $`1/r' = 1/p + 1/s` and
+then the local Sobolev or Morrey estimate
+({name}`TauCeti.exists_inv_le_inv_sub_and_eLpNorm_le_mul_eLpNormWkp_one`) on a smaller open set, so
+the rungs run through nested open sets $`U \Subset \cdots \Subset \Omega`.
 
 ## The argument at order zero
 
-Shrink `Ω` to an open set `W` with `closure U ⊆ W` and compact closure `closure W ⊆ Ω`. On `W` the
-solution satisfies the divergence-form Laplace equation `Δξ = ∂_s f + ∂_t g` with the data
-`f = η + (∂_t J) ξ - S ξ` and `g = -J f - (∂_s J) ξ - (∂_t J) (J ξ)`
-(`TauCeti.IsWeakCRSolution.integral_laplacian_smul_eq`), so the interior estimate for that
-equation (`TauCeti.exists_eLpNormWkp_one_le_of_integral_laplacian_smul_eq`) bounds
-`‖ξ‖_{W^{1,r}(U)}` by `‖f‖_{Lʳ(W)} + ‖g‖_{Lʳ(W)} + ‖ξ‖_{L^q(W)}`. Each term of `f` and `g` is a
-product of `η` or `ξ` with factors among `J`, `DJ` and `S`. Hölder's inequality bounds it by
-`‖J‖_{L^∞(W)}`, `‖DJ‖_{Lᵖ(Ω)}` and `‖S‖_{Lᵖ(Ω)}` times `‖η‖_{Lʳ(Ω)}` or `‖ξ‖_{L^{q'}(W)}`, where
-`1/p + 1/q' = 1/r` and `q' ≤ q`, so that `‖ξ‖_{L^{q'}(W)}` is at most a multiple of
-`‖ξ‖_{L^q(Ω)}` because `W` has finite measure. Morrey's embedding bounds `‖J‖_{L^∞(W)}` by a
-multiple of `‖J‖_{W^{1,p}(Ω)}` (`TauCeti.exists_eLpNorm_top_le_mul_eLpNormWkp_one`).
+Shrink $`\Omega` to an open set $`W` with $`\operatorname{closure}(U) \subseteq W` and compact
+closure $`\operatorname{closure}(W) \subseteq \Omega`. On $`W` the solution satisfies the
+divergence-form Laplace equation $`\Delta\xi = \partial_s f + \partial_t g` with the data
+$`f = \eta + (\partial_t J) \xi - S \xi` and
+$`g = -J f - (\partial_s J) \xi - (\partial_t J) (J \xi)`
+({name}`TauCeti.IsWeakCRSolution.integral_laplacian_smul_eq`), so the interior estimate for that
+equation ({name}`TauCeti.exists_eLpNormWkp_one_le_of_integral_laplacian_smul_eq`) bounds
+$`\|\xi\|_{W^{1,r}(U)}` by $`\|f\|_{L^r(W)} + \|g\|_{L^r(W)} + \|\xi\|_{L^q(W)}`. Each term of $`f`
+and $`g` is a product of $`\eta` or $`\xi` with factors among $`J`, $`DJ` and $`S`. Hölder's
+inequality bounds it by $`\|J\|_{L^{\infty}(W)}`, $`\|DJ\|_{L^p(\Omega)}` and $`\|S\|_{L^p(\Omega)}`
+times $`\|\eta\|_{L^r(\Omega)}` or $`\|\xi\|_{L^{q'}(W)}`, where $`1/p + 1/q' = 1/r` and
+$`q' \le q`, so that $`\|\xi\|_{L^{q'}(W)}` is at most a multiple of $`\|\xi\|_{L^q(\Omega)}`
+because $`W` has finite measure. Morrey's embedding bounds $`\|J\|_{L^{\infty}(W)}` by a multiple of
+$`\|J\|_{W^{1,p}(\Omega)}` ({name}`TauCeti.exists_eLpNorm_top_le_mul_eLpNormWkp_one`).
 
 ## Main results
 
-* `TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolution`: the order-zero interior estimate, with
-  a constant uniform over coefficients bounded in `W^{1,p} × Lᵖ`.
-* `TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolution_of_le`: the interior `W^{1,r}` estimate
-  for every `r ≤ p` from a solution in `L^q_loc`, with the same uniformity.
+* {forward}`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolution`: the order-zero interior estimate,
+  with a constant uniform over coefficients bounded in $`W^{1,p} \times L^p`.
+* {forward}`TauCeti.exists_eLpNormWkp_one_le_of_isWeakCRSolution_of_le`: the interior $`W^{1,r}`
+  estimate for every $`r \le p` from a solution in $`L^q_{\mathrm{loc}}`, with the same uniformity.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4, Lemmas B.4.4 and B.4.6 and the proof of Lemma B.4.6.
 -/
 
@@ -85,7 +95,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [CompleteS
   {Ω : Opens ℂ} {p q r : ℝ≥0∞}
 
 /-- The final bookkeeping of the order-zero estimate:
-`C ((1 + k) a + 3 (1 + k) m (c b) + b) ≤ C (2 + k + 3 (1 + k) m c) (a + b)`. -/
+{lean}`C * ((1 + k) * a + 3 * (1 + k) * m * (c * b) + b) ≤ C * (2 + k + 3 * (1 + k) * m * c) * (a + b)`.
+-/
 private theorem mul_add_le_mul_mul_add (C k m c a b : ℝ≥0∞) :
     C * ((1 + k) * a + 3 * (1 + k) * m * (c * b) + b) ≤
       C * (2 + k + 3 * (1 + k) * m * c) * (a + b) :=
@@ -100,7 +111,8 @@ variable {μ : Measure ℂ} [ENNReal.HolderTriple p q r] {J S : ℂ → V →L[�
   {DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V} {ξ η : ℂ → V}
 
 omit [CompleteSpace V] in
-/-- Hölder's inequality for `z ↦ DJ z c (w z)` with `‖c‖ = 1`, `DJ ∈ Lᵖ` and `w ∈ L^q`. -/
+/-- Hölder's inequality for {lean}`fun z => DJ z c (w z)` with $`\|c\| = 1`, $`DJ \in L^p` and
+$`w \in L^q`. -/
 private theorem eLpNorm_apply_apply_le {c : ℂ} (hc : ‖c‖ = 1) {w : ℂ → V}
     (hDJ : AEStronglyMeasurable DJ μ) (hw : AEStronglyMeasurable w μ) :
     eLpNorm (fun z => DJ z c (w z)) r μ ≤ eLpNorm DJ p μ * eLpNorm w q μ :=
@@ -110,9 +122,10 @@ private theorem eLpNorm_apply_apply_le {c : ℂ} (hc : ‖c‖ = 1) {w : ℂ →
       (by rw [show ‖c‖₊ = 1 from NNReal.eq (by simpa using hc), ENNReal.coe_one, one_mul])) _)
 
 omit [CompleteSpace V] in
-/-- The `Lʳ` bound for the divergence-form data `f = η + (∂_t J) ξ - S ξ` and
-`g = -J f - (∂_s J) ξ - (∂_t J) (J ξ)` together, in terms of bounds `k` for `‖J‖_{L^∞}`, `m` for
-`‖DJ‖_{Lᵖ}` and `‖S‖_{Lᵖ}`, `a` for `‖η‖_{Lʳ}` and `x` for `‖ξ‖_{L^q}`. -/
+/-- The $`L^r` bound for the divergence-form data $`f = \eta + (\partial_t J) \xi - S \xi` and
+$`g = -J f - (\partial_s J) \xi - (\partial_t J) (J \xi)` together, in terms of bounds {lean}`k` for
+$`\|J\|_{L^{\infty}}`, {lean}`m` for $`\|DJ\|_{L^p}` and $`\|S\|_{L^p}`, {lean}`a` for
+$`\|\eta\|_{L^r}` and {lean}`x` for $`\|\xi\|_{L^q}`. -/
 private theorem eLpNorm_divergenceForm_add_le (hr : 1 ≤ r) (hJ : AEStronglyMeasurable J μ)
     (hDJ : AEStronglyMeasurable DJ μ) (hS : AEStronglyMeasurable S μ)
     (hξ : AEStronglyMeasurable ξ μ) (hη : AEStronglyMeasurable η μ) {k m a x : ℝ≥0∞}
@@ -146,17 +159,18 @@ private theorem eLpNorm_divergenceForm_add_le (hr : 1 ≤ r) (hJ : AEStronglyMea
 
 end DivergenceData
 
-/-- **The order-zero interior estimate for real Cauchy–Riemann equations with Sobolev
-coefficients** (McDuff–Salamon, Lemma B.4.6). Let `V` be finite-dimensional, `p > 2`,
-`1 < r < ∞` and `1/p + 1/q ≤ 1/r`, let `U` have compact closure in `Ω`, and let `M ≥ 0`. There is
-a constant `C` such that for all coefficients `J ∈ W^{1,p}(Ω)` with `J² = -1` almost everywhere
-and `S ∈ Lᵖ(Ω)`, in the sense of `TauCeti.IsSobolevCRCoefficients`, with
-`‖J‖_{W^{1,p}(Ω)} ≤ M` and `‖S‖_{Lᵖ(Ω)} ≤ M`, every weak solution `ξ ∈ L^q_loc` of
-`∂_s ξ + J ∂_t ξ + S ξ = η` on `Ω` with `η ∈ Lʳ_loc` satisfies
-`‖ξ‖_{W^{1,r}(U)} ≤ C (‖η‖_{Lʳ(Ω)} + ‖ξ‖_{L^q(Ω)})`.
+/-- *The order-zero interior estimate for real Cauchy–Riemann equations with Sobolev coefficients*
+(McDuff–Salamon, Lemma B.4.6). Let {lean}`V` be finite-dimensional, $`p > 2`, $`1 < r < \infty` and
+$`1/p + 1/q \le 1/r`, let {lean}`U` have compact closure in {lean}`Ω`, and let $`M \ge 0`. There is
+a constant $`C` such that for all coefficients $`J \in W^{1,p}(\Omega)` with $`J^2 = -1` almost
+everywhere and $`S \in L^p(\Omega)`, in the sense of {name}`TauCeti.IsSobolevCRCoefficients`, with
+$`\|J\|_{W^{1,p}(\Omega)} \le M` and $`\|S\|_{L^p(\Omega)} \le M`, every weak solution
+$`\xi \in L^q_{\mathrm{loc}}` of $`\partial_s \xi + J \partial_t \xi + S \xi = \eta` on {lean}`Ω`
+with $`\eta \in L^r_{\mathrm{loc}}` satisfies
+$`\|\xi\|_{W^{1,r}(U)} \le C (\|\eta\|_{L^r(\Omega)} + \|\xi\|_{L^q(\Omega)})`.
 
-The constant depends only on `p`, `q`, `r`, `U`, `Ω`, `V` and `M`, and not on `(J, S)`: one
-constant serves every pair of coefficients in a bounded set. -/
+The constant depends only on {lean}`p`, {lean}`q`, {lean}`r`, {lean}`U`, {lean}`Ω`, {lean}`V` and
+{lean}`M`, and not on $`(J, S)`: one constant serves every pair of coefficients in a bounded set. -/
 theorem exists_eLpNormWkp_one_le_of_isWeakCRSolution [FiniteDimensional ℝ V] (hp : 2 < p)
     (hpqr : p⁻¹ + q⁻¹ ≤ r⁻¹) (hr : 1 < r) (hr_top : r ≠ ⊤) {U : Set ℂ}
     (hUc : IsCompact (closure U)) (hUΩ : closure U ⊆ Ω) (M : ℝ≥0) :
@@ -215,7 +229,7 @@ theorem exists_eLpNormWkp_one_le_of_isWeakCRSolution [FiniteDimensional ℝ V] (
   ring
 
 /-- The bookkeeping of one rung of the estimate ladder:
-`x (a + y (z a + b)) ≤ x (1 + y z + y) (a + b)`. -/
+{lean}`x * (a + y * (z * a + b)) ≤ x * (1 + y * z + y) * (a + b)`. -/
 private theorem mul_add_mul_le_mul_mul_add (x y z a b : ℝ≥0∞) :
     x * (a + y * (z * a + b)) ≤ x * (1 + y * z + y) * (a + b) :=
   calc x * (a + y * (z * a + b)) ≤ x * (a + y * (z * a + b) + (b + y * z * b + y * a)) :=
@@ -223,8 +237,8 @@ private theorem mul_add_mul_le_mul_mul_add (x y z a b : ℝ≥0∞) :
     _ = x * (1 + y * z + y) * (a + b) := by ring
 
 variable (V) in
-/-- The interior `W^{1,r}(U)` estimate for weak solutions in `Lˢ_loc(Ω)`, with a constant
-uniform over coefficients bounded by `M`. -/
+/-- The interior $`W^{1,r}(U)` estimate for weak solutions in $`L^s_{\mathrm{loc}}(\Omega)`, with a
+constant uniform over coefficients bounded by {lean}`M`. -/
 private def HasCREstimate (p r s : ℝ≥0∞) (M : ℝ≥0) (Ω : Opens ℂ) (U : Set ℂ) : Prop :=
   ∃ C : ℝ≥0, ∀ (J S : ℂ → V →L[ℝ] V) (DJ : ℂ → ℂ →L[ℝ] V →L[ℝ] V) (ξ η : ℂ → V),
     IsWeakCRSolution s Ω J DJ S ξ η → IsSobolevCRCoefficients p Ω J DJ S →
@@ -232,11 +246,12 @@ private def HasCREstimate (p r s : ℝ≥0∞) (M : ℝ≥0) (Ω : Opens ℂ) (U
     eLpNorm S p (volume.restrict Ω) ≤ M → MemLpLoc r Ω η →
     eLpNormWkp r U 1 ξ ≤ C * (eLpNorm η r (volume.restrict Ω) + eLpNorm ξ s (volume.restrict Ω))
 
-/-- One rung of the estimate ladder. Let `1/r' = 1/p + 1/s` with `1 < r' ≤ r < ∞`, and let `s'`
-be an exponent with `W^{1,r'}_loc ⊂ L^{s'}_loc` and the local Sobolev estimate. If the estimate
-holds for solutions in `L^{s'}_loc` on every open set, it holds for solutions in `Lˢ_loc`: the
-order-zero estimate bounds `ξ` in `W^{1,r'}`, and the Sobolev estimate bounds it in `L^{s'}`, on
-nested open sets `U ⋐ W₁ ⋐ W ⋐ W₀ ⋐ Ω`. -/
+/-- One rung of the estimate ladder. Let $`1/r' = 1/p + 1/s` with $`1 < r' \le r < \infty`, and let
+{lean}`s'` be an exponent with $`W^{1,r'}_{\mathrm{loc}} \subset L^{s'}_{\mathrm{loc}}` and the
+local Sobolev estimate. If the estimate holds for solutions in $`L^{s'}_{\mathrm{loc}}` on every
+open set, it holds for solutions in $`L^s_{\mathrm{loc}}`: the order-zero estimate bounds $`\xi` in
+$`W^{1,r'}`, and the Sobolev estimate bounds it in $`L^{s'}`, on nested open sets
+$`U \Subset W_1 \Subset W \Subset W_0 \Subset \Omega`. -/
 private theorem hasCREstimate_of_rung [FiniteDimensional ℝ V] (hp : 2 < p) (hr_top : r ≠ ⊤)
     (M : ℝ≥0) {s s' : ℝ≥0∞} (hr'1 : 1 < (p⁻¹ + s⁻¹)⁻¹) (hr'r : (p⁻¹ + s⁻¹)⁻¹ ≤ r)
     (hest : ∀ {U : Set ℂ} {W : Opens ℂ}, IsCompact (closure U) → closure U ⊆ W →
@@ -295,9 +310,9 @@ private theorem hasCREstimate_of_rung [FiniteDimensional ℝ V] (hp : 2 < p) (hr
     _ ≤ C₁ * (1 + CS * C₀ * c + CS * C₀) * (a + b) := mul_add_mul_le_mul_mul_add _ _ _ _ _
     _ = ↑(C₁ * (1 + CS * C₀ * c + CS * C₀)) * (a + b) := by push_cast; ring
 
-/-- The estimate ladder, by induction on the number `n` of rungs: if `1/s ≤ 1/q` and
-`1/s ≤ 1/r - 1/p + n d` with `d = (1/2 - 1/p) / 2`, the estimate holds for solutions in
-`Lˢ_loc`. -/
+/-- The estimate ladder, by induction on the number {lean}`n` of rungs: if $`1/s \le 1/q` and
+$`1/s \le 1/r - 1/p + n d` with $`d = (1/2 - 1/p) / 2`, the estimate holds for solutions in
+$`L^s_{\mathrm{loc}}`. -/
 private theorem hasCREstimate_of_inv_le_add_mul [FiniteDimensional ℝ V] (hp : 2 < p)
     (hpq : p⁻¹ + q⁻¹ < 1) (hr : 1 < r) (hr_top : r ≠ ⊤) (hrp : r ≤ p) (M : ℝ≥0) (n : ℕ) :
     ∀ (Ω : Opens ℂ) (s : ℝ≥0∞) (U : Set ℂ), s⁻¹ ≤ q⁻¹ →
@@ -327,17 +342,20 @@ private theorem hasCREstimate_of_inv_le_add_mul [FiniteDimensional ℝ V] (hp : 
     calc s⁻¹ ≤ r⁻¹ - p⁻¹ + ↑(n + 1) * d := hsn
       _ = r⁻¹ - p⁻¹ + ↑n * d + d := by push_cast; ring
 
-/-- **The interior `W^{1,r}` estimate** (McDuff–Salamon, Lemmas B.4.4 and B.4.6). Let `V` be
-finite-dimensional, `p > 2`, `1/p + 1/q < 1`, `1 < r < ∞` and `r ≤ p`, let `U` have compact
-closure in `Ω`, and let `M ≥ 0`. There is a constant `C` such that for all coefficients
-`J ∈ W^{1,p}(Ω)` with `J² = -1` almost everywhere and `S ∈ Lᵖ(Ω)` with `‖J‖_{W^{1,p}(Ω)} ≤ M` and
-`‖S‖_{Lᵖ(Ω)} ≤ M`, every weak solution `ξ ∈ L^q_loc` of `∂_s ξ + J ∂_t ξ + S ξ = η` on `Ω` with
-`η ∈ Lʳ_loc` satisfies `‖ξ‖_{W^{1,r}(U)} ≤ C (‖η‖_{Lʳ(Ω)} + ‖ξ‖_{L^q(Ω)})`.
+/-- *The interior $`W^{1,r}` estimate* (McDuff–Salamon, Lemmas B.4.4 and B.4.6). Let {lean}`V` be
+finite-dimensional, $`p > 2`, $`1/p + 1/q < 1`, $`1 < r < \infty` and $`r \le p`, let {lean}`U` have
+compact closure in {lean}`Ω`, and let $`M \ge 0`. There is a constant $`C` such that for all
+coefficients $`J \in W^{1,p}(\Omega)` with $`J^2 = -1` almost everywhere and $`S \in L^p(\Omega)`
+with $`\|J\|_{W^{1,p}(\Omega)} \le M` and $`\|S\|_{L^p(\Omega)} \le M`, every weak solution
+$`\xi \in L^q_{\mathrm{loc}}` of $`\partial_s \xi + J \partial_t \xi + S \xi = \eta` on {lean}`Ω`
+with $`\eta \in L^r_{\mathrm{loc}}` satisfies
+$`\|\xi\|_{W^{1,r}(U)} \le C (\|\eta\|_{L^r(\Omega)} + \|\xi\|_{L^q(\Omega)})`.
 
-This is the estimate accompanying `TauCeti.IsWeakCRSolution.memWkpLoc_one_of_le`: taking `r = q`
-when `q ≤ p` and `q < ∞` gives `‖ξ‖_{W^{1,q}(U)} ≤ C (‖η‖_{L^q(Ω)} + ‖ξ‖_{L^q(Ω)})`. The constant
-depends only on `p`, `q`, `r`, `U`, `Ω`, `V` and `M`, so one constant serves every pair `(J, S)`
-in a bounded set. -/
+This is the estimate accompanying {name}`TauCeti.IsWeakCRSolution.memWkpLoc_one_of_le`: taking
+$`r = q` when $`q \le p` and $`q < \infty` gives
+$`\|\xi\|_{W^{1,q}(U)} \le C (\|\eta\|_{L^q(\Omega)} + \|\xi\|_{L^q(\Omega)})`. The constant depends
+only on {lean}`p`, {lean}`q`, {lean}`r`, {lean}`U`, {lean}`Ω`, {lean}`V` and {lean}`M`, so one
+constant serves every pair $`(J, S)` in a bounded set. -/
 theorem exists_eLpNormWkp_one_le_of_isWeakCRSolution_of_le [FiniteDimensional ℝ V] (hp : 2 < p)
     (hpq : p⁻¹ + q⁻¹ < 1) (hr : 1 < r) (hr_top : r ≠ ⊤) (hrp : r ≤ p) {U : Set ℂ}
     (hUc : IsCompact (closure U)) (hUΩ : closure U ⊆ Ω) (M : ℝ≥0) :

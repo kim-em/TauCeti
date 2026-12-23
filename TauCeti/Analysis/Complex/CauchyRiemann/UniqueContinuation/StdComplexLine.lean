@@ -9,25 +9,31 @@ public import Mathlib.Topology.DiscreteSubset
 public import TauCeti.Geometry.Symplectic.JHolomorphic.Line
 import TauCeti.Analysis.Complex.CauchyRiemann.UniqueContinuation.DifferentialInequality
 import TauCeti.Topology.Codiscrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cauchy–Riemann differential inequalities on the standard complex line `ℝ × ℝ`
+# Cauchy–Riemann differential inequalities on the standard complex line
+$`\mathbb{R} \times \mathbb{R}`
 
 The unique continuation theorems for Cauchy–Riemann differential inequalities in
-`TauCeti.Analysis.Complex.CauchyRiemann.UniqueContinuation.DifferentialInequality` are stated for
-maps on open subsets of `ℂ`. Floer and pseudoholomorphic-curve theory works on the standard
-complex line `ℝ × ℝ`, with the coordinate directions `TauCeti.stdComplexLineReal = (1, 0)` and
-`TauCeti.stdComplexLineImag = (0, 1)`. This file transports those theorems along
-`Complex.equivRealProdCLM`, for a `C¹` map `ξ : ℝ × ℝ → V` with
+{module}`TauCeti.Analysis.Complex.CauchyRiemann.UniqueContinuation.DifferentialInequality` are
+stated for maps on open subsets of $`\mathbb{C}`. Floer and pseudoholomorphic-curve theory works on
+the standard complex line $`\mathbb{R} \times \mathbb{R}`, with the coordinate directions
+{lean}`TauCeti.stdComplexLineReal = (1, 0)` and {lean}`TauCeti.stdComplexLineImag = (0, 1)`. This
+file transports those theorems along {name}`Complex.equivRealProdCLM`, for a $`C^1` map
+$`\xi : \mathbb{R} \times \mathbb{R} \to V` with
 
-`‖∂ₛξ + J(z) ∂ₜξ‖ ≤ M ‖ξ‖`
+$`\|\partial_s \xi + J(z) \partial_t \xi\| \le M \|\xi\|`
 
-near every zero of `ξ` in a connected open set `Ω ⊆ ℝ × ℝ`, `J(z)² = -1`:
+near every zero of $`\xi` in a connected open set $`\Omega \subseteq \mathbb{R} \times \mathbb{R}`,
+$`J(z)^2 = -1`:
 
-* `ξ` vanishes on `Ω` if it vanishes on a nonempty open subset of `Ω`
-  (`TauCeti.eqOn_zero_of_contDiffOn_of_eqOn_zero_of_norm_fderiv_le`);
+* $`\xi` vanishes on $`\Omega` if it vanishes on a nonempty open subset of $`\Omega`
+  ({forward}`TauCeti.eqOn_zero_of_contDiffOn_of_eqOn_zero_of_norm_fderiv_le`);
 * otherwise its zeros are isolated
-  (`TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_contDiffOn_of_norm_fderiv_le`).
+  ({forward}`TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_contDiffOn_of_norm_fderiv_le`).
 -/
 
 public section
@@ -39,9 +45,10 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
   {Ω : Set (ℝ × ℝ)} {J : ℝ × ℝ → V →L[ℝ] V} {ξ : ℝ × ℝ → V}
 
-/-- In the complex coordinate `Complex.equivRealProdCLM`, the Cauchy–Riemann inequality on `ℝ × ℝ`
-near the zeros of `ξ` becomes the inequality near the zeros of `ξ ∘ Complex.equivRealProdCLM`
-that the unique continuation theorems on `ℂ` ask for. -/
+/-- In the complex coordinate {name}`Complex.equivRealProdCLM`, the Cauchy–Riemann inequality on
+$`\mathbb{R} \times \mathbb{R}` near the zeros of {lean}`ξ` becomes the inequality near the zeros of
+{lean}`ξ ∘ Complex.equivRealProdCLM` that the unique continuation theorems on $`\mathbb{C}` ask for.
+-/
 private theorem exists_eventually_norm_le_comp_equivRealProdCLM
     (hb : ∀ z ∈ Ω, ξ z = 0 → ∃ M, ∀ᶠ w in 𝓝 z,
       ‖fderiv ℝ ξ w stdComplexLineReal + J w (fderiv ℝ ξ w stdComplexLineImag)‖ ≤ M * ‖ξ w‖) :
@@ -54,10 +61,12 @@ private theorem exists_eventually_norm_le_comp_equivRealProdCLM
 
 variable [FiniteDimensional ℝ V]
 
-/-- **Unique continuation for a Cauchy–Riemann differential inequality on `ℝ × ℝ`.** On a
-connected open set `Ω ⊆ ℝ × ℝ`, a `C¹` map `ξ` into a finite-dimensional real normed space with
-`‖∂ₛξ + J ∂ₜξ‖ ≤ M ‖ξ‖` near every zero of `ξ` in `Ω`, for a `C¹` field `J` of complex
-structures, `J(z)² = -1`, that vanishes on a nonempty open subset of `Ω` vanishes on `Ω`. -/
+/-- *Unique continuation for a Cauchy–Riemann differential inequality on
+$`\mathbb{R} \times \mathbb{R}`.* On a connected open set
+$`\Omega \subseteq \mathbb{R} \times \mathbb{R}`, a $`C^1` map {lean}`ξ` into a finite-dimensional
+real normed space with $`\|\partial_s \xi + J \partial_t \xi\| \le M \|\xi\|` near every zero of
+{lean}`ξ` in {lean}`Ω`, for a $`C^1` field {lean}`J` of complex structures, $`J(z)^2 = -1`, that
+vanishes on a nonempty open subset of {lean}`Ω` vanishes on {lean}`Ω`. -/
 theorem eqOn_zero_of_contDiffOn_of_eqOn_zero_of_norm_fderiv_le
     (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω) (hJ : ContDiffOn ℝ 1 J Ω)
     (hJJ : ∀ z ∈ Ω, J z ∘L J z = -ContinuousLinearMap.id ℝ V) (hξ : ContDiffOn ℝ 1 ξ Ω)
@@ -75,10 +84,12 @@ theorem eqOn_zero_of_contDiffOn_of_eqOn_zero_of_norm_fderiv_le
     ⟨e.symm z₁, by simpa using hz₁⟩ (preimage_mono hUΩ) fun w hw ↦ h₀ hw).cancel_right
     e.surjective.surjOn_preimage
 
-/-- **Isolated zeros for a Cauchy–Riemann differential inequality on `ℝ × ℝ`.** On a connected
-open set `Ω ⊆ ℝ × ℝ`, the zeros of a `C¹` map `ξ` into a finite-dimensional real normed space with
-`‖∂ₛξ + J ∂ₜξ‖ ≤ M ‖ξ‖` near every zero of `ξ` in `Ω`, for a `C¹` field `J` of complex
-structures, `J(z)² = -1`, that is not identically zero on `Ω` form a discrete subset of `Ω`. -/
+/-- *Isolated zeros for a Cauchy–Riemann differential inequality on
+$`\mathbb{R} \times \mathbb{R}`.* On a connected open set
+$`\Omega \subseteq \mathbb{R} \times \mathbb{R}`, the zeros of a $`C^1` map {lean}`ξ` into a
+finite-dimensional real normed space with $`\|\partial_s \xi + J \partial_t \xi\| \le M \|\xi\|`
+near every zero of {lean}`ξ` in {lean}`Ω`, for a $`C^1` field {lean}`J` of complex structures,
+$`J(z)^2 = -1`, that is not identically zero on {lean}`Ω` form a discrete subset of {lean}`Ω`. -/
 theorem setOf_ne_zero_mem_codiscreteWithin_of_contDiffOn_of_norm_fderiv_le
     (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω) (hJ : ContDiffOn ℝ 1 J Ω)
     (hJJ : ∀ z ∈ Ω, J z ∘L J z = -ContinuousLinearMap.id ℝ V) (hξ : ContDiffOn ℝ 1 ξ Ω)

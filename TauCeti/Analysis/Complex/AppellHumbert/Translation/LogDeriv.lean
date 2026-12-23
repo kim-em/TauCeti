@@ -10,11 +10,13 @@ public import Mathlib.Analysis.Calculus.LogDeriv
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.LogDeriv
 import Mathlib.Analysis.Calculus.Deriv.Linear
 
+set_option doc.verso true
+
 /-!
 # Logarithmic derivatives of twisted translates
 
-For functions on `ℂ`, the exponential factor in an Appell–Humbert twisted translation adds a
-constant to the shifted logarithmic derivative. Thus the derivative of the logarithmic derivative
+For functions on $`\mathbb{C}`, the exponential factor in an Appell–Humbert twisted translation adds
+a constant to the shifted logarithmic derivative. Thus the derivative of the logarithmic derivative
 is simply shifted, without normalizing the translate at the origin.
 -/
 
@@ -27,8 +29,8 @@ namespace TauCeti.AppellHumbertData
 
 variable {Λ : Submodule ℤ ℂ} (D : AppellHumbertData Λ) {f : ℂ → ℂ} {t z d : ℂ}
 
-/-- At a differentiability point with `f (z + t) ≠ 0`, a twisted translate shifts the
-logarithmic derivative and subtracts `D.form t 1` from it. -/
+/-- At a differentiability point with {lean}`f (z + t) ≠ 0`, a twisted translate shifts the
+logarithmic derivative and subtracts {lean}`D.form t 1` from it. -/
 theorem logDeriv_twistedTranslate (hf : DifferentiableAt ℂ f (z + t)) (h₀ : f (z + t) ≠ 0) :
     logDeriv (D.twistedTranslate t f) z = logDeriv f (z + t) - D.form t 1 := by
   have hlin : HasDerivAt (fun w : ℂ ↦ -(D.form t w + D.form t t / 2)) (-D.form t 1) z :=
@@ -44,7 +46,7 @@ theorem logDeriv_twistedTranslate (hf : DifferentiableAt ℂ f (z + t)) (h₀ : 
     neg_add_eq_sub]
 
 /-- The derivative of the logarithmic derivative is shifted by twisted translation, provided
-`f` is differentiable in a neighborhood of `z + t` and does not vanish at `z + t`. -/
+{lean}`f` is differentiable in a neighborhood of $`z + t` and does not vanish at $`z + t`. -/
 theorem hasDerivAt_logDeriv_twistedTranslate
     (hf : ∀ᶠ w in 𝓝 (z + t), DifferentiableAt ℂ f w) (h₀ : f (z + t) ≠ 0)
     (hd : HasDerivAt (logDeriv f) d (z + t)) :

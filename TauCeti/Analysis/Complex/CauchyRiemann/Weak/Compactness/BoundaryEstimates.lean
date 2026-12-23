@@ -15,11 +15,13 @@ import TauCeti.Analysis.InnerProductSpace.LinearIsometry
 import TauCeti.Analysis.Sobolev.Local.ChainRule.Bound.HalfDisc
 import TauCeti.Data.ENNReal.Holder
 
+set_option doc.verso true
+
 /-!
 # Uniform nonlinear Cauchy–Riemann estimates up to the real axis
 
-For finite `p > 2`, uniform `W^{1,p}` bounds and bounds on the data through order `k` give
-uniform `W^{k+1,p}` bounds on smaller sets up to the seam. The estimates apply to a family of
+For finite $`p > 2`, uniform $`W^{1,p}` bounds and bounds on the data through order $`k` give
+uniform $`W^{k+1,p}` bounds on smaller sets up to the seam. The estimates apply to a family of
 weak solutions for domain-dependent complex structures and inhomogeneous terms. The target
 seam is the fixed space of a linear isometric involution, with which the principal coefficient
 anticommutes at the seam.
@@ -32,7 +34,7 @@ filter, satisfy the hypotheses on a common open set.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4 (uniform estimates at a totally real boundary).
 -/
 
@@ -135,11 +137,12 @@ private theorem exists_eLpNormWkp_add_two_le_halfPlane {p : ℝ≥0} (hp : 2 < p
     (hCη _ W u hW hη huc hg' (fun z hz => hBη z (h₁ hz)) hM)
     (eLpNorm_le_eLpNormWkp.trans ((eLpNormWkp_mono_set h₂).trans hM))
 
-/-- **Uniform nonlinear estimates up to the real axis.** Let `Ω` be invariant under conjugation
-and let `U` have compact closure in `Ω`. For finite `p > 2`, one bound for the
-`W^{k+1,p}(U ∩ {0 ≤ im})` norm works for all weak solutions with `W¹,p` bound `M₀` and data
-derivatives of orders `0, …, k` bounded by `B` along their graphs. The solutions are fixed by
-`R` at the seam, where the principal coefficient anticommutes with `R`. -/
+/-- *Uniform nonlinear estimates up to the real axis.* Let {lean}`Ω` be invariant under conjugation
+and let {lean}`U` have compact closure in {lean}`Ω`. For finite $`p > 2`, one bound for the
+$`W^{k+1,p}(U \cap \{0 \le \operatorname{im}\})` norm works for all weak solutions with $`W^1,p`
+bound {lean}`M₀` and data derivatives of orders $`0, \ldots, k` bounded by {lean}`B` along their
+graphs. The solutions are fixed by {lean}`R` at the seam, where the principal coefficient
+anticommutes with {lean}`R`. -/
 theorem exists_eLpNormWkp_succ_le_of_isWeakCauchyRiemannOn_halfPlane
     {p : ℝ≥0} (hp : 2 < p) (k : ℕ) {Ω : Opens ℂ}
     (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) (R : V ≃ₗᵢ[ℝ] V) (hR : Involutive R) (B M₀ : ℝ≥0)
@@ -176,12 +179,13 @@ theorem exists_eLpNormWkp_succ_le_of_isWeakCauchyRiemannOn_halfPlane
         (fun z hz i hi => hBJ z hz i (hi.trans (Nat.le_succ m)))
         (fun z hz i hi => hBη z hz i (hi.trans (Nat.le_succ m))) hJ2 hu huR hJR hBase)
 
-/-- **Uniform estimates on a closed half-ball.** Let `r < radius`, let the centre `x` lie on
-the real axis, and let `2 < p < ∞`. One `W^{ℓ,p}` bound on `closedBall x r ∩ {0 ≤ im}` holds for
-all weak solutions on `ball x radius ∩ {0 ≤ im}` with `W^{1,p}` bound `M₀` and data derivatives
-of orders `0, …, ℓ - 1` bounded by `B` along their graphs, and every such solution is in
-`W^{ℓ,p}_loc` on the closed half-ball. The solutions are fixed by `R` at the seam, where the
-principal coefficient anticommutes with `R`. -/
+/-- *Uniform estimates on a closed half-ball.* Let {lean}`r < radius`, let the centre {lean}`x` lie
+on the real axis, and let $`2 < p < \infty`. One $`W^{\mathcal{l},p}` bound on
+{lean}`closedBall (x : ℂ) r ∩ {z : ℂ | 0 ≤ z.im}` holds for all weak solutions on
+{lean}`ball (x : ℂ) radius ∩ {z : ℂ | 0 ≤ z.im}` with $`W^{1,p}` bound {lean}`M₀` and data
+derivatives of orders $`0, \ldots, \mathcal{l} - 1` bounded by {lean}`B` along their graphs, and
+every such solution is in $`W^{\ell,p}_{\mathrm{loc}}` on the closed half-ball. The solutions are
+fixed by {lean}`R` at the seam, where the principal coefficient anticommutes with {lean}`R`. -/
 theorem exists_eLpNormWkp_le_of_isWeakCauchyRiemannOn_closedHalfBall
     {p : ℝ≥0∞} (hp : 2 < p) (hpfin : p ≠ ⊤) (ℓ : ℕ)
     (x : ℝ) {radius r : ℝ} (hr : r < radius) (R : V ≃ₗᵢ[ℝ] V) (hR : Involutive R)
@@ -220,12 +224,13 @@ theorem exists_eLpNormWkp_le_of_isWeakCauchyRiemannOn_closedHalfBall
   have h := (eLpNormWkp_mono_order (show ℓ ≤ ℓ - 1 + 1 by omega)).trans hn
   exact ⟨memWkpLoc_of_eLpNormWkp_ne_top (ne_top_of_le_ne_top ENNReal.coe_ne_top h), h⟩
 
-/-- **Uniform estimates near a seam point, along a filter.** Let `T` be open, `x` a real point
-of `T` and `2 < p < ∞`. Let `(J i, η i, u i)` be a family that, eventually along `l`, consists
-of weak solutions on `T ∩ {0 ≤ im}` with `W^{1,p}` bound `M₀`, data derivatives of orders
-`0, …, ℓ - 1` bounded by `B` along their graphs in open sets `W i`, and the seam conditions for
-`R`. Then some closed ball `closedBall x r ⊆ T` with `r > 0` carries one `W^{ℓ,p}` bound on its
-upper half, eventually along `l`. -/
+/-- *Uniform estimates near a seam point, along a filter.* Let {lean}`T` be open, {lean}`x` a real
+point of {lean}`T` and $`2 < p < \infty`. Let $`(J i, \eta i, u i)` be a family that, eventually
+along {lean}`l`, consists of weak solutions on {lean}`T ∩ {z : ℂ | 0 ≤ z.im}` with $`W^{1,p}` bound
+{lean}`M₀`, data derivatives of orders $`0, \ldots, \mathcal{l} - 1` bounded by {lean}`B` along
+their graphs in open sets $`W(i)`, and the seam conditions for {lean}`R`. Then some closed ball
+$`\operatorname{closedBall}(x, r) \subseteq T` with $`r > 0` carries one $`W^{\mathcal{l},p}` bound
+on its upper half, eventually along {lean}`l`. -/
 theorem exists_pos_eventually_eLpNormWkp_le_of_isWeakCauchyRiemannOn_closedHalfBall
     {p : ℝ≥0∞} (hp : 2 < p) (hpfin : p ≠ ⊤) (ℓ : ℕ)
     {T : Set ℂ} (hT : IsOpen T) {x : ℝ} (hx : (x : ℂ) ∈ T)

@@ -6,24 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Complex.Conformal.Reflection.Principle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schwarz reflection principle across an affine line
 
-This file transports the real-axis Schwarz reflection principle through complex affine charts.
-For a base point `p` and a nonzero direction `a`, the chart `w ↦ p + a * w` carries the real
-axis to the affine line through `p` in direction `a`. Applying such a chart in both source and
-target gives the explicit extension `lineSchwarzReflection`.
+This file transports the real-axis Schwarz reflection principle through complex affine charts. For a
+base point $`p` and a nonzero direction $`a`, the chart $`w \mapsto p + a \cdot w` carries the real
+axis to the affine line through $`p` in direction $`a`. Applying such a chart in both source and
+target gives the explicit extension
+{forward (full := TauCeti.lineSchwarzReflection)}`lineSchwarzReflection`.
 
-The main theorem, `differentiableOn_lineSchwarzReflection_of_symmetric`, proves that this
-extension is holomorphic on a domain invariant under reflection in the source line. The hypotheses
-say that the original branch is continuous and holomorphic on one side of the line and maps its
-boundary values into the target line. The accompanying branch and symmetry lemmas characterize
-the extension without requiring consumers to unfold its definition.
+The main theorem,
+{forward (full := TauCeti.differentiableOn_lineSchwarzReflection_of_symmetric)}`differentiableOn_lineSchwarzReflection_of_symmetric`,
+proves that this extension is holomorphic on a domain invariant under reflection in the source line.
+The hypotheses say that the original branch is continuous and holomorphic on one side of the line
+and maps its boundary values into the target line. The accompanying branch and symmetry lemmas
+characterize the extension without requiring consumers to unfold its definition.
 
 This is the straight-arc case of Schwarz reflection across an analytic arc; the circle case is
-`Reflection/Circle/Principle.lean`. The construction follows the
-standard affine reduction to the real-axis principle; see Ahlfors, *Complex Analysis*,
+{module -checked}`TauCeti.Analysis.Complex.Conformal.Reflection.Circle.Principle`. The construction
+follows the standard affine reduction to the real-axis principle; see Ahlfors, _Complex Analysis_,
 Chapters 4--6.
 -/
 
@@ -36,13 +41,12 @@ open scoped ComplexConjugate
 
 /-- The explicit Schwarz-reflection extension across affine source and target lines.
 
-The source line has base point `p` and direction `a`, while the target line has base point `q`
-and direction `b`. In affine coordinates, this is exactly the real-axis extension:
-`q + b * schwarzReflection (w ↦ (f (p + a * w) - q) / b) ((z - p) / a)`.
-The definition is total. Agreement with the original branch needs `a ≠ 0` and `b ≠ 0`, while
-holomorphy needs neither: for `a = 0` or `b = 0` the function is constant.  The reflection
-symmetry only needs `a ≠ 0`: for `b = 0` the function is the constant `q`, and the symmetry reads
-`q = q`. -/
+The source line has base point {lean}`p` and direction {lean}`a`, while the target line has base
+point {lean}`q` and direction {lean}`b`. In affine coordinates, this is exactly the real-axis
+extension: {lean}`q + b * schwarzReflection (fun w => (f (p + a * w) - q) / b) ((z - p) / a)`. The definition
+is total. Agreement with the original branch needs $`a \ne 0` and $`b \ne 0`, while holomorphy needs
+neither: for $`a = 0` or $`b = 0` the function is constant. The reflection symmetry only needs
+$`a \ne 0`: for $`b = 0` the function is the constant {lean}`q`, and the symmetry reads $`q = q`. -/
 noncomputable def lineSchwarzReflection (p a q b : ℂ) (f : ℂ → ℂ) (z : ℂ) : ℂ :=
   q + b * schwarzReflection (fun w => (f (p + a * w) - q) / b) ((z - p) / a)
 
@@ -53,14 +57,15 @@ theorem lineSchwarzReflection_def (p a q b : ℂ) (f : ℂ → ℂ) (z : ℂ) :
   by rw [lineSchwarzReflection]
 
 /-- With a zero source direction the affine-line Schwarz reflection is the constant
-`q + b * ((f p - q) / b)`, which is `f p` when `b ≠ 0` and `q` when `b = 0`. -/
+{lean}`q + b * ((f p - q) / b)`, which is {lean}`f p` when $`b \ne 0` and {lean}`q` when $`b = 0`.
+-/
 @[simp]
 theorem lineSchwarzReflection_zero_source_direction (p q b : ℂ) (f : ℂ → ℂ) :
     lineSchwarzReflection p 0 q b f = fun _ => q + b * ((f p - q) / b) := by
   funext z
   simp [lineSchwarzReflection_def]
 
-/-- With a zero target direction the affine-line Schwarz reflection is the constant `q`. -/
+/-- With a zero target direction the affine-line Schwarz reflection is the constant {lean}`q`. -/
 @[simp]
 theorem lineSchwarzReflection_zero_target_direction (p a q : ℂ) (f : ℂ → ℂ) :
     lineSchwarzReflection p a q 0 f = fun _ => q := by
@@ -98,11 +103,12 @@ private lemma affineChart_left_inv {p a : ℂ} (ha : a ≠ 0) (z : ℂ) :
 private lemma affineChart_right_inv {p a : ℂ} (ha : a ≠ 0) (w : ℂ) : (p + a * w - p) / a = w := by
   rw [add_sub_cancel_left, mul_div_cancel_left₀ _ ha]
 
-/-- **The affine chart carries a pulled-back imaginary-coordinate cut to the original one.** For
-any predicate `P` on the imaginary part, the chart `w ↦ p + a·w` maps `φ⁻¹(Ω)` cut by `P ∘ im`
-into `Ω` cut by `P` on the *rotated* imaginary part `((z - p)/a).im`. Taking `P` to be `0 ≤ ·`
-and `0 < ·` gives the closed and open half-planes, which is how the continuity and holomorphy
-transports below use it; the statement itself constrains `P` no further. -/
+/-- *The affine chart carries a pulled-back imaginary-coordinate cut to the original one.* For any
+predicate {lean}`P` on the imaginary part, the chart $`w \mapsto p + a\cdot w` maps
+$`\varphi^{-1}(\Omega)` cut by $`P \circ im` into {lean}`Ω` cut by {lean}`P` on the _rotated_
+imaginary part {lean}`fun z : ℂ => ((z - p)/a).im`. Taking {lean}`P` to be $`0 \le \cdot` and $`0 < \cdot` gives the
+closed and open half-planes, which is how the continuity and holomorphy transports below use it; the
+statement itself constrains {lean}`P` no further. -/
 private lemma mapsTo_affineChart_inter_im {p a : ℂ} (ha : a ≠ 0) {Ω : Set ℂ} {P : ℝ → Prop} :
     MapsTo (fun w : ℂ => p + a * w)
       ((fun w : ℂ => p + a * w) ⁻¹' Ω ∩ {w : ℂ | P w.im})
@@ -110,19 +116,19 @@ private lemma mapsTo_affineChart_inter_im {p a : ℂ} (ha : a ≠ 0) {Ω : Set �
   refine (Set.mapsTo_preimage _ Ω).inter_inter fun w hw => ?_
   simpa only [Set.mem_ofPred_eq, affineChart_right_inv ha] using hw
 
-/-- **The chart pullback of a line-symmetric domain is conjugation-symmetric.** If `Ω` is carried
-into itself by reflection in the line `p + a·ℝ`, then its pullback along `w ↦ p + a·w` is carried
-into itself by ordinary complex conjugation — which is what the half-plane reflection theorem asks
-for. -/
+/-- *The chart pullback of a line-symmetric domain is conjugation-symmetric.* If {lean}`Ω` is
+carried into itself by reflection in the line $`p + a\cdot\mathbb{R}`, then its pullback along
+$`w \mapsto p + a\cdot w` is carried into itself by ordinary complex conjugation — which is what the
+half-plane reflection theorem asks for. -/
 private lemma mapsTo_conj_affineChart_preimage {p a : ℂ} (ha : a ≠ 0) {Ω : Set ℂ}
     (hΩ : MapsTo (fun z => p + a * (starRingEnd ℂ) ((z - p) / a)) Ω Ω) :
     MapsTo (starRingEnd ℂ) ((fun w : ℂ => p + a * w) ⁻¹' Ω)
       ((fun w : ℂ => p + a * w) ⁻¹' Ω) := fun _ hw => by
   simpa only [Set.mem_preimage, affineChart_right_inv ha] using hΩ hw
 
-/-- **Continuity transports along the chart.** Reading `f` in the source coordinate `w ↦ p + a·w`
-and normalizing its values by `(· - q) / b` turns continuity on the closed positive side of the line
-into continuity on the closed upper half-plane. -/
+/-- *Continuity transports along the chart.* Reading {lean}`f` in the source coordinate
+$`w \mapsto p + a\cdot w` and normalizing its values by $`(\cdot - q) / b` turns continuity on the
+closed positive side of the line into continuity on the closed upper half-plane. -/
 private lemma continuousOn_targetChart_comp_affineChart {p a q b : ℂ} (ha : a ≠ 0) {Ω : Set ℂ}
     {f : ℂ → ℂ} (hcont : ContinuousOn f (Ω ∩ {z : ℂ | 0 ≤ ((z - p) / a).im})) :
     ContinuousOn (fun w : ℂ => (f (p + a * w) - q) / b)
@@ -132,8 +138,8 @@ private lemma continuousOn_targetChart_comp_affineChart {p a q b : ℂ} (ha : a 
     hcont.comp (by fun_prop) (mapsTo_affineChart_inter_im ha)
   simpa [Function.comp_apply] using hfcomp.sub continuousOn_const |>.div_const b
 
-/-- **Holomorphy transports along the chart**, the open-side companion of
-`continuousOn_targetChart_comp_affineChart`. -/
+/-- *Holomorphy transports along the chart*, the open-side companion of
+{name}`continuousOn_targetChart_comp_affineChart`. -/
 private lemma differentiableOn_targetChart_comp_affineChart {p a q b : ℂ} (ha : a ≠ 0) {Ω : Set ℂ}
     {f : ℂ → ℂ} (hholo : DifferentiableOn ℂ f (Ω ∩ {z : ℂ | 0 < ((z - p) / a).im})) :
     DifferentiableOn ℂ (fun w : ℂ => (f (p + a * w) - q) / b)
@@ -144,28 +150,29 @@ private lemma differentiableOn_targetChart_comp_affineChart {p a q b : ℂ} (ha 
       (mapsTo_affineChart_inter_im ha)
   simpa only [Function.comp_apply] using hfcomp.sub_const q |>.div_const b
 
-/-- **The boundary condition transports to the real axis.** In the source coordinate the line
-`p + a·ℝ` is the real axis, so the hypothesis that the normalized values `(f z - q) / b` are real on
-the line becomes the hypothesis that the transported function is real on the reals. For `b ≠ 0` that
-says `f` maps the source line into the target line `q + b·ℝ`; at `b = 0` the normalization is
-identically `0`, so both conditions are vacuous. -/
+/-- *The boundary condition transports to the real axis.* In the source coordinate the line
+$`p + a\cdot\mathbb{R}` is the real axis, so the hypothesis that the normalized values
+{lean}`fun z => (f z - q) / b` are real on the line becomes the hypothesis that the transported function is real on
+the reals. For $`b \ne 0` that says {lean}`f` maps the source line into the target line
+$`q + b\cdot\mathbb{R}`; at $`b = 0` the normalization is identically $`0`, so both conditions are
+vacuous. -/
 private lemma im_targetChart_comp_affineChart_eq_zero {p a q b : ℂ} (ha : a ≠ 0) {Ω : Set ℂ}
     {f : ℂ → ℂ} (hline : ∀ z ∈ Ω, ((z - p) / a).im = 0 → ((f z - q) / b).im = 0) :
     ∀ w ∈ (fun w : ℂ => p + a * w) ⁻¹' Ω, w.im = 0 →
       ((fun w : ℂ => (f (p + a * w) - q) / b) w).im = 0 := fun w hw hwim =>
   hline (p + a * w) hw (by rw [affineChart_right_inv ha]; exact hwim)
 
-/-- **Schwarz reflection principle across an affine line, holomorphy form.** Let the source line
-be `p + a * ℝ`. Suppose an open domain `Ω` is invariant under reflection in this
-line. If `f` is continuous on the closed positive side, holomorphic on the open positive side,
-and its boundary values have real target coordinate, then `lineSchwarzReflection p a q b f` is
-holomorphic throughout `Ω`.
+/-- *Schwarz reflection principle across an affine line, holomorphy form.* Let the source line
+be $`p + a \cdot \mathbb{R}`. Suppose an open domain {lean}`Ω` is invariant under reflection in this
+line. If {lean}`f` is continuous on the closed positive side, holomorphic on the open positive side,
+and its boundary values have real target coordinate, then {lean}`lineSchwarzReflection p a q b f` is
+holomorphic throughout {lean}`Ω`.
 
-The side and boundary conditions are expressed in the affine coordinates `(z - p) / a` and
-`(f z - q) / b`. Neither direction need be nonzero for holomorphy: when `a = 0` the conclusion is
-the constant `q + b * ((f p - q) / b)`, and when `b = 0` it is the constant `q`. The packaged
-reflection theorem below assumes `a ≠ 0` and `b ≠ 0` to obtain branch agreement and target-line
-symmetry. -/
+The side and boundary conditions are expressed in the affine coordinates $`(z - p) / a` and
+{lean}`fun z => (f z - q) / b`. Neither direction need be nonzero for holomorphy: when $`a = 0` the conclusion is
+the constant {lean}`q + b * ((f p - q) / b)`, and when $`b = 0` it is the constant {lean}`q`. The
+packaged reflection theorem below assumes $`a \ne 0` and $`b \ne 0` to obtain branch agreement and
+target-line symmetry. -/
 theorem differentiableOn_lineSchwarzReflection_of_symmetric {Ω : Set ℂ} {p a q b : ℂ} {f : ℂ → ℂ}
     (hΩopen : IsOpen Ω)
     (hΩ : MapsTo (fun z => p + a * (starRingEnd ℂ) ((z - p) / a)) Ω Ω)
@@ -195,11 +202,12 @@ theorem differentiableOn_lineSchwarzReflection_of_symmetric {Ω : Set ℂ} {p a 
   exact ((differentiableOn_const q).add ((differentiableOn_const b).mul hcomp)).congr
     fun z _ => lineSchwarzReflection_def p a q b f z
 
-/-- Affine-line Schwarz reflection intertwines reflection in the source line with reflection in
-the target line at the point `z`. For `b ≠ 0` the target map is a genuine reflection, and the
-pointwise hypothesis `hline` requires `f z` to lie on the target line when `z` lies on the source
-line; it holds vacuously when `z` is off the source line. For `b = 0` the extension is the
-constant `q`, `hline` holds automatically, and the statement degenerates to `q = q`. -/
+/-- Affine-line Schwarz reflection intertwines reflection in the source line with reflection in the
+target line at the point {lean}`z`. For $`b \ne 0` the target map is a genuine reflection, and the
+pointwise hypothesis {lean}`hline` requires {lean}`f z` to lie on the target line when {lean}`z`
+lies on the source line; it holds vacuously when {lean}`z` is off the source line. For $`b = 0` the
+extension is the constant {lean}`q`, {lean}`hline` holds automatically, and the statement
+degenerates to $`q = q`. -/
 theorem lineSchwarzReflection_sourceReflection {p a q b : ℂ} {f : ℂ → ℂ}
     (ha : a ≠ 0) {z : ℂ} (hline : ((z - p) / a).im = 0 → ((f z - q) / b).im = 0) :
     lineSchwarzReflection p a q b f
@@ -217,11 +225,11 @@ theorem lineSchwarzReflection_sourceReflection {p a q b : ℂ} {f : ℂ → ℂ}
   rw [schwarzReflection_conj _ hgline]
   rw [add_sub_cancel_left, mul_div_cancel_left₀ _ hb]
 
-/-- **Schwarz reflection principle across affine source and target lines, packaged form.**
-Under the hypotheses of `differentiableOn_lineSchwarzReflection_of_symmetric`, with both line
-directions nonzero, there is a holomorphic extension which agrees with `f` on the closed positive
-side and intertwines reflection in the source and target lines. The witness is the explicit
-function `lineSchwarzReflection p a q b f`. -/
+/-- *Schwarz reflection principle across affine source and target lines, packaged form.* Under the
+hypotheses of {name}`differentiableOn_lineSchwarzReflection_of_symmetric`, with both line directions
+nonzero, there is a holomorphic extension which agrees with {lean}`f` on the closed positive side
+and intertwines reflection in the source and target lines. The witness is the explicit function
+{lean}`lineSchwarzReflection p a q b f`. -/
 theorem exists_differentiableOn_eqOn_lineReflection_of_symmetric
     {Ω : Set ℂ} {p a q b : ℂ} {f : ℂ → ℂ} (ha : a ≠ 0) (hb : b ≠ 0) (hΩopen : IsOpen Ω)
     (hΩ : MapsTo (fun z => p + a * (starRingEnd ℂ) ((z - p) / a)) Ω Ω)

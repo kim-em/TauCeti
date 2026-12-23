@@ -10,10 +10,12 @@ public import Mathlib.Analysis.Calculus.LogDerivUniformlyOn
 public import Mathlib.Topology.Algebra.InfiniteSum.TsumUniformlyOn
 import TauCeti.Topology.Algebra.InfiniteSum.UniformOn
 
+set_option doc.verso true
+
 /-!
 # Paired logarithmic derivatives of genus-one products
 
-The logarithmic derivative of `E₁(a z)` is `-a² z / (1 - a z)`. This cancels the
+The logarithmic derivative of $`E_1(a z)` is $`-a^2 z / (1 - a z)`. This cancels the
 linear contribution, so weighted square summability of the slopes gives absolute
 convergence and uniform convergence on compact sets of the paired rational series.
 Off the product's roots, the sum equals its logarithmic derivative.
@@ -24,7 +26,7 @@ asserted only where the product is nonzero. Finite singular terms do not affect 
 
 ## References
 
-* H. Davenport, *Multiplicative Number Theory*, 3rd ed., Chapter 11.
+* H. Davenport, _Multiplicative Number Theory_, 3rd ed., Chapter 11.
 -/
 
 public section

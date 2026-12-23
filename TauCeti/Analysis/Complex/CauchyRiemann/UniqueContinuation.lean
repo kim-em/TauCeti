@@ -10,55 +10,65 @@ public import Mathlib.Topology.DiscreteSubset
 public import TauCeti.Analysis.Analytic.Order
 public import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unique continuation from a similarity factorization
 
-The vector similarity principle (McDuff–Salamon, Theorem 2.3.5) writes a solution `ξ` of a linear
-Cauchy–Riemann equation near each of its zeros `z₀` as `ξ = Φ σ`, with `Φ` a continuous family of
-invertible real-linear maps and `σ` holomorphic. This file derives the consequences of that
-factorization shape alone, without reference to the equation: `TauCeti.HasSimilarityFactorizationAt
-ξ z₀` asks for such `Φ` and `σ` near `z₀`, with `Φ` continuous at `z₀` and invertible there and `σ`
-complex analytic at `z₀`.
+The vector similarity principle (McDuff–Salamon, Theorem 2.3.5) writes a solution $`\xi` of a linear
+Cauchy–Riemann equation near each of its zeros $`z_0` as $`\xi = \Phi \sigma`, with $`\Phi` a
+continuous family of invertible real-linear maps and $`\sigma` holomorphic. This file derives the
+consequences of that factorization shape alone, without reference to the equation:
+{forward_lean}`TauCeti.HasSimilarityFactorizationAt ξ z₀` asks for such $`\Phi` and $`\sigma` near
+$`z_0`, with $`\Phi` continuous at $`z_0` and invertible there and $`\sigma` complex analytic at
+$`z_0`.
 
-Since `Φ` is invertible near `z₀` with locally bounded inverse, `‖ξ‖` and `‖σ‖` are comparable
-near `z₀` (`TauCeti.isTheta_clm_apply_of_isUnit`, in `TauCeti.Analysis.Normed.Operator.Basic`),
-so `ξ` inherits from `σ` the zero structure of a holomorphic function. For a continuous `ξ` on an
-open preconnected `Ω ⊆ ℂ` that admits a factorization at every zero in `Ω`:
+Since $`\Phi` is invertible near $`z_0` with locally bounded inverse, $`\|\xi\|` and $`\|\sigma\|`
+are comparable near $`z_0` ({name}`TauCeti.isTheta_clm_apply_of_isUnit`, in
+{module}`TauCeti.Analysis.Normed.Operator.Basic`), so $`\xi` inherits from $`\sigma` the zero
+structure of a holomorphic function. For a continuous $`\xi` on an open preconnected
+$`\Omega \subseteq \mathbb{C}` that admits a factorization at every zero in $`\Omega`:
 
-* a solution vanishing on a nonempty open subset of `Ω`, or near one point, vanishes on `Ω`
-  (`TauCeti.eqOn_zero_of_hasSimilarityFactorizationAt_of_eqOn_zero`,
-  `TauCeti.eqOn_zero_of_hasSimilarityFactorizationAt_of_eventually_eq_zero`);
-* a solution vanishing to infinite order at one point, `ξ = O(‖z - z₀‖ⁿ)` for every `n`, vanishes
-  on `Ω` (`TauCeti.eqOn_zero_of_hasSimilarityFactorizationAt_of_forall_isBigO`);
-* otherwise the zeros are isolated (`TauCeti.eventually_ne_zero_of_hasSimilarityFactorizationAt`,
-  `TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_hasSimilarityFactorizationAt`) and each zero
-  `z₀` has a finite positive order `m`, the analytic order of `σ` at `z₀` for any factorization,
-  characterized by `‖ξ z‖ ≍ ‖z - z₀‖ ^ m`
-  (`TauCeti.exists_analyticOrderAt_eq_of_hasSimilarityFactorizationAt`). That the order does not
-  depend on the factorization is `TauCeti.analyticOrderAt_eq_of_eventually_eq_clm_apply`.
+* a solution vanishing on a nonempty open subset of $`\Omega`, or near one point, vanishes on
+  $`\Omega` ({forward}`TauCeti.eqOn_zero_of_hasSimilarityFactorizationAt_of_eqOn_zero`,
+  {forward}`TauCeti.eqOn_zero_of_hasSimilarityFactorizationAt_of_eventually_eq_zero`);
+* a solution vanishing to infinite order at one point, $`\xi = O(\|z - z_0\|^n)` for every $`n`,
+  vanishes on $`\Omega`
+  ({forward}`TauCeti.eqOn_zero_of_hasSimilarityFactorizationAt_of_forall_isBigO`);
+* otherwise the zeros are isolated
+  ({forward}`TauCeti.eventually_ne_zero_of_hasSimilarityFactorizationAt`,
+  {forward}`TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_hasSimilarityFactorizationAt`) and each
+  zero $`z_0` has a finite positive order $`m`, the analytic order of $`\sigma` at $`z_0` for any
+  factorization, characterized by $`\|\xi(z)\| \asymp \|z - z_0\|^m`
+  ({forward}`TauCeti.exists_analyticOrderAt_eq_of_hasSimilarityFactorizationAt`). That the order
+  does not depend on the factorization is
+  {forward}`TauCeti.analyticOrderAt_eq_of_eventually_eq_clm_apply`.
 
-When the family `Ψ` is complex-linear, the factorization `η = Ψ σ` determines a leading term:
-either `η` vanishes near `z₀`, or `η z = (z - z₀) ^ m • c + o(‖z - z₀‖ ^ m)` with `c ≠ 0`, where `c`
-is `Ψ z₀` applied to the leading coefficient of `σ`. Here `Ψ z₀` need only be injective
-(`TauCeti.eventually_eq_zero_or_exists_isLittleO_sub_pow_smul_of_eventually_eq_clm_apply`).
+When the family $`\Psi` is complex-linear, the factorization $`\eta = \Psi \sigma` determines a
+leading term: either $`\eta` vanishes near $`z_0`, or
+$`\eta z = (z - z_0)^m \cdot c + o(\|z - z_0\|^m)` with $`c \ne 0`, where $`c` is $`\Psi z_0`
+applied to the leading coefficient of $`\sigma`. Here $`\Psi z_0` need only be injective
+({forward}`TauCeti.eventually_eq_zero_or_exists_isLittleO_sub_pow_smul_of_eventually_eq_clm_apply`).
 
-A scalar power factorization `f w = (w - z₀) ^ m * v w` at a zero `z₀`, with `v` continuous and
-nonzero at `z₀`, is itself a similarity factorization with `Φ = v • id` and `σ = (· - z₀) ^ m`
-(`TauCeti.hasSimilarityFactorizationAt_of_eventually_eq_pow_mul`). Then `m` is positive
-(`TauCeti.pos_of_eventually_eq_pow_mul`), `‖f w‖ ≍ ‖w - z₀‖ ^ m`
-(`TauCeti.isTheta_pow_of_eventually_eq_pow_mul`), and `m` is the analytic order of the holomorphic
-factor of every factorization of `f` at `z₀`
-(`TauCeti.analyticOrderAt_eq_of_eventually_eq_pow_mul`); the last two hold without assuming
-`f z₀ = 0`.
+A scalar power factorization $`f(w) = (w - z_0)^m v(w)` at a zero $`z_0`, with $`v` continuous and
+nonzero at $`z_0`, is itself a similarity factorization with $`\Phi = v \cdot id` and
+$`\sigma = (\cdot - z_0)^m`
+({forward}`TauCeti.hasSimilarityFactorizationAt_of_eventually_eq_pow_mul`). Then $`m` is positive
+({forward}`TauCeti.pos_of_eventually_eq_pow_mul`), $`\|f(w)\| \asymp \|w - z_0\|^m`
+({forward}`TauCeti.isTheta_pow_of_eventually_eq_pow_mul`), and $`m` is the analytic order of the
+holomorphic factor of every factorization of $`f` at $`z_0`
+({forward}`TauCeti.analyticOrderAt_eq_of_eventually_eq_pow_mul`); the last two hold without assuming
+$`f z_0 = 0`.
 
 For example, a continuous invertible family preserves quadratic vanishing:
-`TauCeti.isTheta_clm_apply_sq_smul` shows that `Φ z (z ^ 2 • v)` has an isolated zero of order
-`2` at `0` for every `Φ` continuous and invertible at `0` and `v ≠ 0`.
+{forward}`TauCeti.isTheta_clm_apply_sq_smul` shows that $`\Phi z (z^2 \cdot v)` has an isolated zero
+of order $`2` at $`0` for every $`\Phi` continuous and invertible at $`0` and $`v \ne 0`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 2.3.
 -/
 
@@ -73,9 +83,10 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [CompleteSpace V
 
 section Local
 
-/-- `ξ` factors near `z₀` as `Φ σ`, with `Φ` a family of real-linear maps continuous at `z₀`
-and invertible there, and `σ` complex analytic at `z₀`. This is the local shape in which the
-vector similarity principle presents a solution of a linear Cauchy–Riemann equation near a zero.
+/-- {lean}`ξ` factors near {lean}`z₀` as $`\Phi \sigma`, with $`\Phi` a family of real-linear maps
+continuous at {lean}`z₀` and invertible there, and $`\sigma` complex analytic at {lean}`z₀`. This is
+the local shape in which the vector similarity principle presents a solution of a linear
+Cauchy–Riemann equation near a zero.
 -/
 def HasSimilarityFactorizationAt (ξ : ℂ → V) (z₀ : ℂ) : Prop :=
   ∃ (Φ : ℂ → V →L[ℝ] V) (σ : ℂ → V), ContinuousAt Φ z₀ ∧ IsUnit (Φ z₀) ∧
@@ -88,8 +99,9 @@ theorem hasSimilarityFactorizationAt_iff : HasSimilarityFactorizationAt ξ z₀ 
       AnalyticAt ℂ σ z₀ ∧ ∀ᶠ z in 𝓝 z₀, ξ z = Φ z (σ z) :=
   Iff.rfl
 
-/-- The disc form of the factorization: `ξ = Φ σ` on a disc about `z₀`, with `Φ` continuous on
-the disc and invertible at `z₀`, and `σ` complex differentiable on the disc. -/
+/-- The disc form of the factorization: $`\xi = \Phi \sigma` on a disc about {lean}`z₀`, with
+{lean}`Φ` continuous on the disc and invertible at {lean}`z₀`, and {lean}`σ` complex differentiable
+on the disc. -/
 theorem HasSimilarityFactorizationAt.of_eqOn_ball {r : ℝ} (hr : 0 < r)
     (hΦ : ContinuousOn Φ (ball z₀ r)) (hΦ₀ : IsUnit (Φ z₀)) (hσ : DifferentiableOn ℂ σ (ball z₀ r))
     (hξ : EqOn ξ (fun z ↦ Φ z (σ z)) (ball z₀ r)) : HasSimilarityFactorizationAt ξ z₀ :=
@@ -97,9 +109,9 @@ theorem HasSimilarityFactorizationAt.of_eqOn_ball {r : ℝ} (hr : 0 < r)
     hσ.analyticAt (ball_mem_nhds z₀ hr), eventually_of_mem (ball_mem_nhds z₀ hr) hξ⟩
 
 omit [CompleteSpace V] in
-/-- A family of real-linear maps continuous at `z₀` and invertible there carries a factorization of
-`η` at `z₀` to one of `z ↦ Φ z (η z)`. This reduces factorizations for a variable complex
-structure to the standard one. -/
+/-- A family of real-linear maps continuous at {lean}`z₀` and invertible there carries a
+factorization of {lean}`η` at {lean}`z₀` to one of {lean}`fun z ↦ Φ z (η z)`. This reduces
+factorizations for a variable complex structure to the standard one. -/
 theorem HasSimilarityFactorizationAt.clm_apply {η : ℂ → V} (h : HasSimilarityFactorizationAt η z₀)
     (hΦ : ContinuousAt Φ z₀) (hΦ₀ : IsUnit (Φ z₀)) :
     HasSimilarityFactorizationAt (fun z ↦ Φ z (η z)) z₀ := by
@@ -108,19 +120,20 @@ theorem HasSimilarityFactorizationAt.clm_apply {η : ℂ → V} (h : HasSimilari
     hη.mono fun z hz ↦ by simp [hz]⟩
 
 omit [CompleteSpace V] in
-/-- A function analytic at `z₀` factors there with `Φ = 1`. -/
+/-- A function analytic at {lean}`z₀` factors there with $`\Phi = 1`. -/
 theorem _root_.AnalyticAt.hasSimilarityFactorizationAt (hξ : AnalyticAt ℂ ξ z₀) :
     HasSimilarityFactorizationAt ξ z₀ :=
   ⟨fun _ ↦ 1, ξ, continuousAt_const, isUnit_one, hξ, by simp⟩
 
-/-- A function factoring near `z₀` as `Φ σ`, with `Φ` continuous and invertible at `z₀`, is
-comparable in size to `σ` near `z₀`. -/
+/-- A function factoring near {lean}`z₀` as $`\Phi \sigma`, with {lean}`Φ` continuous and invertible
+at {lean}`z₀`, is comparable in size to {lean}`σ` near {lean}`z₀`. -/
 theorem isTheta_of_eventually_eq_clm_apply (hΦ : ContinuousAt Φ z₀) (hΦ₀ : IsUnit (Φ z₀))
     (hξ : ∀ᶠ z in 𝓝 z₀, ξ z = Φ z (σ z)) : ξ =Θ[𝓝 z₀] σ :=
   EventuallyEq.trans_isTheta hξ (isTheta_clm_apply_of_isUnit hΦ hΦ₀)
 
-/-- For a factorization `ξ = Φ σ` near `z₀`, the analytic order of `σ` at `z₀` is `n` exactly when
-`‖ξ z‖` is comparable to `‖z - z₀‖ ^ n` near `z₀`. -/
+/-- For a factorization $`\xi = \Phi \sigma` near {lean}`z₀`, the analytic order of {lean}`σ` at
+{lean}`z₀` is {lean}`n` exactly when $`\|\xi z\|` is comparable to $`\|z - z_0\|^n` near {lean}`z₀`.
+-/
 theorem analyticOrderAt_eq_natCast_iff_isTheta_of_eventually_eq_clm_apply
     (hΦ : ContinuousAt Φ z₀) (hΦ₀ : IsUnit (Φ z₀)) (hσ : AnalyticAt ℂ σ z₀)
     (hξ : ∀ᶠ z in 𝓝 z₀, ξ z = Φ z (σ z)) {n : ℕ} :
@@ -129,8 +142,8 @@ theorem analyticOrderAt_eq_natCast_iff_isTheta_of_eventually_eq_clm_apply
   rw [hσ.analyticOrderAt_eq_natCast_iff_isTheta]
   exact ⟨h.trans, h.symm.trans⟩
 
-/-- For a factorization `ξ = Φ σ` near `z₀`, the analytic order of `σ` at `z₀` is infinite exactly
-when `ξ` vanishes near `z₀`. -/
+/-- For a factorization $`\xi = \Phi \sigma` near {lean}`z₀`, the analytic order of {lean}`σ` at
+{lean}`z₀` is infinite exactly when {lean}`ξ` vanishes near {lean}`z₀`. -/
 theorem analyticOrderAt_eq_top_iff_of_eventually_eq_clm_apply
     (hΦ : ContinuousAt Φ z₀) (hΦ₀ : IsUnit (Φ z₀)) (hξ : ∀ᶠ z in 𝓝 z₀, ξ z = Φ z (σ z)) :
     analyticOrderAt σ z₀ = ⊤ ↔ ∀ᶠ z in 𝓝 z₀, ξ z = 0 := by
@@ -139,8 +152,8 @@ theorem analyticOrderAt_eq_top_iff_of_eventually_eq_clm_apply
   exact ⟨fun hσ ↦ isBigO_zero_right_iff.1 (h.isBigO.trans_eventuallyEq hσ),
     fun hξ₀ ↦ isBigO_zero_right_iff.1 (h.isBigO_symm.trans_eventuallyEq hξ₀)⟩
 
-/-- For a factorization `ξ = Φ σ` near `z₀`, the analytic order of `σ` at `z₀` is infinite exactly
-when `ξ` vanishes to infinite order at `z₀`. -/
+/-- For a factorization $`\xi = \Phi \sigma` near {lean}`z₀`, the analytic order of {lean}`σ` at
+{lean}`z₀` is infinite exactly when {lean}`ξ` vanishes to infinite order at {lean}`z₀`. -/
 theorem analyticOrderAt_eq_top_iff_forall_isBigO_of_eventually_eq_clm_apply
     (hΦ : ContinuousAt Φ z₀) (hΦ₀ : IsUnit (Φ z₀)) (hσ : AnalyticAt ℂ σ z₀)
     (hξ : ∀ᶠ z in 𝓝 z₀, ξ z = Φ z (σ z)) :
@@ -149,8 +162,8 @@ theorem analyticOrderAt_eq_top_iff_forall_isBigO_of_eventually_eq_clm_apply
   rw [hσ.analyticOrderAt_eq_top_iff_forall_isBigO]
   exact ⟨fun H n ↦ h.isBigO.trans (H n), fun H n ↦ h.isBigO_symm.trans (H n)⟩
 
-/-- The analytic order of `σ` in a factorization `ξ = Φ σ` near `z₀` does not depend on the
-factorization. -/
+/-- The analytic order of {lean}`σ` in a factorization $`\xi = \Phi \sigma` near {lean}`z₀` does not
+depend on the factorization. -/
 theorem analyticOrderAt_eq_of_eventually_eq_clm_apply
     (hΦ : ContinuousAt Φ z₀) (hΦ₀ : IsUnit (Φ z₀)) (hσ : AnalyticAt ℂ σ z₀)
     (hξ : ∀ᶠ z in 𝓝 z₀, ξ z = Φ z (σ z))
@@ -162,11 +175,11 @@ theorem analyticOrderAt_eq_of_eventually_eq_clm_apply
     (isTheta_of_eventually_eq_clm_apply hΦ' hΦ'₀ hξ')
 
 omit [CompleteSpace V] in
-/-- **Leading term of a complex-linear factorization.** Let `η = Ψ σ` near `z₀`, with `Ψ` a family
-of complex-linear maps, continuous at `z₀` and injective there, and `σ` analytic at `z₀`. Then
-either `η` vanishes near `z₀`, or there are `m` and `c ≠ 0` with
-`η z = (z - z₀) ^ m • c + o(‖z - z₀‖ ^ m)`: the leading term is `Ψ z₀` applied to the leading
-coefficient of `σ`. -/
+/-- *Leading term of a complex-linear factorization.* Let $`\eta = \Psi \sigma` near {lean}`z₀`,
+with {lean}`Ψ` a family of complex-linear maps, continuous at {lean}`z₀` and injective there, and
+{lean}`σ` analytic at {lean}`z₀`. Then either {lean}`η` vanishes near {lean}`z₀`, or there are $`m`
+and $`c \ne 0` with $`\eta z = (z - z_0)^m \cdot c + o(\|z - z_0\|^m)`: the leading term is
+{lean}`Ψ z₀` applied to the leading coefficient of {lean}`σ`. -/
 theorem eventually_eq_zero_or_exists_isLittleO_sub_pow_smul_of_eventually_eq_clm_apply
     {W : Type*} [NormedAddCommGroup W] [NormedSpace ℂ W] {η : ℂ → W} {Ψ : ℂ → V →L[ℂ] W}
     (hΨ : ContinuousAt Ψ z₀) (hΨ₀ : Function.Injective (Ψ z₀)) (hσ : AnalyticAt ℂ σ z₀)
@@ -190,8 +203,8 @@ theorem eventually_eq_zero_or_exists_isLittleO_sub_pow_smul_of_eventually_eq_clm
     mul_comm ε]
   gcongr
 
-/-- A scalar power factorization `f w = (w - z₀) ^ m * v w` near `z₀`, with `v` continuous and
-nonzero at `z₀`, is a similarity factorization of `f` at `z₀`. -/
+/-- A scalar power factorization $`f(w) = (w - z_0)^m v(w)` near {lean}`z₀`, with {lean}`v`
+continuous and nonzero at {lean}`z₀`, is a similarity factorization of {lean}`f` at {lean}`z₀`. -/
 theorem hasSimilarityFactorizationAt_of_eventually_eq_pow_mul {f : ℂ → ℂ} {m : ℕ} {v : ℂ → ℂ}
     (hv : ContinuousAt v z₀) (hv₀ : v z₀ ≠ 0) (hfv : ∀ᶠ w in 𝓝 z₀, f w = (w - z₀) ^ m * v w) :
     HasSimilarityFactorizationAt f z₀ := by
@@ -201,25 +214,27 @@ theorem hasSimilarityFactorizationAt_of_eventually_eq_pow_mul {f : ℂ → ℂ} 
   filter_upwards [hfv] with w hw
   simp [hw, mul_comm]
 
-/-- A power factorization `f w = (w - z₀) ^ m * v w` near `z₀`, with `v` continuous and nonzero at
-`z₀`, makes `‖f w‖` comparable to `‖w - z₀‖ ^ m` near `z₀`. -/
+/-- A power factorization $`f(w) = (w - z_0)^m v(w)` near {lean}`z₀`, with {lean}`v` continuous and
+nonzero at {lean}`z₀`, makes $`\|f w\|` comparable to $`\|w - z_0\|^m` near {lean}`z₀`. -/
 theorem isTheta_pow_of_eventually_eq_pow_mul {f : ℂ → ℂ} {m : ℕ} {v : ℂ → ℂ}
     (hv : ContinuousAt v z₀) (hv₀ : v z₀ ≠ 0) (hfv : ∀ᶠ w in 𝓝 z₀, f w = (w - z₀) ^ m * v w) :
     f =Θ[𝓝 z₀] fun w ↦ (w - z₀) ^ m :=
   EventuallyEq.trans_isTheta hfv <| by
     simpa using (isTheta_refl (fun w ↦ (w - z₀) ^ m) (𝓝 z₀)).mul (hv.isTheta (F := ℂ) hv₀)
 
-/-- The exponent of a power factorization `f w = (w - z₀) ^ m * v w` at a zero `z₀` of `f`, with
-`v z₀ ≠ 0`, is positive. -/
+/-- The exponent of a power factorization $`f(w) = (w - z_0)^m v(w)` at a zero {lean}`z₀` of
+{lean}`f`, with {lean}`v z₀ ≠ 0`, is positive. -/
 theorem pos_of_eventually_eq_pow_mul {f : ℂ → ℂ} (hf₀ : f z₀ = 0) {m : ℕ} {v : ℂ → ℂ}
     (hv₀ : v z₀ ≠ 0) (hfv : ∀ᶠ w in 𝓝 z₀, f w = (w - z₀) ^ m * v w) : 0 < m :=
   Nat.pos_of_ne_zero fun h0 ↦ hv₀ <| by simpa [h0, hf₀] using hfv.self_of_nhds.symm
 
-/-- **Orders of zeros** from a power factorization. If `f : ℂ → ℂ` has a power factorization
-`f w = (w - z₀) ^ m * v w` near `z₀`, with `v` continuous and nonzero at `z₀`, such as the one of
-`TauCeti.exists_contDiffAt_pow_mul_of_conjWirtingerDeriv_apply_one_eq_mul` for a solution of
-`bar∂ f = a f` not vanishing near `z₀`, then `m` is the analytic order at `z₀` of the holomorphic
-factor `σ` of every similarity factorization `f = Φ σ` near `z₀`. -/
+/-- *Orders of zeros* from a power factorization. If $`f : \mathbb{C} \to \mathbb{C}` has a power
+factorization $`f(w) = (w - z_0)^m v(w)` near {lean}`z₀`, with {lean}`v` continuous and nonzero at
+{lean}`z₀`, such as the one of
+{name (scope := "TauCeti.Analysis.Complex.Wirtinger.Similarity.Basic")}`TauCeti.exists_contDiffAt_pow_mul_of_conjWirtingerDeriv_apply_one_eq_mul`
+for a solution of $`\bar\partial f = a f` not vanishing near {lean}`z₀`, then {lean}`m` is the
+analytic order at {lean}`z₀` of the holomorphic factor {lean}`σ` of every similarity factorization
+$`f = \Phi \sigma` near {lean}`z₀`. -/
 theorem analyticOrderAt_eq_of_eventually_eq_pow_mul {f : ℂ → ℂ} {m : ℕ} {v : ℂ → ℂ}
     (hv : ContinuousAt v z₀) (hv₀ : v z₀ ≠ 0) (hfv : ∀ᶠ w in 𝓝 z₀, f w = (w - z₀) ^ m * v w)
     {Φ : ℂ → ℂ →L[ℝ] ℂ} {σ : ℂ → ℂ} (hΦ : ContinuousAt Φ z₀) (hΦ₀ : IsUnit (Φ z₀))
@@ -228,8 +243,8 @@ theorem analyticOrderAt_eq_of_eventually_eq_pow_mul {f : ℂ → ℂ} {m : ℕ} 
   (analyticOrderAt_eq_natCast_iff_isTheta_of_eventually_eq_clm_apply hΦ hΦ₀ hσ hfΦ).2
     (isTheta_pow_of_eventually_eq_pow_mul hv hv₀ hfv)
 
-/-- A function factoring at `z₀` either vanishes near `z₀` or has no zeros in a punctured
-neighbourhood of `z₀`. -/
+/-- A function factoring at {lean}`z₀` either vanishes near {lean}`z₀` or has no zeros in a
+punctured neighbourhood of {lean}`z₀`. -/
 theorem HasSimilarityFactorizationAt.eventually_eq_zero_or_eventually_ne_zero
     (h : HasSimilarityFactorizationAt ξ z₀) :
     (∀ᶠ z in 𝓝 z₀, ξ z = 0) ∨ ∀ᶠ z in 𝓝[≠] z₀, ξ z ≠ 0 := by
@@ -247,8 +262,8 @@ end Local
 
 section Global
 
-/-- At every point of `Ω`, a continuous function factoring at each of its zeros in `Ω` either
-vanishes near the point or has no zeros in a punctured neighbourhood of it. -/
+/-- At every point of {lean}`Ω`, a continuous function factoring at each of its zeros in {lean}`Ω`
+either vanishes near the point or has no zeros in a punctured neighbourhood of it. -/
 theorem eventually_eq_zero_or_eventually_ne_zero_of_hasSimilarityFactorizationAt
     (hΩ : IsOpen Ω) (hξ : ContinuousOn ξ Ω)
     (hfac : ∀ z ∈ Ω, ξ z = 0 → HasSimilarityFactorizationAt ξ z) {z₀ : ℂ} (hz₀ : z₀ ∈ Ω) :
@@ -258,8 +273,8 @@ theorem eventually_eq_zero_or_eventually_ne_zero_of_hasSimilarityFactorizationAt
   · exact .inr (nhdsWithin_le_nhds
       ((hξ.continuousAt (hΩ.mem_nhds hz₀)).eventually_ne h0))
 
-/-- **Unique continuation.** On an open preconnected `Ω`, a continuous function factoring at each
-of its zeros in `Ω` and vanishing near one point of `Ω` vanishes on `Ω`. -/
+/-- *Unique continuation.* On an open preconnected {lean}`Ω`, a continuous function factoring at
+each of its zeros in {lean}`Ω` and vanishing near one point of {lean}`Ω` vanishes on {lean}`Ω`. -/
 theorem eqOn_zero_of_hasSimilarityFactorizationAt_of_eventually_eq_zero
     (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω) (hξ : ContinuousOn ξ Ω)
     (hfac : ∀ z ∈ Ω, ξ z = 0 → HasSimilarityFactorizationAt ξ z) {z₀ : ℂ} (hz₀ : z₀ ∈ Ω)
@@ -282,8 +297,9 @@ theorem eqOn_zero_of_hasSimilarityFactorizationAt_of_eventually_eq_zero
     (fun z hz ↦ (em (z ∈ u)).imp_right fun h ↦ ⟨hz, h⟩) ⟨z₀, hz₀, h₀⟩
   exact fun z hz ↦ (hsub hz).self_of_nhds
 
-/-- **Unique continuation.** On an open preconnected `Ω`, a continuous function factoring at each
-of its zeros in `Ω` and vanishing on a nonempty open subset of `Ω` vanishes on `Ω`. -/
+/-- *Unique continuation.* On an open preconnected {lean}`Ω`, a continuous function factoring at
+each of its zeros in {lean}`Ω` and vanishing on a nonempty open subset of {lean}`Ω` vanishes on
+{lean}`Ω`. -/
 theorem eqOn_zero_of_hasSimilarityFactorizationAt_of_eqOn_zero
     (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω) (hξ : ContinuousOn ξ Ω)
     (hfac : ∀ z ∈ Ω, ξ z = 0 → HasSimilarityFactorizationAt ξ z) {U : Set ℂ} (hU : IsOpen U)
@@ -292,9 +308,9 @@ theorem eqOn_zero_of_hasSimilarityFactorizationAt_of_eqOn_zero
   exact eqOn_zero_of_hasSimilarityFactorizationAt_of_eventually_eq_zero hΩ hΩc hξ hfac
     (hUΩ hz₀) (eventually_of_mem (hU.mem_nhds hz₀) h₀)
 
-/-- **Unique continuation from a zero of infinite order.** On an open preconnected `Ω`, a
-continuous function factoring at each of its zeros in `Ω` and satisfying `ξ = O(‖z - z₀‖ⁿ)` near
-one point `z₀ ∈ Ω` for every `n` vanishes on `Ω`. -/
+/-- *Unique continuation from a zero of infinite order.* On an open preconnected {lean}`Ω`, a
+continuous function factoring at each of its zeros in {lean}`Ω` and satisfying
+$`\xi = O(\|z - z_0\|^n)` near one point $`z_0 \in \Omega` for every $`n` vanishes on {lean}`Ω`. -/
 theorem eqOn_zero_of_hasSimilarityFactorizationAt_of_forall_isBigO
     (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω) (hξ : ContinuousOn ξ Ω)
     (hfac : ∀ z ∈ Ω, ξ z = 0 → HasSimilarityFactorizationAt ξ z) {z₀ : ℂ} (hz₀ : z₀ ∈ Ω)
@@ -307,9 +323,9 @@ theorem eqOn_zero_of_hasSimilarityFactorizationAt_of_forall_isBigO
     ((analyticOrderAt_eq_top_iff_of_eventually_eq_clm_apply hΦ hΦ₀ hfz).1
       ((analyticOrderAt_eq_top_iff_forall_isBigO_of_eventually_eq_clm_apply hΦ hΦ₀ hσ hfz).2 h₀))
 
-/-- **Isolated zeros.** On an open preconnected `Ω`, a continuous function factoring at each of
-its zeros in `Ω` and not identically zero on `Ω` has no zeros in a punctured neighbourhood of any
-point of `Ω`. -/
+/-- *Isolated zeros.* On an open preconnected {lean}`Ω`, a continuous function factoring at each of
+its zeros in {lean}`Ω` and not identically zero on {lean}`Ω` has no zeros in a punctured
+neighbourhood of any point of {lean}`Ω`. -/
 theorem eventually_ne_zero_of_hasSimilarityFactorizationAt
     (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω) (hξ : ContinuousOn ξ Ω)
     (hfac : ∀ z ∈ Ω, ξ z = 0 → HasSimilarityFactorizationAt ξ z) (hne : ∃ z ∈ Ω, ξ z ≠ 0)
@@ -320,9 +336,9 @@ theorem eventually_ne_zero_of_hasSimilarityFactorizationAt
   exact hξz (eqOn_zero_of_hasSimilarityFactorizationAt_of_eventually_eq_zero hΩ hΩc hξ hfac
     hz₀ h₀ hz)
 
-/-- **Isolated zeros.** On an open preconnected `Ω`, the zeros of a continuous function factoring
-at each of its zeros in `Ω` and not identically zero on `Ω` form a discrete subset of `Ω`:
-their complement is codiscrete within `Ω`. -/
+/-- *Isolated zeros.* On an open preconnected {lean}`Ω`, the zeros of a continuous function
+factoring at each of its zeros in {lean}`Ω` and not identically zero on {lean}`Ω` form a discrete
+subset of {lean}`Ω`: their complement is codiscrete within {lean}`Ω`. -/
 theorem setOf_ne_zero_mem_codiscreteWithin_of_hasSimilarityFactorizationAt
     (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω) (hξ : ContinuousOn ξ Ω)
     (hfac : ∀ z ∈ Ω, ξ z = 0 → HasSimilarityFactorizationAt ξ z) (hne : ∃ z ∈ Ω, ξ z ≠ 0) :
@@ -333,10 +349,10 @@ theorem setOf_ne_zero_mem_codiscreteWithin_of_hasSimilarityFactorizationAt
     with z hz hmem
   exact hmem.2 hz
 
-/-- **Positive orders.** On an open preconnected `Ω`, let `ξ` be continuous, factoring at each of
-its zeros in `Ω`, and not identically zero on `Ω`. At a zero `z₀ ∈ Ω`, every factorization
-`ξ = Φ σ` has `σ` of the same finite positive analytic order `m`, and `‖ξ z‖` is comparable to
-`‖z - z₀‖ ^ m` near `z₀`. -/
+/-- *Positive orders.* On an open preconnected {lean}`Ω`, let {lean}`ξ` be continuous, factoring at
+each of its zeros in {lean}`Ω`, and not identically zero on {lean}`Ω`. At a zero $`z_0 \in \Omega`,
+every factorization $`\xi = \Phi \sigma` has $`\sigma` of the same finite positive analytic order
+$`m`, and $`\|\xi z\|` is comparable to $`\|z - z_0\|^m` near {lean}`z₀`. -/
 theorem exists_analyticOrderAt_eq_of_hasSimilarityFactorizationAt
     (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω) (hξ : ContinuousOn ξ Ω)
     (hfac : ∀ z ∈ Ω, ξ z = 0 → HasSimilarityFactorizationAt ξ z) (hne : ∃ z ∈ Ω, ξ z ≠ 0)
@@ -362,10 +378,11 @@ theorem exists_analyticOrderAt_eq_of_hasSimilarityFactorizationAt
   rw [h0, Nat.cast_zero] at hm
   exact (hσ.analyticOrderAt_ne_zero.2 hσ₀) hm.symm
 
-/-- **Positive orders through a change of frame.** On an open preconnected `Ω`, let `η` take
-values in a real normed space `W`, and let `e : W ≃L[ℝ] V` be such that `e ∘ η` is continuous on
-`Ω` and factors at each of its zeros in `Ω`. If `η` is not identically zero on `Ω`, then each zero
-`z₀ ∈ Ω` of `η` has a finite positive order `m`: `‖η z‖` is comparable to `‖z - z₀‖ ^ m`. -/
+/-- *Positive orders through a change of frame.* On an open preconnected {lean}`Ω`, let {lean}`η`
+take values in a real normed space {lean}`W`, and let {lean}`e : W ≃L[ℝ] V` be such that
+$`e \circ \eta` is continuous on {lean}`Ω` and factors at each of its zeros in {lean}`Ω`. If
+{lean}`η` is not identically zero on {lean}`Ω`, then each zero $`z_0 \in \Omega` of {lean}`η` has a
+finite positive order $`m`: $`\|\eta z\|` is comparable to $`\|z - z_0\|^m`. -/
 theorem exists_isTheta_pow_of_continuousLinearEquiv_of_hasSimilarityFactorizationAt
     {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] (e : W ≃L[ℝ] V) {η : ℂ → W}
     (hΩ : IsOpen Ω) (hΩc : IsPreconnected Ω) (hη : ContinuousOn (fun z ↦ e (η z)) Ω)
@@ -378,9 +395,9 @@ theorem exists_isTheta_pow_of_continuousLinearEquiv_of_hasSimilarityFactorizatio
 
 end Global
 
-/-- **Example.** For `v ≠ 0` and any family `Φ` continuous and invertible at `0`, the function
-`z ↦ Φ z (z ^ 2 • v)` has an isolated zero at `0`, comparable in size to `‖z‖ ^ 2`, and the
-holomorphic factor `z ↦ z ^ 2 • v` has order `2` there. -/
+/-- *Example.* For $`v \ne 0` and any family {lean}`Φ` continuous and invertible at $`0`, the
+function $`z \mapsto \Phi z (z^2 \cdot v)` has an isolated zero at $`0`, comparable in size to
+$`\|z\|^2`, and the holomorphic factor $`z \mapsto z^2 \cdot v` has order $`2` there. -/
 theorem isTheta_clm_apply_sq_smul {v : V} (hv : v ≠ 0) (hΦ : ContinuousAt Φ 0)
     (hΦ₀ : IsUnit (Φ 0)) :
     analyticOrderAt (fun z : ℂ ↦ z ^ 2 • v) 0 = 2 ∧

@@ -10,22 +10,25 @@ public import Mathlib.Analysis.SpecialFunctions.Complex.Log
 public import TauCeti.Analysis.Complex.Conformal.Continuation.Basic
 import Mathlib.Analysis.SpecialFunctions.Complex.Analytic
 import TauCeti.Analysis.SpecialFunctions.Exp.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic continuation of the complex logarithm around circles
 
-Continuing the principal complex logarithm `Complex.log` counterclockwise once around the circle
-`t ↦ circleMap 0 r (2 * π * t)` of positive radius `r > 0` yields an analytic continuation
-whose terminal germ at `r` is shifted by `2 * π * I`.
+Continuing the principal complex logarithm {name}`Complex.log` counterclockwise once around the
+circle $`t \mapsto \operatorname{circleMap}(0, r, 2 \cdot \pi \cdot t)` of positive radius $`r > 0`
+yields an analytic continuation whose terminal germ at $`r` is shifted by $`2 \cdot \pi \cdot I`.
 
-* `TauCeti.exists_isAnalyticContinuationAlong_log_circleMap`: existence of an analytic continuation
-  of `Complex.log` along one positive turn of `circleMap 0 r`, starting at `Complex.log`
-  and ending at `fun z => Complex.log z + 2 * π * I`.
+* {forward}`TauCeti.exists_isAnalyticContinuationAlong_log_circleMap`: existence of an analytic
+  continuation of {name}`Complex.log` along one positive turn of {forward_lean}`circleMap 0 r`,
+  starting at {name}`Complex.log` and ending at {forward_lean}`fun z => Complex.log z + 2 * π * I`.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 8 §1.
-* J. B. Conway, *Functions of One Complex Variable I* (GTM 11), Ch. IX §2.
+* L. Ahlfors, _Complex Analysis_, Ch. 8 §1.
+* J. B. Conway, _Functions of One Complex Variable I_ (GTM 11), Ch. IX §2.
 -/
 
 public section
@@ -51,9 +54,11 @@ private theorem exp_logCircleCont (t : I) {z : ℂ} (hz : z ≠ 0) :
   rw [logCircleCont, Complex.exp_add, Complex.exp_log (mul_ne_zero hz (Complex.exp_ne_zero _)),
     mul_assoc, ← Complex.exp_add, neg_add_cancel, Complex.exp_zero, mul_one]
 
-/-- **Analytic continuation of `Complex.log` around a circle of positive radius.** Continuing
-`Complex.log` once positively around `t ↦ circleMap 0 r (2 * π * t)` (`0 < r`) produces an
-analytic continuation starting at `Complex.log` and ending at `fun z => Complex.log z + 2 * π * I`.
+/-- *Analytic continuation of {name}`Complex.log` around a circle of positive radius.* Continuing
+{name}`Complex.log` once positively around
+$`t \mapsto \operatorname{circleMap}(0, r, 2 \cdot \pi \cdot t)` ($`0 < r`) produces an analytic
+continuation starting at {name}`Complex.log` and ending at
+$`z \mapsto \log(z) + 2 \cdot \pi \cdot I`.
 -/
 theorem exists_isAnalyticContinuationAlong_log_circleMap {r : ℝ} (hr : 0 < r) :
     ∃ f : I → ℂ → ℂ,

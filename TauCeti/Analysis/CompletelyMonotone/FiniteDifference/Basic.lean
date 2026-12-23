@@ -10,65 +10,72 @@ public import Mathlib.Analysis.Calculus.ContDiff.Deriv
 public import Mathlib.Analysis.Calculus.Deriv.Slope
 public import TauCeti.Analysis.CompletelyMonotone.Reparametrization
 import Mathlib.Algebra.BigOperators.Group.Finset.Powerset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete monotonicity in the finite-difference sense
 
-`TauCeti.IsCompletelyMonotone` asks for a smooth function whose iterated *derivatives* alternate
-in sign. There is a second, purely order-theoretic notion, which mentions no derivatives at all:
-a function `f : ℝ → ℝ` is completely monotone in the **finite-difference** sense when every
-iterated forward difference taken with an arbitrary list `[h₁, …, hₙ]` of nonnegative steps has
-the sign `(-1)ⁿ`,
-`0 ≤ (-1)ⁿ (Δ_{h₁} ⋯ Δ_{hₙ} f)(t)` for `t ≥ 0`,
-where `Δ_h g = fun t => g (t + h) - g t` is Mathlib's `fwdDiff`. Low orders read as `f ≥ 0`,
-`f` nonincreasing, `f` "convex along every pair of steps", and so on.
+{name}`TauCeti.IsCompletelyMonotone` asks for a smooth function whose iterated _derivatives_
+alternate in sign. There is a second, purely order-theoretic notion, which mentions no derivatives
+at all: a function $`f : \mathbb{R} \to \mathbb{R}` is completely monotone in the
+*finite-difference* sense when every iterated forward difference taken with an arbitrary list
+$`[h_1, \ldots, h_n]` of nonnegative steps has the sign $`(-1)^n`,
+$`0 \le (-1)^n (\Delta_{h_1} \cdots \Delta_{h_n} f)(t)` for $`t \ge 0`, where
+$`\Delta_h g = t \mapsto g(t + h) - g(t)` is Mathlib's {name}`fwdDiff`. Low orders read as
+$`f \ge 0`, $`f` nonincreasing, $`f` "convex along every pair of steps", and so on.
 
-This file introduces the predicate `TauCeti.IsDifferenceCompletelyMonotone` and proves that on
-smooth functions it is *exactly* complete monotonicity
-(`TauCeti.isCompletelyMonotone_iff_isDifferenceCompletelyMonotone`). The two halves are genuinely
-different in character:
+This file introduces the predicate {forward}`TauCeti.IsDifferenceCompletelyMonotone` and proves that
+on smooth functions it is _exactly_ complete monotonicity
+({forward}`TauCeti.isCompletelyMonotone_iff_isDifferenceCompletelyMonotone`). The two halves are
+genuinely different in character:
 
-* difference to derivative: fixing a list `l`, the sign hypothesis for `k :: l` says that the
-  slope of `Δ_l f` over `[t, t + k]` has the sign `(-1)^(|l|+1)`; letting `k → 0⁺` turns that into
-  the sign of `(Δ_l f)' = Δ_l f'`, so `-f'` again satisfies the hypothesis and an induction on the
-  order finishes the argument;
-* derivative to difference: if `f` is completely monotone and `a ≥ 0` then so is
-  `t ↦ f t - f (t + a)`, because the `n`-th alternating derivative of `f` is itself completely
-  monotone, hence nonincreasing (`TauCeti.IsCompletelyMonotone.sub_comp_add_const`). Iterating
-  this over the list gives the sign of every mixed difference.
+* difference to derivative: fixing a list $`l`, the sign hypothesis for $`k :: l` says that the
+  slope of $`\Delta_l f` over $`[t, t + k]` has the sign $`(-1)^{|l|+1}`; letting $`k \to 0^+` turns
+  that into the sign of $`(\Delta_l f)' = \Delta_l f'`, so $`-f'` again satisfies the hypothesis and
+  an induction on the order finishes the argument;
+* derivative to difference: if $`f` is completely monotone and $`a \ge 0` then so is
+  $`t \mapsto f t - f (t + a)`, because the $`n`-th alternating derivative of $`f` is itself
+  completely monotone, hence nonincreasing
+  ({name}`TauCeti.IsCompletelyMonotone.sub_comp_add_const`). Iterating this over the list gives the
+  sign of every mixed difference.
 
-The finite-difference form is the hypothesis that arises in practice: the alternating differences
-of a positive-definite function on the involutive semigroup `[0, ∞) × V` are positive definite,
-so the mass of the associated spatial Bochner measure is a function of time all of whose mixed
-differences alternate, with no smoothness available a priori. Combining the characterization here
-with the mollification of
-`TauCeti.Analysis.CompletelyMonotone.FiniteDifference.Mollify` converts that hypothesis into the
-input of the Hausdorff--Bernstein--Widder theorem, up to an arbitrarily small shift of the
-argument.
+The finite-difference form is the hypothesis that arises in practice: the alternating differences of
+a positive-definite function on the involutive semigroup $`[0, \infty) \times V` are positive
+definite, so the mass of the associated spatial Bochner measure is a function of time all of whose
+mixed differences alternate, with no smoothness available a priori. Combining the characterization
+here with the mollification of
+{module -checked}`TauCeti.Analysis.CompletelyMonotone.FiniteDifference.Mollify` converts that
+hypothesis into the input of the Hausdorff--Bernstein--Widder theorem, up to an arbitrarily small
+shift of the argument.
 
 ## Main declarations
 
-* `TauCeti.fwdDiffList`: the forward difference `Δ_{h₁} ⋯ Δ_{hₙ} f` along a list of steps.
-* `TauCeti.fwdDiffList_ofFn_apply`: its inclusion–exclusion expansion over subsets of the steps.
-* `TauCeti.fwdDiffList_congr`: on `[0, ∞)` a mixed difference with nonnegative steps only sees the
-  values of the function there, and `TauCeti.fwdDiffList_congr_of_add_mem` sharpens this to any
-  set of arguments closed under adding the steps.
-* `TauCeti.IsDifferenceCompletelyMonotone`: complete monotonicity in the finite-difference sense.
-* `TauCeti.isDifferenceCompletelyMonotone_of_tendsto`: the predicate is closed under pointwise
-  limits on `[0, ∞)`, unlike its derivative form.
-* `TauCeti.IsDifferenceCompletelyMonotone.neg_derivWithin`: the negated derivative within the
-  half-line of a differentiable finite-difference completely monotone function is again one.
-* `TauCeti.IsDifferenceCompletelyMonotone.isCompletelyMonotone`: a `C^∞` function that is
-  completely monotone in the finite-difference sense is completely monotone.
-* `TauCeti.IsCompletelyMonotone.sub_comp_add_const`: if `f` is completely monotone and `0 ≤ a`
-  then so is `t ↦ f t - f (t + a)`.
-* `TauCeti.isCompletelyMonotone_iff_isDifferenceCompletelyMonotone`: the two notions agree on
-  `C^∞` functions.
+* {forward}`TauCeti.fwdDiffList`: the forward difference $`\Delta_{h_1} \cdots \Delta_{h_n} f` along
+  a list of steps.
+* {forward}`TauCeti.fwdDiffList_ofFn_apply`: its inclusion–exclusion expansion over subsets of the
+  steps.
+* {forward}`TauCeti.fwdDiffList_congr`: on $`[0, \infty)` a mixed difference with nonnegative steps
+  only sees the values of the function there, and {forward}`TauCeti.fwdDiffList_congr_of_add_mem`
+  sharpens this to any set of arguments closed under adding the steps.
+* {forward}`TauCeti.IsDifferenceCompletelyMonotone`: complete monotonicity in the finite-difference
+  sense.
+* {forward}`TauCeti.isDifferenceCompletelyMonotone_of_tendsto`: the predicate is closed under
+  pointwise limits on $`[0, \infty)`, unlike its derivative form.
+* {forward}`TauCeti.IsDifferenceCompletelyMonotone.neg_derivWithin`: the negated derivative within
+  the half-line of a differentiable finite-difference completely monotone function is again one.
+* {forward}`TauCeti.IsDifferenceCompletelyMonotone.isCompletelyMonotone`: a $`C^{\infty}` function
+  that is completely monotone in the finite-difference sense is completely monotone.
+* {name}`TauCeti.IsCompletelyMonotone.sub_comp_add_const`: if $`f` is completely monotone and
+  $`0 \le a` then so is $`t \mapsto f t - f (t + a)`.
+* {forward}`TauCeti.isCompletelyMonotone_iff_isDifferenceCompletelyMonotone`: the two notions agree
+  on $`C^{\infty}` functions.
 
 ## References
 
-* D. V. Widder, *The Laplace Transform* (Princeton, 1941), Chapter IV.
-* C. Berg, J. P. R. Christensen, P. Ressel, *Harmonic Analysis on Semigroups* (GTM 100, 1984).
+* D. V. Widder, _The Laplace Transform_ (Princeton, 1941), Chapter IV.
+* C. Berg, J. P. R. Christensen, P. Ressel, _Harmonic Analysis on Semigroups_ (GTM 100, 1984).
 -/
 
 public section
@@ -82,10 +89,11 @@ namespace TauCeti
 
 variable {M G : Type*} [AddCommMonoid M] [AddCommGroup G]
 
-/-- The iterated forward difference of `f` along a list of steps: `fwdDiffList [h₁, …, hₙ] f` is
-`Δ_{h₁} (⋯ (Δ_{hₙ} f))`, built from Mathlib's `fwdDiff`. The order of the steps is irrelevant,
-but keeping them in a list is what makes *mixed* step sizes available, which is strictly more
-information than the iterates `(Δ_h)^[n]` of a single step. -/
+/-- The iterated forward difference of {lean}`f` along a list of steps:
+$`\operatorname{fwdDiffList}([h_1, \ldots, h_n], f)` is $`\Delta_{h_1} (\cdots (\Delta_{h_n} f))`,
+built from Mathlib's {name}`fwdDiff`. The order of the steps is irrelevant, but keeping them in a
+list is what makes _mixed_ step sizes available, which is strictly more information than the
+iterates $`(\Delta_h)^n` of a single step. -/
 def fwdDiffList (l : List M) (f : M → G) : M → G :=
   l.foldr fwdDiff f
 
@@ -132,7 +140,7 @@ theorem fwdDiffList_replicate (n : ℕ) (h : M) (f : M → G) :
   | zero => rfl
   | succ n ih => rw [List.replicate_succ, fwdDiffList_cons, ih, Function.iterate_succ_apply']
 
-/-- Inclusion–exclusion for the mixed difference along the steps `a i`, `i ∈ s`, listed in any
+/-- Inclusion–exclusion for the mixed difference along the steps $`a(i)`, $`i \in s`, listed in any
 order. -/
 private theorem fwdDiffList_map_toList_apply {ι : Type*} (a : ι → M)
     (s : Finset ι) (f : M → G) (x : M) :
@@ -152,9 +160,9 @@ private theorem fwdDiffList_map_toList_apply {ι : Type*} (a : ι → M)
       rw [Finset.card_insert_of_notMem hiJ, Finset.sum_insert hiJ, Nat.add_sub_add_right,
         add_assoc]
 
-/-- **Inclusion–exclusion for a mixed difference.** The mixed difference along the steps
-`a 0, …, a (d - 1)` is the alternating sum `∑_J (-1)^{d - |J|} f (x + ∑_{j ∈ J} a j)` over all
-subsets `J` of the steps. -/
+/-- *Inclusion–exclusion for a mixed difference.* The mixed difference along the steps
+$`a 0, \ldots, a (d - 1)` is the alternating sum $`\sum_J (-1)^{d - |J|} f(x + \sum_{j \in J} a(j))`
+over all subsets $`J` of the steps. -/
 theorem fwdDiffList_ofFn_apply {d : ℕ} (a : Fin d → M) (f : M → G) (x : M) :
     fwdDiffList (List.ofFn a) f x =
       ∑ J : Finset (Fin d), (-1 : ℤ) ^ (d - J.card) • f (x + ∑ j ∈ J, a j) := by
@@ -187,10 +195,11 @@ theorem fwdDiffList_neg (l : List M) (f : M → G) :
     fwdDiffList l (fun t => -f t) = fun t => -fwdDiffList l f t := by
   simpa only [neg_one_zsmul] using fwdDiffList_const_smul (-1 : ℤ) l f
 
-/-- **A mixed forward difference only reads the function on a set closed under its steps.** If `S`
-contains the base point and is closed under adding each step, the difference at that point depends
-on the function only through its values on `S`. Compare `TauCeti.fwdDiffList_congr`, which is the
-case of nonnegative real steps and `S = [0, ∞)`. -/
+/-- *A mixed forward difference only reads the function on a set closed under its steps.* If
+{lean}`S` contains the base point and is closed under adding each step, the difference at that point
+depends on the function only through its values on {lean}`S`. Compare
+{forward}`TauCeti.fwdDiffList_congr`, which is the case of nonnegative real steps and
+$`S = [0, \infty)`. -/
 theorem fwdDiffList_congr_of_add_mem {S : Set M} {l : List M} {f g : M → G} {t : M}
     (hS : ∀ h ∈ l, ∀ u ∈ S, u + h ∈ S) (ht : t ∈ S) (hfg : ∀ u ∈ S, f u = g u) :
     fwdDiffList l f t = fwdDiffList l g t := by
@@ -203,8 +212,8 @@ theorem fwdDiffList_congr_of_add_mem {S : Set M} {l : List M} {f g : M → G} {t
 
 variable {f g : ℝ → ℝ}
 
-/-- Only the values of `f` on `[0, ∞)` matter for a mixed difference evaluated there, as long as
-all the steps are nonnegative. -/
+/-- Only the values of {lean}`f` on $`[0, \infty)` matter for a mixed difference evaluated there, as
+long as all the steps are nonnegative. -/
 theorem fwdDiffList_congr {l : List ℝ} (hl : ∀ h ∈ l, 0 ≤ h) (hfg : ∀ u : ℝ, 0 ≤ u → g u = f u)
     {t : ℝ} (ht : 0 ≤ t) : fwdDiffList l g t = fwdDiffList l f t := by
   induction l generalizing t with
@@ -224,20 +233,21 @@ theorem continuous_fwdDiffList (l : List ℝ) (hf : Continuous f) :
 
 /-! ## The finite-difference predicate -/
 
-/-- A function `f : ℝ → ℝ` is **completely monotone in the finite-difference sense** if every
-mixed forward difference along a list of nonnegative steps has the alternating sign of its
-length, at every point of `[0, ∞)`:
-`0 ≤ (-1)ⁿ (Δ_{h₁} ⋯ Δ_{hₙ} f)(t)` for `h₁, …, hₙ ≥ 0` and `t ≥ 0`.
+/-- A function $`f : \mathbb{R} \to \mathbb{R}` is *completely monotone in the finite-difference
+sense* if every mixed forward difference along a list of nonnegative steps has the alternating sign
+of its length, at every point of $`[0, \infty)`:
+$`0 \le (-1)^n (\Delta_{h_1} \cdots \Delta_{h_n} f)(t)` for $`h_1, \ldots, h_n \ge 0` and
+$`t \ge 0`.
 
-Unlike `TauCeti.IsCompletelyMonotone` this mentions no derivative, so it makes sense for an
-arbitrary function; on `C^∞` functions the two agree
-(`TauCeti.isCompletelyMonotone_iff_isDifferenceCompletelyMonotone`). Mixed steps, rather than the
-iterates of a single step, are what makes the notion stable under differentiation. -/
+Unlike {name}`TauCeti.IsCompletelyMonotone` this mentions no derivative, so it makes sense for an
+arbitrary function; on $`C^{\infty}` functions the two agree
+({forward}`TauCeti.isCompletelyMonotone_iff_isDifferenceCompletelyMonotone`). Mixed steps, rather
+than the iterates of a single step, are what makes the notion stable under differentiation. -/
 def IsDifferenceCompletelyMonotone (f : ℝ → ℝ) : Prop :=
   ∀ l : List ℝ, (∀ h ∈ l, 0 ≤ h) → ∀ t : ℝ, 0 ≤ t → 0 ≤ (-1) ^ l.length * fwdDiffList l f t
 
-/-- `IsDifferenceCompletelyMonotone f` unfolds to the alternating sign condition on every mixed
-forward difference with nonnegative steps. -/
+/-- {lean}`IsDifferenceCompletelyMonotone f` unfolds to the alternating sign condition on every
+mixed forward difference with nonnegative steps. -/
 theorem isDifferenceCompletelyMonotone_iff {f : ℝ → ℝ} :
     IsDifferenceCompletelyMonotone f ↔
       ∀ l : List ℝ, (∀ h ∈ l, 0 ≤ h) → ∀ t : ℝ, 0 ≤ t →
@@ -247,13 +257,13 @@ theorem isDifferenceCompletelyMonotone_iff {f : ℝ → ℝ} :
 namespace IsDifferenceCompletelyMonotone
 
 /-- A function that is completely monotone in the finite-difference sense is nonnegative on
-`[0, ∞)`: this is the hypothesis for the empty list of steps. -/
+$`[0, \infty)`: this is the hypothesis for the empty list of steps. -/
 @[grind =>]
 theorem nonneg (hf : IsDifferenceCompletelyMonotone f) {t : ℝ} (ht : 0 ≤ t) : 0 ≤ f t := by
   simpa using hf [] (by simp) t ht
 
 /-- A function that is completely monotone in the finite-difference sense is nonincreasing on
-`[0, ∞)`: this is the hypothesis for a single step. -/
+$`[0, \infty)`: this is the hypothesis for a single step. -/
 @[grind =>]
 theorem apply_add_le (hf : IsDifferenceCompletelyMonotone f) {t h : ℝ} (ht : 0 ≤ t)
     (hh : 0 ≤ h) : f (t + h) ≤ f t := by
@@ -262,7 +272,7 @@ theorem apply_add_le (hf : IsDifferenceCompletelyMonotone f) {t h : ℝ} (ht : 0
     zero_add, pow_one] at this
   linarith
 
-/-- The predicate depends only on the values of the function on `[0, ∞)`. -/
+/-- The predicate depends only on the values of the function on $`[0, \infty)`. -/
 theorem congr (hf : IsDifferenceCompletelyMonotone f) (hfg : ∀ t : ℝ, 0 ≤ t → g t = f t) :
     IsDifferenceCompletelyMonotone g := by
   intro l hl t ht
@@ -270,13 +280,13 @@ theorem congr (hf : IsDifferenceCompletelyMonotone f) (hfg : ∀ t : ℝ, 0 ≤ 
   exact hf l hl t ht
 
 /-- A function that is completely monotone in the finite-difference sense is nonincreasing on
-`[0, ∞)`. -/
+$`[0, \infty)`. -/
 theorem antitoneOn (hf : IsDifferenceCompletelyMonotone f) : AntitoneOn f (Ici 0) := by
   intro a ha b _ hab
   simpa using hf.apply_add_le (mem_Ici.mp ha) (by linarith : (0 : ℝ) ≤ b - a)
 
-/-- The finite-difference predicate is stable under taking one more difference: if `f` qualifies
-and `0 ≤ h`, then so does `-Δ_h f`. -/
+/-- The finite-difference predicate is stable under taking one more difference: if {lean}`f`
+qualifies and $`0 \le h`, then so does $`-\Delta_h f`. -/
 theorem neg_fwdDiff (hf : IsDifferenceCompletelyMonotone f) {h : ℝ} (hh : 0 ≤ h) :
     IsDifferenceCompletelyMonotone (fun t => -fwdDiff h f t) := by
   intro l hl t ht
@@ -294,9 +304,9 @@ theorem neg_fwdDiff (hf : IsDifferenceCompletelyMonotone f) {h : ℝ} (hh : 0 �
 
 end IsDifferenceCompletelyMonotone
 
-/-- Mixed differences pass to a pointwise limit. As in `TauCeti.fwdDiffList_congr`, a mixed
-difference with nonnegative steps evaluated on `[0, ∞)` only reads the function there, so
-convergence on `[0, ∞)` is all that is needed. -/
+/-- Mixed differences pass to a pointwise limit. As in {name}`TauCeti.fwdDiffList_congr`, a mixed
+difference with nonnegative steps evaluated on $`[0, \infty)` only reads the function there, so
+convergence on $`[0, \infty)` is all that is needed. -/
 theorem tendsto_fwdDiffList {ι : Type*} {L : Filter ι} {F : ι → ℝ → ℝ} {l : List ℝ}
     (hl : ∀ h ∈ l, 0 ≤ h) (hF : ∀ u : ℝ, 0 ≤ u → Tendsto (fun i => F i u) L (𝓝 (f u)))
     {t : ℝ} (ht : 0 ≤ t) :
@@ -310,7 +320,7 @@ theorem tendsto_fwdDiffList {ι : Type*} {L : Filter ι} {F : ι → ℝ → ℝ
       exact (ih hrest (by linarith : (0 : ℝ) ≤ t + k)).sub (ih hrest ht)
 
 /-- Complete monotonicity in the finite-difference sense is closed under pointwise limits on
-`[0, ∞)`, the half-line the predicate lives on. This is a genuine advantage of the
+$`[0, \infty)`, the half-line the predicate lives on. This is a genuine advantage of the
 finite-difference formulation: the derivative form is not visibly stable under pointwise
 convergence. -/
 theorem isDifferenceCompletelyMonotone_of_tendsto {ι : Type*} {L : Filter ι} [L.NeBot]
@@ -353,7 +363,7 @@ theorem differentiable_fwdDiffList (l : List ℝ) (hf : Differentiable ℝ f) :
       simp only [fwdDiffList_cons]
       exact ((ih (t + h)).comp t (by fun_prop)).sub (ih t)
 
-/-- A mixed difference with nonnegative steps preserves differentiability on `[0, ∞)`. -/
+/-- A mixed difference with nonnegative steps preserves differentiability on $`[0, \infty)`. -/
 private theorem differentiableOn_fwdDiffList (l : List ℝ) (hl : ∀ h ∈ l, 0 ≤ h)
     (hf : DifferentiableOn ℝ f (Ici 0)) : DifferentiableOn ℝ (fwdDiffList l f) (Ici 0) := by
   induction l with
@@ -372,7 +382,7 @@ private theorem differentiableOn_fwdDiffList (l : List ℝ) (hl : ∀ h ∈ l, 0
         simpa only [Function.comp_def] using hcomp
       exact hshift.sub ((ih hrest) t ht)
 
-/-- Differentiating within `[0, ∞)` commutes with a mixed difference whose steps are
+/-- Differentiating within $`[0, \infty)` commutes with a mixed difference whose steps are
 nonnegative. -/
 private theorem derivWithin_fwdDiffList (l : List ℝ) (hl : ∀ h ∈ l, 0 ≤ h)
     (hf : DifferentiableOn ℝ f (Ici 0)) {t : ℝ} (ht : 0 ≤ t) :
@@ -439,9 +449,9 @@ theorem deriv_fwdDiffList (l : List ℝ) (hf : Differentiable ℝ f) :
 
 namespace IsDifferenceCompletelyMonotone
 
-/-- Passing to the negated derivative within `[0, ∞)` preserves complete monotonicity in the
-finite-difference sense. The sign of `(Δ_l f)'` is read off from the sign of the extra difference
-`Δ_k (Δ_l f)` by letting the step `k` tend to `0` from the right. -/
+/-- Passing to the negated derivative within $`[0, \infty)` preserves complete monotonicity in the
+finite-difference sense. The sign of $`(\Delta_l f)'` is read off from the sign of the extra
+difference $`\Delta_k (\Delta_l f)` by letting the step $`k` tend to $`0` from the right. -/
 theorem neg_derivWithin (hf : IsDifferenceCompletelyMonotone f)
     (hd : DifferentiableOn ℝ f (Ici 0)) :
     IsDifferenceCompletelyMonotone (fun t => -derivWithin f (Ici 0) t) := by
@@ -484,8 +494,8 @@ theorem neg_derivWithin (hf : IsDifferenceCompletelyMonotone f)
   rw [hrw, hpow]
   exact hderiv
 
-/-- A function that is `C^∞` on `[0, ∞)` and completely monotone in the finite-difference sense
-has alternating iterated derivatives within that half-line. -/
+/-- A function that is $`C^{\infty}` on $`[0, \infty)` and completely monotone in the
+finite-difference sense has alternating iterated derivatives within that half-line. -/
 theorem neg_one_pow_mul_iteratedDerivWithin_nonneg (hf : IsDifferenceCompletelyMonotone f)
     (hs : ContDiffOn ℝ ∞ f (Ici 0)) (n : ℕ) {t : ℝ} (ht : 0 ≤ t) :
     0 ≤ (-1) ^ n * iteratedDerivWithin n f (Ici 0) t := by
@@ -499,8 +509,8 @@ theorem neg_one_pow_mul_iteratedDerivWithin_nonneg (hf : IsDifferenceCompletelyM
       rw [pow_succ, mul_comm ((-1 : ℝ) ^ n), mul_assoc, iteratedDerivWithin_succ']
       simpa using this
 
-/-- **Finite differences detect complete monotonicity.** A `C^∞` function all of whose mixed
-forward differences alternate in sign on `[0, ∞)` is completely monotone. -/
+/-- *Finite differences detect complete monotonicity.* A $`C^{\infty}` function all of whose mixed
+forward differences alternate in sign on $`[0, \infty)` is completely monotone. -/
 theorem isCompletelyMonotone (hf : IsDifferenceCompletelyMonotone f)
     (hs : ContDiffOn ℝ ∞ f (Ici 0)) : IsCompletelyMonotone f :=
   ⟨hs, fun n _t ht => hf.neg_one_pow_mul_iteratedDerivWithin_nonneg hs n ht⟩
@@ -537,8 +547,8 @@ theorem isDifferenceCompletelyMonotone (hf : IsCompletelyMonotone f) :
 
 end IsCompletelyMonotone
 
-/-- **The finite-difference characterization of complete monotonicity.** For a `C^∞` function,
-alternating mixed forward differences on `[0, ∞)` are equivalent to alternating iterated
+/-- *The finite-difference characterization of complete monotonicity.* For a $`C^{\infty}` function,
+alternating mixed forward differences on $`[0, \infty)` are equivalent to alternating iterated
 derivatives there. -/
 theorem isCompletelyMonotone_iff_isDifferenceCompletelyMonotone
     (hs : ContDiffOn ℝ ∞ f (Ici 0)) :

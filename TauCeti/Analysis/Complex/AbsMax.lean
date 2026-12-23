@@ -9,62 +9,67 @@ public import Mathlib.Analysis.Complex.AbsMax
 public import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.Analysis.Complex.OpenMapping
 import Mathlib.Topology.Algebra.Module.Cardinality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative maximum-modulus bounds
 
-A bound by the real part of a holomorphic function propagates from the frontier of a bounded set
-to its closure: if `‖f w‖ ≤ re (g w)` on the frontier, for `f` and `g` complex differentiable
+A bound by the real part of a holomorphic function propagates from the frontier of a bounded set to
+its closure: if $`\|f w\| \le re (g w)` on the frontier, for $`f` and $`g` complex differentiable
 inside and continuous on the closure, then the same holds on the closure
-(`Complex.norm_le_re_of_forall_mem_frontier_norm_le_re`). Since `re ∘ g` is harmonic, this is a
-comparison of the subharmonic function `‖f‖` with a harmonic majorant, and it reduces to the
-maximum modulus principle for `exp (ℓ ∘ f - g)` with `ℓ` a norming functional at the point.
+({forward}`Complex.norm_le_re_of_forall_mem_frontier_norm_le_re`). Since $`re \circ g` is harmonic,
+this is a comparison of the subharmonic function $`\|f\|` with a harmonic majorant, and it reduces
+to the maximum modulus principle for $`\exp (\mathcal{l} \circ f - g)` with $`\mathcal{l}` a norming
+functional at the point.
 
-The rest of the file gives three consequences of the maximum modulus principle for a function
-`f` that is differentiable on `ball z₀ R` and continuous on its closure, under a bound on
-`sphere z₀ R` relative to the value at the centre:
+The rest of the file gives three consequences of the maximum modulus principle for a function $`f`
+that is differentiable on $`\operatorname{ball}(z_0, R)` and continuous on its closure, under a
+bound on $`\operatorname{sphere}(z_0, R)` relative to the value at the centre:
 
 * if a nonzero value occurs in the closed disc under the relative sphere bound, then the
   central value is nonzero, for any real radius and any complex normed-space target;
-* if `‖f w‖ ≤ M ‖f z₀‖` on the sphere and `f z₀ ≠ 0`, then `1 ≤ M`;
-* if `‖P w * G w‖ ≤ M ‖P z₀ * G z₀‖` on the sphere, where `P` is nonzero there and at least as
-  large as at the centre, then `‖G w‖ ≤ M ‖G z₀‖` on the closed disc.
+* if $`\|f w\| \le M \|f z_0\|` on the sphere and $`f z_0 \ne 0`, then $`1 \le M`;
+* if $`\|P(w) \cdot G(w)\| \le M \|P(z_0) \cdot G(z_0)\|` on the sphere, where $`P` is nonzero there
+  and at least as large as at the centre, then $`\|G w\| \le M \|G z_0\|` on the closed disc.
 
-The cofactor bound removes a factor `P` that is no smaller on the boundary than at the centre,
-such as a product of linear factors over zeros near `z₀`.
+The cofactor bound removes a factor $`P` that is no smaller on the boundary than at the centre,
+such as a product of linear factors over zeros near $`z_0`.
 
 The file then gives the maximum modulus principle on a closed disc with the bound read as the
-supremum of `‖f‖` over the boundary circle, and the boundedness of `‖f‖` on a sphere that makes
-this supremum usable with `le_ciSup`.
+supremum of $`\|f\|` over the boundary circle, and the boundedness of $`\|f\|` on a sphere that
+makes this supremum usable with {name}`le_ciSup`.
 
-Finally, the maximum principle for the real part of a holomorphic function `f` on a bounded set
-`U` allows finitely many exceptional frontier points `F`, where `f` need not extend continuously,
-provided `re ∘ f` is bounded above on `U`: if `re ∘ f ≤ 0` on `frontier U \ F`, then
-`re ∘ f ≤ 0` on `closure U \ F`. Consequently two holomorphic functions on a bounded domain whose
-imaginary parts differ by a bounded amount and agree on the frontier away from `F` differ by a real
-constant. This determines, up to a real translation, a holomorphic map into a strip from the
+Finally, the maximum principle for the real part of a holomorphic function $`f` on a bounded set
+$`U` allows finitely many exceptional frontier points $`F`, where $`f` need not extend continuously,
+provided $`re \circ f` is bounded above on $`U`: if $`re \circ f \le 0` on
+$`\operatorname{frontier} U \setminus F`, then $`re \circ f \le 0` on
+$`\operatorname{closure} U \setminus F`. Consequently two holomorphic functions on a bounded domain
+whose imaginary parts differ by a bounded amount and agree on the frontier away from $`F` differ by
+a real constant. This determines, up to a real translation, a holomorphic map into a strip from the
 boundary line to which it sends each frontier point, although such a map jumps at the corners.
 
 ## Main results
 
-* `Complex.norm_le_re_of_forall_mem_frontier_norm_le_re`
-* `DiffContOnCl.ne_zero_of_forall_mem_sphere_norm_le_mul`
-* `DiffContOnCl.one_le_of_forall_mem_sphere_norm_le_mul`
-* `Complex.norm_le_of_forall_mem_sphere_norm_mul_le`
-* `ContinuousOn.bddAbove_range_norm_sphere`
-* `DiffContOnCl.norm_le_iSup_norm_sphere_of_mem_closedBall`
-* `Complex.re_nonpos_of_forall_mem_frontier_sdiff_re_nonpos`
-* `Complex.exists_eqOn_add_ofReal_of_forall_mem_frontier_im_eq`
+* {forward}`Complex.norm_le_re_of_forall_mem_frontier_norm_le_re`
+* {forward}`DiffContOnCl.ne_zero_of_forall_mem_sphere_norm_le_mul`
+* {forward}`DiffContOnCl.one_le_of_forall_mem_sphere_norm_le_mul`
+* {forward}`Complex.norm_le_of_forall_mem_sphere_norm_mul_le`
+* {forward}`ContinuousOn.bddAbove_range_norm_sphere`
+* {forward}`DiffContOnCl.norm_le_iSup_norm_sphere_of_mem_closedBall`
+* {forward}`Complex.re_nonpos_of_forall_mem_frontier_sdiff_re_nonpos`
+* {forward}`Complex.exists_eqOn_add_ofReal_of_forall_mem_frontier_im_eq`
 -/
 
 public section
 
 open Metric Set
 
-/-- **Comparison with the real part of a holomorphic function.** Let `f` and `g` be complex
-differentiable on a bounded set `U` and continuous on its closure, with `f` valued in a complex
-normed space and `g` complex valued. If `‖f w‖ ≤ re (g w)` on the frontier of `U`, then
-`‖f z‖ ≤ re (g z)` on the closure of `U`. -/
+/-- *Comparison with the real part of a holomorphic function.* Let {lean}`f` and {lean}`g` be
+complex differentiable on a bounded set {lean}`U` and continuous on its closure, with {lean}`f`
+valued in a complex normed space and {lean}`g` complex valued. If $`\|f w\| \le re (g w)` on the
+frontier of {lean}`U`, then $`\|f z\| \le re (g z)` on the closure of {lean}`U`. -/
 theorem Complex.norm_le_re_of_forall_mem_frontier_norm_le_re {E F : Type*}
     [NormedAddCommGroup E] [NormedSpace ℂ E] [Nontrivial E] [NormedAddCommGroup F]
     [NormedSpace ℂ F] {f : E → F} {g : E → ℂ} {U : Set E} (hU : Bornology.IsBounded U)
@@ -84,8 +89,9 @@ theorem Complex.norm_le_re_of_forall_mem_frontier_norm_le_re {E F : Type*}
 
 variable {z₀ : ℂ} {R M : ℝ}
 
-/-- If `f` is differentiable on `ball z₀ R` and continuous on its closure, with `0 < R`,
-`f z₀ ≠ 0` and `‖f w‖ ≤ M ‖f z₀‖` on `sphere z₀ R`, then `1 ≤ M`. -/
+/-- If {lean}`f` is differentiable on {lean}`ball z₀ R` and continuous on its closure, with
+$`0 < R`, {lean}`f z₀ ≠ 0` and $`\|f w\| \le M \|f z_0\|` on {lean}`sphere z₀ R`, then $`1 \le M`.
+-/
 theorem DiffContOnCl.one_le_of_forall_mem_sphere_norm_le_mul {f : ℂ → ℂ}
     (hf : DiffContOnCl ℂ f (ball z₀ R)) (hR : 0 < R) (hz₀ : f z₀ ≠ 0)
     (hM : ∀ w ∈ sphere z₀ R, ‖f w‖ ≤ M * ‖f z₀‖) : 1 ≤ M := by
@@ -94,9 +100,10 @@ theorem DiffContOnCl.one_le_of_forall_mem_sphere_norm_le_mul {f : ℂ → ℂ}
     (by rw [closure_ball z₀ hR.ne']; exact mem_closedBall_self hR.le)
   rwa [le_mul_iff_one_le_left (norm_pos_iff.2 hz₀)] at this
 
-/-- **Maximum modulus for a cofactor.** Let `G` be differentiable on `ball z₀ R` and continuous on
-its closure, with `0 < R`, and let `P` be nonzero on `sphere z₀ R` with `‖P z₀‖ ≤ ‖P w‖` there.
-If `‖P w * G w‖ ≤ M ‖P z₀ * G z₀‖` on the sphere, then `‖G w‖ ≤ M ‖G z₀‖` on `closedBall z₀ R`. -/
+/-- *Maximum modulus for a cofactor.* Let {lean}`G` be differentiable on {lean}`ball z₀ R` and
+continuous on its closure, with $`0 < R`, and let {lean}`P` be nonzero on {lean}`sphere z₀ R` with
+{lean}`‖P z₀‖ ≤ ‖P w‖` there. If $`\|P(w) \cdot G(w)\| \le M \|P(z_0) \cdot G(z_0)\|` on the sphere,
+then $`\|G w\| \le M \|G z_0\|` on {lean}`closedBall z₀ R`. -/
 theorem Complex.norm_le_of_forall_mem_sphere_norm_mul_le {P G : ℂ → ℂ} (hR : 0 < R)
     (hG : DiffContOnCl ℂ G (ball z₀ R)) (hP₀ : ∀ w ∈ sphere z₀ R, P w ≠ 0)
     (hP : ∀ w ∈ sphere z₀ R, ‖P z₀‖ ≤ ‖P w‖)
@@ -144,8 +151,8 @@ theorem DiffContOnCl.ne_zero_of_forall_mem_sphere_norm_le_mul {F : Type*} [Norme
     simpa only [hzz] using hfz
 
 /-- The norm of a function that is continuous on a sphere of a proper space is bounded there:
-the family `w ↦ ‖f w‖` indexed by the sphere is bounded above. This is the hypothesis of
-`le_ciSup` for the supremum `⨆ w : sphere x r, ‖f w‖`. -/
+the family $`w \mapsto \|f w\|` indexed by the sphere is bounded above. This is the hypothesis of
+{name}`le_ciSup` for the supremum {lean}`⨆ w : sphere x r, ‖f w‖`. -/
 theorem ContinuousOn.bddAbove_range_norm_sphere {α F : Type*} [PseudoMetricSpace α]
     [ProperSpace α] [SeminormedAddGroup F] {f : α → F} {x : α} {r : ℝ}
     (hf : ContinuousOn f (sphere x r)) : BddAbove (range fun w : sphere x r => ‖f w‖) := by
@@ -153,10 +160,11 @@ theorem ContinuousOn.bddAbove_range_norm_sphere {α F : Type*} [PseudoMetricSpac
   exact (isCompact_sphere x r).bddAbove_image hf.norm
 
 /-- The maximum modulus principle on a closed disc, in terms of the supremum over the boundary
-circle: if `f` is differentiable on `ball z₀ R` and continuous on its closure, then `‖f z‖` is at
-most the supremum of `‖f‖` over `sphere z₀ R` for every `z` in `closedBall z₀ R`. For `R ≠ 0` this
-is Mathlib's `Complex.norm_le_of_forall_mem_frontier_norm_le` on the ball, whose frontier is the
-sphere; for `R = 0` the closed disc and the sphere are both `{z₀}`. -/
+circle: if {lean}`f` is differentiable on {lean}`ball z₀ R` and continuous on its closure, then
+{lean}`‖f z‖` is at most the supremum of $`\|f\|` over {lean}`sphere z₀ R` for every {lean}`z` in
+{lean}`closedBall z₀ R`. For $`R \ne 0` this is Mathlib's
+{name}`Complex.norm_le_of_forall_mem_frontier_norm_le` on the ball, whose frontier is the sphere;
+for $`R = 0` the closed disc and the sphere are both {lean}`({z₀} : Set ℂ)`. -/
 theorem DiffContOnCl.norm_le_iSup_norm_sphere_of_mem_closedBall {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℂ F] {f : ℂ → F} (hf : DiffContOnCl ℂ f (ball z₀ R))
     {z : ℂ} (hz : z ∈ closedBall z₀ R) : ‖f z‖ ≤ ⨆ w : sphere z₀ R, ‖f w‖ := by
@@ -175,10 +183,11 @@ open Complex Filter Topology
 
 private theorem natCast_mul_re (n : ℕ) (z : ℂ) : ((n : ℂ) * z).re = n * z.re := by simp
 
-/-- The auxiliary function `P w * exp (n * f w)` of the maximum principle with finitely many
-exceptional points, where `P` is entire and vanishes on the finite set `F`, is differentiable on
-`U` and continuous on `closure U`, when `f` is continuous on `closure U \ F` and `re ∘ f` is
-bounded above there: at a point of `F` the factor `P` vanishes and the exponential stays bounded. -/
+/-- The auxiliary function $`P(w) \cdot \exp(n \cdot f(w))` of the maximum principle with finitely
+many exceptional points, where {lean}`P` is entire and vanishes on the finite set {lean}`F`, is
+differentiable on {lean}`U` and continuous on {lean}`closure U`, when {lean}`f` is continuous on
+{lean}`closure U \ F` and $`re \circ f` is bounded above there: at a point of {lean}`F` the factor
+{lean}`P` vanishes and the exponential stays bounded. -/
 private theorem diffContOnCl_mul_exp {f P : ℂ → ℂ} {U F : Set ℂ} (hF : F.Finite)
     (hd : DifferentiableOn ℂ f U) (hc : ContinuousOn f (closure U \ F)) {M : ℝ}
     (hre : ∀ w ∈ closure U \ F, (f w).re ≤ M) (hPd : Differentiable ℂ P)
@@ -204,14 +213,15 @@ private theorem diffContOnCl_mul_exp {f P : ℂ → ℂ} {U F : Set ℂ} (hF : F
       ((hc w ⟨hw, hwF⟩).const_mul _).cexp)).mono_of_mem_nhdsWithin
       (inter_mem_nhdsWithin _ (hF.isClosed.isOpen_compl.mem_nhds hwF))
 
-/-- **Maximum principle for the real part with finitely many exceptional boundary points.** Let
-`f` be complex differentiable on a bounded set `U` and continuous on its closure away from a finite
-set `F`. If `re ∘ f` is bounded above on `U` and nonpositive on `frontier U \ F`, then it is
-nonpositive on `closure U \ F`.
+/-- *Maximum principle for the real part with finitely many exceptional boundary points.* Let
+{lean}`f` be complex differentiable on a bounded set {lean}`U` and continuous on its closure away
+from a finite set {lean}`F`. If $`re \circ f` is bounded above on {lean}`U` and nonpositive on
+{lean}`frontier U \ F`, then it is nonpositive on {lean}`closure U \ F`.
 
-The bound on `U` cannot be dropped: on the unit disc the real part of `(1 + z) / (1 - z)` is
-positive, although it vanishes on the unit circle away from `1`. The proof applies the maximum
-modulus principle to `(∏ c ∈ F, (w - c)) * exp (n * f w)` and lets `n` tend to infinity. -/
+The bound on {lean}`U` cannot be dropped: on the unit disc the real part of $`(1 + z) / (1 - z)` is
+positive, although it vanishes on the unit circle away from $`1`. The proof applies the maximum
+modulus principle to $`\left(\prod_{c \in F} (w - c)\right) \cdot \exp(n \cdot f(w))` and lets $`n`
+tend to infinity. -/
 theorem Complex.re_nonpos_of_forall_mem_frontier_sdiff_re_nonpos {f : ℂ → ℂ} {U F : Set ℂ}
     (hU : Bornology.IsBounded U) (hF : F.Finite) (hd : DifferentiableOn ℂ f U)
     (hc : ContinuousOn f (closure U \ F)) (hb : BddAbove ((fun z => (f z).re) '' U))
@@ -253,11 +263,11 @@ theorem Complex.re_nonpos_of_forall_mem_frontier_sdiff_re_nonpos {f : ℂ → �
   have hexp := Real.add_one_le_exp (n * (f z).re)
   nlinarith [hbound n, mul_le_mul_of_nonneg_left hexp hPpos.le]
 
-/-- **Holomorphic functions whose imaginary parts agree on the frontier differ by a real
-constant.** Let `u` and `v` be complex differentiable on a bounded, preconnected open set `U` and
-continuous on its closure away from a finite set `F`. If the difference of their imaginary parts is
-bounded on `U` and vanishes on `frontier U \ F`, then `u` and `v` differ by a real constant on
-`closure U \ F`. -/
+/-- *Holomorphic functions whose imaginary parts agree on the frontier differ by a real constant.*
+Let {lean}`u` and {lean}`v` be complex differentiable on a bounded, preconnected open set {lean}`U`
+and continuous on its closure away from a finite set {lean}`F`. If the difference of their imaginary
+parts is bounded on {lean}`U` and vanishes on {lean}`frontier U \ F`, then {lean}`u` and {lean}`v`
+differ by a real constant on {lean}`closure U \ F`. -/
 theorem Complex.exists_eqOn_add_ofReal_of_forall_mem_frontier_im_eq {u v : ℂ → ℂ} {U F : Set ℂ}
     (hUo : IsOpen U) (hUc : IsPreconnected U) (hUb : Bornology.IsBounded U) (hF : F.Finite)
     (hu : DifferentiableOn ℂ u U) (hv : DifferentiableOn ℂ v U)

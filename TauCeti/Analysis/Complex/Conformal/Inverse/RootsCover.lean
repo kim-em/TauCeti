@@ -18,71 +18,82 @@ import TauCeti.Analysis.Calculus.IteratedDeriv.Leibniz
 import TauCeti.Analysis.Complex.SlitPlane
 import TauCeti.Analysis.Normed.Ring.Basic
 import TauCeti.Analysis.SpecialFunctions.OrdinaryHypergeometric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hypergeometric inverse germ of the roots-of-unity cover
 
-For an integer `N ≥ 2`, let `F_N : 𝔻 → ℂ \ μ_N` be the holomorphic universal covering map of the
-complement of the `N`th roots of unity with `F_N 0 = 0`. Calegari, Dimitrov and Tang show that its
-local inverse at `0` is, up to the scalar factor `F_N' 0`, the ratio of Gauss hypergeometric series
-`J_N(u) = u ₂F₁(a₊, a₊; 2a₊; u ^ N) / ₂F₁(a₋, a₋; 2a₋; u ^ N)`, where `a± = (N ± 1) / (2N)`. The
-radial limit of this ratio at `u = 1` evaluates the conformal radius `|F_N' 0|` in Gamma functions.
+For an integer $`N \ge 2`, let $`F_N : \mathbb{D} \to \mathbb{C} \setminus \mu_N` be the holomorphic
+universal covering map of the complement of the $`N`th roots of unity with $`F_N 0 = 0`. Calegari,
+Dimitrov and Tang show that its local inverse at $`0` is, up to the scalar factor $`F_N' 0`, the
+ratio of Gauss hypergeometric series
+$`J_N(u) = u \, {}_2F_1(a_+, a_+; 2a_+; u^N) / {}_2F_1(a_-, a_-; 2a_-; u^N)`, where
+$`a\pm = (N \pm 1) / (2N)`. The radial limit of this ratio at $`u = 1` evaluates the conformal
+radius $`|F_N' 0|` in Gamma functions.
 
-This file defines `TauCeti.inverseRatio N` as this scalar expression in the native
-`ordinaryHypergeometric` series and proves that it is an analytic germ at `0`, normalized like a
-local inverse with derivative `1`, and equivariant under rotation by `N`th roots of unity. It is
-only the germ of the convergent series: off the unit disc `‖u ^ N‖ < 1` the native series takes
-junk values, and the expression is not the analytic continuation of the inverse.
+This file defines {forward_lean}`TauCeti.inverseRatio N` as this scalar expression in the native
+{name}`ordinaryHypergeometric` series and proves that it is an analytic germ at $`0`, normalized
+like a local inverse with derivative $`1`, and equivariant under rotation by $`N`th roots of unity.
+It is only the germ of the convergent series: off the unit disc $`\|u^N\| < 1` the native series
+takes junk values, and the expression is not the analytic continuation of the inverse.
 
-The Taylor expansion is `J_N(u) = u + u ^ (N + 1) / (2N) + O(u ^ (2N + 1))`: the ratio of the two
-series is `1 + (a₊ - a₋) x / 2 + O(x²)` in `x = u ^ N`, and `a₊ - a₋ = 1 / N`. Thus `J_N` differs
-from the identity germ, which already shows at the third derivative of `J_2`.
+The Taylor expansion is $`J_N(u) = u + u^{N + 1} / (2N) + O(u^{2N + 1})`: the ratio of the two
+series is $`1 + (a_+ - a_-) x / 2 + O(x^2)` in $`x = u^N`, and $`a_+ - a_- = 1 / N`. Thus $`J_N`
+differs from the identity germ, which already shows at the third derivative of $`J_2`.
 
 The ratio comes from two hypergeometric solutions of linear equations. After the substitution
-`x = u ^ N`, the local inverse is a quotient of solutions of the descended equation
-`x (x - 1)² y'' + (1 - 1/N) (x - 1)² y' + (1/4 + (x - 1) / (4N²)) y = 0`, whose exponents are
-`0, 1/N` at `x = 0` and `1/2, 1/2` at `x = 1`. Writing `y = g F` with `g` a branch of
-`√(1 - x) x^ρ`, `ρ ∈ {0, 1/N}`, turns the descended operator into `g (1 - x)` times Gauss's
-operator with `a = b = ρ + (1 - 1/N) / 2` and `c = 2a`, so that
-`√(1 - x) x^(1/N) ₂F₁(a₊, a₊; 2a₊; x)` and `√(1 - x) ₂F₁(a₋, a₋; 2a₋; x)` are solutions. In the
-variable `u`, the solutions `η₁(u) = √(1 - u ^ N) u ₂F₁(a₊, a₊; 2a₊; u ^ N)` and
-`η₂(u) = √(1 - u ^ N) ₂F₁(a₋, a₋; 2a₋; u ^ N)` of the inverse-cover equation
-`4 (u ^ N - 1)² y'' + ((N² - 1) u ^ (N - 2) + u ^ (2N - 2)) y = 0` need no branch of `x^(1/N)`.
-They have the initial jets `(0, 1)` and `(1, 0)`, Wronskian `-1` on the unit disc, and quotient
-`η₁ / η₂ = J_N`.
+$`x = u^N`, the local inverse is a quotient of solutions of the descended equation
+$`x (x - 1)^2 y'' + (1 - 1/N) (x - 1)^2 y' + (1/4 + (x - 1) / (4N^2)) y = 0`, whose exponents are
+$`0, 1/N` at $`x = 0` and $`1/2, 1/2` at $`x = 1`. Writing $`y = g F` with $`g` a branch of
+$`\sqrt{1 - x} x^{\rho}`, $`\rho \in \{0, 1/N\}`, turns the descended operator into $`g(1 - x)`
+times Gauss's operator with $`a = b = \rho + (1 - 1/N) / 2` and $`c = 2a`, so that
+$`\sqrt{1 - x} \, x^{1/N} \, {}_2F_1(a_+, a_+; 2a_+; x)` and
+$`\sqrt{1 - x} \, {}_2F_1(a_-, a_-; 2a_-; x)` are solutions. In the variable $`u`, the solutions
+$`\eta_1(u) = \sqrt{1 - u^N} \, u \, {}_2F_1(a_+, a_+; 2a_+; u^N)` and
+$`\eta_2(u) = \sqrt{1 - u^N} \, {}_2F_1(a_-, a_-; 2a_-; u^N)` of the inverse-cover equation
+$`4 (u^N - 1)^2 y'' + ((N^2 - 1) u^{N - 2} + u^{2N - 2}) y = 0` need no branch of $`x^{1/N}`. They
+have the initial jets $`(0, 1)` and $`(1, 0)`, Wronskian $`-1` on the unit disc, and quotient
+$`\eta_1 / \eta_2 = J_N`.
 
 ## Main definitions
 
-* `TauCeti.inverseRatio N u`: the hypergeometric ratio `J_N(u)`.
-* `TauCeti.hypergeometricRatio N x`: the ratio `ρ_N(x)` of the two series, so that
-  `J_N(u) = u ρ_N(u ^ N)`.
-* `TauCeti.inverseRatioNum N u`, `TauCeti.inverseRatioDen N u`: the solutions `η₁(u)`, `η₂(u)` of
-  the inverse-cover equation, with `η₁ / η₂ = J_N`.
+* {forward_lean}`TauCeti.inverseRatio N u`: the hypergeometric ratio $`J_N(u)`.
+* {forward_lean}`TauCeti.hypergeometricRatio N x`: the ratio $`\rho_N(x)` of the two series, so that
+  $`J_N(u) = u \rho_N(u^N)`.
+* {forward_lean}`TauCeti.inverseRatioNum N u`, {forward_lean}`TauCeti.inverseRatioDen N u`: the
+  solutions $`\eta_1(u)`, $`\eta_2(u)` of the inverse-cover equation, with $`\eta_1 / \eta_2 = J_N`.
 
 ## Main results
 
-* `TauCeti.inverseRatio_zero`: `J_N(0) = 0`.
-* `TauCeti.inverseRatio_mul_of_pow_eq_one`: `J_N(ζ u) = ζ J_N(u)` whenever `ζ ^ N = 1`.
-* `TauCeti.analyticAt_inverseRatio`: `J_N` is analytic wherever `‖u ^ N‖ < 1` and the denominator
-  series does not vanish; `TauCeti.analyticAt_inverseRatio_zero` gives analyticity at `0`.
-* `TauCeti.deriv_inverseRatio_zero`: `J_N'(0) = 1`.
-* `TauCeti.iteratedDeriv_inverseRatio_zero_eq_zero`: the derivatives of orders `2, …, N` vanish
-  at `0`.
-* `TauCeti.iteratedDeriv_succ_inverseRatio_zero`: the derivative of order `N + 1` at `0` is
-  `(N + 1)! / (2N)`; for instance `J_2'''(0) = 3 / 2`.
-* `TauCeti.descendedInverseEquation_plus_of_hasDerivAt`,
-  `TauCeti.descendedInverseEquation_minus_of_hasDerivAt`: on any branch, `√(1 - x) x^(1/N)` times
-  `₂F₁(a₊, a₊; 2a₊; x)` and `√(1 - x)` times `₂F₁(a₋, a₋; 2a₋; x)` solve the descended equation;
-  `TauCeti.descendedInverseEquation_plus` and `TauCeti.descendedInverseEquation_minus` are the
-  principal branches.
-* `TauCeti.inverseRatioNum_inverseCoverEquation`, `TauCeti.inverseRatioDen_inverseCoverEquation`:
-  `η₁` and `η₂` solve the inverse-cover equation on the unit disc.
-* `TauCeti.inverseRatioNum_div_inverseRatioDen`: `η₁ / η₂ = J_N`.
-* `TauCeti.inverseRatioNum_mul_deriv_inverseRatioDen_sub`: the Wronskian `η₁ η₂' - η₁' η₂` is `-1`.
+* {forward}`TauCeti.inverseRatio_zero`: $`J_N(0) = 0`.
+* {forward}`TauCeti.inverseRatio_mul_of_pow_eq_one`: $`J_N(\zeta u) = \zeta J_N(u)` whenever
+  $`\zeta^N = 1`.
+* {forward}`TauCeti.analyticAt_inverseRatio`: $`J_N` is analytic wherever $`\|u^N\| < 1` and the
+  denominator series does not vanish; {forward}`TauCeti.analyticAt_inverseRatio_zero` gives
+  analyticity at $`0`.
+* {forward}`TauCeti.deriv_inverseRatio_zero`: $`J_N'(0) = 1`.
+* {forward}`TauCeti.iteratedDeriv_inverseRatio_zero_eq_zero`: the derivatives of orders
+  $`2, \ldots, N` vanish at $`0`.
+* {forward}`TauCeti.iteratedDeriv_succ_inverseRatio_zero`: the derivative of order $`N + 1` at $`0`
+  is $`(N + 1)! / (2N)`; for instance $`J_2'''(0) = 3 / 2`.
+* {forward}`TauCeti.descendedInverseEquation_plus_of_hasDerivAt`,
+  {forward}`TauCeti.descendedInverseEquation_minus_of_hasDerivAt`: on any branch,
+  $`\sqrt{1 - x} x^{1/N}` times $`{}_2F_1(a_+, a_+; 2a_+; x)` and $`\sqrt{1 - x}` times
+  $`{}_2F_1(a_-, a_-; 2a_-; x)` solve the descended equation;
+  {forward}`TauCeti.descendedInverseEquation_plus` and
+  {forward}`TauCeti.descendedInverseEquation_minus` are the principal branches.
+* {forward}`TauCeti.inverseRatioNum_inverseCoverEquation`,
+  {forward}`TauCeti.inverseRatioDen_inverseCoverEquation`: $`\eta_1` and $`\eta_2` solve the
+  inverse-cover equation on the unit disc.
+* {forward}`TauCeti.inverseRatioNum_div_inverseRatioDen`: $`\eta_1 / \eta_2 = J_N`.
+* {forward}`TauCeti.inverseRatioNum_mul_deriv_inverseRatioDen_sub`: the Wronskian
+  $`\eta_1 \eta_2' - \eta_1' \eta_2` is $`-1`.
 
 ## References
 
-* F. Calegari, V. Dimitrov and Y. Tang, *The unbounded denominators conjecture*,
+* F. Calegari, V. Dimitrov and Y. Tang, _The unbounded denominators conjecture_,
   J. Amer. Math. Soc. 38 (2025), Lemma 5.1.16 and its proof, equations (5.1.17)–(5.1.19),
   pp. 671–672.
 -/
@@ -93,18 +104,19 @@ namespace TauCeti
 
 open scoped Nat
 
-/-- The hypergeometric ratio `J_N(u) = u ₂F₁(a₊, a₊; 2a₊; u ^ N) / ₂F₁(a₋, a₋; 2a₋; u ^ N)` with
-`a± = (N ± 1) / (2N)`. Calegari, Dimitrov and Tang show that for `N ≥ 2` its germ at `0` is, up to
-a scalar factor, the local inverse of the universal covering map `𝔻 → ℂ \ μ_N` sending `0` to `0`.
-It is the scalar expression in the native series, so it carries meaning only as a germ where
-`‖u ^ N‖ < 1`. -/
+/-- The hypergeometric ratio
+$`J_N(u) = u \, {}_2F_1(a_+, a_+; 2a_+; u^N) / {}_2F_1(a_-, a_-; 2a_-; u^N)` with
+$`a\pm = (N \pm 1) / (2N)`. Calegari, Dimitrov and Tang show that for $`N \ge 2` its germ at $`0`
+is, up to a scalar factor, the local inverse of the universal covering map
+$`\mathbb{D} \to \mathbb{C} \setminus \mu_N` sending $`0` to $`0`. It is the scalar expression in
+the native series, so it carries meaning only as a germ where $`\|u^N\| < 1`. -/
 noncomputable def inverseRatio (N : ℕ) (u : ℂ) : ℂ :=
   u * ₂F₁ (((N : ℂ) + 1) / (2 * N)) (((N : ℂ) + 1) / (2 * N)) (2 * (((N : ℂ) + 1) / (2 * N)))
       (u ^ N) /
     ₂F₁ (((N : ℂ) - 1) / (2 * N)) (((N : ℂ) - 1) / (2 * N)) (2 * (((N : ℂ) - 1) / (2 * N)))
       (u ^ N)
 
-/-- The defining formula of `TauCeti.inverseRatio`. -/
+/-- The defining formula of {name}`TauCeti.inverseRatio`. -/
 theorem inverseRatio_def (N : ℕ) (u : ℂ) :
     inverseRatio N u =
       u * ₂F₁ (((N : ℂ) + 1) / (2 * N)) (((N : ℂ) + 1) / (2 * N))
@@ -112,14 +124,15 @@ theorem inverseRatio_def (N : ℕ) (u : ℂ) :
         ₂F₁ (((N : ℂ) - 1) / (2 * N)) (((N : ℂ) - 1) / (2 * N))
           (2 * (((N : ℂ) - 1) / (2 * N))) (u ^ N) := (rfl)
 
-/-- The ratio `ρ_N(x) = ₂F₁(a₊, a₊; 2a₊; x) / ₂F₁(a₋, a₋; 2a₋; x)` of the two series in the
-variable `x = u ^ N`, with `a± = (N ± 1) / (2N)`, so that `J_N(u) = u ρ_N(u ^ N)`. -/
+/-- The ratio $`\rho_N(x) = {}_2F_1(a_+, a_+; 2a_+; x) / {}_2F_1(a_-, a_-; 2a_-; x)` of the two
+series in the variable $`x = u^N`, with $`a\pm = (N \pm 1) / (2N)`, so that
+$`J_N(u) = u \rho_N(u^N)`. -/
 noncomputable def hypergeometricRatio (N : ℕ) (x : ℂ) : ℂ :=
   ₂F₁ (((N : ℂ) + 1) / (2 * N)) (((N : ℂ) + 1) / (2 * N)) (2 * (((N : ℂ) + 1) / (2 * N))) x /
     ₂F₁ (((N : ℂ) - 1) / (2 * N)) (((N : ℂ) - 1) / (2 * N)) (2 * (((N : ℂ) - 1) / (2 * N)))
       x
 
-/-- The defining formula of `TauCeti.hypergeometricRatio`. -/
+/-- The defining formula of {name}`TauCeti.hypergeometricRatio`. -/
 theorem hypergeometricRatio_def (N : ℕ) (x : ℂ) :
     hypergeometricRatio N x =
       ₂F₁ (((N : ℂ) + 1) / (2 * N)) (((N : ℂ) + 1) / (2 * N))
@@ -127,17 +140,17 @@ theorem hypergeometricRatio_def (N : ℕ) (x : ℂ) :
         ₂F₁ (((N : ℂ) - 1) / (2 * N)) (((N : ℂ) - 1) / (2 * N))
           (2 * (((N : ℂ) - 1) / (2 * N))) x := (rfl)
 
-/-- `J_N(u) = u ρ_N(u ^ N)`. -/
+/-- $`J_N(u) = u \rho_N(u^N)`. -/
 theorem inverseRatio_eq_mul_hypergeometricRatio (N : ℕ) (u : ℂ) :
     inverseRatio N u = u * hypergeometricRatio N (u ^ N) := by
   rw [inverseRatio_def, hypergeometricRatio_def, mul_div_assoc]
 
-/-- `ρ_N(0) = 1`. -/
+/-- $`\rho_N(0) = 1`. -/
 @[simp]
 theorem hypergeometricRatio_zero (N : ℕ) : hypergeometricRatio N 0 = 1 := by
   simp [hypergeometricRatio_def]
 
-/-- Analyticity of `ρ_N` inside the unit disc, away from zeros of its denominator. -/
+/-- Analyticity of $`\rho_N` inside the unit disc, away from zeros of its denominator. -/
 theorem analyticAt_hypergeometricRatio (N : ℕ) {x : ℂ} (hx : ‖x‖ < 1)
     (h : ₂F₁ (((N : ℂ) - 1) / (2 * N)) (((N : ℂ) - 1) / (2 * N))
       (2 * (((N : ℂ) - 1) / (2 * N))) x ≠ 0) :
@@ -146,13 +159,14 @@ theorem analyticAt_hypergeometricRatio (N : ℕ) {x : ℂ} (hx : ‖x‖ < 1)
   exact (analyticOnNhd_ordinaryHypergeometric ℂ _ _ _ x hx').div
     (analyticOnNhd_ordinaryHypergeometric ℂ _ _ _ x hx') h
 
-/-- `ρ_N` is an analytic germ at `0`. -/
+/-- $`\rho_N` is an analytic germ at $`0`. -/
 theorem analyticAt_hypergeometricRatio_zero (N : ℕ) :
     AnalyticAt ℂ (hypergeometricRatio N) 0 :=
   analyticAt_hypergeometricRatio N (by simp) (by simp)
 
-/-- By the quotient rule, `ρ_N'(0) = a₊ a₊ / (2a₊) - a₋ a₋ / (2a₋) = a₊ / 2 - a₋ / 2 = 1 / (2N)`,
-where `a a / (2a) = a / 2` also in the totalized case `a = 0`. -/
+/-- By the quotient rule,
+$`\rho_N'(0) = a_+ a_+ / (2a_+) - a_- a_- / (2a_-) = a_+ / 2 - a_- / 2 = 1 / (2N)`, where
+$`a a / (2a) = a / 2` also in the totalized case $`a = 0`. -/
 theorem deriv_hypergeometricRatio_zero (N : ℕ) :
     deriv (hypergeometricRatio N) 0 = 1 / (2 * N) := by
   have hnum := (analyticOnNhd_ordinaryHypergeometric ℂ (((N : ℂ) + 1) / (2 * N))
@@ -168,20 +182,20 @@ theorem deriv_hypergeometricRatio_zero (N : ℕ) :
   · field_simp
     ring
 
-/-- `J_N(0) = 0`. -/
+/-- $`J_N(0) = 0`. -/
 @[simp]
 theorem inverseRatio_zero (N : ℕ) : inverseRatio N 0 = 0 := by
   simp [inverseRatio_def]
 
-/-- **Rotation equivariance.** `J_N(ζ u) = ζ J_N(u)` for every `N`th root of unity `ζ`, since
-`J_N(u) / u` depends only on `u ^ N`. -/
+/-- *Rotation equivariance.* $`J_N(\zeta u) = \zeta J_N(u)` for every {lean}`N`th root of unity
+{lean}`ζ`, since $`J_N(u) / u` depends only on $`u^N`. -/
 theorem inverseRatio_mul_of_pow_eq_one {N : ℕ} {ζ : ℂ} (hζ : ζ ^ N = 1) (u : ℂ) :
     inverseRatio N (ζ * u) = ζ * inverseRatio N u := by
   rw [inverseRatio_eq_mul_hypergeometricRatio, inverseRatio_eq_mul_hypergeometricRatio, mul_pow, hζ,
     one_mul, mul_assoc]
 
-/-- `J_N` is analytic at every `u` with `‖u ^ N‖ < 1` at which the denominator series
-`₂F₁(a₋, a₋; 2a₋; u ^ N)` does not vanish. -/
+/-- $`J_N` is analytic at every {lean}`u` with $`\|u^N\| < 1` at which the denominator series
+$`{}_2F_1(a_-, a_-; 2a_-; u^N)` does not vanish. -/
 theorem analyticAt_inverseRatio {N : ℕ} {u : ℂ} (hu : ‖u ^ N‖ < 1)
     (h : ₂F₁ (((N : ℂ) - 1) / (2 * N)) (((N : ℂ) - 1) / (2 * N))
       (2 * (((N : ℂ) - 1) / (2 * N))) (u ^ N) ≠ 0) :
@@ -191,7 +205,7 @@ theorem analyticAt_inverseRatio {N : ℕ} {u : ℂ} (hu : ‖u ^ N‖ < 1)
   rw [funext (inverseRatio_eq_mul_hypergeometricRatio N)]
   fun_prop
 
-/-- `J_N` is an analytic germ at `0`. -/
+/-- $`J_N` is an analytic germ at $`0`. -/
 theorem analyticAt_inverseRatio_zero (N : ℕ) : AnalyticAt ℂ (inverseRatio N) 0 := by
   rcases eq_or_ne N 0 with rfl | hN
   · rw [funext (inverseRatio_eq_mul_hypergeometricRatio 0)]
@@ -199,9 +213,9 @@ theorem analyticAt_inverseRatio_zero (N : ℕ) : AnalyticAt ℂ (inverseRatio N)
     fun_prop
   · exact analyticAt_inverseRatio (by simp [hN]) (by simp [hN])
 
-/-- For `N ≠ 0`, `J_N(u) = u + u ^ (N + 1) q(u)` for a function `q` analytic at `0` with
-`q(0) = 1 / (2N)`; namely `q(u)` is the difference quotient of `ρ_N` at `0` evaluated at
-`u ^ N`. -/
+/-- For $`N \ne 0`, $`J_N(u) = u + u^{N + 1} q(u)` for a function $`q` analytic at $`0` with
+$`q(0) = 1 / (2N)`; namely $`q(u)` is the difference quotient of $`\rho_N` at $`0` evaluated at
+$`u^N`. -/
 private theorem exists_inverseRatio_eq_add_pow_mul {N : ℕ} (hN : N ≠ 0) :
     ∃ q : ℂ → ℂ, AnalyticAt ℂ q 0 ∧ q 0 = 1 / (2 * N) ∧
       ∀ u, inverseRatio N u = u + u ^ (N + 1) * q u := by
@@ -214,8 +228,9 @@ private theorem exists_inverseRatio_eq_add_pow_mul {N : ℕ} (hN : N ≠ 0) :
     rw [inverseRatio_eq_mul_hypergeometricRatio, pow_succ', mul_assoc, h]
     ring
 
-/-- The iterated derivatives of `J_N` at `0` agree with those of `u ↦ u + u ^ (N + 1) q(u)`:
-`(if k = 1 then 1 else 0) + k.descFactorial (N + 1) q⁽ᵏ⁻ᴺ⁻¹⁾(0)`. -/
+/-- The iterated derivatives of $`J_N` at $`0` agree with those of $`u \mapsto u + u^{N + 1} q(u)`:
+$`(\text{if } k = 1 \text{ then } 1 \text{ else } 0) + \operatorname{descFactorial}(k, N + 1) \, q^{(k - N - 1)}(0)`.
+-/
 private theorem iteratedDeriv_inverseRatio_zero_eq {N : ℕ} {q : ℂ → ℂ} (hq : AnalyticAt ℂ q 0)
     (hJ : ∀ u, inverseRatio N u = u + u ^ (N + 1) * q u) (k : ℕ) :
     iteratedDeriv k (inverseRatio N) 0 =
@@ -225,7 +240,7 @@ private theorem iteratedDeriv_inverseRatio_zero_eq {N : ℕ} {q : ℂ → ℂ} (
   rw [funext hJ, iteratedDeriv_fun_add (f := fun u ↦ u) (g := fun u ↦ u ^ (N + 1) * q u)
     contDiffAt_id ((contDiffAt_id.pow _).mul hq.contDiffAt), iteratedDeriv_fun_id_zero, hpow]
 
-/-- **Normalization.** `J_N'(0) = 1`, as for the local inverse of a covering map normalized by a
+/-- *Normalization.* $`J_N'(0) = 1`, as for the local inverse of a covering map normalized by a
 positive derivative, up to that scalar. -/
 @[simp]
 theorem deriv_inverseRatio_zero (N : ℕ) : deriv (inverseRatio N) 0 = 1 := by
@@ -241,16 +256,16 @@ theorem deriv_inverseRatio_zero (N : ℕ) : deriv (inverseRatio N) 0 = 1 := by
       Nat.descFactorial_of_lt (by omega)]
     simp
 
-/-- The derivatives of `J_N` of orders `2, …, N` vanish at `0`: the Taylor expansion of `J_N`
-at `0` has no terms between `u` and `u ^ (N + 1)`. -/
+/-- The derivatives of $`J_N` of orders $`2, \ldots, N` vanish at $`0`: the Taylor expansion of
+$`J_N` at $`0` has no terms between $`u` and $`u^{N + 1}`. -/
 theorem iteratedDeriv_inverseRatio_zero_eq_zero {N k : ℕ} (hk : 2 ≤ k) (hkN : k ≤ N) :
     iteratedDeriv k (inverseRatio N) 0 = 0 := by
   obtain ⟨q, hq, -, hJ⟩ := exists_inverseRatio_eq_add_pow_mul (N := N) (by omega)
   rw [iteratedDeriv_inverseRatio_zero_eq hq hJ, Nat.descFactorial_of_lt (by omega)]
   simp [show k ≠ 1 by omega]
 
-/-- The derivative of `J_N` of order `N + 1` at `0` is `(N + 1)! / (2N)`: the first correction
-to the identity germ is `u ^ (N + 1) / (2N)`. -/
+/-- The derivative of $`J_N` of order $`N + 1` at $`0` is $`(N + 1)! / (2N)`: the first correction
+to the identity germ is $`u^{N + 1} / (2N)`. -/
 theorem iteratedDeriv_succ_inverseRatio_zero {N : ℕ} (hN : N ≠ 0) :
     iteratedDeriv (N + 1) (inverseRatio N) 0 = (N + 1)! / (2 * N) := by
   obtain ⟨q, hq, hq0, hJ⟩ := exists_inverseRatio_eq_add_pow_mul hN
@@ -271,10 +286,10 @@ open scoped Topology
 
 /-! ### The descended inverse equation -/
 
-/-- The operator identity behind the two hypergeometric solutions: if `g' = g ℓ` near `x` with
-`ℓ(w) = ρ / w - 1 / (2 (1 - w))` and `ρ ∈ {0, 1 / N}`, then the descended operator applied to
-`g F` at `x` is `g(x) (1 - x)` times Gauss's operator with `a = b = ρ + (1 - 1/N) / 2` and
-`c = 2a` applied to `F`. -/
+/-- The operator identity behind the two hypergeometric solutions: if $`g' = g \mathcal{l}` near
+{lean}`x` with $`\mathcal{l}(w) = \rho / w - 1 / (2 (1 - w))` and $`\rho \in \{0, 1 / N\}`, then the
+descended operator applied to {lean}`g * F` at {lean}`x` is $`g(x) (1 - x)` times Gauss's operator
+with $`a = b = \rho + (1 - 1/N) / 2` and $`c = 2a` applied to {lean}`F`. -/
 private theorem descended_residual_eq {N : ℕ} (hN : (N : ℂ) ≠ 0) {ρ : ℂ} (hρ : ρ = 0 ∨ ρ = 1 / N)
     {g F : ℂ → ℂ} {x : ℂ} (hx : x ≠ 0 ∨ ρ = 0) (hx1 : x ≠ 1)
     (hg : ∀ᶠ w in 𝓝 x, HasDerivAt g (g w * (ρ / w - 1 / (2 * (1 - w)))) w)
@@ -320,7 +335,7 @@ private theorem descended_residual_eq {N : ℕ} (hN : (N : ℂ) ≠ 0) {ρ : ℂ
       ring
     · simp [hN] at hx
 
-/-- `c = 2a₊ = (N + 1) / N` is not a nonpositive integer. -/
+/-- $`c = 2a_+ = (N + 1) / N` is not a nonpositive integer. -/
 private theorem natCast_ne_neg_two_mul_plus {N : ℕ} (hN : N ≠ 0) (k : ℕ) :
     (k : ℂ) ≠ -(2 * (((N : ℂ) + 1) / (2 * N))) := by
   intro h
@@ -329,7 +344,7 @@ private theorem natCast_ne_neg_two_mul_plus {N : ℕ} (hN : N ≠ 0) (k : ℕ) :
   have h' : ((k * N + N + 1 : ℕ) : ℂ) = 0 := by push_cast; linear_combination h
   exact absurd (Nat.cast_eq_zero.mp h') (by omega)
 
-/-- `c = 2a₋ = (N - 1) / N` is not a nonpositive integer when `N ≥ 2`. -/
+/-- $`c = 2a_- = (N - 1) / N` is not a nonpositive integer when $`N \ge 2`. -/
 private theorem natCast_ne_neg_two_mul_minus {N : ℕ} (hN : 2 ≤ N) (k : ℕ) :
     (k : ℂ) ≠ -(2 * (((N : ℂ) - 1) / (2 * N))) := by
   obtain ⟨M, rfl⟩ : ∃ M, N = M + 2 := ⟨N - 2, by omega⟩
@@ -340,11 +355,11 @@ private theorem natCast_ne_neg_two_mul_minus {N : ℕ} (hN : 2 ≤ N) (k : ℕ) 
   have h' : ((k * (M + 2) + M + 1 : ℕ) : ℂ) = 0 := by push_cast; linear_combination h
   exact absurd (Nat.cast_eq_zero.mp h') (by omega)
 
-/-- **The first hypergeometric solution, on any branch.** Let `N ≠ 0` and `0 < ‖x‖ < 1`, and let
-`g` be a branch of `√(1 - x) x^(1/N)` near `x`, in the sense that
-`g' = g (1 / (N w) - 1 / (2 (1 - w)))` there. Then `y = g ₂F₁(a₊, a₊; 2a₊; ·)`, with
-`a₊ = (N + 1) / (2N)`, solves the descended inverse equation
-`x (x - 1)² y'' + (1 - 1/N) (x - 1)² y' + (1/4 + (x - 1) / (4N²)) y = 0` at `x`. -/
+/-- *The first hypergeometric solution, on any branch.* Let $`N \ne 0` and $`0 < \|x\| < 1`, and let
+{lean}`g` be a branch of $`\sqrt{1 - x} x^{1/N}` near {lean}`x`, in the sense that
+$`g' = g (1 / (N w) - 1 / (2 (1 - w)))` there. Then $`y = g \, {}_2F_1(a_+, a_+; 2a_+; \cdot)`, with
+$`a_+ = (N + 1) / (2N)`, solves the descended inverse equation
+$`x (x - 1)^2 y'' + (1 - 1/N) (x - 1)^2 y' + (1/4 + (x - 1) / (4N^2)) y = 0` at {lean}`x`. -/
 theorem descendedInverseEquation_plus_of_hasDerivAt {N : ℕ} (hN : N ≠ 0) {g : ℂ → ℂ} {x : ℂ}
     (hx₀ : x ≠ 0) (hx : ‖x‖ < 1)
     (hg : ∀ᶠ w in 𝓝 x, HasDerivAt g (g w * (1 / (N * w) - 1 / (2 * (1 - w)))) w) :
@@ -367,10 +382,12 @@ theorem descendedInverseEquation_plus_of_hasDerivAt {N : ℕ} (hN : N ≠ 0) {g 
     (natCast_ne_neg_two_mul_plus hN) hx]
   ring
 
-/-- **The second hypergeometric solution, on any branch.** Let `N ≥ 2` and `‖x‖ < 1`, and let `g`
-be a branch of `√(1 - x)` near `x`, in the sense that `g' = -g / (2 (1 - w))` there. Then
-`y = g ₂F₁(a₋, a₋; 2a₋; ·)`, with `a₋ = (N - 1) / (2N)`, solves the descended inverse equation
-`x (x - 1)² y'' + (1 - 1/N) (x - 1)² y' + (1/4 + (x - 1) / (4N²)) y = 0` at `x`. -/
+/-- *The second hypergeometric solution, on any branch.* Let $`N \ge 2` and $`\|x\| < 1`, and let
+{lean}`g` be a branch of $`\sqrt{1 - x}` near {lean}`x`, in the sense that $`g' = -g / (2 (1 - w))`
+there. Then $`y = g \, {}_2F_1(a_-, a_-; 2a_-; \cdot)`, with $`a_- = (N - 1) / (2N)`, solves the
+descended inverse equation
+$`x (x - 1)^2 y'' + (1 - 1/N) (x - 1)^2 y' + (1/4 + (x - 1) / (4N^2)) y = 0` at {lean}`x`.
+-/
 theorem descendedInverseEquation_minus_of_hasDerivAt {N : ℕ} (hN : 2 ≤ N) {g : ℂ → ℂ} {x : ℂ}
     (hx : ‖x‖ < 1) (hg : ∀ᶠ w in 𝓝 x, HasDerivAt g (-g w / (2 * (1 - w))) w) :
     let y : ℂ → ℂ := fun w ↦ g w * ₂F₁ (((N : ℂ) - 1) / (2 * N)) (((N : ℂ) - 1) / (2 * N))
@@ -392,8 +409,8 @@ theorem descendedInverseEquation_minus_of_hasDerivAt {N : ℕ} (hN : 2 ≤ N) {g
     (natCast_ne_neg_two_mul_minus hN) hx]
   ring
 
-/-- The principal branch of `√(1 - w) w^(1/N)` has logarithmic derivative
-`1 / (N w) - 1 / (2 (1 - w))` on the slit unit disc. -/
+/-- The principal branch of $`\sqrt{1 - w} w^{1/N}` has logarithmic derivative
+{lean}`1 / (N * w) - 1 / (2 * (1 - w))` on the slit unit disc. -/
 private theorem hasDerivAt_sqrt_one_sub_mul_cpow {N : ℕ} {w : ℂ} (hw : w ∈ slitPlane)
     (hw₁ : 1 - w ∈ slitPlane) :
     HasDerivAt (fun v : ℂ ↦ (1 - v) ^ (1 / 2 : ℂ) * v ^ (1 / (N : ℂ)))
@@ -406,10 +423,10 @@ private theorem hasDerivAt_sqrt_one_sub_mul_cpow {N : ℕ} {w : ℂ} (hw : w ∈
   field_simp
   ring
 
-/-- **The first hypergeometric solution.** For `N ≠ 0` and `x` in the unit disc slit along
-`(-1, 0]`, the principal branch `y(x) = √(1 - x) x^(1/N) ₂F₁(a₊, a₊; 2a₊; x)`, with
-`a₊ = (N + 1) / (2N)`, solves the descended inverse equation
-`x (x - 1)² y'' + (1 - 1/N) (x - 1)² y' + (1/4 + (x - 1) / (4N²)) y = 0` at `x`. -/
+/-- *The first hypergeometric solution.* For $`N \ne 0` and {lean}`x` in the unit disc slit along
+$`(-1, 0]`, the principal branch $`y(x) = \sqrt{1 - x} \, x^{1/N} \, {}_2F_1(a_+, a_+; 2a_+; x)`,
+with $`a_+ = (N + 1) / (2N)`, solves the descended inverse equation
+$`x (x - 1)^2 y'' + (1 - 1/N) (x - 1)^2 y' + (1/4 + (x - 1) / (4N^2)) y = 0` at {lean}`x`. -/
 theorem descendedInverseEquation_plus {N : ℕ} (hN : N ≠ 0) {x : ℂ} (hx₀ : x ∈ slitPlane)
     (hx : ‖x‖ < 1) :
     let y : ℂ → ℂ := fun w ↦ (1 - w) ^ (1 / 2 : ℂ) * w ^ (1 / (N : ℂ)) *
@@ -423,9 +440,11 @@ theorem descendedInverseEquation_plus {N : ℕ} (hN : N ≠ 0) {x : ℂ} (hx₀ 
   exact descendedInverseEquation_plus_of_hasDerivAt hN (slitPlane_ne_zero hx₀) hx
     (hev.mono fun w hw ↦ hasDerivAt_sqrt_one_sub_mul_cpow hw.1 hw.2)
 
-/-- **The second hypergeometric solution.** For `N ≥ 2` and `‖x‖ < 1`, the principal branch
-`y(x) = √(1 - x) ₂F₁(a₋, a₋; 2a₋; x)`, with `a₋ = (N - 1) / (2N)`, solves the descended inverse
-equation `x (x - 1)² y'' + (1 - 1/N) (x - 1)² y' + (1/4 + (x - 1) / (4N²)) y = 0` at `x`. -/
+/-- *The second hypergeometric solution.* For $`N \ge 2` and $`\|x\| < 1`, the principal branch
+$`y(x) = \sqrt{1 - x} \, {}_2F_1(a_-, a_-; 2a_-; x)`, with $`a_- = (N - 1) / (2N)`, solves the
+descended inverse equation
+$`x (x - 1)^2 y'' + (1 - 1/N) (x - 1)^2 y' + (1/4 + (x - 1) / (4N^2)) y = 0` at {lean}`x`.
+-/
 theorem descendedInverseEquation_minus {N : ℕ} (hN : 2 ≤ N) {x : ℂ} (hx : ‖x‖ < 1) :
     let y : ℂ → ℂ := fun w ↦ (1 - w) ^ (1 / 2 : ℂ) *
       ₂F₁ (((N : ℂ) - 1) / (2 * N)) (((N : ℂ) - 1) / (2 * N)) (2 * (((N : ℂ) - 1) / (2 * N))) w
@@ -442,52 +461,53 @@ theorem descendedInverseEquation_minus {N : ℕ} (hN : 2 ≤ N) {x : ℂ} (hx : 
 
 /-! ### The two solutions of the inverse-cover equation -/
 
-/-- The first solution `η₁(u) = √(1 - u ^ N) u ₂F₁(a₊, a₊; 2a₊; u ^ N)`, with
-`a₊ = (N + 1) / (2N)`, of the inverse-cover equation
-`4 (u ^ N - 1)² y'' + ((N² - 1) u ^ (N - 2) + u ^ (2N - 2)) y = 0`. Under `x = u ^ N` it is the
-first hypergeometric solution `√(1 - x) x^(1/N) ₂F₁(a₊, a₊; 2a₊; x)` of the descended equation, on
-the branch of `x^(1/N)` equal to `u`, and the numerator of `TauCeti.inverseRatio N` up to the
-common factor `√(1 - u ^ N)`. It uses the native series, so it carries meaning only where
-`‖u ^ N‖ < 1`. -/
+/-- The first solution $`\eta_1(u) = \sqrt{1 - u^N} \, u \, {}_2F_1(a_+, a_+; 2a_+; u^N)`, with
+$`a_+ = (N + 1) / (2N)`, of the inverse-cover equation
+$`4 (u^N - 1)^2 y'' + ((N^2 - 1) u^{N - 2} + u^{2N - 2}) y = 0`. Under $`x = u^N` it is the first
+hypergeometric solution $`\sqrt{1 - x} \, x^{1/N} \, {}_2F_1(a_+, a_+; 2a_+; x)` of the descended
+equation, on the branch of $`x^{1/N}` equal to {lean}`u`, and the numerator of
+{lean}`TauCeti.inverseRatio N` up to the common factor $`\sqrt{1 - u^N}`. It uses the native series,
+so it carries meaning only where $`\|u^N\| < 1`. -/
 noncomputable def inverseRatioNum (N : ℕ) (u : ℂ) : ℂ :=
   (1 - u ^ N) ^ (1 / 2 : ℂ) * u *
     ₂F₁ (((N : ℂ) + 1) / (2 * N)) (((N : ℂ) + 1) / (2 * N)) (2 * (((N : ℂ) + 1) / (2 * N)))
       (u ^ N)
 
-/-- The second solution `η₂(u) = √(1 - u ^ N) ₂F₁(a₋, a₋; 2a₋; u ^ N)`, with
-`a₋ = (N - 1) / (2N)`, of the inverse-cover equation
-`4 (u ^ N - 1)² y'' + ((N² - 1) u ^ (N - 2) + u ^ (2N - 2)) y = 0`. It is the second
-hypergeometric solution `√(1 - x) ₂F₁(a₋, a₋; 2a₋; x)` of the descended equation at `x = u ^ N`,
-and the denominator of `TauCeti.inverseRatio N` up to the common factor `√(1 - u ^ N)`. It uses
-the native series, so it carries meaning only where `‖u ^ N‖ < 1`. -/
+/-- The second solution $`\eta_2(u) = \sqrt{1 - u^N} \, {}_2F_1(a_-, a_-; 2a_-; u^N)`, with
+$`a_- = (N - 1) / (2N)`, of the inverse-cover equation
+$`4 (u^N - 1)^2 y'' + ((N^2 - 1) u^{N - 2} + u^{2N - 2}) y = 0`. It is the second hypergeometric
+solution $`\sqrt{1 - x} \, {}_2F_1(a_-, a_-; 2a_-; x)` of the descended equation at $`x = u^N`, and
+the denominator of {lean}`TauCeti.inverseRatio N` up to the common factor $`\sqrt{1 - u^N}`. It uses
+the native series, so it carries meaning only where $`\|u^N\| < 1`. -/
 noncomputable def inverseRatioDen (N : ℕ) (u : ℂ) : ℂ :=
   (1 - u ^ N) ^ (1 / 2 : ℂ) *
     ₂F₁ (((N : ℂ) - 1) / (2 * N)) (((N : ℂ) - 1) / (2 * N)) (2 * (((N : ℂ) - 1) / (2 * N)))
       (u ^ N)
 
-/-- The defining formula of `TauCeti.inverseRatioNum`. -/
+/-- The defining formula of {name}`TauCeti.inverseRatioNum`. -/
 theorem inverseRatioNum_def (N : ℕ) (u : ℂ) :
     inverseRatioNum N u = (1 - u ^ N) ^ (1 / 2 : ℂ) * u *
       ₂F₁ (((N : ℂ) + 1) / (2 * N)) (((N : ℂ) + 1) / (2 * N)) (2 * (((N : ℂ) + 1) / (2 * N)))
         (u ^ N) := (rfl)
 
-/-- The defining formula of `TauCeti.inverseRatioDen`. -/
+/-- The defining formula of {name}`TauCeti.inverseRatioDen`. -/
 theorem inverseRatioDen_def (N : ℕ) (u : ℂ) :
     inverseRatioDen N u = (1 - u ^ N) ^ (1 / 2 : ℂ) *
       ₂F₁ (((N : ℂ) - 1) / (2 * N)) (((N : ℂ) - 1) / (2 * N)) (2 * (((N : ℂ) - 1) / (2 * N)))
         (u ^ N) := (rfl)
 
-/-- `η₁(0) = 0`. -/
+/-- $`\eta_1(0) = 0`. -/
 @[simp]
 theorem inverseRatioNum_zero (N : ℕ) : inverseRatioNum N 0 = 0 := by
   simp [inverseRatioNum_def]
 
-/-- `η₂(0) = 1`. -/
+/-- $`\eta_2(0) = 1`. -/
 @[simp]
 theorem inverseRatioDen_zero {N : ℕ} (hN : N ≠ 0) : inverseRatioDen N 0 = 1 := by
   simp [inverseRatioDen_def, hN]
 
-/-- `η₁ / η₂ = J_N` wherever `‖u ^ N‖ < 1`: the common factor `√(1 - u ^ N)` cancels. -/
+/-- $`\eta_1 / \eta_2 = J_N` wherever $`\|u^N\| < 1`: the common factor $`\sqrt{1 - u^N}` cancels.
+-/
 theorem inverseRatioNum_div_inverseRatioDen {N : ℕ} {u : ℂ} (hu : ‖u ^ N‖ < 1) :
     inverseRatioNum N u / inverseRatioDen N u = inverseRatio N u := by
   have hs : (1 - u ^ N) ^ (1 / 2 : ℂ) ≠ 0 := (cpow_ne_zero_iff_of_exponent_ne_zero
@@ -495,25 +515,27 @@ theorem inverseRatioNum_div_inverseRatioDen {N : ℕ} {u : ℂ} (hu : ‖u ^ N�
   rw [inverseRatioNum_def, inverseRatioDen_def, inverseRatio_def, mul_assoc,
     mul_div_mul_left _ _ hs]
 
-/-- **Rotation equivariance.** `η₁(ζ u) = ζ η₁(u)` for every `N`th root of unity `ζ`. -/
+/-- *Rotation equivariance.* $`\eta_1(\zeta u) = \zeta \eta_1(u)` for every {lean}`N`th root of
+unity {lean}`ζ`. -/
 theorem inverseRatioNum_mul_of_pow_eq_one {N : ℕ} {ζ : ℂ} (hζ : ζ ^ N = 1) (u : ℂ) :
     inverseRatioNum N (ζ * u) = ζ * inverseRatioNum N u := by
   rw [inverseRatioNum_def, inverseRatioNum_def, mul_pow, hζ, one_mul]
   ring
 
-/-- **Rotation invariance.** `η₂(ζ u) = η₂(u)` for every `N`th root of unity `ζ`. -/
+/-- *Rotation invariance.* $`\eta_2(\zeta u) = \eta_2(u)` for every {lean}`N`th root of unity
+{lean}`ζ`. -/
 theorem inverseRatioDen_mul_of_pow_eq_one {N : ℕ} {ζ : ℂ} (hζ : ζ ^ N = 1) (u : ℂ) :
     inverseRatioDen N (ζ * u) = inverseRatioDen N u := by
   rw [inverseRatioDen_def, inverseRatioDen_def, mul_pow, hζ, one_mul]
 
-/-- `w ↦ √(1 - w ^ N)` is analytic where `‖w ^ N‖ < 1`. -/
+/-- $`w \mapsto \sqrt{1 - w^N}` is analytic where $`\|w^N\| < 1`. -/
 private theorem analyticAt_sqrt_one_sub_pow {N : ℕ} {u : ℂ} (hu : ‖u ^ N‖ < 1) :
     AnalyticAt ℂ (fun w : ℂ ↦ (1 - w ^ N) ^ (1 / 2 : ℂ)) u :=
   AnalyticAt.cpow (f := fun w : ℂ ↦ 1 - w ^ N) (by fun_prop) analyticAt_const
     (one_sub_mem_slitPlane_of_norm_lt_one hu)
 
-/-- `w ↦ √(1 - w ^ N)` has logarithmic derivative `-N w ^ (N - 1) / (2 (1 - w ^ N))` where
-`‖w ^ N‖ < 1`. -/
+/-- $`w \mapsto \sqrt{1 - w^N}` has logarithmic derivative $`-N w^{N - 1} / (2 (1 - w^N))` where
+$`\|w^N\| < 1`. -/
 private theorem hasDerivAt_sqrt_one_sub_pow (N : ℕ) {u : ℂ} (hu : ‖u ^ N‖ < 1) :
     HasDerivAt (fun w : ℂ ↦ (1 - w ^ N) ^ (1 / 2 : ℂ))
       ((1 - u ^ N) ^ (1 / 2 : ℂ) * (-(N * u ^ (N - 1)) / (2 * (1 - u ^ N)))) u := by
@@ -523,7 +545,7 @@ private theorem hasDerivAt_sqrt_one_sub_pow (N : ℕ) {u : ℂ} (hu : ‖u ^ N�
   rw [cpow_sub _ _ h₀, cpow_one]
   field_simp
 
-/-- `η₁` is analytic wherever `‖u ^ N‖ < 1`. -/
+/-- $`\eta_1` is analytic wherever $`\|u^N\| < 1`. -/
 theorem analyticAt_inverseRatioNum {N : ℕ} {u : ℂ} (hu : ‖u ^ N‖ < 1) :
     AnalyticAt ℂ (inverseRatioNum N) u := by
   have hF := analyticOnNhd_ordinaryHypergeometric ℂ (((N : ℂ) + 1) / (2 * N))
@@ -531,15 +553,16 @@ theorem analyticAt_inverseRatioNum {N : ℕ} {u : ℂ} (hu : ‖u ^ N‖ < 1) :
   exact ((analyticAt_sqrt_one_sub_pow hu).mul analyticAt_id).mul
     (hF.comp_of_eq (analyticAt_id.pow N) rfl)
 
-/-- `η₂` is analytic wherever `‖u ^ N‖ < 1`. -/
+/-- $`\eta_2` is analytic wherever $`\|u^N\| < 1`. -/
 theorem analyticAt_inverseRatioDen {N : ℕ} {u : ℂ} (hu : ‖u ^ N‖ < 1) :
     AnalyticAt ℂ (inverseRatioDen N) u := by
   have hF := analyticOnNhd_ordinaryHypergeometric ℂ (((N : ℂ) - 1) / (2 * N))
     (((N : ℂ) - 1) / (2 * N)) (2 * (((N : ℂ) - 1) / (2 * N))) (u ^ N) (mem_ball_zero_iff.mpr hu)
   exact (analyticAt_sqrt_one_sub_pow hu).mul (hF.comp_of_eq (analyticAt_id.pow N) rfl)
 
-/-- The second derivative of `w ↦ √(1 - w ^ N)` where `‖w ^ N‖ < 1`, through its logarithmic
-derivative `ℓ(w) = -N w ^ (N - 1) / (2 (1 - w ^ N))`: it is `√(1 - u ^ N) (ℓ(u)² + ℓ'(u))`. -/
+/-- The second derivative of $`w \mapsto \sqrt{1 - w^N}` where $`\|w^N\| < 1`, through its
+logarithmic derivative $`\mathcal{l}(w) = -N w^{N - 1} / (2 (1 - w^N))`: it is
+$`\sqrt{1 - u^N} (\mathcal{l}(u)^2 + \mathcal{l}'(u))`. -/
 private theorem hasDerivAt_deriv_sqrt_one_sub_pow (N : ℕ) {u : ℂ} (hu : ‖u ^ N‖ < 1) :
     HasDerivAt (deriv fun w : ℂ ↦ (1 - w ^ N) ^ (1 / 2 : ℂ))
       ((1 - u ^ N) ^ (1 / 2 : ℂ) * ((-(N * u ^ (N - 1)) / (2 * (1 - u ^ N))) ^ 2 +
@@ -555,10 +578,11 @@ private theorem hasDerivAt_deriv_sqrt_one_sub_pow (N : ℕ) {u : ℂ} (hu : ‖u
   exact (((hasDerivAt_pow (N - 1) u).const_mul (N : ℂ)).neg.fun_div
     (((hasDerivAt_pow N u).const_sub 1).const_mul 2) h₀).congr_deriv (by simp only [Pi.neg_apply])
 
-/-- The operator identity behind the two solutions of the inverse-cover equation: for `N ≥ 2`,
-`ρ ∈ {0, 1}` and `a = (N - 1 + 2ρ) / (2N)`, the inverse-cover operator applied to
-`y(w) = √(1 - w ^ N) w ^ ρ F(w ^ N)` at `u` is `4N² (1 - u ^ N) √(1 - u ^ N) u ^ (N - 2 + ρ)` times
-Gauss's operator with `a = b` and `c = 2a` applied to `F` at `u ^ N`. -/
+/-- The operator identity behind the two solutions of the inverse-cover equation: for $`N \ge 2`,
+{lean}`ρ ∈ ({0, 1} : Set ℕ)` and $`a = (N - 1 + 2\rho) / (2N)`, the inverse-cover operator applied
+to $`y(w) = \sqrt{1 - w^N} w^{\rho} F(w^N)` at {lean}`u` is
+$`4N^2 (1 - u^N) \sqrt{1 - u^N} u^{N - 2 + \rho}` times Gauss's operator with $`a = b` and $`c = 2a`
+applied to {lean}`F` at $`u^N`. -/
 private theorem inverseCover_residual_eq {N ρ : ℕ} (hN : 2 ≤ N) (hρ : ρ ≤ 1) {a : ℂ}
     (ha : a = ((N : ℂ) - 1 + 2 * ρ) / (2 * N)) {F : ℂ → ℂ} {u : ℂ} (hu : ‖u ^ N‖ < 1)
     (hF : AnalyticAt ℂ F (u ^ N)) :
@@ -600,9 +624,9 @@ private theorem inverseCover_residual_eq {N ρ : ℕ} (hN : 2 ≤ N) (hρ : ρ �
     field_simp
     ring
 
-/-- **The second solution of the inverse-cover equation.** For `N ≥ 2` and `‖u ^ N‖ < 1`,
-`η₂(u) = √(1 - u ^ N) ₂F₁(a₋, a₋; 2a₋; u ^ N)` satisfies
-`4 (u ^ N - 1)² η₂'' + ((N² - 1) u ^ (N - 2) + u ^ (2N - 2)) η₂ = 0` at `u`. -/
+/-- *The second solution of the inverse-cover equation.* For $`N \ge 2` and $`\|u^N\| < 1`,
+$`\eta_2(u) = \sqrt{1 - u^N} \, {}_2F_1(a_-, a_-; 2a_-; u^N)` satisfies
+$`4 (u^N - 1)^2 \eta_2'' + ((N^2 - 1) u^{N - 2} + u^{2N - 2}) \eta_2 = 0` at {lean}`u`. -/
 theorem inverseRatioDen_inverseCoverEquation {N : ℕ} (hN : 2 ≤ N) {u : ℂ} (hu : ‖u ^ N‖ < 1) :
     4 * (u ^ N - 1) ^ 2 * deriv (deriv (inverseRatioDen N)) u +
       (((N : ℂ) ^ 2 - 1) * u ^ (N - 2) + u ^ (2 * N - 2)) * inverseRatioDen N u = 0 := by
@@ -615,9 +639,9 @@ theorem inverseRatioDen_inverseCoverEquation {N : ℕ} (hN : 2 ≤ N) {u : ℂ} 
     ordinaryHypergeometric_gaussEquation_of_norm_lt_one a a (2 * a)
       (natCast_ne_neg_two_mul_minus hN) hu, mul_zero]
 
-/-- **The first solution of the inverse-cover equation.** For `N ≥ 2` and `‖u ^ N‖ < 1`,
-`η₁(u) = √(1 - u ^ N) u ₂F₁(a₊, a₊; 2a₊; u ^ N)` satisfies
-`4 (u ^ N - 1)² η₁'' + ((N² - 1) u ^ (N - 2) + u ^ (2N - 2)) η₁ = 0` at `u`. -/
+/-- *The first solution of the inverse-cover equation.* For $`N \ge 2` and $`\|u^N\| < 1`,
+$`\eta_1(u) = \sqrt{1 - u^N} \, u \, {}_2F_1(a_+, a_+; 2a_+; u^N)` satisfies
+$`4 (u^N - 1)^2 \eta_1'' + ((N^2 - 1) u^{N - 2} + u^{2N - 2}) \eta_1 = 0` at {lean}`u`. -/
 theorem inverseRatioNum_inverseCoverEquation {N : ℕ} (hN : 2 ≤ N) {u : ℂ} (hu : ‖u ^ N‖ < 1) :
     4 * (u ^ N - 1) ^ 2 * deriv (deriv (inverseRatioNum N)) u +
       (((N : ℂ) ^ 2 - 1) * u ^ (N - 2) + u ^ (2 * N - 2)) * inverseRatioNum N u = 0 := by
@@ -630,7 +654,7 @@ theorem inverseRatioNum_inverseCoverEquation {N : ℕ} (hN : 2 ≤ N) {u : ℂ} 
     ordinaryHypergeometric_gaussEquation_of_norm_lt_one a a (2 * a)
       (natCast_ne_neg_two_mul_plus (by omega)) hu, mul_zero]
 
-/-- `η₁'(0) = 1`. -/
+/-- $`\eta_1'(0) = 1`. -/
 @[simp]
 theorem deriv_inverseRatioNum_zero {N : ℕ} (hN : N ≠ 0) : deriv (inverseRatioNum N) 0 = 1 := by
   have hu : ‖(0 : ℂ) ^ N‖ < 1 := by simp [hN]
@@ -644,7 +668,7 @@ theorem deriv_inverseRatioNum_zero {N : ℕ} (hN : N ≠ 0) : deriv (inverseRati
     ((hasDerivAt_sqrt_one_sub_pow N hu).fun_mul (hasDerivAt_id' 0)).deriv]
   simp [hN]
 
-/-- `η₂'(0) = 0`. -/
+/-- $`\eta_2'(0) = 0`. -/
 @[simp]
 theorem deriv_inverseRatioDen_zero {N : ℕ} (hN : 2 ≤ N) : deriv (inverseRatioDen N) 0 = 0 := by
   have hu : ‖(0 : ℂ) ^ N‖ < 1 := by simp [show N ≠ 0 by omega]
@@ -657,10 +681,10 @@ theorem deriv_inverseRatioDen_zero {N : ℕ} (hN : 2 ≤ N) : deriv (inverseRati
     (hasDerivAt_pow N (0 : ℂ)).deriv]
   simp [show N - 1 ≠ 0 by omega]
 
-/-- **The Wronskian of `η₁` and `η₂`.** For `N ≥ 2`, `η₁ η₂' - η₁' η₂ = -1` on the unit disc: the
-inverse-cover equation has no first-derivative term, so the Wronskian is constant on the disc,
-and its value at `0` is `-1` by the initial values. In particular `η₁` and `η₂` are linearly
-independent solutions. -/
+/-- *The Wronskian of $`\eta_1` and $`\eta_2`.* For $`N \ge 2`,
+$`\eta_1 \eta_2' - \eta_1' \eta_2 = -1` on the unit disc: the inverse-cover equation has no
+first-derivative term, so the Wronskian is constant on the disc, and its value at $`0` is $`-1` by
+the initial values. In particular $`\eta_1` and $`\eta_2` are linearly independent solutions. -/
 theorem inverseRatioNum_mul_deriv_inverseRatioDen_sub {N : ℕ} (hN : 2 ≤ N) {u : ℂ}
     (hu : ‖u ^ N‖ < 1) :
     inverseRatioNum N u * deriv (inverseRatioDen N) u -
@@ -694,10 +718,11 @@ theorem inverseRatioNum_mul_deriv_inverseRatioDen_sub {N : ℕ} (hN : 2 ≤ N) {
   rw [hconst]
   simp [hN, hN₀]
 
-/-- On the sector `-π/N < arg u ≤ π/N`, where the principal branch gives `(u ^ N) ^ (1/N) = u`,
-`η₁(u)` is the first hypergeometric solution
-`√(1 - x) x^(1/N) ₂F₁(a₊, a₊; 2a₊; x)` of the descended equation at `x = u ^ N`. (The second
-solution `√(1 - x) ₂F₁(a₋, a₋; 2a₋; x)` at `x = u ^ N` is `η₂(u)` by definition.) -/
+/-- On the sector $`-\pi/N < \arg u \le \pi/N`, where the principal branch gives $`(u^N)^{1/N} = u`,
+$`\eta_1(u)` is the first hypergeometric solution
+$`\sqrt{1 - x} \, x^{1/N} \, {}_2F_1(a_+, a_+; 2a_+; x)` of the descended equation at $`x = u^N`.
+(The second solution $`\sqrt{1 - x} \, {}_2F_1(a_-, a_-; 2a_-; x)` at $`x = u^N` is $`\eta_2(u)` by
+definition.) -/
 theorem inverseRatioNum_eq_of_arg_mem {N : ℕ} {u : ℂ} (hlt : -(Real.pi / N) < u.arg)
     (hle : u.arg ≤ Real.pi / N) :
     inverseRatioNum N u = (1 - u ^ N) ^ (1 / 2 : ℂ) * (u ^ N) ^ (1 / (N : ℂ)) *

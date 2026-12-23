@@ -14,70 +14,78 @@ import TauCeti.Analysis.Complex.DivisorFactorization
 import TauCeti.Analysis.Complex.InfiniteProd
 import TauCeti.Analysis.Normed.Ring.InfiniteProd.Basic
 import TauCeti.Topology.Algebra.InfiniteSum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weierstrass canonical products of arbitrary genus and entire factorization
 
-Given an arbitrary index family `a : ι → ℂ` (possibly repeated according to multiplicity) and
-genera `p : ι → ℕ` such that `∑' i, (R / ‖a i‖) ^ (p i + 1) < ∞` for every `R > 0`, the unordered
-primary product `∏' i, Complex.weierstrassFactor (p i) (z / a i)` converges uniformly on compact
-sets and locally uniformly on `ℂ` to an entire function normalized to `1` at `0`. With total
-division `z / 0 = 0`, indices with `a i = 0` contribute the unit factor `1`, so its zeros are
-precisely the nonzero values `a i`, and at every `z : ℂ` its analytic order of vanishing equals
-`{i | a i ≠ 0 ∧ a i = z}.ncard`; both `‖a i‖ → ∞` along `Filter.cofinite` (when `∀ i, a i ≠ 0`)
-and finiteness of each active fiber follow automatically from the summability hypothesis, with no
-countability assumption on `ι`.
+Given an arbitrary index family $`a : \iota \to \mathbb{C}` (possibly repeated according to
+multiplicity) and genera $`p : \iota \to \mathbb{N}` such that
+$`\sum_i (R / \|a(i)\|)^{p(i) + 1} < \infty` for every $`R > 0`, the unordered primary product
+$`\prod_i \operatorname{weierstrassFactor}(p(i), z / a(i))` converges uniformly on compact sets and
+locally uniformly on $`\mathbb{C}` to an entire function normalized to $`1` at $`0`. With total
+division $`z / 0 = 0`, indices with $`a(i) = 0` contribute the unit factor $`1`, so its zeros are
+precisely the nonzero values $`a(i)`, and at every $`z : \mathbb{C}` its analytic order of vanishing
+equals $`\operatorname{ncard}\{i \mid a(i) \ne 0 \land a(i) = z\}`; both $`\|a i\| \to \infty` along
+{name}`Filter.cofinite` (when $`\forall i,\ a(i) \ne 0`) and finiteness of each active fiber follow
+automatically from the summability hypothesis, with no countability assumption on $`\iota`.
 
-Grouping finite multiplicity fibers `m : ι → ℕ` under
-`∑' i, m i * (R / ‖a i‖) ^ (p i + 1) < ∞` gives the weighted product
-`∏' i, E_{p i}(z / a i) ^ m i`, equal to the primary product over `Σ i, Fin (m i)` and again
-convergent uniformly on compact sets and locally uniformly on `ℂ`. Reindexing the primary product
-by an equivalence `κ ≃ ι` is the generic `Equiv.hasProdUniformlyOn_iff` and
-`Equiv.hasProdLocallyUniformlyOn_iff`.
+Grouping finite multiplicity fibers $`m : \iota \to \mathbb{N}` under
+$`\sum_i m(i) (R / \|a(i)\|)^{p(i) + 1} < \infty` gives the weighted product
+$`\prod_i E_{p(i)}(z / a(i))^{m(i)}`, equal to the primary product over
+$`\Sigma_i \operatorname{Fin}(m(i))` and again convergent uniformly on compact sets and locally
+uniformly on $`\mathbb{C}`. Reindexing the primary product by an equivalence $`\kappa \simeq \iota`
+is the generic {name}`Equiv.hasProdUniformlyOn_iff` and {name}`Equiv.hasProdLocallyUniformlyOn_iff`.
 
-Weierstrass's general factorization theorem follows: every nonzero entire function `f : ℂ → ℂ`
-admits admissible genera `p` on its set of nonzero zeros and an entire function `g` (unique up to
-`2πiℤ`) such that
-`f z = z ^ (analyticOrderNatAt f 0) * exp (g z) * ∏' a, E_{p a}(z / a) ^ (analyticOrderNatAt f a)`,
-without any growth hypothesis on `f`. The product may equally run over all nonzero complex
-numbers, since the points where `f` does not vanish have order `0` and contribute the factor `1`.
+Weierstrass's general factorization theorem follows: every nonzero entire function
+$`f : \mathbb{C} \to \mathbb{C}` admits admissible genera $`p` on its set of nonzero zeros and an
+entire function $`g` (unique up to $`2\pi i\mathbb{Z}`) such that
+$`f(z) = z^{\operatorname{analyticOrderNatAt}(f, 0)} \exp(g(z)) \prod_a E_{p(a)}(z / a)^{\operatorname{analyticOrderNatAt}(f, a)}`,
+without any growth hypothesis on $`f`. The product may equally run over all nonzero complex numbers,
+since the points where $`f` does not vanish have order $`0` and contribute the factor $`1`.
 
 ## Main results
 
-* `Complex.tendsto_norm_cofinite_atTop_of_summable_div_pow`: summability of
-  `(R / ‖a i‖) ^ (p i + 1)` for all `R > 0` (with `a i ≠ 0`) forces `‖a i‖ → ∞` along
-  `Filter.cofinite`.
-* `Complex.hasProdUniformlyOn_weierstrassFactor_div`,
-  `Complex.hasProdLocallyUniformlyOn_weierstrassFactor_div`,
-  `Complex.differentiable_tprod_weierstrassFactor_div`: compact-uniform and locally uniform
-  convergence and entirety of `∏' i, weierstrassFactor (p i) (z / a i)`.
-* `Complex.analyticOrderAt_tprod_weierstrassFactor_div`,
-  `Complex.divisor_tprod_weierstrassFactor_div`: exact zero-order and whole-plane divisor formulas
-  in terms of active fiber cardinalities `{i | a i ≠ 0 ∧ a i = z}.ncard`.
-* `Complex.hasProdUniformlyOn_weierstrassFactor_div_pow`,
-  `Complex.hasProdLocallyUniformlyOn_weierstrassFactor_div_pow`,
-  `Complex.analyticOrderAt_tprod_weierstrassFactor_div_pow_of_injective`,
-  `Complex.divisor_tprod_weierstrassFactor_div_pow`: grouped finite multiplicity fibers.
-* `Complex.norm_tprod_weierstrassFactor_div_le_exp`: for constant genus `p` and summable
-  `‖a i‖ ^ -(p + 1)`, the product grows at most like `exp (C * ‖z‖ ^ (p + 1))`.
-* `Differentiable.analyticOrderAt_pow_mul_tprod_weierstrassFactor_div_pow`: exact analytic-order
-  comparison between a nonzero entire function and its origin-plus-zero-subtype Weierstrass product.
-* `Differentiable.exists_eq_pow_mul_exp_mul_tprod_weierstrassFactor_div_pow_of_summable`:
-  exponential factorization of an entire function against any admissible genus assignment `p`.
-* `Differentiable.exists_eq_pow_mul_exp_mul_tprod_nonzero_weierstrassFactor_div_pow`: the same
-  factorization with the product over all nonzero complex numbers `{a : ℂ // a ≠ 0}`.
-* `Differentiable.exists_eq_pow_mul_exp_mul_tprod_weierstrassFactor_div_pow`: Weierstrass's entire
-  factorization theorem for an arbitrary nonzero entire function without growth hypotheses.
+* {forward}`Complex.tendsto_norm_cofinite_atTop_of_summable_div_pow`: summability of
+  $`(R / \|a i\|)^{p i + 1}` for all $`R > 0` (with $`a i \ne 0`) forces $`\|a i\| \to \infty` along
+  {name}`Filter.cofinite`.
+* {forward}`Complex.hasProdUniformlyOn_weierstrassFactor_div`,
+  {forward}`Complex.hasProdLocallyUniformlyOn_weierstrassFactor_div`,
+  {forward}`Complex.differentiable_tprod_weierstrassFactor_div`: compact-uniform and locally uniform
+  convergence and entirety of $`\prod_i \operatorname{weierstrassFactor}(p(i), z / a(i))`.
+* {forward}`Complex.analyticOrderAt_tprod_weierstrassFactor_div`,
+  {forward}`Complex.divisor_tprod_weierstrassFactor_div`: exact zero-order and whole-plane divisor
+  formulas in terms of active fiber cardinalities
+  $`\operatorname{ncard}\{i \mid a(i) \ne 0 \land a(i) = z\}`.
+* {forward}`Complex.hasProdUniformlyOn_weierstrassFactor_div_pow`,
+  {forward}`Complex.hasProdLocallyUniformlyOn_weierstrassFactor_div_pow`,
+  {forward}`Complex.analyticOrderAt_tprod_weierstrassFactor_div_pow_of_injective`,
+  {forward}`Complex.divisor_tprod_weierstrassFactor_div_pow`: grouped finite multiplicity fibers.
+* {forward}`Complex.norm_tprod_weierstrassFactor_div_le_exp`: for constant genus $`p` and summable
+  $`\|a(i)\|^{-(p + 1)}`, the product grows at most like $`\exp (C \cdot \|z\|^{p + 1})`.
+* {forward}`Differentiable.analyticOrderAt_pow_mul_tprod_weierstrassFactor_div_pow`: exact
+  analytic-order comparison between a nonzero entire function and its origin-plus-zero-subtype
+  Weierstrass product.
+* {forward}`Differentiable.exists_eq_pow_mul_exp_mul_tprod_weierstrassFactor_div_pow_of_summable`:
+  exponential factorization of an entire function against any admissible genus assignment $`p`.
+* {forward}`Differentiable.exists_eq_pow_mul_exp_mul_tprod_nonzero_weierstrassFactor_div_pow`: the
+  same factorization with the product over all nonzero complex numbers {lean}`{a : ℂ // a ≠ 0}`.
+* {forward}`Differentiable.exists_eq_pow_mul_exp_mul_tprod_weierstrassFactor_div_pow`: Weierstrass's
+  entire factorization theorem for an arbitrary nonzero entire function without growth hypotheses.
 
 ## Implementation notes
 
-The genus-one products of `TauCeti.Analysis.Complex.CanonicalProduct.Convergence` and the genus-two
-lattice product `PeriodPair.weierstrassSigma` are specializations of the theorems here.
+The genus-one products of {module -checked}`TauCeti.Analysis.Complex.CanonicalProduct.Convergence`
+and the genus-two lattice product
+{name (scope := "TauCeti.Analysis.SpecialFunctions.Elliptic.Weierstrass.Sigma")}`PeriodPair.weierstrassSigma`
+are specializations of the theorems here.
 
 ## References
 
-* W. Rudin, *Real and Complex Analysis*, 3rd ed., McGraw-Hill, 1987, Theorems 15.9 and 15.10.
-* Z. Yun, W. Zhang, *Shtukas and the Taylor expansion of L-functions*, *Ann. of Math.* (2) **186**
+* W. Rudin, _Real and Complex Analysis_, 3rd ed., McGraw-Hill, 1987, Theorems 15.9 and 15.10.
+* Z. Yun, W. Zhang, _Shtukas and the Taylor expansion of L-functions_, _Ann. of Math._ (2) *186*
   (2017), no. 3, 767–911, Appendix B.1 (fixed-genus Hadamard canonical products).
 -/
 
@@ -98,8 +106,9 @@ private theorem eventually_div_norm_lt_one_of_summable {R : ℝ} (hR : 0 ≤ R)
   filter_upwards [hsum.tendsto_cofinite_zero.eventually (gt_mem_nhds zero_lt_one)] with i hi
   exact (pow_lt_one_iff_of_nonneg (by positivity) (Nat.succ_ne_zero _)).mp hi
 
-/-- Summability of `(R / ‖a i‖) ^ (p i + 1)` for all `R > 0` (with `a i ≠ 0`) forces `‖a i‖ → ∞`
-along the cofinite filter; finite and empty index types satisfy this vacuously. -/
+/-- Summability of $`(R / \|a i\|)^{p i + 1}` for all $`R > 0` (with $`a i \ne 0`) forces
+$`\|a i\| \to \infty` along the cofinite filter; finite and empty index types satisfy this
+vacuously. -/
 theorem tendsto_norm_cofinite_atTop_of_summable_div_pow (ha : ∀ i, a i ≠ 0)
     (hsum : ∀ R : ℝ, 0 < R → Summable fun i ↦ (R / ‖a i‖) ^ (p i + 1)) :
     Tendsto (fun i ↦ ‖a i‖) cofinite atTop := by
@@ -131,8 +140,8 @@ private theorem summableUniformlyOn_norm_weierstrassFactor_div_sub_one
     exact (norm_weierstrassFactor_sub_one_le (p i) (hquot_le.trans hi.le)).trans
       (pow_le_pow_left₀ (norm_nonneg _) hquot_le _)
 
-/-- On every compact set `K ⊆ ℂ`, the variable-genus primary product
-`∏' i, weierstrassFactor (p i) (z / a i)` converges uniformly. -/
+/-- On every compact set $`K \subseteq \mathbb{C}`, the variable-genus primary product
+$`\prod_i \operatorname{weierstrassFactor}(p(i), z / a(i))` converges uniformly. -/
 theorem hasProdUniformlyOn_weierstrassFactor_div
     (hsum : ∀ R : ℝ, 0 < R → Summable fun i ↦ (R / ‖a i‖) ^ (p i + 1))
     {K : Set ℂ} (hK : IsCompact K) :
@@ -144,7 +153,7 @@ theorem hasProdUniformlyOn_weierstrassFactor_div
       Differentiable ℂ fun z ↦ weierstrassFactor (p i) (z / a i) - 1).continuous.continuousOn
   simpa only [add_sub_cancel] using htail.hasProdUniformlyOn_one_add_of_isCompact hK hcts
 
-/-- The variable-genus primary product converges locally uniformly on `ℂ`. -/
+/-- The variable-genus primary product converges locally uniformly on $`\mathbb{C}`. -/
 theorem hasProdLocallyUniformlyOn_weierstrassFactor_div
     (hsum : ∀ R : ℝ, 0 < R → Summable fun i ↦ (R / ‖a i‖) ^ (p i + 1)) :
     HasProdLocallyUniformlyOn (fun i z ↦ weierstrassFactor (p i) (z / a i))
@@ -163,15 +172,16 @@ theorem differentiable_tprod_weierstrassFactor_div
     (fun _ _ hK ↦ summableUniformlyOn_norm_weierstrassFactor_div_sub_one hsum hK)
   simpa only [add_sub_cancel] using h
 
-/-- At each `z : ℂ`, the deviations `‖weierstrassFactor (p i) (z / a i) - 1‖` are summable. -/
+/-- At each $`z : \mathbb{C}`, the deviations
+$`\|\operatorname{weierstrassFactor}(p(i), z / a(i)) - 1\|` are summable. -/
 theorem summable_norm_weierstrassFactor_div_sub_one
     (hsum : ∀ R : ℝ, 0 < R → Summable fun i ↦ (R / ‖a i‖) ^ (p i + 1)) (z : ℂ) :
     Summable fun i ↦ ‖weierstrassFactor (p i) (z / a i) - 1‖ :=
   (summableUniformlyOn_norm_weierstrassFactor_div_sub_one hsum isCompact_singleton).summable
     (mem_singleton z)
 
-/-- The primary product vanishes at `z` if and only if `z` occurs as a nonzero value in the root
-family `a`. -/
+/-- The primary product vanishes at {lean}`z` if and only if {lean}`z` occurs as a nonzero value in
+the root family {lean}`a`. -/
 theorem tprod_weierstrassFactor_div_eq_zero_iff
     (hsum : ∀ R : ℝ, 0 < R → Summable fun i ↦ (R / ‖a i‖) ^ (p i + 1)) (z : ℂ) :
     (∏' i, weierstrassFactor (p i) (z / a i)) = 0 ↔ ∃ i, a i ≠ 0 ∧ a i = z := by
@@ -180,8 +190,8 @@ theorem tprod_weierstrassFactor_div_eq_zero_iff
   simp only [add_sub_cancel, weierstrassFactor_div_eq_zero_iff] at h
   exact h
 
-/-- Each point `z : ℂ` occurs at most finitely many times as a nonzero value in the root family
-`a`. -/
+/-- Each point $`z : \mathbb{C}` occurs at most finitely many times as a nonzero value in the root
+family {lean}`a`. -/
 theorem finite_setOf_ne_zero_and_eq_of_summable_div_pow
     (hsum : ∀ R : ℝ, 0 < R → Summable fun i ↦ (R / ‖a i‖) ^ (p i + 1)) (z : ℂ) :
     {i | a i ≠ 0 ∧ a i = z}.Finite := by
@@ -191,9 +201,9 @@ theorem finite_setOf_ne_zero_and_eq_of_summable_div_pow
   simp only [add_sub_cancel, weierstrassFactor_div_eq_zero_iff]
   exact hi
 
-/-- **Exact zero multiplicities of variable-genus primary products.** At every `z : ℂ`, the
-analytic order of `∏' i, weierstrassFactor (p i) (w / a i)` equals
-`{i | a i ≠ 0 ∧ a i = z}.ncard`. -/
+/-- *Exact zero multiplicities of variable-genus primary products.* At every $`z : \mathbb{C}`, the
+analytic order of {lean}`fun w ↦ ∏' i, weierstrassFactor (p i) (w / a i)` equals
+{lean}`{i | a i ≠ 0 ∧ a i = z}.ncard`. -/
 theorem analyticOrderAt_tprod_weierstrassFactor_div
     (hsum : ∀ R : ℝ, 0 < R → Summable fun i ↦ (R / ‖a i‖) ^ (p i + 1)) (z : ℂ) :
     analyticOrderAt (fun w ↦ ∏' i, weierstrassFactor (p i) (w / a i)) z =
@@ -246,8 +256,8 @@ private theorem hasProdUniformlyOn_weierstrassFactor_div_pow_sigma
     (summable_sigma_div_pow m hm) hK).sigma_of_finite
   simpa only [Finset.prod_const, Finset.card_univ, Fintype.card_fin] using h
 
-/-- Grouping finite multiplicity fibers `Fin (m i)` over `Σ i, Fin (m i)` preserves the value of
-the primary product. -/
+/-- Grouping finite multiplicity fibers $`\operatorname{Fin}(m(i))` over {lean}`Σ i, Fin (m i)`
+preserves the value of the primary product. -/
 theorem tprod_weierstrassFactor_div_pow_eq_sigma
     (hm : ∀ R : ℝ, 0 < R → Summable fun i ↦ (m i : ℝ) * (R / ‖a i‖) ^ (p i + 1)) (z : ℂ) :
     (∏' i, weierstrassFactor (p i) (z / a i) ^ m i) =
@@ -264,7 +274,8 @@ theorem hasProdUniformlyOn_weierstrassFactor_div_pow
   (hasProdUniformlyOn_weierstrassFactor_div_pow_sigma hm
     hK).multipliableUniformlyOn.hasProdUniformlyOn
 
-/-- Weighted primary products with natural multiplicities converge locally uniformly on `ℂ`. -/
+/-- Weighted primary products with natural multiplicities converge locally uniformly on
+$`\mathbb{C}`. -/
 theorem hasProdLocallyUniformlyOn_weierstrassFactor_div_pow
     (hm : ∀ R : ℝ, 0 < R → Summable fun i ↦ (m i : ℝ) * (R / ‖a i‖) ^ (p i + 1)) :
     HasProdLocallyUniformlyOn (fun i z ↦ weierstrassFactor (p i) (z / a i) ^ m i)
@@ -285,8 +296,8 @@ theorem differentiable_tprod_weierstrassFactor_div_pow
     (a := fun q : Σ i, Fin (m i) ↦ a q.1) (p := fun q : Σ i, Fin (m i) ↦ p q.1)
     (summable_sigma_div_pow m hm)
 
-/-- A weighted primary product vanishes at `z` if and only if some nonzero root `a i = z` has
-nonzero multiplicity `m i`. -/
+/-- A weighted primary product vanishes at {lean}`z` if and only if some nonzero root $`a(i) = z`
+has nonzero multiplicity $`m(i)`. -/
 theorem tprod_weierstrassFactor_div_pow_eq_zero_iff
     (hm : ∀ R : ℝ, 0 < R → Summable fun i ↦ (m i : ℝ) * (R / ‖a i‖) ^ (p i + 1)) (z : ℂ) :
     (∏' i, weierstrassFactor (p i) (z / a i) ^ m i) = 0 ↔
@@ -310,8 +321,8 @@ theorem analyticOrderAt_tprod_weierstrassFactor_div_pow
   rw [heq]
   exact analyticOrderAt_tprod_weierstrassFactor_div (summable_sigma_div_pow m hm) z
 
-/-- When `a` is injective and `a i ≠ 0` whenever `m i ≠ 0`, the analytic order of the weighted
-primary product at `a i` is the prescribed multiplicity `m i`. -/
+/-- When {lean}`a` is injective and {lean}`a i ≠ 0` whenever {lean}`m i ≠ 0`, the analytic order of
+the weighted primary product at {lean}`a i` is the prescribed multiplicity {lean}`m i`. -/
 theorem analyticOrderAt_tprod_weierstrassFactor_div_pow_of_injective (i : ι)
     (ha : m i ≠ 0 → a i ≠ 0)
     (hm : ∀ R : ℝ, 0 < R → Summable fun j ↦ (m j : ℝ) * (R / ‖a j‖) ^ (p j + 1))
@@ -327,8 +338,8 @@ theorem analyticOrderAt_tprod_weierstrassFactor_div_pow_of_injective (i : ι)
   rw [analyticOrderAt_tprod_weierstrassFactor_div_pow hm (a i), hset,
     Set.ncard_range_of_injective sigma_mk_injective, Nat.card_fin]
 
-/-- Outside the active roots (`∀ j, m j ≠ 0 → a j ≠ 0 → a j ≠ z`), a weighted primary product has
-analytic order `0`. -/
+/-- Outside the active roots ({lean}`∀ j, m j ≠ 0 → a j ≠ 0 → a j ≠ z`), a weighted primary product
+has analytic order $`0`. -/
 theorem analyticOrderAt_tprod_weierstrassFactor_div_pow_eq_zero
     (hm : ∀ R : ℝ, 0 < R → Summable fun j ↦ (m j : ℝ) * (R / ‖a j‖) ^ (p j + 1)) {z : ℂ}
     (hz : ∀ j, m j ≠ 0 → a j ≠ 0 → a j ≠ z) :
@@ -347,8 +358,9 @@ theorem divisor_tprod_weierstrassFactor_div_pow
   (differentiable_tprod_weierstrassFactor_div_pow hm).divisor_univ_eq_of_analyticOrderAt_eq
     (analyticOrderAt_tprod_weierstrassFactor_div_pow hm z)
 
-/-- When `a` is injective and `a i ≠ 0` whenever `m i ≠ 0`, the whole-plane divisor of the
-weighted primary product at `a i` is the prescribed multiplicity `m i`. -/
+/-- When {lean}`a` is injective and {lean}`a i ≠ 0` whenever {lean}`m i ≠ 0`, the whole-plane
+divisor of the weighted primary product at {lean}`a i` is the prescribed multiplicity {lean}`m i`.
+-/
 theorem divisor_tprod_weierstrassFactor_div_pow_of_injective (i : ι)
     (ha : m i ≠ 0 → a i ≠ 0)
     (hm : ∀ R : ℝ, 0 < R → Summable fun j ↦ (m j : ℝ) * (R / ‖a j‖) ^ (p j + 1))
@@ -362,9 +374,9 @@ end Weighted
 
 section Growth
 
-/-- **Growth of constant-genus primary products.** If `∑' i, ‖a i‖ ^ -(p + 1)` converges, then
-`‖∏' i, E_p(z / a i)‖ ≤ exp ((p + 1) * (∑' i, ‖a i‖ ^ -(p + 1)) * ‖z‖ ^ (p + 1))`. Indices with
-`a i = 0` contribute the factor `E_p 0 = 1` and the summand `0⁻¹ = 0`. -/
+/-- *Growth of constant-genus primary products.* If $`\sum_i \|a(i)\|^{-(p + 1)}` converges, then
+$`\left\|\prod_i E_p(z / a(i))\right\| \le \exp\left((p + 1) \left(\sum_i \|a(i)\|^{-(p + 1)}\right) \|z\|^{p + 1}\right)`.
+Indices with $`a(i) = 0` contribute the factor $`E_p 0 = 1` and the summand $`0^{-1} = 0`. -/
 theorem norm_tprod_weierstrassFactor_div_le_exp {ι : Type*} (p : ℕ) {a : ι → ℂ}
     (ha : Summable fun i ↦ (‖a i‖ ^ (p + 1))⁻¹) (z : ℂ) :
     ‖∏' i, weierstrassFactor p (z / a i)‖ ≤
@@ -386,9 +398,10 @@ end Complex
 
 namespace Differentiable
 
-/-- For a nonzero entire function `f` and any admissible genus assignment `p`, the zero-subtype
-weighted primary product with its origin factor `w ^ analyticOrderNatAt f 0` has the same
-`analyticOrderAt` as `f` at every complex point `z`. -/
+/-- For a nonzero entire function {lean}`f` and any admissible genus assignment {lean}`p`, the
+zero-subtype weighted primary product with its origin factor
+$`w^{\operatorname{analyticOrderNatAt}(f, 0)}` has the same {name}`analyticOrderAt` as {lean}`f` at
+every complex point {lean}`z`. -/
 theorem analyticOrderAt_pow_mul_tprod_weierstrassFactor_div_pow {f : ℂ → ℂ}
     (hf : Differentiable ℂ f) (hf0 : ∃ z, f z ≠ 0) {p : {a : ℂ // a ≠ 0 ∧ f a = 0} → ℕ}
     (hm_sum : ∀ R : ℝ, 0 < R → Summable fun a : {a : ℂ // a ≠ 0 ∧ f a = 0} ↦
@@ -431,11 +444,11 @@ theorem analyticOrderAt_pow_mul_tprod_weierstrassFactor_div_pow {f : ℂ → ℂ
       rw [hPz, analyticOrderNatAt, (hf.analyticAt z).analyticOrderAt_eq_zero.mpr hfz,
         ENat.toNat_zero, Nat.cast_zero]
 
-/-- Given a nonzero entire function `f` and any admissible genus assignment
-`p : {a : ℂ // a ≠ 0 ∧ f a = 0} → ℕ` whose weighted primary product converges, there exists an
-entire function `g` (unique up to `2 * π * I * ℤ`) such that
-`f z = z ^ (analyticOrderNatAt f 0) * exp (g z) * ∏' a, E_{p a}(z / a) ^ (analyticOrderNatAt f a)`
-for all `z : ℂ`. -/
+/-- Given a nonzero entire function {lean}`f` and any admissible genus assignment
+{lean}`p : {a : ℂ // a ≠ 0 ∧ f a = 0} → ℕ` whose weighted primary product converges, there exists an
+entire function $`g` (unique up to $`2 \cdot \pi \cdot I \cdot \mathbb{Z}`) such that
+$`f(z) = z^{\operatorname{analyticOrderNatAt}(f, 0)} \exp(g(z)) \prod_a E_{p(a)}(z / a)^{\operatorname{analyticOrderNatAt}(f, a)}`
+for all $`z : \mathbb{C}`. -/
 theorem exists_eq_pow_mul_exp_mul_tprod_weierstrassFactor_div_pow_of_summable {f : ℂ → ℂ}
     (hf : Differentiable ℂ f) (hf0 : ∃ z, f z ≠ 0) {p : {a : ℂ // a ≠ 0 ∧ f a = 0} → ℕ}
     (hm_sum : ∀ R : ℝ, 0 < R → Summable fun a : {a : ℂ // a ≠ 0 ∧ f a = 0} ↦
@@ -461,10 +474,11 @@ theorem exists_eq_pow_mul_exp_mul_tprod_weierstrassFactor_div_pow_of_summable {f
   · simpa only [F, mul_left_comm (Complex.exp (g z)), mul_assoc] using hfg z
   · simpa only [F, mul_left_comm (Complex.exp (g' z)), mul_assoc] using hfg' z
 
-/-- A nonzero entire function `f` factors as
-`f z = z ^ m₀ * exp (g z) * ∏' α, E_{p α}(z / α) ^ m_α` with `g` entire, the product running over
-all nonzero complex numbers `α` with the analytic orders `m_α` of `f` as exponents, for any genera
-`p` for which `∑' α, m_α * (R / ‖α‖) ^ (p α + 1)` converges for every `R > 0`. -/
+/-- A nonzero entire function {lean}`f` factors as
+$`f(z) = z^{m_0} \exp(g(z)) \prod_\alpha E_{p(\alpha)}(z / \alpha)^{m_\alpha}` with $`g` entire, the
+product running over all nonzero complex numbers $`\alpha` with the analytic orders $`m_{\alpha}` of
+{lean}`f` as exponents, for any genera {lean}`p` for which
+$`\sum_\alpha m_\alpha (R / \|\alpha\|)^{p(\alpha) + 1}` converges for every $`R > 0`. -/
 theorem exists_eq_pow_mul_exp_mul_tprod_nonzero_weierstrassFactor_div_pow {f : ℂ → ℂ}
     (hf : Differentiable ℂ f) (hf0 : ∃ z, f z ≠ 0) {p : {a : ℂ // a ≠ 0} → ℕ}
     (hm : ∀ R : ℝ, 0 < R → Summable fun α : {a : ℂ // a ≠ 0} ↦
@@ -488,13 +502,13 @@ theorem exists_eq_pow_mul_exp_mul_tprod_nonzero_weierstrassFactor_div_pow {f : �
   refine ⟨⟨α, α.property, by_contra fun hfα ↦ hord ?_⟩, rfl⟩
   rw [analyticOrderNatAt, (hf.analyticAt _).analyticOrderAt_eq_zero.mpr hfα, ENat.toNat_zero]
 
-/-- **Weierstrass's entire factorization theorem** (Rudin, Theorem 15.10). Every entire function
-`f : ℂ → ℂ` that is not identically zero admits admissible genera
-`p : {a : ℂ // a ≠ 0 ∧ f a = 0} → ℕ` and an entire function `g : ℂ → ℂ` (unique up to `2πiℤ`)
-such that the weighted primary product over its nonzero zeros converges locally uniformly on `ℂ`
-and
-`f z = z ^ (analyticOrderNatAt f 0) * exp (g z) * ∏' a, E_{p a}(z / a) ^ (analyticOrderNatAt f a)`
-for all `z : ℂ`, with no growth hypothesis on `f`. -/
+/-- *Weierstrass's entire factorization theorem* (Rudin, Theorem 15.10). Every entire function
+$`f : \mathbb{C} \to \mathbb{C}` that is not identically zero admits admissible genera $`p` of type
+{lean}`{a : ℂ // a ≠ 0 ∧ f a = 0} → ℕ` and an entire function $`g : \mathbb{C} \to \mathbb{C}`
+(unique up to $`2\pi i\mathbb{Z}`) such that the weighted primary product over its nonzero zeros
+converges locally uniformly on $`\mathbb{C}` and
+$`f(z) = z^{\operatorname{analyticOrderNatAt}(f, 0)} \exp(g(z)) \prod_a E_{p(a)}(z / a)^{\operatorname{analyticOrderNatAt}(f, a)}`
+for all $`z : \mathbb{C}`, with no growth hypothesis on {lean}`f`. -/
 theorem exists_eq_pow_mul_exp_mul_tprod_weierstrassFactor_div_pow {f : ℂ → ℂ}
     (hf : Differentiable ℂ f) (hf0 : ∃ z, f z ≠ 0) :
     ∃ (p : {a : ℂ // a ≠ 0 ∧ f a = 0} → ℕ) (g : ℂ → ℂ),

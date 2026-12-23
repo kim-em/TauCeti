@@ -13,42 +13,46 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 import TauCeti.Analysis.Complex.CanonicalProduct.FiniteRank
 import TauCeti.Analysis.LocallyConvex.SeparatingDual
 import TauCeti.Analysis.Normed.Ring.InfiniteProd.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entire interpolation on affine lattices
 
-Let `E` be a complex normed space, `b : ι → E` a finite complex-linearly independent family,
-`a : E` a base point and `A ⊆ E` a finite set. This file constructs an entire function
-`ν : E → ℂ` of order at most `2`, namely `‖ν z‖ ≤ exp (C * (1 + ‖z‖) ^ 2)`, which vanishes at
-every point `a + ∑ i, m i • b i` (`m : ι → ℤ`) of the affine lattice outside `A` and at no point
-of `A` (`LinearIndependent.exists_affine_lattice_interpolation`). The points of `A` need not lie
-on the lattice, and the family may be empty, in which case the lattice is the single point `a`.
+Let $`E` be a complex normed space, $`b : \iota \to E` a finite complex-linearly independent family,
+$`a : E` a base point and $`A \subseteq E` a finite set. This file constructs an entire function
+$`\nu : E \to \mathbb{C}` of order at most $`2`, namely $`\|\nu(z)\| \le \exp(C (1 + \|z\|)^2)`,
+which vanishes at every point $`a + \sum_i m(i) \cdot b(i)` ($`m : \iota \to \mathbb{Z}`) of the
+affine lattice outside $`A` and at no point of $`A`
+({forward}`LinearIndependent.exists_affine_lattice_interpolation`). The points of $`A` need not lie
+on the lattice, and the family may be empty, in which case the lattice is the single point $`a`.
 
-Such functions are the lattice interpolants of Beuzart-Plessis, Liu, Zhang and Zhu: multiplying
-one by a damping factor `exp (∑ j, z j ^ (2 q))` with `q` odd and large makes it rapidly
-decreasing on vertical strips, and the resulting functions are used to build symbols which vanish
-on all but finitely many translates of a real-form lattice.
+Such functions are the lattice interpolants of Beuzart-Plessis, Liu, Zhang and Zhu: multiplying one
+by a damping factor $`\exp\left(\sum_j z(j)^{2q}\right)` with $`q` odd and large makes it rapidly
+decreasing on vertical strips, and the resulting functions are used to build symbols which vanish on
+all but finitely many translates of a real-form lattice.
 
 ## Main results
 
-* `LinearIndependent.exists_affine_lattice_interpolation`: an entire function of order at most
-  `2` vanishing on an affine lattice outside a finite set `A` and nowhere on `A`.
+* {forward}`LinearIndependent.exists_affine_lattice_interpolation`: an entire function of order at
+  most $`2` vanishing on an affine lattice outside a finite set $`A` and nowhere on $`A`.
 
 ## Implementation notes
 
-The construction follows Beuzart-Plessis, Liu, Zhang and Zhu. Continuous coordinate
-functionals `ℓ i` with `ℓ i (∑ j, c j • b j) = c i` exist because `E` has a separating dual.
-For each `i` the genus-one canonical product over the integers, with the finitely many values
-`ℓ i (x - a)` for `x ∈ A` removed, is entire with zeros exactly at the remaining integers;
-composing it with `z ↦ ℓ i (z - a)` and multiplying over `i` kills every lattice point with some
-coordinate outside the removed values, and no point of `A`. Only finitely many lattice points
-survive, and each one outside `A` is removed by an affine factor `L z - L p` with `L x ≠ L p` for
-all `x ∈ A`.
+The construction follows Beuzart-Plessis, Liu, Zhang and Zhu. Continuous coordinate functionals
+$`\mathcal{l} i` with $`\ell(i)\left(\sum_j c(j) \cdot b(j)\right) = c(i)` exist because $`E` has a
+separating dual. For each $`i` the genus-one canonical product over the integers, with the finitely
+many values $`\mathcal{l} i (x - a)` for $`x \in A` removed, is entire with zeros exactly at the
+remaining integers; composing it with $`z \mapsto \mathcal{l} i (z - a)` and multiplying over $`i`
+kills every lattice point with some coordinate outside the removed values, and no point of $`A`.
+Only finitely many lattice points survive, and each one outside $`A` is removed by an affine factor
+$`L(z) - L(p)` with $`L x \ne L p` for all $`x \in A`.
 
 ## References
 
 * R. Beuzart-Plessis, Y. Liu, W. Zhang, X. Zhu, *Isolation of cuspidal spectrum, with application
-  to the Gan–Gross–Prasad conjecture*, Ann. of Math. (2) **194** (2021), §2.1, Corollaries 2.5
+  to the Gan–Gross–Prasad conjecture*, Ann. of Math. (2) *194* (2021), §2.1, Corollaries 2.5
   and 2.6.
 -/
 
@@ -58,8 +62,9 @@ open Set
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- An exponential bound of order `2` on `g : ℂ → ℂ` passes to `z ↦ g (L z + c)` for a
-continuous functional `L`, with the constant multiplied by `((1 + ‖L‖) * (1 + ‖c‖)) ^ 2`. -/
+/-- An exponential bound of order $`2` on $`g : \mathbb{C} \to \mathbb{C}` passes to
+{lean}`fun z ↦ g (L z + c)` for a continuous functional {lean}`L`, with the constant multiplied by
+$`((1 + \|L\|) \cdot (1 + \|c\|))^2`. -/
 private theorem norm_comp_add_le_exp {g : ℂ → ℂ} {K : ℝ} (hK : 0 ≤ K)
     (hg : ∀ w, ‖g w‖ ≤ Real.exp (K * (1 + ‖w‖) ^ 2)) (L : StrongDual ℂ E) (c : ℂ) (z : E) :
     ‖g (L z + c)‖ ≤ Real.exp (K * ((1 + ‖L‖) * (1 + ‖c‖)) ^ 2 * (1 + ‖z‖) ^ 2) := by
@@ -72,8 +77,8 @@ private theorem norm_comp_add_le_exp {g : ℂ → ℂ} {K : ℝ} (hK : 0 ≤ K)
   rw [mul_assoc, ← mul_pow]
   exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hle 2) hK
 
-/-- For a finite set `s ⊆ ℂ`, some entire function of order at most `2` vanishes exactly at the
-integers outside `s`: the genus-one canonical product over those integers. -/
+/-- For a finite set $`s \subseteq \mathbb{C}`, some entire function of order at most $`2` vanishes
+exactly at the integers outside {lean}`s`: the genus-one canonical product over those integers. -/
 private theorem exists_eq_zero_iff_intCast_notMem (s : Finset ℂ) :
     ∃ g : ℂ → ℂ, Differentiable ℂ g ∧ (∀ w, g w = 0 ↔ w ∈ range ((↑) : ℤ → ℂ) ∧ w ∉ s) ∧
       ∃ K : ℝ, 0 ≤ K ∧ ∀ w, ‖g w‖ ≤ Real.exp (K * (1 + ‖w‖) ^ 2) := by
@@ -82,19 +87,19 @@ private theorem exists_eq_zero_iff_intCast_notMem (s : Finset ℂ) :
   exact ⟨_, hΛ.differentiable_canonicalProduct, fun w ↦ hΛ.canonicalProduct_eq_zero_iff, _,
     by positivity, hΛ.norm_canonicalProduct_le_exp⟩
 
-/-- The lattice points of `a + ∑ i, m i • b i` whose integer coordinates lie in prescribed finite
-sets `V i ⊆ ℂ` form a finite set. -/
+/-- The lattice points of $`a + \sum_i m(i) \cdot b(i)` whose integer coordinates lie in prescribed
+finite sets $`V i \subseteq \mathbb{C}` form a finite set. -/
 private theorem finite_image_lattice {ι : Type*} [Fintype ι] (a : E) (b : ι → E)
     (V : ι → Finset ℂ) :
     ((fun m : ι → ℤ ↦ a + ∑ i, (m i : ℂ) • b i) ''
       Set.pi univ fun i ↦ (↑) ⁻¹' (V i : Set ℂ)).Finite :=
   (Set.Finite.pi fun i ↦ (V i).finite_toSet.preimage Int.cast_injective.injOn).image _
 
-/-- **Entire interpolation on an affine lattice.** For a finite complex-linearly independent
-family `b`, a base point `a` and a finite set `A`, some entire function `ν` of order at most `2`
-vanishes at every point of the affine lattice `TauCeti.affineSpectralLattice a b` of points
-`a + ∑ i, m i • b i` (`m : ι → ℤ`) outside `A` and at no point of `A`. The points of `A` need
-not lie on the lattice. -/
+/-- *Entire interpolation on an affine lattice.* For a finite complex-linearly independent family
+{lean}`b`, a base point {lean}`a` and a finite set {lean}`A`, some entire function $`\nu` of order
+at most $`2` vanishes at every point of the affine lattice {lean}`TauCeti.affineSpectralLattice a b`
+of points $`a + \sum_i m(i) \cdot b(i)` ($`m : \iota \to \mathbb{Z}`) outside {lean}`A` and at no
+point of {lean}`A`. The points of {lean}`A` need not lie on the lattice. -/
 theorem LinearIndependent.exists_affine_lattice_interpolation {ι : Type*} [Fintype ι]
     {b : ι → E} (hb : LinearIndependent ℂ b) (a : E) (A : Finset E) :
     ∃ ν : E → ℂ, Differentiable ℂ ν ∧

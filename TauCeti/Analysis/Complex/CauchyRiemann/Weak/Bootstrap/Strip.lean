@@ -9,34 +9,43 @@ public import TauCeti.Analysis.Complex.CauchyRiemann.Weak
 import Mathlib.MeasureTheory.Measure.Lebesgue.Complex
 import TauCeti.Analysis.Complex.CauchyRiemann.Weak.Bootstrap.Boundary
 import TauCeti.Analysis.Complex.CauchyRiemann.Weak.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elliptic bootstrapping on a strip with totally real boundary conditions on both edges
 
-Let `Ω ⊆ ℂ` be open, write `z = s + i t` and `S = Ω ∩ {0 ≤ t ≤ 1}`, the part of `Ω` in the
-closed strip `ℝ × [0, 1]`, and let `V` be a finite-dimensional real inner product space with two
-isometric involutions `R₀` and `R₁`, whose fixed spaces play the role of the totally real boundary
-conditions on the two edges `t = 0` and `t = 1`. Let `u` be a weak solution on `S` of the nonlinear
-Cauchy–Riemann equation
+Let $`\Omega \subseteq \mathbb{C}` be open, write $`z = s + i t` and
+$`S = \Omega \cap \{0 \le t \le 1\}`, the part of $`\Omega` in the closed strip
+$`\mathbb{R} \times [0, 1]`, and let $`V` be a finite-dimensional real inner product space with two
+isometric involutions $`R_0` and $`R_1`, whose fixed spaces play the role of the totally real
+boundary conditions on the two edges $`t = 0` and $`t = 1`. Let $`u` be a weak solution on $`S` of
+the nonlinear Cauchy–Riemann equation
 
-`∂ₛu + J(z, u) ∂ₜu = η(z, u)`
+$`\partial_s u + J(z, u)\, \partial_t u = \eta(z, u)`
 
-in the sense of `TauCeti.IsWeakCauchyRiemannOn p S J η u`, for `p > 2`, with `J(z, u z)² = -1`,
-the boundary conditions `u(s) ∈ Fix R₀` and `u(s + i) ∈ Fix R₁` for real `s`, and `J` anticommuting
-with `R₀` along the lower edge and with `R₁` along the upper edge. If `J` and `η` are of class `C^ℓ`
-up to the edges near the graph of `u`, then `u` is of class `C^ℓ` on `S`, including at the points
-of both edges (`TauCeti.contDiffOn_of_isWeakCauchyRiemannOn_strip`). This is the form of elliptic
-regularity used for holomorphic strips with boundary on two Lagrangians, as in Floer's strips.
+in the sense of {name}`TauCeti.IsWeakCauchyRiemannOn` (applied to $`p`, $`S`, $`J`, $`\eta` and
+$`u`), for $`p > 2`, with $`J(z, u z)^2 = -1`, the boundary conditions
+$`u(s) \in \operatorname{Fix} R_0` and $`u(s + i) \in \operatorname{Fix} R_1` for real $`s`,
+and $`J` anticommuting with $`R_0` along the lower edge and with $`R_1` along the upper edge.
+If $`J` and $`\eta` are of class $`C^{\mathcal{l}}` up to the edges near the graph of $`u`,
+then $`u` is of class $`C^{\mathcal{l}}` on $`S`, including at the points of both edges
+({forward}`TauCeti.contDiffOn_of_isWeakCauchyRiemannOn_strip`). This is the form
+of elliptic regularity used for holomorphic strips with boundary on two Lagrangians, as in Floer's
+strips.
 
-The lower edge is the half-plane theorem `TauCeti.contDiffOn_of_isWeakCauchyRiemannOn_halfPlane`
-applied on `Ω ∩ {t < 1}`. The upper edge is reduced to the lower one by the rotation
-`ρ(z) = i - z` by the angle `π`, which exchanges the two edges and preserves the orientation of the
-strip: `u ∘ ρ` is a weak solution of the equation with the field `J ∘ ρ` and the term `-η ∘ ρ`
-(`TauCeti.IsWeakCauchyRiemannOn.comp_real_mul_add`), whose lower edge is the upper edge of `u`.
+The lower edge is the half-plane theorem
+{name}`TauCeti.contDiffOn_of_isWeakCauchyRiemannOn_halfPlane` applied on $`\Omega \cap \{t < 1\}`.
+The upper edge is reduced to the lower one by the rotation $`\rho(z) = i - z` by the angle $`\pi`,
+which exchanges the two edges and preserves the orientation of the strip: $`u \circ \rho` is a weak
+solution of the equation with the field $`J \circ \rho` and the term $`-\eta \circ \rho`
+({name}`TauCeti.IsWeakCauchyRiemannOn.comp_real_mul_add`), whose lower edge is the upper edge of
+$`u`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4 (Theorem B.4.1 and Remark B.4.3).
 -/
 
@@ -51,8 +60,9 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {Ω : Opens ℂ} {W : Set (ℂ × V)} {J : ℂ → V → V →L[ℝ] V} {η : ℂ → V → V} {u : ℂ → V}
   {R₀ R₁ : V ≃ₗᵢ[ℝ] V} {p : ℝ≥0∞}
 
-/-- The lower edge: the half-plane theorem `TauCeti.contDiffOn_of_isWeakCauchyRiemannOn_halfPlane`
-on `Ω ∩ {t < 1}` gives the regularity on `Ω ∩ {0 ≤ t < 1}`. -/
+/-- The lower edge: the half-plane theorem
+{name}`TauCeti.contDiffOn_of_isWeakCauchyRiemannOn_halfPlane` on $`\Omega \cap \{t < 1\}` gives the
+regularity on $`\Omega \cap \{0 \le t < 1\}`. -/
 private theorem contDiffOn_of_isWeakCauchyRiemannOn_strip_Ico (hp : 2 < p) {ℓ : ℕ∞}
     (hW : IsOpen W)
     (hJ : ContDiffOn ℝ ℓ (fun x : ℂ × V => J x.1 x.2) (W ∩ {x | x.1.im ∈ Icc 0 1}))
@@ -77,14 +87,16 @@ private theorem contDiffOn_of_isWeakCauchyRiemannOn_strip_Ico (hp : 2 < p) {ℓ 
     (fun z hz => ⟨huW z (hS₀ hz), hz.1.2⟩) (ae_restrict_of_ae_restrict_of_subset hS₀ hJ2) hR₀
     (fun s hs => huR₀ s hs.1) (fun s hs => hJR₀ s hs.1) (h.mono hS₀)
 
-/-- **Regularity of weak solutions on a strip with totally real boundary conditions.** Let
-`2 < p ≤ ∞` and `ℓ ≤ ∞`, and let `R₀` and `R₁` be isometric involutions of `V`. Let `J` and `η` be
-of class `C^ℓ` jointly in `(z, x)` on `W ∩ {0 ≤ z.im ≤ 1}`, for an open set `W` containing the
-graph of `u` over `S = Ω ∩ {0 ≤ z.im ≤ 1}`, with `J(z, u z)² = -1` for almost every `z ∈ S`.
-Suppose that, for real `s`, `u(s)` is fixed by `R₀` and `J(s, u s)` anticommutes with `R₀` when
-`s ∈ Ω`, and `u(s + i)` is fixed by `R₁` and `J(s + i, u(s + i))` anticommutes with `R₁` when
-`s + i ∈ Ω`. A weak solution `u` on `S` of `∂ₛu + J(z, u) ∂ₜu = η(z, u)` is then of class `C^ℓ`
-on `S`, including at the points of both edges. -/
+/-- *Regularity of weak solutions on a strip with totally real boundary conditions.* Let
+$`2 < p \le \infty` and $`\mathcal{l} \le \infty`, and let {lean}`R₀` and {lean}`R₁` be isometric
+involutions of {lean}`V`. Let {lean}`J` and {lean}`η` be of class $`C^{\mathcal{l}}` jointly in
+$`(z, x)` on $`W \cap \{0 \le \operatorname{Im} z \le 1\}`, for an open set {lean}`W` containing the
+graph of {lean}`u` over $`S = \Omega \cap \{0 \le \operatorname{Im} z \le 1\}`, with
+$`J(z, u z)^2 = -1` for almost every $`z \in S`. Suppose that, for real $`s`, $`u(s)` is fixed by
+{lean}`R₀` and $`J(s, u(s))` anticommutes with {lean}`R₀` when $`s \in \Omega`, and $`u(s + i)` is
+fixed by {lean}`R₁` and $`J(s + i, u(s + i))` anticommutes with {lean}`R₁` when $`s + i \in \Omega`.
+A weak solution {lean}`u` on $`S` of $`\partial_s u + J(z, u)\, \partial_t u = \eta(z, u)` is then
+of class $`C^{\mathcal{l}}` on $`S`, including at the points of both edges. -/
 theorem contDiffOn_of_isWeakCauchyRiemannOn_strip (hp : 2 < p) {ℓ : ℕ∞} (hW : IsOpen W)
     (hJ : ContDiffOn ℝ ℓ (fun x : ℂ × V => J x.1 x.2) (W ∩ {x | x.1.im ∈ Icc 0 1}))
     (hη : ContDiffOn ℝ ℓ (fun x : ℂ × V => η x.1 x.2) (W ∩ {x | x.1.im ∈ Icc 0 1}))

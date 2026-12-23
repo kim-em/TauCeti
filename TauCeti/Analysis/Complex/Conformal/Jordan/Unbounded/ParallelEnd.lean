@@ -14,38 +14,41 @@ import TauCeti.Analysis.Complex.Conformal.Jordan.Unbounded.InvertedCoordinate
 import TauCeti.Analysis.Complex.Conformal.LocalFrontier
 import TauCeti.Analysis.Complex.Conformal.Reflection.Principle
 import TauCeti.Analysis.Complex.UpperHalfPlane.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ends at infinity of an inverted coordinate
 
-Let `f` be a conformal map of the upper half-plane onto an unbounded domain with several accesses
-to infinity, and let `g = (f - q)⁻¹` be its inverted coordinate, continuous on the closed upper
-half-plane.  The real zeros of `g` are the boundary parameters at which `f` tends to infinity.
+Let $`f` be a conformal map of the upper half-plane onto an unbounded domain with several accesses
+to infinity, and let $`g = (f - q)^{-1}` be its inverted coordinate, continuous on the closed upper
+half-plane.  The real zeros of $`g` are the boundary parameters at which $`f` tends to infinity.
 
-This file describes the boundary behaviour of `f` at such a zero `x`.  First, if far out the domain
-is covered by pairwise disjoint open ends, then `f` maps a whole upper half-disc about `x` into a
-single one of them.  Second, if that end is an open half-strip contained in the domain, between
-two parallel sides, then the exponential coordinate `exp ((f - c) / b)` of the half-strip, for
-suitable constants `c` and `b`, extends continuously and injectively across `x` with value `0`
-there, has real boundary values, and carries the upper half-disc into the upper half-plane.  These
-are the local conditions at a vertex at infinity of opening `0` in the Schwarz--Christoffel formula
-`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_boundary`, so they apply to
-polygonal domains, such as strips, with several parallel-sided ends.
+This file describes the boundary behaviour of $`f` at such a zero $`x`. First, if far out the domain
+is covered by pairwise disjoint open ends, then $`f` maps a whole upper half-disc about $`x` into a
+single one of them. Second, if that end is an open half-strip contained in the domain, between two
+parallel sides, then the exponential coordinate $`\exp ((f - c) / b)` of the half-strip, for
+suitable constants $`c` and $`b`, extends continuously and injectively across $`x` with value $`0`
+there, has real boundary values, and carries the upper half-disc into the upper half-plane. These
+are the local conditions at a vertex at infinity of opening $`0` in the Schwarz--Christoffel formula
+{name (scope := "TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Formula")}`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_boundary`,
+so they apply to polygonal domains, such as strips, with several parallel-sided ends.
 
 ## Main results
 
-* `TauCeti.exists_eventually_mem_of_inverted_coordinate_eq_zero`: near a zero of the inverted
-  coordinate, `f` takes values in a single end.
-* `TauCeti.exists_ball_halfStrip_end_of_inverted_coordinate`: at a zero of the inverted coordinate
-  whose end is a half-strip, the exponential coordinate of that half-strip satisfies the local
-  conditions at a parallel-sided vertex at infinity.
+* {forward}`TauCeti.exists_eventually_mem_of_inverted_coordinate_eq_zero`: near a zero of the
+  inverted coordinate, $`f` takes values in a single end.
+* {forward}`TauCeti.exists_ball_halfStrip_end_of_inverted_coordinate`: at a zero of the inverted
+  coordinate whose end is a half-strip, the exponential coordinate of that half-strip satisfies the
+  local conditions at a parallel-sided vertex at infinity.
 
 ## References
 
 * C. Carathéodory, Über die gegenseitige Beziehung der Ränder bei der konformen Abbildung,
   Math. Ann. 73 (1913).
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Springer, 1992, Ch. 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Springer, 1992, Ch. 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -56,11 +59,11 @@ namespace TauCeti
 
 variable {f g : ℂ → ℂ} {q : ℂ}
 
-/-- **Each access to infinity lies in one end.**  Let `g = (f - q)⁻¹` be the inverted coordinate
-of a map `f` of the upper half-plane into `U`, continuous on the closed upper half-plane and
-nonzero in its interior, and let `x` be a real zero of `g`.  If far out `U` is covered by pairwise
-disjoint open sets `E i`, then near `x` the map `f` takes its values in the upper half-plane in a
-single one of them. -/
+/-- *Each access to infinity lies in one end.* Let $`g = (f - q)^{-1}` be the inverted coordinate of
+a map {lean}`f` of the upper half-plane into {lean}`U`, continuous on the closed upper half-plane
+and nonzero in its interior, and let {lean}`x` be a real zero of {lean}`g`. If far out {lean}`U` is
+covered by pairwise disjoint open sets $`E(i)`, then near {lean}`x` the map {lean}`f` takes its
+values in the upper half-plane in a single one of them. -/
 theorem exists_eventually_mem_of_inverted_coordinate_eq_zero {ι : Type*} {U : Set ℂ}
     {E : ι → Set ℂ} {x R : ℝ} (hgc : ContinuousOn g {z : ℂ | 0 ≤ z.im})
     (hgf : EqOn g (fun z => (f z - q)⁻¹) upperHalfPlaneSet)
@@ -99,10 +102,11 @@ theorem exists_eventually_mem_of_inverted_coordinate_eq_zero {ι : Type*} {U : S
   exact ⟨i, Metric.mem_nhdsWithin_iff.mpr ⟨r, hr, fun z hz => hsub (mem_image_of_mem f hz)⟩⟩
 
 /-- Near a zero of the inverted coordinate whose end is the half-strip
-`{ρ < re ζ, 0 < im ζ < π}`, `ζ = (w - c) / b`, the normalized coordinate
-`ζ = (q + g⁻¹ - c) / b` lies in the closed half-strip `{0 ≤ re ζ, 0 ≤ im ζ ≤ π}` wherever `g` is
+$`\{\rho < \operatorname{re} \zeta, 0 < \operatorname{im} \zeta < \pi\}`, $`\zeta = (w - c) / b`,
+the normalized coordinate $`\zeta = (q + g^{-1} - c) / b` lies in the closed half-strip
+$`\{0 \le \operatorname{re} \zeta, 0 \le \operatorname{im} \zeta \le \pi\}` wherever {lean}`g` is
 nonzero: in the open half-strip on the upper half-plane, and on its two bounding rays
-`im ζ ∈ {0, π}` at real points. -/
+$`\operatorname{im} \zeta \in \{0, \pi\}` at real points. -/
 private theorem exists_ball_halfStrip_of_inverted_coordinate
     (hgc : ContinuousOn g {z : ℂ | 0 ≤ z.im})
     (hgf : EqOn g (fun z => (f z - q)⁻¹) upperHalfPlaneSet)
@@ -162,9 +166,11 @@ private theorem exists_ball_halfStrip_of_inverted_coordinate
   exact add_inv_notMem_image_of_inverted_coordinate hgf hgi hzH hgz
     (hS ⟨(le_abs_self ρ).trans_lt hlt, him.1.lt_of_ne (Ne.symm hne.1), him.2.lt_of_ne hne.2⟩)
 
-/-- The exponential coordinate `exp (π * I - ζ)` of the normalized half-strip coordinate
-`ζ = (q + g⁻¹ - c) / b`, filled in with `0` at the zeros of `g`, is continuous wherever `ζ` stays
-in the closed half-strip `{0 ≤ re ζ, 0 ≤ im ζ ≤ π}` off the zeros of `g`. -/
+/-- The exponential coordinate $`\exp (\pi \cdot I - \zeta)` of the normalized half-strip coordinate
+$`\zeta = (q + g^{-1} - c) / b`, filled in with $`0` at the zeros of {lean}`g`, is continuous
+wherever $`\zeta` stays in the closed half-strip
+$`\{0 \le \operatorname{re} \zeta, 0 \le \operatorname{im} \zeta \le \pi\}` off the zeros of
+{lean}`g`. -/
 private theorem continuousOn_exp_halfStrip_of_inverted_coordinate [∀ z, Decidable (g z = 0)]
     {c b : ℂ} (hb : b ≠ 0) {B : Set ℂ} (hgc : ContinuousOn g B)
     (hB : ∀ z ∈ B, g z ≠ 0 → 0 ≤ ((q + (g z)⁻¹ - c) / b).re ∧
@@ -191,10 +197,10 @@ private theorem continuousOn_exp_halfStrip_of_inverted_coordinate [∀ z, Decida
           b)).cexp
     · filter_upwards [(hgc z hz).eventually_ne hgz] with w hw using ite_eq_right hw
 
-/-- The exponential coordinate `exp (π * I - ζ)` of the normalized half-strip coordinate
-`ζ = (q + g⁻¹ - c) / b`, filled in with `0` at the zeros of `g`, is injective wherever `ζ` stays in
-the closed strip `0 ≤ im ζ ≤ π` off the zeros of `g`, provided `g` is injective off its zeros and
-has at most one zero there. -/
+/-- The exponential coordinate $`\exp (\pi \cdot I - \zeta)` of the normalized half-strip coordinate
+$`\zeta = (q + g^{-1} - c) / b`, filled in with $`0` at the zeros of {lean}`g`, is injective
+wherever $`\zeta` stays in the closed strip $`0 \le im \zeta \le \pi` off the zeros of {lean}`g`,
+provided {lean}`g` is injective off its zeros and has at most one zero there. -/
 private theorem injOn_exp_halfStrip_of_inverted_coordinate [∀ z, Decidable (g z = 0)]
     {c b : ℂ} (hb : b ≠ 0) {B : Set ℂ} (hgi : InjOn g (B ∩ {z | g z ≠ 0}))
     (hzero : (B ∩ {z | g z = 0}).Subsingleton)
@@ -211,19 +217,20 @@ private theorem injOn_exp_halfStrip_of_inverted_coordinate [∀ z, Decidable (g 
     simp only [div_left_inj₀ hb, sub_left_inj, add_right_inj, inv_inj] at hφ
     exact hgi ⟨hz, hgz⟩ ⟨hw, hgw⟩ hφ
 
-/-- **The exponential coordinate at a parallel-sided end.**  Let `g = (f - q)⁻¹` be the inverted
-coordinate of a holomorphic map `f` of the upper half-plane: `g` is continuous on the closed upper
-half-plane, holomorphic and nonzero in its interior, and injective away from its zeros.  Let `x` be
-a real zero of `g`, and suppose that near `x` the map `f` takes its values in the upper half-plane
-in the open half-strip `S = {ρ < re ((w - c) / b), 0 < im ((w - c) / b) < π}`, which lies in the
-image of `f`.  Then, for suitable constants `c'` and `b' ≠ 0`, the exponential coordinate
-`exp ((f - c') / b')` of the half-strip extends to a function `G` on a closed upper half-disc about
-`x` which is continuous and injective, vanishes at `x`, is real on the diameter and maps the open
-upper half-disc into the upper half-plane.
+/-- *The exponential coordinate at a parallel-sided end.* Let $`g = (f - q)^{-1}` be the inverted
+coordinate of a holomorphic map {lean}`f` of the upper half-plane: {lean}`g` is continuous on the
+closed upper half-plane, holomorphic and nonzero in its interior, and injective away from its zeros.
+Let {lean}`x` be a real zero of {lean}`g`, and suppose that near {lean}`x` the map {lean}`f` takes
+its values in the upper half-plane in the open half-strip
+$`S = \{\rho < \operatorname{re}((w - c) / b), 0 < \operatorname{im}((w - c) / b) < \pi\}`, which
+lies in the image of {lean}`f`. Then, for suitable constants $`c'` and $`b' \ne 0`, the exponential
+coordinate $`\exp ((f - c') / b')` of the half-strip extends to a function $`G` on a closed upper
+half-disc about {lean}`x` which is continuous and injective, vanishes at {lean}`x`, is real on the
+diameter and maps the open upper half-disc into the upper half-plane.
 
 These are the local conditions of
-`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_boundary` at a vertex at
-infinity between two parallel sides. -/
+{name (scope := "TauCeti.Analysis.Complex.Conformal.SchwarzChristoffel.Formula")}`TauCeti.eqOn_const_mul_schwarzChristoffelPrimitive_add_of_polygonal_boundary`
+at a vertex at infinity between two parallel sides. -/
 theorem exists_ball_halfStrip_end_of_inverted_coordinate
     (hgc : ContinuousOn g {z : ℂ | 0 ≤ z.im}) (hgd : DifferentiableOn ℂ g upperHalfPlaneSet)
     (hgf : EqOn g (fun z => (f z - q)⁻¹) upperHalfPlaneSet)

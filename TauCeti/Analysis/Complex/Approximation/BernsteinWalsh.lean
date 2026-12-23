@@ -11,38 +11,43 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import Mathlib.Topology.Algebra.Polynomial
 import TauCeti.Analysis.Complex.Approximation.BernsteinEllipse
 import TauCeti.Analysis.Complex.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Bernstein–Walsh inequality on `[-1, 1]`
+# The Bernstein–Walsh inequality on $`[-1, 1]`
 
-The Joukowski map `w ↦ (w + w⁻¹) / 2` sends the exterior of the closed unit disc onto the
-complement of `[-1, 1]`. With principal square roots, `w = z + √(z - 1) √(z + 1)` is the
-preimage of `z` of absolute value at least one, for every `z ∈ ℂ`; its absolute value is one
-exactly on `[-1, 1]`. With this explicit branch, the growth estimate for polynomials at
+The Joukowski map $`w \mapsto (w + w^{-1}) / 2` sends the exterior of the closed unit disc onto the
+complement of $`[-1, 1]`. With principal square roots, $`w = z + \sqrt{z - 1} \sqrt{z + 1}` is the
+preimage of $`z` of absolute value at least one, for every $`z \in \mathbb{C}`; its absolute value
+is one exactly on $`[-1, 1]`. With this explicit branch, the growth estimate for polynomials at
 Joukowski images takes the pointwise form
-`|p(z)| ≤ ‖p‖_{[-1,1]} |z + √(z - 1) √(z + 1)| ^ deg p`. The product `√(z - 1) √(z + 1)` cannot
-be replaced by the principal root `√(z ^ 2 - 1)`, which selects the preimage inside the unit disc
-when `z` lies off `[-1, 1]` and has negative real part.
+$`|p(z)| \le \|p\|_{[-1,1]} \, |z + \sqrt{z - 1} \sqrt{z + 1}|^{\deg p}`. The product
+$`\sqrt{z - 1} \sqrt{z + 1}` cannot be replaced by the principal root $`\sqrt{z^2 - 1}`, which
+selects the preimage inside the unit disc when $`z` lies off $`[-1, 1]` and has negative real part.
 
 ## Main results
 
-* `Complex.joukowski_add_sqrt_mul_sqrt`: the Joukowski image of `z + √(z - 1) √(z + 1)` is `z`.
-* `Complex.one_le_norm_add_sqrt_mul_sqrt`: `1 ≤ |z + √(z - 1) √(z + 1)|`.
-* `Complex.norm_add_sqrt_mul_sqrt_eq_one_iff`: equality holds exactly for `z ∈ [-1, 1]`.
-* `Polynomial.norm_eval_le_mul_norm_joukowski_pow`: the Bernstein–Walsh inequality on `[-1, 1]`.
+* {forward}`Complex.joukowski_add_sqrt_mul_sqrt`: the Joukowski image of
+  $`z + \sqrt{z - 1} \sqrt{z + 1}` is $`z`.
+* {forward}`Complex.one_le_norm_add_sqrt_mul_sqrt`: $`1 \le |z + \sqrt{z - 1} \sqrt{z + 1}|`.
+* {forward}`Complex.norm_add_sqrt_mul_sqrt_eq_one_iff`: equality holds exactly for $`z \in [-1, 1]`.
+* {forward}`Polynomial.norm_eval_le_mul_norm_joukowski_pow`: the Bernstein–Walsh inequality on
+  $`[-1, 1]`.
 
 ## References
 
-* S. V. Borodachov, D. P. Hardin, E. B. Saff, *Discrete Energy on Rectifiable Sets*, Springer,
+* S. V. Borodachov, D. P. Hardin, E. B. Saff, _Discrete Energy on Rectifiable Sets_, Springer,
   2019, (4.6.4), p. 179.
-* L. N. Trefethen, *Approximation Theory and Approximation Practice*, Chapter 8.
+* L. N. Trefethen, _Approximation Theory and Approximation Practice_, Chapter 8.
 -/
 
 public section
 
 namespace Complex
 
-/-- The Joukowski map sends `z + √(z - 1) √(z + 1)` to `z`. -/
+/-- The Joukowski map sends $`z + \sqrt{z - 1} \sqrt{z + 1}` to {lean}`z`. -/
 theorem joukowski_add_sqrt_mul_sqrt (z : ℂ) :
     (z + sqrt (z - 1) * sqrt (z + 1) + (z + sqrt (z - 1) * sqrt (z + 1))⁻¹) / 2 = z := by
   have hmul : (z + sqrt (z - 1) * sqrt (z + 1)) * (z - sqrt (z - 1) * sqrt (z + 1)) = 1 := by
@@ -50,8 +55,8 @@ theorem joukowski_add_sqrt_mul_sqrt (z : ℂ) :
   rw [← eq_inv_of_mul_eq_one_right hmul]
   ring
 
-/-- For every `z`, the Joukowski preimage `z + √(z - 1) √(z + 1)` of `z` lies outside the open
-unit disc. -/
+/-- For every {lean}`z`, the Joukowski preimage $`z + \sqrt{z - 1} \sqrt{z + 1}` of {lean}`z` lies
+outside the open unit disc. -/
 theorem one_le_norm_add_sqrt_mul_sqrt (z : ℂ) : 1 ≤ ‖z + sqrt (z - 1) * sqrt (z + 1)‖ := by
   set a := sqrt (z - 1) with ha
   set b := sqrt (z + 1) with hb
@@ -77,8 +82,8 @@ theorem one_le_norm_add_sqrt_mul_sqrt (z : ℂ) : 1 ≤ ‖z + sqrt (z - 1) * sq
   rw [hw, norm_div, norm_pow, Complex.norm_two, hnorm]
   linarith
 
-/-- The Joukowski preimage `z + √(z - 1) √(z + 1)` of `z` lies on the unit circle exactly when
-`z` is a real number in `[-1, 1]`. -/
+/-- The Joukowski preimage $`z + \sqrt{z - 1} \sqrt{z + 1}` of {lean}`z` lies on the unit circle
+exactly when {lean}`z` is a real number in $`[-1, 1]`. -/
 theorem norm_add_sqrt_mul_sqrt_eq_one_iff {z : ℂ} :
     ‖z + sqrt (z - 1) * sqrt (z + 1)‖ = 1 ↔ ∃ x ∈ Set.Icc (-1 : ℝ) 1, (x : ℂ) = z := by
   have hJ := joukowski_add_sqrt_mul_sqrt z
@@ -94,9 +99,10 @@ theorem norm_add_sqrt_mul_sqrt_eq_one_iff {z : ℂ} :
 
 end Complex
 
-/-- The **Bernstein–Walsh inequality** on `[-1, 1]`: a complex polynomial `p` satisfies
-`|p(z)| ≤ ‖p‖_{[-1,1]} |z + √(z - 1) √(z + 1)| ^ deg p` at every `z ∈ ℂ`, with principal square
-roots, where `‖p‖_{[-1,1]}` is the supremum of `|p|` on `[-1, 1]`. -/
+/-- The *Bernstein–Walsh inequality* on $`[-1, 1]`: a complex polynomial {lean}`p` satisfies
+$`|p(z)| \le \|p\|_{[-1,1]} \, |z + \sqrt{z - 1} \sqrt{z + 1}|^{\deg p}` at every
+$`z \in \mathbb{C}`, with principal square roots, where $`\|p\|_{[-1,1]}` is the supremum of $`|p|`
+on $`[-1, 1]`. -/
 theorem Polynomial.norm_eval_le_mul_norm_joukowski_pow (p : Polynomial ℂ) (z : ℂ) :
     ‖p.eval z‖ ≤ (⨆ x : Set.Icc (-1 : ℝ) 1, ‖p.eval (x : ℂ)‖) *
       ‖z + (z - 1) ^ (1 / 2 : ℂ) * (z + 1) ^ (1 / 2 : ℂ)‖ ^ p.natDegree := by

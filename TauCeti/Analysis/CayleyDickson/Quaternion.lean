@@ -11,51 +11,58 @@ public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.Quaternion
 public import TauCeti.Algebra.CayleyDickson.Quaternion
 public import TauCeti.Analysis.CayleyDickson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euclidean structure of the real octonions
 
-The real octonions `TauCeti.DivisionOctonionReal` are the Cayley–Dickson double of the real
-quaternions `ℍ`, normed as the `L²` product of their two quaternion coordinates
-(`TauCeti.Analysis.CayleyDickson.Basic`). This file identifies that norm with the octonion norm
-`N ⟨a, b⟩ = N a + N b` of `TauCeti.Algebra.CayleyDickson.Quaternion`, `‖x‖ ^ 2 = N x`, and the inner
-product with its polarization, the trace pairing `⟪x, y⟫ = Re (x * star y) = T (x * star y) / 2`.
-Since `N` is multiplicative, so is the norm, `‖x * y‖ = ‖x‖ * ‖y‖`, and left and right
-multiplication by `x` scale the inner product by `‖x‖ ^ 2`: the real octonions form a normed
+The real octonions {name}`TauCeti.DivisionOctonionReal` are the Cayley–Dickson double of the real
+quaternions $`\mathbb{H}`, normed as the $`L^2` product of their two quaternion coordinates
+({module}`TauCeti.Analysis.CayleyDickson.Basic`). This file identifies that norm with the octonion
+norm $`N \langle a, b\rangle = N a + N b` of {module}`TauCeti.Algebra.CayleyDickson.Quaternion`,
+$`\|x\|^2 = N x`, and the inner product with its polarization, the trace pairing
+$`\langle x, y\rangle = \operatorname{Re}(x \cdot \operatorname{star}(y)) = T(x \cdot \operatorname{star}(y)) / 2`.
+Since $`N` is multiplicative, so is the norm, $`\|x \cdot y\| = \|x\| \cdot \|y\|`, and left and
+right multiplication by $`x` scale the inner product by $`\|x\|^2`: the real octonions form a normed
 composition algebra.
 
-The real octonions are an eight-dimensional real inner product space, and their multiplication is
-a continuous real-bilinear map, `TauCeti.CayleyDickson.mulL`. Hence multiplication, conjugation, and
-inversion away from `0` are smooth. The coordinates `re, i, j, k` of the two quaternion components,
-in this order, identify the real octonions isometrically with `EuclideanSpace ℝ (Fin 8)`
-(`TauCeti.DivisionOctonionReal.linearIsometryEquivTuple`).
+The real octonions are an eight-dimensional real inner product space, and their multiplication is a
+continuous real-bilinear map, {forward}`TauCeti.CayleyDickson.mulL`. Hence multiplication,
+conjugation, and inversion away from $`0` are smooth. The coordinates $`\operatorname{re}, i, j, k`
+of the two quaternion components, in this order, identify the real octonions isometrically with
+{lean}`EuclideanSpace ℝ (Fin 8)` ({forward}`TauCeti.DivisionOctonionReal.linearIsometryEquivTuple`).
 
 No associative normed-ring structure is asserted: the octonions are not associative.
 
 ## Main definitions
 
-* `TauCeti.CayleyDickson.mulL`: the multiplication of the real octonions, as a continuous bilinear
-  map.
-* `TauCeti.DivisionOctonionReal.linearIsometryEquivTuple`: the eight real coordinates, as a linear
-  isometry equivalence with `EuclideanSpace ℝ (Fin 8)`.
+* {forward}`TauCeti.CayleyDickson.mulL`: the multiplication of the real octonions, as a continuous
+  bilinear map.
+* {forward}`TauCeti.DivisionOctonionReal.linearIsometryEquivTuple`: the eight real coordinates, as a
+  linear isometry equivalence with {lean}`EuclideanSpace ℝ (Fin 8)`.
 
 ## Main results
 
-* `TauCeti.CayleyDickson.norm_sq_eq_normSq`: the square of the norm is the octonion norm.
-* `TauCeti.CayleyDickson.real_inner_eq_re_mul_star` and
-  `TauCeti.CayleyDickson.real_inner_eq_trace_mul_star`: the inner product is the trace pairing.
-* The instance `NormMulClass DivisionOctonionReal`: the norm is multiplicative.
-* `TauCeti.CayleyDickson.inner_mul_mul_left` and `TauCeti.CayleyDickson.inner_mul_mul_right`:
-  multiplication by `x` scales the inner product by `‖x‖ ^ 2`.
-* `TauCeti.CayleyDickson.norm_inv`: the norm of an inverse is the inverse of the norm.
-* `TauCeti.CayleyDickson.contDiff_mul`, `TauCeti.CayleyDickson.contDiff_star` and
-  `TauCeti.CayleyDickson.contDiffAt_inv`: multiplication, conjugation, and inversion at a nonzero
-  point are smooth.
+* {forward}`TauCeti.CayleyDickson.norm_sq_eq_normSq`: the square of the norm is the octonion norm.
+* {forward}`TauCeti.CayleyDickson.real_inner_eq_re_mul_star` and
+  {forward}`TauCeti.CayleyDickson.real_inner_eq_trace_mul_star`: the inner product is the trace
+  pairing.
+* The instance {forward_lean (ns := TauCeti.CayleyDickson)}`NormMulClass DivisionOctonionReal`: the
+  norm is multiplicative.
+* {forward}`TauCeti.CayleyDickson.inner_mul_mul_left` and
+  {forward}`TauCeti.CayleyDickson.inner_mul_mul_right`: multiplication by $`x` scales the inner
+  product by $`\|x\|^2`.
+* {forward}`TauCeti.CayleyDickson.norm_inv`: the norm of an inverse is the inverse of the norm.
+* {forward}`TauCeti.CayleyDickson.contDiff_mul`, {forward}`TauCeti.CayleyDickson.contDiff_star` and
+  {forward}`TauCeti.CayleyDickson.contDiffAt_inv`: multiplication, conjugation, and inversion at a
+  nonzero point are smooth.
 
 ## References
 
-* J. C. Baez, *The octonions*, Bull. Amer. Math. Soc. **39** (2002), 145–205, §2.2 and §3.1.
-* T. A. Springer and F. D. Veldkamp, *Octonions, Jordan Algebras and Exceptional Groups*,
+* J. C. Baez, _The octonions_, Bull. Amer. Math. Soc. *39* (2002), 145–205, §2.2 and §3.1.
+* T. A. Springer and F. D. Veldkamp, _Octonions, Jordan Algebras and Exceptional Groups_,
   Springer (2000), §1.2 and §1.5.
 -/
 
@@ -71,8 +78,8 @@ variable (x y z : DivisionOctonionReal)
 
 /-! ### The norm and the inner product -/
 
-/-- **The square of the norm of a real octonion is its octonion norm**,
-`‖⟨a, b⟩‖ ^ 2 = N a + N b`. -/
+/-- *The square of the norm of a real octonion is its octonion norm*,
+$`\|\langle a, b\rangle\|^2 = N a + N b`. -/
 theorem norm_sq_eq_normSq : ‖x‖ ^ 2 = normSq x := by
   rw [norm_sq_eq, normSq_def, Quaternion.normSq_eq_norm_mul_self,
     Quaternion.normSq_eq_norm_mul_self, sq, sq]
@@ -85,7 +92,7 @@ theorem normSq_eq_norm_mul_self : normSq x = ‖x‖ * ‖x‖ := by
 theorem norm_eq_sqrt_normSq : ‖x‖ = √(normSq x) := by
   rw [← norm_sq_eq_normSq, Real.sqrt_sq (norm_nonneg x)]
 
-/-- **The inner product of the real octonions is the real part of `x * star y`.** -/
+/-- *The inner product of the real octonions is the real part of {lean}`x * star y`.* -/
 theorem real_inner_eq_re_mul_star : ⟪x, y⟫_ℝ = (x * star y).fst.re := by
   rw [inner_def, Quaternion.inner_def, Quaternion.inner_def]
   simp only [mul_fst, star_fst, star_snd, star_neg, neg_mul, sub_neg_eq_add,
@@ -93,8 +100,9 @@ theorem real_inner_eq_re_mul_star : ⟪x, y⟫_ℝ = (x * star y).fst.re := by
     Quaternion.imJ_star, Quaternion.imK_star]
   ring
 
-/-- **The inner product of the real octonions is half the trace pairing**,
-`⟪x, y⟫ = T (x * star y) / 2`: it is the polar form of the octonion norm. -/
+/-- *The inner product of the real octonions is half the trace pairing*,
+$`\langle x, y\rangle = T(x \cdot \operatorname{star}(y)) / 2`: it is the polar form of the octonion
+norm. -/
 theorem real_inner_eq_trace_mul_star : ⟪x, y⟫_ℝ = trace (x * star y) / 2 := by
   rw [real_inner_eq_re_mul_star, trace_apply, mul_div_cancel_left₀ _ two_ne_zero]
 
@@ -102,22 +110,23 @@ theorem real_inner_eq_trace_mul_star : ⟪x, y⟫_ℝ = trace (x * star y) / 2 :
 theorem real_inner_self_eq_normSq : ⟪x, x⟫_ℝ = normSq x := by
   rw [real_inner_self_eq_norm_sq, norm_sq_eq_normSq]
 
-/-- **The norm of the real octonions is multiplicative**: they are a normed composition algebra. -/
+/-- *The norm of the real octonions is multiplicative*: they are a normed composition algebra. -/
 instance : NormMulClass DivisionOctonionReal where
   norm_mul x y := by
     rw [norm_eq_sqrt_normSq, norm_eq_sqrt_normSq, norm_eq_sqrt_normSq, normSq_mul,
       Real.sqrt_mul normSq_nonneg]
 
-/-- **Left multiplication scales the inner product by the square of the norm**,
-`⟪x * y, x * z⟫ = ‖x‖ ^ 2 * ⟪y, z⟫`, the polarization of `‖x * y‖ = ‖x‖ * ‖y‖`. -/
+/-- *Left multiplication scales the inner product by the square of the norm*,
+{lean}`⟪x * y, x * z⟫_ℝ = ‖x‖ ^ 2 * ⟪y, z⟫_ℝ`, the polarization of
+$`\|x \cdot y\| = \|x\| \cdot \|y\|`. -/
 theorem inner_mul_mul_left : ⟪x * y, x * z⟫_ℝ = ‖x‖ ^ 2 * ⟪y, z⟫_ℝ := by
   have h := norm_add_sq_real (x * y) (x * z)
   rw [← mul_add, norm_mul, norm_mul, norm_mul, mul_pow, mul_pow, mul_pow,
     norm_add_sq_real y z] at h
   linarith
 
-/-- **Right multiplication scales the inner product by the square of the norm**,
-`⟪y * x, z * x⟫ = ‖x‖ ^ 2 * ⟪y, z⟫`. -/
+/-- *Right multiplication scales the inner product by the square of the norm*,
+{lean}`⟪y * x, z * x⟫_ℝ = ‖x‖ ^ 2 * ⟪y, z⟫_ℝ`. -/
 theorem inner_mul_mul_right : ⟪y * x, z * x⟫_ℝ = ‖x‖ ^ 2 * ⟪y, z⟫_ℝ := by
   have h := norm_add_sq_real (y * x) (z * x)
   rw [← add_mul, norm_mul, norm_mul, norm_mul, mul_pow, mul_pow, mul_pow,
@@ -136,7 +145,7 @@ theorem norm_inv : ‖x⁻¹‖ = ‖x‖⁻¹ := by
 /-! ### Smoothness of the algebra operations -/
 
 /-- The multiplication of the real octonions, as a continuous real-bilinear map. Its operator norm
-is at most `1`, by `‖x * y‖ = ‖x‖ * ‖y‖`. -/
+is at most $`1`, by $`\|x \cdot y\| = \|x\| \cdot \|y\|`. -/
 noncomputable def mulL :
     DivisionOctonionReal →L[ℝ] DivisionOctonionReal →L[ℝ] DivisionOctonionReal :=
   (LinearMap.mul ℝ DivisionOctonionReal).mkContinuous₂ 1 fun x y => by simp
@@ -145,7 +154,7 @@ noncomputable def mulL :
 theorem mulL_apply : mulL x y = x * y :=
   (rfl)
 
-/-- **The multiplication of the real octonions is smooth.** -/
+/-- *The multiplication of the real octonions is smooth.* -/
 theorem contDiff_mul {n : WithTop ℕ∞} :
     ContDiff ℝ n fun p : DivisionOctonionReal × DivisionOctonionReal => p.1 * p.2 :=
   mulL.isBoundedBilinearMap.contDiff
@@ -153,8 +162,8 @@ theorem contDiff_mul {n : WithTop ℕ∞} :
 instance : ContinuousMul DivisionOctonionReal :=
   ⟨contDiff_mul.continuous (n := 0)⟩
 
-/-- **The conjugation of the real octonions is smooth**: it is the real-linear map
-`x ↦ T x • 1 - x`. -/
+/-- *The conjugation of the real octonions is smooth*: it is the real-linear map
+$`x \mapsto T x \cdot 1 - x`. -/
 theorem contDiff_star {n : WithTop ℕ∞} : ContDiff ℝ n (star : DivisionOctonionReal → _) := by
   have h : (star : DivisionOctonionReal → _) = fun x => trace x • (1 : DivisionOctonionReal) - x :=
     funext star_eq_trace_smul_one_sub
@@ -162,8 +171,8 @@ theorem contDiff_star {n : WithTop ℕ∞} : ContDiff ℝ n (star : DivisionOcto
   exact (LinearMap.toContinuousLinearMap (trace : DivisionOctonionReal →ₗ[ℝ] ℝ)).contDiff.smul
     contDiff_const |>.sub contDiff_id
 
-/-- **Inversion of the real octonions is smooth at every nonzero point**:
-`x⁻¹ = (‖x‖ ^ 2)⁻¹ • star x`. -/
+/-- *Inversion of the real octonions is smooth at every nonzero point*:
+{lean}`x⁻¹ = (‖x‖ ^ 2)⁻¹ • star x`. -/
 theorem contDiffAt_inv {n : WithTop ℕ∞} {x : DivisionOctonionReal} (hx : x ≠ 0) :
     ContDiffAt ℝ n (·⁻¹) x := by
   have h : (·⁻¹ : DivisionOctonionReal → _) = fun y => (‖y‖ ^ 2)⁻¹ • star y := by
@@ -201,9 +210,9 @@ theorem norm_toLp_tuple (x : DivisionOctonionReal) :
     Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val]
   ring
 
-/-- **The eight-coordinate Euclidean model of the real octonions**: the coordinates
-`re, i, j, k` of the first quaternion component followed by those of the second, as a linear
-isometry equivalence with `EuclideanSpace ℝ (Fin 8)`. -/
+/-- *The eight-coordinate Euclidean model of the real octonions*: the coordinates
+$`\operatorname{re}, i, j, k` of the first quaternion component followed by those of the second, as
+a linear isometry equivalence with {lean}`EuclideanSpace ℝ (Fin 8)`. -/
 noncomputable def linearIsometryEquivTuple : DivisionOctonionReal ≃ₗᵢ[ℝ] EuclideanSpace ℝ (Fin 8)
     where
   toFun x := !₂[x.fst.re, x.fst.imI, x.fst.imJ, x.fst.imK,

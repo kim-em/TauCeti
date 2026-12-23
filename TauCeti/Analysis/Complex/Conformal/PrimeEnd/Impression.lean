@@ -8,16 +8,20 @@ module
 public import TauCeti.Analysis.Complex.Conformal.PrimeEnd.Basic
 import TauCeti.Topology.Continuum
 import TauCeti.Topology.Connected.LocallyPathConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Impressions of prime ends
 
 The impression of a null chain is the intersection of the closures of the domains it cuts off.
-Equivalent chains have the same impression, so this defines `PrimeEnd.impression` without
-choosing a representative. In a connected open domain the impression is a subset of the
-frontier, and for a bounded domain it is moreover nonempty, compact and connected. These sets
-relate the boundary seen from inside a domain to its ordinary topological boundary; a single
-prime end may have more than one point in its impression.
+Equivalent chains have the same impression, so this defines
+{forward (full := TauCeti.PrimeEnd.impression)}`PrimeEnd.impression` without choosing a
+representative. In a connected open domain the impression is a subset of the frontier, and for a
+bounded domain it is moreover nonempty, compact and connected. These sets relate the boundary seen
+from inside a domain to its ordinary topological boundary; a single prime end may have more than one
+point in its impression.
 
 The frontier assertion uses the fact that the crosscuts of a null chain eventually avoid every
 compact subset of the domain, which needs no boundedness. A compact connected set inside the
@@ -26,8 +30,8 @@ nesting.
 
 ## References
 
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Section 2.4.
-* C. Carathéodory, *Über die Begrenzung einfach zusammenhängender Gebiete*, Math. Ann. 73
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Section 2.4.
+* C. Carathéodory, _Über die Begrenzung einfach zusammenhängender Gebiete_, Math. Ann. 73
   (1913).
 -/
 

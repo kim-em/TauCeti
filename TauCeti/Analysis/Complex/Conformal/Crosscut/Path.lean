@@ -12,15 +12,19 @@ import TauCeti.Analysis.Complex.Conformal.Crosscut.Endpoints
 import TauCeti.Analysis.Complex.Conformal.ClusterSet
 import TauCeti.Order.Interval.Set.Injective
 import TauCeti.Topology.Path.Extend.Ioo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A finite-length image crosscut as a path
 
-`Conformal/Crosscut/EndpointLimit.lean` proves that the image of a circular crosscut of finite
-length has an honest limit at each of its two ends, and identifies its closure set-theoretically as
-the open image crosscut together with those ends. This file packages the same curve as a
-`Path`: its range is exactly that closure, it follows the usual angular parametrisation in its
-interior, and that interior is injective when the holomorphic map is injective on the disc.
+{module}`TauCeti.Analysis.Complex.Conformal.Crosscut.EndpointLimit` proves that the image of a
+circular crosscut of finite length has an honest limit at each of its two ends, and identifies its
+closure set-theoretically as the open image crosscut together with those ends. This file packages
+the same curve as a {name}`Path`: its range is exactly that closure, it follows the usual angular
+parametrisation in its interior, and that interior is injective when the holomorphic map is
+injective on the disc.
 
 This is a topological input to the Carathéodory boundary correspondence. Its separation step joins a
 closed image crosscut to one of the two arcs that its endpoints cut from the Jordan boundary. The
@@ -31,40 +35,42 @@ such an argument needs; the path below does.
 
 Write
 
-`a = arg (c - ζ) - arccos (ρ / (2r))` and
-`b = arg (c - ζ) + arccos (ρ / (2r))`.
+$`a = \arg(c - \zeta) - \operatorname{arccos}(\rho / (2r))` and
+$`b = \arg(c - \zeta) + \operatorname{arccos}(\rho / (2r))`.
 
-The open interval `Ioo a b` parametrises `ball c r ∩ sphere ζ ρ`. At every point of its frontier,
-the endpoint-limit theorem gives a limit of `f` along the crosscut. Composing with `circleMap`
-turns those into limits of the angular composite `g = f ∘ circleMap ζ ρ` at `a` and at `b`, which
-is exactly the data `Path.ofContinuousOnIoo` of `TauCeti/Topology/Path/Extend/Ioo.lean`
-consumes: a function continuous on an open interval with a limit at each end traces a path between
-those two limits, whose range is the closure of the curve
-(`Path.range_ofContinuousOnIoo`) and which follows `g` along
-`AffineMap.lineMap a b : [0, 1] → [a, b]` in the interior
-(`Path.ofContinuousOnIoo_apply_of_mem_Ioo`). All the holomorphy is spent before that
+The open interval {forward_lean}`Set.Ioo (a : ℝ) b` parametrises
+$`\operatorname{ball}(c, r) \cap \operatorname{sphere}(\zeta, \rho)`. At every point of its
+frontier, the endpoint-limit theorem gives a limit of $`f` along the crosscut. Composing with
+{name}`circleMap` turns those into limits of the angular composite
+{forward_lean}`g = f ∘ circleMap ζ ρ` at $`a` and at $`b`, which is exactly the data
+{name}`Path.ofContinuousOnIoo` of {module}`TauCeti.Topology.Path.Extend.Ioo` consumes: a function
+continuous on an open interval with a limit at each end traces a path between those two limits,
+whose range is the closure of the curve ({name}`Path.range_ofContinuousOnIoo`) and which follows
+$`g` along {name}`AffineMap.lineMap` from $`a` to $`b`, mapping $`[0, 1]` onto $`[a, b]` in the
+interior ({name}`Path.ofContinuousOnIoo_apply_of_mem_Ioo`). All the holomorphy is spent before that
 point, in producing the two endpoint limits.
 
-This construction does not need injectivity. When `f` is injective on the disc, a companion
-theorem also places the endpoints on the image frontier and shows that only the two endpoints can
-be identified. Interior injectivity uses only the injectivity of `f`, Mathlib's
-`Complex.injOn_circleMap_of_abs_sub_le`, the fact that `b - a < 2π`, and the injectivity of
-`AffineMap.lineMap a b`; the last step, that a curve injective on the interior and avoiding both
-endpoint values there can repeat only between its endpoints, is
-`TauCeti.eq_or_eq_endpoints_of_notMem_of_forall_mem_Ioo` of
-`TauCeti/Order/Interval/Set/Injective.lean`.
+This construction does not need injectivity. When $`f` is injective on the disc, a companion theorem
+also places the endpoints on the image frontier and shows that only the two endpoints can be
+identified. Interior injectivity uses only the injectivity of $`f`, Mathlib's
+{name (scope := "Mathlib.Analysis.SpecialFunctions.Complex.CircleMap")}`Complex.injOn_circleMap_of_abs_sub_le`,
+the fact that $`b - a < 2\pi`, and the injectivity of
+{forward_lean}`(AffineMap.lineMap (a : ℝ) b : ℝ → ℝ)`; the last step, that a curve injective on the
+interior and avoiding both endpoint values there can repeat only between its endpoints, is
+{name}`TauCeti.eq_or_eq_endpoints_of_notMem_of_forall_mem_Ioo` of
+{module}`TauCeti.Order.Interval.Set.Injective`.
 
 ## Main result
 
-* `TauCeti.exists_path_range_eq_closure_image_ball_inter_sphere` — a finite-length circular image
-  crosscut is the interior of a path whose range is its closure.
-* `TauCeti.exists_path_range_eq_closure_image_ball_inter_sphere_of_injOn` — for a holomorphic
-  injection, the path endpoints lie on the image frontier and no other values repeat.
+* {forward}`TauCeti.exists_path_range_eq_closure_image_ball_inter_sphere` — a finite-length circular
+  image crosscut is the interior of a path whose range is its closure.
+* {forward}`TauCeti.exists_path_range_eq_closure_image_ball_inter_sphere_of_injOn` — for a
+  holomorphic injection, the path endpoints lie on the image frontier and no other values repeat.
 
 ## References
 
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, §2.2–2.3.
-* P. L. Duren, *Univalent Functions*, Ch. 3.
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, §2.2–2.3.
+* P. L. Duren, _Univalent Functions_, Ch. 3.
 -/
 
 public section
@@ -76,12 +82,12 @@ open scoped Real
 
 variable {f : ℂ → ℂ} {c ζ : ℂ} {r ρ : ℝ}
 
-/-- **At any angle, the limit is reached along both approaches.**
-The limit of `f` along the crosscut at `circleMap ζ ρ θ` is also the limit of the angular
-composite `θ ↦ f (circleMap ζ ρ θ)` along `Ioo a b`.
+/-- *At any angle, the limit is reached along both approaches.* The limit of {lean}`f` along the
+crosscut at {lean}`circleMap ζ ρ θ` is also the limit of the angular composite
+{lean}`fun θ ↦ f (circleMap ζ ρ θ)` along {lean}`Ioo a b`.
 
-The angle `θ` is unconstrained, not merely one of the two endpoints; only the two endpoints are
-used below. -/
+The angle {lean}`θ` is unconstrained, not merely one of the two endpoints; only the two endpoints
+are used below. -/
 private theorem exists_tendsto_nhdsWithin_and_tendsto_comp_circleMap (hζ : dist ζ c = r)
     (hf : DifferentiableOn ℂ f (ball c r))
     (hfin : circleImageLength f (ball c r) ζ ρ ≠ ⊤) {a b θ : ℝ}
@@ -96,17 +102,17 @@ private theorem exists_tendsto_nhdsWithin_and_tendsto_comp_circleMap (hζ : dist
   rw [hcrosscut] at hv
   simpa only [Function.comp_def] using hv.comp hcircle
 
-/-- **A finite-length circular image crosscut is the interior of a path.** Let `ζ` lie on
-`sphere c r`, and let `0 < ρ < 2r`, so that `ball c r ∩ sphere ζ ρ` is a genuine circular
-crosscut. If `f` is holomorphic on `ball c r` and the image crosscut has finite
-`TauCeti.circleImageLength`, then there are endpoints `u`, `v` and a path from `u` to `v` whose
-range is exactly `closure (f '' (ball c r ∩ sphere ζ ρ))` and which has the usual angular
-parametrisation on the open unit interval.
+/-- *A finite-length circular image crosscut is the interior of a path.* Let {lean}`ζ` lie on
+{lean}`sphere c r`, and let $`0 < \rho < 2r`, so that {lean}`ball c r ∩ sphere ζ ρ` is a genuine
+circular crosscut. If {lean}`f` is holomorphic on {lean}`ball c r` and the image crosscut has finite
+{name}`TauCeti.circleImageLength`, then there are endpoints $`u`, $`v` and a path from $`u` to $`v`
+whose range is exactly {lean}`closure (f '' (ball c r ∩ sphere ζ ρ))` and which has the usual
+angular parametrisation on the open unit interval.
 
-The two additional `Tendsto` conclusions identify `u` and `v` with the endpoint limits of the
-crosscut. No injectivity is needed for this construction. The companion theorem
-`TauCeti.exists_path_range_eq_closure_image_ball_inter_sphere_of_injOn` records the stronger
-frontier and no-repetition properties available when `f` is injective.
+The two additional {name}`Tendsto` conclusions identify $`u` and $`v` with the endpoint limits of
+the crosscut. No injectivity is needed for this construction. The companion theorem
+{forward}`TauCeti.exists_path_range_eq_closure_image_ball_inter_sphere_of_injOn` records the
+stronger frontier and no-repetition properties available when {lean}`f` is injective.
 -/
 theorem exists_path_range_eq_closure_image_ball_inter_sphere (hζ : dist ζ c = r)
     (hρ : 0 < ρ) (hρr : ρ < 2 * r) (hf : DifferentiableOn ℂ f (ball c r))
@@ -152,9 +158,9 @@ theorem exists_path_range_eq_closure_image_ball_inter_sphere (hζ : dist ζ c = 
   · simpa only [b, φ] using hv
   · exact fun t ht => Path.ofContinuousOnIoo_apply_of_mem_Ioo hab hgcont huangle hvangle ht
 
-/-- **An endpoint limit of a circular image crosscut lies on the frontier of the image.** For `f`
-differentiable and injective on `ball c r`, a limit of `f` along the crosscut at either endpoint of
-its defining arc is a boundary point of `f '' ball c r`.
+/-- *An endpoint limit of a circular image crosscut lies on the frontier of the image.* For
+{lean}`f` differentiable and injective on {lean}`ball c r`, a limit of {lean}`f` along the crosscut
+at either endpoint of its defining arc is a boundary point of {lean}`f '' ball c r`.
 
 The endpoints are named by the arccos formula rather than through a local abbreviation, so the
 statement stands on its own. -/
@@ -190,13 +196,14 @@ private theorem mem_frontier_image_ball_of_tendsto_arc_endpoint
   exact (clusterSetOn_inter_sphere_subset_frontier_inter_closure_image (U := ball c r) (ζ := ζ)
     (ρ := ρ) isOpen_ball hf hinj hefrontier hwcluster).1
 
-/-- **A path traced along an arc by an injective map is injective on the open unit interval, and
-sends it into the image.** For a circle of nonzero radius `ρ`, suppose `g` is injective on `S`,
-the arc `circleMap ζ ρ '' Ioo a b` stays inside `S` and is no longer than a full turn, and `γ` is
-given on `Ioo 0 1` by `g` composed with the affine parametrisation of `Ioo a b`. Then `γ` is
-injective on `Ioo 0 1` and maps it into `g '' S`.
+/-- *A path traced along an arc by an injective map is injective on the open unit interval, and
+sends it into the image.* For a circle of nonzero radius {lean}`ρ`, suppose {lean}`g` is injective
+on {lean}`S`, the arc {lean}`circleMap ζ ρ '' Ioo a b` stays inside {lean}`S` and is no longer than
+a full turn, and {lean}`γ` is given on {lean}`Ioo 0 1` by {lean}`g` composed with the affine
+parametrisation of {lean}`Ioo a b`. Then {lean}`γ` is injective on {lean}`Ioo 0 1` and maps it into
+$`g '' S`.
 
-Nothing is asserted at the two endpoints, where `γ` may well repeat a value. -/
+Nothing is asserted at the two endpoints, where {lean}`γ` may well repeat a value. -/
 private theorem injOn_Ioo_and_mapsTo_image_of_eq_circleMap_lineMap {X : Type*} {S : Set ℂ}
     {g : ℂ → X} {γ : unitInterval → X} {a b : ℝ} (hab : a < b) (hab2π : b - a ≤ 2 * π)
     (hρ : ρ ≠ 0) (hinj : InjOn g S) (hmaps : MapsTo (circleMap ζ ρ) (Ioo a b) S)
@@ -222,13 +229,13 @@ private theorem injOn_Ioo_and_mapsTo_image_of_eq_circleMap_lineMap {X : Type*} {
   · rw [hγformula t ht]
     exact ⟨circleMap ζ ρ _, hmaps (hline t ht), rfl⟩
 
-/-- **An injective finite-length circular image crosscut has no repetitions except possibly at its
-endpoints.** Under the hypotheses of
-`TauCeti.exists_path_range_eq_closure_image_ball_inter_sphere`, assume additionally that `f` is
-injective on `ball c r`. Then the endpoints of the resulting path lie on
-`frontier (f '' ball c r)` and remain identified by their endpoint limits, its interior is
-injective, and no endpoint value occurs in the interior. Thus the only possible repeated value is
-a common value of the two endpoints.
+/-- *An injective finite-length circular image crosscut has no repetitions except possibly at its
+endpoints.* Under the hypotheses of
+{name}`TauCeti.exists_path_range_eq_closure_image_ball_inter_sphere`, assume additionally that
+{lean}`f` is injective on {lean}`ball c r`. Then the endpoints of the resulting path lie on
+{lean}`frontier (f '' ball c r)` and remain identified by their endpoint limits, its interior is
+injective, and no endpoint value occurs in the interior. Thus the only possible repeated value is a
+common value of the two endpoints.
 
 The endpoints need not be distinct: before the Carathéodory boundary theorem, the hypotheses do
 not exclude an image crosscut closing up at the boundary.

@@ -8,20 +8,27 @@ module
 public import TauCeti.Analysis.Complex.AppellHumbert.ComplexLattice
 public import TauCeti.Analysis.Complex.AppellHumbert.Pullback
 
+set_option doc.verso true
+
 /-!
 # Theta sections under scalar isogenies
 
 The Hermitian form of a complex lattice is normalized by its covolume. A scalar isogeny of
-degree `N` therefore pulls the target form back to `N` times the source form. For canonical
+degree $`N` therefore pulls the target form back to $`N` times the source form. For canonical
 multipliers defined by the same complex scalar, the multiplier has the same compatibility,
-so theta sections pull back from degree `k` to degree `k * N`.
+so theta sections pull back from degree $`k` to degree $`k \cdot N`.
 
-The isogeny and translation formulas are those of `New.CMLattice.hermitianForm_mul_of_isIsogeny`,
-`New.CMLattice.comp_mul_mem_sections`, `New.CMLattice.twistedTranslate_comp_isogeny` and
-`New.CMLattice.twistedTranslate_comp_mem` in `Lib/CM/Sigma/ThetaSections.lean` of
+The isogeny and translation formulas are those of the source's lemma on the Hermitian form under a
+multiplication isogeny, the source's lemma that composing with multiplication preserves membership
+in the sections (comp\_mul\_mem\_sections), the source's lemma on twisted translation composed with
+an isogeny (twistedTranslate\_comp\_isogeny) and the source's lemma on membership of twisted
+translates of compositions (twistedTranslate\_comp\_mem) in
+[Lib/CM/Sigma/ThetaSections.lean][ThetaSections] of
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src).
 The translation identity for arbitrary functions is
-`ZLattice.twistedTranslate_nsmul_appellHumbertData_comp_mul_of_covolume_eq`.
+{name}`ZLattice.twistedTranslate_nsmul_appellHumbertData_comp_mul_of_covolume_eq`.
+
+[ThetaSections]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/CM/Sigma/ThetaSections.lean
 -/
 
 public section
@@ -49,7 +56,7 @@ theorem form_pullback_eq_nsmul (h : IsIsogeny L M a N)
 
 variable {b : ℂ}
 
-/-- For canonical multipliers defined by the same scalar `b`, the whole datum pulls back by
+/-- For canonical multipliers defined by the same scalar {lean}`b`, the whole datum pulls back by
 the isogeny degree, not just its Hermitian form. -/
 theorem pullback_eq_nsmul (h : IsIsogeny L M a N)
     (hχ : IsAppellHumbertMultiplier L χ) (hψ : IsAppellHumbertMultiplier M ψ)
@@ -72,7 +79,7 @@ theorem pullback_eq_nsmul (h : IsIsogeny L M a N)
   · exact (h.form_pullback_eq_nsmul hχ hψ).trans (AppellHumbertData.form_nsmul _ _)
 
 /-- Theta sections for canonical multipliers pull back along an isogeny, with their degree
-multiplied by the degree `N` of the isogeny. -/
+multiplied by the degree {lean}`N` of the isogeny. -/
 theorem comp_mul_mem_thetaSpace (h : IsIsogeny L M a N)
     (hχ : IsAppellHumbertMultiplier L χ) (hψ : IsAppellHumbertMultiplier M ψ)
     (hc : ∀ l : L, χ l = Circle.exp (π * (hermitianForm L l (b * l)).im))
@@ -83,9 +90,9 @@ theorem comp_mul_mem_thetaSpace (h : IsIsogeny L M a N)
   rw [AppellHumbertData.pullback_nsmul, h.pullback_eq_nsmul hχ hψ hc hc', ← mul_nsmul'] at hh
   exact hh
 
-/-- For a canonical multiplier defined by `b`, a twisted translate by `u` of a degree-one theta
-section, pulled back by a self-isogeny `a` of degree `N`, is a section of degree `N` if
-`conj a * u` is a period. -/
+/-- For a canonical multiplier defined by {lean}`b`, a twisted translate by {lean}`u` of a
+degree-one theta section, pulled back by a self-isogeny {lean}`a` of degree {lean}`N`, is a section
+of degree {lean}`N` if {lean}`conj a * u` is a period. -/
 theorem comp_mul_twistedTranslate_mem_thetaSpace (h : IsIsogeny L L a N)
     (hχ : IsAppellHumbertMultiplier L χ)
     (hc : ∀ l : L, χ l = Circle.exp (π * (hermitianForm L l (b * l)).im))
@@ -101,8 +108,8 @@ theorem comp_mul_twistedTranslate_mem_thetaSpace (h : IsIsogeny L L a N)
     simpa only [ContinuousLinearMap.lsmul_apply, smul_eq_mul, riemannForm_appellHumbertData_apply,
       ← im_hermitianForm, heq] using exists_im_hermitianForm_eq_intCast L ⟨_, hu⟩ l
 
-/-- Pulling back `2 • sigmaSignData M` along a degree-`N` isogeny `L → M` yields
-`(2 * N) • sigmaSignData L`. -/
+/-- Pulling back {lean}`2 • sigmaSignData M` along a degree-{lean}`N` isogeny $`L \to M` yields
+{lean}`(2 * N) • sigmaSignData L`. -/
 theorem pullback_two_nsmul_sigmaSignData (h : IsIsogeny L M a N) :
     (2 • sigmaSignData M).pullback _ h.mapsTo_lsmul = (2 * N) • sigmaSignData L := by
   apply AppellHumbertData.ext

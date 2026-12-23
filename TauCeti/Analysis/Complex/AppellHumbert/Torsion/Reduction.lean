@@ -10,32 +10,46 @@ import Mathlib.LinearAlgebra.Span.TensorProduct
 import Mathlib.RingTheory.Flat.Localization
 import Mathlib.RingTheory.LocalRing.Module
 import TauCeti.RingTheory.Valuation.ValuationRing.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dimension of the reduction of a theta norm ball
 
-Let `D` be a positive Appell–Humbert datum on a full lattice `L ⊆ V`, `v : Valuation ℂ ℝ≥0` a
-valuation with valuation ring `O = v.valuationSubring`, and `N : ℕ` a natural number with
-`v N = 1` multiplying the dual lattice `L^⊥` into `L`. Given a nonzero `f ∈ D.thetaSpace` and an
-`O`-linear map `ballMap : W →ₗ[O] V → ℂ` from a finite `O`-module `W` onto `D.normBall v f`:
+Let $`D` be a positive Appell–Humbert datum on a full lattice $`L \subseteq V`, $`v` a
+{name}`Valuation` on $`\mathbb{C}` with values in $`\mathbb{R}_{\ge 0}` a valuation with valuation
+ring $`O` = {name}`Valuation.valuationSubring` of $`v`, and $`N : \mathbb{N}` a natural number with
+$`v(N) = 1` multiplying the dual lattice $`L^\perp` into $`L`. Given a nonzero $`f` in
+{name}`TauCeti.AppellHumbertData.thetaSpace` of $`D` and an $`O`-linear map
+$`\operatorname{ballMap} \colon W \to (V \to \mathbb{C})` from a finite $`O`-module $`W` onto
+{name}`TauCeti.AppellHumbertData.normBall` of $`D`, $`v` and $`f`:
 
-* `TauCeti.AppellHumbertData.IsPositive.finrank_span_range_eq_finrank_thetaSpace`: when
-  `φ : O →+* k` is a surjection onto a field and `reduction : W →ₛₗ[φ] Q` vanishes exactly where
-  `thetaNorm L v D.form (ballMap w) < thetaNorm L v D.form f`, the `k`-span of the image of
-  `reduction` has dimension `Module.finrank ℂ D.thetaSpace`.
+* {forward}`TauCeti.AppellHumbertData.IsPositive.finrank_span_range_eq_finrank_thetaSpace`: when
+  $`\varphi`, a ring homomorphism from $`O` to $`k`, is a surjection onto a field and
+  $`\operatorname{reduction}`, a $`\varphi`-semilinear map from $`W` to $`Q`, vanishes exactly where
+  $`\operatorname{thetaNorm}(L, v, \operatorname{form}(D), \operatorname{ballMap}(w)) < \operatorname{thetaNorm}(L, v, \operatorname{form}(D), f)`,
+  the $`k`-span of the image of $`\operatorname{reduction}` has dimension
+  $`\dim_{\mathbb{C}} \operatorname{thetaSpace}(D)`.
 
 The companion detection of a strict norm drop by residues of normalised coordinates at points
-meeting every class of `L^⊥ ⧸ L` is
-`TauCeti.AppellHumbertData.IsPositive.thetaNorm_lt_iff_forall_valuation_lt_one` in
-`TauCeti.Analysis.Complex.AppellHumbert.Torsion.NormBall`.
+meeting every class of $`L^\perp / L` is
+{name}`TauCeti.AppellHumbertData.IsPositive.thetaNorm_lt_iff_forall_valuation_lt_one` in
+{module}`TauCeti.Analysis.Complex.AppellHumbert.Torsion.NormBall`.
 
 ## Provenance
 
-Adapted from `New.ThetaTori.HasGoodReduction.finrank_reduction_eq` in
-`grh/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean` of `grh-lean`
-(`https://github.com/lsernau/grh-lean`, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from `HasGoodReduction` and `IsAmpleType` to
-`IsPositive` with universe-polymorphic `W`, and dropping the finite-norm assumption on `f`.
+Adapted from the source's theorem on the rank of the reduction in
+[grh/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean][NormalGeneration] of grh-lean
+([https://github.com/lsernau/grh-lean][grhlean], commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized from {name}`TauCeti.AppellHumbertData.HasGoodReduction` and
+{name}`TauCeti.AppellHumbertData.IsAmpleType` to {name}`TauCeti.AppellHumbertData.IsPositive` with
+universe-polymorphic $`W`, and dropping the finite-norm assumption on $`f`.
+
+[NormalGeneration]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/ThetaNormality/NormalGeneration.lean
+[grhlean]: https://github.com/lsernau/grh-lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -51,12 +65,16 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimension
   {L : Submodule ℤ V} [DiscreteTopology L] [IsZLattice ℝ L] {D : AppellHumbertData L}
   {v : Valuation ℂ ℝ≥0} {N : ℕ} {f : V → ℂ}
 
-/-- **Dimension of the reduction of a theta norm ball**: for a positive datum `D` on a full lattice
-`L` with `v N = 1` mapping `L^⊥` into `L`, a nonzero `f ∈ D.thetaSpace`, an `O`-linear map
-`ballMap : W →ₗ[O] V → ℂ` from a finite `O`-module `W` with range `D.normBall v f`, a surjective
-ring homomorphism `φ : O →+* k` onto a field, and `reduction : W →ₛₗ[φ] Q` vanishing exactly where
-`thetaNorm L v D.form (ballMap w) < thetaNorm L v D.form f`, the `k`-span of the image of
-`reduction` has dimension `Module.finrank ℂ D.thetaSpace`. -/
+/-- *Dimension of the reduction of a theta norm ball*: for a positive datum {lean}`D` on a full
+lattice {lean}`L` with {lean}`v N = 1` mapping $`L^\perp` into {lean}`L`, a nonzero
+{lean}`f ∈ D.thetaSpace`, an $`O`-linear map
+$`\operatorname{ballMap} \colon W \to (V \to \mathbb{C})` from a finite $`O`-module {lean}`W` with
+range {lean}`D.normBall v f`, a surjective ring homomorphism {lean}`φ`
+from $`O` onto a field {lean}`k`, and
+{lean}`reduction : W →ₛₗ[φ] Q` vanishing exactly where
+$`\operatorname{thetaNorm}(L, v, \operatorname{form}(D), \operatorname{ballMap}(w)) < \operatorname{thetaNorm}(L, v, \operatorname{form}(D), f)`,
+the {lean}`k`-span of the image of {lean}`reduction` has dimension
+{lean}`Module.finrank ℂ D.thetaSpace`. -/
 theorem IsPositive.finrank_span_range_eq_finrank_thetaSpace (hD : D.IsPositive) (hN : v N = 1)
     (hNL : ∀ a ∈ D.riemannForm.dualSubmodule L, N • a ∈ L) (hf : f ∈ D.thetaSpace) (hf0 : f ≠ 0)
     {W : Type*} [AddCommGroup W] [Module v.valuationSubring W] [Module.Finite v.valuationSubring W]

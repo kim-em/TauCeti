@@ -8,44 +8,49 @@ module
 public import Mathlib.Analysis.Convex.PathConnected
 public import Mathlib.Analysis.InnerProductSpace.Convex
 public import TauCeti.Topology.Path.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Crosscuts of planar domains
 
-A **crosscut** of a plane domain `U` is a simple path whose two endpoints lie on the frontier of
-`U` and whose open interior lies in `U`. Crosscuts are the basic geometric objects used to define
-prime ends: a prime end is represented by a nested null chain of crosscuts, with two chains
-identified when every domain cut off by either contains a domain cut off by the other
-(`TauCeti.NullChainEquivalent`).
+A *crosscut* of a plane domain $`U` is a simple path whose two endpoints lie on the frontier of $`U`
+and whose open interior lies in $`U`. Crosscuts are the basic geometric objects used to define prime
+ends: a prime end is represented by a nested null chain of crosscuts, with two chains identified
+when every domain cut off by either contains a domain cut off by the other
+({name (scope := "TauCeti.Analysis.Complex.Conformal.PrimeEnd.Basic")}`TauCeti.NullChainEquivalent`).
 
 This file introduces the crosscut predicate at the level of paths, proves the elementary API that
 later prime-end constructions need, and supplies its fundamental nondegenerate examples: chords
 between distinct points of the boundary circle are crosscuts of an open disc.
 
-The definition uses the open unit interval in the path parameter. This excludes the endpoints
-from the part required to lie in `U`, while injectivity prevents a boundary endpoint from being
-visited again in the interior. For an open `U`, it follows that the path meets `frontier U`
-exactly at its two endpoints.
+The definition uses the open unit interval in the path parameter. This excludes the endpoints from
+the part required to lie in $`U`, while injectivity prevents a boundary endpoint from being visited
+again in the interior. For an open $`U`, it follows that the path meets
+$`\operatorname{frontier}(U)` exactly at its two endpoints.
 
 Crosscuts are unoriented objects geometrically. Accordingly, reversing a path preserves the
 predicate.
 
 ## Main declarations
 
-* `Path.IsCrosscut` — a simple path with endpoints on `frontier U` and interior in `U`.
-* `Path.IsCrosscut.range_subset_closure` — a crosscut lies in the domain's closure.
-* `Path.IsCrosscut.range_inter_frontier` — it meets the frontier exactly at its endpoints.
-* `Path.IsCrosscut.isConnected_range_inter` — the part of a crosscut inside its domain is
+* {forward}`Path.IsCrosscut` — a simple path with endpoints on $`\operatorname{frontier}(U)` and
+  interior in $`U`.
+* {forward}`Path.IsCrosscut.range_subset_closure` — a crosscut lies in the domain's closure.
+* {forward}`Path.IsCrosscut.range_inter_frontier` — it meets the frontier exactly at its endpoints.
+* {forward}`Path.IsCrosscut.isConnected_range_inter` — the part of a crosscut inside its domain is
   connected.
-* `Path.isCrosscut_symm` — crosscuts are invariant under reversing orientation.
-* `Path.IsCrosscut.map_homeomorph` — ambient homeomorphisms carry crosscuts to crosscuts.
-* `Path.IsCrosscut.map'` — so do maps continuous and injective on the closure of an open domain.
-* `Path.isCrosscut_segment_ball` — every nondegenerate chord of a disc is a crosscut.
+* {forward}`Path.isCrosscut_symm` — crosscuts are invariant under reversing orientation.
+* {forward}`Path.IsCrosscut.map_homeomorph` — ambient homeomorphisms carry crosscuts to crosscuts.
+* {forward}`Path.IsCrosscut.map'` — so do maps continuous and injective on the closure of an open
+  domain.
+* {forward}`Path.isCrosscut_segment_ball` — every nondegenerate chord of a disc is a crosscut.
 
 ## References
 
-* Ch. Pommerenke, *Boundary Behaviour of Conformal Maps*, Chapter 2.
-* C. Carathéodory, *Über die Begrenzung einfach zusammenhängender Gebiete*, Math. Ann. 73
+* Ch. Pommerenke, _Boundary Behaviour of Conformal Maps_, Chapter 2.
+* C. Carathéodory, _Über die Begrenzung einfach zusammenhängender Gebiete_, Math. Ann. 73
   (1913).
 -/
 
@@ -58,8 +63,8 @@ namespace Path
 
 variable {x y : ℂ} {γ : Path x y} {U : Set ℂ}
 
-/-- A path is a **crosscut** of `U` when it is injective, both endpoints lie on `frontier U`, and
-every non-endpoint parameter is mapped into `U`.
+/-- A path is a *crosscut* of {lean}`U` when it is injective, both endpoints lie on
+{lean}`frontier U`, and every non-endpoint parameter is mapped into {lean}`U`.
 
 No openness or connectedness hypothesis is built into the predicate. Those are properties of the
 ambient domain in applications, while retaining the bare predicate makes it usable for relative
@@ -205,9 +210,9 @@ theorem IsCrosscut.map_homeomorph (hγ : IsCrosscut γ U) (e : ℂ ≃ₜ ℂ) :
   · intro t ht
     exact ⟨γ t, hγ.mapsTo_interior ht, rfl⟩
 
-/-- **Crosscuts transport along maps injective on the closure.** If `f` is continuous and
-injective on the closure of an open set `U`, it carries each crosscut of `U` to a crosscut of
-`f '' U`. -/
+/-- *Crosscuts transport along maps injective on the closure.* If {lean}`f` is continuous and
+injective on the closure of an open set {lean}`U`, it carries each crosscut of {lean}`U` to a
+crosscut of $`f '' U`. -/
 theorem IsCrosscut.map' {f : ℂ → ℂ} (hγ : γ.IsCrosscut U) (hUo : IsOpen U)
     (hfc : ContinuousOn f (closure U)) (hfi : InjOn f (closure U)) :
     (γ.map' (hfc.mono hγ.range_subset_closure)).IsCrosscut (f '' U) := by
@@ -228,11 +233,11 @@ theorem IsCrosscut.radius_pos {c : ℂ} {r : ℝ} (hγ : IsCrosscut γ (ball c r
     (frontier_ball_subset_sphere hγ.source_mem_frontier)
     (frontier_ball_subset_sphere hγ.target_mem_frontier))
 
-/-- **A nondegenerate chord of a disc is a crosscut.** If `x` and `y` are distinct points of
-`sphere c r`, then the straight path from `x` to `y` is injective, its endpoints lie on the
-frontier of `ball c r`, and strict convexity puts every interior point of the chord in the open
-disc. No positivity hypothesis on `r` is needed: the sphere of radius `0` is a single point,
-so two distinct points on it force `r ≠ 0`. -/
+/-- *A nondegenerate chord of a disc is a crosscut.* If {lean}`x` and {lean}`y` are distinct points
+of {lean}`sphere c r`, then the straight path from {lean}`x` to {lean}`y` is injective, its
+endpoints lie on the frontier of {lean}`ball c r`, and strict convexity puts every interior point of
+the chord in the open disc. No positivity hypothesis on {lean}`r` is needed: the sphere of radius
+$`0` is a single point, so two distinct points on it force $`r \ne 0`. -/
 theorem isCrosscut_segment_ball {c x y : ℂ} {r : ℝ}
     (hx : x ∈ sphere c r) (hy : y ∈ sphere c r) (hxy : x ≠ y) :
     IsCrosscut (Path.segment x y) (ball c r) := by

@@ -12,60 +12,69 @@ import TauCeti.Analysis.Complex.ReImTopology
 import TauCeti.Analysis.Complex.Wirtinger.RealBoundary.Reflection
 import TauCeti.Analysis.Sobolev.Local.Reflection.Odd
 import TauCeti.MeasureTheory.Measure.Lebesgue.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The similarity principle up to a totally real boundary for a variable structure
 
-Let `Ω ⊆ ℂ` be a conjugation-invariant open set, write `z = s + i t` and `Ω⁺ = Ω ∩ {0 ≤ t}` for
-its closed upper part, and let `R` be a continuous linear automorphism of a real normed space `V`
-(for `V = ℂⁿ` with boundary values in `ℝⁿ`, coordinatewise conjugation). Let `ξ` be a weak
-solution on `Ω⁺` of the linear Cauchy–Riemann equation
+Let $`\Omega \subseteq \mathbb{C}` be a conjugation-invariant open set, write $`z = s + i t` and
+$`\Omega^+ = \Omega \cap \{0 \le t\}` for its closed upper part, and let $`R` be a continuous linear
+automorphism of a real normed space $`V` (for $`V = \mathbb{C}^n` with boundary values in
+$`\mathbb{R}^n`, coordinatewise conjugation). Let $`\xi` be a weak solution on $`\Omega^+` of the
+linear Cauchy–Riemann equation
 
-`∂ₛξ + J ∂ₜξ + C ξ = 0`
+$`\partial_s \xi + J \partial_t \xi + C \xi = 0`
 
-in the sense of `TauCeti.IsWeakLinearCauchyRiemannOn`: continuous up to the real axis, with a weak
-derivative on `Ω ∩ {0 < t}` that is locally `Lᵖ` up to the axis, and satisfying the equation
-almost everywhere. Assume the totally real boundary condition `R ξ(s) = ξ(s)` on `Ω ∩ ℝ`.
+in the sense of {name}`TauCeti.IsWeakLinearCauchyRiemannOn`: continuous up to the real axis, with a
+weak derivative on $`\Omega \cap \{0 < t\}` that is locally $`L^p` up to the axis, and satisfying
+the equation almost everywhere. Assume the totally real boundary condition $`R \xi(s) = \xi(s)` on
+$`\Omega \cap \mathbb{R}`.
 
-Reflecting by `ξ(conj z) = R ξ(z)`, `J(conj z) = -R J(z) R⁻¹` and `C(conj z) = R C(z) R⁻¹` gives a
-weak solution of the reflected equation on all of `Ω`
-(`TauCeti.IsWeakLinearCauchyRiemannOn.ite_conj`): the sign in the
-reflection of `J` is forced by `∂ₜ (ξ ∘ conj) = -(∂ₜξ) ∘ conj`. If moreover `J` is continuous and
-`W^{1,p}` up to the axis with `J² = -1`, and `J(s)` anticommutes with `R` on `Ω ∩ ℝ` (for
-`R = conj`, this holds when `J(s) = i`), then the reflected structure is continuous and `W^{1,p}`
-across the axis, with square `-1`. So the interior theory of
-`TauCeti.Analysis.Complex.CauchyRiemann.Similarity.Weak` applies to the reflected solution, and
-its conclusions restrict to `Ω⁺`, where the reflection is `ξ`. This is the boundary version of the
-Carleman similarity principle and of its consequences for a variable structure, the case
-McDuff–Salamon reduce to by reflection in Appendix B.4; the structure `i` was treated in
-`TauCeti.Analysis.Complex.CauchyRiemann.RealBoundary.Similarity`.
+Reflecting by $`\xi(\operatorname{conj}(z)) = R \xi(z)`,
+$`J(\operatorname{conj}(z)) = -R J(z) R^{-1}` and $`C(\operatorname{conj}(z)) = R C(z) R^{-1}` gives
+a weak solution of the reflected equation on all of $`\Omega`
+({forward}`TauCeti.IsWeakLinearCauchyRiemannOn.ite_conj`): the sign in the reflection of $`J` is
+forced by
+$`\partial_t (\xi \circ \operatorname{conj}) = -(\partial_t \xi) \circ \operatorname{conj}`. If
+moreover $`J` is continuous and $`W^{1,p}` up to the axis with $`J^2 = -1`, and $`J(s)` anticommutes
+with $`R` on $`\Omega \cap \mathbb{R}` (for $`R = \operatorname{conj}`, this holds when
+$`J(s) = i`), then the reflected structure is continuous and $`W^{1,p}` across the axis, with square
+$`-1`. So the interior theory of {module}`TauCeti.Analysis.Complex.CauchyRiemann.Similarity.Weak`
+applies to the reflected solution, and its conclusions restrict to $`\Omega^+`, where the reflection
+is $`\xi`. This is the boundary version of the Carleman similarity principle and of its consequences
+for a variable structure, the case McDuff–Salamon reduce to by reflection in Appendix B.4; the
+structure $`i` was treated in
+{module -checked}`TauCeti.Analysis.Complex.CauchyRiemann.RealBoundary.Similarity`.
 
 ## Main results
 
-* `TauCeti.IsWeakLinearCauchyRiemannOn.ite_conj`: the reflection of a
-  weak solution on `Ω⁺` with the boundary condition is a weak solution on `Ω`.
-* `TauCeti.exists_similarity_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg`: near every point of
-  `Ω`, boundary points included, `ξ = Φ σ` on the upper part of a disc, with `Φ` a continuous
-  `W^{1,p}` family of invertible real-linear maps with `J Φ = Φ i` on the upper part and `σ`
-  holomorphic on the whole disc.
-* `TauCeti.eqOn_zero_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg_of_forall_isBigO`: unique
-  continuation from a zero of infinite order, also at a point of the real axis.
-* `TauCeti.eqOn_zero_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg_of_eqOn_zero`: unique
-  continuation from a nonempty open subset of `Ω⁺`.
-* `TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg`:
-  the zeros of a solution that is not identically zero are isolated in `Ω⁺`, also near the axis.
-* `TauCeti.exists_isTheta_pow_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg`: each zero in `Ω⁺`,
-  also on the axis, has a finite positive order `m`, with `‖ξ z‖` comparable to `‖z - z₀‖ ^ m`
-  within `Ω⁺`.
+* {forward}`TauCeti.IsWeakLinearCauchyRiemannOn.ite_conj`: the reflection of a
+  weak solution on $`\Omega^+` with the boundary condition is a weak solution on $`\Omega`.
+* {forward}`TauCeti.exists_similarity_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg`: near every
+  point of $`\Omega`, boundary points included, $`\xi = \Phi \sigma` on the upper part of a disc,
+  with $`\Phi` a continuous $`W^{1,p}` family of invertible real-linear maps with $`J \Phi = \Phi i`
+  on the upper part and $`\sigma` holomorphic on the whole disc.
+* {forward}`TauCeti.eqOn_zero_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg_of_forall_isBigO`:
+  unique continuation from a zero of infinite order, also at a point of the real axis.
+* {forward}`TauCeti.eqOn_zero_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg_of_eqOn_zero`: unique
+  continuation from a nonempty open subset of $`\Omega^+`.
+* {forward}`TauCeti.setOf_ne_zero_mem_codiscreteWithin_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg`:
+  the zeros of a solution that is not identically zero are isolated in $`\Omega^+`, also near the
+  axis.
+* {forward}`TauCeti.exists_isTheta_pow_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg`: each zero in
+  $`\Omega^+`, also on the axis, has a finite positive order $`m`, with $`\|\xi z\|` comparable to
+  $`\|z - z_0\|^m` within $`\Omega^+`.
 
-The reflection rests on `ContinuousOn.ite_conj`, `TauCeti.HasWeakFDerivOn.ite_conj` and
-`TauCeti.MemWkpLoc.ite_conj`: continuity and weak derivatives glue across the axis for a map
+The reflection rests on {name}`ContinuousOn.ite_conj`, {name}`TauCeti.HasWeakFDerivOn.ite_conj` and
+{name}`TauCeti.MemWkpLoc.ite_conj`: continuity and weak derivatives glue across the axis for a map
 continuous up to the axis whose boundary values are fixed by the twisting map.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
-  AMS Colloquium Publications **52**, 2012, Theorem 2.3.5 and Appendix B.4.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
+  AMS Colloquium Publications *52*, 2012, Theorem 2.3.5 and Appendix B.4.
 -/
 
 public section
@@ -80,10 +89,12 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {p : ℝ≥0∞} {Ω : Opens ℂ}
   {R : V ≃L[ℝ] V} {J C : ℂ → V →L[ℝ] V} {ξ : ℂ → V}
 
-/-- **The reflected equation.** Let `Ω` be conjugation invariant and `1 ≤ p`, and let `ξ` be a
-weak solution of `∂ₛξ + J ∂ₜξ + C ξ = 0` on `Ω ∩ {0 ≤ im}` with `R ξ(s) = ξ(s)` on `Ω ∩ ℝ`. Then
-its reflection `ξ(conj z) = R ξ(z)` is a weak solution on `Ω` of the reflected equation, with
-`J(conj z) = -R J(z) R⁻¹` and `C(conj z) = R C(z) R⁻¹`. -/
+/-- *The reflected equation.* Let {lean}`Ω` be conjugation invariant and $`1 \le p`, and let
+{lean}`ξ` be a weak solution of $`\partial_s \xi + J \partial_t \xi + C \xi = 0` on
+$`\Omega \cap \{0 \le \operatorname{im}\}` with $`R \xi(s) = \xi(s)` on $`\Omega \cap \mathbb{R}`.
+Then its reflection $`\xi(\operatorname{conj}(z)) = R \xi(z)` is a weak solution on {lean}`Ω` of the
+reflected equation, with $`J(\operatorname{conj}(z)) = -R J(z) R^{-1}` and
+$`C(\operatorname{conj}(z)) = R C(z) R^{-1}`. -/
 theorem IsWeakLinearCauchyRiemannOn.ite_conj (hp : 1 ≤ p)
     (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (hξ : IsWeakLinearCauchyRiemannOn p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) J C ξ)
@@ -121,7 +132,8 @@ theorem IsWeakLinearCauchyRiemannOn.ite_conj (hp : 1 ≤ p)
 
 /-! ### The reflected structure -/
 
-/-- The reflected structure squares to `-1` on `Ω` when `J` does on `Ω ∩ {0 ≤ im}`. -/
+/-- The reflected structure squares to $`-1` on {lean}`Ω` when {lean}`J` does on
+$`\Omega \cap \{0 \le \operatorname{im}\}`. -/
 private theorem ite_conj_comp_self (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (hJ2 : ∀ z ∈ (Ω : Set ℂ) ∩ {z | 0 ≤ z.im}, J z ∘L J z = -ContinuousLinearMap.id ℝ V) :
     ∀ z ∈ (Ω : Set ℂ),
@@ -138,12 +150,13 @@ private theorem ite_conj_comp_self (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
       ContinuousLinearMap.id_apply] at hv
     simp [hz', hv]
 
-/-- **The reflected data.** Let `1 ≤ p`, let `Ω` be conjugation invariant, let `J` be continuous
-and `W^{1,p}` up to the axis with `J² = -1` and `J(s)` anticommuting with `R` on the axis, let `C`
-be locally `Lᵖ` up to the axis, and let `ξ` be a weak solution on `Ω ∩ {0 ≤ im}` with
-`R ξ(s) = ξ(s)` on the axis. Then the reflected structure is continuous and `W^{1,p}` on `Ω` with
-square `-1`, the reflected coefficient is locally `Lᵖ` on `Ω`, and the reflected solution is a weak
-solution on `Ω`: the hypotheses of the interior similarity principle. -/
+/-- *The reflected data.* Let $`1 \le p`, let {lean}`Ω` be conjugation invariant, let {lean}`J` be
+continuous and $`W^{1,p}` up to the axis with $`J^2 = -1` and $`J(s)` anticommuting with {lean}`R`
+on the axis, let {lean}`C` be locally $`L^p` up to the axis, and let {lean}`ξ` be a weak solution on
+$`\Omega \cap \{0 \le \operatorname{im}\}` with $`R \xi(s) = \xi(s)` on the axis. Then the reflected
+structure is continuous and $`W^{1,p}` on {lean}`Ω` with square $`-1`, the reflected coefficient is
+locally $`L^p` on {lean}`Ω`, and the reflected solution is a weak solution on {lean}`Ω`: the
+hypotheses of the interior similarity principle. -/
 private theorem reflection_hypotheses (hp : 1 ≤ p) (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (hJ : MemWkpLoc p ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}) 1 J)
     (hJc : ContinuousOn J ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
@@ -180,15 +193,18 @@ private theorem reflection_hypotheses (hp : 1 ≤ p) (hΩ : MapsTo (starRingEnd 
 
 /-! ### The similarity principle and its consequences -/
 
-/-- **The similarity principle up to a totally real boundary** (Carleman; McDuff–Salamon,
-Theorem 2.3.5, with the reflection of Appendix B.4). Let `W` be a finite-dimensional complex normed
-space, `2 < p < ∞`, `Ω` conjugation invariant, and `R` a real-linear automorphism of `W`. Let `J`
-be continuous and `W^{1,p}` up to the real axis on `Ω ∩ {0 ≤ im}`, with `J² = -1` there and `J(s)`
-anticommuting with `R` on `Ω ∩ ℝ`, let `C` be locally `Lᵖ` up to the axis, and let `ξ` be a weak
-solution of `∂ₛξ + J ∂ₜξ + C ξ = 0` on `Ω ∩ {0 ≤ im}` with `R ξ(s) = ξ(s)` on `Ω ∩ ℝ`. Then every
-point `z₀ ∈ Ω`, in particular every real one, is the centre of a disc in `Ω` carrying a continuous
-`W^{1,p}` family `Φ` of invertible real-linear maps with `J Φ = Φ i` on the upper part of the disc,
-and a holomorphic `σ` on the disc, with `ξ = Φ σ` on the upper part of the disc. -/
+/-- *The similarity principle up to a totally real boundary* (Carleman; McDuff–Salamon, Theorem
+2.3.5, with the reflection of Appendix B.4). Let {lean}`W` be a finite-dimensional complex normed
+space, $`2 < p < \infty`, {lean}`Ω` conjugation invariant, and {lean}`R` a real-linear automorphism
+of {lean}`W`. Let {lean}`J` be continuous and $`W^{1,p}` up to the real axis on
+$`\Omega \cap \{0 \le \operatorname{im}\}`, with $`J^2 = -1` there and $`J(s)` anticommuting with
+{lean}`R` on $`\Omega \cap \mathbb{R}`, let {lean}`C` be locally $`L^p` up to the axis, and let
+{lean}`ξ` be a weak solution of $`\partial_s \xi + J \partial_t \xi + C \xi = 0` on
+$`\Omega \cap \{0 \le \operatorname{im}\}` with $`R \xi(s) = \xi(s)` on $`\Omega \cap \mathbb{R}`.
+Then every point $`z_0 \in \Omega`, in particular every real one, is the centre of a disc in
+{lean}`Ω` carrying a continuous $`W^{1,p}` family $`\Phi` of invertible real-linear maps with
+$`J \Phi = \Phi i` on the upper part of the disc, and a holomorphic $`\sigma` on the disc, with
+$`\xi = \Phi \sigma` on the upper part of the disc. -/
 theorem exists_similarity_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg {W : Type*}
     [NormedAddCommGroup W] [NormedSpace ℂ W] [FiniteDimensional ℂ W] (hp : 2 < p)
     (hp_top : p ≠ ∞) (hΩ : MapsTo (starRingEnd ℂ) Ω Ω) {R : W ≃L[ℝ] W} {J C : ℂ → W →L[ℝ] W}
@@ -215,12 +231,13 @@ theorem exists_similarity_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg {W : Ty
   · simpa [hz.2.out] using hξσ hz.1
 
 open Asymptotics Topology in
-/-- **Unique continuation from a zero of infinite order, up to a totally real boundary.** Let `V`
-be finite-dimensional, `2 < p ≤ ∞`, `Ω` conjugation invariant with `Ω ∩ {0 ≤ im}` preconnected,
-and let `J`, `C`, `ξ` and `R` be as in
-`TauCeti.exists_similarity_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg`. If `ξ` vanishes to
-infinite order within `{0 ≤ im}` at a point of `Ω ∩ {0 ≤ im}`, possibly on the real axis, it
-vanishes on `Ω ∩ {0 ≤ im}`. -/
+/-- *Unique continuation from a zero of infinite order, up to a totally real boundary.* Let
+{lean}`V` be finite-dimensional, $`2 < p \le \infty`, {lean}`Ω` conjugation invariant with
+$`\Omega \cap \{0 \le \operatorname{im}\}` preconnected, and let {lean}`J`, {lean}`C`, {lean}`ξ` and
+{lean}`R` be as in {name}`TauCeti.exists_similarity_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg`.
+If {lean}`ξ` vanishes to infinite order within $`\{0 \le \operatorname{im}\}` at a point of
+$`\Omega \cap \{0 \le \operatorname{im}\}`, possibly on the real axis, it vanishes on
+$`\Omega \cap \{0 \le \operatorname{im}\}`. -/
 theorem eqOn_zero_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg_of_forall_isBigO
     [FiniteDimensional ℝ V] (hp : 2 < p) (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (hΩc : IsPreconnected ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
@@ -244,11 +261,12 @@ theorem eqOn_zero_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg_of_forall_isBig
   intro z hz
   simpa [hz.2.out] using h (hW hz)
 
-/-- **Isolated zeros up to a totally real boundary.** Let `V` be finite-dimensional, `2 < p ≤ ∞`,
-`Ω` conjugation invariant with `Ω ∩ {0 ≤ im}` preconnected, and let `J`, `C`, `ξ` and `R` be as in
-`TauCeti.exists_similarity_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg`. If `ξ` is not
-identically zero on `Ω ∩ {0 ≤ im}`, its zeros form a discrete subset of `Ω ∩ {0 ≤ im}`, also near
-the real axis. -/
+/-- *Isolated zeros up to a totally real boundary.* Let {lean}`V` be finite-dimensional,
+$`2 < p \le \infty`, {lean}`Ω` conjugation invariant with $`\Omega \cap \{0 \le \operatorname{im}\}`
+preconnected, and let {lean}`J`, {lean}`C`, {lean}`ξ` and {lean}`R` be as in
+{name}`TauCeti.exists_similarity_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg`. If {lean}`ξ` is
+not identically zero on $`\Omega \cap \{0 \le \operatorname{im}\}`, its zeros form a discrete subset
+of $`\Omega \cap \{0 \le \operatorname{im}\}`, also near the real axis. -/
 theorem setOf_ne_zero_mem_codiscreteWithin_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg
     [FiniteDimensional ℝ V] (hp : 2 < p) (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (hΩc : IsPreconnected ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
@@ -272,11 +290,12 @@ theorem setOf_ne_zero_mem_codiscreteWithin_of_isWeakLinearCauchyRiemannOn_inter_
   filter_upwards [codiscreteWithin_mono hW h, self_mem_codiscreteWithin _] with z hz hzΩ
   simpa [hzΩ.2.out] using hz
 
-/-- **Unique continuation from an open set, up to a totally real boundary.** Let `V` be
-finite-dimensional, `2 < p ≤ ∞`, `Ω` conjugation invariant with `Ω ∩ {0 ≤ im}` preconnected, and
-let `J`, `C`, `ξ` and `R` be as in
-`TauCeti.exists_similarity_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg`. If `ξ` vanishes on a
-nonempty open subset of `Ω ∩ {0 ≤ im}`, it vanishes on `Ω ∩ {0 ≤ im}`, also on the real axis. -/
+/-- *Unique continuation from an open set, up to a totally real boundary.* Let {lean}`V` be
+finite-dimensional, $`2 < p \le \infty`, {lean}`Ω` conjugation invariant with
+$`\Omega \cap \{0 \le \operatorname{im}\}` preconnected, and let {lean}`J`, {lean}`C`, {lean}`ξ` and
+{lean}`R` be as in {name}`TauCeti.exists_similarity_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg`.
+If {lean}`ξ` vanishes on a nonempty open subset of $`\Omega \cap \{0 \le \operatorname{im}\}`, it
+vanishes on $`\Omega \cap \{0 \le \operatorname{im}\}`, also on the real axis. -/
 theorem eqOn_zero_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg_of_eqOn_zero
     [FiniteDimensional ℝ V] (hp : 2 < p) (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (hΩc : IsPreconnected ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))
@@ -300,12 +319,14 @@ theorem eqOn_zero_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg_of_eqOn_zero
   simpa [hz.2.out] using h (hW hz)
 
 open Asymptotics Topology in
-/-- **Positive orders up to a totally real boundary.** Let `V` be finite-dimensional,
-`2 < p ≤ ∞`, `Ω` conjugation invariant with `Ω ∩ {0 ≤ im}` preconnected, and let `J`, `C`, `ξ`
-and `R` be as in `TauCeti.exists_similarity_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg`, with
-`ξ` not identically zero on `Ω ∩ {0 ≤ im}`. Then each zero `z₀ ∈ Ω ∩ {0 ≤ im}` of `ξ`, possibly on
-the real axis, has a finite positive order `m`: `‖ξ z‖` is comparable to `‖z - z₀‖ ^ m` for `z`
-near `z₀` in `{0 ≤ im}`. -/
+/-- *Positive orders up to a totally real boundary.* Let {lean}`V` be finite-dimensional,
+$`2 < p \le \infty`, {lean}`Ω` conjugation invariant with $`\Omega \cap \{0 \le \operatorname{im}\}`
+preconnected, and let {lean}`J`, {lean}`C`, {lean}`ξ` and {lean}`R` be as in
+{name}`TauCeti.exists_similarity_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg`, with {lean}`ξ` not
+identically zero on $`\Omega \cap \{0 \le \operatorname{im}\}`. Then each zero
+$`z_0 \in \Omega \cap \{0 \le \operatorname{im}\}` of {lean}`ξ`, possibly on the real axis, has a
+finite positive order $`m`: $`\|\xi z\|` is comparable to $`\|z - z_0\|^m` for $`z` near {lean}`z₀`
+in $`\{0 \le \operatorname{im}\}`. -/
 theorem exists_isTheta_pow_of_isWeakLinearCauchyRiemannOn_inter_im_nonneg
     [FiniteDimensional ℝ V] (hp : 2 < p) (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
     (hΩc : IsPreconnected ((Ω : Set ℂ) ∩ {z | 0 ≤ z.im}))

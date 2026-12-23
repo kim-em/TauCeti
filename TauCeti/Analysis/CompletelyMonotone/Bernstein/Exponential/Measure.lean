@@ -7,34 +7,37 @@ module
 
 public import TauCeti.Analysis.CompletelyMonotone.Bernstein.HausdorffBernsteinWidder
 public import TauCeti.Probability.Distributions.Exponential.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential measures as Bernstein representing measures
 
-The exponential probability measure with rate `r > 0`, transported from `ℝ` to `ℝ≥0`, has
-Laplace transform
+The exponential probability measure with rate $`r > 0`, transported from $`\mathbb{R}` to
+$`\mathbb{R}\ge0`, has Laplace transform
 
-`t ↦ r / (r + t)`.
+$`t \mapsto r / (r + t)`.
 
 This gives a continuous, non-atomic example of Bernstein's theorem: at unit rate the function
-`t ↦ 1 / (1 + t)` is represented by the measure with density `e⁻ˣ` on `[0, ∞)`.  Unlike the
-Dirac examples, this exercises a genuinely continuous representing measure.
+$`t \mapsto 1 / (1 + t)` is represented by the measure with density $`e^{-x}` on $`[0, \infty)`.
+Unlike the Dirac examples, this exercises a genuinely continuous representing measure.
 
-The measure is defined in `TauCeti.Probability.Distributions.Exponential.Basic` by pushing
-Mathlib's `ProbabilityTheory.expMeasure` forward along `Real.toNNReal`.  A positive-rate
+The measure is defined in {module}`TauCeti.Probability.Distributions.Exponential.Basic` by pushing
+Mathlib's {name}`ProbabilityTheory.expMeasure` forward along {name}`Real.toNNReal`.  A positive-rate
 exponential random variable is nonnegative almost surely, so this transport retains the law and
 turns its moment-generating-function formula into the required Laplace-transform formula.
 
 ## Main declarations
 
-* `TauCeti.laplaceTransform_nnrealExpMeasure`: its Laplace transform is `r / (r + t)`.
-* `TauCeti.representsLaplace_nnrealExpMeasure`: the resulting Bernstein representation.
-* `TauCeti.bernsteinMeasure_one_div_one_add`: the canonical Bernstein measure of
-  `t ↦ 1 / (1 + t)` is the unit-rate exponential measure.
+* {forward}`TauCeti.laplaceTransform_nnrealExpMeasure`: its Laplace transform is $`r / (r + t)`.
+* {forward}`TauCeti.representsLaplace_nnrealExpMeasure`: the resulting Bernstein representation.
+* {forward}`TauCeti.bernsteinMeasure_one_div_one_add`: the canonical Bernstein measure of
+  $`t \mapsto 1 / (1 + t)` is the unit-rate exponential measure.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*,
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_,
   2nd ed., Example 1.4 and Theorem 1.4.
 -/
 
@@ -47,8 +50,8 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- The Laplace transform of the exponential measure of rate `r > 0` is `r / (r + t)` throughout
-its maximal finiteness domain `-r < t`. -/
+/-- The Laplace transform of the exponential measure of rate $`r > 0` is $`r / (r + t)` throughout
+its maximal finiteness domain $`-r < t`. -/
 theorem laplaceTransform_nnrealExpMeasure {r t : ℝ} (hr : 0 < r) (ht : -r < t) :
     laplaceTransform (nnrealExpMeasure r) t = r / (r + t) := by
   rw [laplaceTransform_apply, nnrealExpMeasure_def,
@@ -64,26 +67,28 @@ theorem laplaceTransform_nnrealExpMeasure {r t : ℝ} (hr : 0 < r) (ht : -r < t)
     _ = r / (r - -t) := Probability.mgf_id_expMeasure hr (by linarith)
     _ = r / (r + t) := by ring
 
-/-- The positive-rate exponential measure represents `t ↦ r / (r + t)` in Bernstein's theorem. -/
+/-- The positive-rate exponential measure represents $`t \mapsto r / (r + t)` in Bernstein's
+theorem. -/
 theorem representsLaplace_nnrealExpMeasure {r : ℝ} (hr : 0 < r) :
     RepresentsLaplace (nnrealExpMeasure r) (fun t => r / (r + t)) := by
   let _ := isProbabilityMeasure_nnrealExpMeasure hr
   rw [representsLaplace_iff]
   exact ⟨inferInstance, fun _ ht => (laplaceTransform_nnrealExpMeasure hr (by linarith)).symm⟩
 
-/-- The canonical Bernstein representing measure of `t ↦ r / (r + t)`, for positive `r`, is the
-exponential measure of rate `r` on `ℝ≥0`. -/
+/-- The canonical Bernstein representing measure of $`t \mapsto r / (r + t)`, for positive
+{lean}`r`, is the exponential measure of rate {lean}`r` on $`\mathbb{R}\ge0`. -/
 theorem bernsteinMeasure_div_add {r : ℝ} (hr : 0 < r) :
     bernsteinMeasure (fun t => r / (r + t)) = nnrealExpMeasure r :=
   (eq_bernsteinMeasure _ (representsLaplace_nnrealExpMeasure hr)).symm
 
-/-- At unit rate, the exponential measure on `ℝ≥0` represents `t ↦ 1 / (1 + t)`. -/
+/-- At unit rate, the exponential measure on $`\mathbb{R}\ge0` represents $`t \mapsto 1 / (1 + t)`.
+-/
 theorem representsLaplace_nnrealExpMeasure_one :
     RepresentsLaplace (nnrealExpMeasure 1) (fun t => 1 / (1 + t)) :=
   representsLaplace_nnrealExpMeasure one_pos
 
-/-- The canonical Bernstein representing measure of `t ↦ 1 / (1 + t)` is the unit-rate
-exponential measure on `ℝ≥0`. -/
+/-- The canonical Bernstein representing measure of $`t \mapsto 1 / (1 + t)` is the unit-rate
+exponential measure on $`\mathbb{R}\ge0`. -/
 theorem bernsteinMeasure_one_div_one_add :
     bernsteinMeasure (fun t => 1 / (1 + t)) = nnrealExpMeasure 1 :=
   bernsteinMeasure_div_add one_pos

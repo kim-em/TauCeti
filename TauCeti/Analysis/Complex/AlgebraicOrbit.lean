@@ -8,29 +8,35 @@ module
 public import TauCeti.Analysis.Complex.FieldEmbedding
 
 import TauCeti.RingTheory.Algebraic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraicity from bounded complex embeddings
 
-Let `E` be a field of characteristic zero of cardinality at most the continuum. An element of `E`
-whose images under all field embeddings `E → ℂ` are bounded in absolute value is algebraic over
-`ℚ`. When `E` is algebraically closed of cardinality exactly the continuum, it is enough to bound
-the images under the field isomorphisms `E ≃ ℂ`; for `E = ℂ` these are the abstract field
-automorphisms of `ℂ`. A transcendental element can be sent to any transcendental complex number,
-in particular to one of arbitrarily large absolute value. This gives an archimedean test for
-algebraicity without choosing a nonarchimedean absolute value, and it is how the complex
-embeddings of a coefficient field such as `AlgebraicClosure ℚ_[ℓ]` detect algebraic numbers.
+Let $`E` be a field of characteristic zero of cardinality at most the continuum. An element of $`E`
+whose images under all field embeddings $`E \to \mathbb{C}` are bounded in absolute value is
+algebraic over $`\mathbb{Q}`. When $`E` is algebraically closed of cardinality exactly the
+continuum, it is enough to bound the images under the field isomorphisms $`E \simeq \mathbb{C}`; for
+$`E = \mathbb{C}` these are the abstract field automorphisms of $`\mathbb{C}`. A transcendental
+element can be sent to any transcendental complex number, in particular to one of arbitrarily large
+absolute value. This gives an archimedean test for algebraicity without choosing a nonarchimedean
+absolute value, and it is how the complex embeddings of a coefficient field such as
+$`\overline{\mathbb{Q}_\ell}` detect algebraic numbers.
 
 ## Main results
 
-* `TauCeti.Complex.isAlgebraic_of_forall_norm_apply_le`: for `#E ≤ 𝔠`, bounded images under all
-  field embeddings `E → ℂ` force algebraicity over `ℚ`.
-* `TauCeti.Complex.isAlgebraic_of_forall_norm_ringEquiv_le`: for `E` algebraically closed with
-  `#E = 𝔠`, bounded images under all field isomorphisms `E ≃ ℂ` force algebraicity over `ℚ`.
+* {forward}`TauCeti.Complex.isAlgebraic_of_forall_norm_apply_le`: for $`\#E \le \mathfrak{c}`,
+  bounded images under all field embeddings $`E \to \mathbb{C}` force algebraicity over
+  $`\mathbb{Q}`.
+* {forward}`TauCeti.Complex.isAlgebraic_of_forall_norm_ringEquiv_le`: for $`E` algebraically closed
+  with $`\#E = \mathfrak{c}`, bounded images under all field isomorphisms $`E \simeq \mathbb{C}`
+  force algebraicity over $`\mathbb{Q}`.
 
 ## References
 
-* Pierre Deligne, *La conjecture de Weil. II*, Publications Mathématiques de l'IHÉS 52 (1980),
+* Pierre Deligne, _La conjecture de Weil. II_, Publications Mathématiques de l'IHÉS 52 (1980),
   Remarque (1.2.11).
 -/
 
@@ -52,8 +58,9 @@ private theorem exists_transcendental_lt_norm {z : ℂ} (hz : Transcendental ℚ
   simp at h
   linarith
 
-/-- Let `E` be a field of characteristic zero with `#E ≤ 𝔠`. An element of `E` whose images under
-all field embeddings `E → ℂ` are bounded in absolute value is algebraic over `ℚ`. -/
+/-- Let {lean}`E` be a field of characteristic zero with {lean}`#E ≤ 𝔠`. An element of {lean}`E`
+whose images under all field embeddings $`E \to \mathbb{C}` are bounded in absolute value is
+algebraic over $`\mathbb{Q}`. -/
 theorem isAlgebraic_of_forall_norm_apply_le (hE : #E ≤ 𝔠) (h : ∀ ι : E →+* ℂ, ‖ι α‖ ≤ B) :
     IsAlgebraic ℚ α := by
   by_contra hα
@@ -65,9 +72,11 @@ theorem isAlgebraic_of_forall_norm_apply_le (hE : #E ≤ 𝔠) (h : ∀ ι : E �
   rw [RingHom.coe_coe, hι] at this
   linarith
 
-/-- Let `E` be an algebraically closed field of characteristic zero with `#E = 𝔠`, such as `ℂ`
-or `AlgebraicClosure ℚ_[ℓ]`. An element of `E` whose images under all field isomorphisms
-`E ≃ ℂ` are bounded in absolute value is algebraic over `ℚ`. -/
+/-- Let {lean}`E` be an algebraically closed field of characteristic zero with {lean}`#E = 𝔠`, such
+as $`\mathbb{C}` or $`\overline{\mathbb{Q}_\ell}`. An element of {lean}`E` whose images under all
+field isomorphisms $`E \simeq \mathbb{C}` are bounded in absolute value is algebraic over
+$`\mathbb{Q}`.
+-/
 theorem isAlgebraic_of_forall_norm_ringEquiv_le [IsAlgClosed E] (hE : #E = 𝔠)
     (h : ∀ ι : E ≃+* ℂ, ‖ι α‖ ≤ B) : IsAlgebraic ℚ α := by
   by_contra hα

@@ -9,6 +9,9 @@ import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 public import TauCeti.Analysis.CompletelyMonotone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral lemmas for completely monotone functions
@@ -16,28 +19,30 @@ public import TauCeti.Analysis.CompletelyMonotone.Basic
 Taylor-remainder sign bounds and finite- and improper-integral facts about completely monotone
 functions.
 
-These extend the object API in `CompletelyMonotone/Basic.lean` with the sign of the Taylor
-integral remainder, the finite-interval integral-of-`(-f')` identity, and improper-integral facts
-for the first derivative within `[0, ∞)`.
+These extend the object API in {module}`TauCeti.Analysis.CompletelyMonotone.Basic` with the sign of
+the Taylor integral remainder, the finite-interval integral-of-$`(-f')` identity, and
+improper-integral facts for the first derivative within $`[0, \infty)`.
 
 ## Main declarations
 
-* `TauCeti.IsCompletelyMonotone.neg_one_pow_mul_taylor_remainder_nonneg`: the Taylor integral
-  remainder has sign `(-1)ⁿ`.
-* `TauCeti.IsCompletelyMonotone.continuousOn_iteratedDerivWithin_uIcc`: every iterated derivative
-  within `[0, ∞)` is continuous on a compact interval `[x, T] ⊆ [0, ∞)`.
-* `TauCeti.IsCompletelyMonotone.integral_neg_iteratedDerivWithin_one_Ici_eq_sub`: on a compact
-  interval in `[0, ∞)`, the integral of `-f'` is the endpoint drop `f x - f T`.
-* `TauCeti.IsCompletelyMonotone.neg_iteratedDerivWithin_one_integrableOn`,
-  `TauCeti.IsCompletelyMonotone.integral_Ioi_neg_iteratedDerivWithin_one`: integrability and the
-  improper integral of `-f'` on `(0, ∞)`, represented as `iteratedDerivWithin 1`.
-* `TauCeti.IsCompletelyMonotone.integral_Ioi_neg_iteratedDerivWithin_one_of_nonneg`: the same
-  improper integral from an arbitrary nonnegative endpoint, `∫ₓ^∞ (-f') = f x - L`.
+* {forward}`TauCeti.IsCompletelyMonotone.neg_one_pow_mul_taylor_remainder_nonneg`: the Taylor
+  integral remainder has sign $`(-1)^n`.
+* {forward}`TauCeti.IsCompletelyMonotone.continuousOn_iteratedDerivWithin_uIcc`: every iterated
+  derivative within $`[0, \infty)` is continuous on a compact interval
+  $`[x, T] \subseteq [0, \infty)`.
+* {forward}`TauCeti.IsCompletelyMonotone.integral_neg_iteratedDerivWithin_one_Ici_eq_sub`: on a
+  compact interval in $`[0, \infty)`, the integral of $`-f'` is the endpoint drop $`f(x) - f(T)`.
+* {forward}`TauCeti.IsCompletelyMonotone.neg_iteratedDerivWithin_one_integrableOn`,
+  {forward}`TauCeti.IsCompletelyMonotone.integral_Ioi_neg_iteratedDerivWithin_one`: integrability
+  and the improper integral of $`-f'` on $`(0, \infty)`, represented as
+  $`\operatorname{iteratedDerivWithin}(1)`.
+* {forward}`TauCeti.IsCompletelyMonotone.integral_Ioi_neg_iteratedDerivWithin_one_of_nonneg`: the
+  same improper integral from an arbitrary nonnegative endpoint, $`\int_x^\infty (-f') = f(x) - L`.
 
 ## References
 
-* D. V. Widder, *The Laplace Transform* (Princeton, 1941), Ch. IV.
-* D. Chafaï, *Aspects of the Bernstein theorem* (2013).
+* D. V. Widder, _The Laplace Transform_ (Princeton, 1941), Ch. IV.
+* D. Chafaï, _Aspects of the Bernstein theorem_ (2013).
 -/
 
 public section
@@ -51,10 +56,10 @@ variable {f : ℝ → ℝ}
 
 private lemma nat_le_top (n : ℕ) : (n : WithTop ℕ∞) ≤ ∞ := by exact_mod_cast le_top
 
-/-- For a completely monotone function the `n`-th iterated derivative within a compact interval
-`[x, T]` agrees with the one taken within the half-line `[0, ∞)` at any strictly positive interior
-point. Complete monotonicity supplies the local `ContDiffAt` hypothesis, and both sides reduce to
-the unrestricted iterated derivative at `t`. -/
+/-- For a completely monotone function the {lean}`n`-th iterated derivative within a compact
+interval $`[x, T]` agrees with the one taken within the half-line $`[0, \infty)` at any strictly
+positive interior point. Complete monotonicity supplies the local {name}`ContDiffAt` hypothesis, and
+both sides reduce to the unrestricted iterated derivative at {lean}`t`. -/
 private lemma IsCompletelyMonotone.iteratedDerivWithin_Icc_eq_Ici (hf : IsCompletelyMonotone f)
     {x T t : ℝ} {n : ℕ} (ht_pos : 0 < t) (ht : t ∈ Ioo x T) :
     iteratedDerivWithin n f (Icc x T) t = iteratedDerivWithin n f (Ici 0) t := by
@@ -68,9 +73,9 @@ private lemma IsCompletelyMonotone.iteratedDerivWithin_Icc_eq_Ici (hf : IsComple
 
 namespace IsCompletelyMonotone
 
-/-- **CM sign of the Taylor remainder.** For a completely monotone function the Taylor
-integral remainder `∫ₓᵀ (T-t)ⁿ⁻¹/(n-1)! · f⁽ⁿ⁾(t) dt` has sign `(-1)ⁿ`:
-`0 ≤ (-1)ⁿ` times it. -/
+/-- *CM sign of the Taylor remainder.* For a completely monotone function the Taylor
+integral remainder $`\int_x^T \frac{(T-t)^{n-1}}{(n-1)!} \cdot f^{(n)}(t)\, dt` has sign $`(-1)^n`:
+$`0 \le (-1)^n` times it. -/
 lemma neg_one_pow_mul_taylor_remainder_nonneg (hf : IsCompletelyMonotone f) {x T : ℝ} {n : ℕ}
     (hx : 0 ≤ x) (hxT : x ≤ T) :
     0 ≤ (-1 : ℝ) ^ n * ∫ t in x..T,
@@ -99,24 +104,25 @@ end IsCompletelyMonotone
 
 /-! ## Smoothness-index helpers -/
 
-/-- The first iterated derivative within `[0, ∞)` of a completely monotone function is
-nonpositive (the `derivWithin` sign condition restated for `iteratedDerivWithin 1`). -/
+/-- The first iterated derivative within $`[0, \infty)` of a completely monotone function is
+nonpositive (the {name}`derivWithin` sign condition restated for
+$`\operatorname{iteratedDerivWithin}(1)`). -/
 private lemma IsCompletelyMonotone.iteratedDerivWithin_one_nonpos
     (hf : IsCompletelyMonotone f) {t : ℝ} (ht : 0 ≤ t) :
     iteratedDerivWithin 1 f (Ici 0) t ≤ 0 := by
   rw [iteratedDerivWithin_one]; exact hf.derivWithin_nonpos ht
 
-/-- Every iterated derivative within `[0, ∞)` of a completely monotone function is continuous on
-the interval spanned by any two nonnegative endpoints. The endpoints need no ordering: `uIcc` is
-the unordered interval, and `[0, ∞)` is order-connected. -/
+/-- Every iterated derivative within $`[0, \infty)` of a completely monotone function is continuous
+on the interval spanned by any two nonnegative endpoints. The endpoints need no ordering:
+{name}`uIcc` is the unordered interval, and $`[0, \infty)` is order-connected. -/
 lemma IsCompletelyMonotone.continuousOn_iteratedDerivWithin_uIcc (hcm : IsCompletelyMonotone f)
     (m : ℕ) {x T : ℝ} (hx : 0 ≤ x) (hT : 0 ≤ T) :
     ContinuousOn (iteratedDerivWithin m f (Ici 0)) (uIcc x T) :=
   (hcm.contDiffOn.continuousOn_iteratedDerivWithin (nat_le_top m)
     (uniqueDiffOn_Ici 0)).mono (ordConnected_Ici.uIcc_subset hx hT)
 
-/-- On a compact interval in `[0, ∞)`, the integral of `-f'` for a completely monotone
-function is the endpoint drop, with the derivative taken within `[0, ∞)`. -/
+/-- On a compact interval in $`[0, \infty)`, the integral of $`-f'` for a completely monotone
+function is the endpoint drop, with the derivative taken within $`[0, \infty)`. -/
 lemma IsCompletelyMonotone.integral_neg_iteratedDerivWithin_one_Ici_eq_sub
     (hcm : IsCompletelyMonotone f) {x T : ℝ} (hx : 0 ≤ x) (hxT : x ≤ T) :
     ∫ t in x..T, -iteratedDerivWithin 1 f (Ici 0) t = f x - f T := by
@@ -137,8 +143,8 @@ lemma IsCompletelyMonotone.integral_neg_iteratedDerivWithin_one_Ici_eq_sub
       ((hcm.contDiffOn.mono
         (Icc_subset_Ici_self.trans (Ici_subset_Ici.mpr hx))).of_le (nat_le_top _)) hxT)
 
-/-- `-f'` is integrable on `(0, ∞)` for a completely monotone function, where the derivative is
-taken within the closed half-line `[0, ∞)`. -/
+/-- $`-f'` is integrable on $`(0, \infty)` for a completely monotone function, where the derivative
+is taken within the closed half-line $`[0, \infty)`. -/
 lemma IsCompletelyMonotone.neg_iteratedDerivWithin_one_integrableOn (hcm : IsCompletelyMonotone f) :
     IntegrableOn (fun t => -iteratedDerivWithin 1 f (Ici 0) t) (Ioi 0) := by
   obtain ⟨L, hL, -⟩ :=
@@ -153,8 +159,8 @@ lemma IsCompletelyMonotone.neg_iteratedDerivWithin_one_integrableOn (hcm : IsCom
     fun t ht => hcm.iteratedDerivWithin_one_nonpos ht.le
   exact (integrableOn_Ioi_deriv_of_nonpos hcont hderiv hneg hL).neg
 
-/-- The improper integral `∫ₓ^∞ (-f') dt = f x - L` from an arbitrary nonnegative endpoint `x`,
-for a completely monotone function with limit `L` at infinity. -/
+/-- The improper integral $`\int_x^\infty (-f')\, dt = f(x) - L` from an arbitrary nonnegative
+endpoint {lean}`x`, for a completely monotone function with limit {lean}`L` at infinity. -/
 lemma IsCompletelyMonotone.integral_Ioi_neg_iteratedDerivWithin_one_of_nonneg
     (hcm : IsCompletelyMonotone f) {x : ℝ} (hx : 0 ≤ x) {L : ℝ} (hL : Tendsto f atTop (nhds L)) :
     ∫ t in Ioi x, -iteratedDerivWithin 1 f (Ici 0) t = f x - L := by
@@ -169,7 +175,8 @@ lemma IsCompletelyMonotone.integral_Ioi_neg_iteratedDerivWithin_one_of_nonneg
   rw [MeasureTheory.integral_neg, hFTC]
   ring
 
-/-- The improper integral `∫₀^∞ (-f') dt = f(0) - L` for completely monotone functions. -/
+/-- The improper integral $`\int_0^\infty (-f')\, dt = f(0) - L` for completely monotone functions.
+-/
 lemma IsCompletelyMonotone.integral_Ioi_neg_iteratedDerivWithin_one
     (hcm : IsCompletelyMonotone f) {L : ℝ} (hL : Tendsto f atTop (nhds L)) :
     ∫ t in Ioi 0, -iteratedDerivWithin 1 f (Ici 0) t = f 0 - L :=

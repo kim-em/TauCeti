@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Complex.Conformal.Reflection.Circle.Conjugate
 public import TauCeti.Analysis.Complex.Conformal.Removability.Circle
 
+set_option doc.verso true
+
 /-!
 # The Schwarz reflection principle across a circle
 
@@ -17,9 +19,9 @@ source circle by conjugating it with the two circle inversions. The extension is
 wherever the reflected branch avoids the target centre.
 
 The analytic gluing step is Painlevé removability for a circle, supplied by
-`Conformal/Removability/Circle.lean`.
+{module}`TauCeti.Analysis.Complex.Conformal.Removability.Circle`.
 
-The construction follows Ahlfors, *Complex Analysis*, Chapters 4--6. It reuses Mathlib's
+The construction follows Ahlfors, _Complex Analysis_, Chapters 4--6. It reuses Mathlib's
 topological piecewise API and Euclidean inversion, together with Tau Ceti's line-removability and
 circle-reflection conjugation theorems.
 -/
@@ -32,7 +34,8 @@ open Complex EuclideanGeometry Metric Set
 open scoped ComplexConjugate
 
 /-- The explicit extension used for Schwarz reflection across a circle. Inside the closed source
-disc it is `f`; outside it is `f` conjugated by reflection in the source and target circles. -/
+disc it is {lean}`f`; outside it is {lean}`f` conjugated by reflection in the source and target
+circles. -/
 noncomputable def circleSchwarzReflection (c : ℂ) (r : ℝ) (d : ℂ) (s : ℝ)
     (f : ℂ → ℂ) (z : ℂ) : ℂ :=
   by
@@ -111,7 +114,7 @@ private lemma continuousOn_circleReflectionConjugate_exterior {Ω : Set ℂ} {c 
           (not_le_of_gt hr) (by simpa [h] using hz.2))
   exact hraw.congr fun z _ => circleReflectionConjugate_apply c r d s f z
 
-/-- If `Ω` is mapped into itself by inversion in the source circle, the circle-reflection
+/-- If {lean}`Ω` is mapped into itself by inversion in the source circle, the circle-reflection
 extension is continuous when the original map is continuous on the closed inside part, maps the
 source-circle boundary to the target circle, and avoids the target centre in the punctured open
 inside part. -/
@@ -141,11 +144,11 @@ theorem continuousOn_circleSchwarzReflection_of_symmetric {Ω : Set ℂ} {c d : 
   · simpa only [isClosed_closedBall.closure_eq] using hcont
   · exact hreflected.mono fun z hz => ⟨hz.1, hclosure hz.2⟩
 
-/-- **Schwarz reflection principle across a circle.** Let `Ω` be an open set invariant under
-reflection in the source circle. If `f` is continuous on the closed inside part, holomorphic on
-the open inside part, sends the source-circle boundary into the
-target circle, and avoids the target centre in the punctured interior, then its explicit
-circle-reflection extension is holomorphic throughout `Ω`.
+/-- *Schwarz reflection principle across a circle.* Let {lean}`Ω` be an open set invariant under
+reflection in the source circle. If {lean}`f` is continuous on the closed inside part, holomorphic
+on the open inside part, sends the source-circle boundary into the target circle, and avoids the
+target centre in the punctured interior, then its explicit circle-reflection extension is
+holomorphic throughout {lean}`Ω`.
 
 The target-centre avoidance is exactly the non-pole condition for reflection in the target
 circle. -/

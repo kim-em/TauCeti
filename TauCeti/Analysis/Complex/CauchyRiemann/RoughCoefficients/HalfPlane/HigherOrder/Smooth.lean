@@ -10,11 +10,13 @@ import TauCeti.Analysis.InnerProductSpace.LinearIsometry
 import TauCeti.Analysis.Sobolev.Local.HalfPlane
 import TauCeti.Analysis.Sobolev.Local.Morrey.HalfDisc.Higher
 
+set_option doc.verso true
+
 /-!
 # Smooth representatives of weak Cauchy–Riemann solutions up to the real axis
 
 For smooth coefficients and a constant real boundary subspace, the boundary Sobolev
-regularity theorem first gives two derivatives at the input exponent `q > 1`. Local
+regularity theorem first gives two derivatives at the input exponent $`q > 1`. Local
 Sobolev embedding then gives local boundedness. The same weak equation can therefore be
 bootstrapped at an exponent greater than two. Its smooth representative solves the original
 classical equation and takes values in the fixed space of the boundary involution on the
@@ -22,7 +24,7 @@ real axis.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix B.4, Proposition B.4.9 and its smoothness consequence.
 -/
 
@@ -51,10 +53,10 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {Ω : Opens ℂ} {Λ : Submodule ℝ V} {R : V ≃ₗᵢ[ℝ] V}
   {J S : ℂ → V →L[ℝ] V} {u η : ℂ → V}
 
-/-- **All-order boundary Sobolev regularity for smooth data.** A weak solution at a finite
-exponent `q > 1` of a real Cauchy–Riemann equation with a smooth coefficient `J`, a zeroth-order
-term and right-hand side smooth up to the real axis, and a constant real boundary condition lies
-in `W^{k+1,q}` locally up to the real axis for every `k`. -/
+/-- *All-order boundary Sobolev regularity for smooth data.* A weak solution at a finite exponent
+$`q > 1` of a real Cauchy–Riemann equation with a smooth coefficient {lean}`J`, a zeroth-order term
+and right-hand side smooth up to the real axis, and a constant real boundary condition lies in
+$`W^{k+1,q}` locally up to the real axis for every {lean}`k`. -/
 theorem IsWeakCRSolutionHalf.memWkpLoc_of_contDiffOn {q : ℝ≥0} (hq : 1 < q)
     (hu : IsWeakCRSolutionHalf q Ω Λ J (fderiv ℝ J) S u η)
     (hR : Function.Involutive R) (hΩ : MapsTo (starRingEnd ℂ) Ω Ω)
@@ -88,8 +90,8 @@ theorem IsWeakCRSolutionHalf.memWkpLoc_of_contDiffOn {q : ℝ≥0} (hq : 1 < q)
   exact hu.memWkpLoc_succ_of_hasWeakFDerivOn hR hΩ hΛ hJW hJC hJR hJD hp hJ2ae hrecip
     hqp hJk hSk hηk
 
-/-- **Smooth boundary regularity** (McDuff–Salamon, Appendix B.4, smooth case of
-Proposition B.4.9). A weak solution at any finite exponent `q > 1` of a real Cauchy–Riemann
+/-- *Smooth boundary regularity* (McDuff–Salamon, Appendix B.4, smooth case of
+Proposition B.4.9). A weak solution at any finite exponent $`q > 1` of a real Cauchy–Riemann
 equation with smooth coefficients and smooth right-hand side has a smooth representative up to
 the real axis. It solves the given classical equation on the open upper patch and takes values
 in the fixed space of the boundary involution along the real axis. -/

@@ -12,17 +12,20 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.Analysis.SpecialFunctions.Pow.Sector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power coordinates at a polygonal corner
 
-A holomorphic injection meeting the two rays of a sector of opening `β * π`, with
-`0 < β < 2`, has a power representation `f = h ^ β`, where `h` extends holomorphically
+A holomorphic injection meeting the two rays of a sector of opening $`\beta \cdot \pi`, with
+$`0 < \beta < 2`, has a power representation $`f = h^{\beta}`, where $`h` extends holomorphically
 across the source boundary and has a simple zero at the prevertex. The sector is centered on
 the positive real axis; translating the vertex and rotating its bisector gives this
 normalization for any polygonal corner, including a reentrant corner.
 
-The map `I * f ^ (1 / β)` straightens the corner to the upper half-plane. Schwarz reflection
+The map $`I \cdot f^{1 / \beta}` straightens the corner to the upper half-plane. Schwarz reflection
 then supplies a holomorphic injection across the real axis. In particular the nonzero
 derivative of the corner coordinate is a conclusion, not a boundary regularity assumption.
 This power coordinate is the input for computing the pre-Schwarzian residue at a prevertex.
@@ -30,12 +33,12 @@ This power coordinate is the input for computing the pre-Schwarzian residue at a
 The same straightening, without any injectivity assumption, reduces isolated boundary zeros of a
 sector-valued map to those of a map real on the axis: a map into the sector, nonzero in the open
 upper half-disc about a real point, has no zeros on the closed half-disc near that point other than
-the point itself (`TauCeti.eventually_ne_zero_of_sector`).
+the point itself ({forward}`TauCeti.eventually_ne_zero_of_sector`).
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 6, Section 2.
-* T. Driscoll and L. Trefethen, *Schwarz--Christoffel Mapping*, Ch. 2.
+* L. Ahlfors, _Complex Analysis_, Ch. 6, Section 2.
+* T. Driscoll and L. Trefethen, _Schwarz--Christoffel Mapping_, Ch. 2.
 -/
 
 public section
@@ -44,8 +47,8 @@ open Complex Filter Set Topology
 
 namespace TauCeti
 
-/-- The boundary condition of a map into the sector of opening `β * π`: on the closed upper part,
-its values lie in the closed sector `|arg| ≤ β * π / 2`. -/
+/-- The boundary condition of a map into the sector of opening $`\beta \cdot \pi`: on the closed
+upper part, its values lie in the closed sector $`|\arg| \le \beta \cdot \pi / 2`. -/
 private theorem abs_arg_le_of_sector {Ω : Set ℂ} {f : ℂ → ℂ} {β : ℝ} (hβ : 0 < β)
     (hsector : ∀ z ∈ Ω, 0 < z.im → |(f z).arg| < β * Real.pi / 2)
     (hrays : ∀ z ∈ Ω, z.im = 0 → f z ≠ 0 → |(f z).arg| = β * Real.pi / 2) :
@@ -59,11 +62,11 @@ private theorem abs_arg_le_of_sector {Ω : Set ℂ} {f : ℂ → ℂ} {β : ℝ}
         (div_nonneg (mul_pos hβ Real.pi_pos).le (by norm_num : (0 : ℝ) ≤ 2))
     · exact (hrays z hz.1 hzero.symm hfz).le
 
-/-- **Straightening a corner.**  For a map `f` into the sector of opening `β * π`, with
-`0 < β < 2`, nonzero and strictly inside the sector on the open upper part, and in the closed
-sector on the closed upper part, the power coordinate `I * f ^ (1 / β)` is continuous on the
-closed upper part, holomorphic on the open upper part, and carries the open upper part into the
-upper half-plane. -/
+/-- *Straightening a corner.* For a map {lean}`f` into the sector of opening $`\beta \cdot \pi`,
+with $`0 < \beta < 2`, nonzero and strictly inside the sector on the open upper part, and in the
+closed sector on the closed upper part, the power coordinate $`I \cdot f^{1 / \beta}` is continuous
+on the closed upper part, holomorphic on the open upper part, and carries the open upper part into
+the upper half-plane. -/
 theorem straighten_sector {Ω : Set ℂ} {f : ℂ → ℂ} {β : ℝ} (hβ : β ∈ Ioo (0 : ℝ) 2)
     (hcont : ContinuousOn f (Ω ∩ {z : ℂ | 0 ≤ z.im}))
     (hholo : DifferentiableOn ℂ f (Ω ∩ {z : ℂ | 0 < z.im}))
@@ -105,21 +108,21 @@ theorem straighten_sector {Ω : Set ℂ} {f : ℂ → ℂ} {β : ℝ} (hβ : β 
     simpa only [mem_ofPred_eq, I_mul_im, cpow_ofReal_re] using hpos
 
 /-- The two bounding rays of the sector become the real axis under the power coordinate
-`I * f ^ (1 / β)`. -/
+$`I \cdot f^{1 / \beta}`. -/
 theorem straighten_sector_real {Ω : Set ℂ} {f : ℂ → ℂ} {β : ℝ} (hβ : 0 < β)
     (hrays : ∀ z ∈ Ω, z.im = 0 → f z ≠ 0 → |(f z).arg| = β * Real.pi / 2) :
     ∀ z ∈ Ω, z.im = 0 → (I * f z ^ ((β⁻¹ : ℝ) : ℂ)).im = 0 :=
   fun z hz hzim => im_I_mul_cpow_inv_eq_zero hβ (hrays z hz hzim)
 
-/-- **Power coordinate at a corner.** Suppose `f` is continuous and injective on the closed
+/-- *Power coordinate at a corner.* Suppose {lean}`f` is continuous and injective on the closed
 upper part of a symmetric open set, holomorphic on its open upper part, and takes a real point
-`x` to the vertex `0`. Its interior values lie strictly between the rays of arguments
-`± β * π / 2`, and its nonzero boundary values lie on those rays. For every opening
-`0 < β * π < 2 * π`, there is an injective holomorphic coordinate `h`, with a simple zero at
-`x`, such that `f = h ^ β` on the closed upper part. The coordinate has positive real part
-on the open upper part, fixing the branch of the power. On the closed upper part it equals the
-principal `β`-th root of `f`, and conjugating the source negates the conjugate of the coordinate.
-In particular, the coordinate is purely imaginary on the real axis. -/
+{lean}`x` to the vertex $`0`. Its interior values lie strictly between the rays of arguments
+$`\pm \beta \cdot \pi / 2`, and its nonzero boundary values lie on those rays. For every opening
+$`0 < \beta \cdot \pi < 2 \cdot \pi`, there is an injective holomorphic coordinate $`h`, with a
+simple zero at {lean}`x`, such that $`f = h^{\beta}` on the closed upper part. The coordinate has
+positive real part on the open upper part, fixing the branch of the power. On the closed upper part
+it equals the principal {lean}`β`-th root of {lean}`f`, and conjugating the source negates the
+conjugate of the coordinate. In particular, the coordinate is purely imaginary on the real axis. -/
 theorem exists_differentiableOn_injOn_cpow_eq_of_sector
     {Ω : Set ℂ} {f : ℂ → ℂ} {x β : ℝ}
     (hβ : β ∈ Ioo (0 : ℝ) 2) (hΩopen : IsOpen Ω)
@@ -173,14 +176,15 @@ theorem exists_differentiableOn_injOn_cpow_eq_of_sector
   · intro z hz
     simp [h, hconj z hz]
 
-/-- **Boundary zeros of a sector-valued map are isolated.**  Let `f` be continuous on the closed
-upper half-disc about a real point `x` and holomorphic and nonzero on the open upper half-disc,
-with values there in the open sector `|arg| < β * π / 2` of opening `β * π`, where `0 < β < 2`,
-and with its nonzero values on the diameter on the two bounding rays.  Then near `x` the map `f`
-has no zeros on the closed upper half-plane other than possibly `x` itself.
+/-- *Boundary zeros of a sector-valued map are isolated.* Let {lean}`f` be continuous on the closed
+upper half-disc about a real point {lean}`x` and holomorphic and nonzero on the open upper
+half-disc, with values there in the open sector $`|\arg| < \beta \cdot \pi / 2` of opening
+$`\beta \cdot \pi`, where $`0 < \beta < 2`, and with its nonzero values on the diameter on the two
+bounding rays. Then near {lean}`x` the map {lean}`f` has no zeros on the closed upper half-plane
+other than possibly {lean}`x` itself.
 
-This is the sector form of `TauCeti.eventually_ne_zero_of_real_on_axis`, the case `β = 1` up to a
-quarter-turn. -/
+This is the sector form of {name}`TauCeti.eventually_ne_zero_of_real_on_axis`, the case $`\beta = 1`
+up to a quarter-turn. -/
 theorem eventually_ne_zero_of_sector {f : ℂ → ℂ} {x r β : ℝ} (hβ : β ∈ Ioo (0 : ℝ) 2)
     (hr : 0 < r) (hcont : ContinuousOn f (Metric.ball (x : ℂ) r ∩ {z : ℂ | 0 ≤ z.im}))
     (hholo : DifferentiableOn ℂ f (Metric.ball (x : ℂ) r ∩ {z : ℂ | 0 < z.im}))

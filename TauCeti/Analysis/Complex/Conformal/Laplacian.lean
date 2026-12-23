@@ -11,33 +11,36 @@ import Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions
 import TauCeti.Analysis.Calculus.FDeriv.RestrictScalars
 import TauCeti.Analysis.Complex.OperatorNorm
 import TauCeti.Analysis.Calculus.SecondDerivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The planar Laplacian under holomorphic maps
 
-The Laplacian `Δ = ∂ₓ² + ∂ᵧ²` of the plane is conformally covariant: if `m` is holomorphic at `z`
-and `f` is a real `C²` function near `m z`, then
+The Laplacian $`\Delta = \partial_x^2 + \partial_y^2` of the plane is conformally covariant: if $`m`
+is holomorphic at $`z` and $`f` is a real $`C^2` function near $`m(z)`, then
 
-`Δ (f ∘ m) z = ‖m' z‖² • Δ f (m z)`.
+$`\Delta(f \circ m)(z) = \|m'(z)\|^2 \cdot \Delta f(m(z))`.
 
-The real derivative of `m` is multiplication by `m' z`, a rotation followed by a dilation by
-`‖m' z‖`, and the trace of the Hessian of `f` over the orthogonal pair `m' z, i m' z` is
-`‖m' z‖²` times its trace over `1, i`. The second derivative of `m` contributes the term
-`Df (m z) (Δ m z)`, which vanishes because holomorphic functions are harmonic.
+The real derivative of $`m` is multiplication by $`m'(z)`, a rotation followed by a dilation by
+$`\|m' z\|`, and the trace of the Hessian of $`f` over the orthogonal pair $`m'(z), i\, m'(z)` is
+$`\|m'(z)\|^2` times its trace over $`1, i`. The second derivative of $`m` contributes the term
+$`Df(m(z))(\Delta m(z))`, which vanishes because holomorphic functions are harmonic.
 
-This is the rule by which Möbius transformations of the upper half-plane pass through the
-hyperbolic Laplacian; the automorphy factors of a slash action pass through it by the product rule
-with a holomorphic factor
-(`TauCeti.laplacian_fun_mul_eq_mul_laplacian_add_deriv_mul_conjWirtingerDeriv`).
+This is the rule by which Möbius transformations of the upper half-plane pass through the hyperbolic
+Laplacian; the automorphy factors of a slash action pass through it by the product rule with a
+holomorphic factor
+({name (scope := "TauCeti.Analysis.Complex.Wirtinger.Laplacian")}`TauCeti.laplacian_fun_mul_eq_mul_laplacian_add_deriv_mul_conjWirtingerDeriv`).
 
 ## Main results
 
-* `TauCeti.laplacian_comp_eq_norm_deriv_sq_smul`: `Δ (f ∘ m) z = ‖m' z‖² • Δ f (m z)` for `m`
-  holomorphic at `z`.
+* {forward}`TauCeti.laplacian_comp_eq_norm_deriv_sq_smul`:
+  $`\Delta(f \circ m)(z) = \|m'(z)\|^2 \cdot \Delta f(m(z))` for $`m` holomorphic at $`z`.
 
 ## References
 
-* L. V. Ahlfors, *Complex Analysis*, third edition, Chapter 4, Section 6.1 (the Laplacian of a
+* L. V. Ahlfors, _Complex Analysis_, third edition, Chapter 4, Section 6.1 (the Laplacian of a
   composition with an analytic function).
 -/
 
@@ -49,8 +52,9 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **Conformal covariance of the planar Laplacian.** If `m` is holomorphic (complex `C²`) at `z`
-and `f` is real `C²` at `m z`, then `Δ (f ∘ m) z = ‖m' z‖² • Δ f (m z)`. -/
+/-- *Conformal covariance of the planar Laplacian.* If {lean}`m` is holomorphic (complex $`C^2`) at
+{lean}`z` and {lean}`f` is real $`C^2` at {lean}`m z`, then
+$`\Delta(f \circ m)(z) = \|m'(z)\|^2 \cdot \Delta f(m(z))`. -/
 theorem laplacian_comp_eq_norm_deriv_sq_smul {f : ℂ → F} {m : ℂ → ℂ} {z : ℂ}
     (hf : ContDiffAt ℝ 2 f (m z)) (hm : ContDiffAt ℂ 2 m z) :
     Δ (f ∘ m) z = ‖deriv m z‖ ^ 2 • Δ f (m z) := by

@@ -12,86 +12,100 @@ import TauCeti.Algebra.Module.ZLattice.Basic
 import TauCeti.Analysis.Fourier.FiniteAbelian.PontryaginDuality
 import TauCeti.Basic.NNReal.ISup
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The multiplicative theta norm from multiplications with small inverses
 
-Let `(F, B, β)` be a Hermitian action of a commutative ring `R` with involution on the complex
-torus `V ⧸ L` (`TauCeti.IsHermitianAction`), with `V` finite-dimensional and `L` a full lattice, and
-let `v` be a valuation of `ℂ`. This file gives a criterion for `L` to have a multiplicative theta
-norm at `v` (`TauCeti.AppellHumbertData.HasMultiplicativeThetaNorm`), the main condition of good
-reduction (`TauCeti.AppellHumbertData.HasGoodReduction`).
+Let $`(F, B, \beta)` be a Hermitian action of a commutative ring $`R` with involution on the complex
+torus $`V / L` ({name}`TauCeti.IsHermitianAction`), with $`V` finite-dimensional and $`L` a full
+lattice, and let $`v` be a valuation of $`\mathbb{C}`. This file gives a criterion for $`L` to have
+a multiplicative theta norm at $`v` ({name}`TauCeti.AppellHumbertData.HasMultiplicativeThetaNorm`),
+the main condition of good reduction ({name}`TauCeti.AppellHumbertData.HasGoodReduction`).
 
-A torsion point `w` of `V ⧸ L` *has the constant `C` in degree `A`*
-(`TauCeti.AppellHumbertData.HasShiftBound`) if `φ (y) ^ 2 ≤ C · sup_x φ (x) φ (x + w)` for every
-bounded size `φ` of degree `A` at `v` and every torsion point `y`. For `c ∈ R` write
-`c^* B (u, w) = B (F c u, F c w)` for the pull-back `B.pullbackForm (F c)`
-(`ContinuousLinearMap.pullbackForm`) and `c⁻¹ L = {y : F c y ∈ L}`; when `F c` is injective,
-`c^* B` is again a form of a Hermitian action (`TauCeti.IsHermitianAction.pullbackForm`).
+A torsion point $`w` of $`V / L` _has the constant $`C` in degree $`A`_
+({name}`TauCeti.AppellHumbertData.HasShiftBound`) if
+$`\varphi (y)^2 \le C \cdot \sup_x \varphi (x) \varphi (x + w)` for every bounded size $`\varphi` of
+degree $`A` at $`v` and every torsion point $`y`. For $`c \in R` write
+$`c^* B (u, w) = B (F c u, F c w)` for the pull-back of $`B` along $`F c`
+({name}`ContinuousLinearMap.pullbackForm`) and $`c^{-1} L = \{y : F c y \in L\}`; when $`F c` is
+injective, $`c^* B` is again a form of a Hermitian action
+({name}`TauCeti.IsHermitianAction.pullbackForm`).
 
-* **Descent along `c`** (`TauCeti.IsHermitianAction.hasShiftBound_of_map`). Let `F c` be
-  injective, and let every torsion point `y` with `F c y ∈ L` have the constant `1` in degree
-  `c^* B + c^* B`. Let `A` be a form such that `c^* B - A` has a positive Riemann form. If `F c w`
-  has the constant `C` in degree `B`, then `w` has the constant `C · v (#(c⁻¹ L ⧸ L))⁻²` in degree
-  `A`. The proof splits a theta function `t` of degree `c^* B` into the eigensums
-  `s_ξ = ∑_{k ∈ c⁻¹ L ⧸ L} ξ (-k) N_{F c k} (t ∘ (F c)⁻¹)` over the characters `ξ` of `c⁻¹ L ⧸ L`
-  (`TauCeti.IsHermitianAction.normalizedTranslate_finsum_eq_smul`). Each `s_ξ` is a theta function
-  of degree `B` for a twisted multiplier, so the bound at `F c w` applies to it; the constant `1`
-  on the kernel of `c` compares its sizes with those of `t`; and the eigensums add up to
-  `#(c⁻¹ L ⧸ L) · (t ∘ (F c)⁻¹)`.
-* **The constant `1` on the kernel of `c`**
-  (`TauCeti.IsHermitianAction.hasShiftBound_one_of_averagedPullback_eq_smul`). Let `c` be coprime
-  to `star c`, and let the averaged pull-back along `c`
-  (`TauCeti.IsHermitianAction.averagedPullback`) act on theta functions as a scalar `μ` with
-  `v μ = 1`. If `p` is a prime with `v p < 1`, then every torsion point `w` with `F c w ∈ L` and
-  `p ^ n • w ∈ L` has the constant `1` in every degree `A` such that `B - A` has a positive
-  Riemann form. Write `w ≡ F (star c) g`
-  modulo `L` with `F c g ∈ L`. Translating the scalar identity by `F (star c) g` multiplies its
-  terms by `p ^ n`-th roots of unity `ζ`, and `v (ζ - 1) < 1`. So the ultrametric inequality gives
-  `φ (x) ≤ max (φ (x + w)) (ρ · sup φ)` with `ρ < 1` for the sizes `φ` of degree `B`, and hence
-  `(sup φ) ^ 2 ≤ sup_x φ (x) φ (x + w)`.
-* **Existence of a constant** (`TauCeti.IsHermitianAction.eventually_hasShiftBound`). Suppose that
-  arbitrarily close to `0` there are continuous linear maps `e` with `F c ∘ e = id` for some
-  `c ∈ R` such that the torsion points `y` with `F c y ∈ L` have the constant `1` in degree
-  `B + B`. Then every torsion point has the constant `C` in degree `B` for all large `C`: the
-  evaluation at `0` of the theta functions of `2 • D`, for the datum `D` of the action, is a finite
-  combination of the evaluations at the points `y` such that `y + y - w` has the constant `1`.
-* **The contraction**
-  (`TauCeti.IsHermitianAction.hasMultiplicativeThetaNorm_of_frequently_hasShiftBound`). If such
-  `e` exist arbitrarily close to `0`, with the constant `1` in every degree on the kernels, then
-  `L` has a multiplicative theta norm at `v`. Choosing `e` so small that
-  `B - e^* (B + B)` is positive, the descent along `c` and the doubling argument
-  (`TauCeti.AppellHumbertData.HasShiftBound.of_doubling`) give every torsion point the constant
-  `v (#(c⁻¹ L ⧸ L))⁻²` in every degree, and then the constant `1`.
+* *Descent along $`c`* ({forward}`TauCeti.IsHermitianAction.hasShiftBound_of_map`). Let $`F c` be
+  injective, and let every torsion point $`y` with $`F c y \in L` have the constant $`1` in degree
+  $`c^* B + c^* B`. Let $`A` be a form such that $`c^* B - A` has a positive Riemann form. If
+  $`F c w` has the constant $`C` in degree $`B`, then $`w` has the constant
+  $`C \cdot v (\#(c^{-1} L / L))^{-2}` in degree $`A`. The proof splits a theta function $`t` of
+  degree $`c^* B` into the eigensums
+  $`s_{\xi} = \sum_{k \in c^{-1} L / L} \xi (-k) N_{F c k} (t \circ (F c)^{-1})` over the characters
+  $`\xi` of $`c^{-1} L / L` ({name}`TauCeti.IsHermitianAction.normalizedTranslate_finsum_eq_smul`).
+  Each $`s_{\xi}` is a theta function of degree $`B` for a twisted multiplier, so the bound at
+  $`F c w` applies to it; the constant $`1` on the kernel of $`c` compares its sizes with those of
+  $`t`; and the eigensums add up to $`\#(c^{-1} L / L) \cdot (t \circ (F c)^{-1})`.
+* *The constant $`1` on the kernel of $`c`*
+  ({forward}`TauCeti.IsHermitianAction.hasShiftBound_one_of_averagedPullback_eq_smul`). Let $`c` be
+  coprime to $`\operatorname{star}(c)`, and let the averaged pull-back along $`c`
+  ({name}`TauCeti.IsHermitianAction.averagedPullback`) act on theta functions as a scalar $`\mu`
+  with $`v \mu = 1`. If $`p` is a prime with $`v p < 1`, then every torsion point $`w` with
+  $`F c w \in L` and $`p^n \cdot w \in L` has the constant $`1` in every degree $`A` such that
+  $`B - A` has a positive Riemann form. Write $`w \equiv F(\operatorname{star}(c), g)` modulo $`L`
+  with $`F c g \in L`. Translating the scalar identity by $`F(\operatorname{star}(c), g)` multiplies
+  its terms by $`p^n`-th roots of unity $`\zeta`, and $`v (\zeta - 1) < 1`. So the ultrametric
+  inequality gives $`\varphi (x) \le \max (\varphi (x + w)) (\rho \cdot \sup \varphi)` with
+  $`\rho < 1` for the sizes $`\varphi` of degree $`B`, and hence
+  $`(\sup \varphi)^2 \le \sup_x \varphi (x) \varphi (x + w)`.
+* *Existence of a constant* ({forward}`TauCeti.IsHermitianAction.eventually_hasShiftBound`). Suppose
+  that arbitrarily close to $`0` there are continuous linear maps $`e` with $`F c \circ e = id` for
+  some $`c \in R` such that the torsion points $`y` with $`F c y \in L` have the constant $`1` in
+  degree $`B + B`. Then every torsion point has the constant $`C` in degree $`B` for all large $`C`:
+  the evaluation at $`0` of the theta functions of $`2 \cdot D`, for the datum $`D` of the action,
+  is a finite combination of the evaluations at the points $`y` such that $`y + y - w` has the
+  constant $`1`.
+* *The contraction*
+  ({forward}`TauCeti.IsHermitianAction.hasMultiplicativeThetaNorm_of_frequently_hasShiftBound`). If
+  such $`e` exist arbitrarily close to $`0`, with the constant $`1` in every degree on the kernels,
+  then $`L` has a multiplicative theta norm at $`v`. Choosing $`e` so small that $`B - e^* (B + B)`
+  is positive, the descent along $`c` and the doubling argument
+  ({name}`TauCeti.AppellHumbertData.HasShiftBound.of_doubling`) give every torsion point the
+  constant $`v (\#(c^{-1} L / L))^{-2}` in every degree, and then the constant $`1`.
 
 ## Main declarations
 
-* `TauCeti.IsHermitianAction.hasShiftBound_of_map`: constants descend along `c`.
-* `TauCeti.IsHermitianAction.hasShiftBound_one_of_averagedPullback_eq_smul`: the constant `1` on
-  the torsion points of `p`-power order killed by `c`.
-* `TauCeti.IsHermitianAction.eventually_hasShiftBound`: some constant exists.
-* `TauCeti.IsHermitianAction.hasMultiplicativeThetaNorm_of_frequently_hasShiftBound`: the
+* {forward}`TauCeti.IsHermitianAction.hasShiftBound_of_map`: constants descend along $`c`.
+* {forward}`TauCeti.IsHermitianAction.hasShiftBound_one_of_averagedPullback_eq_smul`: the constant
+  $`1` on the torsion points of $`p`-power order killed by $`c`.
+* {forward}`TauCeti.IsHermitianAction.eventually_hasShiftBound`: some constant exists.
+* {forward}`TauCeti.IsHermitianAction.hasMultiplicativeThetaNorm_of_frequently_hasShiftBound`: the
   multiplicative theta norm.
 
 ## Provenance
 
-Adapted from `New.ThetaTori.IsHermitianAction.hasShiftBound_of_torsionAction`,
-`New.ThetaTori.IsHermitianAction.hasShiftBound_one_of_ker`,
-`New.ThetaTori.IsHermitianAction.eventually_hasShiftBound` and
-`New.ThetaTori.IsHermitianAction.hasMultiplicativeNorm_of_frequently_hasShiftBound`, together with
-the private `torsionAction_surjective` (file
-`src/Lib/Shimura/GoodReduction/MultiplicativeNorm.lean`) in grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026
-Anthropic, PBC). Here the descent and the existence of a constant require the constant `1` on the
-kernels only in the degree in which it is used, and `c ≠ 0` in a domain finite over `ℤ` is replaced
-by the injectivity of `F c`, or by its right inverse `e`. The constant `1` on the kernel takes the
-scalar `μ` of the averaged pull-back with `v μ = 1` as its hypothesis, where the source derives
-`v μ = 1` from the theta identity `μ ^ 8 = det (F (star c)) ^ 8` and `v (det F (star c)) = 1`.
-The pull-back of the form (`TauCeti.IsHermitianAction.pullbackForm`) and the reflection of
-torsion points (`ZLattice.mem_torsionPoints_of_map_mem`), adapted from the private
-`isHermitianAction_pullForm` and `mem_torsionPoints` of the same file, are in
-`TauCeti.Analysis.Complex.AppellHumbert.HermitianAction` and
-`TauCeti.Algebra.Module.ZLattice.ComapIndex`.
+Adapted from the source's version of {forward}`TauCeti.IsHermitianAction.hasShiftBound_of_map`
+(descent along the torsion action), the source's version of
+{forward}`TauCeti.IsHermitianAction.hasShiftBound_one_of_averagedPullback_eq_smul` (the constant one
+on the kernel), the source's version of
+{forward}`TauCeti.IsHermitianAction.eventually_hasShiftBound` and the source's version of
+{forward}`TauCeti.IsHermitianAction.hasMultiplicativeThetaNorm_of_frequently_hasShiftBound`,
+together with the private lemma that the torsion action is surjective (file
+[src/Lib/Shimura/GoodReduction/MultiplicativeNorm.lean][MultiplicativeNorm]) in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC). Here the descent and the existence of a constant require the constant $`1` on the
+kernels only in the degree in which it is used, and $`c \ne 0` in a domain finite over $`\mathbb{Z}`
+is replaced by the injectivity of $`F c`, or by its right inverse $`e`. The constant $`1` on the
+kernel takes the scalar $`\mu` of the averaged pull-back with $`v \mu = 1` as its hypothesis, where
+the source derives $`v \mu = 1` from the theta identity $`\mu^8 = \det(F(\operatorname{star}(c)))^8`
+and $`v(\det(F, \operatorname{star}(c))) = 1`. The pull-back of the form
+({name}`TauCeti.IsHermitianAction.pullbackForm`) and the reflection of torsion points
+({name}`ZLattice.mem_torsionPoints_of_map_mem`), adapted from the private lemma that the pulled-back
+form is again that of a Hermitian action and lemma on membership in the torsion points of the same
+file, are in {module}`TauCeti.Analysis.Complex.AppellHumbert.HermitianAction` and
+{module}`TauCeti.Algebra.Module.ZLattice.ComapIndex`.
+
+[MultiplicativeNorm]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/GoodReduction/MultiplicativeNorm.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -124,7 +138,7 @@ section Descent
 
 variable {v : Valuation ℂ ℝ≥0}
 
-/-- The multiplications map the torsion points modulo `L` into themselves. -/
+/-- The multiplications map the torsion points modulo {lean}`L` into themselves. -/
 private theorem map_mem_torsionPoints {x : V} (hx : x ∈ L.torsionPoints) :
     F c x ∈ L.torsionPoints :=
   L.torsionPoints_le_comap (f := (F c : V →ₗ[ℂ] V).restrictScalars ℤ) (fun _ hl ↦ h.map_mem c hl)
@@ -133,7 +147,7 @@ private theorem map_mem_torsionPoints {x : V} (hx : x ∈ L.torsionPoints) :
 variable [FiniteDimensional ℂ V]
 
 omit h [StarRing R] in
-/-- An injective multiplication is a continuous linear automorphism of `V`. -/
+/-- An injective multiplication is a continuous linear automorphism of {lean}`V`. -/
 private theorem exists_continuousLinearEquiv (hc : Injective (F c)) :
     ∃ e : V ≃L[ℂ] V, ∀ u, e u = F c u :=
   -- `LinearEquiv.ofInjectiveEndo` has underlying function `F c` (`LinearEquiv.coe_ofInjectiveEndo`)
@@ -141,16 +155,16 @@ private theorem exists_continuousLinearEquiv (hc : Injective (F c)) :
 
 variable [DiscreteTopology L]
 
-/-- For injective `F c`, every `x` with `F c x` a torsion point is a torsion point
-(`ZLattice.mem_torsionPoints_of_map_mem`). -/
+/-- For injective {lean}`F c`, every {lean}`x` with {lean}`F c x` a torsion point is a torsion point
+({name}`ZLattice.mem_torsionPoints_of_map_mem`). -/
 private theorem mem_torsionPoints_of_map_mem (hc : Injective (F c)) {x : V}
     (hx : F c x ∈ L.torsionPoints) : x ∈ L.torsionPoints :=
   ZLattice.mem_torsionPoints_of_map_mem ℂ L (f := (F c : V →ₗ[ℂ] V))
     (fun _ hl ↦ h.map_mem c hl) hc hx
 
 omit [FiniteDimensional ℂ V] [DiscreteTopology L] in
-/-- Pull-back along an inverse `e⁻¹` of `F c` intertwines the normalised translations of `B` by
-`F c a` with those of `c^* B` by `a`. -/
+/-- Pull-back along an inverse $`e^{-1}` of {lean}`F c` intertwines the normalised translations of
+{lean}`B` by {lean}`F c a` with those of $`c^* B` by {lean}`a`. -/
 private theorem normalizedTranslate_map_comp_symm (hc : Injective (F c)) {e : V ≃L[ℂ] V}
     (he : ∀ u, e u = F c u) (a : V) (t : V → ℂ) :
     h.appellHumbertData.normalizedTranslate (F β) (F c a) (t ∘ e.symm) =
@@ -163,10 +177,11 @@ private theorem normalizedTranslate_map_comp_symm (hc : Injective (F c)) {e : V 
     comp_apply, hz, hz']
   rw [F.map_apply_map_comm β c]
 
-/-- **The eigensums are theta functions.** Let `g` be entire and fixed by the normalised
-translations `N_{F c l}` of `B`, `l ∈ L`, and let `ξ` be a character of `c⁻¹ L ⧸ L`. Then the
-size in degree `B` of the eigensum `∑ᶠ_z ξ (-z) N_{F c k (z)} g` is a size of degree `B`: the
-eigensum is a theta function for `B` with the multiplier twisted by `l ↦ ξ (c⁻¹ l)`. -/
+/-- *The eigensums are theta functions.* Let {lean}`g` be entire and fixed by the normalised
+translations $`N_{F c l}` of {lean}`B`, $`l \in L`, and let {lean}`ξ` be a character of
+$`c^{-1} L / L`. Then the size in degree {lean}`B` of the eigensum
+$`\sum_z \xi (-z) N_{F c k (z)} g` is a size of degree {lean}`B`: the eigensum is a theta function
+for {lean}`B` with the multiplier twisted by $`l \mapsto \xi (c^{-1} l)`. -/
 private theorem thetaSize_eigensum_mem_thetaSizes (hc : Injective (F c)) {g : V → ℂ}
     (hg : Differentiable ℂ g)
     (hgL : ∀ l ∈ L, h.appellHumbertData.normalizedTranslate (F β) (F c l) g = g)
@@ -211,9 +226,9 @@ private theorem thetaSize_eigensum_mem_thetaSizes (hc : Injective (F c)) {g : V 
     h.mem_thetaSpace_add_ofAddChar hs_diff hs_eigen, rfl⟩
 
 omit [FiniteDimensional ℂ V] [DiscreteTopology L] in
-/-- **The eigensums add up to a multiple of `g`.** If `g` is fixed by the normalised translations
-`N_{F c l}`, `l ∈ L`, the sum over the characters `ξ` of `c⁻¹ L ⧸ L` of the eigensums
-`∑ᶠ_z ξ (-z) N_{F c k (z)} g` is `#(c⁻¹ L ⧸ L) • g`. -/
+/-- *The eigensums add up to a multiple of {lean}`g`.* If {lean}`g` is fixed by the normalised
+translations $`N_{F c l}`, $`l \in L`, the sum over the characters $`\xi` of $`c^{-1} L / L` of the
+eigensums $`\sum_z \xi (-z) N_{F c k (z)} g` is $`\#(c^{-1} L / L) \cdot g`. -/
 private theorem sum_eigensum {g : V → ℂ}
     (hgL : ∀ l ∈ L, h.appellHumbertData.normalizedTranslate (F β) (F c l) g = g)
     [Finite (Λ⧸L)]
@@ -233,8 +248,9 @@ private theorem sum_eigensum {g : V → ℂ}
   simp_rw [← Finset.sum_smul, AddChar.sum_apply_eq_ite, neg_eq_zero, ite_smul, zero_smul]
   simp only [Finset.sum_ite_eq', Finset.mem_univ, ↓reduceIte, hgL _ hk0, Nat.card_eq_fintype_card]
 
-/-- The size in degree `B` of an eigensum of `t ∘ e⁻¹` at `F c y` is at most the size of `t` in
-degree `c^* B` at `y + a`, for some torsion point `a` with `F c a ∈ L`. -/
+/-- The size in degree {lean}`B` of an eigensum of $`t \circ e^{-1}` at {lean}`F c y` is at most the
+size of {lean}`t` in degree $`c^* B` at $`y + a`, for some torsion point $`a` with $`F c a \in L`.
+-/
 private theorem exists_thetaSize_eigensum_le {e : V ≃L[ℂ] V} (he : ∀ u, e u = F c u)
     (t : V → ℂ)
     (ξ : AddChar (Λ⧸L) ℂ)
@@ -266,10 +282,11 @@ private theorem exists_thetaSize_eigensum_le {e : V ≃L[ℂ] V} (he : ∀ u, e 
   exact (thetaSize_pullbackForm (fun u ↦ by rw [comp_apply, ← he, e.symm_apply_apply])
     (by simp [hzy])).symm
 
-/-- **The kernel of `c` compares the sizes of the eigensums with those of `t`.** If every torsion
-point killed by `F c` modulo `L` has the constant `1` in degree `c^* B + c^* B`, then the product
-of the sizes of an eigensum of `t ∘ e⁻¹` at `F c y` and `F c (y + w)` is at most
-`⨆ u, φ (u) φ (u + w)`, for the size `φ` of the theta function `t` of degree `c^* B`. -/
+/-- *The kernel of {lean}`c` compares the sizes of the eigensums with those of {lean}`t`.* If every
+torsion point killed by {lean}`F c` modulo {lean}`L` has the constant $`1` in degree
+$`c^* B + c^* B`, then the product of the sizes of an eigensum of $`t \circ e^{-1}` at {lean}`F c y`
+and {lean}`F c (y + w)` is at most $`\sup_u \varphi (u) \varphi (u + w)`, for the size $`\varphi` of
+the theta function {lean}`t` of degree $`c^* B`. -/
 private theorem thetaSize_eigensum_mul_le (hc : Injective (F c)) [IsZLattice ℝ L]
     {e : V ≃L[ℂ] V} (he : ∀ u, e u = F c u) {t : V → ℂ}
     (ht : t ∈ (h.pullbackForm hc).appellHumbertData.thetaSpace)
@@ -301,11 +318,13 @@ private theorem thetaSize_eigensum_mul_le (hc : Injective (F c)) [IsZLattice ℝ
 
 variable [IsZLattice ℝ L]
 
-/-- **Shift bounds descend along a multiplication.** Let `V` be finite-dimensional, `L` a full
-lattice and `F c` injective, and suppose that every torsion point `y` with `F c y ∈ L` has the
-constant `1` in degree `c^* B + c^* B`, where `c^* B = B.pullbackForm (F c)`. Let `A` be a form such
-that `c^* B - A` has a positive Riemann form. If `F c w` has the constant `C` in degree `B`, then
-`w` has the constant `C · v (#(c⁻¹ L ⧸ L))⁻²` in degree `A`, where `c⁻¹ L = {y : F c y ∈ L}`. -/
+/-- *Shift bounds descend along a multiplication.* Let {lean}`V` be finite-dimensional, {lean}`L` a
+full lattice and {lean}`F c` injective, and suppose that every torsion point {lean}`y` with
+{lean}`F c y ∈ L` has the constant $`1` in degree $`c^* B + c^* B`, where $`c^* B =`
+{lean}`B.pullbackForm (F c)`. Let {lean}`A` be a form such that $`c^* B - A` has a positive Riemann
+form. If {lean}`F c w` has the constant {lean}`C` in degree {lean}`B`, then {lean}`w` has the
+constant $`C \cdot v (\#(c^{-1} L / L))^{-2}` in degree {lean}`A`, where
+$`c^{-1} L = \{y : F c y \in L\}`. -/
 theorem hasShiftBound_of_map (hc : Injective (F c))
     (h_ker : ∀ y : L.torsionPoints, F c y ∈ L →
       HasShiftBound L v (B.pullbackForm (F c) + B.pullbackForm (F c)) y 1)
@@ -362,15 +381,16 @@ theorem hasShiftBound_of_map (hc : Injective (F c))
 
 end Descent
 
-/-! ### The constant `1` on the kernel of `c` -/
+/-! ### The constant $`1` on the kernel of $`c` -/
 
 section Kernel
 
 variable [FiniteDimensional ℂ V] [DiscreteTopology L] [IsZLattice ℝ L] {v : Valuation ℂ ℝ≥0}
 
 omit [FiniteDimensional ℂ V] [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- Two normalised translates by torsion points `a`, `b`, evaluated at `0`, are measured by the
-size at `a + b`: `v (N_a (N_b f) (0)) = φ (a + b)` for the size `φ` of `f` in degree `B`. -/
+/-- Two normalised translates by torsion points {lean}`a`, {lean}`b`, evaluated at $`0`, are
+measured by the size at $`a + b`: $`v (N_a (N_b f) (0)) = \varphi (a + b)` for the size $`\varphi`
+of {lean}`f` in degree {lean}`B`. -/
 private theorem valuation_normalizedTranslate_normalizedTranslate_apply_zero (f : V → ℂ) {a b : V}
     (ha : a ∈ L.torsionPoints) (hb : b ∈ L.torsionPoints) :
     v (h.appellHumbertData.normalizedTranslate (F β) a
@@ -384,11 +404,13 @@ private theorem valuation_normalizedTranslate_normalizedTranslate_apply_zero (f 
   rw [← hsize, thetaSize_apply]
   simp
 
-/-- **One step of the ultrametric argument.** Let the averaged pull-back along `c` act on a theta
-function `f` as a scalar `μ` with `v μ = 1`, let `w ≡ F (star c) g` modulo `L` with `F c g ∈ L`,
-and let `ρ` bound the valuations `v (ζ - 1)` of the phases `ζ = exp (2πi E (F c z, F c g))`,
-`z ∈ (star c)⁻¹ L ⧸ L`. Then the size `φ` of `f` satisfies
-`φ (x) ≤ max (φ (x + w)) (ρ · sup φ)` at every torsion point `x`. -/
+/-- *One step of the ultrametric argument.* Let the averaged pull-back along {lean}`c` act on a
+theta function {lean}`f` as a scalar {lean}`μ` with {lean}`v μ = 1`, let
+$`w \equiv F(\operatorname{star}(c), g)` modulo {lean}`L` with {lean}`F c g ∈ L`, and let {lean}`ρ`
+bound the valuations $`v (\zeta - 1)` of the phases $`\zeta = \exp (2 \pi i E (F c z, F c g))`,
+$`z \in (\operatorname{star}(c))^{-1} L / L`. Then the size $`\varphi` of {lean}`f` satisfies
+$`\varphi (x) \le \max (\varphi (x + w)) (\rho \cdot \sup \varphi)` at every torsion point
+{lean}`x`. -/
 private theorem thetaSize_le_max {e : V ≃L[ℂ] V} (he : ∀ x, e x = F (star c) x)
     {μ : ℂ} (hvμ : v μ = 1) {f : V → ℂ} (hf : f ∈ h.appellHumbertData.thetaSpace)
     (hfμ : h.averagedPullback c e f = μ • f) {g : V} {w : L.torsionPoints} (hg : F c g ∈ L)
@@ -448,10 +470,11 @@ private theorem thetaSize_le_max {e : V ≃L[ℂ] V} (he : ∀ x, e x = F (star 
         exact (v.map_sub _ _).trans (max_le_max le_rfl herror)
 
 omit [FiniteDimensional ℂ V] [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- If `c` is coprime to `star c`, `F c w ∈ L` and `p ^ n • w ∈ L` for a prime `p` with
-`v p < 1`, then `w ≡ F (star c) g` modulo `L` for some `g` with `F c g ∈ L`, such that the
-phases `exp (2πi E (F c z, F c g))`, `z ∈ (star c)⁻¹ L`, are `p ^ n`-th roots of unity and
-hence have `v (ζ - 1)` bounded by a single `ρ < 1`. -/
+/-- If {lean}`c` is coprime to {lean}`star c`, {lean}`F c w ∈ L` and $`p^n \cdot w \in L` for a
+prime {lean}`p` with {lean}`v p < 1`, then $`w \equiv F(\operatorname{star}(c), g)` modulo {lean}`L`
+for some $`g` with $`F c g \in L`, such that the phases $`\exp (2 \pi i E (F c z, F c g))`,
+$`z \in (\operatorname{star}(c))^{-1} L`, are $`p^n`-th roots of unity and hence have
+$`v (\zeta - 1)` bounded by a single $`\rho < 1`. -/
 private theorem exists_sub_map_star_mem_and_valuation_sub_one_le {e : V ≃L[ℂ] V}
     (he : ∀ x, e x = F (star c) x) [Module.Finite ℤ L] (hc : IsCoprime c (star c)) {p n : ℕ}
     (hp : p.Prime) (hvp : v p < 1) {w : V} (hcw : F c w ∈ L) (hpw : p ^ n • w ∈ L) :
@@ -501,13 +524,14 @@ private theorem exists_sub_map_star_mem_and_valuation_sub_one_le {e : V ≃L[ℂ
     (Finset.sup_lt_iff zero_lt_one).mpr fun z _ ↦ hζ z,
     fun z ↦ Finset.le_sup (f := r) (Finset.mem_univ z)⟩
 
-/-- **The constant `1` on the kernel of `c`.** Let `V ⧸ L` be a complex torus with a Hermitian
-action of a commutative ring `R` with involution, let `v` be a valuation of `ℂ`, and let `c ∈ R`
-be coprime to `star c`, with `F (star c)` invertible (represented by `e`). Suppose that the
-averaged pull-back along `c` (`TauCeti.IsHermitianAction.averagedPullback`) acts on theta functions
-as a scalar `μ` with `v μ = 1`. Let `p` be a prime with `v p < 1`, and let `A` be a form such that
-`B - A` has a positive Riemann form. Then every torsion point `w` with `F c w ∈ L` and
-`p ^ n • w ∈ L` has the constant `1` in degree `A`. -/
+/-- *The constant $`1` on the kernel of {lean}`c`.* Let $`V / L` be a complex torus with a Hermitian
+action of a commutative ring {lean}`R` with involution, let {lean}`v` be a valuation of
+$`\mathbb{C}`, and let $`c \in R` be coprime to {lean}`star c`, with {lean}`F (star c)` invertible
+(represented by {lean}`e`). Suppose that the averaged pull-back along {lean}`c`
+({name}`TauCeti.IsHermitianAction.averagedPullback`) acts on theta functions as a scalar {lean}`μ`
+with {lean}`v μ = 1`. Let {lean}`p` be a prime with {lean}`v p < 1`, and let {lean}`A` be a form
+such that $`B - A` has a positive Riemann form. Then every torsion point {lean}`w` with
+{lean}`F c w ∈ L` and $`p^n \cdot w \in L` has the constant $`1` in degree {lean}`A`. -/
 theorem hasShiftBound_one_of_averagedPullback_eq_smul {e : V ≃L[ℂ] V}
     (he : ∀ x, e x = F (star c) x) {μ : ℂ}
     (hμ : ∀ t ∈ h.appellHumbertData.thetaSpace, h.averagedPullback c e t = μ • t)
@@ -535,16 +559,17 @@ section Constant
 variable [FiniteDimensional ℂ V] [DiscreteTopology L] [IsZLattice ℝ L] {v : Valuation ℂ ℝ≥0}
 
 omit [StarRing R] h [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- A multiplication `F c` with a right inverse `e` is injective, as `V` is finite-dimensional. -/
+/-- A multiplication {lean}`F c` with a right inverse {lean}`e` is injective, as {lean}`V` is
+finite-dimensional. -/
 private theorem injective_of_rightInverse {e : V → V} (hce : ∀ x, F c (e x) = x) :
     Injective (F c) :=
   (F c : V →ₗ[ℂ] V).injective_iff_surjective.mpr fun y ↦ ⟨e y, hce y⟩
 
-/-- If arbitrarily close to `0` there are right inverses `e` of multiplications `F c` such that
-the torsion points killed by `F c` modulo `L` have the constant `1` in degree `B + B`, then a
-continuous function vanishing at every torsion point `y` such that `y + y - w` has the constant `1`
-in degree `B + B` vanishes at `0`: it vanishes at the midpoints of `w` and the points of the
-lattices `c⁻¹ L`, which have arbitrarily small mesh. -/
+/-- If arbitrarily close to $`0` there are right inverses $`e` of multiplications $`F c` such that
+the torsion points killed by $`F c` modulo {lean}`L` have the constant $`1` in degree $`B + B`, then
+a continuous function vanishing at every torsion point $`y` such that $`y + y - w` has the constant
+$`1` in degree $`B + B` vanishes at $`0`: it vanishes at the midpoints of {lean}`w` and the points
+of the lattices $`c^{-1} L`, which have arbitrarily small mesh. -/
 private theorem apply_zero_eq_zero_of_vanishes
     (h_frequently : ∃ᶠ e : V →L[ℂ] V in nhds 0, ∃ c : R, (∀ x, F c (e x) = x) ∧
       ∀ y : L.torsionPoints, F c y ∈ L → HasShiftBound L v (B + B) y 1)
@@ -575,9 +600,10 @@ private theorem apply_zero_eq_zero_of_vanishes
   simpa using congrFun hg (-(w : V))
 
 omit [FiniteDimensional ℂ V] [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- For a theta function `f` of degree `B` and any multiplier, and a point `x`, the function
-`y ↦ exp (-B (x, x)) f (x - y) f (x + y)` is a theta function of `2 • D` for the datum `D` of the
-Hermitian action: the multiplier of `f` cancels, and that of `2 • D` is `χ ^ 2 = 1`. -/
+/-- For a theta function {lean}`f` of degree {lean}`B` and any multiplier, and a point {lean}`x`,
+the function $`y \mapsto \exp (-B (x, x)) f (x - y) f (x + y)` is a theta function of $`2 \cdot D`
+for the datum $`D` of the Hermitian action: the multiplier of {lean}`f` cancels, and that of
+$`2 \cdot D` is $`\chi^2 = 1`. -/
 private theorem mem_thetaSpace_two_smul {D' : AppellHumbertData L} (hD' : D'.form = B)
     {f : V → ℂ} (hf : f ∈ D'.thetaSpace) (x : V) :
     (fun y ↦ exp (-B x x) * f (x - y) * f (x + y)) ∈ (2 • h.appellHumbertData).thetaSpace := by
@@ -596,10 +622,10 @@ private theorem mem_thetaSpace_two_smul {D' : AppellHumbertData L} (hD' : D'.for
   simp only [factor_def, hD', form_appellHumbertData, hexp, exp_add, mul_pow, hsq]
   ring
 
-/-- **Some constant exists.** Suppose that arbitrarily close to `0` there are continuous linear maps
-`e` with `F c ∘ e = id` for some `c ∈ R` such that every torsion point `y` with `F c y ∈ L` has the
-constant `1` in degree `B + B`. Then every torsion point `w` has the constant `C` in degree `B` for
-all sufficiently large `C`. -/
+/-- *Some constant exists.* Suppose that arbitrarily close to $`0` there are continuous linear maps
+$`e` with $`F c \circ e = id` for some $`c \in R` such that every torsion point $`y` with
+$`F c y \in L` has the constant $`1` in degree $`B + B`. Then every torsion point {lean}`w` has the
+constant $`C` in degree {lean}`B` for all sufficiently large $`C`. -/
 theorem eventually_hasShiftBound
     (h_frequently : ∃ᶠ e : V →L[ℂ] V in nhds 0, ∃ c : R, (∀ x, F c (e x) = x) ∧
       ∀ y : L.torsionPoints, F c y ∈ L → HasShiftBound L v (B + B) y 1)
@@ -651,8 +677,8 @@ theorem eventually_hasShiftBound
 /-! ### The contraction -/
 
 omit [StarRing R] h [DiscreteTopology L] [IsZLattice ℝ L] in
-/-- If `F c ∘ e = id` and `B - e^* (B + B)` has a positive Riemann form, then
-`c^* (a • B) - (a • B + a • B)` has a positive Riemann form for every `a ≠ 0`. -/
+/-- If {lean}`F c ∘ e = id` and $`B - e^* (B + B)` has a positive Riemann form, then
+$`c^* (a \cdot B) - (a \cdot B + a \cdot B)` has a positive Riemann form for every $`a \ne 0`. -/
 private theorem hasPositiveRiemannForm_pullbackForm_nsmul_sub {e : V →L[ℂ] V}
     (hce : ∀ x, F c (e x) = x)
     (h_pos : (B - (B + B).pullbackForm e).HasPositiveRiemannForm) {a : ℕ} (ha : a ≠ 0) :
@@ -667,13 +693,13 @@ private theorem hasPositiveRiemannForm_pullbackForm_nsmul_sub {e : V →L[ℂ] V
   ext u w
   simp [smul_sub, smul_add]
 
-/-- **The constant `v (#(c⁻¹ L ⧸ L))⁻²` holds everywhere.** Let `F c ∘ e = id`, let the torsion
-points killed by `F c` modulo `L` have the constant `1` in every degree, and let `B - e^* (B + B)`
-have a positive Riemann form. If some constant holds in every case (as given by
-`TauCeti.IsHermitianAction.eventually_hasShiftBound`), then every torsion point has the constant
-`v (#(c⁻¹ L ⧸ L))⁻²` in every degree: by the doubling argument of
-`TauCeti.AppellHumbertData.HasShiftBound.of_doubling` on the points killed by a multiple, together
-with the descent `TauCeti.IsHermitianAction.hasShiftBound_of_map`. -/
+/-- *The constant $`v (\#(c^{-1} L / L))^{-2}` holds everywhere.* Let {lean}`F c ∘ e = id`, let the
+torsion points killed by {lean}`F c` modulo {lean}`L` have the constant $`1` in every degree, and
+let $`B - e^* (B + B)` have a positive Riemann form. If some constant holds in every case (as given
+by {name}`TauCeti.IsHermitianAction.eventually_hasShiftBound`), then every torsion point has the
+constant $`v (\#(c^{-1} L / L))^{-2}` in every degree: by the doubling argument of
+{name}`TauCeti.AppellHumbertData.HasShiftBound.of_doubling` on the points killed by a multiple,
+together with the descent {name}`TauCeti.IsHermitianAction.hasShiftBound_of_map`. -/
 private theorem hasShiftBound_inv_sq
     (h_frequently : ∃ᶠ e : V →L[ℂ] V in nhds 0, ∃ c : R, (∀ x, F c (e x) = x) ∧
       ∀ (A : V →L[ℝ] V →L[ℂ] ℂ) (y : L.torsionPoints), F c y ∈ L → HasShiftBound L v A y 1)
@@ -720,10 +746,11 @@ private theorem hasShiftBound_inv_sq
       (hasPositiveRiemannForm_pullbackForm_nsmul_sub hce h_pos ha)
       (w' := ⟨F c y, hy'⟩) rfl (hD ⟨⟨F c y, hy'⟩, by simpa [Submodule.mem_comap] using hcy⟩)
 
-/-- **The multiplicative norm from small right inverses.** Suppose that arbitrarily close to `0`
-there are continuous linear maps `e` with `F c ∘ e = id` for some `c ∈ R` such that every torsion
-point `y` with `F c y ∈ L` has the constant `1` in every degree. Then `L` has a multiplicative
-theta norm at `v`: for sizes `φ`, `ψ` of any degrees, `sup (φ ψ) = sup φ · sup ψ`. -/
+/-- *The multiplicative norm from small right inverses.* Suppose that arbitrarily close to $`0`
+there are continuous linear maps $`e` with $`F c \circ e = id` for some $`c \in R` such that every
+torsion point $`y` with $`F c y \in L` has the constant $`1` in every degree. Then {lean}`L` has a
+multiplicative theta norm at {lean}`v`: for sizes {lean}`φ`, {lean}`ψ` of any degrees,
+$`\sup(\varphi(\psi)) = \sup \varphi \cdot \sup \psi`. -/
 theorem hasMultiplicativeThetaNorm_of_frequently_hasShiftBound
     (h_frequently : ∃ᶠ e : V →L[ℂ] V in nhds 0, ∃ c : R, (∀ x, F c (e x) = x) ∧
       ∀ (A : V →L[ℝ] V →L[ℂ] ℂ) (y : L.torsionPoints), F c y ∈ L → HasShiftBound L v A y 1) :

@@ -6,60 +6,70 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.CompletelyMonotone.Stieltjes.Bernstein
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complete Bernstein functions and Stieltjes functions
 
 A complete Bernstein function has a representation
 
-`g(t) = a + b t + ∫ x, t / (t + x) ∂μ`,
+$`g(t) = a + b t + \int t / (t + x) \, d\mu(x)`,
 
-where `a, b ≥ 0`, the positive measure `μ` has no atom at zero, and
-`∫ (1 + x)⁻¹ ∂μ < ∞`.  The normalization `μ {0} = 0` stops an atom at zero from making the
-integral term jump — such an atom contributes `1` at every positive parameter and `0` at zero —
-so the integral term vanishes at zero and the representation is the intended continuous extension.
-This file packages that standard representation and proves the first fundamental correspondence:
-`f` is Stieltjes exactly when `t ↦ t f(t)` on `(0, ∞)` has a complete Bernstein extension to
-`[0, ∞)`.
+where $`a, b \ge 0`, the positive measure $`\mu` has no atom at zero, and
+$`\int (1 + x)^{-1} \, d\mu(x) < \infty`. The normalization $`\mu(\{0\}) = 0` stops an atom at zero
+from making the integral term jump — such an atom contributes $`1` at every positive parameter and
+$`0` at zero — so the integral term vanishes at zero and the representation is the intended
+continuous extension. This file packages that standard representation and proves the first
+fundamental correspondence: $`f` is Stieltjes exactly when $`t \mapsto t f(t)` on $`(0, \infty)` has
+a complete Bernstein extension to $`[0, \infty)`.
 
-The predicate defined here *is* the integral representation, that is, the representing clause of
-the cited theorem, and it carries exactly the data `μ, a, b` of `TauCeti.RepresentsStieltjes`.
-The correspondence below is therefore the change of normalization `f ↦ t f(t)` performed on that
-shared data.  The equivalence of the representation with the analytic characterizations of a
-complete Bernstein function — extension to a Pick function on `ℂ ∖ (-∞, 0]`, or operator
-monotonicity — is not formalized here.
+The predicate defined here _is_ the integral representation, that is, the representing clause of the
+cited theorem, and it carries exactly the data $`\mu, a, b` of {name}`TauCeti.RepresentsStieltjes`.
+The correspondence below is therefore the change of normalization $`f \mapsto t f(t)` performed on
+that shared data. The equivalence of the representation with the analytic characterizations of a
+complete Bernstein function — extension to a Pick function on $`\mathbb{C} \setminus (-\infty, 0]`,
+or operator monotonicity — is not formalized here.
 
-The extension is necessary when the Stieltjes representation has a nonzero `a / t` term: its
-value at zero must be `a`, whereas the literal product `0 * f(0)` is zero.  Values of a Stieltjes
-function outside `(0, ∞)` remain irrelevant, and values of a complete Bernstein function outside
-`[0, ∞)` remain irrelevant.
+The extension is necessary when the Stieltjes representation has a nonzero $`a / t` term: its value
+at zero must be $`a`, whereas the literal product $`0 \cdot f(0)` is zero. Values of a Stieltjes
+function outside $`(0, \infty)` remain irrelevant, and values of a complete Bernstein function
+outside $`[0, \infty)` remain irrelevant.
 
 ## Main declarations
 
-* `TauCeti.RepresentsCompleteBernstein`: complete-Bernstein representing data, with the accessors
-  `measure_singleton_zero`, `integrable_weight`, `eq_stieltjesBernsteinTransform`, `apply_zero`
-  and `congr`.
-* `TauCeti.IsCompleteBernsteinFunction`: the representation-based predicate.
-* `TauCeti.representsCompleteBernstein_stieltjesBernsteinTransform` and
-  `TauCeti.isCompleteBernsteinFunction_stieltjesBernsteinTransform`: the transform of normalized
-  representing data carries the representation (integrable weight for the first).
-* `TauCeti.RepresentsCompleteBernstein.add`, `TauCeti.RepresentsCompleteBernstein.smul`,
-  `TauCeti.IsCompleteBernsteinFunction.add` and `TauCeti.IsCompleteBernsteinFunction.smul`:
-  complete Bernstein functions are closed under sums and nonnegative scalar multiples.
-* `TauCeti.IsCompleteBernsteinFunction.isBernsteinFunction`: a complete Bernstein function is a
-  Bernstein function.
-* `TauCeti.RepresentsCompleteBernstein.representsStieltjes_div` and
-  `TauCeti.IsCompleteBernsteinFunction.isStieltjesFunction_div`: dividing a complete Bernstein
-  function by its parameter gives a Stieltjes function.
-* `TauCeti.isStieltjesFunction_iff_exists_isCompleteBernsteinFunction_eqOn_mul`: the
+* {forward}`TauCeti.RepresentsCompleteBernstein`: complete-Bernstein representing data, with the
+  accessors
+  {forward (full := TauCeti.RepresentsCompleteBernstein.measure_singleton_zero)}`measure_singleton_zero`,
+  {forward (full := TauCeti.RepresentsCompleteBernstein.integrable_weight)}`integrable_weight`,
+  {forward (full := TauCeti.RepresentsCompleteBernstein.eq_stieltjesBernsteinTransform)}`eq_stieltjesBernsteinTransform`,
+  {forward (full := TauCeti.RepresentsCompleteBernstein.apply_zero)}`apply_zero` and {name}`congr`.
+* {forward}`TauCeti.IsCompleteBernsteinFunction`: the representation-based predicate.
+* {forward}`TauCeti.representsCompleteBernstein_stieltjesBernsteinTransform` and
+  {forward}`TauCeti.isCompleteBernsteinFunction_stieltjesBernsteinTransform`: the transform of
+  normalized representing data carries the representation (integrable weight for the first).
+* {forward}`TauCeti.RepresentsCompleteBernstein.add`,
+  {forward}`TauCeti.RepresentsCompleteBernstein.smul`,
+  {forward}`TauCeti.IsCompleteBernsteinFunction.add` and
+  {forward}`TauCeti.IsCompleteBernsteinFunction.smul`: complete Bernstein functions are closed under
+  sums and nonnegative scalar multiples.
+* {forward}`TauCeti.IsCompleteBernsteinFunction.isBernsteinFunction`: a complete Bernstein function
+  is a Bernstein function.
+* {forward}`TauCeti.RepresentsCompleteBernstein.representsStieltjes_div` and
+  {forward}`TauCeti.IsCompleteBernsteinFunction.isStieltjesFunction_div`: dividing a complete
+  Bernstein function by its parameter gives a Stieltjes function.
+* {forward}`TauCeti.isStieltjesFunction_iff_exists_isCompleteBernsteinFunction_eqOn_mul`: the
   Stieltjes--complete-Bernstein correspondence.
-* `TauCeti.isCompleteBernsteinFunction_affine`, `TauCeti.isCompleteBernsteinFunction_const`,
-  `TauCeti.isCompleteBernsteinFunction_id` and `TauCeti.isCompleteBernsteinFunction_div_add`:
-  the affine, constant, identity and point-mass witnesses.
+* {forward}`TauCeti.isCompleteBernsteinFunction_affine`,
+  {forward}`TauCeti.isCompleteBernsteinFunction_const`,
+  {forward}`TauCeti.isCompleteBernsteinFunction_id` and
+  {forward}`TauCeti.isCompleteBernsteinFunction_div_add`: the affine, constant, identity and
+  point-mass witnesses.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*,
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_,
   2nd ed., Theorems 6.2 and 7.3.
 -/
 
@@ -72,10 +82,10 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- A measure `μ` and coefficients `a, b ≥ 0` represent a complete Bernstein function when
-`μ` satisfies the standard Stieltjes integrability condition and the function agrees on
-`[0, ∞)` with `a + b t + ∫ x, t / (t + x) ∂μ`.  Requiring `μ {0} = 0` stops an atom at zero from
-making the integral term jump between zero and the positive parameters. -/
+/-- A measure {lean}`μ` and coefficients $`a, b \ge 0` represent a complete Bernstein function when
+{lean}`μ` satisfies the standard Stieltjes integrability condition and the function agrees on
+$`[0, \infty)` with $`a + b t + \int t / (t + x) \, d\mu(x)`. Requiring {lean}`μ {0} = 0` stops an
+atom at zero from making the integral term jump between zero and the positive parameters. -/
 def RepresentsCompleteBernstein (μ : Measure ℝ≥0) (a b : ℝ≥0) (f : ℝ → ℝ) : Prop :=
   μ {0} = 0 ∧ Integrable stieltjesWeight μ ∧
     EqOn f (stieltjesBernsteinTransform μ a b) (Ici 0)
@@ -105,18 +115,18 @@ lemma eq_stieltjesBernsteinTransform (h : RepresentsCompleteBernstein μ a b f)
     {t : ℝ} (ht : 0 ≤ t) : f t = stieltjesBernsteinTransform μ a b t :=
   h.2.2 ht
 
-/-- A represented complete Bernstein function takes the value `a` at zero: the boundary value
-records the coefficient of the `a / t` term of the associated Stieltjes function. -/
+/-- A represented complete Bernstein function takes the value {lean}`a` at zero: the boundary value
+records the coefficient of the $`a / t` term of the associated Stieltjes function. -/
 lemma apply_zero (h : RepresentsCompleteBernstein μ a b f) : f 0 = a := by
   simp [h.eq_stieltjesBernsteinTransform le_rfl]
 
 /-- A complete-Bernstein representation depends only on the represented function's values on
-`[0, ∞)`. -/
+$`[0, \infty)`. -/
 lemma congr (h : RepresentsCompleteBernstein μ a b f) (hgf : EqOn g f (Ici 0)) :
     RepresentsCompleteBernstein μ a b g :=
   ⟨h.measure_singleton_zero, h.integrable_weight, hgf.trans h.2.2⟩
 
-/-- Dividing a complete Bernstein function by its parameter on `(0, ∞)` gives the Stieltjes
+/-- Dividing a complete Bernstein function by its parameter on $`(0, \infty)` gives the Stieltjes
 function with the same representing data. -/
 theorem representsStieltjes_div (h : RepresentsCompleteBernstein μ a b f) :
     RepresentsStieltjes μ a b (fun t => f t / t) := by
@@ -164,7 +174,7 @@ theorem isBernsteinFunction (h : RepresentsCompleteBernstein μ a b f) :
 end RepresentsCompleteBernstein
 
 /-- A real function is a complete Bernstein function if it has the standard Stieltjes-type
-representation on `[0, ∞)`. -/
+representation on $`[0, \infty)`. -/
 def IsCompleteBernsteinFunction (f : ℝ → ℝ) : Prop :=
   ∃ a b : ℝ≥0, ∃ μ : Measure ℝ≥0, RepresentsCompleteBernstein μ a b f
 
@@ -184,7 +194,7 @@ theorem isBernsteinFunction (hf : IsCompleteBernsteinFunction f) : IsBernsteinFu
   obtain ⟨a, b, μ, hμ⟩ := hf
   exact hμ.isBernsteinFunction
 
-/-- The complete Bernstein property depends only on values on `[0, ∞)`. -/
+/-- The complete Bernstein property depends only on values on $`[0, \infty)`. -/
 theorem congr (hf : IsCompleteBernsteinFunction f) (hgf : EqOn g f (Ici 0)) :
     IsCompleteBernsteinFunction g := by
   obtain ⟨a, b, μ, hμ⟩ := hf
@@ -221,8 +231,8 @@ theorem representsCompleteBernstein_stieltjesBernsteinTransform
   ⟨hzero, hμ, fun _ _ => rfl⟩
 
 /-- The Stieltjes--Bernstein transform of normalized measure data is a complete Bernstein function.
-If the weight is not integrable, every transform integral at `t > 0` is `0` by convention, so on
-`[0, ∞)` the transform is the affine function `a + b t`, represented by the zero measure. -/
+If the weight is not integrable, every transform integral at $`t > 0` is $`0` by convention, so on
+$`[0, \infty)` the transform is the affine function $`a + b t`, represented by the zero measure. -/
 theorem isCompleteBernsteinFunction_stieltjesBernsteinTransform
     {μ : Measure ℝ≥0} {a b : ℝ≥0} (hzero : μ {0} = 0) :
     IsCompleteBernsteinFunction (stieltjesBernsteinTransform μ a b) := by
@@ -235,11 +245,11 @@ theorem isCompleteBernsteinFunction_stieltjesBernsteinTransform
       integral_undef fun h => hμ (integrable_stieltjesWeight_of_integrable_div ht h)]
     simp
 
-/-- **Stieltjes--complete-Bernstein correspondence.** A function `f` is Stieltjes exactly when
-its product `t ↦ t * f t` on `(0, ∞)` extends to a complete Bernstein function on `[0, ∞)`.
-The extension's value at zero records the coefficient of the possible `t⁻¹` singularity.  Both
-sides are the same representing data `μ, a, b`, so the content is the change of normalization
-`f ↦ t f(t)` and the continuous extension of the product across zero. -/
+/-- *Stieltjes--complete-Bernstein correspondence.* A function {lean}`f` is Stieltjes exactly when
+its product {lean}`fun t : ℝ => t * f t` on $`(0, \infty)` extends to a complete Bernstein function
+on $`[0, \infty)`. The extension's value at zero records the coefficient of the possible $`t^{-1}`
+singularity. Both sides are the same representing data $`\mu, a, b`, so the content is the change of
+normalization $`f \mapsto t f(t)` and the continuous extension of the product across zero. -/
 theorem isStieltjesFunction_iff_exists_isCompleteBernsteinFunction_eqOn_mul
     {f : ℝ → ℝ} :
     IsStieltjesFunction f ↔
@@ -277,8 +287,8 @@ theorem isCompleteBernsteinFunction_const {c : ℝ} (hc : 0 ≤ c) :
 theorem isCompleteBernsteinFunction_id : IsCompleteBernsteinFunction (fun t : ℝ => t) :=
   (isCompleteBernsteinFunction_affine le_rfl zero_le_one).congr fun t _ => by simp
 
-/-- For `x > 0`, the basic function `t ↦ t / (t + x)` is complete Bernstein, represented by
-the unit point mass at `x`. -/
+/-- For $`x > 0`, the basic function $`t \mapsto t / (t + x)` is complete Bernstein, represented by
+the unit point mass at {lean}`x`. -/
 theorem isCompleteBernsteinFunction_div_add {x : ℝ} (hx : 0 < x) :
     IsCompleteBernsteinFunction (fun t : ℝ => t / (t + x)) := by
   let xₙ := x.toNNReal

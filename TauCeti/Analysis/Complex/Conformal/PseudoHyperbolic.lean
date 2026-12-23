@@ -7,40 +7,44 @@ module
 
 public import Mathlib.Analysis.Complex.UnitDisc.Basic
 public import TauCeti.Analysis.Complex.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pseudo-hyperbolic expression on the unit disc
 
-This file records the scalar pseudo-hyperbolic expression `‖(z - w) / (1 - conj w * z)‖`, on
-which the Schwarz--Pick lemma and the hyperbolic distance on the disc are built.  The main API
-proves that the denominator is nonzero on the open unit disc — hence of positive norm
-(`TauCeti.norm_one_sub_conj_mul_pos_of_norm_le_one_of_norm_lt_one`), a positivity side condition
-used when manipulating inequalities involving that denominator — that the hyperbolic defect
-`1 - ‖z‖ ^ 2` is positive there (`TauCeti.one_sub_sq_norm_pos_of_norm_lt_one`) and equals
-`1 - z * conj z` (`TauCeti.one_sub_mul_conj_eq_ofReal`), that the Moebius map
-`z ↦ (z - w) / (1 - conj w * z)` moves `z` by at most `‖z‖ (1 + ‖w‖)` away from its value at `0`
-(`TauCeti.norm_div_one_sub_conj_mul_add_le`), that `z ↦ z * g z` maps the disc into
-itself when `g` maps it into the closed disc
-(`TauCeti.mapsTo_ball_id_mul_of_mapsTo_closedBall`), that the
-expression is symmetric, that it is strictly less than one for two points of the unit disc —
-hence lies in `Ioo (-1) 1`
-(`TauCeti.pseudoHyperbolicExpr_mem_Ioo_of_norm_lt_one`), the interval on which `Real.artanh` is a
-bijection onto `ℝ` — and that it is jointly continuous there
-(`TauCeti.continuousOn_pseudoHyperbolicExpr`).
-The Poincaré defect identity `TauCeti.norm_sq_one_sub_conj_mul_sub_norm_sq_sub` compares the
-numerator and the denominator, and yields
-`TauCeti.norm_sub_eq_of_pseudoHyperbolicExpr_eq`: between points of prescribed norms, the
-pseudo-hyperbolic expression determines the Euclidean distance. It also gives the
-**pseudo-hyperbolic identity**
-`1 - p(z, w)² = (1 - |z|²)(1 - |w|²) / |1 - conj w z|²`
-(`TauCeti.one_sub_pseudoHyperbolicExpr_sq_of_den_ne_zero`), assuming only that the denominator is
-nonzero, with no assumption that `z`, `w` lie in the disc.
+This file records the scalar pseudo-hyperbolic expression
+$`\left\|\frac{z - w}{1 - \operatorname{conj}(w) z}\right\|`, on which the Schwarz--Pick lemma and
+the hyperbolic distance on the disc are built. The main API proves that the denominator is nonzero
+on the open unit disc — hence of positive norm
+({forward}`TauCeti.norm_one_sub_conj_mul_pos_of_norm_le_one_of_norm_lt_one`), a positivity side
+condition used when manipulating inequalities involving that denominator — that the hyperbolic
+defect $`1 - \|z\|^2` is positive there ({forward}`TauCeti.one_sub_sq_norm_pos_of_norm_lt_one`) and
+equals $`1 - z \cdot \operatorname{conj}(z)` ({forward}`TauCeti.one_sub_mul_conj_eq_ofReal`), that
+the Moebius map $`z \mapsto \frac{z - w}{1 - \operatorname{conj}(w) z}` moves $`z` by at most
+$`\|z\| (1 + \|w\|)` away from its value at $`0`
+({forward}`TauCeti.norm_div_one_sub_conj_mul_add_le`), that $`z \mapsto z \cdot g(z)` maps the disc
+into itself when $`g` maps it into the closed disc
+({forward}`TauCeti.mapsTo_ball_id_mul_of_mapsTo_closedBall`), that the expression is symmetric, that
+it is strictly less than one for two points of the unit disc — hence lies in
+{lean}`Set.Ioo (-1 : ℝ) 1` ({forward}`TauCeti.pseudoHyperbolicExpr_mem_Ioo_of_norm_lt_one`), the
+interval on which {name (scope := "Mathlib.Analysis.SpecialFunctions.Artanh")}`Real.artanh` is a
+bijection onto $`\mathbb{R}` — and that it is jointly continuous there
+({forward}`TauCeti.continuousOn_pseudoHyperbolicExpr`). The Poincaré defect identity
+{forward}`TauCeti.norm_sq_one_sub_conj_mul_sub_norm_sq_sub` compares the numerator and the
+denominator, and yields {forward}`TauCeti.norm_sub_eq_of_pseudoHyperbolicExpr_eq`: between points of
+prescribed norms, the pseudo-hyperbolic expression determines the Euclidean distance. It also gives
+the *pseudo-hyperbolic identity*
+$`1 - p(z, w)^2 = \frac{(1 - |z|^2)(1 - |w|^2)}{|1 - \operatorname{conj}(w) z|^2}`
+({forward}`TauCeti.one_sub_pseudoHyperbolicExpr_sq_of_den_ne_zero`), assuming only that the
+denominator is nonzero, with no assumption that $`z`, $`w` lie in the disc.
 
 ## References
 
 * The Riemann mapping theorem development of leanprover-community/mathlib4#33505, and the parts
-  of it already in Mathlib: `Mathlib/Analysis/Complex/RiemannMapping.lean` and
-  `Mathlib/Analysis/Complex/BranchLogRoot.lean`.
+  of it already in Mathlib: {module -checked}`Mathlib.Analysis.Complex.RiemannMapping` and
+  {module -checked}`Mathlib.Analysis.Complex.BranchLogRoot`.
 -/
 
 public section
@@ -50,7 +54,7 @@ namespace TauCeti
 open Complex Metric Set
 open scoped ComplexConjugate
 
-/-- The pseudo-hyperbolic expression on `ℂ`, written as a total real-valued function.
+/-- The pseudo-hyperbolic expression on $`\mathbb{C}`, written as a total real-valued function.
 
 On the open unit disc this is the pseudo-hyperbolic expression.  Outside the disc the same
 formula is still meaningful as a total expression in Lean, with division by zero evaluating
@@ -66,7 +70,7 @@ lemma pseudoHyperbolicExpr_def (z w : ℂ) :
   by rfl
 
 /-- The pseudo-hyperbolic expression as a quotient of two real norms, the form in which it is
-compared with the Euclidean distance `‖z - w‖`. -/
+compared with the Euclidean distance $`\|z - w\|`. -/
 lemma pseudoHyperbolicExpr_eq_norm_div_norm (z w : ℂ) :
     pseudoHyperbolicExpr z w = ‖z - w‖ / ‖1 - (starRingEnd ℂ) w * z‖ := by
   rw [pseudoHyperbolicExpr_def, norm_div]
@@ -87,7 +91,7 @@ lemma pseudoHyperbolicExpr_comm (z w : ℂ) :
   rw [pseudoHyperbolicExpr_eq_norm_div_norm, pseudoHyperbolicExpr_eq_norm_div_norm, norm_sub_rev,
     norm_one_sub_conj_mul_comm]
 
-/-- **Conjugation invariance.** Conjugating both arguments leaves the pseudo-hyperbolic
+/-- *Conjugation invariance.* Conjugating both arguments leaves the pseudo-hyperbolic
 expression unchanged: conjugation is the orientation-reversing symmetry of the disc. -/
 @[simp]
 lemma pseudoHyperbolicExpr_conj (z w : ℂ) :
@@ -106,9 +110,9 @@ lemma pseudoHyperbolicExpr_zero_right (z : ℂ) : pseudoHyperbolicExpr z 0 = ‖
 lemma pseudoHyperbolicExpr_zero_left (w : ℂ) : pseudoHyperbolicExpr 0 w = ‖w‖ := by
   simp [pseudoHyperbolicExpr]
 
-/-- **Rotation invariance.** Multiplying both arguments by a unit-modulus constant leaves the
+/-- *Rotation invariance.* Multiplying both arguments by a unit-modulus constant leaves the
 pseudo-hyperbolic expression unchanged.  This is a purely algebraic identity valid for all
-`z`, `w`; it is the rotation half of the disc-automorphism group. -/
+{lean}`z`, {lean}`w`; it is the rotation half of the disc-automorphism group. -/
 @[simp]
 lemma pseudoHyperbolicExpr_const_mul {c : ℂ} (hc : ‖c‖ = 1) (z w : ℂ) :
     pseudoHyperbolicExpr (c * z) (c * w) = pseudoHyperbolicExpr z w := by
@@ -125,8 +129,8 @@ lemma pseudoHyperbolicExpr_eq_zero_iff_of_den_ne_zero {z w : ℂ}
     pseudoHyperbolicExpr z w = 0 ↔ z = w := by
   rw [pseudoHyperbolicExpr_def, norm_eq_zero, div_eq_zero_iff, or_iff_left hden, sub_eq_zero]
 
-/-- The denominator in the pseudo-hyperbolic expression is nonzero when `z` lies in the closed
-unit disc and `w` in the open unit disc. -/
+/-- The denominator in the pseudo-hyperbolic expression is nonzero when {lean}`z` lies in the closed
+unit disc and {lean}`w` in the open unit disc. -/
 lemma one_sub_conj_mul_ne_zero_of_norm_le_one_of_norm_lt_one {z w : ℂ}
     (hz : ‖z‖ ≤ 1) (hw : ‖w‖ < 1) :
     1 - (starRingEnd ℂ) w * z ≠ 0 :=
@@ -157,18 +161,18 @@ lemma one_sub_conj_mul_ne_zero_unitDisc (z w : Complex.UnitDisc) :
     1 - (starRingEnd ℂ) (w : ℂ) * (z : ℂ) ≠ 0 :=
   one_sub_conj_mul_ne_zero_of_norm_le_one_of_norm_lt_one z.norm_lt_one.le w.norm_lt_one
 
-/-- On the open unit disc, the hyperbolic defect `1 - ‖z‖ ^ 2` is positive. -/
+/-- On the open unit disc, the hyperbolic defect $`1 - \|z\|^2` is positive. -/
 lemma one_sub_sq_norm_pos_of_norm_lt_one {z : ℂ} (hz : ‖z‖ < 1) : 0 < 1 - ‖z‖ ^ 2 :=
   sub_pos.2 (pow_lt_one₀ (norm_nonneg z) hz two_ne_zero)
 
-/-- For a complex number `a`, `1 - a * conj a` is the real number `1 - ‖a‖ ^ 2`. -/
+/-- For a complex number {lean}`a`, {lean}`1 - a * conj a` is the real number $`1 - \|a\|^2`. -/
 lemma one_sub_mul_conj_eq_ofReal (a : ℂ) : 1 - a * conj a = ((1 - ‖a‖ ^ 2 : ℝ) : ℂ) := by
   rw [Complex.mul_conj, Complex.normSq_eq_norm_sq]
   push_cast
   ring
 
-/-- If `g` maps the open unit disc into the closed unit disc, then `z ↦ z * g z` maps the open
-unit disc into itself. -/
+/-- If {lean}`g` maps the open unit disc into the closed unit disc, then $`z \mapsto z \cdot g(z)`
+maps the open unit disc into itself. -/
 lemma mapsTo_ball_id_mul_of_mapsTo_closedBall {g : ℂ → ℂ}
     (hg : MapsTo g (ball 0 1) (closedBall 0 1)) :
     MapsTo (fun z ↦ z * g z) (ball 0 1) (ball 0 1) := by
@@ -178,8 +182,8 @@ lemma mapsTo_ball_id_mul_of_mapsTo_closedBall {g : ℂ → ℂ}
   rw [mem_ball_zero_iff, norm_mul]
   exact (mul_le_of_le_one_right (norm_nonneg z) h₂).trans_lt h₁
 
-/-- When `z` lies in the closed unit disc and `w` in the open unit disc, the denominator in the
-pseudo-hyperbolic expression has positive norm. This is a positivity side condition used when
+/-- When {lean}`z` lies in the closed unit disc and {lean}`w` in the open unit disc, the denominator
+in the pseudo-hyperbolic expression has positive norm. This is a positivity side condition used when
 manipulating inequalities involving this denominator. -/
 lemma norm_one_sub_conj_mul_pos_of_norm_le_one_of_norm_lt_one {z w : ℂ}
     (hz : ‖z‖ ≤ 1) (hw : ‖w‖ < 1) :
@@ -187,15 +191,15 @@ lemma norm_one_sub_conj_mul_pos_of_norm_le_one_of_norm_lt_one {z w : ℂ}
   norm_pos_iff.mpr (one_sub_conj_mul_ne_zero_of_norm_le_one_of_norm_lt_one hz hw)
 
 /-- For a point of norm at most one, the denominator of the Moebius factor evaluated at the
-factor's own center has norm `1 - ‖w‖ ^ 2`. -/
+factor's own center has norm $`1 - \|w\|^2`. -/
 lemma norm_one_sub_conj_mul_self_of_norm_le_one {w : ℂ} (hw : ‖w‖ ≤ 1) :
     ‖(1 : ℂ) - (starRingEnd ℂ) w * w‖ = 1 - ‖w‖ ^ 2 := by
   rw [Complex.conj_mul']
   exact_mod_cast Complex.norm_of_nonneg (sub_nonneg.2 (pow_le_one₀ (norm_nonneg w) hw))
 
-/-- The Moebius map `z ↦ (z - w) / (1 - conj w * z)` of a point `w` of the closed unit disc
-moves a point `z` of the closed unit disc by at most `‖z‖ (1 + ‖w‖)` away from its value `-w`
-at `0`. -/
+/-- The Moebius map $`z \mapsto \frac{z - w}{1 - \operatorname{conj}(w) z}` of a point {lean}`w` of
+the closed unit disc moves a point {lean}`z` of the closed unit disc by at most $`\|z\| (1 + \|w\|)`
+away from its value $`-w` at $`0`. -/
 lemma norm_div_one_sub_conj_mul_add_le {z w : ℂ} (hz : ‖z‖ ≤ 1) (hw : ‖w‖ ≤ 1) :
     ‖(z - w) / (1 - (starRingEnd ℂ) w * z) + w‖ ≤ ‖z‖ * (1 + ‖w‖) := by
   by_cases hD0 : 1 - (starRingEnd ℂ) w * z = 0
@@ -219,8 +223,8 @@ lemma norm_div_one_sub_conj_mul_add_le {z w : ℂ} (hz : ‖z‖ ≤ 1) (hw : �
   calc ‖z‖ * (1 - ‖w‖ ^ 2) = ‖z‖ * (1 + ‖w‖) * (1 - ‖w‖) := by ring
     _ ≤ ‖z‖ * (1 + ‖w‖) * ‖1 - (starRingEnd ℂ) w * z‖ := by gcongr
 
-/-- For `z` in the closed unit disc and `w` in the open unit disc, zero pseudo-hyperbolic
-expression characterizes equality. -/
+/-- For {lean}`z` in the closed unit disc and {lean}`w` in the open unit disc, zero
+pseudo-hyperbolic expression characterizes equality. -/
 lemma pseudoHyperbolicExpr_eq_zero_iff_of_norm_le_one_of_norm_lt_one {z w : ℂ}
     (hz : ‖z‖ ≤ 1) (hw : ‖w‖ < 1) :
     pseudoHyperbolicExpr z w = 0 ↔ z = w :=
@@ -241,9 +245,9 @@ lemma pseudoHyperbolicExpr_eq_zero_iff_unitDisc (z w : Complex.UnitDisc) :
   rw [pseudoHyperbolicExpr_eq_zero_iff_of_norm_le_one_of_norm_lt_one z.norm_lt_one.le
     w.norm_lt_one, Complex.UnitDisc.coe_inj]
 
-/-- **Poincaré defect identity (norm form).** The difference of the squared norms of the Moebius
+/-- *Poincaré defect identity (norm form).* The difference of the squared norms of the Moebius
 denominator and numerator factors is the product of the two hyperbolic defects:
-`‖1 - conj w * z‖ ^ 2 - ‖z - w‖ ^ 2 = (1 - ‖z‖ ^ 2) * (1 - ‖w‖ ^ 2)`. -/
+{lean}`‖1 - conj w * z‖ ^ 2 - ‖z - w‖ ^ 2 = (1 - ‖z‖ ^ 2) * (1 - ‖w‖ ^ 2)`. -/
 lemma norm_sq_one_sub_conj_mul_sub_norm_sq_sub (z w : ℂ) :
     ‖(1 : ℂ) - (starRingEnd ℂ) w * z‖ ^ 2 - ‖z - w‖ ^ 2 = (1 - ‖z‖ ^ 2) * (1 - ‖w‖ ^ 2) := by
   simp only [← Complex.normSq_eq_norm_sq, Complex.normSq_apply, Complex.sub_re, Complex.sub_im,
@@ -251,8 +255,8 @@ lemma norm_sq_one_sub_conj_mul_sub_norm_sq_sub (z w : ℂ) :
     Complex.one_im]
   ring
 
-/-- **The pseudo-hyperbolic identity.** If the denominator `1 - conj w * z` is nonzero, then
-`1 - pseudoHyperbolicExpr z w ^ 2 = (1 - ‖z‖ ^ 2) * (1 - ‖w‖ ^ 2) / ‖1 - conj w * z‖ ^ 2`. The
+/-- *The pseudo-hyperbolic identity.* If the denominator {lean}`1 - conj w * z` is nonzero, then
+{lean}`1 - pseudoHyperbolicExpr z w ^ 2 = (1 - ‖z‖ ^ 2) * (1 - ‖w‖ ^ 2) / ‖1 - conj w * z‖ ^ 2`. The
 points need not lie in the unit disc. -/
 theorem one_sub_pseudoHyperbolicExpr_sq_of_den_ne_zero {z w : ℂ}
     (hd : 1 - (starRingEnd ℂ) w * z ≠ 0) :
@@ -265,8 +269,8 @@ theorem one_sub_pseudoHyperbolicExpr_sq_of_den_ne_zero {z w : ℂ}
   field_simp
   linear_combination hid
 
-/-- **Equal norms plus equal pseudo-hyperbolic expression force equal distance.** For four points
-of the open unit disc with `‖z'‖ = ‖z‖` and `‖w'‖ = ‖w‖`, the pseudo-hyperbolic expression
+/-- *Equal norms plus equal pseudo-hyperbolic expression force equal distance.* For four points
+of the open unit disc with $`\|z'\| = \|z\|` and $`\|w'\| = \|w\|`, the pseudo-hyperbolic expression
 determines the Euclidean distance. -/
 lemma norm_sub_eq_of_pseudoHyperbolicExpr_eq {z w z' w' : ℂ}
     (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) (hnz : ‖z'‖ = ‖z‖) (hnw : ‖w'‖ = ‖w‖)
@@ -323,8 +327,12 @@ lemma pseudoHyperbolicExpr_lt_one_unitDisc (z w : Complex.UnitDisc) :
   pseudoHyperbolicExpr_lt_one_of_norm_lt_one z.norm_lt_one w.norm_lt_one
 
 /-- The pseudo-hyperbolic expression of two points of norm less than one lies in the interval
-`Ioo (-1) 1` on which `Real.artanh` is a strictly monotone bijection onto `ℝ`. This is the side
-condition of the `Real.artanh` lemmas applied to it to define the hyperbolic distance. -/
+{lean}`Ioo (-1) 1` on which
+{name (scope := "Mathlib.Analysis.SpecialFunctions.Artanh")}`Real.artanh` is a strictly monotone
+bijection onto $`\mathbb{R}`. This is the side condition of the
+{name (scope := "Mathlib.Analysis.SpecialFunctions.Artanh")}`Real.artanh` lemmas applied to it to
+define the hyperbolic distance.
+-/
 lemma pseudoHyperbolicExpr_mem_Ioo_of_norm_lt_one {z w : ℂ} (hz : ‖z‖ < 1) (hw : ‖w‖ < 1) :
     pseudoHyperbolicExpr z w ∈ Ioo (-1 : ℝ) 1 :=
   ⟨neg_one_lt_zero.trans_le (pseudoHyperbolicExpr_nonneg z w),

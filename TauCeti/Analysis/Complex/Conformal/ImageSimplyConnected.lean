@@ -7,39 +7,44 @@ module
 
 public import Mathlib.Analysis.Complex.OpenMapping
 public import Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Images of open simply connected sets under injective holomorphic maps
 
-A holomorphic map that is injective on an open set `Ω ⊆ ℂ` carries `Ω` to an open set, and carries
-a simply connected `Ω` to a simply connected set. Openness is used by the Riemann mapping theorem
-(in the Koebe square-root step); the transport of simple connectivity is a standalone topological
-fact, which that proof does not need, since it carries holomorphic square roots across such a map
-instead (`TauCeti.HasHolomorphicSquareRoots.image`).
+A holomorphic map that is injective on an open set $`\Omega \subseteq \mathbb{C}` carries $`\Omega`
+to an open set, and carries a simply connected $`\Omega` to a simply connected set. Openness is used
+by the Riemann mapping theorem (in the Koebe square-root step); the transport of simple connectivity
+is a standalone topological fact, which that proof does not need, since it carries holomorphic
+square roots across such a map instead
+({name (scope := "TauCeti.Analysis.Complex.Conformal.SquareRoots")}`TauCeti.HasHolomorphicSquareRoots.image`).
 
 ## The argument
 
 Openness is the local open mapping theorem
-(`AnalyticAt.eventually_constant_or_nhds_le_map_nhds`), so it needs no connectivity hypothesis on
-`Ω`: at each point of `Ω` the map `g` is analytic, and it is not locally constant there because it
-is injective and `ℂ` has no isolated points.
+({name}`AnalyticAt.eventually_constant_or_nhds_le_map_nhds`), so it needs no connectivity hypothesis
+on $`\Omega`: at each point of $`\Omega` the map $`g` is analytic, and it is not locally constant
+there because it is injective and $`\mathbb{C}` has no isolated points.
 
-Simple connectivity is then purely topological, and Mathlib supplies it: injectivity, continuity
-and openness make `Ω.domRestrict g` an open embedding, hence a homeomorphism onto its range
-`g '' Ω`, and simple connectivity is invariant under homotopy equivalence. Holomorphy enters *only*
-through the open mapping theorem; there is no separate homotopy argument here.
+Simple connectivity is then purely topological, and Mathlib supplies it: injectivity, continuity and
+openness make the restriction $`g|_{\Omega} : \Omega \to \mathbb{C}` an open embedding, hence a
+homeomorphism onto its range $`g '' \Omega`, and simple connectivity is invariant under homotopy
+equivalence. Holomorphy enters _only_ through the open mapping theorem; there is no separate
+homotopy argument here.
 
 ## Main statements
 
-* `TauCeti.isOpen_image_of_differentiableOn_of_injOn` — the image of an open set is open.
-* `TauCeti.isOpenEmbedding_domRestrict_of_differentiableOn_of_injOn` — restricted to its open
-  domain, the map is an open embedding into `ℂ`.
-* `TauCeti.isSimplyConnected_image_of_differentiableOn_of_injOn` — the image of an open simply
-  connected set is simply connected.
+* {forward}`TauCeti.isOpen_image_of_differentiableOn_of_injOn` — the image of an open set is open.
+* {forward}`TauCeti.isOpenEmbedding_domRestrict_of_differentiableOn_of_injOn` — restricted to its
+  open domain, the map is an open embedding into $`\mathbb{C}`.
+* {forward}`TauCeti.isSimplyConnected_image_of_differentiableOn_of_injOn` — the image of an open
+  simply connected set is simply connected.
 
 ## References
 
-* L. Ahlfors, *Complex Analysis*, Ch. 4 §3.4 (the open mapping theorem).
+* L. Ahlfors, _Complex Analysis_, Ch. 4 §3.4 (the open mapping theorem).
 -/
 
 public section
@@ -50,8 +55,8 @@ open Complex Set Filter Topology
 
 variable {Ω : Set ℂ} {g : ℂ → ℂ}
 
-/-- **The image of an open set under an injective holomorphic map is open.** No connectivity
-hypothesis on `Ω` is needed. -/
+/-- *The image of an open set under an injective holomorphic map is open.* No connectivity
+hypothesis on {lean}`Ω` is needed. -/
 theorem isOpen_image_of_differentiableOn_of_injOn (hΩo : IsOpen Ω)
     (hgd : DifferentiableOn ℂ g Ω) (hgi : InjOn g Ω) : IsOpen (g '' Ω) := by
   refine isOpen_iff_mem_nhds.mpr ?_
@@ -64,7 +69,8 @@ theorem isOpen_image_of_differentiableOn_of_injOn (hΩo : IsOpen Ω)
     exact absurd (hgi hw hz hgw) hwz
   · exact hle (image_mem_map hΩz)
 
-/-- Restricted to its open domain, an injective holomorphic map is an open embedding into `ℂ`. -/
+/-- Restricted to its open domain, an injective holomorphic map is an open embedding into
+$`\mathbb{C}`. -/
 theorem isOpenEmbedding_domRestrict_of_differentiableOn_of_injOn (hΩo : IsOpen Ω)
     (hgd : DifferentiableOn ℂ g Ω) (hgi : InjOn g Ω) : IsOpenEmbedding (Ω.domRestrict g) := by
   refine .of_continuous_injective_isOpenMap
@@ -75,7 +81,7 @@ theorem isOpenEmbedding_domRestrict_of_differentiableOn_of_injOn (hΩo : IsOpen 
   exact isOpen_image_of_differentiableOn_of_injOn (hW.inter hΩo) (hgd.mono inter_subset_right)
     (hgi.mono inter_subset_right)
 
-/-- **Injective holomorphic maps preserve simple connectivity.** The image of an open simply
+/-- *Injective holomorphic maps preserve simple connectivity.* The image of an open simply
 connected set under a holomorphic map injective on it is again simply connected. -/
 theorem isSimplyConnected_image_of_differentiableOn_of_injOn (hΩo : IsOpen Ω)
     (hΩc : IsSimplyConnected Ω) (hgd : DifferentiableOn ℂ g Ω) (hgi : InjOn g Ω) :

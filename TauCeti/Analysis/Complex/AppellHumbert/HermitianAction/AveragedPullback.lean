@@ -7,32 +7,53 @@ module
 
 public import TauCeti.Analysis.Complex.AppellHumbert.HermitianAction
 import TauCeti.Analysis.Complex.AppellHumbert.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Averaged pull-backs along multiplications on a Hermitian torus
 
-For a commutative Hermitian action `h : TauCeti.IsHermitianAction L F B β` on `V`, write
-`D := h.appellHumbertData` and `N_x := D.normalizedTranslate (F β) x`. Given `c ∈ R` and a
-continuous linear equivalence `e : V ≃L[ℂ] V` representing `F (star c)`, the **averaged pull-back**
-`TauCeti.IsHermitianAction.averagedPullback` sends
-`t ↦ ∑ᶠ z : (star c)⁻¹ L ⧸ L, N_{F (star c) z.out} (t ∘ F c ∘ e⁻¹)`. It preserves `D.thetaSpace`
-(`averagedPullback_mem_thetaSpace`) and, when `F c` and `F (star c)` act trivially on `L^⊥ ⧸ L`,
-commutes with `N_a` for `a ∈ L^⊥` (`averagedPullback_normalizedTranslate_of_mem_dualSubmodule`),
-so Schur's lemma (`IsPositive.exists_eq_smul_one_of_commute`) forces it to act as a scalar on
-`D.thetaSpace` (`exists_averagedPullback_eq_smul`). Translates by `F (star c) w` of an averaged
-pull-back are computed term by term (`normalizedTranslate_averagedPullback`), and a scalar averaged
-pull-back satisfies the difference identity
-`mul_normalizedTranslate_eq_mul_normalizedTranslate_sub_sum`.
+For a commutative Hermitian action $`h`, a {name}`TauCeti.IsHermitianAction` for $`L`, $`F`, $`B`
+and $`\beta`, on $`V`, write $`D` for {name}`TauCeti.IsHermitianAction.appellHumbertData` of $`h`
+and $`N_x := \operatorname{normalizedTranslate}_D(F(\beta), x)`. Given $`c \in R` and a continuous
+linear equivalence $`e` of $`V` onto itself over $`\mathbb{C}` representing
+$`F(\operatorname{star}(c))`, the *averaged pull-back*
+{forward}`TauCeti.IsHermitianAction.averagedPullback` sends
+$`t \mapsto \sum_{z \in (\operatorname{star}(c))^{-1} L / L} N_{F(\operatorname{star}(c), \operatorname{out}(z))}(t \circ F(c) \circ e^{-1})`.
+It preserves {name}`TauCeti.AppellHumbertData.thetaSpace` of $`D`
+({forward (full := TauCeti.IsHermitianAction.averagedPullback_mem_thetaSpace)}`averagedPullback_mem_thetaSpace`)
+and, when $`F(c)` and $`F(\operatorname{star}(c))` act trivially on $`L^\perp / L`, commutes with
+$`N_a` for $`a \in L^\perp`
+({forward (full := TauCeti.IsHermitianAction.averagedPullback_normalizedTranslate_of_mem_dualSubmodule)}`averagedPullback_normalizedTranslate_of_mem_dualSubmodule`),
+so Schur's lemma
+({name (full := TauCeti.AppellHumbertData.IsPositive.exists_eq_smul_one_of_commute)}`IsPositive.exists_eq_smul_one_of_commute`)
+forces it to act as a scalar on {name}`TauCeti.AppellHumbertData.thetaSpace` of $`D`
+({forward (full := TauCeti.IsHermitianAction.exists_averagedPullback_eq_smul)}`exists_averagedPullback_eq_smul`).
+Translates by $`F(\operatorname{star}(c), w)` of an averaged pull-back are computed term by term
+({forward (full := TauCeti.IsHermitianAction.normalizedTranslate_averagedPullback)}`normalizedTranslate_averagedPullback`),
+and a scalar averaged pull-back satisfies the difference identity
+{forward (full := TauCeti.IsHermitianAction.mul_normalizedTranslate_eq_mul_normalizedTranslate_sub_sum)}`mul_normalizedTranslate_eq_mul_normalizedTranslate_sub_sum`.
 
 ## Provenance
 
-Adapted from `New.ThetaTori.IsHermitianAction.averagedPullback`,
-`averagedPullback_mem_thetaSpace`, `averagedPullback_normShift_of_mem_dualLattice`, and
-`exists_averagedPullback_eq_smul` in `grh/src/Lib/Shimura/GoodReduction/MultiplicativeNorm.lean` of
-grh-lean (https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026
-Anthropic, PBC), parameterized by an explicit equivalence `e : V ≃L[ℂ] V` for `F (star c)`.
-`mul_normalizedTranslate_eq_mul_normalizedTranslate_sub_sum` is adapted from
-`New.ThetaTori.IsHermitianAction.mul_normShift_eq_mul_normShift_sub_sum` in the same file.
+Adapted from the source's averaged pull-back definition (in New.ThetaTori.IsHermitianAction),
+{forward (full := TauCeti.IsHermitianAction.averagedPullback_mem_thetaSpace)}`averagedPullback_mem_thetaSpace`,
+the source's lemma that the averaged pull-back commutes with normShift by elements of the dual
+lattice, and
+{forward (full := TauCeti.IsHermitianAction.exists_averagedPullback_eq_smul)}`exists_averagedPullback_eq_smul`
+in [grh/src/Lib/Shimura/GoodReduction/MultiplicativeNorm.lean][MultiplicativeNorm] of grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC), parameterized by an explicit equivalence $`e` of $`V` onto itself over
+$`\mathbb{C}` for $`F(\operatorname{star}(c))`.
+{forward (full := TauCeti.IsHermitianAction.mul_normalizedTranslate_eq_mul_normalizedTranslate_sub_sum)}`mul_normalizedTranslate_eq_mul_normalizedTranslate_sub_sum`
+is adapted from
+[New.ThetaTori.IsHermitianAction.mul_normShift_eq_mul_normShift_sub_sum][MultiplicativeNorm-467]
+in the same file.
+
+[MultiplicativeNorm]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/GoodReduction/MultiplicativeNorm.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[MultiplicativeNorm-467]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Shimura/GoodReduction/MultiplicativeNorm.lean#L467
 -/
 
 public section
@@ -52,14 +73,17 @@ include h
 
 local notation "N" => h.appellHumbertData.normalizedTranslate (F β)
 
-/-- The **averaged pull-back** along `c` and `e` (representing `F (star c)`): the linear operator
-sending `t : V → ℂ` to `∑ᶠ z : (star c)⁻¹ L ⧸ L, N_{F (star c) z.out} (t ∘ F c ∘ e⁻¹)`. -/
+/-- The *averaged pull-back* along {lean}`c` and {lean}`e` (representing {lean}`F (star c)`): the
+linear operator sending $`t : V \to \mathbb{C}` to
+$`\sum_{z \in (\operatorname{star}(c))^{-1} L / L} N_{F(\operatorname{star}(c), \operatorname{out}(z))}(t \circ F(c) \circ e^{-1})`.
+-/
 def averagedPullback (c : R) (e : V ≃L[ℂ] V) : (V → ℂ) →ₗ[ℂ] V → ℂ :=
   (∑ᶠ z : ZLattice.comap ℂ L (F (star c) : V →ₗ[ℂ] V) ⧸
       L.submoduleOf (ZLattice.comap ℂ L (F (star c) : V →ₗ[ℂ] V)),
     N (F (star c) z.out)) ∘ₗ LinearMap.funLeft ℂ ℂ (F c ∘ e.symm)
 
-/-- Entry formula for `averagedPullback` when `(star c)⁻¹ L ⧸ L` is finite. -/
+/-- Entry formula for {name}`averagedPullback` when $`(\operatorname{star}(c))^{-1} L / L` is
+finite. -/
 theorem averagedPullback_apply (c : R) (e : V ≃L[ℂ] V)
     [Fintype (ZLattice.comap ℂ L (F (star c) : V →ₗ[ℂ] V) ⧸
       L.submoduleOf (ZLattice.comap ℂ L (F (star c) : V →ₗ[ℂ] V)))] (t : V → ℂ) :
@@ -89,7 +113,7 @@ private theorem averagedPullback_eq_zero_of_infinite (c : R) (e : V ≃L[ℂ] V)
     exact Set.infinite_univ
   rw [averagedPullback, finsum_of_infinite_support hsupp, LinearMap.zero_comp]
 
-/-- The averaged pull-back preserves `h.appellHumbertData.thetaSpace`. -/
+/-- The averaged pull-back preserves {lean}`h.appellHumbertData.thetaSpace`. -/
 theorem averagedPullback_mem_thetaSpace {c : R} {e : V ≃L[ℂ] V}
     (he : ∀ x, e x = F (star c) x) {t : V → ℂ} (ht : t ∈ h.appellHumbertData.thetaSpace) :
     h.averagedPullback c e t ∈ h.appellHumbertData.thetaSpace := by
@@ -114,8 +138,9 @@ theorem averagedPullback_mem_thetaSpace {c : R} {e : V ≃L[ℂ] V}
   · rw [h.averagedPullback_eq_zero_of_infinite c e hinf, LinearMap.zero_apply]
     exact zero_mem _
 
-/-- When `F c` and `F (star c)` fix the class of `a ∈ L^⊥` in `L^⊥ ⧸ L`, the averaged pull-back
-commutes with the normalised translation by `a` on `h.appellHumbertData.thetaSpace`. -/
+/-- When {lean}`F c` and {lean}`F (star c)` fix the class of $`a \in L^\perp` in $`L^\perp / L`, the
+averaged pull-back commutes with the normalised translation by {lean}`a` on
+{lean}`h.appellHumbertData.thetaSpace`. -/
 theorem averagedPullback_normalizedTranslate_of_mem_dualSubmodule
     {c : R} {e : V ≃L[ℂ] V} (he : ∀ x, e x = F (star c) x)
     {a : V} (ha : a ∈ h.appellHumbertData.riemannForm.dualSubmodule L)
@@ -144,9 +169,9 @@ theorem averagedPullback_normalizedTranslate_of_mem_dualSubmodule
               (h.averagedPullback_mem_thetaSpace he ht)
   · simp [h.averagedPullback_eq_zero_of_infinite c e hinf]
 
-/-- **Schur's lemma for the averaged pull-back**: on a finite-dimensional Hermitian torus `V ⧸ L`,
-when `F c` and `F (star c)` act trivially on `L^⊥ ⧸ L`, the averaged pull-back acts on
-`h.appellHumbertData.thetaSpace` as a scalar `μ : ℂ`. -/
+/-- *Schur's lemma for the averaged pull-back*: on a finite-dimensional Hermitian torus $`V / L`,
+when {lean}`F c` and {lean}`F (star c)` act trivially on $`L^\perp / L`, the averaged pull-back acts
+on {lean}`h.appellHumbertData.thetaSpace` as a scalar $`\mu : \mathbb{C}`. -/
 theorem exists_averagedPullback_eq_smul [FiniteDimensional ℂ V] [DiscreteTopology L]
     [IsZLattice ℝ L] {c : R} {e : V ≃L[ℂ] V} (he : ∀ x, e x = F (star c) x)
     (hc_dual : ∀ a ∈ h.appellHumbertData.riemannForm.dualSubmodule L, F c a - a ∈ L)
@@ -169,8 +194,9 @@ theorem exists_averagedPullback_eq_smul [FiniteDimensional ℂ V] [DiscreteTopol
       Submodule.coe_smul_of_tower] at hval
     exact hval⟩
 
-/-- A normalised translation by `F (star c) w` of an averaged pull-back, term by term: with `e`
-representing `F (star c)`, it is `∑ z, N_{F c w} (N_{F c z.out} s) ∘ F c ∘ e⁻¹`. -/
+/-- A normalised translation by {lean}`F (star c) w` of an averaged pull-back, term by term: with
+{lean}`e` representing {lean}`F (star c)`, it is
+$`\sum_z N_{F(c, w)}(N_{F(c, \operatorname{out}(z))}(s)) \circ F(c) \circ e^{-1}`. -/
 theorem normalizedTranslate_averagedPullback {c : R} {e : V ≃L[ℂ] V}
     (he : ∀ x, e x = F (star c) x)
     [Fintype (ZLattice.comap ℂ L (F (star c) : V →ₗ[ℂ] V) ⧸
@@ -183,12 +209,14 @@ theorem normalizedTranslate_averagedPullback {c : R} {e : V ≃L[ℂ] V}
   refine Finset.sum_congr rfl fun z _ ↦ ?_
   rw [h.normalizedTranslate_map_star_comp_symm he, h.normalizedTranslate_map_star_comp_symm he]
 
-/-- **Difference formula for a scalar averaged pull-back**: given
-`h.averagedPullback c e f = μ • f` on `f ∈ h.appellHumbertData.thetaSpace` (with `e` representing
-`F (star c)`), for any `g` with `F c g ∈ L` and any `q : V`,
-`μ * N_{F (star c) q} f 0` differs from `μ * N_{F (star c) q} (N_{F (star c) g} f) 0` by the
-sum over `z ∈ (star c)⁻¹ L ⧸ L` of
-`(exp (2πi E (F c z.out, F c g)) - 1) * N_{F c q} (N_{F c z.out} f) 0`. -/
+/-- *Difference formula for a scalar averaged pull-back*: given
+{lean}`h.averagedPullback c e f = μ • f` on {lean}`f ∈ h.appellHumbertData.thetaSpace` (with
+{lean}`e` representing {lean}`F (star c)`), for any {lean}`g` with {lean}`F c g ∈ L` and any
+$`q : V`, $`\mu \cdot N_{F(\operatorname{star}(c), q)}(f, 0)` differs from
+$`\mu \cdot N_{F(\operatorname{star}(c), q)}(N_{F(\operatorname{star}(c), g)}(f), 0)` by the sum
+over $`z \in (\operatorname{star}(c))^{-1} L / L` of
+$`(\exp(2\pi i E(F(c, \operatorname{out}(z)), F(c, g))) - 1) \cdot N_{F(c, q)}(N_{F(c, \operatorname{out}(z))}(f), 0)`.
+-/
 theorem mul_normalizedTranslate_eq_mul_normalizedTranslate_sub_sum {c : R} {e : V ≃L[ℂ] V}
     (he : ∀ x, e x = F (star c) x)
     [Fintype (ZLattice.comap ℂ L (F (star c) : V →ₗ[ℂ] V) ⧸

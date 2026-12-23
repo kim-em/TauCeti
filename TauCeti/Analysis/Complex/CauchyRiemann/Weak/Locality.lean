@@ -7,43 +7,47 @@ module
 
 public import TauCeti.Analysis.Complex.CauchyRiemann.Weak
 import TauCeti.Analysis.Sobolev.Local.Locality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locality of the weak Cauchy–Riemann equation
 
-The planar weak equation `TauCeti.IsWeakCauchyRiemannOn p U J η u` has the sheaf property in
-the set `U`: it holds on `U` exactly when it holds on a relative neighbourhood of each point of
-`U`, and it holds on `U` exactly when it holds on the traces `U ∩ O i` of an open cover. The set
-`U` need not be open, so for a half-disc the neighbourhoods are relative ones in the closed upper
-half-plane and the `Lᵖ` bounds reach the real axis, as in the definition. The linear equation
-`TauCeti.IsWeakLinearCauchyRiemannOn` is an abbreviation for a special case, so these results
-apply to it directly.
+The planar weak equation {name}`TauCeti.IsWeakCauchyRiemannOn` applied to p, U, J, η and u has the
+sheaf property in the set $`U`: it holds on $`U` exactly when it holds on a relative neighbourhood
+of each point of $`U`, and it holds on $`U` exactly when it holds on the traces $`U \cap O i` of an
+open cover. The set $`U` need not be open, so for a half-disc the neighbourhoods are relative ones
+in the closed upper half-plane and the $`L^p` bounds reach the real axis, as in the definition. The
+linear equation {name}`TauCeti.IsWeakLinearCauchyRiemannOn` is an abbreviation for a special case,
+so these results apply to it directly.
 
 ## Main results
 
-* `TauCeti.isWeakCauchyRiemannOn_iff_forall_inter`: the equation on `U` is the equation on
-  `U ∩ O i` for every member of an open cover `O` of `U`.
-* `TauCeti.isWeakCauchyRiemannOn_iff_locally`: the equation holds on `U` exactly when every point
-  of `U` has a neighbourhood within `U` on which it holds.
-* `TauCeti.isWeakCauchyRiemannOn_iSup_iff`: the sheaf property for open covers of an open set.
+* {forward}`TauCeti.isWeakCauchyRiemannOn_iff_forall_inter`: the equation on $`U` is the equation on
+  $`U \cap O i` for every member of an open cover $`O` of $`U`.
+* {forward}`TauCeti.isWeakCauchyRiemannOn_iff_locally`: the equation holds on $`U` exactly when
+  every point of $`U` has a neighbourhood within $`U` on which it holds.
+* {forward}`TauCeti.isWeakCauchyRiemannOn_iSup_iff`: the sheaf property for open covers of an open
+  set.
 
 The codomain is assumed complete: an empty cover carries no weak derivative to supply the
 completeness that the weak-derivative predicate demands.
 
 ## Implementation notes
 
-Continuity is local by `continuousOn_of_locally_continuousOn`. Membership of `u` in `W^{1,p}_loc`
-of `U` is glued by `TauCeti.memWkpLoc_iff_forall_inter`, which also produces a locally `Lᵖ` weak
-derivative on the interior of `U`. For the almost-everywhere equation it suffices, by
-`TauCeti.isWeakCauchyRiemannOn_iff_forall_hasWeakFDerivOn`, to check it for an arbitrary weak
-derivative `D` on the interior of `U`. Its restriction is a weak derivative on the interior of
-each `U ∩ O i`, which is `interior U ∩ O i`, so the equation holds almost everywhere there. These
-open sets cover the interior of `U`, and countably many of them suffice since `ℂ` is second
-countable.
+Continuity is local by {name}`continuousOn_of_locally_continuousOn`. Membership of $`u` in
+$`W^{1,p}_{\mathrm{loc}}` of $`U` is glued by {name}`TauCeti.memWkpLoc_iff_forall_inter`, which also
+produces a locally $`L^p` weak derivative on the interior of $`U`. For the almost-everywhere
+equation it suffices, by {name}`TauCeti.isWeakCauchyRiemannOn_iff_forall_hasWeakFDerivOn`, to check
+it for an arbitrary weak derivative $`D` on the interior of $`U`. Its restriction is a weak
+derivative on the interior of each $`U \cap O i`, which is $`\operatorname{interior}(U) \cap O(i)`,
+so the equation holds almost everywhere there. These open sets cover the interior of $`U`, and
+countably many of them suffice since $`\mathbb{C}` is second countable.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Section 3.1 and Appendix B.4.
 -/
 
@@ -57,8 +61,8 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V]
   {p : ENNReal} {U : Set ℂ} {J : ℂ → V → V →L[ℝ] V} {η : ℂ → V → V} {u : ℂ → V}
 
-/-- **Locality on an open cover.** The weak Cauchy–Riemann equation holds on `U` exactly when it
-holds on the trace `U ∩ O i` of every member of an open cover `O` of `U`. -/
+/-- *Locality on an open cover.* The weak Cauchy–Riemann equation holds on {lean}`U` exactly when it
+holds on the trace $`U \cap O i` of every member of an open cover {lean}`O` of {lean}`U`. -/
 theorem isWeakCauchyRiemannOn_iff_forall_inter {ι : Type*} (O : ι → Opens ℂ)
     (hU : U ⊆ ⋃ i, (O i : Set ℂ)) :
     IsWeakCauchyRiemannOn p U J η u ↔ ∀ i, IsWeakCauchyRiemannOn p (U ∩ O i) J η u := by
@@ -81,8 +85,8 @@ theorem isWeakCauchyRiemannOn_iff_forall_inter {ι : Type*} (O : ι → Opens �
     refine (h i).ae_eq_of_hasWeakFDerivOn (hD.mono ?_)
     exact interior_mono inter_subset_left
 
-/-- **Locality.** The weak Cauchy–Riemann equation holds on `U` exactly when every point of `U`
-has a neighbourhood within `U` on which it holds. -/
+/-- *Locality.* The weak Cauchy–Riemann equation holds on {lean}`U` exactly when every point of
+{lean}`U` has a neighbourhood within {lean}`U` on which it holds. -/
 theorem isWeakCauchyRiemannOn_iff_locally :
     IsWeakCauchyRiemannOn p U J η u ↔ ∀ x ∈ U, ∃ W ∈ 𝓝[U] x, IsWeakCauchyRiemannOn p W J η u := by
   refine ⟨fun h _ _ => ⟨U, self_mem_nhdsWithin, h⟩, fun h => ?_⟩
@@ -95,7 +99,7 @@ theorem isWeakCauchyRiemannOn_iff_locally :
   exact (isWeakCauchyRiemannOn_iff_forall_inter O
     fun x hx => mem_iUnion.2 ⟨⟨x, hx⟩, hxO ⟨x, hx⟩⟩).2 huO
 
-/-- **The sheaf property.** The weak Cauchy–Riemann equation holds on a union of open sets
+/-- *The sheaf property.* The weak Cauchy–Riemann equation holds on a union of open sets
 exactly when it holds on each of them. -/
 theorem isWeakCauchyRiemannOn_iSup_iff {ι : Type*} (W : ι → Opens ℂ) :
     IsWeakCauchyRiemannOn p (⨆ i, W i : Opens ℂ) J η u ↔

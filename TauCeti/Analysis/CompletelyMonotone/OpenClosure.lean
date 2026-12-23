@@ -8,38 +8,42 @@ module
 public import TauCeti.Analysis.CompletelyMonotone.Basic
 public import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import TauCeti.Analysis.Calculus.IteratedDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Half-line closure for completely monotone functions
 
-This file extends the API for `TauCeti.IsCompletelyMonotoneOnIoi`, the ordinary-derivative
-version of complete monotonicity on `(0, ∞)`, with the multiplicative and differential closure
+This file extends the API for {name}`TauCeti.IsCompletelyMonotoneOnIoi`, the ordinary-derivative
+version of complete monotonicity on $`(0, \infty)`, with the multiplicative and differential closure
 properties needed for Bernstein functions, and derives the corresponding multiplicative closure
-for the closed-half-line predicate `TauCeti.IsContinuousCompletelyMonotoneOnIoi`.
+for the closed-half-line predicate {name}`TauCeti.IsContinuousCompletelyMonotoneOnIoi`.
 
-The closed-half-line predicate `TauCeti.IsCompletelyMonotone` already has product and
-negated-derivative closure in `TauCeti.Analysis.CompletelyMonotone.Closure`. The open version is
-not just a corollary of that file: Bernstein functions are allowed to have a singular right
-derivative at `0`, so their derivative is naturally completely monotone only on `(0, ∞)`.
+The closed-half-line predicate {name}`TauCeti.IsCompletelyMonotone` already has product and
+negated-derivative closure in {module -checked}`TauCeti.Analysis.CompletelyMonotone.Closure`. The
+open version is not just a corollary of that file: Bernstein functions are allowed to have a
+singular right derivative at $`0`, so their derivative is naturally completely monotone only on
+$`(0, \infty)`.
 
 ## Main declarations
 
-* `TauCeti.IsCompletelyMonotoneOnIoi.mul`: closure under pointwise multiplication.
-* `TauCeti.IsCompletelyMonotoneOnIoi.prod`: closure under finite products.
-* `TauCeti.IsCompletelyMonotoneOnIoi.pow`: closure under natural powers.
-* `TauCeti.IsCompletelyMonotoneOnIoi.neg_one_pow_mul_iteratedDeriv`: every alternating ordinary
-  iterated derivative of a completely monotone function on `(0, ∞)` is again completely monotone
-  there.
-* `TauCeti.IsCompletelyMonotoneOnIoi.neg_deriv`: the negated ordinary derivative of a completely
-  monotone function on `(0, ∞)` is completely monotone there.
-* `TauCeti.IsContinuousCompletelyMonotoneOnIoi.mul`,
-  `TauCeti.IsContinuousCompletelyMonotoneOnIoi.prod`,
-  `TauCeti.IsContinuousCompletelyMonotoneOnIoi.pow`: the closed-half-line predicate is closed
-  under pointwise multiplication, finite products, and natural powers.
+* {forward}`TauCeti.IsCompletelyMonotoneOnIoi.mul`: closure under pointwise multiplication.
+* {forward}`TauCeti.IsCompletelyMonotoneOnIoi.prod`: closure under finite products.
+* {forward}`TauCeti.IsCompletelyMonotoneOnIoi.pow`: closure under natural powers.
+* {forward}`TauCeti.IsCompletelyMonotoneOnIoi.neg_one_pow_mul_iteratedDeriv`: every alternating
+  ordinary iterated derivative of a completely monotone function on $`(0, \infty)` is again
+  completely monotone there.
+* {forward}`TauCeti.IsCompletelyMonotoneOnIoi.neg_deriv`: the negated ordinary derivative of a
+  completely monotone function on $`(0, \infty)` is completely monotone there.
+* {forward}`TauCeti.IsContinuousCompletelyMonotoneOnIoi.mul`,
+  {forward}`TauCeti.IsContinuousCompletelyMonotoneOnIoi.prod`,
+  {forward}`TauCeti.IsContinuousCompletelyMonotoneOnIoi.pow`: the closed-half-line predicate is
+  closed under pointwise multiplication, finite products, and natural powers.
 
 ## References
 
-* R. Schilling, R. Song, Z. Vondraček, *Bernstein Functions: Theory and Applications*
+* R. Schilling, R. Song, Z. Vondraček, _Bernstein Functions: Theory and Applications_
   (de Gruyter, 2nd ed. 2012).
 -/
 
@@ -54,7 +58,7 @@ namespace IsCompletelyMonotoneOnIoi
 
 variable {f g : ℝ → ℝ}
 
-/-- Completely monotone functions on `(0, ∞)` are closed under pointwise multiplication. -/
+/-- Completely monotone functions on $`(0, \infty)` are closed under pointwise multiplication. -/
 theorem mul (hf : IsCompletelyMonotoneOnIoi f) (hg : IsCompletelyMonotoneOnIoi g) :
     IsCompletelyMonotoneOnIoi (f * g) := by
   refine ⟨hf.contDiffOn.mul hg.contDiffOn, fun n t ht => ?_⟩
@@ -78,7 +82,7 @@ theorem mul (hf : IsCompletelyMonotoneOnIoi f) (hg : IsCompletelyMonotoneOnIoi g
   rw [key]
   exact mul_nonneg (mul_nonneg (Nat.cast_nonneg _) e1) e2
 
-/-- Completely monotone functions on `(0, ∞)` are closed under finite products. -/
+/-- Completely monotone functions on $`(0, \infty)` are closed under finite products. -/
 theorem prod {ι : Type*} {s : Finset ι} {f : ι → ℝ → ℝ}
     (hf : ∀ i ∈ s, IsCompletelyMonotoneOnIoi (f i)) :
     IsCompletelyMonotoneOnIoi (fun t => ∏ i ∈ s, f i t) := by
@@ -88,14 +92,14 @@ theorem prod {ι : Type*} {s : Finset ι} {f : ι → ℝ → ℝ}
   have heq : (∏ i ∈ s, f i) = fun t => ∏ i ∈ s, f i t := funext fun t => Finset.prod_apply t s f
   rwa [heq] at h
 
-/-- Completely monotone functions on `(0, ∞)` are closed under taking natural powers. -/
+/-- Completely monotone functions on $`(0, \infty)` are closed under taking natural powers. -/
 theorem pow (hf : IsCompletelyMonotoneOnIoi f) (k : ℕ) : IsCompletelyMonotoneOnIoi (f ^ k) := by
   induction k with
   | zero => rw [pow_zero]; exact (isCompletelyMonotone_const zero_le_one).isCompletelyMonotoneOnIoi
   | succ k ih => rw [pow_succ]; exact ih.mul hf
 
 /-- Every alternating ordinary iterated derivative of a completely monotone function on
-`(0, ∞)` is completely monotone there. -/
+$`(0, \infty)` is completely monotone there. -/
 theorem neg_one_pow_mul_iteratedDeriv (hf : IsCompletelyMonotoneOnIoi f) (k : ℕ) :
     IsCompletelyMonotoneOnIoi (fun t => (-1 : ℝ) ^ k * iteratedDeriv k f t) := by
   have hcont : ContDiffOn ℝ ∞ (iteratedDeriv k f) (Ioi 0) := by
@@ -119,8 +123,8 @@ theorem neg_one_pow_mul_iteratedDeriv (hf : IsCompletelyMonotoneOnIoi f) (k : �
     ring
   rwa [key]
 
-/-- The negated ordinary derivative of a completely monotone function on `(0, ∞)` is completely
-monotone there. -/
+/-- The negated ordinary derivative of a completely monotone function on $`(0, \infty)` is
+completely monotone there. -/
 theorem neg_deriv (hf : IsCompletelyMonotoneOnIoi f) :
     IsCompletelyMonotoneOnIoi (fun t => -deriv f t) := by
   simpa [pow_one, iteratedDeriv_one] using hf.neg_one_pow_mul_iteratedDeriv 1

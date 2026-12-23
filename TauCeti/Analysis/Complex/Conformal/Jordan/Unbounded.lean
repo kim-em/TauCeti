@@ -10,32 +10,35 @@ public import Mathlib.Topology.Compactification.OnePoint.Basic
 import Mathlib.Topology.Bornology.BoundedOperation
 import TauCeti.Analysis.Complex.PlaneSeparation.RiemannSphere
 import TauCeti.Analysis.Normed.Field.Inversion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unbounded Jordan domains
 
-An unbounded open set `U ⊆ ℂ` is a Jordan domain of the Riemann sphere when its frontier,
-together with the point at infinity, is a Jordan curve in `OnePoint ℂ`: for instance the upper
-half-plane, a sector, or an unbounded polygonal domain.  Inverting such a domain about a point `q`
-outside its closure, `z ↦ (z - q)⁻¹`, gives a bounded domain whose frontier is the inverted
-frontier of `U` together with `0`, the image of infinity; so it is a bounded Jordan domain of the
-plane.  Such a point exists by Jordan separation on the Riemann sphere
-(`TauCeti.exists_notMem_closure_of_isJordanCurve_insert_infty`).  Carathéodory's theorem for that
-bounded domain, read back through the inversion, gives the Riemann map of `U` on the closed upper
-half-plane: a homeomorphism onto the closure of `U` which sends the real line onto the frontier
-and tends to infinity at infinity.
+An unbounded open set $`U \subseteq \mathbb{C}` is a Jordan domain of the Riemann sphere when its
+frontier, together with the point at infinity, is a Jordan curve in {lean}`OnePoint ℂ`: for instance
+the upper half-plane, a sector, or an unbounded polygonal domain. Inverting such a domain about a
+point $`q` outside its closure, $`z \mapsto (z - q)^{-1}`, gives a bounded domain whose frontier is
+the inverted frontier of $`U` together with $`0`, the image of infinity; so it is a bounded Jordan
+domain of the plane. Such a point exists by Jordan separation on the Riemann sphere
+({name}`TauCeti.exists_notMem_closure_of_isJordanCurve_insert_infty`). Carathéodory's theorem for
+that bounded domain, read back through the inversion, gives the Riemann map of $`U` on the closed
+upper half-plane: a homeomorphism onto the closure of $`U` which sends the real line onto the
+frontier and tends to infinity at infinity.
 
 ## Main statements
 
-* `TauCeti.isJordanCurve_frontier_image_inv_sub`: inversion carries a set whose frontier, with
-  infinity, is a spherical Jordan curve to a set with planar Jordan frontier, when the centre is
-  outside the closure of the set (the inverted frontier is
-  `TauCeti.frontier_image_inv_sub`).
-* `TauCeti.exists_continuousOn_bijOn_upperHalfPlaneSet_of_isJordanCurve_insert_infty`:
+* {forward}`TauCeti.isJordanCurve_frontier_image_inv_sub`: inversion carries a set whose frontier,
+  with infinity, is a spherical Jordan curve to a set with planar Jordan frontier, when the centre
+  is outside the closure of the set (the inverted frontier is
+  {name}`TauCeti.frontier_image_inv_sub`).
+* {forward}`TauCeti.exists_continuousOn_bijOn_upperHalfPlaneSet_of_isJordanCurve_insert_infty`:
   Carathéodory's theorem on the closed upper half-plane for an unbounded Jordan domain, with
   infinity sent to infinity.
-* `TauCeti.exists_prevertices_of_isJordanCurve_insert_infty`: such a map with real prevertices of
-  prescribed frontier points.
+* {forward}`TauCeti.exists_prevertices_of_isJordanCurve_insert_infty`: such a map with real
+  prevertices of prescribed frontier points.
 
 ## References
 
@@ -54,7 +57,7 @@ namespace TauCeti
 variable {U : Set ℂ} {q : ℂ}
 
 /-- A Jordan curve of the Riemann sphere through the point at infinity is unbounded in the plane:
-were its finite part `S` bounded, infinity would be an isolated point of the curve. -/
+were its finite part {lean}`S` bounded, infinity would be an isolated point of the curve. -/
 theorem not_isBounded_of_isJordanCurve_insert_infty {S : Set ℂ}
     (hS : IsJordanCurve (insert ∞ (((↑) : ℂ → OnePoint ℂ) '' S))) : ¬IsBounded S := by
   intro hSb
@@ -78,7 +81,7 @@ theorem not_isBounded_of_isJordanCurve_frontier
     not_isBounded_of_isJordanCurve_insert_infty hUJ (h.closure.subset frontier_subset_closure)
 
 /-- Inverting the finite part of a spherical Jordan curve through infinity about a point off
-that curve gives a planar Jordan curve through `0`. No domain or frontier identification is
+that curve gives a planar Jordan curve through $`0`. No domain or frontier identification is
 needed. -/
 theorem isJordanCurve_insert_zero_image_inv_sub {S : Set ℂ} (hq : q ∉ S)
     (hS : IsJordanCurve (insert ∞ (((↑) : ℂ → OnePoint ℂ) '' S))) :
@@ -105,9 +108,9 @@ theorem isJordanCurve_insert_zero_image_inv_sub {S : Set ℂ} (hq : q ∉ S)
     have hzq : z = q := by simpa [g, sub_eq_zero] using hz0
     exact hq (hzq ▸ hz)
 
-/-- **Inversion carries a spherical Jordan frontier to a planar one.** If the frontier of a set
-`U`, together with infinity, is a spherical Jordan curve, then inversion about a point outside the
-closure of `U` gives a set whose frontier is a planar Jordan curve through `0`. -/
+/-- *Inversion carries a spherical Jordan frontier to a planar one.* If the frontier of a set
+{lean}`U`, together with infinity, is a spherical Jordan curve, then inversion about a point outside
+the closure of {lean}`U` gives a set whose frontier is a planar Jordan curve through $`0`. -/
 theorem isJordanCurve_frontier_image_inv_sub (hq : q ∉ closure U)
     (hUJ : IsJordanCurve (insert ∞ (((↑) : ℂ → OnePoint ℂ) '' frontier U))) :
     IsJordanCurve (frontier ((fun z : ℂ => (z - q)⁻¹) '' U)) := by
@@ -116,13 +119,13 @@ theorem isJordanCurve_frontier_image_inv_sub (hq : q ∉ closure U)
   exact isJordanCurve_insert_zero_image_inv_sub
     (fun h => hq (frontier_subset_closure h)) hUJ
 
-/-- **Carathéodory's theorem on the closed upper half-plane for an unbounded Jordan domain.**  Let
-`U` be a connected open subset of `ℂ`, and suppose that the frontier of `U` together with the
-point at infinity is a Jordan curve of the Riemann sphere, so that `U` is unbounded.  Then there is
-a map which is continuous on the closed upper half-plane, holomorphic on the open upper half-plane,
-a bijection from the open upper half-plane onto `U`, from the closed upper half-plane onto
-`closure U` and from the real line onto `frontier U`, and which
-tends to infinity at infinity within the closed half-plane. -/
+/-- *Carathéodory's theorem on the closed upper half-plane for an unbounded Jordan domain.* Let
+{lean}`U` be a connected open subset of $`\mathbb{C}`, and suppose that the frontier of {lean}`U`
+together with the point at infinity is a Jordan curve of the Riemann sphere, so that {lean}`U` is
+unbounded. Then there is a map which is continuous on the closed upper half-plane, holomorphic on
+the open upper half-plane, a bijection from the open upper half-plane onto {lean}`U`, from the
+closed upper half-plane onto {lean}`closure U` and from the real line onto {lean}`frontier U`, and
+which tends to infinity at infinity within the closed half-plane. -/
 theorem exists_continuousOn_bijOn_upperHalfPlaneSet_of_isJordanCurve_insert_infty (hUo : IsOpen U)
     (hUc : IsConnected U)
     (hUJ : IsJordanCurve (insert ∞ (((↑) : ℂ → OnePoint ℂ) '' frontier U))) :
@@ -165,9 +168,9 @@ theorem exists_continuousOn_bijOn_upperHalfPlaneSet_of_isJordanCurve_insert_inft
   exact tendsto_nhdsWithin_iff.mpr
     ⟨hg0, mem_inf_of_right (mem_principal.mpr fun z hz => hgne z hz)⟩
 
-/-- A Carathéodory map of the upper half-plane onto an unbounded Jordan domain `U`, sending
-infinity to infinity, together with real prevertices `a i` mapping to prescribed distinct points
-`v i` of the frontier of `U`. -/
+/-- A Carathéodory map of the upper half-plane onto an unbounded Jordan domain {lean}`U`, sending
+infinity to infinity, together with real prevertices $`a(i)` mapping to prescribed distinct points
+$`v(i)` of the frontier of {lean}`U`. -/
 theorem exists_prevertices_of_isJordanCurve_insert_infty {ι : Type*} (hUo : IsOpen U)
     (hUc : IsConnected U)
     (hUJ : IsJordanCurve (insert ∞ (((↑) : ℂ → OnePoint ℂ) '' frontier U))) {v : ι → ℂ}

@@ -10,29 +10,32 @@ public import Mathlib.Analysis.Complex.Norm
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import Mathlib.NumberTheory.DiophantineApproximation.Basic
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Large power sums at a point of the unit circle
 
-Let `z = exp (t i)` be a point of the unit circle and let `0 < L`. Dirichlet's approximation
-theorem in Mathlib's form `Real.exists_int_int_abs_mul_sub_le` gives a step `0 < d < 4 L` and an
-integer `j` with `|d t - 2 π j| * L ≤ π / 2`. The cosine-sum bound
-`Real.div_two_le_sum_range_cos_mul`, which rests on Jordan's inequality in Mathlib's form
-`Real.one_sub_mul_le_cos`, then gives `L / 2` as a lower bound for the real part of
-`∑ k < L, z ^ (k d)`.
+Let $`z = \exp(t(i))` be a point of the unit circle and let $`0 < L`. Dirichlet's approximation
+theorem in Mathlib's form {name}`Real.exists_int_int_abs_mul_sub_le` gives a step $`0 < d < 4 L` and
+an integer $`j` with $`|d t - 2 \pi j| \cdot L \le \pi / 2`. The cosine-sum bound
+{name}`Real.div_two_le_sum_range_cos_mul`, which rests on Jordan's inequality in Mathlib's form
+{name (scope := "Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds")}`Real.one_sub_mul_le_cos`,
+then gives $`L / 2` as a lower bound for the real part of $`\sum_{k < L} z^{k d}`.
 
 ## Main statements
 
-* `Complex.exists_div_two_le_norm_sum_range_pow_mul`: for `‖z‖ = 1` and `0 < L`, some
-  `0 < d < 4 L` has `L / 2 ≤ ‖∑ k < L, z ^ (k d)‖`.
+* {forward}`Complex.exists_div_two_le_norm_sum_range_pow_mul`: for $`\|z\| = 1` and $`0 < L`, some
+  $`0 < d < 4 L` has $`L / 2 \le \left\|\sum_{k < L} z^{k d}\right\|`.
 -/
 
 public section
 
 open Finset Real
 
-/-- For a point `z` of the unit circle and `0 < L`, some `0 < d < 4 L` has
-`L / 2 ≤ ‖∑ k < L, z ^ (k d)‖`. -/
+/-- For a point {lean}`z` of the unit circle and $`0 < L`, some $`0 < d < 4 L` has
+$`L / 2 \le \left\|\sum_{k < L} z^{k d}\right\|`. -/
 theorem Complex.exists_div_two_le_norm_sum_range_pow_mul {z : ℂ} (hz : ‖z‖ = 1) {L : ℕ}
     (hL : 0 < L) :
     ∃ d, 0 < d ∧ d < 4 * L ∧ (L : ℝ) / 2 ≤ ‖∑ k ∈ range L, z ^ (k * d)‖ := by

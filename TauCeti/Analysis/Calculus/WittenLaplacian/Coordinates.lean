@@ -19,24 +19,25 @@ set_option doc.verso true
 # The Witten operators on forms, read in the coordinates of an orthonormal frame
 
 The Witten differential, codifferential and Laplacian are defined in two ways. On an oriented
-finite-dimensional real inner product space $`V` they act on differential forms
-`ω : V → V [⋀^Fin k]→L[ℝ] ℝ`: {name}`TauCeti.wittenExtDeriv` and
-{name}`Orientation.wittenCodifferential`, built from the exterior derivative and the Hodge star. On
-$`\mathbb{R}^{\iota}` they also act on forms written in the coordinates of the exterior basis, as
-functions `φ : (ι → ℝ) → Finset ι → ℝ`: {name}`TauCeti.euclideanWittenExtDeriv`,
-{name}`TauCeti.euclideanWittenCodifferential` and {name}`TauCeti.euclideanWittenLaplacian`, which
-are sums of the coordinate creation and contraction operators applied to partial derivatives. This
-file identifies the two.
+finite-dimensional real inner product space $`V` they act on differential forms $`\omega` from $`V`
+to the continuous alternating $`k`-linear maps from $`V` to $`\mathbb{R}`:
+{name}`TauCeti.wittenExtDeriv` and {name}`Orientation.wittenCodifferential`, built from the exterior
+derivative and the Hodge star. On $`\mathbb{R}^{\iota}` they also act on forms written in the
+coordinates of the exterior basis, as functions {forward_lean}`(φ : (ι → ℝ) → Finset ι → ℝ)`:
+{name}`TauCeti.euclideanWittenExtDeriv`, {name}`TauCeti.euclideanWittenCodifferential` and
+{name}`TauCeti.euclideanWittenLaplacian`, which are sums of the coordinate creation and contraction
+operators applied to partial derivatives. This file identifies the two.
 
 Fix an orthonormal basis $`b = (e_i)` of $`V`, indexed by a finite linearly ordered type $`\iota`,
-and write `x ↦ ∑ᵢ xᵢ eᵢ` (`b.toBasis.equivFunL.symm`) for the linear coordinates it defines. A form
+and write $`x \mapsto \sum_i x_i e_i` (the inverse of {name}`Module.Basis.equivFunL` of
+{name}`OrthonormalBasis.toBasis` $`b`) for the linear coordinates it defines. A form
 $`\omega` on $`V` has the coordinate form
 
-`φ(x) = b.alternatingFormCoeffs k (ω (∑ᵢ xᵢ eᵢ))`
+$`\varphi(x) = \operatorname{alternatingFormCoeffs}(b, k, \omega(\sum_i x_i e_i))`
 
 on $`\mathbb{R}^{\iota}`, whose value at $`x` is the vector of coordinates
-({name}`OrthonormalBasis.alternatingFormCoeffs`) of the $`k`-form `ω(∑ᵢ xᵢ eᵢ)`, and a function $`f`
-on $`V` has the coordinate function `f ∘ b.toBasis.equivFunL.symm`. Then:
+({name}`OrthonormalBasis.alternatingFormCoeffs`) of the $`k`-form $`\omega(\sum_i x_i e_i)`, and a
+function $`f` on $`V` has the coordinate function $`x \mapsto f(\sum_i x_i e_i)`. Then:
 
 * the coordinate form of $`d_t \omega` is the coordinate Witten differential of the coordinate form
   of $`\omega` ({forward}`OrthonormalBasis.alternatingFormCoeffs_wittenExtDeriv`);
