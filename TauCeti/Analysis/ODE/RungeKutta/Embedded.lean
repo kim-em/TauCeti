@@ -8,16 +8,22 @@ module
 public import TauCeti.Analysis.ODE.RungeKutta.Basic
 import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Embedded Runge–Kutta pairs
 
-An `EmbeddedPair` uses the stages of one explicit `ButcherTableau` for two outputs.
-`EmbeddedPair.highOutput_sub_lowOutput` expresses their difference using only those stages
-and the differences of the weights. `heunEulerPair` uses `ButcherTableau.heun` to specialize
-this construction to Heun's method and explicit Euler.
+An {forward (full := TauCeti.EmbeddedPair)}`EmbeddedPair` uses the stages of one explicit
+{forward_lean (ns := TauCeti.ButcherTableau)}`ButcherTableau` for two outputs.
+{forward (full := TauCeti.EmbeddedPair.highOutput_sub_lowOutput)}`EmbeddedPair.highOutput_sub_lowOutput`
+expresses their difference using only those stages and the differences of the weights.
+{forward (full := TauCeti.heunEulerPair)}`heunEulerPair` uses
+{forward (full := TauCeti.ButcherTableau.heun)}`ButcherTableau.heun` to specialize this construction
+to Heun's method and explicit Euler.
 
-See Süli, *Numerical Solution of Ordinary Differential Equations*, Definition 15 and
+See Süli, _Numerical Solution of Ordinary Differential Equations_, Definition 15 and
 Example 7, for embedded pairs and the Heun–Euler coefficients.
 -/
 
@@ -25,9 +31,9 @@ public section
 
 namespace TauCeti
 
-/-- An embedded Runge–Kutta pair with an explicit stage supplier and a second set of weights.
-The higher output uses the supplier weights; the lower output uses `lowerWeights` on the same
-stages. -/
+/-- An embedded Runge–Kutta pair with an explicit stage supplier and a second set of weights. The
+higher output uses the supplier weights; the lower output uses
+{forward (full := TauCeti.EmbeddedPair.lowerWeights)}`lowerWeights` on the same stages. -/
 structure EmbeddedPair (s : ℕ) where
   /-- The tableau supplying the shared stages and higher weights. -/
   supplier : ButcherTableau s
@@ -44,15 +50,15 @@ namespace EmbeddedPair
 def lower (P : EmbeddedPair s) : ButcherTableau s :=
   { P.supplier with b := P.lowerWeights }
 
-/-- The stage matrix `A` of the reweighted tableau agrees with that of the supplier. -/
+/-- The stage matrix $`A` of the reweighted tableau agrees with that of the supplier. -/
 @[simp]
 theorem lower_A (P : EmbeddedPair s) : P.lower.A = P.supplier.A := (rfl)
 
-/-- The weights of the reweighted tableau are the pair's `lowerWeights`. -/
+/-- The weights of the reweighted tableau are the pair's {name}`lowerWeights`. -/
 @[simp]
 theorem lower_b (P : EmbeddedPair s) : P.lower.b = P.lowerWeights := (rfl)
 
-/-- The stage nodes `c` of the reweighted tableau agree with those of the supplier. -/
+/-- The stage nodes $`c` of the reweighted tableau agree with those of the supplier. -/
 @[simp]
 theorem lower_c (P : EmbeddedPair s) : P.lower.c = P.supplier.c := (rfl)
 
@@ -75,7 +81,7 @@ theorem lower_stages (P : EmbeddedPair s) (f : ℝ → E → E) (t : ℝ) (u : E
 noncomputable def highOutput (P : EmbeddedPair s) (f : ℝ → E → E) (t : ℝ) (u : E) (h : ℝ) : E :=
   u + h • P.supplier.increment f t u h
 
-/-- The lower output takes a step using the increment of the reweighted supplier `lower`. -/
+/-- The lower output takes a step using the increment of the reweighted supplier {name}`lower`. -/
 noncomputable def lowOutput (P : EmbeddedPair s) (f : ℝ → E → E) (t : ℝ) (u : E) (h : ℝ) : E :=
   u + h • P.lower.increment f t u h
 
@@ -109,27 +115,27 @@ end EmbeddedPair
 
 namespace ButcherTableau
 
-/-- Heun's two-stage explicit Runge–Kutta tableau with weights `(1/2, 1/2)`. -/
+/-- Heun's two-stage explicit Runge–Kutta tableau with weights $`(1/2, 1/2)`. -/
 noncomputable def heun : ButcherTableau 2 :=
   { A := !![0, 0; 1, 0], b := ![1 / 2, 1 / 2], c := ![0, 1] }
 
-/-- The stage matrix of the `heun` tableau. -/
+/-- The stage matrix of the {name}`heun` tableau. -/
 @[simp]
 theorem heun_A : heun.A = !![0, 0; 1, 0] := (rfl)
 
-/-- The weights of the `heun` tableau. -/
+/-- The weights of the {name}`heun` tableau. -/
 @[simp]
 theorem heun_b : heun.b = ![1 / 2, 1 / 2] := (rfl)
 
-/-- The stage nodes of the `heun` tableau. -/
+/-- The stage nodes of the {name}`heun` tableau. -/
 @[simp]
 theorem heun_c : heun.c = ![0, 1] := (rfl)
 
-/-- The `heun` tableau is explicit. -/
+/-- The {name}`heun` tableau is explicit. -/
 theorem heun_isExplicit : heun.IsExplicit :=
   isExplicit_iff.mpr (by simp [Fin.forall_fin_two])
 
-/-- The `heun` stages evaluate the field at the start and at the Euler endpoint. -/
+/-- The {name}`heun` stages evaluate the field at the start and at the Euler endpoint. -/
 @[simp]
 theorem heun_stages (f : ℝ → E → E) (t : ℝ) (u : E) (h : ℝ) :
     heun.stages f t u h = ![f t u, f (t + h) (u + h • f t u)] := by
@@ -140,7 +146,7 @@ theorem heun_stages (f : ℝ → E → E) (t : ℝ) (u : E) (h : ℝ) :
   exact (existsUnique_isStage_of_isExplicit heun_isExplicit f t u h).unique
     heun_isExplicit.isStage_stages hk
 
-/-- The `heun` increment averages the two field evaluations. -/
+/-- The {name}`heun` increment averages the two field evaluations. -/
 @[simp]
 theorem heun_increment (f : ℝ → E → E) (t : ℝ) (u : E) (h : ℝ) :
     heun.increment f t u h = (1 / 2 : ℝ) • (f t u + f (t + h) (u + h • f t u)) := by
@@ -148,28 +154,29 @@ theorem heun_increment (f : ℝ → E → E) (t : ℝ) (u : E) (h : ℝ) :
 
 end ButcherTableau
 
-/-- The Heun–Euler embedded pair: Heun's two stages with weights `(1/2, 1/2)` for the
-higher output and Euler weights `(1, 0)` for the lower output. -/
+/-- The Heun–Euler embedded pair: Heun's two stages with weights $`(1/2, 1/2)` for the
+higher output and Euler weights $`(1, 0)` for the lower output. -/
 noncomputable def heunEulerPair : EmbeddedPair 2 where
   supplier := ButcherTableau.heun
   isExplicit := ButcherTableau.heun_isExplicit
   lowerWeights := ![1, 0]
 
-/-- The tableau supplying the higher weights and shared stages of `heunEulerPair` is `heun`. -/
+/-- The tableau supplying the higher weights and shared stages of {name}`heunEulerPair` is
+{name (full := TauCeti.ButcherTableau.heun)}`heun`. -/
 @[simp]
 theorem heunEulerPair_supplier : heunEulerPair.supplier = ButcherTableau.heun := (rfl)
 
-/-- The lower weights of `heunEulerPair`. -/
+/-- The lower weights of {name}`heunEulerPair`. -/
 @[simp]
 theorem heunEulerPair_lowerWeights : heunEulerPair.lowerWeights = ![1, 0] := (rfl)
 
-/-- The lower output of `heunEulerPair` is the explicit Euler step `u + h • f t u`. -/
+/-- The lower output of {name}`heunEulerPair` is the explicit Euler step {lean}`u + h • f t u`. -/
 @[simp]
 theorem heunEulerPair_lowOutput (f : ℝ → E → E) (t : ℝ) (u : E) (h : ℝ) :
     heunEulerPair.lowOutput f t u h = u + h • f t u := by
   simp [EmbeddedPair.lowOutput_eq, ButcherTableau.increment_def, Fin.sum_univ_two]
 
-/-- For `heunEulerPair`, the higher output minus the lower output is half the step size times
+/-- For {name}`heunEulerPair`, the higher output minus the lower output is half the step size times
 the second stage minus the first stage. -/
 theorem heunEulerPair_highOutput_sub_lowOutput (f : ℝ → E → E) (t : ℝ) (u : E) (h : ℝ) :
     heunEulerPair.highOutput f t u h - heunEulerPair.lowOutput f t u h =

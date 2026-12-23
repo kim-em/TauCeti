@@ -16,77 +16,84 @@ public import Mathlib.Topology.Algebra.MetricSpace.Lipschitz
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.PDE.Ellipticity.Regularity
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending a uniformly elliptic field to the whole space
 
 Results about a divergence-form operator on the whole space or on a half-space, such as global
-`H²` regularity, ask for a coefficient field that is uniformly elliptic and Lipschitz there. A field
-`a` that is uniformly elliptic and Lipschitz only on a set `S`, possibly up to part of its
-boundary, can be brought into that form near a compact set `C` without changing it on `S` near
-`C`. Extend `a` from `S` entrywise by McShane's extension, and clamp each extended entry to
-`[-Λ, Λ]`, the entrywise bound of a field uniformly elliptic with constants `λ, Λ`. This gives a
-field `ā` on the whole space that agrees with `a` on `S`, has Lipschitz bilinear forms, and is
-bounded. Take a smooth cutoff `χ` equal to one near `C` and supported in an open `U ⊇ C`. The
-field `χ ā + (1 - χ) λ I` is bounded and Lipschitz on the whole space, it agrees with `a` on
-`S ∩ W` for an open `W` with `C ⊆ W ⊆ U`, and it is uniformly elliptic with the same constants
-`λ, Λ` on any prescribed set `T` with `T ∩ U ⊆ S`, such as a half-space that coincides with `S`
-near `C`. For a fixed cutoff, its Lipschitz constant `K'` and norm bound `M` depend only on the
-Lipschitz bound `K` of `a`, on `λ, Λ` and on the cutoff, not on the field itself.
+$`H^2` regularity, ask for a coefficient field that is uniformly elliptic and Lipschitz there. A
+field $`a` that is uniformly elliptic and Lipschitz only on a set $`S`, possibly up to part of its
+boundary, can be brought into that form near a compact set $`C` without changing it on $`S` near
+$`C`. Extend $`a` from $`S` entrywise by McShane's extension, and clamp each extended entry to
+$`[-\Lambda, \Lambda]`, the entrywise bound of a field uniformly elliptic with constants
+$`\lambda, \Lambda`. This gives a field {forward_lean}`ā` on the whole space that agrees with $`a`
+on $`S`, has Lipschitz bilinear forms, and is bounded. Take a smooth cutoff $`\chi` equal to one
+near $`C` and supported in an open $`U \supseteq C`. The field
+$`\chi \bar{a} + (1 - \chi) \lambda I` is bounded and Lipschitz on the whole space, it agrees with
+$`a` on $`S \cap W` for an open $`W` with $`C \subseteq W \subseteq U`, and it is uniformly elliptic
+with the same constants $`\lambda, \Lambda` on any prescribed set $`T` with $`T \cap U \subseteq S`,
+such as a half-space that coincides with $`S` near $`C`. For a fixed cutoff, its Lipschitz constant
+$`K'` and norm bound $`M` depend only on the Lipschitz bound $`K` of $`a`, on $`\lambda, \Lambda`
+and on the cutoff, not on the field itself.
 
-When `a` has entries of class `Cᵏ` near `C`, for some `k ≥ 1`, the same cutoff gives a field `a'`
-whose entries are of class `Cᵏ`, with derivatives of every order at most `k` bounded on the whole
-space, since `a' - λ I` has compact support. This is the form needed by the higher regularity
-theorems on a half-space.
+When $`a` has entries of class $`C^k` near $`C`, for some $`k \ge 1`, the same cutoff gives a field
+$`a'` whose entries are of class $`C^k`, with derivatives of every order at most $`k` bounded on the
+whole space, since $`a' - \lambda I` has compact support. This is the form needed by the higher
+regularity theorems on a half-space.
 
-The case of a field that is locally Lipschitz and uniformly elliptic on an open set `Ω`, with
-`C ⊆ Ω` and `T` the whole space, is a corollary: apply the construction with `S` a compact
-neighbourhood of `C` in `Ω`, on which `a` is Lipschitz.
+The case of a field that is locally Lipschitz and uniformly elliptic on an open set $`\Omega`, with
+$`C \subseteq \Omega` and $`T` the whole space, is a corollary: apply the construction with $`S` a
+compact neighbourhood of $`C` in $`\Omega`, on which $`a` is Lipschitz.
 
 Without any regularity there is a simpler extension: a measurable field that is uniformly elliptic
-on an open set `Ω`, extended by `λ I` off `Ω`, is a measurable field that is uniformly elliptic with
-the same constants on the whole space. The boundary De Giorgi estimates use it to pass from a
-subsolution on `Ω` to its zero extension on the whole space.
+on an open set $`\Omega`, extended by $`\lambda I` off $`\Omega`, is a measurable field that is
+uniformly elliptic with the same constants on the whole space. The boundary De Giorgi estimates use
+it to pass from a subsolution on $`\Omega` to its zero extension on the whole space.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_lipschitzWith_matrixBilinearForm_eqOn`: a coefficient field with
-  `K`-Lipschitz bilinear forms on a set agrees there with one whose bilinear forms are
-  `∑ i, ∑ j, K`-Lipschitz on the whole space.
-* `TauCeti.PDE.exists_bounded_lipschitzWith_matrixBilinearForm_eqOn`: the same extension,
-  clamped at an entrywise bound `Λ`, has bilinear-form norm at most `(card ι)² Λ`.
-* `TauCeti.PDE.lipschitzWith_and_norm_le_matrixBilinearForm_smul_add_one_sub_smul`: explicit
-  Lipschitz and norm bounds for `χ ā + (1 - χ) c`.
-* `TauCeti.PDE.UniformlyEllipticOn.smul_add_one_sub_smul_smul_one`: `χ a + (1 - χ) λ I` keeps the
-  ellipticity constants `λ, Λ` on `T` when `tsupport χ ∩ T` lies in the domain of `a`.
-* `TauCeti.PDE.exists_bounded_lipschitzWith_extension_of_cutoff`: for a fixed cutoff, constants
-  `K'` and `M` such that every uniformly elliptic `K`-Lipschitz field on `S` has a bounded
-  `K'`-Lipschitz extension, uniformly elliptic on `T`, that agrees with it on the part of `S`
-  where the cutoff is one.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_lipschitzWith_eqOn_inter`: a field uniformly elliptic
-  and Lipschitz on a set `S` agrees, near a compact set `C` that may meet the boundary of `S`,
-  with a bounded Lipschitz field on the whole space that is uniformly elliptic on a prescribed
-  set `T`, such as a half-space that coincides with `S` near `C`.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_contDiff_eqOn_inter`: the same for a field with entries
-  of class `Cᵏ` near `C`, giving a field with entries of class `Cᵏ` whose derivatives of every
-  order at most `k` are bounded.
-* `TauCeti.PDE.exists_lipschitzWith_contDiff_smul_add_one_sub_smul`: blending a field with entries
-  of class `Cᵏ` on `U` with a constant matrix by a cutoff supported in `U` gives entries of class
-  `Cᵏ` on the whole space with bounded derivatives and bounded Lipschitz bilinear forms.
-* `TauCeti.PDE.norm_iteratedFDeriv_smul_add_one_sub_smul_le`: if the field is uniformly elliptic
-  with Lipschitz bilinear forms and entries of class `C^{m+1}` whose derivatives are bounded by
-  multiples of `λ`, then so are those of `χ a + (1 - χ) λ I`, with a factor depending only on `m`,
-  the cutoff and the bounds, not on the field.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_lipschitzWith_eqOn`: near a compact subset of `Ω`, a
-  locally Lipschitz uniformly elliptic field agrees with a Lipschitz uniformly elliptic field on
-  the whole space.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_aestronglyMeasurable_eqOn`: a measurable field uniformly
-  elliptic on `Ω`, extended by `λ I` off `Ω`, is measurable and uniformly elliptic on the whole
-  space.
+* {forward}`TauCeti.PDE.exists_lipschitzWith_matrixBilinearForm_eqOn`: a coefficient field with
+  $`K`-Lipschitz bilinear forms on a set agrees there with one whose bilinear forms are
+  $`\sum_i \sum_j K`-Lipschitz on the whole space.
+* {forward}`TauCeti.PDE.exists_bounded_lipschitzWith_matrixBilinearForm_eqOn`: the same extension,
+  clamped at an entrywise bound $`\Lambda`, has bilinear-form norm at most
+  $`(\operatorname{card} \iota)^2 \Lambda`.
+* {forward}`TauCeti.PDE.lipschitzWith_and_norm_le_matrixBilinearForm_smul_add_one_sub_smul`:
+  explicit Lipschitz and norm bounds for $`\chi \bar{a} + (1 - \chi) c`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.smul_add_one_sub_smul_smul_one`:
+  $`\chi a + (1 - \chi) \lambda I` keeps the ellipticity constants $`\lambda, \Lambda` on $`T` when
+  $`\operatorname{tsupport}(\chi) \cap T` lies in the domain of $`a`.
+* {forward}`TauCeti.PDE.exists_bounded_lipschitzWith_extension_of_cutoff`: for a fixed cutoff,
+  constants $`K'` and $`M` such that every uniformly elliptic $`K`-Lipschitz field on $`S` has a
+  bounded $`K'`-Lipschitz extension, uniformly elliptic on $`T`, that agrees with it on the part of
+  $`S` where the cutoff is one.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_lipschitzWith_eqOn_inter`: a field uniformly
+  elliptic and Lipschitz on a set $`S` agrees, near a compact set $`C` that may meet the boundary of
+  $`S`, with a bounded Lipschitz field on the whole space that is uniformly elliptic on a prescribed
+  set $`T`, such as a half-space that coincides with $`S` near $`C`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_contDiff_eqOn_inter`: the same for a field with
+  entries of class $`C^k` near $`C`, giving a field with entries of class $`C^k` whose derivatives
+  of every order at most $`k` are bounded.
+* {forward}`TauCeti.PDE.exists_lipschitzWith_contDiff_smul_add_one_sub_smul`: blending a field with
+  entries of class $`C^k` on $`U` with a constant matrix by a cutoff supported in $`U` gives entries
+  of class $`C^k` on the whole space with bounded derivatives and bounded Lipschitz bilinear forms.
+* {forward}`TauCeti.PDE.norm_iteratedFDeriv_smul_add_one_sub_smul_le`: if the field is uniformly
+  elliptic with Lipschitz bilinear forms and entries of class $`C^{m+1}` whose derivatives are
+  bounded by multiples of $`\lambda`, then so are those of $`\chi a + (1 - \chi) \lambda I`, with a
+  factor depending only on $`m`, the cutoff and the bounds, not on the field.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_lipschitzWith_eqOn`: near a compact subset of
+  $`\Omega`, a locally Lipschitz uniformly elliptic field agrees with a Lipschitz uniformly elliptic
+  field on the whole space.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_aestronglyMeasurable_eqOn`: a measurable field
+  uniformly elliptic on $`\Omega`, extended by $`\lambda I` off $`\Omega`, is measurable and
+  uniformly elliptic on the whole space.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*, §8.3
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_, §8.3
   (localization of the coefficients in the proof of Theorem 8.8).
 -/
 
@@ -114,10 +121,11 @@ theorem exists_lipschitzWith_entries_eqOn {X : Type*} [PseudoMetricSpace X]
     (lipschitzOnWith_apply_apply_of_matrixBilinearForm hK i j).extend_real
   exact ⟨g, hgL, fun i j x hx => (hgS i j hx).symm⟩
 
-/-- **A field that is Lipschitz on a set extends to a Lipschitz field on the whole space.** If
-`x ↦ a x` is `K`-Lipschitz on `S` in the operator norm of its bilinear forms, then `a` agrees on
-`S` with a field `abar` on the whole space whose bilinear forms are Lipschitz with constant
-`∑ i, ∑ j, K`, obtained by extending each entry by McShane's extension. -/
+/-- *A field that is Lipschitz on a set extends to a Lipschitz field on the whole space.* If
+$`x \mapsto a x` is {lean}`K`-Lipschitz on {lean}`S` in the operator norm of its bilinear forms,
+then {lean}`a` agrees on {lean}`S` with a field $`\mathit{abar}` on the whole space whose bilinear
+forms are Lipschitz with constant $`\sum_i \sum_j K`, obtained by extending each entry by McShane's
+extension. -/
 theorem exists_lipschitzWith_matrixBilinearForm_eqOn {X : Type*} [PseudoMetricSpace X]
     {a : X → Matrix ι ι ℝ} {K : ℝ≥0} {S : Set X}
     (hK : LipschitzOnWith K (fun x => matrixBilinearForm (a x)) S) :
@@ -224,10 +232,11 @@ theorem UniformlyEllipticOn.smul_add_one_sub_smul_smul_one [DecidableEq ι] {X :
   refine (hT.mono_set (subset_univ T)).congr fun x hx => ?_
   simp only [hx, ite_true]
 
-/-- **Blending a uniformly elliptic field with `λ I` by a cutoff that is one near `C`.** Let `a`
-be uniformly elliptic on `S` with constants `λ, Λ`, and let `T ∩ U ⊆ S`. If `χ` takes values in
-`[0, 1]`, is supported in `U` and equals one near `C`, then `χ a + (1 - χ) λ I` is uniformly
-elliptic on `T`, and `χ = 1` on an open `W` with `C ⊆ W ⊆ U`. -/
+/-- *Blending a uniformly elliptic field with $`\lambda I` by a cutoff that is one near {lean}`C`.*
+Let {lean}`a` be uniformly elliptic on {lean}`S` with constants $`\lambda, \Lambda`, and let
+$`T \cap U \subseteq S`. If {lean}`χ` takes values in $`[0, 1]`, is supported in {lean}`U` and
+equals one near {lean}`C`, then $`\chi a + (1 - \chi) \lambda I` is uniformly elliptic on {lean}`T`,
+and $`\chi = 1` on an open $`W` with $`C \subseteq W \subseteq U`. -/
 private theorem exists_uniformlyEllipticOn_smul_add_one_sub_smul [DecidableEq ι] {lam Lam : ℝ}
     {S T C : Set (EuclideanSpace ℝ ι)} {U : Opens (EuclideanSpace ℝ ι)}
     (ha : UniformlyEllipticOn S a lam Lam) (hTU : T ∩ U ⊆ S) {χ : EuclideanSpace ℝ ι → ℝ}
@@ -245,7 +254,7 @@ private theorem exists_uniformlyEllipticOn_smul_add_one_sub_smul [DecidableEq ι
 /-- A uniformly elliptic Lipschitz matrix field extends across a cutoff, with uniform global
 norm and Lipschitz bounds fixed before the coefficient field is chosen. The extension has the
 same ellipticity constants on the prescribed target set and agrees with the field on the part of
-`S` where the cutoff equals one. -/
+{lean}`S` where the cutoff equals one. -/
 theorem exists_bounded_lipschitzWith_extension_of_cutoff [DecidableEq ι] {X : Type*}
     [PseudoMetricSpace X] {lam Lam : ℝ} {K : ℝ≥0} {T S : Set X} {χ : X → ℝ} {L : ℝ≥0}
     (hχI : ∀ x, χ x ∈ Icc (0 : ℝ) 1) (hL : LipschitzWith L χ)
@@ -286,18 +295,20 @@ theorem exists_bounded_lipschitzWith_extension_of_cutoff [DecidableEq ι] {X : T
     have hχ1 : χ x = 1 := Set.mem_singleton_iff.mp (Set.mem_preimage.mp hx.2)
     simp [a', hχ1, hab hx.1]
 
-/-- **A uniformly elliptic field, Lipschitz up to part of the boundary, agrees near a compact set
-with a Lipschitz field on the whole space.** Let `a` be uniformly elliptic on a set `S` with
-constants `λ, Λ`, with `x ↦ a(x)` Lipschitz on `S` in the operator norm of its bilinear forms. Let
-`U` be open, let `T` be a set with `T ∩ U ⊆ S`, and let `C ⊆ U` be compact. Then there is a bounded
-field `a'` on the whole space, Lipschitz there and uniformly elliptic on `T` with the same
-constants, that agrees with `a` on `S ∩ W` for an open `W` with `C ⊆ W ⊆ U`.
+/-- *A uniformly elliptic field, Lipschitz up to part of the boundary, agrees near a compact set
+with a Lipschitz field on the whole space.* Let {lean}`a` be uniformly elliptic on a set {lean}`S`
+with constants $`\lambda, \Lambda`, with $`x \mapsto a(x)` Lipschitz on {lean}`S` in the operator
+norm of its bilinear forms. Let {lean}`U` be open, let {lean}`T` be a set with
+$`T \cap U \subseteq S`, and let $`C \subseteq U` be compact. Then there is a bounded field $`a'` on
+the whole space, Lipschitz there and uniformly elliptic on {lean}`T` with the same constants, that
+agrees with {lean}`a` on $`S \cap W` for an open $`W` with $`C \subseteq W \subseteq U`.
 
-Here `C` need not lie in `S`: typically `S = Ω ∩ U` for a domain `Ω` and a half-space `T` with
-`Ω ∩ U = T ∩ U`, and `C` meets the flat part of `∂Ω`. One may take
-`a' = χ ā + (1 - χ) λ I`, where `ā` extends `a` from `S` entrywise by McShane's extension
-(`LipschitzOnWith.extend_real`) followed by clamping at the original coefficient bound.
-The smooth cutoff `χ` equals one near `C` and is supported in `U`. -/
+Here {lean}`C` need not lie in {lean}`S`: typically $`S = \Omega \cap U` for a domain $`\Omega` and
+a half-space {lean}`T` with $`\Omega \cap U = T \cap U`, and {lean}`C` meets the flat part of
+$`\partial\Omega`. One may take $`a' = \chi \bar{a} + (1 - \chi) \lambda I`, where {forward_lean}`ā`
+extends {lean}`a` from {lean}`S` entrywise by McShane's extension
+({name}`LipschitzOnWith.extend_real`) followed by clamping at the original coefficient bound. The
+smooth cutoff $`\chi` equals one near {lean}`C` and is supported in {lean}`U`. -/
 theorem UniformlyEllipticOn.exists_lipschitzWith_eqOn_inter [DecidableEq ι] {lam Lam : ℝ}
     {K : ℝ≥0} {S T C : Set (EuclideanSpace ℝ ι)} {U : Opens (EuclideanSpace ℝ ι)}
     (ha : UniformlyEllipticOn S a lam Lam)
@@ -317,17 +328,17 @@ theorem UniformlyEllipticOn.exists_lipschitzWith_eqOn_inter [DecidableEq ι] {la
   exact ⟨a', K', M, W, hχ1, (interior_subset.trans (preimage_one_subset_tsupport χ)).trans hχs,
     hT, hK', hM, fun x hx => heq ⟨hx.1, interior_subset hx.2⟩⟩
 
-/-- **A locally Lipschitz uniformly elliptic field agrees near a compact set with a Lipschitz
-uniformly elliptic field on the whole space.** Let `a` be uniformly elliptic on `Ω` with
-constants `λ, Λ`, with `x ↦ a(x)` locally Lipschitz on `Ω` in the operator norm of its bilinear
-forms, and let `S ⊆ Ω` be compact. Then there is a field `a'` on the whole space, uniformly
-elliptic there with the same constants and Lipschitz, that agrees with `a` on an open `U` with
-`S ⊆ U ⊆ Ω`.
+/-- *A locally Lipschitz uniformly elliptic field agrees near a compact set with a Lipschitz
+uniformly elliptic field on the whole space.* Let {lean}`a` be uniformly elliptic on $`\Omega` with
+constants $`\lambda, \Lambda`, with $`x \mapsto a(x)` locally Lipschitz on $`\Omega` in the operator
+norm of its bilinear forms, and let $`S \subseteq \Omega` be compact. Then there is a field $`a'` on
+the whole space, uniformly elliptic there with the same constants and Lipschitz, that agrees with
+{lean}`a` on an open $`U` with $`S \subseteq U \subseteq \Omega`.
 
-One may take `a' = χ a + (1 - χ) λ I` for a smooth cutoff `χ` equal to one near `S` and supported
-in `Ω`. This is the case `T = ℝⁿ` of
-`TauCeti.PDE.UniformlyEllipticOn.exists_lipschitzWith_eqOn_inter`, applied on a compact
-neighbourhood of `S` in `Ω`. -/
+One may take $`a' = \chi a + (1 - \chi) \lambda I` for a smooth cutoff $`\chi` equal to one near
+{lean}`S` and supported in $`\Omega`. This is the case $`T = \mathbb{R}^n` of
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_lipschitzWith_eqOn_inter`, applied on a compact
+neighbourhood of {lean}`S` in $`\Omega`. -/
 theorem UniformlyEllipticOn.exists_lipschitzWith_eqOn [DecidableEq ι] {lam Lam : ℝ}
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (hK : LocallyLipschitzOn (Omega : Set (EuclideanSpace ℝ ι))
@@ -348,10 +359,11 @@ theorem UniformlyEllipticOn.exists_lipschitzWith_eqOn [DecidableEq ι] {lam Lam 
   exact ⟨a', K', W, hSW, fun x hx => hLΩ (hWL' hx), ha', hK',
     fun x hx => haa' ⟨hWL' hx, hx⟩⟩
 
-/-- **Blending a `Cᵏ` field on `U` with a constant one by a cutoff supported in `U`.** If
-`k ≠ 0`, the entries of `a` are of class `Cᵏ` on an open `U` and `χ` is smooth with compact support
-in `U`, then `χ a + (1 - χ) c` has entries of class `Cᵏ` whose derivatives of every order at most
-`k` are bounded, and its bilinear forms are bounded and Lipschitz, for every constant matrix `c`. -/
+/-- *Blending a $`C^k` field on {lean}`U` with a constant one by a cutoff supported in {lean}`U`.*
+If $`k \ne 0`, the entries of {lean}`a` are of class $`C^k` on an open {lean}`U` and {lean}`χ` is
+smooth with compact support in {lean}`U`, then $`\chi a + (1 - \chi) c` has entries of class $`C^k`
+whose derivatives of every order at most {lean}`k` are bounded, and its bilinear forms are bounded
+and Lipschitz, for every constant matrix {lean}`c`. -/
 theorem exists_lipschitzWith_contDiff_smul_add_one_sub_smul {k : ℕ} (hk : k ≠ 0)
     {U : Opens (EuclideanSpace ℝ ι)} (hsmooth : ∀ i j, ContDiffOn ℝ k (fun x => a x i j) U)
     {χ : EuclideanSpace ℝ ι → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχc : HasCompactSupport χ)
@@ -391,18 +403,20 @@ theorem exists_lipschitzWith_contDiff_smul_add_one_sub_smul {k : ℕ} (hk : k �
     rw [show a' x i j = g i j x + c i j from congrFun (ha'g i j) x]
     exact (abs_add_le _ _).trans (add_le_add_left (hB i j x) _)
 
-/-- **A uniformly elliptic field of class `Cᵏ` near part of the boundary agrees near a compact set
-with a `Cᵏ` field on the whole space.** Let `k ≠ 0`, and let `a` be uniformly elliptic on a
-set `S` with constants `λ, Λ`, with entries of class `Cᵏ` on an open set `U`. Let `T` be a set with
-`T ∩ U ⊆ S`, and let `C ⊆ U` be compact. Then there is a field `a'` on the whole space, uniformly
-elliptic on `T` with the same constants, that agrees with `a` on an open `W` with `C ⊆ W ⊆ U`; its
-entries are of class `Cᵏ` with derivatives of every order at most `k` bounded on the whole space,
+/-- *A uniformly elliptic field of class $`C^k` near part of the boundary agrees near a compact set
+with a $`C^k` field on the whole space.* Let $`k \ne 0`, and let {lean}`a` be uniformly elliptic on
+a set {lean}`S` with constants $`\lambda, \Lambda`, with entries of class $`C^k` on an open set
+{lean}`U`. Let {lean}`T` be a set with $`T \cap U \subseteq S`, and let $`C \subseteq U` be compact.
+Then there is a field $`a'` on the whole space, uniformly elliptic on {lean}`T` with the same
+constants, that agrees with {lean}`a` on an open $`W` with $`C \subseteq W \subseteq U`; its entries
+are of class $`C^k` with derivatives of every order at most {lean}`k` bounded on the whole space,
 and its bilinear forms are bounded and Lipschitz.
 
-As in `TauCeti.PDE.UniformlyEllipticOn.exists_lipschitzWith_eqOn_inter`, `C` need not lie in `S`:
-typically `S = Ω ∩ U` for a domain `Ω` and a half-space `T` with `Ω ∩ U = T ∩ U`. One may take
-`a' = χ a + (1 - χ) λ I` for a smooth cutoff `χ` equal to one near `C` and supported in `U`; then
-`a' - λ I` has compact support, which bounds its derivatives of order at most `k`. -/
+As in {name}`TauCeti.PDE.UniformlyEllipticOn.exists_lipschitzWith_eqOn_inter`, {lean}`C` need not
+lie in {lean}`S`: typically $`S = \Omega \cap U` for a domain $`\Omega` and a half-space {lean}`T`
+with $`\Omega \cap U = T \cap U`. One may take $`a' = \chi a + (1 - \chi) \lambda I` for a smooth
+cutoff $`\chi` equal to one near {lean}`C` and supported in {lean}`U`; then $`a' - \lambda I` has
+compact support, which bounds its derivatives of order at most {lean}`k`. -/
 theorem UniformlyEllipticOn.exists_contDiff_eqOn_inter [DecidableEq ι] {lam Lam : ℝ}
     {S T C : Set (EuclideanSpace ℝ ι)} {U : Opens (EuclideanSpace ℝ ι)}
     (ha : UniformlyEllipticOn S a lam Lam) {k : ℕ} (hk : k ≠ 0)
@@ -423,10 +437,11 @@ theorem UniformlyEllipticOn.exists_contDiff_eqOn_inter [DecidableEq ι] {lam Lam
   exact ⟨_, K, M, W, hCW, hWU, hT, hsm, hK, hbd, hM, fun x hx => by
     simp only [hW1 x hx, one_smul, sub_self, zero_smul, add_zero]⟩
 
-/-- The entries of a uniformly elliptic field shifted by a constant `c` with `|c| ≤ λ`: if
-`Λ ≤ M λ`, the field is `K`-Lipschitz with `K ≤ M λ` and its derivatives of orders `2` to
-`m + 1` are bounded by `M λ` on the open set `s`, then the derivatives of `aᵢⱼ - c` of every order
-`r ≤ m + 1` are bounded by `(M + 1) λ` there. -/
+/-- The entries of a uniformly elliptic field shifted by a constant {lean}`c` with
+$`|c| \le \lambda`: if $`\Lambda \le M \lambda`, the field is {lean}`K`-Lipschitz with
+$`K \le M \lambda` and its derivatives of orders $`2` to $`m + 1` are bounded by $`M \lambda` on the
+open set {lean}`s`, then the derivatives of $`a_{ij} - c` of every order $`r \le m + 1` are bounded
+by $`(M + 1) \lambda` there. -/
 private theorem norm_iteratedFDeriv_apply_apply_sub_le [DecidableEq ι] {X : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] {s : Set X} (hs : IsOpen s) {a : X → Matrix ι ι ℝ}
     {lam Lam M c : ℝ} {K : ℝ≥0} {m : ℕ} (ha : UniformlyEllipticOn s a lam Lam)
@@ -455,14 +470,16 @@ private theorem norm_iteratedFDeriv_apply_apply_sub_le [DecidableEq ι] {X : Typ
     exact (ha.norm_iteratedFDeriv_apply_apply_le_max hs hK hbd i j hr hy).trans
       (max_le (max_le (by linarith) (by linarith)) (by linarith))
 
-/-- **Derivative bounds for a field blended with `λ I` by a cutoff.** Let `s` be open, let `a`
-be uniformly elliptic on `s` with constants `λ ≤ Λ`, with `x ↦ a(x)` `K`-Lipschitz on `s` as a
-bilinear form and with entries of class `C^{m+1}` on `s`, and suppose that `Λ ≤ M λ`, `K ≤ M λ`
-and `‖Dˡ aⁱʲ‖ ≤ M λ` on `s` for `2 ≤ l ≤ m + 1`. Let `χ` be smooth with `‖Dˡ χ‖ ≤ N` for
-`l ≤ m + 1`, and let `T` be a set with `tsupport χ ∩ T ⊆ s`. Then the entries of
-`χ a + (1 - χ) λ I` have their derivatives of every order `l ≤ m + 1` bounded on `T` by
-`(2 ^ (m + 1) N (M + 1) + 1) λ`. The bound is linear in `λ` and otherwise depends only on `m`,
-`N` and `M`, not on the field. -/
+/-- *Derivative bounds for a field blended with $`\lambda I` by a cutoff.* Let {lean}`s` be open,
+let {lean}`a` be uniformly elliptic on {lean}`s` with constants $`\lambda \le \Lambda`, with
+$`x \mapsto a(x)` {lean}`K`-Lipschitz on {lean}`s` as a bilinear form and with entries of class
+$`C^{m+1}` on {lean}`s`, and suppose that $`\Lambda \le M \lambda`, $`K \le M \lambda` and
+$`\|D^l a^{ij}\| \le M \lambda` on {lean}`s` for $`2 \le l \le m + 1`. Let {lean}`χ` be smooth with
+$`\|D^l \chi\| \le N` for $`l \le m + 1`, and let {lean}`T` be a set with
+{lean}`tsupport χ ∩ T ⊆ s`. Then the entries of $`\chi a + (1 - \chi) \lambda I` have their
+derivatives of every order $`l \le m + 1` bounded on {lean}`T` by
+$`(2^{m+1} N (M + 1) + 1) \lambda`. The bound is linear in $`\lambda` and otherwise depends only on
+{lean}`m`, {lean}`N` and {lean}`M`, not on the field. -/
 theorem norm_iteratedFDeriv_smul_add_one_sub_smul_le [DecidableEq ι] {X : Type*}
     [NormedAddCommGroup X] [NormedSpace ℝ X] {s T : Set X} (hs : IsOpen s) {χ : X → ℝ}
     (hχ : ContDiff ℝ ∞ χ) (hχs : tsupport χ ∩ T ⊆ s) {m : ℕ} {N : ℝ}
@@ -518,10 +535,10 @@ theorem norm_iteratedFDeriv_smul_add_one_sub_smul_le [DecidableEq ι] {X : Type*
     · norm_num
   nlinarith
 
-/-- **Extending a measurable uniformly elliptic field by `λ I`.** A field `a`, measurable and
-uniformly elliptic on `Ω` with constants `λ, Λ`, agrees on `Ω` with a field that is measurable and
-uniformly elliptic with the same constants on the whole space, namely `a` extended by `λ I` off
-`Ω`. -/
+/-- *Extending a measurable uniformly elliptic field by $`\lambda I`.* A field {lean}`a`, measurable
+and uniformly elliptic on $`\Omega` with constants $`\lambda, \Lambda`, agrees on $`\Omega` with a
+field that is measurable and uniformly elliptic with the same constants on the whole space, namely
+{lean}`a` extended by $`\lambda I` off $`\Omega`. -/
 theorem UniformlyEllipticOn.exists_aestronglyMeasurable_eqOn [DecidableEq ι]
     {mu : Measure (EuclideanSpace ℝ ι)} {lam Lam : ℝ}
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)

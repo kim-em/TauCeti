@@ -10,33 +10,40 @@ import Mathlib.Analysis.Complex.CauchyIntegral
 import Mathlib.Analysis.Complex.LocallyUniformLimit
 import TauCeti.Analysis.Complex.ParametricIntegralHolomorphy
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphic dependence of the propagator on a parameter
 
-Let `E` be a complex Banach space, `U ⊆ ℂ` open, and `P : ℂ → ℝ → E →L[ℂ] E` a family of
-coefficients such that `P z` is integrable on `[a, b]` for every `z ∈ U`, `z ↦ P z r` is
-holomorphic on `U` for almost every `r ∈ [a, b]`, and for every compact `K ⊆ U` there is an
-integrable `m_K` on `[a, b]` such that, for almost every `r ∈ [a, b]`, `‖P z r‖ ≤ m_K r` for all
-`z ∈ K` (the null set does not depend on `z`). Then for `s, t ∈ [a, b]` the propagator
-`z ↦ N_{P z}(t, s)` is holomorphic on `U` (`TauCeti.differentiableOn_propagator`); an entire
-family of coefficients has entire propagators (`TauCeti.differentiable_propagator`), for instance
-the affine family `z • A + B r` (`TauCeti.differentiable_propagator_smul_add`). Analyticity, for a
-parameter in any finite-dimensional complex space, is `TauCeti.analyticOnNhd_propagator` in
-`TauCeti.Analysis.ODE.Propagator.Holomorphic.FiniteDimensional`.
+Let $`E` be a complex Banach space, $`U \subseteq \mathbb{C}` open, and
+$`P : \mathbb{C} \to \mathbb{R} \to (E \to_{L[\mathbb{C}]} E)` a family of continuous
+$`\mathbb{C}`-linear coefficients such that $`P(z)` is integrable on $`[a, b]` for every $`z \in U`,
+$`z \mapsto P z r` is holomorphic on $`U` for almost every $`r \in [a, b]`, and for every compact
+$`K \subseteq U` there is an integrable $`m_K` on $`[a, b]` such that, for almost every
+$`r \in [a, b]`, $`\|P z r\| \le m_K r` for all $`z \in K` (the null set does not depend on $`z`).
+Then for $`s, t \in [a, b]` the propagator $`z \mapsto N_{P z}(t, s)` is holomorphic on $`U`
+({forward}`TauCeti.differentiableOn_propagator`); an entire family of coefficients has entire
+propagators ({forward}`TauCeti.differentiable_propagator`), for instance the affine family
+$`z \cdot A + B r` ({forward}`TauCeti.differentiable_propagator_smul_add`). Analyticity, for a
+parameter in any finite-dimensional complex space, is
+{name (scope := "TauCeti.Analysis.ODE.Propagator.Holomorphic.FiniteDimensional")}`TauCeti.analyticOnNhd_propagator`
+in {module -checked}`TauCeti.Analysis.ODE.Propagator.Holomorphic.FiniteDimensional`.
 
-Each Dyson term `D_{n+1}(t) = ∫ r in s..t, P z r ∘L D_n(r)` is a parametric integral of an
-integrand holomorphic in `z` and dominated on compact sets, hence holomorphic in `z`
-(`TauCeti.differentiableOn_propagatorDysonTerm`), and on a compact set `K` the terms are bounded
-by `|∫ r in s..t, m_K r| ^ n / n!` (`TauCeti.norm_propagatorDysonTerm_le_of_norm_le`), so the
-Dyson series converges locally uniformly in `z`.
+Each Dyson term $`D_{n+1}(t) = \int_s^t P(z, r) \circ D_n(r) \, dr` is a parametric integral of an
+integrand holomorphic in $`z` and dominated on compact sets, hence holomorphic in $`z`
+({forward}`TauCeti.differentiableOn_propagatorDysonTerm`), and on a compact set $`K` the terms are
+bounded by $`\left|\int_s^t m_K(r) \, dr\right|^n / n!`
+({name}`TauCeti.norm_propagatorDysonTerm_le_of_norm_le`), so the Dyson series converges locally
+uniformly in $`z`.
 
-The bound `‖N_{P z}(t, s)‖ ≤ exp |∫ r in s..t, m_K r|` for `z ∈ K` is
-`TauCeti.norm_propagator_le_of_norm_le`.
+The bound $`\|N_{P z}(t, s)\| \le \exp \left|\int_s^t m_K(r) \, dr\right|` for $`z \in K` is
+{name}`TauCeti.norm_propagator_le_of_norm_le`.
 
 ## References
 
-* E. A. Coddington, N. Levinson, *Theory of Ordinary Differential Equations*, Chapter 1, §7.
+* E. A. Coddington, N. Levinson, _Theory of Ordinary Differential Equations_, Chapter 1, §7.
 -/
 
 public section
@@ -49,9 +56,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {P : ℂ → ℝ → E →L[ℂ] E} {U : Set ℂ} {a b s t : ℝ}
 
-/-- **The Dyson terms are holomorphic in the parameter.** Under the hypotheses of
-`TauCeti.differentiableOn_propagator`, for `s, t ∈ [a, b]` and every `n`, the `n`-th Dyson term
-`z ↦ Dₙ(t)` of `P z` based at `s` is complex differentiable on `U`. -/
+/-- *The Dyson terms are holomorphic in the parameter.* Under the hypotheses of
+{forward}`TauCeti.differentiableOn_propagator`, for $`s, t \in [a, b]` and every {lean}`n`, the
+{lean}`n`-th Dyson term $`z \mapsto D_n(t)` of $`P(z)` based at {lean}`s` is complex differentiable
+on {lean}`U`. -/
 theorem differentiableOn_propagatorDysonTerm (hU : IsOpen U)
     (hP : ∀ z ∈ U, IntegrableOn (P z) (Icc a b))
     (hPd : ∀ᵐ r, r ∈ Icc a b → DifferentiableOn ℂ (P · r) U)
@@ -95,12 +103,13 @@ theorem differentiableOn_propagatorDysonTerm (hU : IsOpen U)
 
 variable [CompleteSpace E]
 
-/-- **Holomorphic dependence of the propagator on a parameter.** Let `U ⊆ ℂ` be open and
-`P : ℂ → ℝ → E →L[ℂ] E` such that `P z` is integrable on `[a, b]` for `z ∈ U`, `z ↦ P z r` is
-holomorphic on `U` for almost every `r ∈ [a, b]`, and for every compact `K ⊆ U` there is an
-integrable `m` on `[a, b]` such that, for almost every `r ∈ [a, b]`, `‖P z r‖ ≤ m r` for all
-`z ∈ K` (the null set does not depend on `z`). Then for `s, t ∈ [a, b]` the propagator
-`z ↦ N_{P z}(t, s)` is holomorphic on `U`. -/
+/-- *Holomorphic dependence of the propagator on a parameter.* Let $`U \subseteq \mathbb{C}` be open
+and {lean}`P : ℂ → ℝ → E →L[ℂ] E` such that $`P(z)` is integrable on $`[a, b]` for $`z \in U`,
+$`z \mapsto P z r` is holomorphic on {lean}`U` for almost every $`r \in [a, b]`, and for every
+compact $`K \subseteq U` there is an integrable $`m` on $`[a, b]` such that, for almost every
+$`r \in [a, b]`, $`\|P z r\| \le m r` for all $`z \in K` (the null set does not depend on $`z`).
+Then for $`s, t \in [a, b]` the propagator $`z \mapsto N_{P z}(t, s)` is holomorphic on {lean}`U`.
+-/
 theorem differentiableOn_propagator (hU : IsOpen U)
     (hP : ∀ z ∈ U, IntegrableOn (P z) (Icc a b))
     (hPd : ∀ᵐ r, r ∈ Icc a b → DifferentiableOn ℂ (P · r) U)
@@ -127,10 +136,10 @@ theorem differentiableOn_propagator (hU : IsOpen U)
   exact ((hsum.differentiableAt (isOpen_ball.mem_nhds (mem_ball_self hε))).congr_of_eventuallyEq
     heq).differentiableWithinAt
 
-/-- **Entire coefficients give entire propagators.** If `P z` is integrable on `[a, b]` for every
-`z`, `z ↦ P z r` is entire for almost every `r ∈ [a, b]`, and the coefficients are dominated by
-an integrable function on every compact set of parameters, then `z ↦ N_{P z}(t, s)` is entire
-for `s, t ∈ [a, b]`. -/
+/-- *Entire coefficients give entire propagators.* If $`P(z)` is integrable on $`[a, b]` for every
+$`z`, $`z \mapsto P z r` is entire for almost every $`r \in [a, b]`, and the coefficients are
+dominated by an integrable function on every compact set of parameters, then
+$`z \mapsto N_{P z}(t, s)` is entire for $`s, t \in [a, b]`. -/
 theorem differentiable_propagator (hP : ∀ z, IntegrableOn (P z) (Icc a b))
     (hPd : ∀ᵐ r, r ∈ Icc a b → Differentiable ℂ (P · r))
     (hm : ∀ K : Set ℂ, IsCompact K → ∃ m : ℝ → ℝ, IntegrableOn m (Icc a b) ∧
@@ -140,9 +149,9 @@ theorem differentiable_propagator (hP : ∀ z, IntegrableOn (P z) (Icc a b))
   differentiableOn_univ.1 <| differentiableOn_propagator isOpen_univ (fun z _ ↦ hP z)
     (hPd.mono fun _ hr hr' ↦ (hr hr').differentiableOn) (fun K _ hK ↦ hm K hK) hs ht
 
-/-- **Affine dependence on the parameter.** For `A : E →L[ℂ] E` and a coefficient `B` integrable on
-`[a, b]`, the propagator of `z • A + B` is entire in `z` for `s, t ∈ [a, b]`. The Dirac
-coefficient of the nonlinear Fourier transform has this form. -/
+/-- *Affine dependence on the parameter.* For {lean}`A : E →L[ℂ] E` and a coefficient {lean}`B`
+integrable on $`[a, b]`, the propagator of $`z \cdot A + B` is entire in $`z` for
+$`s, t \in [a, b]`. The Dirac coefficient of the nonlinear Fourier transform has this form. -/
 theorem differentiable_propagator_smul_add (A : E →L[ℂ] E) {B : ℝ → E →L[ℂ] E}
     (hB : IntegrableOn B (Icc a b)) (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
     Differentiable ℂ fun z : ℂ ↦ propagator (fun r ↦ z • A + B r) t s := by

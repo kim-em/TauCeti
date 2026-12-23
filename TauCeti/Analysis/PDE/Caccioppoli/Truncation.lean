@@ -7,41 +7,45 @@ module
 
 public import TauCeti.Analysis.PDE.Caccioppoli.Basic
 public import TauCeti.Analysis.Sobolev.W1p.ChainRule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Caccioppoli inequality for truncations of weak subsolutions
 
-Let `u ∈ H¹(Ω)` be a weak subsolution of the divergence-form equation
+Let $`u \in H^1(\Omega)` be a weak subsolution of the divergence-form equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≤ f` in `Ω`.
+$`-\partial_i(a^{ij} \partial_j u) \le f` in $`\Omega`.
 
-Thus the weak energy inequality holds against every nonnegative test function in `H¹₀(Ω)`.
-For a level `k`, put `w = (u - k)⁺` and assume `w ∈ L²(Ω)`. If `a` is measurable and uniformly
-elliptic with constants `0 < λ ≤ Λ`, then every smooth cutoff `ψ` compactly supported in `Ω`
-satisfies
+Thus the weak energy inequality holds against every nonnegative test function in $`H^1_0(\Omega)`.
+For a level $`k`, put $`w = (u - k)^+` and assume $`w \in L^2(\Omega)`. If $`a` is measurable and
+uniformly elliptic with constants $`0 < \lambda \le \Lambda`, then every smooth cutoff $`\psi`
+compactly supported in $`\Omega` satisfies
 
-`∫_Ω ψ² ‖∇w‖² ≤ (2Λ/λ)² ∫_Ω ‖∇ψ‖² w² + (2/λ) ∫_Ω ψ² f w`.
+$`\int_\Omega \psi^2 \|\nabla w\|^2 \le (2\Lambda/\lambda)^2 \int_\Omega \|\nabla \psi\|^2 w^2 + (2/\lambda) \int_\Omega \psi^2 f w`.
 
-The test function is `ψ²w`. It is nonnegative and belongs to `H¹₀(Ω)` because the cutoff is
-compactly supported. On `{u > k}`, the weak gradient of `w` equals that of `u`; off this set,
-both the value and weak gradient of `w` vanish. This reduces the pointwise energy estimate to
-the same absorption inequality as for weak solutions.
+The test function is $`\psi^2w`. It is nonnegative and belongs to $`H^1_0(\Omega)` because the
+cutoff is compactly supported. On $`\{u > k\}`, the weak gradient of $`w` equals that of $`u`; off
+this set, both the value and weak gradient of $`w` vanish. This reduces the pointwise energy
+estimate to the same absorption inequality as for weak solutions.
 
 This truncation estimate is the energy input to De Giorgi iteration and to the corresponding
 weak maximum-principle argument.
 
 ## Main declarations
 
-* `TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_of_memLp`:
-  Caccioppoli's inequality for `(u - k)⁺` at an arbitrary level with an `L²` hypothesis.
-* `TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le`:
-  the nonnegative-level specialization, whose `L²` hypothesis is automatic.
-* `TauCeti.PDE.exists_setIntegral_ball_norm_gradient_posPartAbove_sq_le`: the form on concentric
-  balls `B(x₀, r) ⊆ B(x₀, R)`, `∫_{B(x₀, r)} ‖∇w‖² ≤ (2Λ/λ)² (c/(R - r))² ∫_{B(x₀, R)} w²`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_of_memLp`:
+  Caccioppoli's inequality for $`(u - k)^+` at an arbitrary level with an $`L^2` hypothesis.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le`:
+  the nonnegative-level specialization, whose $`L^2` hypothesis is automatic.
+* {forward}`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_posPartAbove_sq_le`: the form on
+  concentric balls $`B(x_0, r) \subseteq B(x_0, R)`,
+  $`\int_{B(x_0, r)} \|\nabla w\|^2 \le (2\Lambda/\lambda)^2 (c/(R - r))^2 \int_{B(x_0, R)} w^2`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   §8.6.
 -/
 
@@ -60,8 +64,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpac
   [mu.IsAddHaarMeasure] {Omega : Opens (EuclideanSpace ℝ ι)}
   {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
 
-/-- On the active set `{u > k}` the truncation gradient is `∇u`; off it, the test jet vanishes.
-This is the pointwise energy estimate behind the Caccioppoli inequality for `(u - k)⁺`. -/
+/-- On the active set $`\{u > k\}` the truncation gradient is $`\nabla u`; off it, the test jet
+vanishes. This is the pointwise energy estimate behind the Caccioppoli inequality for $`(u - k)^+`.
+-/
 private theorem UniformlyEllipticOn.ae_pointwise_energy_posPartAbove_le
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     {u : W1p mu Omega 2} {k : ℝ}
@@ -108,16 +113,16 @@ private theorem UniformlyEllipticOn.ae_pointwise_energy_posPartAbove_le
       hwv_zero]
     simp [driftForm_apply, massForm_apply]
 
-/-- **The Caccioppoli inequality for a positive truncation of a weak subsolution.**
-Let `a` be measurable and uniformly elliptic on `Ω` with constants `0 < λ ≤ Λ`, and let
-`u ∈ H¹(Ω)` satisfy
+/-- *The Caccioppoli inequality for a positive truncation of a weak subsolution.* Let {lean}`a` be
+measurable and uniformly elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda`, and let
+$`u \in H^1(\Omega)` satisfy
 
-`a(u, v) ≤ ∫_Ω f v`
+$`a(u, v) \le \int_{\Omega} f v`
 
-for every nonnegative `v ∈ H¹₀(Ω)`. At any level `k` for which `w = (u - k)⁺` belongs to
-`L²(Ω)`, every smooth `ψ` compactly supported in `Ω` satisfies
+for every nonnegative $`v \in H^1_0(\Omega)`. At any level {lean}`k` for which $`w = (u - k)^+`
+belongs to $`L^2(\Omega)`, every smooth {lean}`ψ` compactly supported in $`\Omega` satisfies
 
-`∫_Ω ψ² ‖∇w‖² ≤ (2Λ/λ)² ∫_Ω ‖∇ψ‖² w² + (2/λ) ∫_Ω ψ² f w`.
+$`\int_\Omega \psi^2 \|\nabla w\|^2 \le (2\Lambda/\lambda)^2 \int_\Omega \|\nabla \psi\|^2 w^2 + (2/\lambda) \int_\Omega \psi^2 f w`.
 
 No boundary regularity or coefficient regularity beyond measurability is assumed. -/
 theorem UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_of_memLp
@@ -175,10 +180,10 @@ theorem UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_
   exact W1p.setIntegral_sq_mul_norm_gradient_sq_le_of_pointwise hlam w hψ hgradM hE hpt
     hforce
 
-/-- **The zero-forcing Caccioppoli inequality for a positive truncation of a weak
-subsolution.** This is the specialization of
-`UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_of_memLp` to
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0`. -/
+/-- *The zero-forcing Caccioppoli inequality for a positive truncation of a weak
+subsolution.* This is the specialization of
+{name}`UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_of_memLp` to
+$`-\partial_i(a^{ij} \partial_j u) \le 0`. -/
 theorem UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_of_nonpos
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) {u : W1p mu Omega 2}
@@ -204,10 +209,11 @@ theorem UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_
   rw [hzero, mul_zero, add_zero] at hcacc
   exact hcacc
 
-/-- **The Caccioppoli inequality for a nonnegative-level truncation of a weak subsolution.**
-This specializes
-`UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_of_memLp`; the
-condition `k ≥ 0` makes `(u - k)⁺ ∈ L²(Ω)` automatic even when `Ω` has infinite measure. -/
+/-- *The Caccioppoli inequality for a nonnegative-level truncation of a weak subsolution.* This
+specializes
+{name}`UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_of_memLp`; the
+condition $`k \ge 0` makes $`(u - k)^+ \in L^2(\Omega)` automatic even when $`\Omega` has infinite
+measure. -/
 theorem UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) {f : Lp ℝ 2 (mu.restrict Omega)}
@@ -228,14 +234,14 @@ theorem UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le
     (W1p.memLp_posPartAbove hk u)] at hgeneral
   exact hgeneral
 
-/-- **The Caccioppoli inequality on concentric balls.** There is a constant `c > 0`, depending
-only on the dimension, such that the following holds for every additive Haar measure `μ`.
-Let `a` be measurable and uniformly elliptic on `Ω` with constants `0 < λ ≤ Λ`, and let
-`u ∈ H¹(Ω)` be a weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≤ 0`. At any level `k` with
-`w = (u - k)⁺ ∈ L²(Ω)`, and for every pair of balls `B(x₀, r) ⊆ B(x₀, R) ⊆ Ω` with
-`r < R`,
+/-- *The Caccioppoli inequality on concentric balls.* There is a constant $`c > 0`, depending only
+on the dimension, such that the following holds for every additive Haar measure $`\mu`. Let $`a` be
+measurable and uniformly elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda`, and let
+$`u \in H^1(\Omega)` be a weak subsolution of $`-\partial_i(a^{ij} \partial_j u) \le 0`. At any
+level $`k` with $`w = (u - k)^+ \in L^2(\Omega)`, and for every pair of balls
+$`B(x_0, r) \subseteq B(x_0, R) \subseteq \Omega` with $`r < R`,
 
-`∫_{B(x₀, r)} ‖∇w‖² ≤ (2Λ/λ)² (c / (R - r))² ∫_{B(x₀, R)} w²`. -/
+$`\int_{B(x_0, r)} \|\nabla w\|^2 \le (2\Lambda/\lambda)^2 (c / (R - r))^2 \int_{B(x_0, R)} w^2`. -/
 theorem exists_setIntegral_ball_norm_gradient_posPartAbove_sq_le :
     ∃ c : ℝ, 0 < c ∧ ∀ {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
       {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}

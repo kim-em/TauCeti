@@ -9,49 +9,54 @@ public import Mathlib.Probability.Distributions.Beta
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weakly singular Duhamel integrals
 
-Let `S t : Y →L[ℝ] X`, `t > 0`, be a strongly continuous family of operators with the singular
-bound `‖S t‖ ≤ C t ^ (-a)`, `a < 1`, as given by the smoothing estimates of a parabolic equation.
-Let `f : ℝ → Y` be a forcing term such that `s ↦ s ^ b • f s` is continuous on `[0, T]`, where
-`0 < b < 1`; that is, `f` is continuous on `(0, T]` and `s ^ b ‖f s‖ → 0` as `s → 0⁺`. This file
-studies the Duhamel integral
+Let $`S(t)`, a continuous $`\mathbb{R}`-linear map from $`Y` to $`X`, $`t > 0`, be a strongly
+continuous family of operators with the singular bound $`\|S t\| \le C t^{-a}`, $`a < 1`, as given
+by the smoothing estimates of a parabolic equation. Let $`f : \mathbb{R} \to Y` be a forcing term
+such that $`s \mapsto s^b \cdot f s` is continuous on $`[0, T]`, where $`0 < b < 1`; that is, $`f`
+is continuous on $`(0, T]` and $`s^b \|f s\| \to 0` as $`s \to 0^+`. This file studies the Duhamel
+integral
 
-`D t = ∫ s in 0..t, S (t - s) (f s)`.
+$`D(t) = \int_0^t S(t - s)(f(s))\, ds`.
 
-The substitution `s = t τ` moves the interval of integration to `[0, 1]` and gives, with the
-integrable kernel `τ ^ (-b) (1 - τ) ^ (-a)`, the scale-invariant estimate
+The substitution $`s = t \tau` moves the interval of integration to $`[0, 1]` and gives, with the
+integrable kernel $`\tau^{-b} (1 - \tau)^{-a}`, the scale-invariant estimate
 
-`‖t ^ (a + b - 1) • D t‖ ≤ ∫₀¹ C τ ^ (-b) (1 - τ) ^ (-a) ‖(t τ) ^ b • f (t τ)‖ dτ`.
+$`\|t^{a + b - 1} \cdot D(t)\| \le \int_0^1 C \tau^{-b} (1 - \tau)^{-a} \|(t \tau)^b \cdot f(t \tau)\|\, d\tau`.
 
-Dominated convergence then shows that `t ↦ t ^ (a + b - 1) • D t` is again continuous on `[0, T]`,
-with value `0` at `t = 0`. These are the estimates that close the fixed-point argument for
-semilinear parabolic equations with data in a scale-invariant space, in function spaces with a
+Dominated convergence then shows that $`t \mapsto t^{a + b - 1} \cdot D t` is again continuous on
+$`[0, T]`, with value $`0` at $`t = 0`. These are the estimates that close the fixed-point argument
+for semilinear parabolic equations with data in a scale-invariant space, in function spaces with a
 time weight.
 
 The last result is a uniqueness statement of Grönwall type for the same kernels. If
-`φ t ≤ ∫₀¹ k τ (α (t τ) φ (t τ)) dτ` with `k` integrable, `α` continuous and `α 0 = 0`, then
-`φ = 0`. No smallness of `α` away from `0` is needed.
+$`\varphi(t) \le \int_0^1 k(\tau) \, \alpha(t \tau) \, \varphi(t \tau)\, d\tau` with $`k`
+integrable, $`\alpha` continuous and $`\alpha 0 = 0`, then $`\varphi = 0`. No smallness of $`\alpha`
+away from $`0` is needed.
 
 ## Main results
 
-* `TauCeti.nonneg_of_norm_le_rpow`: the constant `C` is nonnegative.
-* `TauCeti.intervalIntegrable_clm_apply_of_norm_le_rpow`: the Duhamel integral converges.
-* `TauCeti.norm_rpow_smul_integral_clm_apply_le`: the scale-invariant estimate, and
-  `TauCeti.norm_rpow_smul_integral_clm_apply_le_beta`: the bound with the constant
-  `C * Β(1 - b, 1 - a)`.
-* `TauCeti.continuousOn_rpow_smul_integral_clm_apply`: the weighted Duhamel integral is
-  continuous up to `t = 0`.
-* `TauCeti.eqOn_zero_of_le_integral_mul_comp_mul`: the uniqueness statement.
+* {forward}`TauCeti.nonneg_of_norm_le_rpow`: the constant $`C` is nonnegative.
+* {forward}`TauCeti.intervalIntegrable_clm_apply_of_norm_le_rpow`: the Duhamel integral converges.
+* {forward}`TauCeti.norm_rpow_smul_integral_clm_apply_le`: the scale-invariant estimate, and
+  {forward}`TauCeti.norm_rpow_smul_integral_clm_apply_le_beta`: the bound with the constant
+  $`C \cdot \operatorname{B}(1 - b, 1 - a)`.
+* {forward}`TauCeti.continuousOn_rpow_smul_integral_clm_apply`: the weighted Duhamel integral is
+  continuous up to $`t = 0`.
+* {forward}`TauCeti.eqOn_zero_of_le_integral_mul_comp_mul`: the uniqueness statement.
 
 ## References
 
-* D. Henry, *Geometric Theory of Semilinear Parabolic Equations*, Lecture Notes in Mathematics
+* D. Henry, _Geometric Theory of Semilinear Parabolic Equations_, Lecture Notes in Mathematics
   840, Springer (1981), Chapter 7, for weakly singular integral inequalities.
-* T. Kato, *Strong `Lᵖ`-solutions of the Navier–Stokes equation in `ℝᵐ`*, Math. Z. 187 (1984),
-  471–480, for the use of the time weights.
+* T. Kato, _Strong $`L^p`-solutions of the Navier–Stokes equation in $`\mathbb{R}^m`_, Math. Z. 187
+  (1984), 471–480, for the use of the time weights.
 -/
 
 public section
@@ -66,7 +71,7 @@ section Duhamel
 variable {X Y : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y]
   [NormedSpace ℝ Y] {S : ℝ → Y →L[ℝ] X} {f : ℝ → Y} {a b C T t : ℝ}
 
-/-- The Duhamel integrand after the substitution `s = t τ`, with the time weight. -/
+/-- The Duhamel integrand after the substitution $`s = t \tau`, with the time weight. -/
 private theorem rpow_smul_clm_apply_eq (ht : 0 < t) {τ : ℝ} (hτ : 0 < τ) :
     (t ^ (a + b)) • S (t - t * τ) (f (t * τ)) =
       (τ ^ (-b) * t ^ a) • S (t * (1 - τ)) ((t * τ) ^ b • f (t * τ)) := by
@@ -92,17 +97,17 @@ private theorem norm_rpow_smul_clm_apply_le (hSC : ∀ t, 0 < t → ‖S t‖ �
         rw [Real.mul_rpow ht.le hτ1.le, Real.rpow_neg ht.le]
         field_simp
 
-/-- A point `t τ` with `t ∈ [0, T]` and `τ ∈ (0, 1]` lies in `[0, T]`. -/
+/-- A point $`t \tau` with $`t \in [0, T]` and $`\tau \in (0, 1]` lies in $`[0, T]`. -/
 private theorem mul_mem_Icc (ht : t ∈ Icc 0 T) {τ : ℝ} (hτ : τ ∈ Icc (0 : ℝ) 1) :
     t * τ ∈ Icc 0 T :=
   ⟨mul_nonneg ht.1 hτ.1, (mul_le_of_le_one_right ht.1 hτ.2).trans ht.2⟩
 
-/-- The constant in a singular bound `‖S t‖ ≤ C t ^ (-a)`, `t > 0`, is nonnegative. -/
+/-- The constant in a singular bound $`\|S t\| \le C t^{-a}`, $`t > 0`, is nonnegative. -/
 theorem nonneg_of_norm_le_rpow {V : Type*} [SeminormedAddGroup V] {S : ℝ → V}
     (hSC : ∀ t, 0 < t → ‖S t‖ ≤ C * t ^ (-a)) : 0 ≤ C := by
   simpa using (norm_nonneg _).trans (hSC 1 one_pos)
 
-/-- A strongly continuous family with the singular bound is jointly continuous on `t > 0`. -/
+/-- A strongly continuous family with the singular bound is jointly continuous on $`t > 0`. -/
 private theorem continuousWithinAt_clm_apply (hS : ∀ y, ContinuousOn (S · y) (Ioi 0))
     (hSC : ∀ t, 0 < t → ‖S t‖ ≤ C * t ^ (-a)) {Z : Type*} [TopologicalSpace Z] {u : Set Z}
     {z₀ : Z} {r : Z → ℝ} {g : Z → Y} (hr : ContinuousWithinAt r u z₀) (hr₀ : 0 < r z₀)
@@ -115,7 +120,7 @@ private theorem continuousWithinAt_clm_apply (hS : ∀ y, ContinuousOn (S · y) 
   filter_upwards [hlt.eventually_le_const (lt_add_one _), hr.eventually_const_lt hr₀] with z hz hz₀
   exact (hSC _ hz₀).trans hz
 
-/-- The kernel is nonnegative on `[0, 1]`. -/
+/-- The kernel is nonnegative on $`[0, 1]`. -/
 private theorem kernel_nonneg {τ : ℝ} (hτ : τ ∈ Icc (0 : ℝ) 1) :
     0 ≤ τ ^ (-b) * (1 - τ) ^ (-a) :=
   mul_nonneg (Real.rpow_nonneg hτ.1 _) (Real.rpow_nonneg (sub_nonneg.2 hτ.2) _)
@@ -144,7 +149,7 @@ private theorem intervalIntegrable_bound {g : ℝ → ℝ} (hg : ContinuousOn g 
   rw [uIcc_of_le zero_le_one]
   exact hg.comp (by fun_prop) fun τ hτ ↦ mul_mem_Icc ht hτ
 
-/-- The time weight moves inside the Duhamel integral under the substitution `s = t τ`. -/
+/-- The time weight moves inside the Duhamel integral under the substitution $`s = t \tau`. -/
 private theorem rpow_smul_integral_clm_apply_eq (ht : 0 < t) :
     t ^ (a + b - 1) • ∫ s in 0..t, S (t - s) (f s) =
       ∫ τ in 0..1, t ^ (a + b) • S (t - t * τ) (f (t * τ)) := by
@@ -153,11 +158,11 @@ private theorem rpow_smul_integral_clm_apply_eq (ht : 0 < t) :
   rw [mul_zero, mul_one] at h
   rw [← h, smul_smul, intervalIntegral.integral_smul, ← Real.rpow_add_one ht.ne', sub_add_cancel]
 
-/-- **The scale-invariant estimate for a weakly singular Duhamel integral.** Let
-`‖S t‖ ≤ C t ^ (-a)` for `t > 0`, with `a < 1`, let `b < 1`, and let `‖s ^ b • f s‖ ≤ g s` for
-`s ∈ [0, t]`, where `t ≥ 0` and `g` is continuous on `[0, t]`. Then the norm of
-`t ^ (a + b - 1) • ∫ s in 0..t, S (t - s) (f s)` is at most
-`∫₀¹ C τ ^ (-b) (1 - τ) ^ (-a) g (t τ) dτ`. -/
+/-- *The scale-invariant estimate for a weakly singular Duhamel integral.* Let
+$`\|S t\| \le C t^{-a}` for $`t > 0`, with $`a < 1`, let $`b < 1`, and let
+$`\|s^b \cdot f s\| \le g s` for $`s \in [0, t]`, where $`t \ge 0` and {lean}`g` is continuous on
+$`[0, t]`. Then the norm of {lean}`t ^ (a + b - 1) • ∫ s in 0..t, S (t - s) (f s)` is at most
+$`\int_0^1 C \tau^{-b} (1 - \tau)^{-a} g(t \tau)\, d\tau`. -/
 theorem norm_rpow_smul_integral_clm_apply_le (ha : a < 1) (hb : b < 1)
     (hSC : ∀ t, 0 < t → ‖S t‖ ≤ C * t ^ (-a)) (ht : 0 ≤ t) {g : ℝ → ℝ}
     (hg : ContinuousOn g (Icc 0 t)) (hfg : ∀ s ∈ Icc 0 t, ‖s ^ b • f s‖ ≤ g s) :
@@ -179,9 +184,11 @@ theorem norm_rpow_smul_integral_clm_apply_le (ha : a < 1) (hb : b < 1)
   exact (norm_rpow_smul_clm_apply_le hSC ht₀ ⟨hτ.1, hτ.2.lt_of_ne hτ1⟩).trans <|
     mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left (hfg' τ hτ') (kernel_nonneg hτ')) hC
 
-/-- **The Duhamel integral in weighted spaces.** Let `‖S t‖ ≤ C t ^ (-a)` for `t > 0`, with
-`a < 1`, let `b < 1`, and let `‖s ^ b • f s‖ ≤ M` for `s ∈ [0, t]`, where `t ≥ 0`. Then
-`‖t ^ (a + b - 1) • ∫ s in 0..t, S (t - s) (f s)‖ ≤ C Β(1 - b, 1 - a) M`. -/
+/-- *The Duhamel integral in weighted spaces.* Let $`\|S t\| \le C t^{-a}` for $`t > 0`, with
+$`a < 1`, let $`b < 1`, and let $`\|s^b \cdot f s\| \le M` for $`s \in [0, t]`, where $`t \ge 0`.
+Then
+$`\left\|t^{a + b - 1} \cdot \int_0^t S(t - s)(f(s))\, ds\right\| \le C \operatorname{B}(1 - b, 1 - a) M`.
+-/
 theorem norm_rpow_smul_integral_clm_apply_le_beta (ha : a < 1) (hb : b < 1)
     (hSC : ∀ t, 0 < t → ‖S t‖ ≤ C * t ^ (-a)) (ht : 0 ≤ t) {M : ℝ}
     (hM : ∀ s ∈ Icc 0 t, ‖s ^ b • f s‖ ≤ M) :
@@ -197,7 +204,7 @@ variable (hS : ∀ y, ContinuousOn (S · y) (Ioi 0)) (hSC : ∀ t, 0 < t → ‖
 include hS hSC hf
 
 /-- The rescaled Duhamel integrand is almost everywhere strongly measurable: it is continuous on
-`(0, 1)`. -/
+$`(0, 1)`. -/
 private theorem aestronglyMeasurable_integrand (ht : t ∈ Ioc 0 T) :
     AEStronglyMeasurable (fun τ ↦ t ^ (a + b) • S (t - t * τ) (f (t * τ)))
       (volume.restrict (Ι 0 1)) := by
@@ -213,9 +220,10 @@ private theorem aestronglyMeasurable_integrand (ht : t ∈ Ioc 0 T) :
     (continuousWithinAt_clm_apply hS hSC (by fun_prop) (mul_pos ht.1 (sub_pos.2 hτ.2)) ?_)
   exact (hf _ (hmem hτ)).comp (by fun_prop) hmem
 
-/-- **Convergence of a weakly singular Duhamel integral.** Let `S` be strongly continuous on
-`(0, ∞)` with `‖S t‖ ≤ C t ^ (-a)`, and let `s ↦ s ^ b • f s` be continuous on `[0, T]`, where
-`a, b < 1`. Then `s ↦ S (t - s) (f s)` is integrable on `[0, t]` for every `t ∈ [0, T]`. -/
+/-- *Convergence of a weakly singular Duhamel integral.* Let {lean}`S` be strongly continuous on
+$`(0, \infty)` with $`\|S t\| \le C t^{-a}`, and let $`s \mapsto s^b \cdot f s` be continuous on
+$`[0, T]`, where $`a, b < 1`. Then $`s \mapsto S (t - s) (f s)` is integrable on $`[0, t]` for every
+$`t \in [0, T]`. -/
 theorem intervalIntegrable_clm_apply_of_norm_le_rpow (ha : a < 1) (hb : b < 1)
     (ht : t ∈ Icc 0 T) : IntervalIntegrable (fun s ↦ S (t - s) (f s)) volume 0 t := by
   rcases ht.1.eq_or_lt with rfl | ht₀
@@ -263,11 +271,11 @@ private theorem continuousWithinAt_rpow_smul_integral_of_pos (ha : a < 1) (hb : 
         (mul_pos ht.1 (sub_pos.2 (hτ.2.lt_of_ne hτ1)))
         (continuousWithinAt_comp_mul hf (Ioc_subset_Icc_self ht) (Ioc_subset_Icc_self hτ)))
 
-/-- **Continuity of a weakly singular Duhamel integral up to the initial time.** Let `S` be
-strongly continuous on `(0, ∞)` with `‖S t‖ ≤ C t ^ (-a)`, and let `s ↦ s ^ b • f s` be continuous
-on `[0, T]`, where `a < 1` and `0 < b < 1`. Then
-`t ↦ t ^ (a + b - 1) • ∫ s in 0..t, S (t - s) (f s)` is continuous on `[0, T]`. Its value at `0`
-is `0`. -/
+/-- *Continuity of a weakly singular Duhamel integral up to the initial time.* Let {lean}`S` be
+strongly continuous on $`(0, \infty)` with $`\|S t\| \le C t^{-a}`, and let
+$`s \mapsto s^b \cdot f s` be continuous on $`[0, T]`, where $`a < 1` and $`0 < b < 1`. Then
+{lean}`fun t ↦ t ^ (a + b - 1) • ∫ s in 0..t, S (t - s) (f s)` is continuous on $`[0, T]`. Its value
+at $`0` is $`0`. -/
 theorem continuousOn_rpow_smul_integral_clm_apply (ha : a < 1) (hb₀ : 0 < b) (hb : b < 1) :
     ContinuousOn (fun t ↦ t ^ (a + b - 1) • ∫ s in 0..t, S (t - s) (f s)) (Icc 0 T) := by
   obtain ⟨M, hM⟩ := isCompact_Icc.exists_bound_of_continuousOn hf
@@ -302,8 +310,8 @@ theorem continuousOn_rpow_smul_integral_clm_apply (ha : a < 1) (hb₀ : 0 < b) (
 
 end Duhamel
 
-/-- The exponentially weighted integrals `∫₀¹ |k τ| exp (-L δ (1 - τ)) dτ`, `δ > 0`, tend to `0` as
-`L → ∞`. -/
+/-- The exponentially weighted integrals $`\int_0^1 |k(\tau)| \exp(-L \delta (1 - \tau))\, d\tau`,
+$`\delta > 0`, tend to $`0` as $`L \to \infty`. -/
 private theorem tendsto_integral_abs_mul_exp {k : ℝ → ℝ} {δ : ℝ} (hδ : 0 < δ)
     (hk : IntervalIntegrable k volume 0 1) :
     Tendsto (fun L : ℕ ↦ ∫ τ in (0 : ℝ)..1, |k τ| * Real.exp (-(L * (δ * (1 - τ)))))
@@ -325,8 +333,8 @@ private theorem tendsto_integral_abs_mul_exp {k : ℝ → ℝ} {δ : ℝ} (hδ :
     simpa using (Real.tendsto_exp_neg_atTop_nhds_zero.comp
       (tendsto_natCast_atTop_atTop.atTop_mul_const hpos)).const_mul |k τ|
 
-/-- A large exponential weight makes the integral operator with kernel `|k τ| |α (t τ)|` a
-contraction: near `t = 0` because `α` is small there, and away from `t = 0` because of the
+/-- A large exponential weight makes the integral operator with kernel $`|k \tau| |\alpha (t \tau)|`
+a contraction: near $`t = 0` because {lean}`α` is small there, and away from $`t = 0` because of the
 weight. -/
 private theorem exists_integral_mul_exp_le {k α : ℝ → ℝ} {T : ℝ} (hT : 0 ≤ T)
     (hk : IntervalIntegrable k volume 0 1) (hα : ContinuousOn α (Icc 0 T)) (hα₀ : α 0 = 0) :
@@ -377,7 +385,8 @@ private theorem exists_integral_mul_exp_le {k α : ℝ → ℝ} {T : ℝ} (hT : 
           rw [intervalIntegral.integral_const_mul]
           exact hL.le
 
-/-- The pointwise bound on the integrand used in `eqOn_zero_of_le_integral_mul_comp_mul`. -/
+/-- The pointwise bound on the integrand used in {forward}`eqOn_zero_of_le_integral_mul_comp_mul`.
+-/
 private theorem exp_mul_le {κ α φ m L t τ : ℝ} (hφ₀ : 0 ≤ φ)
     (hφ : φ ≤ Real.exp (L * (t * τ)) * m) :
     Real.exp (-(L * t)) * (κ * (α * φ)) ≤
@@ -396,12 +405,14 @@ private theorem exp_mul_le {κ α φ m L t τ : ℝ} (hφ₀ : 0 ≤ φ)
         rw [hexp]
         ring
 
-/-- **Uniqueness for scale-invariant integral inequalities.** Let `k` be integrable on `[0, 1]`,
-let `α` and `φ` be continuous on `[0, T]` with `α 0 = 0` and `φ` nonnegative, and suppose that
-`φ t ≤ ∫₀¹ k τ (α (t τ) φ (t τ)) dτ` for every `t ∈ [0, T]`. Then `φ = 0` on `[0, T]`.
+/-- *Uniqueness for scale-invariant integral inequalities.* Let {lean}`k` be integrable on
+$`[0, 1]`, let {lean}`α` and {lean}`φ` be continuous on $`[0, T]` with {lean}`α 0 = 0` and {lean}`φ`
+nonnegative, and suppose that
+$`\varphi(t) \le \int_0^1 k(\tau) \, \alpha(t \tau) \, \varphi(t \tau)\, d\tau` for every
+$`t \in [0, T]`. Then $`\varphi = 0` on $`[0, T]`.
 
-The condition `α 0 = 0` cannot be dropped: for `α = 1`, constant `k = 1 + r` with `r > 0` and
-`φ t = t ^ r`, the inequality is an equality. -/
+The condition {lean}`α 0 = 0` cannot be dropped: for $`\alpha = 1`, constant $`k = 1 + r` with
+$`r > 0` and $`\varphi t = t^r`, the inequality is an equality. -/
 theorem eqOn_zero_of_le_integral_mul_comp_mul {k α φ : ℝ → ℝ} {T : ℝ}
     (hk : IntervalIntegrable k volume 0 1) (hα : ContinuousOn α (Icc 0 T)) (hα₀ : α 0 = 0)
     (hφ : ContinuousOn φ (Icc 0 T)) (hφ₀ : ∀ t ∈ Icc 0 T, 0 ≤ φ t)

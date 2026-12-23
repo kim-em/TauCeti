@@ -11,77 +11,86 @@ import TauCeti.Analysis.Calculus.BumpFunction.LinePartition
 import TauCeti.Analysis.InnerProductSpace.Symmetric.Basic
 import TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.SemiFredholm
 import TauCeti.Analysis.Normed.Operator.Compact.Estimate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semi-Fredholm estimate for continuous families over a common domain, by localization
 
-Let `ι : D →L[ℝ] H` embed a Banach space `D` into a Hilbert space `H`, and let
-`A : ℝ → (D →L[ℝ] H)` be a continuous family of operators, `ι`-symmetric
-(`⟪A(s) x, ι y⟫ = ⟪ι x, A(s) y⟫`), such that each `A(s) - c ι` is invertible for some real `c`, and
-with invertible limits `A±` at `±∞`. This is the setting of a path of self-adjoint operators with
-common domain `D` and limits that have no kernel, such as the operators `A(s) = J ∂ₜ + S(s, t)` on
-paths `t ↦ ξ(t)`, with `D = H¹` and `H = L²`, of the linearized Floer operator
-`∂ₛ + J ∂ₜ + S` on a strip. This file proves that the operator
-`u ↦ (ι ∘ u)' + A(s) u(s)` from `L²(ℝ, D) ∩ W^{1,2}(ℝ, H)` to `L²(ℝ, H)`
-(`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`) satisfies the **semi-Fredholm estimate**
+Let $`\iota`, a continuous $`\mathbb{R}`-linear map from $`D` to $`H`, embed a Banach space $`D`
+into a Hilbert space $`H`, and let $`A`, a map from $`\mathbb{R}` to the continuous
+$`\mathbb{R}`-linear maps from $`D` to $`H`, be a continuous family of operators, $`\iota`-symmetric
+($`\langle A(s) x, \iota y \rangle = \langle \iota x, A(s) y \rangle`), such that each
+$`A(s) - c \iota` is invertible for some real $`c`, and with invertible limits $`A\pm` at
+$`\pm\infty`. This is the setting of a path of self-adjoint operators with common domain $`D` and
+limits that have no kernel, such as the operators $`A(s) = J \partial_t + S(s, t)` on paths
+$`t \mapsto \xi(t)`, with $`D = H^1` and $`H = L^2`, of the linearized Floer operator
+$`\partial_s + J \partial_t + S` on a strip. This file proves that the operator
+$`u \mapsto (\iota \circ u)' + A(s) u(s)` from $`L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)` to
+$`L^2(\mathbb{R}, H)` ({name}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`) satisfies the
+*semi-Fredholm estimate*
 
-`‖u‖ ≤ C (‖(ι ∘ u)' + A u‖ + ‖ι ∘ u‖_{L²((-T, T), H)})`
+$`\|u\| \le C (\|(\iota \circ u)' + A u\| + \|\iota \circ u\|_{L^2((-T, T), H)})`
 
-for some `C` and `T`
-(`exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_norm_of_continuous`).
-When `ι` is compact, the restriction of `ι ∘ u` to `(-T, T)` is a compact operator on the graph
-space (`TauCeti.WeakDerivStep.isCompactOperator_restrictBaseL_compLpL`, an Aubin–Lions lemma), so
-Peetre's lemma gives the operator a **finite-dimensional kernel and closed range**
-(`finiteDimensional_ker_familyDomainTrajectoryOperator_of_continuous`,
-`isClosed_range_familyDomainTrajectoryOperator_of_continuous`).
+for some $`C` and $`T`
+({forward (full := TauCeti.WeakDerivStep.exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_norm_of_continuous)}`exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_norm_of_continuous`).
+When $`\iota` is compact, the restriction of $`\iota \circ u` to $`(-T, T)` is a compact operator on
+the graph space ({name}`TauCeti.WeakDerivStep.isCompactOperator_restrictBaseL_compLpL`, an
+Aubin–Lions lemma), so Peetre's lemma gives the operator a *finite-dimensional kernel and closed
+range*
+({forward (full := TauCeti.WeakDerivStep.finiteDimensional_ker_familyDomainTrajectoryOperator_of_continuous)}`finiteDimensional_ker_familyDomainTrajectoryOperator_of_continuous`,
+{forward (full := TauCeti.WeakDerivStep.isClosed_range_familyDomainTrajectoryOperator_of_continuous)}`isClosed_range_familyDomainTrajectoryOperator_of_continuous`).
 
-The hypotheses on `A` are local in `s`: no bound of `A(s) - A₊` through `ι` is assumed, so the
-operators `A(s)` may differ from their limits by operators that are unbounded on `H`, as when the
-principal part `J ∂ₜ` above varies with `s`. The price is the continuity of `A` in `D →L[ℝ] H`.
-The same estimate for families that differ from their limit at `+∞` by operators bounded through
-`ι`, with no continuity assumed, is
-`exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_norm_restrictBaseL` in
-`TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.SemiFredholm`; neither statement implies the
-other.
+The hypotheses on $`A` are local in $`s`: no bound of $`A(s) - A_+` through $`\iota` is assumed, so
+the operators $`A(s)` may differ from their limits by operators that are unbounded on $`H`, as when
+the principal part $`J \partial_t` above varies with $`s`. The price is the continuity of $`A` in
+the operator norm on the continuous $`\mathbb{R}`-linear maps from $`D` to $`H`. The same estimate
+for families that differ from their limit at $`+\infty` by operators bounded through $`\iota`, with
+no continuity assumed, is
+{name (full := TauCeti.WeakDerivStep.exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_norm_restrictBaseL)}`exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_norm_restrictBaseL`
+in {module}`TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.SemiFredholm`; neither statement
+implies the other.
 
 ## Proof
 
 The estimate is spliced from local ones by a partition of unity.
 
-* **Ends.** Near `±∞` the coefficient is close to its invertible symmetric limit, so paths
-  supported near `+∞` or near `-∞` satisfy `‖u‖ ≤ C ‖(ι ∘ u)' + A u‖`
-  (`exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_of_tendsto_atTop` and
-  `..._atBot`).
-* **Finite times.** Near a time `s₀`, freezing the coefficient at `A(s₀) - c ι`, which is
-  invertible, gives `‖u‖ ≤ C (‖(ι ∘ u)' + A u‖ + |c| ‖ι ∘ u‖)` for paths supported near `s₀`
-  (`exists_mem_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_of_tendsto`).
-* **Splicing.** Cover a compact interval `[-T₀, T₀]` outside which the end estimates hold by
-  finitely many such neighbourhoods, take a smooth partition of unity `∑ ψᵢ = 1` subordinate to
-  them and to the two ends (`TauCeti.exists_contDiff_finset_sum_eq_one_of_mem_nhds`), and estimate
-  each `ψᵢ u`; these add up to `u` (`TauCeti.WeakDerivStep.sum_smulLeftCLM`). Multiplication
-  by `ψᵢ` (`TauCeti.WeakDerivStep.smulLeftCLM`) satisfies the Leibniz rule
-  `(ι ∘ (ψ u))' + A (ψ u) = ψ ((ι ∘ u)' + A u) + ψ' (ι ∘ u)`
-  (`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator_smulLeftCLM_ae`), and the
-  commutator term `ψ' (ι ∘ u)` and the local error terms `ι ∘ (ψ u)` live in a fixed bounded window
-  `(-T, T)`.
+* *Ends.* Near $`\pm\infty` the coefficient is close to its invertible symmetric limit, so paths
+  supported near $`+\infty` or near $`-\infty` satisfy $`\|u\| \le C \|(\iota \circ u)' + A u\|`
+  ({name (full := TauCeti.WeakDerivStep.exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_of_tendsto_atTop)}`exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_of_tendsto_atTop`
+  and {name}`TauCeti.WeakDerivStep`).
+* *Finite times.* Near a time $`s_0`, freezing the coefficient at $`A(s_0) - c \iota`, which is
+  invertible, gives $`\|u\| \le C (\|(\iota \circ u)' + A u\| + |c| \|\iota \circ u\|)` for paths
+  supported near $`s_0`
+  ({name (full := TauCeti.WeakDerivStep.exists_mem_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_of_tendsto)}`exists_mem_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_of_tendsto`).
+* *Splicing.* Cover a compact interval $`[-T_0, T_0]` outside which the end estimates hold by
+  finitely many such neighbourhoods, take a smooth partition of unity $`\sum \psi_i = 1` subordinate
+  to them and to the two ends ({name}`TauCeti.exists_contDiff_finset_sum_eq_one_of_mem_nhds`), and
+  estimate each $`\psi_i u`; these add up to $`u` ({name}`TauCeti.WeakDerivStep.sum_smulLeftCLM`).
+  Multiplication by $`\psi_i` ({name}`TauCeti.WeakDerivStep.smulLeftCLM`) satisfies the Leibniz rule
+  $`(\iota \circ (\psi u))' + A (\psi u) = \psi ((\iota \circ u)' + A u) + \psi' (\iota \circ u)`
+  ({name}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator_smulLeftCLM_ae`), and the commutator
+  term $`\psi' (\iota \circ u)` and the local error terms $`\iota \circ (\psi u)` live in a fixed
+  bounded window $`(-T, T)`.
 
-The estimate is the first half of the Fredholm theory of `∂ₛ + A(s)`; the finiteness of the
-cokernel and the identification of the index with the spectral flow of `A` are not proved here.
+The estimate is the first half of the Fredholm theory of $`\partial_s + A(s)`; the finiteness of the
+cokernel and the identification of the index with the spectral flow of $`A` are not proved here.
 
 ## Main results
 
-* `exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_norm_of_continuous`:
+* {forward (full := TauCeti.WeakDerivStep.exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_norm_of_continuous)}`exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_norm_of_continuous`:
   the semi-Fredholm estimate.
-* `finiteDimensional_ker_familyDomainTrajectoryOperator_of_continuous`,
-  `isClosed_range_familyDomainTrajectoryOperator_of_continuous`: for a compact embedding `ι`,
-  finite-dimensional kernel and closed range.
+* {forward (full := TauCeti.WeakDerivStep.finiteDimensional_ker_familyDomainTrajectoryOperator_of_continuous)}`finiteDimensional_ker_familyDomainTrajectoryOperator_of_continuous`,
+  {forward (full := TauCeti.WeakDerivStep.isClosed_range_familyDomainTrajectoryOperator_of_continuous)}`isClosed_range_familyDomainTrajectoryOperator_of_continuous`:
+  for a compact embedding $`\iota`, finite-dimensional kernel and closed range.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1–33, §3 (the Fredholm property of `d/ds + A(s)`, proved by splicing estimates
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc. *27*
+  (1995), 1–33, §3 (the Fredholm property of $`\frac{d}{ds} + A(s)`, proved by splicing estimates
   near the ends with a compact error on a bounded interval).
-* D. Salamon, *Lectures on Floer homology*, IAS/Park City Math. Ser. **7** (1999), Lecture 2.
+* D. Salamon, _Lectures on Floer homology_, IAS/Park City Math. Ser. *7* (1999), Lecture 2.
 -/
 
 public section
@@ -101,7 +110,8 @@ variable {D H : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [CompleteSpace
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] {ι : D →L[ℝ] H}
 
 omit [CompleteSpace D] in
-/-- If `|ψ| ≤ c` and `ψ` vanishes off `(-T, T)`, then `‖ι ∘ (ψ u)‖ ≤ c ‖ι ∘ u‖_{L²((-T, T), H)}`. -/
+/-- If $`|\psi| \le c` and {lean}`ψ` vanishes off $`(-T, T)`, then
+$`\|\iota \circ (\psi u)\| \le c \|\iota \circ u\|_{L^2((-T, T), H)}`. -/
 private theorem norm_compLpL_prev_smulLeftCLM_le {ψ : ℝ → ℝ} (hψ : ContDiff ℝ ∞ ψ)
     (h₀ : ∃ C, ∀ x ∈ (⊤ : Opens ℝ), ‖ψ x‖ ≤ C) (h₁ : ∃ C, ∀ x ∈ (⊤ : Opens ℝ), ‖fderiv ℝ ψ x‖ ≤ C)
     {c T : ℝ} (hc : ∀ s, |ψ s| ≤ c) (hT : ∀ s ∉ Ioo (-T) T, ψ s = 0)
@@ -128,10 +138,12 @@ private theorem norm_compLpL_prev_smulLeftCLM_le {ψ : ℝ → ℝ} (hψ : ContD
     rw [hs, hT s hsT, zero_smul]
 
 omit [CompleteSpace D] in
-/-- **Splicing local estimates.** Let `∑ᵢ ψᵢ = 1` be a finite smooth partition of unity on `ℝ` by
-functions with bounded derivatives vanishing off `(-T, T)`, and suppose that each `ψᵢ u` satisfies
-`‖ψᵢ u‖ ≤ Cᵢ (‖(ι ∘ ψᵢ u)' + A (ψᵢ u)‖ + ‖ι ∘ u‖_{L²((-T, T), H)})`. Then
-`‖u‖ ≤ C (‖(ι ∘ u)' + A u‖ + ‖ι ∘ u‖_{L²((-T, T), H)})` for some `C`. -/
+/-- *Splicing local estimates.* Let $`\sum_i \psi_i = 1` be a finite smooth partition of unity on
+$`\mathbb{R}` by functions with bounded derivatives vanishing off $`(-T, T)`, and suppose that each
+$`\psi_i u` satisfies
+$`\|\psi_i u\| \le C_i (\|(\iota \circ \psi_i u)' + A (\psi_i u)\| + \|\iota \circ u\|_{L^2((-T, T), H)})`.
+Then $`\|u\| \le C (\|(\iota \circ u)' + A u\| + \|\iota \circ u\|_{L^2((-T, T), H)})` for some
+$`C`. -/
 private theorem exists_forall_norm_le_of_sum_eq_one (AL : Lp (D →L[ℝ] H) ∞ μ₀) {κ : Type*}
     (t : Finset κ) (ψ : κ → ℝ → ℝ) (hψ : ∀ i, ContDiff ℝ ∞ (ψ i))
     (h₀ : ∀ i, ∃ C, ∀ x ∈ (⊤ : Opens ℝ), ‖ψ i x‖ ≤ C)
@@ -174,9 +186,11 @@ private theorem exists_forall_norm_le_of_sum_eq_one (AL : Lp (D →L[ℝ] H) ∞
     _ = _ := by rw [Finset.sum_mul]
 
 omit [CompleteSpace D] in
-/-- **A local estimate for a piece of the partition.** If `ψ` vanishes off `S` and off `(-T, T)`,
-and the paths vanishing off `S` satisfy `‖w‖ ≤ C (‖(ι ∘ w)' + A w‖ + e ‖ι ∘ w‖)`, then
-`‖ψ u‖ ≤ C' (‖(ι ∘ ψ u)' + A (ψ u)‖ + ‖ι ∘ u‖_{L²((-T, T), H)})` for some `C'`. -/
+/-- *A local estimate for a piece of the partition.* If {lean}`ψ` vanishes off {lean}`S` and off
+$`(-T, T)`, and the paths vanishing off {lean}`S` satisfy
+$`\|w\| \le C (\|(\iota \circ w)' + A w\| + e \|\iota \circ w\|)`, then
+$`\|\psi u\| \le C' (\|(\iota \circ \psi u)' + A (\psi u)\| + \|\iota \circ u\|_{L^2((-T, T), H)})`
+for some $`C'`. -/
 private theorem exists_forall_norm_smulLeftCLM_le (AL : Lp (D →L[ℝ] H) ∞ μ₀)
     {ψ : ℝ → ℝ} (hψ : ContDiff ℝ ∞ ψ) (h₀ : ∃ C, ∀ x ∈ (⊤ : Opens ℝ), ‖ψ x‖ ≤ C)
     (h₁ : ∃ C, ∀ x ∈ (⊤ : Opens ℝ), ‖fderiv ℝ ψ x‖ ≤ C) {S : Set ℝ} {C e T : ℝ} (he : 0 ≤ e)
@@ -207,20 +221,20 @@ private theorem exists_forall_norm_smulLeftCLM_le (AL : Lp (D →L[ℝ] H) ∞ �
   nlinarith [norm_nonneg K, mul_nonneg (mul_nonneg he (abs_nonneg c))
     (norm_nonneg (familyDomainTrajectoryOperator ι AL w))]
 
-/-- An estimate `r ≤ C a` with `0 ≤ a` gives `r ≤ |C| (a + K)` for every `K ≥ 0`: the form in which
-the estimates near the two ends enter the splicing estimate. -/
+/-- An estimate $`r \le C a` with $`0 \le a` gives $`r \le |C| (a + K)` for every $`K \ge 0`: the
+form in which the estimates near the two ends enter the splicing estimate. -/
 private theorem le_abs_mul_add_of_le_mul {r C a K : ℝ} (ha : 0 ≤ a) (hK : 0 ≤ K)
     (h : r ≤ C * a) : r ≤ |C| * (a + K) :=
   h.trans (mul_le_mul (le_abs_self _) (le_add_of_nonneg_right hK) ha (abs_nonneg _))
 
 variable {A : ℝ → D →L[ℝ] H} {AL : Lp (D →L[ℝ] H) ∞ μ₀} {Abot Atop : D →L[ℝ] H}
 
-/-- **The semi-Fredholm estimate for `∂ₛ + A(s)` over a common domain.** Let `A : ℝ → (D →L[ℝ] H)`
-be continuous, with `L∞` class `AL`, each `A(s)` `ι`-symmetric and invertible after subtracting a
-multiple of `ι`, and with invertible limits `Abot` at `-∞` and `Atop` at `+∞`. Then there are `C`
-and `T` with
-`‖u‖ ≤ C (‖(ι ∘ u)' + A u‖ + ‖ι ∘ u‖_{L²((-T, T), H)})`
-for every `u ∈ L²(ℝ, D) ∩ W^{1,2}(ℝ, H)`. -/
+/-- *The semi-Fredholm estimate for $`\partial_s + A(s)` over a common domain.* Let
+{lean}`A : ℝ → (D →L[ℝ] H)` be continuous, with $`L^\infty` class {lean}`AL`, each $`A(s)`
+{lean}`ι`-symmetric and invertible after subtracting a multiple of {lean}`ι`, and with invertible
+limits {lean}`Abot` at $`-\infty` and {lean}`Atop` at $`+\infty`. Then there are $`C` and $`T` with
+$`\|u\| \le C (\|(\iota \circ u)' + A u\| + \|\iota \circ u\|_{L^2((-T, T), H)})` for every
+$`u \in L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)`. -/
 theorem exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_norm_of_continuous
     (hAL : AL =ᵐ[μ₀] A) (hA : Continuous A) (hSymm : ∀ s x y, ⟪A s x, ι y⟫_ℝ = ⟪ι x, A s y⟫_ℝ)
     (hres : ∀ s, ∃ c : ℝ, (A s - c • ι).IsInvertible) (hAbot : Tendsto A atBot (𝓝 Abot))
@@ -270,10 +284,10 @@ theorem exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_norm_o
         (fun s hs ↦ hψS i s fun h ↦ hs h.1) (fun s hs ↦ hψS i s fun h ↦ hs h.2) (hCl i)
   exact ⟨C, T₀ + 1, hC⟩
 
-/-- **Finite-dimensional kernel.** For a compact embedding `ι : D → H` and a continuous family `A`
-of `ι`-symmetric operators, each invertible after subtracting a multiple of `ι`, with invertible
-limits at `±∞`, the kernel of `u ↦ (ι ∘ u)' + A u` on `L²(ℝ, D) ∩ W^{1,2}(ℝ, H)` is
-finite-dimensional. -/
+/-- *Finite-dimensional kernel.* For a compact embedding $`\iota : D \to H` and a continuous family
+{lean}`A` of {lean}`ι`-symmetric operators, each invertible after subtracting a multiple of
+{lean}`ι`, with invertible limits at $`\pm\infty`, the kernel of $`u \mapsto (\iota \circ u)' + A u`
+on $`L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)` is finite-dimensional. -/
 theorem finiteDimensional_ker_familyDomainTrajectoryOperator_of_continuous
     (hι : IsCompactOperator ι) (hAL : AL =ᵐ[μ₀] A) (hA : Continuous A)
     (hSymm : ∀ s x y, ⟪A s x, ι y⟫_ℝ = ⟪ι x, A s y⟫_ℝ)
@@ -286,10 +300,10 @@ theorem finiteDimensional_ker_familyDomainTrajectoryOperator_of_continuous
   obtain ⟨K, hK, hb⟩ := exists_isCompactOperator_and_norm_le_of_forall_norm_le hι hC
   exact ContinuousLinearMap.finiteDimensional_ker_of_compact_estimate _ hK hb
 
-/-- **Closed range.** For a compact embedding `ι : D → H` and a continuous family `A` of
-`ι`-symmetric operators, each invertible after subtracting a multiple of `ι`, with invertible
-limits at `±∞`, the operator `u ↦ (ι ∘ u)' + A u` on `L²(ℝ, D) ∩ W^{1,2}(ℝ, H)` has closed
-range. -/
+/-- *Closed range.* For a compact embedding $`\iota : D \to H` and a continuous family {lean}`A` of
+{lean}`ι`-symmetric operators, each invertible after subtracting a multiple of {lean}`ι`, with
+invertible limits at $`\pm\infty`, the operator $`u \mapsto (\iota \circ u)' + A u` on
+$`L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)` has closed range. -/
 theorem isClosed_range_familyDomainTrajectoryOperator_of_continuous
     (hι : IsCompactOperator ι) (hAL : AL =ᵐ[μ₀] A) (hA : Continuous A)
     (hSymm : ∀ s x y, ⟪A s x, ι y⟫_ℝ = ⟪ι x, A s y⟫_ℝ)

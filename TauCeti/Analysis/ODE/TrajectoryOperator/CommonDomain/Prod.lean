@@ -9,33 +9,41 @@ public import TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain
 public import TauCeti.Analysis.Sobolev.GraphStep.Map
 public import TauCeti.Analysis.Fredholm.Prod
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct sums of trajectory operators over a common domain
 
-Let `ι₁ : D₁ →L[ℝ] H₁` and `ι₂ : D₂ →L[ℝ] H₂` embed Banach spaces into Banach spaces, and let
-`A₁` and `A₂` be essentially bounded families of operators `D₁ →L[ℝ] H₁` and `D₂ →L[ℝ] H₂`, given
-as classes `AL₁` and `AL₂` in `L∞`. The trajectory operators
-`D_{Aᵢ} u = (ιᵢ ∘ u)' + Aᵢ(s) u(s)` (`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`) act
-from `Lᵖ(Ω, Dᵢ) ∩ W^{1,p}(Ω, Hᵢ)` to `Lᵖ(Ω, Hᵢ)`. On the direct sums `WithLp q (D₁ × D₂)` and
-`WithLp q (H₁ × H₂)`, with the embedding `ι₁ ⊕ ι₂` and the block-diagonal family
-`A(s) = A₁(s) ⊕ A₂(s)` (`ContinuousLinearMap.withLpProdMap`), the trajectory operator `D_A` is
-`D_{A₁} × D_{A₂}`, read through the identifications of the domain
-(`TauCeti.WeakDerivStep.withLpProdEquiv`) and of the target (`MeasureTheory.Lp.withLpProdEquiv`)
-with products (`TauCeti.WeakDerivStep.lpWithLpProdEquiv_familyDomainTrajectoryOperator`).
+Let $`\iota_1`, a continuous $`\mathbb{R}`-linear map from $`D_1` to $`H_1`, and $`\iota_2`, a
+continuous $`\mathbb{R}`-linear map from $`D_2` to $`H_2`, embed Banach spaces into Banach spaces,
+and let $`A_1` and $`A_2` be essentially bounded families of operators
+$`D_1 \to_{L[\mathbb{R}]} H_1` and $`D_2 \to_{L[\mathbb{R}]} H_2`, given as classes
+$`\mathrm{AL}_1` and $`\mathrm{AL}_2` in $`L^\infty`. The trajectory operators
+$`D_{A_i} u = (\iota_i \circ u)' + A_i(s) u(s)`
+({name}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`) act from
+$`L^p(\Omega, D_i) \cap W^{1,p}(\Omega, H_i)` to $`L^p(\Omega, H_i)`. On the direct sums
+{forward_lean}`WithLp q (D₁ × D₂)` and {forward_lean}`WithLp q (H₁ × H₂)`, with the embedding
+$`\iota_1 \oplus \iota_2` and the block-diagonal family $`A(s) = A_1(s) \oplus A_2(s)`
+({name}`ContinuousLinearMap.withLpProdMap`), the trajectory operator $`D_A` is
+$`D_{A_1} \times D_{A_2}`, read through the identifications of the domain
+({name}`TauCeti.WeakDerivStep.withLpProdEquiv`) and of the target
+({name}`MeasureTheory.Lp.withLpProdEquiv`) with products
+({forward}`TauCeti.WeakDerivStep.lpWithLpProdEquiv_familyDomainTrajectoryOperator`).
 
-Consequently `D_A` is Fredholm exactly when `D_{A₁}` and `D_{A₂}` are
-(`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator_withLpProdMap_iff`), and its
-index is then the sum of theirs
-(`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_withLpProdMap`). For `q = 2` and
-Hilbert spaces `Hᵢ`, `WithLp 2 (H₁ × H₂)` is their orthogonal direct sum, and this is the direct
-sum law for the index of `∂ₛ + A(s)`, the counterpart for the index of the direct sum law of the
-spectral flow of `A`.
+Consequently $`D_A` is Fredholm exactly when $`D_{A_1}` and $`D_{A_2}` are
+({forward}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator_withLpProdMap_iff`), and
+its index is then the sum of theirs
+({forward}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_withLpProdMap`). For $`q = 2`
+and Hilbert spaces $`H_i`, {forward_lean}`WithLp 2 (H₁ × H₂)` is their orthogonal direct sum, and
+this is the direct sum law for the index of $`\partial_s + A(s)`, the counterpart for the index of
+the direct sum law of the spectral flow of $`A`.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1--33, §4 (the operator `d/ds + A(s)` with an unbounded family `A`, and the
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1--33, §4 (the operator $`\frac{d}{ds} + A(s)` with an unbounded family $`A`, and the
   direct sum axiom of the spectral flow).
 -/
 
@@ -56,9 +64,10 @@ variable {D₁ D₂ H₁ H₂ : Type*} [NormedAddCommGroup D₁] [NormedSpace �
   {AL₁ : Lp (D₁ →L[ℝ] H₁) ∞ (mu.restrict Omega)} {AL₂ : Lp (D₂ →L[ℝ] H₂) ∞ (mu.restrict Omega)}
   {AL : Lp (WithLp q (D₁ × D₂) →L[ℝ] WithLp q (H₁ × H₂)) ∞ (mu.restrict Omega)}
 
-/-- **The trajectory operator of a block-diagonal family splits.** If `A(s) = A₁(s) ⊕ A₂(s)` for
-almost every `s`, then the components of `(ι ∘ u)' + A u`, for `ι = ι₁ ⊕ ι₂`, are
-`(ι₁ ∘ u₁)' + A₁ u₁` and `(ι₂ ∘ u₂)' + A₂ u₂`, where `u₁` and `u₂` are the components of `u`. -/
+/-- *The trajectory operator of a block-diagonal family splits.* If $`A(s) = A_1(s) \oplus A_2(s)`
+for almost every $`s`, then the components of $`(\iota \circ u)' + A u`, for
+$`\iota = \iota_1 \oplus \iota_2`, are $`(\iota_1 \circ u_1)' + A_1 u_1` and
+$`(\iota_2 \circ u_2)' + A_2 u_2`, where $`u_1` and $`u_2` are the components of {lean}`u`. -/
 theorem lpWithLpProdEquiv_familyDomainTrajectoryOperator
     (hAL : ∀ᵐ s ∂(mu.restrict Omega), AL s = (AL₁ s).withLpProdMap q (AL₂ s))
     (u : WeakDerivStep mu Omega p ((ι₁.withLpProdMap q ι₂).compLpL p (mu.restrict Omega))) :
@@ -103,7 +112,7 @@ private theorem comp_familyDomainTrajectoryOperator_withLpProdMap
             _) :=
   ContinuousLinearMap.ext fun u ↦ lpWithLpProdEquiv_familyDomainTrajectoryOperator ι₁ ι₂ hAL u
 
-/-- **A block-diagonal trajectory operator is Fredholm exactly when its blocks are.** -/
+/-- *A block-diagonal trajectory operator is Fredholm exactly when its blocks are.* -/
 theorem isFredholm_familyDomainTrajectoryOperator_withLpProdMap_iff
     (hAL : ∀ᵐ s ∂(mu.restrict Omega), AL s = (AL₁ s).withLpProdMap q (AL₂ s)) :
     (familyDomainTrajectoryOperator (p := p) (ι₁.withLpProdMap q ι₂) AL).IsFredholm ↔
@@ -113,10 +122,10 @@ theorem isFredholm_familyDomainTrajectoryOperator_withLpProdMap_iff
       (comp_familyDomainTrajectoryOperator_withLpProdMap ι₁ ι₂ hAL),
     ContinuousLinearMap.isFredholm_prodMap_iff]
 
-/-- **The index of a block-diagonal trajectory operator is the sum of the indices of its blocks.**
-If `A(s) = A₁(s) ⊕ A₂(s)` for almost every `s` and the trajectory operators of `A₁` and `A₂` are
-Fredholm, then the index of `u ↦ (ι ∘ u)' + A u`, for `ι = ι₁ ⊕ ι₂`, is the sum of their
-indices. -/
+/-- *The index of a block-diagonal trajectory operator is the sum of the indices of its blocks.* If
+$`A(s) = A_1(s) \oplus A_2(s)` for almost every $`s` and the trajectory operators of $`A_1` and
+$`A_2` are Fredholm, then the index of $`u \mapsto (\iota \circ u)' + A u`, for
+$`\iota = \iota_1 \oplus \iota_2`, is the sum of their indices. -/
 theorem index_familyDomainTrajectoryOperator_withLpProdMap
     (hAL : ∀ᵐ s ∂(mu.restrict Omega), AL s = (AL₁ s).withLpProdMap q (AL₂ s))
     (h₁ : (familyDomainTrajectoryOperator (p := p) ι₁ AL₁).IsFredholm)

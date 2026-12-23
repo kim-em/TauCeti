@@ -11,50 +11,66 @@ public import TauCeti.Analysis.OperatorIdeal.Family.Modulus
 import Mathlib.Analysis.CStarAlgebra.PositiveLinearFunctional
 import Mathlib.Analysis.CStarAlgebra.PositiveLinearMap
 import Mathlib.Analysis.CStarAlgebra.Unitary.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Additivity and linear extension of Dixmier traces
 
-When the generalized limit `ω` is dilation invariant
-(`TauCeti.GeneralizedLimit.IsDilationInvariant`), the Dixmier trace `Tr_ω`
-(`TauCeti.dixmierTrace`) is additive and Loewner monotone on the cone of positive operators in the
-logarithmic ideal `L^(1,∞)` (`TauCeti.OperatorIdealFamily.logarithmic`).
+When the generalized limit $`\omega` is dilation invariant
+({name}`TauCeti.GeneralizedLimit.IsDilationInvariant`), the Dixmier trace
+$`\operatorname{Tr}_{\omega}` ({name}`TauCeti.dixmierTrace`) is additive and Loewner monotone on the
+cone of positive operators in the logarithmic ideal $`L^{1,\infty}`
+({name}`TauCeti.OperatorIdealFamily.logarithmic`).
 
-Over `ℂ`, every operator `T` in `L^(1,∞)` decomposes into four positive operators in `L^(1,∞)` via
-the Cartesian decomposition `T = ℜ T + i ℑ T` and the positive/negative-part decomposition
-`A = A⁺ - A⁻` of self-adjoint operators. Extending `Tr_ω` along this Jordan–Cartesian decomposition
-defines the complex-valued Dixmier trace `TauCeti.complexDixmierTrace ω T`, which agrees with
-`TauCeti.dixmierTrace ω T` on positive operators and takes the junk value `0` outside `L^(1,∞)`.
+Over $`\mathbb{C}`, every operator $`T` in $`L^{1,\infty}` decomposes into four positive operators
+in $`L^{1,\infty}` via the Cartesian decomposition $`T = \mathfrak{R} T + i \mathfrak{I} T` and the
+positive/negative-part decomposition $`A = A^+ - A^-` of self-adjoint operators. Extending
+$`\operatorname{Tr}_{\omega}` along this Jordan–Cartesian decomposition defines the complex-valued
+Dixmier trace $`\operatorname{Tr}_{\omega}(T)` ({forward}`TauCeti.complexDixmierTrace`), which
+agrees with the real-valued Dixmier trace $`\operatorname{Tr}_{\omega}(T)`
+({name}`TauCeti.dixmierTrace`) on positive operators and takes the junk value $`0` outside
+$`L^{1,\infty}`.
 
-For every generalized limit `ω`, `complexDixmierTrace ω` commutes with `star`/adjoints, is
-invariant under unitary conjugation, satisfies `Tr_ω(U T) = Tr_ω(T U)` for unitary `U`, and
-vanishes on trace-class and finite-rank operators. When `ω` is dilation invariant, it extends to a
-`ℂ`-linear and `‖·‖_(1,∞)`-continuous singular trace (`TauCeti.linearDixmierTrace`,
-`TauCeti.linearDixmierTraceCLM`) of norm at most `1` on `L^(1,∞)`, satisfying full traciality
-`Tr_ω(A T) = Tr_ω(T A)` against bounded operators and the two-sided ideal bound
-`‖Tr_ω(A T B)‖ ≤ ‖A‖ Tr_ω(|T|) ‖B‖`.
+For every generalized limit $`\omega`, the complex Dixmier trace $`\operatorname{Tr}_{\omega}`
+({forward}`TauCeti.complexDixmierTrace`) commutes with {name}`star`/adjoints,
+is invariant under unitary conjugation, satisfies
+$`\operatorname{Tr}_{\omega}(U T) = \operatorname{Tr}_{\omega}(T U)` for unitary $`U`, and vanishes
+on trace-class and finite-rank operators. When $`\omega` is dilation invariant, it extends to a
+$`\mathbb{C}`-linear and $`\|\cdot\|_{1,\infty}`-continuous singular trace
+({forward}`TauCeti.linearDixmierTrace`, {forward}`TauCeti.linearDixmierTraceCLM`) of norm at most
+$`1` on $`L^{1,\infty}`, satisfying full traciality
+$`\operatorname{Tr}_{\omega}(A T) = \operatorname{Tr}_{\omega}(T A)` against bounded operators and
+the two-sided ideal bound
+$`\|\operatorname{Tr}_{\omega}(A T B)\| \le \|A\| \operatorname{Tr}_{\omega}(|T|) \|B\|`.
 
 ## Main declarations
 
-* `TauCeti.dixmierTrace_mono_of_isPositive`: Loewner monotonicity `0 ≤ S ≤ T → Tr_ω(S) ≤ Tr_ω(T)`.
-* `TauCeti.dixmierTrace_add_of_isPositive`: additivity of `Tr_ω` on positive operators in `L^(1,∞)`
-  for dilation-invariant `ω`.
-* `TauCeti.complexDixmierTrace`: Jordan–Cartesian extension of `Tr_ω` to `E →L[ℂ] E`.
-* `TauCeti.linearDixmierTrace`, `TauCeti.linearDixmierTraceCLM`: the `ℂ`-linear and continuous
-  `ℂ`-linear Dixmier trace on `L^(1,∞)` for dilation-invariant `ω`.
-* `TauCeti.complexDixmierTrace_comp_comm`,
-  `TauCeti.complexDixmierTrace_comp_nonneg_of_isPositive`: traciality `Tr_ω(A T) = Tr_ω(T A)` and
-  positivity of `B ↦ Tr_ω(B T)` for `T ≥ 0` in `L^(1,∞)`.
-* `TauCeti.norm_complexDixmierTrace_comp_comp_le`,
-  `TauCeti.norm_complexDixmierTrace_le_dixmierTrace`,
-  `TauCeti.norm_complexDixmierTrace_le_toReal_gauge_logarithmic`: sharp ideal and norm bounds.
+* {forward}`TauCeti.dixmierTrace_mono_of_isPositive`: Loewner monotonicity
+  $`0 \le S \le T \to \operatorname{Tr}_{\omega}(S) \le \operatorname{Tr}_{\omega}(T)`.
+* {forward}`TauCeti.dixmierTrace_add_of_isPositive`: additivity of $`\operatorname{Tr}_{\omega}` on
+  positive operators in $`L^{1,\infty}` for dilation-invariant $`\omega`.
+* {forward}`TauCeti.complexDixmierTrace`: Jordan–Cartesian extension of
+  $`\operatorname{Tr}_{\omega}` to continuous $`\mathbb{C}`-linear operators $`E \to E`.
+* {forward}`TauCeti.linearDixmierTrace`, {forward}`TauCeti.linearDixmierTraceCLM`: the
+  $`\mathbb{C}`-linear and continuous $`\mathbb{C}`-linear Dixmier trace on $`L^{1,\infty}` for
+  dilation-invariant $`\omega`.
+* {forward}`TauCeti.complexDixmierTrace_comp_comm`,
+  {forward}`TauCeti.complexDixmierTrace_comp_nonneg_of_isPositive`: traciality
+  $`\operatorname{Tr}_{\omega}(A T) = \operatorname{Tr}_{\omega}(T A)` and positivity of
+  $`B \mapsto \operatorname{Tr}_{\omega}(B T)` for $`T \ge 0` in $`L^{1,\infty}`.
+* {forward}`TauCeti.norm_complexDixmierTrace_comp_comp_le`,
+  {forward}`TauCeti.norm_complexDixmierTrace_le_dixmierTrace`,
+  {forward}`TauCeti.norm_complexDixmierTrace_le_toReal_gauge_logarithmic`: sharp ideal and norm
+  bounds.
 
 ## References
 
-* J. Dixmier, *Existence de traces non normales*, C. R. Acad. Sci. Paris Sér. A-B 262 (1966),
+* J. Dixmier, _Existence de traces non normales_, C. R. Acad. Sci. Paris Sér. A-B 262 (1966),
   A1107–A1108.
-* A. Connes, *Noncommutative Geometry*, Academic Press, 1994, Chapter IV, §2.β.
-* G. V. Kalton, F. A. Sukochev, *Symmetric norms and spaces of operators*, J. Reine Angew. Math.
+* A. Connes, _Noncommutative Geometry_, Academic Press, 1994, Chapter IV, §2.β.
+* G. V. Kalton, F. A. Sukochev, _Symmetric norms and spaces of operators_, J. Reine Angew. Math.
   621 (2008), 81–121.
 -/
 
@@ -75,16 +91,18 @@ section PositiveCone
 variable {𝕜 E : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
 
-/-- **Loewner monotonicity of the Dixmier trace.** If `0 ≤ S ≤ T` and `T` lies in `L^(1,∞)`, then
-`Tr_ω(S) ≤ Tr_ω(T)` for every generalized limit `ω`. -/
+/-- *Loewner monotonicity of the Dixmier trace.* If $`0 \le S \le T` and {lean}`T` lies in
+$`L^{1,\infty}`, then $`\operatorname{Tr}_{\omega}(S) \le \operatorname{Tr}_{\omega}(T)` for every
+generalized limit {lean}`ω`. -/
 theorem dixmierTrace_mono_of_isPositive (ω : GeneralizedLimit) {S T : E →L[𝕜] E}
     (hS : S.IsPositive) (hST : S ≤ T)
     (hT : T ∈ ((logarithmic 𝕜).operatorGauge E E).finiteSubmodule) :
     dixmierTrace ω S ≤ dixmierTrace ω T :=
   dixmierTrace_le_of_forall_kyFanGauge_le ω hT (hS.kyFanGauge_mono hST)
 
-/-- **Additivity of the Dixmier trace on positive operators.** When `ω` is dilation invariant,
-`Tr_ω(S + T) = Tr_ω(S) + Tr_ω(T)` for positive operators `S` and `T` in `L^(1,∞)`. -/
+/-- *Additivity of the Dixmier trace on positive operators.* When {lean}`ω` is dilation invariant,
+$`\operatorname{Tr}_{\omega}(S + T) = \operatorname{Tr}_{\omega}(S) + \operatorname{Tr}_{\omega}(T)`
+for positive operators {lean}`S` and {lean}`T` in $`L^{1,\infty}`. -/
 theorem dixmierTrace_add_of_isPositive {ω : GeneralizedLimit} (hω : ω.IsDilationInvariant)
     {S T : E →L[𝕜] E} (hS : S.IsPositive) (hT : T.IsPositive)
     (hSm : S ∈ ((logarithmic 𝕜).operatorGauge E E).finiteSubmodule)
@@ -137,7 +155,7 @@ theorem dixmierTrace_add_of_isPositive {ω : GeneralizedLimit} (hω : ω.IsDilat
           gcongr; exact fST.apply_le_norm n
   linarith
 
-/-- Finite-sum version of `TauCeti.dixmierTrace_add_of_isPositive`. -/
+/-- Finite-sum version of {name}`TauCeti.dixmierTrace_add_of_isPositive`. -/
 theorem dixmierTrace_sum_of_isPositive {ι : Type*} {ω : GeneralizedLimit}
     (hω : ω.IsDilationInvariant) (s : Finset ι) {f : ι → E →L[𝕜] E}
     (hpos : ∀ i ∈ s, (f i).IsPositive)
@@ -156,8 +174,10 @@ theorem dixmierTrace_sum_of_isPositive {ι : Type*} {ω : GeneralizedLimit}
       ih (fun i hi ↦ hpos i (Finset.mem_insert_of_mem hi))
         (fun i hi ↦ hmem i (Finset.mem_insert_of_mem hi))]
 
-/-- For a self-adjoint operator `T` in `L^(1,∞)` and a dilation-invariant generalized limit `ω`,
-`Tr_ω(T⁺) + Tr_ω(T⁻) = Tr_ω(|T|) = dixmierTrace ω T`. -/
+/-- For a self-adjoint operator {lean}`T` in $`L^{1,\infty}` and a dilation-invariant generalized
+limit {lean}`ω`,
+$`\operatorname{Tr}_{\omega}(T^+) + \operatorname{Tr}_{\omega}(T^-) = \operatorname{Tr}_{\omega}(|T|)`,
+i.e. {lean}`dixmierTrace ω T⁺ + dixmierTrace ω T⁻ = dixmierTrace ω T`. -/
 theorem dixmierTrace_posPart_add_negPart [Algebra ℝ (E →L[𝕜] E)] [IsScalarTower ℝ 𝕜 (E →L[𝕜] E)]
     {ω : GeneralizedLimit} (hω : ω.IsDilationInvariant) {T : E →L[𝕜] E}
     (hT : IsSelfAdjoint T) (hTm : T ∈ ((logarithmic 𝕜).operatorGauge E E).finiteSubmodule) :
@@ -177,20 +197,22 @@ variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [Complet
   [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
 open Classical in
-/-- The **complex-valued Dixmier trace** on `E →L[ℂ] E`, extending `TauCeti.dixmierTrace` from the
-positive cone of `L^(1,∞)` to all of `L^(1,∞)` via the Jordan–Cartesian decomposition
-`T = ((ℜ T)⁺ - (ℜ T)⁻) + i ((ℑ T)⁺ - (ℑ T)⁻)`. Outside `L^(1,∞)` it takes the junk value `0`.
+/-- The *complex-valued Dixmier trace* on {lean}`E →L[ℂ] E`, extending {name}`TauCeti.dixmierTrace`
+from the positive cone of $`L^{1,\infty}` to all of $`L^{1,\infty}` via the Jordan–Cartesian
+decomposition
+$`T = ((\mathfrak{R} T)^+ - (\mathfrak{R} T)^-) + i ((\mathfrak{I} T)^+ - (\mathfrak{I} T)^-)`.
+Outside $`L^{1,\infty}` it takes the junk value $`0`.
 
-Additivity and `ℂ`-linearity hold when `ω` is dilation invariant (`TauCeti.linearDixmierTrace`);
-a general positive extension of limits without dilation invariance is not asserted to give an
-additive trace. -/
+Additivity and $`\mathbb{C}`-linearity hold when {lean}`ω` is dilation invariant
+({forward}`TauCeti.linearDixmierTrace`); a general positive extension of limits without dilation
+invariance is not asserted to give an additive trace. -/
 noncomputable def complexDixmierTrace (ω : GeneralizedLimit) (T : E →L[ℂ] E) : ℂ :=
   if T ∈ ((logarithmic ℂ).operatorGauge E E).finiteSubmodule then
     ((dixmierTrace ω (ℜ T : E →L[ℂ] E)⁺ - dixmierTrace ω (ℜ T : E →L[ℂ] E)⁻ : ℝ) : ℂ) +
       Complex.I * ((dixmierTrace ω (ℑ T : E →L[ℂ] E)⁺ - dixmierTrace ω (ℑ T : E →L[ℂ] E)⁻ : ℝ) : ℂ)
   else 0
 
-/-- Formula for `TauCeti.complexDixmierTrace` on operators in `L^(1,∞)`. -/
+/-- Formula for {name}`TauCeti.complexDixmierTrace` on operators in $`L^{1,\infty}`. -/
 theorem complexDixmierTrace_of_mem (ω : GeneralizedLimit) {T : E →L[ℂ] E}
     (hT : T ∈ ((logarithmic ℂ).operatorGauge E E).finiteSubmodule) :
     complexDixmierTrace ω T =
@@ -198,25 +220,26 @@ theorem complexDixmierTrace_of_mem (ω : GeneralizedLimit) {T : E →L[ℂ] E}
         Complex.I * ((dixmierTrace ω (ℑ T : E →L[ℂ] E)⁺ -
           dixmierTrace ω (ℑ T : E →L[ℂ] E)⁻ : ℝ) : ℂ) := ite_eq_left hT
 
-/-- Outside `L^(1,∞)`, `TauCeti.complexDixmierTrace` takes the junk value `0`. -/
+/-- Outside $`L^{1,\infty}`, {name}`TauCeti.complexDixmierTrace` takes the junk value $`0`. -/
 theorem complexDixmierTrace_of_notMem (ω : GeneralizedLimit) {T : E →L[ℂ] E}
     (hT : T ∉ ((logarithmic ℂ).operatorGauge E E).finiteSubmodule) :
     complexDixmierTrace ω T = 0 := ite_eq_right hT
 
-/-- `TauCeti.complexDixmierTrace` vanishes at `0`. -/
+/-- {name}`TauCeti.complexDixmierTrace` vanishes at $`0`. -/
 @[simp]
 theorem complexDixmierTrace_zero (ω : GeneralizedLimit) :
     complexDixmierTrace ω (0 : E →L[ℂ] E) = 0 := by
   rw [complexDixmierTrace_of_mem ω (Submodule.zero_mem _)]; simp
 
-/-- On a self-adjoint operator in `L^(1,∞)`, `TauCeti.complexDixmierTrace` equals
-`Tr_ω(T⁺) - Tr_ω(T⁻)`. -/
+/-- On a self-adjoint operator in $`L^{1,\infty}`, {name}`TauCeti.complexDixmierTrace` equals
+$`\operatorname{Tr}_{\omega}(T^+) - \operatorname{Tr}_{\omega}(T^-)`. -/
 theorem complexDixmierTrace_of_isSelfAdjoint (ω : GeneralizedLimit) {T : E →L[ℂ] E}
     (hT : IsSelfAdjoint T) (hTm : T ∈ ((logarithmic ℂ).operatorGauge E E).finiteSubmodule) :
     complexDixmierTrace ω T = ((dixmierTrace ω T⁺ - dixmierTrace ω T⁻ : ℝ) : ℂ) := by
   rw [complexDixmierTrace_of_mem ω hTm, hT.coe_realPart, hT.imaginaryPart]; simp
 
-/-- On a positive operator, `TauCeti.complexDixmierTrace` agrees with `TauCeti.dixmierTrace`. -/
+/-- On a positive operator, {name}`TauCeti.complexDixmierTrace` agrees with
+{name}`TauCeti.dixmierTrace`. -/
 theorem complexDixmierTrace_of_isPositive (ω : GeneralizedLimit) {T : E →L[ℂ] E}
     (hT : T.IsPositive) : complexDixmierTrace ω T = (dixmierTrace ω T : ℂ) := by
   by_cases hTm : T ∈ ((logarithmic ℂ).operatorGauge E E).finiteSubmodule
@@ -226,7 +249,7 @@ theorem complexDixmierTrace_of_isPositive (ω : GeneralizedLimit) {T : E →L[�
       dixmierTrace_zero, sub_zero]
   · rw [complexDixmierTrace_of_notMem ω hTm, dixmierTrace_of_notMem ω hTm, Complex.ofReal_zero]
 
-/-- `TauCeti.complexDixmierTrace` commutes with negation. -/
+/-- {name}`TauCeti.complexDixmierTrace` commutes with negation. -/
 @[simp]
 theorem complexDixmierTrace_neg (ω : GeneralizedLimit) (T : E →L[ℂ] E) :
     complexDixmierTrace ω (-T) = -complexDixmierTrace ω T := by
@@ -237,7 +260,7 @@ theorem complexDixmierTrace_neg (ω : GeneralizedLimit) (T : E →L[ℂ] E) :
       hTm (by simpa using Submodule.neg_mem _ h)
     rw [complexDixmierTrace_of_notMem ω hneg, complexDixmierTrace_of_notMem ω hTm, neg_zero]
 
-/-- `TauCeti.complexDixmierTrace` commutes with `star`. -/
+/-- {name}`TauCeti.complexDixmierTrace` commutes with {name}`star`. -/
 @[simp]
 theorem complexDixmierTrace_star (ω : GeneralizedLimit) (T : E →L[ℂ] E) :
     complexDixmierTrace ω (star T) = star (complexDixmierTrace ω T) := by
@@ -253,7 +276,7 @@ theorem complexDixmierTrace_star (ω : GeneralizedLimit) (T : E →L[ℂ] E) :
   · rw [complexDixmierTrace_of_notMem ω (mt (star_mem_finiteSubmodule_iff T).1 hTm),
       complexDixmierTrace_of_notMem ω hTm, star_zero]
 
-/-- `TauCeti.complexDixmierTrace` sends the adjoint of an operator to the conjugate trace. -/
+/-- {name}`TauCeti.complexDixmierTrace` sends the adjoint of an operator to the conjugate trace. -/
 @[simp]
 theorem complexDixmierTrace_adjoint (ω : GeneralizedLimit) (T : E →L[ℂ] E) :
     complexDixmierTrace ω (adjoint T) = star (complexDixmierTrace ω T) :=
@@ -261,8 +284,9 @@ theorem complexDixmierTrace_adjoint (ω : GeneralizedLimit) (T : E →L[ℂ] E) 
 
 /-! ### Unitary invariance and vanishing on trace-class operators -/
 
-/-- **Unitary invariance under linear isometric equivalences.** Conjugating `T : E →L[ℂ] E` by a
-linear isometric equivalence `e : E ≃ₗᵢ[ℂ] F` preserves `TauCeti.complexDixmierTrace`. -/
+/-- *Unitary invariance under linear isometric equivalences.* Conjugating {lean}`T : E →L[ℂ] E` by a
+linear isometric equivalence {lean}`e : E ≃ₗᵢ[ℂ] F` preserves {name}`TauCeti.complexDixmierTrace`.
+-/
 @[simp]
 theorem complexDixmierTrace_conjStarAlgEquiv (ω : GeneralizedLimit) (e : E ≃ₗᵢ[ℂ] F)
     (T : E →L[ℂ] E) : complexDixmierTrace ω (e.conjStarAlgEquiv T) = complexDixmierTrace ω T := by
@@ -278,7 +302,9 @@ theorem complexDixmierTrace_conjStarAlgEquiv (ω : GeneralizedLimit) (e : E ≃�
         (mt (e.conjStarAlgEquiv_mem_finiteSubmodule_logarithmic_iff T).1 hTm),
       complexDixmierTrace_of_notMem ω hTm]
 
-/-- **Unitary conjugation invariance.** `Tr_ω(U T U⋆) = Tr_ω(T)` for every unitary operator `U`. -/
+/-- *Unitary conjugation invariance.*
+$`\operatorname{Tr}_{\omega}(U T U^{\star}) = \operatorname{Tr}_{\omega}(T)` for every unitary
+operator $`U`. -/
 @[simp]
 theorem complexDixmierTrace_unitary_conj (ω : GeneralizedLimit) (u : unitary (E →L[ℂ] E))
     (T : E →L[ℂ] E) :
@@ -286,8 +312,8 @@ theorem complexDixmierTrace_unitary_conj (ω : GeneralizedLimit) (u : unitary (E
       complexDixmierTrace ω T :=
   complexDixmierTrace_conjStarAlgEquiv ω (Unitary.linearIsometryEquiv u) T
 
-/-- **Unitary traciality.** `Tr_ω(U T) = Tr_ω(T U)` for every unitary operator `U` and every
-bounded operator `T`. -/
+/-- *Unitary traciality.* $`\operatorname{Tr}_{\omega}(U T) = \operatorname{Tr}_{\omega}(T U)` for
+every unitary operator $`U` and every bounded operator {lean}`T`. -/
 theorem complexDixmierTrace_unitary_comp_comm (ω : GeneralizedLimit) (u : unitary (E →L[ℂ] E))
     (T : E →L[ℂ] E) :
     complexDixmierTrace ω ((u : E →L[ℂ] E) ∘L T) =
@@ -297,7 +323,7 @@ theorem complexDixmierTrace_unitary_comp_comm (ω : GeneralizedLimit) (u : unita
   simpa only [comp_assoc, h1, one_def, comp_id] using
     complexDixmierTrace_unitary_conj ω u (T ∘L (u : E →L[ℂ] E))
 
-/-- **Dixmier traces vanish on the trace class.** -/
+/-- *Dixmier traces vanish on the trace class.* -/
 theorem complexDixmierTrace_eq_zero_of_mem_traceClass (ω : GeneralizedLimit) {T : E →L[ℂ] E}
     (hT : T ∈ ((traceClass ℂ).operatorGauge E E).finiteSubmodule) :
     complexDixmierTrace ω T = 0 := by
@@ -309,15 +335,16 @@ theorem complexDixmierTrace_eq_zero_of_mem_traceClass (ω : GeneralizedLimit) {T
     dixmierTrace_eq_zero_of_mem_traceClass ω (posPart_mem_finiteSubmodule him),
     dixmierTrace_eq_zero_of_mem_traceClass ω (negPart_mem_finiteSubmodule him)]; simp
 
-/-- **Dixmier traces vanish on finite-rank operators.** -/
+/-- *Dixmier traces vanish on finite-rank operators.* -/
 theorem complexDixmierTrace_eq_zero_of_rank_le (ω : GeneralizedLimit) {T : E →L[ℂ] E} {n : ℕ}
     (hT : T.rank ≤ n) : complexDixmierTrace ω T = 0 :=
   complexDixmierTrace_eq_zero_of_mem_traceClass ω <| (mem_finiteSubmodule_traceClass_iff T).2 <|
     T.nuclearENorm_ne_top_iff_summable.1 (T.nuclearENorm_ne_top_of_rank_le hT)
 
-/-! ### Scalar homogeneity, additivity, and `ℂ`-linearity -/
+/-! ### Scalar homogeneity, additivity, and $`\mathbb{C}`-linearity -/
 
-/-- Real homogeneity of `TauCeti.complexDixmierTrace` (valid for every generalized limit `ω`). -/
+/-- Real homogeneity of {name}`TauCeti.complexDixmierTrace` (valid for every generalized limit
+{lean}`ω`). -/
 theorem complexDixmierTrace_real_smul (ω : GeneralizedLimit) (r : ℝ) (T : E →L[ℂ] E) :
     complexDixmierTrace ω (r • T) = r * complexDixmierTrace ω T := by
   have hpos {r : ℝ} (hr : 0 < r) (T : E →L[ℂ] E) :
@@ -342,8 +369,8 @@ theorem complexDixmierTrace_real_smul (ω : GeneralizedLimit) (r : ℝ) (T : E �
   · simp
   · rw [← neg_neg r, neg_smul, complexDixmierTrace_neg, hpos (neg_pos.2 hr)]; push_cast; ring
 
-/-- Multiplication by `i` commutes with `TauCeti.complexDixmierTrace` for every generalized limit
-`ω`. -/
+/-- Multiplication by $`i` commutes with {name}`TauCeti.complexDixmierTrace` for every generalized
+limit {lean}`ω`. -/
 @[simp]
 theorem complexDixmierTrace_I_smul (ω : GeneralizedLimit) (T : E →L[ℂ] E) :
     complexDixmierTrace ω (Complex.I • T) = Complex.I * complexDixmierTrace ω T := by
@@ -387,8 +414,8 @@ private theorem signedDixmierTrace_selfAdjoint_add {ω : GeneralizedLimit}
       (posPart_mem_finiteSubmodule hBm)] at heq
   linarith
 
-/-- **Additivity on `L^(1,∞)`.** When `ω` is dilation invariant, `TauCeti.complexDixmierTrace` is
-additive on `L^(1,∞)`. -/
+/-- *Additivity on $`L^{1,\infty}`.* When {lean}`ω` is dilation invariant,
+{name}`TauCeti.complexDixmierTrace` is additive on $`L^{1,\infty}`. -/
 theorem complexDixmierTrace_add {ω : GeneralizedLimit} (hω : ω.IsDilationInvariant)
     {S T : E →L[ℂ] E} (hS : S ∈ ((logarithmic ℂ).operatorGauge E E).finiteSubmodule)
     (hT : T ∈ ((logarithmic ℂ).operatorGauge E E).finiteSubmodule) :
@@ -402,8 +429,8 @@ theorem complexDixmierTrace_add {ω : GeneralizedLimit} (hω : ω.IsDilationInva
       (imaginaryPart_mem_finiteSubmodule hS) (imaginaryPart_mem_finiteSubmodule hT)]
   push_cast; ring
 
-/-- When `ω` is dilation invariant, `TauCeti.complexDixmierTrace` respects subtraction on
-`L^(1,∞)`. -/
+/-- When {lean}`ω` is dilation invariant, {name}`TauCeti.complexDixmierTrace` respects subtraction
+on $`L^{1,\infty}`. -/
 theorem complexDixmierTrace_sub {ω : GeneralizedLimit} (hω : ω.IsDilationInvariant)
     {S T : E →L[ℂ] E} (hS : S ∈ ((logarithmic ℂ).operatorGauge E E).finiteSubmodule)
     (hT : T ∈ ((logarithmic ℂ).operatorGauge E E).finiteSubmodule) :
@@ -411,7 +438,7 @@ theorem complexDixmierTrace_sub {ω : GeneralizedLimit} (hω : ω.IsDilationInva
   rw [sub_eq_add_neg, complexDixmierTrace_add hω hS (Submodule.neg_mem _ hT),
     complexDixmierTrace_neg, sub_eq_add_neg]
 
-/-- Finite-sum version of `TauCeti.complexDixmierTrace_add`. -/
+/-- Finite-sum version of {name}`TauCeti.complexDixmierTrace_add`. -/
 theorem complexDixmierTrace_sum {ι : Type*} {ω : GeneralizedLimit} (hω : ω.IsDilationInvariant)
     (s : Finset ι) {f : ι → E →L[ℂ] E}
     (hf : ∀ i ∈ s, f i ∈ ((logarithmic ℂ).operatorGauge E E).finiteSubmodule) :
@@ -425,8 +452,9 @@ theorem complexDixmierTrace_sum {ι : Type*} {ω : GeneralizedLimit} (hω : ω.I
         (Submodule.sum_mem _ fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)),
       ih fun i hi ↦ hf i (Finset.mem_insert_of_mem hi)]
 
-/-- **Complex homogeneity.** When `ω` is dilation invariant,
-`Tr_ω(c T) = c Tr_ω(T)` for every `c : ℂ` and every bounded operator `T`. -/
+/-- *Complex homogeneity.* When {lean}`ω` is dilation invariant,
+$`\operatorname{Tr}_{\omega}(c T) = c \operatorname{Tr}_{\omega}(T)` for every $`c : \mathbb{C}` and
+every bounded operator {lean}`T`. -/
 @[simp]
 theorem complexDixmierTrace_smul {ω : GeneralizedLimit} (hω : ω.IsDilationInvariant) (c : ℂ)
     (T : E →L[ℂ] E) : complexDixmierTrace ω (c • T) = c * complexDixmierTrace ω T := by
@@ -445,9 +473,9 @@ theorem complexDixmierTrace_smul {ω : GeneralizedLimit} (hω : ω.IsDilationInv
       hTm (by simpa [hc] using Submodule.smul_mem _ c⁻¹ h)),
       complexDixmierTrace_of_notMem ω hTm, mul_zero]
 
-/-- **The linear Dixmier trace on `L^(1,∞)`.** For a dilation-invariant generalized limit `ω`,
-`TauCeti.complexDixmierTrace` restricts to a `ℂ`-linear functional on the logarithmic ideal
-`((logarithmic ℂ).operatorGauge E E).finiteSubmodule`. -/
+/-- *The linear Dixmier trace on $`L^{1,\infty}`.* For a dilation-invariant generalized limit
+{lean}`ω`, {name}`TauCeti.complexDixmierTrace` restricts to a $`\mathbb{C}`-linear functional on the
+logarithmic ideal {lean}`((logarithmic ℂ).operatorGauge E E).finiteSubmodule`. -/
 noncomputable def linearDixmierTrace (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     [CompleteSpace E] {ω : GeneralizedLimit} (hω : ω.IsDilationInvariant) :
     ((logarithmic ℂ).operatorGauge E E).finiteSubmodule →ₗ[ℂ] ℂ where
@@ -455,8 +483,8 @@ noncomputable def linearDixmierTrace (E : Type*) [NormedAddCommGroup E] [InnerPr
   map_add' S T := complexDixmierTrace_add hω S.property T.property
   map_smul' c T := by simp [complexDixmierTrace_smul hω]
 
-/-- Applying `TauCeti.linearDixmierTrace` evaluates `TauCeti.complexDixmierTrace` on the underlying
-operator. -/
+/-- Applying {name}`TauCeti.linearDixmierTrace` evaluates {name}`TauCeti.complexDixmierTrace` on the
+underlying operator. -/
 @[simp]
 theorem linearDixmierTrace_apply {ω : GeneralizedLimit} (hω : ω.IsDilationInvariant)
     (T : ((logarithmic ℂ).operatorGauge E E).finiteSubmodule) :
@@ -464,8 +492,9 @@ theorem linearDixmierTrace_apply {ω : GeneralizedLimit} (hω : ω.IsDilationInv
 
 /-! ### Traciality and sharp norm bounds -/
 
-/-- **Traciality of the Dixmier trace.** When `ω` is dilation invariant, `Tr_ω(A T) = Tr_ω(T A)`
-for every bounded operator `A : E →L[ℂ] E` and every `T` in `L^(1,∞)`. -/
+/-- *Traciality of the Dixmier trace.* When {lean}`ω` is dilation invariant,
+$`\operatorname{Tr}_{\omega}(A T) = \operatorname{Tr}_{\omega}(T A)` for every bounded operator
+{lean}`A : E →L[ℂ] E` and every {lean}`T` in $`L^{1,\infty}`. -/
 theorem complexDixmierTrace_comp_comm {ω : GeneralizedLimit} (hω : ω.IsDilationInvariant)
     (A : E →L[ℂ] E) {T : E →L[ℂ] E} (hT : T ∈ ((logarithmic ℂ).operatorGauge E E).finiteSubmodule) :
     complexDixmierTrace ω (A ∘L T) = complexDixmierTrace ω (T ∘L A) := by
@@ -482,8 +511,8 @@ theorem complexDixmierTrace_comp_comm {ω : GeneralizedLimit} (hω : ω.IsDilati
   exact Finset.sum_congr rfl fun i _ ↦ by
     simp [complexDixmierTrace_smul hω, complexDixmierTrace_unitary_comp_comm]
 
-/-- A commutator `A T - T A` with `T ∈ L^(1,∞)` has vanishing Dixmier trace for every
-dilation-invariant `ω`. -/
+/-- A commutator {lean}`A ∘L T - T ∘L A` with $`T \in L^{1,\infty}` has vanishing Dixmier trace for
+every dilation-invariant {lean}`ω`. -/
 theorem complexDixmierTrace_comp_sub_comp_eq_zero {ω : GeneralizedLimit}
     (hω : ω.IsDilationInvariant) (A : E →L[ℂ] E) {T : E →L[ℂ] E}
     (hT : T ∈ ((logarithmic ℂ).operatorGauge E E).finiteSubmodule) :
@@ -493,8 +522,9 @@ theorem complexDixmierTrace_comp_sub_comp_eq_zero {ω : GeneralizedLimit}
     complexDixmierTrace_comp_comm hω A hT, sub_self]
 
 open ComplexOrder in
-/-- The product `B T` of a positive bounded operator `B` and a positive operator `T ∈ L^(1,∞)` has
-nonnegative complex Dixmier trace for every dilation-invariant `ω`. -/
+/-- The product {lean}`B ∘L T` of a positive bounded operator {lean}`B` and a positive operator
+$`T \in L^{1,\infty}` has nonnegative complex Dixmier trace for every dilation-invariant {lean}`ω`.
+-/
 theorem complexDixmierTrace_comp_nonneg_of_isPositive {ω : GeneralizedLimit}
     (hω : ω.IsDilationInvariant) {B T : E →L[ℂ] E} (hB : B.IsPositive) (hT : T.IsPositive)
     (hTm : T ∈ ((logarithmic ℂ).operatorGauge E E).finiteSubmodule) :
@@ -537,8 +567,9 @@ private theorem norm_complexDixmierTrace_comp_left_le_of_isPositive {ω : Genera
       one_def, id_comp, complexDixmierTrace_of_isPositive ω hTpos]
   simpa [hψ, hop, mul_comm] using (ψ : (E →L[ℂ] E) →L[ℂ] ℂ).le_opNorm A
 
-/-- **Sharp two-sided ideal bound for the linear Dixmier trace.** When `ω` is dilation invariant
-and `T` lies in `L^(1,∞)`, `‖Tr_ω(A T B)‖ ≤ ‖A‖ Tr_ω(|T|) ‖B‖`. -/
+/-- *Sharp two-sided ideal bound for the linear Dixmier trace.* When {lean}`ω` is dilation invariant
+and {lean}`T` lies in $`L^{1,\infty}`,
+$`\|\operatorname{Tr}_{\omega}(A T B)\| \le \|A\| \operatorname{Tr}_{\omega}(|T|) \|B\|`. -/
 theorem norm_complexDixmierTrace_comp_comp_le {ω : GeneralizedLimit} (hω : ω.IsDilationInvariant)
     (A : E →L[ℂ] E) {T : E →L[ℂ] E} (B : E →L[ℂ] E)
     (hT : T ∈ ((logarithmic ℂ).operatorGauge E E).finiteSubmodule) :
@@ -559,15 +590,18 @@ theorem norm_complexDixmierTrace_comp_comp_le {ω : GeneralizedLimit} (hω : ω.
     hmod).trans ?_
   rw [dixmierTrace_modulus]; linarith [mul_le_mul_of_nonneg_right hBAW (dixmierTrace_nonneg ω T)]
 
-/-- Left ideal bound `‖Tr_ω(A T)‖ ≤ ‖A‖ Tr_ω(|T|)` for dilation-invariant `ω` and `T ∈ L^(1,∞)`. -/
+/-- Left ideal bound
+$`\|\operatorname{Tr}_{\omega}(A T)\| \le \|A\| \operatorname{Tr}_{\omega}(|T|)` for
+dilation-invariant {lean}`ω` and $`T \in L^{1,\infty}`. -/
 theorem norm_complexDixmierTrace_comp_left_le {ω : GeneralizedLimit} (hω : ω.IsDilationInvariant)
     (A : E →L[ℂ] E) {T : E →L[ℂ] E} (hT : T ∈ ((logarithmic ℂ).operatorGauge E E).finiteSubmodule) :
     ‖complexDixmierTrace ω (A ∘L T)‖ ≤ ‖A‖ * dixmierTrace ω T :=
   comp_id (A ∘L T) ▸ (norm_complexDixmierTrace_comp_comp_le hω A (.id ℂ E) hT).trans
     (mul_le_of_le_one_right (mul_nonneg (norm_nonneg A) (dixmierTrace_nonneg ω T)) norm_id_le)
 
-/-- Right ideal bound `‖Tr_ω(T B)‖ ≤ Tr_ω(|T|) ‖B‖` for dilation-invariant `ω` and
-`T ∈ L^(1,∞)`. -/
+/-- Right ideal bound
+$`\|\operatorname{Tr}_{\omega}(T B)\| \le \operatorname{Tr}_{\omega}(|T|) \|B\|` for
+dilation-invariant {lean}`ω` and $`T \in L^{1,\infty}`. -/
 theorem norm_complexDixmierTrace_comp_right_le {ω : GeneralizedLimit} (hω : ω.IsDilationInvariant)
     {T : E →L[ℂ] E} (B : E →L[ℂ] E) (hT : T ∈ ((logarithmic ℂ).operatorGauge E E).finiteSubmodule) :
     ‖complexDixmierTrace ω (T ∘L B)‖ ≤ dixmierTrace ω T * ‖B‖ := by
@@ -575,8 +609,8 @@ theorem norm_complexDixmierTrace_comp_right_le {ω : GeneralizedLimit} (hω : ω
   exact (norm_complexDixmierTrace_comp_comp_le hω (.id ℂ E) B hT).trans (mul_le_mul_of_nonneg_right
     (mul_le_of_le_one_left (dixmierTrace_nonneg ω T) norm_id_le) (norm_nonneg B))
 
-/-- **Modulus domination.** For every dilation-invariant `ω` and every bounded operator `T`,
-`‖Tr_ω(T)‖ ≤ Tr_ω(|T|)`. -/
+/-- *Modulus domination.* For every dilation-invariant {lean}`ω` and every bounded operator
+{lean}`T`, $`\|\operatorname{Tr}_{\omega}(T)\| \le \operatorname{Tr}_{\omega}(|T|)`. -/
 theorem norm_complexDixmierTrace_le_dixmierTrace {ω : GeneralizedLimit}
     (hω : ω.IsDilationInvariant) (T : E →L[ℂ] E) :
     ‖complexDixmierTrace ω T‖ ≤ dixmierTrace ω T := by
@@ -586,17 +620,17 @@ theorem norm_complexDixmierTrace_le_dixmierTrace {ω : GeneralizedLimit}
       (mul_le_of_le_one_left (dixmierTrace_nonneg ω T) norm_id_le)
   · rw [complexDixmierTrace_of_notMem ω hT, dixmierTrace_of_notMem ω hT, norm_zero]
 
-/-- **Sharp boundedness by the logarithmic gauge.** For every dilation-invariant `ω` and every
-bounded operator `T`, `‖Tr_ω(T)‖ ≤ ‖T‖_(1,∞)`. -/
+/-- *Sharp boundedness by the logarithmic gauge.* For every dilation-invariant {lean}`ω` and every
+bounded operator {lean}`T`, $`\|\operatorname{Tr}_{\omega}(T)\| \le \|T\|_{1,\infty}`. -/
 theorem norm_complexDixmierTrace_le_toReal_gauge_logarithmic {ω : GeneralizedLimit}
     (hω : ω.IsDilationInvariant) (T : E →L[ℂ] E) :
     ‖complexDixmierTrace ω T‖ ≤ ((logarithmic ℂ).gauge T).toReal :=
   (norm_complexDixmierTrace_le_dixmierTrace hω T).trans
     (dixmierTrace_le_toReal_gauge_logarithmic ω T)
 
-/-- **The continuous linear Dixmier trace on the normed carrier of `L^(1,∞)`.** When `ω` is
-dilation invariant, `TauCeti.complexDixmierTrace` defines a bounded linear functional of norm at
-most `1` on `((logarithmic ℂ).operatorGauge E E).Carrier`. -/
+/-- *The continuous linear Dixmier trace on the normed carrier of $`L^{1,\infty}`.* When {lean}`ω`
+is dilation invariant, {name}`TauCeti.complexDixmierTrace` defines a bounded linear functional of
+norm at most $`1` on {lean}`((logarithmic ℂ).operatorGauge E E).Carrier`. -/
 noncomputable def linearDixmierTraceCLM (E : Type*) [NormedAddCommGroup E] [InnerProductSpace ℂ E]
     [CompleteSpace E] {ω : GeneralizedLimit} (hω : ω.IsDilationInvariant) :
     ((logarithmic ℂ).operatorGauge E E).Carrier →L[ℂ] ℂ :=
@@ -608,15 +642,15 @@ noncomputable def linearDixmierTraceCLM (E : Type*) [NormedAddCommGroup E] [Inne
       rw [one_mul, OperatorGauge.Carrier.norm_def, operatorGauge_apply]
       exact norm_complexDixmierTrace_le_toReal_gauge_logarithmic hω T.toContinuousLinearMap
 
-/-- Applying `TauCeti.linearDixmierTraceCLM` evaluates `TauCeti.complexDixmierTrace` on the
-underlying continuous linear map. -/
+/-- Applying {name}`TauCeti.linearDixmierTraceCLM` evaluates {name}`TauCeti.complexDixmierTrace` on
+the underlying continuous linear map. -/
 @[simp]
 theorem linearDixmierTraceCLM_apply {ω : GeneralizedLimit} (hω : ω.IsDilationInvariant)
     (T : ((logarithmic ℂ).operatorGauge E E).Carrier) :
     linearDixmierTraceCLM E hω T = complexDixmierTrace ω T.toContinuousLinearMap := (rfl)
 
-/-- The continuous linear Dixmier trace on `((logarithmic ℂ).operatorGauge E E).Carrier` has
-operator norm at most `1`. -/
+/-- The continuous linear Dixmier trace on {lean}`((logarithmic ℂ).operatorGauge E E).Carrier` has
+operator norm at most $`1`. -/
 theorem norm_linearDixmierTraceCLM_le {ω : GeneralizedLimit} (hω : ω.IsDilationInvariant) :
     ‖linearDixmierTraceCLM E hω‖ ≤ 1 := LinearMap.mkContinuous_norm_le _ zero_le_one _
 

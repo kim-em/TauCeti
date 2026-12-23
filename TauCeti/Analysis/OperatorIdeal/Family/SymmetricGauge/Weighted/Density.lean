@@ -10,53 +10,58 @@ public import TauCeti.Analysis.OperatorIdeal.Family.SymmetricGauge.Density
 public import TauCeti.Analysis.OperatorIdeal.Family.SymmetricGauge.Weighted
 import Mathlib.Analysis.Normed.Group.Tannery
 import TauCeti.Analysis.Normed.Operator.Compact.StrongConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density of finite-rank operators in weighted operator ideals
 
-Let `ω : ℕ → ℝ≥0` be an antitone weight with `ω 0 = 1` and `∑ⱼ ω j = ∞`. The ideal of the weighted
-symmetric gauge `TauCeti.SymmetricGauge.weightedGauge` consists of the bounded maps `X` with
-`‖X‖_ω = ∑ⱼ ω j aⱼ(X) < ∞`. This file shows that its members are compact and that the finite-rank
-operators are dense in it. The Lorentz ideals `L^(p,1)` are the case `ω j = (j + 1) ^ (1 / p - 1)`.
+Let $`\omega : \mathbb{N} \to \mathbb{R}\ge0` be an antitone weight with $`\omega 0 = 1` and
+$`\sum_j \omega(j) = \infty`. The ideal of the weighted symmetric gauge
+{name}`TauCeti.SymmetricGauge.weightedGauge` consists of the bounded maps $`X` with
+$`\|X\|_{\omega} = \sum_j \omega(j) a_j(X) < \infty`. This file shows that its members are compact
+and that the finite-rank operators are dense in it. The Lorentz ideals $`L^{p,1}` are the case
+$`\omega j = (j + 1)^{1 / p - 1}`.
 
-The divergence of `∑ⱼ ω j` cannot be dropped. For the weight `(1, 0, 0, …)` the gauge is the
-operator norm, the ideal contains every bounded operator, and finite-rank operators are not dense
-in it on an infinite-dimensional space.
+The divergence of $`\sum_j \omega(j)` cannot be dropped. For the weight $`(1, 0, 0, \ldots)` the
+gauge is the operator norm, the ideal contains every bounded operator, and finite-rank operators are
+not dense in it on an infinite-dimensional space.
 
-* **Compactness.** The approximation numbers `aⱼ(X)` decrease to some `c ≥ 0`, and
-  `c ∑ⱼ ω j ≤ ‖X‖_ω < ∞` forces `c = 0`. A map into a Banach space whose approximation numbers
-  tend to zero is compact.
-* **Norm convergence upgrades to gauge convergence.** If the `A_i` are uniformly bounded by `C`
-  and `‖A_i X‖ → 0`, then `aⱼ(A_i X) ≤ min(C aⱼ(X), ‖A_i X‖)`. The series `∑ⱼ ω j aⱼ(A_i X)` is
-  therefore dominated by the summable `∑ⱼ C ω j aⱼ(X)` with terms tending to `0`, and tends to
-  `0` by dominated convergence.
-* **Density.** For compact `X`, uniformly bounded strongly null `A_i` give `‖A_i X‖ → 0`, hence
-  `‖A_i X‖_ω → 0`; the same holds for `X†`. This is the hypothesis of the density theorems for an
-  arbitrary symmetric gauge in
-  `TauCeti.Analysis.OperatorIdeal.Family.SymmetricGauge.Density`, which approximate `X` by the
-  compressions `Q_i X P_i` to spans of finite sets.
+* *Compactness.* The approximation numbers $`a_j(X)` decrease to some $`c \ge 0`, and
+  $`c \sum_j \omega(j) \le \|X\|_{\omega} < \infty` forces $`c = 0`. A map into a Banach space whose
+  approximation numbers tend to zero is compact.
+* *Norm convergence upgrades to gauge convergence.* If the $`A_i` are uniformly bounded by $`C` and
+  $`\|A_i X\| \to 0`, then $`a_j(A_i X) \le \min(C a_j(X), \|A_i X\|)`. The series
+  $`\sum_j \omega(j) a_j(A_i X)` is therefore dominated by the summable $`\sum_j C \omega(j) a_j(X)`
+  with terms tending to $`0`, and tends to $`0` by dominated convergence.
+* *Density.* For compact $`X`, uniformly bounded strongly null $`A_i` give $`\|A_i X\| \to 0`, hence
+  $`\|A_i X\|_{\omega} \to 0`; the same holds for $`X^\dagger`. This is the hypothesis of the
+  density theorems for an arbitrary symmetric gauge in
+  {module}`TauCeti.Analysis.OperatorIdeal.Family.SymmetricGauge.Density`, which approximate $`X` by
+  the compressions $`Q_i X P_i` to spans of finite sets.
 
-The argument adapts `TauCeti.Analysis.OperatorIdeal.Family.Schatten.Density` from the Schatten
-gauges to weighted gauges.
+The argument adapts {module -checked}`TauCeti.Analysis.OperatorIdeal.Family.Schatten.Density` from
+the Schatten gauges to weighted gauges.
 
 ## Main results
 
-* `TauCeti.SymmetricGauge.tendsto_singularValue_of_opGauge_weightedGauge_lt_top`,
-  `TauCeti.SymmetricGauge.isCompactOperator_of_opGauge_weightedGauge_lt_top`: members of the
-  ideal have approximation numbers tending to zero and are compact.
-* `TauCeti.SymmetricGauge.tendsto_opGauge_weightedGauge_comp_of_tendsto`: uniformly bounded `A_i`
-  with `‖A_i X‖ → 0` give `‖A_i X‖_ω → 0`.
-* `TauCeti.SymmetricGauge.tendsto_opGauge_weightedGauge_comp_of_tendsto_apply`: the same for
-  uniformly bounded `A_i` converging strongly to `0`.
-* `TauCeti.SymmetricGauge.exists_rank_le_opGauge_weightedGauge_sub_lt`,
-  `TauCeti.SymmetricGauge.dense_setOf_rank_le_weightedGauge`: finite-rank operators are dense in
-  the ideal.
+* {forward}`TauCeti.SymmetricGauge.tendsto_singularValue_of_opGauge_weightedGauge_lt_top`,
+  {forward}`TauCeti.SymmetricGauge.isCompactOperator_of_opGauge_weightedGauge_lt_top`: members of
+  the ideal have approximation numbers tending to zero and are compact.
+* {forward}`TauCeti.SymmetricGauge.tendsto_opGauge_weightedGauge_comp_of_tendsto`: uniformly bounded
+  $`A_i` with $`\|A_i X\| \to 0` give $`\|A_i X\|_{\omega} \to 0`.
+* {forward}`TauCeti.SymmetricGauge.tendsto_opGauge_weightedGauge_comp_of_tendsto_apply`: the same
+  for uniformly bounded $`A_i` converging strongly to $`0`.
+* {forward}`TauCeti.SymmetricGauge.exists_rank_le_opGauge_weightedGauge_sub_lt`,
+  {forward}`TauCeti.SymmetricGauge.dense_setOf_rank_le_weightedGauge`: finite-rank operators are
+  dense in the ideal.
 
 ## References
 
 * I. C. Gohberg, M. G. Krein, *Introduction to the Theory of Linear Nonselfadjoint Operators in
   Hilbert Space*, Translations of Mathematical Monographs 18, AMS (1969), Chapter III.
-* B. Simon, *Trace Ideals and Their Applications*, second edition, AMS, 2005, Chapter 2.
+* B. Simon, _Trace Ideals and Their Applications_, second edition, AMS, 2005, Chapter 2.
 -/
 
 public section
@@ -76,8 +81,8 @@ variable {𝕜 E F F' : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
   [SeminormedAddCommGroup F'] [NormedSpace 𝕜 F']
 
-/-- If `∑ⱼ ω j = ∞`, the approximation numbers of a member of the weighted ideal tend to zero:
-`∑ⱼ ω j aⱼ(T) < ∞` implies `aⱼ(T) → 0`. -/
+/-- If $`\sum_j \omega(j) = \infty`, the approximation numbers of a member of the weighted ideal
+tend to zero: $`\sum_j \omega(j) a_j(T) < \infty` implies $`a_j(T) \to 0`. -/
 theorem tendsto_singularValue_of_opGauge_weightedGauge_lt_top (hω : Antitone ω) (hω0 : ω 0 = 1)
     (hωs : ¬Summable ω) {T : E →L[𝕜] F} (hT : (weightedGauge ω hω hω0).opGauge T < ∞) :
     Tendsto T.singularValue atTop (𝓝 0) := by
@@ -94,8 +99,8 @@ theorem tendsto_singularValue_of_opGauge_weightedGauge_lt_top (hω : Antitone ω
   rw [ENNReal.tsum_mul_right, htop, ENNReal.top_mul (by exact_mod_cast hc0)] at hle
   exact lt_irrefl _ (hle.trans_lt hT)
 
-/-- **Norm convergence upgrades to gauge convergence.** If `‖X‖_ω < ∞` and the operators `A_i`
-are uniformly bounded with `‖A_i X‖ → 0`, then `‖A_i X‖_ω → 0`. -/
+/-- *Norm convergence upgrades to gauge convergence.* If $`\|X\|_{\omega} < \infty` and the
+operators $`A_i` are uniformly bounded with $`\|A_i X\| \to 0`, then $`\|A_i X\|_{\omega} \to 0`. -/
 theorem tendsto_opGauge_weightedGauge_comp_of_tendsto (hω : Antitone ω) (hω0 : ω 0 = 1)
     {X : E →L[𝕜] F} (hX : (weightedGauge ω hω hω0).opGauge X < ∞) {A : ι → F →L[𝕜] F'}
     {C : ℝ≥0} (hA : ∀ i, ‖A i‖₊ ≤ C) (hlim : Tendsto (fun i ↦ A i ∘L X) l (𝓝 0)) :
@@ -133,8 +138,8 @@ theorem tendsto_opGauge_weightedGauge_comp_of_tendsto (hω : Antitone ω) (hω0 
 variable [LocallyCompactSpace 𝕜] {F₀ : Type*} [NormedAddCommGroup F₀] [NormedSpace 𝕜 F₀]
   [CompleteSpace F₀]
 
-/-- **Members of a non-summable weighted ideal are compact.** If `∑ⱼ ω j = ∞`, every bounded map
-into a Banach space with `∑ⱼ ω j aⱼ(T) < ∞` is a compact operator. -/
+/-- *Members of a non-summable weighted ideal are compact.* If $`\sum_j \omega(j) = \infty`, every
+bounded map into a Banach space with $`\sum_j \omega(j) a_j(T) < \infty` is a compact operator. -/
 theorem isCompactOperator_of_opGauge_weightedGauge_lt_top (hω : Antitone ω) (hω0 : ω 0 = 1)
     (hωs : ¬Summable ω) {T : E →L[𝕜] F₀} (hT : (weightedGauge ω hω hω0).opGauge T < ∞) :
     IsCompactOperator T :=
@@ -149,8 +154,8 @@ variable {𝕜 E F F' : Type*} [NontriviallyNormedField 𝕜] [LocallyCompactSpa
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [CompleteSpace F] [NormedAddCommGroup F'] [NormedSpace 𝕜 F']
 
-/-- If `∑ⱼ ω j = ∞`, `‖X‖_ω < ∞` and the operators `A_i` are uniformly bounded and converge
-strongly to `0`, then `‖A_i X‖_ω → 0`. -/
+/-- If $`\sum_j \omega(j) = \infty`, $`\|X\|_{\omega} < \infty` and the operators $`A_i` are
+uniformly bounded and converge strongly to $`0`, then $`\|A_i X\|_{\omega} \to 0`. -/
 theorem tendsto_opGauge_weightedGauge_comp_of_tendsto_apply (hω : Antitone ω) (hω0 : ω 0 = 1)
     (hωs : ¬Summable ω) {X : E →L[𝕜] F} (hX : (weightedGauge ω hω hω0).opGauge X < ∞)
     {A : ι → F →L[𝕜] F'} {C : ℝ≥0} (hA : ∀ i, ‖A i‖₊ ≤ C)
@@ -168,8 +173,9 @@ variable {𝕜 : Type u} [RCLike 𝕜] {E : Type v} {F : Type w}
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- **Finite-rank approximation in a weighted ideal.** If `∑ⱼ ω j = ∞`, every operator with
-`‖X‖_ω < ∞` is approximated in `‖·‖_ω` by finite-rank operators. -/
+/-- *Finite-rank approximation in a weighted ideal.* If $`\sum_j \omega(j) = \infty`, every operator
+with $`\|X\|_{\omega} < \infty` is approximated in $`\|\cdot\|_{\omega}` by finite-rank operators.
+-/
 theorem exists_rank_le_opGauge_weightedGauge_sub_lt (hω : Antitone ω) (hω0 : ω 0 = 1)
     (hωs : ¬Summable ω) {X : E →L[𝕜] F} (hX : (weightedGauge ω hω hω0).opGauge X < ∞)
     {ε : ℝ≥0∞} (hε : 0 < ε) :
@@ -180,8 +186,9 @@ theorem exists_rank_le_opGauge_weightedGauge_sub_lt (hω : Antitone ω) (hω0 : 
       ((opGauge_adjoint _ X).trans_lt hX)) hε
 
 variable (E F) in
-/-- **Finite-rank operators are dense in a weighted ideal.** If `∑ⱼ ω j = ∞`, the finite-rank
-operators are dense in the normed carrier of the ideal of the weighted gauge of `ω`. -/
+/-- *Finite-rank operators are dense in a weighted ideal.* If $`\sum_j \omega(j) = \infty`, the
+finite-rank operators are dense in the normed carrier of the ideal of the weighted gauge of
+{lean}`ω`. -/
 theorem dense_setOf_rank_le_weightedGauge (hω : Antitone ω) (hω0 : ω 0 = 1)
     (hωs : ¬Summable ω) :
     Dense {Y : (((weightedGauge ω hω hω0).operatorIdealFamily.{u, v, w} 𝕜).operatorGauge

@@ -7,53 +7,59 @@ module
 
 public import TauCeti.Analysis.ODE.TrajectoryOperator.ParametricSection
 public import TauCeti.Analysis.ODE.TrajectoryOperator.VectorFieldVariation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local parametric transversality of trajectories of a fixed-base lift
 
-Let `π : E → F` be a surjective linear map of finite-dimensional real inner product spaces, and let
-the vector field `W` on `E` lift the vector field `b` on `F`, that is `π ∘ W = b ∘ π`. Perturbing
-`W` by finitely many **vertical** fields `Yᵢ`, with values in `ker π`, gives the family
-`W_l = W + ∑ lᵢ Yᵢ`, `l ∈ ℝᴺ`, of fields which all lift the same base field `b`, since `π` kills
-every `Yᵢ`. So the base dynamics is never perturbed, and only the fibre directions of the
-trajectories move.
+Let $`\pi : E \to F` be a surjective linear map of finite-dimensional real inner product spaces, and
+let the vector field $`W` on $`E` lift the vector field $`b` on $`F`, that is
+$`\pi \circ W = b \circ \pi`. Perturbing $`W` by finitely many *vertical* fields $`Y_i`, with values
+in $`\ker \pi`, gives the family $`W_l = W + \sum_i l_i Y_i`, $`l \in \mathbb{R}^N`, of fields which
+all lift the same base field $`b`, since $`\pi` kills every $`Y_i`. So the base dynamics is never
+perturbed, and only the fibre directions of the trajectories move.
 
 This file proves that such vertical perturbations suffice for transversality near a trajectory
-`γ` of `W` whose base trajectory is already regular. Suppose that the linearized operator
-`D_γ ξ = ξ' - DW(γ) ξ` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is Fredholm, that the linearized operator
-`η ↦ η' - Db(π γ) η` of the base trajectory `π ∘ γ` is onto, and that `γ` passes through a point
-`γ s₀` only once. Then for every neighbourhood `U` of `γ s₀`:
+$`\gamma` of $`W` whose base trajectory is already regular. Suppose that the linearized operator
+$`D_{\gamma} \xi = \xi' - DW(\gamma) \xi` from $`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)` is
+Fredholm, that the linearized operator $`\eta \mapsto \eta' - Db(\pi \gamma) \eta` of the base
+trajectory $`\pi \circ \gamma` is onto, and that $`\gamma` passes through a point $`\gamma s_0` only
+once. Then for every neighbourhood $`U` of $`\gamma s_0`:
 
-* finitely many smooth compactly supported vertical fields `Yᵢ` supported in `U` already make the
-  universal linearization `(ξ, μ) ↦ D_γ ξ - ∑ μᵢ Yᵢ(γ)` onto
-  (`TauCeti.exists_range_trajectoryOperator_sup_span_eq_top_of_comp_eq_comp`), since the cokernel
-  of `D_γ` is finite-dimensional and the vertical variations localized in `U` fill it
-  (`TauCeti.range_trajectoryOperator_sup_span_vectorFieldVariations_eq_top_of_comp_eq_comp`);
-* if `W` is `Cⁿ` with `n` above Smale's threshold `max (index D_γ, 0)`, then near `(0, 0)` in
-  `W^{1,2}(ℝ, E) × ℝᴺ` the parameters `l` carrying a trajectory `γ + ξ` of `W_l` whose linearized
-  operator is not onto form a nowhere dense set
-  (`TauCeti.exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator_of_comp_eq_comp`).
+* finitely many smooth compactly supported vertical fields $`Y_i` supported in $`U` already make the
+  universal linearization $`(\xi, \mu) \mapsto D_{\gamma} \xi - \sum_i \mu_i Y_i(\gamma)` onto
+  ({name}`TauCeti.exists_range_trajectoryOperator_sup_span_eq_top_of_comp_eq_comp`), since the
+  cokernel of $`D_{\gamma}` is finite-dimensional and the vertical variations localized in $`U` fill
+  it
+  ({name}`TauCeti.range_trajectoryOperator_sup_span_vectorFieldVariations_eq_top_of_comp_eq_comp`);
+* if $`W` is $`C^n` with $`n` above Smale's threshold $`\max(\operatorname{index}(D_{\gamma}), 0)`,
+  then near $`(0, 0)` in $`W^{1,2}(\mathbb{R}, E) \times \mathbb{R}^N` the parameters $`l` carrying
+  a trajectory $`\gamma + \xi` of $`W_l` whose linearized operator is not onto form a nowhere dense
+  set
+  ({forward}`TauCeti.exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator_of_comp_eq_comp`).
 
 The second statement is the local Sard–Smale theorem for the parametric trajectory section
-(`TauCeti.WeakDerivStep.exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator`)
+({name}`TauCeti.WeakDerivStep.exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator`)
 applied to these vertical variations. It is the local step of the transversality theorem for lifts
 over a fixed regular base, where only the fibre directions may be perturbed: the variations kill the
-fibre component of the cokernel of `D_γ`, and the surjectivity of the base operator kills its base
-component. Passing from a neighbourhood of one trajectory to all trajectories, and to residual sets
-of perturbations, needs the compactness of broken trajectories and a countable cover, and is not
-asserted here.
+fibre component of the cokernel of $`D_{\gamma}`, and the surjectivity of the base operator kills
+its base component. Passing from a neighbourhood of one trajectory to all trajectories, and to
+residual sets of perturbations, needs the compactness of broken trajectories and a countable cover,
+and is not asserted here.
 
 ## Main results
 
-* `TauCeti.exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator_of_comp_eq_comp`:
+* {forward}`TauCeti.exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator_of_comp_eq_comp`:
   local parametric transversality of the trajectories of a lift under vertical variations.
 
 ## References
 
-* M. Schwarz, *Morse Homology*, Progress in Mathematics **111**, Birkhäuser, 1993, Chapter 2
+* M. Schwarz, _Morse Homology_, Progress in Mathematics *111*, Birkhäuser, 1993, Chapter 2
   (transversality of the universal section through the cokernel of the linearized operator).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 3.2 and Appendix A.3 (the universal moduli space
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 3.2 and Appendix A.3 (the universal moduli space
   and parametric transversality).
 -/
 
@@ -70,19 +76,22 @@ namespace TauCeti
 
 /-! ### Local parametric transversality -/
 
-/-- **Local parametric transversality of the trajectories of a fixed-base lift.** Let `π : E → F`
-be a surjective linear map of finite-dimensional real inner product spaces, and let the `Cⁿ`
-vector field `W` on `E` lift the `C¹` vector field `b` on `F`, that is `π ∘ W = b ∘ π`. Let `γ` be
-an integral curve of `W` with bounded range passing through `γ s₀` only once, and `U` a
-neighbourhood of `γ s₀`. Suppose that the linearized operator `D_γ ξ = ξ' - DW(γ) ξ` from
-`W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is Fredholm, with `n` above Smale's threshold `max (index D_γ, 0)`,
-and that the linearized operator `η ↦ η' - Db(π γ) η` of the base trajectory is onto.
+/-- *Local parametric transversality of the trajectories of a fixed-base lift.* Let $`\pi : E \to F`
+be a surjective linear map of finite-dimensional real inner product spaces, and let the $`C^n`
+vector field {lean}`W` on {lean}`E` lift the $`C^1` vector field {lean}`b` on {lean}`F`, that is
+$`\pi \circ W = b \circ \pi`. Let {lean}`γ` be an integral curve of {lean}`W` with bounded range
+passing through {lean}`γ s₀` only once, and {lean}`U` a neighbourhood of {lean}`γ s₀`. Suppose that
+the linearized operator $`D_{\gamma} \xi = \xi' - DW(\gamma) \xi` from $`W^{1,2}(\mathbb{R}, E)` to
+$`L^2(\mathbb{R}, E)` is Fredholm, with {lean}`n` above Smale's threshold
+$`\max(\operatorname{index}(D_{\gamma}), 0)`, and that the linearized operator
+$`\eta \mapsto \eta' - Db(\pi \gamma) \eta` of the base trajectory is onto.
 
-Then there are finitely many smooth compactly supported vector fields `Yᵢ` supported in `U` with
-values in `ker π`, so that every perturbation `W + ∑ lᵢ Yᵢ` still lifts `b`, a neighbourhood `Q` of
-`(0, 0)` in `W^{1,2}(ℝ, E) × ℝᴺ` and a nowhere dense set `B` of parameters with the following
-property: for `(ξ, l) ∈ Q` with `l ∉ B`, if `γ + ξ` is an integral curve of `W + ∑ lᵢ Yᵢ`, then its
-linearized operator `ξ ↦ ξ' - D(W + ∑ lᵢ Yᵢ)(γ + ξ) ξ` is onto. -/
+Then there are finitely many smooth compactly supported vector fields $`Y_i` supported in {lean}`U`
+with values in $`\ker \pi`, so that every perturbation $`W + \sum_i l_i Y_i` still lifts {lean}`b`,
+a neighbourhood $`Q` of $`(0, 0)` in $`W^{1,2}(\mathbb{R}, E) \times \mathbb{R}^N` and a nowhere
+dense set $`B` of parameters with the following property: for $`(\xi, l) \in Q` with $`l \notin B`,
+if $`\gamma + \xi` is an integral curve of $`W + \sum_i l_i Y_i`, then its linearized operator
+$`\xi \mapsto \xi' - D(W + \sum_i l_i Y_i)(\gamma + \xi) \xi` is onto. -/
 theorem exists_mem_nhds_isNowhereDense_forall_surjective_trajectoryOperator_of_comp_eq_comp
     {π : E →L[ℝ] F} (hπ : Surjective π) {W : E → E} {b : F → F} {n : ℕ∞} (hW : ContDiff ℝ n W)
     (hb : ContDiff ℝ 1 b) (hlift : π ∘ W = b ∘ π) (hγW : IsIntegralCurve γ fun _ ↦ W)

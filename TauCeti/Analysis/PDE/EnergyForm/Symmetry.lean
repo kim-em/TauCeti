@@ -12,53 +12,66 @@ import Mathlib.MeasureTheory.SpecificCodomains.WithLp
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Distribution.TestFunction.Basic
 import TauCeti.MeasureTheory.Function.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetry of the energy form
 
-Let `Ω ⊆ ℝⁿ` be open and let `a(u, v) = ∫_Ω ⟨a ∇u, ∇v⟩ + ⟪b, ∇u⟫ v + c u v` be the energy form of a
-bounded coefficient triple `(a, b, c)` on `H¹(Ω)` (`TauCeti.PDE.energyFormH1`). When `a` is almost
-everywhere symmetric and `b = 0`, the form is symmetric
-(`TauCeti.PDE.energyFormH1_comm_of_isSymm_ae`). This file treats the converse.
+Let $`\Omega \subseteq \mathbb{R}^n` be open and let
+$`a(u, v) = \int_{\Omega} \langle a \nabla u, \nabla v \rangle + \langle b, \nabla u \rangle v + c u v`
+be the energy form of a bounded coefficient triple $`(a, b, c)` on $`H^1(\Omega)`
+({name}`TauCeti.PDE.energyFormH1`). When $`a` is almost everywhere symmetric and $`b = 0`, the form
+is symmetric ({name}`TauCeti.PDE.energyFormH1_comm_of_isSymm_ae`). This file treats the converse.
 
-For an almost everywhere symmetric `a`, the form is symmetric exactly when `b = 0` almost everywhere
-on `Ω` (`TauCeti.PDE.forall_energyFormH1_comm_iff`), and symmetry on test functions already forces
-`b = 0` (`TauCeti.PDE.ae_eq_zero_of_forall_energyFormH1_ofTestFunctionₗ_comm`). Indeed the
-antisymmetric part of the form is `a(u, v) - a(v, u) = ∫_Ω ⟪b, ∇u⟫ v - ⟪b, ∇v⟫ u`. For a test
-function `φ`, a cutoff `ψ` equal to `1` near the support of `φ` and a coordinate `x_k`, the pairs
-`(x_k ψ, φ)` and `(x_k φ, ψ)` give `∫_Ω b_k φ - x_k ⟪b, ∇φ⟫` and `∫_Ω b_k φ + x_k ⟪b, ∇φ⟫`, so
-symmetry gives `∫_Ω b_k φ = 0` for every `φ`, and `b_k = 0` almost everywhere on `Ω` by the
-fundamental lemma of the calculus of variations.
+For an almost everywhere symmetric $`a`, the form is symmetric exactly when $`b = 0` almost
+everywhere on $`\Omega` ({forward}`TauCeti.PDE.forall_energyFormH1_comm_iff`), and symmetry on test
+functions already forces $`b = 0`
+({forward}`TauCeti.PDE.ae_eq_zero_of_forall_energyFormH1_ofTestFunctionₗ_comm`). Indeed the
+antisymmetric part of the form is
+$`a(u, v) - a(v, u) = \int_{\Omega} \langle b, \nabla u \rangle v - \langle b, \nabla v \rangle u`.
+For a test function $`\varphi`, a cutoff $`\psi` equal to $`1` near the support of $`\varphi` and a
+coordinate $`x_k`, the pairs $`(x_k \psi, \varphi)` and $`(x_k \varphi, \psi)` give
+$`\int_{\Omega} b_k \varphi - x_k \langle b, \nabla \varphi \rangle` and
+$`\int_{\Omega} b_k \varphi + x_k \langle b, \nabla \varphi \rangle`, so symmetry gives
+$`\int_{\Omega} b_k \varphi = 0` for every $`\varphi`, and $`b_k = 0` almost everywhere on $`\Omega`
+by the fundamental lemma of the calculus of variations.
 
-Without the symmetry of `a` the converse fails, in every dimension `n ≥ 2` and on every nonempty
-open set (`TauCeti.PDE.exists_forall_energyFormH1_comm_and_not_ae_isSymm`): a symmetric energy form
-need not have a symmetric principal coefficient. If `K` is a smooth antisymmetric matrix field with
-compact support inside `Ω` and `g` is its row divergence, then adding `K` to the principal
-coefficient has the same effect on the form on `H¹(Ω) × H¹(Ω)` as adding `g` to the drift
-(`TauCeti.PDE.energyFormH1_add_eq_of_transpose_eq_neg_of_hasCompactSupport`). So the coefficients
-`a = 1 + K` and `b = -g` give the energy form of the Laplacian, which is symmetric, while `a` is not
-symmetric wherever `K ≠ 0`. For `K = φ (E_ij - E_ji)`, with `φ` a bump function and `E_ij` the
-matrix units, `a` is moreover uniformly elliptic, with `ξ · a ξ = ‖ξ‖²`. So the energy form does
-not determine the antisymmetric part of its principal coefficient.
+Without the symmetry of $`a` the converse fails, in every dimension $`n \ge 2` and on every nonempty
+open set ({forward}`TauCeti.PDE.exists_forall_energyFormH1_comm_and_not_ae_isSymm`): a symmetric
+energy form need not have a symmetric principal coefficient. If $`K` is a smooth antisymmetric
+matrix field with compact support inside $`\Omega` and $`g` is its row divergence, then adding $`K`
+to the principal coefficient has the same effect on the form on $`H^1(\Omega) \times H^1(\Omega)` as
+adding $`g` to the drift
+({name}`TauCeti.PDE.energyFormH1_add_eq_of_transpose_eq_neg_of_hasCompactSupport`). So the
+coefficients $`a = 1 + K` and $`b = -g` give the energy form of the Laplacian, which is symmetric,
+while $`a` is not symmetric wherever $`K \ne 0`. For $`K = \varphi (E_{ij} - E_{ji})`, with
+$`\varphi` a bump function and $`E_{ij}` the matrix units, $`a` is moreover uniformly elliptic, with
+$`\xi \cdot a \xi = \|\xi\|^2`. So the energy form does not determine the antisymmetric part of its
+principal coefficient.
 
 ## Main declarations
 
 All in the `TauCeti.PDE` namespace.
 
-* `memLp_drift` and `memLp_drift_apply`: the drift of an essentially bounded field of pointwise
-  energy forms, and each of its coordinates, is essentially bounded.
-* `ae_eq_zero_of_forall_energyFormH1_ofTestFunctionₗ_comm`: for an almost everywhere symmetric
-  principal coefficient, symmetry of the energy form on test functions forces the drift to vanish
-  almost everywhere on `Ω`.
-* `forall_energyFormH1_comm_iff`: for an almost everywhere symmetric principal coefficient, the
-  energy form on `H¹(Ω)` is symmetric exactly when the drift vanishes almost everywhere on `Ω`.
-* `exists_forall_energyFormH1_comm_and_not_ae_isSymm`: on every nonempty open subset of `ℝⁿ`,
-  `n ≥ 2`, there is a bounded coefficient field with `ξ · a ξ = ‖ξ‖²` whose principal coefficient
-  is not almost everywhere symmetric but whose energy form is symmetric.
+* {forward (full := TauCeti.PDE.memLp_drift)}`memLp_drift` and
+  {forward (full := TauCeti.PDE.memLp_drift_apply)}`memLp_drift_apply`: the drift of an essentially
+  bounded field of pointwise energy forms, and each of its coordinates, is essentially bounded.
+* {forward (full := TauCeti.PDE.ae_eq_zero_of_forall_energyFormH1_ofTestFunctionₗ_comm)}`ae_eq_zero_of_forall_energyFormH1_ofTestFunctionₗ_comm`:
+  for an almost everywhere symmetric principal coefficient, symmetry of the energy form on test
+  functions forces the drift to vanish almost everywhere on $`\Omega`.
+* {forward (full := TauCeti.PDE.forall_energyFormH1_comm_iff)}`forall_energyFormH1_comm_iff`: for an
+  almost everywhere symmetric principal coefficient, the energy form on $`H^1(\Omega)` is symmetric
+  exactly when the drift vanishes almost everywhere on $`\Omega`.
+* {forward (full := TauCeti.PDE.exists_forall_energyFormH1_comm_and_not_ae_isSymm)}`exists_forall_energyFormH1_comm_and_not_ae_isSymm`:
+  on every nonempty open subset of $`\mathbb{R}^n`, $`n \ge 2`, there is a bounded coefficient field
+  with $`\xi \cdot a \xi = \|\xi\|^2` whose principal coefficient is not almost everywhere symmetric
+  but whose energy form is symmetric.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 8.1 (the weak formulation of divergence-form operators).
 -/
 
@@ -123,8 +136,8 @@ private theorem energyIntegrand_sub_energyIntegrand_swap [Fintype ι] {A : Matri
   ring
 
 /-- For an almost everywhere symmetric principal coefficient, the antisymmetric part
-`a(u, v) - a(v, u)` of the energy form is the integral of `⟪b, ∇u⟫ v - ⟪b, ∇v⟫ u`, which is
-integrable. -/
+$`a(u, v) - a(v, u)` of the energy form is the integral of
+$`\langle b, \nabla u \rangle v - \langle b, \nabla v \rangle u`, which is integrable. -/
 private theorem energyFormH1_sub_energyFormH1_swap
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Ω))
     (ha : ∀ᵐ x ∂mu.restrict Ω, (a x).IsSymm) (u v : W1p mu Ω 2) :
@@ -145,9 +158,9 @@ private theorem energyFormH1_sub_energyFormH1_swap
   rw [energyFormH1_def, energyFormH1_def, ← integral_sub huv hvu]
   exact integral_congr_ae hpt
 
-/-- For an almost everywhere symmetric principal coefficient, if `a(f, f') = a(f', f)` for two test
-functions `f, f'`, then `∂_b f · f' - ∂_b f' · f` is integrable on `Ω` with integral zero, where
-`∂_b` is the derivative in the direction of the drift. -/
+/-- For an almost everywhere symmetric principal coefficient, if $`a(f, f') = a(f', f)` for two test
+functions $`f, f'`, then $`\partial_b f \cdot f' - \partial_b f' \cdot f` is integrable on {lean}`Ω`
+with integral zero, where $`\partial_b` is the derivative in the direction of the drift. -/
 private theorem integrable_and_setIntegral_eq_zero_of_energyFormH1_comm
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Ω))
     (ha : ∀ᵐ x ∂mu.restrict Ω, (a x).IsSymm) {f f' : 𝓓(Ω, ℝ)}
@@ -172,10 +185,13 @@ private theorem integrable_and_setIntegral_eq_zero_of_energyFormH1_comm
   rw [hff', sub_self, integral_congr_ae hpt] at heq
   exact ⟨hint.congr hpt, heq.symm⟩
 
-/-- The pointwise identities behind the vanishing of the drift. Let `ψ` be equal to `1` near the
-support of `φ`, and let `Φ = x_k ψ` and `Φ' = x_k φ`. For every direction `v`, writing `∂_v` for the
-derivative in the direction `v`, `∂_v Φ · φ - ∂_v φ · Φ = φ v_k - x_k ∂_v φ` and
-`∂_v Φ' · ψ - ∂_v ψ · Φ' = φ v_k + x_k ∂_v φ`. -/
+/-- The pointwise identities behind the vanishing of the drift. Let {lean}`ψ` be equal to $`1` near
+the support of {lean}`φ`, and let $`\Phi = x_k \psi` and $`\Phi' = x_k \varphi`. For every direction
+{lean}`v`, writing $`\partial_v` for the derivative in the direction {lean}`v`,
+$`\partial_v \Phi \cdot \varphi - \partial_v \varphi \cdot \Phi = \varphi v_k - x_k \partial_v \varphi`
+and
+$`\partial_v \Phi' \cdot \psi - \partial_v \psi \cdot \Phi' = \varphi v_k + x_k \partial_v \varphi`.
+-/
 private theorem fderiv_mul_sub_fderiv_mul_of_coord {φ ψ Φ Φ' : 𝓓(Ω, ℝ)} {k : ι}
     (hψ : ∀ x ∈ tsupport φ, ∀ᶠ y in 𝓝 x, ψ y = 1) (hΦ : ⇑Φ = fun x ↦ x k • ψ x)
     (hΦ' : ⇑Φ' = fun x ↦ x k • φ x) (x v : EuclideanSpace ℝ ι) :
@@ -205,7 +221,7 @@ private theorem fderiv_mul_sub_fderiv_mul_of_coord {φ ψ Φ Φ' : 𝓓(Ω, ℝ)
     simp [hfd0 h0, h0.eq_of_nhds, hfd0 h0', h0'.eq_of_nhds]
 
 /-- For an almost everywhere symmetric principal coefficient, symmetry of the energy form on test
-functions makes every coordinate of the drift orthogonal to every test function on `Ω`. -/
+functions makes every coordinate of the drift orthogonal to every test function on {lean}`Ω`. -/
 private theorem setIntegral_mul_drift_apply_eq_zero
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Ω))
     (ha : ∀ᵐ x ∂mu.restrict Ω, (a x).IsSymm)
@@ -235,9 +251,10 @@ private theorem setIntegral_mul_drift_apply_eq_zero
   rw [hsum, he₁, he₂]
   simp
 
-/-- **A symmetric energy form with a symmetric principal coefficient has no drift.** For a bounded
-coefficient triple `(a, b, c)` with `a` almost everywhere symmetric, if `a(φ, ψ) = a(ψ, φ)` for all
-test functions `φ, ψ` on `Ω`, then `b = 0` almost everywhere on `Ω`. -/
+/-- *A symmetric energy form with a symmetric principal coefficient has no drift.* For a bounded
+coefficient triple $`(a, b, c)` with {lean}`a` almost everywhere symmetric, if
+$`a(\varphi, \psi) = a(\psi, \varphi)` for all test functions $`\varphi, \psi` on {lean}`Ω`, then
+$`b = 0` almost everywhere on {lean}`Ω`. -/
 theorem ae_eq_zero_of_forall_energyFormH1_ofTestFunctionₗ_comm
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Ω))
     (ha : ∀ᵐ x ∂mu.restrict Ω, (a x).IsSymm)
@@ -258,9 +275,9 @@ theorem ae_eq_zero_of_forall_energyFormH1_ofTestFunctionₗ_comm
   ext k
   simpa using hx k
 
-/-- **Symmetry of the energy form, for a symmetric principal coefficient.** For a bounded
-coefficient triple `(a, b, c)` with `a` almost everywhere symmetric, the energy form on `H¹(Ω)` is
-symmetric exactly when `b = 0` almost everywhere on `Ω`. -/
+/-- *Symmetry of the energy form, for a symmetric principal coefficient.* For a bounded coefficient
+triple $`(a, b, c)` with {lean}`a` almost everywhere symmetric, the energy form on $`H^1(\Omega)` is
+symmetric exactly when $`b = 0` almost everywhere on {lean}`Ω`. -/
 theorem forall_energyFormH1_comm_iff
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Ω))
     (ha : ∀ᵐ x ∂mu.restrict Ω, (a x).IsSymm) :
@@ -278,7 +295,7 @@ section Skew
 variable [DecidableEq ι] {i j : ι}
 
 omit [Fintype ι] in
-/-- Adding a multiple of `E_ij - E_ji` to the identity does not change the quadratic form. -/
+/-- Adding a multiple of $`E_{ij} - E_{ji}` to the identity does not change the quadratic form. -/
 private theorem dotProduct_one_add_smul_skew_mulVec [Fintype ι] (t : ℝ) (ξ : ι → ℝ) :
     ξ ⬝ᵥ ((1 + t • (Matrix.single i j 1 - Matrix.single j i 1)) *ᵥ ξ) = ξ ⬝ᵥ ξ := by
   simp only [Matrix.add_mulVec, Matrix.one_mulVec, dotProduct_add, Matrix.smul_mulVec,
@@ -286,14 +303,15 @@ private theorem dotProduct_one_add_smul_skew_mulVec [Fintype ι] (t : ℝ) (ξ :
   simp [dotProduct, Function.update_apply, mul_comm]
 
 omit [Fintype ι] in
-/-- The matrix `1 + t (E_ij - E_ji)`, for `i ≠ j`, is symmetric only for `t = 0`. -/
+/-- The matrix $`1 + t (E_{ij} - E_{ji})`, for $`i \ne j`, is symmetric only for $`t = 0`. -/
 private theorem eq_zero_of_isSymm_one_add_smul_skew (hij : i ≠ j) {t : ℝ}
     (h : (1 + t • (Matrix.single i j (1 : ℝ) - Matrix.single j i 1)).IsSymm) : t = 0 := by
   have h' := h.apply i j
   simp [hij, Ne.symm hij] at h'
   linarith
 
-/-- The row divergence of `φ (E_ij - E_ji)` is `∂_j φ e_i - ∂_i φ e_j`. -/
+/-- The row divergence of $`\varphi (E_{ij} - E_{ji})` is
+$`\partial_j \varphi e_i - \partial_i \varphi e_j`. -/
 private theorem rowDivergence_smul_skew {φ : EuclideanSpace ℝ ι → ℝ} (hij : i ≠ j)
     {x : EuclideanSpace ℝ ι} (hφ : DifferentiableAt ℝ φ x) (i' : ι) :
     (fderiv ℝ φ x (EuclideanSpace.single j 1) • EuclideanSpace.single i (1 : ℝ) -
@@ -316,8 +334,9 @@ private theorem rowDivergence_smul_skew {φ : EuclideanSpace ℝ ι → ℝ} (hi
     · simp [hi, hj, Ne.symm hi, Ne.symm hj]
 
 omit [mu.IsAddHaarMeasure] in
-/-- A continuous bounded principal coefficient and the drift `-(∂_j φ e_i - ∂_i φ e_j)` of a smooth
-compactly supported `φ` have an essentially bounded field of energy forms. -/
+/-- A continuous bounded principal coefficient and the drift
+$`-(\partial_j \varphi e_i - \partial_i \varphi e_j)` of a smooth compactly supported {lean}`φ` have
+an essentially bounded field of energy forms. -/
 private theorem memLp_energyIntegrand_neg_rowDivergence {φ : EuclideanSpace ℝ ι → ℝ}
     (hφ : ContDiff ℝ ∞ φ) (hφc : HasCompactSupport φ) {A : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     (hA : Continuous A) {Λ : ℝ} (hAΛ : ∀ x, ‖matrixBilinearForm (A x)‖ ≤ Λ) :
@@ -340,12 +359,13 @@ private theorem memLp_energyIntegrand_neg_rowDivergence {φ : EuclideanSpace ℝ
 
 end Skew
 
-/-- **A symmetric energy form need not have a symmetric principal coefficient.** On every nonempty
-open subset `Ω` of `ℝⁿ`, `n ≥ 2`, there is a bounded coefficient field `(a, b)`, with
-`ξ · a(x) ξ = ‖ξ‖²` for all `x` and `ξ`, whose energy form `a(u, v)` on `H¹(Ω)` is symmetric
-although `a` is not almost everywhere symmetric on `Ω`. With `φ` a bump function supported in `Ω`
-and `E_ij` the matrix units, `a = 1 + φ (E_ij - E_ji)` and `b` is minus the row divergence of
-`φ (E_ij - E_ji)`, and the energy form is that of the Laplacian. -/
+/-- *A symmetric energy form need not have a symmetric principal coefficient.* On every nonempty
+open subset {lean}`Ω` of $`\mathbb{R}^n`, $`n \ge 2`, there is a bounded coefficient field
+$`(a, b)`, with $`\xi \cdot a(x) \xi = \|\xi\|^2` for all $`x` and $`\xi`, whose energy form
+$`a(u, v)` on $`H^1(\Omega)` is symmetric although $`a` is not almost everywhere symmetric on
+{lean}`Ω`. With $`\varphi` a bump function supported in {lean}`Ω` and $`E_{ij}` the matrix units,
+$`a = 1 + \varphi (E_{ij} - E_{ji})` and $`b` is minus the row divergence of
+$`\varphi (E_{ij} - E_{ji})`, and the energy form is that of the Laplacian. -/
 theorem exists_forall_energyFormH1_comm_and_not_ae_isSymm {i j : ι} (hij : i ≠ j)
     (hΩ : (Ω : Set (EuclideanSpace ℝ ι)).Nonempty) :
     ∃ (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ) (b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι),

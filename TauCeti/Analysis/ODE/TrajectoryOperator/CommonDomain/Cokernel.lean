@@ -11,89 +11,104 @@ import TauCeti.Analysis.InnerProductSpace.Lions
 import TauCeti.Analysis.InnerProductSpace.Symmetric.Basic
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cokernel of the trajectory operator over a compactly embedded domain
 
-Let `ι : D →L[ℝ] H` map a Banach space `D` into a Hilbert space `H`, and let `A` be an
-essentially bounded family of operators `D →L[ℝ] H`, given as a class `AL` in
-`L∞(ℝ, D →L[ℝ] H)`, `ι`-symmetric for almost every `s`: `⟪A(s) x, ι y⟫ = ⟪ι x, A(s) y⟫`. When `ι`
-is the inclusion of a dense domain, this says that `A(s)` is a symmetric operator on `H` with
-domain `D`. The operator `D_A u = (ι ∘ u)' + A(s) u(s)` from `L²(ℝ, D) ∩ W^{1,2}(ℝ, H)` to
-`L²(ℝ, H)` is `TauCeti.WeakDerivStep.familyDomainTrajectoryOperator ι AL`. This file identifies its
-cokernel with the kernel of its formal adjoint, and deduces the index of `D_A` when `ι` is
-compact, the limits `B₋` and `B₊` of `A` at `±∞` are invertible, and `A(s) - B₊` is uniformly
-bounded through `ι`: `‖(A(s) - B₊) x‖ ≤ c ‖ι x‖` for almost every `s`.
+Let $`\iota : D \to_{L[\mathbb{R}]} H` map a Banach space $`D` into a Hilbert space $`H`, and
+let $`A` be an essentially bounded family of operators continuous $`\mathbb{R}`-linear maps from
+$`D` to $`H`, given as a class $`\mathit{AL}` in $`L^\infty(\mathbb{R}, D \to_{L[\mathbb{R}]} H)`,
+$`\iota`-symmetric for almost every $`s`:
+$`\langle A(s) x, \iota y\rangle = \langle \iota x, A(s) y\rangle`. When $`\iota` is the inclusion
+of a dense domain, this says that $`A(s)` is a symmetric operator on $`H` with domain $`D`. The
+operator $`D_A u = (\iota \circ u)' + A(s) u(s)` from
+$`L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)` to $`L^2(\mathbb{R}, H)` is
+{name}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator` applied to ι and AL. This file
+identifies its cokernel with the kernel of its formal adjoint, and deduces the index of $`D_A` when
+$`\iota` is compact, the limits $`B_-` and $`B_+` of $`A` at $`\pm\infty` are invertible, and
+$`A(s) - B_+` is uniformly bounded through $`\iota`: $`\|(A(s) - B_+) x\| \le c \|\iota x\|` for
+almost every $`s`.
 
-**The formal adjoint.** Integrating by parts
-(`TauCeti.WeakDerivStep.inner_weakFDeriv_apply_one_compLpL_eq_neg_inner`),
-`⟪D_A u, ι ∘ w⟫ = -⟪ι ∘ u, D_{-A} w⟫` for all `u` and `w` in the graph space
-(`TauCeti.WeakDerivStep.inner_familyDomainTrajectoryOperator_compLpL_prev`): the formal adjoint of
-`d/ds + A` is `-d/ds + A = -D_{-A}`. So `ι ∘ z` is orthogonal to the range of `D_A` for every `z`
-in the kernel of `D_{-A}`.
+*The formal adjoint.* Integrating by parts
+({name}`TauCeti.WeakDerivStep.inner_weakFDeriv_apply_one_compLpL_eq_neg_inner`),
+$`\langle D_A u, \iota \circ w\rangle = -\langle \iota \circ u, D_{-A} w\rangle` for all $`u` and
+$`w` in the graph space
+({forward}`TauCeti.WeakDerivStep.inner_familyDomainTrajectoryOperator_compLpL_prev`): the formal
+adjoint of $`d/ds + A` is $`-d/ds + A = -D_{-A}`. So $`\iota \circ z` is orthogonal to the range of
+$`D_A` for every $`z` in the kernel of $`D_{-A}`.
 
-**Regularity of the cokernel.** Conversely, suppose that `A(s)` differs from an invertible
-`ι`-symmetric operator `B` by an operator bounded through `ι`: `‖(A(s) - B) x‖ ≤ c ‖ι x‖` for
-almost every `s`. For the linearized Floer operator `A(s) = J₀ ∂ₜ + S(s, t)` on `D = H¹` and
-`H = L²` with `B = J₀ ∂ₜ + S₊(t)`, this is the bound of the multiplication operators
-`S(s, ·) - S₊` on `L²`. A priori an `η ∈ L²(ℝ, H)` orthogonal to the range of `D_A` is only square
-integrable with values in `H`; it is in fact a path `ι ∘ w` for some `w` in the graph space
-(`exists_compLpL_prev_eq_of_mem_orthogonal_range_familyDomainTrajectoryOperator` in the namespace
-`TauCeti.WeakDerivStep`).
-The pairing `u ↦ ⟪η, (D_A - D_B) u⟫` is bounded by `c ‖η‖ ‖ι ∘ u‖`, so by Lions' representation
-theorem (`LinearMap.exists_forall_apply_eq_and_norm_le_of_coercive`) it is `u ↦ ⟪ι ∘ u, g⟫` for
-some `g ∈ L²(ℝ, H)`. The autonomous operator `D_{-B}` is invertible
-(`TauCeti.WeakDerivStep.bijective_domainTrajectoryOperator`); for the solution `w` of
-`D_{-B} w = g`, the integration by parts gives `⟪D_B u, η - ι ∘ w⟫ = 0` for every `u`, and since
-`D_B` is onto, `η = ι ∘ w`.
+*Regularity of the cokernel.* Conversely, suppose that $`A(s)` differs from an invertible
+$`\iota`-symmetric operator $`B` by an operator bounded through $`\iota`:
+$`\|(A(s) - B) x\| \le c \|\iota x\|` for almost every $`s`. For the linearized Floer operator
+$`A(s) = J_0 \partial_t + S(s, t)` on $`D = H^1` and $`H = L^2` with $`B = J_0 \partial_t + S_+(t)`,
+this is the bound of the multiplication operators $`S(s, \cdot) - S_+` on $`L^2`. A priori an
+$`\eta \in L^2(\mathbb{R}, H)` orthogonal to the range of $`D_A` is only square integrable with
+values in $`H`; it is in fact a path $`\iota \circ w` for some $`w` in the graph space
+({forward (full := TauCeti.WeakDerivStep.exists_compLpL_prev_eq_of_mem_orthogonal_range_familyDomainTrajectoryOperator)}`exists_compLpL_prev_eq_of_mem_orthogonal_range_familyDomainTrajectoryOperator`
+in the namespace {name}`TauCeti.WeakDerivStep`). The pairing
+$`u \mapsto \langle \eta, (D_A - D_B) u\rangle` is bounded by $`c \|\eta\| \|\iota \circ u\|`, so by
+Lions' representation theorem ({name}`LinearMap.exists_forall_apply_eq_and_norm_le_of_coercive`) it
+is $`u \mapsto \langle \iota \circ u, g\rangle` for some $`g \in L^2(\mathbb{R}, H)`. The autonomous
+operator $`D_{-B}` is invertible ({name}`TauCeti.WeakDerivStep.bijective_domainTrajectoryOperator`);
+for the solution $`w` of $`D_{-B} w = g`, the integration by parts gives
+$`\langle D_B u, \eta - \iota \circ w\rangle = 0` for every $`u`, and since $`D_B` is onto,
+$`\eta = \iota \circ w`.
 
-Then `h = D_{-A} w` is orthogonal to every path `ι ∘ u`, and it is removed by a correction in
-`ker ι`: the path `z = B⁻¹ ∘ h` satisfies `⟪B ∘ u, ι ∘ z⟫ = ⟪ι ∘ u, h⟫ = 0` for every `u`, and
-the paths `B ∘ u` are dense in `L²(ℝ, H)` since `B` is onto
-(`TauCeti.WeakDerivStep.eq_zero_of_forall_inner_compLpL_prev_eq_zero`), so `ι ∘ z = 0`. Hence `z`
-lies in the graph space, `A z = B z = h` because `A - B` is bounded through `ι`, and
-`w + z` solves `D_{-A} (w + z) = h - A z = 0` with `ι ∘ (w + z) = η`. So the orthogonal complement
-of the range of `D_A` is exactly the image of the kernel of `D_{-A}` under `z ↦ ι ∘ z`
-(`TauCeti.WeakDerivStep.orthogonal_range_familyDomainTrajectoryOperator_eq_map_ker`). No density
-of the range of `ι` is needed.
+Then $`h = D_{-A} w` is orthogonal to every path $`\iota \circ u`, and it is removed by a correction
+in $`\ker \iota`: the path $`z = B^{-1} \circ h` satisfies
+$`\langle B \circ u, \iota \circ z\rangle = \langle \iota \circ u, h\rangle = 0` for every $`u`, and
+the paths $`B \circ u` are dense in $`L^2(\mathbb{R}, H)` since $`B` is onto
+({name}`TauCeti.WeakDerivStep.eq_zero_of_forall_inner_compLpL_prev_eq_zero`), so
+$`\iota \circ z = 0`. Hence $`z` lies in the graph space, $`A z = B z = h` because $`A - B` is
+bounded through $`\iota`, and $`w + z` solves $`D_{-A} (w + z) = h - A z = 0` with
+$`\iota \circ (w + z) = \eta`. So the orthogonal complement of the range of $`D_A` is exactly the
+image of the kernel of $`D_{-A}` under $`z \mapsto \iota \circ z`
+({forward}`TauCeti.WeakDerivStep.orthogonal_range_familyDomainTrajectoryOperator_eq_map_ker`). No
+density of the range of $`\iota` is needed.
 
-**The index.** Now let `ι` be compact, let `A(s)` converge to invertible operators `B₋` and
-`B₊` as `s → -∞` and `s → ∞`, and take `B = B₊`. The semi-Fredholm estimate
-(`TauCeti.WeakDerivStep.isClosed_range_familyDomainTrajectoryOperator`) gives `D_A` a closed
+*The index.* Now let $`\iota` be compact, let $`A(s)` converge to invertible operators $`B_-` and
+$`B_+` as $`s \to -\infty` and $`s \to \infty`, and take $`B = B_+`. The semi-Fredholm estimate
+({name}`TauCeti.WeakDerivStep.isClosed_range_familyDomainTrajectoryOperator`) gives $`D_A` a closed
 range, so its cokernel is the orthogonal complement of the range, the image of the kernel of
-`D_{-A}`. That `D_A` is Fredholm is
-`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`, proved in
-`TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.Fredholm` by a parametrix under weaker
-hypotheses. On the kernel of `D_{-A}` the map `z ↦ ι ∘ z` is injective, since `ι ∘ z = 0`
-forces `B₊ z = A z = 0`, so the index of `D_A` is `dim ker D_A - dim ker D_{-A}`
-(`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator`).
+$`D_{-A}`. That $`D_A` is Fredholm is
+{name (scope := "TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.Fredholm")}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`,
+proved in {module -checked}`TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.Fredholm` by a
+parametrix under weaker hypotheses. On the kernel of $`D_{-A}` the map $`z \mapsto \iota \circ z` is
+injective, since $`\iota \circ z = 0` forces $`B_+ z = A z = 0`, so the index of $`D_A` is
+$`\dim \ker D_A - \dim \ker D_{-A}`
+({forward}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator`).
 
 This is the infinite-dimensional counterpart of
-`TauCeti.WeakDerivStep.orthogonal_range_trajectoryOperator_eq_map_ker` and
-`TauCeti.WeakDerivStep.index_trajectoryOperator_of_isClosed_range`, for paths in a
-finite-dimensional space, where the regularity of the cokernel is automatic.
+{name (scope := "TauCeti.Analysis.ODE.EnergyEstimate.Cokernel")}`TauCeti.WeakDerivStep.orthogonal_range_trajectoryOperator_eq_map_ker`
+and
+{name (scope := "TauCeti.Analysis.ODE.EnergyEstimate.Cokernel")}`TauCeti.WeakDerivStep.index_trajectoryOperator_of_isClosed_range`,
+for paths in a finite-dimensional space, where the regularity of the cokernel is automatic.
 
 ## Main results
 
-* `TauCeti.WeakDerivStep.inner_familyDomainTrajectoryOperator_compLpL_prev`: the formal adjoint of
-  `D_A` is `-D_{-A}`.
-* `TauCeti.WeakDerivStep.inner_domainTrajectoryOperator_compLpL_prev`: the same for the
-  autonomous operator `D_B` of a constant `B`.
-* `exists_compLpL_prev_eq_of_mem_orthogonal_range_familyDomainTrajectoryOperator` (in the namespace
-  `TauCeti.WeakDerivStep`): the paths orthogonal to the range of `D_A` lie in the graph space.
-* `TauCeti.WeakDerivStep.orthogonal_range_familyDomainTrajectoryOperator_eq_map_ker`: the
-  orthogonal complement of the range of `D_A` is the image of the kernel of `D_{-A}`.
-* `TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator`: for compact `ι`, `A(s)`
-  `ι`-symmetric for almost every `s` with invertible limits `B₋` and `B₊`, and
-  `‖(A(s) - B₊) x‖ ≤ c ‖ι x‖` for almost every `s`, the index of `D_A` is
-  `dim ker D_A - dim ker D_{-A}`.
+* {forward}`TauCeti.WeakDerivStep.inner_familyDomainTrajectoryOperator_compLpL_prev`: the formal
+  adjoint of $`D_A` is $`-D_{-A}`.
+* {forward}`TauCeti.WeakDerivStep.inner_domainTrajectoryOperator_compLpL_prev`: the same for the
+  autonomous operator $`D_B` of a constant $`B`.
+* {forward (full := TauCeti.WeakDerivStep.exists_compLpL_prev_eq_of_mem_orthogonal_range_familyDomainTrajectoryOperator)}`exists_compLpL_prev_eq_of_mem_orthogonal_range_familyDomainTrajectoryOperator`
+  (in the namespace {name}`TauCeti.WeakDerivStep`): the paths orthogonal to the range of $`D_A` lie
+  in the graph space.
+* {forward}`TauCeti.WeakDerivStep.orthogonal_range_familyDomainTrajectoryOperator_eq_map_ker`: the
+  orthogonal complement of the range of $`D_A` is the image of the kernel of $`D_{-A}`.
+* {forward}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator`: for compact $`\iota`,
+  $`A(s)` $`\iota`-symmetric for almost every $`s` with invertible limits $`B_-` and $`B_+`, and
+  $`\|(A(s) - B_+) x\| \le c \|\iota x\|` for almost every $`s`, the index of $`D_A` is
+  $`\dim \ker D_A - \dim \ker D_{-A}`.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1–33, §3 (the operator `d/ds + A(s)` over a compactly embedded domain is
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1–33, §3 (the operator $`d/ds + A(s)` over a compactly embedded domain is
   Fredholm, its cokernel being the kernel of the formal adjoint).
-* D. Salamon, *Lectures on Floer homology*, IAS/Park City Math. Ser. **7** (1999), Lecture 2.
+* D. Salamon, _Lectures on Floer homology_, IAS/Park City Math. Ser. *7* (1999), Lecture 2.
 -/
 
 public section
@@ -111,14 +126,16 @@ variable {D H : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [CompleteSpace
 /-! ### The formal adjoint -/
 
 omit [CompleteSpace D] [CompleteSpace H] in
-/-- If `A - B` is bounded through `ι`, then `A` and `B` agree on the kernel of `ι`. -/
+/-- If $`A - B` is bounded through {lean}`ι`, then {lean}`A` and {lean}`B` agree on the kernel of
+{lean}`ι`. -/
 private theorem apply_eq_of_map_eq_zero {A B : D →L[ℝ] H} {c : ℝ}
     (h : ∀ x, ‖(A - B) x‖ ≤ c * ‖ι x‖) {x : D} (hx : ι x = 0) : A x = B x := by
   simpa [hx, sub_eq_zero] using h x
 
-/-- **The formal adjoint of the trajectory operator.** For an almost everywhere `ι`-symmetric
-coefficient `A`, `⟪D_A u, ι ∘ w⟫ = -⟪ι ∘ u, D_{-A} w⟫` in `L²(ℝ, H)`, where
-`D_A u = (ι ∘ u)' + A u`: the formal adjoint of `d/ds + A` is `-d/ds + A = -D_{-A}`. -/
+/-- *The formal adjoint of the trajectory operator.* For an almost everywhere {lean}`ι`-symmetric
+coefficient $`A`, $`\langle D_A u, \iota \circ w\rangle = -\langle \iota \circ u, D_{-A} w\rangle`
+in $`L^2(\mathbb{R}, H)`, where $`D_A u = (\iota \circ u)' + A u`: the formal adjoint of $`d/ds + A`
+is $`-d/ds + A = -D_{-A}`. -/
 theorem inner_familyDomainTrajectoryOperator_compLpL_prev {AL : Lp (D →L[ℝ] H) ∞ μ₀}
     (hSymm : ∀ᵐ s ∂μ₀, ∀ x y : D, ⟪AL s x, ι y⟫_ℝ = ⟪ι x, AL s y⟫_ℝ)
     (u w : WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ₀)) :
@@ -130,9 +147,10 @@ theorem inner_familyDomainTrajectoryOperator_compLpL_prev {AL : Lp (D →L[ℝ] 
     Lp.inner_operatorMultiplication_compLpL hSymm, inner_weakFDeriv_apply_one_compLpL_eq_neg_inner]
   ring
 
-/-- **The formal adjoint of the autonomous trajectory operator.** For a constant `ι`-symmetric
-`B`, `⟪D_B u, ι ∘ w⟫ = -⟪ι ∘ u, D_{-B} w⟫` in `L²(ℝ, H)`, where `D_B u = (ι ∘ u)' + B u`: the
-formal adjoint of `d/ds + B` is `-D_{-B}`. -/
+/-- *The formal adjoint of the autonomous trajectory operator.* For a constant {lean}`ι`-symmetric
+{lean}`B`, $`\langle D_B u, \iota \circ w\rangle = -\langle \iota \circ u, D_{-B} w\rangle` in
+$`L^2(\mathbb{R}, H)`, where $`D_B u = (\iota \circ u)' + B u`: the formal adjoint of $`d/ds + B` is
+$`-D_{-B}`. -/
 theorem inner_domainTrajectoryOperator_compLpL_prev {B : D →L[ℝ] H}
     (hSymmB : ∀ x y : D, ⟪B x, ι y⟫_ℝ = ⟪ι x, B y⟫_ℝ)
     (u w : WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ₀)) :
@@ -148,9 +166,9 @@ theorem inner_domainTrajectoryOperator_compLpL_prev {B : D →L[ℝ] H}
 
 /-! ### The cokernel -/
 
-/-- **The kernel of the formal adjoint is orthogonal to the range.** For an almost everywhere
-`ι`-symmetric coefficient `A`, the path `ι ∘ z` is orthogonal to the range of
-`D_A u = (ι ∘ u)' + A u` for every solution `z` of `D_{-A} z = 0`. -/
+/-- *The kernel of the formal adjoint is orthogonal to the range.* For an almost everywhere
+{lean}`ι`-symmetric coefficient $`A`, the path $`\iota \circ z` is orthogonal to the range of
+$`D_A u = (\iota \circ u)' + A u` for every solution $`z` of $`D_{-A} z = 0`. -/
 theorem map_ker_le_orthogonal_range_familyDomainTrajectoryOperator
     {AL : Lp (D →L[ℝ] H) ∞ μ₀}
     (hSymm : ∀ᵐ s ∂μ₀, ∀ x y : D, ⟪AL s x, ι y⟫_ℝ = ⟪ι x, AL s y⟫_ℝ) :
@@ -164,10 +182,12 @@ theorem map_ker_le_orthogonal_range_familyDomainTrajectoryOperator
   simp only [ContinuousLinearMap.coe_coe, ContinuousLinearMap.comp_apply, prevL_apply]
   rw [inner_familyDomainTrajectoryOperator_compLpL_prev hSymm, hz', inner_zero_right, neg_zero]
 
-/-- **Regularity of the cokernel.** Let the coefficient `A` differ from an invertible `ι`-symmetric
-`B` by an operator bounded through `ι`: `‖(A(s) - B) x‖ ≤ c ‖ι x‖` for almost every `s`. Then every
-`η ∈ L²(ℝ, H)` orthogonal to the range of `D_A u = (ι ∘ u)' + A u` is a path `ι ∘ w` for some `w`
-in the graph space `L²(ℝ, D) ∩ W^{1,2}(ℝ, H)`. -/
+/-- *Regularity of the cokernel.* Let the coefficient $`A` differ from an invertible
+{lean}`ι`-symmetric {lean}`B` by an operator bounded through {lean}`ι`:
+$`\|(A(s) - B) x\| \le c \|\iota x\|` for almost every $`s`. Then every
+$`\eta \in L^2(\mathbb{R}, H)` orthogonal to the range of $`D_A u = (\iota \circ u)' + A u` is a
+path $`\iota \circ w` for some $`w` in the graph space
+$`L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)`. -/
 theorem exists_compLpL_prev_eq_of_mem_orthogonal_range_familyDomainTrajectoryOperator
     {B : D →L[ℝ] H} (hSymmB : ∀ x y : D, ⟪B x, ι y⟫_ℝ = ⟪ι x, B y⟫_ℝ) (hB : B.IsInvertible)
     {AL : Lp (D →L[ℝ] H) ∞ μ₀} {c : ℝ} (hc : ∀ᵐ s ∂μ₀, ∀ x, ‖(AL s - B) x‖ ≤ c * ‖ι x‖)
@@ -216,11 +236,13 @@ theorem exists_compLpL_prev_eq_of_mem_orthogonal_range_familyDomainTrajectoryOpe
   nth_rw 1 [← hu]
   rw [inner_sub_right, e₁, e₂, hg, neg_sub_neg, sub_self]
 
-/-- **Paths orthogonal to the range lie in the image of the kernel of the formal adjoint.** Let
-the coefficient `A` be almost everywhere `ι`-symmetric, and let it differ from an invertible
-`ι`-symmetric `B` by an operator bounded through `ι`: `‖(A(s) - B) x‖ ≤ c ‖ι x‖` for almost every
-`s`. Then every `η ∈ L²(ℝ, H)` orthogonal to the range of `D_A u = (ι ∘ u)' + A u` is `ι ∘ z` for a
-solution `z ∈ L²(ℝ, D) ∩ W^{1,2}(ℝ, H)` of `D_{-A} z = 0`. -/
+/-- *Paths orthogonal to the range lie in the image of the kernel of the formal adjoint.* Let the
+coefficient $`A` be almost everywhere {lean}`ι`-symmetric, and let it differ from an invertible
+{lean}`ι`-symmetric {lean}`B` by an operator bounded through {lean}`ι`:
+$`\|(A(s) - B) x\| \le c \|\iota x\|` for almost every $`s`. Then every
+$`\eta \in L^2(\mathbb{R}, H)` orthogonal to the range of $`D_A u = (\iota \circ u)' + A u` is
+$`\iota \circ z` for a solution $`z \in L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)` of
+$`D_{-A} z = 0`. -/
 theorem orthogonal_range_familyDomainTrajectoryOperator_le_map_ker
     {B : D →L[ℝ] H} (hSymmB : ∀ x y : D, ⟪B x, ι y⟫_ℝ = ⟪ι x, B y⟫_ℝ) (hB : B.IsInvertible)
     {AL : Lp (D →L[ℝ] H) ∞ μ₀}
@@ -269,12 +291,13 @@ theorem orthogonal_range_familyDomainTrajectoryOperator_le_map_ker
   simp only [ContinuousLinearMap.coe_coe, ContinuousLinearMap.comp_apply, prevL_apply, map_add,
     hz'z, hιz, add_zero]
 
-/-- **The orthogonal complement of the range is the image of the kernel of the formal adjoint.**
-Let the coefficient `A` be almost everywhere `ι`-symmetric, and let it differ from an invertible
-`ι`-symmetric `B` by an operator bounded through `ι`: `‖(A(s) - B) x‖ ≤ c ‖ι x‖` for almost every
-`s`. Then the orthogonal complement of the range of `D_A u = (ι ∘ u)' + A u` in `L²(ℝ, H)` consists
-exactly of the paths `ι ∘ z` for the solutions
-`z ∈ L²(ℝ, D) ∩ W^{1,2}(ℝ, H)` of `D_{-A} z = 0`. -/
+/-- *The orthogonal complement of the range is the image of the kernel of the formal adjoint.* Let
+the coefficient $`A` be almost everywhere {lean}`ι`-symmetric, and let it differ from an invertible
+{lean}`ι`-symmetric {lean}`B` by an operator bounded through {lean}`ι`:
+$`\|(A(s) - B) x\| \le c \|\iota x\|` for almost every $`s`. Then the orthogonal complement of the
+range of $`D_A u = (\iota \circ u)' + A u` in $`L^2(\mathbb{R}, H)` consists exactly of the paths
+$`\iota \circ z` for the solutions $`z \in L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)` of
+$`D_{-A} z = 0`. -/
 theorem orthogonal_range_familyDomainTrajectoryOperator_eq_map_ker
     {B : D →L[ℝ] H} (hSymmB : ∀ x y : D, ⟪B x, ι y⟫_ℝ = ⟪ι x, B y⟫_ℝ) (hB : B.IsInvertible)
     {AL : Lp (D →L[ℝ] H) ∞ μ₀}
@@ -287,9 +310,9 @@ theorem orthogonal_range_familyDomainTrajectoryOperator_eq_map_ker
     (map_ker_le_orthogonal_range_familyDomainTrajectoryOperator hSymm)
 
 omit [CompleteSpace D] in
-/-- On the kernel of the formal adjoint `D_{-A}`, the path `ι ∘ z` determines `z`, when `A`
-differs from an injective `B` by an operator bounded through `ι`: if `ι ∘ z = 0`, then
-`(ι ∘ z)' = 0`, so `A z = 0`, and `B z = A z = 0`. -/
+/-- On the kernel of the formal adjoint $`D_{-A}`, the path $`\iota \circ z` determines $`z`, when
+$`A` differs from an injective {lean}`B` by an operator bounded through {lean}`ι`: if
+$`\iota \circ z = 0`, then $`(\iota \circ z)' = 0`, so $`A z = 0`, and $`B z = A z = 0`. -/
 private theorem injective_compLpL_prev_comp_subtype_ker {B : D →L[ℝ] H}
     (hB : Function.Injective B) {AL : Lp (D →L[ℝ] H) ∞ μ₀} {c : ℝ}
     (hc : ∀ᵐ s ∂μ₀, ∀ x, ‖(AL s - B) x‖ ≤ c * ‖ι x‖) :
@@ -322,13 +345,13 @@ section Fredholm
 variable {A : ℝ → D →L[ℝ] H} {AL : Lp (D →L[ℝ] H) ∞ μ₀} {Bbot Btop : D →L[ℝ] H}
 
 omit [CompleteSpace D] [CompleteSpace H] in
-/-- A property of almost every `A s` holds for almost every `AL s`, when `AL = A` almost
-everywhere. -/
+/-- A property of almost every $`A(s)` holds for almost every $`\mathit{AL}(s)`, when {lean}`AL = A`
+almost everywhere. -/
 private theorem ae_of_ae_eq (hAL : AL =ᵐ[μ₀] A) {P : (D →L[ℝ] H) → Prop}
     (h : ∀ᵐ s ∂volume, P (A s)) : ∀ᵐ s ∂μ₀, P (AL s) :=
   (hAL.and (ae_restrict_of_ae h)).mono fun _ hs ↦ hs.1 ▸ hs.2
 
-/-- Under the hypotheses of `index_familyDomainTrajectoryOperator`, the range of `D_A` is
+/-- Under the hypotheses of {forward}`index_familyDomainTrajectoryOperator`, the range of $`D_A` is
 closed. -/
 private theorem isClosed_range_familyDomainTrajectoryOperator_of_ae (hι : IsCompactOperator ι)
     (hSymm : ∀ᵐ s ∂volume, ∀ x y : D, ⟪A s x, ι y⟫_ℝ = ⟪ι x, A s y⟫_ℝ)
@@ -345,8 +368,8 @@ private theorem isClosed_range_familyDomainTrajectoryOperator_of_ae (hι : IsCom
     hBtop hAL hbot htop
     fun _ ↦ ⟨c, hc.mono fun _ hs _ ↦ hs⟩
 
-/-- Under the hypotheses of `index_familyDomainTrajectoryOperator`, the orthogonal
-complement of the range of `D_A` is the image of the kernel of `D_{-A}`. -/
+/-- Under the hypotheses of {forward}`index_familyDomainTrajectoryOperator`, the orthogonal
+complement of the range of $`D_A` is the image of the kernel of $`D_{-A}`. -/
 private theorem orthogonal_range_familyDomainTrajectoryOperator_eq_map_ker_of_tendsto
     (hSymm : ∀ᵐ s ∂volume, ∀ x y : D, ⟪A s x, ι y⟫_ℝ = ⟪ι x, A s y⟫_ℝ)
     (hSymmtop : ∀ x y : D, ⟪Btop x, ι y⟫_ℝ = ⟪ι x, Btop y⟫_ℝ)
@@ -359,9 +382,9 @@ private theorem orthogonal_range_familyDomainTrajectoryOperator_eq_map_ker_of_te
     (ae_of_ae_eq hAL (P := fun T ↦ ∀ x y, ⟪T x, ι y⟫_ℝ = ⟪ι x, T y⟫_ℝ) hSymm)
     (ae_of_ae_eq hAL (P := fun T ↦ ∀ x, ‖(T - Btop) x‖ ≤ c * ‖ι x‖) hc)
 
-/-- Under the hypotheses of `index_familyDomainTrajectoryOperator`, the cokernel of `D_A` is
-linearly equivalent, through the orthogonal complement of the range, to the image of the kernel
-of `D_{-A}` under `z ↦ ι ∘ z`. -/
+/-- Under the hypotheses of {forward}`index_familyDomainTrajectoryOperator`, the cokernel of $`D_A`
+is linearly equivalent, through the orthogonal complement of the range, to the image of the kernel
+of $`D_{-A}` under $`z \mapsto \iota \circ z`. -/
 private noncomputable def quotientRangeEquivMapKer (hι : IsCompactOperator ι)
     (hSymm : ∀ᵐ s ∂volume, ∀ x y : D, ⟪A s x, ι y⟫_ℝ = ⟪ι x, A s y⟫_ℝ)
     (hBbot : Bbot.IsInvertible) (hBtop : Btop.IsInvertible) (hAL : AL =ᵐ[μ₀] A)
@@ -377,12 +400,13 @@ private noncomputable def quotientRangeEquivMapKer (hι : IsCompactOperator ι)
       hSymm (fun x y ↦ ContinuousLinearMap.inner_apply_eq_inner_apply_of_tendsto htop
         (frequently_atTop_of_ae (hSymm.mono fun _ hs ↦ hs x y))) hBtop hAL hc))
 
-/-- **The index of the trajectory operator over a compactly embedded domain.** Let `ι` be
-compact, and let `A(s)` be `ι`-symmetric for almost every `s`, with an `L∞` class `AL`, converging
-to invertible operators `B₋` and `B₊` as `s → -∞` and `s → ∞` and differing from `B₊` by operators
-bounded through `ι`: `‖(A(s) - B₊) x‖ ≤ c ‖ι x‖` for almost every `s`. Then the index of
-`D_A u = (ι ∘ u)' + A u` is `dim ker D_A - dim ker D_{-A}`: its cokernel is the kernel of the
-formal adjoint `-d/ds + A`, whose solutions are those of `D_{-A} z = 0`. -/
+/-- *The index of the trajectory operator over a compactly embedded domain.* Let {lean}`ι` be
+compact, and let $`A(s)` be {lean}`ι`-symmetric for almost every $`s`, with an $`L^\infty` class
+{lean}`AL`, converging to invertible operators $`B_-` and $`B_+` as $`s \to -\infty` and
+$`s \to \infty` and differing from $`B_+` by operators bounded through {lean}`ι`:
+$`\|(A(s) - B_+) x\| \le c \|\iota x\|` for almost every $`s`. Then the index of
+$`D_A u = (\iota \circ u)' + A u` is $`\dim \ker D_A - \dim \ker D_{-A}`: its cokernel is the kernel
+of the formal adjoint $`-d/ds + A`, whose solutions are those of $`D_{-A} z = 0`. -/
 theorem index_familyDomainTrajectoryOperator (hι : IsCompactOperator ι)
     (hSymm : ∀ᵐ s ∂volume, ∀ x y : D, ⟪A s x, ι y⟫_ℝ = ⟪ι x, A s y⟫_ℝ)
     (hBbot : Bbot.IsInvertible) (hBtop : Btop.IsInvertible) (hAL : AL =ᵐ[μ₀] A)

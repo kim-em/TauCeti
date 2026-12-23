@@ -16,43 +16,58 @@ import TauCeti.Analysis.Calculus.Deriv.Mul
 import TauCeti.Analysis.InnerProductSpace.Calculus
 import TauCeti.Analysis.Normed.Module.Dual.Reflexive.Coercive
 import TauCeti.LinearAlgebra.BilinearForm.ConstrainedPositivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bound states of abstract Hamiltonian equations: the action and the second variation
 
-This file treats the variational half of the abstract orbital stability theorem of Grillakis,
-Shatah and Strauss, in the setting of Ohta. A real normed space `X` (the energy space) maps
-continuously into a real inner product space `H` by `ι`, the charge is `𝓠 u = ‖ι u‖ ^ 2 / 2`, and
-for an energy `𝓔 : X → ℝ` the action at frequency `ω` is `𝓢_ω = 𝓔 - ω 𝓠`. A bound state at
-frequency `ω` is a critical point `φ ω` of `𝓢_ω`; for the equation `u' = J 𝓔'(u)` it gives the
-solution `e^{ω t J} (φ ω)`. Along a differentiable branch `ω ↦ φ ω` of bound states, the function
-`𝔞 ω = 𝓢_ω (φ ω)` decides stability through the sign of `𝔞''`.
+This file treats the variational half of the abstract orbital stability theorem of Grillakis, Shatah
+and Strauss, in the setting of Ohta. A real normed space $`X` (the energy space) maps continuously
+into a real inner product space $`H` by $`\iota`, the charge is
+$`\mathcal{Q} u = \|\iota u\|^2 / 2`, and for an energy $`\mathcal{E} : X \to \mathbb{R}` the action
+at frequency $`\omega` is $`\mathcal{S}_{\omega} = \mathcal{E} - \omega \mathcal{Q}`. A bound state
+at frequency $`\omega` is a critical point $`\varphi \omega` of $`\mathcal{S}_{\omega}`; for the
+equation $`u' = J \mathcal{E}'(u)` it gives the solution $`e^{\omega t J} (\varphi \omega)`. Along a
+differentiable branch $`\omega \mapsto \varphi \omega` of bound states, the function
+$`\mathfrak{a}(\omega) = \mathcal{S}_{\omega}(\varphi(\omega))` decides stability through the sign
+of $`\mathfrak{a}''`.
 
-* `TauCeti.hasDerivAt_sub_mul_comp_of_hasFDerivAt_eq_zero`: along a branch of critical points of
-  `𝓔 - ω 𝓠`, for any `𝓠` continuous along the branch, the derivative of `𝔞` is `-𝓠 (φ ω)`.
-* `TauCeti.hasDerivAt_deriv_sub_mul_comp_of_hasFDerivAt_eq_zero`: along a branch of critical
-  points, for any charge `𝓠`, the second derivative of `𝔞` is `-(𝓠 ∘ φ)'`.
-* `TauCeti.hasDerivAt_deriv_sub_mul_half_norm_sq`: for the charge `‖ι u‖ ^ 2 / 2`, the second
-  derivative of `𝔞` is `-⟪ι (φ ω), ι φ'⟫`, where `φ'` is the derivative of the branch.
-* `TauCeti.apply_eq_inner_add_mul_inner_of_hasFDerivAt`: differentiating the critical point
-  equation along the branch gives `𝓢_ω''(φ ω) φ' = ⟪ι (φ ω), ι ·⟫`.
-* `LinearMap.BilinForm.apply_self_pos_of_inner_eq_zero`: if the second variation `S` has a
-  direction `χ` with `S χ = μ ⟪ι χ, ι ·⟫`, `μ ≠ 0`, is positive on the nonzero vectors orthogonal
-  in `H` to `χ` and to a vector `ψ` (for `ψ = J (φ ω)` the generator of the phase symmetry), and if
-  `S φ' = ⟪ι (φ ω), ι ·⟫` with `⟪ι (φ ω), ι φ'⟫ < 0`, then `S` is positive on the nonzero vectors
-  orthogonal in `H` to `φ ω` and `ψ`. This is the constrained positivity lemma
-  `LinearMap.BilinForm.apply_self_eq_zero_iff_mem_ker_of_apply_self_neg` applied on the
-  orthogonal complement of `ψ`, with `e = χ` and `h = φ'`.
-* `TauCeti.exists_pos_mul_norm_sq_le_apply_self_of_inner_eq_zero`: if moreover `X` is reflexive
-  and `S` satisfies Ohta's semicontinuity assumption (B3), then `S` is coercive on those vectors.
+* {forward}`TauCeti.hasDerivAt_sub_mul_comp_of_hasFDerivAt_eq_zero`: along a branch of critical
+  points of $`\mathcal{E} - \omega \mathcal{Q}`, for any $`\mathcal{Q}` continuous along the branch,
+  the derivative of $`\mathfrak{a}` is $`-\mathcal{Q}(\varphi(\omega))`.
+* {forward}`TauCeti.hasDerivAt_deriv_sub_mul_comp_of_hasFDerivAt_eq_zero`: along a branch of
+  critical points, for any charge $`\mathcal{Q}`, the second derivative of $`\mathfrak{a}` is
+  $`-(\mathcal{Q} \circ \varphi)'`.
+* {forward}`TauCeti.hasDerivAt_deriv_sub_mul_half_norm_sq`: for the charge $`\|\iota u\|^2 / 2`, the
+  second derivative of $`\mathfrak{a}` is
+  $`-\langle \iota(\varphi(\omega)), \iota \varphi' \rangle`, where $`\varphi'` is the derivative of
+  the branch.
+* {forward}`TauCeti.apply_eq_inner_add_mul_inner_of_hasFDerivAt`: differentiating the critical point
+  equation along the branch gives
+  $`\mathcal{S}_{\omega}''(\varphi(\omega))\, \varphi' = \langle \iota(\varphi(\omega)), \iota \cdot \rangle`.
+* {forward}`LinearMap.BilinForm.apply_self_pos_of_inner_eq_zero`: if the second variation $`S` has a
+  direction $`\chi` with $`S \chi = \mu \langle \iota \chi, \iota \cdot \rangle`, $`\mu \ne 0`, is
+  positive on the nonzero vectors orthogonal in $`H` to $`\chi` and to a vector $`\psi` (for
+  $`\psi = J(\varphi(\omega))` the generator of the phase symmetry), and if
+  $`S \varphi' = \langle \iota(\varphi(\omega)), \iota \cdot \rangle` with
+  $`\langle \iota(\varphi(\omega)), \iota \varphi' \rangle < 0`, then $`S` is positive on the
+  nonzero vectors orthogonal in $`H` to $`\varphi \omega` and $`\psi`. This is the constrained
+  positivity lemma {name}`LinearMap.BilinForm.apply_self_eq_zero_iff_mem_ker_of_apply_self_neg`
+  applied on the orthogonal complement of $`\psi`, with $`e = \chi` and $`h = \varphi'`.
+* {forward}`TauCeti.exists_pos_mul_norm_sq_le_apply_self_of_inner_eq_zero`: if moreover $`X` is
+  reflexive and $`S` satisfies Ohta's semicontinuity assumption (B3), then $`S` is coercive on those
+  vectors.
 
-The condition `⟪ι (φ ω), ι φ'⟫ < 0` is `𝔞''(ω) > 0`, the Grillakis–Shatah–Strauss condition for
-stability. The coercivity is the estimate from which the stability theorem follows by a Taylor
-expansion of `𝓢_ω` around the orbit of `φ ω`.
+The condition $`\langle \iota(\varphi(\omega)), \iota \varphi' \rangle < 0` is
+$`\mathfrak{a}''(\omega) > 0`, the Grillakis–Shatah–Strauss condition for stability. The coercivity
+is the estimate from which the stability theorem follows by a Taylor expansion of
+$`\mathcal{S}_{\omega}` around the orbit of $`\varphi \omega`.
 
 ## References
 
-* M. Ohta, *Instability of bound states for abstract nonlinear Schrödinger equations*,
+* M. Ohta, _Instability of bound states for abstract nonlinear Schrödinger equations_,
   J. Funct. Anal. 261 (2011), 90–110, §2 and (7.2).
 * M. Grillakis, J. Shatah, W. Strauss, *Stability theory of solitary waves in the presence of
   symmetry, I*, J. Funct. Anal. 74 (1987), 160–197, Theorems 3.3–3.5.
@@ -70,9 +85,10 @@ variable {X H : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddComm
 
 /-! ### The action along a branch of bound states -/
 
-/-- **The derivative of the action along a branch of critical points.** If `φ ω` is a critical
-point of `𝓔 - ω 𝓠`, `φ` is differentiable at `ω` and `ν ↦ 𝓠 (φ ν)` is continuous at `ω`, then
-`ν ↦ 𝓔 (φ ν) - ν 𝓠 (φ ν)` has derivative `-𝓠 (φ ω)` at `ω`. -/
+/-- *The derivative of the action along a branch of critical points.* If {lean}`φ ω` is a critical
+point of $`\mathcal{E} - \omega \mathcal{Q}`, {lean}`φ` is differentiable at {lean}`ω` and
+{lean}`fun ν ↦ 𝓠 (φ ν)` is continuous at {lean}`ω`, then {lean}`fun ν ↦ 𝓔 (φ ν) - ν * 𝓠 (φ ν)` has
+derivative {lean}`-𝓠 (φ ω)` at {lean}`ω`. -/
 theorem hasDerivAt_sub_mul_comp_of_hasFDerivAt_eq_zero {𝓔 𝓠 : X → ℝ} {φ : ℝ → X} {φ' : X}
     {ω : ℝ} (hcrit : HasFDerivAt (fun u ↦ 𝓔 u - ω * 𝓠 u) (0 : X →L[ℝ] ℝ) (φ ω))
     (hφ : HasDerivAt φ φ' ω) (h𝓠 : ContinuousAt (fun ν ↦ 𝓠 (φ ν)) ω) :
@@ -89,10 +105,12 @@ theorem hasDerivAt_sub_mul_comp_of_hasFDerivAt_eq_zero {𝓔 𝓠 : X → ℝ} {
     ring
   · simp
 
-/-- **The second derivative of the action along a branch of bound states.** Let `φ ν` be a
-critical point of `𝓔 - ν 𝓠`, `φ` be differentiable at `ν` and `ν ↦ 𝓠 (φ ν)` be continuous at `ν`,
-for every `ν` near `ω`, and let `ν ↦ 𝓠 (φ ν)` have derivative `q'` at `ω`. Then the derivative of
-`𝔞 ν = 𝓔 (φ ν) - ν 𝓠 (φ ν)` has derivative `-q'` at `ω`. -/
+/-- *The second derivative of the action along a branch of bound states.* Let $`\varphi \nu` be a
+critical point of $`\mathcal{E} - \nu \mathcal{Q}`, {lean}`φ` be differentiable at $`\nu` and
+{lean}`fun ν ↦ 𝓠 (φ ν)` be continuous at $`\nu`, for every $`\nu` near {lean}`ω`, and let
+{lean}`fun ν ↦ 𝓠 (φ ν)` have derivative {lean}`q'` at {lean}`ω`. Then the derivative of
+$`\mathfrak{a}(\nu) = \mathcal{E}(\varphi(\nu)) - \nu \mathcal{Q}(\varphi(\nu))` has derivative
+$`-q'` at {lean}`ω`. -/
 theorem hasDerivAt_deriv_sub_mul_comp_of_hasFDerivAt_eq_zero {𝓔 𝓠 : X → ℝ} {φ : ℝ → X}
     {q' ω : ℝ} (hcrit : ∀ᶠ ν in 𝓝 ω, HasFDerivAt (fun u ↦ 𝓔 u - ν * 𝓠 u) (0 : X →L[ℝ] ℝ) (φ ν) ∧
       DifferentiableAt ℝ φ ν ∧ ContinuousAt (fun ν ↦ 𝓠 (φ ν)) ν)
@@ -103,10 +121,12 @@ theorem hasDerivAt_deriv_sub_mul_comp_of_hasFDerivAt_eq_zero {𝓔 𝓠 : X → 
     exact (hasDerivAt_sub_mul_comp_of_hasFDerivAt_eq_zero hν hφν.hasDerivAt h𝓠ν).deriv
   exact h𝓠.neg.congr_of_eventuallyEq hderiv
 
-/-- **The second derivative of the action for the charge `‖ι ·‖ ^ 2 / 2`.** Let `φ ν` be a
-critical point of `𝓔 - ν ‖ι ·‖ ^ 2 / 2` and `φ` be differentiable at `ν`, for every `ν` near `ω`,
-and let `φ` have derivative `φ'` at `ω`. Then the derivative of
-`𝔞 ν = 𝓔 (φ ν) - ν ‖ι (φ ν)‖ ^ 2 / 2` has derivative `-⟪ι (φ ω), ι φ'⟫` at `ω`. -/
+/-- *The second derivative of the action for the charge $`\|\iota \cdot\|^2 / 2`.* Let
+$`\varphi \nu` be a critical point of $`\mathcal{E} - \nu \|\iota \cdot\|^2 / 2` and {lean}`φ` be
+differentiable at $`\nu`, for every $`\nu` near {lean}`ω`, and let {lean}`φ` have derivative
+{lean}`φ'` at {lean}`ω`. Then the derivative of
+$`\mathfrak{a} \nu = \mathcal{E} (\varphi \nu) - \nu \|\iota (\varphi \nu)\|^2 / 2` has derivative
+{lean}`-⟪ι (φ ω), ι φ'⟫` at {lean}`ω`. -/
 theorem hasDerivAt_deriv_sub_mul_half_norm_sq {𝓔 : X → ℝ} {ι : X →L[ℝ] H} {φ : ℝ → X} {φ' : X}
     {ω : ℝ} (hcrit : ∀ᶠ ν in 𝓝 ω, HasFDerivAt (fun u ↦ 𝓔 u - ν * (‖ι u‖ ^ 2 / 2))
       (0 : X →L[ℝ] ℝ) (φ ν) ∧ DifferentiableAt ℝ φ ν)
@@ -119,11 +139,13 @@ theorem hasDerivAt_deriv_sub_mul_half_norm_sq {𝓔 : X → ℝ} {ι : X →L[�
   filter_upwards [hcrit] with ν ⟨hν, hφν⟩
   exact ⟨hν, hφν, ((ι.continuous.continuousAt.comp hφν.continuousAt).norm.pow 2).div_const 2⟩
 
-/-- **Differentiating the bound-state equation.** Let `𝓔` have derivative `𝓔' u` at every `u`
-near `φ ω`, and let `𝓔'` have derivative `𝓔''` at `φ ω`. If `φ ν` is a critical point of
-`𝓔 - ν ‖ι ·‖ ^ 2 / 2` for every `ν` near `ω` and `φ` has derivative `φ'` at `ω`, then
-`𝓔'' φ' p = ⟪ι (φ ω), ι p⟫ + ω ⟪ι φ', ι p⟫` for every `p`. Equivalently, the second variation
-`𝓔'' - ω ⟪ι ·, ι ·⟫` of the action at `φ ω` maps `φ'` to `⟪ι (φ ω), ι ·⟫`. -/
+/-- *Differentiating the bound-state equation.* Let {lean}`𝓔` have derivative $`\mathcal{E}' u` at
+every $`u` near {lean}`φ ω`, and let {lean}`𝓔'` have derivative {lean}`𝓔''` at {lean}`φ ω`. If
+$`\varphi \nu` is a critical point of $`\mathcal{E} - \nu \|\iota \cdot\|^2 / 2` for every $`\nu`
+near {lean}`ω` and {lean}`φ` has derivative {lean}`φ'` at {lean}`ω`, then
+{lean}`𝓔'' φ' p = ⟪ι (φ ω), ι p⟫ + ω * ⟪ι φ', ι p⟫` for every {lean}`p`. Equivalently, the second
+variation $`\mathcal{E}'' - \omega \langle \iota \cdot, \iota \cdot \rangle` of the action at
+{lean}`φ ω` maps {lean}`φ'` to $`\langle \iota(\varphi(\omega)), \iota \cdot \rangle`. -/
 theorem apply_eq_inner_add_mul_inner_of_hasFDerivAt {𝓔 : X → ℝ} {𝓔' : X → X →L[ℝ] ℝ}
     {𝓔'' : X →L[ℝ] X →L[ℝ] ℝ} {ι : X →L[ℝ] H} {φ : ℝ → X} {φ' : X} {ω : ℝ}
     (h𝓔 : ∀ᶠ u in 𝓝 (φ ω), HasFDerivAt 𝓔 (𝓔' u) u) (h𝓔' : HasFDerivAt 𝓔' 𝓔'' (φ ω))
@@ -144,18 +166,21 @@ theorem apply_eq_inner_add_mul_inner_of_hasFDerivAt {𝓔 : X → ℝ} {𝓔' : 
 /-! ### Positivity and coercivity of the second variation -/
 
 omit [NormedAddCommGroup X] [NormedSpace ℝ X] in
-/-- **Positivity of the second variation under the charge and phase constraints.** Let `S` be a
-symmetric bilinear form on `X`, and let `χ`, `ψ`, `φ`, `φ'` satisfy:
+/-- *Positivity of the second variation under the charge and phase constraints.* Let {lean}`S` be a
+symmetric bilinear form on {lean}`X`, and let {lean}`χ`, {lean}`ψ`, {lean}`φ`, {lean}`φ'` satisfy:
 
-* `S χ = μ ⟪ι χ, ι ·⟫` with `μ ≠ 0`, and `⟪ι χ, ι ψ⟫ = 0`;
-* `S q q > 0` for every nonzero `q` orthogonal in `H` to `χ` and `ψ`;
-* `S φ' = ⟪ι φ, ι ·⟫`, `⟪ι ψ, ι φ'⟫ = 0` and `⟪ι φ, ι φ'⟫ < 0`.
+* $`S \chi = \mu \langle \iota \chi, \iota \cdot \rangle` with $`\mu \ne 0`, and
+  {lean}`⟪ι χ, ι ψ⟫ = 0`;
+* $`S(q, q) > 0` for every nonzero $`q` orthogonal in {lean}`H` to {lean}`χ` and {lean}`ψ`;
+* $`S \varphi' = \langle \iota \varphi, \iota \cdot \rangle`, {lean}`⟪ι ψ, ι φ'⟫ = 0` and
+  {lean}`⟪ι φ, ι φ'⟫ < 0`.
 
-Then `S p p > 0` for every nonzero `p` orthogonal in `H` to `φ` and `ψ`. For the second variation
-`S` of the action at a bound state `φ` on a branch with derivative `φ'`, and `ψ = J φ`, the
-hypotheses follow from Ohta's assumptions (B1) and (B2a), from `S (J φ) = 0`, which is the
-infinitesimal phase invariance, and from `𝔞'' > 0`; the identity for `S φ'` is
-`TauCeti.apply_eq_inner_add_mul_inner_of_hasFDerivAt`. -/
+Then {lean}`S p p > 0` for every nonzero {lean}`p` orthogonal in {lean}`H` to {lean}`φ` and
+{lean}`ψ`. For the second variation {lean}`S` of the action at a bound state {lean}`φ` on a branch
+with derivative {lean}`φ'`, and $`\psi = J \varphi`, the hypotheses follow from Ohta's assumptions
+(B1) and (B2a), from $`S(J \varphi) = 0`, which is the infinitesimal phase invariance, and from
+$`\mathfrak{a}'' > 0`; the identity for {lean}`S φ'` is
+{name}`TauCeti.apply_eq_inner_add_mul_inner_of_hasFDerivAt`. -/
 theorem _root_.LinearMap.BilinForm.apply_self_pos_of_inner_eq_zero [AddCommGroup X] [Module ℝ X]
     {S : LinearMap.BilinForm ℝ X}
     (hS : S.IsSymm)
@@ -192,13 +217,13 @@ theorem _root_.LinearMap.BilinForm.apply_self_pos_of_inner_eq_zero [AddCommGroup
   rw [hS.eq] at hfe
   exact (hpos p hp ((hχ0 p).1 hfe) hpψ).ne' h0
 
-/-- **Coercivity of the second variation at a stable bound state.** Let `X` be reflexive, and let
-`S` be a bounded symmetric bilinear form on `X` satisfying the hypotheses of
-`LinearMap.BilinForm.apply_self_pos_of_inner_eq_zero` and Ohta's assumption (B3), needed only along
-sequences orthogonal in `H` to `φ` and `ψ`: `p ↦ S p p` is weakly sequentially lower
-semicontinuous, and `liminf S (u n) (u n) > 0` for every sequence of unit vectors tending weakly
-to `0`. Then there is `c > 0` with `c ‖p‖ ^ 2 ≤ S p p` for every `p` orthogonal in `H` to `φ`
-and `ψ`. -/
+/-- *Coercivity of the second variation at a stable bound state.* Let {lean}`X` be reflexive, and
+let {lean}`S` be a bounded symmetric bilinear form on {lean}`X` satisfying the hypotheses of
+{name}`LinearMap.BilinForm.apply_self_pos_of_inner_eq_zero` and Ohta's assumption (B3), needed only
+along sequences orthogonal in {lean}`H` to {lean}`φ` and {lean}`ψ`: $`p \mapsto S p p` is weakly
+sequentially lower semicontinuous, and $`\liminf(S, u(n), u(n)) > 0` for every sequence of unit
+vectors tending weakly to $`0`. Then there is $`c > 0` with $`c \|p\|^2 \le S p p` for every $`p`
+orthogonal in {lean}`H` to {lean}`φ` and {lean}`ψ`. -/
 theorem exists_pos_mul_norm_sq_le_apply_self_of_inner_eq_zero
     (hX : Surjective (inclusionInDoubleDual ℝ X)) {S : X →L[ℝ] X →L[ℝ] ℝ}
     (hS : ∀ p q, S p q = S q p) {ι : X →L[ℝ] H} {χ ψ φ φ' : X} {μ : ℝ} (hμ : μ ≠ 0)

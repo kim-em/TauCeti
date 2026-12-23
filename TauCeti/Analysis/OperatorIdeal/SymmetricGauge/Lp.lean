@@ -7,17 +7,19 @@ module
 
 public import TauCeti.Analysis.OperatorIdeal.SymmetricGauge.Basic
 
+set_option doc.verso true
+
 /-!
 # The ℓᵖ symmetric gauges
 
-For a finite real exponent `p ≥ 1`, the ℓᵖ norm on finitely supported nonnegative sequences
+For a finite real exponent $`p \ge 1`, the ℓᵖ norm on finitely supported nonnegative sequences
 is a symmetric gauge. Its extension to arbitrary nonnegative extended-real sequences is
-the `p`-th root of the sum of their `p`-th powers, including when the sum is infinite.
+the $`p`-th root of the sum of their $`p`-th powers, including when the sum is infinite.
 Applied to approximation numbers, these gauges construct the Schatten operator ideals.
 
 ## References
 
-* B. Simon, *Trace Ideals and Their Applications*, second edition, AMS, 2005, Chapter 2.
+* B. Simon, _Trace Ideals and Their Applications_, second edition, AMS, 2005, Chapter 2.
 -/
 
 public section
@@ -82,7 +84,7 @@ private theorem extend_lpGauge_coe (p : ℝ) (hp : 1 ≤ p) (a : ℕ → ℝ≥0
       (fun (_ : ℕ) (x : ℝ≥0) ↦ (x : ℝ≥0∞) ^ p) (by simp [hp0])).trans
       (Finset.sum_congr rfl fun n hn ↦ by simp [Finsupp.indicator_apply, hn])
 
-/-- The extension of the ℓᵖ gauge is the `p`-th root of the sum of the `p`-th powers.
+/-- The extension of the ℓᵖ gauge is the {lean}`p`-th root of the sum of the {lean}`p`-th powers.
 No finiteness or summability hypotheses are needed. -/
 @[simp]
 theorem extend_lpGauge (p : ℝ) (hp : 1 ≤ p) (a : ℕ → ℝ≥0∞) :

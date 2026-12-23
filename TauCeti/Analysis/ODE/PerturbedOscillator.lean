@@ -9,27 +9,31 @@ import Mathlib.Analysis.Calculus.Deriv.Prod
 public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv
 import TauCeti.Analysis.ODE.Gronwall.TwoSided
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perturbations of the harmonic oscillator
 
-A solution of `u'' = -(1 + ε(t)) u` with a small coefficient `ε` stays close to the solution
-`u(0) cos t + u'(0) sin t` of the unperturbed equation `u'' = -u` with the same initial data.
-Grönwall's inequality in both time directions
-(`TauCeti.norm_le_gronwallBound_of_norm_derivWithin_le`), applied to the difference of the two
-state vectors `(u, u')` in the maximum norm, gives the explicit bound: if `|ε| ≤ δ` on `[-T, T]`,
-then for `|t| ≤ T` both the position and the velocity differ from those of the unperturbed
-solution by at most `δ (|u(0)| + |u'(0)|) exp ((1 + δ) |t|)`.
+A solution of $`u'' = -(1 + \varepsilon(t)) u` with a small coefficient $`\varepsilon` stays close
+to the solution $`u(0) \cos t + u'(0) \sin t` of the unperturbed equation $`u'' = -u` with the same
+initial data. Grönwall's inequality in both time directions
+({name}`TauCeti.norm_le_gronwallBound_of_norm_derivWithin_le`), applied to the difference of the two
+state vectors $`(u, u')` in the maximum norm, gives the explicit bound: if
+$`|\varepsilon| \le \delta` on $`[-T, T]`, then for $`|t| \le T` both the position and the velocity
+differ from those of the unperturbed solution by at most
+$`\delta (|u(0)| + |u'(0)|) \exp ((1 + \delta) |t|)`.
 
 This is the comparison behind the bulk asymptotics of Hermite functions: rescaled near the centre,
-the Hermite equation `ψ'' = (x² - (2n + 1)) ψ` becomes such a perturbation, with `ε = O(1/n)`
-uniformly on compact sets.
+the Hermite equation $`\psi'' = (x^2 - (2n + 1)) \psi` becomes such a perturbation, with
+$`\varepsilon = O(1/n)` uniformly on compact sets.
 
 ## Main results
 
-* `TauCeti.max_abs_sub_cos_sin_le_of_hasDerivAt`: the comparison bound for the state.
-* `TauCeti.abs_sub_cos_sin_le_of_hasDerivAt`: the comparison bound for the position.
-* `TauCeti.abs_deriv_sub_cos_sin_le_of_hasDerivAt`: the comparison bound for the velocity.
+* {forward}`TauCeti.max_abs_sub_cos_sin_le_of_hasDerivAt`: the comparison bound for the state.
+* {forward}`TauCeti.abs_sub_cos_sin_le_of_hasDerivAt`: the comparison bound for the position.
+* {forward}`TauCeti.abs_deriv_sub_cos_sin_le_of_hasDerivAt`: the comparison bound for the velocity.
 -/
 
 public section
@@ -40,10 +44,10 @@ namespace TauCeti
 
 variable {u u' ε : ℝ → ℝ} {T δ : ℝ}
 
-/-- The pointwise bound on the derivative of the difference of the state vectors: if `|e| ≤ δ`
-and the unperturbed position `v` has `|v| ≤ A`, then the derivative
-`(p' - v', -(1 + e) p + v)` of the difference `(p - v, p' - v')` has maximum norm at most
-`(1 + δ)` times the norm of the difference plus `δ A`. -/
+/-- The pointwise bound on the derivative of the difference of the state vectors: if
+$`|e| \le \delta` and the unperturbed position {lean}`v` has $`|v| \le A`, then the derivative
+{lean}`((p' - v', -(1 + e) * p + v) : ℝ × ℝ)` of the difference $`(p - v, p' - v')` has maximum norm
+at most $`(1 + \delta)` times the norm of the difference plus $`\delta A`. -/
 private theorem norm_perturbed_deriv_le {p p' e v v' A δ : ℝ} (he : |e| ≤ δ) (hδ : 0 ≤ δ)
     (hv : |v| ≤ A) :
     ‖((p' - v', -(1 + e) * p - -v) : ℝ × ℝ)‖ ≤ (1 + δ) * ‖((p - v, p' - v') : ℝ × ℝ)‖ + δ * A := by
@@ -67,10 +71,10 @@ private theorem norm_perturbed_deriv_le {p p' e v v' A δ : ℝ} (he : |e| ≤ �
       _ ≤ |-(p - v)| + |e * p| := abs_sub _ _
       _ ≤ (1 + δ) * N + δ * A := by rw [abs_neg]; linarith
 
-/-- **Comparison with the harmonic oscillator.** If `u'' = -(1 + ε) u` with `|ε| ≤ δ` on
-`[-T, T]`, then on that interval the state `(u, u')` differs from the state of the unperturbed
-solution `u 0 * cos t + u' 0 * sin t`, in the maximum norm, by at most
-`δ (|u 0| + |u' 0|) exp ((1 + δ) |t|)`. -/
+/-- *Comparison with the harmonic oscillator.* If $`u'' = -(1 + \varepsilon) u` with
+$`|\varepsilon| \le \delta` on $`[-T, T]`, then on that interval the state $`(u, u')` differs from
+the state of the unperturbed solution {lean}`u 0 * cos t + u' 0 * sin t`, in the maximum norm, by at
+most $`\delta (|u 0| + |u' 0|) \exp ((1 + \delta) |t|)`. -/
 theorem max_abs_sub_cos_sin_le_of_hasDerivAt
     (hu : ∀ t ∈ Icc (-T) T, HasDerivAt u (u' t) t)
     (hu' : ∀ t ∈ Icc (-T) T, HasDerivAt u' (-(1 + ε t) * u t) t)
@@ -112,9 +116,9 @@ theorem max_abs_sub_cos_sin_le_of_hasDerivAt
             have : 0 ≤ δ * A := by positivity
             nlinarith
 
-/-- **Comparison with the harmonic oscillator, position.** If `u'' = -(1 + ε) u` with
-`|ε| ≤ δ` on `[-T, T]`, then for `|t| ≤ T`,
-`|u t - (u 0 cos t + u' 0 sin t)| ≤ δ (|u 0| + |u' 0|) exp ((1 + δ) |t|)`. -/
+/-- *Comparison with the harmonic oscillator, position.* If $`u'' = -(1 + \varepsilon) u` with
+$`|\varepsilon| \le \delta` on $`[-T, T]`, then for $`|t| \le T`,
+$`|u t - (u 0 \cos t + u' 0 \sin t)| \le \delta (|u 0| + |u' 0|) \exp ((1 + \delta) |t|)`. -/
 theorem abs_sub_cos_sin_le_of_hasDerivAt
     (hu : ∀ t ∈ Icc (-T) T, HasDerivAt u (u' t) t)
     (hu' : ∀ t ∈ Icc (-T) T, HasDerivAt u' (-(1 + ε t) * u t) t)
@@ -122,9 +126,9 @@ theorem abs_sub_cos_sin_le_of_hasDerivAt
     |u t - (u 0 * cos t + u' 0 * sin t)| ≤ δ * (|u 0| + |u' 0|) * exp ((1 + δ) * |t|) :=
   (le_max_left _ _).trans (max_abs_sub_cos_sin_le_of_hasDerivAt hu hu' hε ht)
 
-/-- **Comparison with the harmonic oscillator, velocity.** If `u'' = -(1 + ε) u` with
-`|ε| ≤ δ` on `[-T, T]`, then for `|t| ≤ T`,
-`|u' t - (u' 0 cos t - u 0 sin t)| ≤ δ (|u 0| + |u' 0|) exp ((1 + δ) |t|)`. -/
+/-- *Comparison with the harmonic oscillator, velocity.* If $`u'' = -(1 + \varepsilon) u` with
+$`|\varepsilon| \le \delta` on $`[-T, T]`, then for $`|t| \le T`,
+$`|u' t - (u' 0 \cos t - u 0 \sin t)| \le \delta (|u 0| + |u' 0|) \exp ((1 + \delta) |t|)`. -/
 theorem abs_deriv_sub_cos_sin_le_of_hasDerivAt
     (hu : ∀ t ∈ Icc (-T) T, HasDerivAt u (u' t) t)
     (hu' : ∀ t ∈ Icc (-T) T, HasDerivAt u' (-(1 + ε t) * u t) t)

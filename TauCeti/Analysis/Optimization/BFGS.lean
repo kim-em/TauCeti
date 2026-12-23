@@ -8,37 +8,41 @@ module
 public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import TauCeti.Analysis.Optimization.LineSearch
 public import TauCeti.LinearAlgebra.Matrix.QuasiNewton.PosDef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Runs of the BFGS method with a Wolfe line search
 
-The BFGS method minimizes a function `f` on `EuclideanSpace ℝ ι`. It keeps a matrix `B k` that
-approximates the Hessian, moves along the quasi-Newton direction `p = -(B k)⁻¹ ∇ f (x k)` by a step
-that satisfies the Wolfe conditions, and corrects `B k` by the BFGS update along the step
-`s = x (k + 1) - x k` and the change of the gradient `y = ∇ f (x (k + 1)) - ∇ f (x k)`.
+The BFGS method minimizes a function $`f` on {forward_lean}`EuclideanSpace ℝ ι`. It keeps a matrix
+$`B(k)` that approximates the Hessian, moves along the quasi-Newton direction
+$`p = -(B k)^{-1} \nabla f (x k)` by a step that satisfies the Wolfe conditions, and corrects
+$`B(k)` by the BFGS update along the step $`s = x(k + 1) - x(k)` and the change of the gradient
+$`y = \nabla f(x(k + 1)) - \nabla f(x(k))`.
 
-The update of a positive definite matrix along `s ≠ 0` is positive definite exactly when
-`0 < sᵀ y`. This file shows that the Wolfe conditions with `c₂ < 1` guarantee this condition, so
-all the matrices of a run are positive definite. No nonvanishing of the gradient is needed for
-this: if `∇ f (x k) = 0`, then the direction and the step are zero, and the update returns `B k`.
+The update of a positive definite matrix along $`s \ne 0` is positive definite exactly when
+$`0 < s^T y`. This file shows that the Wolfe conditions with $`c_2 < 1` guarantee this condition, so
+all the matrices of a run are positive definite. No nonvanishing of the gradient is needed for this:
+if $`\nabla f(x(k)) = 0`, then the direction and the step are zero, and the update returns $`B(k)`.
 
 ## Main definitions
 
-* `Matrix.bfgsDirection`: the quasi-Newton direction `-B⁻¹ g`.
-* `TauCeti.IsBFGSRun`: the sequences of points, matrices and step lengths of a run of the BFGS
-  method with Wolfe steps.
+* {forward}`Matrix.bfgsDirection`: the quasi-Newton direction $`-B^{-1} g`.
+* {forward}`TauCeti.IsBFGSRun`: the sequences of points, matrices and step lengths of a run of the
+  BFGS method with Wolfe steps.
 
 ## Main results
 
-* `Matrix.PosDef.inner_bfgsDirection_neg`: for `B` positive definite and `g ≠ 0` the quasi-Newton
-  direction is a descent direction.
-* `TauCeti.IsBFGSRun.posDef`: for `c₂ < 1`, every matrix of a run is positive definite.
-* `TauCeti.IsBFGSRun.dotProduct_pos_iff`: for `c₂ < 1`, the curvature condition `0 < sᵀ y` holds at
-  step `k` if and only if `∇ f (x k) ≠ 0`.
+* {forward}`Matrix.PosDef.inner_bfgsDirection_neg`: for $`B` positive definite and $`g \ne 0` the
+  quasi-Newton direction is a descent direction.
+* {forward}`TauCeti.IsBFGSRun.posDef`: for $`c_2 < 1`, every matrix of a run is positive definite.
+* {forward}`TauCeti.IsBFGSRun.dotProduct_pos_iff`: for $`c_2 < 1`, the curvature condition
+  $`0 < s^T y` holds at step $`k` if and only if $`\nabla f(x(k)) \ne 0`.
 
 ## References
 
-* J. Nocedal and S. J. Wright, *Numerical Optimization*, 2nd ed., Springer, 2006, §6.1:
+* J. Nocedal and S. J. Wright, _Numerical Optimization_, 2nd ed., Springer, 2006, §6.1:
   Algorithm 6.1 and (6.8).
 -/
 
@@ -50,12 +54,12 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 namespace Matrix
 
-/-- The quasi-Newton direction `-B⁻¹ g` for the Hessian approximation `B` and the gradient `g`.
-The inverse is Mathlib's, so the direction is `0` if `B` is singular. -/
+/-- The quasi-Newton direction $`-B^{-1} g` for the Hessian approximation {lean}`B` and the gradient
+{lean}`g`. The inverse is Mathlib's, so the direction is $`0` if {lean}`B` is singular. -/
 noncomputable def bfgsDirection (B : Matrix ι ι ℝ) (g : EuclideanSpace ℝ ι) : EuclideanSpace ℝ ι :=
   WithLp.toLp 2 (-(B⁻¹ *ᵥ g.ofLp))
 
-/-- The defining formula of `bfgsDirection`. -/
+/-- The defining formula of {name}`bfgsDirection`. -/
 theorem bfgsDirection_def (B : Matrix ι ι ℝ) (g : EuclideanSpace ℝ ι) :
     bfgsDirection B g = WithLp.toLp 2 (-(B⁻¹ *ᵥ g.ofLp)) := (rfl)
 
@@ -65,13 +69,13 @@ theorem ofLp_bfgsDirection (B : Matrix ι ι ℝ) (g : EuclideanSpace ℝ ι) :
     (bfgsDirection B g).ofLp = -(B⁻¹ *ᵥ g.ofLp) := by
   rw [bfgsDirection_def]
 
-/-- The quasi-Newton direction for the gradient `0` is `0`. -/
+/-- The quasi-Newton direction for the gradient $`0` is $`0`. -/
 @[simp]
 theorem bfgsDirection_zero (B : Matrix ι ι ℝ) : bfgsDirection B 0 = 0 := by
   simp [bfgsDirection_def]
 
-/-- The quasi-Newton equation: for invertible `B` the direction `p = bfgsDirection B g` solves
-`B p = -g`. -/
+/-- The quasi-Newton equation: for invertible {lean}`B` the direction
+$`p = \operatorname{bfgsDirection}(B, g)` solves $`B p = -g`. -/
 theorem mulVec_bfgsDirection {B : Matrix ι ι ℝ} (hB : IsUnit B) (g : EuclideanSpace ℝ ι) :
     B *ᵥ (bfgsDirection B g).ofLp = -g.ofLp := by
   rw [ofLp_bfgsDirection, mulVec_neg, mulVec_mulVec,
@@ -92,9 +96,9 @@ namespace TauCeti
 open Matrix
 
 /-- A run of the BFGS method with a Wolfe line search (Nocedal–Wright, Algorithm 6.1, without its
-stopping test): `B 0` is positive definite, every step is a Wolfe step along the quasi-Newton
-direction `-(B k)⁻¹ ∇ f (x k)`, and `B (k + 1)` is the BFGS update of `B k` along the step
-`x (k + 1) - x k` with gradient change `∇ f (x (k + 1)) - ∇ f (x k)`. -/
+stopping test): {lean}`B 0` is positive definite, every step is a Wolfe step along the quasi-Newton
+direction $`-(B k)^{-1} \nabla f (x k)`, and $`B(k + 1)` is the BFGS update of $`B(k)` along the
+step $`x(k + 1) - x(k)` with gradient change $`\nabla f(x(k + 1)) - \nabla f(x(k))`. -/
 structure IsBFGSRun (f : EuclideanSpace ℝ ι → ℝ) (c₁ c₂ : ℝ) (x : ℕ → EuclideanSpace ℝ ι)
     (B : ℕ → Matrix ι ι ℝ) (α : ℕ → ℝ) : Prop where
   /-- The initial matrix is positive definite. -/
@@ -129,8 +133,8 @@ private theorem dotProduct_pos_of_posDef (hrun : IsBFGSRun f c₁ c₂ x B α) (
   rwa [← hrun.step k, ← sub_eq_iff_eq_add'.2 (hrun.step k),
     EuclideanSpace.inner_eq_star_dotProduct, star_trivial, dotProduct_comm] at h
 
-/-- **Positive definiteness along a BFGS run.** If the steps satisfy the Wolfe conditions with
-`c₂ < 1`, then every matrix of the run is positive definite. -/
+/-- *Positive definiteness along a BFGS run.* If the steps satisfy the Wolfe conditions with
+$`c_2 < 1`, then every matrix of the run is positive definite. -/
 theorem posDef (hrun : IsBFGSRun f c₁ c₂ x B α) (hc₂ : c₂ < 1) (k : ℕ) : (B k).PosDef := by
   induction k with
   | zero => exact hrun.posDef_zero
@@ -142,10 +146,10 @@ theorem posDef (hrun : IsBFGSRun f c₁ c₂ x B α) (hc₂ : c₂ < 1) (k : ℕ
     have hs : (x (k + 1) - x k).ofLp ≠ 0 := fun h ↦ by simp [h] at hpos
     exact (bfgsUpdate_posDef_iff (B k) ih hs).2 hpos
 
-/-- **The curvature condition along a BFGS run.** If the steps satisfy the Wolfe conditions with
-`c₂ < 1`, then the step `s = x (k + 1) - x k` and the gradient change
-`y = ∇ f (x (k + 1)) - ∇ f (x k)` satisfy `0 < sᵀ y` if and only if the gradient at `x k` is not
-zero. -/
+/-- *The curvature condition along a BFGS run.* If the steps satisfy the Wolfe conditions with
+$`c_2 < 1`, then the step $`s = x(k + 1) - x(k)` and the gradient change
+$`y = \nabla f(x(k + 1)) - \nabla f(x(k))` satisfy $`0 < s^T y` if and only if the gradient at
+{lean}`x k` is not zero. -/
 theorem dotProduct_pos_iff (hrun : IsBFGSRun f c₁ c₂ x B α) (hc₂ : c₂ < 1) {k : ℕ} :
     0 < (x (k + 1) - x k).ofLp ⬝ᵥ (∇ f (x (k + 1)) - ∇ f (x k)).ofLp ↔ ∇ f (x k) ≠ 0 := by
   refine ⟨fun h hg ↦ ?_, hrun.dotProduct_pos_of_posDef hc₂ (hrun.posDef hc₂ k)⟩

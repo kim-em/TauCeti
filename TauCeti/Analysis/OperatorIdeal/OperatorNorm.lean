@@ -6,23 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.OperatorIdeal.Family.Carrier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The operator-norm ideal family
 
-The extended operator norm `A ↦ ‖A‖ₑ` is the smallest operator-ideal family: every family
-dominates it by the law `OperatorIdealFamily.enorm_le_gauge`. Its ideal consists of all bounded
-operators, and its carrier is complete because the operator norm is continuous.
+The extended operator norm $`A \mapsto \|A\|_e` is the smallest operator-ideal family: every family
+dominates it by the law
+{name (full := TauCeti.OperatorIdealFamily.enorm_le_gauge)}`OperatorIdealFamily.enorm_le_gauge`. Its
+ideal consists of all bounded operators, and its carrier is complete because the operator norm is
+continuous.
 
 Taking adjoints preserves the operator norm, so its diagonal-universe restriction is a symmetric
 family.
 
 ## Main declarations
 
-* `TauCeti.OperatorIdealFamily.opNorm`: the operator-ideal family with gauge `‖A‖ₑ`.
-* `TauCeti.OperatorIdealFamily.finiteSubmodule_opNorm`: every bounded operator lies in its ideal.
-* `TauCeti.OperatorIdealFamily.opNorm_isComplete`: the operator-norm family is complete.
-* `TauCeti.SymmetricOperatorIdealFamily.opNorm`: the adjoint-invariant diagonal family.
+* {forward}`TauCeti.OperatorIdealFamily.opNorm`: the operator-ideal family with gauge $`\|A\|_e`.
+* {forward}`TauCeti.OperatorIdealFamily.finiteSubmodule_opNorm`: every bounded operator lies in its
+  ideal.
+* {forward}`TauCeti.OperatorIdealFamily.opNorm_isComplete`: the operator-norm family is complete.
+* {forward}`TauCeti.SymmetricOperatorIdealFamily.opNorm`: the adjoint-invariant diagonal family.
 -/
 
 public section

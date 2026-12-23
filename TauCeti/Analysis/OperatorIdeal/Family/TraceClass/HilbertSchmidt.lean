@@ -8,57 +8,70 @@ module
 public import TauCeti.Analysis.OperatorIdeal.Family.HilbertSchmidt
 public import TauCeti.Analysis.OperatorIdeal.Family.TraceClass.Trace
 import TauCeti.Analysis.Normed.Operator.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of Hilbert–Schmidt operators
 
-Let `E`, `F`, `G` be Hilbert spaces over `𝕜 = ℝ` or `ℂ`. The composite `S T` of Hilbert–Schmidt
-operators `T : E → F` and `S : F → G` is trace class, with
+Let $`E`, $`F`, $`G` be Hilbert spaces over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`. The
+composite $`S T` of Hilbert–Schmidt operators $`T : E \to F` and $`S : F \to G` is trace class, with
 
-`‖S T‖₁ ≤ ‖S‖_HS ‖T‖_HS`.
+$`\|S T\|_1 \le \|S\|_{\mathrm{HS}} \|T\|_{\mathrm{HS}}`.
 
-Expanding the middle space in a Hilbert basis `(cᵢ)` writes the composite as the nuclear series
-`S T = ∑ᵢ ⟪T† cᵢ, ·⟫ S cᵢ`, and Cauchy–Schwarz bounds `∑ᵢ ‖T† cᵢ‖ ‖S cᵢ‖` by the square roots of
-the Hilbert–Schmidt energies of `T†` and `S`. The trace of a product of two Hilbert–Schmidt
-operators `S : F → E`, `T : E → F` is then the sum
+Expanding the middle space in a Hilbert basis $`(c_i)` writes the composite as the nuclear series
+$`S T = \sum_i \langle T^\dagger c_i, \cdot \rangle S c_i`, and Cauchy–Schwarz bounds
+$`\sum_i \|T^\dagger c_i\| \|S c_i\|` by the square roots of the Hilbert–Schmidt energies of
+$`T^\dagger` and $`S`. The trace of a product of two Hilbert–Schmidt operators $`S : F \to E`,
+$`T : E \to F` is then the sum
 
-`Tr (S T) = ∑ᵢ ⟪T† cᵢ, S cᵢ⟫ = ∑ⱼ ⟪S† eⱼ, T eⱼ⟫`
+$`\operatorname{Tr}(S T) = \sum_i \langle T^\dagger c_i, S c_i \rangle = \sum_j \langle S^\dagger e_j, T e_j \rangle`
 
-along any Hilbert basis `(cᵢ)` of `F` or `(eⱼ)` of `E`, the second sum converging absolutely, and
-`Tr (S T) = Tr (T S)`. For `S, T : E → F` the trace `Tr (S† T) = ∑ⱼ ⟪S eⱼ, T eⱼ⟫` is the
-Hilbert–Schmidt pairing, and `Tr (T† T) = ‖T‖_HS²`.
+along any Hilbert basis $`(c_i)` of $`F` or $`(e_j)` of $`E`, the second sum converging absolutely,
+and $`\operatorname{Tr}(S(T)) = \operatorname{Tr}(T(S))`. For $`S, T : E \to F` the trace
+$`\operatorname{Tr}(S^\dagger T) = \sum_j \langle S e_j, T e_j \rangle` is the Hilbert–Schmidt
+pairing, and $`\operatorname{Tr}(T^\dagger T) = \|T\|_{\mathrm{HS}}^2`.
 
 ## Main results
 
-* `ContinuousLinearMap.hasSum_rankOne_comp`: `S T = ∑ᵢ ⟪T† cᵢ, ·⟫ S cᵢ` in operator norm when the
-  coefficients are absolutely summable.
-* `ContinuousLinearMap.nuclearENorm_comp_le`: `ν(S T) ≤ E_c(S)^(1/2) E_b(T)^(1/2)`, with no
-  hypothesis on `S` or `T`.
-* `TauCeti.OperatorIdealFamily.gauge_traceClass_comp_le`: the same bound for the trace-class and
-  Hilbert–Schmidt gauges.
-* `TauCeti.OperatorIdealFamily.comp_mem_traceClass`: the composite of two Hilbert–Schmidt
+* {forward}`ContinuousLinearMap.hasSum_rankOne_comp`:
+  $`S T = \sum_i \langle T^\dagger c_i, \cdot \rangle S c_i` in operator norm when the coefficients
+  are absolutely summable.
+* {forward}`ContinuousLinearMap.nuclearENorm_comp_le`: $`\nu(S T) \le E_c(S)^{1/2} E_b(T)^{1/2}`,
+  with no hypothesis on $`S` or $`T`.
+* {forward}`TauCeti.OperatorIdealFamily.gauge_traceClass_comp_le`: the same bound for the
+  trace-class and Hilbert–Schmidt gauges.
+* {forward}`TauCeti.OperatorIdealFamily.comp_mem_traceClass`: the composite of two Hilbert–Schmidt
   operators is trace class.
-* `ContinuousLinearMap.toReal_nuclearENorm_comp_le`: `‖S T‖₁ ≤ ‖S‖_HS ‖T‖_HS`.
-* `TauCeti.hilbertSchmidtCompL`: composition as a bounded bilinear map from the normed
-  Hilbert–Schmidt carriers into the normed trace-class carrier, of norm at most `1`.
-* `ContinuousLinearMap.hasSum_inner_adjoint_apply_apply_trace_comp_right`:
-  `Tr (S T) = ∑ᵢ ⟪T† cᵢ, S cᵢ⟫` along a Hilbert basis of the middle space.
-* `ContinuousLinearMap.hasSum_inner_adjoint_apply_apply_trace_comp_left`:
-  `Tr (S T) = ∑ⱼ ⟪S† eⱼ, T eⱼ⟫`, and `ContinuousLinearMap.summable_norm_inner_adjoint_apply_apply`:
-  the sum converges absolutely.
-* `ContinuousLinearMap.trace_comp_comm_of_mem_hilbertSchmidt`: `Tr (S T) = Tr (T S)`, and
-  `ContinuousLinearMap.norm_trace_comp_le`: `|Tr (S T)| ≤ ‖S‖_HS ‖T‖_HS`.
-* `ContinuousLinearMap.hasSum_inner_apply_apply_trace_adjoint_comp`: the Hilbert–Schmidt pairing
-  `Tr (S† T) = ∑ⱼ ⟪S eⱼ, T eⱼ⟫`, and `ContinuousLinearMap.trace_adjoint_comp_self`:
-  `Tr (T† T) = ‖T‖_HS²`.
-* `ContinuousLinearMap.nuclearENorm_adjoint_comp_self`: `‖T† T‖₁ = ‖T‖_HS²`, in `ℝ≥0∞`, with no
-  finiteness hypothesis.
+* {forward}`ContinuousLinearMap.toReal_nuclearENorm_comp_le`:
+  $`\|S T\|_1 \le \|S\|_{\mathrm{HS}} \|T\|_{\mathrm{HS}}`.
+* {forward}`TauCeti.hilbertSchmidtCompL`: composition as a bounded bilinear map from the normed
+  Hilbert–Schmidt carriers into the normed trace-class carrier, of norm at most $`1`.
+* {forward}`ContinuousLinearMap.hasSum_inner_adjoint_apply_apply_trace_comp_right`:
+  $`\operatorname{Tr}(S T) = \sum_i \langle T^\dagger c_i, S c_i \rangle` along a Hilbert basis of
+  the middle space.
+* {forward}`ContinuousLinearMap.hasSum_inner_adjoint_apply_apply_trace_comp_left`:
+  $`\operatorname{Tr}(S T) = \sum_j \langle S^\dagger e_j, T e_j \rangle`, and
+  {forward}`ContinuousLinearMap.summable_norm_inner_adjoint_apply_apply`: the sum converges
+  absolutely.
+* {forward}`ContinuousLinearMap.trace_comp_comm_of_mem_hilbertSchmidt`:
+  $`\operatorname{Tr}(S(T)) = \operatorname{Tr}(T(S))`, and
+  {forward}`ContinuousLinearMap.norm_trace_comp_le`:
+  $`|\operatorname{Tr}(S T)| \le \|S\|_{\mathrm{HS}} \|T\|_{\mathrm{HS}}`.
+* {forward}`ContinuousLinearMap.hasSum_inner_apply_apply_trace_adjoint_comp`: the Hilbert–Schmidt
+  pairing $`\operatorname{Tr}(S^\dagger T) = \sum_j \langle S e_j, T e_j \rangle`, and
+  {forward}`ContinuousLinearMap.trace_adjoint_comp_self`:
+  $`\operatorname{Tr}(T^\dagger T) = \|T\|_{\mathrm{HS}}^2`.
+* {forward}`ContinuousLinearMap.nuclearENorm_adjoint_comp_self`:
+  $`\|T^\dagger T\|_1 = \|T\|_{\mathrm{HS}}^2`, in $`\mathbb{R}\ge0\infty`, with no finiteness
+  hypothesis.
 
 ## References
 
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, first edition, AMS, 2009, §6.3,
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, first edition, AMS, 2009, §6.3,
   Lemma 6.13.
-* M. Reed, B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, revised
+* M. Reed, B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, revised
   edition, Academic Press, 1980, §VI.6.
 -/
 
@@ -80,9 +93,9 @@ variable {E : Type v} {F : Type w} {G : Type x}
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
   [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] {ι κ : Type*}
 
-/-- **A composite as a nuclear series.** For `T : E → F`, `S : F → G` and a Hilbert basis `(cᵢ)` of
-`F` with `∑ᵢ ‖T† cᵢ‖ ‖S cᵢ‖ < ∞`, the composite is the operator-norm sum
-`S T = ∑ᵢ ⟪T† cᵢ, ·⟫ S cᵢ`. -/
+/-- *A composite as a nuclear series.* For $`T : E \to F`, $`S : F \to G` and a Hilbert basis
+$`(c_i)` of {lean}`F` with $`\sum_i \|T^\dagger c_i\| \|S c_i\| < \infty`, the composite is the
+operator-norm sum $`S T = \sum_i \langle T^\dagger c_i, \cdot \rangle S c_i`. -/
 theorem hasSum_rankOne_comp (S : F →L[𝕜] G) (T : E →L[𝕜] F) (c : HilbertBasis κ 𝕜 F)
     (h : Summable fun i ↦ ‖adjoint T (c i)‖ * ‖S (c i)‖) :
     HasSum (fun i ↦ rankOne 𝕜 (S (c i)) (adjoint T (c i))) (S ∘L T) := by
@@ -105,10 +118,10 @@ theorem hasSum_rankOne_comp (S : F →L[𝕜] G) (T : E →L[𝕜] F) (c : Hilbe
   simpa using h₁.unique (hs.hasSum.mapL (apply 𝕜 _ y))
 
 omit [CompleteSpace E] [CompleteSpace F] in
-/-- **The trace norm of a composite.** For `T : E → F`, `S : F → G` and Hilbert bases `b` of `E`
-and `c` of `F`, `ν(S T) ≤ E_c(S)^(1/2) E_b(T)^(1/2)`. There is no hypothesis on `S` or `T`: the
-right-hand side is infinite unless both have finite Hilbert–Schmidt energy or one of them is
-zero. -/
+/-- *The trace norm of a composite.* For $`T : E \to F`, $`S : F \to G` and Hilbert bases {lean}`b`
+of {lean}`E` and {lean}`c` of {lean}`F`, $`\nu(S T) \le E_c(S)^{1/2} E_b(T)^{1/2}`. There is no
+hypothesis on {lean}`S` or {lean}`T`: the right-hand side is infinite unless both have finite
+Hilbert–Schmidt energy or one of them is zero. -/
 theorem nuclearENorm_comp_le (S : F →L[𝕜] G) (T : E →L[𝕜] F) (b : HilbertBasis ι 𝕜 E)
     (c : HilbertBasis κ 𝕜 F) :
     (S ∘L T).nuclearENorm ≤
@@ -139,8 +152,8 @@ variable {E : Type v} {F : Type w} {G : Type x}
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
   [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] [CompleteSpace G]
 
-/-- **The Hilbert–Schmidt product bound** for the ideal gauges: the trace-class gauge of `S T` is
-at most the product of the Hilbert–Schmidt gauges of `S` and `T`. -/
+/-- *The Hilbert–Schmidt product bound* for the ideal gauges: the trace-class gauge of $`S T` is
+at most the product of the Hilbert–Schmidt gauges of {lean}`S` and {lean}`T`. -/
 theorem gauge_traceClass_comp_le (S : F →L[𝕜] G) (T : E →L[𝕜] F) :
     (traceClass.{u, v, x} 𝕜).gauge (S ∘L T) ≤
       (hilbertSchmidt.{u, w, x} 𝕜).gauge S * (hilbertSchmidt.{u, v, w} 𝕜).gauge T := by
@@ -149,7 +162,7 @@ theorem gauge_traceClass_comp_le (S : F →L[𝕜] G) (T : E →L[𝕜] F) :
   rw [gauge_traceClass, gauge_hilbertSchmidt S c, gauge_hilbertSchmidt T b]
   exact S.nuclearENorm_comp_le T b c
 
-/-- **Products of Hilbert–Schmidt operators are trace class.** -/
+/-- *Products of Hilbert–Schmidt operators are trace class.* -/
 theorem comp_mem_traceClass {S : F →L[𝕜] G} {T : E →L[𝕜] F}
     (hS : S ∈ ((hilbertSchmidt.{u, w, x} 𝕜).operatorGauge F G).finiteSubmodule)
     (hT : T ∈ ((hilbertSchmidt.{u, v, w} 𝕜).operatorGauge E F).finiteSubmodule) :
@@ -166,8 +179,8 @@ variable {E : Type v} {F : Type w} {G : Type x}
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
   [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] [CompleteSpace G]
 
-/-- **The Hilbert–Schmidt product bound** `‖S T‖₁ ≤ ‖S‖_HS ‖T‖_HS` for Hilbert–Schmidt operators
-`T : E → F` and `S : F → G`. -/
+/-- *The Hilbert–Schmidt product bound* $`\|S T\|_1 \le \|S\|_{\mathrm{HS}} \|T\|_{\mathrm{HS}}` for
+Hilbert–Schmidt operators $`T : E \to F` and $`S : F \to G`. -/
 theorem toReal_nuclearENorm_comp_le {S : F →L[𝕜] G} {T : E →L[𝕜] F}
     (hS : S ∈ ((hilbertSchmidt.{u, w, x} 𝕜).operatorGauge F G).finiteSubmodule)
     (hT : T ∈ ((hilbertSchmidt.{u, v, w} 𝕜).operatorGauge E F).finiteSubmodule) :
@@ -189,9 +202,9 @@ variable (E : Type v) (F : Type w) (G : Type x)
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
   [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] [CompleteSpace G]
 
-/-- **Composition of Hilbert–Schmidt operators** as a bounded bilinear map from the normed
-Hilbert–Schmidt carriers into the normed trace-class carrier, of norm at most `1`
-(`TauCeti.norm_hilbertSchmidtCompL_le`). -/
+/-- *Composition of Hilbert–Schmidt operators* as a bounded bilinear map from the normed
+Hilbert–Schmidt carriers into the normed trace-class carrier, of norm at most $`1`
+({forward}`TauCeti.norm_hilbertSchmidtCompL_le`). -/
 noncomputable def hilbertSchmidtCompL :
     ((hilbertSchmidt.{u, w, x} 𝕜).operatorGauge F G).Carrier →L[𝕜]
       ((hilbertSchmidt.{u, v, w} 𝕜).operatorGauge E F).Carrier →L[𝕜]
@@ -211,7 +224,7 @@ noncomputable def hilbertSchmidtCompL :
 
 variable {𝕜 E F G}
 
-/-- `TauCeti.hilbertSchmidtCompL` composes the underlying operators. -/
+/-- {name}`TauCeti.hilbertSchmidtCompL` composes the underlying operators. -/
 @[simp]
 theorem toContinuousLinearMap_hilbertSchmidtCompL
     (S : ((hilbertSchmidt.{u, w, x} 𝕜).operatorGauge F G).Carrier)
@@ -220,7 +233,7 @@ theorem toContinuousLinearMap_hilbertSchmidtCompL
       S.toContinuousLinearMap ∘L T.toContinuousLinearMap :=
   (rfl)
 
-/-- Composition of Hilbert–Schmidt operators has norm at most `1` into the trace class. -/
+/-- Composition of Hilbert–Schmidt operators has norm at most $`1` into the trace class. -/
 theorem norm_hilbertSchmidtCompL_le : ‖hilbertSchmidtCompL 𝕜 E F G‖ ≤ 1 :=
   LinearMap.mkContinuous₂_norm_le _ zero_le_one _
 
@@ -235,8 +248,9 @@ variable {E : Type v} {F : Type w}
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F] {ι κ : Type*}
   {S : F →L[𝕜] E} {T : E →L[𝕜] F}
 
-/-- **The trace of a product through the middle space.** For Hilbert–Schmidt operators `T : E → F`
-and `S : F → E` and any Hilbert basis `(cᵢ)` of `F`, `Tr (S T) = ∑ᵢ ⟪T† cᵢ, S cᵢ⟫`. -/
+/-- *The trace of a product through the middle space.* For Hilbert–Schmidt operators $`T : E \to F`
+and $`S : F \to E` and any Hilbert basis $`(c_i)` of {lean}`F`,
+$`\operatorname{Tr}(S T) = \sum_i \langle T^\dagger c_i, S c_i \rangle`. -/
 theorem hasSum_inner_adjoint_apply_apply_trace_comp_right
     (hS : S ∈ ((hilbertSchmidt.{u, w, v} 𝕜).operatorGauge F E).finiteSubmodule)
     (hT : T ∈ ((hilbertSchmidt.{u, v, w} 𝕜).operatorGauge E F).finiteSubmodule)
@@ -248,10 +262,10 @@ theorem hasSum_inner_adjoint_apply_apply_trace_comp_right
   rw [trace_eq_tsum_of_hasSum_rankOne h (hasSum_rankOne_comp S T c h)]
   exact (h.of_norm_bounded fun _ ↦ norm_inner_le_norm _ _).hasSum
 
-/-- **The trace of a product of Hilbert–Schmidt operators.** For Hilbert–Schmidt operators
-`T : E → F` and `S : F → E` and any Hilbert basis `(eⱼ)` of `E`,
-`Tr (S T) = ∑ⱼ ⟪S† eⱼ, T eⱼ⟫`. The sum converges absolutely by
-`ContinuousLinearMap.summable_norm_inner_adjoint_apply_apply`. -/
+/-- *The trace of a product of Hilbert–Schmidt operators.* For Hilbert–Schmidt operators
+$`T : E \to F` and $`S : F \to E` and any Hilbert basis $`(e_j)` of {lean}`E`,
+$`\operatorname{Tr}(S T) = \sum_j \langle S^\dagger e_j, T e_j \rangle`. The sum converges
+absolutely by {forward}`ContinuousLinearMap.summable_norm_inner_adjoint_apply_apply`. -/
 theorem hasSum_inner_adjoint_apply_apply_trace_comp_left
     (hS : S ∈ ((hilbertSchmidt.{u, w, v} 𝕜).operatorGauge F E).finiteSubmodule)
     (hT : T ∈ ((hilbertSchmidt.{u, v, w} 𝕜).operatorGauge E F).finiteSubmodule)
@@ -259,7 +273,8 @@ theorem hasSum_inner_adjoint_apply_apply_trace_comp_left
     HasSum (fun j ↦ ⟪adjoint S (b j), T (b j)⟫_𝕜) (S ∘L T).trace := by
   simpa [adjoint_inner_left] using hasSum_inner_apply_trace b (comp_mem_traceClass hS hT)
 
-/-- The sum `∑ⱼ ⟪S† eⱼ, T eⱼ⟫` computing `Tr (S T)` converges absolutely. -/
+/-- The sum $`\sum_j \langle S^\dagger e_j, T e_j \rangle` computing $`\operatorname{Tr}(S(T))`
+converges absolutely. -/
 theorem summable_norm_inner_adjoint_apply_apply
     (hS : S ∈ ((hilbertSchmidt.{u, w, v} 𝕜).operatorGauge F E).finiteSubmodule)
     (hT : T ∈ ((hilbertSchmidt.{u, v, w} 𝕜).operatorGauge E F).finiteSubmodule)
@@ -270,8 +285,9 @@ theorem summable_norm_inner_adjoint_apply_apply
     ((mem_finiteSubmodule_hilbertSchmidt_iff _ b).1 hT)).of_nonneg_of_le
       (fun _ ↦ norm_nonneg _) fun _ ↦ norm_inner_le_norm _ _
 
-/-- **Cyclicity for Hilbert–Schmidt operators.** For Hilbert–Schmidt operators `T : E → F` and
-`S : F → E`, `Tr (S T) = Tr (T S)`. Neither factor need be trace class. -/
+/-- *Cyclicity for Hilbert–Schmidt operators.* For Hilbert–Schmidt operators $`T : E \to F` and
+$`S : F \to E`, $`\operatorname{Tr}(S(T)) = \operatorname{Tr}(T(S))`. Neither factor need be trace
+class. -/
 theorem trace_comp_comm_of_mem_hilbertSchmidt
     (hS : S ∈ ((hilbertSchmidt.{u, w, v} 𝕜).operatorGauge F E).finiteSubmodule)
     (hT : T ∈ ((hilbertSchmidt.{u, v, w} 𝕜).operatorGauge E F).finiteSubmodule) :
@@ -281,7 +297,7 @@ theorem trace_comp_comm_of_mem_hilbertSchmidt
   simpa [adjoint_inner_left] using hasSum_inner_apply_trace c (comp_mem_traceClass hT hS)
 
 /-- The trace of a product of Hilbert–Schmidt operators is bounded by the product of their
-Hilbert–Schmidt norms: `|Tr (S T)| ≤ ‖S‖_HS ‖T‖_HS`. -/
+Hilbert–Schmidt norms: $`|\operatorname{Tr}(S T)| \le \|S\|_{\mathrm{HS}} \|T\|_{\mathrm{HS}}`. -/
 theorem norm_trace_comp_le
     (hS : S ∈ ((hilbertSchmidt.{u, w, v} 𝕜).operatorGauge F E).finiteSubmodule)
     (hT : T ∈ ((hilbertSchmidt.{u, v, w} 𝕜).operatorGauge E F).finiteSubmodule) :
@@ -292,9 +308,10 @@ theorem norm_trace_comp_le
 
 variable {S T : E →L[𝕜] F}
 
-/-- **The Hilbert–Schmidt pairing as a trace.** For Hilbert–Schmidt operators `S, T : E → F` and
-any Hilbert basis `(eⱼ)` of `E`, `Tr (S† T) = ∑ⱼ ⟪S eⱼ, T eⱼ⟫`, and the sum converges absolutely
-(`ContinuousLinearMap.summable_norm_inner_apply_apply`). -/
+/-- *The Hilbert–Schmidt pairing as a trace.* For Hilbert–Schmidt operators $`S, T : E \to F` and
+any Hilbert basis $`(e_j)` of {lean}`E`,
+$`\operatorname{Tr}(S^\dagger T) = \sum_j \langle S e_j, T e_j \rangle`, and the sum converges
+absolutely ({forward}`ContinuousLinearMap.summable_norm_inner_apply_apply`). -/
 theorem hasSum_inner_apply_apply_trace_adjoint_comp
     (hS : S ∈ ((hilbertSchmidt.{u, v, w} 𝕜).operatorGauge E F).finiteSubmodule)
     (hT : T ∈ ((hilbertSchmidt.{u, v, w} 𝕜).operatorGauge E F).finiteSubmodule)
@@ -303,7 +320,8 @@ theorem hasSum_inner_apply_apply_trace_adjoint_comp
   simpa using
     hasSum_inner_adjoint_apply_apply_trace_comp_left (adjoint_mem_hilbertSchmidt hS) hT b
 
-/-- The sum `∑ⱼ ⟪S eⱼ, T eⱼ⟫` of the Hilbert–Schmidt pairing converges absolutely. -/
+/-- The sum $`\sum_j \langle S e_j, T e_j \rangle` of the Hilbert–Schmidt pairing converges
+absolutely. -/
 theorem summable_norm_inner_apply_apply
     (hS : S ∈ ((hilbertSchmidt.{u, v, w} 𝕜).operatorGauge E F).finiteSubmodule)
     (hT : T ∈ ((hilbertSchmidt.{u, v, w} 𝕜).operatorGauge E F).finiteSubmodule)
@@ -311,7 +329,7 @@ theorem summable_norm_inner_apply_apply
     Summable fun j ↦ ‖⟪S (b j), T (b j)⟫_𝕜‖ := by
   simpa using summable_norm_inner_adjoint_apply_apply (adjoint_mem_hilbertSchmidt hS) hT b
 
-/-- **The trace of `T† T`** is the squared Hilbert–Schmidt norm of `T`. -/
+/-- *The trace of $`T^\dagger T`* is the squared Hilbert–Schmidt norm of {lean}`T`. -/
 theorem trace_adjoint_comp_self
     (hT : T ∈ ((hilbertSchmidt.{u, v, w} 𝕜).operatorGauge E F).finiteSubmodule) :
     (adjoint T ∘L T).trace = ((T.hilbertSchmidtNorm ^ 2 : ℝ) : 𝕜) := by
@@ -322,14 +340,15 @@ theorem trace_adjoint_comp_self
 
 /-! ### The trace norm of a Gram operator -/
 
-/-- **The diagonal entries of a Gram operator**, truncated in `ℝ≥0∞`: the real part of
-`⟪x, A† A x⟫` is `‖A x‖²`. -/
+/-- *The diagonal entries of a Gram operator*, truncated in $`\mathbb{R}\ge0\infty`: the real part
+of $`\langle x, A^\dagger A x \rangle` is $`\|A x\|^2`. -/
 theorem ofReal_re_inner_adjoint_comp_self_apply (A : E →L[𝕜] F) (x : E) :
     ENNReal.ofReal (RCLike.re ⟪x, (adjoint A ∘L A) x⟫_𝕜) = ‖A x‖ₑ ^ 2 := by
   rw [← apply_norm_sq_eq_inner_adjoint_right, ENNReal.ofReal_pow (norm_nonneg _), ofReal_norm]
 
-/-- **The trace norm of a Gram operator** is the Hilbert–Schmidt energy: `‖A† A‖₁ = ‖A‖_HS²`, as
-an identity in `ℝ≥0∞` with no finiteness hypothesis. -/
+/-- *The trace norm of a Gram operator* is the Hilbert–Schmidt energy:
+$`\|A^\dagger A\|_1 = \|A\|_{\mathrm{HS}}^2`, as an identity in $`\mathbb{R}\ge0\infty` with no
+finiteness hypothesis. -/
 theorem nuclearENorm_adjoint_comp_self (A : E →L[𝕜] F) (b : HilbertBasis ι 𝕜 E) :
     (adjoint A ∘L A).nuclearENorm = A.hilbertSchmidtEnergy b := by
   obtain ⟨_, c, -⟩ := exists_hilbertBasis 𝕜 F

@@ -11,29 +11,32 @@ import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import TauCeti.Analysis.ODE.Gronwall.Integrable
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Propagator bounds from the symmetric part of the coefficient
 
-Let `N_P(t, s)` be the propagator of `x' = P(t) x` on a real inner product space
-(`TauCeti.propagator`). The norm bound `‖N_P(t, s)‖ ≤ exp |∫ ‖P‖|`
-(`TauCeti.norm_propagator_le`) sees the whole coefficient. Only the symmetric part of `P` changes
-lengths: along a solution `x`, `(‖x‖²)' = 2 ⟪x, P x⟫`. So if `|⟪v, P(u) v⟫| ≤ m(u) ‖v‖²` for every
-`v`, then
+Let $`N_P(t, s)` be the propagator of $`x' = P(t) x` on a real inner product space
+({name}`TauCeti.propagator`). The norm bound $`\|N_P(t, s)\| \le \exp \left|\int \|P\|\right|`
+({name}`TauCeti.norm_propagator_le`) sees the whole coefficient. Only the symmetric part of $`P`
+changes lengths: along a solution $`x`, $`(\|x\|^2)' = 2 \langle x, P x \rangle`. So if
+$`|\langle v, P(u) v \rangle| \le m(u) \|v\|^2` for every $`v`, then
 
-`exp (-|∫ₛᵗ m|) ‖v‖ ≤ ‖N_P(t, s) v‖ ≤ exp |∫ₛᵗ m| ‖v‖`
+$`\exp\left(-\left|\int_s^t m\right|\right) \|v\| \le \|N_P(t, s) v\| \le \exp \left|\int_s^t m\right| \|v\|`
 
-(`TauCeti.norm_propagator_apply_le_of_abs_inner_le`,
-`TauCeti.exp_neg_mul_norm_le_norm_propagator_apply_of_abs_inner_le`). A skew-adjoint part of
-`P`, for which `⟪v, P v⟫ = 0`, does not enter `m` at all.
+({forward}`TauCeti.norm_propagator_apply_le_of_abs_inner_le`,
+{forward}`TauCeti.exp_neg_mul_norm_le_norm_propagator_apply_of_abs_inner_le`). A skew-adjoint part
+of $`P`, for which $`\langle v, P v \rangle = 0`, does not enter $`m` at all.
 
 The proof applies Grönwall's inequality
-(`TauCeti.le_mul_exp_abs_integral_of_le_add_abs_integral_mul`) to `‖N_P(·, s) v‖²`, which is
-absolutely continuous with derivative `2 ⟪x, P x⟫` almost everywhere
-(`TauCeti.absolutelyContinuousOnInterval_norm_sq_propagator_apply_left`,
-`TauCeti.ae_deriv_norm_sq_propagator_apply_left`), by the fundamental theorem of calculus for
-absolutely continuous functions (`AbsolutelyContinuousOnInterval.integral_deriv_eq_sub`). The lower
-bound follows from the upper bound for `N_P(s, t)`, the inverse of `N_P(t, s)`.
+({name}`TauCeti.le_mul_exp_abs_integral_of_le_add_abs_integral_mul`) to $`\|N_P(\cdot, s) v\|^2`,
+which is absolutely continuous with derivative $`2 \langle x, P x \rangle` almost everywhere
+({forward}`TauCeti.absolutelyContinuousOnInterval_norm_sq_propagator_apply_left`,
+{forward}`TauCeti.ae_deriv_norm_sq_propagator_apply_left`), by the fundamental theorem of calculus
+for absolutely continuous functions ({name}`AbsolutelyContinuousOnInterval.integral_deriv_eq_sub`).
+The lower bound follows from the upper bound for $`N_P(s, t)`, the inverse of $`N_P(t, s)`.
 -/
 
 public section
@@ -48,15 +51,17 @@ variable {𝕜 : Type*} [RCLike 𝕜] {E : Type*} [NormedAddCommGroup E] [InnerP
   {P : ℝ → E →L[𝕜] E} {m : ℝ → ℝ} {s t : ℝ}
 
 omit [InnerProductSpace ℝ E] [IsScalarTower ℝ 𝕜 E] [CompleteSpace E] in
-/-- The `Icc` form of `uIcc s t` taken by the propagator API: `P` is integrable on
-`Icc (min s t) (max s t)`, which contains `s` and `t`. -/
+/-- The {name}`Icc` form of {lean}`uIcc s t` taken by the propagator API: {lean}`P` is integrable on
+{lean}`Icc (min s t) (max s t)`, which contains {lean}`s` and {lean}`t`. -/
 private theorem integrableOn_Icc_min_max_of_uIcc (hP : IntegrableOn P (uIcc s t)) :
     IntegrableOn P (Icc (min s t) (max s t)) ∧ s ∈ Icc (min s t) (max s t) ∧
       t ∈ Icc (min s t) (max s t) := by
   rw [Icc_min_max]
   exact ⟨hP, left_mem_uIcc, right_mem_uIcc⟩
 
-/-- Along a solution, `r ↦ ‖N_P(r, s) v‖²` is absolutely continuous between `s` and `t`. -/
+/-- Along a solution, $`r \mapsto \|N_P(r, s) v\|^2` is absolutely continuous between {lean}`s` and
+{lean}`t`.
+-/
 theorem absolutelyContinuousOnInterval_norm_sq_propagator_apply_left
     (hP : IntegrableOn P (uIcc s t)) (v : E) :
     AbsolutelyContinuousOnInterval (fun r ↦ ‖propagator P r s v‖ ^ 2) s t := by
@@ -70,8 +75,8 @@ theorem absolutelyContinuousOnInterval_norm_sq_propagator_apply_left
     lipschitzWith_one_norm.comp_absolutelyContinuousOnInterval hwac
   simpa only [sq] using hnac.fun_mul hnac
 
-/-- Along a solution, `(‖N_P(r, s) v‖²)' = 2 ⟪N_P(r, s) v, P(r) N_P(r, s) v⟫` for almost every `r`
-between `s` and `t`. -/
+/-- Along a solution, $`(\|N_P(r, s) v\|^2)' = 2 \langle N_P(r, s) v, P(r) N_P(r, s) v \rangle` for
+almost every $`r` between {lean}`s` and {lean}`t`. -/
 theorem ae_deriv_norm_sq_propagator_apply_left (hP : IntegrableOn P (uIcc s t)) (v : E) :
     ∀ᵐ r ∂volume.restrict (uIcc s t), deriv (fun r ↦ ‖propagator P r s v‖ ^ 2) r =
       2 * ⟪propagator P r s v, P r (propagator P r s v)⟫ := by
@@ -82,8 +87,9 @@ theorem ae_deriv_norm_sq_propagator_apply_left (hP : IntegrableOn P (uIcc s t)) 
   exact ((((ContinuousLinearMap.apply 𝕜 E v).restrictScalars ℝ).hasFDerivAt).comp_hasDerivAt
     r (hr hrIoo)).norm_sq.deriv
 
-/-- The integral inequality behind `TauCeti.norm_propagator_apply_le_of_abs_inner_le`:
-`‖N_P(r, s) v‖² ≤ ‖v‖² + |∫ₛʳ 2 m ‖N_P(·, s) v‖²|` for `r` between `s` and `t`. -/
+/-- The integral inequality behind {forward}`TauCeti.norm_propagator_apply_le_of_abs_inner_le`:
+$`\|N_P(r, s) v\|^2 \le \|v\|^2 + \left|\int_s^r 2 m \|N_P(\cdot, s) v\|^2\right|` for {lean}`r`
+between {lean}`s` and {lean}`t`. -/
 private theorem norm_sq_propagator_apply_le (hP : IntegrableOn P (uIcc s t))
     (hm : IntegrableOn m (uIcc s t))
     (hPm : ∀ᵐ u ∂volume.restrict (uIcc s t), ∀ v, |⟪v, P u v⟫| ≤ m u * ‖v‖ ^ 2) (v : E)
@@ -114,9 +120,9 @@ private theorem norm_sq_propagator_apply_le (hP : IntegrableOn P (uIcc s t))
   have : f r - f s ≤ |∫ u in s..r, deriv f u| := hFTC ▸ le_abs_self _
   linarith
 
-/-- **Upper bound from the symmetric part.** If `P` and `m` are integrable between `s` and `t`
-and `|⟪v, P(u) v⟫| ≤ m(u) ‖v‖²` for almost every `u` there and every `v`, then
-`‖N_P(t, s) v‖ ≤ exp |∫ₛᵗ m| ‖v‖`. -/
+/-- *Upper bound from the symmetric part.* If {lean}`P` and {lean}`m` are integrable between
+{lean}`s` and {lean}`t` and $`|\langle v, P(u) v \rangle| \le m(u) \|v\|^2` for almost every $`u`
+there and every {lean}`v`, then $`\|N_P(t, s) v\| \le \exp \left|\int_s^t m\right| \|v\|`. -/
 theorem norm_propagator_apply_le_of_abs_inner_le (hP : IntegrableOn P (uIcc s t))
     (hm : IntegrableOn m (uIcc s t))
     (hPm : ∀ᵐ u ∂volume.restrict (uIcc s t), ∀ v, |⟪v, P u v⟫| ≤ m u * ‖v‖ ^ 2) (v : E) :
@@ -144,10 +150,10 @@ theorem norm_propagator_apply_le_of_abs_inner_le (hP : IntegrableOn P (uIcc s t)
     ring
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 (h2 ▸ hg)
 
-/-- **Lower bound from the symmetric part.** Under the hypotheses of
-`TauCeti.norm_propagator_apply_le_of_abs_inner_le`, `‖v‖ ≤ exp |∫ₛᵗ m| ‖N_P(t, s) v‖`. This is
-the multiplicative form of the lower bound
-`TauCeti.exp_neg_mul_norm_le_norm_propagator_apply_of_abs_inner_le`. -/
+/-- *Lower bound from the symmetric part.* Under the hypotheses of
+{name}`TauCeti.norm_propagator_apply_le_of_abs_inner_le`,
+$`\|v\| \le \exp \left|\int_s^t m\right| \|N_P(t, s) v\|`. This is the multiplicative form of the
+lower bound {forward}`TauCeti.exp_neg_mul_norm_le_norm_propagator_apply_of_abs_inner_le`. -/
 theorem norm_le_exp_mul_norm_propagator_apply_of_abs_inner_le (hP : IntegrableOn P (uIcc s t))
     (hm : IntegrableOn m (uIcc s t))
     (hPm : ∀ᵐ u ∂volume.restrict (uIcc s t), ∀ v, |⟪v, P u v⟫| ≤ m u * ‖v‖ ^ 2) (v : E) :
@@ -159,9 +165,9 @@ theorem norm_le_exp_mul_norm_propagator_apply_of_abs_inner_le (hP : IntegrableOn
   have h := norm_propagator_apply_le_of_abs_inner_le hP hm hPm (propagator P t s v)
   rwa [hinv, intervalIntegral.integral_symm, abs_neg] at h
 
-/-- **Lower bound from the symmetric part.** Under the hypotheses of
-`TauCeti.norm_propagator_apply_le_of_abs_inner_le`,
-`exp (-|∫ₛᵗ m|) ‖v‖ ≤ ‖N_P(t, s) v‖`. -/
+/-- *Lower bound from the symmetric part.* Under the hypotheses of
+{name}`TauCeti.norm_propagator_apply_le_of_abs_inner_le`,
+$`\exp\left(-\left|\int_s^t m\right|\right) \|v\| \le \|N_P(t, s) v\|`. -/
 theorem exp_neg_mul_norm_le_norm_propagator_apply_of_abs_inner_le
     (hP : IntegrableOn P (uIcc s t)) (hm : IntegrableOn m (uIcc s t))
     (hPm : ∀ᵐ u ∂volume.restrict (uIcc s t), ∀ v, |⟪v, P u v⟫| ≤ m u * ‖v‖ ^ 2) (v : E) :

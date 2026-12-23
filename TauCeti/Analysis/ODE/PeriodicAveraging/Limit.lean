@@ -11,6 +11,8 @@ import TauCeti.Analysis.ODE.PeriodicAveraging.Primitive
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Topology.UniformSpace.UniformConvergence.Rate
 
+set_option doc.verso true
+
 /-!
 # Uniform convergence to the period mean
 
@@ -54,7 +56,7 @@ theorem _root_.Function.Periodic.exists_norm_integral_sub_smul_mean_le (hp : Fun
   rw [← he, ← dist_eq_norm]
   exact hC b a
 
-/-- The average on an interval of length `T` tends to the period mean as `T` tends
+/-- The average on an interval of length $`T` tends to the period mean as $`T` tends
 to infinity, uniformly in its starting point. If the function is not integrable
 on one period, both the mean and all sufficiently long averages are zero by convention. -/
 theorem _root_.Function.Periodic.tendstoUniformly_intervalAverage

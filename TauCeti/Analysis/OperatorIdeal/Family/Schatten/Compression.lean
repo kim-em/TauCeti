@@ -10,35 +10,38 @@ public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.StrongConvergen
 import TauCeti.Analysis.LocallyConvex.StrongOperatorTopology.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.Topology.Instances.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The compression bound for Schatten gauges
 
-Let `X : E → F` be a bounded operator between Hilbert spaces and let `T_i : E → F` converge
-strongly to `X` along a filter. Then for `1 ≤ p < ∞`
+Let $`X : E \to F` be a bounded operator between Hilbert spaces and let $`T_i : E \to F` converge
+strongly to $`X` along a filter. Then for $`1 \le p < \infty`
 
-  `‖X‖_p ≤ liminf_i ‖T_i‖_p`
+  $`\|X\|_p \le \liminf_i \|T_i\|_p`
 
-(`TauCeti.schattenGauge_le_liminf_schattenGauge_of_tendsto`). Each approximation number of `X` is
-at most the lower limit of those of the `T_i`
-(`TauCeti.singularValue_le_liminf_singularValue_of_tendsto`), and Fatou's lemma for the sums
-`Σ aₙ^p`, through their finite partial sums, gives the gauge bound.
+({forward}`TauCeti.schattenGauge_le_liminf_schattenGauge_of_tendsto`). Each approximation number of
+$`X` is at most the lower limit of those of the $`T_i`
+({name}`TauCeti.singularValue_le_liminf_singularValue_of_tendsto`), and Fatou's lemma for the sums
+$`\Sigma a_n^p`, through their finite partial sums, gives the gauge bound.
 
-The compression bound is the case `T_i = Q_i X P_i`, where `P_i` on `E` converges strongly to the
-identity and eventually uniformly bounded `Q_i` on `F` converge strongly to the identity, for
+The compression bound is the case $`T_i = Q_i X P_i`, where $`P_i` on $`E` converges strongly to the
+identity and eventually uniformly bounded $`Q_i` on $`F` converge strongly to the identity, for
 instance finite-rank orthogonal projections increasing to the identities
-(`TauCeti.schattenGauge_le_liminf_schattenGauge_comp_comp`).
+({forward}`TauCeti.schattenGauge_le_liminf_schattenGauge_comp_comp`).
 
-At `p = ∞` only the case `n = 0` survives: `‖X‖ ≤ liminf ‖T_i‖`
-(`ContinuousLinearMap.enorm_le_liminf_enorm_of_tendsto`). The extended gauge bound fails at
-`p = ∞` for every non-compact `X` when the `P_i` and `Q_i` are finite-rank orthogonal projections:
-the compressions have finite rank and, both factors being contractions, `‖Q_i X P_i‖_∞ ≤ ‖X‖`,
-while `‖X‖_∞ = ∞`.
+At $`p = \infty` only the case $`n = 0` survives: $`\|X\| \le \liminf \|T_i\|`
+({name}`ContinuousLinearMap.enorm_le_liminf_enorm_of_tendsto`). The extended gauge bound fails at
+$`p = \infty` for every non-compact $`X` when the $`P_i` and $`Q_i` are finite-rank orthogonal
+projections: the compressions have finite rank and, both factors being contractions,
+$`\|Q_i X P_i\|_{\infty} \le \|X\|`, while $`\|X\|_{\infty} = \infty`.
 
 ## References
 
-* B. Simon, *Trace Ideals and Their Applications*, second edition, AMS, 2005, Chapter 2.
-* I. C. Gohberg, M. G. Krein, *Introduction to the Theory of Linear Nonselfadjoint Operators*,
+* B. Simon, _Trace Ideals and Their Applications_, second edition, AMS, 2005, Chapter 2.
+* I. C. Gohberg, M. G. Krein, _Introduction to the Theory of Linear Nonselfadjoint Operators_,
   Translations of Mathematical Monographs 18, AMS, 1969, Chapter III.
 -/
 
@@ -56,8 +59,8 @@ variable {𝕜 : Type*} [RCLike 𝕜] {E F : Type*}
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
   {ι : Type*} {l : Filter ι}
 
-/-- **Fatou's property of Schatten gauges.** If `T_i` converges strongly to `X`, then for
-`1 ≤ p < ∞`, `‖X‖_p ≤ liminf_i ‖T_i‖_p`. -/
+/-- *Fatou's property of Schatten gauges.* If $`T_i` converges strongly to {lean}`X`, then for
+$`1 \le p < \infty`, $`\|X\|_p \le \liminf_i \|T_i\|_p`. -/
 theorem schattenGauge_le_liminf_schattenGauge_of_tendsto (p : ℝ≥0∞) [Fact (1 ≤ p)]
     (hp' : p ≠ ∞) {T : ι → E →L[𝕜] F} {X : E →L[𝕜] F}
     (hT : ∀ x, Tendsto (fun i ↦ T i x) l (𝓝 (X x))) :
@@ -84,10 +87,10 @@ theorem schattenGauge_le_liminf_schattenGauge_of_tendsto (p : ℝ≥0∞) [Fact 
   rw [← ENNReal.liminf_rpow _ (one_div_nonneg.2 hq.le)]
   exact ENNReal.rpow_le_rpow hsum (one_div_nonneg.2 hq.le)
 
-/-- **The compression bound.** If `P_i` on `E` converges strongly to the identity and eventually
-uniformly bounded `Q_i` on `F` converge strongly to the identity, for instance finite-rank
-orthogonal projections increasing strongly to the identities, then for `1 ≤ p < ∞` and every
-bounded `X`, `‖X‖_p ≤ liminf_i ‖Q_i X P_i‖_p`. -/
+/-- *The compression bound.* If $`P_i` on {lean}`E` converges strongly to the identity and
+eventually uniformly bounded $`Q_i` on {lean}`F` converge strongly to the identity, for instance
+finite-rank orthogonal projections increasing strongly to the identities, then for
+$`1 \le p < \infty` and every bounded {lean}`X`, $`\|X\|_p \le \liminf_i \|Q_i X P_i\|_p`. -/
 theorem schattenGauge_le_liminf_schattenGauge_comp_comp (p : ℝ≥0∞) [Fact (1 ≤ p)]
     (hp' : p ≠ ∞) {P : ι → E →L[𝕜] E} {Q : ι → F →L[𝕜] F} {C : ℝ} (hQ : ∀ᶠ i in l, ‖Q i‖ ≤ C)
     (hQt : ∀ y, Tendsto (fun i ↦ Q i y) l (𝓝 y)) (hPt : ∀ x, Tendsto (fun i ↦ P i x) l (𝓝 x))

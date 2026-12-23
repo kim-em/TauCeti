@@ -9,90 +9,103 @@ public import TauCeti.Analysis.PDE.EnergyForm.ChangeOfVariables
 public import TauCeti.Analysis.Sobolev.W1p.HyperplaneReflection
 import TauCeti.Data.Set.Function
 import TauCeti.MeasureTheory.Measure.Haar.InnerProductSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Odd reflection of weak solutions across a flat boundary
 
-Let `H = {x | c₀ < ⟪x, ν⟫}` be an open half-space in `ℝⁿ`, `ν ≠ 0`, let `ρ` be the reflection
-`TauCeti.hyperplaneReflection ν c₀` in its boundary hyperplane, with linear part `R`, and let `U`
-be an open set with `ρ U ⊆ U`, such as a ball centred on the hyperplane. Let `u ∈ H¹(U)` vanish
-on `U ∖ H` and let its restriction to `U ∩ H` be a weak solution of the divergence-form equation
+Let $`H = \{x \mid c_0 < \langle x, \nu\rangle\}` be an open half-space in $`\mathbb{R}^n`,
+$`\nu \ne 0`, let $`\rho` be the reflection {name}`TauCeti.hyperplaneReflection` ν c₀ in its
+boundary hyperplane, with linear part $`R`, and let $`U` be an open set with $`\rho U \subseteq U`,
+such as a ball centred on the hyperplane. Let $`u \in H^1(U)` vanish on $`U \setminus H` and let its
+restriction to $`U \cap H` be a weak solution of the divergence-form equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = ℓ` in `U ∩ H`,
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = \ell` in $`U \cap H`,
 
-tested against `H¹₀(U ∩ H)`, for a bounded linear functional `ℓ` on `H¹₀(U ∩ H)`. So `u` has zero
-boundary values on the flat part `U ∩ ∂H` of the boundary of `U ∩ H`. If the reflected
-coefficients `a'`, `b'`, `c'` below are essentially bounded on `U`, then the **odd reflection**
-`w = u - u ∘ ρ`, which agrees with `u` on `U ∩ H` and with `-u ∘ ρ` on the other side, is a weak
-solution on all of `U` of the reflected equation
+tested against $`H^1_0(U \cap H)`, for a bounded linear functional $`\mathcal{l}` on
+$`H^1_0(U \cap H)`. So $`u` has zero boundary values on the flat part $`U \cap \partial H` of the
+boundary of $`U \cap H`. If the reflected coefficients $`a'`, $`b'`, $`c'` below are essentially
+bounded on $`U`, then the *odd reflection* $`w = u - u \circ \rho`, which agrees with $`u` on
+$`U \cap H` and with $`-u \circ \rho` on the other side, is a weak solution on all of $`U` of the
+reflected equation
 
-`-∂ᵢ(a'ⁱʲ ∂ⱼw) + b'ⁱ ∂ᵢw + c' w = ℓ'` in `U`
-(`TauCeti.PDE.energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL`).
+$`-\partial_i(a'^{ij} \partial_j w) + b'^i \partial_i w + c' w = \ell'` in $`U`
+({forward}`TauCeti.PDE.energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL`).
 
-The reflected coefficients agree with `a`, `b`, `c` on the closed half-space `{c₀ ≤ ⟪x, ν⟫}` and
-are their pullbacks under `ρ` on the other side: `a'(x) = R a(ρ x) R`, `b'(x) = R b(ρ x)` and
-`c'(x) = c(ρ x)` there (`TauCeti.PDE.reflectPrincipal`, `TauCeti.PDE.reflectDrift`,
-`TauCeti.PDE.reflectDensity`). The reflected functional is
-`ℓ'(φ) = ℓ((φ - φ ∘ ρ)|_{U ∩ H})`, bounded on `H¹₀(U)` because the restriction of `φ - φ ∘ ρ`
-has zero boundary values (`TauCeti.W1p0.restrictSubCompHyperplaneReflectionL`).
+The reflected coefficients agree with $`a`, $`b`, $`c` on the closed half-space
+$`\{c_0 \le \langle x, \nu\rangle\}` and are their pullbacks under $`\rho` on the other side:
+$`a'(x) = R a(\rho x) R`, $`b'(x) = R b(\rho x)` and $`c'(x) = c(\rho x)` there
+({forward}`TauCeti.PDE.reflectPrincipal`, {forward}`TauCeti.PDE.reflectDrift`,
+{forward}`TauCeti.PDE.reflectDensity`). The reflected functional is
+$`\mathcal{l}'(\varphi) = \mathcal{l}((\varphi - \varphi \circ \rho)|_{U \cap H})`, bounded on
+$`H^1_0(U)` because the restriction of $`\varphi - \varphi \circ \rho` has zero boundary values
+({name}`TauCeti.W1p0.restrictSubCompHyperplaneReflectionL`).
 
-Measurable coefficients are allowed: no regularity of `a` is needed, and `a'` is uniformly
-elliptic with the same constants as `a` (`TauCeti.PDE.UniformlyEllipticOn.reflectPrincipal`),
-provided `a` is uniformly elliptic on the closed half-space.
-This is the reflection that turns interior estimates for weak solutions with merely measurable
-coefficients, such as De Giorgi's Hölder estimate, into estimates up to a flat boundary on which
-the solution vanishes.
+Measurable coefficients are allowed: no regularity of $`a` is needed, and $`a'` is uniformly
+elliptic with the same constants as $`a`
+({forward}`TauCeti.PDE.UniformlyEllipticOn.reflectPrincipal`), provided $`a` is uniformly elliptic
+on the closed half-space. This is the reflection that turns interior estimates for weak solutions
+with merely measurable coefficients, such as De Giorgi's Hölder estimate, into estimates up to a
+flat boundary on which the solution vanishes.
 
 ## The argument
 
-Write `Q` for the energy form on `U` with the reflected coefficients. Off the hyperplane the
-reflected coefficients are invariant under the change of variables `ρ`
-(`TauCeti.PDE.energyIntegrand_pullback_reflectPrincipal`), so the change of variables formula for
-the energy form (`TauCeti.PDE.energyFormH1_compL`) gives `Q (u ∘ ρ, φ) = Q (u, φ ∘ ρ)`. Hence
-`Q (w, φ) = Q (u, φ - φ ∘ ρ)`. Since `u` and its gradient vanish almost everywhere off `H`, and
-the reflected coefficients are `a`, `b`, `c` on `H`, this is the energy form on `U ∩ H` of `u` and
-the restriction of `φ - φ ∘ ρ`, which lies in `H¹₀(U ∩ H)`; so it equals
-`ℓ ((φ - φ ∘ ρ)|_{U ∩ H})`.
+Write $`Q` for the energy form on $`U` with the reflected coefficients. Off the hyperplane the
+reflected coefficients are invariant under the change of variables $`\rho`
+({forward}`TauCeti.PDE.energyIntegrand_pullback_reflectPrincipal`), so the change of variables
+formula for the energy form ({name}`TauCeti.PDE.energyFormH1_compL`) gives
+$`Q (u \circ \rho, \varphi) = Q (u, \varphi \circ \rho)`. Hence
+$`Q (w, \varphi) = Q (u, \varphi - \varphi \circ \rho)`. Since $`u` and its gradient vanish almost
+everywhere off $`H`, and the reflected coefficients are $`a`, $`b`, $`c` on $`H`, this is the energy
+form on $`U \cap H` of $`u` and the restriction of $`\varphi - \varphi \circ \rho`, which lies in
+$`H^1_0(U \cap H)`; so it equals $`\mathcal{l} ((\varphi - \varphi \circ \rho)|_{U \cap H})`.
 
 ## Main declarations
 
-* `TauCeti.PDE.reflectPrincipal`, `TauCeti.PDE.reflectDrift`, `TauCeti.PDE.reflectDensity`: the
-  reflected coefficients.
-* `TauCeti.PDE.energyIntegrand_pullback_reflectPrincipal`: off the hyperplane, the reflected
-  coefficients are invariant under the change of variables `ρ`.
-* `TauCeti.PDE.energyIntegrand_reflectPrincipal_zero_zero`: a principal coefficient that is
+* {forward}`TauCeti.PDE.reflectPrincipal`, {forward}`TauCeti.PDE.reflectDrift`,
+  {forward}`TauCeti.PDE.reflectDensity`: the reflected coefficients.
+* {forward}`TauCeti.PDE.energyIntegrand_pullback_reflectPrincipal`: off the hyperplane, the
+  reflected coefficients are invariant under the change of variables $`\rho`.
+* {forward}`TauCeti.PDE.energyIntegrand_reflectPrincipal_zero_zero`: a principal coefficient that is
   already invariant under the reflection is unchanged by it.
-* `TauCeti.PDE.matrixBilinearForm_reflectPrincipal_of_lt`: below the hyperplane, the reflected
-  principal coefficient is `a'(x) = R a(ρ x) R`.
-* `TauCeti.PDE.norm_matrixBilinearForm_reflectPrincipal_sub_le`: the reflected principal
-  coefficient stays within `δ` of a reflection-invariant constant matrix `A` when `a` does, and
-  `TauCeti.PDE.norm_matrixBilinearForm_reflectPrincipal_le`: it keeps the bound `Λ` of `a`.
-* `TauCeti.PDE.energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL`: the odd reflection
-  of a weak solution vanishing on the flat boundary is a weak solution of the reflected equation.
-* `TauCeti.PDE.energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL_eq_setIntegral`: the
-  same for a right-hand side `f ∈ L²(U ∩ H)`, which is reflected oddly, and
-  `TauCeti.PDE.energyFormH1_sub_compHyperplaneReflectionL_eq_setIntegral`: for a principal
+* {forward}`TauCeti.PDE.matrixBilinearForm_reflectPrincipal_of_lt`: below the hyperplane, the
+  reflected principal coefficient is $`a'(x) = R a(\rho x) R`.
+* {forward}`TauCeti.PDE.norm_matrixBilinearForm_reflectPrincipal_sub_le`: the reflected principal
+  coefficient stays within $`\delta` of a reflection-invariant constant matrix $`A` when $`a` does,
+  and {forward}`TauCeti.PDE.norm_matrixBilinearForm_reflectPrincipal_le`: it keeps the bound
+  $`\Lambda` of $`a`.
+* {forward}`TauCeti.PDE.energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL`: the odd
+  reflection of a weak solution vanishing on the flat boundary is a weak solution of the reflected
+  equation.
+* {forward}`TauCeti.PDE.energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL_eq_setIntegral`:
+  the same for a right-hand side $`f \in L^2(U \cap H)`, which is reflected oddly, and
+  {forward}`TauCeti.PDE.energyFormH1_sub_compHyperplaneReflectionL_eq_setIntegral`: for a principal
   coefficient invariant under the reflection, the reflected equation is the original one.
-* `energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL_eq_setIntegral_sub_setIntegral`
-  (in `TauCeti.PDE`): the same for a right-hand side `f + ∂ᵢFⁱ` with `f, F ∈ L²(U ∩ H)`; the field
-  `F` is reflected to `F` on `H` and to `-R F(ρ x)` on the other side.
-* `TauCeti.PDE.UniformlyEllipticOn.reflectPrincipal`: the reflected principal coefficient is
-  uniformly elliptic and bounded with the constants of `a`, and
-  `TauCeti.PDE.norm_reflectDrift_le` and `TauCeti.PDE.norm_reflectDensity_le`: the reflected
-  lower-order coefficients keep the bounds of `b` and `c`, and `TauCeti.PDE.reflectDensity_nonneg`:
-  the reflected zeroth-order coefficient keeps the sign of `c`.
-* `TauCeti.PDE.memLp_energyIntegrand_reflectPrincipal`: the reflected coefficients are essentially
-  bounded, as the reflected weak formulation requires.
-* `TauCeti.PDE.reflectPrincipal_one`: the reflected Laplacian is the Laplacian.
-* `TauCeti.PDE.abs_energyFormH1_sub_compHyperplaneReflectionL_le`: if `u` vanishes off `H` and
-  solves `-Δu = -div F` on `U ∩ H`, the Dirichlet form of its odd reflection against `φ ∈ H¹₀(U)`
-  is at most `2 ‖F‖_{L²(U ∩ H)} ‖∇φ‖_{L²(U)}`.
+* {forward (full := TauCeti.PDE.energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL_eq_setIntegral_sub_setIntegral)}`energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL_eq_setIntegral_sub_setIntegral`
+  (in the namespace TauCeti.PDE): the same for a right-hand side $`f + \partial_i F^i` with
+  $`f, F \in L^2(U \cap H)`; the field $`F` is reflected to $`F` on $`H` and to $`-R F(\rho x)` on
+  the other side.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.reflectPrincipal`: the reflected principal coefficient
+  is uniformly elliptic and bounded with the constants of $`a`, and
+  {forward}`TauCeti.PDE.norm_reflectDrift_le` and {forward}`TauCeti.PDE.norm_reflectDensity_le`: the
+  reflected lower-order coefficients keep the bounds of $`b` and $`c`, and
+  {forward}`TauCeti.PDE.reflectDensity_nonneg`: the reflected zeroth-order coefficient keeps the
+  sign of $`c`.
+* {forward}`TauCeti.PDE.memLp_energyIntegrand_reflectPrincipal`: the reflected coefficients are
+  essentially bounded, as the reflected weak formulation requires.
+* {forward}`TauCeti.PDE.reflectPrincipal_one`: the reflected Laplacian is the Laplacian.
+* {forward}`TauCeti.PDE.abs_energyFormH1_sub_compHyperplaneReflectionL_le`: if $`u` vanishes off
+  $`H` and solves $`-\Delta u = -\operatorname{div} F` on $`U \cap H`, the Dirichlet form of its odd
+  reflection against $`\varphi \in H^1_0(U)` is at most
+  $`2 \|F\|_{L^2(U \cap H)} \|\nabla\varphi\|_{L^2(U)}`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.29 and its proof (Hölder estimates up to the boundary for weak solutions).
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Lemma 9.2 (reflection across a hyperplane).
 -/
 
@@ -112,23 +125,24 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 section Coefficients
 
-/-- The **reflected principal coefficient** across the hyperplane `{x | ⟪x, ν⟫ = c₀}`: equal to
-`a` on the closed half-space `{x | c₀ ≤ ⟪x, ν⟫}` and to its pullback `R a(ρ x) R` under the
-reflection `ρ` on the open half-space `{x | ⟪x, ν⟫ < c₀}`, where `R` is the linear part of `ρ`. -/
+/-- The *reflected principal coefficient* across the hyperplane {lean}`{x | ⟪x, ν⟫_ℝ = c₀}`: equal
+to {lean}`a` on the closed half-space {lean}`{x | c₀ ≤ ⟪x, ν⟫_ℝ}` and to its pullback
+$`R a(\rho x) R` under the reflection $`\rho` on the open half-space {lean}`{x | ⟪x, ν⟫_ℝ < c₀}`,
+where $`R` is the linear part of $`\rho`. -/
 def reflectPrincipal (ν : EuclideanSpace ℝ ι) (c₀ : ℝ) (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ) :
     EuclideanSpace ℝ ι → Matrix ι ι ℝ :=
   {x | ⟪x, ν⟫_ℝ < c₀}.piecewise (pullbackPrincipal (hyperplaneReflection ν c₀) a) a
 
-/-- The **reflected drift** across the hyperplane `{x | ⟪x, ν⟫ = c₀}`: equal to `b` on the
-closed half-space `{x | c₀ ≤ ⟪x, ν⟫}` and to its pullback `R b(ρ x)` under the reflection `ρ` on
-the open half-space `{x | ⟪x, ν⟫ < c₀}`. -/
+/-- The *reflected drift* across the hyperplane {lean}`{x | ⟪x, ν⟫_ℝ = c₀}`: equal to {lean}`b` on
+the closed half-space {lean}`{x | c₀ ≤ ⟪x, ν⟫_ℝ}` and to its pullback $`R b(\rho x)` under the
+reflection $`\rho` on the open half-space {lean}`{x | ⟪x, ν⟫_ℝ < c₀}`. -/
 def reflectDrift (ν : EuclideanSpace ℝ ι) (c₀ : ℝ)
     (b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι :=
   {x | ⟪x, ν⟫_ℝ < c₀}.piecewise (pullbackDrift (hyperplaneReflection ν c₀) b) b
 
-/-- The **reflected zeroth-order coefficient** across the hyperplane `{x | ⟪x, ν⟫ = c₀}`: equal
-to `c` on the closed half-space `{x | c₀ ≤ ⟪x, ν⟫}` and to `c ∘ ρ` on the open half-space
-`{x | ⟪x, ν⟫ < c₀}`, where `ρ` is the reflection. -/
+/-- The *reflected zeroth-order coefficient* across the hyperplane {lean}`{x | ⟪x, ν⟫_ℝ = c₀}`:
+equal to {lean}`c` on the closed half-space {lean}`{x | c₀ ≤ ⟪x, ν⟫_ℝ}` and to $`c \circ \rho` on
+the open half-space {lean}`{x | ⟪x, ν⟫_ℝ < c₀}`, where $`\rho` is the reflection. -/
 def reflectDensity (ν : EuclideanSpace ℝ ι) (c₀ : ℝ) (c : EuclideanSpace ℝ ι → ℝ) :
     EuclideanSpace ℝ ι → ℝ :=
   {x | ⟪x, ν⟫_ℝ < c₀}.piecewise (pullbackDensity (hyperplaneReflection ν c₀) c) c
@@ -157,8 +171,8 @@ theorem reflectDensity_of_lt (hx : ⟪x, ν⟫_ℝ < c₀) :
   piecewise_eq_of_mem _ _ _ hx
 
 omit [DecidableEq ι] in
-/-- Below the hyperplane, the reflected zeroth-order coefficient is `c ∘ ρ`: the reflection has
-Jacobian determinant of absolute value one. -/
+/-- Below the hyperplane, the reflected zeroth-order coefficient is $`c \circ \rho`: the reflection
+has Jacobian determinant of absolute value one. -/
 theorem reflectDensity_eq_comp_of_lt (hx : ⟪x, ν⟫_ℝ < c₀) :
     reflectDensity ν c₀ c x = c (hyperplaneReflection ν c₀ x) := by
   rw [reflectDensity_of_lt hx, pullbackDensity_apply, abs_det_fderiv_hyperplaneReflection,
@@ -168,8 +182,9 @@ omit [DecidableEq ι] in
 theorem reflectDensity_of_le (hx : c₀ ≤ ⟪x, ν⟫_ℝ) : reflectDensity ν c₀ c x = c x :=
   piecewise_eq_of_notMem _ _ _ (not_lt.2 hx)
 
-/-- The energy integrand of the coefficients pulled back by the hyperplane reflection `ρ` is the
-energy integrand at `ρ x`, with the gradient slots reflected by the linear part `R` of `ρ`. -/
+/-- The energy integrand of the coefficients pulled back by the hyperplane reflection $`\rho` is the
+energy integrand at $`\rho x`, with the gradient slots reflected by the linear part $`R` of $`\rho`.
+-/
 theorem energyIntegrand_pullback_hyperplaneReflection (W W' : ℝ × EuclideanSpace ℝ ι) :
     energyIntegrand (pullbackPrincipal (hyperplaneReflection ν c₀) a x)
         (pullbackDrift (hyperplaneReflection ν c₀) b x)
@@ -184,9 +199,9 @@ theorem energyIntegrand_pullback_hyperplaneReflection (W W' : ℝ × EuclideanSp
   simpa only [fderiv_hyperplaneReflection, (Submodule.isSelfAdjoint_reflection _).adjoint_eq,
     LinearIsometryEquiv.coe_coe'', Submodule.reflection_reflection, Prod.mk.eta] using h
 
-/-- **The reflected coefficients are invariant under the reflection.** Off the hyperplane
-`{x | ⟪x, ν⟫ = c₀}`, pulling the reflected coefficients back by the reflection `ρ` does not change
-their energy integrand. -/
+/-- *The reflected coefficients are invariant under the reflection.* Off the hyperplane
+{lean}`{x | ⟪x, ν⟫_ℝ = c₀}`, pulling the reflected coefficients back by the reflection $`\rho` does
+not change their energy integrand. -/
 theorem energyIntegrand_pullback_reflectPrincipal (hν : ν ≠ 0) (hx : ⟪x, ν⟫_ℝ ≠ c₀) :
     energyIntegrand (pullbackPrincipal (hyperplaneReflection ν c₀) (reflectPrincipal ν c₀ a) x)
         (pullbackDrift (hyperplaneReflection ν c₀) (reflectDrift ν c₀ b) x)
@@ -214,10 +229,10 @@ theorem energyIntegrand_pullback_reflectPrincipal (hν : ν ≠ 0) (hx : ⟪x, �
       Submodule.reflection_reflection, reflectPrincipal_of_le hgt.le, reflectDrift_of_le hgt.le,
       reflectDensity_of_le hgt.le]
 
-/-- **Reflection-invariant principal coefficients are their own reflection.** If the bilinear
-form of `a (ρ x)` on reflected vectors is that of `a x`, that is `a (ρ x) = R a(x) R` with `R` the
-linear part of the reflection `ρ`, then the reflected principal coefficient has the energy
-integrand of `a` at `x`, in the absence of lower-order terms. -/
+/-- *Reflection-invariant principal coefficients are their own reflection.* If the bilinear form of
+$`a(\rho x)` on reflected vectors is that of {lean}`a x`, that is $`a(\rho x) = R a(x) R` with $`R`
+the linear part of the reflection $`\rho`, then the reflected principal coefficient has the energy
+integrand of {lean}`a` at {lean}`x`, in the absence of lower-order terms. -/
 theorem energyIntegrand_reflectPrincipal_zero_zero
     (ha : ∀ η ξ, matrixBilinearForm (a (hyperplaneReflection ν c₀ x)) ((ℝ ∙ ν)ᗮ.reflection η)
       ((ℝ ∙ ν)ᗮ.reflection ξ) = matrixBilinearForm (a x) η ξ) :
@@ -233,9 +248,9 @@ theorem energyIntegrand_reflectPrincipal_zero_zero
     simp [driftForm_apply, massForm_apply]
   · rw [reflectPrincipal_of_le (not_lt.1 hx)]
 
-/-- Below the hyperplane, the bilinear form of the reflected principal coefficient is that of `a`
-at the reflected point `ρ x`, evaluated on vectors reflected by the linear part `R` of `ρ`:
-`a'(x) = R a(ρ x) R`. -/
+/-- Below the hyperplane, the bilinear form of the reflected principal coefficient is that of
+{lean}`a` at the reflected point $`\rho x`, evaluated on vectors reflected by the linear part $`R`
+of $`\rho`: $`a'(x) = R a(\rho x) R`. -/
 theorem matrixBilinearForm_reflectPrincipal_of_lt (hx : ⟪x, ν⟫_ℝ < c₀) (η ξ : EuclideanSpace ℝ ι) :
     matrixBilinearForm (reflectPrincipal ν c₀ a x) η ξ =
       matrixBilinearForm (a (hyperplaneReflection ν c₀ x)) ((ℝ ∙ ν)ᗮ.reflection η)
@@ -249,11 +264,11 @@ theorem matrixBilinearForm_reflectPrincipal_of_lt (hx : ⟪x, ν⟫_ℝ < c₀) 
     (Submodule.isSelfAdjoint_reflection _).adjoint_eq, ContinuousLinearMap.bilinearComp_apply,
     LinearIsometryEquiv.coe_coe'']
 
-/-- **The reflected coefficient stays close to a reflection-invariant matrix.** Let `A` be a
-constant matrix invariant under the reflection, `A = R A R` with `R` the linear part of `ρ`. If
-the bilinear form of `a` is within `δ` of that of `A`, in operator norm, at every point of the
-closed half-space `{x | c₀ ≤ ⟪x, ν⟫}`, then so is that of the reflected coefficient at every
-point. -/
+/-- *The reflected coefficient stays close to a reflection-invariant matrix.* Let {lean}`A` be a
+constant matrix invariant under the reflection, $`A = R A R` with $`R` the linear part of $`\rho`.
+If the bilinear form of {lean}`a` is within {lean}`δ` of that of {lean}`A`, in operator norm, at
+every point of the closed half-space {lean}`{x | c₀ ≤ ⟪x, ν⟫_ℝ}`, then so is that of the reflected
+coefficient at every point. -/
 theorem norm_matrixBilinearForm_reflectPrincipal_sub_le (hν : ν ≠ 0) {A : Matrix ι ι ℝ}
     (hA : ∀ η ξ, matrixBilinearForm A ((ℝ ∙ ν)ᗮ.reflection η) ((ℝ ∙ ν)ᗮ.reflection ξ) =
       matrixBilinearForm A η ξ) {δ : ℝ}
@@ -283,9 +298,9 @@ theorem norm_matrixBilinearForm_reflectPrincipal_sub_le (hν : ν ≠ 0) {A : Ma
       rw [LinearIsometryEquiv.norm_map, LinearIsometryEquiv.norm_map]
       gcongr
 
-/-- **The reflected coefficient keeps the bound of `a`.** If the bilinear form of `a` has operator
-norm at most `Λ` at every point of the closed half-space `{x | c₀ ≤ ⟪x, ν⟫}`, then so has that of
-the reflected coefficient at every point. -/
+/-- *The reflected coefficient keeps the bound of {lean}`a`.* If the bilinear form of {lean}`a` has
+operator norm at most $`\Lambda` at every point of the closed half-space
+{lean}`{x | c₀ ≤ ⟪x, ν⟫_ℝ}`, then so has that of the reflected coefficient at every point. -/
 theorem norm_matrixBilinearForm_reflectPrincipal_le (hν : ν ≠ 0) {Lam : ℝ}
     (ha : ∀ y, c₀ ≤ ⟪y, ν⟫_ℝ → ‖matrixBilinearForm (a y)‖ ≤ Lam) (x : EuclideanSpace ℝ ι) :
     ‖matrixBilinearForm (reflectPrincipal ν c₀ a x)‖ ≤ Lam := by
@@ -313,10 +328,10 @@ theorem reflectDensity_zero : reflectDensity ν c₀ (0 : EuclideanSpace ℝ ι 
   · simp [reflectDensity_of_lt hx]
   · exact reflectDensity_of_le (not_lt.1 hx)
 
-/-- **The Laplacian is its own reflection.** The reflected principal coefficient of the Laplacian
-`-Δ` (`a = 1`) is the identity matrix: below the hyperplane it is `R R = 1`, where `R` is the
-linear part of the reflection. The reflected lower-order coefficients of `-Δ` vanish
-(`TauCeti.PDE.reflectDrift_zero` and `TauCeti.PDE.reflectDensity_zero`). -/
+/-- *The Laplacian is its own reflection.* The reflected principal coefficient of the Laplacian
+$`-\Delta` ($`a = 1`) is the identity matrix: below the hyperplane it is $`R R = 1`, where $`R` is
+the linear part of the reflection. The reflected lower-order coefficients of $`-\Delta` vanish
+({name}`TauCeti.PDE.reflectDrift_zero` and {name}`TauCeti.PDE.reflectDensity_zero`). -/
 @[simp]
 theorem reflectPrincipal_one :
     reflectPrincipal ν c₀ (fun _ => (1 : Matrix ι ι ℝ)) = fun _ => 1 := by
@@ -337,10 +352,12 @@ theorem reflectPrincipal_one :
       eq_comm] using h
   · exact reflectPrincipal_of_le (not_lt.1 hx)
 
-/-- **The reflected principal coefficient is uniformly elliptic** with the constants of `a`: if
-`a` is uniformly elliptic and bounded with constants `λ, Λ` on the part of a set `s` in the closed
-half-space `{x | c₀ ≤ ⟪x, ν⟫}`, and the reflection maps `s` into itself, then the reflected
-coefficient is uniformly elliptic and bounded with the same constants on all of `s`. -/
+/-- *The reflected principal coefficient is uniformly elliptic* with the constants of {lean}`a`: if
+{lean}`a` is uniformly elliptic and bounded with constants $`\lambda, \Lambda` on the part of a set
+{lean}`s` in the closed half-space {lean}`{x | c₀ ≤ ⟪x, ν⟫_ℝ}`, and the reflection maps {lean}`s`
+into itself, then the reflected coefficient is uniformly elliptic and bounded with the same
+constants on all of {lean}`s`.
+-/
 theorem UniformlyEllipticOn.reflectPrincipal [Nonempty ι] (hν : ν ≠ 0)
     {s : Set (EuclideanSpace ℝ ι)} {lam Lam : ℝ}
     (ha : UniformlyEllipticOn {x | x ∈ s ∧ c₀ ≤ ⟪x, ν⟫_ℝ} a lam Lam)
@@ -364,9 +381,10 @@ theorem UniformlyEllipticOn.reflectPrincipal [Nonempty ι] (hν : ν ≠ 0)
   rw [reflectPrincipal_of_lt hlt]
   exact (uniformlyEllipticOn_iff.1 hpb).2.2 rfl
 
-/-- **The reflected drift keeps the bound of `b`**: if `‖b‖ ≤ β` on the part of a set `s` in the
-closed half-space `{x | c₀ ≤ ⟪x, ν⟫}`, and the reflection maps `s` into itself, then the
-reflected drift satisfies `‖b'‖ ≤ β` on all of `s`, since the reflection is an isometry. -/
+/-- *The reflected drift keeps the bound of {lean}`b`*: if $`\|b\| \le \beta` on the part of a set
+{lean}`s` in the closed half-space {lean}`{x | c₀ ≤ ⟪x, ν⟫_ℝ}`, and the reflection maps {lean}`s`
+into itself, then the reflected drift satisfies $`\|b'\| \le \beta` on all of {lean}`s`, since the
+reflection is an isometry. -/
 theorem norm_reflectDrift_le (hν : ν ≠ 0) {s : Set (EuclideanSpace ℝ ι)} {beta : ℝ}
     (hb : ∀ x ∈ {x | x ∈ s ∧ c₀ ≤ ⟪x, ν⟫_ℝ}, ‖b x‖ ≤ beta)
     (hs : MapsTo (hyperplaneReflection ν c₀) s s) {x : EuclideanSpace ℝ ι} (hx : x ∈ s) :
@@ -388,9 +406,10 @@ theorem norm_reflectDrift_le (hν : ν ≠ 0) {s : Set (EuclideanSpace ℝ ι)} 
   exact hb _ ⟨hs hx, by rw [inner_hyperplaneReflection hν]; linarith⟩
 
 omit [DecidableEq ι] in
-/-- **The reflected zeroth-order coefficient keeps the bound of `c`**: if `‖c‖ ≤ γ` on the part
-of a set `s` in the closed half-space `{x | c₀ ≤ ⟪x, ν⟫}`, and the reflection maps `s` into
-itself, then the reflected coefficient satisfies `‖c'‖ ≤ γ` on all of `s`. -/
+/-- *The reflected zeroth-order coefficient keeps the bound of {lean}`c`*: if $`\|c\| \le \gamma` on
+the part of a set {lean}`s` in the closed half-space {lean}`{x | c₀ ≤ ⟪x, ν⟫_ℝ}`, and the reflection
+maps {lean}`s` into itself, then the reflected coefficient satisfies $`\|c'\| \le \gamma` on all of
+{lean}`s`. -/
 theorem norm_reflectDensity_le (hν : ν ≠ 0) {s : Set (EuclideanSpace ℝ ι)} {gamma : ℝ}
     (hc : ∀ x ∈ {x | x ∈ s ∧ c₀ ≤ ⟪x, ν⟫_ℝ}, ‖c x‖ ≤ gamma)
     (hs : MapsTo (hyperplaneReflection ν c₀) s s) {x : EuclideanSpace ℝ ι} (hx : x ∈ s) :
@@ -403,9 +422,9 @@ theorem norm_reflectDensity_le (hν : ν ≠ 0) {s : Set (EuclideanSpace ℝ ι)
   exact hc _ ⟨hs hx, by rw [inner_hyperplaneReflection hν]; linarith⟩
 
 omit [DecidableEq ι] in
-/-- **The reflected zeroth-order coefficient keeps the sign of `c`**: if `0 ≤ c` on the part of a
-set `s` in the closed half-space `{x | c₀ ≤ ⟪x, ν⟫}`, and the reflection maps `s` into itself,
-then the reflected coefficient is nonnegative on all of `s`. -/
+/-- *The reflected zeroth-order coefficient keeps the sign of {lean}`c`*: if $`0 \le c` on the part
+of a set {lean}`s` in the closed half-space {lean}`{x | c₀ ≤ ⟪x, ν⟫_ℝ}`, and the reflection maps
+{lean}`s` into itself, then the reflected coefficient is nonnegative on all of {lean}`s`. -/
 theorem reflectDensity_nonneg (hν : ν ≠ 0) {s : Set (EuclideanSpace ℝ ι)}
     (hc : ∀ x ∈ {x | x ∈ s ∧ c₀ ≤ ⟪x, ν⟫_ℝ}, 0 ≤ c x)
     (hs : MapsTo (hyperplaneReflection ν c₀) s s) {x : EuclideanSpace ℝ ι} (hx : x ∈ s) :
@@ -428,9 +447,10 @@ variable {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
   {ν : EuclideanSpace ℝ ι} {c₀ : ℝ} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
   {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ}
 
-/-- Testing the reflected equation against `φ ∘ ρ` is testing against `φ` after reflecting the
-first argument: `Q (u ∘ ρ, φ) = Q (u, φ ∘ ρ)` for the energy form `Q` of the reflected
-coefficients on a set `U` mapped into itself by the reflection `ρ`. -/
+/-- Testing the reflected equation against $`\varphi \circ \rho` is testing against {lean}`φ` after
+reflecting the first argument: $`Q (u \circ \rho, \varphi) = Q (u, \varphi \circ \rho)` for the
+energy form $`Q` of the reflected coefficients on a set {lean}`U` mapped into itself by the
+reflection $`\rho`. -/
 theorem energyFormH1_reflectPrincipal_compHyperplaneReflectionL (hν : ν ≠ 0)
     (hU : MapsTo (hyperplaneReflection ν c₀) U U) (u φ : W1p mu U 2) :
     energyFormH1 (reflectPrincipal ν c₀ a) (reflectDrift ν c₀ b) (reflectDensity ν c₀ c)
@@ -461,7 +481,8 @@ theorem energyFormH1_reflectPrincipal_compHyperplaneReflectionL (hν : ν ≠ 0)
     W1p.compHyperplaneReflectionL_compHyperplaneReflectionL] at h
   exact h
 
-/-- The reflected principal coefficient is measurable on `U` when `a` is measurable on `U ∩ H`. -/
+/-- The reflected principal coefficient is measurable on {lean}`U` when {lean}`a` is measurable on
+$`U \cap H`. -/
 theorem aestronglyMeasurable_reflectPrincipal (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ)
     (hU : MapsTo (hyperplaneReflection ν c₀) U U)
     (ha : AEStronglyMeasurable a (mu.restrict (U ⊓ H))) :
@@ -479,7 +500,7 @@ theorem aestronglyMeasurable_reflectPrincipal (hν : ν ≠ 0) (hH : ∀ x, x �
   exact aestronglyMeasurable_piecewise_comp_hyperplaneReflection hν hH U.isOpen.measurableSet hU
     ((continuous_const.mul continuous_id).mul continuous_const) ha
 
-/-- The reflected drift is measurable on `U` when `b` is measurable on `U ∩ H`. -/
+/-- The reflected drift is measurable on {lean}`U` when {lean}`b` is measurable on $`U \cap H`. -/
 theorem aestronglyMeasurable_reflectDrift (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ)
     (hU : MapsTo (hyperplaneReflection ν c₀) U U)
     (hb : AEStronglyMeasurable b (mu.restrict (U ⊓ H))) :
@@ -498,8 +519,8 @@ theorem aestronglyMeasurable_reflectDrift (hν : ν ≠ 0) (hH : ∀ x, x ∈ H 
     (toEuclideanCLM (𝕜 := ℝ) P).continuous hb
 
 omit [DecidableEq ι] in
-/-- The reflected zeroth-order coefficient is measurable on `U` when `c` is measurable on
-`U ∩ H`. -/
+/-- The reflected zeroth-order coefficient is measurable on {lean}`U` when {lean}`c` is measurable
+on $`U \cap H`. -/
 theorem aestronglyMeasurable_reflectDensity (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ)
     (hU : MapsTo (hyperplaneReflection ν c₀) U U)
     (hc : AEStronglyMeasurable c (mu.restrict (U ⊓ H))) :
@@ -515,10 +536,11 @@ theorem aestronglyMeasurable_reflectDensity (hν : ν ≠ 0) (hH : ∀ x, x ∈ 
   exact aestronglyMeasurable_piecewise_comp_hyperplaneReflection hν hH U.isOpen.measurableSet hU
     continuous_id hc
 
-/-- **The reflected coefficients are bounded.** If `a`, `b`, `c` are measurable on `U ∩ H`, with
-`a` uniformly elliptic with constants `λ, Λ`, `‖b‖ ≤ β` and `‖c‖ ≤ γ` on the part of `U` in the
-closed half-space `{x | c₀ ≤ ⟪x, ν⟫}`, then the reflected coefficients are essentially bounded on
-`U`. This is the boundedness hypothesis of the reflected weak formulation. -/
+/-- *The reflected coefficients are bounded.* If {lean}`a`, {lean}`b`, {lean}`c` are measurable on
+$`U \cap H`, with {lean}`a` uniformly elliptic with constants $`\lambda, \Lambda`,
+$`\|b\| \le \beta` and $`\|c\| \le \gamma` on the part of {lean}`U` in the closed half-space
+{lean}`{x | c₀ ≤ ⟪x, ν⟫_ℝ}`, then the reflected coefficients are essentially bounded on {lean}`U`.
+This is the boundedness hypothesis of the reflected weak formulation. -/
 theorem memLp_energyIntegrand_reflectPrincipal [Nonempty ι] (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) (hU : MapsTo (hyperplaneReflection ν c₀) U U)
     {lam Lam beta gamma : ℝ} (ha : UniformlyEllipticOn {x | x ∈ U ∧ c₀ ≤ ⟪x, ν⟫_ℝ} a lam Lam)
@@ -537,9 +559,9 @@ theorem memLp_energyIntegrand_reflectPrincipal [Nonempty ι] (hν : ν ≠ 0)
     (fun x hx => norm_reflectDrift_le hν hb hU hx) (fun x hx => norm_reflectDensity_le hν hc hU hx)
 
 omit [DecidableEq ι] in
-/-- A Sobolev function on `U` vanishing on `U ∖ H` has, almost everywhere on `U ∖ H`, vanishing
-value and weak gradient: the gradient vanishes off the closed half-space `closure H` and the
-hyperplane `∂H` is null. -/
+/-- A Sobolev function on {lean}`U` vanishing on $`U \setminus H` has, almost everywhere on
+$`U \setminus H`, vanishing value and weak gradient: the gradient vanishes off the closed half-space
+$`\operatorname{closure}(H)` and the hyperplane $`\partial H` is null. -/
 private theorem ae_jetField_eq_zero_of_ae_value_eq_zero (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) {u : W1p mu U 2}
     (hu0 : ∀ᵐ x ∂mu.restrict U, x ∉ H → W1p.value u x = 0) :
@@ -551,8 +573,9 @@ private theorem ae_jetField_eq_zero_of_ae_value_eq_zero (hν : ν ≠ 0)
     lt_of_le_of_ne (not_lt.1 fun h => hxH ((hH x).2 h)) hx
   rw [jetField_apply, hv hxH, hg hlt, Prod.mk_zero_zero]
 
-/-- For a Sobolev function `u` on `U` vanishing on `U ∖ H`, the energy form of the reflected
-coefficients on `U` is the energy form of the original coefficients on `U ∩ H`. -/
+/-- For a Sobolev function {lean}`u` on {lean}`U` vanishing on $`U \setminus H`, the energy form of
+the reflected coefficients on {lean}`U` is the energy form of the original coefficients on
+$`U \cap H`. -/
 theorem energyFormH1_reflectPrincipal_eq_restrictL (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) {u : W1p mu U 2}
     (hu0 : ∀ᵐ x ∂mu.restrict U, x ∉ H → W1p.value u x = 0) (v : W1p mu U 2) :
@@ -579,13 +602,16 @@ theorem energyFormH1_reflectPrincipal_eq_restrictL (hν : ν ≠ 0)
     have hxH : x ∉ H := fun h => hxd.2 (Opens.mem_inf.2 ⟨hxd.1, h⟩)
     rw [hx hxd.1 hxH, map_zero, zero_apply]
 
-/-- **Odd reflection of a weak solution across a flat boundary.** Let `H = {x | c₀ < ⟪x, ν⟫}`
-with `ν ≠ 0`, let `ρ` be the reflection in the hyperplane `∂H`, and let `U` be open with
-`ρ U ⊆ U`. Let `u ∈ H¹(U)` vanish on `U ∖ H` and let its restriction to `U ∩ H` be a weak
-solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = ℓ`, tested against `H¹₀(U ∩ H)`, for a bounded linear
-functional `ℓ` on `H¹₀(U ∩ H)`. If the reflected coefficients are bounded on `U`, then the odd
-reflection `u - u ∘ ρ` is a weak solution on `U` of the equation with the reflected coefficients
-and the reflected functional `φ ↦ ℓ ((φ - φ ∘ ρ)|_{U ∩ H})`, tested against `H¹₀(U)`. -/
+/-- *Odd reflection of a weak solution across a flat boundary.* Let
+$`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with $`\nu \ne 0`, let $`\rho` be the reflection in
+the hyperplane $`\partial H`, and let {lean}`U` be open with $`\rho U \subseteq U`. Let
+$`u \in H^1(U)` vanish on $`U \setminus H` and let its restriction to $`U \cap H` be a weak solution
+of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = \ell`, tested against
+$`H^1_0(U \cap H)`, for a bounded linear functional {lean}`ℓ` on $`H^1_0(U \cap H)`. If the
+reflected coefficients are bounded on {lean}`U`, then the odd reflection $`u - u \circ \rho` is a
+weak solution on {lean}`U` of the equation with the reflected coefficients and the reflected
+functional $`\varphi \mapsto \mathcal{l} ((\varphi - \varphi \circ \rho)|_{U \cap H})`, tested
+against $`H^1_0(U)`. -/
 theorem energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) (hU : MapsTo (hyperplaneReflection ν c₀) U U)
     (hcoeff : MemLp (fun x => energyIntegrand (reflectPrincipal ν c₀ a x) (reflectDrift ν c₀ b x)
@@ -605,13 +631,15 @@ theorem energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL (hν : ν �
   exact (energyFormH1_reflectPrincipal_eq_restrictL hν hH hu0 _).trans (congrArg _
     (W1p0.coe_restrictSubCompHyperplaneReflectionL ENNReal.ofNat_ne_top hH hU φ).symm)
 
-/-- **Odd reflection of a weak solution with a right-hand side.** Let `H = {x | c₀ < ⟪x, ν⟫}`
-with `ν ≠ 0`, let `ρ` be the reflection in the hyperplane `∂H`, and let `U` be open with
-`ρ U ⊆ U`. Let `u ∈ H¹(U)` vanish on `U ∖ H` and let its restriction to `U ∩ H` be a weak
-solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f` with `f ∈ L²(U ∩ H)`, tested against
-`H¹₀(U ∩ H)`. If the reflected coefficients are bounded on `U`, then the odd reflection
-`u - u ∘ ρ` is a weak solution on `U` of the equation with the reflected coefficients and the
-odd reflection `x ↦ 1_H f x - 1_H f (ρ x)` of `f` as right-hand side, tested against `H¹₀(U)`. -/
+/-- *Odd reflection of a weak solution with a right-hand side.* Let
+$`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with $`\nu \ne 0`, let $`\rho` be the reflection in
+the hyperplane $`\partial H`, and let {lean}`U` be open with $`\rho U \subseteq U`. Let
+$`u \in H^1(U)` vanish on $`U \setminus H` and let its restriction to $`U \cap H` be a weak solution
+of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = f` with $`f \in L^2(U \cap H)`,
+tested against $`H^1_0(U \cap H)`. If the reflected coefficients are bounded on {lean}`U`, then the
+odd reflection $`u - u \circ \rho` is a weak solution on {lean}`U` of the equation with the
+reflected coefficients and the odd reflection $`x \mapsto (1_H f)(x) - (1_H f)(\rho x)` of {lean}`f`
+as right-hand side, tested against $`H^1_0(U)`. -/
 theorem energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL_eq_setIntegral (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) (hU : MapsTo (hyperplaneReflection ν c₀) U U)
     (hcoeff : MemLp (fun x => energyIntegrand (reflectPrincipal ν c₀ a x) (reflectDrift ν c₀ b x)
@@ -632,14 +660,17 @@ theorem energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL_eq_setIntegr
     ← W1p0.coe_restrictSubCompHyperplaneReflectionL ENNReal.ofNat_ne_top hH hU φ, hu,
     W1p0.setIntegral_mul_value_restrictSubCompHyperplaneReflectionL _ hH hU hf]
 
-/-- **Odd reflection for reflection-invariant coefficients.** Let `H = {x | c₀ < ⟪x, ν⟫}` with
-`ν ≠ 0`, let `ρ` be the reflection in the hyperplane `∂H`, with linear part `R`, and let `U` be
-open with `ρ U ⊆ U`. Let `a` be measurable on `U ∩ H`, uniformly elliptic on the part of `U` in the
-closed half-space `{x | c₀ ≤ ⟪x, ν⟫}` and invariant under the reflection, `a(ρ x) = R a(x) R` on
-`U`. Let `u ∈ H¹(U)` vanish on `U ∖ H` and let its restriction to `U ∩ H` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` with `f ∈ L²(U ∩ H)`, tested against `H¹₀(U ∩ H)`. Then the odd reflection
-`u - u ∘ ρ` is a weak solution on `U` of the same equation `-∂ᵢ(aⁱʲ ∂ⱼw) = g`, tested against
-`H¹₀(U)`, whose right-hand side is the odd reflection `g x = 1_H f x - 1_H f (ρ x)` of `f`. -/
+/-- *Odd reflection for reflection-invariant coefficients.* Let
+$`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with $`\nu \ne 0`, let $`\rho` be the reflection in
+the hyperplane $`\partial H`, with linear part $`R`, and let {lean}`U` be open with
+$`\rho U \subseteq U`. Let {lean}`a` be measurable on $`U \cap H`, uniformly elliptic on the part of
+{lean}`U` in the closed half-space {lean}`{x | c₀ ≤ ⟪x, ν⟫_ℝ}` and invariant under the reflection,
+$`a(\rho x) = R a(x) R` on {lean}`U`. Let $`u \in H^1(U)` vanish on $`U \setminus H` and let its
+restriction to $`U \cap H` be a weak solution of $`-\partial_i(a^{ij} \partial_j u) = f` with
+$`f \in L^2(U \cap H)`, tested against $`H^1_0(U \cap H)`. Then the odd reflection
+$`u - u \circ \rho` is a weak solution on {lean}`U` of the same equation
+$`-\partial_i(a^{ij} \partial_j w) = g`, tested against $`H^1_0(U)`, whose right-hand side is the
+odd reflection $`g(x) = (1_H f)(x) - (1_H f)(\rho x)` of {lean}`f`. -/
 theorem energyFormH1_sub_compHyperplaneReflectionL_eq_setIntegral [Nonempty ι] (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) (hU : MapsTo (hyperplaneReflection ν c₀) U U)
     {lam Lam : ℝ} (ha : UniformlyEllipticOn {x | x ∈ U ∧ c₀ ≤ ⟪x, ν⟫_ℝ} a lam Lam)
@@ -667,15 +698,19 @@ theorem energyFormH1_sub_compHyperplaneReflectionL_eq_setIntegral [Nonempty ι] 
   refine setIntegral_congr_fun U.isOpen.measurableSet fun x hx => ?_
   simp only [Pi.zero_apply, energyIntegrand_reflectPrincipal_zero_zero (hinv x hx)]
 
-/-- **Odd reflection of a weak solution with a divergence-form right-hand side.** Let
-`H = {x | c₀ < ⟪x, ν⟫}` with `ν ≠ 0`, let `ρ` be the reflection in the hyperplane `∂H`, with
-linear part `R`, and let `U` be open with `ρ U ⊆ U`. Let `u ∈ H¹(U)` vanish on `U ∖ H` and let its
-restriction to `U ∩ H` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f + ∂ᵢFⁱ` with
-`f ∈ L²(U ∩ H)` and `F ∈ L²(U ∩ H; ℝⁿ)`, that is `a(u, v) = ∫ f v - ∫ ⟪F, ∇v⟫` for every
-`v ∈ H¹₀(U ∩ H)`. If the reflected coefficients are bounded on `U`, then the odd reflection
-`u - u ∘ ρ` is a weak solution on `U` of the equation with the reflected coefficients and the
-reflected data: the odd reflection `x ↦ 1_H f x - 1_H f (ρ x)` of `f` and the field
-`x ↦ 1_H F x - 1_H (R F) (ρ x)`, which is `F` on `H` and `-R F(ρ x)` on the other side. -/
+/-- *Odd reflection of a weak solution with a divergence-form right-hand side.* Let
+$`H = \{x \mid c_0 < \langle x, \nu\rangle\}` with $`\nu \ne 0`, let $`\rho` be the reflection in
+the hyperplane $`\partial H`, with linear part $`R`, and let {lean}`U` be open with
+$`\rho U \subseteq U`. Let $`u \in H^1(U)` vanish on $`U \setminus H` and let its restriction to
+$`U \cap H` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = f + \partial_i F^i` with
+$`f \in L^2(U \cap H)` and $`F \in L^2(U \cap H; \mathbb{R}^n)`, that is
+$`a(u, v) = \int f v - \int \langle F, \nabla v\rangle` for every $`v \in H^1_0(U \cap H)`. If the
+reflected coefficients are bounded on {lean}`U`, then the odd reflection $`u - u \circ \rho` is a
+weak solution on {lean}`U` of the equation with the reflected coefficients and the reflected data:
+the odd reflection $`x \mapsto (1_H f)(x) - (1_H f)(\rho x)` of {lean}`f` and the field
+$`x \mapsto (1_H F)(x) - (1_H (R F))(\rho x)`, which is {lean}`F` on {lean}`H` and $`-R F(\rho x)`
+on the other side. -/
 theorem energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL_eq_setIntegral_sub_setIntegral
     (hν : ν ≠ 0) (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) (hU : MapsTo (hyperplaneReflection ν c₀) U U)
     (hcoeff : MemLp (fun x => energyIntegrand (reflectPrincipal ν c₀ a x) (reflectDrift ν c₀ b x)
@@ -702,11 +737,14 @@ theorem energyFormH1_reflectPrincipal_sub_compHyperplaneReflectionL_eq_setIntegr
     W1p0.setIntegral_mul_value_restrictSubCompHyperplaneReflectionL _ hH hU hf,
     W1p0.setIntegral_inner_gradient_restrictSubCompHyperplaneReflectionL _ hH hU hF]
 
-/-- **The energy functional of the odd reflection.** Let `V` be open with `ρ V ⊆ V`, let
-`u ∈ H¹(V)` vanish on `V ∖ H`, and let `u|_{V ∩ H}` solve `-Δu = -div F` weakly, tested against
-`H¹₀(V ∩ H)`, with `F ∈ L²(V ∩ H)`, that is `∫_{V ∩ H} ⟨∇u, ∇v⟩ = ⟪F, ∇v⟫` for every
-`v ∈ H¹₀(V ∩ H)`. Then the odd reflection `w = u - u ∘ ρ` satisfies
-`|∫_V ⟨∇w, ∇φ⟩| ≤ 2 ‖F‖_{L²(V ∩ H)} ‖∇φ‖_{L²(V)}` for every `φ ∈ H¹₀(V)`. -/
+/-- *The energy functional of the odd reflection.* Let {lean}`V` be open with $`\rho V \subseteq V`,
+let $`u \in H^1(V)` vanish on $`V \setminus H`, and let $`u|_{V \cap H}` solve
+$`-\Delta u = -\operatorname{div} F` weakly, tested against $`H^1_0(V \cap H)`, with
+$`F \in L^2(V \cap H)`, that is
+$`\int_{V \cap H} \langle \nabla u, \nabla v\rangle = \langle F, \nabla v\rangle` for every
+$`v \in H^1_0(V \cap H)`. Then the odd reflection $`w = u - u \circ \rho` satisfies
+$`|\int_V \langle\nabla w, \nabla\varphi\rangle| \le 2 \|F\|_{L^2(V \cap H)} \|\nabla\varphi\|_{L^2(V)}`
+for every $`\varphi \in H^1_0(V)`. -/
 theorem abs_energyFormH1_sub_compHyperplaneReflectionL_le (hν : ν ≠ 0)
     (hH : ∀ x, x ∈ H ↔ c₀ < ⟪x, ν⟫_ℝ) {V : Opens (EuclideanSpace ℝ ι)}
     (hV : MapsTo (hyperplaneReflection ν c₀) V V) {u : W1p mu V 2}

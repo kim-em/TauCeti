@@ -12,39 +12,46 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.LinearAlgebra.LinearIndependent.Triple
 import TauCeti.RingTheory.MvPolynomial.LineRestriction
 import TauCeti.Topology.Algebra.MvPolynomial.DirectionalOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper ellipticity of scalar symbols
 
-Let `P` be a complex homogeneous polynomial of degree `k` in the variables `σ`, the principal symbol
-of a scalar linear differential operator with constant coefficients written with `D = -i∂`. It is
-*elliptic* when `P(ξ) ≠ 0` for every real `ξ ≠ 0`. For linearly independent real vectors `ξ` and
-`ζ`, the one-variable polynomial `τ ↦ P(ξ + τζ)` then has degree `k`, with leading coefficient
-`P(ζ)`, and no real root, since `ξ + τζ ≠ 0` (`TauCeti.eval_aeval_C_add_C_mul_X_ne_zero`). The
-operator is *properly elliptic* when, for all such `ξ` and `ζ`, exactly half of these `k` roots lie
-in the upper half-plane. The number of roots in the upper half-plane is the number of boundary
-conditions an elliptic boundary problem for the operator takes, which is why it must not depend on
-the pair `(ξ, ζ)`.
+Let $`P` be a complex homogeneous polynomial of degree $`k` in the variables $`\sigma`, the
+principal symbol of a scalar linear differential operator with constant coefficients written with
+$`D = -i\partial`. It is _elliptic_ when $`P(\xi) \ne 0` for every real $`\xi \ne 0`. For linearly
+independent real vectors $`\xi` and $`\zeta`, the one-variable polynomial
+$`\tau \mapsto P(\xi + \tau\zeta)` then has degree $`k`, with leading coefficient $`P(\zeta)`, and
+no real root, since $`\xi + \tau\zeta \ne 0` ({forward}`TauCeti.eval_aeval_C_add_C_mul_X_ne_zero`).
+The operator is _properly elliptic_ when, for all such $`\xi` and $`\zeta`, exactly half of these
+$`k` roots lie in the upper half-plane. The number of roots in the upper half-plane is the number of
+boundary conditions an elliptic boundary problem for the operator takes, which is why it must not
+depend on the pair $`(\xi, \zeta)`.
 
 This file proves that proper ellipticity is automatic in two cases.
 
-* **Real coefficients** (`TauCeti.two_mul_upperRootCount_of_im_coeff_eq_zero`): the roots of
-  `P(ξ + τζ)` come in conjugate pairs.
-* **Dimension three and higher** (`TauCeti.two_mul_upperRootCount_of_three_le`): when `σ` has at
-  least three elements, `(ξ, ζ)` and `(ξ, -ζ)` are joined by a path of linearly independent pairs,
-  rotating `ζ` to `-ζ` through a third independent direction. Along it no root crosses the real
-  axis, so the number of roots in the upper half-plane is constant
-  (`Polynomial.upperRootCount_eq_of_isPreconnected`). Replacing `ζ` by `-ζ` replaces `τ` by `-τ`
-  and exchanges the two half-planes, so each holds half of the roots.
+* *Real coefficients* ({forward}`TauCeti.two_mul_upperRootCount_of_im_coeff_eq_zero`): the roots of
+  $`P(\xi + \tau\zeta)` come in conjugate pairs.
+* *Dimension three and higher* ({forward}`TauCeti.two_mul_upperRootCount_of_three_le`): when
+  $`\sigma` has at least three elements, $`(\xi, \zeta)` and $`(\xi, -\zeta)` are joined by a path
+  of linearly independent pairs, rotating $`\zeta` to $`-\zeta` through a third independent
+  direction. Along it no root crosses the real axis, so the number of roots in the upper half-plane
+  is constant ({name}`Polynomial.upperRootCount_eq_of_isPreconnected`). Replacing $`\zeta` by
+  $`-\zeta` replaces $`\tau` by $`-\tau` and exchanges the two half-planes, so each holds half of
+  the roots.
 
-In the plane both cases are sharp. Bitsadze's operator `∂_{\bar z}² = -(D_x + iD_y)² / 4` on
-`ℂ = ℝ²` has the symbol `-(ξ₀ + iξ₁)² / 4` (`TauCeti.bitsadzeSymbol`), with complex coefficients.
-It is elliptic (`TauCeti.eval_bitsadzeSymbol_ne_zero`), but for linearly independent `ξ, ζ` the
-double root of `P(ξ + τζ)` lies in the upper or the lower half-plane according to the orientation
-of the pair `(ξ, ζ)` (`TauCeti.upperRootCount_aeval_bitsadzeSymbol`), so it is not properly
-elliptic. On the line through `(ξ, 0)` in the direction `(0, 1)`, normal to the boundary `y = 0`,
-the restriction is `TauCeti.bitsadzeNormalSymbol ξ = (τ - iξ)² / 4`, with the double root `iξ`
-(`TauCeti.upperRootCount_bitsadzeNormalSymbol`).
+In the plane both cases are sharp. Bitsadze's operator $`\partial_{\bar z}^2 = -(D_x + iD_y)^2 / 4`
+on $`\mathbb{C} = \mathbb{R}^2` has the symbol $`-(\xi_0 + i\xi_1)^2 / 4`
+({forward}`TauCeti.bitsadzeSymbol`), with complex coefficients. It is elliptic
+({forward}`TauCeti.eval_bitsadzeSymbol_ne_zero`), but for linearly independent $`\xi, \zeta` the
+double root of $`P(\xi + \tau\zeta)` lies in the upper or the lower half-plane according to the
+orientation of the pair $`(\xi, \zeta)` ({forward}`TauCeti.upperRootCount_aeval_bitsadzeSymbol`), so
+it is not properly elliptic. On the line through $`(\xi, 0)` in the direction $`(0, 1)`, normal to
+the boundary $`y = 0`, the restriction is {forward}`TauCeti.bitsadzeNormalSymbol` at $`\xi`, namely
+$`(\tau - i\xi)^2 / 4`, with the double root $`i\xi`
+({forward}`TauCeti.upperRootCount_bitsadzeNormalSymbol`).
 
 ## References
 
@@ -53,7 +60,7 @@ the restriction is `TauCeti.bitsadzeNormalSymbol ξ = (τ - iξ)² / 4`, with th
   Math. 17 (1964), Section 1.
 * A. V. Bitsadze, *On the uniqueness of solutions of the Dirichlet problem for elliptic partial
   differential equations*, Uspekhi Mat. Nauk 3 (1948), 211–212.
-* J. Wloka, B. Rowley, B. Lawruk, *Boundary value problems for elliptic systems*, Cambridge
+* J. Wloka, B. Rowley, B. Lawruk, _Boundary value problems for elliptic systems_, Cambridge
   University Press (1995), Chapter 9.
 -/
 
@@ -65,8 +72,8 @@ namespace TauCeti
 
 variable {σ : Type*}
 
-/-- **No real roots.** If the symbol `P` is elliptic and `ξ, ζ` are linearly independent, then
-`τ ↦ P(ξ + τζ)` has no real root. -/
+/-- *No real roots.* If the symbol {lean}`P` is elliptic and $`\xi, \zeta` are linearly independent,
+then $`\tau \mapsto P(\xi + \tau\zeta)` has no real root. -/
 theorem eval_aeval_C_add_C_mul_X_ne_zero {P : MvPolynomial σ ℂ}
     (hell : ∀ ξ : σ → ℝ, ξ ≠ 0 → MvPolynomial.eval (fun i ↦ (ξ i : ℂ)) P ≠ 0)
     {ξ ζ : σ → ℝ} (hξζ : LinearIndependent ℝ ![ξ, ζ]) (τ : ℝ) :
@@ -80,17 +87,17 @@ theorem eval_aeval_C_add_C_mul_X_ne_zero {P : MvPolynomial σ ℂ}
   rw [hpt]
   exact hell _ hne
 
-/-- If the symbol `P` is elliptic and `ξ, ζ` are linearly independent, then `P(ζ) ≠ 0`: the
-leading coefficient of `τ ↦ P(ξ + τζ)` is nonzero. -/
+/-- If the symbol {lean}`P` is elliptic and $`\xi, \zeta` are linearly independent, then
+$`P(\zeta) \ne 0`: the leading coefficient of $`\tau \mapsto P(\xi + \tau\zeta)` is nonzero. -/
 theorem eval_ne_zero_of_linearIndependent {P : MvPolynomial σ ℂ}
     (hell : ∀ ξ : σ → ℝ, ξ ≠ 0 → MvPolynomial.eval (fun i ↦ (ξ i : ℂ)) P ≠ 0)
     {ξ ζ : σ → ℝ} (hξζ : LinearIndependent ℝ ![ξ, ζ]) :
     MvPolynomial.eval (fun i ↦ (ζ i : ℂ)) P ≠ 0 :=
   hell ζ (by simpa using hξζ.ne_zero 1)
 
-/-- **Real coefficients.** If the elliptic symbol `P`, homogeneous of degree `k`, has real
-coefficients, then for linearly independent `ξ, ζ` exactly `k / 2` roots of `τ ↦ P(ξ + τζ)` lie in
-the upper half-plane; in particular `k` is even. -/
+/-- *Real coefficients.* If the elliptic symbol {lean}`P`, homogeneous of degree {lean}`k`, has real
+coefficients, then for linearly independent $`\xi, \zeta` exactly $`k / 2` roots of
+$`\tau \mapsto P(\xi + \tau\zeta)` lie in the upper half-plane; in particular {lean}`k` is even. -/
 theorem two_mul_upperRootCount_of_im_coeff_eq_zero {k : ℕ} {P : MvPolynomial σ ℂ}
     (hP : P.IsHomogeneous k) (hcoeff : ∀ γ, (P.coeff γ).im = 0)
     (hell : ∀ ξ : σ → ℝ, ξ ≠ 0 → MvPolynomial.eval (fun i ↦ (ξ i : ℂ)) P ≠ 0)
@@ -107,9 +114,10 @@ theorem two_mul_upperRootCount_of_im_coeff_eq_zero {k : ℕ} {P : MvPolynomial �
   rw [MvPolynomial.map_aeval_C_add_C_mul_X, hPconj]
   simp
 
-/-- **Dimension three and higher.** If the elliptic symbol `P`, homogeneous of degree `k`, is a
-polynomial in at least three variables, then for linearly independent `ξ, ζ` exactly `k / 2` roots
-of `τ ↦ P(ξ + τζ)` lie in the upper half-plane; in particular `k` is even. -/
+/-- *Dimension three and higher.* If the elliptic symbol {lean}`P`, homogeneous of degree {lean}`k`,
+is a polynomial in at least three variables, then for linearly independent $`\xi, \zeta` exactly
+$`k / 2` roots of $`\tau \mapsto P(\xi + \tau\zeta)` lie in the upper half-plane; in particular
+{lean}`k` is even. -/
 theorem two_mul_upperRootCount_of_three_le [Fintype σ] (hd : 3 ≤ Fintype.card σ) {k : ℕ}
     {P : MvPolynomial σ ℂ} (hP : P.IsHomogeneous k)
     (hell : ∀ ξ : σ → ℝ, ξ ≠ 0 → MvPolynomial.eval (fun i ↦ (ξ i : ℂ)) P ≠ 0)
@@ -160,17 +168,18 @@ theorem two_mul_upperRootCount_of_three_le [Fintype σ] (hd : 3 ≤ Fintype.card
 
 /-! ### Bitsadze's operator -/
 
-/-- The principal symbol `-(ξ₀ + iξ₁)² / 4` of Bitsadze's operator
-`∂_{\bar z}² = -(D_x + iD_y)² / 4` on `ℂ = ℝ²`, with `D = -i∂`. -/
+/-- The principal symbol $`-(\xi_0 + i\xi_1)^2 / 4` of Bitsadze's operator
+$`\partial_{\bar z}^2 = -(D_x + iD_y)^2 / 4` on $`\mathbb{C} = \mathbb{R}^2`, with
+$`D = -i\partial`. -/
 noncomputable def bitsadzeSymbol : MvPolynomial (Fin 2) ℂ :=
   MvPolynomial.C (-1 / 4) * (MvPolynomial.X 0 + MvPolynomial.C Complex.I * MvPolynomial.X 1) ^ 2
 
-/-- Unfolding `TauCeti.bitsadzeSymbol`. -/
+/-- Unfolding {name}`TauCeti.bitsadzeSymbol`. -/
 theorem bitsadzeSymbol_def : bitsadzeSymbol = MvPolynomial.C (-1 / 4) *
     (MvPolynomial.X 0 + MvPolynomial.C Complex.I * MvPolynomial.X 1) ^ 2 :=
   (rfl)
 
-/-- The value of Bitsadze's symbol at a point `ξ` of `ℂ²`. -/
+/-- The value of Bitsadze's symbol at a point {lean}`ξ` of $`\mathbb{C}^2`. -/
 @[simp]
 theorem eval_bitsadzeSymbol (ξ : Fin 2 → ℂ) :
     MvPolynomial.eval ξ bitsadzeSymbol = -(ξ 0 + Complex.I * ξ 1) ^ 2 / 4 := by
@@ -178,13 +187,13 @@ theorem eval_bitsadzeSymbol (ξ : Fin 2 → ℂ) :
     MvPolynomial.eval_X]
   ring
 
-/-- Bitsadze's symbol is homogeneous of degree `2`, the order of `∂_{\bar z}²`. -/
+/-- Bitsadze's symbol is homogeneous of degree $`2`, the order of $`\partial_{\bar z}^2`. -/
 theorem isHomogeneous_bitsadzeSymbol : bitsadzeSymbol.IsHomogeneous 2 := by
   have h := ((MvPolynomial.isHomogeneous_X ℂ (0 : Fin 2)).add
     ((MvPolynomial.isHomogeneous_X ℂ (1 : Fin 2)).C_mul Complex.I)).pow 2
   simpa [bitsadzeSymbol_def] using (MvPolynomial.isHomogeneous_C (Fin 2) (-1 / 4 : ℂ)).mul h
 
-/-- Bitsadze's operator is elliptic: its symbol vanishes at no real `ξ ≠ 0`. -/
+/-- Bitsadze's operator is elliptic: its symbol vanishes at no real $`\xi \ne 0`. -/
 theorem eval_bitsadzeSymbol_ne_zero {ξ : Fin 2 → ℝ} (hξ : ξ ≠ 0) :
     MvPolynomial.eval (fun i ↦ (ξ i : ℂ)) bitsadzeSymbol ≠ 0 := by
   rw [eval_bitsadzeSymbol]
@@ -194,10 +203,10 @@ theorem eval_bitsadzeSymbol_ne_zero {ξ : Fin 2 → ℝ} (hξ : ξ ≠ 0) :
   ext i
   fin_cases i <;> simp [h0, h1]
 
-/-- Bitsadze's operator is not properly elliptic: the double root `τ` of `P(ξ + τζ)` lies in the
-upper half-plane when the pair `(ξ, ζ)` is positively oriented and in the lower one when it is
-negatively oriented. When `ξ, ζ` are linearly dependent the root is real, or there is none if
-`ζ = 0`; in all cases but the first the count is `0`. -/
+/-- Bitsadze's operator is not properly elliptic: the double root $`\tau` of $`P(\xi + \tau\zeta)`
+lies in the upper half-plane when the pair $`(\xi, \zeta)` is positively oriented and in the lower
+one when it is negatively oriented. When $`\xi, \zeta` are linearly dependent the root is real, or
+there is none if $`\zeta = 0`; in all cases but the first the count is $`0`. -/
 theorem upperRootCount_aeval_bitsadzeSymbol (ξ ζ : Fin 2 → ℝ) :
     (MvPolynomial.aeval (fun i ↦ C (ξ i : ℂ) + C (ζ i : ℂ) * X) bitsadzeSymbol).upperRootCount =
       if 0 < ξ 0 * ζ 1 - ξ 1 * ζ 0 then 2 else 0 := by
@@ -231,26 +240,26 @@ theorem upperRootCount_aeval_bitsadzeSymbol (ξ ζ : Fin 2 → ℝ) :
     simp only [him, div_pos_iff_of_pos_right hnorm]
     split_ifs <;> rfl
 
-/-- Bitsadze's symbol on the line normal to the boundary `y = 0`: the polynomial `(τ - iξ)² / 4`
-in `τ`, for the tangential frequency `ξ`. It is the restriction of `TauCeti.bitsadzeSymbol` to the
-line through `(ξ, 0)` in the direction `(0, 1)`
-(`TauCeti.aeval_bitsadzeSymbol_eq_bitsadzeNormalSymbol`). -/
+/-- Bitsadze's symbol on the line normal to the boundary $`y = 0`: the polynomial
+$`(\tau - i\xi)^2 / 4` in $`\tau`, for the tangential frequency {lean}`ξ`. It is the restriction of
+{name}`TauCeti.bitsadzeSymbol` to the line through $`(\xi, 0)` in the direction $`(0, 1)`
+({forward}`TauCeti.aeval_bitsadzeSymbol_eq_bitsadzeNormalSymbol`). -/
 noncomputable def bitsadzeNormalSymbol (ξ : ℝ) : ℂ[X] :=
   C (1 / 4 : ℂ) * (X - C (Complex.I * ξ)) ^ 2
 
-/-- Unfolding `TauCeti.bitsadzeNormalSymbol`. -/
+/-- Unfolding {name}`TauCeti.bitsadzeNormalSymbol`. -/
 theorem bitsadzeNormalSymbol_def (ξ : ℝ) :
     bitsadzeNormalSymbol ξ = C (1 / 4 : ℂ) * (X - C (Complex.I * ξ)) ^ 2 :=
   (rfl)
 
-/-- The value of Bitsadze's normal symbol at `z` is `(z - iξ)² / 4`. -/
+/-- The value of Bitsadze's normal symbol at {lean}`z` is $`(z - i\xi)^2 / 4`. -/
 @[simp]
 theorem eval_bitsadzeNormalSymbol (ξ : ℝ) (z : ℂ) :
     (bitsadzeNormalSymbol ξ).eval z = (z - Complex.I * ξ) ^ 2 / 4 := by
   simp [bitsadzeNormalSymbol_def, div_eq_inv_mul]
 
-/-- Restricting Bitsadze's symbol to the line through `(ξ, 0)` in the direction `(0, 1)` gives
-`(τ - iξ)² / 4 = -(ξ + iτ)² / 4`. -/
+/-- Restricting Bitsadze's symbol to the line through $`(\xi, 0)` in the direction $`(0, 1)` gives
+$`(\tau - i\xi)^2 / 4 = -(\xi + i\tau)^2 / 4`. -/
 theorem aeval_bitsadzeSymbol_eq_bitsadzeNormalSymbol (ξ : ℝ) :
     MvPolynomial.aeval (fun i ↦ C ((![ξ, 0] : Fin 2 → ℝ) i : ℂ) +
       C ((![0, 1] : Fin 2 → ℝ) i : ℂ) * X) bitsadzeSymbol = bitsadzeNormalSymbol ξ := by
@@ -262,7 +271,7 @@ theorem aeval_bitsadzeSymbol_eq_bitsadzeNormalSymbol (ξ : ℝ) :
     C_0, C_1, zero_mul, add_zero, one_mul, neg_div, C_neg]
   linear_combination (-C (1 / 4 : ℂ) * (C (ξ : ℂ) ^ 2 + X ^ 2)) * hI
 
-/-- Bitsadze's normal symbol vanishes at no real `τ` unless `ξ = τ = 0`. -/
+/-- Bitsadze's normal symbol vanishes at no real {lean}`τ` unless $`\xi = \tau = 0`. -/
 theorem eval_bitsadzeNormalSymbol_ne_zero {ξ τ : ℝ} (h : ξ ≠ 0 ∨ τ ≠ 0) :
     (bitsadzeNormalSymbol ξ).eval (τ : ℂ) ≠ 0 := by
   rw [← aeval_bitsadzeSymbol_eq_bitsadzeNormalSymbol, MvPolynomial.eval_aeval_C_add_C_mul_X]
@@ -276,8 +285,9 @@ theorem eval_bitsadzeNormalSymbol_ne_zero {ξ τ : ℝ} (h : ξ ≠ 0 ∨ τ ≠
   · exact h (by simpa using congrFun hz 0)
   · exact h (by simpa using congrFun hz 1)
 
-/-- The double root `iξ` of Bitsadze's normal symbol lies in the upper half-plane for `ξ > 0` and
-in the lower one for `ξ < 0`, so the number of roots in the upper half-plane is `2` or `0`. -/
+/-- The double root $`i\xi` of Bitsadze's normal symbol lies in the upper half-plane for $`\xi > 0`
+and in the lower one for $`\xi < 0`, so the number of roots in the upper half-plane is $`2` or $`0`.
+-/
 theorem upperRootCount_bitsadzeNormalSymbol (ξ : ℝ) :
     (bitsadzeNormalSymbol ξ).upperRootCount = if 0 < ξ then 2 else 0 := by
   rw [← aeval_bitsadzeSymbol_eq_bitsadzeNormalSymbol, upperRootCount_aeval_bitsadzeSymbol]

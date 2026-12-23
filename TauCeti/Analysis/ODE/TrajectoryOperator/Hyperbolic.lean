@@ -9,57 +9,64 @@ public import TauCeti.Analysis.Fredholm.Criteria
 public import TauCeti.Analysis.ODE.GreenIntegral
 public import TauCeti.Analysis.ODE.TrajectoryOperator.APriori
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trajectory operator of a constant hyperbolic coefficient
 
-Let `A` be a bounded operator on a real Banach space `X` whose flow `exp (t A)` has an exponential
-dichotomy: for a bounded operator `P` commuting with `A`, constants `K` and `α > 0`,
+Let $`A` be a bounded operator on a real Banach space $`X` whose flow $`\exp(t(A))` has an
+exponential dichotomy: for a bounded operator $`P` commuting with $`A`, constants $`K` and
+$`\alpha > 0`,
 
-`‖exp (t A) (P v)‖ ≤ K exp (-α t) ‖v‖` for `t ≥ 0`, and
-`‖exp (t A) (v - P v)‖ ≤ K exp (α t) ‖v‖` for `t ≤ 0`.
+$`\|\exp (t A) (P v)\| \le K \exp (-\alpha t) \|v\|` for $`t \ge 0`, and
+$`\|\exp (t A) (v - P v)\| \le K \exp (\alpha t) \|v\|` for $`t \le 0`.
 
 These are the hypotheses of the Lyapunov--Perron construction in
-`TauCeti.Analysis.ODE.LyapunovPerron.Basic`. Classically, on a finite-dimensional space they hold
-for the spectral projection `P` onto the generalized eigenspaces of eigenvalues of negative real
-part whenever `A` has no eigenvalue on the imaginary axis; that existence statement is not proved
-here, and the results below take the estimates as hypotheses. The projection `P` need not be
+{module}`TauCeti.Analysis.ODE.LyapunovPerron.Basic`. Classically, on a finite-dimensional space they
+hold for the spectral projection $`P` onto the generalized eigenspaces of eigenvalues of negative
+real part whenever $`A` has no eigenvalue on the imaginary axis; that existence statement is not
+proved here, and the results below take the estimates as hypotheses. The projection $`P` need not be
 idempotent for any of them.
 
-The whole-line Green integral `ContinuousLinearMap.greenIntegral` of such a dichotomy, from
-`TauCeti.Analysis.ODE.GreenIntegral`, is bounded on every `Lᵖ`, solves `u' = A u + g` for a
-bounded continuous forcing term `g`, and recovers every compactly supported `C¹` path `u` from
-`u' - A u`. For a Banach space `X`, it provides a `W^{1,p}` solution of `u' - A u = f` for every
-continuous compactly supported `f`
-(`TauCeti.WeakDerivStep.exists_prev_ae_eq_greenIntegral_and_trajectoryOperator_ae_eq`).
+The whole-line Green integral {name}`ContinuousLinearMap.greenIntegral` of such a dichotomy, from
+{module}`TauCeti.Analysis.ODE.GreenIntegral`, is bounded on every $`L^p`, solves $`u' = A u + g` for
+a bounded continuous forcing term $`g`, and recovers every compactly supported $`C^1` path $`u` from
+$`u' - A u`. For a Banach space $`X`, it provides a $`W^{1,p}` solution of $`u' - A u = f` for every
+continuous compactly supported $`f`
+({forward}`TauCeti.WeakDerivStep.exists_prev_ae_eq_greenIntegral_and_trajectoryOperator_ae_eq`).
 
-For `1 ≤ p < ∞` this shows that the trajectory operator
-`d/ds - A : W^{1,p}(ℝ, X) → Lᵖ(ℝ, X)` (`TauCeti.WeakDerivStep.trajectoryOperator` of the
-constant coefficient `-A`) is bijective, on every Banach space `X`, finite-dimensional or not. The
-representation formula gives the estimate
-`‖u‖_{Lᵖ} ≤ 2 K / α ‖u' - A u‖_{Lᵖ}` on smooth compactly supported paths, which extends to
-`W^{1,p}(ℝ, X)` by density, so the operator is injective with closed range; its range contains
-every smooth compactly supported path, hence is dense. In particular it is Fredholm of index zero.
-This is the constant-coefficient, whole-line case of the Fredholm theory of `d/ds - A(s)` with
-hyperbolic limits; neither symmetry of `A`, nor an inner product, nor a finite dimension is used.
+For $`1 \le p < \infty` this shows that the trajectory operator
+$`d/ds - A : W^{1,p}(\mathbb{R}, X) \to L^p(\mathbb{R}, X)`
+({name}`TauCeti.WeakDerivStep.trajectoryOperator` of the constant coefficient $`-A`) is bijective,
+on every Banach space $`X`, finite-dimensional or not. The representation formula gives the estimate
+$`\|u\|_{L^p} \le 2 K / \alpha \|u' - A u\|_{L^p}` on smooth compactly supported paths, which
+extends to $`W^{1,p}(\mathbb{R}, X)` by density, so the operator is injective with closed range; its
+range contains every smooth compactly supported path, hence is dense. In particular it is Fredholm
+of index zero. This is the constant-coefficient, whole-line case of the Fredholm theory of
+$`d/ds - A(s)` with hyperbolic limits; neither symmetry of $`A`, nor an inner product, nor a finite
+dimension is used.
 
 ## Main declarations
 
-* `TauCeti.WeakDerivStep.exists_prev_ae_eq_greenIntegral_and_trajectoryOperator_ae_eq`: the
-  Green integral of a continuous compactly supported `f` is a `W^{1,p}` solution of `u' - A u = f`.
-* `TauCeti.WeakDerivStep.norm_prev_le_mul_norm_trajectoryOperator_of_dichotomy`: the a priori
-  estimate `‖u‖_{Lᵖ} ≤ 2 K / α ‖u' - A u‖_{Lᵖ}` on `W^{1,p}(ℝ, X)`.
-* `TauCeti.WeakDerivStep.bijective_trajectoryOperator_of_dichotomy`: `d/ds - A` is bijective.
-* `TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_of_dichotomy` and
-  `TauCeti.WeakDerivStep.index_trajectoryOperator_eq_zero_of_dichotomy`: it is Fredholm of index
-  zero.
+* {forward}`TauCeti.WeakDerivStep.exists_prev_ae_eq_greenIntegral_and_trajectoryOperator_ae_eq`: the
+  Green integral of a continuous compactly supported $`f` is a $`W^{1,p}` solution of
+  $`u' - A u = f`.
+* {forward}`TauCeti.WeakDerivStep.norm_prev_le_mul_norm_trajectoryOperator_of_dichotomy`: the a
+  priori estimate $`\|u\|_{L^p} \le 2 K / \alpha \|u' - A u\|_{L^p}` on $`W^{1,p}(\mathbb{R}, X)`.
+* {forward}`TauCeti.WeakDerivStep.bijective_trajectoryOperator_of_dichotomy`: $`d/ds - A` is
+  bijective.
+* {forward}`TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_of_dichotomy` and
+  {forward}`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_zero_of_dichotomy`: it is Fredholm of
+  index zero.
 
 ## References
 
-* W. A. Coppel, *Dichotomies in Stability Theory*, Lecture Notes in Mathematics **629**,
-  Springer (1978) (exponential dichotomies and the Green function of `u' = A u + g`).
-* K. J. Palmer, *Exponential dichotomies and transversal homoclinic points*, J. Differential
-  Equations **55** (1984), 225--256 (the operator `u ↦ u' - A(t) u` under exponential
+* W. A. Coppel, _Dichotomies in Stability Theory_, Lecture Notes in Mathematics *629*,
+  Springer (1978) (exponential dichotomies and the Green function of $`u' = A u + g`).
+* K. J. Palmer, _Exponential dichotomies and transversal homoclinic points_, J. Differential
+  Equations *55* (1984), 225--256 (the operator $`u \mapsto u' - A(t) u` under exponential
   dichotomies, and its Fredholm property).
 -/
 
@@ -70,7 +77,7 @@ noncomputable section
 open Filter MeasureTheory NormedSpace Set Topology TopologicalSpace
 open scoped NNReal ENNReal
 
-/-! ### The trajectory operator `d/ds - A` on `W^{1,p}(ℝ, X)` -/
+/-! ### The trajectory operator $`d/ds - A` on $`W^{1,p}(\mathbb{R}, X)` -/
 
 namespace TauCeti.WeakDerivStep
 
@@ -86,10 +93,10 @@ variable (hs : ∀ t : ℝ, 0 ≤ t → ∀ v : E, ‖exp (t • A) (P v)‖ ≤
   (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] fun _ ↦ -A)
 include hs hu hα hAL
 
-/-- **The Green integral is a `W^{1,p}` solution.** Under an exponential dichotomy for
-`exp (t A)` on a Banach space `E`, for every continuous compactly supported `f` and
-`1 ≤ p ≤ ∞`, some `u ∈ W^{1,p}(ℝ, E)` represented by the Green integral of `f` solves
-`u' - A u = f`. -/
+/-- *The Green integral is a $`W^{1,p}` solution.* Under an exponential dichotomy for $`\exp(t(A))`
+on a Banach space {lean}`E`, for every continuous compactly supported {lean}`f` and
+$`1 \le p \le \infty`, some $`u \in W^{1,p}(\mathbb{R}, E)` represented by the Green integral of
+{lean}`f` solves $`u' - A u = f`. -/
 theorem exists_prev_ae_eq_greenIntegral_and_trajectoryOperator_ae_eq
     {f : ℝ → E} (hf : Continuous f) (hfc : HasCompactSupport f) :
     ∃ u : WeakDerivStep volume ⊤ p
@@ -125,10 +132,10 @@ theorem exists_prev_ae_eq_greenIntegral_and_trajectoryOperator_ae_eq
     ((h.congr_ae hx.symm).congr_ae_deriv hd)
   exact ⟨u, by rw [hux]; exact hx, by rw [hu']; exact hy⟩
 
-/-- **The a priori estimate for `d/ds - A`.** Under an exponential dichotomy for `exp (t A)` with
-constant `K` and rate `α > 0`, and `1 ≤ p < ∞`, every `u ∈ W^{1,p}(ℝ, E)` satisfies
-`‖u‖_{Lᵖ} ≤ 2 K / α ‖u' - A u‖_{Lᵖ}`. The coefficient of the trajectory operator is any `L∞`
-class `AL` of the constant `-A`. -/
+/-- *The a priori estimate for $`d/ds - A`.* Under an exponential dichotomy for $`\exp(t(A))` with
+constant {lean}`K` and rate $`\alpha > 0`, and $`1 \le p < \infty`, every
+$`u \in W^{1,p}(\mathbb{R}, E)` satisfies $`\|u\|_{L^p} \le 2 K / \alpha \|u' - A u\|_{L^p}`. The
+coefficient of the trajectory operator is any $`L^\infty` class {lean}`AL` of the constant $`-A`. -/
 theorem norm_prev_le_mul_norm_trajectoryOperator_of_dichotomy (hp : p ≠ ∞) (hAP : Commute A P)
     (u : WeakDerivStep volume ⊤ p
       (ContinuousLinearMap.id ℝ (Lp E p (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))) :
@@ -148,9 +155,11 @@ theorem norm_prev_le_mul_norm_trajectoryOperator_of_dichotomy (hp : p ≠ ∞) (
     rw [g_def, neg_apply, ← sub_eq_add_neg]
   rwa [hG, ← hg] at key
 
-/-- **The graph-norm estimate for `d/ds - A`.** Under an exponential dichotomy for `exp (t A)`
-with constant `K` and rate `α > 0`, and `1 ≤ p < ∞`, every `u ∈ W^{1,p}(ℝ, E)` satisfies
-`‖u‖ ≤ (1 + (1 + ‖AL‖) 2 K / α) ‖u' - A u‖_{Lᵖ}`, where `AL` is the `L∞` class of `-A`. -/
+/-- *The graph-norm estimate for $`d/ds - A`.* Under an exponential dichotomy for $`\exp(t(A))` with
+constant {lean}`K` and rate $`\alpha > 0`, and $`1 \le p < \infty`, every
+$`u \in W^{1,p}(\mathbb{R}, E)` satisfies
+$`\|u\| \le (1 + (1 + \|AL\|) 2 K / \alpha) \|u' - A u\|_{L^p}`, where {lean}`AL` is the $`L^\infty`
+class of $`-A`. -/
 theorem norm_le_mul_norm_trajectoryOperator_of_dichotomy (hp : p ≠ ∞) (hAP : Commute A P)
     (u : WeakDerivStep volume ⊤ p
       (ContinuousLinearMap.id ℝ (Lp E p (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))) :
@@ -158,16 +167,16 @@ theorem norm_le_mul_norm_trajectoryOperator_of_dichotomy (hp : p ≠ ∞) (hAP :
   norm_le_mul_norm_trajectoryOperator_of_norm_prev_le u
     (norm_prev_le_mul_norm_trajectoryOperator_of_dichotomy hs hu hα hAL hp hAP u)
 
-/-- **`d/ds - A` is injective.** Under an exponential dichotomy for `exp (t A)` and `1 ≤ p < ∞`,
-`u' = A u` has no nonzero solution in `W^{1,p}(ℝ, E)`. -/
+/-- *$`d/ds - A` is injective.* Under an exponential dichotomy for $`\exp(t(A))` and
+$`1 \le p < \infty`, $`u' = A u` has no nonzero solution in $`W^{1,p}(\mathbb{R}, E)`. -/
 theorem injective_trajectoryOperator_of_dichotomy (hp : p ≠ ∞) (hAP : Commute A P) :
     Function.Injective (trajectoryOperator (p := p) AL) := by
   refine (injective_iff_map_eq_zero _).2 fun u hu0 ↦ norm_le_zero_iff.1 ?_
   simpa [hu0] using norm_le_mul_norm_trajectoryOperator_of_dichotomy hs hu hα hAL hp hAP u
 
-/-- **`d/ds - A` is surjective.** Under an exponential dichotomy for `exp (t A)` and
-`1 ≤ p < ∞`, the equation `u' - A u = f` has a solution `u ∈ W^{1,p}(ℝ, E)` for every
-`f ∈ Lᵖ(ℝ, E)`. -/
+/-- *$`d/ds - A` is surjective.* Under an exponential dichotomy for $`\exp(t(A))` and
+$`1 \le p < \infty`, the equation $`u' - A u = f` has a solution $`u \in W^{1,p}(\mathbb{R}, E)` for
+every $`f \in L^p(\mathbb{R}, E)`. -/
 theorem surjective_trajectoryOperator_of_dichotomy (hp : p ≠ ∞) (hAP : Commute A P) :
     Function.Surjective (trajectoryOperator (p := p) AL) :=
   surjective_trajectoryOperator_of_forall_norm_le hp
@@ -175,23 +184,24 @@ theorem surjective_trajectoryOperator_of_dichotomy (hp : p ≠ ∞) (hAP : Commu
       (exists_prev_ae_eq_greenIntegral_and_trajectoryOperator_ae_eq (P := P) hs hu hα hAL
         hf.continuous hfc).imp fun _ h ↦ h.2
 
-/-- **`d/ds - A` is bijective.** Under an exponential dichotomy for `exp (t A)` and
-`1 ≤ p < ∞`, the trajectory operator `u ↦ u' - A u` is a bijection from `W^{1,p}(ℝ, E)` onto
-`Lᵖ(ℝ, E)`. -/
+/-- *$`d/ds - A` is bijective.* Under an exponential dichotomy for $`\exp(t(A))` and
+$`1 \le p < \infty`, the trajectory operator $`u \mapsto u' - A u` is a bijection from
+$`W^{1,p}(\mathbb{R}, E)` onto $`L^p(\mathbb{R}, E)`. -/
 theorem bijective_trajectoryOperator_of_dichotomy (hp : p ≠ ∞) (hAP : Commute A P) :
     Function.Bijective (trajectoryOperator (p := p) AL) :=
   ⟨injective_trajectoryOperator_of_dichotomy hs hu hα hAL hp hAP,
     surjective_trajectoryOperator_of_dichotomy hs hu hα hAL hp hAP⟩
 
-/-- **`d/ds - A` is Fredholm.** Under an exponential dichotomy for `exp (t A)` and `1 ≤ p < ∞`,
-the trajectory operator `u ↦ u' - A u` from `W^{1,p}(ℝ, E)` to `Lᵖ(ℝ, E)` is Fredholm. -/
+/-- *$`d/ds - A` is Fredholm.* Under an exponential dichotomy for $`\exp(t(A))` and
+$`1 \le p < \infty`, the trajectory operator $`u \mapsto u' - A u` from $`W^{1,p}(\mathbb{R}, E)` to
+$`L^p(\mathbb{R}, E)` is Fredholm. -/
 theorem isFredholm_trajectoryOperator_of_dichotomy (hp : p ≠ ∞) (hAP : Commute A P) :
     (trajectoryOperator (p := p) AL).IsFredholm :=
   .of_bijective (bijective_trajectoryOperator_of_dichotomy hs hu hα hAL hp hAP)
 
-/-- **`d/ds - A` has index zero.** Under an exponential dichotomy for `exp (t A)` and
-`1 ≤ p < ∞`, the trajectory operator `u ↦ u' - A u` from `W^{1,p}(ℝ, E)` to `Lᵖ(ℝ, E)` has
-Fredholm index zero. -/
+/-- *$`d/ds - A` has index zero.* Under an exponential dichotomy for $`\exp(t(A))` and
+$`1 \le p < \infty`, the trajectory operator $`u \mapsto u' - A u` from $`W^{1,p}(\mathbb{R}, E)` to
+$`L^p(\mathbb{R}, E)` has Fredholm index zero. -/
 theorem index_trajectoryOperator_eq_zero_of_dichotomy (hp : p ≠ ∞) (hAP : Commute A P) :
     (trajectoryOperator (p := p) AL).index = 0 :=
   ContinuousLinearMap.index_eq_zero_of_bijective _

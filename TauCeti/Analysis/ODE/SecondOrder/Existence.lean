@@ -8,37 +8,43 @@ module
 public import TauCeti.Analysis.ODE.SecondOrder.Operator
 import TauCeti.Analysis.ODE.DysonSeries
 import TauCeti.Analysis.ODE.SecondOrder.Comparison
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence and uniqueness for the second-order boundary value problem
 
-For `L u = ε u'' + a u' + b u` (`TauCeti.bvpOperator`) we prove that the two-point boundary value
-problem `L u = f` on `[0, 1]`, `u 0 = A₀`, `u 1 = A₁`, has exactly one `C²` solution when `ε > 0`
-is small against a convection coefficient `a ≥ α > 0`.
+For $`L u = \varepsilon u'' + a u' + b u` ({name}`TauCeti.bvpOperator`) we prove that the two-point
+boundary value problem $`L u = f` on $`[0, 1]`, $`u 0 = A_0`, $`u 1 = A_1`, has exactly one $`C^2`
+solution when $`\varepsilon > 0` is small against a convection coefficient $`a \ge \alpha > 0`.
 
 ## Main results
 
-* `TauCeti.exists_contDiff_bvpOperator_eq`: for `ε ≠ 0` and continuous `a`, `b`, `f`, the
-  equation `L u = f` has a solution on all of `ℝ`, of class `C²`, with any prescribed value and
-  derivative at `0`. It is the first component of the solution of the first-order system
-  `(u, u')' = M(t) (u, u') + (0, f/ε)`, given by the propagator `TauCeti.dysonSeriesLeft`.
-* `TauCeti.eqOn_of_bvpOperator_eq_of_small`: for `0 < ε ≤ α² / (2 (B + 1)²)`, `a ≥ α > 0` and
-  `b ≤ B` on `(l, r)`, two functions continuous on `[l, r]` and `C²` on `(l, r)` with the same
-  image under `L` on `(l, r)` and the same boundary values agree on `[l, r]`. This is the
-  stability estimate `TauCeti.abs_le_of_convection_of_small` (or, when `B < 0`,
-  `TauCeti.abs_le_of_convection`) with zero residual.
-* `TauCeti.exists_bvp_solution_and_unique`: existence and uniqueness of a `C²` solution of the
-  boundary value problem on `[0, 1]`, for `0 < ε ≤ α² / (2 (B + 1)²)`, continuous `a`, `b`,
-  `f`, `a ≥ α > 0` and `b ≤ B` on `[0, 1]`. Existence is by shooting: with `p` the solution of
-  `L p = f`, `p 0 = A₀`, `p' 0 = 0`, and `φ` the solution of `L φ = 0`, `φ 0 = 0`, `φ' 0 = 1`,
-  uniqueness gives `φ 1 ≠ 0`, and `p + ((A₁ - p 1) / φ 1) φ` is the solution.
+* {forward}`TauCeti.exists_contDiff_bvpOperator_eq`: for $`\varepsilon \ne 0` and continuous $`a`,
+  $`b`, $`f`, the equation $`L u = f` has a solution on all of $`\mathbb{R}`, of class $`C^2`, with
+  any prescribed value and derivative at $`0`. It is the first component of the solution of the
+  first-order system $`(u, u')' = M(t) (u, u') + (0, f/\varepsilon)`, given by the propagator
+  {name}`TauCeti.dysonSeriesLeft`.
+* {forward}`TauCeti.eqOn_of_bvpOperator_eq_of_small`: for
+  $`0 < \varepsilon \le \alpha^2 / (2 (B + 1)^2)`, $`a \ge \alpha > 0` and $`b \le B` on $`(l, r)`,
+  two functions continuous on $`[l, r]` and $`C^2` on $`(l, r)` with the same image under $`L` on
+  $`(l, r)` and the same boundary values agree on $`[l, r]`. This is the stability estimate
+  {name}`TauCeti.abs_le_of_convection_of_small` (or, when $`B < 0`,
+  {name}`TauCeti.abs_le_of_convection`) with zero residual.
+* {forward}`TauCeti.exists_bvp_solution_and_unique`: existence and uniqueness of a $`C^2` solution
+  of the boundary value problem on $`[0, 1]`, for $`0 < \varepsilon \le \alpha^2 / (2 (B + 1)^2)`,
+  continuous $`a`, $`b`, $`f`, $`a \ge \alpha > 0` and $`b \le B` on $`[0, 1]`. Existence is by
+  shooting: with $`p` the solution of $`L p = f`, $`p 0 = A_0`, $`p' 0 = 0`, and $`\varphi` the
+  solution of $`L \varphi = 0`, $`\varphi 0 = 0`, $`\varphi' 0 = 1`, uniqueness gives
+  $`\varphi 1 \ne 0`, and $`p + ((A_1 - p 1) / \varphi 1) \varphi` is the solution.
 
 ## References
 
 H.-G. Roos, M. Stynes and L. Tobiska, *Robust Numerical Methods for Singularly Perturbed
 Differential Equations*, 2nd ed., Springer, 2008, Part I, the remark after Lemma 1.1, pp. 10-11,
-where uniqueness and existence follow from the comparison principle under a sign condition on
-the zeroth-order coefficient; here that condition is replaced by the smallness of `ε`. Their
+where uniqueness and existence follow from the comparison principle under a sign condition on the
+zeroth-order coefficient; here that condition is replaced by the smallness of $`\varepsilon`. Their
 operator has the opposite sign.
 -/
 
@@ -51,26 +57,27 @@ namespace TauCeti
 
 variable {ε : ℝ} {a b f : ℝ → ℝ}
 
-/-- The coefficient path of the first-order system `(u, v)' = (v, -(b u + a v) / ε)`. -/
+/-- The coefficient path of the first-order system $`(u, v)' = (v, -(b u + a v) / \varepsilon)`. -/
 private noncomputable def bvpSystem (ε : ℝ) (a b : ℝ → ℝ) (t : ℝ) : ℝ × ℝ →L[ℝ] ℝ × ℝ :=
   (ContinuousLinearMap.inl ℝ ℝ ℝ).comp (ContinuousLinearMap.snd ℝ ℝ ℝ) +
     (-(b t / ε)) • (ContinuousLinearMap.inr ℝ ℝ ℝ).comp (ContinuousLinearMap.fst ℝ ℝ ℝ) +
     (-(a t / ε)) • (ContinuousLinearMap.inr ℝ ℝ ℝ).comp (ContinuousLinearMap.snd ℝ ℝ ℝ)
 
-/-- The action of `bvpSystem` on a state `(u, v)`. -/
+/-- The action of {name}`bvpSystem` on a state $`(u, v)`. -/
 private lemma bvpSystem_apply (t : ℝ) (p : ℝ × ℝ) :
     bvpSystem ε a b t p = (p.2, -(b t / ε) * p.1 + -(a t / ε) * p.2) := by
   simp [bvpSystem]
 
-/-- The coefficient path is continuous for continuous `a` and `b`. -/
+/-- The coefficient path is continuous for continuous {lean}`a` and {lean}`b`. -/
 private lemma continuous_bvpSystem (ha : Continuous a) (hb : Continuous b) :
     Continuous (bvpSystem ε a b) :=
   (continuous_const.add ((hb.div_const ε).neg.smul continuous_const)).add
     ((ha.div_const ε).neg.smul continuous_const)
 
-/-- **Initial value problems for `ε u'' + a u' + b u = f`.** For `ε ≠ 0` and continuous `a`, `b`,
-`f`, and any `u₀`, `u₁`, there is a function `u`, of class `C²` on `ℝ`, with
-`ε u'' + a u' + b u = f` on `ℝ`, `u 0 = u₀` and `u' 0 = u₁`. -/
+/-- *Initial value problems for $`\varepsilon u'' + a u' + b u = f`.* For $`\varepsilon \ne 0` and
+continuous {lean}`a`, {lean}`b`, {lean}`f`, and any {lean}`u₀`, {lean}`u₁`, there is a function
+$`u`, of class $`C^2` on $`\mathbb{R}`, with $`\varepsilon u'' + a u' + b u = f` on $`\mathbb{R}`,
+$`u 0 = u_0` and $`u' 0 = u_1`. -/
 theorem exists_contDiff_bvpOperator_eq (hε : ε ≠ 0) (ha : Continuous a) (hb : Continuous b)
     (hf : Continuous f) (u₀ u₁ : ℝ) :
     ∃ u : ℝ → ℝ, ContDiff ℝ 2 u ∧ (∀ x, bvpOperator ε a b u x = f x) ∧ u 0 = u₀ ∧
@@ -108,9 +115,9 @@ theorem exists_contDiff_bvpOperator_eq (hε : ε ≠ 0) (ha : Continuous a) (hb 
     field_simp
     ring
 
-/-- A function continuous on `[l, r]`, `C²` on `(l, r)`, annihilated by `bvpOperator ε a b` on
-`(l, r)` and vanishing at `l` and `r`, vanishes on `[l, r]`, under the hypotheses of
-`TauCeti.eqOn_of_bvpOperator_eq_of_small`. -/
+/-- A function continuous on $`[l, r]`, $`C^2` on $`(l, r)`, annihilated by
+{lean}`bvpOperator ε a b` on $`(l, r)` and vanishing at {lean}`l` and {lean}`r`, vanishes on
+$`[l, r]`, under the hypotheses of {forward}`TauCeti.eqOn_of_bvpOperator_eq_of_small`. -/
 private lemma eqOn_zero_of_bvpOperator_eq_zero {l r α B : ℝ} {w : ℝ → ℝ} (hε : 0 < ε)
     (hα : 0 < α) (haα : ∀ x ∈ Ioo l r, α ≤ a x) (hbB : ∀ x ∈ Ioo l r, b x ≤ B)
     (hsmall : ε ≤ α ^ 2 / (2 * (B + 1) ^ 2)) (hw : ContinuousOn w (Icc l r))
@@ -127,10 +134,11 @@ private lemma eqOn_zero_of_bvpOperator_eq_zero {l r α B : ℝ} {w : ℝ → ℝ
     rw [show x = l from le_antisymm hx.2 hx.1, hl, abs_zero]
   simpa [hl, hr] using abs_le_of_convection_of_small hlr hε hα haα hB hbB hsmall hw hw' hR x hx
 
-/-- **Uniqueness for the boundary value problem.** Let `0 < ε ≤ α² / (2 (B + 1)²)`, with
-`α > 0`, `a ≥ α` and `b ≤ B` on `(l, r)`. Two functions continuous on `[l, r]` and `C²` on
-`(l, r)`, with the same image under `bvpOperator ε a b` on `(l, r)` and the same values at `l`
-and `r`, agree on `[l, r]`. No continuity of `a` or `b` is needed. -/
+/-- *Uniqueness for the boundary value problem.* Let
+$`0 < \varepsilon \le \alpha^2 / (2 (B + 1)^2)`, with $`\alpha > 0`, $`a \ge \alpha` and $`b \le B`
+on $`(l, r)`. Two functions continuous on $`[l, r]` and $`C^2` on $`(l, r)`, with the same image
+under {lean}`bvpOperator ε a b` on $`(l, r)` and the same values at {lean}`l` and {lean}`r`, agree
+on $`[l, r]`. No continuity of {lean}`a` or {lean}`b` is needed. -/
 theorem eqOn_of_bvpOperator_eq_of_small {l r α B : ℝ} {u₁ u₂ : ℝ → ℝ} (hε : 0 < ε) (hα : 0 < α)
     (haα : ∀ x ∈ Ioo l r, α ≤ a x) (hbB : ∀ x ∈ Ioo l r, b x ≤ B)
     (hsmall : ε ≤ α ^ 2 / (2 * (B + 1) ^ 2)) (hu₁ : ContinuousOn u₁ (Icc l r))
@@ -143,10 +151,11 @@ theorem eqOn_of_bvpOperator_eq_of_small {l r α B : ℝ} {u₁ u₂ : ℝ → �
     (fun y hy ↦ by rw [bvpOperator_sub (hu₁' y hy) (hu₂' y hy), heq y hy, sub_self])
     (sub_eq_zero.2 hl) (sub_eq_zero.2 hr) x hx
 
-/-- **Existence and uniqueness for the boundary value problem.** Let `0 < ε` and `α > 0`, let
-`a`, `b`, `f` be continuous, with `a ≥ α` and `b ≤ B` on `[0, 1]`, and let
-`ε ≤ α² / (2 (B + 1)²)`. Then `ε u'' + a u' + b u = f` on `[0, 1]`, `u 0 = A₀`, `u 1 = A₁` has a
-solution of class `C²` on `ℝ`, and any two `C²` solutions agree on `[0, 1]`. -/
+/-- *Existence and uniqueness for the boundary value problem.* Let $`0 < \varepsilon` and
+$`\alpha > 0`, let {lean}`a`, {lean}`b`, {lean}`f` be continuous, with $`a \ge \alpha` and
+$`b \le B` on $`[0, 1]`, and let $`\varepsilon \le \alpha^2 / (2 (B + 1)^2)`. Then
+$`\varepsilon u'' + a u' + b u = f` on $`[0, 1]`, $`u 0 = A_0`, $`u 1 = A_1` has a solution of class
+$`C^2` on $`\mathbb{R}`, and any two $`C^2` solutions agree on $`[0, 1]`. -/
 theorem exists_bvp_solution_and_unique {ε α B A₀ A₁ : ℝ} {a b f : ℝ → ℝ} (hε : 0 < ε)
     (hα : 0 < α) (ha : Continuous a) (hb : Continuous b) (hf : Continuous f)
     (haα : ∀ x ∈ Icc (0 : ℝ) 1, α ≤ a x) (hbB : ∀ x ∈ Icc (0 : ℝ) 1, b x ≤ B)

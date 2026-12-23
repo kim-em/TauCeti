@@ -8,31 +8,39 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Transvection
 public import TauCeti.Analysis.PDE.Ellipticity.BilinearForm
 import TauCeti.Analysis.InnerProductSpace.Reflection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conormal shear vector of a matrix
 
-For a matrix `A` and a normal `ν` with `⟪ν, A ν⟫ ≠ 0`, the conormal shear vector
-`s = A ν / ⟪ν, A ν⟫ - ν / ‖ν‖²` is orthogonal to `ν`, and the shear `x ↦ x - ⟪s, x⟫ ν` makes
-the form `(ξ, η) ↦ ξᵀ A η` of a symmetric `A` invariant under the reflection in `ν⊥`. For an
-elliptic matrix with constants `λ, Λ`, `‖ν‖ ‖s‖ ≤ Λ / λ`.
+For a matrix $`A` and a normal $`\nu` with $`\langle \nu, A \nu \rangle \ne 0`, the conormal shear
+vector $`s = A \nu / \langle \nu, A \nu \rangle - \nu / \|\nu\|^2` is orthogonal to $`\nu`, and the
+shear $`x \mapsto x - \langle s, x \rangle \nu` makes the form $`(\xi, \eta) \mapsto \xi^T A \eta`
+of a symmetric $`A` invariant under the reflection in $`\nu\bot`. For an elliptic matrix with
+constants $`\lambda, \Lambda`, $`\|\nu\| \|s\| \le \Lambda / \lambda`.
 
 This is the change of variables that reduces boundary estimates for a constant symmetric matrix
 at a flat boundary to the case of a matrix compatible with the odd reflection.
 
 ## Main declarations
 
-* `TauCeti.PDE.conormalShearVector`: the conormal shear vector `A ν / ⟪ν, A ν⟫ - ν / ‖ν‖²`.
-* `TauCeti.PDE.inner_conormalShearVector_right_eq_zero`: it is orthogonal to `ν`.
-* `TauCeti.PDE.norm_mul_norm_conormalShearVector_le`: for elliptic `A`, `‖ν‖ ‖s‖ ≤ Λ / λ`.
-* `TauCeti.PDE.norm_transvectionL_conormalShearVector_right_le` and its variants: for elliptic
-  `A`, the shear along `s`, its inverse and their transposes have norm at most `1 + Λ / λ`.
-* `TauCeti.PDE.matrixBilinearForm_transvectionL_conormalShearVector_reflection`: for symmetric
-  `A`, the sheared form is invariant under the reflection in `ν⊥`.
+* {forward}`TauCeti.PDE.conormalShearVector`: the conormal shear vector
+  $`A \nu / \langle \nu, A \nu \rangle - \nu / \|\nu\|^2`.
+* {forward}`TauCeti.PDE.inner_conormalShearVector_right_eq_zero`: it is orthogonal to $`\nu`.
+* {forward}`TauCeti.PDE.norm_mul_norm_conormalShearVector_le`: for elliptic $`A`,
+  $`\|\nu\| \|s\| \le \Lambda / \lambda`.
+* {forward}`TauCeti.PDE.norm_transvectionL_conormalShearVector_right_le` and its variants: for
+  elliptic $`A`, the shear along $`s`, its inverse and their transposes have norm at most
+  $`1 + \Lambda / \lambda`.
+* {forward}`TauCeti.PDE.matrixBilinearForm_transvectionL_conormalShearVector_reflection`: for
+  symmetric $`A`, the sheared form is invariant under the reflection in $`\nu\bot`.
 
-The same invariance for the constant matrix `A` pulled back by a map whose derivative is the shear
-is `TauCeti.PDE.matrixBilinearForm_pullbackPrincipal_reflection_of_fderiv_eq`, in
-`TauCeti.Analysis.PDE.EnergyForm.ChangeOfVariables`.
+The same invariance for the constant matrix $`A` pulled back by a map whose derivative is the shear
+is
+{name (scope := "TauCeti.Analysis.PDE.EnergyForm.ChangeOfVariables")}`TauCeti.PDE.matrixBilinearForm_pullbackPrincipal_reflection_of_fderiv_eq`,
+in {module -checked}`TauCeti.Analysis.PDE.EnergyForm.ChangeOfVariables`.
 -/
 
 public section
@@ -47,14 +55,14 @@ namespace PDE
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The **conormal shear vector** of a matrix `A` and a normal `ν`:
-`s = A ν / ⟪ν, A ν⟫ - ν / ‖ν‖²`. It is orthogonal to `ν`, and the shear along it carries the
-conormal direction `A ν` to a multiple of `ν`. -/
+/-- The *conormal shear vector* of a matrix {lean}`A` and a normal {lean}`ν`:
+$`s = A \nu / \langle \nu, A \nu \rangle - \nu / \|\nu\|^2`. It is orthogonal to {lean}`ν`, and the
+shear along it carries the conormal direction $`A \nu` to a multiple of {lean}`ν`. -/
 def conormalShearVector (A : Matrix ι ι ℝ) (ν : EuclideanSpace ℝ ι) : EuclideanSpace ℝ ι :=
   (matrixBilinearForm A ν ν)⁻¹ • toEuclideanCLM (𝕜 := ℝ) A ν - (‖ν‖ ^ 2)⁻¹ • ν
 
 /-- The inner product with the conormal shear vector:
-`⟪s, x⟫ = xᵀ A ν / νᵀ A ν - ⟪ν, x⟫ / ‖ν‖²`. -/
+$`\langle s, x \rangle = x^T A \nu / \nu^T A \nu - \langle \nu, x \rangle / \|\nu\|^2`. -/
 theorem inner_conormalShearVector (A : Matrix ι ι ℝ) (ν x : EuclideanSpace ℝ ι) :
     ⟪conormalShearVector A ν, x⟫_ℝ =
       (matrixBilinearForm A ν ν)⁻¹ * matrixBilinearForm A x ν - (‖ν‖ ^ 2)⁻¹ * ⟪ν, x⟫_ℝ := by
@@ -62,14 +70,16 @@ theorem inner_conormalShearVector (A : Matrix ι ι ℝ) (ν x : EuclideanSpace 
     RCLike.conj_to_real, real_inner_comm, inner_toEuclideanCLM, matrixBilinearForm_apply,
     matrixBilinearForm_apply]
 
-/-- For `ν ≠ 0` and `νᵀ A ν ≠ 0`, the conormal shear vector is orthogonal to `ν`. -/
+/-- For $`\nu \ne 0` and $`\nu^T A \nu \ne 0`, the conormal shear vector is orthogonal to {lean}`ν`.
+-/
 theorem inner_conormalShearVector_right_eq_zero {A : Matrix ι ι ℝ} {ν : EuclideanSpace ℝ ι}
     (hν : ν ≠ 0) (hq : matrixBilinearForm A ν ν ≠ 0) :
     ⟪ν, conormalShearVector A ν⟫_ℝ = 0 := by
   rw [real_inner_comm, inner_conormalShearVector, real_inner_self_eq_norm_sq,
     inv_mul_cancel₀ hq, inv_mul_cancel₀ (by positivity), sub_self]
 
-/-- For `λ > 0`, `ν ≠ 0` and `λ ‖ξ‖² ≤ ξᵀ A ξ` for all `ξ`, the form `νᵀ A ν` is positive. -/
+/-- For $`\lambda > 0`, $`\nu \ne 0` and $`\lambda \|\xi\|^2 \le \xi^T A \xi` for all $`\xi`, the
+form $`\nu^T A \nu` is positive. -/
 theorem matrixBilinearForm_self_pos {A : Matrix ι ι ℝ} {ν : EuclideanSpace ℝ ι} {lam : ℝ}
     (hlam : 0 < lam) (hν : ν ≠ 0)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ) :
@@ -79,14 +89,16 @@ theorem matrixBilinearForm_self_pos {A : Matrix ι ι ℝ} {ν : EuclideanSpace 
   exact lt_of_lt_of_le (by have := norm_pos_iff.2 hν; positivity) h
 
 omit [DecidableEq ι] in
-/-- An upper bound `|νᵀ A ν| ≤ Λ ‖ν‖ ‖ν‖` at a vector `ν ≠ 0` forces `0 ≤ Λ`. -/
+/-- An upper bound $`|\nu^T A \nu| \le \Lambda \|\nu\| \|\nu\|` at a vector $`\nu \ne 0` forces
+$`0 \le \Lambda`. -/
 theorem nonneg_of_abs_dotProduct_mulVec_le {A : Matrix ι ι ℝ} {ν : EuclideanSpace ℝ ι}
     {Lam : ℝ} (hν : ν ≠ 0) (hA' : |ν ⬝ᵥ (A *ᵥ ν)| ≤ Lam * ‖ν‖ * ‖ν‖) : 0 ≤ Lam := by
   have hν' : 0 < ‖ν‖ := norm_pos_iff.2 hν
   nlinarith [(abs_nonneg _).trans hA', mul_pos hν' hν']
 
-/-- For `λ ‖ξ‖² ≤ ξᵀ A ξ` and `|ηᵀ A ξ| ≤ Λ ‖η‖ ‖ξ‖` with `λ > 0`, the conormal shear vector
-`s` of `A` and `ν ≠ 0` satisfies `‖ν‖ ‖s‖ ≤ Λ / λ`. -/
+/-- For $`\lambda \|\xi\|^2 \le \xi^T A \xi` and $`|\eta^T A \xi| \le \Lambda \|\eta\| \|\xi\|` with
+$`\lambda > 0`, the conormal shear vector $`s` of {lean}`A` and $`\nu \ne 0` satisfies
+$`\|\nu\| \|s\| \le \Lambda / \lambda`. -/
 theorem norm_mul_norm_conormalShearVector_le {A : Matrix ι ι ℝ} {ν : EuclideanSpace ℝ ι}
     {lam Lam : ℝ} (hlam : 0 < lam) (hν : ν ≠ 0)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
@@ -118,8 +130,9 @@ theorem norm_mul_norm_conormalShearVector_le {A : Matrix ι ι ℝ} {ν : Euclid
   rw [le_div_iff₀ hlam]
   nlinarith [h2, hν']
 
-/-- For `λ ‖ξ‖² ≤ ξᵀ A ξ` and `|ηᵀ A ξ| ≤ Λ ‖η‖ ‖ξ‖` with `λ > 0` and `ν ≠ 0`, the shear
-`x ↦ x + ⟪ν, x⟫ s` along the conormal shear vector `s` has norm at most `1 + Λ / λ`. -/
+/-- For $`\lambda \|\xi\|^2 \le \xi^T A \xi` and $`|\eta^T A \xi| \le \Lambda \|\eta\| \|\xi\|` with
+$`\lambda > 0` and $`\nu \ne 0`, the shear $`x \mapsto x + \langle \nu, x \rangle s` along the
+conormal shear vector $`s` has norm at most $`1 + \Lambda / \lambda`. -/
 theorem norm_transvectionL_conormalShearVector_right_le {A : Matrix ι ι ℝ}
     {ν : EuclideanSpace ℝ ι} {lam Lam : ℝ} (hlam : 0 < lam) (hν : ν ≠ 0)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
@@ -128,8 +141,9 @@ theorem norm_transvectionL_conormalShearVector_right_le {A : Matrix ι ι ℝ}
   (norm_transvectionL_le _ _).trans <| by
     linarith [norm_mul_norm_conormalShearVector_le hlam hν hA hA']
 
-/-- For `λ ‖ξ‖² ≤ ξᵀ A ξ` and `|ηᵀ A ξ| ≤ Λ ‖η‖ ‖ξ‖` with `λ > 0` and `ν ≠ 0`, the inverse shear
-`x ↦ x - ⟪ν, x⟫ s` along the conormal shear vector `s` has norm at most `1 + Λ / λ`. -/
+/-- For $`\lambda \|\xi\|^2 \le \xi^T A \xi` and $`|\eta^T A \xi| \le \Lambda \|\eta\| \|\xi\|` with
+$`\lambda > 0` and $`\nu \ne 0`, the inverse shear $`x \mapsto x - \langle \nu, x \rangle s` along
+the conormal shear vector $`s` has norm at most $`1 + \Lambda / \lambda`. -/
 theorem norm_transvectionL_neg_conormalShearVector_right_le {A : Matrix ι ι ℝ}
     {ν : EuclideanSpace ℝ ι} {lam Lam : ℝ} (hlam : 0 < lam) (hν : ν ≠ 0)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
@@ -138,8 +152,9 @@ theorem norm_transvectionL_neg_conormalShearVector_right_le {A : Matrix ι ι �
   (norm_transvectionL_le _ _).trans <| by
     rw [norm_neg]; linarith [norm_mul_norm_conormalShearVector_le hlam hν hA hA']
 
-/-- For `λ ‖ξ‖² ≤ ξᵀ A ξ` and `|ηᵀ A ξ| ≤ Λ ‖η‖ ‖ξ‖` with `λ > 0` and `ν ≠ 0`, the transposed shear
-`x ↦ x + ⟪s, x⟫ ν` along the conormal shear vector `s` has norm at most `1 + Λ / λ`. -/
+/-- For $`\lambda \|\xi\|^2 \le \xi^T A \xi` and $`|\eta^T A \xi| \le \Lambda \|\eta\| \|\xi\|` with
+$`\lambda > 0` and $`\nu \ne 0`, the transposed shear $`x \mapsto x + \langle s, x \rangle \nu`
+along the conormal shear vector $`s` has norm at most $`1 + \Lambda / \lambda`. -/
 theorem norm_transvectionL_conormalShearVector_left_le {A : Matrix ι ι ℝ}
     {ν : EuclideanSpace ℝ ι} {lam Lam : ℝ} (hlam : 0 < lam) (hν : ν ≠ 0)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
@@ -148,9 +163,10 @@ theorem norm_transvectionL_conormalShearVector_left_le {A : Matrix ι ι ℝ}
   (norm_transvectionL_le _ _).trans <| by
     rw [mul_comm]; linarith [norm_mul_norm_conormalShearVector_le hlam hν hA hA']
 
-/-- For `λ ‖ξ‖² ≤ ξᵀ A ξ` and `|ηᵀ A ξ| ≤ Λ ‖η‖ ‖ξ‖` with `λ > 0` and `ν ≠ 0`, the transposed
-inverse shear `x ↦ x - ⟪s, x⟫ ν` along the conormal shear vector `s` has norm at most
-`1 + Λ / λ`. -/
+/-- For $`\lambda \|\xi\|^2 \le \xi^T A \xi` and $`|\eta^T A \xi| \le \Lambda \|\eta\| \|\xi\|` with
+$`\lambda > 0` and $`\nu \ne 0`, the transposed inverse shear
+$`x \mapsto x - \langle s, x \rangle \nu` along the conormal shear vector $`s` has norm at most
+$`1 + \Lambda / \lambda`. -/
 theorem norm_transvectionL_neg_conormalShearVector_left_le {A : Matrix ι ι ℝ}
     {ν : EuclideanSpace ℝ ι} {lam Lam : ℝ} (hlam : 0 < lam) (hν : ν ≠ 0)
     (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
@@ -159,9 +175,10 @@ theorem norm_transvectionL_neg_conormalShearVector_left_le {A : Matrix ι ι ℝ
   (norm_transvectionL_le _ _).trans <| by
     rw [norm_neg, mul_comm]; linarith [norm_mul_norm_conormalShearVector_le hlam hν hA hA']
 
-/-- **The sheared form is invariant under the reflection.** For symmetric `A` with `⟪ν, A ν⟫ ≠ 0`
-and `M x = x - ⟪s, x⟫ ν`, `s` the conormal shear vector, the form `(ξ, η) ↦ ⟪M ξ, A M η⟫` is
-invariant under the reflection `R` in `ν⊥`. -/
+/-- *The sheared form is invariant under the reflection.* For symmetric {lean}`A` with
+$`\langle \nu, A \nu \rangle \ne 0` and $`M x = x - \langle s, x \rangle \nu`, $`s` the conormal
+shear vector, the form $`(\xi, \eta) \mapsto \langle M \xi, A M \eta \rangle` is invariant under the
+reflection $`R` in $`\nu\bot`. -/
 theorem matrixBilinearForm_transvectionL_conormalShearVector_reflection {A : Matrix ι ι ℝ}
     {ν : EuclideanSpace ℝ ι} (hν : ν ≠ 0) (hq : matrixBilinearForm A ν ν ≠ 0)
     (hAs : ∀ η ξ : EuclideanSpace ℝ ι, matrixBilinearForm A η ξ = matrixBilinearForm A ξ η)

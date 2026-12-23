@@ -17,71 +17,76 @@ import TauCeti.Analysis.Calculus.FDeriv.Equiv
 import TauCeti.Analysis.Calculus.InverseFunctionTheorem.Zeros
 import TauCeti.Analysis.ODE.Gronwall
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sturm's comparison and separation theorems
 
-For real solutions of the Sturm–Liouville equation `(p y')' + q y = 0` on an interval, written out
-as `p y'' + p' y' + q y = 0`, this file proves the two classical theorems of Sturm on the zeros of
+For real solutions of the Sturm–Liouville equation $`(p y')' + q y = 0` on an interval, written out
+as $`p y'' + p' y' + q y = 0`, this file proves the two classical theorems of Sturm on the zeros of
 solutions.
 
-*Comparison.* Let `u` solve the equation with `q = q₁` and `v` with `q = q₂`, where `p > 0` and
-`q₁ ≤ q₂` on `(a, b)`, and let `a < b` be consecutive zeros of `u`. Then `v` has a zero in
-`(a, b)`, unless `q₁ = q₂` on `(a, b)` and `v` is a constant multiple of `u` on `[a, b]`. The proof
-follows the product `W = p (u v' - u' v)` of `p` with the Wronskian. By Lagrange's identity
-(`TauCeti.hasDerivAt_mul_wronskian_of_sturmLiouville`) its derivative is `(q₁ - q₂) u v`. If `v`
-has no zero in `(a, b)`, then `u v` has a constant sign `σ` there, so `σ W` is antitone on
-`[a, b]`; at the zeros `a`, `b` of `u` the signs of `(u v)'` force `σ W(a) ≤ 0 ≤ σ W(b)`, so `W`
-vanishes on `[a, b]`, which gives `q₁ = q₂` and `(v / u)' = 0` on `(a, b)`.
+_Comparison._ Let $`u` solve the equation with $`q = q_1` and $`v` with $`q = q_2`, where $`p > 0`
+and $`q_1 \le q_2` on $`(a, b)`, and let $`a < b` be consecutive zeros of $`u`. Then $`v` has a zero
+in $`(a, b)`, unless $`q_1 = q_2` on $`(a, b)` and $`v` is a constant multiple of $`u` on $`[a, b]`.
+The proof follows the product $`W = p (u v' - u' v)` of $`p` with the Wronskian. By Lagrange's
+identity ({name}`TauCeti.hasDerivAt_mul_wronskian_of_sturmLiouville`) its derivative is
+$`(q_1 - q_2) u v`. If $`v` has no zero in $`(a, b)`, then $`u v` has a constant sign $`\sigma`
+there, so $`\sigma W` is antitone on $`[a, b]`; at the zeros $`a`, $`b` of $`u` the signs of
+$`(u v)'` force $`\sigma W(a) \le 0 \le \sigma W(b)`, so $`W` vanishes on $`[a, b]`, which gives
+$`q_1 = q_2` and $`(v / u)' = 0` on $`(a, b)`.
 
-*Separation.* If the Wronskian `u v' - u' v` of two differentiable functions has no zero on
-`[a, b]` and `v(a) = v(b) = 0`, then `u` has a zero in `(a, b)`: otherwise Rolle's theorem applied
-to `v / u` produces a zero of the Wronskian. For two solutions of the same equation the product
-`p (u v' - u' v)` is constant by Abel's identity, so this applies to every pair of solutions whose
-product `p (u v' - u' v)` is nonzero at one point, and the zeros of such solutions interlace:
-between two consecutive zeros of one lies exactly one zero of the other.
+_Separation._ If the Wronskian $`u v' - u' v` of two differentiable functions has no zero on
+$`[a, b]` and $`v(a) = v(b) = 0`, then $`u` has a zero in $`(a, b)`: otherwise Rolle's theorem
+applied to $`v / u` produces a zero of the Wronskian. For two solutions of the same equation the
+product $`p (u v' - u' v)` is constant by Abel's identity, so this applies to every pair of
+solutions whose product $`p (u v' - u' v)` is nonzero at one point, and the zeros of such solutions
+interlace: between two consecutive zeros of one lies exactly one zero of the other.
 
-*Simple zeros and the zero count.* Where `p ≠ 0` and `q` is continuous, a solution `u` with
-`u(x₀) = u'(x₀) = 0` vanishes identically, since the vector `(u, p u')` satisfies a linear
-Grönwall bound. So the zeros of a nontrivial solution on an interval `I` are simple, and finitely
-many in `I` when they lie in a compact subset of `I`. For a family of nontrivial solutions
+_Simple zeros and the zero count._ Where $`p \ne 0` and $`q` is continuous, a solution $`u` with
+$`u(x_0) = u'(x_0) = 0` vanishes identically, since the vector $`(u, p u')` satisfies a linear
+Grönwall bound. So the zeros of a nontrivial solution on an interval $`I` are simple, and finitely
+many in $`I` when they lie in a compact subset of $`I`. For a family of nontrivial solutions
 depending continuously on a parameter, together with their derivatives, whose zeros stay away from
 the ends of the interval locally uniformly in the parameter, the number of zeros is therefore a
 locally constant function of the parameter
-(`TauCeti.continuousOn_ncard_setOf_eq_zero_of_sturmLiouville`, an instance of the stability of
-nondegenerate zeros `IsCompact.eventually_ncard_sep_eq_zero_eq`).
+({forward}`TauCeti.continuousOn_ncard_setOf_eq_zero_of_sturmLiouville`, an instance of the stability
+of nondegenerate zeros {name}`IsCompact.eventually_ncard_sep_eq_zero_eq`).
 
-These theorems are the tools for locating and counting the real zeros of the Bessel and the
-Legendre functions; for the Legendre functions the equation is `((1 - x²) y')' + q y = 0` on a
-subinterval of `(-1, 1)`, and, multiplied by `-1`, on a subinterval of `(1, ∞)`. The theorems on
-simple zeros and the zero count assume only `p ≠ 0`, so they apply to `p = 1 - x²` on both.
+These theorems are the tools for locating and counting the real zeros of the Bessel and the Legendre
+functions; for the Legendre functions the equation is $`((1 - x^2) y')' + q y = 0` on a subinterval
+of $`(-1, 1)`, and, multiplied by $`-1`, on a subinterval of $`(1, \infty)`. The theorems on simple
+zeros and the zero count assume only $`p \ne 0`, so they apply to $`p = 1 - x^2` on both.
 
 ## Main results
 
-* `TauCeti.exists_mem_Ioo_eq_zero_or_eq_mul_of_sturmLiouville`: **Sturm's comparison theorem**.
-* `TauCeti.exists_mem_Ioo_eq_zero_of_sturmLiouville_of_lt`: the comparison theorem when
-  `q₁ < q₂` at some point of `(a, b)`.
-* `TauCeti.exists_mem_Ioo_eq_zero_of_wronskian_ne_zero`: between two zeros of `v` lies a zero
-  of `u` when the Wronskian of `u` and `v` does not vanish.
-* `TauCeti.existsUnique_mem_Ioo_eq_zero_of_sturmLiouville`: **Sturm's separation theorem**:
-  between two consecutive zeros of a solution `u` lies exactly one zero of every solution `v`
-  whose product `p (u v' - u' v)` is nonzero at one point.
-* `TauCeti.eqOn_zero_of_sturmLiouville`: a solution vanishing together with its derivative at one
-  point vanishes identically.
-* `TauCeti.deriv_ne_zero_of_sturmLiouville`: the zeros of a nontrivial solution are simple.
-* `TauCeti.finite_setOf_eq_zero_of_sturmLiouville`: a nontrivial solution whose zeros in `I` lie
-  in a compact subset of `I` has finitely many zeros in `I`.
-* `TauCeti.continuousOn_ncard_setOf_eq_zero_of_sturmLiouville`: **continuity of the zero count**
-  of a family of solutions with fixed behaviour at the ends of the interval.
+* {forward}`TauCeti.exists_mem_Ioo_eq_zero_or_eq_mul_of_sturmLiouville`: *Sturm's comparison
+  theorem*.
+* {forward}`TauCeti.exists_mem_Ioo_eq_zero_of_sturmLiouville_of_lt`: the comparison theorem when
+  $`q_1 < q_2` at some point of $`(a, b)`.
+* {forward}`TauCeti.exists_mem_Ioo_eq_zero_of_wronskian_ne_zero`: between two zeros of $`v` lies a
+  zero of $`u` when the Wronskian of $`u` and $`v` does not vanish.
+* {forward}`TauCeti.existsUnique_mem_Ioo_eq_zero_of_sturmLiouville`: *Sturm's separation theorem*:
+  between two consecutive zeros of a solution $`u` lies exactly one zero of every solution $`v`
+  whose product $`p (u v' - u' v)` is nonzero at one point.
+* {forward}`TauCeti.eqOn_zero_of_sturmLiouville`: a solution vanishing together with its derivative
+  at one point vanishes identically.
+* {forward}`TauCeti.deriv_ne_zero_of_sturmLiouville`: the zeros of a nontrivial solution are simple.
+* {forward}`TauCeti.finite_setOf_eq_zero_of_sturmLiouville`: a nontrivial solution whose zeros in
+  $`I` lie in a compact subset of $`I` has finitely many zeros in $`I`.
+* {forward}`TauCeti.continuousOn_ncard_setOf_eq_zero_of_sturmLiouville`: *continuity of the zero
+  count* of a family of solutions with fixed behaviour at the ends of the interval.
 
 ## References
 
-* R. Beals and R. Wong, *Special Functions: A Graduate Text*, Cambridge University Press, 2010,
+* R. Beals and R. Wong, _Special Functions: A Graduate Text_, Cambridge University Press, 2010,
   Theorem 3.3.3.
 * N. M. Temme, *Special Functions: An Introduction to the Classical Functions of Mathematical
   Physics*, Wiley, 1996, §4.3, Theorem 4.4.
-* NIST *Digital Library of Mathematical Functions*, §14.16, <https://dlmf.nist.gov/14.16>, for the
-  zeros of the Legendre functions.
+* NIST _Digital Library of Mathematical Functions_, §14.16, {url}`https://dlmf.nist.gov/14.16`, for
+  the zeros of the Legendre functions.
 -/
 
 public section
@@ -92,9 +97,9 @@ namespace TauCeti
 
 variable {p p' q q₁ q₂ u v : ℝ → ℝ} {a b : ℝ}
 
-/-- The core of Sturm's comparison theorem: if `u` vanishes at `a` and `b` and `u v` has the
-sign of `σ` on `(a, b)`, then the product `p (u v' - u' v)` of `p` with the Wronskian vanishes
-on `[a, b]`. -/
+/-- The core of Sturm's comparison theorem: if {lean}`u` vanishes at {lean}`a` and {lean}`b` and
+$`u v` has the sign of {lean}`σ` on $`(a, b)`, then the product $`p (u v' - u' v)` of {lean}`p` with
+the Wronskian vanishes on $`[a, b]`. -/
 private theorem mul_wronskian_eq_zero_of_sturmLiouville {σ : ℝ} (hab : a < b)
     (hp : ∀ x ∈ Icc a b, HasDerivAt p (p' x) x) (hp₀ : ∀ x ∈ Ioo a b, 0 < p x)
     (hu : ∀ x ∈ Icc a b, DifferentiableAt ℝ u x)
@@ -154,10 +159,10 @@ private theorem mul_wronskian_eq_zero_of_sturmLiouville {σ : ℝ} (hab : a < b)
   · nlinarith [hp₀' a ha]
   · nlinarith [hp₀' b hb]
 
-/-- **Sturm's comparison theorem.** Let `u` solve `p y'' + p' y' + q₁ y = 0` and `v` solve
-`p y'' + p' y' + q₂ y = 0` on `[a, b]`, where `p > 0` and `q₁ ≤ q₂` on `(a, b)`, and let `a < b` be
-consecutive zeros of `u`. Then `v` has a zero in `(a, b)`, unless `q₁ = q₂` on `(a, b)` and `v`
-is a constant multiple of `u` on `[a, b]`. -/
+/-- *Sturm's comparison theorem.* Let {lean}`u` solve $`p y'' + p' y' + q_1 y = 0` and {lean}`v`
+solve $`p y'' + p' y' + q_2 y = 0` on $`[a, b]`, where $`p > 0` and $`q_1 \le q_2` on $`(a, b)`, and
+let $`a < b` be consecutive zeros of {lean}`u`. Then {lean}`v` has a zero in $`(a, b)`, unless
+$`q_1 = q_2` on $`(a, b)` and {lean}`v` is a constant multiple of {lean}`u` on $`[a, b]`. -/
 theorem exists_mem_Ioo_eq_zero_or_eq_mul_of_sturmLiouville (hab : a < b)
     (hp : ∀ x ∈ Icc a b, HasDerivAt p (p' x) x) (hp₀ : ∀ x ∈ Ioo a b, 0 < p x)
     (hu : ∀ x ∈ Icc a b, DifferentiableAt ℝ u x)
@@ -213,8 +218,8 @@ theorem exists_mem_Ioo_eq_zero_or_eq_mul_of_sturmLiouville (hab : a < b)
     exact fun x hx ↦ EqOn.of_subset_closure hk hvc huc Ioo_subset_Icc_self
       (closure_Ioo hab.ne).ge hx
 
-/-- **Sturm's comparison theorem**, strict form: if moreover `q₁ < q₂` at some point of `(a, b)`,
-then `v` has a zero in `(a, b)`. -/
+/-- *Sturm's comparison theorem*, strict form: if moreover $`q_1 < q_2` at some point of $`(a, b)`,
+then {lean}`v` has a zero in $`(a, b)`. -/
 theorem exists_mem_Ioo_eq_zero_of_sturmLiouville_of_lt (hab : a < b)
     (hp : ∀ x ∈ Icc a b, HasDerivAt p (p' x) x) (hp₀ : ∀ x ∈ Ioo a b, 0 < p x)
     (hu : ∀ x ∈ Icc a b, DifferentiableAt ℝ u x)
@@ -231,8 +236,8 @@ theorem exists_mem_Ioo_eq_zero_of_sturmLiouville_of_lt (hab : a < b)
   obtain ⟨x, hx, hlt⟩ := hlt
   exact hlt.ne (h hx)
 
-/-- Between two zeros of `v` lies a zero of `u` when the Wronskian `u v' - u' v` has no zero on
-the closed interval. -/
+/-- Between two zeros of {lean}`v` lies a zero of {lean}`u` when the Wronskian $`u v' - u' v` has no
+zero on the closed interval. -/
 theorem exists_mem_Ioo_eq_zero_of_wronskian_ne_zero (hab : a < b) (hu : ContinuousOn u (Icc a b))
     (hu' : DifferentiableOn ℝ u (Ioo a b)) (hv : ContinuousOn v (Icc a b))
     (hv' : DifferentiableOn ℝ v (Ioo a b))
@@ -251,10 +256,10 @@ theorem exists_mem_Ioo_eq_zero_of_wronskian_ne_zero (hab : a < b) (hu : Continuo
     div_eq_zero_iff, or_iff_left (pow_ne_zero 2 (hu₀ c hc))] at hc₀
   exact hW c (Ioo_subset_Icc_self hc) (by linear_combination hc₀)
 
-/-- **Sturm's separation theorem.** Let `u` and `v` solve the same equation
-`p y'' + p' y' + q y = 0` on an open preconnected set `V`, with `p (u v' - u' v)` nonzero at one
-point of `V`. If `a < b` are consecutive zeros of `u` with `[a, b] ⊆ V`, then `v` has exactly one
-zero in `(a, b)`. -/
+/-- *Sturm's separation theorem.* Let {lean}`u` and {lean}`v` solve the same equation
+$`p y'' + p' y' + q y = 0` on an open preconnected set {lean}`V`, with $`p (u v' - u' v)` nonzero at
+one point of {lean}`V`. If $`a < b` are consecutive zeros of {lean}`u` with $`[a, b] \subseteq V`,
+then {lean}`v` has exactly one zero in $`(a, b)`. -/
 theorem existsUnique_mem_Ioo_eq_zero_of_sturmLiouville {V : Set ℝ} (hV : IsOpen V)
     (hVc : IsPreconnected V) (hp : ∀ x ∈ V, HasDerivAt p (p' x) x)
     (hu : DifferentiableOn ℝ u V) (hu' : DifferentiableOn ℝ (deriv u) V)
@@ -287,9 +292,10 @@ theorem existsUnique_mem_Ioo_eq_zero_of_sturmLiouville {V : Set ℝ} (hV : IsOpe
   · obtain ⟨z, hz, huz⟩ := hsep hu hv hW' hxy (hsub hx hy) hvx hvy
     exact absurd huz (hu₀ z ⟨hx.1.trans hz.1, hz.2.trans hy.2⟩)
 
-/-- **Uniqueness for the Sturm–Liouville equation.** Let `u` solve `p y'' + p' y' + q y = 0` on an
-interval `I`, where `p` is differentiable with `p ≠ 0` on `I` and `q` is continuous on `I`. If `u`
-and `u'` both vanish at a point of `I`, then `u` vanishes on `I`. -/
+/-- *Uniqueness for the Sturm–Liouville equation.* Let {lean}`u` solve $`p y'' + p' y' + q y = 0` on
+an interval {lean}`I`, where {lean}`p` is differentiable with $`p \ne 0` on {lean}`I` and {lean}`q`
+is continuous on {lean}`I`. If {lean}`u` and $`u'` both vanish at a point of {lean}`I`, then
+{lean}`u` vanishes on {lean}`I`. -/
 theorem eqOn_zero_of_sturmLiouville {I : Set ℝ} (hI : I.OrdConnected)
     (hp : ∀ x ∈ I, HasDerivAt p (p' x) x) (hp₀ : ∀ x ∈ I, p x ≠ 0) (hq : ContinuousOn q I)
     (hu : ∀ x ∈ I, DifferentiableAt ℝ u x) (hu' : ∀ x ∈ I, DifferentiableAt ℝ (deriv u) x)
@@ -325,9 +331,10 @@ theorem eqOn_zero_of_sturmLiouville {I : Set ℝ} (hI : I.OrdConnected)
     (by simp [hu₀, hu₁]) x right_mem_uIcc
   exact congrArg Prod.fst h
 
-/-- **The zeros of a nontrivial solution are simple.** Let `u` solve `p y'' + p' y' + q y = 0` on
-an interval `I`, where `p` is differentiable with `p ≠ 0` on `I` and `q` is continuous on `I`. If
-`u` does not vanish identically on `I`, then `u' ≠ 0` at every zero of `u` in `I`. -/
+/-- *The zeros of a nontrivial solution are simple.* Let {lean}`u` solve $`p y'' + p' y' + q y = 0`
+on an interval {lean}`I`, where {lean}`p` is differentiable with $`p \ne 0` on {lean}`I` and
+{lean}`q` is continuous on {lean}`I`. If {lean}`u` does not vanish identically on {lean}`I`, then
+$`u' \ne 0` at every zero of {lean}`u` in {lean}`I`. -/
 theorem deriv_ne_zero_of_sturmLiouville {I : Set ℝ} (hI : I.OrdConnected)
     (hp : ∀ x ∈ I, HasDerivAt p (p' x) x) (hp₀ : ∀ x ∈ I, p x ≠ 0) (hq : ContinuousOn q I)
     (hu : ∀ x ∈ I, DifferentiableAt ℝ u x) (hu' : ∀ x ∈ I, DifferentiableAt ℝ (deriv u) x)
@@ -337,9 +344,9 @@ theorem deriv_ne_zero_of_sturmLiouville {I : Set ℝ} (hI : I.OrdConnected)
   obtain ⟨x, hx, hux⟩ := hne
   exact hux (eqOn_zero_of_sturmLiouville hI hp hp₀ hq hu hu' huq hx₀ hu₀ hu₁ hx)
 
-/-- A nontrivial solution of `p y'' + p' y' + q y = 0` on an interval `I`, where `p` is
-differentiable with `p ≠ 0` on `I` and `q` is continuous on `I`, whose zeros in `I` lie in a
-compact set `C ⊆ I`, has only finitely many zeros in `I`. -/
+/-- A nontrivial solution of $`p y'' + p' y' + q y = 0` on an interval {lean}`I`, where {lean}`p` is
+differentiable with $`p \ne 0` on {lean}`I` and {lean}`q` is continuous on {lean}`I`, whose zeros in
+{lean}`I` lie in a compact set $`C \subseteq I`, has only finitely many zeros in {lean}`I`. -/
 theorem finite_setOf_eq_zero_of_sturmLiouville {I C : Set ℝ} (hI : I.OrdConnected)
     (hp : ∀ x ∈ I, HasDerivAt p (p' x) x) (hp₀ : ∀ x ∈ I, p x ≠ 0) (hq : ContinuousOn q I)
     (hu : ∀ x ∈ I, DifferentiableAt ℝ u x) (hu' : ∀ x ∈ I, DifferentiableAt ℝ (deriv u) x)
@@ -352,14 +359,14 @@ theorem finite_setOf_eq_zero_of_sturmLiouville {I C : Set ℝ} (hI : I.OrdConnec
   rw [← toSpanSingleton_deriv, ContinuousLinearMap.isInvertible_toSpanSingleton_iff]
   exact deriv_ne_zero_of_sturmLiouville hI hp hp₀ hq hu hu' huq hne (hCI hx.1) hx.2
 
-/-- **Continuity of the zero count.** Let `y t`, for `t` in a set `T` of parameters, be nontrivial
-solutions of `p y'' + p' y' + q t y = 0` on an open interval `I`, where `p` is differentiable with
-`p ≠ 0` on `I` and each `q t` is continuous on `I`. Suppose that `(t, x) ↦ y t x` and
-`(t, x) ↦ (y t)' x` are continuous on `T × I`, and that the zeros stay away from the ends of `I`
-locally uniformly in `t`: near each parameter the zeros of `y t` lie in a fixed compact subset of
-`I`. Then the number of zeros of `y t` in `I`, which is finite
-(`TauCeti.finite_setOf_eq_zero_of_sturmLiouville`), is a continuous, that is locally constant,
-function of `t ∈ T`. -/
+/-- *Continuity of the zero count.* Let $`y(t)`, for $`t` in a set {lean}`T` of parameters, be
+nontrivial solutions of $`p y'' + p' y' + q(t) y = 0` on an open interval {lean}`I`, where {lean}`p`
+is differentiable with $`p \ne 0` on {lean}`I` and each $`q(t)` is continuous on {lean}`I`. Suppose
+that $`(t, x) \mapsto y t x` and $`(t, x) \mapsto (y t)' x` are continuous on $`T \times I`, and
+that the zeros stay away from the ends of {lean}`I` locally uniformly in $`t`: near each parameter
+the zeros of $`y(t)` lie in a fixed compact subset of {lean}`I`. Then the number of zeros of $`y(t)`
+in {lean}`I`, which is finite ({name}`TauCeti.finite_setOf_eq_zero_of_sturmLiouville`), is a
+continuous, that is locally constant, function of $`t \in T`. -/
 theorem continuousOn_ncard_setOf_eq_zero_of_sturmLiouville {τ : Type*} [TopologicalSpace τ]
     {T : Set τ} {I : Set ℝ} {q y : τ → ℝ → ℝ} (hI : IsOpen I) (hIc : I.OrdConnected)
     (hp : ∀ x ∈ I, HasDerivAt p (p' x) x) (hp₀ : ∀ x ∈ I, p x ≠ 0)

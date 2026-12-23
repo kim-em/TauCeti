@@ -16,33 +16,43 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import TauCeti.Analysis.Matrix.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cordes' condition on a real square matrix
 
-A nonzero matrix `a ∈ ℝ^{d×d}` satisfies Cordes' condition with `ε ∈ (0, 1]` when
-`(tr a)² ≥ (d - 1 + ε) |a|²`, where `|a|² = Σ_{i,j} a_{ij}²` is the squared Frobenius norm. With
-`γ = tr a / |a|²`, the matrix `γ a - I` then has `|γ a - I|² = d - (tr a)² / |a|² ≤ 1 - ε`. This
-algebraic fact makes the nondivergence operator `a : ∇²u` a small perturbation of a multiple of the
+A nonzero matrix $`a \in \mathbb{R}^{d\times d}` satisfies Cordes' condition with
+$`\varepsilon \in (0, 1]` when $`(\operatorname{tr} a)^2 \ge (d - 1 + \varepsilon) |a|^2`, where
+$`|a|^2 = \Sigma_{i,j} a_{ij}^2` is the squared Frobenius norm. With
+$`\gamma = \operatorname{tr} a / |a|^2`, the matrix $`\gamma a - I` then has
+$`|\gamma a - I|^2 = d - (\operatorname{tr} a)^2 / |a|^2 \le 1 - \varepsilon`. This algebraic fact
+makes the nondivergence operator $`a : \nabla^2 u` a small perturbation of a multiple of the
 Laplacian, which is the base of Cordes' theory of strong solutions.
 
 ## Main definitions
 
-* `Matrix.frobSq`: the squared Frobenius norm `Σ_{i,j} a_{ij}²` of a real square matrix.
-* `Matrix.IsCordes`: Cordes' condition `a ≠ 0`, `0 < ε ≤ 1` and `(d - 1 + ε) |a|² ≤ (tr a)²`.
+* {forward}`Matrix.frobSq`: the squared Frobenius norm $`\Sigma_{i,j} a_{ij}^2` of a real square
+  matrix.
+* {forward}`Matrix.IsCordes`: Cordes' condition $`a \ne 0`, $`0 < \varepsilon \le 1` and
+  $`(d - 1 + \varepsilon) |a|^2 \le (\operatorname{tr} a)^2`.
 
 ## Main statements
 
-* `Matrix.frobSq_eq_trace_mul_transpose`: `|a|² = tr (a aᵀ)`.
-* `Matrix.frobSq_eq_norm_sq`: `|a|² = ‖a‖ ^ 2` for the Frobenius norm of `a`.
-* `Matrix.frobSq_smul_sub_one`: `|γ a - I|² = d - (tr a)² / |a|²` for `γ = tr a / |a|²`.
-* `Matrix.frobenius_smul_sub_one_le`: under Cordes' condition with `ε`, `|γ a - I|² ≤ 1 - ε`.
-* `Matrix.isCordes_one_add_proj_iff`: for `d ≥ 3`, `b > -1` and a unit vector `v`, the matrix
-  `I + b v vᵀ` satisfies Cordes' condition with some `ε` if and only if `b < d / (d - 2)`.
+* {forward}`Matrix.frobSq_eq_trace_mul_transpose`: $`|a|^2 = \operatorname{tr}(a a^T)`.
+* {forward}`Matrix.frobSq_eq_norm_sq`: $`|a|^2 = \|a\|^2` for the Frobenius norm of $`a`.
+* {forward}`Matrix.frobSq_smul_sub_one`: $`|\gamma a - I|^2 = d - (\operatorname{tr} a)^2 / |a|^2`
+  for $`\gamma = \operatorname{tr} a / |a|^2`.
+* {forward}`Matrix.frobenius_smul_sub_one_le`: under Cordes' condition with $`\varepsilon`,
+  $`|\gamma a - I|^2 \le 1 - \varepsilon`.
+* {forward}`Matrix.isCordes_one_add_proj_iff`: for $`d \ge 3`, $`b > -1` and a unit vector $`v`, the
+  matrix $`I + b v v^T` satisfies Cordes' condition with some $`\varepsilon` if and only if
+  $`b < d / (d - 2)`.
 
 ## References
 
-* G. Talenti, *Sopra una classe di equazioni ellittiche a coefficienti misurabili*, Ann. Mat. Pura
+* G. Talenti, _Sopra una classe di equazioni ellittiche a coefficienti misurabili_, Ann. Mat. Pura
   Appl. (4) 69 (1965), 285-304.
 * A. Maugeri, D. K. Palagachev, L. G. Softova, *Elliptic and Parabolic Equations with
   Discontinuous Coefficients*, Mathematical Research 109, Wiley-VCH, 2000.
@@ -54,32 +64,35 @@ namespace Matrix
 
 variable {d : ℕ}
 
-/-- `|a|² = Σ_{i,j} a_{ij}²`, the squared Frobenius norm of a real square matrix. -/
+/-- $`|a|^2 = \Sigma_{i,j} a_{ij}^2`, the squared Frobenius norm of a real square matrix. -/
 def frobSq (a : Matrix (Fin d) (Fin d) ℝ) : ℝ :=
   ∑ i, ∑ j, a i j ^ 2
 
-/-- Unfolding lemma for `Matrix.frobSq`. -/
+/-- Unfolding lemma for {name}`Matrix.frobSq`. -/
 theorem frobSq_def (a : Matrix (Fin d) (Fin d) ℝ) : frobSq a = ∑ i, ∑ j, a i j ^ 2 :=
   (rfl)
 
-/-- Cordes' condition with `ε ∈ (0, 1]`: `a ≠ 0` and `(tr a)² ≥ (d - 1 + ε) |a|²`. -/
+/-- Cordes' condition with $`\varepsilon \in (0, 1]`: $`a \ne 0` and
+$`(\operatorname{tr} a)^2 \ge (d - 1 + \varepsilon) |a|^2`.
+-/
 def IsCordes (a : Matrix (Fin d) (Fin d) ℝ) (ε : ℝ) : Prop :=
   a ≠ 0 ∧ 0 < ε ∧ ε ≤ 1 ∧ ((d : ℝ) - 1 + ε) * frobSq a ≤ (Matrix.trace a) ^ 2
 
-/-- Unfolding lemma for `Matrix.IsCordes`. -/
+/-- Unfolding lemma for {name}`Matrix.IsCordes`. -/
 theorem isCordes_iff {a : Matrix (Fin d) (Fin d) ℝ} {ε : ℝ} :
     IsCordes a ε ↔
       a ≠ 0 ∧ 0 < ε ∧ ε ≤ 1 ∧ ((d : ℝ) - 1 + ε) * frobSq a ≤ (Matrix.trace a) ^ 2 :=
   Iff.rfl
 
-/-- The squared Frobenius norm is the trace of `a aᵀ`. -/
+/-- The squared Frobenius norm is the trace of $`a a^T`. -/
 theorem frobSq_eq_trace_mul_transpose (a : Matrix (Fin d) (Fin d) ℝ) :
     frobSq a = (a * aᵀ).trace := by
   rw [← sum_hadamard_eq]
   simp only [frobSq_def, hadamard_apply, sq]
 
 open scoped Matrix.Norms.Frobenius in
-/-- `frobSq a` is the square of the Frobenius norm `‖a‖` of `Matrix.Norms.Frobenius`. -/
+/-- {lean}`frobSq a` is the square of the Frobenius norm $`\|a\|` of the scoped namespace
+Matrix.Norms.Frobenius. -/
 theorem frobSq_eq_norm_sq (a : Matrix (Fin d) (Fin d) ℝ) : frobSq a = ‖a‖ ^ 2 := by
   simp only [frobenius_norm_sq_eq_sum_norm_sq, frobSq_def, Real.norm_eq_abs, sq_abs]
 
@@ -94,7 +107,7 @@ theorem frobSq_eq_zero_iff {a : Matrix (Fin d) (Fin d) ℝ} : frobSq a = 0 ↔ a
   rw [frobSq_eq_trace_mul_transpose, ← conjTranspose_eq_transpose_of_trivial,
     trace_mul_conjTranspose_self_eq_zero_iff]
 
-/-- The squared Frobenius norm of the zero matrix is `0`. -/
+/-- The squared Frobenius norm of the zero matrix is $`0`. -/
 @[simp]
 theorem frobSq_zero : frobSq (0 : Matrix (Fin d) (Fin d) ℝ) = 0 :=
   frobSq_eq_zero_iff.2 rfl
@@ -103,25 +116,26 @@ theorem frobSq_zero : frobSq (0 : Matrix (Fin d) (Fin d) ℝ) = 0 :=
 theorem frobSq_pos {a : Matrix (Fin d) (Fin d) ℝ} : 0 < frobSq a ↔ a ≠ 0 :=
   (frobSq_nonneg a).lt_iff_ne'.trans frobSq_eq_zero_iff.not
 
-/-- `|c a|² = c² |a|²`. -/
+/-- $`|c a|^2 = c^2 |a|^2`. -/
 @[simp]
 theorem frobSq_smul (c : ℝ) (a : Matrix (Fin d) (Fin d) ℝ) :
     frobSq (c • a) = c ^ 2 * frobSq a := by
   simp only [frobSq_def, Matrix.smul_apply, smul_eq_mul, mul_pow, Finset.mul_sum]
 
-/-- The squared Frobenius norm of the identity matrix of size `d` is `d`. -/
+/-- The squared Frobenius norm of the identity matrix of size {lean}`d` is {lean}`d`. -/
 @[simp]
 theorem frobSq_one : frobSq (1 : Matrix (Fin d) (Fin d) ℝ) = d := by
   rw [frobSq_eq_trace_mul_transpose, transpose_one, mul_one, trace_one, Fintype.card_fin]
 
-/-- `|a - I|² = |a|² - 2 tr a + d`. -/
+/-- $`|a - I|^2 = |a|^2 - 2 \operatorname{tr} a + d`. -/
 theorem frobSq_sub_one (a : Matrix (Fin d) (Fin d) ℝ) :
     frobSq (a - 1) = frobSq a - 2 * a.trace + d := by
   simp only [frobSq_eq_trace_mul_transpose, transpose_sub, transpose_one, sub_mul, mul_sub,
     mul_one, one_mul, trace_sub, trace_transpose, trace_one, Fintype.card_fin]
   ring
 
-/-- With `γ = tr a / |a|²`, `|γ a - I|² = d - (tr a)² / |a|²`. -/
+/-- With $`\gamma = \operatorname{tr} a / |a|^2`,
+$`|\gamma a - I|^2 = d - (\operatorname{tr} a)^2 / |a|^2`. -/
 theorem frobSq_smul_sub_one (a : Matrix (Fin d) (Fin d) ℝ) :
     frobSq ((Matrix.trace a / frobSq a) • a - 1) = (d : ℝ) - Matrix.trace a ^ 2 / frobSq a := by
   rw [frobSq_sub_one, frobSq_smul, trace_smul, smul_eq_mul]
@@ -130,7 +144,8 @@ theorem frobSq_smul_sub_one (a : Matrix (Fin d) (Fin d) ℝ) :
   · field_simp
     ring
 
-/-- Under Cordes' condition with `ε`, and with `γ = tr a / |a|²`, `|γ a - I|² ≤ 1 - ε`. -/
+/-- Under Cordes' condition with {lean}`ε`, and with $`\gamma = \operatorname{tr} a / |a|^2`,
+$`|\gamma a - I|^2 \le 1 - \varepsilon`. -/
 theorem frobenius_smul_sub_one_le {a : Matrix (Fin d) (Fin d) ℝ} {ε : ℝ} (h : IsCordes a ε) :
     frobSq ((Matrix.trace a / frobSq a) • a - 1) ≤ 1 - ε := by
   obtain ⟨ha, -, -, hc⟩ := isCordes_iff.1 h
@@ -138,7 +153,7 @@ theorem frobenius_smul_sub_one_le {a : Matrix (Fin d) (Fin d) ℝ} {ε : ℝ} (h
   have hle : (d : ℝ) - 1 + ε ≤ Matrix.trace a ^ 2 / frobSq a := (le_div_iff₀ (frobSq_pos.2 ha)).2 hc
   linarith
 
-/-- `|I + b v vᵀ|² = d + 2 b |v|² + b² |v|⁴`. -/
+/-- $`|I + b v v^T|^2 = d + 2 b |v|^2 + b^2 |v|^4`. -/
 theorem frobSq_one_add_smul_vecMulVec (b : ℝ) (v : Fin d → ℝ) :
     frobSq (1 + b • vecMulVec v v) = d + 2 * b * (v ⬝ᵥ v) + b ^ 2 * (v ⬝ᵥ v) ^ 2 := by
   rw [frobSq_eq_trace_mul_transpose]
@@ -147,8 +162,8 @@ theorem frobSq_one_add_smul_vecMulVec (b : ℝ) (v : Fin d → ℝ) :
     trace_smul, trace_vecMulVec, dotProduct_smul, Fintype.card_fin, smul_eq_mul]
   ring
 
-/-- For `d ≥ 3`, `b > -1` and a unit vector `v`, the matrix `I + b v vᵀ` satisfies Cordes'
-condition with some `ε` if and only if `b < d / (d - 2)`. -/
+/-- For $`d \ge 3`, $`b > -1` and a unit vector {lean}`v`, the matrix $`I + b v v^T` satisfies
+Cordes' condition with some $`\varepsilon` if and only if $`b < d / (d - 2)`. -/
 theorem isCordes_one_add_proj_iff (hd : 3 ≤ d) {b : ℝ} (hb : -1 < b) {v : Fin d → ℝ}
     (hv : ∑ i, v i ^ 2 = 1) :
     (∃ ε, IsCordes (1 + b • Matrix.vecMulVec v v) ε) ↔ b < (d : ℝ) / ((d : ℝ) - 2) := by

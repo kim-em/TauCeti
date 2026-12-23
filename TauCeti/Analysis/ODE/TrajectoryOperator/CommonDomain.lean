@@ -18,45 +18,61 @@ import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.Lp.Basic
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trajectory operator over a common domain
 
-When a spatial differential operator `A` is unbounded on a Banach space `H` and bounded only on a
-denser Sobolev domain `D` embedded via `ι : D →L[ℝ] H`, `TauCeti.WeakDerivStep.trajectoryOperator`
-on `W^{1,p}(Ω, H)` cannot model `∂s + A`. Instead, for `ι A : D →L[ℝ] H` and open `Ω ⊆ ℝ`,
-`WeakDerivStep mu Omega p (ι.compLpL p (mu.restrict Omega))` realizes `Lᵖ(Ω, D) ∩ W^{1,p}(Ω, H)`,
-where `∂s ∘ ι + A` defines a bounded map `TauCeti.WeakDerivStep.domainTrajectoryOperator ι A` into
-`Lᵖ(Ω, H)`. More generally, for an `L∞` family `A : Lp (D →L[ℝ] H) ∞ (mu.restrict Omega)` acting
-by `MeasureTheory.Lp.operatorMultiplication`, `u ↦ (ι ∘ u)' + A(s) u(s)` is the bounded map
-`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator ι A`; a coefficient almost everywhere equal to
-a constant `A₀` gives `domainTrajectoryOperator ι A₀`
-(`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator_of_ae_eq_const`), and the basic Banach API of
-the autonomous operator is derived from that of the family. Taking `D = H¹(AddCircle T, E)` and
-`H = H⁰(AddCircle T, E)` feeds `CircleSobolev.cylinderOperator`
-(`TauCeti/Analysis/Sobolev/Circle/LinearODE/Cylinder.lean`).
+When a spatial differential operator $`A` is unbounded on a Banach space $`H` and bounded only on a
+denser Sobolev domain $`D` embedded via $`\iota`, a continuous $`\mathbb{R}`-linear map from $`D` to
+$`H`,
+{name (scope := "TauCeti.Analysis.ODE.TrajectoryOperator")}`TauCeti.WeakDerivStep.trajectoryOperator`
+on $`W^{1,p}(\Omega, H)` cannot model $`\partial s + A`. Instead, for continuous
+$`\mathbb{R}`-linear maps $`\iota, A : D \to H` and open
+$`\Omega \subseteq \mathbb{R}`, the graph space {name}`TauCeti.WeakDerivStep` of $`\iota` composed
+into $`L^p` for the measure $`\mu` restricted to $`\Omega` realizes
+$`L^p(\Omega, D) \cap W^{1,p}(\Omega, H)`, where $`\partial s \circ \iota + A` defines the bounded
+map {forward}`TauCeti.WeakDerivStep.domainTrajectoryOperator` of $`\iota` and $`A` into
+$`L^p(\Omega, H)`. More generally, for an
+$`L^\infty` family $`A`, an element of $`L^\infty` for the measure $`\mu` restricted to $`\Omega`,
+with values in the continuous $`\mathbb{R}`-linear maps from $`D` to $`H`, acting by
+{name}`MeasureTheory.Lp.operatorMultiplication`, $`u \mapsto (\iota \circ u)' + A(s) u(s)` is the
+bounded map {forward}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator` of $`\iota` and
+$`A`; a coefficient almost everywhere equal to a constant $`A_0` gives
+{forward}`TauCeti.WeakDerivStep.domainTrajectoryOperator` of $`\iota` and $`A_0`
+({forward}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator_of_ae_eq_const`), and the basic
+Banach API of the autonomous operator is derived from that of the family. Taking
+$`D = H^1(\operatorname{AddCircle}(T), E)` and $`H = H^0(\operatorname{AddCircle}(T), E)` feeds
+{name (scope := "TauCeti.Analysis.Sobolev.Circle.LinearODE.Cylinder")}`TauCeti.CircleSobolev.cylinderOperator`
+({module -checked}`TauCeti.Analysis.Sobolev.Circle.LinearODE.Cylinder`).
 
-After proving `1`-Lipschitz dependence on `A`, openness of invertibility in `A` (in particular
-for the small weighted shifts `∂s ∘ ι + (A - δ C)` of an invertible `∂s ∘ ι + A`), weak-ODE
-characterizations, and mode intertwining over Banach spaces, the second half develops the
-whole-line `L²(ℝ)` theory (`Ω = ⊤`, `p = 2`) for Hilbert `H` and `ι`-symmetric `A`
-(`⟪A x, ι y⟫ = ⟪ι x, A y⟫`): orthogonality, the integration by parts
-`⟪(ι ∘ u)', ι ∘ w⟫ = -⟪ι ∘ u, (ι ∘ w)'⟫`, the Pythagorean identity
-`‖(∂s ∘ ι + A) u‖² = ‖(ι ∘ u)'‖² + ‖A ∘ u‖²`, injectivity when `ι` and `A` have no common kernel,
-the coercive estimate `‖u‖ ≤ max C 1 ‖(∂s ∘ ι + A) u‖` and closed range under `‖x‖ ≤ C ‖A x‖`,
-invertibility with inverse norm `≤ max ‖A⁻¹‖ 1` for invertible `A`, failure of closed range
-when `A.ker ≠ ⊥`, and equivalence of closed range / Fredholmness / invertibility with
-`A.IsInvertible` for index-`0` Fredholm `A`. Adapts
-`TauCeti/Analysis/ODE/TrajectoryOperator.lean`,
-`TauCeti/Analysis/Sobolev/GraphStep/Coordinates.lean`,
-`TauCeti/Analysis/ODE/EnergyEstimate/Cokernel.lean`, and
-`TauCeti/Analysis/ODE/TrajectoryOperator/Degenerate.lean`.
+After proving $`1`-Lipschitz dependence on $`A`, openness of invertibility in $`A` (in particular
+for the small weighted shifts $`\partial s \circ \iota + (A - \delta C)` of an invertible
+$`\partial s \circ \iota + A`), weak-ODE characterizations, and mode intertwining over Banach
+spaces, the second half develops the whole-line $`L^2(\mathbb{R})` theory ($`\Omega = \top`,
+$`p = 2`) for Hilbert $`H` and $`\iota`-symmetric $`A`
+($`\langle A x, \iota y \rangle = \langle \iota x, A y \rangle`): orthogonality, the integration by
+parts
+$`\langle (\iota \circ u)', \iota \circ w \rangle = -\langle \iota \circ u, (\iota \circ w)' \rangle`,
+the Pythagorean identity
+$`\|(\partial s \circ \iota + A) u\|^2 = \|(\iota \circ u)'\|^2 + \|A \circ u\|^2`, injectivity when
+$`\iota` and $`A` have no common kernel, the coercive estimate
+$`\|u\| \le \max C 1 \|(\partial s \circ \iota + A) u\|` and closed range under
+$`\|x\| \le C \|A x\|`, invertibility with inverse norm $`\le \max \|A^{-1}\| 1` for invertible
+$`A`, failure of closed range when $`\ker A \ne \bot`, and equivalence of closed range /
+Fredholmness / invertibility with {name}`ContinuousLinearMap.IsInvertible` of $`A` for index-$`0`
+Fredholm $`A`. Adapts {module -checked}`TauCeti.Analysis.ODE.TrajectoryOperator`,
+{module}`TauCeti.Analysis.Sobolev.GraphStep.Coordinates`,
+{module -checked}`TauCeti.Analysis.ODE.EnergyEstimate.Cokernel`, and
+{module -checked}`TauCeti.Analysis.ODE.TrajectoryOperator.Degenerate`.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1–33, §§2, 4.
-* D. Salamon, *Lectures on Floer homology*, IAS/Park City Math. Ser. **7** (1999), Lecture 2.
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1–33, §§2, 4.
+* D. Salamon, _Lectures on Floer homology_, IAS/Park City Math. Ser. *7* (1999), Lecture 2.
 -/
 
 public section
@@ -76,22 +92,24 @@ variable {D H : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
 
 local notation "μΩ" => (mu.restrict Omega)
 
-/-- The first-order operator `u ↦ (ι ∘ u)' + A(s) u(s)` from `Lᵖ(Ω, D) ∩ W^{1,p}(Ω, H)` to
-`Lᵖ(Ω, H)`, for an `L∞` family `A` of operators from `D` to `H`. It depends only on the almost
-everywhere class of `A`. -/
+/-- The first-order operator $`u \mapsto (\iota \circ u)' + A(s) u(s)` from
+$`L^p(\Omega, D) \cap W^{1,p}(\Omega, H)` to $`L^p(\Omega, H)`, for an $`L^\infty` family {lean}`A`
+of operators from {lean}`D` to {lean}`H`. It depends only on the almost everywhere class of
+{lean}`A`.
+-/
 def familyDomainTrajectoryOperator (ι : D →L[ℝ] H) (A : Lp (D →L[ℝ] H) ∞ μΩ) :
     WeakDerivStep mu Omega p (ι.compLpL p μΩ) →L[ℝ] Lp H p μΩ :=
   ((ContinuousLinearMap.apply ℝ H (1 : ℝ)).compLpL p μΩ).comp (weakFDerivL (ι.compLpL p μΩ)) +
     (Lp.operatorMultiplication p A).comp (prevL (ι.compLpL p μΩ))
 
-/-- Unfolding formula for `familyDomainTrajectoryOperator` as a continuous linear map. -/
+/-- Unfolding formula for {name}`familyDomainTrajectoryOperator` as a continuous linear map. -/
 theorem familyDomainTrajectoryOperator_def (ι : D →L[ℝ] H) (A : Lp (D →L[ℝ] H) ∞ μΩ) :
     familyDomainTrajectoryOperator (p := p) ι A =
       ((ContinuousLinearMap.apply ℝ H (1 : ℝ)).compLpL p μΩ).comp (weakFDerivL (ι.compLpL p μΩ)) +
         (Lp.operatorMultiplication p A).comp (prevL (ι.compLpL p μΩ)) := (rfl)
 
-/-- `familyDomainTrajectoryOperator` adds weak-derivative evaluation at `1` to the action of the
-coefficient. -/
+/-- {name}`familyDomainTrajectoryOperator` adds weak-derivative evaluation at $`1` to the action of
+the coefficient. -/
 @[simp] theorem familyDomainTrajectoryOperator_apply (ι : D →L[ℝ] H) (A : Lp (D →L[ℝ] H) ∞ μΩ)
     (u : WeakDerivStep mu Omega p (ι.compLpL p μΩ)) :
     familyDomainTrajectoryOperator ι A u =
@@ -99,7 +117,7 @@ coefficient. -/
       Lp.operatorMultiplication p A (prev (ι.compLpL p μΩ) u) := by
   simp [familyDomainTrajectoryOperator_def]
 
-/-- Pointwise almost-everywhere formula for `familyDomainTrajectoryOperator`. -/
+/-- Pointwise almost-everywhere formula for {name}`familyDomainTrajectoryOperator`. -/
 theorem familyDomainTrajectoryOperator_apply_ae (ι : D →L[ℝ] H) (A : Lp (D →L[ℝ] H) ∞ μΩ)
     (u : WeakDerivStep mu Omega p (ι.compLpL p μΩ)) :
     familyDomainTrajectoryOperator ι A u =ᵐ[μΩ]
@@ -112,7 +130,8 @@ theorem familyDomainTrajectoryOperator_apply_ae (ι : D →L[ℝ] H) (A : Lp (D 
     Lp.operatorMultiplication_ae A (prev base u)] with s hadd hd hA
   rw [hadd, Pi.add_apply, hd, hA, ContinuousLinearMap.apply_apply]
 
-/-- The operator norm of `familyDomainTrajectoryOperator ι A` is at most `1 + ‖A‖`. -/
+/-- The operator norm of {lean}`familyDomainTrajectoryOperator (p := p) ι A` is at most
+$`1 + \|A\|`. -/
 theorem norm_familyDomainTrajectoryOperator_le (ι : D →L[ℝ] H) (A : Lp (D →L[ℝ] H) ∞ μΩ) :
     ‖familyDomainTrajectoryOperator (p := p) ι A‖ ≤ 1 + ‖A‖ := by
   refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun u ↦ ?_
@@ -129,8 +148,9 @@ theorem familyDomainTrajectoryOperator_sub (ι : D →L[ℝ] H) (A B : Lp (D →
   simp only [familyDomainTrajectoryOperator, map_sub, ContinuousLinearMap.sub_comp]
   abel
 
-/-- Changing the coefficient from `B` to `A` changes `familyDomainTrajectoryOperator ι` by at most
-`‖A - B‖` in operator norm. -/
+/-- Changing the coefficient from {lean}`B` to {lean}`A` changes
+{lean}`familyDomainTrajectoryOperator (mu := mu) (Omega := Omega) (p := p) ι` by at most
+$`\|A - B\|` in operator norm. -/
 theorem norm_familyDomainTrajectoryOperator_sub_le (ι : D →L[ℝ] H) (A B : Lp (D →L[ℝ] H) ∞ μΩ) :
     ‖familyDomainTrajectoryOperator (p := p) ι A - familyDomainTrajectoryOperator ι B‖ ≤
       ‖A - B‖ := by
@@ -140,19 +160,21 @@ theorem norm_familyDomainTrajectoryOperator_sub_le (ι : D →L[ℝ] H) (A B : L
   exact (Lp.norm_operatorMultiplication_apply_le _ _).trans
     (mul_le_mul_of_nonneg_left (norm_prev_le _ u) (norm_nonneg _))
 
-/-- `familyDomainTrajectoryOperator ι` is `1`-Lipschitz in its `L∞` coefficient. -/
+/-- {lean}`familyDomainTrajectoryOperator (mu := mu) (Omega := Omega) (p := p) ι` is $`1`-Lipschitz
+in its $`L^\infty` coefficient. -/
 theorem lipschitzWith_familyDomainTrajectoryOperator (ι : D →L[ℝ] H) :
     LipschitzWith 1 (familyDomainTrajectoryOperator (mu := mu) (Omega := Omega) (p := p) ι) :=
   LipschitzWith.of_dist_le_mul fun A B ↦ by
     simpa only [dist_eq_norm, NNReal.coe_one, one_mul] using
       norm_familyDomainTrajectoryOperator_sub_le ι A B
 
-/-- `familyDomainTrajectoryOperator ι` depends continuously on its `L∞` coefficient. -/
+/-- {lean}`familyDomainTrajectoryOperator (mu := mu) (Omega := Omega) (p := p) ι` depends
+continuously on its $`L^\infty` coefficient. -/
 @[fun_prop] theorem continuous_familyDomainTrajectoryOperator (ι : D →L[ℝ] H) :
     Continuous (familyDomainTrajectoryOperator (mu := mu) (Omega := Omega) (p := p) ι) :=
   (lipschitzWith_familyDomainTrajectoryOperator ι).continuous
 
-/-- `familyDomainTrajectoryOperator ι A u = f` iff `(ι ∘ u)' = f - A u` weakly. -/
+/-- {lean}`familyDomainTrajectoryOperator ι A u = f` iff $`(\iota \circ u)' = f - A u` weakly. -/
 theorem familyDomainTrajectoryOperator_eq_iff_hasWeakLineDerivOn (ι : D →L[ℝ] H)
     (A : Lp (D →L[ℝ] H) ∞ μΩ) (u : WeakDerivStep mu Omega p (ι.compLpL p μΩ)) (f : Lp H p μΩ) :
     familyDomainTrajectoryOperator ι A u = f ↔ HasWeakLineDerivOn mu Omega
@@ -165,8 +187,9 @@ theorem familyDomainTrajectoryOperator_eq_iff_hasWeakLineDerivOn (ι : D →L[�
   · filter_upwards [familyDomainTrajectoryOperator_apply_ae ι A u, hd.ae_eq h] with s hs hd'
     rw [hs, hd', sub_add_cancel]
 
-/-- If `x ∈ Lᵖ(Ω, D)` solves `(ι ∘ x)' = f - A x` weakly on `Ω`, then `x` lifts to `u` with
-`familyDomainTrajectoryOperator ι A u = f`. -/
+/-- If $`x \in L^p(\Omega, D)` solves $`(\iota \circ x)' = f - A x` weakly on $`\Omega`, then
+{lean}`x` lifts to $`u` with {lean}`familyDomainTrajectoryOperator (p := p) ι A`
+sending $`u` to {lean}`f`. -/
 theorem exists_prev_eq_and_familyDomainTrajectoryOperator_eq_of_hasWeakLineDerivOn
     (ι : D →L[ℝ] H) (A : Lp (D →L[ℝ] H) ∞ μΩ) {x : Lp D p μΩ} {f : Lp H p μΩ}
     (h : HasWeakLineDerivOn mu Omega (ι.compLpL p μΩ x) (fun s ↦ f s - A s (x s)) 1) :
@@ -180,50 +203,53 @@ theorem exists_prev_eq_and_familyDomainTrajectoryOperator_eq_of_hasWeakLineDeriv
   refine ⟨mkLine _ x g (h.congr_ae_deriv hg), prev_mkLine _ _ _ _, ?_⟩
   rwa [familyDomainTrajectoryOperator_eq_iff_hasWeakLineDerivOn, prev_mkLine]
 
-/-- The autonomous first-order operator `u ↦ (ι ∘ u)' + A ∘ u` from `Lᵖ(Ω, D) ∩ W^{1,p}(Ω, H)` to
-`Lᵖ(Ω, H)`. It is `familyDomainTrajectoryOperator` for the constant coefficient `A`
-(`familyDomainTrajectoryOperator_toLp_const`). -/
+/-- The autonomous first-order operator $`u \mapsto (\iota \circ u)' + A \circ u` from
+$`L^p(\Omega, D) \cap W^{1,p}(\Omega, H)` to $`L^p(\Omega, H)`. It is
+{name}`familyDomainTrajectoryOperator` for the constant coefficient {lean}`A`
+({forward}`familyDomainTrajectoryOperator_toLp_const`). -/
 def domainTrajectoryOperator (ι A : D →L[ℝ] H) :
     WeakDerivStep mu Omega p (ι.compLpL p μΩ) →L[ℝ] Lp H p μΩ :=
   ((ContinuousLinearMap.apply ℝ H (1 : ℝ)).compLpL p μΩ).comp (weakFDerivL (ι.compLpL p μΩ)) +
     (A.compLpL p μΩ).comp (prevL (ι.compLpL p μΩ))
 
-/-- Unfolding formula for `domainTrajectoryOperator` as a continuous linear map. -/
+/-- Unfolding formula for {name}`domainTrajectoryOperator` as a continuous linear map. -/
 theorem domainTrajectoryOperator_def (ι A : D →L[ℝ] H) :
     domainTrajectoryOperator (mu := mu) (Omega := Omega) (p := p) ι A =
       ((ContinuousLinearMap.apply ℝ H (1 : ℝ)).compLpL p μΩ).comp (weakFDerivL (ι.compLpL p μΩ)) +
         (A.compLpL p μΩ).comp (prevL (ι.compLpL p μΩ)) := (rfl)
 
-/-- `domainTrajectoryOperator` adds weak-derivative evaluation at `1` to postcomposition by `A`. -/
+/-- {name}`domainTrajectoryOperator` adds weak-derivative evaluation at $`1` to postcomposition by
+{lean}`A`. -/
 @[simp] theorem domainTrajectoryOperator_apply (ι A : D →L[ℝ] H)
     (u : WeakDerivStep mu Omega p (ι.compLpL p μΩ)) :
     domainTrajectoryOperator ι A u =
       (ContinuousLinearMap.apply ℝ H (1 : ℝ)).compLpL p μΩ (weakFDeriv (ι.compLpL p μΩ) u) +
       A.compLpL p μΩ (prev (ι.compLpL p μΩ) u) := by simp [domainTrajectoryOperator]
 
-/-- A coefficient that is almost everywhere equal to the constant `A₀` gives the autonomous
-operator `domainTrajectoryOperator ι A₀`. -/
+/-- A coefficient that is almost everywhere equal to the constant {lean}`A₀` gives the autonomous
+operator {lean}`domainTrajectoryOperator (mu := mu) (Omega := Omega) (p := p) ι A₀`. -/
 theorem familyDomainTrajectoryOperator_of_ae_eq_const (ι : D →L[ℝ] H)
     {A : Lp (D →L[ℝ] H) ∞ μΩ} {A₀ : D →L[ℝ] H} (hA : A =ᵐ[μΩ] fun _ ↦ A₀) :
     familyDomainTrajectoryOperator (p := p) ι A = domainTrajectoryOperator ι A₀ := by
   rw [familyDomainTrajectoryOperator_def, domainTrajectoryOperator_def,
     Lp.operatorMultiplication_of_ae_eq_const hA]
 
-/-- For the constant coefficient `A₀`, `familyDomainTrajectoryOperator` is the autonomous
-operator `domainTrajectoryOperator ι A₀`. -/
+/-- For the constant coefficient {lean}`A₀`, {name}`familyDomainTrajectoryOperator` is the
+autonomous operator {lean}`domainTrajectoryOperator (mu := mu) (Omega := Omega) (p := p) ι A₀`. -/
 @[simp] theorem familyDomainTrajectoryOperator_toLp_const (ι A₀ : D →L[ℝ] H) :
     familyDomainTrajectoryOperator (p := p) ι ((memLp_top_const (μ := μΩ) A₀).toLp _) =
       domainTrajectoryOperator ι A₀ :=
   familyDomainTrajectoryOperator_of_ae_eq_const ι (memLp_top_const A₀).coeFn_toLp
 
 omit [CompleteSpace H] [IsFiniteMeasureOnCompacts mu] in
-/-- The constant coefficient `A` acts almost everywhere as `A` along any path `x`. -/
+/-- The constant coefficient {lean}`A` acts almost everywhere as {lean}`A` along any path {lean}`x`.
+-/
 private theorem toLp_const_apply_ae (A : D →L[ℝ] H) (x : ℝ → D) :
     (fun s ↦ (memLp_top_const (μ := μΩ) A).toLp _ s (x s)) =ᵐ[μΩ] fun s ↦ A (x s) := by
   filter_upwards [(memLp_top_const (μ := μΩ) A).coeFn_toLp] with s hs
   rw [hs]
 
-/-- Pointwise almost-everywhere formula for `domainTrajectoryOperator`. -/
+/-- Pointwise almost-everywhere formula for {name}`domainTrajectoryOperator`. -/
 theorem domainTrajectoryOperator_apply_ae (ι A : D →L[ℝ] H)
     (u : WeakDerivStep mu Omega p (ι.compLpL p μΩ)) :
     domainTrajectoryOperator ι A u =ᵐ[μΩ]
@@ -232,8 +258,8 @@ theorem domainTrajectoryOperator_apply_ae (ι A : D →L[ℝ] H)
   exact (familyDomainTrajectoryOperator_apply_ae ι _ u).trans
     (EventuallyEq.rfl.add (toLp_const_apply_ae A _))
 
-/-- The operators of a coefficient `A` and of a constant `A₀` differ along a path `u` by
-`(A(s) - A₀) u(s)`, almost everywhere. -/
+/-- The operators of a coefficient {lean}`A` and of a constant {lean}`A₀` differ along a path
+{lean}`u` by $`(A(s) - A_0) u(s)`, almost everywhere. -/
 theorem familyDomainTrajectoryOperator_sub_domainTrajectoryOperator_ae (ι : D →L[ℝ] H)
     (A : Lp (D →L[ℝ] H) ∞ μΩ) (A₀ : D →L[ℝ] H) (u : WeakDerivStep mu Omega p (ι.compLpL p μΩ)) :
     ⇑(familyDomainTrajectoryOperator ι A u - domainTrajectoryOperator ι A₀ u) =ᵐ[μΩ]
@@ -245,7 +271,8 @@ theorem familyDomainTrajectoryOperator_sub_domainTrajectoryOperator_ae (ι : D �
     (memLp_top_const (μ := μΩ) A₀).coeFn_toLp] with s hM hsub hc
   rw [hM, hsub, Pi.sub_apply, hc]
 
-/-- The operator norm of `domainTrajectoryOperator ι A` is at most `1 + ‖A‖`. -/
+/-- The operator norm of {lean}`domainTrajectoryOperator (mu := mu) (Omega := Omega) (p := p) ι A`
+is at most $`1 + \|A\|`. -/
 theorem norm_domainTrajectoryOperator_le (ι A : D →L[ℝ] H) :
     ‖domainTrajectoryOperator (mu := mu) (Omega := Omega) (p := p) ι A‖ ≤ 1 + ‖A‖ := by
   rw [← familyDomainTrajectoryOperator_toLp_const]
@@ -260,7 +287,9 @@ theorem domainTrajectoryOperator_sub (ι A B : D →L[ℝ] H) :
     familyDomainTrajectoryOperator_sub, ← MemLp.toLp_sub, Lp.operatorMultiplication_of_ae_eq_const
       (T := A - B) ((memLp_top_const (μ := μΩ) A).sub (memLp_top_const B)).coeFn_toLp]
 
-/-- Changing `A` to `B` changes `domainTrajectoryOperator ι` by at most `‖A - B‖` in norm. -/
+/-- Changing {lean}`A` to {lean}`B` changes
+{lean}`domainTrajectoryOperator (mu := mu) (Omega := Omega) (p := p) ι` by at most $`\|A - B\|` in
+norm. -/
 theorem norm_domainTrajectoryOperator_sub_le (ι A B : D →L[ℝ] H) :
     ‖domainTrajectoryOperator (mu := mu) (Omega := Omega) (p := p) ι A -
       domainTrajectoryOperator ι B‖ ≤ ‖A - B‖ := by
@@ -269,21 +298,24 @@ theorem norm_domainTrajectoryOperator_sub_le (ι A B : D →L[ℝ] H) :
   rw [← MemLp.toLp_sub]
   exact Lp.norm_toLp_memLp_top_const_le (A - B)
 
-/-- `domainTrajectoryOperator ι` is `1`-Lipschitz in its zero-order operator `A`. -/
+/-- {lean}`domainTrajectoryOperator (mu := mu) (Omega := Omega) (p := p) ι` is $`1`-Lipschitz in its
+zero-order operator $`A`. -/
 theorem lipschitzWith_domainTrajectoryOperator (ι : D →L[ℝ] H) :
     LipschitzWith 1 (domainTrajectoryOperator (mu := mu) (Omega := Omega) (p := p) ι) :=
   LipschitzWith.of_dist_le_mul fun A B ↦ by
     simpa only [dist_eq_norm, NNReal.coe_one, one_mul] using
       norm_domainTrajectoryOperator_sub_le ι A B
 
-/-- `domainTrajectoryOperator ι` depends continuously on its zero-order operator `A`. -/
+/-- {lean}`domainTrajectoryOperator (mu := mu) (Omega := Omega) (p := p) ι` depends continuously on
+its zero-order operator $`A`. -/
 @[fun_prop] theorem continuous_domainTrajectoryOperator (ι : D →L[ℝ] H) :
     Continuous (domainTrajectoryOperator (mu := mu) (Omega := Omega) (p := p) ι) :=
   (lipschitzWith_domainTrajectoryOperator ι).continuous
 
-/-- **Invertibility is open in the coefficient.** If `∂s ∘ ι + A` is invertible, so is
-`∂s ∘ ι + B` for every `B` close to `A` in operator norm. The domain need not be complete: an
-invertible `∂s ∘ ι + A` makes it isomorphic to `Lᵖ(Ω, H)`. -/
+/-- *Invertibility is open in the coefficient.* If $`\partial s \circ \iota + A` is invertible, so
+is $`\partial s \circ \iota + B` for every $`B` close to {lean}`A` in operator norm. The domain need
+not be complete: an invertible $`\partial s \circ \iota + A` makes it isomorphic to
+$`L^p(\Omega, H)`. -/
 theorem eventually_isInvertible_domainTrajectoryOperator {ι A : D →L[ℝ] H}
     (hA : (domainTrajectoryOperator (mu := mu) (Omega := Omega) (p := p) ι A).IsInvertible) :
     ∀ᶠ B in 𝓝 A,
@@ -291,9 +323,10 @@ theorem eventually_isInvertible_domainTrajectoryOperator {ι A : D →L[ℝ] H}
   have := ContinuousLinearMap.completeSpace_of_isInvertible hA
   exact ((continuous_domainTrajectoryOperator ι).tendsto A).eventually hA.eventually_nhds
 
-/-- **Small weights.** If `∂s ∘ ι + A` is invertible, then for any `C : D →L[ℝ] H` so is
-`∂s ∘ ι + (A - δ C)` for every `δ` close to `0`. For `C = ι` this is the operator `d/ds + A - δ`
-into which the exponential weight `e^{δ s}` turns `d/ds + A`. -/
+/-- *Small weights.* If $`\partial s \circ \iota + A` is invertible, then for any
+{lean}`C : D →L[ℝ] H` so is $`\partial s \circ \iota + (A - \delta C)` for every $`\delta` close to
+$`0`. For $`C = \iota` this is the operator $`d/ds + A - \delta` into which the exponential weight
+$`e^{\delta s}` turns $`d/ds + A`. -/
 theorem eventually_isInvertible_domainTrajectoryOperator_sub_smul {ι A : D →L[ℝ] H}
     (hA : (domainTrajectoryOperator (mu := mu) (Omega := Omega) (p := p) ι A).IsInvertible)
     (C : D →L[ℝ] H) :
@@ -303,7 +336,7 @@ theorem eventually_isInvertible_domainTrajectoryOperator_sub_smul {ι A : D →L
   exact (hcont.tendsto' 0 A (by simp)).eventually
     (eventually_isInvertible_domainTrajectoryOperator hA)
 
-/-- `domainTrajectoryOperator ι A u = f` iff `(ι ∘ u)' = f - A ∘ u` weakly. -/
+/-- {lean}`domainTrajectoryOperator ι A u = f` iff $`(\iota \circ u)' = f - A \circ u` weakly. -/
 theorem domainTrajectoryOperator_eq_iff_hasWeakLineDerivOn (ι A : D →L[ℝ] H)
     (u : WeakDerivStep mu Omega p (ι.compLpL p μΩ)) (f : Lp H p μΩ) :
     domainTrajectoryOperator ι A u = f ↔ HasWeakLineDerivOn mu Omega
@@ -315,8 +348,10 @@ theorem domainTrajectoryOperator_eq_iff_hasWeakLineDerivOn (ι A : D →L[ℝ] H
     familyDomainTrajectoryOperator_eq_iff_hasWeakLineDerivOn]
   exact ⟨fun h ↦ h.congr_ae_deriv hc, fun h ↦ h.congr_ae_deriv hc.symm⟩
 
-/-- If `x ∈ Lᵖ(Ω, D)` solves `(ι ∘ x)' = f - A ∘ x` weakly on `Ω`, `x` lifts to `u` with
-`domainTrajectoryOperator ι A u = f`. -/
+/-- If $`x \in L^p(\Omega, D)` solves $`(\iota \circ x)' = f - A \circ x` weakly on $`\Omega`,
+{lean}`x` lifts to $`u` with
+{lean}`domainTrajectoryOperator (mu := mu) (Omega := Omega) (p := p) ι A` sending $`u` to
+{lean}`f`. -/
 theorem exists_prev_eq_and_domainTrajectoryOperator_eq_of_hasWeakLineDerivOn (ι A : D →L[ℝ] H)
     {x : Lp D p μΩ} {f : Lp H p μΩ}
     (h : HasWeakLineDerivOn mu Omega (ι.compLpL p μΩ x) (fun s ↦ f s - A (x s)) 1) :
@@ -336,8 +371,8 @@ variable {D H : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D]
 
 local notation "μΩ" => (mu.restrict Omega)
 
-/-- On a single mode `s ↦ w s • a`, `familyDomainTrajectoryOperator ι A` acts as
-`s ↦ w' s • ι a + w s • A(s) a`. -/
+/-- On a single mode $`s \mapsto w s \cdot a`, {lean}`familyDomainTrajectoryOperator (p := p) ι A`
+acts as $`s \mapsto w' s \cdot \iota a + w s \cdot A(s) a`. -/
 theorem familyDomainTrajectoryOperator_smulRightBaseW1pL_ae (ι : D →L[ℝ] H)
     (A : Lp (D →L[ℝ] H) ∞ μΩ) (a : D) (w : W1p mu Omega p) :
     familyDomainTrajectoryOperator ι A (smulRightBaseW1pL ι a w) =ᵐ[μΩ]
@@ -348,8 +383,8 @@ theorem familyDomainTrajectoryOperator_smulRightBaseW1pL_ae (ι : D →L[ℝ] H)
   rw [hD, weakFDeriv_smulRightBaseW1pL, prev_smulRightBaseW1pL, hg, hv,
     smulRightGradientL_apply, ContinuousLinearMap.toSpanSingleton_apply, map_smul]
 
-/-- On a single mode `s ↦ w s • a`, `domainTrajectoryOperator ι A` acts as
-`s ↦ w' s • ι a + w s • A a`. -/
+/-- On a single mode $`s \mapsto w s \cdot a`, {name}`domainTrajectoryOperator` of {lean}`ι` and
+{lean}`A` acts as $`s \mapsto w' s \cdot \iota a + w s \cdot A a`. -/
 theorem domainTrajectoryOperator_smulRightBaseW1pL_ae (ι A : D →L[ℝ] H) (a : D)
     (w : W1p mu Omega p) :
     domainTrajectoryOperator ι A (smulRightBaseW1pL ι a w) =ᵐ[μΩ]
@@ -360,9 +395,10 @@ theorem domainTrajectoryOperator_smulRightBaseW1pL_ae (ι A : D →L[ℝ] H) (a 
   rw [hs, hA]
 
 omit [Fact (1 ≤ p)] in
-/-- When `A a = 0`, the squared `L²` norm of `domainTrajectoryOperator ι A` on the scalar
-test-function mode `smulRightBaseW1pL ι a (W1p.ofTestFunctionₗ mu Omega 2 φ)` is
-`(∫ s, deriv φ s ^ 2 ∂mu) * ‖ι a‖ ^ 2`. -/
+/-- When {lean}`A a = 0`, the squared $`L^2` norm of
+{lean}`domainTrajectoryOperator (mu := mu) (Omega := Omega) (p := 2) ι A` on the scalar
+test-function mode {lean}`smulRightBaseW1pL ι a (W1p.ofTestFunctionₗ mu Omega 2 φ)` is
+{lean}`(∫ s, deriv φ s ^ 2 ∂mu) * ‖ι a‖ ^ 2`. -/
 theorem norm_domainTrajectoryOperator_smulRightBaseW1pL_ofTestFunctionₗ_sq
     (ι A : D →L[ℝ] H) {a : D} (hAa : A a = 0) (φ : 𝓓(Omega, ℝ)) :
     ‖domainTrajectoryOperator ι A
@@ -381,8 +417,9 @@ theorem norm_domainTrajectoryOperator_smulRightBaseW1pL_ofTestFunctionₗ_sq
     gradient_eq_deriv', RCLike.inner_apply, RCLike.conj_to_real, one_mul, norm_smul,
     Real.norm_eq_abs, mul_pow, sq_abs]
 
-/-- If `ℓ : H →L[ℝ] ℝ` satisfies `ℓ (A x) = λ * ℓ (ι x)`, projecting `u` via `toW1pL` turns
-`domainTrajectoryOperator ι A u` into `u_ℓ' + λ u_ℓ`. -/
+/-- If {lean}`ℓ : H →L[ℝ] ℝ` satisfies $`\ell(A(x)) = \lambda \cdot \ell(\iota(x))`, projecting
+{lean}`u` via {name}`toW1pL` turns {lean}`domainTrajectoryOperator ι A u` into
+$`u_\ell' + \lambda u_\ell`. -/
 theorem compLpL_domainTrajectoryOperator_ae (ι A : D →L[ℝ] H) (ℓ : H →L[ℝ] ℝ) {lam : ℝ}
     (hℓ : ∀ x : D, ℓ (A x) = lam * ℓ (ι x)) (u : WeakDerivStep mu Omega p (ι.compLpL p μΩ)) :
     ℓ.compLpL p μΩ (domainTrajectoryOperator ι A u) =ᵐ[μΩ]
@@ -435,8 +472,9 @@ private theorem inner_domainTrajectoryOperator_ofTestFunction_eq
 
 variable [CompleteSpace D]
 
-/-- When `A` is `ι`-symmetric (`⟪A x, ι y⟫ = ⟪ι x, A y⟫`), `(ι ∘ u)'` and `A ∘ u` are orthogonal in
-`L²(ℝ, H)`. -/
+/-- When {lean}`A` is {lean}`ι`-symmetric
+($`\langle A x, \iota y \rangle = \langle \iota x, A y \rangle`), $`(\iota \circ u)'` and
+$`A \circ u` are orthogonal in $`L^2(\mathbb{R}, H)`. -/
 theorem inner_weakFDeriv_apply_one_compLpL_eq_zero (hSymm : ∀ x y : D, ⟪A x, ι y⟫_ℝ = ⟪ι x, A y⟫_ℝ)
     (u : WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ₀)) :
     ⟪(ContinuousLinearMap.apply ℝ H (1 : ℝ)).compLpL 2 μ₀ (weakFDeriv (ι.compLpL 2 μ₀) u),
@@ -475,8 +513,10 @@ theorem inner_weakFDeriv_apply_one_compLpL_eq_zero (hSymm : ∀ x y : D, ⟪A x,
     rw [hs1, hs2]; simp [L, d]
   rw [hint_eq]; linarith
 
-/-- **Integration by parts in `W^{1,2}(ℝ, H)`.** For paths `u` and `w` of the graph space,
-`⟪(ι ∘ u)', ι ∘ w⟫ = -⟪ι ∘ u, (ι ∘ w)'⟫` in `L²(ℝ, H)`. -/
+/-- *Integration by parts in $`W^{1,2}(\mathbb{R}, H)`.* For paths {lean}`u` and {lean}`w` of the
+graph space,
+$`\langle (\iota \circ u)', \iota \circ w \rangle = -\langle \iota \circ u, (\iota \circ w)' \rangle`
+in $`L^2(\mathbb{R}, H)`. -/
 theorem inner_weakFDeriv_apply_one_compLpL_eq_neg_inner
     (u w : WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ₀)) :
     ⟪(ContinuousLinearMap.apply ℝ H (1 : ℝ)).compLpL 2 μ₀ (weakFDeriv (ι.compLpL 2 μ₀) u),
@@ -495,8 +535,8 @@ theorem inner_weakFDeriv_apply_one_compLpL_eq_neg_inner
     ((ContinuousLinearMap.apply ℝ H (1 : ℝ)).compLpL 2 μ₀ (weakFDeriv (ι.compLpL 2 μ₀) w))
     (ι.compLpL 2 μ₀ (prev (ι.compLpL 2 μ₀) u))]
 
-/-- Pythagorean identity on `L²(ℝ)` for `ι`-symmetric `A`:
-`‖(∂s ∘ ι + A) u‖² = ‖(ι ∘ u)'‖² + ‖A ∘ u‖²`. -/
+/-- Pythagorean identity on $`L^2(\mathbb{R})` for {lean}`ι`-symmetric {lean}`A`:
+$`\|(\partial s \circ \iota + A) u\|^2 = \|(\iota \circ u)'\|^2 + \|A \circ u\|^2`. -/
 theorem norm_domainTrajectoryOperator_sq (hSymm : ∀ x y : D, ⟪A x, ι y⟫_ℝ = ⟪ι x, A y⟫_ℝ)
     (u : WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ₀)) :
     ‖domainTrajectoryOperator ι A u‖ ^ 2 =
@@ -505,7 +545,8 @@ theorem norm_domainTrajectoryOperator_sq (hSymm : ∀ x y : D, ⟪A x, ι y⟫_�
     inner_weakFDeriv_apply_one_compLpL_eq_zero hSymm u, mul_zero, add_zero,
     ContinuousLinearMap.compLpL_apply, ContinuousLinearMap.norm_apply_one_compLp]
 
-/-- On `L²(ℝ)` for `ι`-symmetric `A`, `‖(ι ∘ u)'‖ ≤ ‖(∂s ∘ ι + A) u‖`. -/
+/-- On $`L^2(\mathbb{R})` for {lean}`ι`-symmetric {lean}`A`,
+$`\|(\iota \circ u)'\| \le \|(\partial s \circ \iota + A) u\|`. -/
 theorem norm_weakFDeriv_le_norm_domainTrajectoryOperator
     (hSymm : ∀ x y : D, ⟪A x, ι y⟫_ℝ = ⟪ι x, A y⟫_ℝ)
     (u : WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ₀)) :
@@ -513,7 +554,8 @@ theorem norm_weakFDeriv_le_norm_domainTrajectoryOperator
   le_of_pow_le_pow_left₀ two_ne_zero (norm_nonneg _) <| by
     linarith [norm_domainTrajectoryOperator_sq hSymm u, sq_nonneg ‖A.compLpL 2 μ₀ (prev _ u)‖]
 
-/-- On `L²(ℝ)` for `ι`-symmetric `A`, `‖A ∘ u‖ ≤ ‖(∂s ∘ ι + A) u‖`. -/
+/-- On $`L^2(\mathbb{R})` for {lean}`ι`-symmetric {lean}`A`,
+$`\|A \circ u\| \le \|(\partial s \circ \iota + A) u\|`. -/
 theorem norm_compLpL_prev_le_norm_domainTrajectoryOperator
     (hSymm : ∀ x y : D, ⟪A x, ι y⟫_ℝ = ⟪ι x, A y⟫_ℝ)
     (u : WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ₀)) :
@@ -521,8 +563,9 @@ theorem norm_compLpL_prev_le_norm_domainTrajectoryOperator
   le_of_pow_le_pow_left₀ two_ne_zero (norm_nonneg _) <| by
     linarith [norm_domainTrajectoryOperator_sq hSymm u, sq_nonneg ‖weakFDeriv (ι.compLpL 2 μ₀) u‖]
 
-/-- For `ι`-symmetric `A` satisfying `c ‖ι x‖ ≤ ‖A x‖` (`c > 0`),
-`‖ι ∘ u‖_{L²(ℝ)} ≤ c⁻¹ ‖(∂s ∘ ι + A) u‖_{L²(ℝ)}`. -/
+/-- For {lean}`ι`-symmetric {lean}`A` satisfying $`c \|\iota x\| \le \|A x\|` ($`c > 0`),
+$`\|\iota \circ u\|_{L^2(\mathbb{R})} \le c^{-1} \|(\partial s \circ \iota + A) u\|_{L^2(\mathbb{R})}`.
+-/
 theorem norm_compLpL_le_inv_mul_norm_domainTrajectoryOperator
     (hSymm : ∀ x y : D, ⟪A x, ι y⟫_ℝ = ⟪ι x, A y⟫_ℝ) {c : ℝ} (hc : 0 < c)
     (hgap : ∀ x : D, c * ‖ι x‖ ≤ ‖A x‖) (u : WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ₀)) :
@@ -533,9 +576,10 @@ theorem norm_compLpL_le_inv_mul_norm_domainTrajectoryOperator
   filter_upwards [ι.coeFn_compLpL (prev _ u), A.coeFn_compLpL (prev _ u)] with s hι hA
   exact hι ▸ hA ▸ (le_inv_mul_iff₀ hc).2 (hgap _)
 
-/-- If `A` is `ι`-symmetric and `ι` and `A` have no common kernel, then `∂s ∘ ι + A` is injective
-on `L²(ℝ)`: a solution of the homogeneous equation has `(ι ∘ u)' = 0` and `A ∘ u = 0` by the
-Pythagorean identity, so `ι ∘ u` is a constant in `L²(ℝ, H)`, hence `0`. -/
+/-- If {lean}`A` is {lean}`ι`-symmetric and {lean}`ι` and {lean}`A` have no common kernel, then
+$`\partial s \circ \iota + A` is injective on $`L^2(\mathbb{R})`: a solution of the homogeneous
+equation has $`(\iota \circ u)' = 0` and $`A \circ u = 0` by the Pythagorean identity, so
+$`\iota \circ u` is a constant in $`L^2(\mathbb{R}, H)`, hence $`0`. -/
 theorem injective_domainTrajectoryOperator_of_ker
     (hSymm : ∀ x y : D, ⟪A x, ι y⟫_ℝ = ⟪ι x, A y⟫_ℝ) (hker : ∀ x, ι x = 0 → A x = 0 → x = 0) :
     Function.Injective (domainTrajectoryOperator (mu := volume) (Omega := ⊤) (p := 2) ι A) := by
@@ -558,8 +602,8 @@ theorem injective_domainTrajectoryOperator_of_ker
   rw [hd0, Pi.zero_apply]
   exact hker _ (by rw [← hι, hι', Pi.zero_apply]) (by rw [← hA, hA', Pi.zero_apply])
 
-/-- **The coercive estimate.** If `A` is `ι`-symmetric and `‖x‖ ≤ C ‖A x‖` on `D`, then
-`‖u‖ ≤ max C 1 ‖(∂s ∘ ι + A) u‖` on `L²(ℝ)`. -/
+/-- *The coercive estimate.* If {lean}`A` is {lean}`ι`-symmetric and $`\|x\| \le C \|A x\|` on
+{lean}`D`, then $`\|u\| \le \max C 1 \|(\partial s \circ \iota + A) u\|` on $`L^2(\mathbb{R})`. -/
 theorem norm_le_max_mul_norm_domainTrajectoryOperator
     (hSymm : ∀ x y : D, ⟪A x, ι y⟫_ℝ = ⟪ι x, A y⟫_ℝ) {C : ℝ} (hC : ∀ x, ‖x‖ ≤ C * ‖A x‖)
     (u : WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ₀)) :
@@ -580,8 +624,8 @@ theorem norm_le_max_mul_norm_domainTrajectoryOperator
     le_mul_of_one_le_left (by positivity) (one_le_pow₀ (le_max_right C 1))
   linarith
 
-/-- If `A` is `ι`-symmetric and `‖x‖ ≤ C ‖A x‖` on `D`, then `∂s ∘ ι + A` has closed range on
-`L²(ℝ)`. -/
+/-- If {lean}`A` is {lean}`ι`-symmetric and $`\|x\| \le C \|A x\|` on {lean}`D`, then
+$`\partial s \circ \iota + A` has closed range on $`L^2(\mathbb{R})`. -/
 theorem isClosed_range_domainTrajectoryOperator
     (hSymm : ∀ x y : D, ⟪A x, ι y⟫_ℝ = ⟪ι x, A y⟫_ℝ) {C : ℝ} (hC : ∀ x, ‖x‖ ≤ C * ‖A x‖) :
     IsClosed ((domainTrajectoryOperator (mu := volume) (Omega := ⊤) (p := 2) ι A).range :
@@ -620,7 +664,8 @@ private theorem eq_zero_of_mem_orthogonal_range_domainTrajectoryOperator
   have h0 := inner_weakFDeriv_apply_one_compLpL_eq_zero hSymm w
   rwa [hw', hAw, inner_self_eq_zero] at h0
 
-/-- Bijectivity of `∂s ∘ ι + A` on `L²(ℝ)` when `A` is `ι`-symmetric and invertible. -/
+/-- Bijectivity of $`\partial s \circ \iota + A` on $`L^2(\mathbb{R})` when {lean}`A` is
+{lean}`ι`-symmetric and invertible. -/
 theorem bijective_domainTrajectoryOperator (hSymm : ∀ x y : D, ⟪A x, ι y⟫_ℝ = ⟪ι x, A y⟫_ℝ)
     (hA : A.IsInvertible) :
     Function.Bijective (domainTrajectoryOperator (mu := volume) (Omega := ⊤) (p := 2) ι A) := by
@@ -631,7 +676,8 @@ theorem bijective_domainTrajectoryOperator (hSymm : ∀ x y : D, ⟪A x, ι y⟫
   rw [← Submodule.orthogonal_eq_bot_iff, Submodule.eq_bot_iff]
   exact fun _ hv ↦ eq_zero_of_mem_orthogonal_range_domainTrajectoryOperator hSymm hA hv
 
-/-- Invertibility of `∂s ∘ ι + A` on `L²(ℝ)` when `A` is `ι`-symmetric and invertible. -/
+/-- Invertibility of $`\partial s \circ \iota + A` on $`L^2(\mathbb{R})` when {lean}`A` is
+{lean}`ι`-symmetric and invertible. -/
 theorem isInvertible_domainTrajectoryOperator (hSymm : ∀ x y : D, ⟪A x, ι y⟫_ℝ = ⟪ι x, A y⟫_ℝ)
     (hA : A.IsInvertible) :
     (domainTrajectoryOperator (mu := volume) (Omega := ⊤) (p := 2) ι A).IsInvertible :=
@@ -639,8 +685,8 @@ theorem isInvertible_domainTrajectoryOperator (hSymm : ∀ x y : D, ⟪A x, ι y
     (bijective_domainTrajectoryOperator hSymm hA).2
     (norm_le_max_mul_norm_domainTrajectoryOperator hSymm hA.norm_le_norm_inverse_mul_norm)
 
-/-- **The inverse bound.** On `L²(ℝ)`, for `ι`-symmetric invertible `A`,
-`‖(∂s ∘ ι + A).inverse‖ ≤ max ‖A.inverse‖ 1`. -/
+/-- *The inverse bound.* On $`L^2(\mathbb{R})`, for {lean}`ι`-symmetric invertible {lean}`A`,
+$`\|(\partial s \circ \iota + A)^{-1}\| \le \max(\|A^{-1}\|, 1)`. -/
 theorem norm_inverse_domainTrajectoryOperator_le (hSymm : ∀ x y : D, ⟪A x, ι y⟫_ℝ = ⟪ι x, A y⟫_ℝ)
     (hA : A.IsInvertible) :
     ‖(domainTrajectoryOperator (mu := volume) (Omega := ⊤) (p := 2) ι A).inverse‖ ≤
@@ -650,20 +696,23 @@ theorem norm_inverse_domainTrajectoryOperator_le (hSymm : ∀ x y : D, ⟪A x, �
       (bijective_domainTrajectoryOperator hSymm hA).2
       (norm_le_max_mul_norm_domainTrajectoryOperator hSymm hA.norm_le_norm_inverse_mul_norm))
 
-/-- On `L²(ℝ)`, when `A` is `ι`-symmetric and invertible, `∂s ∘ ι + A` is Fredholm. -/
+/-- On $`L^2(\mathbb{R})`, when {lean}`A` is {lean}`ι`-symmetric and invertible,
+$`\partial s \circ \iota + A` is Fredholm. -/
 theorem isFredholm_domainTrajectoryOperator (hSymm : ∀ x y : D, ⟪A x, ι y⟫_ℝ = ⟪ι x, A y⟫_ℝ)
     (hA : A.IsInvertible) :
     (domainTrajectoryOperator (mu := volume) (Omega := ⊤) (p := 2) ι A).IsFredholm :=
   (isInvertible_domainTrajectoryOperator hSymm hA).isFredholm
 
-/-- On `L²(ℝ)`, when `A` is `ι`-symmetric and invertible, `(∂s ∘ ι + A).index = 0`. -/
+/-- On $`L^2(\mathbb{R})`, when {lean}`A` is {lean}`ι`-symmetric and invertible,
+$`\operatorname{index}(\partial s \circ \iota + A) = 0`. -/
 theorem index_domainTrajectoryOperator (hSymm : ∀ x y : D, ⟪A x, ι y⟫_ℝ = ⟪ι x, A y⟫_ℝ)
     (hA : A.IsInvertible) :
     (domainTrajectoryOperator (mu := volume) (Omega := ⊤) (p := 2) ι A).index = 0 :=
   ContinuousLinearMap.index_eq_zero_of_bijective _ (bijective_domainTrajectoryOperator hSymm hA)
 
-/-- On `L²(ℝ)`, when `ι` is injective, `A` is `ι`-symmetric, and `A.ker ≠ ⊥`, the range of
-`domainTrajectoryOperator ι A` is not closed. -/
+/-- On $`L^2(\mathbb{R})`, when {lean}`ι` is injective, {lean}`A` is {lean}`ι`-symmetric, and
+{lean}`A.ker ≠ ⊥`, the range of
+{lean}`domainTrajectoryOperator (mu := volume) (Omega := ⊤) (p := 2) ι A` is not closed. -/
 theorem not_isClosed_range_domainTrajectoryOperator_of_ker_ne_bot (hι : Function.Injective ι)
     (hSymm : ∀ x y : D, ⟪A x, ι y⟫_ℝ = ⟪ι x, A y⟫_ℝ) (hker : A.ker ≠ ⊥) :
     ¬ IsClosed ((domainTrajectoryOperator (mu := volume) (Omega := ⊤) (p := 2) ι A).range :
@@ -698,8 +747,9 @@ theorem not_isClosed_range_domainTrajectoryOperator_of_ker_ne_bot (hι : Functio
       show r * (2 * ‖a‖ ^ 2) = 2 * r * ‖a‖ ^ 2 by ring]
   exact hlt.not_ge ((mul_le_mul_of_nonneg_right hψ2 (sq_nonneg _)).trans (hsq.trans hhi))
 
-/-- On `L²(ℝ)`, for injective `ι` and `ι`-symmetric index-`0` Fredholm `A`, the range of
-`domainTrajectoryOperator ι A` is closed iff `A` is invertible. -/
+/-- On $`L^2(\mathbb{R})`, for injective {lean}`ι` and {lean}`ι`-symmetric index-$`0` Fredholm
+{lean}`A`, the range of {lean}`domainTrajectoryOperator (mu := volume) (Omega := ⊤) (p := 2) ι A`
+is closed iff {lean}`A` is invertible. -/
 theorem isClosed_range_domainTrajectoryOperator_iff (hι : Function.Injective ι)
     (hSymm : ∀ x y : D, ⟪A x, ι y⟫_ℝ = ⟪ι x, A y⟫_ℝ) (hAF : A.IsFredholm) (hAi : A.index = 0) :
     IsClosed ((domainTrajectoryOperator (mu := volume) (Omega := ⊤) (p := 2) ι A).range :
@@ -708,8 +758,9 @@ theorem isClosed_range_domainTrajectoryOperator_iff (hι : Function.Injective ι
     fun hker ↦ not_isClosed_range_domainTrajectoryOperator_of_ker_ne_bot hι hSymm hker hc)) hAi,
     fun hA ↦ (isInvertible_domainTrajectoryOperator hSymm hA).isFredholm.isClosed_range⟩
 
-/-- On `L²(ℝ)`, for injective `ι` and `ι`-symmetric index-`0` Fredholm `A`,
-`domainTrajectoryOperator ι A` is Fredholm iff `A` is invertible. -/
+/-- On $`L^2(\mathbb{R})`, for injective {lean}`ι` and {lean}`ι`-symmetric index-$`0` Fredholm
+{lean}`A`, {name}`domainTrajectoryOperator` of {lean}`ι` and {lean}`A` is Fredholm iff {lean}`A` is
+invertible. -/
 theorem isFredholm_domainTrajectoryOperator_iff (hι : Function.Injective ι)
     (hSymm : ∀ x y : D, ⟪A x, ι y⟫_ℝ = ⟪ι x, A y⟫_ℝ) (hAF : A.IsFredholm) (hAi : A.index = 0) :
     (domainTrajectoryOperator (mu := volume) (Omega := ⊤) (p := 2) ι A).IsFredholm ↔
@@ -717,8 +768,9 @@ theorem isFredholm_domainTrajectoryOperator_iff (hι : Function.Injective ι)
   ⟨fun hF ↦ (isClosed_range_domainTrajectoryOperator_iff hι hSymm hAF hAi).mp hF.isClosed_range,
     isFredholm_domainTrajectoryOperator hSymm⟩
 
-/-- On `L²(ℝ)`, for injective `ι` and `ι`-symmetric index-`0` Fredholm `A`,
-`domainTrajectoryOperator ι A` is invertible iff `A` is invertible. -/
+/-- On $`L^2(\mathbb{R})`, for injective {lean}`ι` and {lean}`ι`-symmetric index-$`0` Fredholm
+{lean}`A`, {name}`domainTrajectoryOperator` of {lean}`ι` and {lean}`A` is invertible iff {lean}`A`
+is invertible. -/
 theorem isInvertible_domainTrajectoryOperator_iff (hι : Function.Injective ι)
     (hSymm : ∀ x y : D, ⟪A x, ι y⟫_ℝ = ⟪ι x, A y⟫_ℝ) (hAF : A.IsFredholm) (hAi : A.index = 0) :
     (domainTrajectoryOperator (mu := volume) (Omega := ⊤) (p := 2) ι A).IsInvertible ↔

@@ -13,47 +13,58 @@ public import TauCeti.Analysis.OrthogonalPolynomials.UnitCircle.Basic
 import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
 import TauCeti.Analysis.Complex.Circle.Basic
 import TauCeti.Analysis.Complex.Polynomial.Circle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Szegő recursion
 
-For a polynomial `p` and `n : ℕ`, the reversed polynomial `reversedPoly n p` conjugates the
-coefficients of `p` and reflects them at `n` (it is the conjugate reflection
-`reflect n (p.map conj)`); on the unit circle it takes the value
-`zⁿ conj (p z)` when `p.natDegree ≤ n`. Written
-`Φₙ = monicOP μ n` and `Φₙ* = reversedPoly n Φₙ`, the monic orthogonal polynomials of a nontrivial
-measure `μ` on the circle obey Szegő's recursion
-`Φₙ₊₁ = z Φₙ - conj αₙ Φₙ*` and `Φₙ₊₁* = Φₙ* - αₙ z Φₙ`,
-where the Verblunsky coefficients are `αₙ = -conj (Φₙ₊₁(0))`. Consequently
-`‖Φₙ₊₁‖² = (1 - |αₙ|²) ‖Φₙ‖²` in `L²(μ)`, so `|αₙ| < 1` and
-`‖Φₙ‖² = μ(circle) ∏_{j<n} (1 - |αⱼ|²)`.
+For a polynomial $`p` and $`n : \mathbb{N}`, the reversed polynomial
+{forward_lean (ns := TauCeti)}`reversedPoly n p` conjugates the coefficients of $`p` and reflects
+them at $`n` (it is the conjugate reflection
+$`\operatorname{reflect}(n, \operatorname{map}(\operatorname{conj}, p))`); on the unit circle it
+takes the value $`z^n \operatorname{conj}(p(z))` when
+{forward_lean (ns := TauCeti)}`(p : Polynomial ℂ).natDegree ≤ n`. Written
+{forward_lean (ns := TauCeti)}`Φₙ = monicOP μ n` and
+$`\Phi_n^* = \operatorname{reversedPoly}(n, \Phi_n)`, the monic orthogonal polynomials of a
+nontrivial measure $`\mu` on the circle obey Szegő's recursion
+$`\Phi_{n+1} = z(\Phi_n) - \operatorname{conj}(\alpha_n, \Phi_n^*)` and
+$`\Phi_{n+1}^* = \Phi_n^* - \alpha_n z \Phi_n`, where the Verblunsky coefficients are
+$`\alpha_n = -\operatorname{conj}(\Phi_{n+1}(0))`. Consequently
+$`\|\Phi_{n+1}\|^2 = (1 - |\alpha_n|^2) \|\Phi_n\|^2` in $`L^2(\mu)`, so $`|\alpha_n| < 1` and
+$`\|\Phi_n\|^2 = \mu(\text{circle}) \prod_{j<n} (1 - |\alpha_j|^2)`.
 
-The two facts behind the recursion are that multiplication by `z` and the reversal
-`p ↦ reversedPoly n p` preserve the inner product of `L²(μ)` (the latter up to conjugation),
-because `|z| = 1` on the circle.
+The two facts behind the recursion are that multiplication by $`z` and the reversal
+$`p \mapsto \operatorname{reversedPoly}(n, p)` preserve the inner product of $`L^2(\mu)` (the latter
+up to conjugation), because $`|z| = 1` on the circle.
 
 ## Main definitions
 
-* `TauCeti.verblunsky μ n`: the Verblunsky coefficient `αₙ = -conj (Φₙ₊₁(0))`.
-* `TauCeti.verblunskyProd μ n`: the product `∏_{j<n} (1 - |αⱼ|²)`.
+* {forward_lean}`TauCeti.verblunsky μ n`: the Verblunsky coefficient
+  $`\alpha_n = -\operatorname{conj}(\Phi_{n+1}(0))`.
+* {forward_lean}`TauCeti.verblunskyProd μ n`: the product $`\prod_{j<n} (1 - |\alpha_j|^2)`.
 
 ## Main statements
 
-* `TauCeti.polyInner_X_mul_X_mul`: `⟨z p, z q⟩ = ⟨p, q⟩`.
-* `TauCeti.polyInner_reversedPoly_reversedPoly`: `⟨p*, q*⟩ = ⟨q, p⟩` for polynomials of degree at
-  most `n`.
-* `TauCeti.monicOP_succ` and `TauCeti.reversedPoly_monicOP_succ`: the Szegő recursion
-  `Φₙ₊₁ = z Φₙ - conj αₙ Φₙ*` and its reversed form `Φₙ₊₁* = Φₙ* - αₙ z Φₙ`.
-* `TauCeti.polyInner_monicOP_succ_self`: `‖Φₙ₊₁‖² = (1 - |αₙ|²) ‖Φₙ‖²`.
-* `TauCeti.norm_verblunsky_lt_one`: the Verblunsky coefficients lie in the open unit disc.
-* `TauCeti.polyInner_monicOP_self`: `‖Φₙ‖² = μ(circle) ∏_{j<n} (1 - |αⱼ|²)`.
+* {forward}`TauCeti.polyInner_X_mul_X_mul`: $`\langle z p, z q\rangle = \langle p, q\rangle`.
+* {forward}`TauCeti.polyInner_reversedPoly_reversedPoly`:
+  $`\langle p^*, q^*\rangle = \langle q, p\rangle` for polynomials of degree at most $`n`.
+* {forward}`TauCeti.monicOP_succ` and {forward}`TauCeti.reversedPoly_monicOP_succ`: the Szegő
+  recursion $`\Phi_{n+1} = z(\Phi_n) - \operatorname{conj}(\alpha_n, \Phi_n^*)` and its reversed
+  form $`\Phi_{n+1}^* = \Phi_n^* - \alpha_n z \Phi_n`.
+* {forward}`TauCeti.polyInner_monicOP_succ_self`:
+  $`\|\Phi_{n+1}\|^2 = (1 - |\alpha_n|^2) \|\Phi_n\|^2`.
+* {forward}`TauCeti.norm_verblunsky_lt_one`: the Verblunsky coefficients lie in the open unit disc.
+* {forward}`TauCeti.polyInner_monicOP_self`:
+  $`\|\Phi_n\|^2 = \mu(\text{circle}) \prod_{j<n} (1 - |\alpha_j|^2)`.
 
 ## References
 
-* B. Simon, *OPUC on one foot*, Bull. Amer. Math. Soc. 42 (2005), §2 of the preprint
+* B. Simon, _OPUC on one foot_, Bull. Amer. Math. Soc. 42 (2005), §2 of the preprint
   arXiv:math/0502485v1: the recursion (2.17) and (2.27) and Theorem 2.1.
-* L. Golinskii, *Orthogonal polynomials on the unit circle*, Chapter 9 of M. E. H. Ismail (ed.),
-  with assistance by W. Van Assche, *Encyclopedia of Special Functions: The Askey-Bateman Project*,
+* L. Golinskii, _Orthogonal polynomials on the unit circle_, Chapter 9 of M. E. H. Ismail (ed.),
+  with assistance by W. Van Assche, _Encyclopedia of Special Functions: The Askey-Bateman Project_,
   Vol. 1, Cambridge University Press, 2020, pp. 199-241; (9.2.1)-(9.2.4), p. 202.
 -/
 
@@ -65,28 +76,28 @@ open MeasureTheory Polynomial ComplexConjugate
 
 namespace TauCeti
 
-/-- The Verblunsky coefficients `αₙ = -conj (Φₙ₊₁(0))` of a measure on the unit circle, with
-`Φₙ = monicOP μ n`. -/
+/-- The Verblunsky coefficients $`\alpha_n = -\operatorname{conj}(\Phi_{n+1}(0))` of a measure on
+the unit circle, with {forward_lean}`Φₙ = monicOP μ n`. -/
 def verblunsky (μ : Measure Circle) (n : ℕ) : ℂ :=
   -conj ((monicOP μ (n + 1)).coeff 0)
 
-/-- The products `∏_{j<n} (1 - |αⱼ|²)` of the Verblunsky coefficients. -/
+/-- The products $`\prod_{j<n} (1 - |\alpha_j|^2)` of the Verblunsky coefficients. -/
 def verblunskyProd (μ : Measure Circle) (n : ℕ) : ℝ :=
   ∏ j ∈ Finset.range n, (1 - ‖verblunsky μ j‖ ^ 2)
 
-/-! ## Isometries of `L²(μ)` -/
+/-! ## Isometries of $`L^2(\mu)` -/
 
 variable {μ : Measure Circle}
 
-/-- Multiplication by `z` preserves the inner product of `L²(μ)`, since `|z| = 1` on the
+/-- Multiplication by $`z` preserves the inner product of $`L^2(\mu)`, since $`|z| = 1` on the
 circle. -/
 @[simp]
 theorem polyInner_X_mul_X_mul (μ : Measure Circle) (p q : ℂ[X]) :
     polyInner μ (X * p) (X * q) = polyInner μ p q := by
   simp only [polyInner_def, eval_mul, eval_X, Circle.conj_coe_mul_mul_coe_mul]
 
-/-- The reversal of degree `n` is antiunitary on the polynomials of degree at most `n`:
-`⟨p*, q*⟩ = ⟨q, p⟩`. -/
+/-- The reversal of degree {lean}`n` is antiunitary on the polynomials of degree at most {lean}`n`:
+$`\langle p^*, q^*\rangle = \langle q, p\rangle`. -/
 theorem polyInner_reversedPoly_reversedPoly (μ : Measure Circle) {n : ℕ} {p q : ℂ[X]}
     (hp : p.natDegree ≤ n) (hq : q.natDegree ≤ n) :
     polyInner μ (reversedPoly n p) (reversedPoly n q) = polyInner μ q p := by
@@ -99,24 +110,25 @@ theorem polyInner_reversedPoly_reversedPoly (μ : Measure Circle) {n : ℕ} {p q
 theorem verblunsky_def (μ : Measure Circle) (n : ℕ) :
     verblunsky μ n = -conj ((monicOP μ (n + 1)).coeff 0) := (rfl)
 
-/-- The constant coefficient of `Φₙ₊₁` is `-conj αₙ`. -/
+/-- The constant coefficient of $`\Phi_{n+1}` is {forward_lean}`-conj αₙ`. -/
 theorem coeff_zero_monicOP_succ (μ : Measure Circle) (n : ℕ) :
     (monicOP μ (n + 1)).coeff 0 = -conj (verblunsky μ n) := by
   rw [verblunsky_def, map_neg, Complex.conj_conj, neg_neg]
 
-/-- For a measure of infinite mass the Verblunsky coefficients vanish, since `Φₙ = Xⁿ`. -/
+/-- For a measure of infinite mass the Verblunsky coefficients vanish, since $`\Phi_n = X^n`. -/
 theorem verblunsky_eq_zero_of_not_isFiniteMeasure (h : ¬IsFiniteMeasure μ) (n : ℕ) :
     verblunsky μ n = 0 := by
   simp [verblunsky_def, monicOP_eq_X_pow_of_not_isFiniteMeasure h]
 
 /-! ## The Szegő recursion -/
 
-/-- The constant coefficient of `Φₙ*` is `1`, since `Φₙ` is monic of degree `n`. -/
+/-- The constant coefficient of $`\Phi_n^*` is $`1`, since $`\Phi_n` is monic of degree {lean}`n`.
+-/
 theorem coeff_zero_reversedPoly_monicOP (μ : Measure Circle) (n : ℕ) :
     (reversedPoly n (monicOP μ n)).coeff 0 = 1 := by
   rw [coeff_zero_reversedPoly, coeff_monicOP_self, map_one]
 
-/-- `Φₙ*` is orthogonal to `X, X², ..., Xⁿ`. -/
+/-- $`\Phi_n^*` is orthogonal to $`X, X^2, \ldots, X^n`. -/
 theorem polyInner_X_pow_reversedPoly_monicOP_eq_zero {n k : ℕ} (hk₀ : 0 < k) (hkn : k ≤ n) :
     polyInner μ (X ^ k) (reversedPoly n (monicOP μ n)) = 0 := by
   by_cases hfin : IsFiniteMeasure μ
@@ -130,7 +142,7 @@ theorem polyInner_X_pow_reversedPoly_monicOP_eq_zero {n k : ℕ} (hk₀ : 0 < k)
     ← polyInner_conj_symm, (monicOP_monic_and_orthogonal μ n).2.2 _ (by omega), map_zero]
 
 /-- The Szegő recursion for a nontrivial finite measure, with the coefficient written as the
-constant coefficient of `Φₙ₊₁`. -/
+constant coefficient of $`\Phi_{n+1}`. -/
 private theorem monicOP_succ_of_isFiniteMeasure [IsFiniteMeasure μ] (hμ : IsNontrivial μ)
     (n : ℕ) : monicOP μ (n + 1) =
       X * monicOP μ n + C ((monicOP μ (n + 1)).coeff 0) * reversedPoly n (monicOP μ n) := by
@@ -169,8 +181,8 @@ private theorem monicOP_succ_of_isFiniteMeasure [IsFiniteMeasure μ] (hμ : IsNo
   rw [hS0, mul_zero, hR, sub_sub, sub_eq_zero] at hS
   exact hS
 
-/-- **The Szegő recursion.** For a nontrivial measure on the unit circle,
-`Φₙ₊₁ = z Φₙ - conj αₙ Φₙ*`. -/
+/-- *The Szegő recursion.* For a nontrivial measure on the unit circle,
+$`\Phi_{n+1} = z(\Phi_n) - \operatorname{conj}(\alpha_n, \Phi_n^*)`. -/
 theorem monicOP_succ (hμ : IsNontrivial μ) (n : ℕ) :
     monicOP μ (n + 1) =
       X * monicOP μ n - C (conj (verblunsky μ n)) * reversedPoly n (monicOP μ n) := by
@@ -180,8 +192,8 @@ theorem monicOP_succ (hμ : IsNontrivial μ) (n : ℕ) :
   · simp [verblunsky_eq_zero_of_not_isFiniteMeasure hfin,
       monicOP_eq_X_pow_of_not_isFiniteMeasure hfin, pow_succ']
 
-/-- **The reversed Szegő recursion.** For a nontrivial measure on the unit circle,
-`Φₙ₊₁* = Φₙ* - αₙ z Φₙ`. -/
+/-- *The reversed Szegő recursion.* For a nontrivial measure on the unit circle,
+$`\Phi_{n+1}^* = \Phi_n^* - \alpha_n z \Phi_n`. -/
 theorem reversedPoly_monicOP_succ (hμ : IsNontrivial μ) (n : ℕ) :
     reversedPoly (n + 1) (monicOP μ (n + 1)) =
       reversedPoly n (monicOP μ n) - C (verblunsky μ n) * X * monicOP μ n := by
@@ -191,7 +203,8 @@ theorem reversedPoly_monicOP_succ (hμ : IsNontrivial μ) (n : ℕ) :
 
 /-! ## Norms and the Verblunsky coefficients -/
 
-/-- For a nontrivial measure on the unit circle, `‖Φₙ₊₁‖² = (1 - |αₙ|²) ‖Φₙ‖²` in `L²(μ)`. -/
+/-- For a nontrivial measure on the unit circle,
+$`\|\Phi_{n+1}\|^2 = (1 - |\alpha_n|^2) \|\Phi_n\|^2` in $`L^2(\mu)`. -/
 theorem polyInner_monicOP_succ_self (hμ : IsNontrivial μ) (n : ℕ) :
     polyInner μ (monicOP μ (n + 1)) (monicOP μ (n + 1)) =
       ((1 - ‖verblunsky μ n‖ ^ 2 : ℝ) : ℂ) * polyInner μ (monicOP μ n) (monicOP μ n) := by
@@ -218,7 +231,7 @@ theorem polyInner_monicOP_succ_self (hμ : IsNontrivial μ) (n : ℕ) :
   push_cast at hα ⊢
   linear_combination key - polyInner μ Φ Φ * hα
 
-/-- **The Verblunsky coefficients lie in the open unit disc** for a nontrivial measure on the
+/-- *The Verblunsky coefficients lie in the open unit disc* for a nontrivial measure on the
 unit circle. -/
 theorem norm_verblunsky_lt_one (hμ : IsNontrivial μ) (n : ℕ) : ‖verblunsky μ n‖ < 1 := by
   by_cases hfin : IsFiniteMeasure μ
@@ -245,9 +258,9 @@ theorem verblunskyProd_pos (hμ : IsNontrivial μ) (n : ℕ) : 0 < verblunskyPro
   Finset.prod_pos fun j _ ↦
     sub_pos.2 (pow_lt_one₀ (norm_nonneg _) (norm_verblunsky_lt_one hμ j) two_ne_zero)
 
-/-- **The norms of the monic orthogonal polynomials.** For a nontrivial measure on the unit
-circle, `‖Φₙ‖² = μ(circle) ∏_{j<n} (1 - |αⱼ|²)` in `L²(μ)`; for a probability measure this is
-`∏_{j<n} (1 - |αⱼ|²)`. -/
+/-- *The norms of the monic orthogonal polynomials.* For a nontrivial measure on the unit circle,
+$`\|\Phi_n\|^2 = \mu(\text{circle}) \prod_{j<n} (1 - |\alpha_j|^2)` in $`L^2(\mu)`; for a
+probability measure this is $`\prod_{j<n} (1 - |\alpha_j|^2)`. -/
 theorem polyInner_monicOP_self (hμ : IsNontrivial μ) (n : ℕ) :
     polyInner μ (monicOP μ n) (monicOP μ n) = ((μ.real Set.univ * verblunskyProd μ n : ℝ) : ℂ) := by
   induction n with

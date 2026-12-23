@@ -11,45 +11,51 @@ import TauCeti.Analysis.ODE.NonlinearCaratheodory.Basic
 import TauCeti.MeasureTheory.Integral.CompactControl
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence, uniqueness and Grönwall estimates for controlled trajectories
 
-Suppose `f` and `L` are continuous on `ℝⁿ × U`, `U` is compact, and `f(·, u)` is `K`-Lipschitz
-uniformly in `u ∈ U`. Every measurable control `α` with values in `U` has a trajectory from each
-initial time and state, by the nonlinear Carathéodory theorem applied to `F(s, y) = f(y, α s)`.
-Two trajectories of the same control satisfy `‖y s - y' s‖ ≤ e^(K (s - t)) ‖x - x'‖`.
-In particular, a trajectory is determined on the time interval by its control and initial data.
-Every trajectory, as an indefinite integral of its integrable velocity, is absolutely continuous on
-`[t, T]` with derivative `f(y s, α s)` at almost every time.
+Suppose $`f` and $`L` are continuous on $`\mathbb{R}^n \times U`, $`U` is compact, and
+$`f(\cdot, u)` is $`K`-Lipschitz uniformly in $`u \in U`. Every measurable control $`\alpha` with
+values in $`U` has a trajectory from each initial time and state, by the nonlinear Carathéodory
+theorem applied to $`F(s, y) = f(y, \alpha s)`. Two trajectories of the same control satisfy
+$`\|y s - y' s\| \le e^{K (s - t)} \|x - x'\|`. In particular, a trajectory is determined on the
+time interval by its control and initial data. Every trajectory, as an indefinite integral of its
+integrable velocity, is absolutely continuous on $`[t, T]` with derivative $`f(y s, \alpha s)` at
+almost every time.
 
 ## Main results
 
-* `TauCeti.ControlProblem.exists_isAdmissiblePair`: if `U` is compact, `f` and `L` are continuous
-  on `ℝⁿ × U` and `f(·, u)` is `K`-Lipschitz for every `u ∈ U`, every measurable control with
-  values in `U` has a trajectory from every initial time and state.
-* `TauCeti.ControlProblem.eqOn_of_isAdmissiblePair`: two admissible pairs from `(t, x)` with the
-  same control have the same trajectory on `[t, T]`, assuming only the Lipschitz bound.
-* `TauCeti.ControlProblem.IsAdmissiblePair.norm_sub_le_exp_mul`: the Grönwall estimate
-  `‖y s - y' s‖ ≤ e^(K (s - t)) ‖x - x'‖` for two admissible pairs with the same control.
-* `TauCeti.ControlProblem.IsAdmissiblePair.norm_sub_le_mul`: if `‖f‖ ≤ M` on `ℝⁿ × U`, then
-  `‖y s - x‖ ≤ M (s - t)`.
-* `TauCeti.ControlProblem.IsAdmissiblePair.absolutelyContinuousOnInterval` and
-  `TauCeti.ControlProblem.IsAdmissiblePair.ae_hasDerivAt`: a trajectory is absolutely continuous on
-  `[t, T]`, with derivative `f(y s, α s)` at almost every `s ∈ (t, T)`.
+* {forward}`TauCeti.ControlProblem.exists_isAdmissiblePair`: if $`U` is compact, $`f` and $`L` are
+  continuous on $`\mathbb{R}^n \times U` and $`f(\cdot, u)` is $`K`-Lipschitz for every $`u \in U`,
+  every measurable control with values in $`U` has a trajectory from every initial time and state.
+* {forward}`TauCeti.ControlProblem.eqOn_of_isAdmissiblePair`: two admissible pairs from $`(t, x)`
+  with the same control have the same trajectory on $`[t, T]`, assuming only the Lipschitz bound.
+* {forward}`TauCeti.ControlProblem.IsAdmissiblePair.norm_sub_le_exp_mul`: the Grönwall estimate
+  $`\|y s - y' s\| \le e^{K (s - t)} \|x - x'\|` for two admissible pairs with the same control.
+* {forward}`TauCeti.ControlProblem.IsAdmissiblePair.norm_sub_le_mul`: if $`\|f\| \le M` on
+  $`\mathbb{R}^n \times U`, then $`\|y s - x\| \le M (s - t)`.
+* {forward}`TauCeti.ControlProblem.IsAdmissiblePair.absolutelyContinuousOnInterval` and
+  {forward}`TauCeti.ControlProblem.IsAdmissiblePair.ae_hasDerivAt`: a trajectory is absolutely
+  continuous on $`[t, T]`, with derivative $`f(y s, \alpha s)` at almost every $`s \in (t, T)`.
 
-Neither estimate, nor uniqueness, uses compactness of `U` or a growth bound.
+Neither estimate, nor uniqueness, uses compactness of $`U` or a growth bound.
 
 ## Provenance
 
 Adapted to the terminal-value convention from PDEAtlas (https://github.com/lean-dojo/PDEAtlas),
-commit `69b65dd`, `PDE/Hyperbolic/HamiltonJacobi/Control/{Response,ResponseStability}.lean`,
-Apache-2.0.
+commit [69b65dd][PDEAtlas-69b65dd], the files Response.lean and ResponseStability.lean in the
+directory PDE/Hyperbolic/HamiltonJacobi/Control, Apache-2.0.
 
 ## References
 
-* D. Liberzon, *Calculus of Variations and Optimal Control Theory: A Concise Introduction*,
+* D. Liberzon, _Calculus of Variations and Optimal Control Theory: A Concise Introduction_,
   Princeton University Press, 2012, §3.3.1.
+
+[PDEAtlas-69b65dd]: https://github.com/lean-dojo/PDEAtlas/tree/69b65dd04186182aa355898ce14a82f2ba3a8834
 -/
 
 public section
@@ -62,10 +68,10 @@ namespace TauCeti.ControlProblem
 variable {n m : ℕ} {P : ControlProblem n m} {t : ℝ} {x x' : EuclideanSpace ℝ (Fin n)}
   {α : ℝ → EuclideanSpace ℝ (Fin m)} {y y' : ℝ → EuclideanSpace ℝ (Fin n)} {K : ℝ≥0}
 
-/-- Carathéodory existence for controlled equations: if `U` is compact, `f` and `L` are continuous
-on `ℝⁿ × U` and `f(·, u)` is `K`-Lipschitz for every `u ∈ U`, then every measurable control with
-values in `U` has, from every initial time `t` and state `x`, a trajectory making it an
-admissible pair. -/
+/-- Carathéodory existence for controlled equations: if {name}`U` is compact, {name}`f` and
+{name}`L` are continuous on $`\mathbb{R}^n \times U` and $`f(\cdot, u)` is {lean}`K`-Lipschitz for
+every $`u \in U`, then every measurable control with values in {name}`U` has, from every initial
+time {lean}`t` and state {lean}`x`, a trajectory making it an admissible pair. -/
 theorem exists_isAdmissiblePair (hU : IsCompact P.U)
     (hf : ContinuousOn (uncurry P.f) (univ ×ˢ P.U)) (hL : ContinuousOn (uncurry P.L) (univ ×ˢ P.U))
     (hK : ∀ u ∈ P.U, LipschitzWith K (fun x ↦ P.f x u)) (hα : Measurable α)
@@ -83,9 +89,9 @@ theorem exists_isAdmissiblePair (hU : IsCompact P.U)
 
 namespace IsAdmissiblePair
 
-/-- The Grönwall estimate: if `f(·, u)` is `K`-Lipschitz for every `u ∈ U`, two admissible pairs
-with the same control from `(t, x)` and `(t, x')` satisfy
-`‖y s - y' s‖ ≤ e^(K (s - t)) ‖x - x'‖` on `[t, T]`. -/
+/-- The Grönwall estimate: if $`f(\cdot, u)` is {lean}`K`-Lipschitz for every $`u \in U`, two
+admissible pairs with the same control from $`(t, x)` and $`(t, x')` satisfy
+$`\|y s - y' s\| \le e^{K (s - t)} \|x - x'\|` on $`[t, T]`. -/
 theorem norm_sub_le_exp_mul (hK : ∀ u ∈ P.U, LipschitzWith K (fun x ↦ P.f x u))
     (h : P.IsAdmissiblePair t x α y) (h' : P.IsAdmissiblePair t x' α y') {s : ℝ}
     (hs : s ∈ Icc t P.T) : ‖y s - y' s‖ ≤ exp (K * (s - t)) * ‖x - x'‖ := by
@@ -100,14 +106,14 @@ theorem norm_sub_le_exp_mul (hK : ∀ u ∈ P.U, LipschitzWith K (fun x ↦ P.f 
   simpa only [dist_eq_norm, intervalIntegral.integral_const, smul_eq_mul,
     abs_of_nonneg (mul_nonneg (sub_nonneg.2 hs.1) K.coe_nonneg), mul_comm] using hd
 
-/-- If `‖f(x, u)‖ ≤ M` for all `x` and `u ∈ U`, an admissible pair from `(t, x)` satisfies
-`‖y s - x‖ ≤ M (s - t)` on `[t, T]`. -/
+/-- If $`\|f(x, u)\| \le M` for all {lean}`x` and $`u \in U`, an admissible pair from $`(t, x)`
+satisfies $`\|y s - x\| \le M (s - t)` on $`[t, T]`. -/
 theorem norm_sub_le_mul {M : ℝ} (hM : ∀ x, ∀ u ∈ P.U, ‖P.f x u‖ ≤ M)
     (h : P.IsAdmissiblePair t x α y) {s : ℝ} (hs : s ∈ Icc t P.T) : ‖y s - x‖ ≤ M * (s - t) := by
   rw [h.eq_integral s hs, add_sub_cancel_left, ← abs_of_nonneg (sub_nonneg.2 hs.1)]
   exact intervalIntegral.norm_integral_le_of_norm_le_const fun r _ ↦ hM _ _ (h.mem r)
 
-/-- A trajectory is absolutely continuous on `[t, T]`: it is an indefinite integral of its
+/-- A trajectory is absolutely continuous on $`[t, T]`: it is an indefinite integral of its
 integrable velocity. -/
 theorem absolutelyContinuousOnInterval (h : P.IsAdmissiblePair t x α y) (ht : t ≤ P.T) :
     AbsolutelyContinuousOnInterval y t P.T := by
@@ -117,7 +123,7 @@ theorem absolutelyContinuousOnInterval (h : P.IsAdmissiblePair t x α y) (ht : t
   rw [uIcc_of_le ht] at hs
   exact (h.eq_integral s hs).symm
 
-/-- A trajectory has derivative `f(y s, α s)` at almost every time `s ∈ (t, T)`. -/
+/-- A trajectory has derivative $`f(y s, \alpha s)` at almost every time $`s \in (t, T)`. -/
 theorem ae_hasDerivAt (h : P.IsAdmissiblePair t x α y) :
     ∀ᵐ s, s ∈ Ioo t P.T → HasDerivAt y (P.f (y s) (α s)) s := by
   rcases le_or_gt t P.T with ht | ht
@@ -130,8 +136,9 @@ theorem ae_hasDerivAt (h : P.IsAdmissiblePair t x α y) :
 
 end IsAdmissiblePair
 
-/-- Uniqueness of trajectories: if `f(·, u)` is `K`-Lipschitz for every `u ∈ U`, two admissible
-pairs with the same control and the same initial data have trajectories that agree on `[t, T]`. -/
+/-- Uniqueness of trajectories: if $`f(\cdot, u)` is {lean}`K`-Lipschitz for every $`u \in U`, two
+admissible pairs with the same control and the same initial data have trajectories that agree on
+$`[t, T]`. -/
 theorem eqOn_of_isAdmissiblePair (hK : ∀ u ∈ P.U, LipschitzWith K (fun x ↦ P.f x u))
     (h : P.IsAdmissiblePair t x α y) (h' : P.IsAdmissiblePair t x α y') :
     EqOn y y' (Icc t P.T) := fun s hs ↦ by

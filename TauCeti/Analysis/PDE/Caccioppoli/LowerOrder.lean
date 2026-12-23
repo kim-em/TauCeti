@@ -9,74 +9,83 @@ public import TauCeti.Analysis.InnerProductSpace.Young
 public import TauCeti.Analysis.PDE.Caccioppoli.Truncation
 public import TauCeti.Analysis.PDE.EnergyForm.Restriction
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Caccioppoli inequality with lower-order terms
 
-Let `u ∈ H¹(Ω)` be a weak subsolution of the full divergence-form equation
+Let $`u \in H^1(\Omega)` be a weak subsolution of the full divergence-form equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ f` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le f` in $`\Omega`,
 
-that is, `a(u, v) ≤ ∫_Ω f v` for every nonnegative `v ∈ H¹₀(Ω)`, where `a(·, ·)` is the energy
-form with drift `b` and mass coefficient `c`. Let `a` be measurable and uniformly elliptic with
-constants `0 < λ ≤ Λ`, and let `b` and `c` be measurable and bounded, with `‖b‖ ≤ β`. For a level
-`k` with `w = (u - k)⁺ ∈ L²(Ω)`, every smooth `ψ` compactly supported in `Ω` satisfies
+that is, $`a(u, v) \le \int_{\Omega} f v` for every nonnegative $`v \in H^1_0(\Omega)`, where
+$`a(\cdot, \cdot)` is the energy form with drift $`b` and mass coefficient $`c`. Let $`a` be
+measurable and uniformly elliptic with constants $`0 < \lambda \le \Lambda`, and let $`b` and $`c`
+be measurable and bounded, with $`\|b\| \le \beta`. For a level $`k` with
+$`w = (u - k)^+ \in L^2(\Omega)`, every smooth $`\psi` compactly supported in $`\Omega` satisfies
 
-`∫_Ω ψ² ‖∇w‖² ≤ 2 (2Λ/λ)² ∫_Ω ‖∇ψ‖² w² + (2β/λ)² ∫_Ω ψ² w² + (4/λ) ∫_Ω ψ² (f - c u) w`.
+$`\int_\Omega \psi^2 \|\nabla w\|^2 \le 2 (2\Lambda/\lambda)^2 \int_\Omega \|\nabla \psi\|^2 w^2 + (2\beta/\lambda)^2 \int_\Omega \psi^2 w^2 + (4/\lambda) \int_\Omega \psi^2 (f - c u) w`.
 
-Moving the drift and mass terms to the right-hand side makes `u` a subsolution of the principal
-part with the effective forcing `f - ⟪b, ∇u⟫ - c u`, so the principal-part inequality applies.
-The drift is then absorbed into the left-hand side by Young's inequality, at the cost of the
-zeroth-order term `(2β/λ)² ∫ ψ² w²`. The mass term is kept on the right-hand side next to the
-forcing, where its sign is visible: under the sign condition `c ≥ 0` and at a level `k ≥ 0`, the
-product `c u w` is nonnegative, because `w > 0` forces `u > k ≥ 0`, so the term can be dropped.
-That is the form on concentric balls `B(x₀, r) ⊆ B(x₀, R) ⊆ Ω` for subsolutions of `L u ≤ 0`:
+Moving the drift and mass terms to the right-hand side makes $`u` a subsolution of the principal
+part with the effective forcing $`f - \langle b, \nabla u \rangle - c u`, so the principal-part
+inequality applies. The drift is then absorbed into the left-hand side by Young's inequality, at the
+cost of the zeroth-order term $`(2\beta/\lambda)^2 \int \psi^2 w^2`. The mass term is kept on the
+right-hand side next to the forcing, where its sign is visible: under the sign condition $`c \ge 0`
+and at a level $`k \ge 0`, the product $`c u w` is nonnegative, because $`w > 0` forces
+$`u > k \ge 0`, so the term can be dropped. That is the form on concentric balls
+$`B(x_0, r) \subseteq B(x_0, R) \subseteq \Omega` for subsolutions of $`L u \le 0`:
 
-`∫_{B(x₀, r)} ‖∇w‖² ≤ (2 (2Λ/λ)² (C/(R - r))² + (2β/λ)²) ∫_{B(x₀, R)} w²`,
+$`\int_{B(x_0, r)} \|\nabla w\|^2 \le \left(2 (2\Lambda/\lambda)^2 (C/(R - r))^2 + (2\beta/\lambda)^2\right) \int_{B(x_0, R)} w^2`,
 
-with `C` depending only on the dimension. Unlike the principal-part inequality
-`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_posPartAbove_sq_le`, this is not invariant
-under dilations: the drift term is comparable to the cutoff term only on balls with `βR/λ`
-bounded. This is the energy estimate that De Giorgi's iteration needs for equations with
-lower-order terms. The boundedness hypothesis on `c` serves only to make the energy form
-integrable.
+with $`C` depending only on the dimension. Unlike the principal-part inequality
+{name}`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_posPartAbove_sq_le`, this is not invariant
+under dilations: the drift term is comparable to the cutoff term only on balls with
+$`\beta R/\lambda` bounded. This is the energy estimate that De Giorgi's iteration needs for
+equations with lower-order terms. The boundedness hypothesis on $`c` serves only to make the energy
+form integrable.
 
-For a weak solution `u` of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f` itself, testing against `ψ² u` and
-absorbing the drift in the same way bounds the mass term by `γ ∫ ψ² u²` whatever the sign of `c`:
+For a weak solution $`u` of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = f` itself,
+testing against $`\psi^2 u` and absorbing the drift in the same way bounds the mass term by
+$`\gamma \int \psi^2 u^2` whatever the sign of $`c`:
 
-`∫_Ω ψ² ‖∇u‖² ≤ 2 (2Λ/λ)² ∫_Ω ‖∇ψ‖² u² + ((2β/λ)² + 4γ/λ) ∫_Ω ψ² u² + (4/λ) ∫_Ω ψ² f u`,
+$`\int_\Omega \psi^2 \|\nabla u\|^2 \le 2 (2\Lambda/\lambda)^2 \int_\Omega \|\nabla \psi\|^2 u^2 + \left((2\beta/\lambda)^2 + 4\gamma/\lambda\right) \int_\Omega \psi^2 u^2 + (4/\lambda) \int_\Omega \psi^2 f u`,
 
-and on concentric balls Young's inequality splits the forcing term into `u²` and `f²`. This is
-the gradient bound that turns interior regularity estimates in terms of `f`, `∇u` and `u` into
-estimates in terms of `f` and `u` alone.
+and on concentric balls Young's inequality splits the forcing term into $`u^2` and $`f^2`. This is
+the gradient bound that turns interior regularity estimates in terms of $`f`, $`\nabla u` and $`u`
+into estimates in terms of $`f` and $`u` alone.
 
 ## Main declarations
 
-All eight are in the namespace `TauCeti.PDE`.
+All eight are in the namespace TauCeti.PDE.
 
-* `UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_lowerOrder_of_memLp`:
-  Caccioppoli's inequality for `(u - k)⁺` at an arbitrary level with an `L²` hypothesis.
-* `UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_lowerOrder`: the
-  nonnegative-level specialization, whose `L²` hypothesis is automatic.
-* `UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_lowerOrder_of_nonpos`:
-  the cutoff form for subsolutions of `L u ≤ 0` with `c ≥ 0`, at a level `k ≥ 0`, where the
+* {forward (full := TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_lowerOrder_of_memLp)}`UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_lowerOrder_of_memLp`:
+  Caccioppoli's inequality for $`(u - k)^+` at an arbitrary level with an $`L^2` hypothesis.
+* {forward (full := TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_lowerOrder)}`UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_lowerOrder`:
+  the nonnegative-level specialization, whose $`L^2` hypothesis is automatic.
+* {forward (full := TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_lowerOrder_of_nonpos)}`UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_lowerOrder_of_nonpos`:
+  the cutoff form for subsolutions of $`L u \le 0` with $`c \ge 0`, at a level $`k \ge 0`, where the
   forcing and mass term drop out.
-* `exists_setIntegral_ball_norm_gradient_posPartAbove_sq_le_lowerOrder`: the form on
-  concentric balls for subsolutions of `L u ≤ 0` with `c ≥ 0`.
-* `UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le_lowerOrder`: Caccioppoli's
-  inequality for weak solutions with lower-order terms and no sign condition on `c`.
-* `exists_setIntegral_ball_norm_gradient_sq_le_lowerOrder`: its form on concentric balls.
-* `exists_sq_toReal_eLpNorm_gradient_ball_le_lowerOrder`: the same in terms of `L²` norms on the
-  balls, for coefficients controlled on the outer ball only.
-* `exists_toReal_eLpNorm_gradient_ball_le_eLpNorm_value`: its dimensionless form on
-  `B(x₀, r) ⊆ B(x₀, 2 r)`, `‖∇u‖_{L²(B(x₀, r))} ≤ C (‖u‖ / r + r ‖f‖ / λ)`.
+* {forward (full := TauCeti.PDE.exists_setIntegral_ball_norm_gradient_posPartAbove_sq_le_lowerOrder)}`exists_setIntegral_ball_norm_gradient_posPartAbove_sq_le_lowerOrder`:
+  the form on concentric balls for subsolutions of $`L u \le 0` with $`c \ge 0`.
+* {forward (full := TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le_lowerOrder)}`UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le_lowerOrder`:
+  Caccioppoli's inequality for weak solutions with lower-order terms and no sign condition on $`c`.
+* {forward (full := TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_lowerOrder)}`exists_setIntegral_ball_norm_gradient_sq_le_lowerOrder`:
+  its form on concentric balls.
+* {forward (full := TauCeti.PDE.exists_sq_toReal_eLpNorm_gradient_ball_le_lowerOrder)}`exists_sq_toReal_eLpNorm_gradient_ball_le_lowerOrder`:
+  the same in terms of $`L^2` norms on the balls, for coefficients controlled on the outer ball
+  only.
+* {forward (full := TauCeti.PDE.exists_toReal_eLpNorm_gradient_ball_le_eLpNorm_value)}`exists_toReal_eLpNorm_gradient_ball_le_eLpNorm_value`:
+  its dimensionless form on $`B(x_0, r) \subseteq B(x_0, 2 r)`,
+  $`\|\nabla u\|_{L^2(B(x_0, r))} \le C (\|u\| / r + r \|f\| / \lambda)`.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   §8.5 and §8.6.
-* Q. Han, F. Lin, *Elliptic Partial Differential Equations*, Chapter 4.
-* L. C. Evans, *Partial Differential Equations*, §6.3.1, proof of Theorem 1 (Step 1), for the
+* Q. Han, F. Lin, _Elliptic Partial Differential Equations_, Chapter 4.
+* L. C. Evans, _Partial Differential Equations_, §6.3.1, proof of Theorem 1 (Step 1), for the
   inequality for weak solutions.
 -/
 
@@ -96,9 +105,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpac
   {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
   {c : EuclideanSpace ℝ ι → ℝ} {lam Lam beta gamma : ℝ}
 
-/-- Moving the drift and mass terms to the right-hand side: a weak subsolution of the full
-equation with forcing `f` is a weak subsolution of the principal part with the effective forcing
-`f - c u - ⟪b, ∇u⟫`. -/
+/-- Moving the drift and mass terms to the right-hand side: a weak subsolution of the full equation
+with forcing {lean}`f` is a weak subsolution of the principal part with the effective forcing
+$`f - c u - \langle b, \nabla u \rangle`. -/
 private theorem UniformlyEllipticOn.energyFormH1_zero_zero_le_of_lowerOrder
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -151,9 +160,10 @@ private theorem UniformlyEllipticOn.energyFormH1_zero_zero_le_of_lowerOrder
   linarith [hu v hv]
 
 omit [DecidableEq ι] in
-/-- Young's inequality for the drift: for `w = (u - k)⁺` and `‖b‖ ≤ β` on `Ω`, the drift part of
-the forcing `F - ⟪b, ∇u⟫`, tested against `ψ² w`, is at most `λ/4 · ∫ ψ² ‖∇w‖² + β²/λ · ∫ ψ² w²`
-above the `F` part. -/
+/-- Young's inequality for the drift: for $`w = (u - k)^+` and $`\|b\| \le \beta` on $`\Omega`, the
+drift part of the forcing $`F - \langle b, \nabla u \rangle`, tested against $`\psi^2 w`, is at most
+$`\lambda/4 \cdot \int \psi^2 \|\nabla w\|^2 + \beta^2/\lambda \cdot \int \psi^2 w^2` above the
+{lean}`F` part. -/
 private theorem setIntegral_sq_mul_sub_inner_mul_posPartAbove_le (hlam : 0 < lam)
     (hb_bound : ∀ x ∈ (Omega : Set (EuclideanSpace ℝ ι)), ‖b x‖ ≤ beta)
     {F : EuclideanSpace ℝ ι → ℝ} (hF : MemLp F 2 (mu.restrict Omega)) {u : W1p mu Omega 2}
@@ -205,20 +215,21 @@ private theorem setIntegral_sq_mul_sub_inner_mul_posPartAbove_le (hlam : 0 < lam
   rw [hgx, Pi.add_apply]
   linear_combination (hyoung + 2 / lam * hb2) / 2 - ψ x ^ 2 * hactive
 
-/-- **The Caccioppoli inequality for a positive truncation of a weak subsolution with
-lower-order terms.** Let `a` be measurable and uniformly elliptic on `Ω` with constants
-`0 < λ ≤ Λ`, and let `b` and `c` be measurable with `‖b‖ ≤ β` and `‖c‖ ≤ γ` on `Ω`. Let
-`u ∈ H¹(Ω)` satisfy
+/-- *The Caccioppoli inequality for a positive truncation of a weak subsolution with lower-order
+terms.* Let {lean}`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`0 < \lambda \le \Lambda`, and let {lean}`b` and {lean}`c` be measurable with $`\|b\| \le \beta`
+and $`\|c\| \le \gamma` on $`\Omega`. Let $`u \in H^1(\Omega)` satisfy
 
-`a(u, v) ≤ ∫_Ω f v`
+$`a(u, v) \le \int_{\Omega} f v`
 
-for every nonnegative `v ∈ H¹₀(Ω)`, where `a` is the energy form of
-`-∂ᵢ(aⁱʲ ∂ⱼ ·) + bⁱ ∂ᵢ + c`. At any level `k` for which `w = (u - k)⁺` belongs to `L²(Ω)`, every
-smooth `ψ` compactly supported in `Ω` satisfies
+for every nonnegative $`v \in H^1_0(\Omega)`, where {lean}`a` is the energy form of
+$`-\partial_i(a^{ij} \partial_j \cdot) + b^i \partial_i + c`. At any level {lean}`k` for which
+$`w = (u - k)^+` belongs to $`L^2(\Omega)`, every smooth {lean}`ψ` compactly supported in $`\Omega`
+satisfies
 
-`∫_Ω ψ² ‖∇w‖² ≤ 2 (2Λ/λ)² ∫_Ω ‖∇ψ‖² w² + (2β/λ)² ∫_Ω ψ² w² + (4/λ) ∫_Ω ψ² (f - c u) w`.
+$`\int_\Omega \psi^2 \|\nabla w\|^2 \le 2 (2\Lambda/\lambda)^2 \int_\Omega \|\nabla \psi\|^2 w^2 + (2\beta/\lambda)^2 \int_\Omega \psi^2 w^2 + (4/\lambda) \int_\Omega \psi^2 (f - c u) w`.
 
-The bound `γ` on the mass coefficient does not enter the estimate. -/
+The bound $`\gamma` on the mass coefficient does not enter the estimate. -/
 theorem
     UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_lowerOrder_of_memLp
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -277,10 +288,11 @@ theorem
   rw [hsplit] at hmono
   linarith
 
-/-- **The Caccioppoli inequality for a nonnegative-level truncation of a weak subsolution with
-lower-order terms.** This specializes
-`UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_lowerOrder_of_memLp`;
-the condition `k ≥ 0` makes `(u - k)⁺ ∈ L²(Ω)` automatic even when `Ω` has infinite measure. -/
+/-- *The Caccioppoli inequality for a nonnegative-level truncation of a weak subsolution with
+lower-order terms.* This specializes
+{name}`UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_lowerOrder_of_memLp`;
+the condition $`k \ge 0` makes $`(u - k)^+ \in L^2(\Omega)` automatic even when $`\Omega` has
+infinite measure. -/
 theorem UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_lowerOrder
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -306,17 +318,18 @@ theorem UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_
     (W1p.memLp_posPartAbove hk u)] at hgeneral
   exact hgeneral
 
-/-- **The zero-forcing Caccioppoli inequality for a nonnegative-level truncation with
-lower-order terms.** Let `a` be measurable and uniformly elliptic on `Ω` with constants
-`0 < λ ≤ Λ`, let `b` and `c` be measurable with `‖b‖ ≤ β`, `‖c‖ ≤ γ` and `c ≥ 0` on `Ω`, and let
-`u ∈ H¹(Ω)` be a weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ 0`. At any level `k ≥ 0`,
-with `w = (u - k)⁺`, every smooth `ψ` compactly supported in `Ω` satisfies
+/-- *The zero-forcing Caccioppoli inequality for a nonnegative-level truncation with lower-order
+terms.* Let {lean}`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`0 < \lambda \le \Lambda`, let {lean}`b` and {lean}`c` be measurable with $`\|b\| \le \beta`,
+$`\|c\| \le \gamma` and $`c \ge 0` on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak subsolution
+of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le 0`. At any level $`k \ge 0`, with
+$`w = (u - k)^+`, every smooth {lean}`ψ` compactly supported in $`\Omega` satisfies
 
-`∫_Ω ψ² ‖∇w‖² ≤ 2 (2Λ/λ)² ∫_Ω ‖∇ψ‖² w² + (2β/λ)² ∫_Ω ψ² w²`.
+$`\int_\Omega \psi^2 \|\nabla w\|^2 \le 2 (2\Lambda/\lambda)^2 \int_\Omega \|\nabla \psi\|^2 w^2 + (2\beta/\lambda)^2 \int_\Omega \psi^2 w^2`.
 
 This specializes
-`UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_lowerOrder`: the
-mass term `c u w` is nonnegative because `w > 0` forces `u > k ≥ 0`. -/
+{name}`UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_lowerOrder`: the
+mass term $`c u w` is nonnegative because $`w > 0` forces $`u > k \ge 0`. -/
 theorem
     UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_posPartAbove_sq_le_lowerOrder_of_nonpos
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -358,14 +371,17 @@ theorem
   have hlam := h.pos
   linarith [mul_nonpos_of_nonneg_of_nonpos (by positivity : (0 : ℝ) ≤ 4 / lam) hforce]
 
-/-- **The Caccioppoli inequality on concentric balls, with lower-order terms.** There is a
-constant `C > 0`, depending only on the dimension, such that the following holds for every
-additive Haar measure `μ`. Let `a` be measurable and uniformly elliptic on `Ω` with constants
-`0 < λ ≤ Λ`, let `b` and `c` be measurable with `‖b‖ ≤ β`, `‖c‖ ≤ γ` and `c ≥ 0` on `Ω`, and let
-`u ∈ H¹(Ω)` be a weak subsolution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ 0`. At any level `k ≥ 0`,
-with `w = (u - k)⁺`, and for every pair of balls `B(x₀, r) ⊆ B(x₀, R) ⊆ Ω` with `r < R`,
+/-- *The Caccioppoli inequality on concentric balls, with lower-order terms.* There is a constant
+$`C > 0`, depending only on the dimension, such that the following holds for every additive Haar
+measure $`\mu`. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`0 < \lambda \le \Lambda`, let $`b` and $`c` be measurable with $`\|b\| \le \beta`,
+$`\|c\| \le \gamma` and $`c \ge 0` on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak subsolution
+of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le 0`. At any level $`k \ge 0`, with
+$`w = (u - k)^+`, and for every pair of balls $`B(x_0, r) \subseteq B(x_0, R) \subseteq \Omega` with
+$`r < R`,
 
-`∫_{B(x₀, r)} ‖∇w‖² ≤ (2 (2Λ/λ)² (C / (R - r))² + (2β/λ)²) ∫_{B(x₀, R)} w²`. -/
+$`\int_{B(x_0, r)} \|\nabla w\|^2 \le \left(2 (2\Lambda/\lambda)^2 (C / (R - r))^2 + (2\beta/\lambda)^2\right) \int_{B(x_0, R)} w^2`.
+-/
 theorem exists_setIntegral_ball_norm_gradient_posPartAbove_sq_le_lowerOrder :
     ∃ C : ℝ, 0 < C ∧ ∀ {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
       {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
@@ -406,8 +422,9 @@ theorem exists_setIntegral_ball_norm_gradient_posPartAbove_sq_le_lowerOrder :
 
 omit [DecidableEq ι] in
 /-- The pointwise bound behind the Caccioppoli inequality with lower-order terms: with
-`‖b‖ ≤ β` and `‖c‖ ≤ γ`, the forcing `f - ⟪b, ∇u⟫ - c u` of the principal equation, tested
-against `ψ² u`, is at most `ψ² f u + λ/4 · ψ² ‖∇u‖² + (β²/λ + γ) ψ² u²`. -/
+$`\|b\| \le \beta` and $`\|c\| \le \gamma`, the forcing $`f - \langle b, \nabla u \rangle - c u` of
+the principal equation, tested against $`\psi^2 u`, is at most
+$`\psi^2 f u + \lambda/4 \cdot \psi^2 \|\nabla u\|^2 + (\beta^2/\lambda + \gamma) \psi^2 u^2`. -/
 private theorem sub_inner_sub_mul_mul_le (hlam : 0 < lam) {s fx ux cx : ℝ}
     {bx gx : EuclideanSpace ℝ ι} (hs : 0 ≤ s) (hb : ‖bx‖ ≤ beta) (hc : ‖cx‖ ≤ gamma) :
     (fx - ⟪bx, gx⟫_ℝ - cx * ux) * (s * ux) ≤
@@ -430,9 +447,11 @@ private theorem sub_inner_sub_mul_mul_le (hlam : 0 < lam) {s fx ux cx : ℝ}
   nlinarith [mul_le_mul_of_nonneg_left hyoung hs, mul_le_mul_of_nonneg_left hmass hs]
 
 omit [DecidableEq ι] in
-/-- The lower-order part of the forcing of the principal equation, tested against `v = ψ² u`, is
-bounded by Young's inequality: `∫_Ω (f - ⟪b, ∇u⟫ - c u) v` is at most
-`∫_Ω ψ² f u + λ/4 ∫_Ω ψ² ‖∇u‖² + (β²/λ + γ) ∫_Ω ψ² u²`. -/
+/-- The lower-order part of the forcing of the principal equation, tested against $`v = \psi^2 u`,
+is bounded by Young's inequality: $`\int_\Omega (f - \langle b, \nabla u \rangle - c u) v` is at
+most
+$`\int_\Omega \psi^2 f u + \lambda/4 \int_\Omega \psi^2 \|\nabla u\|^2 + (\beta^2/\lambda + \gamma) \int_\Omega \psi^2 u^2`.
+-/
 private theorem setIntegral_sub_inner_sub_mul_mul_le (hlam : 0 < lam)
     (hbM : MemLp b ⊤ (mu.restrict Omega)) (hcM : MemLp c ⊤ (mu.restrict Omega))
     (hb_bound : ∀ᵐ x ∂mu.restrict Omega, ‖b x‖ ≤ beta)
@@ -470,19 +489,22 @@ private theorem setIntegral_sub_inner_sub_mul_mul_le (hlam : 0 < lam)
   rw [hvx]
   exact sub_inner_sub_mul_mul_le hlam (sq_nonneg _) hbx hcx
 
-/-- **The Caccioppoli inequality for weak solutions with lower-order terms.** Let `a` be
-measurable and uniformly elliptic on `Ω` with constants `0 < λ ≤ Λ`, let `b` and `c` be measurable
-with `‖b‖ ≤ β` and `‖c‖ ≤ γ` almost everywhere on `Ω`, and let `u ∈ H¹(Ω)` be a weak solution of
+/-- *The Caccioppoli inequality for weak solutions with lower-order terms.* Let {lean}`a` be
+measurable and uniformly elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda`, let
+{lean}`b` and {lean}`c` be measurable with $`\|b\| \le \beta` and $`\|c\| \le \gamma` almost
+everywhere on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω`, with `f ∈ L²(Ω)`,
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u \rangle + c u = f` in $`\Omega`, with
+$`f \in L^2(\Omega)`,
 
-with no boundary condition. Then every smooth `ψ` with compact support, either contained in `Ω`
-or arbitrary when `u ∈ H¹₀(Ω)`, satisfies
+with no boundary condition. Then every smooth {lean}`ψ` with compact support, either contained in
+$`\Omega` or arbitrary when $`u \in H^1_0(\Omega)`, satisfies
 
-`∫_Ω ψ² ‖∇u‖² ≤ 2 (2Λ/λ)² ∫_Ω ‖∇ψ‖² u² + ((2β/λ)² + 4γ/λ) ∫_Ω ψ² u² + (4/λ) ∫_Ω ψ² f u`.
+$`\int_\Omega \psi^2 \|\nabla u\|^2 \le 2 (2\Lambda/\lambda)^2 \int_\Omega \|\nabla \psi\|^2 u^2 + \left((2\beta/\lambda)^2 + 4\gamma/\lambda\right) \int_\Omega \psi^2 u^2 + (4/\lambda) \int_\Omega \psi^2 f u`.
 
-No sign condition on `c` and no smallness of `b` is needed: both enter through the zeroth-order
-term in `ψ`. This is the energy bound of Evans, §6.3.1, proof of Theorem 1 (Step 1). -/
+No sign condition on {lean}`c` and no smallness of {lean}`b` is needed: both enter through the
+zeroth-order term in {lean}`ψ`. This is the energy bound of Evans, §6.3.1, proof of Theorem 1 (Step
+1). -/
 theorem UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le_lowerOrder
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -527,8 +549,9 @@ theorem UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le_lowerOrder
   linarith
 
 omit [DecidableEq ι] in
-/-- Young's inequality for the forcing term of Caccioppoli's inequality at the scale `R`:
-`B ∫_Ω ψ² u² + (4/λ) ∫_Ω ψ² f u ≤ ∫_Ω ψ² ((B + 2/R²) u² + 2 (R/λ)² f²)`. -/
+/-- Young's inequality for the forcing term of Caccioppoli's inequality at the scale {lean}`R`:
+$`B \int_\Omega \psi^2 u^2 + (4/\lambda) \int_\Omega \psi^2 f u \le \int_\Omega \psi^2 \left((B + 2/R^2) u^2 + 2 (R/\lambda)^2 f^2\right)`.
+-/
 private theorem mul_setIntegral_add_div_mul_setIntegral_le (hlam : 0 < lam) {R : ℝ} (hR : 0 < R)
     (B : ℝ) (f : Lp ℝ 2 (mu.restrict Omega)) (u : W1p mu Omega 2) {ψ : EuclideanSpace ℝ ι → ℝ}
     (hψ : ContDiff ℝ ∞ ψ) (hcpt : HasCompactSupport ψ) :
@@ -565,19 +588,21 @@ private theorem mul_setIntegral_add_div_mul_setIntegral_le (hlam : 0 < lam) {R :
     mul_nonneg (by positivity) (sub_nonneg.2 hyoung)
   linarith
 
-/-- **The Caccioppoli inequality on concentric balls for weak solutions with lower-order
-terms.** There is a constant `C > 0`, depending only on the dimension, such that the following
-holds for every additive Haar measure `μ`. Let `a` be measurable and uniformly elliptic on `Ω` with
-constants `0 < λ ≤ Λ`, let `b` and `c` be measurable with `‖b‖ ≤ β` and `‖c‖ ≤ γ` almost
-everywhere on `Ω`, and let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω`, with `f ∈ L²(Ω)`. Then for every pair of balls
-`B(x₀, r) ⊆ B(x₀, R) ⊆ Ω` with `r < R`,
+/-- *The Caccioppoli inequality on concentric balls for weak solutions with lower-order terms.*
+There is a constant $`C > 0`, depending only on the dimension, such that the following holds for
+every additive Haar measure $`\mu`. Let $`a` be measurable and uniformly elliptic on $`\Omega` with
+constants $`0 < \lambda \le \Lambda`, let $`b` and $`c` be measurable with $`\|b\| \le \beta` and
+$`\|c\| \le \gamma` almost everywhere on $`\Omega`, and let $`u \in H^1(\Omega)` be a weak solution
+of $`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u \rangle + c u = f` in $`\Omega`, with
+$`f \in L^2(\Omega)`. Then for every pair of balls $`B(x_0, r) \subseteq B(x_0, R) \subseteq \Omega`
+with $`r < R`,
 
-`∫_{B(x₀, r)} ‖∇u‖² ≤ (2 (2Λ/λ)² (C/(R - r))² + (2β/λ)² + 4γ/λ + 2/R²) ∫_{B(x₀, R)} u²`
-`  + 2 (R/λ)² ∫_{B(x₀, R)} f²`.
+$`\int_{B(x_0, r)} \|\nabla u\|^2 \le \left(2 (2\Lambda/\lambda)^2 (C/(R - r))^2 + (2\beta/\lambda)^2 + 4\gamma/\lambda + 2/R^2\right) \int_{B(x_0, R)} u^2`
+$`\quad + 2 (R/\lambda)^2 \int_{B(x_0, R)} f^2`.
 
-Multiplied by `R²`, the coefficients are the dimensionless `Λ/λ`, `Rβ/λ` and `R²γ/λ` and the
-ratio `R/(R - r)`, so the estimate is invariant under dilations. -/
+Multiplied by $`R^2`, the coefficients are the dimensionless $`\Lambda/\lambda`, $`R\beta/\lambda`
+and $`R^2\gamma/\lambda` and the ratio $`R/(R - r)`, so the estimate is invariant under dilations.
+-/
 theorem exists_setIntegral_ball_norm_gradient_sq_le_lowerOrder :
     ∃ C : ℝ, 0 < C ∧ ∀ {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
       {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
@@ -627,20 +652,21 @@ theorem exists_setIntegral_ball_norm_gradient_sq_le_lowerOrder :
     integral_const_mul]
   ring
 
-/-- **Caccioppoli's inequality on balls, for coefficients controlled on the outer ball only.**
-There is a constant `C`, depending only on the dimension, such that the following holds. Let
-`B(x₀, r) ⊆ B(x₀, R) ⊆ Ω` with `r < R`, let `a` be measurable and uniformly elliptic on `B(x₀, R)`
-with constants `0 < λ ≤ Λ`, let `b` and `c` be measurable on `B(x₀, R)` with `‖b‖ ≤ β` and
-`|c| ≤ γ` almost everywhere there, and let `u ∈ H¹(Ω)` be a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω`, with `f ∈ L²(Ω)`. Then, with `L²` norms on the
-indicated balls,
+/-- *Caccioppoli's inequality on balls, for coefficients controlled on the outer ball only.* There
+is a constant $`C`, depending only on the dimension, such that the following holds. Let
+$`B(x_0, r) \subseteq B(x_0, R) \subseteq \Omega` with $`r < R`, let $`a` be measurable and
+uniformly elliptic on $`B(x_0, R)` with constants $`0 < \lambda \le \Lambda`, let $`b` and $`c` be
+measurable on $`B(x_0, R)` with $`\|b\| \le \beta` and $`|c| \le \gamma` almost everywhere there,
+and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u \rangle + c u = f` in $`\Omega`, with
+$`f \in L^2(\Omega)`. Then, with $`L^2` norms on the indicated balls,
 
-`‖∇u‖²_{B(x₀, r)} ≤ (2 (2Λ/λ)² (C/(R - r))² + (2β/λ)² + 4γ/λ + 2/R²) ‖u‖²_{B(x₀, R)}`
-`  + 2 (R/λ)² ‖f‖²_{B(x₀, R)}`.
+$`\|\nabla u\|^2_{B(x_0, r)} \le \left(2 (2\Lambda/\lambda)^2 (C/(R - r))^2 + (2\beta/\lambda)^2 + 4\gamma/\lambda + 2/R^2\right) \|u\|^2_{B(x_0, R)}`
+$`\quad + 2 (R/\lambda)^2 \|f\|^2_{B(x_0, R)}`.
 
-Nothing is assumed about the coefficients outside `B(x₀, R)`: this is
-`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_lowerOrder` for the restriction of `u` to
-`B(x₀, R)`. -/
+Nothing is assumed about the coefficients outside $`B(x_0, R)`: this is
+{name}`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_lowerOrder` for the restriction of
+$`u` to $`B(x_0, R)`. -/
 theorem exists_sq_toReal_eLpNorm_gradient_ball_le_lowerOrder :
     ∃ C : ℝ, ∀ (mu : Measure (EuclideanSpace ℝ ι)) [mu.IsAddHaarMeasure]
       ⦃Omega : Opens (EuclideanSpace ℝ ι)⦄ ⦃a : EuclideanSpace ℝ ι → Matrix ι ι ℝ⦄
@@ -701,9 +727,10 @@ theorem exists_sq_toReal_eLpNorm_gradient_ball_le_lowerOrder :
   exact hcU
 
 /-- The arithmetic of Caccioppoli's inequality in dimensionless form. Under the bounds
-`Λ, r β, r² γ ≤ M λ`, the inequality from `B(x₀, r)` to `B(x₀, 2 r)`, with the norms `G` of `∇u`,
-and `U`, `F` of `u` and `f`, gives `G ≤ Q (U / r + r F / λ)` for a constant `Q` depending only on
-`M` and on the constant `C` of that inequality. -/
+$`\Lambda, r \beta, r^2 \gamma \le M \lambda`, the inequality from $`B(x_0, r)` to $`B(x_0, 2 r)`,
+with the norms $`G` of $`\nabla u`, and $`U`, $`F` of $`u` and $`f`, gives
+$`G \le Q (U / r + r F / \lambda)` for a constant $`Q` depending only on {lean}`M` and on the
+constant {lean}`C` of that inequality. -/
 private theorem exists_le_mul_div_add_mul_div_of_sq_le (M C : ℝ) :
     ∃ Q : ℝ, 0 ≤ Q ∧ ∀ ⦃Lam lam β γ r G U F : ℝ⦄, 0 < lam → 0 < r → 0 ≤ Lam → 0 ≤ β →
       0 ≤ G → 0 ≤ U → 0 ≤ F → Lam ≤ M * lam → r * β ≤ M * lam → r ^ 2 * γ ≤ M * lam →
@@ -740,21 +767,24 @@ private theorem exists_le_mul_div_add_mul_div_of_sq_le (M C : ℝ) :
     mul_le_mul_of_nonneg_right (by nlinarith : (8 : ℝ) ≤ Q ^ 2) (sq_nonneg (r * F / lam)),
     mul_nonneg (mul_nonneg hx hy) (sq_nonneg Q)]
 
-/-- **Caccioppoli's inequality on balls, in dimensionless form.** Fix `M`. There is a constant `C`,
-depending only on the dimension `n` and on `M`, with the following property. Let `a` be measurable
-and uniformly elliptic on `B(x₀, 2 r) ⊆ Ω` with constants `λ ≤ Λ`, let `b`, `c` be measurable on
-`B(x₀, 2 r)` with `‖b‖ ≤ β` and `|c| ≤ γ` almost everywhere there, and suppose that `Λ ≤ M λ`,
-`r β ≤ M λ` and `r² γ ≤ M λ`. Let `u ∈ H¹(Ω)` be a weak solution of
+/-- *Caccioppoli's inequality on balls, in dimensionless form.* Fix {lean}`M`. There is a constant
+$`C`, depending only on the dimension $`n` and on {lean}`M`, with the following property. Let $`a`
+be measurable and uniformly elliptic on $`B(x_0, 2 r) \subseteq \Omega` with constants
+$`\lambda \le \Lambda`, let $`b`, $`c` be measurable on $`B(x_0, 2 r)` with $`\|b\| \le \beta` and
+$`|c| \le \gamma` almost everywhere there, and suppose that $`\Lambda \le M \lambda`,
+$`r \beta \le M \lambda` and $`r^2 \gamma \le M \lambda`. Let $`u \in H^1(\Omega)` be a weak
+solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω`, with `f ∈ L²(Ω)`
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u \rangle + c u = f` in $`\Omega`, with
+$`f \in L^2(\Omega)`
 
 and no boundary condition. Then
 
-`‖∇u‖_{L²(B(x₀, r))} ≤ C (‖u‖ / r + r ‖f‖ / λ)`,
+$`\|\nabla u\|_{L^2(B(x_0, r))} \le C (\|u\| / r + r \|f\| / \lambda)`,
 
-the norms on the right being those of `L²(B(x₀, 2 r))`. Both sides scale in the same way under the
-dilations `x ↦ x₀ + r x`. This is `TauCeti.PDE.exists_sq_toReal_eLpNorm_gradient_ball_le_lowerOrder`
-with `R = 2 r`. -/
+the norms on the right being those of $`L^2(B(x_0, 2 r))`. Both sides scale in the same way under
+the dilations $`x \mapsto x_0 + r x`. This is
+{name}`TauCeti.PDE.exists_sq_toReal_eLpNorm_gradient_ball_le_lowerOrder` with $`R = 2 r`. -/
 theorem exists_toReal_eLpNorm_gradient_ball_le_eLpNorm_value (M : ℝ) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ (mu : Measure (EuclideanSpace ℝ ι)) [mu.IsAddHaarMeasure]
       ⦃Omega : Opens (EuclideanSpace ℝ ι)⦄ ⦃a : EuclideanSpace ℝ ι → Matrix ι ι ℝ⦄

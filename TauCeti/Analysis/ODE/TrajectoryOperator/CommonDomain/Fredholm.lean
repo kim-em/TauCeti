@@ -11,95 +11,110 @@ import TauCeti.Analysis.Fredholm.ClosedRange
 import TauCeti.Analysis.Fredholm.CompactPerturbation
 import TauCeti.Analysis.InnerProductSpace.Symmetric.Basic
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fredholm property and index of the trajectory operator over a compactly embedded domain
 
-Let `ι : D →L[ℝ] H` be a compact embedding of a Banach space `D` into a Hilbert space `H`, and
-let `A : ℝ → (D →L[ℝ] H)` be an essentially bounded family of operators, given as a class `AL` in
-`L∞(ℝ, D →L[ℝ] H)`. The operator `D_A u = (ι ∘ u)' + A(s) u(s)` from `L²(ℝ, D) ∩ W^{1,2}(ℝ, H)`
-to `L²(ℝ, H)` is `TauCeti.WeakDerivStep.familyDomainTrajectoryOperator ι AL`. A typical case is
-the linearized Floer operator on a strip or a cylinder in a unitary trivialization, where
-`A(s) = J₀ ∂ₜ + S(s, t)` acts on loops or paths in `t`, with `D = H¹` and `H = L²`.
+Let $`\iota`, a continuous $`\mathbb{R}`-linear map from $`D` to $`H`, be a compact embedding of a
+Banach space $`D` into a Hilbert space $`H`, and let $`A`, a function from $`\mathbb{R}` to
+continuous $`\mathbb{R}`-linear maps from $`D` to $`H`, be an essentially bounded family of
+operators, given as a class $`AL` in $`L^\infty(\mathbb{R}, D \to_{L[\mathbb{R}]} H)`. The
+operator $`D_A u = (\iota \circ u)' + A(s) u(s)` from
+$`L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)` to $`L^2(\mathbb{R}, H)` is
+{name}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator` applied to $`\iota` and $`AL`. A
+typical case is the linearized Floer operator on a strip or a cylinder in a unitary
+trivialization, where $`A(s) = J_0 \partial_t + S(s, t)` acts on loops or paths in $`t`, with
+$`D = H^1` and $`H = L^2`.
 
-Suppose, as in `TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.SemiFredholm`, that `A(s)`
-converges to invertible `ι`-symmetric operators `B₋` and `B₊` (`⟪B x, ι y⟫ = ⟪ι x, B y⟫`) as
-`s → -∞` and `s → ∞`, and that on every bounded interval `A(s)` differs from `B₊` by an operator
-bounded through `ι`. That file shows that `D_A` has finite-dimensional kernel and closed range.
-This file supplies the missing third property, the finite dimension of the cokernel, and so
-proves that `D_A` is Fredholm
-(`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`).
+Suppose, as in {module}`TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.SemiFredholm`, that
+$`A(s)` converges to invertible $`\iota`-symmetric operators $`B_-` and $`B_+`
+($`\langle B x, \iota y \rangle = \langle \iota x, B y \rangle`) as $`s \to -\infty` and
+$`s \to \infty`, and that on every bounded interval $`A(s)` differs from $`B_+` by an operator
+bounded through $`\iota`. That file shows that $`D_A` has finite-dimensional kernel and closed
+range. This file supplies the missing third property, the finite dimension of the cokernel, and so
+proves that $`D_A` is Fredholm
+({forward}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`).
 
 The cokernel is controlled by a right parametrix modulo compact operators
-(`TauCeti.WeakDerivStep.exists_isCompactOperator_familyDomainTrajectoryOperator_comp_sub_one`),
-built from the autonomous operators `D_{B±}`, which are invertible. No regularity theory for weak
+({forward}`TauCeti.WeakDerivStep.exists_isCompactOperator_familyDomainTrajectoryOperator_comp_sub_one`),
+built from the autonomous operators $`D_{B\pm}`, which are invertible. No regularity theory for weak
 solutions of the adjoint equation is used.
 
-* **The pieces.** Fix smooth cutoffs `γ₋ + γ₊ = 1` in `s`, with `γ₋` supported far out near `-∞`,
-  and cutoffs `β±` equal to one on the supports of `γ±`. For `v = D_{B±}⁻¹ (γ± f)`, the
-  commutator of `D_A` with `β±` gives
-  `D_A (β± v) = γ± f + β± (A - B±) v + β±' (ι ∘ v)`.
-  The commutator term `β±' (ι ∘ v)` lives on a bounded window, so it is compact by the
-  Aubin–Lions lemma `TauCeti.WeakDerivStep.isCompactOperator_restrictBaseL_compLpL`.
-* **The coefficient error.** On `β₋`, which is supported near `-∞`, `A(s)` is close to `B₋`, so
-  `β₋ (A - B₋) v` is small. A further cutoff `ρ` splits `β₊ (A - B₊) v` into a part near `+∞`,
-  where `A(s)` is close to `B₊`, which is small, and a part on a bounded window, where `A(s) - B₊`
-  is bounded through `ι`, which is compact. So `D_A Q = 1 + S + K` for
-  `Q f = β₋ D_{B₋}⁻¹ (γ₋ f) + β₊ D_{B₊}⁻¹ (γ₊ f)`, with `‖S‖ < 1` and `K` compact, and
-  `Q (1 + S)⁻¹` is a right parametrix modulo compact operators.
-* **Fredholm.** The range of `D_A` contains that of the Fredholm operator `D_A Q (1 + S)⁻¹`, so it
-  has finite codimension (`ContinuousLinearMap.cofg_range_of_isCompactOperator_comp_sub_one`). With
-  the finite-dimensional kernel, `D_A` is Fredholm.
+* *The pieces.* Fix smooth cutoffs $`\gamma_- + \gamma_+ = 1` in $`s`, with $`\gamma_-` supported
+  far out near $`-\infty`, and cutoffs $`\beta\pm` equal to one on the supports of $`\gamma\pm`. For
+  $`v = D_{B\pm}^{-1} (\gamma\pm f)`, the commutator of $`D_A` with $`\beta\pm` gives
+  $`D_A (\beta\pm v) = \gamma\pm f + \beta\pm (A - B\pm) v + \beta\pm' (\iota \circ v)`. The
+  commutator term $`\beta\pm' (\iota \circ v)` lives on a bounded window, so it is compact by the
+  Aubin–Lions lemma {name}`TauCeti.WeakDerivStep.isCompactOperator_restrictBaseL_compLpL`.
+* *The coefficient error.* On $`\beta_-`, which is supported near $`-\infty`, $`A(s)` is close to
+  $`B_-`, so $`\beta_- (A - B_-) v` is small. A further cutoff $`\rho` splits $`\beta_+ (A - B_+) v`
+  into a part near $`+\infty`, where $`A(s)` is close to $`B_+`, which is small, and a part on a
+  bounded window, where $`A(s) - B_+` is bounded through $`\iota`, which is compact. So
+  $`D_A Q = 1 + S + K` for
+  $`Q f = \beta_- D_{B_-}^{-1} (\gamma_- f) + \beta_+ D_{B_+}^{-1} (\gamma_+ f)`, with $`\|S\| < 1`
+  and $`K` compact, and $`Q (1 + S)^{-1}` is a right parametrix modulo compact operators.
+* *Fredholm.* The range of $`D_A` contains that of the Fredholm operator $`D_A Q (1 + S)^{-1}`, so
+  it has finite codimension
+  ({name}`ContinuousLinearMap.cofg_range_of_isCompactOperator_comp_sub_one`). With the
+  finite-dimensional kernel, $`D_A` is Fredholm.
 
 Since the Fredholm property holds along the segment between two such families with the same limits
-`B±`, the index of `D_A` depends only on `B₋` and `B₊`
-(`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq`). In particular, a family with
-equal limits `B₋ = B₊` gives an operator of index zero
-(`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_zero`), the index of the
-autonomous operator `D_{B}`.
+$`B\pm`, the index of $`D_A` depends only on $`B_-` and $`B_+`
+({forward}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq`). In particular, a family
+with equal limits $`B_- = B_+` gives an operator of index zero
+({forward}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_zero`), the index of the
+autonomous operator $`D_B`.
 
-**Catenation.** Gluing two operators along an invertible model adds their indices. Let `D_B` be
-invertible, and let `A₁ = B` on `[a, ∞)` and `A₂ = B` on `(-∞, b]`, with `a < b`. The glued
-coefficient `A₃ = A₁ + A₂ - B` agrees with `A₁` on `(-∞, a]` and with `A₂` on `[b, ∞)`, and
-`D_{A₃} = D_{A₁} + D_{A₂} - D_B`. With `G = D_B⁻¹` and `Mᵢ = D_{Aᵢ} - D_B`, so that
-`D_{Aᵢ} G = 1 + Mᵢ G`, this reads `D_{A₃} G = (D_{A₁} G) (D_{A₂} G) - M₁ G M₂ G`. For a cutoff `χ`
-vanishing on `(-∞, a]` and equal to one on `[b, ∞)`, `M₂ = χ M₂` and `M₁ χ = 0`, while `G` commutes
-with `χ` up to `G χ' ι G`. So the cross term is `M₁ G M₂ G = -M₁ G χ' ι G M₂ G`, which is compact by
-the Aubin–Lions lemma since `χ'` vanishes off `[a, b]`. Hence `D_{A₃}` is Fredholm when `D_{A₁}` and
-`D_{A₂}` are (`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator_add_sub`), with
-`ind D_{A₃} = ind D_{A₁} + ind D_{A₂}`
-(`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_add_sub`). No estimate along a long
-neck is needed. Since the index depends only on the limits, this gives the catenation law
-`ind D_{A''} = ind D_A + ind D_{A'}` for families `A` from `B₀` to `B₁`, `A'` from `B₁` to `B₂`
-and `A''` from `B₀` to `B₂`, provided `B₁ - B₂` is bounded through `ι`
-(`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_add`): cut `A` off to `B₁` and
-`A'` off to `B₁` on overlapping half-lines and glue. The identification of the index with minus
-the spectral flow of `A` is not treated here.
+*Catenation.* Gluing two operators along an invertible model adds their indices. Let $`D_B` be
+invertible, and let $`A_1 = B` on $`[a, \infty)` and $`A_2 = B` on $`(-\infty, b]`, with $`a < b`.
+The glued coefficient $`A_3 = A_1 + A_2 - B` agrees with $`A_1` on $`(-\infty, a]` and with $`A_2`
+on $`[b, \infty)`, and $`D_{A_3} = D_{A_1} + D_{A_2} - D_B`. With $`G = D_B^{-1}` and
+$`M_i = D_{A_i} - D_B`, so that $`D_{A_i} G = 1 + M_i G`, this reads
+$`D_{A_3} G = (D_{A_1} G) (D_{A_2} G) - M_1 G M_2 G`. For a cutoff $`\chi` vanishing on
+$`(-\infty, a]` and equal to one on $`[b, \infty)`, $`M_2 = \chi M_2` and $`M_1 \chi = 0`, while
+$`G` commutes with $`\chi` up to $`G \chi' \iota G`. So the cross term is
+$`M_1 G M_2 G = -M_1 G \chi' \iota G M_2 G`, which is compact by the Aubin–Lions lemma since
+$`\chi'` vanishes off $`[a, b]`. Hence $`D_{A_3}` is Fredholm when $`D_{A_1}` and $`D_{A_2}` are
+({forward}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator_add_sub`), with
+$`\operatorname{ind}(D_{A_3}) = \operatorname{ind}(D_{A_1}) + \operatorname{ind}(D_{A_2})`
+({forward}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_add_sub`). No estimate along a
+long neck is needed. Since the index depends only on the limits, this gives the catenation law
+$`\operatorname{ind}(D_{A''}) = \operatorname{ind}(D_A) + \operatorname{ind}(D_{A'})` for families
+$`A` from $`B_0` to $`B_1`, $`A'` from $`B_1` to $`B_2` and $`A''` from $`B_0` to $`B_2`, provided
+$`B_1 - B_2` is bounded through $`\iota`
+({forward}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_add`): cut $`A` off to
+$`B_1` and $`A'` off to $`B_1` on overlapping half-lines and glue. The identification of the index
+with minus the spectral flow of $`A` is not treated here.
 
 ## Main results
 
-* `TauCeti.WeakDerivStep.exists_isCompactOperator_familyDomainTrajectoryOperator_comp_sub_one`:
-  a right parametrix of `D_A` modulo compact operators.
-* `TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`: `D_A` is Fredholm.
-* `TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator_of_forall_symm`: the same for
-  a family that is `ι`-symmetric at every time, whose limits are then `ι`-symmetric.
-* `TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq`: the index depends only on the
-  limits `B±`.
-* `TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_zero`: equal limits give index
-  zero.
-* `TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator_add_sub`,
-  `TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_add_sub`: gluing two Fredholm
+* {forward}`TauCeti.WeakDerivStep.exists_isCompactOperator_familyDomainTrajectoryOperator_comp_sub_one`:
+  a right parametrix of $`D_A` modulo compact operators.
+* {forward}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`: $`D_A` is Fredholm.
+* {forward}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator_of_forall_symm`: the
+  same for a family that is $`\iota`-symmetric at every time, whose limits are then
+  $`\iota`-symmetric.
+* {forward}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq`: the index depends only
+  on the limits $`B\pm`.
+* {forward}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_zero`: equal limits give
+  index zero.
+* {forward}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator_add_sub`,
+  {forward}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_add_sub`: gluing two Fredholm
   operators along an invertible model gives a Fredholm operator, and the indices add.
-* `TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_add`: the index is additive under
-  catenation of families.
+* {forward}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_add`: the index is
+  additive under catenation of families.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1–33, §3 (the Fredholm property of `d/ds + A(s)` for a family of self-adjoint
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc. *27*
+  (1995), 1–33, §3 (the Fredholm property of $`\frac{d}{ds} + A(s)` for a family of self-adjoint
   operators over a compactly embedded domain with invertible limits).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7** (1999), Lecture 2 (the Fredholm theory of `∂ₛ + J₀ ∂ₜ + S(s, t)`).
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7* (1999), Lecture 2 (the Fredholm theory of
+  $`\partial_s + J_0 \partial_t + S(s, t)`).
 -/
 
 public section
@@ -118,7 +133,7 @@ variable {D H : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddComm
 
 /-! ### Multiplication operators -/
 
-/-- Multiplication of `L²(ℝ, H)` by a bounded continuous function `φ`. -/
+/-- Multiplication of $`L^2(\mathbb{R}, H)` by a bounded continuous function {lean}`φ`. -/
 private def mulLp (φ : ℝ → ℝ) (hφ : Continuous φ) {C : ℝ} (hC : ∀ s, |φ s| ≤ C) :
     Lp H 2 μ₀ →L[ℝ] Lp H 2 μ₀ :=
   Lp.multiplicationOperator (linftyOfContinuousOn volume hφ.continuousOn
@@ -130,7 +145,8 @@ private theorem mulLp_ae {φ : ℝ → ℝ} (hφ : Continuous φ) {C : ℝ} (hC 
 
 variable [CompleteSpace H]
 
-/-- Multiplication of the graph space by a smooth cutoff `β` with `|β| ≤ 1` and `|β'| ≤ L`. -/
+/-- Multiplication of the graph space by a smooth cutoff {lean}`β` with $`|\beta| \le 1` and
+$`|\beta'| \le L`. -/
 private def mulGraph (ι : D →L[ℝ] H) (β : ℝ → ℝ) (hβ : ContDiff ℝ ∞ β) (hβ₀ : ∀ s, |β s| ≤ 1)
     {L : ℝ} (hβ₁ : ∀ s, |deriv β s| ≤ L) :
     WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ₀) →L[ℝ] WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ₀) :=
@@ -140,7 +156,8 @@ private def mulGraph (ι : D →L[ℝ] H) (β : ℝ → ℝ) (hβ : ContDiff ℝ
 
 /-! ### The error terms -/
 
-/-- The coefficient error `u ↦ φ(s) (A(s) - B) u(s)` of a model `B`, cut off by `φ`. -/
+/-- The coefficient error $`u \mapsto \varphi(s) (A(s) - B) u(s)` of a model {lean}`B`, cut off by
+{lean}`φ`. -/
 private def coeffL (ι : D →L[ℝ] H) (AL : Lp (D →L[ℝ] H) ∞ μ₀) (B : D →L[ℝ] H) (φ : ℝ → ℝ)
     (hφ : Continuous φ) {C : ℝ} (hC : ∀ s, |φ s| ≤ C) :
     WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ₀) →L[ℝ] Lp H 2 μ₀ :=
@@ -157,7 +174,8 @@ private theorem coeffL_ae (AL : Lp (D →L[ℝ] H) ∞ μ₀) (B : D →L[ℝ] H
     familyDomainTrajectoryOperator_sub_domainTrajectoryOperator_ae ι AL B u] with s h₁ h₂
   rw [h₁, h₂]
 
-/-- The commutator term `u ↦ φ(s) ι(u(s))`, for `φ` the derivative of a cutoff. -/
+/-- The commutator term $`u \mapsto \varphi(s) \iota(u(s))`, for {lean}`φ` the derivative of a
+cutoff. -/
 private def commL (ι : D →L[ℝ] H) (φ : ℝ → ℝ) (hφ : Continuous φ) {C : ℝ}
     (hC : ∀ s, |φ s| ≤ C) : WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ₀) →L[ℝ] Lp H 2 μ₀ :=
   (mulLp φ hφ hC).comp ((ι.compLpL 2 μ₀).comp (prevL _))
@@ -169,7 +187,7 @@ private theorem commL_ae {φ : ℝ → ℝ} (hφ : Continuous φ) {C : ℝ} (hC 
     ι.coeFn_compLpL (μ := μ₀) (prev _ u)] with s h₁ h₂
   rw [commL, ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply, prevL_apply, h₁, h₂]
 
-/-- The coefficient error splits along a decomposition `β = ρ β + (1 - ρ) β`. -/
+/-- The coefficient error splits along a decomposition $`\beta = \rho \beta + (1 - \rho) \beta`. -/
 private theorem coeffL_eq_add (AL : Lp (D →L[ℝ] H) ∞ μ₀) (B : D →L[ℝ] H) {β ρ : ℝ → ℝ}
     (hβ : Continuous β) (hρ : Continuous ρ) {C C₁ C₂ : ℝ} (hC : ∀ s, |β s| ≤ C)
     (hC₁ : ∀ s, |ρ s * β s| ≤ C₁) (hC₂ : ∀ s, |(1 - ρ s) * β s| ≤ C₂) :
@@ -187,16 +205,16 @@ private theorem coeffL_eq_add (AL : Lp (D →L[ℝ] H) ∞ μ₀) (B : D →L[�
   congr 1
   ring
 
-/-- The pointwise bound behind the coefficient error: `|a| ‖y‖ ≤ k` when `|a| ≤ 1` and `‖y‖ ≤ k`
-unless `a = 0`. -/
+/-- The pointwise bound behind the coefficient error: $`|a| \|y\| \le k` when $`|a| \le 1` and
+$`\|y\| \le k` unless $`a = 0`. -/
 private theorem abs_mul_norm_le {E : Type*} [SeminormedAddCommGroup E] {a k : ℝ} {y : E}
     (ha : |a| ≤ 1) (hk : 0 ≤ k) (h : a ≠ 0 → ‖y‖ ≤ k) : |a| * ‖y‖ ≤ k := by
   by_cases ha₀ : a = 0
   · rwa [ha₀, abs_zero, zero_mul]
   · exact (mul_le_mul ha (h ha₀) (norm_nonneg _) zero_le_one).trans_eq (one_mul _)
 
-/-- Where `A(s)` is within `ε` of `B` on the support of `φ`, with `|φ| ≤ 1`, the coefficient error
-has norm at most `ε`. -/
+/-- Where $`A(s)` is within {lean}`ε` of {lean}`B` on the support of {lean}`φ`, with
+$`|\varphi| \le 1`, the coefficient error has norm at most {lean}`ε`. -/
 private theorem norm_coeffL_le (AL : Lp (D →L[ℝ] H) ∞ μ₀) (B : D →L[ℝ] H) {φ : ℝ → ℝ}
     (hφ : Continuous φ) (hC : ∀ s, |φ s| ≤ 1) {ε : ℝ} (hε : 0 ≤ ε)
     (h : ∀ᵐ s ∂μ₀, φ s ≠ 0 → ‖AL s - B‖ ≤ ε) (u : WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ₀)) :
@@ -208,8 +226,8 @@ private theorem norm_coeffL_le (AL : Lp (D →L[ℝ] H) ∞ μ₀) (B : D →L[�
   exact abs_mul_norm_le (hC s) (mul_nonneg hε (norm_nonneg _)) fun hφs ↦
     ((AL s - B).le_opNorm _).trans (mul_le_mul_of_nonneg_right (hsε hφs) (norm_nonneg _))
 
-/-- Where `A(s) - B` is bounded through `ι` on the support of `φ`, and `φ` vanishes off a bounded
-window, the coefficient error is compact. -/
+/-- Where $`A(s) - B` is bounded through {lean}`ι` on the support of {lean}`φ`, and {lean}`φ`
+vanishes off a bounded window, the coefficient error is compact. -/
 private theorem isCompactOperator_coeffL [CompleteSpace D] (hι : IsCompactOperator ι)
     (AL : Lp (D →L[ℝ] H) ∞ μ₀) (B : D →L[ℝ] H) {φ : ℝ → ℝ} (hφ : Continuous φ)
     (hC : ∀ s, |φ s| ≤ 1) {b c : ℝ} (hc₀ : 0 ≤ c)
@@ -237,9 +255,9 @@ private theorem isCompactOperator_commL [CompleteSpace D] (hι : IsCompactOperat
 
 /-! ### One piece of the parametrix -/
 
-/-- **The commutator of the trajectory operator with a cutoff.** Multiplying by a smooth cutoff `β`
-before applying `D_A` is multiplying by `β` afterwards, up to the term `β' (ι ∘ u)`:
-`D_A (β u) = β D_A u + β' (ι ∘ u)`. -/
+/-- *The commutator of the trajectory operator with a cutoff.* Multiplying by a smooth cutoff
+{lean}`β` before applying $`D_A` is multiplying by {lean}`β` afterwards, up to the term
+$`\beta' (\iota \circ u)`: $`D_A (\beta u) = \beta D_A u + \beta' (\iota \circ u)`. -/
 private theorem familyDomainTrajectoryOperator_comp_mulGraph_eq_add
     (AL : Lp (D →L[ℝ] H) ∞ μ₀) {β : ℝ → ℝ} (hβ : ContDiff ℝ ∞ β) (hβ₀ : ∀ s, |β s| ≤ 1) {L : ℝ}
     (hβ₁ : ∀ s, |deriv β s| ≤ L) :
@@ -258,9 +276,9 @@ private theorem familyDomainTrajectoryOperator_comp_mulGraph_eq_add
   rw [ContinuousLinearMap.comp_apply, mulGraph, h₁, add_apply,
     ContinuousLinearMap.comp_apply, h₂, Pi.add_apply, h₃, h₄]
 
-/-- **The commutator identity of a piece.** Let `R` be a right inverse of `D_B`, and let the cutoff
-`β` be one on the support of `γ`. For `v = R (γ f)`,
-`D_A (β v) = γ f + β (A - B) v + β' (ι ∘ v)`. -/
+/-- *The commutator identity of a piece.* Let {lean}`R` be a right inverse of $`D_B`, and let the
+cutoff {lean}`β` be one on the support of {lean}`γ`. For $`v = R(\gamma f)`,
+$`D_A (\beta v) = \gamma f + \beta (A - B) v + \beta' (\iota \circ v)`. -/
 private theorem familyDomainTrajectoryOperator_comp_mulGraph (AL : Lp (D →L[ℝ] H) ∞ μ₀)
     {B : D →L[ℝ] H} {R : Lp H 2 μ₀ →L[ℝ] WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ₀)}
     (hR : ∀ g, domainTrajectoryOperator ι B (R g) = g) {β γ : ℝ → ℝ} (hβ : ContDiff ℝ ∞ β)
@@ -284,11 +302,13 @@ private theorem familyDomainTrajectoryOperator_comp_mulGraph (AL : Lp (D →L[�
   rw [h, coeffL, ContinuousLinearMap.comp_apply, sub_apply, map_sub, hv, hβγf]
   abel
 
-/-- **One piece of the parametrix.** Let `R` be a right inverse of `D_B`, let the cutoff `β` be
-one on the support of `γ`, and split `β = ρ β + (1 - ρ) β` with `0 ≤ ρ ≤ 1`. If `A(s)` is within
-`ε` of `B` on the support of `(1 - ρ) β`, and on the support of `ρ β`, which lies in a bounded
-window carrying the support of `β'`, `A(s) - B` is bounded through `ι`, then
-`D_A ∘ β ∘ R ∘ γ = γ + S + K` with `‖S f‖ ≤ ε ‖R‖ ‖f‖` and `K` compact. -/
+/-- *One piece of the parametrix.* Let {lean}`R` be a right inverse of $`D_B`, let the cutoff
+{lean}`β` be one on the support of {lean}`γ`, and split $`\beta = \rho \beta + (1 - \rho) \beta`
+with $`0 \le \rho \le 1`. If $`A(s)` is within {lean}`ε` of {lean}`B` on the support of
+$`(1 - \rho) \beta`, and on the support of $`\rho \beta`, which lies in a bounded window carrying
+the support of $`\beta'`, $`A(s) - B` is bounded through {lean}`ι`, then
+$`D_A \circ \beta \circ R \circ \gamma = \gamma + S + K` with $`\|S f\| \le \varepsilon \|R\| \|f\|`
+and $`K` compact. -/
 private theorem exists_familyDomainTrajectoryOperator_comp_mulGraph_eq [CompleteSpace D]
     (hι : IsCompactOperator ι)
     (AL : Lp (D →L[ℝ] H) ∞ μ₀) {B : D →L[ℝ] H}
@@ -330,9 +350,10 @@ private theorem exists_familyDomainTrajectoryOperator_comp_mulGraph_eq [Complete
 
 /-! ### The parametrix -/
 
-/-- **The piece at `-∞`.** If `A(s)` is within `ε` of `B` for `s ≤ t`, and `R` is a right inverse
-of `D_B`, then, for the falling cutoff `γ(s) = 1 - ψ(s - (t - 2))`, there are `Q`, `S` and a compact
-`K` with `D_A Q = γ + S + K` and `‖S f‖ ≤ ε ‖R‖ ‖f‖`. -/
+/-- *The piece at $`-\infty`.* If $`A(s)` is within {lean}`ε` of {lean}`B` for $`s \le t`, and
+{lean}`R` is a right inverse of $`D_B`, then, for the falling cutoff
+$`\gamma(s) = 1 - \psi(s - (t - 2))`, there are $`Q`, $`S` and a compact $`K` with
+$`D_A Q = \gamma + S + K` and $`\|S f\| \le \varepsilon \|R\| \|f\|`. -/
 private theorem exists_familyDomainTrajectoryOperator_comp_eq_bot [CompleteSpace D]
     (hι : IsCompactOperator ι) (AL : Lp (D →L[ℝ] H) ∞ μ₀) {B : D →L[ℝ] H}
     {R : Lp H 2 μ₀ →L[ℝ] WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ₀)}
@@ -376,10 +397,10 @@ private theorem exists_familyDomainTrajectoryOperator_comp_eq_bot [CompleteSpace
     (Eventually.of_forall fun s h ↦ absurd (zero_mul _) h) (fun s _ ↦ zero_mul _) hβ''
   exact ⟨_, S, K, hQ, hS, hK⟩
 
-/-- **The piece at `+∞`.** If `A(s)` is within `ε` of `B` for `s ≥ t'`, differs from `B` on every
-bounded window by an operator bounded through `ι`, and `R` is a right inverse of `D_B`, then, for
-the rising cutoff `χ(s) = ψ(s - (t - 2))`, there are `Q`, `S` and a compact `K` with
-`D_A Q = χ + S + K` and `‖S f‖ ≤ ε ‖R‖ ‖f‖`. -/
+/-- *The piece at $`+\infty`.* If $`A(s)` is within {lean}`ε` of {lean}`B` for $`s \ge t'`, differs
+from {lean}`B` on every bounded window by an operator bounded through {lean}`ι`, and {lean}`R` is a
+right inverse of $`D_B`, then, for the rising cutoff $`\chi(s) = \psi(s - (t - 2))`, there are $`Q`,
+$`S` and a compact $`K` with $`D_A Q = \chi + S + K` and $`\|S f\| \le \varepsilon \|R\| \|f\|`. -/
 private theorem exists_familyDomainTrajectoryOperator_comp_eq_top [CompleteSpace D]
     (hι : IsCompactOperator ι) (AL : Lp (D →L[ℝ] H) ∞ μ₀) {B : D →L[ℝ] H}
     {R : Lp H 2 μ₀ →L[ℝ] WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ₀)}
@@ -434,10 +455,11 @@ private theorem exists_familyDomainTrajectoryOperator_comp_eq_top [CompleteSpace
       sub_le_self _ (Real.smoothTransition.nonneg _)⟩) hε (le_max_right c 0) hsmall' hlow hρβ hβ''
   exact ⟨_, S, K, hQ, hS, hK⟩
 
-/-- **The parametrix up to a small error.** Under the hypotheses of the Fredholm theorem, with
-`A(s)` within `ε` of `Bbot` for `s ≤ t` and of `Btop` for `s ≥ t'`, and right inverses `Rbot`,
-`Rtop` of `D_{Bbot}`, `D_{Btop}`, there are `Q`, `S` and a compact `K` with `D_A Q = 1 + S + K`
-and `‖S f‖ ≤ ε (‖Rbot‖ + ‖Rtop‖) ‖f‖`. -/
+/-- *The parametrix up to a small error.* Under the hypotheses of the Fredholm theorem, with $`A(s)`
+within {lean}`ε` of {lean}`Bbot` for $`s \le t` and of {lean}`Btop` for $`s \ge t'`, and right
+inverses {lean}`Rbot`, {lean}`Rtop` of $`D_{\mathrm{Bbot}}`, $`D_{\mathrm{Btop}}`, there are $`Q`,
+$`S` and a compact $`K` with $`D_A Q = 1 + S + K` and
+$`\|S f\| \le \varepsilon (\|\mathrm{Rbot}\| + \|\mathrm{Rtop}\|) \|f\|`. -/
 private theorem exists_familyDomainTrajectoryOperator_comp_eq_one_add_add [CompleteSpace D]
     (hι : IsCompactOperator ι) (AL : Lp (D →L[ℝ] H) ∞ μ₀) {Bbot Btop : D →L[ℝ] H}
     {Rbot Rtop : Lp H 2 μ₀ →L[ℝ] WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ₀)}
@@ -468,12 +490,13 @@ private theorem exists_familyDomainTrajectoryOperator_comp_eq_one_add_add [Compl
 variable [CompleteSpace D] {Bbot Btop : D →L[ℝ] H} {A : ℝ → D →L[ℝ] H}
   {AL : Lp (D →L[ℝ] H) ∞ μ₀}
 
-/-- **A right parametrix of the trajectory operator modulo compact operators.** Let `ι` be a
-compact operator, and let `A(s)` converge to invertible `ι`-symmetric operators `Bbot` and `Btop`
-at `-∞` and `∞` and differ from `Btop` on every bounded interval by an operator bounded through
-`ι`: for every `T` there is `c` with `‖(A(s) - Btop) x‖ ≤ c ‖ι x‖` for almost every `s ∈ (-T, T)`.
-Then there is `Q : L²(ℝ, H) → L²(ℝ, D) ∩ W^{1,2}(ℝ, H)` such that `D_A Q - 1` is compact, for
-`D_A u = (ι ∘ u)' + A u`. -/
+/-- *A right parametrix of the trajectory operator modulo compact operators.* Let {lean}`ι` be a
+compact operator, and let $`A(s)` converge to invertible {lean}`ι`-symmetric operators {lean}`Bbot`
+and {lean}`Btop` at $`-\infty` and $`\infty` and differ from {lean}`Btop` on every bounded interval
+by an operator bounded through {lean}`ι`: for every $`T` there is $`c` with
+$`\|(A(s) - \mathrm{Btop}) x\| \le c \|\iota x\|` for almost every $`s \in (-T, T)`. Then there is
+$`Q : L^2(\mathbb{R}, H) \to L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)` such that $`D_A Q - 1`
+is compact, for $`D_A u = (\iota \circ u)' + A u`. -/
 theorem exists_isCompactOperator_familyDomainTrajectoryOperator_comp_sub_one
     (hι : IsCompactOperator ι)
     (hSymmbot : ∀ x y : D, ⟪Bbot x, ι y⟫_ℝ = ⟪ι x, Bbot y⟫_ℝ) (hBbot : Bbot.IsInvertible)
@@ -506,11 +529,13 @@ theorem exists_isCompactOperator_familyDomainTrajectoryOperator_comp_sub_one
   exact ContinuousLinearMap.exists_isCompactOperator_comp_sub_one_of_comp_eq_one_add_add _
     (hQ.trans (add_right_comm _ _ _)) hK hSn
 
-/-- **The trajectory operator over a compactly embedded domain is Fredholm.** Let `ι` be a compact
-operator, and let `A(s)` converge to invertible `ι`-symmetric operators `Bbot` and `Btop` at `-∞`
-and `∞` and differ from `Btop` on every bounded interval by an operator bounded through `ι`: for
-every `T` there is `c` with `‖(A(s) - Btop) x‖ ≤ c ‖ι x‖` for almost every `s ∈ (-T, T)`. Then
-`u ↦ (ι ∘ u)' + A u` is a Fredholm operator from `L²(ℝ, D) ∩ W^{1,2}(ℝ, H)` to `L²(ℝ, H)`. -/
+/-- *The trajectory operator over a compactly embedded domain is Fredholm.* Let {lean}`ι` be a
+compact operator, and let $`A(s)` converge to invertible {lean}`ι`-symmetric operators {lean}`Bbot`
+and {lean}`Btop` at $`-\infty` and $`\infty` and differ from {lean}`Btop` on every bounded interval
+by an operator bounded through {lean}`ι`: for every $`T` there is $`c` with
+$`\|(A(s) - \mathrm{Btop}) x\| \le c \|\iota x\|` for almost every $`s \in (-T, T)`. Then
+$`u \mapsto (\iota \circ u)' + A u` is a Fredholm operator from
+$`L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)` to $`L^2(\mathbb{R}, H)`. -/
 theorem isFredholm_familyDomainTrajectoryOperator (hι : IsCompactOperator ι)
     (hSymmbot : ∀ x y : D, ⟪Bbot x, ι y⟫_ℝ = ⟪ι x, Bbot y⟫_ℝ) (hBbot : Bbot.IsInvertible)
     (hSymmtop : ∀ x y : D, ⟪Btop x, ι y⟫_ℝ = ⟪ι x, Btop y⟫_ℝ) (hBtop : Btop.IsInvertible)
@@ -523,12 +548,13 @@ theorem isFredholm_familyDomainTrajectoryOperator (hι : IsCompactOperator ι)
     hBbot hSymmtop hBtop hAL hbot htop hc)
     (ContinuousLinearMap.cofg_range_of_isCompactOperator_comp_sub_one _ hQ)
 
-/-- **A path of `ι`-symmetric operators has a Fredholm trajectory operator.** Let `ι` be compact
-and let `A` be a path of operators `D → H` which are `ι`-symmetric at every time, converging to
-invertible operators `Bbot` and `Btop` at `-∞` and `∞`, and differing from `Btop` on every bounded
-interval by an operator bounded through `ι`. Then `u ↦ (ι ∘ u)' + A u` is Fredholm. This is
-`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`, whose hypothesis that the limits
-are `ι`-symmetric follows from the symmetry of `A`. -/
+/-- *A path of {lean}`ι`-symmetric operators has a Fredholm trajectory operator.* Let {lean}`ι` be
+compact and let {lean}`A` be a path of operators $`D \to H` which are {lean}`ι`-symmetric at every
+time, converging to invertible operators {lean}`Bbot` and {lean}`Btop` at $`-\infty` and $`\infty`,
+and differing from {lean}`Btop` on every bounded interval by an operator bounded through {lean}`ι`.
+Then $`u \mapsto (\iota \circ u)' + A u` is Fredholm. This is
+{name}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`, whose hypothesis that the
+limits are {lean}`ι`-symmetric follows from the symmetry of {lean}`A`. -/
 theorem isFredholm_familyDomainTrajectoryOperator_of_forall_symm (hι : IsCompactOperator ι)
     (hSymm : ∀ s x y, ⟪A s x, ι y⟫_ℝ = ⟪ι x, A s y⟫_ℝ) (hBbot : Bbot.IsInvertible)
     (hBtop : Btop.IsInvertible) (hAL : AL =ᵐ[μ₀] A) (hbot : Tendsto A atBot (𝓝 Bbot))
@@ -541,10 +567,11 @@ theorem isFredholm_familyDomainTrajectoryOperator_of_forall_symm (hι : IsCompac
     (fun x y ↦ ContinuousLinearMap.inner_apply_eq_inner_apply_of_tendsto htop
       (.of_forall fun s ↦ hSymm s x y)) hBtop hAL hbot htop hc
 
-/-- **The index depends only on the limits.** Let `A` and `A'` both converge to the invertible
-`ι`-symmetric operators `Bbot` at `-∞` and `Btop` at `∞`, and differ from `Btop` on every bounded
-interval by operators bounded through `ι`. For compact `ι`, the operators `u ↦ (ι ∘ u)' + A u` and
-`u ↦ (ι ∘ u)' + A' u` have the same Fredholm index. -/
+/-- *The index depends only on the limits.* Let {lean}`A` and {lean}`A'` both converge to the
+invertible {lean}`ι`-symmetric operators {lean}`Bbot` at $`-\infty` and {lean}`Btop` at $`\infty`,
+and differ from {lean}`Btop` on every bounded interval by operators bounded through {lean}`ι`. For
+compact {lean}`ι`, the operators $`u \mapsto (\iota \circ u)' + A u` and
+$`u \mapsto (\iota \circ u)' + A' u` have the same Fredholm index. -/
 theorem index_familyDomainTrajectoryOperator_eq (hι : IsCompactOperator ι)
     (hSymmbot : ∀ x y : D, ⟪Bbot x, ι y⟫_ℝ = ⟪ι x, Bbot y⟫_ℝ) (hBbot : Bbot.IsInvertible)
     (hSymmtop : ∀ x y : D, ⟪Btop x, ι y⟫_ℝ = ⟪ι x, Btop y⟫_ℝ) (hBtop : Btop.IsInvertible)
@@ -583,11 +610,12 @@ theorem index_familyDomainTrajectoryOperator_eq (hι : IsCompactOperator ι)
   simpa using hcont.continuousOn.index_eq_of_isPreconnected (fun r _ ↦ hF r) isPreconnected_Icc
     (left_mem_Icc.2 zero_le_one) (right_mem_Icc.2 zero_le_one)
 
-/-- **Equal limits give index zero.** If `A(s)` converges to the same invertible `ι`-symmetric
-operator `B` at `-∞` and at `∞`, and differs from `B` on every bounded interval by an operator
-bounded through `ι`, then for compact `ι` the operator `u ↦ (ι ∘ u)' + A u` has index zero, the
-index of the autonomous operator `u ↦ (ι ∘ u)' + B u`. It is Fredholm by
-`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`. -/
+/-- *Equal limits give index zero.* If $`A(s)` converges to the same invertible {lean}`ι`-symmetric
+operator {lean}`B` at $`-\infty` and at $`\infty`, and differs from {lean}`B` on every bounded
+interval by an operator bounded through {lean}`ι`, then for compact {lean}`ι` the operator
+$`u \mapsto (\iota \circ u)' + A u` has index zero, the index of the autonomous operator
+$`u \mapsto (\iota \circ u)' + B u`. It is Fredholm by
+{name}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`. -/
 theorem index_familyDomainTrajectoryOperator_eq_zero (hι : IsCompactOperator ι) {B : D →L[ℝ] H}
     (hSymm : ∀ x y : D, ⟪B x, ι y⟫_ℝ = ⟪ι x, B y⟫_ℝ) (hB : B.IsInvertible) (hAL : AL =ᵐ[μ₀] A)
     (hbot : Tendsto A atBot (𝓝 B)) (htop : Tendsto A atTop (𝓝 B))
@@ -602,8 +630,8 @@ theorem index_familyDomainTrajectoryOperator_eq_zero (hι : IsCompactOperator ι
 /-! ### Catenation of the index -/
 
 omit [CompleteSpace D] in
-/-- Where `χ` vanishes on `(-∞, a]` and `A = B` almost everywhere on `[a, ∞)`, the coefficient
-error `A - B` annihilates `χ u`. -/
+/-- Where {lean}`χ` vanishes on $`(-\infty, a]` and $`A = B` almost everywhere on $`[a, \infty)`,
+the coefficient error $`A - B` annihilates $`\chi u`. -/
 private theorem familyDomainTrajectoryOperator_sub_mulGraph_eq_zero {AL : Lp (D →L[ℝ] H) ∞ μ₀}
     {B : D →L[ℝ] H} {a : ℝ} (h : ∀ᵐ s ∂μ₀, a ≤ s → AL s = B) {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ)
     (hχ₀ : ∀ s, |χ s| ≤ 1) {L : ℝ} (hχ₁ : ∀ s, |deriv χ s| ≤ L) (hχa : ∀ s, s ≤ a → χ s = 0)
@@ -624,8 +652,8 @@ private theorem familyDomainTrajectoryOperator_sub_mulGraph_eq_zero {AL : Lp (D 
   · rw [hsa h', sub_self, zero_apply, smul_zero]
 
 omit [CompleteSpace D] in
-/-- Where `χ` is one on `[b, ∞)` and `A = B` almost everywhere on `(-∞, b]`, multiplying the
-coefficient error `(A - B) u` by `χ` does not change it. -/
+/-- Where {lean}`χ` is one on $`[b, \infty)` and $`A = B` almost everywhere on $`(-\infty, b]`,
+multiplying the coefficient error $`(A - B) u` by {lean}`χ` does not change it. -/
 private theorem mulLp_familyDomainTrajectoryOperator_sub {AL : Lp (D →L[ℝ] H) ∞ μ₀}
     {B : D →L[ℝ] H} {b : ℝ} (h : ∀ᵐ s ∂μ₀, s ≤ b → AL s = B) {χ : ℝ → ℝ} (hχ : Continuous χ)
     (hχ₀ : ∀ s, |χ s| ≤ 1) (hχb : ∀ s, b ≤ s → χ s = 1)
@@ -645,8 +673,9 @@ private theorem mulLp_familyDomainTrajectoryOperator_sub {AL : Lp (D →L[ℝ] H
   · rw [hχb s h', one_smul]
 
 omit [CompleteSpace D] in
-/-- **The inverse of `D_B` commutes with a cutoff up to a compact term.** If `e` identifies `D_B`
-with an isomorphism, then `e⁻¹ (χ f) = χ e⁻¹ f - e⁻¹ (χ' ι (e⁻¹ f))`. -/
+/-- *The inverse of $`D_B` commutes with a cutoff up to a compact term.* If {lean}`e` identifies
+$`D_B` with an isomorphism, then
+$`e^{-1} (\chi f) = \chi e^{-1} f - e^{-1} (\chi' \iota (e^{-1} f))`. -/
 private theorem symm_mulLp_eq_mulGraph_symm_sub {B : D →L[ℝ] H}
     (e : WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ₀) ≃L[ℝ] Lp H 2 μ₀)
     (he : (e : WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ₀) →L[ℝ] Lp H 2 μ₀) =
@@ -660,10 +689,10 @@ private theorem symm_mulLp_eq_mulGraph_symm_sub {B : D →L[ℝ] H}
     add_apply, ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.apply_symm_apply] at h
   rw [eq_sub_of_add_eq h.symm, map_sub, ContinuousLinearEquiv.symm_apply_apply]
 
-/-- **The glued operator through an invertible model.** Let `e` identify `D_B` with an isomorphism,
-and let `A₁ = B` on `[a, ∞)` and `A₂ = B` on `(-∞, b]`, with `a < b`. For the glued coefficient
-`A₃ = A₁ + A₂ - B`, the operator `D_{A₃} e⁻¹` is the product `(D_{A₁} e⁻¹) (D_{A₂} e⁻¹)` up to a
-compact operator. -/
+/-- *The glued operator through an invertible model.* Let {lean}`e` identify $`D_B` with an
+isomorphism, and let $`A_1 = B` on $`[a, \infty)` and $`A_2 = B` on $`(-\infty, b]`, with $`a < b`.
+For the glued coefficient $`A_3 = A_1 + A_2 - B`, the operator $`D_{A_3} e^{-1}` is the product
+$`(D_{A_1} e^{-1}) (D_{A_2} e^{-1})` up to a compact operator. -/
 private theorem exists_isCompactOperator_familyDomainTrajectoryOperator_add_sub_comp_eq
     (hι : IsCompactOperator ι) {B : D →L[ℝ] H}
     (e : WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ₀) ≃L[ℝ] Lp H 2 μ₀)
@@ -723,11 +752,11 @@ private theorem exists_isCompactOperator_familyDomainTrajectoryOperator_add_sub_
 
 variable {B : D →L[ℝ] H} {AL₁ AL₂ : Lp (D →L[ℝ] H) ∞ μ₀} {a b : ℝ}
 
-/-- **Gluing preserves the Fredholm property.** Let `ι` be compact and `D_B` invertible, and let
-`A₁ = B` almost everywhere on `[a, ∞)` and `A₂ = B` almost everywhere on `(-∞, b]`, with `a < b`.
-If `D_{A₁}` and `D_{A₂}` are Fredholm, then so is the operator `D_{A₃}` of the glued coefficient
-`A₃ = A₁ + A₂ - B`, which is `A₁` on `(-∞, a]` and `A₂` on `[b, ∞)`. Here
-`D_A u = (ι ∘ u)' + A u`. -/
+/-- *Gluing preserves the Fredholm property.* Let {lean}`ι` be compact and $`D_B` invertible, and
+let $`A_1 = B` almost everywhere on $`[a, \infty)` and $`A_2 = B` almost everywhere on
+$`(-\infty, b]`, with $`a < b`. If $`D_{A_1}` and $`D_{A_2}` are Fredholm, then so is the operator
+$`D_{A_3}` of the glued coefficient $`A_3 = A_1 + A_2 - B`, which is $`A_1` on $`(-\infty, a]` and
+$`A_2` on $`[b, \infty)`. Here $`D_A u = (\iota \circ u)' + A u`. -/
 theorem isFredholm_familyDomainTrajectoryOperator_add_sub (hι : IsCompactOperator ι)
     (hB : (domainTrajectoryOperator (mu := volume) (Omega := ⊤) (p := 2) ι B).IsInvertible)
     (hab : a < b) (h₁ : ∀ᵐ s ∂μ₀, a ≤ s → AL₁ s = B) (h₂ : ∀ᵐ s ∂μ₀, s ≤ b → AL₂ s = B)
@@ -744,11 +773,13 @@ theorem isFredholm_familyDomainTrajectoryOperator_add_sub (hι : IsCompactOperat
   rw [← hEq] at h₃
   simpa using h₃.comp (ContinuousLinearMap.IsInvertible.isFredholm ⟨e, rfl⟩)
 
-/-- **The index is additive under gluing.** Let `ι` be compact and `D_B` invertible, and let
-`A₁ = B` almost everywhere on `[a, ∞)` and `A₂ = B` almost everywhere on `(-∞, b]`, with `a < b`.
-If `D_{A₁}` and `D_{A₂}` are Fredholm, then the operator `D_{A₃}` of the glued coefficient
-`A₃ = A₁ + A₂ - B`, which is `A₁` on `(-∞, a]` and `A₂` on `[b, ∞)`, has index
-`ind D_{A₃} = ind D_{A₁} + ind D_{A₂}`. Here `D_A u = (ι ∘ u)' + A u`. -/
+/-- *The index is additive under gluing.* Let {lean}`ι` be compact and $`D_B` invertible, and let
+$`A_1 = B` almost everywhere on $`[a, \infty)` and $`A_2 = B` almost everywhere on $`(-\infty, b]`,
+with $`a < b`. If $`D_{A_1}` and $`D_{A_2}` are Fredholm, then the operator $`D_{A_3}` of the glued
+coefficient $`A_3 = A_1 + A_2 - B`, which is $`A_1` on $`(-\infty, a]` and $`A_2` on $`[b, \infty)`,
+has index
+$`\operatorname{ind}(D_{A_3}) = \operatorname{ind}(D_{A_1}) + \operatorname{ind}(D_{A_2})`. Here
+$`D_A u = (\iota \circ u)' + A u`. -/
 theorem index_familyDomainTrajectoryOperator_add_sub (hι : IsCompactOperator ι)
     (hB : (domainTrajectoryOperator (mu := volume) (Omega := ⊤) (p := 2) ι B).IsInvertible)
     (hab : a < b) (h₁ : ∀ᵐ s ∂μ₀, a ≤ s → AL₁ s = B) (h₂ : ∀ᵐ s ∂μ₀, s ≤ b → AL₂ s = B)
@@ -777,10 +808,10 @@ theorem index_familyDomainTrajectoryOperator_add_sub (hι : IsCompactOperator ι
   simp only [G, ContinuousLinearMap.index_comp_equiv]
 
 omit [CompleteSpace H] [CompleteSpace D] in
-/-- **Cutting a family off to its limit at `+∞`.** A family `A` with limit `B₁` at `+∞`, differing
-from `B₁` on bounded windows by operators bounded through `ι`, agrees with a family `A₁` on
-`(-∞, 0]` such that `A₁ = B₁` on `[1, ∞)` and `A₁ - B₁` is still bounded through `ι` on bounded
-windows. -/
+/-- *Cutting a family off to its limit at $`+\infty`.* A family {lean}`A` with limit {lean}`B₁` at
+$`+\infty`, differing from {lean}`B₁` on bounded windows by operators bounded through {lean}`ι`,
+agrees with a family $`A_1` on $`(-\infty, 0]` such that $`A_1 = B_1` on $`[1, \infty)` and
+$`A_1 - B_1` is still bounded through {lean}`ι` on bounded windows. -/
 private theorem exists_eq_of_le_zero_and_eq_of_one_le {B₁ : D →L[ℝ] H} {A : ℝ → D →L[ℝ] H}
     {AL : Lp (D →L[ℝ] H) ∞ μ₀} (hAL : AL =ᵐ[μ₀] A)
     (hc : ∀ T, ∃ c, ∀ᵐ s ∂volume, s ∈ Ioo (-T) T → ∀ x, ‖(A s - B₁) x‖ ≤ c * ‖ι x‖) :
@@ -805,10 +836,11 @@ private theorem exists_eq_of_le_zero_and_eq_of_one_le {B₁ : D →L[ℝ] H} {A 
     ((norm_nonneg _).trans (hs hsT x)) fun _ ↦ hs hsT x
 
 omit [CompleteSpace H] [CompleteSpace D] in
-/-- **Cutting a family off to its limit at `-∞`.** A family `A'` from `B₁` to `B₂`, differing from
-`B₂` on bounded windows by operators bounded through `ι`, agrees with a family `A₂` on `[3, ∞)` such
-that `A₂ = B₁` on `(-∞, 2]` and, if `B₁ - B₂` is bounded through `ι`, `A₂ - B₂` is still bounded
-through `ι` on bounded windows. -/
+/-- *Cutting a family off to its limit at $`-\infty`.* A family {lean}`A'` from {lean}`B₁` to
+{lean}`B₂`, differing from {lean}`B₂` on bounded windows by operators bounded through {lean}`ι`,
+agrees with a family $`A_2` on $`[3, \infty)` such that $`A_2 = B_1` on $`(-\infty, 2]` and, if
+$`B_1 - B_2` is bounded through {lean}`ι`, $`A_2 - B_2` is still bounded through {lean}`ι` on
+bounded windows. -/
 private theorem exists_eq_of_le_two_and_eq_of_three_le {B₁ B₂ : D →L[ℝ] H}
     (h₁₂ : ∃ c, ∀ x, ‖(B₁ - B₂) x‖ ≤ c * ‖ι x‖) {A' : ℝ → D →L[ℝ] H}
     {AL' : Lp (D →L[ℝ] H) ∞ μ₀} (hAL' : AL' =ᵐ[μ₀] A')
@@ -840,12 +872,14 @@ private theorem exists_eq_of_le_two_and_eq_of_three_le {B₁ B₂ : D →L[ℝ] 
   · exact abs_mul_norm_le (Real.smoothTransition.abs_le_one _)
       ((norm_nonneg _).trans (hs hsT x)) fun _ ↦ hs hsT x
 
-/-- **The index is additive under catenation.** Let `ι` be compact and let `B₀`, `B₁`, `B₂` be
-invertible `ι`-symmetric operators, with `B₁ - B₂` bounded through `ι`. Let `A` run from `B₀` at
-`-∞` to `B₁` at `∞`, and `A'` and `A''` from `B₁` and from `B₀` to `B₂`, each differing from its
-limit at `∞` on every bounded interval by an operator bounded through `ι`, as in
-`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`. Then the Fredholm indices of
-`D_A u = (ι ∘ u)' + A u` satisfy `ind D_{A''} = ind D_A + ind D_{A'}`. -/
+/-- *The index is additive under catenation.* Let {lean}`ι` be compact and let {lean}`B₀`,
+{lean}`B₁`, {lean}`B₂` be invertible {lean}`ι`-symmetric operators, with $`B_1 - B_2` bounded
+through {lean}`ι`. Let {lean}`A` run from {lean}`B₀` at $`-\infty` to {lean}`B₁` at $`\infty`, and
+{lean}`A'` and {lean}`A''` from {lean}`B₁` and from {lean}`B₀` to {lean}`B₂`, each differing from
+its limit at $`\infty` on every bounded interval by an operator bounded through {lean}`ι`, as in
+{name}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`. Then the Fredholm indices
+of $`D_A u = (\iota \circ u)' + A u` satisfy
+$`\operatorname{ind}(D_{A''}) = \operatorname{ind}(D_A) + \operatorname{ind}(D_{A'})`. -/
 theorem index_familyDomainTrajectoryOperator_eq_add (hι : IsCompactOperator ι)
     {B₀ B₁ B₂ : D →L[ℝ] H} (hSymm₀ : ∀ x y : D, ⟪B₀ x, ι y⟫_ℝ = ⟪ι x, B₀ y⟫_ℝ)
     (hB₀ : B₀.IsInvertible) (hSymm₁ : ∀ x y : D, ⟪B₁ x, ι y⟫_ℝ = ⟪ι x, B₁ y⟫_ℝ)

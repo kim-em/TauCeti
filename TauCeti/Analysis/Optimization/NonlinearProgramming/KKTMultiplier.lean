@@ -8,56 +8,64 @@ module
 public import TauCeti.Analysis.Calculus.TangentCone.Polar
 public import TauCeti.Analysis.Optimization.NonlinearProgramming.LinearizedCone
 import TauCeti.Geometry.Convex.Cone.FiniteDuality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Karush–Kuhn–Tucker multipliers and the Gould–Tolle theorem
 
-For a nonlinear program with objective `f`, inequality constraints `g i ≤ 0` and equality
-constraints `h j = 0` (finitely many of each) in a real normed space `E`, a *Karush–Kuhn–Tucker
-multiplier* at `x` is a pair `(μ, ν)` with `μ ≥ 0`, complementary slackness `μ i * g i x = 0`, and
-`fderiv ℝ f x + ∑ i, μ i • fderiv ℝ (g i) x + ∑ j, ν j • fderiv ℝ (h j) x = 0`. This file defines
-multipliers and the set of all of them, which is closed and convex, and characterizes when they
-exist.
+For a nonlinear program with objective $`f`, inequality constraints $`g i \le 0` and equality
+constraints $`h(j) = 0` (finitely many of each) in a real normed space $`E`, a *Karush–Kuhn–Tucker
+multiplier* at $`x` is a pair $`(\mu, \nu)` with $`\mu \ge 0`, complementary slackness
+$`\mu(i) \cdot g(i, x) = 0`, and
+$`\operatorname{fderiv}_{\mathbb{R}}(f, x) + \sum_i \mu(i) \cdot \operatorname{fderiv}_{\mathbb{R}}(g(i), x) + \sum_j \nu(j) \cdot \operatorname{fderiv}_{\mathbb{R}}(h(j), x) = 0`.
+This file defines multipliers and the set of all of them, which is closed and convex, and
+characterizes when they exist.
 
 By Farkas' lemma for finitely many linear functionals
-(`TauCeti.forall_apply_nonpos_iff_exists_sum_smul_add_sum_smul_eq`), a multiplier exists exactly
-when `f` is nondecreasing to first order along the linearized cone. At a local minimizer `f` is
-nondecreasing to first order along the tangent cone of the feasible set, so a multiplier exists
-whenever every continuous linear functional nonpositive on the tangent cone is nonpositive on the
-linearized cone: this is *Guignard's constraint qualification*, which says that the two cones have
-the same polar. The *Gould–Tolle theorem* is the converse in finite dimension: if every objective
-differentiable at `x` with a local minimum on the feasible set there has a multiplier, Guignard's
-condition holds. Its proof realizes a functional nonpositive on the tangent cone as the negated
-derivative of an objective minimized at `x`
-(`TauCeti.exists_hasFDerivAt_neg_isMinOn_iff`).
+({name}`TauCeti.forall_apply_nonpos_iff_exists_sum_smul_add_sum_smul_eq`), a multiplier exists
+exactly when $`f` is nondecreasing to first order along the linearized cone. At a local minimizer
+$`f` is nondecreasing to first order along the tangent cone of the feasible set, so a multiplier
+exists whenever every continuous linear functional nonpositive on the tangent cone is nonpositive on
+the linearized cone: this is _Guignard's constraint qualification_, which says that the two cones
+have the same polar. The _Gould–Tolle theorem_ is the converse in finite dimension: if every
+objective differentiable at $`x` with a local minimum on the feasible set there has a multiplier,
+Guignard's condition holds. Its proof realizes a functional nonpositive on the tangent cone as the
+negated derivative of an objective minimized at $`x`
+({name}`TauCeti.exists_hasFDerivAt_neg_isMinOn_iff`).
 
-Given a multiplier, stationarity writes `fderiv ℝ f x d` along the linearized cone as a sum of
-nonnegative terms `-μ i * fderiv ℝ (g i) x d`, so the critical directions, those along which `f`
-does not increase to first order, are exactly the directions of the linearized cone that keep the
-constraints with positive multiplier stationary to first order.
+Given a multiplier, stationarity writes $`\operatorname{fderiv}(\mathbb{R}, f, x, d)` along the
+linearized cone as a sum of nonnegative terms
+$`-\mu(i) \cdot \operatorname{fderiv}(\mathbb{R}, g(i), x, d)`, so the critical directions, those
+along which $`f` does not increase to first order, are exactly the directions of the linearized cone
+that keep the constraints with positive multiplier stationary to first order.
 
-No differentiability of the constraints is assumed: the definitions use `fderiv`, which is `0` at
-a point of non-differentiability.
+No differentiability of the constraints is assumed: the definitions use {name}`fderiv`, which is
+$`0` at a point of non-differentiability.
 
 ## Main definitions
 
-* `TauCeti.NonlinearProgramming.IsKKTMultiplier f g h x μ ν`: `(μ, ν)` is a Karush–Kuhn–Tucker
-  multiplier at `x`.
-* `TauCeti.NonlinearProgramming.kktMultipliers f g h x`: the set of these multipliers.
+* {forward_lean}`TauCeti.NonlinearProgramming.IsKKTMultiplier f g h x μ ν`: $`(\mu, \nu)` is a
+  Karush–Kuhn–Tucker multiplier at $`x`.
+* {forward}`TauCeti.NonlinearProgramming.kktMultipliers` applied to $`f`, $`g`, $`h`, $`x`: the set
+  of these multipliers.
 
 ## Main statements
 
-* `TauCeti.NonlinearProgramming.IsKKTMultiplier.mem_criticalCone_iff`: given a multiplier, the
-  critical directions are those of the linearized cone that keep every inequality constraint with
-  positive multiplier stationary to first order.
-* `TauCeti.NonlinearProgramming.isClosed_kktMultipliers`,
-  `TauCeti.NonlinearProgramming.convex_kktMultipliers`: the multiplier set is closed and convex.
-* `TauCeti.NonlinearProgramming.kktMultipliers_nonempty_iff`: a multiplier exists if and only if
-  `f` is nondecreasing to first order along the linearized cone.
-* `IsLocalMinOn.kktMultipliers_nonempty`: multipliers exist at a local minimizer under Guignard's
-  condition; `IsLocalMinOn.kktMultipliers_nonempty_of_linearizedCone_subset`: the same under
-  Abadie's condition.
-* `TauCeti.NonlinearProgramming.forall_kktMultipliers_nonempty_iff`: the Gould–Tolle theorem.
+* {forward}`TauCeti.NonlinearProgramming.IsKKTMultiplier.mem_criticalCone_iff`: given a multiplier,
+  the critical directions are those of the linearized cone that keep every inequality constraint
+  with positive multiplier stationary to first order.
+* {forward}`TauCeti.NonlinearProgramming.isClosed_kktMultipliers`,
+  {forward}`TauCeti.NonlinearProgramming.convex_kktMultipliers`: the multiplier set is closed and
+  convex.
+* {forward}`TauCeti.NonlinearProgramming.kktMultipliers_nonempty_iff`: a multiplier exists if and
+  only if $`f` is nondecreasing to first order along the linearized cone.
+* {forward}`IsLocalMinOn.kktMultipliers_nonempty`: multipliers exist at a local minimizer under
+  Guignard's condition; {forward}`IsLocalMinOn.kktMultipliers_nonempty_of_linearizedCone_subset`:
+  the same under Abadie's condition.
+* {forward}`TauCeti.NonlinearProgramming.forall_kktMultipliers_nonempty_iff`: the Gould–Tolle
+  theorem.
 
 ## References
 
@@ -67,7 +75,7 @@ a point of non-differentiability.
 * D. P. Bertsekas and A. E. Ozdaglar, *Pseudonormality and a Lagrange multiplier theory for
   constrained optimization*, J. Optim. Theory Appl. 114 (2002), 287–343, pp. 292–293 (Guignard's
   condition and the Gould–Tolle theorem).
-* F. Pacaud, *Sensitivity analysis for parametric nonlinear programming: a tutorial*,
+* F. Pacaud, _Sensitivity analysis for parametric nonlinear programming: a tutorial_,
   arXiv:2504.15851, (2.11), p. 4 (the critical cone through a multiplier).
 * F. J. Gould and J. W. Tolle, *A necessary and sufficient qualification for constrained
   optimization*, SIAM J. Appl. Math. 20 (1971), 164–172.
@@ -85,12 +93,13 @@ variable {E ι κ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype �
 
 section Multiplier
 
-/-- `(μ, ν)` is a *Karush–Kuhn–Tucker multiplier* at `x` for the objective `f`, the inequality
-constraints `g i ≤ 0` and the equality constraints `h j = 0`: the multipliers `μ i` of the
-inequality constraints are nonnegative, satisfy complementary slackness `μ i * g i x = 0`, and the
-sum `fderiv ℝ f x + ∑ i, μ i • fderiv ℝ (g i) x + ∑ j, ν j • fderiv ℝ (h j) x` vanishes. When `f`,
-the `g i` and the `h j` are differentiable at `x`, this sum is the derivative at `x` of the
-Lagrangian `f + ∑ i, μ i • g i + ∑ j, ν j • h j`. -/
+/-- $`(\mu, \nu)` is a _Karush–Kuhn–Tucker multiplier_ at {lean}`x` for the objective {lean}`f`, the
+inequality constraints $`g i \le 0` and the equality constraints $`h(j) = 0`: the multipliers
+$`\mu i` of the inequality constraints are nonnegative, satisfy complementary slackness
+$`\mu(i) \cdot g(i, x) = 0`, and the sum
+{lean}`fderiv ℝ f x + ∑ i, μ i • fderiv ℝ (g i) x + ∑ j, ν j • fderiv ℝ (h j) x` vanishes. When
+{lean}`f`, the $`g(i)` and the $`h(j)` are differentiable at {lean}`x`, this sum is the derivative
+at {lean}`x` of the Lagrangian {lean}`f + ∑ i, μ i • g i + ∑ j, ν j • h j`. -/
 @[mk_iff]
 structure IsKKTMultiplier (f : E → ℝ) (g : ι → E → ℝ) (h : κ → E → ℝ) (x : E) (μ : ι → ℝ)
     (ν : κ → ℝ) : Prop where
@@ -117,7 +126,7 @@ theorem IsKKTMultiplier.eq_zero_of_ne_zero (hμ : IsKKTMultiplier f g h x μ ν)
   (_root_.mul_eq_zero.1 (hμ.mul_eq_zero i)).resolve_right hi
 
 /-- Along a direction of the linearized cone, the stationarity condition of a multiplier reads
-`fderiv ℝ f x d + ∑ i, μ i * fderiv ℝ (g i) x d = 0`. -/
+{lean}`fderiv ℝ f x d + ∑ i, μ i * fderiv ℝ (g i) x d = 0`. -/
 theorem IsKKTMultiplier.fderiv_add_sum_eq_zero_of_mem_linearizedCone
     (hμ : IsKKTMultiplier f g h x μ ν) (hd : d ∈ linearizedCone g h x) :
     fderiv ℝ f x d + ∑ i, μ i * fderiv ℝ (g i) x d = 0 := by
@@ -125,7 +134,7 @@ theorem IsKKTMultiplier.fderiv_add_sum_eq_zero_of_mem_linearizedCone
   simpa only [(mem_linearizedCone.1 hd).2, mul_zero, Finset.sum_const_zero, add_zero] using hst
 
 /-- Along a direction of the linearized cone, every inequality term
-`μ i * fderiv ℝ (g i) x d` of the stationarity condition of a multiplier is nonpositive. -/
+{lean}`μ i * fderiv ℝ (g i) x d` of the stationarity condition of a multiplier is nonpositive. -/
 theorem IsKKTMultiplier.mul_fderiv_nonpos_of_mem_linearizedCone
     (hμ : IsKKTMultiplier f g h x μ ν) (hd : d ∈ linearizedCone g h x) (i : ι) :
     μ i * fderiv ℝ (g i) x d ≤ 0 := by
@@ -148,9 +157,9 @@ theorem IsKKTMultiplier.fderiv_eq_zero_of_mem_criticalCone (hμ : IsKKTMultiplie
   le_antisymm (mem_criticalCone.1 hd).2
     (hμ.fderiv_nonneg_of_mem_linearizedCone (mem_criticalCone.1 hd).1)
 
-/-- **The critical cone through a multiplier.** Given a multiplier `(μ, ν)`, a direction is
+/-- *The critical cone through a multiplier.* Given a multiplier $`(\mu, \nu)`, a direction is
 critical exactly when it lies in the linearized cone and keeps every inequality constraint with
-positive multiplier stationary to first order. The active constraints with multiplier `0` are
+positive multiplier stationary to first order. The active constraints with multiplier $`0` are
 only held to the first-order inequality of the linearized cone. -/
 theorem IsKKTMultiplier.mem_criticalCone_iff (hμ : IsKKTMultiplier f g h x μ ν) :
     d ∈ criticalCone f g h x ↔
@@ -172,7 +181,7 @@ end Multiplier
 
 section MultiplierSet
 
-/-- The set of Karush–Kuhn–Tucker multipliers `(μ, ν)` at `x`. -/
+/-- The set of Karush–Kuhn–Tucker multipliers $`(\mu, \nu)` at {lean}`x`. -/
 def kktMultipliers (f : E → ℝ) (g : ι → E → ℝ) (h : κ → E → ℝ) (x : E) :
     Set ((ι → ℝ) × (κ → ℝ)) :=
   {p | IsKKTMultiplier f g h x p.1 p.2}
@@ -215,9 +224,10 @@ section Existence
 
 variable {f : E → ℝ} {g : ι → E → ℝ} {h : κ → E → ℝ} {x : E}
 
-/-- **Existence of multipliers, in terms of the linearized cone.** A Karush–Kuhn–Tucker multiplier
-exists at `x` if and only if the objective is nondecreasing to first order along the linearized
-cone. This is Farkas' lemma for the derivatives of the objective and the active constraints. -/
+/-- *Existence of multipliers, in terms of the linearized cone.* A Karush–Kuhn–Tucker multiplier
+exists at {lean}`x` if and only if the objective is nondecreasing to first order along the
+linearized cone. This is Farkas' lemma for the derivatives of the objective and the active
+constraints. -/
 theorem kktMultipliers_nonempty_iff :
     (kktMultipliers f g h x).Nonempty ↔ ∀ d ∈ linearizedCone g h x, 0 ≤ fderiv ℝ f x d := by
   refine ⟨fun ⟨p, hp⟩ d hd ↦ hp.fderiv_nonneg_of_mem_linearizedCone hd, fun hf ↦ ?_⟩
@@ -241,10 +251,10 @@ theorem kktMultipliers_nonempty_iff :
   simp only [ite_mul, zero_mul]
   linarith
 
-/-- **Multipliers at a local minimizer under Guignard's condition.** If `f` is differentiable at
-`x` and has a local minimum on the feasible set there, and every continuous linear functional
-nonpositive on the tangent cone of the feasible set at `x` is nonpositive on the linearized cone,
-then `f` has a Karush–Kuhn–Tucker multiplier at `x`. -/
+/-- *Multipliers at a local minimizer under Guignard's condition.* If {lean}`f` is differentiable at
+{lean}`x` and has a local minimum on the feasible set there, and every continuous linear functional
+nonpositive on the tangent cone of the feasible set at {lean}`x` is nonpositive on the linearized
+cone, then {lean}`f` has a Karush–Kuhn–Tucker multiplier at {lean}`x`. -/
 theorem _root_.IsLocalMinOn.kktMultipliers_nonempty (hmin : IsLocalMinOn f (feasibleSet g h) x)
     (hf : DifferentiableAt ℝ f x)
     (hG : ∀ φ : StrongDual ℝ E, (∀ d ∈ posTangentConeAt (feasibleSet g h) x, φ d ≤ 0) →
@@ -256,22 +266,22 @@ theorem _root_.IsLocalMinOn.kktMultipliers_nonempty (hmin : IsLocalMinOn f (feas
     simpa using hmin.hasFDerivWithinAt_nonneg hf.hasFDerivAt.hasFDerivWithinAt hd'
   simpa using hG _ hT d hd
 
-/-- **Multipliers at a local minimizer under Abadie's condition.** If `f` is differentiable at
-`x` and has a local minimum on the feasible set there, and the linearized cone at `x` lies in the
-tangent cone of the feasible set (the reverse inclusion always holds,
-`posTangentConeAt_feasibleSet_subset_linearizedCone`), then `f` has a Karush–Kuhn–Tucker
-multiplier at `x`. -/
+/-- *Multipliers at a local minimizer under Abadie's condition.* If {lean}`f` is differentiable at
+{lean}`x` and has a local minimum on the feasible set there, and the linearized cone at {lean}`x`
+lies in the tangent cone of the feasible set (the reverse inclusion always holds,
+{name}`posTangentConeAt_feasibleSet_subset_linearizedCone`), then {lean}`f` has a Karush–Kuhn–Tucker
+multiplier at {lean}`x`. -/
 theorem _root_.IsLocalMinOn.kktMultipliers_nonempty_of_linearizedCone_subset
     (hmin : IsLocalMinOn f (feasibleSet g h) x) (hf : DifferentiableAt ℝ f x)
     (hA : (linearizedCone g h x : Set E) ⊆ posTangentConeAt (feasibleSet g h) x) :
     (kktMultipliers f g h x).Nonempty :=
   hmin.kktMultipliers_nonempty hf fun _ hφ d hd ↦ hφ d (hA hd)
 
-/-- **The Gould–Tolle theorem.** In finite dimension, every objective that is differentiable at
-`x` and has a local minimum on the feasible set there has a Karush–Kuhn–Tucker multiplier at `x`
-if and only if Guignard's condition holds at `x`: every continuous linear functional nonpositive
-on the tangent cone of the feasible set at `x` is nonpositive on the linearized cone. No
-differentiability of the constraints is assumed, nor that `x` be feasible. -/
+/-- *The Gould–Tolle theorem.* In finite dimension, every objective that is differentiable at
+{lean}`x` and has a local minimum on the feasible set there has a Karush–Kuhn–Tucker multiplier at
+{lean}`x` if and only if Guignard's condition holds at {lean}`x`: every continuous linear functional
+nonpositive on the tangent cone of the feasible set at {lean}`x` is nonpositive on the linearized
+cone. No differentiability of the constraints is assumed, nor that {lean}`x` be feasible. -/
 theorem forall_kktMultipliers_nonempty_iff [FiniteDimensional ℝ E] :
     (∀ f : E → ℝ, DifferentiableAt ℝ f x → IsLocalMinOn f (feasibleSet g h) x →
       (kktMultipliers f g h x).Nonempty) ↔

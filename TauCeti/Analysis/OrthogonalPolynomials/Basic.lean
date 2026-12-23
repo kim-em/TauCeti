@@ -19,72 +19,95 @@ import TauCeti.MeasureTheory.Function.PolynomialMemLp
 import TauCeti.MeasureTheory.Measure.Dirac
 import TauCeti.MeasureTheory.Measure.Support
 import TauCeti.MeasureTheory.Measure.Support.Stieltjes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonality measures and their monic orthogonal polynomials
 
-A positive measure `μ` on the real line is an *orthogonality measure* if every monomial `xⁿ` is
-`μ`-integrable and the support of `μ` is infinite. On the real polynomials it defines the pairing
-`⟨p, q⟩ = ∫ p(x) q(x) dμ(x)`, and the two conditions say exactly that this pairing is a
-positive-definite inner product: `⟨q, q⟩ > 0` for every nonzero `q`. Gram–Schmidt applied to the
-monomials `1, X, X², …` then produces the *monic orthogonal polynomials* `monic μ n`, the unique
-monic polynomials of degree `n` orthogonal to every polynomial of lower degree.
+A positive measure $`\mu` on the real line is an _orthogonality measure_ if every monomial $`x^n` is
+$`\mu`-integrable and the support of $`\mu` is infinite. On the real polynomials it defines the
+pairing $`\langle p, q\rangle = \int p(x) q(x) \, d\mu(x)`, and the two conditions say exactly that
+this pairing is a positive-definite inner product: $`\langle q, q\rangle > 0` for every nonzero
+$`q`. Gram–Schmidt applied to the monomials $`1, X, X^2, \ldots` then produces the _monic orthogonal
+polynomials_ {forward_lean (ns := TauCeti.OrthogonalPolynomials.IsOrthogonalityMeasure)}`monic μ n`,
+the unique monic polynomials of degree $`n` orthogonal to every polynomial of lower degree.
 
-The Gram–Schmidt recursion is total: `monic μ n` is defined, and monic of degree `n`, for every
-measure. Its orthogonality only needs finite moments, and its uniqueness finite moments and a
-support of at least `n` points, so they are stated under these weaker hypotheses: a measure whose
-support is a finite set of `N` points has a finite system `monic μ 0, …, monic μ N`, whose last
-member vanishes on the support. This is the starting point of the general theory of orthogonal
-polynomials (three-term recurrence, zeros, Gauss quadrature, moment problem); the Jacobi,
-Laguerre and Hermite polynomials are the monic orthogonal polynomials of particular measures.
+The Gram–Schmidt recursion is total:
+{forward_lean (ns := TauCeti.OrthogonalPolynomials.IsOrthogonalityMeasure)}`monic μ n` is defined,
+and monic of degree $`n`, for every measure. Its orthogonality only needs finite moments, and its
+uniqueness finite moments and a support of at least $`n` points, so they are stated under these
+weaker hypotheses: a measure whose support is a finite set of $`N` points has a finite system
+$`\operatorname{monic}(\mu, 0), \ldots, \operatorname{monic}(\mu, N)`, whose last member vanishes on
+the support. This is the starting point of the general theory of orthogonal polynomials (three-term
+recurrence, zeros, Gauss quadrature, moment problem); the Jacobi, Laguerre and Hermite polynomials
+are the monic orthogonal polynomials of particular measures.
 
 ## Main definitions
 
-* `TauCeti.OrthogonalPolynomials.IsOrthogonalityMeasure μ`: every `x ↦ xⁿ` is `μ`-integrable and
-  `μ.support` is infinite.
-* `TauCeti.OrthogonalPolynomials.pairing μ p q`: the pairing `∫ p(x) q(x) dμ(x)` of two real
-  polynomials.
-* `TauCeti.OrthogonalPolynomials.monic μ n`: the `n`-th monic orthogonal polynomial, defined by
-  Gram–Schmidt on the monomials,
-  `monic μ n = Xⁿ - ∑_{k<n} (⟨Xⁿ, monic μ k⟩ / ⟨monic μ k, monic μ k⟩) • monic μ k`.
+* {forward_lean}`TauCeti.OrthogonalPolynomials.IsOrthogonalityMeasure μ`: every $`x \mapsto x^n` is
+  $`\mu`-integrable and {forward_lean}`(μ : MeasureTheory.Measure ℝ).support` is infinite.
+* {forward_lean}`TauCeti.OrthogonalPolynomials.pairing μ p q`: the pairing
+  $`\int p(x) q(x) \, d\mu(x)` of two real polynomials.
+* {forward_lean}`TauCeti.OrthogonalPolynomials.monic μ n`: the $`n`-th monic orthogonal polynomial,
+  defined by Gram–Schmidt on the monomials,
+  $`\operatorname{monic}(\mu, n) = X^n - \sum_{k<n} \frac{\langle X^n, \operatorname{monic}(\mu, k)\rangle}{\langle \operatorname{monic}(\mu, k), \operatorname{monic}(\mu, k)\rangle} \cdot \operatorname{monic}(\mu, k)`.
 
 ## Main results
 
-* `pairing_X_mul`: multiplication by `x` is symmetric, `⟨x p, q⟩ = ⟨p, x q⟩`.
-* `pairing_self_eq_zero_iff`: for finite moments, `⟨q, q⟩ = 0` iff `q` vanishes on the support.
-* `pairing_self_pos_of_natDegree_lt`: `⟨q, q⟩ > 0` for nonzero `q` whose degree is less than
-  the number of points of the support; `IsOrthogonalityMeasure.pairing_self_pos` is the case of
-  an orthogonality measure.
-* `isOrthogonalityMeasure_iff_pairing_self_pos`: a measure with finite moments is an
-  orthogonality measure iff its pairing is positive definite on `ℝ[X]`.
-* `pairing_withDensity_abs_eval`, `IsOrthogonalityMeasure.withDensity_abs_eval`: the pairing of
-  `|r(x)| dμ(x)` for a polynomial `r`, and for an orthogonality measure `μ` and `r ≠ 0` it is
-  again an orthogonality measure.
-* `monic_monic`, `natDegree_monic`: `monic μ n` is monic of degree `n`, for every `μ`.
-* `pairing_monic_eq_zero`: `monic μ n` is orthogonal to every polynomial of degree `< n`.
-* `eq_monic_iff`: `monic μ n` is the only monic polynomial of degree `n` with this property.
-* `eval_monic_eq_zero_of_mem_support`: on a support of `n` points, `monic μ n` vanishes on the
-  support.
-* `isOrthogonalityMeasure_withDensity`: a weight with positive integral and finite moments gives an
-  orthogonality measure; `isOrthogonalityMeasure_volume_restrict_Icc` is Lebesgue measure on a
-  compact interval.
-* `isOrthogonalityMeasure_sum_dirac`, `pairing_sum_dirac`: positive weights on an infinite set of
-  points with finite moments give an orthogonality measure, whose pairing is the weighted sum of
-  the values.
-* `isOrthogonalityMeasure_stieltjesFunction_measure_iff`: the Stieltjes measure of a Stieltjes
-  function is an orthogonality measure exactly when it has finite moments and the function has
-  infinitely many points of increase.
+* {forward (full := TauCeti.OrthogonalPolynomials.pairing_X_mul)}`pairing_X_mul`: multiplication by
+  $`x` is symmetric, $`\langle x p, q\rangle = \langle p, x q\rangle`.
+* {forward (full := TauCeti.OrthogonalPolynomials.pairing_self_eq_zero_iff)}`pairing_self_eq_zero_iff`:
+  for finite moments, $`\langle q, q\rangle = 0` iff $`q` vanishes on the support.
+* {forward (full := TauCeti.OrthogonalPolynomials.pairing_self_pos_of_natDegree_lt)}`pairing_self_pos_of_natDegree_lt`:
+  $`\langle q, q\rangle > 0` for nonzero $`q` whose degree is less than the number of points of the
+  support;
+  {forward (full := TauCeti.OrthogonalPolynomials.IsOrthogonalityMeasure.pairing_self_pos)}`IsOrthogonalityMeasure.pairing_self_pos`
+  is the case of an orthogonality measure.
+* {forward (full := TauCeti.OrthogonalPolynomials.isOrthogonalityMeasure_iff_pairing_self_pos)}`isOrthogonalityMeasure_iff_pairing_self_pos`:
+  a measure with finite moments is an orthogonality measure iff its pairing is positive definite on
+  $`\mathbb{R}[X]`.
+* {forward (full := TauCeti.OrthogonalPolynomials.pairing_withDensity_abs_eval)}`pairing_withDensity_abs_eval`,
+  {forward (full := TauCeti.OrthogonalPolynomials.IsOrthogonalityMeasure.withDensity_abs_eval)}`IsOrthogonalityMeasure.withDensity_abs_eval`:
+  the pairing of $`|r(x)| \, d\mu(x)` for a polynomial $`r`, and for an orthogonality measure $`\mu`
+  and $`r \ne 0` it is again an orthogonality measure.
+* {forward (full := TauCeti.OrthogonalPolynomials.monic_monic)}`monic_monic`,
+  {forward (full := TauCeti.OrthogonalPolynomials.natDegree_monic)}`natDegree_monic`:
+  {forward_lean (ns := TauCeti.OrthogonalPolynomials.IsOrthogonalityMeasure)}`monic μ n` is monic of
+  degree $`n`, for every $`\mu`.
+* {forward (full := TauCeti.OrthogonalPolynomials.pairing_monic_eq_zero)}`pairing_monic_eq_zero`:
+  {forward_lean (ns := TauCeti.OrthogonalPolynomials.IsOrthogonalityMeasure)}`monic μ n` is
+  orthogonal to every polynomial of degree $`< n`.
+* {forward (full := TauCeti.OrthogonalPolynomials.eq_monic_iff)}`eq_monic_iff`:
+  {forward_lean (ns := TauCeti.OrthogonalPolynomials.IsOrthogonalityMeasure)}`monic μ n` is the only
+  monic polynomial of degree $`n` with this property.
+* {forward (full := TauCeti.OrthogonalPolynomials.eval_monic_eq_zero_of_mem_support)}`eval_monic_eq_zero_of_mem_support`:
+  on a support of $`n` points,
+  {forward_lean (ns := TauCeti.OrthogonalPolynomials.IsOrthogonalityMeasure)}`monic μ n` vanishes on
+  the support.
+* {forward (full := TauCeti.OrthogonalPolynomials.isOrthogonalityMeasure_withDensity)}`isOrthogonalityMeasure_withDensity`:
+  a weight with positive integral and finite moments gives an orthogonality measure;
+  {forward (full := TauCeti.OrthogonalPolynomials.isOrthogonalityMeasure_volume_restrict_Icc)}`isOrthogonalityMeasure_volume_restrict_Icc`
+  is Lebesgue measure on a compact interval.
+* {forward (full := TauCeti.OrthogonalPolynomials.isOrthogonalityMeasure_sum_dirac)}`isOrthogonalityMeasure_sum_dirac`,
+  {forward (full := TauCeti.OrthogonalPolynomials.pairing_sum_dirac)}`pairing_sum_dirac`: positive
+  weights on an infinite set of points with finite moments give an orthogonality measure, whose
+  pairing is the weighted sum of the values.
+* {forward (full := TauCeti.OrthogonalPolynomials.isOrthogonalityMeasure_stieltjesFunction_measure_iff)}`isOrthogonalityMeasure_stieltjesFunction_measure_iff`:
+  the Stieltjes measure of a Stieltjes function is an orthogonality measure exactly when it has
+  finite moments and the function has infinitely many points of increase.
 
 ## References
 
-* G. E. Andrews, R. Askey, R. Roy, *Special Functions*, Cambridge University Press, 1999, §5.2.
-* T. S. Chihara, *An Introduction to Orthogonal Polynomials*, Gordon and Breach, 1978, Ch. I,
+* G. E. Andrews, R. Askey, R. Roy, _Special Functions_, Cambridge University Press, 1999, §5.2.
+* T. S. Chihara, _An Introduction to Orthogonal Polynomials_, Gordon and Breach, 1978, Ch. I,
   §§2–3.
-* W. Gautschi, *Orthogonal Polynomials: Computation and Approximation*, Oxford University Press,
+* W. Gautschi, _Orthogonal Polynomials: Computation and Approximation_, Oxford University Press,
   2004, §1.1.
-* M. E. H. Ismail, *Classical and Quantum Orthogonal Polynomials in One Variable*, Cambridge
+* M. E. H. Ismail, _Classical and Quantum Orthogonal Polynomials in One Variable_, Cambridge
   University Press, 2005, §2.1.
-* *NIST Digital Library of Mathematical Functions*, §§18.2(i)–(iii).
+* _NIST Digital Library of Mathematical Functions_, §§18.2(i)–(iii).
 -/
 
 public section
@@ -93,17 +116,18 @@ open MeasureTheory Polynomial
 
 namespace TauCeti.OrthogonalPolynomials
 
-/-- A measure on `ℝ` is an *orthogonality measure* if every monomial `x ↦ xⁿ` is integrable and its
-support is infinite. These are the measures whose pairing `⟨p, q⟩ = ∫ p q dμ` is a
-positive-definite inner product on `ℝ[X]` (`isOrthogonalityMeasure_iff_pairing_self_pos`). -/
+/-- A measure on $`\mathbb{R}` is an _orthogonality measure_ if every monomial $`x \mapsto x^n` is
+integrable and its support is infinite. These are the measures whose pairing
+$`\langle p, q\rangle = \int p q \, d\mu` is a positive-definite inner product on $`\mathbb{R}[X]`
+({forward}`isOrthogonalityMeasure_iff_pairing_self_pos`). -/
 structure IsOrthogonalityMeasure (μ : Measure ℝ) : Prop where
-  /-- Every moment of `μ` is finite. -/
+  /-- Every moment of {lean}`μ` is finite. -/
   integrable_pow : ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ
-  /-- The support of `μ` is infinite. -/
+  /-- The support of {lean}`μ` is infinite. -/
   support_infinite : μ.support.Infinite
 
-/-- The pairing `⟨p, q⟩ = ∫ p(x) q(x) dμ(x)` of two real polynomials with respect to a measure
-`μ` on `ℝ`. -/
+/-- The pairing $`\langle p, q\rangle = \int p(x) q(x) \, d\mu(x)` of two real polynomials with
+respect to a measure {lean}`μ` on $`\mathbb{R}`. -/
 noncomputable def pairing (μ : Measure ℝ) (p q : ℝ[X]) : ℝ :=
   ∫ x, p.eval x * q.eval x ∂μ
 
@@ -159,8 +183,8 @@ theorem pairing_neg_right (μ : Measure ℝ) (p q : ℝ[X]) :
     pairing μ p (-q) = -pairing μ p q := by
   rw [pairing_comm, pairing_neg_left, pairing_comm]
 
-/-- Multiplication by `x` is symmetric for the pairing: `⟨x p, q⟩ = ⟨p, x q⟩`, without a moment
-hypothesis. -/
+/-- Multiplication by $`x` is symmetric for the pairing:
+$`\langle x p, q\rangle = \langle p, x q\rangle`, without a moment hypothesis. -/
 theorem pairing_X_mul (μ : Measure ℝ) (p q : ℝ[X]) :
     pairing μ (X * p) q = pairing μ p (X * q) := by
   simp only [pairing_def, eval_mul, eval_X, mul_assoc, mul_left_comm]
@@ -171,13 +195,14 @@ theorem pairing_self_nonneg (μ : Measure ℝ) (q : ℝ[X]) : 0 ≤ pairing μ q
 variable (hint : ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ)
 include hint
 
-/-- With finite moments, the integrand `p(x) q(x)` of the pairing is integrable. -/
+/-- With finite moments, the integrand $`p(x) q(x)` of the pairing is integrable. -/
 theorem integrable_eval_mul_eval (p q : ℝ[X]) :
     Integrable (fun x => p.eval x * q.eval x) μ := by
   simpa only [eval_mul, id] using
     TauCeti.integrable_eval_of_forall_integrable_pow (g := id) hint (p * q)
 
-/-- With finite moments, every polynomial lies in `Lᵖ(μ)` for every finite exponent `p`. -/
+/-- With finite moments, every polynomial lies in $`L^p(\mu)` for every finite exponent {lean}`p`.
+-/
 theorem memLp_eval {p : ENNReal} (hp : p ≠ ⊤) (q : ℝ[X]) : MemLp (fun x => q.eval x) p μ :=
   TauCeti.memLp_eval_of_forall_integrable_pow (g := id) (fun x _ _ => norm_pow x _)
     hp hint q
@@ -224,7 +249,7 @@ theorem pairing_eq_zero_of_mem_span {ι : Type*} {f : ι → ℝ[X]} {s : Set ι
   | smul c t _ ht => rw [pairing_smul_right, ht, mul_zero]
 
 omit hint in
-/-- A polynomial vanishing on the support of `μ` pairs to zero with every polynomial. -/
+/-- A polynomial vanishing on the support of {lean}`μ` pairs to zero with every polynomial. -/
 theorem pairing_eq_zero_of_forall_mem_support (h : ∀ x ∈ μ.support, p.eval x = 0) (q : ℝ[X]) :
     pairing μ p q = 0 := by
   rw [pairing_def]
@@ -233,15 +258,16 @@ theorem pairing_eq_zero_of_forall_mem_support (h : ∀ x ∈ μ.support, p.eval 
   simp [h x hx]
 
 omit hint in
-/-- If the support of `μ` is finite, the nodal polynomial `∏_{y ∈ supp μ} (X - y)` vanishes on the
-support, so it pairs to zero with every polynomial. -/
+/-- If the support of {lean}`μ` is finite, the nodal polynomial
+$`\prod_{y \in \operatorname{supp} \mu} (X - y)` vanishes on the support, so it pairs to zero with
+every polynomial. -/
 theorem pairing_nodal_eq_zero (hfin : μ.support.Finite) (q : ℝ[X]) :
     pairing μ (Lagrange.nodal hfin.toFinset id) q = 0 :=
   pairing_eq_zero_of_forall_mem_support
     (fun _ hx => Lagrange.eval_nodal_at_node (v := id) (hfin.mem_toFinset.2 hx)) q
 
-/-- **Degeneracy of the pairing.** With finite moments, `⟨q, q⟩ = 0` exactly when `q` vanishes on
-the support of `μ`. -/
+/-- *Degeneracy of the pairing.* With finite moments, $`\langle q, q\rangle = 0` exactly when
+{lean}`q` vanishes on the support of {lean}`μ`. -/
 theorem pairing_self_eq_zero_iff : pairing μ q q = 0 ↔ ∀ x ∈ μ.support, q.eval x = 0 := by
   rw [pairing_def, integral_eq_zero_iff_of_nonneg (fun _ => mul_self_nonneg _)
     (integrable_eval_mul_eval hint q q),
@@ -249,8 +275,8 @@ theorem pairing_self_eq_zero_iff : pairing μ q q = 0 ↔ ∀ x ∈ μ.support, 
       continuous_zero]
   simp [Set.EqOn]
 
-/-- With finite moments, a polynomial `q` with `⟨q, q⟩ = 0` vanishes `μ`-almost everywhere, so
-`∫ f q dμ = 0` for every function `f`. -/
+/-- With finite moments, a polynomial {lean}`q` with $`\langle q, q\rangle = 0` vanishes
+{lean}`μ`-almost everywhere, so $`\int f q \, d\mu = 0` for every function {lean}`f`. -/
 theorem integral_mul_eval_eq_zero_of_pairing_self_eq_zero
     (h : pairing μ q q = 0) (f : ℝ → ℝ) :
     ∫ x, f x * q.eval x ∂μ = 0 := by
@@ -258,8 +284,8 @@ theorem integral_mul_eval_eq_zero_of_pairing_self_eq_zero
   filter_upwards [Measure.support_mem_ae] with x hx
   simp [(pairing_self_eq_zero_iff hint).1 h x hx]
 
-/-- **Positivity of the pairing.** For finite moments, `⟨q, q⟩ > 0` for every nonzero `q` whose
-degree is less than the number of points of the support of `μ`. -/
+/-- *Positivity of the pairing.* For finite moments, $`\langle q, q\rangle > 0` for every nonzero
+{lean}`q` whose degree is less than the number of points of the support of {lean}`μ`. -/
 theorem pairing_self_pos_of_natDegree_lt (hq : q ≠ 0)
     (hdeg : (q.natDegree : ℕ∞) < μ.support.encard) : 0 < pairing μ q q := by
   refine (pairing_self_nonneg μ q).lt_of_ne fun h => hdeg.not_ge ?_
@@ -280,7 +306,7 @@ namespace IsOrthogonalityMeasure
 variable (hμ : IsOrthogonalityMeasure μ)
 include hμ
 
-/-- An orthogonality measure is finite: its moment of order `0` is finite. -/
+/-- An orthogonality measure is finite: its moment of order $`0` is finite. -/
 theorem isFiniteMeasure : IsFiniteMeasure μ :=
   (integrable_const_iff_isFiniteMeasure one_ne_zero).1 (by simpa using hμ.integrable_pow 0)
 
@@ -294,8 +320,8 @@ theorem natCast_le_encard_support (n : ℕ) : (n : ℕ∞) ≤ μ.support.encard
 theorem integrable_eval (q : ℝ[X]) : Integrable (fun x => q.eval x) μ :=
   TauCeti.integrable_eval_of_forall_integrable_pow (g := id) hμ.integrable_pow q
 
-/-- Every polynomial lies in `Lᵖ` of an orthogonality measure, for every finite exponent `p`; in
-particular in `L²`. -/
+/-- Every polynomial lies in $`L^p` of an orthogonality measure, for every finite exponent
+{lean}`p`; in particular in $`L^2`. -/
 theorem memLp_eval {p : ENNReal} (hp : p ≠ ⊤) (q : ℝ[X]) : MemLp (fun x => q.eval x) p μ :=
   OrthogonalPolynomials.memLp_eval hμ.integrable_pow hp q
 
@@ -304,15 +330,15 @@ theorem integrable_eval_mul_eval (p q : ℝ[X]) :
     Integrable (fun x => p.eval x * q.eval x) μ :=
   OrthogonalPolynomials.integrable_eval_mul_eval hμ.integrable_pow p q
 
-/-- **Positive definiteness.** For an orthogonality measure, `⟨q, q⟩ > 0` for every nonzero
-polynomial `q`. -/
+/-- *Positive definiteness.* For an orthogonality measure, $`\langle q, q\rangle > 0` for every
+nonzero polynomial {lean}`q`. -/
 theorem pairing_self_pos (hq : q ≠ 0) : 0 < pairing μ q q :=
   pairing_self_pos_of_natDegree_lt hμ.integrable_pow hq (by simp [hμ.encard_support])
 
 end IsOrthogonalityMeasure
 
-/-- **Orthogonality measures as positive-definite moment functionals.** A measure with finite
-moments is an orthogonality measure iff its pairing is positive definite on `ℝ[X]`. -/
+/-- *Orthogonality measures as positive-definite moment functionals.* A measure with finite
+moments is an orthogonality measure iff its pairing is positive definite on $`\mathbb{R}[X]`. -/
 theorem isOrthogonalityMeasure_iff_pairing_self_pos :
     IsOrthogonalityMeasure μ ↔
       (∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ) ∧ ∀ q : ℝ[X], q ≠ 0 → 0 < pairing μ q q := by
@@ -320,7 +346,7 @@ theorem isOrthogonalityMeasure_iff_pairing_self_pos :
     fun ⟨hint, hpos⟩ => ⟨hint, fun hfin => ?_⟩⟩
   exact (hpos _ Lagrange.nodal_ne_zero).ne' (pairing_nodal_eq_zero hfin _)
 
-/-- The pairing of the measure `|r(x)| dμ(x)` is `∫ |r(x)| p(x) q(x) dμ(x)`. -/
+/-- The pairing of the measure $`|r(x)| \, d\mu(x)` is $`\int |r(x)| p(x) q(x) \, d\mu(x)`. -/
 theorem pairing_withDensity_abs_eval (μ : Measure ℝ) (r p q : ℝ[X]) :
     pairing (μ.withDensity fun x ↦ ENNReal.ofReal |r.eval x|) p q =
       ∫ x, |r.eval x| * (p.eval x * q.eval x) ∂μ := by
@@ -328,8 +354,8 @@ theorem pairing_withDensity_abs_eval (μ : Measure ℝ) (r p q : ℝ[X]) :
     r.continuous.abs.measurable.ennreal_ofReal (by simp)]
   simp only [ENNReal.toReal_ofReal (abs_nonneg _), smul_eq_mul]
 
-/-- For an orthogonality measure `μ` and a nonzero polynomial `r`, the measure `|r(x)| dμ(x)` is an
-orthogonality measure. -/
+/-- For an orthogonality measure {lean}`μ` and a nonzero polynomial {lean}`r`, the measure
+$`|r(x)| \, d\mu(x)` is an orthogonality measure. -/
 theorem IsOrthogonalityMeasure.withDensity_abs_eval (hμ : IsOrthogonalityMeasure μ) {r : ℝ[X]}
     (hr : r ≠ 0) :
     IsOrthogonalityMeasure (μ.withDensity fun x ↦ ENNReal.ofReal |r.eval x|) := by
@@ -356,13 +382,14 @@ theorem IsOrthogonalityMeasure.withDensity_abs_eval (hμ : IsOrthogonalityMeasur
 
 /-! ## The monic orthogonal polynomials -/
 
-/-- The `n`-th *monic orthogonal polynomial* of `μ`, obtained by Gram–Schmidt from the monomials:
-`monic μ n = Xⁿ - ∑_{k<n} (⟨Xⁿ, monic μ k⟩ / ⟨monic μ k, monic μ k⟩) • monic μ k`.
+/-- The {lean}`n`-th _monic orthogonal polynomial_ of {lean}`μ`, obtained by Gram–Schmidt from the
+monomials:
+$`\operatorname{monic}(\mu, n) = X^n - \sum_{k<n} \frac{\langle X^n, \operatorname{monic}(\mu, k)\rangle}{\langle \operatorname{monic}(\mu, k), \operatorname{monic}(\mu, k)\rangle} \cdot \operatorname{monic}(\mu, k)`.
 
-It is monic of degree `n` for every measure (`monic_monic`, `natDegree_monic`). When `μ` has finite
-moments, it is orthogonal to every polynomial of lower degree (`pairing_monic_eq_zero`); when
-moreover the support has at least `n` points, it is the only monic polynomial of degree `n` that
-is (`eq_monic_iff`). -/
+It is monic of degree {lean}`n` for every measure ({forward}`monic_monic`,
+{forward}`natDegree_monic`). When {lean}`μ` has finite moments, it is orthogonal to every polynomial
+of lower degree ({forward}`pairing_monic_eq_zero`); when moreover the support has at least {lean}`n`
+points, it is the only monic polynomial of degree {lean}`n` that is ({forward}`eq_monic_iff`). -/
 noncomputable def monic (μ : Measure ℝ) (n : ℕ) : ℝ[X] :=
   X ^ n - ∑ k : Fin n,
     (pairing μ (X ^ n) (monic μ k) / pairing μ (monic μ k) (monic μ k)) • monic μ k
@@ -373,8 +400,8 @@ theorem monic_def (μ : Measure ℝ) (n : ℕ) :
       (pairing μ (X ^ n) (monic μ k) / pairing μ (monic μ k) (monic μ k)) • monic μ k := by
   rw [monic]
 
-/-- The Gram–Schmidt recursion read backwards: `Xⁿ` is `monic μ n` plus a combination of the
-`monic μ k` with `k < n`. -/
+/-- The Gram–Schmidt recursion read backwards: $`X^n` is {lean}`monic μ n` plus a combination of the
+{forward_lean}`monic μ k` with $`k < n`. -/
 theorem X_pow_eq_monic_add_sum (μ : Measure ℝ) (n : ℕ) :
     X ^ n = monic μ n + ∑ k : Fin n,
       (pairing μ (X ^ n) (monic μ k) / pairing μ (monic μ k) (monic μ k)) • monic μ k := by
@@ -385,12 +412,14 @@ theorem monic_zero (μ : Measure ℝ) : monic μ 0 = 1 := by
   rw [monic_def]
   simp
 
-/-- The first monic orthogonal polynomial is `X` minus the mean `∫ x dμ / μ(ℝ)` of `μ`. -/
+/-- The first monic orthogonal polynomial is {name}`X` minus the mean
+$`\int x \, d\mu / \mu(\mathbb{R})` of {lean}`μ`.
+-/
 theorem monic_one (μ : Measure ℝ) : monic μ 1 = X - C ((∫ x, x ∂μ) / μ.real Set.univ) := by
   rw [monic_def]
   simp [pairing_def, smul_eq_C_mul]
 
-/-- `monic μ n` is monic of degree `n`. -/
+/-- {lean}`monic μ n` is monic of degree {lean}`n`. -/
 private theorem monic_monic_and_natDegree (μ : Measure ℝ) (n : ℕ) :
     (monic μ n).Monic ∧ (monic μ n).natDegree = n := by
   induction n using Nat.strong_induction_on with
@@ -405,7 +434,7 @@ private theorem monic_monic_and_natDegree (μ : Measure ℝ) (n : ℕ) :
     exact ⟨(monic_X_pow n).sub_of_left hlt, by
       rw [natDegree_eq_of_degree_eq (degree_sub_eq_left_of_degree_lt hlt), natDegree_X_pow]⟩
 
-/-- `monic μ n` is monic, for every measure `μ`. -/
+/-- {lean}`monic μ n` is monic, for every measure {lean}`μ`. -/
 @[simp]
 theorem monic_monic (μ : Measure ℝ) (n : ℕ) : (monic μ n).Monic :=
   (monic_monic_and_natDegree μ n).1
@@ -426,14 +455,16 @@ section Orthogonality
 variable (hint : ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ)
 include hint
 
-/-- The squared norm `⟨monic μ k, monic μ k⟩` is positive while `k` is less than the number of
-points of the support. -/
+/-- The squared norm $`\langle\operatorname{monic}(\mu, k), \operatorname{monic}(\mu, k)\rangle` is
+positive while {lean}`k` is less than the number of points of the support. -/
 theorem pairing_monic_self_pos {k : ℕ} (hk : (k : ℕ∞) < μ.support.encard) :
     0 < pairing μ (monic μ k) (monic μ k) :=
   pairing_self_pos_of_natDegree_lt hint (monic_ne_zero μ k) (by rwa [natDegree_monic])
 
-/-- The monic orthogonal polynomials are pairwise orthogonal: `⟨monic μ n, monic μ m⟩ = 0` for
-`m < n`. (If `⟨monic μ m, monic μ m⟩ = 0`, then `monic μ m` vanishes on the support.) -/
+/-- The monic orthogonal polynomials are pairwise orthogonal:
+$`\langle\operatorname{monic}(\mu, n), \operatorname{monic}(\mu, m)\rangle = 0` for $`m < n`. (If
+$`\langle\operatorname{monic}(\mu, m), \operatorname{monic}(\mu, m)\rangle = 0`, then
+{lean}`monic μ m` vanishes on the support.) -/
 theorem pairing_monic_monic_eq_zero {m n : ℕ} (hmn : m < n) :
     pairing μ (monic μ n) (monic μ m) = 0 := by
   induction n using Nat.strong_induction_on generalizing m with
@@ -455,7 +486,7 @@ theorem pairing_monic_monic_eq_zero {m n : ℕ} (hmn : m < n) :
         (fun h => absurd (Finset.mem_univ _) h),
       pairing_smul_left, div_mul_cancel₀ _ hpos.ne', sub_self]
 
-/-- `monic μ n` is orthogonal to the monomials `Xʲ` with `j < n`. -/
+/-- {lean}`monic μ n` is orthogonal to the monomials $`X^j` with $`j < n`. -/
 theorem pairing_monic_X_pow_eq_zero {j n : ℕ} (hjn : j < n) :
     pairing μ (monic μ n) (X ^ j) = 0 := by
   rw [X_pow_eq_monic_add_sum μ j, pairing_add_right hint, pairing_sum_right hint,
@@ -463,16 +494,16 @@ theorem pairing_monic_X_pow_eq_zero {j n : ℕ} (hjn : j < n) :
   refine Finset.sum_eq_zero fun k _ => ?_
   rw [pairing_smul_right, pairing_monic_monic_eq_zero hint (k.isLt.trans hjn), mul_zero]
 
-/-- **Orthogonality.** `monic μ n` is orthogonal to every polynomial of degree less than `n`, as
-long as `μ` has finite moments. -/
+/-- *Orthogonality.* {lean}`monic μ n` is orthogonal to every polynomial of degree less than
+{lean}`n`, as long as {lean}`μ` has finite moments. -/
 theorem pairing_monic_eq_zero {n : ℕ} (hq : q.natDegree < n) : pairing μ (monic μ n) q = 0 := by
   rw [q.as_sum_range_C_mul_X_pow, pairing_sum_right hint]
   refine Finset.sum_eq_zero fun i hi => ?_
   rw [pairing_C_mul_right,
     pairing_monic_X_pow_eq_zero hint ((Finset.mem_range_succ_iff.1 hi).trans_lt hq), mul_zero]
 
-/-- **Uniqueness.** If the support of `μ` has at least `n` points, then a monic polynomial of
-degree `n` orthogonal to every polynomial of lower degree is `monic μ n`. -/
+/-- *Uniqueness.* If the support of {lean}`μ` has at least {lean}`n` points, then a monic polynomial
+of degree {lean}`n` orthogonal to every polynomial of lower degree is {lean}`monic μ n`. -/
 theorem eq_monic {n : ℕ} (hn : (n : ℕ∞) ≤ μ.support.encard) (hp : p.Monic)
     (hdeg : p.natDegree = n) (horth : ∀ q : ℝ[X], q.natDegree < n → pairing μ p q = 0) :
     p = monic μ n := by
@@ -487,9 +518,9 @@ theorem eq_monic {n : ℕ} (hn : (n : ℕ∞) ≤ μ.support.encard) (hp : p.Mon
   rw [pairing_sub_left hint, horth _ hlt, pairing_monic_eq_zero hint hlt, sub_zero] at hpos
   exact hpos.ne rfl
 
-/-- **Characterization of the monic orthogonal polynomials.** If `μ` has finite moments and its
-support has at least `n` points, then `monic μ n` is the unique monic polynomial of degree `n`
-orthogonal to every polynomial of lower degree. -/
+/-- *Characterization of the monic orthogonal polynomials.* If {lean}`μ` has finite moments and its
+support has at least {lean}`n` points, then {lean}`monic μ n` is the unique monic polynomial of
+degree {lean}`n` orthogonal to every polynomial of lower degree. -/
 theorem eq_monic_iff {n : ℕ} (hn : (n : ℕ∞) ≤ μ.support.encard) :
     p = monic μ n ↔
       p.Monic ∧ p.natDegree = n ∧ ∀ q : ℝ[X], q.natDegree < n → pairing μ p q = 0 := by
@@ -497,8 +528,8 @@ theorem eq_monic_iff {n : ℕ} (hn : (n : ℕ∞) ≤ μ.support.encard) :
   rintro rfl
   exact ⟨monic_monic μ n, natDegree_monic μ n, fun q hq => pairing_monic_eq_zero hint hq⟩
 
-/-- **The last polynomial of a finite system.** If the support of `μ` has exactly `n` points,
-then `monic μ n` vanishes on the support. -/
+/-- *The last polynomial of a finite system.* If the support of {lean}`μ` has exactly {lean}`n`
+points, then {lean}`monic μ n` vanishes on the support. -/
 theorem eval_monic_eq_zero_of_mem_support {n : ℕ} (hn : μ.support.encard = n) {x : ℝ}
     (hx : x ∈ μ.support) : (monic μ n).eval x = 0 := by
   -- `monic μ n` is the product of the `X - y` over the support points `y`, by uniqueness
@@ -513,9 +544,10 @@ end Orthogonality
 
 /-! ## Examples of orthogonality measures -/
 
-/-- **Weights.** A weight `w` on a set `s` with `0 < ∫_s w` and every moment `∫_s |x|ⁿ w(x) dx`
-finite gives an orthogonality measure `w(x) dx` on `s`. The weight need not be nonnegative: the
-measure has density `max(w, 0)`, which inherits both conditions from `w`. -/
+/-- *Weights.* A weight {lean}`w` on a set {lean}`s` with $`0 < \int_s w` and every moment
+$`\int_s |x|^n w(x) \, dx` finite gives an orthogonality measure $`w(x) \, dx` on {lean}`s`. The
+weight need not be nonnegative: the measure has density $`\max(w, 0)`, which inherits both
+conditions from {lean}`w`. -/
 theorem isOrthogonalityMeasure_withDensity {s : Set ℝ} {w : ℝ → ℝ} (hpos : 0 < ∫ x in s, w x)
     (hmom : ∀ n : ℕ, IntegrableOn (fun x => |x| ^ n * w x) s) :
     IsOrthogonalityMeasure ((volume.restrict s).withDensity fun x => ENNReal.ofReal (w x)) := by
@@ -544,7 +576,7 @@ theorem isOrthogonalityMeasure_withDensity {s : Set ℝ} {w : ℝ → ℝ} (hpos
     exact hpos.not_ge (integral_nonpos_of_ae (h0.mono fun x hx => by simpa using hx))
 
 /-- Lebesgue measure on a nondegenerate compact interval, the orthogonality measure of the Legendre
-polynomials on `[-1, 1]`, is an orthogonality measure. -/
+polynomials on $`[-1, 1]`, is an orthogonality measure. -/
 theorem isOrthogonalityMeasure_volume_restrict_Icc {a b : ℝ} (hab : a < b) :
     IsOrthogonalityMeasure (volume.restrict (Set.Icc a b)) := by
   simpa using isOrthogonalityMeasure_withDensity (s := Set.Icc a b) (w := fun _ => 1)
@@ -555,8 +587,9 @@ section Discrete
 open Set
 open scoped ENNReal NNReal
 
-/-- Positive weights `w x` at the points `x` of an infinite set `X` with finite moments
-`Σ_x |x|ⁿ w x < ∞` give an orthogonality measure `Σ_{x ∈ X} w x δ_x` (DLMF 18.2.2, 18.2.4). -/
+/-- Positive weights $`w(x)` at the points $`x` of an infinite set {name}`X` with finite moments
+$`\sum_x |x|^n w(x) < \infty` give an orthogonality measure $`\Sigma_{x \in X} w x \delta_x` (DLMF
+18.2.2, 18.2.4). -/
 theorem isOrthogonalityMeasure_sum_dirac {X : Set ℝ} (hX : X.Infinite) (w : ℝ → ℝ≥0)
     (hw : ∀ x ∈ X, 0 < w x) (hmom : ∀ n : ℕ, Summable fun x : X => |(x : ℝ)| ^ n * w x) :
     IsOrthogonalityMeasure (Measure.sum fun x : X => (w x : ℝ≥0∞) • Measure.dirac (x : ℝ)) := by
@@ -568,9 +601,9 @@ theorem isOrthogonalityMeasure_sum_dirac {X : Set ℝ} (hX : X.Infinite) (w : �
     exact Measure.mem_support_sum_smul_dirac (fun y : X => (y : ℝ))
       (c := fun y : X => (w y : ℝ≥0∞)) (i := ⟨x, hx⟩) (by simpa using (hw x hx).ne')
 
-/-- The pairing of a weighted sum of Dirac masses at the points of a set `S` is the weighted sum
-`Σ_{x ∈ S} w x p(x) q(x)` of the values (DLMF 18.2.2). Both sides are `0` when the sum does not
-converge absolutely. -/
+/-- The pairing of a weighted sum of Dirac masses at the points of a set {lean}`S` is the weighted
+sum $`\Sigma_{x \in S} w x p(x) q(x)` of the values (DLMF 18.2.2). Both sides are $`0` when the sum
+does not converge absolutely. -/
 theorem pairing_sum_dirac (S : Set ℝ) (w : ℝ → ℝ≥0) (p q : ℝ[X]) :
     pairing (Measure.sum fun x : S => (w x : ℝ≥0∞) • Measure.dirac (x : ℝ)) p q =
       ∑' x : S, w x * (p.eval (x : ℝ) * q.eval (x : ℝ)) := by
@@ -587,9 +620,10 @@ theorem pairing_sum_dirac (S : Set ℝ) (w : ℝ → ℝ≥0) (p q : ℝ[X]) :
 
 end Discrete
 
-/-- The Stieltjes measure of a Stieltjes function `α` is an orthogonality measure exactly when it
-has finite moments and `α` has infinitely many points of increase, the points `x` with
-`α a < α b` whenever `a < x < b` (Andrews–Askey–Roy, §5.2, p. 244; DLMF 18.2.4_5). -/
+/-- The Stieltjes measure of a Stieltjes function {lean}`α` is an orthogonality measure exactly
+when it has finite moments and {lean}`α` has infinitely many points of increase, the points
+{given}`x : ℝ` with
+$`\alpha(a) < \alpha(b)` whenever $`a < x < b` (Andrews–Askey–Roy, §5.2, p. 244; DLMF 18.2.4\_5). -/
 theorem isOrthogonalityMeasure_stieltjesFunction_measure_iff (α : StieltjesFunction ℝ) :
     IsOrthogonalityMeasure α.measure ↔
       (∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) α.measure) ∧

@@ -6,26 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.EnergyForm.Linearity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of pointwise PDE energy integrands in the coefficients
 
-The finite-dimensional weak-form integrand
-`energyIntegrand A b c` is linear in the principal, drift, and mass coefficients.  This file
-bundles that linearity as continuous linear maps from coefficient spaces to spaces of
-continuous bilinear maps.
+The finite-dimensional weak-form integrand $`\operatorname{energyIntegrand}(A, b, c)` is linear in
+the principal, drift, and mass coefficients. This file bundles that linearity as continuous linear
+maps from coefficient spaces to spaces of continuous bilinear maps.
 
-The weak energy form is defined by integrating `x ↦ energyIntegrand (a x) (b x) (c x)` over a
-domain.  With these maps, continuous coefficient fields and continuous perturbation families give
-continuous integrand families without unfolding the jet form.
+The weak energy form is defined by integrating
+$`x \mapsto \operatorname{energyIntegrand}(a(x), b(x), c(x))` over a domain. With these maps,
+continuous coefficient fields and continuous perturbation families give continuous integrand
+families without unfolding the jet form.
 
 ## Main declarations
 
-* `TauCeti.PDE.energyIntegrandLinear`: the full coefficient triple-to-integrand map as a
+* {forward}`TauCeti.PDE.energyIntegrandLinear`: the full coefficient triple-to-integrand map as a
   continuous linear map.
-* `TauCeti.PDE.continuous_energyIntegrand`: continuity of the unbundled full integrand map.
-* `Continuous.energyIntegrand` and `ContinuousOn.energyIntegrand`: composition lemmas for
-  coefficient fields.
+* {forward}`TauCeti.PDE.continuous_energyIntegrand`: continuity of the unbundled full integrand map.
+* {forward}`Continuous.energyIntegrand` and {forward}`ContinuousOn.energyIntegrand`: composition
+  lemmas for coefficient fields.
 -/
 
 public section
@@ -59,7 +62,8 @@ noncomputable def energyIntegrandLinear : (Matrix n n ℝ × EuclideanSpace ℝ 
         intro V
         exact energyIntegrand_smul_apply A b c r U V }
 
-/-- Applying `energyIntegrandLinear` recovers `energyIntegrand` for the coefficient triple. -/
+/-- Applying {name}`energyIntegrandLinear` recovers {name}`energyIntegrand` for the coefficient
+triple. -/
 @[simp]
 lemma energyIntegrandLinear_apply (A : Matrix n n ℝ) (b : EuclideanSpace ℝ n) (c : ℝ) :
     energyIntegrandLinear (n := n) (A, b, c) = energyIntegrand A b c :=

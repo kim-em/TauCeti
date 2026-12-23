@@ -26,132 +26,142 @@ import TauCeti.Analysis.Normed.Operator.Holder
 import TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables.Bounds
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.Topology.Algebra.Module.Determinant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Change of variables in divergence-form equations
 
-Let `Φ` map an open set `U ⊆ ℝⁿ` injectively onto an open set `V`, with derivative `DΦ(x)` of
-Jacobian matrix `M(x)` and Jacobian determinant `J(x) = |det DΦ(x)|`. A weak solution
-`u ∈ H¹(V)` of the divergence-form equation
+Let $`\Phi` map an open set $`U \subseteq \mathbb{R}^n` injectively onto an open set $`V`, with
+derivative $`D\Phi(x)` of Jacobian matrix $`M(x)` and Jacobian determinant
+$`J(x) = |\det D\Phi(x)|`. A weak solution $`u \in H^1(V)` of the divergence-form equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f` in `V`
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = f` in $`V`
 
-becomes, after the change of variables `u' = u ∘ Φ`, a weak solution of an equation of the same
-form in `U`,
+becomes, after the change of variables $`u' = u \circ \Phi`, a weak solution of an equation of the
+same form in $`U`,
 
-`-∂ᵢ(a'ⁱʲ ∂ⱼu') + b'ⁱ ∂ᵢu' + c' u' = f'` in `U`,
+$`-\partial_i(a'^{ij} \partial_j u') + b'^i \partial_i u' + c' u' = f'` in $`U`,
 
 with the pulled-back coefficients
 
-* `a'(x) = J(x) M(x)⁻¹ a(Φ x) M(x)⁻ᵀ` (`TauCeti.PDE.pullbackPrincipal`),
-* `b'(x) = J(x) M(x)⁻¹ b(Φ x)` (`TauCeti.PDE.pullbackDrift`),
-* `c'(x) = J(x) c(Φ x)` and `f'(x) = J(x) f(Φ x)` (`TauCeti.PDE.pullbackDensity`).
+* $`a'(x) = J(x) M(x)^{-1} a(\Phi x) M(x)^{-T}` ({forward}`TauCeti.PDE.pullbackPrincipal`),
+* $`b'(x) = J(x) M(x)^{-1} b(\Phi x)` ({forward}`TauCeti.PDE.pullbackDrift`),
+* $`c'(x) = J(x) c(\Phi x)` and $`f'(x) = J(x) f(\Phi x)` ({forward}`TauCeti.PDE.pullbackDensity`).
 
-The zeroth-order coefficient and the right-hand side transform as densities, because the
-volume element changes by the factor `J`. The transformed principal coefficient is again
-uniformly elliptic and bounded when `DΦ` and its inverse are bounded and `J` is bounded below
-(`TauCeti.PDE.UniformlyEllipticOn.pullbackPrincipal`), and it is `r`-Hölder when `a` is, `Φ` is
-Lipschitz and the inverse of `DΦ` and the Jacobian are `r`-Hölder, with an explicit constant
-(`TauCeti.PDE.holderOnWith_matrixBilinearForm_pullbackPrincipal`); for `r = 1` this is
-Lipschitz continuity. The transformed drift is `r`-Hölder under the same conditions
-(`TauCeti.PDE.holderOnWith_pullbackDrift`). If moreover `Φ` has an inverse change of
-variables, the transformed drift, zeroth-order coefficient and right-hand side stay in `Lᵖ`
-(`TauCeti.PDE.memLp_pullbackDrift`, `TauCeti.PDE.memLp_pullbackDensity`); with `p = ∞`, bounded
-lower-order coefficients stay bounded.
+The zeroth-order coefficient and the right-hand side transform as densities, because the volume
+element changes by the factor $`J`. The transformed principal coefficient is again uniformly
+elliptic and bounded when $`D\Phi` and its inverse are bounded and $`J` is bounded below
+({forward}`TauCeti.PDE.UniformlyEllipticOn.pullbackPrincipal`), and it is $`r`-Hölder when $`a` is,
+$`\Phi` is Lipschitz and the inverse of $`D\Phi` and the Jacobian are $`r`-Hölder, with an explicit
+constant ({forward}`TauCeti.PDE.holderOnWith_matrixBilinearForm_pullbackPrincipal`); for $`r = 1`
+this is Lipschitz continuity. The transformed drift is $`r`-Hölder under the same conditions
+({forward}`TauCeti.PDE.holderOnWith_pullbackDrift`). If moreover $`\Phi` has an inverse change of
+variables, the transformed drift, zeroth-order coefficient and right-hand side stay in $`L^p`
+({forward}`TauCeti.PDE.memLp_pullbackDrift`, {forward}`TauCeti.PDE.memLp_pullbackDensity`); with
+$`p = \infty`, bounded lower-order coefficients stay bounded.
 
-A right-hand side in divergence form `-∂ᵢGⁱ` transforms like the drift: the vector field `G`
-becomes `G'(x) = J(x) M(x)⁻¹ G(Φ x)`
-(`TauCeti.PDE.setIntegral_inner_pullbackDrift_gradient_compL`). So the class of equations with
-Hölder principal coefficients and Hölder divergence data, the setting of the Schauder estimates
+A right-hand side in divergence form $`-\partial_i G^i` transforms like the drift: the vector field
+$`G` becomes $`G'(x) = J(x) M(x)^{-1} G(\Phi x)`
+({forward}`TauCeti.PDE.setIntegral_inner_pullbackDrift_gradient_compL`). So the class of equations
+with Hölder principal coefficients and Hölder divergence data, the setting of the Schauder estimates
 for divergence-form equations, is preserved by changes of variables whose derivatives are Hölder,
-such as the flattening of a `C^{1,α}` boundary.
+such as the flattening of a $`C^{1,\alpha}` boundary.
 
-This is the change of variables that flattens the boundary of a domain: if `Φ` maps a piece of a
-half-space onto a neighbourhood of a boundary point of `Ω`, a weak solution in `Ω` becomes a weak
-solution near a flat boundary portion, where regularity up to the boundary can be proved by
-difference quotients in the tangential directions.
+This is the change of variables that flattens the boundary of a domain: if $`\Phi` maps a piece of a
+half-space onto a neighbourhood of a boundary point of $`\Omega`, a weak solution in $`\Omega`
+becomes a weak solution near a flat boundary portion, where regularity up to the boundary can be
+proved by difference quotients in the tangential directions.
 
 ## The argument
 
-The chain rule for weak gradients (`TauCeti.W1p.gradient_compL_ae`) gives
-`∇u'(x) = DΦ(x)* ∇u(Φ x)`, so `∇u(Φ x) = M(x)⁻ᵀ ∇u'(x)` wherever `DΦ(x)` is invertible. Hence
-`⟪a(Φ x) ∇u(Φ x), ∇w(Φ x)⟫ J(x) = ⟪a'(x) ∇u'(x), ∇w'(x)⟫`, and similarly for the lower-order terms
-(`TauCeti.PDE.energyIntegrand_pullback`). The change of variables formula for integrals
-(`MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul`) turns the energy form on `V`
-into the transformed energy form on `U` (`TauCeti.PDE.energyFormH1_compL`). If `Ψ` is an inverse
-change of variables, precomposition with `Ψ` maps `H¹₀(U)` into `H¹₀(V)` and is inverse to
-precomposition with `Φ`, so every test function on `U` comes from one on `V`, and the weak
-formulation transfers (`TauCeti.PDE.energyFormH1_compL_eq_setIntegral`).
+The chain rule for weak gradients ({name}`TauCeti.W1p.gradient_compL_ae`) gives
+$`\nabla u'(x) = D\Phi(x)^* \nabla u(\Phi x)`, so $`\nabla u(\Phi x) = M(x)^{-T} \nabla u'(x)`
+wherever $`D\Phi(x)` is invertible. Hence
+$`\langle a(\Phi x) \nabla u(\Phi x), \nabla w(\Phi x)\rangle J(x) = \langle a'(x) \nabla u'(x), \nabla w'(x)\rangle`,
+and similarly for the lower-order terms ({forward}`TauCeti.PDE.energyIntegrand_pullback`). The
+change of variables formula for integrals
+({name}`MeasureTheory.integral_image_eq_integral_abs_det_fderiv_smul`) turns the energy form on $`V`
+into the transformed energy form on $`U` ({forward}`TauCeti.PDE.energyFormH1_compL`). If $`\Psi` is
+an inverse change of variables, precomposition with $`\Psi` maps $`H^1_0(U)` into $`H^1_0(V)` and is
+inverse to precomposition with $`\Phi`, so every test function on $`U` comes from one on $`V`, and
+the weak formulation transfers ({forward}`TauCeti.PDE.energyFormH1_compL_eq_setIntegral`).
 
 ## Main declarations
 
-* `TauCeti.PDE.pullbackPrincipal`, `TauCeti.PDE.pullbackDrift`, `TauCeti.PDE.pullbackDensity`:
-  the transformed coefficients.
-* `TauCeti.PDE.energyFormH1_compL`: the energy form is invariant under the change of variables.
-* `TauCeti.PDE.energyFormH1_compL_eq_setIntegral_add_setIntegral_inner`: weak solutions with a
-  right-hand side `f - ∂ᵢGⁱ` are carried to weak solutions.
-* `TauCeti.PDE.energyFormH1_compL_eq_setIntegral`: its case `G = 0`.
-* `TauCeti.PDE.UniformlyEllipticOn.pullbackPrincipal`: uniform ellipticity and boundedness are
-  preserved, with explicit constants.
-* `TauCeti.PDE.matrixBilinearForm_pullbackPrincipal_eq_bilinearComp`: the bilinear form of the
-  transformed principal coefficient, written with a left inverse `T` of `DΦ`, and
-  `TauCeti.PDE.pullbackPrincipal_apply_apply_of_comp_eq_id`: its entries in the same terms.
-* `TauCeti.PDE.matrixBilinearForm_pullbackPrincipal_of_fderiv_eq_transvectionL`: the same when
-  `DΦ(x)` is a transvection `y ↦ y + ⟪ν, y⟫ s` with `⟪ν, s⟫ = 0`.
-* `TauCeti.PDE.matrixBilinearForm_pullbackPrincipal_reflection_of_fderiv_eq`: a constant
+* {forward}`TauCeti.PDE.pullbackPrincipal`, {forward}`TauCeti.PDE.pullbackDrift`,
+  {forward}`TauCeti.PDE.pullbackDensity`: the transformed coefficients.
+* {forward}`TauCeti.PDE.energyFormH1_compL`: the energy form is invariant under the change of
+  variables.
+* {forward}`TauCeti.PDE.energyFormH1_compL_eq_setIntegral_add_setIntegral_inner`: weak solutions
+  with a right-hand side $`f - \partial_i G^i` are carried to weak solutions.
+* {forward}`TauCeti.PDE.energyFormH1_compL_eq_setIntegral`: its case $`G = 0`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.pullbackPrincipal`: uniform ellipticity and boundedness
+  are preserved, with explicit constants.
+* {forward}`TauCeti.PDE.matrixBilinearForm_pullbackPrincipal_eq_bilinearComp`: the bilinear form of
+  the transformed principal coefficient, written with a left inverse $`T` of $`D\Phi`, and
+  {forward}`TauCeti.PDE.pullbackPrincipal_apply_apply_of_comp_eq_id`: its entries in the same terms.
+* {forward}`TauCeti.PDE.matrixBilinearForm_pullbackPrincipal_of_fderiv_eq_transvectionL`: the same
+  when $`D\Phi(x)` is a transvection $`y \mapsto y + \langle \nu, y\rangle s` with
+  $`\langle \nu, s\rangle = 0`.
+* {forward}`TauCeti.PDE.matrixBilinearForm_pullbackPrincipal_reflection_of_fderiv_eq`: a constant
   symmetric matrix pulled back by a map whose derivative is the conormal shear
-  (`TauCeti.PDE.conormalShearVector`) is invariant under the reflection in `ν⊥`.
-* `TauCeti.PDE.holderOnWith_matrixBilinearForm_pullbackPrincipal`: Hölder principal
+  ({name}`TauCeti.PDE.conormalShearVector`) is invariant under the reflection in $`\nu\bot`.
+* {forward}`TauCeti.PDE.holderOnWith_matrixBilinearForm_pullbackPrincipal`: Hölder principal
   coefficients stay Hölder, with the same exponent and an explicit constant; in particular
   Lipschitz ones stay Lipschitz.
-* `TauCeti.PDE.holderOnWith_pullbackDrift`: Hölder drifts and divergence data stay Hölder, with an
-  explicit constant.
-* `TauCeti.PDE.setIntegral_inner_pullbackDrift_gradient_compL`: the divergence-datum integral is
-  invariant under the change of variables.
-* `TauCeti.PDE.memLp_pullbackDensity`, `TauCeti.PDE.memLp_pullbackDrift`: the transformed
-  zeroth-order coefficient, right-hand side and drift stay in `Lᵖ`.
-* `TauCeti.PDE.exists_forall_energyFormH1_w1pCompL_restrictL_eq_and_norm_le`: along a chart with
-  Jacobian one, a weak solution pulls back to a weak solution whose datum is no larger in `L²`.
-* `TauCeti.PDE.exists_uniformlyEllipticOn_and_holderOnWith_pullbackPrincipal`: for mutually
+* {forward}`TauCeti.PDE.holderOnWith_pullbackDrift`: Hölder drifts and divergence data stay Hölder,
+  with an explicit constant.
+* {forward}`TauCeti.PDE.setIntegral_inner_pullbackDrift_gradient_compL`: the divergence-datum
+  integral is invariant under the change of variables.
+* {forward}`TauCeti.PDE.memLp_pullbackDensity`, {forward}`TauCeti.PDE.memLp_pullbackDrift`: the
+  transformed zeroth-order coefficient, right-hand side and drift stay in $`L^p`.
+* {forward}`TauCeti.PDE.exists_forall_energyFormH1_w1pCompL_restrictL_eq_and_norm_le`: along a chart
+  with Jacobian one, a weak solution pulls back to a weak solution whose datum is no larger in
+  $`L^2`.
+* {forward}`TauCeti.PDE.exists_uniformlyEllipticOn_and_holderOnWith_pullbackPrincipal`: for mutually
   inverse changes of variables of order one with Jacobian determinants at least one in absolute
-  value, a uniformly elliptic `r`-Hölder principal coefficient stays so where `x ↦ DΨ(Φ x)` is
-  `r`-Hölder, with new constants that depend on the old ones and on the chart but not on the
+  value, a uniformly elliptic $`r`-Hölder principal coefficient stays so where
+  $`x \mapsto D\Psi(\Phi x)` is $`r`-Hölder, with new constants that depend on the old ones and on
+  the chart but not on the coefficient.
+* {forward}`TauCeti.PDE.exists_uniformlyEllipticOn_and_lipschitzOnWith_pullbackPrincipal`: for
+  mutually inverse changes of variables of order one with Jacobian determinants at least one in
+  absolute value, the inverse having a locally Lipschitz derivative, a uniformly elliptic Lipschitz
+  principal coefficient stays so on compact convex pieces, again with constants independent of the
   coefficient.
-* `TauCeti.PDE.exists_uniformlyEllipticOn_and_lipschitzOnWith_pullbackPrincipal`: for mutually
-  inverse changes of variables of order one with Jacobian determinants at least one in absolute
-  value, the inverse having a locally Lipschitz derivative, a uniformly elliptic Lipschitz
-  principal coefficient stays so on compact convex pieces, again with constants independent of
-  the coefficient.
-* `TauCeti.PDE.exists_uniformlyEllipticOn_pullbackPrincipal`: for mutually inverse changes of
-  variables of order one with Jacobian determinants at least one in absolute value, a uniformly
+* {forward}`TauCeti.PDE.exists_uniformlyEllipticOn_pullbackPrincipal`: for mutually inverse changes
+  of variables of order one with Jacobian determinants at least one in absolute value, a uniformly
   elliptic principal coefficient stays uniformly elliptic, with constants independent of the
   coefficient.
-* `TauCeti.PDE.contDiffOn_pullbackPrincipal_apply`: for such changes of variables, the entries of
-  the transformed principal coefficient are `Cⁿ` where `Φ` is `Cⁿ`, `Ψ` is `Cⁿ⁺¹` and the entries
-  of `a` are `Cⁿ`.
-* `TauCeti.PDE.exists_forall_energyFormH1_compL_restrictL_eq`: a weak solution, restricted to an
-  open subset and carried by a change of variables with an inverse, solves the transformed
+* {forward}`TauCeti.PDE.contDiffOn_pullbackPrincipal_apply`: for such changes of variables, the
+  entries of the transformed principal coefficient are $`C^n` where $`\Phi` is $`C^n`, $`\Psi` is
+  $`C^{n+1}` and the entries of $`a` are $`C^n`.
+* {forward}`TauCeti.PDE.exists_forall_energyFormH1_compL_restrictL_eq`: a weak solution, restricted
+  to an open subset and carried by a change of variables with an inverse, solves the transformed
   equation, with bounded lower-order coefficients and square-integrable right-hand side.
-* `TauCeti.PDE.energyFormH1_w1pCompL_restrictL_eq_setIntegral_comp`: for Jacobian determinants of
-  absolute value one, the transformed right-hand side of an equation with right-hand side `f` is
-  `f ∘ Φ`, for any function `f`.
-* `TauCeti.PDE.energyFormH1_w1pCompL_restrictL_eq_setIntegral`: for a pure divergence-form
-  equation with a right-hand side `F ∈ W^{m,2}` and Jacobian determinants of absolute value one,
-  the transformed right-hand side is `F ∘ Φ ∈ W^{m,2}`.
-* `TauCeti.PDE.eLpNorm_pullbackDensity_le`: for such changes of variables with Jacobian
-  determinants of absolute value one, the transformed density has at most the `Lᵖ` norm of the
+* {forward}`TauCeti.PDE.energyFormH1_w1pCompL_restrictL_eq_setIntegral_comp`: for Jacobian
+  determinants of absolute value one, the transformed right-hand side of an equation with right-hand
+  side $`f` is $`f \circ \Phi`, for any function $`f`.
+* {forward}`TauCeti.PDE.energyFormH1_w1pCompL_restrictL_eq_setIntegral`: for a pure divergence-form
+  equation with a right-hand side $`F \in W^{m,2}` and Jacobian determinants of absolute value one,
+  the transformed right-hand side is $`F \circ \Phi \in W^{m,2}`.
+* {forward}`TauCeti.PDE.eLpNorm_pullbackDensity_le`: for such changes of variables with Jacobian
+  determinants of absolute value one, the transformed density has at most the $`L^p` norm of the
   original one.
-* `TauCeti.PDE.energyFormH1_pullbackPrincipal_pullbackDrift_pullbackDensity_smul_add_const`: under
-  a homothety `z ↦ ε z + p` the transformed energy form is a positive multiple of the energy form
-  with the coefficients `a (ε z + p)`, `ε b (ε z + p)` and `ε² c (ε z + p)`, and
-  `TauCeti.PDE.exists_supersolution_comp_smul_add_const`: a rescaled weak supersolution of
-  `-div (a ∇u) + b · ∇u + c u ≥ 0` is a weak supersolution for the rescaled coefficients.
+* {forward}`TauCeti.PDE.energyFormH1_pullbackPrincipal_pullbackDrift_pullbackDensity_smul_add_const`:
+  under a homothety $`z \mapsto \varepsilon z + p` the transformed energy form is a positive
+  multiple of the energy form with the coefficients $`a(\varepsilon z + p)`,
+  $`\varepsilon b(\varepsilon z + p)` and $`\varepsilon^2 c(\varepsilon z + p)`, and
+  {forward}`TauCeti.PDE.exists_supersolution_comp_smul_add_const`: a rescaled weak supersolution of
+  $`-\operatorname{div}(a \nabla u) + b \cdot \nabla u + c(u) \ge 0` is a weak supersolution for the
+  rescaled coefficients.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.3.2, proof of Theorem 4 (flattening
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.3.2, proof of Theorem 4 (flattening
   the boundary transforms the equation into one of the same form).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   §8.1 and the proof of Theorem 8.12.
 -/
 
@@ -172,27 +182,27 @@ section Coefficients
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The transformed principal coefficient `a'(x) = J(x) M(x)⁻¹ a(Φ x) M(x)⁻ᵀ` of a
-divergence-form operator under the change of variables `Φ`, where `M(x)` is the Jacobian matrix
-of `Φ` at `x` and `J(x) = |det DΦ(x)|`. -/
+/-- The transformed principal coefficient $`a'(x) = J(x) M(x)^{-1} a(\Phi x) M(x)^{-T}` of a
+divergence-form operator under the change of variables {lean}`Φ`, where $`M(x)` is the Jacobian
+matrix of {lean}`Φ` at {lean}`x` and $`J(x) = |\det D\Phi(x)|`. -/
 def pullbackPrincipal (Φ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι)
     (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ) (x : EuclideanSpace ℝ ι) : Matrix ι ι ℝ :=
   |(fderiv ℝ Φ x).det| •
     (((toEuclideanCLM (𝕜 := ℝ)).symm (fderiv ℝ Φ x))⁻¹ * a (Φ x) *
       ((toEuclideanCLM (𝕜 := ℝ)).symm (fderiv ℝ Φ x))⁻¹ᵀ)
 
-/-- The transformed drift `b'(x) = J(x) M(x)⁻¹ b(Φ x)` of a divergence-form operator under the
-change of variables `Φ`, where `M(x)` is the Jacobian matrix of `Φ` at `x` and
-`J(x) = |det DΦ(x)|`. -/
+/-- The transformed drift $`b'(x) = J(x) M(x)^{-1} b(\Phi x)` of a divergence-form operator under
+the change of variables {lean}`Φ`, where $`M(x)` is the Jacobian matrix of {lean}`Φ` at {lean}`x`
+and $`J(x) = |\det D\Phi(x)|`. -/
 def pullbackDrift (Φ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι)
     (b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) (x : EuclideanSpace ℝ ι) :
     EuclideanSpace ℝ ι :=
   |(fderiv ℝ Φ x).det| •
     toEuclideanCLM (𝕜 := ℝ) ((toEuclideanCLM (𝕜 := ℝ)).symm (fderiv ℝ Φ x))⁻¹ (b (Φ x))
 
-/-- The pullback `x ↦ |det DΦ(x)| f(Φ x)` of a density `f` under the change of variables `Φ`.
-The zeroth-order coefficient and the right-hand side of a divergence-form equation transform in
-this way. -/
+/-- The pullback $`x \mapsto |\det D\Phi(x)| f(\Phi x)` of a density {lean}`f` under the change of
+variables {lean}`Φ`. The zeroth-order coefficient and the right-hand side of a divergence-form
+equation transform in this way. -/
 def pullbackDensity {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (Φ : E → E)
     (f : E → ℝ) (x : E) : ℝ :=
   |(fderiv ℝ Φ x).det| * f (Φ x)
@@ -225,8 +235,8 @@ theorem pullbackDensity_zero {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
     pullbackDensity Φ (0 : E → ℝ) = 0 := by
   funext x; simp
 
-/-- Where `DΦ(x)` is invertible, the map of the inverse Jacobian matrix is a right inverse of
-`DΦ(x)`. -/
+/-- Where $`D\Phi(x)` is invertible, the map of the inverse Jacobian matrix is a right inverse of
+$`D\Phi(x)`. -/
 private theorem fderiv_apply_toEuclideanCLM_inv_apply {Φ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {x : EuclideanSpace ℝ ι} (hx : (fderiv ℝ Φ x).det ≠ 0) (v : EuclideanSpace ℝ ι) :
     fderiv ℝ Φ x (toEuclideanCLM (𝕜 := ℝ) ((toEuclideanCLM (𝕜 := ℝ)).symm (fderiv ℝ Φ x))⁻¹ v) =
@@ -237,8 +247,8 @@ private theorem fderiv_apply_toEuclideanCLM_inv_apply {Φ : EuclideanSpace ℝ �
   rw [← hMD, StarAlgEquiv.symm_apply_apply,
     toEuclideanCLM_apply_toEuclideanCLM_nonsing_inv_apply hx]
 
-/-- Where `DΦ(x)` is invertible, the adjoint of the map of the inverse Jacobian matrix is a left
-inverse of `DΦ(x)*`. -/
+/-- Where $`D\Phi(x)` is invertible, the adjoint of the map of the inverse Jacobian matrix is a left
+inverse of $`D\Phi(x)^*`. -/
 private theorem adjoint_toEuclideanCLM_inv_adjoint_fderiv_apply
     {Φ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {x : EuclideanSpace ℝ ι}
     (hx : (fderiv ℝ Φ x).det ≠ 0) (v : EuclideanSpace ℝ ι) :
@@ -248,9 +258,9 @@ private theorem adjoint_toEuclideanCLM_inv_adjoint_fderiv_apply
   rw [ContinuousLinearMap.adjoint_inner_left, ContinuousLinearMap.adjoint_inner_left,
     fderiv_apply_toEuclideanCLM_inv_apply hx]
 
-/-- **The transformed principal coefficient on pulled-back covectors.** Where `DΦ(x)` is
-invertible, the bilinear form of `a'(x)` evaluated on `DΦ(x)* η` and `DΦ(x)* ξ` is
-`|det DΦ(x)|` times the bilinear form of `a(Φ x)` evaluated on `η` and `ξ`. -/
+/-- *The transformed principal coefficient on pulled-back covectors.* Where $`D\Phi(x)` is
+invertible, the bilinear form of $`a'(x)` evaluated on $`D\Phi(x)^* \eta` and $`D\Phi(x)^* \xi` is
+$`|\det D\Phi(x)|` times the bilinear form of $`a(\Phi x)` evaluated on {lean}`η` and {lean}`ξ`. -/
 theorem matrixBilinearForm_pullbackPrincipal {Φ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ) {x : EuclideanSpace ℝ ι}
     (hx : (fderiv ℝ Φ x).det ≠ 0) (η ξ : EuclideanSpace ℝ ι) :
@@ -264,8 +274,8 @@ theorem matrixBilinearForm_pullbackPrincipal {Φ : EuclideanSpace ℝ ι → Euc
     ← adjoint_toEuclideanCLM, adjoint_toEuclideanCLM_inv_adjoint_fderiv_apply hx,
     adjoint_toEuclideanCLM_inv_adjoint_fderiv_apply hx]
 
-/-- **The transformed drift on pulled-back covectors.** Where `DΦ(x)` is invertible,
-`⟪b'(x), DΦ(x)* ξ⟫ = |det DΦ(x)| ⟪b(Φ x), ξ⟫`. -/
+/-- *The transformed drift on pulled-back covectors.* Where $`D\Phi(x)` is invertible,
+$`\langle b'(x), D\Phi(x)^* \xi\rangle = |\det D\Phi(x)| \langle b(\Phi x), \xi\rangle`. -/
 theorem inner_pullbackDrift_adjoint {Φ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     (b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) {x : EuclideanSpace ℝ ι}
     (hx : (fderiv ℝ Φ x).det ≠ 0) (ξ : EuclideanSpace ℝ ι) :
@@ -274,9 +284,9 @@ theorem inner_pullbackDrift_adjoint {Φ : EuclideanSpace ℝ ι → EuclideanSpa
   rw [pullbackDrift_apply, real_inner_smul_left, ContinuousLinearMap.adjoint_inner_right,
     fderiv_apply_toEuclideanCLM_inv_apply hx]
 
-/-- **The transformed energy integrand.** Where `DΦ(x)` is invertible, the energy integrand of
-the transformed coefficients on jets whose gradients are pulled back by `DΦ(x)*` is
-`|det DΦ(x)|` times the energy integrand of the original coefficients at `Φ x`. -/
+/-- *The transformed energy integrand.* Where $`D\Phi(x)` is invertible, the energy integrand of
+the transformed coefficients on jets whose gradients are pulled back by $`D\Phi(x)^*` is
+$`|\det D\Phi(x)|` times the energy integrand of the original coefficients at {lean}`Φ x`. -/
 theorem energyIntegrand_pullback {Φ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ) (b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι)
     (c : EuclideanSpace ℝ ι → ℝ) {x : EuclideanSpace ℝ ι} (hx : (fderiv ℝ Φ x).det ≠ 0)
@@ -289,9 +299,9 @@ theorem energyIntegrand_pullback {Φ : EuclideanSpace ℝ ι → EuclideanSpace 
     pullbackDensity_apply]
   ring
 
-/-- **The transformed principal coefficient through a left inverse of `DΦ`.** If `T` is a left
-inverse of `DΦ(x)`, the bilinear form of `a'(x)` is `|det DΦ(x)|` times the bilinear form of
-`a(Φ x)` evaluated on `T* η` and `T* ξ`. -/
+/-- *The transformed principal coefficient through a left inverse of $`D\Phi`.* If {lean}`T` is a
+left inverse of $`D\Phi(x)`, the bilinear form of $`a'(x)` is $`|\det D\Phi(x)|` times the bilinear
+form of $`a(\Phi x)` evaluated on $`T^* \eta` and $`T^* \xi`. -/
 theorem matrixBilinearForm_pullbackPrincipal_eq_bilinearComp
     {Φ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
     {x : EuclideanSpace ℝ ι} {T : EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι}
@@ -312,9 +322,10 @@ theorem matrixBilinearForm_pullbackPrincipal_eq_bilinearComp
   rw [matrixBilinearForm_pullbackPrincipal a hdet]
   simp
 
-/-- **The transformed principal coefficient along a shear.** If `DΦ(x)` is the transvection
-`y ↦ y + ⟪ν, y⟫ s` with `⟪ν, s⟫ = 0`, the bilinear form of `a'(x)` is that of `a(Φ x)` read
-through `y ↦ y - ⟪s, y⟫ ν`, the adjoint of the inverse shear. -/
+/-- *The transformed principal coefficient along a shear.* If $`D\Phi(x)` is the transvection
+$`y \mapsto y + \langle \nu, y\rangle s` with $`\langle \nu, s\rangle = 0`, the bilinear form of
+$`a'(x)` is that of $`a(\Phi x)` read through $`y \mapsto y - \langle s, y\rangle \nu`, the adjoint
+of the inverse shear. -/
 theorem matrixBilinearForm_pullbackPrincipal_of_fderiv_eq_transvectionL
     {Φ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
     {x ν s : EuclideanSpace ℝ ι} (hs : ⟪ν, s⟫_ℝ = 0) (hΦ : fderiv ℝ Φ x = transvectionL ν s) :
@@ -325,9 +336,9 @@ theorem matrixBilinearForm_pullbackPrincipal_of_fderiv_eq_transvectionL
       (by rw [hΦ, transvectionL_neg_comp_transvectionL hs]),
     hΦ, det_transvectionL, hs, add_zero, abs_one, one_smul, adjoint_transvectionL]
 
-/-- **Entries of the transformed principal coefficient through a left inverse of `DΦ`.** If `T`
-is a left inverse of `DΦ(x)`, the entry `(i, j)` of `a'(x)` is
-`|det DΦ(x)| ∑ₖₗ (T eₖ)ᵢ aₖₗ(Φ x) (T eₗ)ⱼ`. -/
+/-- *Entries of the transformed principal coefficient through a left inverse of $`D\Phi`.* If
+{lean}`T` is a left inverse of $`D\Phi(x)`, the entry $`(i, j)` of $`a'(x)` is
+$`|\det D\Phi(x)| \sum_{k,l} (T e_k)_i a_{kl}(\Phi x) (T e_l)_j`. -/
 theorem pullbackPrincipal_apply_apply_of_comp_eq_id
     {Φ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
     {x : EuclideanSpace ℝ ι} {T : EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι}
@@ -352,8 +363,8 @@ theorem pullbackPrincipal_apply_apply_of_comp_eq_id
   rw [h]
   simp only [Finset.mul_sum, mul_assoc]
 
-/-- **The transformed drift through a left inverse of `DΦ`.** If `T` is a left inverse of
-`DΦ(x)`, then `b'(x) = |det DΦ(x)| T b(Φ x)`. -/
+/-- *The transformed drift through a left inverse of $`D\Phi`.* If {lean}`T` is a left inverse of
+$`D\Phi(x)`, then $`b'(x) = |\det D\Phi(x)| T b(\Phi x)`. -/
 theorem pullbackDrift_eq_smul_apply {Φ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     (b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) {x : EuclideanSpace ℝ ι}
     {T : EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι}
@@ -368,11 +379,13 @@ theorem pullbackDrift_eq_smul_apply {Φ : EuclideanSpace ℝ ι → EuclideanSpa
   conv_rhs => rw [← fderiv_apply_toEuclideanCLM_inv_apply hdet (b (Φ x)),
     ← ContinuousLinearMap.comp_apply, hT, ContinuousLinearMap.id_apply]
 
-/-- **The pulled-back matrix is invariant under the reflection.** For symmetric `A` with
-`⟪ν, A ν⟫ ≠ 0` and a map `Φ` whose derivative at `x` is the shear `y ↦ y + ⟪ν, y⟫ s`, `s` the
-conormal shear vector, the form of the constant matrix `A` pulled back by `Φ` at `x`
-(`TauCeti.PDE.pullbackPrincipal`) is invariant under the reflection in `ν⊥`: in the sheared
-coordinates the conormal direction of `A` is the normal `ν`. -/
+/-- *The pulled-back matrix is invariant under the reflection.* For symmetric {lean}`A` with
+$`\langle \nu, A \nu\rangle \ne 0` and a map {lean}`Φ` whose derivative at {lean}`x` is the shear
+$`y \mapsto y + \langle \nu, y\rangle s`, $`s` the conormal shear vector, the form of the constant
+matrix {lean}`A` pulled back by {lean}`Φ` at {lean}`x` ({name}`TauCeti.PDE.pullbackPrincipal`) is
+invariant under the reflection in $`\nu\bot`: in the sheared coordinates the conormal direction of
+{lean}`A` is the normal {lean}`ν`.
+-/
 theorem matrixBilinearForm_pullbackPrincipal_reflection_of_fderiv_eq {A : Matrix ι ι ℝ}
     {ν : EuclideanSpace ℝ ι} (hν : ν ≠ 0) (hq : matrixBilinearForm A ν ν ≠ 0)
     (hAs : ∀ η ξ : EuclideanSpace ℝ ι, matrixBilinearForm A η ξ = matrixBilinearForm A ξ η)
@@ -394,9 +407,9 @@ section Ellipticity
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {Φ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
   {L L' : ℝ}
 
-/-- The lower ellipticity bound of the transformed principal coefficient at a point: if `a(Φ x)`
-has lower constant `λ ≥ 0`, `‖DΦ(x)‖ ≤ L` and `c ≤ |det DΦ(x)|`, then `a'(x)` has lower constant
-`c λ / L²`. -/
+/-- The lower ellipticity bound of the transformed principal coefficient at a point: if $`a(\Phi x)`
+has lower constant $`\lambda \ge 0`, $`\|D\Phi(x)\| \le L` and $`c \le |\det D\Phi(x)|`, then
+$`a'(x)` has lower constant $`c \lambda / L^2`. -/
 private theorem mul_norm_sq_le_toQuadraticForm'_pullbackPrincipal
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam c : ℝ} {x : EuclideanSpace ℝ ι}
     (ha : ∀ ζ : EuclideanSpace ℝ ι, lam * ‖ζ‖ ^ 2 ≤ (a (Φ x)).toQuadraticForm' ζ) (hlam : 0 ≤ lam)
@@ -420,9 +433,9 @@ private theorem mul_norm_sq_le_toQuadraticForm'_pullbackPrincipal
     _ ≤ |(fderiv ℝ Φ x).det| * (a (Φ x)).toQuadraticForm' ζ :=
         mul_le_mul hdet (ha ζ) (by positivity) (abs_nonneg _)
 
-/-- The upper bound of the transformed principal coefficient at a point: if `a(Φ x)` has upper
-constant `Λ ≥ 0`, `‖DΦ(x)‖ ≤ L` and `‖v‖ ≤ L' ‖DΦ(x) v‖`, then `a'(x)` has upper constant
-`Lⁿ L'² Λ`. -/
+/-- The upper bound of the transformed principal coefficient at a point: if $`a(\Phi x)` has upper
+constant $`\Lambda \ge 0`, $`\|D\Phi(x)\| \le L` and $`\|v\| \le L' \|D\Phi(x) v\|`, then $`a'(x)`
+has upper constant $`L^n L'^2 \Lambda`. -/
 private theorem abs_matrixBilinearForm_pullbackPrincipal_le
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {Lam : ℝ} {x : EuclideanSpace ℝ ι}
     (ha : ∀ η ξ : EuclideanSpace ℝ ι, |matrixBilinearForm (a (Φ x)) η ξ| ≤ Lam * ‖η‖ * ‖ξ‖)
@@ -451,11 +464,12 @@ private theorem abs_matrixBilinearForm_pullbackPrincipal_le
     _ = L ^ Fintype.card ι * L' ^ 2 * Lam * ‖(fderiv ℝ Φ x).adjoint ζ'‖ *
           ‖(fderiv ℝ Φ x).adjoint ζ‖ := by ring
 
-/-- **Uniform ellipticity is preserved by a change of variables.** Let `a` be uniformly elliptic
-and bounded on `t` with constants `λ ≤ Λ`, and let `Φ` map a nonempty set `s` into `t`, with
-`‖DΦ‖ ≤ L`, `‖v‖ ≤ L' ‖DΦ(x) v‖` for every `v`, and `c ≤ |det DΦ|` on `s` for some `c > 0`. Then
-the transformed principal coefficient `a'` is uniformly elliptic and bounded on `s` with
-constants `c λ / L²` and `Lⁿ L'² Λ`, where `n` is the dimension. -/
+/-- *Uniform ellipticity is preserved by a change of variables.* Let {lean}`a` be uniformly elliptic
+and bounded on {lean}`t` with constants $`\lambda \le \Lambda`, and let {lean}`Φ` map a nonempty set
+{lean}`s` into {lean}`t`, with $`\|D\Phi\| \le L`, $`\|v\| \le L' \|D\Phi(x) v\|` for every $`v`,
+and $`c \le |\det D\Phi|` on {lean}`s` for some $`c > 0`. Then the transformed principal coefficient
+$`a'` is uniformly elliptic and bounded on {lean}`s` with constants $`c \lambda / L^2` and
+$`L^n L'^2 \Lambda`, where $`n` is the dimension. -/
 theorem UniformlyEllipticOn.pullbackPrincipal [Nonempty ι] {s t : Set (EuclideanSpace ℝ ι)}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam c : ℝ}
     (ha : UniformlyEllipticOn t a lam Lam) (hmaps : MapsTo Φ s t) (hs : s.Nonempty)
@@ -503,14 +517,17 @@ open scoped NNReal
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Hölder principal coefficients stay Hölder.** Let `Φ` map `s` into `t`, and let `T` be a
-pointwise left inverse of `DΦ` on `s`. If `x ↦ a(x)` is `r`-Hölder with constant `Ka` and bounded
-by `M` on `t` in the operator norm of its bilinear forms, `Φ` is `KΦ`-Lipschitz on `s`, `T` is
-`r`-Hölder with constant `KT` and bounded by `L` on `s`, and the Jacobian `|det DΦ|` is `r`-Hölder
-with constant `KJ` and bounded by `J` on `s`, then the transformed principal coefficient
-`a'(x) = |det DΦ(x)| DΦ(x)⁻¹ a(Φ x) DΦ(x)⁻ᵀ` is `r`-Hölder on `s` with constant
-`Ka KΦ^r J L² + M (J KT + L KJ) L + M J L KT`. For `r = 1` this says that Lipschitz principal
-coefficients stay Lipschitz under a change of variables with Lipschitz derivative. -/
+/-- *Hölder principal coefficients stay Hölder.* Let {lean}`Φ` map {lean}`s` into {lean}`t`, and let
+{lean}`T` be a pointwise left inverse of $`D\Phi` on {lean}`s`. If $`x \mapsto a(x)` is
+{lean}`r`-Hölder with constant {lean}`Ka` and bounded by {lean}`M` on {lean}`t` in the operator norm
+of its bilinear forms, {lean}`Φ` is {lean}`KΦ`-Lipschitz on {lean}`s`, {lean}`T` is {lean}`r`-Hölder
+with constant {lean}`KT` and bounded by {lean}`L` on {lean}`s`, and the Jacobian $`|\det D\Phi|` is
+{lean}`r`-Hölder with constant {lean}`KJ` and bounded by
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J` on {lean}`s`, then the
+transformed principal coefficient $`a'(x) = |\det D\Phi(x)| D\Phi(x)^{-1} a(\Phi x) D\Phi(x)^{-T}`
+is {lean}`r`-Hölder on {lean}`s` with constant
+$`K_a K_\Phi^r J L^2 + M (J K_T + L K_J) L + M J L K_T`. For $`r = 1` this says that Lipschitz
+principal coefficients stay Lipschitz under a change of variables with Lipschitz derivative. -/
 theorem holderOnWith_matrixBilinearForm_pullbackPrincipal
     {s t : Set (EuclideanSpace ℝ ι)} {Φ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
@@ -544,13 +561,16 @@ theorem holderOnWith_matrixBilinearForm_pullbackPrincipal
     ext η ξ
     simp
 
-/-- **Hölder drifts stay Hölder.** Let `Φ` map `s` into `t`, and let `T` be a pointwise left
-inverse of `DΦ` on `s`. If `b` is `r`-Hölder with constant `Kb` and bounded by `M` on `t`, `Φ` is
-`KΦ`-Lipschitz on `s`, `T` is `r`-Hölder with constant `KT` and bounded by `L` on `s`, and the
-Jacobian `|det DΦ|` is `r`-Hölder with constant `KJ` and bounded by `J` on `s`, then the
-transformed vector field `b'(x) = |det DΦ(x)| DΦ(x)⁻¹ b(Φ x)` is `r`-Hölder on `s` with constant
-`J (L Kb KΦ^r + M KT) + L M KJ`. A vector field `G` in a divergence datum `div G` transforms in
-the same way (`TauCeti.PDE.setIntegral_inner_pullbackDrift_gradient_compL`). -/
+/-- *Hölder drifts stay Hölder.* Let {lean}`Φ` map {lean}`s` into {lean}`t`, and let {lean}`T` be a
+pointwise left inverse of $`D\Phi` on {lean}`s`. If {lean}`b` is {lean}`r`-Hölder with constant
+{lean}`Kb` and bounded by {lean}`M` on {lean}`t`, {lean}`Φ` is {lean}`KΦ`-Lipschitz on {lean}`s`,
+{lean}`T` is {lean}`r`-Hölder with constant {lean}`KT` and bounded by {lean}`L` on {lean}`s`, and
+the Jacobian $`|\det D\Phi|` is {lean}`r`-Hölder with constant {lean}`KJ` and bounded by
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.J` on {lean}`s`, then the
+transformed vector field $`b'(x) = |\det D\Phi(x)| D\Phi(x)^{-1} b(\Phi x)` is {lean}`r`-Hölder on
+{lean}`s` with constant $`J (L K_b K_\Phi^r + M K_T) + L M K_J`. A vector field $`G` in a divergence
+datum $`\operatorname{div}(G)` transforms in the same way
+({forward}`TauCeti.PDE.setIntegral_inner_pullbackDrift_gradient_compL`). -/
 theorem holderOnWith_pullbackDrift {s t : Set (EuclideanSpace ℝ ι)}
     {Φ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {T : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι}
@@ -588,9 +608,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpac
   {Φ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {L c₀ : ℝ}
 
 omit [DecidableEq ι] in
-/-- **Change of variables in a density integral against a Sobolev function.** If `Φ` maps `U`
-onto `V`, then `∫_U f' (w ∘ Φ) = ∫_V f w` for every `w ∈ W^{1,p}(V)`, where
-`f' = |det DΦ| (f ∘ Φ)` is the pulled-back density. -/
+/-- *Change of variables in a density integral against a Sobolev function.* If {lean}`Φ` maps
+{lean}`U` onto {lean}`V`, then $`\int_U f' (w \circ \Phi) = \int_V f w` for every
+$`w \in W^{1,p}(V)`, where $`f' = |\det D\Phi| (f \circ \Phi)` is the pulled-back density. -/
 theorem setIntegral_pullbackDensity_mul_value_compL (hp : p ≠ ⊤) (hΦ : DifferentiableOn ℝ Φ U)
     (hinj : InjOn Φ U) (hmaps : MapsTo Φ U V)
     (hL : ∀ x ∈ (U : Set (EuclideanSpace ℝ ι)), ‖fderiv ℝ Φ x‖ ≤ L) (hc₀ : 0 < c₀)
@@ -609,10 +629,10 @@ theorem setIntegral_pullbackDensity_mul_value_compL (hp : p ≠ ⊤) (hΦ : Diff
     (W1p.value_compL_ae Φ hp hΦ hinj hmaps hL hc₀ hdet w)] with x hx hxU
   rw [hx hxU, pullbackDensity_apply, smul_eq_mul, mul_assoc]
 
-/-- **Change of variables in a divergence datum.** If `Φ` maps `U` onto `V`, then
-`∫_U ⟪G', ∇(w ∘ Φ)⟫ = ∫_V ⟪G, ∇w⟫` for every `w ∈ W^{1,p}(V)`, where
-`G' = |det DΦ| DΦ⁻¹ (G ∘ Φ)` is the transformed vector field: a divergence datum `div G`
-transforms like the drift. -/
+/-- *Change of variables in a divergence datum.* If {lean}`Φ` maps {lean}`U` onto {lean}`V`, then
+$`\int_U \langle G', \nabla(w \circ \Phi)\rangle = \int_V \langle G, \nabla w\rangle` for every
+$`w \in W^{1,p}(V)`, where $`G' = |\det D\Phi| D\Phi^{-1} (G \circ \Phi)` is the transformed vector
+field: a divergence datum $`\operatorname{div}(G)` transforms like the drift. -/
 theorem setIntegral_inner_pullbackDrift_gradient_compL (hp : p ≠ ⊤)
     (hΦ : DifferentiableOn ℝ Φ U) (hinj : InjOn Φ U) (hmaps : MapsTo Φ U V)
     (hL : ∀ x ∈ (U : Set (EuclideanSpace ℝ ι)), ‖fderiv ℝ Φ x‖ ≤ L) (hc₀ : 0 < c₀)
@@ -632,9 +652,10 @@ theorem setIntegral_inner_pullbackDrift_gradient_compL (hp : p ≠ ⊤)
   rw [hx hxU, inner_pullbackDrift_adjoint G (abs_pos.1 (hc₀.trans_le (hdet x hxU))),
     smul_eq_mul]
 
-/-- **The energy form is invariant under a change of variables.** If `Φ` maps `U` onto `V`, the
-energy form on `V` with coefficients `a`, `b`, `c` of two functions `u, w ∈ H¹(V)` equals the
-energy form on `U` with the transformed coefficients `a'`, `b'`, `c'` of `u ∘ Φ` and `w ∘ Φ`. -/
+/-- *The energy form is invariant under a change of variables.* If {lean}`Φ` maps {lean}`U` onto
+{lean}`V`, the energy form on {lean}`V` with coefficients {lean}`a`, {lean}`b`, {lean}`c` of two
+functions $`u, w \in H^1(V)` equals the energy form on {lean}`U` with the transformed coefficients
+$`a'`, $`b'`, $`c'` of $`u \circ \Phi` and $`w \circ \Phi`. -/
 theorem energyFormH1_compL (hΦ : DifferentiableOn ℝ Φ U) (hinj : InjOn Φ U) (hmaps : MapsTo Φ U V)
     (hL : ∀ x ∈ (U : Set (EuclideanSpace ℝ ι)), ‖fderiv ℝ Φ x‖ ≤ L) (hc₀ : 0 < c₀)
     (hdet : ∀ x ∈ (U : Set (EuclideanSpace ℝ ι)), c₀ ≤ |(fderiv ℝ Φ x).det|)
@@ -665,13 +686,16 @@ theorem energyFormH1_compL (hΦ : DifferentiableOn ℝ Φ U) (hinj : InjOn Φ U)
       (W1p.value u (Φ x), W1p.gradient u (Φ x)) (W1p.value w (Φ x), W1p.gradient w (Φ x)),
     jetField_apply, jetField_apply]
 
-/-- **Weak solutions with a divergence datum are carried to weak solutions by a change of
-variables.** Let `Φ` map `U` into `V` and `Ψ` map `V` into `U`, inverse to each other, both
-differentiable with bounded derivative and Jacobian bounded below. If `u ∈ H¹(V)` is a weak
-solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f - ∂ᵢGⁱ` in `V`, tested against `H¹₀(V)`, then
-`u ∘ Φ ∈ H¹(U)` is a weak solution of `-∂ᵢ(a'ⁱʲ ∂ⱼu') + b'ⁱ ∂ᵢu' + c' u' = f' - ∂ᵢG'ⁱ` in `U`,
-tested against `H¹₀(U)`, with the transformed coefficients, the pulled-back right-hand side
-`f' = |det DΦ| (f ∘ Φ)` and the transformed vector field `G' = |det DΦ| DΦ⁻¹ (G ∘ Φ)`. -/
+/-- *Weak solutions with a divergence datum are carried to weak solutions by a change of variables.*
+Let {lean}`Φ` map {lean}`U` into {lean}`V` and {lean}`Ψ` map {lean}`V` into {lean}`U`, inverse to
+each other, both differentiable with bounded derivative and Jacobian bounded below. If
+$`u \in H^1(V)` is a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = f - \partial_i G^i` in {lean}`V`,
+tested against $`H^1_0(V)`, then $`u \circ \Phi \in H^1(U)` is a weak solution of
+$`-\partial_i(a'^{ij} \partial_j u') + b'^i \partial_i u' + c' u' = f' - \partial_i G'^i` in
+{lean}`U`, tested against $`H^1_0(U)`, with the transformed coefficients, the pulled-back right-hand
+side $`f' = |\det D\Phi| (f \circ \Phi)` and the transformed vector field
+$`G' = |\det D\Phi| D\Phi^{-1} (G \circ \Phi)`. -/
 theorem energyFormH1_compL_eq_setIntegral_add_setIntegral_inner (hΦ : DifferentiableOn ℝ Φ U)
     (hinj : InjOn Φ U) (hmaps : MapsTo Φ U V)
     (hL : ∀ x ∈ (U : Set (EuclideanSpace ℝ ι)), ‖fderiv ℝ Φ x‖ ≤ L)
@@ -706,12 +730,14 @@ theorem energyFormH1_compL_eq_setIntegral_add_setIntegral_inner (hΦ : Different
     setIntegral_inner_pullbackDrift_gradient_compL hp hΦ hinj hmaps hL hc₀ hdet himage]
   exact hu ⟨w, hw⟩
 
-/-- **Weak solutions are carried to weak solutions by a change of variables.** Let `Φ` map `U`
-into `V` and `Ψ` map `V` into `U`, inverse to each other, both differentiable with bounded
-derivative and Jacobian bounded below. If `u ∈ H¹(V)` is a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f` in `V`, tested against `H¹₀(V)`, then `u ∘ Φ ∈ H¹(U)` is a weak
-solution of `-∂ᵢ(a'ⁱʲ ∂ⱼu') + b'ⁱ ∂ᵢu' + c' u' = f'` in `U`, tested against `H¹₀(U)`, with the
-transformed coefficients and the pulled-back right-hand side `f' = |det DΦ| (f ∘ Φ)`. -/
+/-- *Weak solutions are carried to weak solutions by a change of variables.* Let {lean}`Φ` map
+{lean}`U` into {lean}`V` and {lean}`Ψ` map {lean}`V` into {lean}`U`, inverse to each other, both
+differentiable with bounded derivative and Jacobian bounded below. If $`u \in H^1(V)` is a weak
+solution of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = f` in {lean}`V`, tested
+against $`H^1_0(V)`, then $`u \circ \Phi \in H^1(U)` is a weak solution of
+$`-\partial_i(a'^{ij} \partial_j u') + b'^i \partial_i u' + c' u' = f'` in {lean}`U`, tested against
+$`H^1_0(U)`, with the transformed coefficients and the pulled-back right-hand side
+$`f' = |\det D\Phi| (f \circ \Phi)`. -/
 theorem energyFormH1_compL_eq_setIntegral (hΦ : DifferentiableOn ℝ Φ U) (hinj : InjOn Φ U)
     (hmaps : MapsTo Φ U V) (hL : ∀ x ∈ (U : Set (EuclideanSpace ℝ ι)), ‖fderiv ℝ Φ x‖ ≤ L)
     (hc₀ : 0 < c₀) (hdet : ∀ x ∈ (U : Set (EuclideanSpace ℝ ι)), c₀ ≤ |(fderiv ℝ Φ x).det|)
@@ -744,8 +770,8 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpac
   [mu.IsAddHaarMeasure] {U V : Opens (EuclideanSpace ℝ ι)}
   {Φ Ψ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {L L' c₀ : ℝ}
 
-/-- If `Φ` maps `U` into `V` with an inverse `Ψ` differentiable on `V`, the transformed drift at
-`x ∈ U` is `|det DΦ(x)| DΨ(Φ x) b(Φ x)`. -/
+/-- If {lean}`Φ` maps {lean}`U` into {lean}`V` with an inverse {lean}`Ψ` differentiable on
+{lean}`V`, the transformed drift at $`x \in U` is $`|\det D\Phi(x)| D\Psi(\Phi x) b(\Phi x)`. -/
 theorem pullbackDrift_eq_of_invOn (hΦ : DifferentiableOn ℝ Φ U) (hmaps : MapsTo Φ U V)
     (hΨ : DifferentiableOn ℝ Ψ V) (hΦΨ : RightInvOn Ψ Φ V) (hΨΦ : LeftInvOn Ψ Φ U)
     (b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) {x : EuclideanSpace ℝ ι}
@@ -753,9 +779,10 @@ theorem pullbackDrift_eq_of_invOn (hΦ : DifferentiableOn ℝ Φ U) (hmaps : Map
     pullbackDrift Φ b x = |(fderiv ℝ Φ x).det| • fderiv ℝ Ψ (Φ x) (b (Φ x)) := by
   rw [pullbackDrift_apply, toEuclideanCLM_inv_fderiv_of_invOn hΦ hmaps hΨ hΦΨ hΨΦ hx]
 
-/-- **The transformed drift is bounded pointwise.** If `Φ` maps `U` into `V` with an inverse `Ψ`
-differentiable on `V`, `‖DΦ(x)‖ ≤ L` and `‖DΨ(Φ x)‖ ≤ L'`, then
-`‖b'(x)‖ ≤ Lⁿ L' ‖b(Φ x)‖`, where `n` is the dimension. -/
+/-- *The transformed drift is bounded pointwise.* If {lean}`Φ` maps {lean}`U` into {lean}`V` with an
+inverse {lean}`Ψ` differentiable on {lean}`V`, $`\|D\Phi(x)\| \le L` and
+$`\|D\Psi(\Phi x)\| \le L'`, then $`\|b'(x)\| \le L^n L' \|b(\Phi x)\|`, where $`n` is the
+dimension. -/
 theorem norm_pullbackDrift_le (hΦ : DifferentiableOn ℝ Φ U) (hmaps : MapsTo Φ U V)
     (hΨ : DifferentiableOn ℝ Ψ V) (hΦΨ : RightInvOn Ψ Φ V) (hΨΦ : LeftInvOn Ψ Φ U)
     (b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) {x : EuclideanSpace ℝ ι}
@@ -773,10 +800,10 @@ theorem norm_pullbackDrift_le (hΦ : DifferentiableOn ℝ Φ U) (hmaps : MapsTo 
     (norm_nonneg _) ((abs_nonneg _).trans hdet)
 
 omit [DecidableEq ι] in
-/-- **Transformed densities stay in `Lᵖ`.** Let `Φ` map `U` injectively into `V`, with
-`‖DΦ‖ ≤ L` and `c₀ ≤ |det DΦ|` on `U` for some `c₀ > 0`. If `f ∈ Lᵖ(V)`, then
-`f' = |det DΦ| (f ∘ Φ) ∈ Lᵖ(U)`. This applies to the zeroth-order coefficient (`p = ∞`) and to
-the right-hand side (`p = 2`). -/
+/-- *Transformed densities stay in $`L^p`.* Let {lean}`Φ` map {lean}`U` injectively into {lean}`V`,
+with $`\|D\Phi\| \le L` and $`c_0 \le |\det D\Phi|` on {lean}`U` for some $`c_0 > 0`. If
+$`f \in L^p(V)`, then $`f' = |\det D\Phi| (f \circ \Phi) \in L^p(U)`. This applies to the
+zeroth-order coefficient ($`p = \infty`) and to the right-hand side ($`p = 2`). -/
 theorem memLp_pullbackDensity (hΦ : DifferentiableOn ℝ Φ U) (hinj : InjOn Φ U)
     (hmaps : MapsTo Φ U V) (hL : ∀ x ∈ (U : Set (EuclideanSpace ℝ ι)), ‖fderiv ℝ Φ x‖ ≤ L)
     (hc₀ : 0 < c₀) (hdet : ∀ x ∈ (U : Set (EuclideanSpace ℝ ι)), c₀ ≤ |(fderiv ℝ Φ x).det|)
@@ -797,10 +824,12 @@ theorem memLp_pullbackDensity (hΦ : DifferentiableOn ℝ Φ U) (hinj : InjOn Φ
   rw [finrank_euclideanSpace]
   exact pow_le_pow_left₀ (norm_nonneg _) (hL x hx) _
 
-/-- **The transformed drift stays in `Lᵖ`.** Let `Φ` map `U` into `V`, with `‖DΦ‖ ≤ L` and
-`c₀ ≤ |det DΦ|` on `U` for some `c₀ > 0`, and let `Ψ` be an inverse of `Φ`, differentiable on
-`V` with `‖DΨ‖ ≤ L'` there. If `b ∈ Lᵖ(V)`, then the transformed drift
-`b' = |det DΦ| DΦ⁻¹ (b ∘ Φ) ∈ Lᵖ(U)`. With `p = ∞`, a bounded drift stays bounded. -/
+/-- *The transformed drift stays in $`L^p`.* Let {lean}`Φ` map {lean}`U` into {lean}`V`, with
+$`\|D\Phi\| \le L` and $`c_0 \le |\det D\Phi|` on {lean}`U` for some $`c_0 > 0`, and let {lean}`Ψ`
+be an inverse of {lean}`Φ`, differentiable on {lean}`V` with $`\|D\Psi\| \le L'` there. If
+$`b \in L^p(V)`, then the transformed drift
+$`b' = |\det D\Phi| D\Phi^{-1} (b \circ \Phi) \in L^p(U)`. With $`p = \infty`, a bounded drift stays
+bounded. -/
 theorem memLp_pullbackDrift (hΦ : DifferentiableOn ℝ Φ U) (hmaps : MapsTo Φ U V)
     (hL : ∀ x ∈ (U : Set (EuclideanSpace ℝ ι)), ‖fderiv ℝ Φ x‖ ≤ L)
     (hc₀ : 0 < c₀) (hdet : ∀ x ∈ (U : Set (EuclideanSpace ℝ ι)), c₀ ≤ |(fderiv ℝ Φ x).det|)
@@ -841,13 +870,14 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpac
   [mu.IsAddHaarMeasure] {U U' : Opens (EuclideanSpace ℝ ι)}
   {Φ Ψ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {L L' : ℝ}
 
-/-- **Ellipticity under mutually inverse changes of variables.** Let `Φ` and `Ψ` be mutually
-inverse changes of variables of order one, with Jacobian determinants at least one in absolute
-value, and let `Φ` map a nonempty subset `s` of its domain into `t`. Given `λ` and `Λ`, there are
-constants `λ'` and `Λ'` such that for every `a` uniformly elliptic and bounded on `t` with constants
-`λ` and `Λ`, the pulled-back principal coefficient is uniformly elliptic and bounded on `s` with
-constants `λ'` and `Λ'`. They depend only on `λ`, `Λ`, the bounds `L`, `L'` on the derivatives of
-`Φ` and `Ψ` and the dimension, not on `a`. -/
+/-- *Ellipticity under mutually inverse changes of variables.* Let {lean}`Φ` and {lean}`Ψ` be
+mutually inverse changes of variables of order one, with Jacobian determinants at least one in
+absolute value, and let {lean}`Φ` map a nonempty subset {lean}`s` of its domain into {lean}`t`.
+Given $`\lambda` and $`\Lambda`, there are constants $`\lambda'` and $`\Lambda'` such that for every
+$`a` uniformly elliptic and bounded on {lean}`t` with constants $`\lambda` and $`\Lambda`, the
+pulled-back principal coefficient is uniformly elliptic and bounded on {lean}`s` with constants
+$`\lambda'` and $`\Lambda'`. They depend only on $`\lambda`, $`\Lambda`, the bounds {lean}`L`,
+{lean}`L'` on the derivatives of {lean}`Φ` and {lean}`Ψ` and the dimension, not on $`a`. -/
 theorem exists_uniformlyEllipticOn_pullbackPrincipal [Nonempty ι]
     (hΦ : Wkp.IsChangeOfVariables 1 U' U Φ L 1)
     (hΨ : Wkp.IsChangeOfVariables 1 U U' Ψ L' 1) (hΨΦ : LeftInvOn Ψ Φ U')
@@ -869,14 +899,16 @@ theorem exists_uniformlyEllipticOn_pullbackPrincipal [Nonempty ι]
     (fun x hx => hΦ.norm_fderiv_le x (hsU hx)) hL' one_pos fun x hx =>
       (hΦ.abs_det_fderiv_eq_one hΨ hΨΦ hΦΨ (hsU hx)).ge⟩
 
-/-- **Ellipticity and Hölder bounds under mutually inverse changes of variables.** Let `Φ` and
-`Ψ` be mutually inverse changes of variables of order one, with Jacobian determinants at least one
-in absolute value, and let `Φ` map a nonempty subset `s` of its domain into `t`, Lipschitz on `s`
-and with `x ↦ DΨ(Φ x)` `r`-Hölder on `s`. Given `λ`, `Λ` and `K`, there are constants `λ'`, `Λ'`
-and `K'` such that for every `a` uniformly elliptic on `t` with constants `λ`, `Λ` and `r`-Hölder
-there with constant `K`, the pulled-back principal coefficient is uniformly elliptic on `s` with
-constants `λ'`, `Λ'` and `r`-Hölder there with constant `K'`. This applies to the flattening of a
-`C^{1,r}` boundary, whose inverse has an `r`-Hölder derivative. -/
+/-- *Ellipticity and Hölder bounds under mutually inverse changes of variables.* Let {lean}`Φ` and
+{lean}`Ψ` be mutually inverse changes of variables of order one, with Jacobian determinants at least
+one in absolute value, and let {lean}`Φ` map a nonempty subset {lean}`s` of its domain into
+{lean}`t`, Lipschitz on {lean}`s` and with $`x \mapsto D\Psi(\Phi x)` {lean}`r`-Hölder on {lean}`s`.
+Given $`\lambda`, $`\Lambda` and {lean}`K`, there are constants $`\lambda'`, $`\Lambda'` and $`K'`
+such that for every $`a` uniformly elliptic on {lean}`t` with constants $`\lambda`, $`\Lambda` and
+{lean}`r`-Hölder there with constant {lean}`K`, the pulled-back principal coefficient is uniformly
+elliptic on {lean}`s` with constants $`\lambda'`, $`\Lambda'` and {lean}`r`-Hölder there with
+constant $`K'`. This applies to the flattening of a $`C^{1,r}` boundary, whose inverse has an
+{lean}`r`-Hölder derivative. -/
 theorem exists_uniformlyEllipticOn_and_holderOnWith_pullbackPrincipal [Nonempty ι]
     (hΦ : Wkp.IsChangeOfVariables 1 U' U Φ L 1)
     (hΨ : Wkp.IsChangeOfVariables 1 U U' Ψ L' 1) (hΨΦ : LeftInvOn Ψ Φ U')
@@ -904,14 +936,15 @@ theorem exists_uniformlyEllipticOn_and_holderOnWith_pullbackPrincipal [Nonempty 
       (fun x hx => by rw [habs x hx, NNReal.coe_one]) hK
       fun y hy => (ha.opNorm_matrixBilinearForm_le hy).trans (Real.le_coe_toNNReal Lam)⟩⟩
 
-/-- **Ellipticity and Lipschitz bounds under mutually inverse changes of variables.** Let `Φ` and
-`Ψ` be mutually inverse changes of variables of order one, with Jacobian determinants at least one
-in absolute value, such that the derivative of `Ψ` is locally Lipschitz on its domain, and let `Φ`
-map a nonempty subset `s` of a compact convex subset of its domain into `t`. Given `λ`, `Λ` and
-`K`, there are constants `λ'`, `Λ'` and `K'` such that for every `a` uniformly elliptic on `t` with
-constants `λ`, `Λ` and `K`-Lipschitz there, the pulled-back principal coefficient is uniformly
-elliptic on `s` with constants `λ'`, `Λ'` and `K'`-Lipschitz there. This applies to the flattening
-of a `C^{1,1}` boundary, and to every `Ψ` of order two. -/
+/-- *Ellipticity and Lipschitz bounds under mutually inverse changes of variables.* Let {lean}`Φ`
+and {lean}`Ψ` be mutually inverse changes of variables of order one, with Jacobian determinants at
+least one in absolute value, such that the derivative of {lean}`Ψ` is locally Lipschitz on its
+domain, and let {lean}`Φ` map a nonempty subset {lean}`s` of a compact convex subset of its domain
+into {lean}`t`. Given $`\lambda`, $`\Lambda` and {lean}`K`, there are constants $`\lambda'`,
+$`\Lambda'` and $`K'` such that for every $`a` uniformly elliptic on {lean}`t` with constants
+$`\lambda`, $`\Lambda` and {lean}`K`-Lipschitz there, the pulled-back principal coefficient is
+uniformly elliptic on {lean}`s` with constants $`\lambda'`, $`\Lambda'` and $`K'`-Lipschitz there.
+This applies to the flattening of a $`C^{1,1}` boundary, and to every {lean}`Ψ` of order two. -/
 theorem exists_uniformlyEllipticOn_and_lipschitzOnWith_pullbackPrincipal [Nonempty ι]
     (hΦ : Wkp.IsChangeOfVariables 1 U' U Φ L 1)
     (hΨ : Wkp.IsChangeOfVariables 1 U U' Ψ L' 1) (hΨM : LocallyLipschitzOn U (fderiv ℝ Ψ))
@@ -936,11 +969,11 @@ theorem exists_uniformlyEllipticOn_and_lipschitzOnWith_pullbackPrincipal [Nonemp
   exact ⟨lam', Lam', K', fun ha hK =>
     (hpull ha hK.holderOnWith).imp_right holderOnWith_one.1⟩
 
-/-- **Smoothness of the transformed principal coefficient.** Let `Φ` and `Ψ` be mutually inverse
-changes of variables of order one, with Jacobian determinants at least one in absolute value, and
-let `Φ` map a subset `s` of its domain into `t`. If `Φ` is `Cⁿ` on `s`, `Ψ` is `Cⁿ⁺¹` on its
-domain and the entries of `a` are `Cⁿ` on `t`, then the entries of the pulled-back principal
-coefficient are `Cⁿ` on `s`. -/
+/-- *Smoothness of the transformed principal coefficient.* Let {lean}`Φ` and {lean}`Ψ` be mutually
+inverse changes of variables of order one, with Jacobian determinants at least one in absolute
+value, and let {lean}`Φ` map a subset {lean}`s` of its domain into {lean}`t`. If {lean}`Φ` is $`C^n`
+on {lean}`s`, {lean}`Ψ` is $`C^{n+1}` on its domain and the entries of {lean}`a` are $`C^n` on
+{lean}`t`, then the entries of the pulled-back principal coefficient are $`C^n` on {lean}`s`. -/
 theorem contDiffOn_pullbackPrincipal_apply (hΦ : Wkp.IsChangeOfVariables 1 U' U Φ L 1)
     (hΨ : Wkp.IsChangeOfVariables 1 U U' Ψ L' 1) (hΨΦ : LeftInvOn Ψ Φ U')
     (hΦΨ : RightInvOn Ψ Φ U) {n : WithTop ℕ∞} {s t : Set (EuclideanSpace ℝ ι)} (hsU : s ⊆ U')
@@ -964,11 +997,13 @@ theorem contDiffOn_pullbackPrincipal_apply (hΦ : Wkp.IsChangeOfVariables 1 U' U
     (hΦ.fderiv_comp_fderiv_eq_id hΨ hΨΦ hΦΨ (hsU hx)) i j,
     hΦ.abs_det_fderiv_eq_one hΨ hΨΦ hΦΨ (hsU hx), one_mul]
 
-/-- **Restricting and transforming a weak solution.** Let `Φ` be a change of variables from `Ω'`
-into an open `D ⊆ Ω`, with inverse change of variables `Ψ` from `D` into `Ω'`. If `u ∈ H¹(Ω)` is a
-weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω` with `b, c ∈ L∞(Ω)` and
-`f ∈ L²(Ω)`, then `u ∘ Φ` is a weak solution in `Ω'` of the transformed equation, whose
-lower-order coefficients are bounded and whose right-hand side is in `L²(Ω')`. -/
+/-- *Restricting and transforming a weak solution.* Let {lean}`Φ` be a change of variables from
+{lean}`Ω'` into an open $`D \subseteq \Omega`, with inverse change of variables {lean}`Ψ` from
+{lean}`D` into {lean}`Ω'`. If $`u \in H^1(\Omega)` is a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u\rangle + c u = f` in $`\Omega` with
+$`b, c \in L^\infty(\Omega)` and $`f \in L^2(\Omega)`, then $`u \circ \Phi` is a weak solution in
+{lean}`Ω'` of the transformed equation, whose lower-order coefficients are bounded and whose
+right-hand side is in $`L^2(\Omega')`. -/
 theorem exists_forall_energyFormH1_compL_restrictL_eq
     {Omega D Ω' : Opens (EuclideanSpace ℝ ι)} {c₀ c₁ : ℝ} (hD : D ≤ Omega)
     (hΦ : Wkp.IsChangeOfVariables 1 Ω' D Φ L c₀) (hΨ : Wkp.IsChangeOfVariables 1 D Ω' Ψ L' c₁)
@@ -997,12 +1032,13 @@ theorem exists_forall_energyFormH1_compL_restrictL_eq
     hΨ.pos hΨ.le_abs_det hΨΦ hΦΨ (energyFormH1_restrictL_eq_setIntegral hD hu) v]
   exact integral_congr_ae (hf'.coeFn_toLp.mono fun x hx => by simp only [hx])
 
-/-- **Transforming a weak solution along a volume-preserving chart.** Let `Φ` be a change of
-variables from `Ω'` into an open `D ⊆ Ω`, with inverse change of variables `Ψ`, both with Jacobian
-determinants at least one in absolute value. If `u ∈ H¹(Ω)` is a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω`, then `u ∘ Φ` is a weak solution in `Ω'` of the
-transformed equation with right-hand side `f ∘ Φ`: the Jacobian determinants have absolute value
-one, so no density appears. -/
+/-- *Transforming a weak solution along a volume-preserving chart.* Let {lean}`Φ` be a change of
+variables from {lean}`Ω'` into an open $`D \subseteq \Omega`, with inverse change of variables
+{lean}`Ψ`, both with Jacobian determinants at least one in absolute value. If $`u \in H^1(\Omega)`
+is a weak solution of $`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u\rangle + c u = f` in
+$`\Omega`, then $`u \circ \Phi` is a weak solution in {lean}`Ω'` of the transformed equation with
+right-hand side $`f \circ \Phi`: the Jacobian determinants have absolute value one, so no density
+appears. -/
 theorem energyFormH1_w1pCompL_restrictL_eq_setIntegral_comp
     {Omega D Ω' : Opens (EuclideanSpace ℝ ι)} (hD : D ≤ Omega)
     (hΦ : Wkp.IsChangeOfVariables 1 Ω' D Φ L 1) (hΨ : Wkp.IsChangeOfVariables 1 D Ω' Ψ L' 1)
@@ -1021,12 +1057,13 @@ theorem energyFormH1_w1pCompL_restrictL_eq_setIntegral_comp
     (setIntegral_congr_fun Ω'.isOpen.measurableSet fun x hx => by
       rw [pullbackDensity_apply, hΦ.abs_det_fderiv_eq_one hΨ hΨΦ hΦΨ hx, one_mul])
 
-/-- **Transforming a weak solution with a `W^{m,2}` right-hand side.** Let `Φ` be a change of
-variables of order `k ≥ max 1 m` from `Ω'` into an open `D ⊆ Ω`, with inverse change of variables
-`Ψ`, both with Jacobian determinants at least one in absolute value. If `u ∈ H¹(Ω)` is a weak
-solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = F` in `Ω` with `F ∈ W^{m,2}(Ω)`, then `u ∘ Φ` is a weak solution in `Ω'`
-of the transformed equation `-∂ᵢ(a'ⁱʲ ∂ⱼ(u ∘ Φ)) = F ∘ Φ`, whose right-hand side lies in
-`W^{m,2}(Ω')`. -/
+/-- *Transforming a weak solution with a $`W^{m,2}` right-hand side.* Let {lean}`Φ` be a change of
+variables of order {lean}`k ≥ max 1 m` from {lean}`Ω'` into an open $`D \subseteq \Omega`, with
+inverse change of variables {lean}`Ψ`, both with Jacobian determinants at least one in absolute
+value. If $`u \in H^1(\Omega)` is a weak solution of $`-\partial_i(a^{ij} \partial_j u) = F` in
+$`\Omega` with $`F \in W^{m,2}(\Omega)`, then $`u \circ \Phi` is a weak solution in {lean}`Ω'` of
+the transformed equation $`-\partial_i(a'^{ij} \partial_j(u \circ \Phi)) = F \circ \Phi`, whose
+right-hand side lies in $`W^{m,2}(\Omega')`. -/
 theorem energyFormH1_w1pCompL_restrictL_eq_setIntegral {k m : ℕ}
     {Omega D Ω' : Opens (EuclideanSpace ℝ ι)} (hD : D ≤ Omega)
     (hΦ : Wkp.IsChangeOfVariables k Ω' D Φ L 1) (hk : 1 ≤ k) (hmk : m ≤ k)
@@ -1048,9 +1085,9 @@ theorem energyFormH1_w1pCompL_restrictL_eq_setIntegral {k m : ℕ}
   rw [h1, h2]
 
 omit [DecidableEq ι] in
-/-- **The `Lᵖ` norm of a pulled-back density.** For mutually inverse changes of variables of
+/-- *The $`L^p` norm of a pulled-back density.* For mutually inverse changes of variables of
 order one with Jacobian determinants at least one in absolute value, the transformed density
-`f' = |det DΦ| (f ∘ Φ)` has at most the `Lᵖ` norm of `f`. -/
+$`f' = |\det D\Phi| (f \circ \Phi)` has at most the $`L^p` norm of {lean}`f`. -/
 theorem eLpNorm_pullbackDensity_le (hΦ : Wkp.IsChangeOfVariables 1 U' U Φ L 1)
     (hΨ : Wkp.IsChangeOfVariables 1 U U' Ψ L' 1) (hΨΦ : LeftInvOn Ψ Φ U')
     (hΦΨ : RightInvOn Ψ Φ U) {q : ENNReal} {f : EuclideanSpace ℝ ι → ℝ}
@@ -1065,12 +1102,14 @@ theorem eLpNorm_pullbackDensity_le (hΦ : Wkp.IsChangeOfVariables 1 U' U Φ L 1)
   rw [eLpNorm_congr_ae heq, ← eLpNorm_map_measure (hf.mono_measure hmap) hΦ.aemeasurable]
   exact eLpNorm_mono_measure f hmap
 
-/-- **Transforming a weak solution along a volume-preserving chart, with the norm of the datum.**
-Let `Φ` be a change of variables from `Ω'` into an open `D ⊆ Ω`, with inverse change of variables
-`Ψ`, both with Jacobian determinants at least one in absolute value. If `u ∈ H¹(Ω)` is a weak
-solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + ⟨b, ∇u⟩ + c u = f` in `Ω` with `f ∈ L²(Ω)`, then `u ∘ Φ` is a weak
-solution in `Ω'` of the transformed equation whose datum `f' ∈ L²(Ω')` is `f ∘ Φ`, with
-`‖f'‖_{L²(Ω')} ≤ ‖f‖_{L²(Ω)}`. -/
+/-- *Transforming a weak solution along a volume-preserving chart, with the norm of the datum.* Let
+{lean}`Φ` be a change of variables from {lean}`Ω'` into an open $`D \subseteq \Omega`, with inverse
+change of variables {lean}`Ψ`, both with Jacobian determinants at least one in absolute value. If
+$`u \in H^1(\Omega)` is a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) + \langle b, \nabla u\rangle + c u = f` in $`\Omega` with
+$`f \in L^2(\Omega)`, then $`u \circ \Phi` is a weak solution in {lean}`Ω'` of the transformed
+equation whose datum $`f' \in L^2(\Omega')` is $`f \circ \Phi`, with
+$`\|f'\|_{L^2(\Omega')} \le \|f\|_{L^2(\Omega)}`. -/
 theorem exists_forall_energyFormH1_w1pCompL_restrictL_eq_and_norm_le
     {Omega D Ω' : Opens (EuclideanSpace ℝ ι)} (hD : D ≤ Omega)
     (hΦ : Wkp.IsChangeOfVariables 1 Ω' D Φ L 1) (hΨ : Wkp.IsChangeOfVariables 1 D Ω' Ψ L' 1)
@@ -1110,8 +1149,9 @@ section Homothety
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure]
 
-/-- Under the homothety `z ↦ ε z + c`, `ε > 0`, the transformed principal coefficient is the
-coefficient at the image point, multiplied by `ε ^ card ι ε⁻²`. -/
+/-- Under the homothety $`z \mapsto \varepsilon z + c`, $`\varepsilon > 0`, the transformed
+principal coefficient is the coefficient at the image point, multiplied by
+$`\varepsilon^{\operatorname{card} \iota} \varepsilon^{-2}`. -/
 theorem matrixBilinearForm_pullbackPrincipal_smul_add_const {ε : ℝ} (hε : 0 < ε)
     (c : EuclideanSpace ℝ ι) (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ) (z : EuclideanSpace ℝ ι) :
     matrixBilinearForm (pullbackPrincipal (fun z => ε • z + c) a z) =
@@ -1126,8 +1166,9 @@ theorem matrixBilinearForm_pullbackPrincipal_smul_add_const {ε : ℝ} (hε : 0 
   ext η ξ
   simp [ContinuousLinearMap.adjoint_id, mul_assoc]
 
-/-- Under the homothety `z ↦ ε z + p`, `ε > 0`, the transformed drift is the drift at the image
-point, multiplied by `ε ^ card ι ε⁻¹`. -/
+/-- Under the homothety $`z \mapsto \varepsilon z + p`, $`\varepsilon > 0`, the transformed drift is
+the drift at the image point, multiplied by
+$`\varepsilon^{\operatorname{card} \iota} \varepsilon^{-1}`. -/
 theorem pullbackDrift_smul_add_const {ε : ℝ} (hε : 0 < ε) (p : EuclideanSpace ℝ ι)
     (b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) (z : EuclideanSpace ℝ ι) :
     pullbackDrift (fun z => ε • z + p) b z = (ε ^ Fintype.card ι * ε⁻¹) • b (ε • z + p) := by
@@ -1139,9 +1180,10 @@ theorem pullbackDrift_smul_add_const {ε : ℝ} (hε : 0 < ε) (p : EuclideanSpa
   rw [pullbackDrift_eq_smul_apply b hT, abs_det_fderiv_smul_add_const hε, finrank_euclideanSpace,
     smul_apply, ContinuousLinearMap.id_apply, smul_smul]
 
-/-- Under the homothety `z ↦ ε z + p`, `ε > 0`, the energy form of the transformed coefficients
-is `ε ^ card ι ε⁻²` times the energy form of the composed coefficients `a ∘ T`, `ε (b ∘ T)` and
-`ε² (c ∘ T)`. -/
+/-- Under the homothety $`z \mapsto \varepsilon z + p`, $`\varepsilon > 0`, the energy form of the
+transformed coefficients is $`\varepsilon^{\operatorname{card} \iota} \varepsilon^{-2}` times the
+energy form of the composed coefficients $`a \circ T`, $`\varepsilon (b \circ T)` and
+$`\varepsilon^2 (c \circ T)`. -/
 theorem energyFormH1_pullbackPrincipal_pullbackDrift_pullbackDensity_smul_add_const {ε : ℝ}
     (hε : 0 < ε) (p : EuclideanSpace ℝ ι) (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
     (b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) (c : EuclideanSpace ℝ ι → ℝ)
@@ -1159,10 +1201,12 @@ theorem energyFormH1_pullbackPrincipal_pullbackDrift_pullbackDensity_smul_add_co
   field_simp
 
 omit [DecidableEq ι] in
-/-- **Rescaling a supersolution.** Let `u ∈ H¹(Ω)` be a weak supersolution of
-`-div (a ∇u) + b · ∇u + c u ≥ 0` in `Ω`, and let the homothety `T z = ε z + p`, `ε > 0`, map an
-open set `U` into `Ω`. Then `u ∘ T ∈ H¹(U)` is a weak supersolution of
-`-div ((a ∘ T) ∇v) + ε (b ∘ T) · ∇v + ε² (c ∘ T) v ≥ 0` in `U`. -/
+/-- *Rescaling a supersolution.* Let $`u \in H^1(\Omega)` be a weak supersolution of
+$`-\operatorname{div}(a \nabla u) + b \cdot \nabla u + c(u) \ge 0` in {lean}`Ω`, and let the
+homothety $`T z = \varepsilon z + p`, $`\varepsilon > 0`, map an open set {lean}`U` into {lean}`Ω`.
+Then $`u \circ T \in H^1(U)` is a weak supersolution of
+$`-\operatorname{div}((a \circ T) \nabla v) + \varepsilon(b \circ T) \cdot \nabla v + \varepsilon^2(c \circ T, v) \ge 0`
+in {lean}`U`. -/
 theorem exists_supersolution_comp_smul_add_const {Ω : Opens (EuclideanSpace ℝ ι)}
     {u : W1p mu Ω 2} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ}

@@ -15,81 +15,94 @@ import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousSubstitution.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.Order.Interval.Set.ProjIcc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The propagator of a linear equation with an integrable coefficient
 
-Let `E` be a Banach space over `𝕜` and let `P : ℝ → E →L[𝕜] E` be integrable on `[a, b]`, not
-necessarily continuous or essentially bounded. For `s, t ∈ [a, b]` the propagator
-`N_P(t, s) ∈ E →L[𝕜] E` is the value at `t` of the solution of the operator equation
+Let $`E` be a Banach space over $`\mathbb{k}` and let a function $`P` from $`\mathbb{R}` to the
+continuous $`\mathbb{k}`-linear operators on $`E` be integrable on $`[a, b]`, not necessarily
+continuous or essentially bounded. For $`s, t \in [a, b]` the propagator $`N_P(t, s)`, a continuous
+$`\mathbb{k}`-linear operator on $`E`, is the value at $`t` of the solution of the operator equation
 
-`N(t) = 1 + ∫ r in s..t, P r ∘L N r`,
+$`N(t) = 1 + \int_s^t P(r) \circ N(r) \, dr`,
 
-so that `N_P(t, s) y` is the value at `t` of the Carathéodory solution of `x' = P(t) x` with
-`x(s) = y` (`TauCeti.exists_continuousOn_forall_mem_Icc_eq_picard`).
+so that $`N_P(t, s) y` is the value at $`t` of the Carathéodory solution of $`x' = P(t) x` with
+$`x(s) = y` ({name}`TauCeti.exists_continuousOn_forall_mem_Icc_eq_picard`).
 
 ## Main definitions and results
 
-* `TauCeti.propagator P t s`: the propagator `N_P(t, s)`. It is defined from the values of `P` on
-  the interval between `s` and `t` only.
-* `TauCeti.propagator_eq_of_forall_mem_Icc`: the propagator is the solution of the operator
-  equation on any compact interval on which `P` is integrable;
-  `TauCeti.propagator_eq_of_hasDerivAt` is the same for differentiable solutions.
-* `TauCeti.propagator_eq_one_add_integral`: the integral equation.
-* `TauCeti.propagator_apply_eq_add_integral`, `TauCeti.eq_propagator_apply`: `t ↦ N_P(t, s) y`
-  solves `x t = y + ∫ r in s..t, P r (x r)`, and every continuous solution is of this form.
-  `TauCeti.eq_propagator_apply_of_hasDerivAt` is the same for differentiable solutions.
-* `TauCeti.propagator_self`, `TauCeti.propagator_comp_propagator`: `N_P(t, t) = 1` and the cocycle
-  identity `N_P(t, r) N_P(r, s) = N_P(t, s)`, so that `N_P(t, s)` is invertible with inverse
-  `N_P(s, t)` (`TauCeti.isUnit_propagator`, `TauCeti.ringInverse_propagator`).
-* `TauCeti.norm_propagator_le`, `TauCeti.norm_propagator_sub_one_le`:
-  `‖N_P(t, s)‖ ≤ exp |∫ r in s..t, ‖P r‖|` and `‖N_P(t, s) - 1‖ ≤ exp |∫ r in s..t, ‖P r‖| - 1`.
-* `TauCeti.norm_propagator_le_of_norm_le`: a domination `‖P r‖ ≤ m r` between `s` and `t` gives
-  `‖N_P(t, s)‖ ≤ exp |∫ r in s..t, m r|`.
-* `TauCeti.continuousOn_propagator`: `(t, s) ↦ N_P(t, s)` is continuous on `[a, b]²` in the
-  operator norm, and on `ℝ × ℝ` for a locally integrable `P`
-  (`MeasureTheory.LocallyIntegrable.continuous_propagator`).
-* `TauCeti.absolutelyContinuousOnInterval_propagator_left`,
-  `TauCeti.ae_hasDerivAt_propagator_left`: `t ↦ N_P(t, s)` is absolutely continuous, with
-  derivative `P(t) N_P(t, s)` at almost every `t`.
-* `TauCeti.hasDerivAt_propagator_left`: for continuous `P`, this derivative exists at every `t`.
-* `TauCeti.absolutelyContinuousOnInterval_propagator_right`,
-  `TauCeti.ae_hasDerivAt_propagator_right`: `s ↦ N_P(t, s)` is absolutely continuous, with
-  derivative `-N_P(t, s) P(s)` at almost every `s`.
-* `TauCeti.propagator_eq_one_add_integral_right`: the backward integral equation
-  `N_P(t, s) = 1 + ∫ r in s..t, N_P(t, r) ∘L P r`, whose integrand is interval integrable by
-  `TauCeti.intervalIntegrable_propagator_comp_right`.
-* `TauCeti.propagator_congr_ae`: the propagator depends only on `P` almost everywhere on the
-  interval between `s` and `t`.
-* `TauCeti.norm_propagator_sub_propagator_le`, `TauCeti.tendstoUniformlyOn_propagator`:
-  `‖N_{P'}(t, s) - N_P(t, s)‖ ≤ ‖P' - P‖₁ exp (‖P'‖₁ + ‖P‖₁)` with `L¹` norms over the interval
-  between `s` and `t`, so `L¹` convergence of coefficients gives uniform convergence of
-  propagators on `[a, b]²`.
-* `TauCeti.propagator_const`, `TauCeti.propagator_zero`: for a constant coefficient `A`,
-  `N_P(t, s) = exp ((t - s) • A)`; for `P = 0`, `N_P(t, s) = 1`.
-* `ContinuousOn.propagator_ofReal_smul_one`: for a real function `a` continuous between `s` and
-  `t`, the propagator of the scalar coefficient `a r • 1` is
-  `N_P(t, s) = exp (∫ r in s..t, a r) • 1`.
-* `TauCeti.propagator_const_eq_smul_one_add_smul`: for a constant coefficient `A` with `A² = μ`
-  scalar, `N_P(t, s) = f(t - s) + g(t - s) A` whenever `f' = μ g`, `g' = f`, `f 0 = 1`, `g 0 = 0`.
-  Hence `TauCeti.propagator_const_eq_cosh_add_sinh`: for `A² = a²` with `a ≠ 0` real,
-  `N_P(t, s) = cosh((t - s) a) + (sinh((t - s) a) / a) A`; and
-  `TauCeti.propagator_const_eq_one_add_of_mul_self_eq_zero`: for `A² = 0`,
-  `N_P(t, s) = 1 + (t - s) A`.
-* `TauCeti.propagator_mul_mul`: for mutually inverse operators `C` and `C'`, the propagator of
-  the conjugated coefficient `u ↦ C * P u * C'` is `C * N_P(t, s) * C'`.
+* {forward}`TauCeti.propagator` applied to $`P`, $`t` and $`s`: the propagator $`N_P(t, s)`. It is
+  defined from the values of $`P` on the interval between $`s` and $`t` only.
+* {forward}`TauCeti.propagator_eq_of_forall_mem_Icc`: the propagator is the solution of the operator
+  equation on any compact interval on which $`P` is integrable;
+  {forward}`TauCeti.propagator_eq_of_hasDerivAt` is the same for differentiable solutions.
+* {forward}`TauCeti.propagator_eq_one_add_integral`: the integral equation.
+* {forward}`TauCeti.propagator_apply_eq_add_integral`, {forward}`TauCeti.eq_propagator_apply`:
+  $`t \mapsto N_P(t, s) y` solves $`x(t) = y + \int_s^t P(r)(x(r)) \, dr`, and every continuous
+  solution is of this form. {forward}`TauCeti.eq_propagator_apply_of_hasDerivAt` is the same for
+  differentiable solutions.
+* {forward}`TauCeti.propagator_self`, {forward}`TauCeti.propagator_comp_propagator`:
+  $`N_P(t, t) = 1` and the cocycle identity $`N_P(t, r) N_P(r, s) = N_P(t, s)`, so that $`N_P(t, s)`
+  is invertible with inverse $`N_P(s, t)` ({forward}`TauCeti.isUnit_propagator`,
+  {forward}`TauCeti.ringInverse_propagator`).
+* {forward}`TauCeti.norm_propagator_le`, {forward}`TauCeti.norm_propagator_sub_one_le`:
+  $`\|N_P(t, s)\| \le \exp \left| \int_s^t \|P(r)\| \, dr \right|` and
+  $`\|N_P(t, s) - 1\| \le \exp \left| \int_s^t \|P(r)\| \, dr \right| - 1`.
+* {forward}`TauCeti.norm_propagator_le_of_norm_le`: a domination $`\|P r\| \le m r` between $`s` and
+  $`t` gives $`\|N_P(t, s)\| \le \exp \left| \int_s^t m(r) \, dr \right|`.
+* {forward}`TauCeti.continuousOn_propagator`: $`(t, s) \mapsto N_P(t, s)` is continuous on
+  $`[a, b]^2` in the operator norm, and on $`\mathbb{R} \times \mathbb{R}` for a locally integrable
+  $`P` ({forward}`MeasureTheory.LocallyIntegrable.continuous_propagator`).
+* {forward}`TauCeti.absolutelyContinuousOnInterval_propagator_left`,
+  {forward}`TauCeti.ae_hasDerivAt_propagator_left`: $`t \mapsto N_P(t, s)` is absolutely continuous,
+  with derivative $`P(t) N_P(t, s)` at almost every $`t`.
+* {forward}`TauCeti.hasDerivAt_propagator_left`: for continuous $`P`, this derivative exists at
+  every $`t`.
+* {forward}`TauCeti.absolutelyContinuousOnInterval_propagator_right`,
+  {forward}`TauCeti.ae_hasDerivAt_propagator_right`: $`s \mapsto N_P(t, s)` is absolutely
+  continuous, with derivative $`-N_P(t, s) P(s)` at almost every $`s`.
+* {forward}`TauCeti.propagator_eq_one_add_integral_right`: the backward integral equation
+  $`N_P(t, s) = 1 + \int_s^t N_P(t, r) \circ P(r) \, dr`, whose integrand is interval integrable by
+  {forward}`TauCeti.intervalIntegrable_propagator_comp_right`.
+* {forward}`TauCeti.propagator_congr_ae`: the propagator depends only on $`P` almost everywhere on
+  the interval between $`s` and $`t`.
+* {forward}`TauCeti.norm_propagator_sub_propagator_le`,
+  {forward}`TauCeti.tendstoUniformlyOn_propagator`:
+  $`\|N_{P'}(t, s) - N_P(t, s)\| \le \|P' - P\|_1 \exp(\|P'\|_1 + \|P\|_1)` with $`L^1` norms over
+  the interval between $`s` and $`t`, so $`L^1` convergence of coefficients gives uniform
+  convergence of propagators on $`[a, b]^2`.
+* {forward}`TauCeti.propagator_const`, {forward}`TauCeti.propagator_zero`: for a constant
+  coefficient $`A`, $`N_P(t, s) = \exp ((t - s) \cdot A)`; for $`P = 0`, $`N_P(t, s) = 1`.
+* {forward}`ContinuousOn.propagator_ofReal_smul_one`: for a real function $`a` continuous between
+  $`s` and $`t`, the propagator of the scalar coefficient $`a r \cdot 1` is
+  $`N_P(t, s) = \exp\left(\int_s^t a(r) \, dr\right) \cdot 1`.
+* {forward}`TauCeti.propagator_const_eq_smul_one_add_smul`: for a constant coefficient $`A` with
+  $`A^2 = \mu` scalar, $`N_P(t, s) = f(t - s) + g(t - s) A` whenever $`f' = \mu g`, $`g' = f`,
+  $`f(0) = 1`, $`g(0) = 0`. Hence {forward}`TauCeti.propagator_const_eq_cosh_add_sinh`: for
+  $`A^2 = a^2` with $`a \ne 0` real,
+  $`N_P(t, s) = \operatorname{cosh}((t - s)(a)) + (\operatorname{sinh}((t - s)(a)) / a)(A)`; and
+  {forward}`TauCeti.propagator_const_eq_one_add_of_mul_self_eq_zero`: for $`A^2 = 0`,
+  $`N_P(t, s) = 1 + (t - s) A`.
+* {forward}`TauCeti.propagator_mul_mul`: for mutually inverse operators $`C` and $`C'`, the
+  propagator of the conjugated coefficient $`u \mapsto C \cdot P(u) \cdot C'` is
+  $`C \cdot N_P(t, s) \cdot C'`.
 
 ## Implementation notes
 
-Existence and uniqueness for the operator equation are the linear Carathéodory theorem in the
-Banach space `E →L[𝕜] E`, with the real-linear coefficient `X ↦ P r ∘L X`, that is
-`ContinuousLinearMap.mul ℝ (E →L[𝕜] E) (P r)`. The scalars `𝕜` enter
-only through `P`: the integrals are over `ℝ`, so `E` carries compatible real and `𝕜` structures.
+Existence and uniqueness for the operator equation are the linear Carathéodory theorem in the Banach
+space of continuous $`\mathbb{k}`-linear operators on $`E`, with the real-linear coefficient
+$`X \mapsto P(r) \circ X`, that is {name}`ContinuousLinearMap.mul` over $`\mathbb{R}` on the
+algebra $`E \to_L[\mathbb{k}] E`, applied to $`P(r)`. The scalars
+$`\mathbb{k}` enter only through $`P`: the integrals are over $`\mathbb{R}`, so $`E` carries
+compatible real and $`\mathbb{k}` structures.
 
 ## References
 
-* E. A. Coddington, N. Levinson, *Theory of Ordinary Differential Equations*, Chapter 1, §7.
-* R. Romanov, *Canonical systems and de Branges spaces*, §1.
+* E. A. Coddington, N. Levinson, _Theory of Ordinary Differential Equations_, Chapter 1, §7.
+* R. Romanov, _Canonical systems and de Branges spaces_, §1.
 -/
 
 public section
@@ -102,12 +115,13 @@ variable {𝕜 : Type*} [RCLike 𝕜] {E : Type*}
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E]
 
 open scoped Classical in
-/-- The propagator `N_P(t, s)` of the linear equation `x' = P(t) x`: the value at `t` of the
-continuous solution on the interval between `s` and `t` of the operator equation
-`N r = 1 + ∫ u in s..r, P u ∘L N u`. When `E` is complete and `P` is integrable on that interval,
-the solution exists (`TauCeti.propagator_eq_one_add_integral`,
-`TauCeti.continuousOn_propagator_left`) and is unique (`TauCeti.propagator_eq_of_forall_mem_Icc`).
-When no such solution exists, the value is `1`. -/
+/-- The propagator $`N_P(t, s)` of the linear equation $`x' = P(t) x`: the value at {lean}`t` of the
+continuous solution on the interval between {lean}`s` and {lean}`t` of the operator equation
+$`N(r) = 1 + \int_s^r P(u) \circ N(u) \, du`. When {lean}`E` is complete and {lean}`P` is integrable
+on that interval, the solution exists ({forward}`TauCeti.propagator_eq_one_add_integral`,
+{forward}`TauCeti.continuousOn_propagator_left`) and is unique
+({forward}`TauCeti.propagator_eq_of_forall_mem_Icc`). When no such solution exists, the value is
+$`1`. -/
 noncomputable def propagator (P : ℝ → E →L[𝕜] E) (t s : ℝ) : E →L[𝕜] E :=
   if h : ∃ N : ℝ → E →L[𝕜] E, ContinuousOn N (uIcc s t) ∧
       ∀ r ∈ uIcc s t, N r = 1 + ∫ u in s..r, P u ∘L N u then h.choose t else 1
@@ -126,10 +140,11 @@ private theorem picard_restrictScalars (P : ℝ → E →L[𝕜] E) (x : ℝ →
 
 variable {P : ℝ → E →L[𝕜] E} {a b s t : ℝ}
 
-/-- The real-linear coefficient `X ↦ P u ∘L X` is integrable. Stated once because
-`(ContinuousLinearMap.mul ℝ (E →L[𝕜] E)).integrable_comp hP` elaborates only with its implicit
-arguments spelled out: the additive structures on `E →L[𝕜] E` reached through `NonUnitalNormedRing`
-and through `ContinuousLinearMap.toNormedAddCommGroup` are not unified otherwise. -/
+/-- The real-linear coefficient $`X \mapsto P(u) \circ X` is integrable. Stated once because
+{name}`ContinuousLinearMap.integrable_comp` applied to {lean}`ContinuousLinearMap.mul ℝ (E →L[𝕜] E)`
+and {lean}`hP` elaborates only with its implicit arguments spelled out: the additive structures on
+{lean}`E →L[𝕜] E` reached through {name}`NonUnitalNormedRing` and through
+{name}`ContinuousLinearMap.toNormedAddCommGroup` are not unified otherwise. -/
 private theorem integrableOn_mul {S : Set ℝ} (hP : IntegrableOn P S) :
     IntegrableOn (fun u ↦ ContinuousLinearMap.mul ℝ (E →L[𝕜] E) (P u)) S := by
   have := ContinuousLinearMap.integrable_comp (𝕜 := ℝ) (𝕜' := ℝ) (σ := RingHom.id ℝ)
@@ -161,7 +176,7 @@ open Propagator
 
 variable {P : ℝ → E →L[𝕜] E} {a b r s t : ℝ}
 
-/-- The propagator `N_P(t, t)` is the identity. -/
+/-- The propagator $`N_P(t, t)` is the identity. -/
 @[simp]
 theorem propagator_self (P : ℝ → E →L[𝕜] E) (t : ℝ) : propagator P t t = 1 := by
   have hex : ∃ N : ℝ → E →L[𝕜] E, ContinuousOn N (uIcc t t) ∧
@@ -172,8 +187,8 @@ theorem propagator_self (P : ℝ → E →L[𝕜] E) (t : ℝ) : propagator P t 
   rw [propagator, dite_eq_left hex]
   simpa using hex.choose_spec.2 t (by simp)
 
-/-- **Locality of the propagator.** `N_P(t, s)` depends only on the values of `P` almost
-everywhere on the interval between `s` and `t`. -/
+/-- *Locality of the propagator.* $`N_P(t, s)` depends only on the values of {lean}`P` almost
+everywhere on the interval between {lean}`s` and {lean}`t`. -/
 theorem propagator_congr_ae {P Q : ℝ → E →L[𝕜] E} (h : ∀ᵐ u, u ∈ uIoc s t → P u = Q u) :
     propagator P t s = propagator Q t s := by
   have key : ∀ N : ℝ → E →L[𝕜] E, ∀ r ∈ uIcc s t,
@@ -189,9 +204,9 @@ theorem propagator_congr_ae {P Q : ℝ → E →L[𝕜] E} (h : ∀ᵐ u, u ∈ 
   simp only [propagator]
   exact congrArg (fun p : (ℝ → E →L[𝕜] E) → Prop ↦ if h : ∃ N, p N then h.choose t else 1) hF
 
-/-- **Characterisation of the propagator.** If `P` is integrable on `[a, b]` and `N` is a solution
-continuous on `[a, b]` of `N r = 1 + ∫ u in s..r, P u ∘L N u`, then `N_P(t, s) = N t` for every
-`t ∈ [a, b]`. -/
+/-- *Characterisation of the propagator.* If {lean}`P` is integrable on $`[a, b]` and {lean}`N` is a
+solution continuous on $`[a, b]` of $`N(r) = 1 + \int_s^r P(u) \circ N(u) \, du`, then
+$`N_P(t, s) = N t` for every $`t \in [a, b]`. -/
 theorem propagator_eq_of_forall_mem_Icc (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b)
     (ht : t ∈ Icc a b) {N : ℝ → E →L[𝕜] E} (hN : ContinuousOn N (Icc a b))
     (h : ∀ r ∈ Icc a b, N r = 1 + ∫ u in s..r, P u ∘L N u) : propagator P t s = N t := by
@@ -203,7 +218,7 @@ theorem propagator_eq_of_forall_mem_Icc (hP : IntegrableOn P (Icc a b)) (hs : s 
   exact eqOn_sol (hP.mono_set hsub) left_mem_uIcc hex.choose_spec.1 (hN.mono hsub)
     hex.choose_spec.2 (fun r hr ↦ h r (hsub hr)) right_mem_uIcc
 
-/-- **Degenerate coefficient.** For `P = 0`, `N_P(t, s) = 1`. -/
+/-- *Degenerate coefficient.* For $`P = 0`, $`N_P(t, s) = 1`. -/
 @[simp]
 theorem propagator_zero (t s : ℝ) : propagator (0 : ℝ → E →L[𝕜] E) t s = 1 :=
   propagator_eq_of_forall_mem_Icc (P := fun _ ↦ 0) (a := min s t) (b := max s t)
@@ -212,14 +227,14 @@ theorem propagator_zero (t s : ℝ) : propagator (0 : ℝ → E →L[𝕜] E) t 
 
 variable [CompleteSpace E]
 
-/-- The propagator `N_P(t, s)` is continuous in `t ∈ [a, b]` in the operator norm. -/
+/-- The propagator $`N_P(t, s)` is continuous in $`t \in [a, b]` in the operator norm. -/
 theorem continuousOn_propagator_left (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b) :
     ContinuousOn (fun t ↦ propagator P t s) (Icc a b) := by
   obtain ⟨N, hN, h⟩ := exists_sol hP hs
   exact hN.congr fun t ht ↦ propagator_eq_of_forall_mem_Icc hP hs ht hN h
 
-/-- **The integral equation of the propagator.**
-`N_P(t, s) = 1 + ∫ u in s..t, P u ∘L N_P(u, s)` for `s, t ∈ [a, b]`. -/
+/-- *The integral equation of the propagator.*
+$`N_P(t, s) = 1 + \int_s^t P(u) \circ N_P(u, s) \, du` for $`s, t \in [a, b]`. -/
 theorem propagator_eq_one_add_integral (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b)
     (ht : t ∈ Icc a b) : propagator P t s = 1 + ∫ u in s..t, P u ∘L propagator P u s := by
   obtain ⟨N, hN, h⟩ := exists_sol hP hs
@@ -228,7 +243,8 @@ theorem propagator_eq_one_add_integral (hP : IntegrableOn P (Icc a b)) (hs : s �
   refine integral_congr fun u hu ↦ ?_
   rw [propagator_eq_of_forall_mem_Icc hP hs (uIcc_subset_Icc hs ht hu) hN h]
 
-/-- `t ↦ N_P(t, s) y` solves the linear equation `x t = y + ∫ u in s..t, P u (x u)` on `[a, b]`.
+/-- $`t \mapsto N_P(t, s) y` solves the linear equation $`x(t) = y + \int_s^t P(u)(x(u)) \, du` on
+$`[a, b]`.
 -/
 theorem propagator_apply_eq_add_integral (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b)
     (ht : t ∈ Icc a b) (y : E) :
@@ -240,8 +256,9 @@ theorem propagator_apply_eq_add_integral (hP : IntegrableOn P (Icc a b)) (hs : s
     ContinuousLinearMap.intervalIntegral_apply hI]
   simp only [ContinuousLinearMap.comp_apply]
 
-/-- **Solutions are given by the propagator.** A curve `x` continuous on `[a, b]` with
-`x r = x s + ∫ u in s..r, P u (x u)` for `r ∈ [a, b]` satisfies `x t = N_P(t, s) (x s)`. -/
+/-- *Solutions are given by the propagator.* A curve {lean}`x` continuous on $`[a, b]` with
+$`x(r) = x(s) + \int_s^r P(u)(x(u)) \, du` for $`r \in [a, b]` satisfies $`x t = N_P(t, s) (x s)`.
+-/
 theorem eq_propagator_apply (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b)
     (ht : t ∈ Icc a b) {x : ℝ → E} (hx : ContinuousOn x (Icc a b))
     (h : ∀ r ∈ Icc a b, x r = x s + ∫ u in s..r, P u (x u)) : x t = propagator P t s (x s) :=
@@ -253,7 +270,7 @@ theorem eq_propagator_apply (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b)
     (fun r hr ↦ (propagator_apply_eq_add_integral hP hs hr _).trans
       (picard_restrictScalars P _ _ s r).symm) ht
 
-/-- **The cocycle identity.** `N_P(t, r) N_P(r, s) = N_P(t, s)` for `r, s, t ∈ [a, b]`. -/
+/-- *The cocycle identity.* $`N_P(t, r) N_P(r, s) = N_P(t, s)` for $`r, s, t \in [a, b]`. -/
 theorem propagator_comp_propagator (hP : IntegrableOn P (Icc a b)) (hr : r ∈ Icc a b)
     (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
     propagator P t r ∘L propagator P r s = propagator P t s := by
@@ -270,12 +287,12 @@ theorem propagator_comp_propagator (hP : IntegrableOn P (Icc a b)) (hr : r ∈ I
         ((hI.mono_set (uIcc_subset_Icc hr hu)).intervalIntegrable)]
   exact (eq_propagator_apply hP hr ht hx h).symm
 
-/-- `N_P(s, t)` is a left inverse of `N_P(t, s)`. -/
+/-- $`N_P(s, t)` is a left inverse of $`N_P(t, s)`. -/
 theorem propagator_comp_propagator_swap (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b)
     (ht : t ∈ Icc a b) : propagator P s t ∘L propagator P t s = 1 := by
   rw [propagator_comp_propagator hP ht hs hs, propagator_self]
 
-/-- The propagator `N_P(t, s)` as a unit, with inverse `N_P(s, t)`. -/
+/-- The propagator $`N_P(t, s)` as a unit, with inverse $`N_P(s, t)`. -/
 private noncomputable def propagatorUnit (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b)
     (ht : t ∈ Icc a b) : (E →L[𝕜] E)ˣ :=
   ⟨propagator P t s, propagator P s t, propagator_comp_propagator_swap hP ht hs,
@@ -285,18 +302,19 @@ private theorem coe_inv_propagatorUnit (hP : IntegrableOn P (Icc a b)) (hs : s �
     (ht : t ∈ Icc a b) : ((propagatorUnit hP hs ht)⁻¹ : (E →L[𝕜] E)ˣ) = propagator P s t :=
   rfl
 
-/-- The propagator `N_P(t, s)` is invertible, with inverse `N_P(s, t)`
-(`TauCeti.ringInverse_propagator`). -/
+/-- The propagator $`N_P(t, s)` is invertible, with inverse $`N_P(s, t)`
+({forward}`TauCeti.ringInverse_propagator`). -/
 theorem isUnit_propagator (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b)
     (ht : t ∈ Icc a b) : IsUnit (propagator P t s) :=
   (propagatorUnit hP hs ht).isUnit
 
-/-- The inverse of the propagator `N_P(t, s)` is `N_P(s, t)`. -/
+/-- The inverse of the propagator $`N_P(t, s)` is $`N_P(s, t)`. -/
 theorem ringInverse_propagator (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b)
     (ht : t ∈ Icc a b) : Ring.inverse (propagator P t s) = propagator P s t :=
   Ring.inverse_unit (propagatorUnit hP hs ht)
 
-/-- **The norm bound.** `‖N_P(t, s)‖ ≤ exp |∫ u in s..t, ‖P u‖|` for `s, t ∈ [a, b]`. -/
+/-- *The norm bound.* $`\|N_P(t, s)\| \le \exp \left| \int_s^t \|P(u)\| \, du \right|` for
+$`s, t \in [a, b]`. -/
 theorem norm_propagator_le (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b)
     (ht : t ∈ Icc a b) : ‖propagator P t s‖ ≤ exp |∫ u in s..t, ‖P u‖| := by
   refine ContinuousLinearMap.opNorm_le_bound _ (exp_pos _).le fun y ↦ ?_
@@ -309,10 +327,11 @@ theorem norm_propagator_le (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b)
   simpa [mul_comm] using this
 
 open scoped Interval in
-/-- **The norm bound under a domination.** If `P` and `m` are integrable between `s` and `t` and
-`‖P r‖ ≤ m r` for almost every `r` there, then `‖N_P(t, s)‖ ≤ exp |∫ r in s..t, m r|`. Applied
-to a family of coefficients dominated by one function `m` for all parameters in a set, the
-bound is uniform in the parameter. -/
+/-- *The norm bound under a domination.* If {lean}`P` and {lean}`m` are integrable between {lean}`s`
+and {lean}`t` and $`\|P r\| \le m r` for almost every $`r` there, then
+$`\|N_P(t, s)\| \le \exp \left| \int_s^t m(r) \, dr \right|`. Applied to a family of coefficients
+dominated by one function {lean}`m` for all parameters in a set, the bound is uniform in the
+parameter. -/
 theorem norm_propagator_le_of_norm_le {m : ℝ → ℝ} (hP : IntervalIntegrable P volume s t)
     (hm : IntervalIntegrable m volume s t) (hPm : ∀ᵐ r, r ∈ Ι s t → ‖P r‖ ≤ m r) :
     ‖propagator P t s‖ ≤ exp |∫ r in s..t, m r| := by
@@ -322,7 +341,7 @@ theorem norm_propagator_le_of_norm_le {m : ℝ → ℝ} (hP : IntervalIntegrable
     ⟨min_le_left _ _, le_max_left _ _⟩ ⟨min_le_right _ _, le_max_right _ _⟩).trans
     (exp_le_exp.2 (intervalIntegral.abs_integral_norm_le_abs_integral_of_norm_le hm hPm))
 
-/-- The propagator `N_P(t, s)` is continuous in `s ∈ [a, b]` in the operator norm. -/
+/-- The propagator $`N_P(t, s)` is continuous in $`s \in [a, b]` in the operator norm. -/
 theorem continuousOn_propagator_right (hP : IntegrableOn P (Icc a b)) (ht : t ∈ Icc a b) :
     ContinuousOn (fun s ↦ propagator P t s) (Icc a b) := by
   -- On `[a, b]`, `N_P(t, s) = N_P(t, a) N_P(s, a)⁻¹`, and inversion is continuous on the units.
@@ -338,8 +357,8 @@ theorem continuousOn_propagator_right (hP : IntegrableOn P (Icc a b)) (ht : t �
     rw [ringInverse_propagator hP ha hs, propagator_comp_propagator hP ha hs ht]
   exact (continuousWithinAt_const.clm_comp hinv).congr (fun s hs ↦ heq hs) (heq hs₀)
 
-/-- **Joint continuity of the propagator.** `(t, s) ↦ N_P(t, s)` is continuous on `[a, b]²` in
-the operator norm. -/
+/-- *Joint continuity of the propagator.* $`(t, s) \mapsto N_P(t, s)` is continuous on $`[a, b]^2`
+in the operator norm. -/
 theorem continuousOn_propagator (hP : IntegrableOn P (Icc a b)) :
     ContinuousOn (fun p : ℝ × ℝ ↦ propagator P p.1 p.2) (Icc a b ×ˢ Icc a b) := by
   intro p hp
@@ -352,8 +371,9 @@ theorem continuousOn_propagator (hP : IntegrableOn P (Icc a b)) :
     ((continuousOn_propagator_right hP ha).comp continuousOn_snd
       (fun q (hq : q ∈ Icc a b ×ˢ Icc a b) ↦ hq.2) p hp)
 
-/-- **Joint continuity for a locally integrable coefficient.** If `P` is locally integrable,
-`(t, s) ↦ N_P(t, s)` is continuous on `ℝ × ℝ` in the operator norm. -/
+/-- *Joint continuity for a locally integrable coefficient.* If {lean}`P` is locally integrable,
+$`(t, s) \mapsto N_P(t, s)` is continuous on $`\mathbb{R} \times \mathbb{R}` in the operator norm.
+-/
 theorem _root_.MeasureTheory.LocallyIntegrable.continuous_propagator
     (hP : LocallyIntegrable P) :
     Continuous fun p : ℝ × ℝ ↦ propagator P p.1 p.2 := by
@@ -366,8 +386,9 @@ theorem _root_.MeasureTheory.LocallyIntegrable.continuous_propagator
     (prod_mem_nhds (hmem _ (min_le_left _ _) (le_max_left _ _))
       (hmem _ (min_le_right _ _) (le_max_right _ _)))
 
-/-- **Differentiable solutions.** If `P` is integrable on `[a, b]`, `X s = 1` and `X` has
-derivative `P r ∘L X r` at every `r ∈ [a, b]`, then `N_P(t, s) = X t` for `s, t ∈ [a, b]`. -/
+/-- *Differentiable solutions.* If {lean}`P` is integrable on $`[a, b]`, {lean}`X s = 1` and
+{lean}`X` has derivative $`P(r) \circ X(r)` at every $`r \in [a, b]`, then $`N_P(t, s) = X t` for
+$`s, t \in [a, b]`. -/
 theorem propagator_eq_of_hasDerivAt (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b)
     (ht : t ∈ Icc a b) {X : ℝ → E →L[𝕜] E} (hX : ∀ r ∈ Icc a b, HasDerivAt X (P r ∘L X r) r)
     (hXs : X s = 1) : propagator P t s = X t := by
@@ -376,9 +397,9 @@ theorem propagator_eq_of_hasDerivAt (hP : IntegrableOn P (Icc a b)) (hs : s ∈ 
   rw [integral_eq_sub_of_hasDerivAt (fun u hu ↦ hX u (uIcc_subset_Icc hs hr hu))
     (hP.intervalIntegrable_clm_comp hc hs hr), hXs, add_sub_cancel]
 
-/-- **Differentiable solutions are given by the propagator.** If `P` is integrable on `[a, b]` and
-`x` has derivative `P r (x r)` at every `r ∈ [a, b]`, then `x t = N_P(t, s) (x s)` for
-`s, t ∈ [a, b]`. -/
+/-- *Differentiable solutions are given by the propagator.* If {lean}`P` is integrable on $`[a, b]`
+and {lean}`x` has derivative $`P(r)(x(r))` at every $`r \in [a, b]`, then $`x t = N_P(t, s) (x s)`
+for $`s, t \in [a, b]`. -/
 theorem eq_propagator_apply_of_hasDerivAt (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b)
     (ht : t ∈ Icc a b) {x : ℝ → E} (hx : ∀ r ∈ Icc a b, HasDerivAt x (P r (x r)) r) :
     x t = propagator P t s (x s) := by
@@ -388,8 +409,8 @@ theorem eq_propagator_apply_of_hasDerivAt (hP : IntegrableOn P (Icc a b)) (hs : 
     ((hP.clm_apply_continuousOn hc isCompact_Icc).mono_set
       (uIcc_subset_Icc hs hr)).intervalIntegrable, add_sub_cancel]
 
-/-- **Constant coefficients.** For a constant coefficient `A`,
-`N_P(t, s) = exp ((t - s) A)`. -/
+/-- *Constant coefficients.* For a constant coefficient {lean}`A`,
+$`N_P(t, s) = \exp ((t - s) A)`. -/
 @[simp]
 theorem propagator_const (A : E →L[𝕜] E) (t s : ℝ) :
     propagator (fun _ ↦ A) t s = NormedSpace.exp (((t - s : ℝ) : 𝕜) • A) := by
@@ -404,9 +425,9 @@ theorem propagator_const (A : E →L[𝕜] E) (t s : ℝ) :
     ℝ).comp_hasDerivAt r hg
   simpa [Function.comp_def, ContinuousLinearMap.mul_def] using h
 
-/-- **Scalar coefficients.** For a real function `a` continuous on the interval between `s` and
-`t`, the propagator of the scalar coefficient `a r • 1` is
-`N_P(t, s) = exp (∫ r in s..t, a r) • 1`. -/
+/-- *Scalar coefficients.* For a real function {lean}`a` continuous on the interval between
+{lean}`s` and {lean}`t`, the propagator of the scalar coefficient $`a r \cdot 1` is
+$`N_P(t, s) = \exp\left(\int_s^t a(r) \, dr\right) \cdot 1`. -/
 theorem _root_.ContinuousOn.propagator_ofReal_smul_one {a : ℝ → ℝ}
     (ha : ContinuousOn a (uIcc s t)) :
     propagator (fun r ↦ (a r : 𝕜) • (1 : E →L[𝕜] E)) t s =
@@ -433,9 +454,9 @@ theorem _root_.ContinuousOn.propagator_ofReal_smul_one {a : ℝ → ℝ}
     ContinuousLinearMap.smul_comp, ContinuousLinearMap.one_def, ContinuousLinearMap.id_comp,
     smul_smul, mul_comm]
 
-/-- **Constant coefficients squaring to a scalar.** If `A² = μ` and `f, g` solve `f' = μ g`,
-`g' = f` with `f 0 = 1` and `g 0 = 0`, then `N_P(t, s) = f(t - s) + g(t - s) A` for the constant
-coefficient `A`. -/
+/-- *Constant coefficients squaring to a scalar.* If $`A^2 = \mu` and $`f, g` solve $`f' = \mu g`,
+$`g' = f` with {lean}`f 0 = 1` and {lean}`g 0 = 0`, then $`N_P(t, s) = f(t - s) + g(t - s) A` for
+the constant coefficient {lean}`A`. -/
 theorem propagator_const_eq_smul_one_add_smul {A : E →L[𝕜] E} {μ : 𝕜} (hA : A * A = μ • 1)
     {f g : ℝ → 𝕜} (hf : ∀ u, HasDerivAt f (μ * g u) u) (hg : ∀ u, HasDerivAt g (f u) u)
     (hf0 : f 0 = 1) (hg0 : g 0 = 0) (t s : ℝ) :
@@ -450,8 +471,9 @@ theorem propagator_const_eq_smul_one_add_smul {A : E →L[𝕜] E} {μ : 𝕜} (
   simp only [← ContinuousLinearMap.mul_def, mul_add, mul_smul_comm, mul_one, hA, smul_smul]
   module
 
-/-- **Constant coefficients squaring to a positive scalar.** If `A² = a²` with `a ≠ 0` real,
-then `N_P(t, s) = cosh((t - s) a) + (sinh((t - s) a) / a) A` for the constant coefficient `A`. -/
+/-- *Constant coefficients squaring to a positive scalar.* If $`A^2 = a^2` with $`a \ne 0` real,
+then $`N_P(t, s) = \operatorname{cosh}((t - s)(a)) + (\operatorname{sinh}((t - s)(a)) / a)(A)` for
+the constant coefficient {lean}`A`. -/
 theorem propagator_const_eq_cosh_add_sinh {A : E →L[𝕜] E} {a : ℝ} (ha : a ≠ 0)
     (hA : A * A = (a : 𝕜) ^ 2 • 1) (t s : ℝ) :
     propagator (fun _ ↦ A) t s =
@@ -470,8 +492,8 @@ theorem propagator_const_eq_cosh_add_sinh {A : E →L[𝕜] E} {a : ℝ} (ha : a
     field_simp
   · simpa [ha] using ofReal_comp ((hlin u).sinh.div_const a)
 
-/-- **Nilpotent constant coefficients.** If `A² = 0`, then `N_P(t, s) = 1 + (t - s) A` for the
-constant coefficient `A`. -/
+/-- *Nilpotent constant coefficients.* If $`A^2 = 0`, then $`N_P(t, s) = 1 + (t - s) A` for the
+constant coefficient {lean}`A`. -/
 theorem propagator_const_eq_one_add_of_mul_self_eq_zero {A : E →L[𝕜] E} (hA : A * A = 0)
     (t s : ℝ) :
     propagator (fun _ ↦ A) t s = 1 + ((t - s : ℝ) : 𝕜) • A := by
@@ -480,8 +502,9 @@ theorem propagator_const_eq_one_add_of_mul_self_eq_zero {A : E →L[𝕜] E} (hA
     (fun u ↦ (RCLike.ofRealCLM (K := 𝕜)).hasDerivAt.congr_deriv (by simp)) rfl (by simp) t s,
     one_smul]
 
-/-- **Conjugating the coefficient.** If `P` is integrable on `[a, b]`, `s, t ∈ [a, b]` and
-`C * C' = 1 = C' * C`, then the propagator of `u ↦ C * P u * C'` is `C * N_P(t, s) * C'`. -/
+/-- *Conjugating the coefficient.* If {lean}`P` is integrable on $`[a, b]`, $`s, t \in [a, b]` and
+$`C \cdot C' = 1 = C' \cdot C`, then the propagator of $`u \mapsto C \cdot P(u) \cdot C'` is
+$`C \cdot N_P(t, s) \cdot C'`. -/
 theorem propagator_mul_mul (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b)
     (ht : t ∈ Icc a b) {C C' : E →L[𝕜] E} (hCC' : C * C' = 1) (hC'C : C' * C = 1) :
     propagator (fun u ↦ C * P u * C') t s = C * propagator P t s * C' := by
@@ -507,8 +530,8 @@ theorem propagator_mul_mul (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b)
   rw [L.intervalIntegral_comp_comm hI, hL, propagator_eq_one_add_integral hP hs hr, mul_add,
     add_mul, mul_one, hCC']
 
-/-- **The norm bound on `N_P(t, s) - 1`.**
-`‖N_P(t, s) - 1‖ ≤ exp |∫ u in s..t, ‖P u‖| - 1` for `s, t ∈ [a, b]`. -/
+/-- *The norm bound on $`N_P(t, s) - 1`.*
+$`\|N_P(t, s) - 1\| \le \exp \left| \int_s^t \|P(u)\| \, du \right| - 1` for $`s, t \in [a, b]`. -/
 theorem norm_propagator_sub_one_le (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b)
     (ht : t ∈ Icc a b) : ‖propagator P t s - 1‖ ≤ exp |∫ u in s..t, ‖P u‖| - 1 := by
   have hsub : uIcc s t ⊆ Icc a b := uIcc_subset_Icc hs ht
@@ -524,7 +547,7 @@ theorem norm_propagator_sub_one_le (hP : IntegrableOn P (Icc a b)) (hs : s ∈ I
   exact (ContinuousLinearMap.opNorm_comp_le _ _).trans (mul_le_mul_of_nonneg_left
     (norm_propagator_le hP hs (hsub (uIoc_subset_uIcc hu))) (norm_nonneg _))
 
-/-- The propagator `N_P(t, s)` is absolutely continuous in `t` on `[a, b]`. -/
+/-- The propagator $`N_P(t, s)` is absolutely continuous in $`t` on $`[a, b]`. -/
 theorem absolutelyContinuousOnInterval_propagator_left (hP : IntegrableOn P (Icc a b))
     (hs : s ∈ Icc a b) : AbsolutelyContinuousOnInterval (fun t ↦ propagator P t s) a b := by
   have hM := integrableOn_mul hP
@@ -533,8 +556,8 @@ theorem absolutelyContinuousOnInterval_propagator_left (hP : IntegrableOn P (Icc
     hM integrableOn_zero (continuousOn_propagator_left hP hs) fun r hr ↦
       (propagator_eq_one_add_integral hP hs hr).trans (picard_mul P _ s r).symm
 
-/-- **Absolute continuity in the initial time.** If `P` is integrable on `[a, b]` and
-`t ∈ [a, b]`, then `s ↦ N_P(t, s)` is absolutely continuous on `[a, b]`. -/
+/-- *Absolute continuity in the initial time.* If {lean}`P` is integrable on $`[a, b]` and
+$`t \in [a, b]`, then $`s \mapsto N_P(t, s)` is absolutely continuous on $`[a, b]`. -/
 theorem absolutelyContinuousOnInterval_propagator_right (hP : IntegrableOn P (Icc a b))
     (ht : t ∈ Icc a b) : AbsolutelyContinuousOnInterval (fun s ↦ propagator P t s) a b := by
   have hab : a ≤ b := ht.1.trans ht.2
@@ -552,8 +575,8 @@ theorem absolutelyContinuousOnInterval_propagator_right (hP : IntegrableOn P (Ic
     hinv).congr fun r hr ↦ ?_
   exact propagator_comp_propagator hP ha (hmem hr) ht
 
-/-- **The derivative in the final time.** `t ↦ N_P(t, s)` has derivative `P(t) N_P(t, s)` at
-almost every `t ∈ (a, b)`. -/
+/-- *The derivative in the final time.* $`t \mapsto N_P(t, s)` has derivative $`P(t) N_P(t, s)` at
+almost every $`t \in (a, b)`. -/
 theorem ae_hasDerivAt_propagator_left (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b) :
     ∀ᵐ t, t ∈ Ioo a b → HasDerivAt (fun t ↦ propagator P t s) (P t ∘L propagator P t s) t := by
   have hM := integrableOn_mul hP
@@ -563,8 +586,8 @@ theorem ae_hasDerivAt_propagator_left (hP : IntegrableOn P (Icc a b)) (hs : s �
       (propagator_eq_one_add_integral hP hs hr).trans (picard_mul P _ s r).symm] with t hd ht
   simpa [ContinuousLinearMap.mul_def] using hd ht
 
-/-- **The derivative in the final time, for a continuous coefficient.** If `P` is continuous,
-`t ↦ N_P(t, s)` has derivative `P(t) N_P(t, s)` at every time `t`. -/
+/-- *The derivative in the final time, for a continuous coefficient.* If {lean}`P` is continuous,
+$`t \mapsto N_P(t, s)` has derivative $`P(t) N_P(t, s)` at every time {lean}`t`. -/
 theorem hasDerivAt_propagator_left (hP : Continuous P) (s t : ℝ) :
     HasDerivAt (fun r ↦ propagator P r s) (P t ∘L propagator P t s) t := by
   set a := min s t - 1
@@ -585,8 +608,8 @@ theorem hasDerivAt_propagator_left (hP : Continuous P) (s t : ℝ) :
   filter_upwards [Ioo_mem_nhds ht.1 ht.2] with r hr using
     propagator_eq_one_add_integral hPi (Ioo_subset_Icc_self hs) (Ioo_subset_Icc_self hr)
 
-/-- **The derivative in the initial time.** `s ↦ N_P(t, s)` has derivative `-N_P(t, s) P(s)` at
-almost every `s ∈ (a, b)`. -/
+/-- *The derivative in the initial time.* $`s \mapsto N_P(t, s)` has derivative $`-N_P(t, s) P(s)`
+at almost every $`s \in (a, b)`. -/
 theorem ae_hasDerivAt_propagator_right (hP : IntegrableOn P (Icc a b)) (ht : t ∈ Icc a b) :
     ∀ᵐ s, s ∈ Ioo a b → HasDerivAt (fun s ↦ propagator P t s) (-(propagator P t s ∘L P s)) s := by
   have ha : a ∈ Icc a b := ⟨le_rfl, ht.1.trans ht.2⟩
@@ -614,16 +637,16 @@ theorem ae_hasDerivAt_propagator_right (hP : IntegrableOn P (Icc a b)) (ht : t �
     rw [ringInverse_propagator hP ha (Ioo_subset_Icc_self hr),
       propagator_comp_propagator hP ha (Ioo_subset_Icc_self hr) ht]
 
-/-- The integrand `r ↦ N_P(t, r) ∘L P r` of the backward integral equation is interval integrable
-between any two points `s, t` of `[a, b]`. -/
+/-- The integrand $`r \mapsto N_P(t, r) \circ P(r)` of the backward integral equation is interval
+integrable between any two points $`s, t` of $`[a, b]`. -/
 theorem intervalIntegrable_propagator_comp_right (hP : IntegrableOn P (Icc a b))
     (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
     IntervalIntegrable (fun r ↦ propagator P t r ∘L P r) volume s t :=
   ((IntegrableOn.continuousOn_mul (continuousOn_propagator_right hP ht) hP
     isCompact_Icc).mono_set (uIcc_subset_Icc hs ht)).intervalIntegrable
 
-/-- **The backward integral equation.** If `P` is integrable on `[a, b]` and `s, t ∈ [a, b]`, then
-`N_P(t, s) = 1 + ∫ r in s..t, N_P(t, r) ∘L P r`. -/
+/-- *The backward integral equation.* If {lean}`P` is integrable on $`[a, b]` and
+$`s, t \in [a, b]`, then $`N_P(t, s) = 1 + \int_s^t N_P(t, r) \circ P(r) \, dr`. -/
 theorem propagator_eq_one_add_integral_right (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b)
     (ht : t ∈ Icc a b) :
     propagator P t s = 1 + ∫ r in s..t, propagator P t r ∘L P r := by
@@ -641,8 +664,9 @@ theorem propagator_eq_one_add_integral_right (hP : IntegrableOn P (Icc a b)) (hs
   rw [← neg_neg (∫ r in s..t, propagator P t r ∘L P r), hint]
   abel
 
-/-- The difference `D(r) = N_{P'}(r, s) - N_P(r, s)` of two propagators solves
-`D(r) = ∫ u in s..r, (P u ∘L D u + (P' u - P u) ∘L N_{P'}(u, s))` on `[a, b]`. -/
+/-- The difference $`D(r) = N_{P'}(r, s) - N_P(r, s)` of two propagators solves
+$`D(r) = \int_s^r \left(P(u) \circ D(u) + (P'(u) - P(u)) \circ N_{P'}(u, s)\right) du` on $`[a, b]`.
+-/
 private theorem propagator_sub_propagator_eq_picard {P' : ℝ → E →L[𝕜] E}
     (hP : IntegrableOn P (Icc a b)) (hP' : IntegrableOn P' (Icc a b)) (hs : s ∈ Icc a b) :
     ∀ r ∈ Icc a b, propagator P' r s - propagator P r s =
@@ -661,10 +685,9 @@ private theorem propagator_sub_propagator_eq_picard {P' : ℝ → E →L[𝕜] E
   simp only [ContinuousLinearMap.mul_apply', ← ContinuousLinearMap.mul_def]
   noncomm_ring
 
-/-- **Continuous dependence on the coefficient.** For `P` and `P'` integrable on `[a, b]` and
-`s, t ∈ [a, b]`,
-`‖N_{P'}(t, s) - N_P(t, s)‖ ≤ ‖P' - P‖₁ exp (‖P'‖₁ + ‖P‖₁)`, all `L¹` norms over the interval
-between `s` and `t`. -/
+/-- *Continuous dependence on the coefficient.* For {lean}`P` and {lean}`P'` integrable on $`[a, b]`
+and $`s, t \in [a, b]`, $`\|N_{P'}(t, s) - N_P(t, s)\| \le \|P' - P\|_1 \exp(\|P'\|_1 + \|P\|_1)`,
+all $`L^1` norms over the interval between {lean}`s` and {lean}`t`. -/
 theorem norm_propagator_sub_propagator_le {P' : ℝ → E →L[𝕜] E} (hP : IntegrableOn P (Icc a b))
     (hP' : IntegrableOn P' (Icc a b)) (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
     ‖propagator P' t s - propagator P t s‖ ≤
@@ -709,8 +732,8 @@ theorem norm_propagator_sub_propagator_le {P' : ℝ → E →L[𝕜] E} (hP : In
   exact mul_le_mul hFle (exp_le_exp.2 hMle) (exp_pos _).le
     (mul_nonneg (abs_nonneg _) (exp_pos _).le)
 
-/-- **Convergence of propagators under `L¹` convergence of coefficients.** If `P_n → P` in
-`L¹([a, b])`, then `N_{P_n} → N_P` uniformly on `[a, b]²` in the operator norm. -/
+/-- *Convergence of propagators under $`L^1` convergence of coefficients.* If $`P_n \to P` in
+$`L^1([a, b])`, then $`N_{P_n} \to N_P` uniformly on $`[a, b]^2` in the operator norm. -/
 theorem tendstoUniformlyOn_propagator {ι : Type*} {l : Filter ι} {Q : ι → ℝ → E →L[𝕜] E}
     (hP : IntegrableOn P (Icc a b)) (hQ : ∀ᶠ n in l, IntegrableOn (Q n) (Icc a b))
     (hlim : Filter.Tendsto (fun n ↦ ∫ u in a..b, ‖Q n u - P u‖) l (nhds 0)) :

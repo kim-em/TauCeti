@@ -28,139 +28,172 @@ import TauCeti.Analysis.Sobolev.Wkp.MeyersSerrin
 import TauCeti.Analysis.Sobolev.WeakDeriv.Lipschitz
 import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Trace
 import TauCeti.Topology.EMetricSpace.Lipschitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The antisymmetric part of a principal coefficient is a drift
 
-Let `Ω ⊆ ℝⁿ` be open and let `K` be a matrix field on `Ω` with smooth entries and antisymmetric
-values, `Kᵀ = -K`. Write `g` for its row divergence, `gᵢ = ∑ⱼ ∂ⱼ Kᵢⱼ`. Then for every `u ∈ H¹(Ω)`
-and every test function `v` on `Ω`,
+Let $`\Omega \subseteq \mathbb{R}^n` be open and let $`K` be a matrix field on $`\Omega` with smooth
+entries and antisymmetric values, $`K^T = -K`. Write $`g` for its row divergence,
+$`g_i = \sum_j \partial_j K_{ij}`. Then for every $`u \in H^1(\Omega)` and every test function $`v`
+on $`\Omega`,
 
-`∫_Ω ⟨K ∇u, ∇v⟩ = ∫_Ω ⟪g, ∇u⟫ v`,
+$`\int_\Omega \langle K \nabla u, \nabla v \rangle = \int_\Omega \langle g, \nabla u \rangle v`,
 
-that is, `-∂ᵢ(Kⁱʲ ∂ⱼu) = gⁱ ∂ᵢu` weakly
-(`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_of_transpose_eq_neg`). So the principal part of a
-divergence-form operator `-∂ᵢ(aⁱʲ ∂ⱼu)` with a smooth antisymmetric part changes, when that part is
-removed, only by the first-order drift `g`; the quadratic form `ξ · a ξ`, which is all that
-ellipticity sees, does not change at all. The identity extends to every `v ∈ H¹₀(Ω)` when `K`
-and `g` are bounded, and then it needs only entries of `K` that are locally Lipschitz on `Ω`, with
-`g` defined almost everywhere by Rademacher's theorem
-(`TauCeti.PDE.energyFormH1_eq_of_transpose_eq_neg`). This covers `K` Lipschitz on `Ω`, whose
-row divergence is bounded in terms of its Lipschitz constant
-(`TauCeti.norm_le_of_eq_sum_fderiv_of_lipschitzOnWith`), and adding such a `K` to a bounded
-principal coefficient `a` is the same as adding `g` to the drift
-(`TauCeti.PDE.energyFormH1_add_eq_of_transpose_eq_neg`). In particular a uniformly elliptic `a`
-whose antisymmetric part `a - aₛ` is Lipschitz on `Ω` has, on `H¹(Ω) × H¹₀(Ω)`, the energy form of
-its symmetric part `aₛ = (a + aᵀ) / 2` with the row divergence of `a - aₛ` added to the drift
-(`TauCeti.PDE.exists_energyFormH1_eq_coefficientSymmetricPart`). A constant antisymmetric matrix has
-`g = 0`, so adding it to the principal coefficient does not change the energy form on
-`H¹(Ω) × H¹₀(Ω)` (`TauCeti.PDE.energyFormH1_add_const_eq_of_transpose_eq_neg`); without
-lower-order terms this is `TauCeti.PDE.energyFormH1_const_coefficientSymmetricPart`. The test
-functions must vanish on the boundary: on `H¹(Ω) × H¹(Ω)` the antisymmetric part contributes
-boundary terms. For two functions with constant gradients `p` and `q`, a constant matrix `A` added
-to the principal coefficient adds `|Ω| qᵀ A p` to the energy form
-(`TauCeti.PDE.energyFormH1_add_const_eq_add_of_gradient_ae_eq`), so on a nonempty bounded open set
-every nonzero constant `A`, antisymmetric or not, changes the energy form on `H¹(Ω) × H¹(Ω)`
-(`TauCeti.PDE.exists_energyFormH1_add_const_ne`). These boundary terms are absent when `K`
-vanishes near `∂Ω`: for `K` with compact support inside `Ω` the identity holds for all
-`u, v ∈ H¹(Ω)` (`TauCeti.PDE.energyFormH1_eq_of_transpose_eq_neg_of_hasCompactSupport`), and
-adding `K` to the principal coefficient is adding `g` to the drift on all of `H¹(Ω) × H¹(Ω)`
-(`TauCeti.PDE.energyFormH1_add_eq_of_transpose_eq_neg_of_hasCompactSupport`).
+that is, $`-\partial_i(K^{ij} \partial_j u) = g^i \partial_i u` weakly
+({forward}`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_of_transpose_eq_neg`). So the principal part
+of a divergence-form operator $`-\partial_i(a^{ij} \partial_j u)` with a smooth antisymmetric part
+changes, when that part is removed, only by the first-order drift $`g`; the quadratic form
+$`\xi \cdot a \xi`, which is all that ellipticity sees, does not change at all. The identity extends
+to every $`v \in H^1_0(\Omega)` when $`K` and $`g` are bounded, and then it needs only entries of
+$`K` that are locally Lipschitz on $`\Omega`, with $`g` defined almost everywhere by Rademacher's
+theorem ({forward}`TauCeti.PDE.energyFormH1_eq_of_transpose_eq_neg`). This covers $`K` Lipschitz on
+$`\Omega`, whose row divergence is bounded in terms of its Lipschitz constant
+({name}`TauCeti.norm_le_of_eq_sum_fderiv_of_lipschitzOnWith`), and adding such a $`K` to a bounded
+principal coefficient $`a` is the same as adding $`g` to the drift
+({forward}`TauCeti.PDE.energyFormH1_add_eq_of_transpose_eq_neg`). In particular a uniformly elliptic
+$`a` whose antisymmetric part $`a - a_s` is Lipschitz on $`\Omega` has, on
+$`H^1(\Omega) \times H^1_0(\Omega)`, the energy form of its symmetric part $`a_s = (a + a^T) / 2`
+with the row divergence of $`a - a_s` added to the drift
+({forward}`TauCeti.PDE.exists_energyFormH1_eq_coefficientSymmetricPart`). A constant antisymmetric
+matrix has $`g = 0`, so adding it to the principal coefficient does not change the energy form on
+$`H^1(\Omega) \times H^1_0(\Omega)`
+({forward}`TauCeti.PDE.energyFormH1_add_const_eq_of_transpose_eq_neg`); without lower-order terms
+this is
+{name (scope := "TauCeti.Analysis.PDE.EnergyForm.ConstantCoefficient")}`TauCeti.PDE.energyFormH1_const_coefficientSymmetricPart`.
+The test functions must vanish on the boundary: on $`H^1(\Omega) \times H^1(\Omega)` the
+antisymmetric part contributes boundary terms. For two functions with constant gradients $`p` and
+$`q`, a constant matrix $`A` added to the principal coefficient adds $`|\Omega| q^T A p` to the
+energy form ({forward}`TauCeti.PDE.energyFormH1_add_const_eq_add_of_gradient_ae_eq`), so on a
+nonempty bounded open set every nonzero constant $`A`, antisymmetric or not, changes the energy form
+on $`H^1(\Omega) \times H^1(\Omega)` ({forward}`TauCeti.PDE.exists_energyFormH1_add_const_ne`).
+These boundary terms are absent when $`K` vanishes near $`\partial\Omega`: for $`K` with compact
+support inside $`\Omega` the identity holds for all $`u, v \in H^1(\Omega)`
+({forward}`TauCeti.PDE.energyFormH1_eq_of_transpose_eq_neg_of_hasCompactSupport`), and adding $`K`
+to the principal coefficient is adding $`g` to the drift on all of $`H^1(\Omega) \times H^1(\Omega)`
+({forward}`TauCeti.PDE.energyFormH1_add_eq_of_transpose_eq_neg_of_hasCompactSupport`).
 
-In the plane, with `J = !![0, -1; 1, 0]`, the constant coefficient `1 + k J` has the energy form
-of the Laplacian (`TauCeti.PDE.energyFormH1_one_add_const_smul_skew`), so `div ((1 + k J) ∇u) = 0`
-and `Δu = 0` have the same weak solutions, although the ellipticity constants of `1 + k J` are
-`1` and `√(1 + k²)`. The variable coefficient `1 + x₀ J` satisfies `ξ · (1 + x₀ J) ξ = ‖ξ‖²`, yet
-its operator is `-Δu + ∂₁u` (`TauCeti.PDE.energyFormH1_one_add_coord_smul_skew`), with a
-different solution set; here the coordinates are `x₀, x₁` and `∂₁` differentiates in `x₁`. Its
-energy form `B` is not symmetric on `H¹₀(Ω)` for nonempty bounded `Ω`
-(`TauCeti.PDE.exists_energyFormH1_one_add_coord_smul_skew_ne`). Its antisymmetric part is twice
-the drift: `B(u, v) - B(v, u) = -2 ∫_Ω u ∂₁v` for all `u, v ∈ H¹₀(Ω)`
-(`TauCeti.PDE.energyFormH1_one_add_coord_smul_skew_sub_energyFormH1_eq_neg_two_mul_setIntegral`).
-On a test function `ψ` and its derivative `∂₁ψ` the two orders differ by `2 ∫_Ω (∂₁ψ)²`
-(`TauCeti.PDE.energyFormH1_one_add_coord_smul_skew_sub_energyFormH1_eq`), and on `ψ` and `x₁ ψ`
-by `-∫_Ω ψ²` (in `TauCeti`,
-`PDE.energyFormH1_one_add_coord_smul_skew_sub_energyFormH1_smulLeftCLM_eq_neg_setIntegral`).
-The solution sets differ too: a function `u ∈ H¹(Ω)` represented by `exp x₁` solves
-`div ((1 + x₀ J) ∇u) = 0`, that is `Δu - ∂₁u = 0`, weakly
-(`TauCeti.PDE.energyFormH1_one_add_coord_smul_skew_eq_zero_of_value_ae_eq_exp`), but not `Δu = 0`
-(`TauCeti.PDE.exists_energyFormH1_one_zero_zero_ne_zero_of_value_ae_eq_exp`), and on every nonempty
-bounded open set such a `u` exists
-(`TauCeti.PDE.exists_forall_energyFormH1_one_add_coord_smul_skew_eq_zero_and_exists_ne_zero`). So
-the coefficient `1 + x₀ J`, whose quadratic form is that of the Laplacian, defines a drifted
-equation. Its inverse-coercive constants on the unit disc are `(1, 2)`
-(`TauCeti.PDE.isLeast_isUniformlyEllipticAE_one_add_coord_smul_skew_ball`), and these are the
-constants with which the divergence-form regularity theory under inverse-coercive ellipticity
-applies to that equation.
+In the plane, with {forward_lean}`J = !![0, -1; 1, 0]`, the constant coefficient $`1 + k J` has the
+energy form of the Laplacian ({forward}`TauCeti.PDE.energyFormH1_one_add_const_smul_skew`), so
+$`\operatorname{div}((1 + k(J)) \nabla u) = 0` and $`\Delta u = 0` have the same weak solutions,
+although the ellipticity constants of $`1 + k J` are $`1` and $`\sqrt{1 + k^2}`. The variable
+coefficient $`1 + x_0 J` satisfies $`\xi \cdot (1 + x_0 J) \xi = \|\xi\|^2`, yet its operator is
+$`-\Delta u + \partial_1 u` ({forward}`TauCeti.PDE.energyFormH1_one_add_coord_smul_skew`), with a
+different solution set; here the coordinates are $`x_0, x_1` and $`\partial_1` differentiates in
+$`x_1`. Its energy form $`B` is not symmetric on $`H^1_0(\Omega)` for nonempty bounded $`\Omega`
+({forward}`TauCeti.PDE.exists_energyFormH1_one_add_coord_smul_skew_ne`). Its antisymmetric part is
+twice the drift: $`B(u, v) - B(v, u) = -2 \int_\Omega u \, \partial_1 v` for all
+$`u, v \in H^1_0(\Omega)`
+({forward}`TauCeti.PDE.energyFormH1_one_add_coord_smul_skew_sub_energyFormH1_eq_neg_two_mul_setIntegral`).
+On a test function $`\psi` and its derivative $`\partial_1 \psi` the two orders differ by
+$`2 \int_\Omega (\partial_1 \psi)^2`
+({forward}`TauCeti.PDE.energyFormH1_one_add_coord_smul_skew_sub_energyFormH1_eq`), and on $`\psi`
+and $`x_1 \psi` by $`-\int_{\Omega} \psi^2` (in the TauCeti namespace,
+{forward (full := TauCeti.PDE.energyFormH1_one_add_coord_smul_skew_sub_energyFormH1_smulLeftCLM_eq_neg_setIntegral)}`PDE.energyFormH1_one_add_coord_smul_skew_sub_energyFormH1_smulLeftCLM_eq_neg_setIntegral`).
+The solution sets differ too: a function $`u \in H^1(\Omega)` represented by $`\exp x_1` solves
+$`\operatorname{div}((1 + x_0(J)) \nabla u) = 0`, that is $`\Delta u - \partial_1 u = 0`, weakly
+({forward}`TauCeti.PDE.energyFormH1_one_add_coord_smul_skew_eq_zero_of_value_ae_eq_exp`), but not
+$`\Delta u = 0`
+({forward}`TauCeti.PDE.exists_energyFormH1_one_zero_zero_ne_zero_of_value_ae_eq_exp`), and on every
+nonempty bounded open set such a $`u` exists
+({forward}`TauCeti.PDE.exists_forall_energyFormH1_one_add_coord_smul_skew_eq_zero_and_exists_ne_zero`).
+So the coefficient $`1 + x_0 J`, whose quadratic form is that of the Laplacian, defines a drifted
+equation. Its inverse-coercive constants on the unit disc are $`(1, 2)`
+({name (scope := "TauCeti.Analysis.PDE.Ellipticity.InverseCoercive")}`TauCeti.PDE.isLeast_isUniformlyEllipticAE_one_add_coord_smul_skew_ball`),
+and these are the constants with which the divergence-form regularity theory under inverse-coercive
+ellipticity applies to that equation.
 
 ## The argument
 
-For a test function `ψ`, the test vector field `W = Kᵀ ∇ψ - ψ g` is divergence free. Indeed
-`div (Kᵀ ∇ψ) = ⟪g, ∇ψ⟫ + ∑ᵢⱼ Kᵢⱼ ∂ᵢ∂ⱼψ`, and the last sum vanishes because the Hessian of `ψ` is
-symmetric and `K` is antisymmetric
-(`TauCeti.sum_sum_smul_fderiv_fderiv_apply_eq_zero_of_transpose_eq_neg`); and
-`div (ψ g) = ⟪∇ψ, g⟫ + ψ ∑ᵢⱼ ∂ᵢ∂ⱼ Kᵢⱼ`, where the double divergence of `K` vanishes for the same
-reason (`TauCeti.sum_fderiv_sum_fderiv_apply_eq_zero_of_transpose_eq_neg`). Pairing the weak
-gradient of `u` with `W` (`TauCeti.HasWeakFDerivOn.integral_divergenceCLM_smul_eq_neg_integral`)
-gives `∫ ⟪∇u, W⟫ = 0`, which is the identity.
+For a test function $`\psi`, the test vector field $`W = K^T \nabla\psi - \psi g` is divergence
+free. Indeed
+$`\operatorname{div}(K^T \nabla\psi) = \langle g, \nabla\psi \rangle + \sum_{ij} K_{ij} \partial_i \partial_j \psi`,
+and the last sum vanishes because the Hessian of $`\psi` is symmetric and $`K` is antisymmetric
+({name}`TauCeti.sum_sum_smul_fderiv_fderiv_apply_eq_zero_of_transpose_eq_neg`); and
+$`\operatorname{div}(\psi g) = \langle \nabla\psi, g \rangle + \psi \sum_{ij} \partial_i \partial_j K_{ij}`,
+where the double divergence of $`K` vanishes for the same reason
+({name}`TauCeti.sum_fderiv_sum_fderiv_apply_eq_zero_of_transpose_eq_neg`). Pairing the weak gradient
+of $`u` with $`W` ({name}`TauCeti.HasWeakFDerivOn.integral_divergenceCLM_smul_eq_neg_integral`)
+gives $`\int \langle \nabla u, W \rangle = 0`, which is the identity.
 
-For `K` with locally Lipschitz entries the field `W` is no longer smooth, and the argument runs the
-other way, with `u` smooth. If `u ∈ H¹(Ω)` is represented by a function `f` smooth on `Ω`, each
-product `(∂ⱼf) Kᵢⱼ` is locally Lipschitz, with weak derivative `∂ⱼf ∂ᵢKᵢⱼ + ∂ᵢ∂ⱼf Kᵢⱼ` by the
-Leibniz rule (`TauCeti.HasWeakLineDerivOn.contDiffOn_smul`). Integrating by parts against `ψ` leaves
-`-∫ ψ ∑ᵢⱼ (∂ᵢKᵢⱼ ∂ⱼf + Kᵢⱼ ∂ᵢ∂ⱼf)`, in which the Hessian term vanishes by symmetry and
-`∑ᵢ ∂ᵢKᵢⱼ = -gⱼ` by antisymmetry. When `K` and `g` are bounded, both sides are continuous in `u`
-on `H¹(Ω)`, where smooth functions are dense (Meyers–Serrin,
-`TauCeti.Wkp.dense_contDiffOn_representatives`), and continuous in `v`, where test functions are
-dense in `H¹₀(Ω)`. For `K` with compact support inside `Ω`, a cutoff `χ` equal to `1` near the
-support of `K` gives `χ v ∈ H¹₀(Ω)` with the same jet as `v` where `K` and `g` do not vanish, so the
-identity for `χ v` is the identity for `v`.
+For $`K` with locally Lipschitz entries the field $`W` is no longer smooth, and the argument runs
+the other way, with $`u` smooth. If $`u \in H^1(\Omega)` is represented by a function $`f` smooth on
+$`\Omega`, each product $`(\partial_j f) K_{ij}` is locally Lipschitz, with weak derivative
+$`\partial_j f \, \partial_i K_{ij} + \partial_i \partial_j f \, K_{ij}` by the Leibniz rule
+({name}`TauCeti.HasWeakLineDerivOn.contDiffOn_smul`). Integrating by parts against $`\psi` leaves
+$`-\int \psi \sum_{ij} (\partial_i K_{ij} \, \partial_j f + K_{ij} \, \partial_i \partial_j f)`, in
+which the Hessian term vanishes by symmetry and $`\sum_i \partial_i K_{ij} = -g_j` by antisymmetry.
+When $`K` and $`g` are bounded, both sides are continuous in $`u` on $`H^1(\Omega)`, where smooth
+functions are dense (Meyers–Serrin, {name}`TauCeti.Wkp.dense_contDiffOn_representatives`), and
+continuous in $`v`, where test functions are dense in $`H^1_0(\Omega)`. For $`K` with compact
+support inside $`\Omega`, a cutoff $`\chi` equal to $`1` near the support of $`K` gives
+$`\chi v \in H^1_0(\Omega)` with the same jet as $`v` where $`K` and $`g` do not vanish, so the
+identity for $`\chi v` is the identity for $`v`.
 
 ## Main declarations
 
-All in the `TauCeti.PDE` namespace, except
-`MeasureTheory.AEStronglyMeasurable.coefficientSymmetricPart`.
+All in the TauCeti.PDE namespace, except
+{forward}`MeasureTheory.AEStronglyMeasurable.coefficientSymmetricPart`.
 
-* `energyFormH1_ofTestFunctionₗ_eq_of_transpose_eq_neg`: a smooth antisymmetric principal
-  coefficient is the drift given by its row divergence, against test functions.
-* `energyFormH1_eq_of_transpose_eq_neg`: the same against `H¹₀(Ω)`, for bounded `K` with locally
-  Lipschitz entries and essentially bounded `g`.
-* `energyFormH1_add_eq_of_transpose_eq_neg`: adding such an antisymmetric matrix field to the
-  principal coefficient adds its row divergence to the drift.
-* `exists_energyFormH1_eq_coefficientSymmetricPart`: a uniformly elliptic coefficient with
-  Lipschitz antisymmetric part may be replaced by its symmetric part and a bounded drift.
-* `MeasureTheory.AEStronglyMeasurable.coefficientSymmetricPart`: the symmetric part of a measurable
-  coefficient field is measurable, as `exists_energyFormH1_eq_coefficientSymmetricPart` requires.
-* `energyFormH1_add_const_eq_of_transpose_eq_neg`: adding a constant antisymmetric matrix to the
-  principal coefficient does not change the energy form on `H¹(Ω) × H¹₀(Ω)`.
-* `energyFormH1_const_zero_zero_of_gradient_ae_eq` and
-  `energyFormH1_add_const_eq_add_of_gradient_ae_eq`: a constant principal coefficient `A`
-  contributes `|Ω| qᵀ A p` to the energy form of two functions with constant gradients `p` and `q`.
-* `exists_energyFormH1_add_const_ne`: on `H¹(Ω) × H¹(Ω)` a nonzero constant matrix added to the
-  principal coefficient changes the energy form, even when it is antisymmetric.
-* `energyFormH1_eq_of_transpose_eq_neg_of_hasCompactSupport` and
-  `energyFormH1_add_eq_of_transpose_eq_neg_of_hasCompactSupport`: the same two statements on all of
-  `H¹(Ω) × H¹(Ω)`, for `K` with compact support inside `Ω`.
-* `energyFormH1_one_add_const_smul_skew` and `energyFormH1_one_add_coord_smul_skew`: the planar
-  witnesses `1 + k J` and `1 + x₀ J`.
-* `exists_energyFormH1_one_add_coord_smul_skew_ne`: the energy form of `1 + x₀ J` is not
-  symmetric.
-* `energyFormH1_one_add_coord_smul_skew_sub_energyFormH1_eq_neg_two_mul_setIntegral`: its
-  antisymmetric part on `H¹₀(Ω)` is `-2 ∫_Ω u ∂₁v`, with the witnesses
-  `energyFormH1_one_add_coord_smul_skew_sub_energyFormH1_eq` for `(ψ, ∂₁ψ)` and
-  `energyFormH1_one_add_coord_smul_skew_sub_energyFormH1_smulLeftCLM_eq_neg_setIntegral` for
-  `(ψ, x₁ ψ)`.
-* `energyFormH1_one_add_coord_smul_skew_eq_zero_of_value_ae_eq_exp`,
-  `exists_energyFormH1_one_zero_zero_ne_zero_of_value_ae_eq_exp` and
-  `exists_forall_energyFormH1_one_add_coord_smul_skew_eq_zero_and_exists_ne_zero`: `exp x₁` solves
-  the equation of `1 + x₀ J` but not Laplace's equation.
+* {forward (full := TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_of_transpose_eq_neg)}`energyFormH1_ofTestFunctionₗ_eq_of_transpose_eq_neg`:
+  a smooth antisymmetric principal coefficient is the drift given by its row divergence, against
+  test functions.
+* {forward (full := TauCeti.PDE.energyFormH1_eq_of_transpose_eq_neg)}`energyFormH1_eq_of_transpose_eq_neg`:
+  the same against $`H^1_0(\Omega)`, for bounded $`K` with locally Lipschitz entries and essentially
+  bounded $`g`.
+* {forward (full := TauCeti.PDE.energyFormH1_add_eq_of_transpose_eq_neg)}`energyFormH1_add_eq_of_transpose_eq_neg`:
+  adding such an antisymmetric matrix field to the principal coefficient adds its row divergence to
+  the drift.
+* {forward (full := TauCeti.PDE.exists_energyFormH1_eq_coefficientSymmetricPart)}`exists_energyFormH1_eq_coefficientSymmetricPart`:
+  a uniformly elliptic coefficient with Lipschitz antisymmetric part may be replaced by its
+  symmetric part and a bounded drift.
+* {forward}`MeasureTheory.AEStronglyMeasurable.coefficientSymmetricPart`: the symmetric part of a
+  measurable coefficient field is measurable, as
+  {forward (full := TauCeti.PDE.exists_energyFormH1_eq_coefficientSymmetricPart)}`exists_energyFormH1_eq_coefficientSymmetricPart`
+  requires.
+* {forward (full := TauCeti.PDE.energyFormH1_add_const_eq_of_transpose_eq_neg)}`energyFormH1_add_const_eq_of_transpose_eq_neg`:
+  adding a constant antisymmetric matrix to the principal coefficient does not change the energy
+  form on $`H^1(\Omega) \times H^1_0(\Omega)`.
+* {forward (full := TauCeti.PDE.energyFormH1_const_zero_zero_of_gradient_ae_eq)}`energyFormH1_const_zero_zero_of_gradient_ae_eq`
+  and
+  {forward (full := TauCeti.PDE.energyFormH1_add_const_eq_add_of_gradient_ae_eq)}`energyFormH1_add_const_eq_add_of_gradient_ae_eq`:
+  a constant principal coefficient $`A` contributes $`|\Omega| q^T A p` to the energy form of two
+  functions with constant gradients $`p` and $`q`.
+* {forward (full := TauCeti.PDE.exists_energyFormH1_add_const_ne)}`exists_energyFormH1_add_const_ne`:
+  on $`H^1(\Omega) \times H^1(\Omega)` a nonzero constant matrix added to the principal coefficient
+  changes the energy form, even when it is antisymmetric.
+* {forward (full := TauCeti.PDE.energyFormH1_eq_of_transpose_eq_neg_of_hasCompactSupport)}`energyFormH1_eq_of_transpose_eq_neg_of_hasCompactSupport`
+  and
+  {forward (full := TauCeti.PDE.energyFormH1_add_eq_of_transpose_eq_neg_of_hasCompactSupport)}`energyFormH1_add_eq_of_transpose_eq_neg_of_hasCompactSupport`:
+  the same two statements on all of $`H^1(\Omega) \times H^1(\Omega)`, for $`K` with compact support
+  inside $`\Omega`.
+* {forward (full := TauCeti.PDE.energyFormH1_one_add_const_smul_skew)}`energyFormH1_one_add_const_smul_skew`
+  and
+  {forward (full := TauCeti.PDE.energyFormH1_one_add_coord_smul_skew)}`energyFormH1_one_add_coord_smul_skew`:
+  the planar witnesses $`1 + k J` and $`1 + x_0 J`.
+* {forward (full := TauCeti.PDE.exists_energyFormH1_one_add_coord_smul_skew_ne)}`exists_energyFormH1_one_add_coord_smul_skew_ne`:
+  the energy form of $`1 + x_0 J` is not symmetric.
+* {forward (full := TauCeti.PDE.energyFormH1_one_add_coord_smul_skew_sub_energyFormH1_eq_neg_two_mul_setIntegral)}`energyFormH1_one_add_coord_smul_skew_sub_energyFormH1_eq_neg_two_mul_setIntegral`:
+  its antisymmetric part on $`H^1_0(\Omega)` is $`-2 \int_\Omega u \, \partial_1 v`, with the
+  witnesses
+  {forward (full := TauCeti.PDE.energyFormH1_one_add_coord_smul_skew_sub_energyFormH1_eq)}`energyFormH1_one_add_coord_smul_skew_sub_energyFormH1_eq`
+  for $`(\psi, \partial_1 \psi)` and
+  {forward (full := TauCeti.PDE.energyFormH1_one_add_coord_smul_skew_sub_energyFormH1_smulLeftCLM_eq_neg_setIntegral)}`energyFormH1_one_add_coord_smul_skew_sub_energyFormH1_smulLeftCLM_eq_neg_setIntegral`
+  for $`(\psi, x_1 \psi)`.
+* {forward (full := TauCeti.PDE.energyFormH1_one_add_coord_smul_skew_eq_zero_of_value_ae_eq_exp)}`energyFormH1_one_add_coord_smul_skew_eq_zero_of_value_ae_eq_exp`,
+  {forward (full := TauCeti.PDE.exists_energyFormH1_one_zero_zero_ne_zero_of_value_ae_eq_exp)}`exists_energyFormH1_one_zero_zero_ne_zero_of_value_ae_eq_exp`
+  and
+  {forward (full := TauCeti.PDE.exists_forall_energyFormH1_one_add_coord_smul_skew_eq_zero_and_exists_ne_zero)}`exists_forall_energyFormH1_one_add_coord_smul_skew_eq_zero_and_exists_ne_zero`:
+  $`\exp x_1` solves the equation of $`1 + x_0 J` but not Laplace's equation.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 8.1 (the weak formulation of divergence-form operators).
-* G. Seregin, L. Silvestre, V. Šverák, A. Zlatoš, *On divergence-free drifts*, J. Differential
-  Equations **252** (2012), 505–540 (a divergence-free drift as the divergence of an
+* G. Seregin, L. Silvestre, V. Šverák, A. Zlatoš, _On divergence-free drifts_, J. Differential
+  Equations *252* (2012), 505–540 (a divergence-free drift as the divergence of an
   antisymmetric matrix field).
 -/
 
@@ -176,8 +209,8 @@ namespace PDE
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {Ω : Opens (EuclideanSpace ℝ ι)}
   {K : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {g : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
 
-/-- The test vector field `Kᵀ ∇ψ - ψ g`, for the row divergence `g` of a smooth antisymmetric
-matrix field `K`, is divergence free. -/
+/-- The test vector field $`K^T \nabla\psi - \psi g`, for the row divergence {lean}`g` of a smooth
+antisymmetric matrix field {lean}`K`, is divergence free. -/
 private theorem divergenceCLM_sum_sub_eq_zero (hK : ∀ i j, ContDiffOn ℝ ∞ (fun x ↦ K x i j) Ω)
     (hKt : ∀ x ∈ Ω, (K x)ᵀ = -K x)
     (hg : ∀ x ∈ Ω, ∀ i, g x i = ∑ j, fderiv ℝ (fun y ↦ K y i j) x (EuclideanSpace.single j 1))
@@ -238,7 +271,7 @@ private theorem contDiffOn_of_eq_sum_fderiv (hK : ∀ i j, ContDiffOn ℝ ∞ (f
       fun x hx ↦ hg x hx i
 
 omit [DecidableEq ι] in
-/-- A matrix field with entries locally Lipschitz on `Ω` is continuous on `Ω`. -/
+/-- A matrix field with entries locally Lipschitz on {lean}`Ω` is continuous on {lean}`Ω`. -/
 private theorem continuousOn_of_locallyLipschitzOn_apply
     (hK : ∀ i j, LocallyLipschitzOn (Ω : Set (EuclideanSpace ℝ ι)) (fun x ↦ K x i j)) :
     ContinuousOn K Ω :=
@@ -247,8 +280,8 @@ private theorem continuousOn_of_locallyLipschitzOn_apply
 variable {mu : Measure (EuclideanSpace ℝ ι)}
 
 omit [DecidableEq ι] in
-/-- A bounded matrix field with entries locally Lipschitz on `Ω`, as a principal coefficient alone,
-has an essentially bounded field of pointwise energy forms on `Ω`. -/
+/-- A bounded matrix field with entries locally Lipschitz on {lean}`Ω`, as a principal coefficient
+alone, has an essentially bounded field of pointwise energy forms on {lean}`Ω`. -/
 private theorem memLp_energyIntegrand_of_locallyLipschitzOn_apply
     (hK : ∀ i j, LocallyLipschitzOn (Ω : Set (EuclideanSpace ℝ ι)) (fun x ↦ K x i j)) {Λ : ℝ}
     (hKb : ∀ x ∈ Ω, ‖matrixBilinearForm (K x)‖ ≤ Λ) :
@@ -259,7 +292,7 @@ private theorem memLp_energyIntegrand_of_locallyLipschitzOn_apply
     (beta := 0) (fun _ _ ↦ by simp) (gamma := 0) (fun _ _ ↦ by simp)
 
 /-- The essentially bounded row divergence of a matrix field, as a drift alone, has an essentially
-bounded field of pointwise energy forms on `Ω`. -/
+bounded field of pointwise energy forms on {lean}`Ω`. -/
 private theorem memLp_energyIntegrand_drift_of_ae_eq_sum_fderiv
     (hg : ∀ᵐ x ∂mu.restrict Ω, ∀ i,
       g x i = ∑ j, fderiv ℝ (fun y ↦ K y i j) x (EuclideanSpace.single j 1))
@@ -272,10 +305,13 @@ private theorem memLp_energyIntegrand_drift_of_ae_eq_sum_fderiv
 
 variable [mu.IsAddHaarMeasure]
 
-/-- **The antisymmetric part of a principal coefficient is a drift.** Let `K` be a matrix field
-with entries smooth on `Ω` and antisymmetric values, `Kᵀ = -K`, and let `g` be its row divergence,
-`gᵢ = ∑ⱼ ∂ⱼ Kᵢⱼ` on `Ω`. Then `∫_Ω ⟨K ∇u, ∇ψ⟩ = ∫_Ω ⟪g, ∇u⟫ ψ` for every `u ∈ H¹(Ω)` and every
-test function `ψ`: weakly, `-∂ᵢ(Kⁱʲ ∂ⱼu) = gⁱ ∂ᵢu`. No bound on `K` or `g` is needed. -/
+/-- *The antisymmetric part of a principal coefficient is a drift.* Let {lean}`K` be a matrix field
+with entries smooth on {lean}`Ω` and antisymmetric values, $`K^T = -K`, and let {lean}`g` be its row
+divergence, $`g_i = \sum_j \partial_j K_{ij}` on {lean}`Ω`. Then
+$`\int_\Omega \langle K \nabla u, \nabla \psi \rangle = \int_\Omega \langle g, \nabla u \rangle \psi`
+for every $`u \in H^1(\Omega)` and every test function {lean}`ψ`: weakly,
+$`-\partial_i(K^{ij} \partial_j u) = g^i \partial_i u`. No bound on {lean}`K` or {lean}`g` is
+needed. -/
 theorem energyFormH1_ofTestFunctionₗ_eq_of_transpose_eq_neg
     (hK : ∀ i j, ContDiffOn ℝ ∞ (fun x ↦ K x i j) Ω) (hKt : ∀ x ∈ Ω, (K x)ᵀ = -K x)
     (hg : ∀ x ∈ Ω, ∀ i, g x i = ∑ j, fderiv ℝ (fun y ↦ K y i j) x (EuclideanSpace.single j 1))
@@ -318,9 +354,10 @@ theorem energyFormH1_ofTestFunctionₗ_eq_of_transpose_eq_neg
   simp only [innerSL_apply_apply, sub_apply, inner_sub_right]
   rw [real_inner_comm (Φ x), real_inner_comm (Ψ x)]
 
-/-- Integration by parts of the products `(∂ⱼf) Kᵢⱼ` against a test function `ψ`, for `f` smooth
-and `K` with entries locally Lipschitz on `Ω`: by the Leibniz rule, `(∂ⱼf) Kᵢⱼ` has the weak
-derivative `∂ⱼf ∂ᵢKᵢⱼ + ∂ᵢ∂ⱼf Kᵢⱼ` in the direction `eᵢ`. -/
+/-- Integration by parts of the products $`(\partial_j f) K_{ij}` against a test function {lean}`ψ`,
+for {lean}`f` smooth and {lean}`K` with entries locally Lipschitz on {lean}`Ω`: by the Leibniz rule,
+$`(\partial_j f) K_{ij}` has the weak derivative
+$`\partial_j f \, \partial_i K_{ij} + \partial_i \partial_j f \, K_{ij}` in the direction $`e_i`. -/
 private theorem integral_sum_sum_lineDeriv_smul_eq_neg
     (hK : ∀ i j, LocallyLipschitzOn (Ω : Set (EuclideanSpace ℝ ι)) (fun x ↦ K x i j))
     {f : EuclideanSpace ℝ ι → ℝ} (hf : ContDiffOn ℝ ∞ f Ω) (ψ : 𝓓(Ω, ℝ)) :
@@ -350,9 +387,10 @@ private theorem integral_sum_sum_lineDeriv_smul_eq_neg
     ← Finset.sum_neg_distrib]
   exact Finset.sum_congr rfl fun j _ ↦ (hw i j).integral_lineDeriv_smul_eq_neg_integral_smul ψ
 
-/-- The integrand left by integrating by parts is `-⟪g, ∇f⟫` at every point of `Ω` where `g` is the
-row divergence of the antisymmetric field `K`: the Hessian of `f` contracted with `K` vanishes,
-and `∑ᵢ ∂ᵢKᵢⱼ = -gⱼ` by antisymmetry. -/
+/-- The integrand left by integrating by parts is $`-\langle g, \nabla f \rangle` at every point of
+{lean}`Ω` where {lean}`g` is the row divergence of the antisymmetric field {lean}`K`: the Hessian of
+{lean}`f` contracted with {lean}`K` vanishes, and $`\sum_i \partial_i K_{ij} = -g_j` by
+antisymmetry. -/
 private theorem sum_sum_smul_add_smul_eq_neg_inner (hKt : ∀ x ∈ Ω, (K x)ᵀ = -K x)
     {f : EuclideanSpace ℝ ι → ℝ} (hf : ContDiffOn ℝ ∞ f Ω) {x : EuclideanSpace ℝ ι}
     (hx : x ∈ Ω)
@@ -394,10 +432,11 @@ private theorem sum_sum_smul_add_smul_eq_neg_inner (hKt : ∀ x ∈ Ω, (K x)ᵀ
   rw [Finset.sum_congr rfl fun i _ ↦ Finset.sum_add_distrib, Finset.sum_add_distrib, hhess,
     add_zero, hdrift]
 
-/-- The identity for a test function and an element of `H¹(Ω)` represented by a function `f`
-smooth on `Ω`, for `K` with entries only locally Lipschitz: integrating by parts
-(`integral_sum_sum_lineDeriv_smul_eq_neg`) leaves `-∫ ψ ∑ᵢⱼ (∂ᵢKᵢⱼ ∂ⱼf + Kᵢⱼ ∂ᵢ∂ⱼf)`, which is
-`∫ ψ ⟪g, ∇f⟫` (`sum_sum_smul_add_smul_eq_neg_inner`). -/
+/-- The identity for a test function and an element of $`H^1(\Omega)` represented by a function
+{lean}`f` smooth on {lean}`Ω`, for {lean}`K` with entries only locally Lipschitz: integrating by
+parts ({name}`integral_sum_sum_lineDeriv_smul_eq_neg`) leaves
+$`-\int \psi \sum_{ij} (\partial_i K_{ij} \, \partial_j f + K_{ij} \, \partial_i \partial_j f)`,
+which is $`\int \psi \langle g, \nabla f \rangle` ({name}`sum_sum_smul_add_smul_eq_neg_inner`). -/
 private theorem energyFormH1_ofTestFunctionₗ_eq_of_contDiffOn
     (hK : ∀ i j, LocallyLipschitzOn (Ω : Set (EuclideanSpace ℝ ι)) (fun x ↦ K x i j))
     (hKt : ∀ x ∈ Ω, (K x)ᵀ = -K x)
@@ -455,12 +494,13 @@ private theorem energyFormH1_ofTestFunctionₗ_eq_of_contDiffOn
     ring
   rw [hL, hR, integral_sum_sum_lineDeriv_smul_eq_neg hK hf ψ]
 
-/-- **The antisymmetric part of a principal coefficient is a drift**, on `H¹₀(Ω)`. Let `K` be a
-bounded matrix field with entries locally Lipschitz on `Ω` and antisymmetric values, whose row
-divergence `gᵢ = ∑ⱼ ∂ⱼ Kᵢⱼ`, defined almost everywhere by Rademacher's theorem, is essentially
-bounded on `Ω`. Then `∫_Ω ⟨K ∇u, ∇v⟩ = ∫_Ω ⟪g, ∇u⟫ v` for every `u ∈ H¹(Ω)` and every
-`v ∈ H¹₀(Ω)`. In particular this holds for `K` Lipschitz on `Ω`, or for a bounded field smooth on
-`Ω` with bounded derivatives. -/
+/-- *The antisymmetric part of a principal coefficient is a drift*, on $`H^1_0(\Omega)`. Let
+{lean}`K` be a bounded matrix field with entries locally Lipschitz on {lean}`Ω` and antisymmetric
+values, whose row divergence $`g_i = \sum_j \partial_j K_{ij}`, defined almost everywhere by
+Rademacher's theorem, is essentially bounded on {lean}`Ω`. Then
+$`\int_\Omega \langle K \nabla u, \nabla v \rangle = \int_\Omega \langle g, \nabla u \rangle v` for
+every $`u \in H^1(\Omega)` and every $`v \in H^1_0(\Omega)`. In particular this holds for {lean}`K`
+Lipschitz on {lean}`Ω`, or for a bounded field smooth on {lean}`Ω` with bounded derivatives. -/
 theorem energyFormH1_eq_of_transpose_eq_neg
     (hK : ∀ i j, LocallyLipschitzOn (Ω : Set (EuclideanSpace ℝ ι)) (fun x ↦ K x i j))
     (hKt : ∀ x ∈ Ω, (K x)ᵀ = -K x)
@@ -494,9 +534,10 @@ theorem energyFormH1_eq_of_transpose_eq_neg
     simpa only [Set.mem_ofPred_eq, energyFormH1L_apply] using htest ψ) v.property
   simpa only [Set.mem_ofPred_eq, energyFormH1L_apply] using hmem
 
-/-- Adding `K` to the principal coefficient of a bounded coefficient triple `(a, b, c)` has the same
-effect on `a(u, v)` as adding `g` to the drift, as soon as `∫_Ω ⟨K ∇u, ∇v⟩ = ∫_Ω ⟪g, ∇u⟫ v` for this
-pair `u, v`. -/
+/-- Adding {lean}`K` to the principal coefficient of a bounded coefficient triple $`(a, b, c)` has
+the same effect on $`a(u, v)` as adding {lean}`g` to the drift, as soon as
+$`\int_\Omega \langle K \nabla u, \nabla v \rangle = \int_\Omega \langle g, \nabla u \rangle v` for
+this pair $`u, v`. -/
 private theorem energyFormH1_add_eq_add_drift_of_eq {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ}
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Ω))
@@ -515,10 +556,11 @@ private theorem energyFormH1_add_eq_add_drift_of_eq {a : EuclideanSpace ℝ ι �
     _ = energyFormH1 (a + 0) (b + g) (c + 0) u v := (energyFormH1_add hcoeff hcg u v).symm
     _ = energyFormH1 a (b + g) c u v := by simp
 
-/-- **Moving the antisymmetric part of the principal coefficient into the drift.** Adding to the
-principal coefficient of a bounded coefficient triple `(a, b, c)` a bounded matrix field `K` with
-entries locally Lipschitz on `Ω` and antisymmetric values, whose row divergence `g` is essentially
-bounded, has the same effect on the energy form on `H¹(Ω) × H¹₀(Ω)` as adding `g` to the drift. -/
+/-- *Moving the antisymmetric part of the principal coefficient into the drift.* Adding to the
+principal coefficient of a bounded coefficient triple $`(a, b, c)` a bounded matrix field {lean}`K`
+with entries locally Lipschitz on {lean}`Ω` and antisymmetric values, whose row divergence {lean}`g`
+is essentially bounded, has the same effect on the energy form on
+$`H^1(\Omega) \times H^1_0(\Omega)` as adding {lean}`g` to the drift. -/
 theorem energyFormH1_add_eq_of_transpose_eq_neg {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ}
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Ω))
@@ -532,7 +574,7 @@ theorem energyFormH1_add_eq_of_transpose_eq_neg {a : EuclideanSpace ℝ ι → M
   energyFormH1_add_eq_add_drift_of_eq hcoeff hK hg hKb hgb
     (energyFormH1_eq_of_transpose_eq_neg hK hKt hg hKb hgb u v)
 
-/-- The symmetric part `x ↦ (a x + (a x)ᵀ) / 2` of an almost everywhere strongly measurable
+/-- The symmetric part $`x \mapsto (a x + (a x)^T) / 2` of an almost everywhere strongly measurable
 coefficient field is almost everywhere strongly measurable. -/
 theorem _root_.MeasureTheory.AEStronglyMeasurable.coefficientSymmetricPart {n X : Type*}
     [MeasurableSpace X] {μ : Measure X} {a : X → Matrix n n ℝ} (ha : AEStronglyMeasurable a μ) :
@@ -541,12 +583,13 @@ theorem _root_.MeasureTheory.AEStronglyMeasurable.coefficientSymmetricPart {n X 
   exact ((continuous_id.add continuous_id.matrix_transpose).const_smul
     (1 / 2 : ℝ)).comp_aestronglyMeasurable ha
 
-/-- **The antisymmetric part of the principal coefficient is a bounded drift.** Let `a` be uniformly
-elliptic on `Ω`, with measurable symmetric part `aₛ = (a + aᵀ) / 2`, and let `b`, `c` be bounded
-and measurable. If the antisymmetric part `a - aₛ` of `a` is `L`-Lipschitz on `Ω` as a field of
-bilinear forms, there is a measurable field `g`, bounded on `Ω` by `n² L`, such that on
-`H¹(Ω) × H¹₀(Ω)` the energy form of `(a, b, c)` is that of `(aₛ, b + g, c)`. The field `g` is the
-row divergence `gᵢ = ∑ⱼ ∂ⱼ(a - aₛ)ᵢⱼ` of `a - aₛ`. -/
+/-- *The antisymmetric part of the principal coefficient is a bounded drift.* Let {lean}`a` be
+uniformly elliptic on {lean}`Ω`, with measurable symmetric part $`a_s = (a + a^T) / 2`, and let
+{lean}`b`, {lean}`c` be bounded and measurable. If the antisymmetric part $`a - a_s` of {lean}`a` is
+{lean}`L`-Lipschitz on {lean}`Ω` as a field of bilinear forms, there is a measurable field $`g`,
+bounded on {lean}`Ω` by $`n^2 L`, such that on $`H^1(\Omega) \times H^1_0(\Omega)` the energy form
+of $`(a, b, c)` is that of $`(a_s, b + g, c)`. The field $`g` is the row divergence
+$`g_i = \sum_j \partial_j (a - a_s)_{ij}` of $`a - a_s`. -/
 theorem exists_energyFormH1_eq_coefficientSymmetricPart {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ}
     {lam Lam beta gamma : ℝ}
@@ -587,8 +630,8 @@ theorem exists_energyFormH1_eq_coefficientSymmetricPart {a : EuclideanSpace ℝ 
     (ae_restrict_of_forall_mem Ω.isOpen.measurableSet hgb) u v
 
 omit [DecidableEq ι] in
-/-- Adding a constant antisymmetric matrix `A` to the principal coefficient of a bounded coefficient
-triple does not change the energy form on `H¹(Ω) × H¹₀(Ω)`. -/
+/-- Adding a constant antisymmetric matrix {lean}`A` to the principal coefficient of a bounded
+coefficient triple does not change the energy form on $`H^1(\Omega) \times H^1_0(\Omega)`. -/
 theorem energyFormH1_add_const_eq_of_transpose_eq_neg {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ}
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Ω))
@@ -601,11 +644,12 @@ theorem energyFormH1_add_const_eq_of_transpose_eq_neg {a : EuclideanSpace ℝ ι
     (ae_of_all _ fun _ ↦ (norm_zero (E := EuclideanSpace ℝ ι)).le) u v
   rwa [add_zero] at h
 
-/-! ### The boundary term on `H¹(Ω) × H¹(Ω)` -/
+/-! ### The boundary term on $`H^1(\Omega) \times H^1(\Omega)` -/
 
 omit [DecidableEq ι] in
-/-- With a constant principal coefficient `A` and no lower-order terms, the energy form of two
-functions whose weak gradients are the constants `p` and `q` on `Ω` is `|Ω| qᵀ A p`. -/
+/-- With a constant principal coefficient {lean}`A` and no lower-order terms, the energy form of two
+functions whose weak gradients are the constants {lean}`p` and {lean}`q` on {lean}`Ω` is
+$`|\Omega| q^T A p`. -/
 theorem energyFormH1_const_zero_zero_of_gradient_ae_eq (A : Matrix ι ι ℝ) {u v : W1p mu Ω 2}
     {p q : EuclideanSpace ℝ ι} (hu : W1p.gradient u =ᵐ[mu.restrict Ω] fun _ ↦ p)
     (hv : W1p.gradient v =ᵐ[mu.restrict Ω] fun _ ↦ q) :
@@ -616,11 +660,11 @@ theorem energyFormH1_const_zero_zero_of_gradient_ae_eq (A : Matrix ι ι ℝ) {u
   simp [jetField_apply, hux, hvx]
 
 omit [DecidableEq ι] in
-/-- Adding a constant matrix `A` to the principal coefficient of a bounded coefficient triple adds
-`|Ω| qᵀ A p` to the energy form of two functions whose weak gradients are the constants `p` and `q`
-on `Ω`. The added term is `∫_Ω ∇v · A ∇u`; for antisymmetric `A` this integral vanishes whenever
-`v ∈ H¹₀(Ω)` (`TauCeti.PDE.energyFormH1_add_const_eq_of_transpose_eq_neg`), so it is a boundary
-term. -/
+/-- Adding a constant matrix {lean}`A` to the principal coefficient of a bounded coefficient triple
+adds $`|\Omega| q^T A p` to the energy form of two functions whose weak gradients are the constants
+{lean}`p` and {lean}`q` on {lean}`Ω`. The added term is $`\int_{\Omega} \nabla v \cdot A \nabla u`;
+for antisymmetric {lean}`A` this integral vanishes whenever $`v \in H^1_0(\Omega)`
+({name}`TauCeti.PDE.energyFormH1_add_const_eq_of_transpose_eq_neg`), so it is a boundary term. -/
 theorem energyFormH1_add_const_eq_add_of_gradient_ae_eq {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ}
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Ω))
@@ -635,12 +679,14 @@ theorem energyFormH1_add_const_eq_add_of_gradient_ae_eq {a : EuclideanSpace ℝ 
   exact h
 
 omit [DecidableEq ι] in
-/-- **A constant antisymmetric part is seen on `H¹(Ω) × H¹(Ω)`.** On a nonempty bounded open set,
-adding a nonzero constant matrix `A` to the principal coefficient of a bounded coefficient triple
-changes the energy form on `H¹(Ω) × H¹(Ω)`: if `Aᵢⱼ ≠ 0`, the coordinate functions `xⱼ` and `xᵢ`
-pick up the extra term `|Ω| Aᵢⱼ`. For antisymmetric `A` the energy form is unchanged on
-`H¹(Ω) × H¹₀(Ω)` (`TauCeti.PDE.energyFormH1_add_const_eq_of_transpose_eq_neg`), so there the
-restriction of the second argument to `H¹₀(Ω)` cannot be dropped. -/
+/-- *A constant antisymmetric part is seen on $`H^1(\Omega) \times H^1(\Omega)`.* On a nonempty
+bounded open set, adding a nonzero constant matrix {lean}`A` to the principal coefficient of a
+bounded coefficient triple changes the energy form on $`H^1(\Omega) \times H^1(\Omega)`: if
+$`A_{ij} \ne 0`, the coordinate functions $`x_j` and $`x_i` pick up the extra term
+$`|\Omega| A_{ij}`. For antisymmetric {lean}`A` the energy form is unchanged on
+$`H^1(\Omega) \times H^1_0(\Omega)`
+({name}`TauCeti.PDE.energyFormH1_add_const_eq_of_transpose_eq_neg`), so there the restriction of the
+second argument to $`H^1_0(\Omega)` cannot be dropped. -/
 theorem exists_energyFormH1_add_const_ne
     (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ ι)))
     (hne : (Ω : Set (EuclideanSpace ℝ ι)).Nonempty) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
@@ -662,8 +708,8 @@ theorem exists_energyFormH1_add_const_ne
 
 /-! ### Compactly supported antisymmetric parts -/
 
-/-- The row divergence of a matrix field vanishes at the points of `Ω` outside the support of the
-field. -/
+/-- The row divergence of a matrix field vanishes at the points of {lean}`Ω` outside the support of
+the field. -/
 private theorem eq_zero_of_notMem_tsupport_of_eq_sum_fderiv
     (hg : ∀ x ∈ Ω, ∀ i, g x i = ∑ j, fderiv ℝ (fun y ↦ K y i j) x (EuclideanSpace.single j 1))
     {x : EuclideanSpace ℝ ι} (hxΩ : x ∈ Ω) (hx : x ∉ tsupport K) : g x = 0 := by
@@ -675,8 +721,8 @@ private theorem eq_zero_of_notMem_tsupport_of_eq_sum_fderiv
   rw [hKij.fderiv_eq]
   simp
 
-/-- A matrix field with entries smooth on `Ω` and compact topological support inside `Ω` is bounded
-on `Ω`, and so is its row divergence. -/
+/-- A matrix field with entries smooth on {lean}`Ω` and compact topological support inside {lean}`Ω`
+is bounded on {lean}`Ω`, and so is its row divergence. -/
 private theorem exists_bounds_of_hasCompactSupport
     (hK : ∀ i j, ContDiffOn ℝ ∞ (fun x ↦ K x i j) Ω)
     (hg : ∀ x ∈ Ω, ∀ i, g x i = ∑ j, fderiv ℝ (fun y ↦ K y i j) x (EuclideanSpace.single j 1))
@@ -698,11 +744,13 @@ private theorem exists_bounds_of_hasCompactSupport
     · rw [eq_zero_of_notMem_tsupport_of_eq_sum_fderiv hg hx hxK, norm_zero]
       exact le_max_right _ _
 
-/-- **A compactly supported antisymmetric part of the principal coefficient is a drift**, on all of
-`H¹(Ω)`. Let `K` be a matrix field with entries smooth on `Ω`, antisymmetric values and compact
-topological support inside `Ω`, and let `g` be its row divergence, `gᵢ = ∑ⱼ ∂ⱼ Kᵢⱼ` on `Ω`. Then
-`∫_Ω ⟨K ∇u, ∇v⟩ = ∫_Ω ⟪g, ∇u⟫ v` for all `u, v ∈ H¹(Ω)`, with no boundary term, since `K` vanishes
-near `∂Ω`. -/
+/-- *A compactly supported antisymmetric part of the principal coefficient is a drift*, on all of
+$`H^1(\Omega)`. Let {lean}`K` be a matrix field with entries smooth on {lean}`Ω`, antisymmetric
+values and compact topological support inside {lean}`Ω`, and let {lean}`g` be its row divergence,
+$`g_i = \sum_j \partial_j K_{ij}` on {lean}`Ω`. Then
+$`\int_\Omega \langle K \nabla u, \nabla v \rangle = \int_\Omega \langle g, \nabla u \rangle v` for
+all $`u, v \in H^1(\Omega)`, with no boundary term, since {lean}`K` vanishes near $`\partial\Omega`.
+-/
 theorem energyFormH1_eq_of_transpose_eq_neg_of_hasCompactSupport
     (hK : ∀ i j, ContDiffOn ℝ ∞ (fun x ↦ K x i j) Ω) (hKt : ∀ x ∈ Ω, (K x)ᵀ = -K x)
     (hg : ∀ x ∈ Ω, ∀ i, g x i = ∑ j, fderiv ℝ (fun y ↦ K y i j) x (EuclideanSpace.single j 1))
@@ -736,11 +784,11 @@ theorem energyFormH1_eq_of_transpose_eq_neg_of_hasCompactSupport
     (ae_restrict_of_forall_mem Ω.isOpen.measurableSet hg) hKb
     (ae_restrict_of_forall_mem Ω.isOpen.measurableSet hgb) u ⟨w, hw⟩
 
-/-- **Moving a compactly supported antisymmetric part of the principal coefficient into the
-drift**, on all of `H¹(Ω)`. Adding to the principal coefficient of a bounded coefficient triple
-`(a, b, c)` a matrix field `K` with entries smooth on `Ω`, antisymmetric values and compact
-topological support inside `Ω` has the same effect on the energy form on `H¹(Ω) × H¹(Ω)` as adding
-its row divergence `g` to the drift. -/
+/-- *Moving a compactly supported antisymmetric part of the principal coefficient into the drift*,
+on all of $`H^1(\Omega)`. Adding to the principal coefficient of a bounded coefficient triple
+$`(a, b, c)` a matrix field {lean}`K` with entries smooth on {lean}`Ω`, antisymmetric values and
+compact topological support inside {lean}`Ω` has the same effect on the energy form on
+$`H^1(\Omega) \times H^1(\Omega)` as adding its row divergence {lean}`g` to the drift. -/
 theorem energyFormH1_add_eq_of_transpose_eq_neg_of_hasCompactSupport
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {c : EuclideanSpace ℝ ι → ℝ}
@@ -763,9 +811,10 @@ section Plane
 variable {Ω : Opens (EuclideanSpace ℝ (Fin 2))} {mu : Measure (EuclideanSpace ℝ (Fin 2))}
   [mu.IsAddHaarMeasure]
 
-/-- In the plane, the constant coefficient `1 + k J`, with `J = !![0, -1; 1, 0]` the rotation by
-a right angle, has the energy form of the Laplacian on `H¹(Ω) × H¹₀(Ω)`: the weak solutions of
-`div ((1 + k J) ∇u) = f` and of `Δu = f` coincide. -/
+/-- In the plane, the constant coefficient $`1 + k J`, with {forward_lean}`J = !![0, -1; 1, 0]` the
+rotation by a right angle, has the energy form of the Laplacian on
+$`H^1(\Omega) \times H^1_0(\Omega)`: the weak solutions of
+$`\operatorname{div}((1 + k(J)) \nabla u) = f` and of $`\Delta u = f` coincide. -/
 theorem energyFormH1_one_add_const_smul_skew (k : ℝ) (u : W1p mu Ω 2) (v : W1p0 mu Ω 2) :
     energyFormH1 (fun _ ↦ 1 + k • !![0, -1; 1, 0]) 0 0 u v = energyFormH1 1 0 0 u v := by
   refine energyFormH1_add_const_eq_of_transpose_eq_neg (a := 1)
@@ -773,9 +822,10 @@ theorem energyFormH1_one_add_const_smul_skew (k : ℝ) (u : W1p mu Ω 2) (v : W1
   ext i j
   fin_cases i <;> fin_cases j <;> simp
 
-/-- In the plane, the variable coefficient `1 + x₀ J`, with `J = !![0, -1; 1, 0]`, satisfies
-`ξ · (1 + x₀ J) ξ = ‖ξ‖²`, but on a bounded open set its energy form on `H¹(Ω) × H¹₀(Ω)` is that of
-`-Δu + ∂₁u`: the Laplacian with the constant drift `e₁`. -/
+/-- In the plane, the variable coefficient $`1 + x_0 J`, with {forward_lean}`J = !![0, -1; 1, 0]`,
+satisfies $`\xi \cdot (1 + x_0 J) \xi = \|\xi\|^2`, but on a bounded open set its energy form on
+$`H^1(\Omega) \times H^1_0(\Omega)` is that of $`-\Delta u + \partial_1 u`: the Laplacian with the
+constant drift $`e_1`. -/
 theorem energyFormH1_one_add_coord_smul_skew
     (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin 2)))) (u : W1p mu Ω 2)
     (v : W1p0 mu Ω 2) :
@@ -805,9 +855,10 @@ theorem energyFormH1_one_add_coord_smul_skew
     rw [hsum]
     linarith
 
-/-- On `H¹₀(Ω)` the antisymmetric part of the energy form of `1 + x₀ J` is twice its drift `∂₁`:
-`B(u, v) - B(v, u) = -2 ∫_Ω (∂₁v) u`. The Dirichlet part of the form is symmetric, and the drift
-form of the constant field `e₁` is antisymmetric on `H¹₀(Ω)`. -/
+/-- On $`H^1_0(\Omega)` the antisymmetric part of the energy form of $`1 + x_0 J` is twice its drift
+$`\partial_1`: $`B(u, v) - B(v, u) = -2 \int_\Omega (\partial_1 v) u`. The Dirichlet part of the
+form is symmetric, and the drift form of the constant field $`e_1` is antisymmetric on
+$`H^1_0(\Omega)`. -/
 private theorem energyFormH1_one_add_coord_smul_skew_sub_energyFormH1_eq_neg_two_mul_drift
     (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin 2)))) (u v : W1p0 mu Ω 2) :
     energyFormH1 (fun x ↦ 1 + x 0 • !![0, -1; 1, 0]) 0 0 (u : W1p mu Ω 2) (v : W1p mu Ω 2) -
@@ -834,14 +885,15 @@ private theorem energyFormH1_one_add_coord_smul_skew_sub_energyFormH1_eq_neg_two
     energyFormH1_zero_const_eq_neg_of_mem_w1p0Submodule e u.property (v : W1p mu Ω 2)]
   ring
 
-/-- **The antisymmetric part of the energy form of `1 + x₀ J`.** On a bounded open set of the
-plane, for `u, v ∈ H¹₀(Ω)`, the energy form `B` of the variable coefficient `1 + x₀ J`, with
-`J = !![0, -1; 1, 0]`, satisfies
+/-- *The antisymmetric part of the energy form of $`1 + x_0 J`.* On a bounded open set of the plane,
+for $`u, v \in H^1_0(\Omega)`, the energy form $`B` of the variable coefficient $`1 + x_0 J`, with
+{forward_lean}`J = !![0, -1; 1, 0]`, satisfies
 
-`B(u, v) - B(v, u) = -2 ∫_Ω u ∂₁v`.
+$`B(u, v) - B(v, u) = -2 \int_\Omega u \, \partial_1 v`.
 
-So `B` is symmetric only up to twice the drift `∂₁` of its operator `-Δu + ∂₁u`
-(`TauCeti.PDE.energyFormH1_one_add_coord_smul_skew`), although `ξ · (1 + x₀ J) ξ = ‖ξ‖²`. -/
+So $`B` is symmetric only up to twice the drift $`\partial_1` of its operator
+$`-\Delta u + \partial_1 u` ({name}`TauCeti.PDE.energyFormH1_one_add_coord_smul_skew`), although
+$`\xi \cdot (1 + x_0 J) \xi = \|\xi\|^2`. -/
 theorem energyFormH1_one_add_coord_smul_skew_sub_energyFormH1_eq_neg_two_mul_setIntegral
     (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin 2)))) (u v : W1p0 mu Ω 2) :
     energyFormH1 (fun x ↦ 1 + x 0 • !![0, -1; 1, 0]) 0 0 (u : W1p mu Ω 2) (v : W1p mu Ω 2) -
@@ -854,9 +906,10 @@ theorem energyFormH1_one_add_coord_smul_skew_sub_energyFormH1_eq_neg_two_mul_set
   simp [energyIntegrand_apply, driftForm_apply, massForm_apply, jetField_apply,
     EuclideanSpace.inner_single_left, mul_comm]
 
-/-- On a bounded open set of the plane, the variable coefficient `1 + x₀ J` gives a form whose
-antisymmetric part is twice the drift `∂₁`: for a test function `ψ` and its derivative
-`∂₁ψ` along `e₁`, `B(ψ, ∂₁ψ) - B(∂₁ψ, ψ) = 2 ∫_Ω (∂₁ψ)²`. -/
+/-- On a bounded open set of the plane, the variable coefficient $`1 + x_0 J` gives a form whose
+antisymmetric part is twice the drift $`\partial_1`: for a test function {lean}`ψ` and its
+derivative $`\partial_1 \psi` along $`e_1`,
+$`B(\psi, \partial_1 \psi) - B(\partial_1 \psi, \psi) = 2 \int_\Omega (\partial_1 \psi)^2`. -/
 theorem energyFormH1_one_add_coord_smul_skew_sub_energyFormH1_eq
     (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin 2)))) (ψ : 𝓓(Ω, ℝ)) :
     energyFormH1 (fun x ↦ 1 + x 0 • !![0, -1; 1, 0]) 0 0 (W1p.ofTestFunctionₗ mu Ω 2 ψ)
@@ -876,10 +929,11 @@ theorem energyFormH1_one_add_coord_smul_skew_sub_energyFormH1_eq
   simp only [← sq]
   ring
 
-/-- **The witness `(ψ, x₁ ψ)` for the nonsymmetry of the energy form of `1 + x₀ J`.** On a bounded
-open set of the plane, for a test function `ψ` and the test function `x₁ ψ`, the energy form `B`
-of the variable coefficient `1 + x₀ J` satisfies `B(ψ, x₁ ψ) - B(x₁ ψ, ψ) = -∫_Ω ψ²`, which is
-negative for `ψ ≠ 0` (`TestFunction.setIntegral_norm_sq_pos`). -/
+/-- *The witness $`(\psi, x_1 \psi)` for the nonsymmetry of the energy form of $`1 + x_0 J`.* On a
+bounded open set of the plane, for a test function {lean}`ψ` and the test function $`x_1 \psi`, the
+energy form $`B` of the variable coefficient $`1 + x_0 J` satisfies
+$`B(\psi, x_1 \psi) - B(x_1 \psi, \psi) = -\int_{\Omega} \psi^2`, which is negative for
+$`\psi \ne 0` ({name}`TestFunction.setIntegral_norm_sq_pos`). -/
 theorem energyFormH1_one_add_coord_smul_skew_sub_energyFormH1_smulLeftCLM_eq_neg_setIntegral
     (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin 2)))) (ψ : 𝓓(Ω, ℝ)) :
     energyFormH1 (fun x ↦ 1 + x 0 • !![0, -1; 1, 0]) 0 0 (W1p.ofTestFunctionₗ mu Ω 2 ψ)
@@ -924,10 +978,10 @@ theorem energyFormH1_one_add_coord_smul_skew_sub_energyFormH1_smulLeftCLM_eq_neg
   rw [energyFormH1_zero_const_ofTestFunctionₗ_ofTestFunctionₗ, ← htwo]
   ring
 
-/-- **The coefficient `1 + x₀ J` gives a nonsymmetric form.** On a nonempty bounded open set of
-the plane, the energy form of the variable coefficient `1 + x₀ J` is not symmetric on `H¹₀(Ω)`,
-although `ξ · (1 + x₀ J) ξ = ‖ξ‖²` everywhere: the quadratic form of a coefficient does not
-determine the symmetry of its energy form. -/
+/-- *The coefficient $`1 + x_0 J` gives a nonsymmetric form.* On a nonempty bounded open set of the
+plane, the energy form of the variable coefficient $`1 + x_0 J` is not symmetric on
+$`H^1_0(\Omega)`, although $`\xi \cdot (1 + x_0 J) \xi = \|\xi\|^2` everywhere: the quadratic form
+of a coefficient does not determine the symmetry of its energy form. -/
 theorem exists_energyFormH1_one_add_coord_smul_skew_ne
     (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin 2))))
     (hne : (Ω : Set (EuclideanSpace ℝ (Fin 2))).Nonempty) :
@@ -948,21 +1002,21 @@ theorem exists_energyFormH1_one_add_coord_smul_skew_ne
   simp only [Real.norm_eq_abs, sq_abs] at hpos
   linarith
 
-/-- The function `exp x₁` is the plane wave `exp ⟪e₁, ·⟫`. -/
+/-- The function $`\exp x_1` is the plane wave $`\exp \langle e_1, \cdot \rangle`. -/
 private theorem exp_coord_one_eq :
     (fun x : EuclideanSpace ℝ (Fin 2) ↦ Real.exp (x 1)) =
       fun x ↦ Real.exp ⟪EuclideanSpace.single (1 : Fin 2) (1 : ℝ), x⟫_ℝ := by
   funext x
   simp [EuclideanSpace.inner_single_left]
 
-/-- The derivative of `exp x₁` is `v ↦ exp x₁ * v₁`. -/
+/-- The derivative of $`\exp x_1` is $`v \mapsto \exp x_1 \cdot v_1`. -/
 private theorem fderiv_exp_coord_one_apply (x v : EuclideanSpace ℝ (Fin 2)) :
     fderiv ℝ (fun x : EuclideanSpace ℝ (Fin 2) ↦ Real.exp (x 1)) x v = Real.exp (x 1) * v 1 := by
   simp [exp_coord_one_eq, fderiv_comp_inner, EuclideanSpace.inner_single_left, mul_comm]
 
-/-- On a bounded open set of the plane, a function `u ∈ H¹(Ω)` represented by `exp x₁` has
-Dirichlet form `∫_Ω ∇u · ∇v = -∫_Ω exp x₁ v` against every `v ∈ H¹₀(Ω)`, since
-`Δ exp x₁ = exp x₁`. -/
+/-- On a bounded open set of the plane, a function $`u \in H^1(\Omega)` represented by $`\exp x_1`
+has Dirichlet form $`\int_{\Omega} \nabla u \cdot \nabla v = -\int_{\Omega} \exp x_1 v` against
+every $`v \in H^1_0(\Omega)`, since $`\Delta \exp x_1 = \exp x_1`. -/
 private theorem energyFormH1_one_zero_zero_eq_setIntegral_neg_exp_mul
     (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin 2)))) {u : W1p mu Ω 2}
     (hu : W1p.value u =ᵐ[mu.restrict Ω] fun x ↦ Real.exp (x 1)) (v : W1p0 mu Ω 2) :
@@ -978,9 +1032,10 @@ private theorem energyFormH1_one_zero_zero_eq_setIntegral_neg_exp_mul
   exact (hw.continuous.continuousOn.mono subset_closure).memLp_restrict_of_subset_isCompact
     hΩ.isCompact_closure Ω.isOpen.measurableSet subset_closure 2
 
-/-- **A solution of the drifted equation of `1 + x₀ J`.** On a bounded open set of the plane, a
-function `u ∈ H¹(Ω)` represented by `exp x₁` is a weak solution of `div ((1 + x₀ J) ∇u) = 0`, that
-is of `Δu - ∂₁u = 0`, since `Δ exp x₁ = ∂₁ exp x₁ = exp x₁`. -/
+/-- *A solution of the drifted equation of $`1 + x_0 J`.* On a bounded open set of the plane, a
+function $`u \in H^1(\Omega)` represented by $`\exp x_1` is a weak solution of
+$`\operatorname{div}((1 + x_0(J)) \nabla u) = 0`, that is of $`\Delta u - \partial_1 u = 0`, since
+$`\Delta \exp x_1 = \partial_1 \exp x_1 = \exp x_1`. -/
 theorem energyFormH1_one_add_coord_smul_skew_eq_zero_of_value_ae_eq_exp
     (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin 2)))) {u : W1p mu Ω 2}
     (hu : W1p.value u =ᵐ[mu.restrict Ω] fun x ↦ Real.exp (x 1)) (v : W1p0 mu Ω 2) :
@@ -1008,11 +1063,11 @@ theorem energyFormH1_one_add_coord_smul_skew_eq_zero_of_value_ae_eq_exp
     energyFormH1_one_zero_zero_eq_setIntegral_neg_exp_mul hΩ hu]
   simp only [neg_mul, integral_neg, neg_add_cancel]
 
-/-- **`1 + x₀ J` and the Laplacian have different weak solutions.** On a nonempty bounded open set
-of the plane, a function `u ∈ H¹(Ω)` represented by `exp x₁`, which solves
-`div ((1 + x₀ J) ∇u) = 0` weakly
-(`TauCeti.PDE.energyFormH1_one_add_coord_smul_skew_eq_zero_of_value_ae_eq_exp`), is not a weak
-solution of `Δu = 0`. -/
+/-- *$`1 + x_0 J` and the Laplacian have different weak solutions.* On a nonempty bounded open set
+of the plane, a function $`u \in H^1(\Omega)` represented by $`\exp x_1`, which solves
+$`\operatorname{div}((1 + x_0(J)) \nabla u) = 0` weakly
+({name}`TauCeti.PDE.energyFormH1_one_add_coord_smul_skew_eq_zero_of_value_ae_eq_exp`), is not a weak
+solution of $`\Delta u = 0`. -/
 theorem exists_energyFormH1_one_zero_zero_ne_zero_of_value_ae_eq_exp
     (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin 2))))
     (hne : (Ω : Set (EuclideanSpace ℝ (Fin 2))).Nonempty) {u : W1p mu Ω 2}
@@ -1047,10 +1102,10 @@ theorem exists_energyFormH1_one_zero_zero_ne_zero_of_value_ae_eq_exp
   simp only [neg_mul, integral_neg, neg_eq_zero] at h
   exact hpos.ne' h
 
-/-- **`1 + x₀ J` and the Laplacian have different weak solutions.** On a nonempty bounded open set
-of the plane, the function `exp x₁` lies in `H¹(Ω)`, solves `div ((1 + x₀ J) ∇u) = 0` weakly, and
-does not solve `Δu = 0` weakly, although `ξ · (1 + x₀ J) ξ = ‖ξ‖²` is the quadratic form of the
-Laplacian. -/
+/-- *$`1 + x_0 J` and the Laplacian have different weak solutions.* On a nonempty bounded open set
+of the plane, the function $`\exp x_1` lies in $`H^1(\Omega)`, solves
+$`\operatorname{div}((1 + x_0(J)) \nabla u) = 0` weakly, and does not solve $`\Delta u = 0` weakly,
+although $`\xi \cdot (1 + x_0 J) \xi = \|\xi\|^2` is the quadratic form of the Laplacian. -/
 theorem exists_forall_energyFormH1_one_add_coord_smul_skew_eq_zero_and_exists_ne_zero
     (hΩ : Bornology.IsBounded (Ω : Set (EuclideanSpace ℝ (Fin 2))))
     (hne : (Ω : Set (EuclideanSpace ℝ (Fin 2))).Nonempty) :

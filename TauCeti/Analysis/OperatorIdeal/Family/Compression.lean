@@ -7,21 +7,27 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.Projection.ExtendByZero
 public import TauCeti.Analysis.OperatorIdeal.Family
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operator-ideal gauges under compression and extension by zero
 
-Let `Φ` be an operator-ideal family. Compressing a bounded operator `T : E →L[𝕜] F` to complete
-subspaces `V` of `E` and `W` of `F`, that is, passing to
-`W.orthogonalProjectionOnto ∘L T ∘L V.subtypeL`, does not increase its gauge, since both outer
-factors are contractions. Extending an operator `S` on a complete subspace `U` by zero on `Uᗮ`
-preserves its gauge, because compressing the extension back to `U` returns `S`.
+Let $`\Phi` be an operator-ideal family. Compressing a bounded operator $`T \colon E \to F`
+to complete subspaces $`V` of $`E` and $`W` of $`F`, that is, passing to the composite of
+{name}`Submodule.orthogonalProjectionOnto` of $`W`, then $`T`, then {name}`Submodule.subtypeL` of
+$`V`, does not increase its gauge, since both outer factors are contractions. Extending an operator
+$`S` on a complete subspace $`U` by zero on $`U^\perp` preserves its gauge, because compressing the
+extension back to $`U` returns $`S`.
 
 ## Main results
 
-* `TauCeti.OperatorIdealFamily.gauge_orthogonalProjectionOnto_comp_comp_subtypeL_le`:
-  `Φ(W.orthogonalProjectionOnto ∘L T ∘L V.subtypeL) ≤ Φ(T)`.
-* `TauCeti.OperatorIdealFamily.gauge_extendByZero`: `Φ(U.extendByZero S) = Φ(S)`.
+* {forward}`TauCeti.OperatorIdealFamily.gauge_orthogonalProjectionOnto_comp_comp_subtypeL_le`:
+  $`\Phi` of the composite of {name}`Submodule.orthogonalProjectionOnto` of $`W`, then $`T`, then
+  {name}`Submodule.subtypeL` of $`V` is at most $`\Phi(T)`.
+* {forward}`TauCeti.OperatorIdealFamily.gauge_extendByZero`: $`\Phi` of
+  {name}`Submodule.extendByZero` of $`U` applied to $`S` equals $`\Phi(S)`.
 -/
 
 public section
@@ -40,9 +46,9 @@ variable {E : Type v} {F : Type w}
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- Compressing a bounded operator `T : E →L[𝕜] F` to complete subspaces `V` of `E` and `W` of
-`F`, that is, passing to `W.orthogonalProjectionOnto ∘L T ∘L V.subtypeL`, does not increase an
-operator-ideal gauge. -/
+/-- Compressing a bounded operator {lean}`T : E →L[𝕜] F` to complete subspaces {lean}`V` of
+{lean}`E` and {lean}`W` of {lean}`F`, that is, passing to
+{lean}`W.orthogonalProjectionOnto ∘L T ∘L V.subtypeL`, does not increase an operator-ideal gauge. -/
 theorem gauge_orthogonalProjectionOnto_comp_comp_subtypeL_le
     (Φ : OperatorIdealFamily.{u, v, w} 𝕜) (W : Submodule 𝕜 F) [CompleteSpace W]
     (V : Submodule 𝕜 E) [CompleteSpace V] (T : E →L[𝕜] F) :
@@ -54,8 +60,9 @@ end Compression
 
 variable {H : Type v} [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
 
-/-- Extending an operator on a complete subspace `U` by zero on `Uᗮ` does not change its
-operator-ideal gauge: `Φ(U.extendByZero S) = Φ(S)`. -/
+/-- Extending an operator on a complete subspace {lean}`U` by zero on {lean}`Uᗮ` does not change its
+operator-ideal gauge: $`\Phi` of {name}`Submodule.extendByZero` of $`U` applied to $`S` equals
+$`\Phi(S)`. -/
 @[simp]
 theorem gauge_extendByZero (Φ : OperatorIdealFamily.{u, v, v} 𝕜) (U : Submodule 𝕜 H)
     [CompleteSpace U] (S : U →L[𝕜] U) : Φ.gauge (U.extendByZero S) = Φ.gauge S := by

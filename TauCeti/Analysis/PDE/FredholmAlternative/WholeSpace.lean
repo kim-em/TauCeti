@@ -11,46 +11,53 @@ import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.Analysis.Calculus.Gradient
 import TauCeti.Analysis.Sobolev.Poincare.Wirtinger.W1p
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poisson's equation on the line and the plane
 
 On a bounded open set, the energy form of a uniformly elliptic operator satisfies Gårding's
-inequality, the inclusion `H¹₀(Ω) → L²(Ω)` is compact, and the Dirichlet problem `B(u, ·) = ℓ` is
-solvable exactly when `ℓ` vanishes on the weak adjoint kernel
-(`TauCeti.PDE.exists_forall_energyFormH1L0_eq_iff_of_garding`). This file shows that the
-boundedness of the domain cannot be dropped: on all of `ℝⁿ`, `n ≤ 2`, the Laplacian satisfies
-Gårding's inequality and has zero adjoint kernel, so the compatibility condition holds for every
-forcing, yet Poisson's equation `-Δu = f` has no weak solution `u ∈ H¹(ℝⁿ)` for integrable data
-with `∫ f ≠ 0`. What fails is the compactness of `H¹(ℝⁿ) → L²(ℝⁿ)`.
+inequality, the inclusion $`H^1_0(\Omega) \to L^2(\Omega)` is compact, and the Dirichlet problem
+$`B(u, \cdot) = \mathcal{l}` is solvable exactly when $`\mathcal{l}` vanishes on the weak adjoint
+kernel ({name (scope := "TauCeti.Analysis.PDE.FredholmAlternative")}`TauCeti.PDE.exists_forall_energyFormH1L0_eq_iff_of_garding`). This file shows that the
+boundedness of the domain cannot be dropped: on all of $`\mathbb{R}^n`, $`n \le 2`, the Laplacian
+satisfies Gårding's inequality and has zero adjoint kernel, so the compatibility condition holds for
+every forcing, yet Poisson's equation $`-\Delta u = f` has no weak solution $`u \in H^1(\mathbb{R}^n)` for
+integrable data with $`\int f \ne 0`. What fails is the compactness of
+$`H^1(\mathbb{R}^n) \to L^2(\mathbb{R}^n)`.
 
-* `TauCeti.PDE.eq_zero_of_forall_energyFormH1_one_zero_zero_eq_zero`: in every dimension `n ≥ 1`,
-  a function `w ∈ H¹₀(ℝⁿ)` with `∫ ∇v · ∇w = 0` for every `v ∈ H¹₀(ℝⁿ)` vanishes, since its
-  gradient vanishes and the only constant in `L²(ℝⁿ)` is zero. So the adjoint kernel of `-Δ` on
-  `ℝⁿ` is zero and the compatibility condition holds for every `ℓ`.
-* `TauCeti.PDE.abs_integral_inner_gradient_le_of_eqOn_one`: for `n ≤ 2`, `u ∈ H¹(ℝⁿ)` and a
-  cutoff `ψ` equal to `1` on the ball of radius `R ≥ 1`, supported in the ball of radius `2 R`
-  and with `‖∇ψ‖ ≤ K / R`, the energy pairing `∫ ⟪∇u, ∇ψ⟫` is at most a constant times the `L²`
-  norm of `∇u` outside the ball of radius `R`. By Cauchy–Schwarz it is at most `‖∇ψ‖_{L²}` times
-  that norm, and `‖∇ψ‖²_{L²}` is of order `R^(n-2)`, bounded exactly when `n ≤ 2`.
-* `TauCeti.PDE.not_isWeakSolutionDirichlet_one_zero_zero_of_integral_ne_zero`: for `n ≤ 2` and
-  integrable `f ∈ L²(ℝⁿ)` with `∫ f ≠ 0`, no `u ∈ H¹₀(ℝⁿ)` solves `-Δu = f` weakly. Testing the
-  equation against such cutoffs `ψ_R` gives `∫ ⟪∇u, ∇ψ_R⟫ = ∫ f ψ_R`, whose left side tends to
-  `0` and whose right side tends to `∫ f` as `R → ∞`.
+* {forward}`TauCeti.PDE.eq_zero_of_forall_energyFormH1_one_zero_zero_eq_zero`: in every dimension
+  $`n \ge 1`, a function $`w \in H^1_0(\mathbb{R}^n)` with $`\int \nabla v \cdot \nabla w = 0` for every
+  $`v \in H^1_0(\mathbb{R}^n)` vanishes, since its gradient vanishes and the only constant in
+  $`L^2(\mathbb{R}^n)` is zero. So the adjoint kernel of $`-\Delta` on $`\mathbb{R}^n` is zero and
+  the compatibility condition holds for every $`\mathcal{l}`.
+* {forward}`TauCeti.PDE.abs_integral_inner_gradient_le_of_eqOn_one`: for $`n \le 2`,
+  $`u \in H^1(\mathbb{R}^n)` and a cutoff $`\psi` equal to $`1` on the ball of radius $`R \ge 1`,
+  supported in the ball of radius $`2 R` and with $`\|\nabla\psi\| \le K / R`, the energy pairing
+  $`\int \langle \nabla u, \nabla\psi \rangle` is at most a constant times the $`L^2` norm of $`\nabla u` outside the ball of radius
+  $`R`. By Cauchy–Schwarz it is at most $`\|\nabla\psi\|_{L^2}` times that norm, and $`\|\nabla\psi\|^2_{L^2}` is
+  of order $`R^{n-2}`, bounded exactly when $`n \le 2`.
+* {forward}`TauCeti.PDE.not_isWeakSolutionDirichlet_one_zero_zero_of_integral_ne_zero`: for
+  $`n \le 2` and integrable $`f \in L^2(\mathbb{R}^n)` with $`\int f \ne 0`, no
+  $`u \in H^1_0(\mathbb{R}^n)` solves $`-\Delta u = f` weakly. Testing the equation against such cutoffs
+  $`\psi_R` gives $`\int \langle \nabla u, \nabla\psi_R \rangle = \int f \psi_R`, whose left side tends to $`0` and whose right side tends
+  to $`\int f` as $`R \to \infty`.
 
-Gårding's inequality holds for every uniformly elliptic operator with bounded coefficients on
-every open set, in particular for the Laplacian on `ℝⁿ`
-(`TauCeti.PDE.UniformlyEllipticOn.garding_energyFormH1_self_norm_of_norm_le`).
+Gårding's inequality holds for every uniformly elliptic operator with bounded coefficients on every
+open set, in particular for the Laplacian on $`\mathbb{R}^n`
+({name (scope := "TauCeti.Analysis.PDE.EnergyForm.InverseCoercive")}`TauCeti.PDE.UniformlyEllipticOn.garding_energyFormH1_self_norm_of_norm_le`).
 
-The nonexistence also holds for `n = 3, 4`, by one more integration by parts, and fails for
-`n ≥ 5`: there the Newtonian potential of the indicator of a ball has gradient in `L²` and lies in
-`L²`, so it is a solution in `H¹(ℝⁿ)`. The case `n ≤ 2` proved here suffices to show that the
-compatibility condition is not sufficient on unbounded domains.
+The nonexistence also holds for $`n = 3, 4`, by one more integration by parts, and fails for
+$`n \ge 5`: there the Newtonian potential of the indicator of a ball has gradient in $`L^2` and lies
+in $`L^2`, so it is a solution in $`H^1(\mathbb{R}^n)`. The case $`n \le 2` proved here suffices to
+show that the compatibility condition is not sufficient on unbounded domains.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, Section 6.2.3.
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, Section 6.2.3.
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 8.2.
 -/
 
@@ -69,9 +76,9 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.Is
 
 /-! ### The energy pairing with a cutoff -/
 
-/-- `‖∇ψ‖²_{L²} ≤ (K / R)² μ(B(0, 2R)) = K² 2ⁿ R^(n - 2) μ(B(0, 1)) ≤ K² 2ⁿ μ(B(0, 1))` for a
-function `ψ` supported in the closed ball of radius `2 R ≥ 2` with `‖∇ψ‖ ≤ K / R`, in dimension
-`n ≤ 2`. -/
+/-- $`\|\nabla\psi\|^2_{L^2} \le (K / R)^2 \mu(B(0, 2R)) = K^2 2^n R^{n - 2} \mu(B(0, 1)) \le K^2 2^n \mu(B(0, 1))` for a
+function {lean}`ψ` supported in the closed ball of radius $`2 R \ge 2` with
+$`\|\nabla\psi\| \le K / R`, in dimension $`n \le 2`. -/
 private theorem integral_norm_gradient_sq_le_of_tsupport_subset (hn : Fintype.card ι ≤ 2)
     {ψ : EuclideanSpace ℝ ι → ℝ} {R K : ℝ} (hR : 1 ≤ R)
     (hψts : tsupport ψ ⊆ closedBall 0 (2 * R)) (hψg : ∀ x, ‖gradient ψ x‖ ≤ K / R) :
@@ -91,15 +98,17 @@ private theorem integral_norm_gradient_sq_le_of_tsupport_subset (hn : Fintype.ca
         exact div_le_one_of_le₀ hpow (by positivity)
     _ = _ := mul_one _
 
-/-- **The energy pairing of `u ∈ H¹(ℝⁿ)` with a wide cutoff, for `n ≤ 2`.** Let `R ≥ 1` and let
-`ψ` be a `C¹` function equal to `1` on the closed ball of radius `R`, with topological support in
-the closed ball of radius `2 R` and `‖∇ψ‖ ≤ K / R`. Then in dimension `n ≤ 2`
+/-- *The energy pairing of $`u \in H^1(\mathbb{R}^n)` with a wide cutoff, for $`n \le 2`.* Let
+$`R \ge 1` and let {lean}`ψ` be a $`C^1` function equal to $`1` on the closed ball of radius
+{lean}`R`, with topological support in the closed ball of radius $`2 R` and
+$`\|\nabla\psi\| \le K / R`. Then in dimension $`n \le 2`
 
-`|∫ ⟪∇u, ∇ψ⟫| ≤ K √(2ⁿ μ(B(0, 1))) (∫_{‖x‖ ≥ R} ‖∇u‖²)^(1/2)`.
+$`\left|\int \langle \nabla u, \nabla\psi \rangle\right| \le K \sqrt{2^n \mu(B(0, 1))} \left(\int_{\|x\| \ge R} \|\nabla u\|^2\right)^{1/2}`.
 
-By Cauchy–Schwarz the pairing is at most `‖∇ψ‖_{L²}` times the `L²` norm of `∇u` outside the
-ball of radius `R`, where `∇ψ` vanishes, and `‖∇ψ‖²_{L²} ≤ K² 2ⁿ R^(n - 2) μ(B(0, 1))` is bounded
-uniformly in `R ≥ 1` exactly when `n ≤ 2`. -/
+By Cauchy–Schwarz the pairing is at most $`\|\nabla\psi\|_{L^2}` times the $`L^2` norm of
+$`\nabla u` outside the ball of radius {lean}`R`, where $`\nabla\psi` vanishes, and
+$`\|\nabla\psi\|^2_{L^2} \le K^2 2^n R^{n - 2} \mu(B(0, 1))` is bounded uniformly in $`R \ge 1` exactly when
+$`n \le 2`. -/
 theorem abs_integral_inner_gradient_le_of_eqOn_one (hn : Fintype.card ι ≤ 2)
     {ψ : EuclideanSpace ℝ ι → ℝ} {R K : ℝ} (hR : 1 ≤ R) (hK : 0 ≤ K) (hψ : ContDiff ℝ 1 ψ)
     (hψ1 : EqOn ψ 1 (closedBall 0 R)) (hψts : tsupport ψ ⊆ closedBall 0 (2 * R))
@@ -154,15 +163,16 @@ theorem abs_integral_inner_gradient_le_of_eqOn_one (hn : Fintype.card ι ≤ 2)
 
 /-! ### Poisson's equation on the whole space -/
 
-/-- **Poisson's equation on the line and the plane has no finite-energy solution for data of
-nonzero mean.** In dimension `n ≤ 2`, let `f ∈ L²(ℝⁿ)` be integrable with `∫ f ≠ 0` (the
-integral being nonzero forces integrability). Then no `u ∈ H¹₀(ℝⁿ) = H¹(ℝⁿ)` is a weak solution
-of `-Δu = f`, that is, no `u` satisfies `∫ ∇v · ∇u = ∫ f v` for every `v ∈ H¹₀(ℝⁿ)`. On a bounded
-domain the same problem is uniquely solvable for every `f ∈ L²`.
+/-- *Poisson's equation on the line and the plane has no finite-energy solution for data of nonzero
+mean.* In dimension $`n \le 2`, let $`f \in L^2(\mathbb{R}^n)` be integrable with $`\int f \ne 0` (the
+integral being nonzero forces integrability). Then no
+$`u \in H^1_0(\mathbb{R}^n) = H^1(\mathbb{R}^n)` is a weak solution of $`-\Delta u = f`, that is, no
+{lean}`u` satisfies $`\int \nabla v \cdot \nabla u = \int f v` for every $`v \in H^1_0(\mathbb{R}^n)`. On a bounded domain
+the same problem is uniquely solvable for every $`f \in L^2`.
 
 The conclusion also holds in dimensions three and four, where one more integration by parts,
-`∫ ⟪∇u, ∇ψ_R⟫ = -∫ u Δψ_R`, and `u ∈ L²` give the decay; it fails from dimension five on, where
-the Newtonian potential of the indicator of a ball lies in `H¹(ℝⁿ)`. -/
+$`\int \langle \nabla u, \nabla\psi_R \rangle = -\int u \Delta\psi_R`, and $`u \in L^2` give the decay; it fails from dimension five on, where
+the Newtonian potential of the indicator of a ball lies in $`H^1(\mathbb{R}^n)`. -/
 theorem not_isWeakSolutionDirichlet_one_zero_zero_of_integral_ne_zero [DecidableEq ι]
     (hn : Fintype.card ι ≤ 2) {f : Lp ℝ 2 (mu.restrict (⊤ : Opens (EuclideanSpace ℝ ι)))}
     (hf0 : ∫ x, f x ∂mu ≠ 0) (u : W1p0 mu ⊤ 2) :
@@ -221,9 +231,10 @@ theorem not_isWeakSolutionDirichlet_one_zero_zero_of_integral_ne_zero [Decidable
   rw [heq R]
   exact integral_congr_ae (Eventually.of_forall fun x => (smul_eq_mul _ _).trans (mul_comm _ _))
 
-/-- **The Laplacian on `ℝⁿ` has zero adjoint kernel.** In dimension `n ≥ 1`, if `w ∈ H¹₀(ℝⁿ)`
-satisfies `∫ ∇v · ∇w = 0` for every `v ∈ H¹₀(ℝⁿ)`, then `w = 0`. Its gradient vanishes, so it is
-almost everywhere constant, and the only constant in `L²(ℝⁿ)` is zero. -/
+/-- *The Laplacian on $`\mathbb{R}^n` has zero adjoint kernel.* In dimension $`n \ge 1`, if
+$`w \in H^1_0(\mathbb{R}^n)` satisfies $`\int \nabla v \cdot \nabla w = 0` for every $`v \in H^1_0(\mathbb{R}^n)`, then
+$`w = 0`. Its gradient vanishes, so it is almost everywhere constant, and the only constant in
+$`L^2(\mathbb{R}^n)` is zero. -/
 theorem eq_zero_of_forall_energyFormH1_one_zero_zero_eq_zero [DecidableEq ι] [Nonempty ι]
     {w : W1p0 mu ⊤ 2}
     (hw : ∀ v : W1p0 mu ⊤ 2,

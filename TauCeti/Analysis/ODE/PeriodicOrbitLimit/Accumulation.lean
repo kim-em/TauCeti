@@ -18,70 +18,78 @@ import TauCeti.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.MeasureTheory.Integral.Lebesgue.Strip
 import TauCeti.Topology.ContinuousMap.Ascoli
 import TauCeti.Topology.UniformSpace.UniformConvergence.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loops with square-integrable defect accumulate at periodic orbits
 
-Let `X : ℝ → V → V` be a continuous time-dependent vector field on a real normed space,
-`1`-periodic in time, and let `u : ℝ × ℝ → V` be a `C¹` map on the half-cylinder `s > a`
-whose loops `t ↦ u(s, t)` are `1`-periodic and stay in a compact set. Measure how far the loop at
-`s` is from solving `x' = X(t, x)` by the *defect* `∂_t u(s, t) - X(t, u(s, t))`. If the square of
-its norm has finite integral over the half-cylinder `(a, ∞) × [0, 1]`, then:
+Let $`X : \mathbb{R} \to V \to V` be a continuous time-dependent vector field on a real normed
+space, $`1`-periodic in time, and let $`u : \mathbb{R} \times \mathbb{R} \to V` be a $`C^1` map on
+the half-cylinder $`s > a` whose loops $`t \mapsto u(s, t)` are $`1`-periodic and stay in a compact
+set. Measure how far the loop at $`s` is from solving $`x' = X(t, x)` by the _defect_
+$`\partial_t u(s, t) - X(t, u(s, t))`. If the square of its norm has finite integral over the
+half-cylinder $`(a, \infty) \times [0, 1]`, then:
 
-* there are `s_n → ∞` along which the `L²` norm of the defect over the loop tends to `0`
-  (`TauCeti.exists_tendsto_integral_norm_sq_sliceDefect`);
-* along any such sequence, a subsequence of the loops `t ↦ u(s_n, t)` converges uniformly to a
-  `1`-periodic solution of `x' = X(t, x)`
-  (`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_of_tendsto_integral`).
+* there are $`s_n \to \infty` along which the $`L^2` norm of the defect over the loop tends to $`0`
+  ({forward}`TauCeti.exists_tendsto_integral_norm_sq_sliceDefect`);
+* along any such sequence, a subsequence of the loops $`t \mapsto u(s_n, t)` converges uniformly to
+  a $`1`-periodic solution of $`x' = X(t, x)`
+  ({forward}`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_of_tendsto_integral`).
 
-Together these give a periodic solution and a sequence `s_n → ∞` along which the loops converge
-to it uniformly (`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_of_lintegral_ne_top`).
-The second statement holds as well for any sequence of `C¹`, `1`-periodic loops `γ_n` in `K`, not
-necessarily the loops of one map, whose defects `γ_n' - X(t, γ_n)` tend to `0` in `L²`
-(`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_of_tendsto_integral_deriv_sub`).
-The same result applies on a half-cylinder `s < a` at the negative end `s → -∞`
-(`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_of_lintegral_Iio_ne_top`) through the
-reflected map `(s, t) ↦ u(-s, t)`, which has the same loops and the same squared defect
-integral (`TauCeti.setLIntegral_norm_sq_sliceDefect_comp_neg_fst`).
+Together these give a periodic solution and a sequence $`s_n \to \infty` along which the loops
+converge to it uniformly
+({forward}`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_of_lintegral_ne_top`). The second
+statement holds as well for any sequence of $`C^1`, $`1`-periodic loops $`\gamma_n` in $`K`, not
+necessarily the loops of one map, whose defects $`\gamma_n' - X(t, \gamma_n)` tend to $`0` in $`L^2`
+({forward}`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_of_tendsto_integral_deriv_sub`). The
+same result applies on a half-cylinder $`s < a` at the negative end $`s \to -\infty`
+({forward}`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_of_lintegral_Iio_ne_top`) through the
+reflected map $`(s, t) \mapsto u(-s, t)`, which has the same loops and the same squared defect
+integral ({name}`TauCeti.setLIntegral_norm_sq_sliceDefect_comp_neg_fst`).
 
 The convergence of a subsequence of loops, and the passage of the integral equation to the limit
-behind it, hold more generally for a sequence of maps `u n`, each `C¹` on its own half-cylinder
-`s > a n`, with loops at times `s_n`. This is the form needed for a sequence of Floer cylinders,
-whose loops are taken in the necks of the different cylinders. To locate a loop of small defect in
-a window `[σ, τ]`, `TauCeti.exists_mem_Icc_integral_norm_sq_sliceDefect_lt` finds one whose squared
-defect integral is below the average over the window; hence for every `ε > 0` and every late `s`
-some loop at a time in `[s, s + ε]` has squared defect integral below `ε`
-(`TauCeti.eventually_exists_mem_Icc_integral_norm_sq_sliceDefect_lt`), and if the squared defect
-integrals over windows `[σ k, σ k + ℓ]` tend to `0`, there are loops in the windows whose `L²`
-defects tend to `0` (`TauCeti.exists_mem_Icc_tendsto_integral_norm_sq_sliceDefect`).
+behind it, hold more generally for a sequence of maps $`u_n`, each $`C^1` on its own half-cylinder
+$`s > a_n`, with loops at times $`s_n`. This is the form needed for a sequence of Floer cylinders,
+whose loops are taken in the necks of the different cylinders. To locate a loop of small defect in a
+window $`[\sigma, \tau]`, {forward}`TauCeti.exists_mem_Icc_integral_norm_sq_sliceDefect_lt` finds
+one whose squared defect integral is below the average over the window; hence for every
+$`\varepsilon > 0` and every late $`s` some loop at a time in $`[s, s + \varepsilon]` has squared
+defect integral below $`\varepsilon`
+({forward}`TauCeti.eventually_exists_mem_Icc_integral_norm_sq_sliceDefect_lt`), and if the squared
+defect integrals over windows $`[\sigma k, \sigma k + \mathcal{l}]` tend to $`0`, there are loops in
+the windows whose $`L^2` defects tend to $`0`
+({forward}`TauCeti.exists_mem_Icc_tendsto_integral_norm_sq_sliceDefect`).
 
-The second statement extends periodically a statement on `[0, 1]` that needs no periodicity
-(`TauCeti.exists_hasDerivWithinAt_tendstoUniformlyOn_of_tendsto_integral`), which is shared
+The second statement extends periodically a statement on $`[0, 1]` that needs no periodicity
+({forward}`TauCeti.exists_hasDerivWithinAt_tendstoUniformlyOn_of_tendsto_integral`), which is shared
 with the chords at the ends of half-strips. It is an application of the Arzelà–Ascoli theorem on
-`[0, 1]` with a common modulus of continuity
-(`TauCeti.exists_tendstoUniformlyOn_Icc_subseq_of_modulus`): by the Cauchy–Schwarz
-inequality (`TauCeti.integral_le_sqrt_mul_sqrt_integral_sq`), once the squared defect integrals
-are at most `1` the paths have the common modulus of continuity `B h + √h`, where `B` bounds `X`
-on the compact set (`TauCeti.dist_le_mul_add_sqrt_of_integral_norm_sq_sliceDefect_le_one`), and
-the integral equation `x(t) - x(0) = ∫₀ᵗ X(τ, x(τ)) dτ` passes to the limit because the integral
-of the defect tends to `0`
-(`TauCeti.sub_eq_integral_of_tendsto_integral_norm_sq_sliceDefect`, which, like
-`TauCeti.sub_eq_integral_add_integral_sliceDefect`, requires `V` to be complete). The periodic-orbit
-theorems below do not assume completeness of `V`: their proofs apply the same argument to the
-integrals after composing with the embedding of `V` into its completion
-(`TauCeti.sub_eq_integral_of_tendsto_integral_norm_sq_sliceDefect_map`).
+$`[0, 1]` with a common modulus of continuity
+({name}`TauCeti.exists_tendstoUniformlyOn_Icc_subseq_of_modulus`): by the Cauchy–Schwarz inequality
+({name}`TauCeti.integral_le_sqrt_mul_sqrt_integral_sq`), once the squared defect integrals are at
+most $`1` the paths have the common modulus of continuity $`B h + \sqrt{h}`, where $`B` bounds $`X`
+on the compact set ({forward}`TauCeti.dist_le_mul_add_sqrt_of_integral_norm_sq_sliceDefect_le_one`),
+and the integral equation $`x(t) - x(0) = \int_0^t X(\tau, x(\tau))\,d\tau` passes to the limit
+because the integral of the defect tends to $`0`
+({forward}`TauCeti.sub_eq_integral_of_tendsto_integral_norm_sq_sliceDefect`, which, like
+{name}`TauCeti.sub_eq_integral_add_integral_sliceDefect`, requires $`V` to be complete). The
+periodic-orbit theorems below do not assume completeness of $`V`: their proofs apply the same
+argument to the integrals after composing with the embedding of $`V` into its completion
+({forward}`TauCeti.sub_eq_integral_of_tendsto_integral_norm_sq_sliceDefect_map`).
 
 This is the step of the asymptotic analysis of Floer trajectories that produces the periodic orbit
-at an end: for a solution of the Floer equation `∂_s u + J (∂_t u - X_{H_t}(u)) = 0` on a
-cylindrical end, the defect is `J ∂_s u`, and its square integral is controlled by the energy.
-No regularity beyond `C¹`, and no bound on the derivative of `u`, is assumed for these statements.
+at an end: for a solution of the Floer equation $`\partial_s u + J (\partial_t u - X_{H_t}(u)) = 0`
+on a cylindrical end, the defect is $`J \partial_s u`, and its square integral is controlled by the
+energy. No regularity beyond $`C^1`, and no bound on the derivative of $`u`, is assumed for these
+statements.
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, the convergence of finite-energy Floer trajectories to periodic
   orbits.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, the chapter on Floer
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, the chapter on Floer
   homology.
 -/
 
@@ -98,7 +106,7 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
 section Selection
 
-/-- Along the loop at `s > a`, the lower integral of the squared defect over `[0, 1]` is its
+/-- Along the loop at $`s > a`, the lower integral of the squared defect over $`[0, 1]` is its
 integral. -/
 private theorem setLIntegral_ofReal_norm_sq_sliceDefect (hu : ContDiffOn ℝ 1 u (Ioi a ×ˢ univ))
     (hX : Continuous (uncurry X)) {s : ℝ} (hs : a < s) :
@@ -110,9 +118,9 @@ private theorem setLIntegral_ofReal_norm_sq_sliceDefect (hu : ContDiffOn ℝ 1 u
         fun t ↦ ⟨hs, mem_univ t⟩).integrableOn_Icc)
       (Eventually.of_forall fun t ↦ sq_nonneg _)]
 
-/-- **Loops with small defect.** If the squared defect has finite integral over the half-cylinder
-`(a, ∞) × [0, 1]`, then there are `s_n → ∞`, with `s_n > a`, along which the `L²` norm of the
-defect over the loop at `s_n` tends to `0`. -/
+/-- *Loops with small defect.* If the squared defect has finite integral over the half-cylinder
+$`(a, \infty) \times [0, 1]`, then there are $`s_n \to \infty`, with $`s_n > a`, along which the
+$`L^2` norm of the defect over the loop at $`s_n` tends to $`0`. -/
 theorem exists_tendsto_integral_norm_sq_sliceDefect
     (hu : ContDiffOn ℝ 1 u (Ioi a ×ˢ univ)) (hX : Continuous (uncurry X))
     (hfin : ∫⁻ z in Ioi a ×ˢ Icc 0 1, ENNReal.ofReal (‖sliceDefect X u z‖ ^ 2) ≠ ⊤) :
@@ -154,10 +162,11 @@ theorem exists_tendsto_integral_norm_sq_sliceDefect
   refine squeeze_zero (fun n ↦ intervalIntegral.integral_nonneg zero_le_one
     fun t _ ↦ sq_nonneg _) (fun n ↦ (hφε n).le) tendsto_one_div_add_atTop_nhds_zero_nat
 
-/-- **A loop with small defect in a window.** On a window `[σ, τ]` with `a < σ ≤ τ`, if the
-integral of the squared defect over `[σ, τ] × [0, 1]` is less than `r (τ - σ)`, then some loop at
-a time `s ∈ [σ, τ]` has squared defect integral less than `r`: the defect of the loops is below
-its average somewhere in the window. -/
+/-- *A loop with small defect in a window.* On a window $`[\sigma, \tau]` with
+$`a < \sigma \le \tau`, if the integral of the squared defect over $`[\sigma, \tau] \times [0, 1]`
+is less than $`r (\tau - \sigma)`, then some loop at a time $`s \in [\sigma, \tau]` has squared
+defect integral less than {lean}`r`: the defect of the loops is below its average somewhere in the
+window. -/
 theorem exists_mem_Icc_integral_norm_sq_sliceDefect_lt (hu : ContDiffOn ℝ 1 u (Ioi a ×ˢ univ))
     (hX : Continuous (uncurry X)) {σ τ r : ℝ} (haσ : a < σ) (hστ : σ ≤ τ)
     (hlt : ∫⁻ z in Icc σ τ ×ˢ Icc 0 1, ENNReal.ofReal (‖sliceDefect X u z‖ ^ 2) <
@@ -186,9 +195,10 @@ theorem exists_mem_Icc_integral_norm_sq_sliceDefect_lt (hu : ContDiffOn ℝ 1 u 
         rw [setLIntegral_ofReal_norm_sq_sliceDefect hu hX (haσ.trans_le hs.1)]
         exact ENNReal.ofReal_le_ofReal (h s hs)
 
-/-- **A loop with small defect near every late time.** If the squared defect has finite integral
-over `(a, ∞) × [0, 1]`, then for every `ε > 0` and every large enough `s`, some loop at a time
-`σ ∈ [s, s + ε]` has squared defect integral less than `ε`. -/
+/-- *A loop with small defect near every late time.* If the squared defect has finite integral over
+$`(a, \infty) \times [0, 1]`, then for every $`\varepsilon > 0` and every large enough $`s`, some
+loop at a time $`\sigma \in [s, s + \varepsilon]` has squared defect integral less than {lean}`ε`.
+-/
 theorem eventually_exists_mem_Icc_integral_norm_sq_sliceDefect_lt
     (hu : ContDiffOn ℝ 1 u (Ioi a ×ˢ univ)) (hX : Continuous (uncurry X))
     (hfin : ∫⁻ z in Ioi a ×ˢ Icc 0 1, ENNReal.ofReal (‖sliceDefect X u z‖ ^ 2) ≠ ⊤)
@@ -207,11 +217,11 @@ theorem eventually_exists_mem_Icc_integral_norm_sq_sliceDefect_lt
   exact exists_mem_Icc_integral_norm_sq_sliceDefect_lt hu hX has (le_add_of_nonneg_right hε.le)
     (by rwa [add_sub_cancel_left])
 
-/-- **Loops with small defect in windows of small defect.** Let `u k` be `C¹` on the
-half-cylinders `s > a k` and fix windows `[σ k, σ k + ℓ]` with `ℓ > 0` and `a k < σ k`. If the
-integrals of the squared defects of the `u k` over `[σ k, σ k + ℓ] × [0, 1]` tend to `0`, then
-there are times `s k` in the windows along which the `L²` norms of the defects over the loops of
-`u k` tend to `0`. -/
+/-- *Loops with small defect in windows of small defect.* Let $`u_k` be $`C^1` on the half-cylinders
+$`s > a_k` and fix windows $`[\sigma k, \sigma k + \mathcal{l}]` with $`\mathcal{l} > 0` and
+$`a k < \sigma k`. If the integrals of the squared defects of the $`u_k` over
+$`[\sigma k, \sigma k + \mathcal{l}] \times [0, 1]` tend to $`0`, then there are times $`s_k` in the
+windows along which the $`L^2` norms of the defects over the loops of $`u_k` tend to $`0`. -/
 theorem exists_mem_Icc_tendsto_integral_norm_sq_sliceDefect {u : ℕ → ℝ × ℝ → V} {a σ : ℕ → ℝ}
     {ℓ : ℝ} (hℓ : 0 < ℓ) (haσ : ∀ k, a k < σ k)
     (hu : ∀ k, ContDiffOn ℝ 1 (u k) (Ioi (a k) ×ˢ univ)) (hX : Continuous (uncurry X))
@@ -251,9 +261,10 @@ end Selection
 
 section Modulus
 
-/-- **A modulus of continuity for loops with small defect.** If `X` is bounded by `B` along the
-loop at `s` on `[t₁, t₂]`, then
-`‖u(s, t₂) - u(s, t₁)‖ ≤ B (t₂ - t₁) + √(t₂ - t₁) √(∫_{t₁}^{t₂} ‖∂_t u - X(t, u)‖²)`. -/
+/-- *A modulus of continuity for loops with small defect.* If {lean}`X` is bounded by {lean}`B`
+along the loop at {lean}`s` on $`[t_1, t_2]`, then
+$`\|u(s, t_2) - u(s, t_1)\| \le B (t_2 - t_1) + \sqrt{t_2 - t_1} \sqrt{\int_{t_1}^{t_2} \|\partial_t u - X(t, u)\|^2}`.
+-/
 theorem norm_sub_le_add_sqrt_mul_sqrt_integral_sliceDefect
     (hu : ContDiffOn ℝ 1 u (Ioi a ×ˢ univ)) (hX : Continuous (uncurry X)) {s : ℝ} (hs : a < s)
     {B t₁ t₂ : ℝ} (ht : t₁ ≤ t₂) (hB : ∀ t ∈ Icc t₁ t₂, ‖X t (u (s, t))‖ ≤ B) :
@@ -281,9 +292,9 @@ theorem norm_sub_le_add_sqrt_mul_sqrt_integral_sliceDefect
         add_le_add le_rfl (integral_le_sqrt_mul_sqrt_integral_sq ht
           ((hd.norm.pow 2).intervalIntegrable _ _))
 
-/-- **The defect integral is controlled by its `L²` norm.** Over a subinterval `[t₁, t₂]` of
-`[0, 1]`, the integral of the norm of the defect along the loop at `s > a` is at most the `L²` norm
-of the defect over `[0, 1]`. -/
+/-- *The defect integral is controlled by its $`L^2` norm.* Over a subinterval $`[t_1, t_2]` of
+$`[0, 1]`, the integral of the norm of the defect along the loop at $`s > a` is at most the $`L^2`
+norm of the defect over $`[0, 1]`. -/
 theorem integral_norm_sliceDefect_le_sqrt (hu : ContDiffOn ℝ 1 u (Ioi a ×ˢ univ))
     (hX : Continuous (uncurry X)) {s : ℝ} (hs : a < s) {t₁ t₂ : ℝ} (h₀ : 0 ≤ t₁) (ht : t₁ ≤ t₂)
     (h₁ : t₂ ≤ 1) :
@@ -302,9 +313,10 @@ theorem integral_norm_sliceDefect_le_sqrt (hu : ContDiffOn ℝ 1 u (Ioi a ×ˢ u
             (Eventually.of_forall fun t ↦ sq_nonneg _) (hd.intervalIntegrable _ _)
     _ = _ := one_mul _
 
-/-- **A common modulus of continuity for paths with small defect.** If `X` is bounded by `B`
-along the path `t ↦ u(s, t)` on `[0, 1]` and the squared defect integral over `[0, 1]` is at most
-`1`, then `‖u(s, t₂) - u(s, t₁)‖ ≤ B (t₂ - t₁) + √(t₂ - t₁)` for `0 ≤ t₁ ≤ t₂ ≤ 1`. -/
+/-- *A common modulus of continuity for paths with small defect.* If {lean}`X` is bounded by
+{lean}`B` along the path $`t \mapsto u(s, t)` on $`[0, 1]` and the squared defect integral over
+$`[0, 1]` is at most $`1`, then $`\|u(s, t_2) - u(s, t_1)\| \le B (t_2 - t_1) + \sqrt{t_2 - t_1}`
+for $`0 \le t_1 \le t_2 \le 1`. -/
 theorem dist_le_mul_add_sqrt_of_integral_norm_sq_sliceDefect_le_one
     (hu : ContDiffOn ℝ 1 u (Ioi a ×ˢ univ)) (hX : Continuous (uncurry X)) {s : ℝ} (hs : a < s)
     {B : ℝ} (hB : ∀ t ∈ Icc (0 : ℝ) 1, ‖X t (u (s, t))‖ ≤ B)
@@ -322,10 +334,11 @@ theorem dist_le_mul_add_sqrt_of_integral_norm_sq_sliceDefect_le_one
   exact add_le_add le_rfl (mul_le_of_le_one_right (Real.sqrt_nonneg _)
     (Real.sqrt_le_one.mpr hle))
 
-/-- **Vanishing defect integrals.** Let `u i` be `C¹` on the half-cylinders `s > a i`. If the `L²`
-norms of the defects along the loops of `u i` at `s_i > a i` tend to `0`, then so do the integrals
-of the norms of the defects over any subinterval `[t₁, t₂]` of `[0, 1]`. The maps may be one map
-`u`, with loops at varying `s_i`, or a sequence of maps such as Floer solutions. -/
+/-- *Vanishing defect integrals.* Let $`u_i` be $`C^1` on the half-cylinders $`s > a_i`. If the
+$`L^2` norms of the defects along the loops of $`u_i` at $`s_i > a i` tend to $`0`, then so do the
+integrals of the norms of the defects over any subinterval $`[t_1, t_2]` of $`[0, 1]`. The maps may
+be one map {lean}`u`, with loops at varying $`s_i`, or a sequence of maps such as Floer solutions.
+-/
 theorem tendsto_integral_norm_sliceDefect_of_tendsto_integral_norm_sq {ι : Type*}
     {u : ι → ℝ × ℝ → V} {a : ι → ℝ} (hu : ∀ i, ContDiffOn ℝ 1 (u i) (Ioi (a i) ×ˢ univ))
     (hX : Continuous (uncurry X)) {l : Filter ι} {φ : ι → ℝ} (hφa : ∀ i, a i < φ i)
@@ -344,13 +357,14 @@ end Modulus
 
 section Limit
 
-/-- **The integral equation passes to the limit.** Let `X` be continuous and let `u i` be `C¹` on
-the half-planes `s > a i`. If the paths `t ↦ u i (s_i, t)` at `s_i > a i` lie on `[0, 1]` in a
-compact set `K`, converge pointwise on `[0, 1]` to `x` and the `L²` norms of their defects tend to
-`0`, then `x(t) - x(0) = ∫₀ᵗ X(τ, x(τ)) dτ` for `t ∈ [0, 1]`, after applying a continuous linear
-map `L` into a Banach space. No periodicity is assumed, so this serves both periodic loops and
-paths on strips. When `V` is complete, `L` can be the identity; in general, take the embedding of
-`V` into its completion. -/
+/-- *The integral equation passes to the limit.* Let {lean}`X` be continuous and let $`u_i` be
+$`C^1` on the half-planes $`s > a_i`. If the paths $`t \mapsto u i (s_i, t)` at $`s_i > a i` lie on
+$`[0, 1]` in a compact set {lean}`K`, converge pointwise on $`[0, 1]` to {lean}`x` and the $`L^2`
+norms of their defects tend to $`0`, then $`x(t) - x(0) = \int_0^t X(\tau, x(\tau))\,d\tau` for
+$`t \in [0, 1]`, after applying a continuous linear map {lean}`L` into a Banach space. No
+periodicity is assumed, so this serves both periodic loops and paths on strips. When {lean}`V` is
+complete, {lean}`L` can be the identity; in general, take the embedding of {lean}`V` into its
+completion. -/
 theorem sub_eq_integral_of_tendsto_integral_norm_sq_sliceDefect_map {W : Type*}
     [NormedAddCommGroup W] [NormedSpace ℝ W] [CompleteSpace W] (L : V →L[ℝ] W) {ι : Type*}
     {u : ι → ℝ × ℝ → V} {a : ι → ℝ} (hu : ∀ i, ContDiffOn ℝ 1 (u i) (Ioi (a i) ×ˢ univ))
@@ -392,11 +406,12 @@ theorem sub_eq_integral_of_tendsto_integral_norm_sq_sliceDefect_map {W : Type*}
   simp_rw [hsplit] at hL
   simpa using (tendsto_nhds_unique (hA.add hD) hL).symm
 
-/-- **The integral equation passes to the limit.** Let `X` be continuous and let `u i` be `C¹` on
-the half-planes `s > a i`, in a Banach space. If the paths `t ↦ u i (s_i, t)` at `s_i > a i` lie on
-`[0, 1]` in a compact set `K`, converge pointwise on `[0, 1]` to `x` and the `L²` norms of their
-defects tend to `0`, then `x(t) - x(0) = ∫₀ᵗ X(τ, x(τ)) dτ` for `t ∈ [0, 1]`. No periodicity is
-assumed, so this serves both periodic loops and paths on strips. -/
+/-- *The integral equation passes to the limit.* Let {lean}`X` be continuous and let $`u_i` be
+$`C^1` on the half-planes $`s > a_i`, in a Banach space. If the paths $`t \mapsto u i (s_i, t)` at
+$`s_i > a i` lie on $`[0, 1]` in a compact set {lean}`K`, converge pointwise on $`[0, 1]` to
+{lean}`x` and the $`L^2` norms of their defects tend to $`0`, then
+$`x(t) - x(0) = \int_0^t X(\tau, x(\tau))\,d\tau` for $`t \in [0, 1]`. No periodicity is assumed, so
+this serves both periodic loops and paths on strips. -/
 theorem sub_eq_integral_of_tendsto_integral_norm_sq_sliceDefect [CompleteSpace V] {ι : Type*}
     {u : ι → ℝ × ℝ → V} {a : ι → ℝ} (hu : ∀ i, ContDiffOn ℝ 1 (u i) (Ioi (a i) ×ˢ univ))
     (hX : Continuous (uncurry X)) {l : Filter ι} [l.NeBot] [l.IsCountablyGenerated] {φ : ι → ℝ}
@@ -409,14 +424,15 @@ theorem sub_eq_integral_of_tendsto_integral_norm_sq_sliceDefect [CompleteSpace V
   simpa using sub_eq_integral_of_tendsto_integral_norm_sq_sliceDefect_map
     (ContinuousLinearMap.id ℝ V) hu hX hφa hK huK hφ hx ht
 
-/-- **Paths with small defect converge to solutions.** Let `X` be a continuous time-dependent
-vector field and let `u n` be `C¹` on the half-planes `s > a n`. Let `s_n > a n` be times at which
-the paths `t ↦ u n (s_n, t)`, `t ∈ [0, 1]`, lie in a compact set `K`. If the `L²` norm of the defect
-`∂_t u n - X(t, u n)` over the path of `u n` at `s_n` tends to `0`, then a subsequence of the paths
-converges uniformly on `[0, 1]` to a solution `x` of `x' = X(t, x)` on `[0, 1]` in `K`. This is the
-common step behind the periodic orbits at the ends of half-cylinders
-(`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_of_tendsto_integral`) and the chords at the
-ends of half-strips. -/
+/-- *Paths with small defect converge to solutions.* Let {lean}`X` be a continuous time-dependent
+vector field and let $`u_n` be $`C^1` on the half-planes $`s > a_n`. Let $`s_n > a n` be times at
+which the paths $`t \mapsto u n (s_n, t)`, $`t \in [0, 1]`, lie in a compact set {lean}`K`. If the
+$`L^2` norm of the defect $`\partial_t u_n - X(t, u_n)` over the path of $`u_n` at $`s_n` tends to
+$`0`, then a subsequence of the paths converges uniformly on $`[0, 1]` to a solution $`x` of
+$`x' = X(t, x)` on $`[0, 1]` in {lean}`K`. This is the common step behind the periodic orbits at the
+ends of half-cylinders
+({forward}`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_of_tendsto_integral`) and the chords
+at the ends of half-strips. -/
 theorem exists_hasDerivWithinAt_tendstoUniformlyOn_of_tendsto_integral {u : ℕ → ℝ × ℝ → V}
     {a : ℕ → ℝ} (hu : ∀ n, ContDiffOn ℝ 1 (u n) (Ioi (a n) ×ˢ univ))
     (hX : Continuous (uncurry X)) {φ : ℕ → ℝ} (hφa : ∀ n, a n < φ n) {K : Set V}
@@ -465,13 +481,14 @@ theorem exists_hasDerivWithinAt_tendstoUniformlyOn_of_tendsto_integral {u : ℕ 
   rw [← Asymptotics.isLittleO_completion_left]
   simpa [ι, UniformSpace.Completion.coe_sub] using h
 
-/-- **Loops with small defect converge to periodic orbits.** Let `X` be a continuous,
-`1`-periodic time-dependent vector field and let `u n` be `C¹` on the half-cylinders `s > a n`.
-Let `s_n > a n` be times at which the loops `t ↦ u n (s_n, t)` are `1`-periodic and lie in a
-compact set `K`. If the `L²` norm of the defect `∂_t u n - X(t, u n)` over the loop of `u n` at
-`s_n` tends to `0`, then a subsequence of the loops `t ↦ u n (s_n, t)` converges uniformly to a
-`1`-periodic solution `x` of `x' = X(t, x)`. The maps may be one map `u`, as at the end of a single
-half-cylinder, or a sequence of maps, as along the necks of a sequence of Floer cylinders. -/
+/-- *Loops with small defect converge to periodic orbits.* Let {lean}`X` be a continuous,
+$`1`-periodic time-dependent vector field and let $`u_n` be $`C^1` on the half-cylinders $`s > a_n`.
+Let $`s_n > a n` be times at which the loops $`t \mapsto u n (s_n, t)` are $`1`-periodic and lie in
+a compact set {lean}`K`. If the $`L^2` norm of the defect $`\partial_t u_n - X(t, u_n)` over the
+loop of $`u_n` at $`s_n` tends to $`0`, then a subsequence of the loops $`t \mapsto u n (s_n, t)`
+converges uniformly to a $`1`-periodic solution $`x` of $`x' = X(t, x)`. The maps may be one map
+{lean}`u`, as at the end of a single half-cylinder, or a sequence of maps, as along the necks of a
+sequence of Floer cylinders. -/
 theorem exists_periodic_hasDerivAt_tendstoUniformly_of_tendsto_integral {u : ℕ → ℝ × ℝ → V}
     {a : ℕ → ℝ} (hu : ∀ n, ContDiffOn ℝ 1 (u n) (Ioi (a n) ×ˢ univ))
     (hX : Continuous (uncurry X)) (hXper : ∀ v, Periodic (fun t ↦ X t v) 1)
@@ -500,11 +517,11 @@ theorem exists_periodic_hasDerivAt_tendstoUniformly_of_tendsto_integral {u : ℕ
   rw [hxx₀ ht]
   exact (hx₀ t ht).congr hxx₀ (hxx₀ ht)
 
-/-- **Loops with small defect converge to periodic orbits**, for a sequence of loops. Let `X` be
-a continuous, `1`-periodic time-dependent vector field, and let `γ n` be `C¹`, `1`-periodic loops
-in a compact set `K`. If the `L²` norm of the defect `γ n' - X(t, γ n)` over `[0, 1]` tends to
-`0`, then a subsequence of the loops converges uniformly to a `1`-periodic solution `x` of
-`x' = X(t, x)` with values in `K`. -/
+/-- *Loops with small defect converge to periodic orbits*, for a sequence of loops. Let {lean}`X` be
+a continuous, $`1`-periodic time-dependent vector field, and let $`\gamma n` be $`C^1`,
+$`1`-periodic loops in a compact set {lean}`K`. If the $`L^2` norm of the defect
+$`\gamma n' - X(t, \gamma n)` over $`[0, 1]` tends to $`0`, then a subsequence of the loops
+converges uniformly to a $`1`-periodic solution $`x` of $`x' = X(t, x)` with values in {lean}`K`. -/
 theorem exists_periodic_hasDerivAt_tendstoUniformly_of_tendsto_integral_deriv_sub
     {γ : ℕ → ℝ → V} (hγ : ∀ n, ContDiff ℝ 1 (γ n)) (hper : ∀ n, Periodic (γ n) 1)
     {K : Set V} (hK : IsCompact K) (hγK : ∀ n t, γ n t ∈ K)
@@ -524,13 +541,13 @@ theorem exists_periodic_hasDerivAt_tendstoUniformly_of_tendsto_integral_deriv_su
   exact ⟨ψ, hψ, x, hxper, hx, fun t ↦ hK.isClosed.mem_of_tendsto (hux.tendsto_at t)
     (Eventually.of_forall fun n ↦ hγK _ t), hux⟩
 
-/-- **Loops with square-integrable defect accumulate at periodic orbits.** Let `X` be a
-continuous, `1`-periodic time-dependent vector field and let `u` be `C¹` on the half-cylinder
-`s > a`, with `1`-periodic loops `t ↦ u(s, t)` in a compact set. If the squared norm of the defect
-`∂_t u - X(t, u)` has finite integral over `(a, ∞) × [0, 1]`, then there are a `1`-periodic
-solution `x` of `x' = X(t, x)` and `s_n → ∞`, with `s_n > a`, such that the loops
-`t ↦ u(s_n, t)` converge uniformly to `x` and the `L²` norms of the defect over them tend to
-`0`. -/
+/-- *Loops with square-integrable defect accumulate at periodic orbits.* Let {lean}`X` be a
+continuous, $`1`-periodic time-dependent vector field and let {lean}`u` be $`C^1` on the
+half-cylinder $`s > a`, with $`1`-periodic loops $`t \mapsto u(s, t)` in a compact set. If the
+squared norm of the defect $`\partial_t u - X(t, u)` has finite integral over
+$`(a, \infty) \times [0, 1]`, then there are a $`1`-periodic solution $`x` of $`x' = X(t, x)` and
+$`s_n \to \infty`, with $`s_n > a`, such that the loops $`t \mapsto u(s_n, t)` converge uniformly to
+$`x` and the $`L^2` norms of the defect over them tend to $`0`. -/
 theorem exists_periodic_hasDerivAt_tendstoUniformly_of_lintegral_ne_top
     (hu : ContDiffOn ℝ 1 u (Ioi a ×ˢ univ)) (hper : ∀ s, a < s → Periodic (fun t ↦ u (s, t)) 1)
     {K : Set V} (hK : IsCompact K) (huK : ∀ s, a < s → ∀ t, u (s, t) ∈ K)
@@ -553,13 +570,13 @@ section NegativeEnd
 
 /-! ### Negative end -/
 
-/-- **Loops with square-integrable defect accumulate at periodic orbits at the negative end.** Let
-`X` be a continuous, `1`-periodic time-dependent vector field and let `u` be `C¹` on the
-half-cylinder `s < a`, with `1`-periodic loops `t ↦ u(s, t)` in a compact set. If the squared norm
-of the defect `∂_t u - X(t, u)` has finite integral over `(-∞, a) × [0, 1]`, then there are a
-`1`-periodic solution `x` of `x' = X(t, x)` and `s_n → -∞`, with `s_n < a`, such that the loops
-`t ↦ u(s_n, t)` converge uniformly to `x` and the `L²` norms of the defect over them tend to
-`0`. -/
+/-- *Loops with square-integrable defect accumulate at periodic orbits at the negative end.* Let
+{lean}`X` be a continuous, $`1`-periodic time-dependent vector field and let {lean}`u` be $`C^1` on
+the half-cylinder $`s < a`, with $`1`-periodic loops $`t \mapsto u(s, t)` in a compact set. If the
+squared norm of the defect $`\partial_t u - X(t, u)` has finite integral over
+$`(-\infty, a) \times [0, 1]`, then there are a $`1`-periodic solution $`x` of $`x' = X(t, x)` and
+$`s_n \to -\infty`, with $`s_n < a`, such that the loops $`t \mapsto u(s_n, t)` converge uniformly
+to $`x` and the $`L^2` norms of the defect over them tend to $`0`. -/
 theorem exists_periodic_hasDerivAt_tendstoUniformly_of_lintegral_Iio_ne_top
     (hu : ContDiffOn ℝ 1 u (Iio a ×ˢ univ)) (hper : ∀ s, s < a → Periodic (fun t ↦ u (s, t)) 1)
     {K : Set V} (hK : IsCompact K) (huK : ∀ s, s < a → ∀ t, u (s, t) ∈ K)

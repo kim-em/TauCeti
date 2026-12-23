@@ -10,38 +10,48 @@ public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic
 public import TauCeti.Analysis.PDE.Ellipticity.Basic
 import Mathlib.Analysis.Matrix.MeasurableSpace
 import TauCeti.LinearAlgebra.Projectivization.Projector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Radially structured coefficient fields
 
-For real `α` and `β` let `a = TauCeti.PDE.radialCoefficient α β` be the coefficient field on `ℝⁿ`
+For real $`\alpha` and $`\beta` let {forward_lean}`a = TauCeti.PDE.radialCoefficient α β` be the
+coefficient field on $`\mathbb{R}^n`
 
-`a(x) = α I + β x̂ x̂ᵀ`, where `x̂ = x / ‖x‖`,
+$`a(x) = \alpha I + \beta \hat{x} \hat{x}^T`, where $`\hat{x} = x / \|x\|`,
 
-whose eigenvalue in the radial direction `x̂` is `α + β` and in the directions orthogonal to `x`
-is `α`; here `x̂ x̂ᵀ` is the rank-one projector `TauCeti.rankOneProjector x` onto the line
-through `x`. The field is measurable and symmetric, constant on every punctured line through the
-origin, uniformly elliptic with constants `α` and `α + β` for `α > 0` and `β ≥ 0` and with
-constants `α + β` and `α` for `β ≤ 0 < α + β`, and, when two
-rays carry different values, it has no limit at the origin. Meyers' planar coefficient field
-`TauCeti.PDE.meyersCoefficient` and the coefficient field of
-`TauCeti.PDE.exists_radialCoefficient_not_exists_wkp` are of this form.
+whose eigenvalue in the radial direction $`\hat{x}` is $`\alpha + \beta` and in the directions
+orthogonal to $`x` is $`\alpha`; here $`\hat{x} \hat{x}^T` is the rank-one projector
+{name}`TauCeti.rankOneProjector` of $`x` onto the line through $`x`. The field is measurable and
+symmetric, constant on every punctured line through the origin, uniformly elliptic with constants
+$`\alpha` and $`\alpha + \beta` for $`\alpha > 0` and $`\beta \ge 0` and with constants
+$`\alpha + \beta` and $`\alpha` for $`\beta \le 0 < \alpha + \beta`, and, when two rays carry
+different values, it has no limit at the origin. Meyers' planar coefficient field
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Meyers.Example")}`TauCeti.PDE.meyersCoefficient`
+and the coefficient field of
+{name (scope := "TauCeti.Analysis.PDE.Regularity.Hessian.DiscontinuousCoefficient")}`TauCeti.PDE.exists_radialCoefficient_not_exists_wkp`
+are of this form.
 
 ## Main declarations
 
-* `TauCeti.PDE.radialCoefficient`: the coefficient field `α I + β x̂ x̂ᵀ`.
-* `TauCeti.PDE.dotProduct_radialCoefficient_mulVec`: its bilinear form
-  `α ⟪η, ξ⟫ + β ⟪η, x⟫ ⟪x, ξ⟫ / ‖x‖²`, bounded by `(|α| + |β|) ‖η‖ ‖ξ‖`
-  (`TauCeti.PDE.abs_dotProduct_radialCoefficient_mulVec_le`).
-* `TauCeti.PDE.uniformlyEllipticOn_radialCoefficient`: for `α > 0` and `β ≥ 0` it is uniformly
-  elliptic with constants `α` and `α + β`;
-  `TauCeti.PDE.uniformlyEllipticOn_radialCoefficient_of_nonpos`: for `β ≤ 0 < α + β`, with
-  constants `α + β` and `α`, from the sharp bound `α ‖η‖ ‖ξ‖` on its bilinear form
-  (`TauCeti.PDE.abs_dotProduct_radialCoefficient_mulVec_le_of_nonpos`).
-* `TauCeti.PDE.not_exists_tendsto_radialCoefficient_of_ne`: if it takes different values at two
-  points whose open rays lie in `s`, it has no limit at the origin within `s`;
-  `TauCeti.PDE.not_exists_tendsto_radialCoefficient`: for `n ≥ 2` and `β ≠ 0` it has no limit at
-  the origin.
+* {forward}`TauCeti.PDE.radialCoefficient`: the coefficient field
+  $`\alpha I + \beta \hat{x} \hat{x}^T`.
+* {forward}`TauCeti.PDE.dotProduct_radialCoefficient_mulVec`: its bilinear form
+  $`\alpha \langle \eta, \xi \rangle + \beta \langle \eta, x \rangle \langle x, \xi \rangle / \|x\|^2`,
+  bounded by $`(|\alpha| + |\beta|) \|\eta\| \|\xi\|`
+  ({forward}`TauCeti.PDE.abs_dotProduct_radialCoefficient_mulVec_le`).
+* {forward}`TauCeti.PDE.uniformlyEllipticOn_radialCoefficient`: for $`\alpha > 0` and $`\beta \ge 0`
+  it is uniformly elliptic with constants $`\alpha` and $`\alpha + \beta`;
+  {forward}`TauCeti.PDE.uniformlyEllipticOn_radialCoefficient_of_nonpos`: for
+  $`\beta \le 0 < \alpha + \beta`, with constants $`\alpha + \beta` and $`\alpha`, from the sharp
+  bound $`\alpha \|\eta\| \|\xi\|` on its bilinear form
+  ({forward}`TauCeti.PDE.abs_dotProduct_radialCoefficient_mulVec_le_of_nonpos`).
+* {forward}`TauCeti.PDE.not_exists_tendsto_radialCoefficient_of_ne`: if it takes different values at
+  two points whose open rays lie in $`s`, it has no limit at the origin within $`s`;
+  {forward}`TauCeti.PDE.not_exists_tendsto_radialCoefficient`: for $`n \ge 2` and $`\beta \ne 0` it
+  has no limit at the origin.
 -/
 
 public section
@@ -57,14 +67,16 @@ namespace PDE
 
 variable {n : ℕ} {α β : ℝ}
 
-/-- The coefficient field `a(x) = α I + β x xᵀ / ‖x‖²` on `ℝⁿ`, where `x xᵀ / ‖x‖²` is the
-rank-one projector `TauCeti.rankOneProjector x` onto the line through `x`. Its eigenvalue in the
-radial direction `x` is `α + β` and in the directions orthogonal to `x` is `α`. At the origin,
-where the direction is undefined, it is `α I`. -/
+/-- The coefficient field $`a(x) = \alpha I + \beta x x^T / \|x\|^2` on $`\mathbb{R}^n`, where
+$`x x^T / \|x\|^2` is the rank-one projector {lean}`TauCeti.rankOneProjector x` onto the line
+through {lean}`x`. Its eigenvalue in the radial direction {lean}`x` is $`\alpha + \beta` and in the
+directions orthogonal to {lean}`x` is {lean}`α`. At the origin, where the direction is undefined, it
+is $`\alpha I`. -/
 def radialCoefficient (α β : ℝ) (x : EuclideanSpace ℝ (Fin n)) : Matrix (Fin n) (Fin n) ℝ :=
   α • 1 + β • rankOneProjector (WithLp.ofLp x)
 
-/-- The entries of `TauCeti.PDE.radialCoefficient`: `aᵢⱼ(x) = α δᵢⱼ + β xᵢ xⱼ / ‖x‖²`. -/
+/-- The entries of {name}`TauCeti.PDE.radialCoefficient`:
+$`a_{ij}(x) = \alpha \delta_{ij} + \beta x_i x_j / \|x\|^2`. -/
 theorem radialCoefficient_apply_apply (x : EuclideanSpace ℝ (Fin n)) (i j : Fin n) :
     radialCoefficient α β x i j =
       α * (if i = j then 1 else 0) + β / ‖x‖ ^ 2 * (x i * x j) := by
@@ -75,7 +87,7 @@ theorem radialCoefficient_apply_apply (x : EuclideanSpace ℝ (Fin n)) (i j : Fi
     rankOneProjector_apply, hx, smul_eq_mul]
   ring
 
-/-- Unfolding `TauCeti.PDE.radialCoefficient` with the norm in place of the dot product. -/
+/-- Unfolding {name}`TauCeti.PDE.radialCoefficient` with the norm in place of the dot product. -/
 theorem radialCoefficient_apply (x : EuclideanSpace ℝ (Fin n)) :
     radialCoefficient α β x = α • 1 + (β / ‖x‖ ^ 2) • Matrix.vecMulVec x x := by
   ext i j
@@ -87,7 +99,8 @@ theorem isSymm_radialCoefficient (x : EuclideanSpace ℝ (Fin n)) :
   (Matrix.isSymm_one.smul α).add ((isSymm_rankOneProjector _).smul β)
 
 /-- The bilinear form of the radial coefficient:
-`ηᵀ a(x) ξ = α ⟪η, ξ⟫ + β ⟪η, x⟫ ⟪x, ξ⟫ / ‖x‖²`. -/
+$`\eta^T a(x) \xi = \alpha \langle \eta, \xi \rangle + \beta \langle \eta, x \rangle \langle x, \xi \rangle / \|x\|^2`.
+-/
 theorem dotProduct_radialCoefficient_mulVec (x η ξ : EuclideanSpace ℝ (Fin n)) :
     η ⬝ᵥ (radialCoefficient α β x *ᵥ ξ) =
       α * ⟪η, ξ⟫_ℝ + β / ‖x‖ ^ 2 * (⟪η, x⟫_ℝ * ⟪x, ξ⟫_ℝ) := by
@@ -103,7 +116,7 @@ theorem dotProduct_radialCoefficient_mulVec (x η ξ : EuclideanSpace ℝ (Fin n
     refine Finset.sum_congr rfl fun j _ => ?_
     ring
 
-/-- The bilinear form of the radial coefficient is bounded by `|α| + |β|`. -/
+/-- The bilinear form of the radial coefficient is bounded by $`|\alpha| + |\beta|`. -/
 theorem abs_dotProduct_radialCoefficient_mulVec_le (x η ξ : EuclideanSpace ℝ (Fin n)) :
     |η ⬝ᵥ (radialCoefficient α β x *ᵥ ξ)| ≤ (|α| + |β|) * ‖η‖ * ‖ξ‖ := by
   have hcx : |β / ‖x‖ ^ 2| * ‖x‖ ^ 2 ≤ |β| := by
@@ -123,8 +136,9 @@ theorem abs_dotProduct_radialCoefficient_mulVec_le (x η ξ : EuclideanSpace ℝ
     _ = (|α| + |β / ‖x‖ ^ 2| * ‖x‖ ^ 2) * ‖η‖ * ‖ξ‖ := by ring
     _ ≤ (|α| + |β|) * ‖η‖ * ‖ξ‖ := by gcongr
 
-/-- For `α > 0` and `β ≥ 0`, the radial coefficient is uniformly elliptic with constants `α` and
-`α + β`, so its ellipticity ratio is `(α + β) / α`. -/
+/-- For $`\alpha > 0` and $`\beta \ge 0`, the radial coefficient is uniformly elliptic with
+constants {lean}`α` and $`\alpha + \beta`, so its ellipticity ratio is $`(\alpha + \beta) / \alpha`.
+-/
 theorem uniformlyEllipticOn_radialCoefficient (hα : 0 < α) (hβ : 0 ≤ β)
     (Ω : Set (EuclideanSpace ℝ (Fin n))) :
     UniformlyEllipticOn Ω (radialCoefficient α β) α (α + β) := by
@@ -137,8 +151,9 @@ theorem uniformlyEllipticOn_radialCoefficient (hα : 0 < α) (hβ : 0 ≤ β)
   · simpa [abs_of_pos hα, abs_of_nonneg hβ] using
       abs_dotProduct_radialCoefficient_mulVec_le (α := α) (β := β) x η ξ
 
-/-- For `β ≤ 0` and `2 α + β ≥ 0`, so that `|α + β| ≤ α`, the bilinear form of the radial
-coefficient is bounded by its tangential eigenvalue: `|ηᵀ a(x) ξ| ≤ α ‖η‖ ‖ξ‖`. -/
+/-- For $`\beta \le 0` and $`2 \alpha + \beta \ge 0`, so that $`|\alpha + \beta| \le \alpha`, the
+bilinear form of the radial coefficient is bounded by its tangential eigenvalue:
+$`|\eta^T a(x) \xi| \le \alpha \|\eta\| \|\xi\|`. -/
 theorem abs_dotProduct_radialCoefficient_mulVec_le_of_nonpos (hβ : β ≤ 0) (hαβ : 0 ≤ 2 * α + β)
     (x η ξ : EuclideanSpace ℝ (Fin n)) :
     |η ⬝ᵥ (radialCoefficient α β x *ᵥ ξ)| ≤ α * ‖η‖ * ‖ξ‖ := by
@@ -169,8 +184,8 @@ theorem abs_dotProduct_radialCoefficient_mulVec_le_of_nonpos (hβ : β ≤ 0) (h
   exact (abs_real_inner_le_norm _ _).trans
     (by rw [mul_comm]; exact mul_le_mul_of_nonneg_right hw (norm_nonneg η))
 
-/-- For `β ≤ 0 < α + β`, the radial coefficient is uniformly elliptic with constants `α + β` and
-`α`, so its ellipticity ratio is `α / (α + β)`. -/
+/-- For $`\beta \le 0 < \alpha + \beta`, the radial coefficient is uniformly elliptic with constants
+$`\alpha + \beta` and {lean}`α`, so its ellipticity ratio is $`\alpha / (\alpha + \beta)`. -/
 theorem uniformlyEllipticOn_radialCoefficient_of_nonpos (hαβ : 0 < α + β) (hβ : β ≤ 0)
     (Ω : Set (EuclideanSpace ℝ (Fin n))) :
     UniformlyEllipticOn Ω (radialCoefficient α β) (α + β) α := by
@@ -201,7 +216,7 @@ theorem stronglyMeasurable_radialCoefficient :
   -- The matrix space is metrizable through its underlying function type.
   exact Measurable.stronglyMeasurable (β := Fin n → Fin n → ℝ) this
 
-/-- At the origin, where the direction is undefined, the radial coefficient is `α I`. -/
+/-- At the origin, where the direction is undefined, the radial coefficient is $`\alpha I`. -/
 @[simp]
 theorem radialCoefficient_zero :
     radialCoefficient α β (0 : EuclideanSpace ℝ (Fin n)) = α • 1 := by
@@ -213,9 +228,9 @@ theorem radialCoefficient_smul {t : ℝ} (ht : t ≠ 0) (x : EuclideanSpace ℝ 
     radialCoefficient α β (t • x) = radialCoefficient α β x := by
   simp only [radialCoefficient, WithLp.ofLp_smul, rankOneProjector_smul ht]
 
-/-- **The radial coefficient is discontinuous at the origin** as soon as it takes different
-values at two points `v` and `w` whose open rays `t v`, `t w`, `t > 0`, lie in `s`: it has no
-limit at the origin within `s`. -/
+/-- *The radial coefficient is discontinuous at the origin* as soon as it takes different values at
+two points {lean}`v` and {lean}`w` whose open rays $`t v`, $`t w`, $`t > 0`, lie in {lean}`s`: it
+has no limit at the origin within {lean}`s`. -/
 theorem not_exists_tendsto_radialCoefficient_of_ne {s : Set (EuclideanSpace ℝ (Fin n))}
     {v w : EuclideanSpace ℝ (Fin n)} (hv : ∀ t : ℝ, 0 < t → t • v ∈ s)
     (hw : ∀ t : ℝ, 0 < t → t • w ∈ s)
@@ -236,9 +251,9 @@ theorem not_exists_tendsto_radialCoefficient_of_ne {s : Set (EuclideanSpace ℝ 
     exact (radialCoefficient_smul ht.ne' u).symm
   exact hvw ((key v hv).trans (key w hw).symm)
 
-/-- **The radial coefficient is discontinuous at the origin.** For `n ≥ 2` and `β ≠ 0` it has no
-limit at the origin: along the ray through `e₀` its entry `a₀₀` is `α + β`, and along the ray
-through `e₁` it is `α`. -/
+/-- *The radial coefficient is discontinuous at the origin.* For $`n \ge 2` and $`\beta \ne 0` it
+has no limit at the origin: along the ray through $`e_0` its entry $`a_{00}` is $`\alpha + \beta`,
+and along the ray through $`e_1` it is {lean}`α`. -/
 theorem not_exists_tendsto_radialCoefficient (hn : 2 ≤ n) (hβ : β ≠ 0) :
     ¬ ∃ L, Tendsto (radialCoefficient (n := n) α β) (𝓝[≠] 0) (𝓝 L) := by
   set i₀ : Fin n := ⟨0, by omega⟩

@@ -10,37 +10,41 @@ public import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Diagonal
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.MinMax
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Compact
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Isometry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation numbers of infinite diagonal operators
 
-For bounded diagonal coefficients whose magnitudes decrease, the zero-based approximation
-number at index `n` equals the magnitude of the `n`-th coefficient. Retaining the first `n`
-coordinates attains the best rank-at-most-`n` approximation. The formula applies to all
-sequence spaces `lp` with `1 ≤ p ≤ ∞`, in particular to real and complex `ℓ²`. Conversely, every
-antitone `ℕ → ℝ≥0` sequence defines an `ℓ^∞` sequence (`lp.ofAntitone`) whose diagonal operator
-has those approximation numbers (`lp.exists_singularValue_diagonalCLM_eq`). The formula holds on
-any index type with an enumeration `e : ℕ ≃ ι` along which the magnitudes decrease
-(`lp.singularValue_diagonalCLM_of_equiv`). For coefficients in
-any order and on any index type, if all coefficients outside a set of at most `n` indices have
-norm at most `C`, then the approximation number at index `n` is at most `C`
-(`lp.singularValue_diagonalCLM_le`), and conversely (`lp.singularValue_diagonalCLM_le_iff`).
-Dually, if all coefficients on a set of more than `n`
-indices have norm at least `c`, then it is at least `c` (`lp.le_singularValue_diagonalCLM`),
-since the diagonal operator has a left inverse of norm at most `c⁻¹` on the span of the
-corresponding coordinate vectors.
+For bounded diagonal coefficients whose magnitudes decrease, the zero-based approximation number at
+index $`n` equals the magnitude of the $`n`-th coefficient. Retaining the first $`n` coordinates
+attains the best rank-at-most-$`n` approximation. The formula applies to all sequence spaces
+{name}`lp` with $`1 \le p \le \infty`, in particular to real and complex $`\mathcal{l}^2`.
+Conversely, every antitone $`\mathbb{N} \to \mathbb{R}\ge0` sequence defines an
+$`\mathcal{l}^{\infty}` sequence ({name}`lp.ofAntitone`) whose diagonal operator has those
+approximation numbers ({forward}`lp.exists_singularValue_diagonalCLM_eq`). The formula holds on any
+index type with an enumeration $`e : \mathbb{N} \simeq \iota` along which the magnitudes decrease
+({forward}`lp.singularValue_diagonalCLM_of_equiv`). For coefficients in any order and on any index
+type, if all coefficients outside a set of at most $`n` indices have norm at most $`C`, then the
+approximation number at index $`n` is at most $`C` ({forward}`lp.singularValue_diagonalCLM_le`), and
+conversely ({forward}`lp.singularValue_diagonalCLM_le_iff`). Dually, if all coefficients on a set of
+more than $`n` indices have norm at least $`c`, then it is at least $`c`
+({forward}`lp.le_singularValue_diagonalCLM`), since the diagonal operator has a left inverse of norm
+at most $`c^{-1}` on the span of the corresponding coordinate vectors.
 
-A diagonal operator `b.diagonal m` in a Hilbert basis `b` is `diagonalCLM m` on `ℓ²` conjugated by
-the linear isometric equivalence `b.repr`, so it has the same approximation numbers
-(`HilbertBasis.singularValue_diagonal`).
+A diagonal operator $`\operatorname{diagonal}_b(m)` in a Hilbert basis $`b` is
+$`\operatorname{diagonalCLM}(m)` on $`\mathcal{l}^2` conjugated by the linear isometric equivalence
+{name}`HilbertBasis.repr` of $`b`, so it has the same approximation numbers
+({forward}`HilbertBasis.singularValue_diagonal`).
 
-The general compactness theorem `lp.isCompactOperator_diagonalCLM` in the multiplier module
+The general compactness theorem {name}`lp.isCompactOperator_diagonalCLM` in the multiplier module
 shows that, over a locally compact scalar field, coefficients tending to zero give a
 compact diagonal operator; monotonicity is not required.
 
 ## References
 
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge University Press (1987), Chapter 2.
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge University Press (1987), Chapter 2.
 -/
 
 public section
@@ -52,8 +56,9 @@ namespace lp
 
 variable {ι 𝕜 : Type*} [NontriviallyNormedField 𝕜] {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **Upper bound for a diagonal operator.** If all coefficients outside a set of at most `n`
-indices have norm at most `C`, then the approximation number at index `n` is at most `C`. -/
+/-- *Upper bound for a diagonal operator.* If all coefficients outside a set of at most {lean}`n`
+indices have norm at most {lean}`C`, then the approximation number at index {lean}`n` is at most
+{lean}`C`. -/
 theorem singularValue_diagonalCLM_le (d : ℓ^∞(ι, 𝕜)) {n : ℕ} {s : Finset ι} (hs : s.card ≤ n)
     {C : ℝ≥0} (hC : ∀ i ∉ s, ‖d i‖₊ ≤ C) : (diagonalCLM (p := p) d).singularValue n ≤ C := by
   classical
@@ -61,8 +66,9 @@ theorem singularValue_diagonalCLM_le (d : ℓ^∞(ι, 𝕜)) {n : ℕ} {s : Fins
     ((rank_diagonalTruncation_le d s).trans (by exact_mod_cast hs))).trans ?_
   exact_mod_cast norm_diagonalCLM_sub_diagonalTruncation_le d s C.coe_nonneg fun i hi ↦ hC i hi
 
-/-- **Lower bound for a diagonal operator.** If all coefficients on a set of more than `n`
-indices have norm at least `c`, then the approximation number at index `n` is at least `c`. -/
+/-- *Lower bound for a diagonal operator.* If all coefficients on a set of more than {lean}`n`
+indices have norm at least {lean}`c`, then the approximation number at index {lean}`n` is at least
+{lean}`c`. -/
 theorem le_singularValue_diagonalCLM (d : ℓ^∞(ι, 𝕜)) {n : ℕ} {s : Finset ι} (hs : n < s.card)
     {c : ℝ≥0} (hc : ∀ i ∈ s, c ≤ ‖d i‖₊) : c ≤ (diagonalCLM (p := p) d).singularValue n := by
   rcases eq_zero_or_pos c with h | h
@@ -80,8 +86,8 @@ theorem le_singularValue_diagonalCLM (d : ℓ^∞(ι, 𝕜)) {n : ℕ} {s : Fins
       exact B.le_opNorm _
     _ ≤ ‖diagonalCLM (p := p) d x‖ := mul_le_of_le_one_left (norm_nonneg _) (by exact_mod_cast hB)
 
-/-- If the approximation number at index `n` is at most `t`, then at most `n` indices carry a
-coefficient of norm greater than `t`. -/
+/-- If the approximation number at index {lean}`n` is at most {lean}`t`, then at most {lean}`n`
+indices carry a coefficient of norm greater than {lean}`t`. -/
 theorem card_le_of_singularValue_diagonalCLM_le (d : ℓ^∞(ι, 𝕜)) {n : ℕ} {t : ℝ≥0}
     (ht : (diagonalCLM (p := p) d).singularValue n ≤ t) {s : Finset ι}
     (hs : ∀ i ∈ s, t < ‖d i‖₊) : s.card ≤ n := by
@@ -91,8 +97,9 @@ theorem card_le_of_singularValue_diagonalCLM_le (d : ℓ^∞(ι, 𝕜)) {n : ℕ
     (c := s.inf' hne fun j ↦ ‖d j‖₊) fun i hi ↦ Finset.inf'_le (fun j ↦ ‖d j‖₊) hi
   exact (ht.trans_lt ((Finset.lt_inf'_iff hne).mpr hs)).not_ge hle
 
-/-- **Counting form.** The approximation number at index `n` of a diagonal operator is at most
-`t` if and only if all coefficients outside a set of at most `n` indices have norm at most `t`. -/
+/-- *Counting form.* The approximation number at index {lean}`n` of a diagonal operator is at most
+{lean}`t` if and only if all coefficients outside a set of at most {lean}`n` indices have norm at
+most {lean}`t`. -/
 theorem singularValue_diagonalCLM_le_iff (d : ℓ^∞(ι, 𝕜)) {n : ℕ} {t : ℝ≥0} :
     (diagonalCLM (p := p) d).singularValue n ≤ t ↔
       ∃ s : Finset ι, s.card ≤ n ∧ ∀ i ∉ s, ‖d i‖₊ ≤ t := by
@@ -107,8 +114,9 @@ theorem singularValue_diagonalCLM_le_iff (d : ℓ^∞(ι, 𝕜)) {n : ℕ} {t : 
   · simpa using hi
   · simpa using hi
 
-/-- The approximation numbers of a diagonal operator whose coefficient magnitudes decrease along
-an enumeration `e : ℕ ≃ ι` of the indices are those magnitudes in the order of `e`. -/
+/-- The approximation numbers of a diagonal operator whose coefficient magnitudes decrease along an
+enumeration $`e : \mathbb{N} \simeq \iota` of the indices are those magnitudes in the order of
+{lean}`e`. -/
 theorem singularValue_diagonalCLM_of_equiv (d : ℓ^∞(ι, 𝕜)) (e : ℕ ≃ ι)
     (hd : Antitone fun i ↦ ‖d (e i)‖) (n : ℕ) :
     (diagonalCLM (p := p) d).singularValue n = ‖d (e n)‖₊ := by
@@ -141,8 +149,8 @@ theorem tendsto_singularValue_diagonalCLM (d : ℓ^∞(ℕ, 𝕜))
   exact ContinuousLinearMap.tendsto_singularValue_nhds_zero_iff.2
     ⟨_, rank_diagonalTruncation_range_le d, tendsto_diagonalTruncation_range d h0⟩
 
-/-- For decreasing diagonal magnitudes, retaining the first `n` coordinates attains the
-approximation number at index `n`. -/
+/-- For decreasing diagonal magnitudes, retaining the first {lean}`n` coordinates attains the
+approximation number at index {lean}`n`. -/
 theorem nnnorm_diagonalCLM_sub_diagonalTruncation_range (d : ℓ^∞(ℕ, 𝕜))
     (hd : Antitone fun i ↦ ‖d i‖) (n : ℕ) :
     ‖diagonalCLM (p := p) d - diagonalTruncation d (Finset.range n)‖₊ = ‖d n‖₊ := by
@@ -152,8 +160,8 @@ theorem nnnorm_diagonalCLM_sub_diagonalTruncation_range (d : ℓ^∞(ℕ, 𝕜))
     exact (diagonalCLM d).singularValue_le_nnnorm_sub
       (rank_diagonalTruncation_range_le d n)
 
-/-- The approximation numbers of the diagonal operator associated to `lp.ofAntitone 𝕜 hc` recover
-`c`. -/
+/-- The approximation numbers of the diagonal operator associated to {lean}`lp.ofAntitone 𝕜 hc`
+recover {lean}`c`. -/
 @[simp]
 theorem singularValue_diagonalCLM_ofAntitone {𝕜 : Type*} [RCLike 𝕜] {c : ℕ → ℝ≥0}
     (hc : Antitone c) (n : ℕ) :
@@ -162,16 +170,16 @@ theorem singularValue_diagonalCLM_ofAntitone {𝕜 : Type*} [RCLike 𝕜] {c : �
   ext
   simp
 
-/-- The `k`-th Ky Fan prefix gauge of the diagonal operator associated to `lp.ofAntitone 𝕜 hc` is
-`∑ j < k, c j`. -/
+/-- The {lean}`k`-th Ky Fan prefix gauge of the diagonal operator associated to
+{lean}`lp.ofAntitone 𝕜 hc` is {lean}`∑ j < k, c j`. -/
 @[simp]
 theorem kyFanGauge_diagonalCLM_ofAntitone {𝕜 : Type*} [RCLike 𝕜] {c : ℕ → ℝ≥0}
     (hc : Antitone c) (k : ℕ) :
     (diagonalCLM (p := p) (ofAntitone 𝕜 hc)).kyFanGauge k = ∑ j ∈ Finset.range k, c j := by
   simp [ContinuousLinearMap.kyFanGauge_def]
 
-/-- Every decreasing sequence `c` of nonnegative reals is the approximation-number sequence of a
-diagonal operator: the one with coefficients `c n`, which are bounded by `c 0`. -/
+/-- Every decreasing sequence {lean}`c` of nonnegative reals is the approximation-number sequence of
+a diagonal operator: the one with coefficients $`c(n)`, which are bounded by {lean}`c 0`. -/
 theorem exists_singularValue_diagonalCLM_eq {𝕜 : Type*} [RCLike 𝕜] {c : ℕ → ℝ≥0}
     (hc : Antitone c) : ∃ d : ℓ^∞(ℕ, 𝕜), (diagonalCLM (p := p) d).singularValue = c :=
   ⟨ofAntitone 𝕜 hc, funext (singularValue_diagonalCLM_ofAntitone hc)⟩
@@ -183,7 +191,7 @@ namespace HilbertBasis
 variable {ι 𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
 /-- A diagonal operator in a Hilbert basis has the same approximation numbers as the diagonal
-operator with the same entries on `ℓ²`. -/
+operator with the same entries on $`\mathcal{l}^2`. -/
 theorem singularValue_diagonal (b : HilbertBasis ι 𝕜 E) (m : ℓ^∞(ι, 𝕜)) (n : ℕ) :
     (b.diagonal m).singularValue n = (lp.diagonalCLM (p := 2) m).singularValue n := by
   have h : b.diagonal m = b.repr.symm.toLinearIsometry.toContinuousLinearMap ∘L

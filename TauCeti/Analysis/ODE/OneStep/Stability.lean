@@ -9,42 +9,49 @@ public import Mathlib.Topology.EMetricSpace.Lipschitz
 public import TauCeti.Analysis.ODE.Gronwall.Discrete
 public import TauCeti.Analysis.ODE.OneStep.Basic
 import Mathlib.Analysis.Normed.Group.Uniform
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete stability of one-step methods
 
-A one-step method whose increment function is `L`-Lipschitz in the state is *stable*: two
-sequences that satisfy its recursion up to residuals `‖z (n + 1) - z n - h n • Φ (t_n) (z n) (h n)‖
-≤ h n τ` and `‖Y (n + 1) - Y n - h n • Φ (t_n) (Y n) (h n)‖ ≤ ρ n` on a mesh with nonnegative
-steps differ at the node `t_n` by at most
+A one-step method whose increment function is $`L`-Lipschitz in the state is _stable_: two sequences
+that satisfy its recursion up to residuals
+$`\|z (n + 1) - z n - h n \cdot \Phi (t_n) (z n) (h n)\| \le h n \tau` and
+$`\|Y (n + 1) - Y n - h n \cdot \Phi (t_n) (Y n) (h n)\| \le \rho n` on a mesh with nonnegative
+steps differ at the node $`t_n` by at most
 
-  `gronwallBound (‖z 0 - Y 0‖ + ∑ k < n, ρ k) L τ (t_n - t₀)`,
+  $`\operatorname{gronwallBound}(\|z 0 - Y 0\| + \sum_{k < n} \rho k, L, \tau, t_n - t_0)`,
 
-which is `e^(L (t_n - t₀)) (‖z 0 - Y 0‖ + ∑ k < n, ρ k) + (τ / L) (e^(L (t_n - t₀)) - 1)` for
-`L > 0`. In the convergence theory `z n = y (t_n)` samples an exact solution, `h n τ` bounds its
-defect, and `Y` is the numerical solution, possibly perturbed by rounding errors `ρ n`.
+which is
+$`e^{L (t_n - t_0)} (\|z 0 - Y 0\| + \sum_{k < n} \rho k) + \frac{\tau}{L} (e^{L (t_n - t_0)} - 1)`
+for $`L > 0`. In the convergence theory $`z n = y (t_n)` samples an exact solution, $`h n \tau`
+bounds its defect, and $`Y` is the numerical solution, possibly perturbed by rounding errors
+$`\rho n`.
 
-The errors `e n = ‖z n - Y n‖` satisfy `e (n + 1) ≤ (1 + h n L) e n + h n τ + ρ n`, and the
-one-step discrete Grönwall inequality `TauCeti.le_gronwallBound_add_of_le_one_add_mul_add`
+The errors $`e n = \|z n - Y n\|` satisfy $`e (n + 1) \le (1 + h n L) e n + h n \tau + \rho n`, and
+the one-step discrete Grönwall inequality {name}`TauCeti.le_gronwallBound_add_of_le_one_add_mul_add`
 propagates the bound from one node to the next.
 
 ## Main results
 
-* `TauCeti.norm_sub_le_gronwallBound_of_oneStep`: the discrete stability theorem.
-* `TauCeti.norm_sub_le_gronwallBound_of_oneStep_of_lipschitzOnWith`: its local form, for an
-  increment function that is only Lipschitz on balls of radius `r` around the `z n`, as long as
-  the bound stays below `r`.
-* `TauCeti.norm_sub_le_gronwallBound_of_oneStep_of_norm_sub_le`: the same bound when the
+* {forward}`TauCeti.norm_sub_le_gronwallBound_of_oneStep`: the discrete stability theorem.
+* {forward}`TauCeti.norm_sub_le_gronwallBound_of_oneStep_of_lipschitzOnWith`: its local form, for an
+  increment function that is only Lipschitz on balls of radius $`r` around the $`z n`, as long as
+  the bound stays below $`r`.
+* {forward}`TauCeti.norm_sub_le_gronwallBound_of_oneStep_of_norm_sub_le`: the same bound when the
   increment function only satisfies the Lipschitz estimate between the two sequences.
-* `TauCeti.norm_sub_le_gronwallBound_of_perturbed_oneStep`: the error of a numerical solution
-  perturbed by at most `ε` in each step.
-* `TauCeti.norm_oneStepSeq_sub_oneStepSeq_le`: Lipschitz dependence of the numerical solution on
-  the initial value, with constant `e^(L (t_n - t₀))`.
+* {forward}`TauCeti.norm_sub_le_gronwallBound_of_perturbed_oneStep`: the error of a numerical
+  solution perturbed by at most $`\varepsilon` in each step.
+* {forward}`TauCeti.norm_oneStepSeq_sub_oneStepSeq_le`: Lipschitz dependence of the numerical
+  solution on the initial value, with constant $`e^{L (t_n - t_0)}`.
 
 ## References
 
-* E. Süli, *Numerical Solution of Ordinary Differential Equations*, lecture notes, University of
-  Oxford, 2022, Theorem 4 and (25). There the space is `ℝ`, the mesh is uniform and `ρ = 0`.
+* E. Süli, _Numerical Solution of Ordinary Differential Equations_, lecture notes, University of
+  Oxford, 2022, Theorem 4 and (25). There the space is $`\mathbb{R}`, the mesh is uniform and
+  $`\rho = 0`.
 -/
 
 public section
@@ -64,9 +71,9 @@ private theorem steps_eq_zero_of_residual_le_mul_neg {Φ : ℝ → E → ℝ →
     ∀ n < N, h n = 0 := fun n hn ↦
   le_antisymm (nonpos_of_mul_nonneg_left ((norm_nonneg _).trans (hz n hn)) hτ) (hh n hn)
 
-/-- The error recursion of one step: if `φ` is `L`-Lipschitz between `z` and `y`, and `z'`, `y'`
-follow one step of size `s ≥ 0` up to residuals `s τ` and `ρ`, the error grows to at most
-`(1 + s L) ‖z - y‖ + s τ + ρ`. -/
+/-- The error recursion of one step: if {lean}`φ` is {lean}`L`-Lipschitz between {lean}`z` and
+{lean}`y`, and {lean}`z'`, {lean}`y'` follow one step of size $`s \ge 0` up to residuals $`s \tau`
+and {lean}`ρ`, the error grows to at most $`(1 + s L) \|z - y\| + s \tau + \rho`. -/
 private theorem norm_sub_le_one_add_mul_mul_add {φ : E → E} {z z' y y' : E} {s L τ ρ : ℝ}
     (hs : 0 ≤ s) (hφ : ‖φ z - φ y‖ ≤ L * ‖z - y‖) (hz : ‖z' - z - s • φ z‖ ≤ s * τ)
     (hy : ‖y' - y - s • φ y‖ ≤ ρ) :
@@ -83,14 +90,15 @@ private theorem norm_sub_le_one_add_mul_mul_add {φ : E → E} {z z' y y' : E} {
   rw [hsplit]
   linarith
 
-/-- **Discrete stability along two sequences.** On a mesh with nonnegative steps, let
-`u ↦ Φ (t_n) u (h n)` satisfy the Lipschitz estimate
-`‖Φ (t_n) (z n) (h n) - Φ (t_n) (Y n) (h n)‖ ≤ L ‖z n - Y n‖` between the two sequences for each
-`n < N`, and let `z` and `Y` satisfy the recursion of the method up to residuals of norm at most
-`h n * τ` and `ρ n`. Then for `n ≤ N`,
-`‖z n - Y n‖ ≤ gronwallBound (‖z 0 - Y 0‖ + ∑ k < n, ρ k) L τ (t_n - t₀)`.
+/-- *Discrete stability along two sequences.* On a mesh with nonnegative steps, let
+$`u \mapsto \Phi (t_n) u (h n)` satisfy the Lipschitz estimate
+$`\|\Phi (t_n) (z n) (h n) - \Phi (t_n) (Y n) (h n)\| \le L \|z n - Y n\|` between the two sequences
+for each $`n < N`, and let {lean}`z` and {lean}`Y` satisfy the recursion of the method up to
+residuals of norm at most {lean}`h n * τ` and {lean}`ρ n`. Then for $`n \le N`,
+$`\|z n - Y n\| \le \operatorname{gronwallBound}(\|z 0 - Y 0\| + \sum_{k < n} \rho k, L, \tau, t_n - t_0)`.
 
-No sign condition on `τ` is needed: if `τ < 0` the residual bound forces all steps to vanish. -/
+No sign condition on {lean}`τ` is needed: if $`\tau < 0` the residual bound forces all steps to
+vanish. -/
 theorem norm_sub_le_gronwallBound_of_oneStep_of_norm_sub_le {Φ : ℝ → E → ℝ → E} {t₀ τ : ℝ}
     {h ρ : ℕ → ℝ} {L : ℝ≥0} {N : ℕ} {z Y : ℕ → E} (hh : ∀ n < N, 0 ≤ h n)
     (hΦ : ∀ n < N, ‖Φ (meshNode t₀ h n) (z n) (h n) - Φ (meshNode t₀ h n) (Y n) (h n)‖ ≤
@@ -132,11 +140,11 @@ theorem norm_sub_le_gronwallBound_of_oneStep_of_norm_sub_le {Φ : ℝ → E → 
     rw [hnode, gronwallBound_x0] at this ⊢
     exact this
 
-/-- **Discrete stability, local form.** Let the steps be nonnegative. If
-`u ↦ Φ (t_n) u (h n)` is `L`-Lipschitz on the closed ball of radius `r` around `z n` for each
-`n < N`, and the Grönwall bound at `n = N` is at most `r`, then the bound of
-`TauCeti.norm_sub_le_gronwallBound_of_oneStep` holds for every `n ≤ N`: the sequence `Y` never
-leaves the balls. -/
+/-- *Discrete stability, local form.* Let the steps be nonnegative. If
+$`u \mapsto \Phi (t_n) u (h n)` is {lean}`L`-Lipschitz on the closed ball of radius {lean}`r` around
+{lean}`z n` for each $`n < N`, and the Grönwall bound at $`n = N` is at most {lean}`r`, then the
+bound of {forward}`TauCeti.norm_sub_le_gronwallBound_of_oneStep` holds for every $`n \le N`: the
+sequence {lean}`Y` never leaves the balls. -/
 theorem norm_sub_le_gronwallBound_of_oneStep_of_lipschitzOnWith {Φ : ℝ → E → ℝ → E}
     {t₀ τ r : ℝ} {h ρ : ℕ → ℝ} {L : ℝ≥0} {N : ℕ} {z Y : ℕ → E} (hh : ∀ n < N, 0 ≤ h n)
     (hΦ : ∀ n < N,
@@ -181,12 +189,14 @@ theorem norm_sub_le_gronwallBound_of_oneStep_of_lipschitzOnWith {Φ : ℝ → E 
       exact (ih k hk hkN.le).trans (hmono k hkN.le)
     exact (hΦ k hkN).norm_sub_le (mem_closedBall_self (dist_nonneg.trans hmem)) hmem
 
-/-- **Discrete stability of one-step methods.** On a mesh with nonnegative steps, let
-`u ↦ Φ (t_n) u (h n)` be `L`-Lipschitz for each `n < N`, and let `z` and `Y` satisfy the
-recursion of the method up to residuals of norm at most `h n * τ` and `ρ n`. Then for `n ≤ N`,
-`‖z n - Y n‖ ≤ gronwallBound (‖z 0 - Y 0‖ + ∑ k < n, ρ k) L τ (t_n - t₀)`.
+/-- *Discrete stability of one-step methods.* On a mesh with nonnegative steps, let
+$`u \mapsto \Phi (t_n) u (h n)` be {lean}`L`-Lipschitz for each $`n < N`, and let {lean}`z` and
+{lean}`Y` satisfy the recursion of the method up to residuals of norm at most {lean}`h n * τ` and
+{lean}`ρ n`. Then for $`n \le N`,
+$`\|z n - Y n\| \le \operatorname{gronwallBound}(\|z 0 - Y 0\| + \sum_{k < n} \rho k, L, \tau, t_n - t_0)`.
 
-No sign condition on `τ` is needed: if `τ < 0` the residual bound forces all steps to vanish. -/
+No sign condition on {lean}`τ` is needed: if $`\tau < 0` the residual bound forces all steps to
+vanish. -/
 theorem norm_sub_le_gronwallBound_of_oneStep {Φ : ℝ → E → ℝ → E} {t₀ τ : ℝ} {h ρ : ℕ → ℝ}
     {L : ℝ≥0} {N : ℕ} {z Y : ℕ → E} (hh : ∀ n < N, 0 ≤ h n)
     (hΦ : ∀ n < N, LipschitzWith L fun u ↦ Φ (meshNode t₀ h n) u (h n))
@@ -198,10 +208,11 @@ theorem norm_sub_le_gronwallBound_of_oneStep {Φ : ℝ → E → ℝ → E} {t�
   exact norm_sub_le_gronwallBound_of_oneStep_of_norm_sub_le hh
     (fun n hn ↦ (hΦ n hn).norm_sub_le _ _) hz hY hn
 
-/-- **Perturbed steps.** On a mesh with nonnegative steps and an `L`-Lipschitz increment
-function, if the defect of the curve `y` at the nodes is at most `h n * τ` and each step of `Y`
-is the step of the method perturbed by `r n` with `‖r n‖ ≤ ε`, then
-`‖y (t_n) - Y n‖ ≤ gronwallBound (‖y t₀ - Y 0‖ + n ε) L τ (t_n - t₀)` for `n ≤ N`. -/
+/-- *Perturbed steps.* On a mesh with nonnegative steps and an {lean}`L`-Lipschitz increment
+function, if the defect of the curve {lean}`y` at the nodes is at most {lean}`h n * τ` and each step
+of {lean}`Y` is the step of the method perturbed by {lean}`r n` with {lean}`‖r n‖ ≤ ε`, then
+$`\|y (t_n) - Y n\| \le \operatorname{gronwallBound}(\|y (t_0) - Y 0\| + n \varepsilon, L, \tau, t_n - t_0)`
+for $`n \le N`. -/
 theorem norm_sub_le_gronwallBound_of_perturbed_oneStep {Φ : ℝ → E → ℝ → E} {y : ℝ → E}
     {t₀ τ ε : ℝ} {h : ℕ → ℝ} {L : ℝ≥0} {N : ℕ} {Y r : ℕ → E} (hh : ∀ n < N, 0 ≤ h n)
     (hΦ : ∀ n < N, LipschitzWith L fun u ↦ Φ (meshNode t₀ h n) u (h n))
@@ -216,9 +227,9 @@ theorem norm_sub_le_gronwallBound_of_perturbed_oneStep {Φ : ℝ → E → ℝ �
     hn
   simpa using this
 
-/-- **Dependence on the initial value.** On a mesh with nonnegative steps and an `L`-Lipschitz
-increment function, the numerical solutions started at `y₀` and `y₀'` satisfy
-`‖Y n - Y' n‖ ≤ e^(L (t_n - t₀)) ‖y₀ - y₀'‖` for `n ≤ N`. -/
+/-- *Dependence on the initial value.* On a mesh with nonnegative steps and an {lean}`L`-Lipschitz
+increment function, the numerical solutions started at {lean}`y₀` and {lean}`y₀'` satisfy
+$`\|Y n - Y' n\| \le e^{L (t_n - t_0)} \|y_0 - y_0'\|` for $`n \le N`. -/
 theorem norm_oneStepSeq_sub_oneStepSeq_le {Φ : ℝ → E → ℝ → E} {t₀ : ℝ} {h : ℕ → ℝ}
     {L : ℝ≥0} {N : ℕ} (hh : ∀ n < N, 0 ≤ h n)
     (hΦ : ∀ n < N, LipschitzWith L fun u ↦ Φ (meshNode t₀ h n) u (h n)) (y₀ y₀' : E) {n : ℕ}

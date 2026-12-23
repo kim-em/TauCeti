@@ -12,87 +12,96 @@ public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Basic
 public import TauCeti.LinearAlgebra.Dimension.Submodule
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.Analysis.Normed.Operator.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Min–max bounds for approximation numbers
 
-The approximation number `aₙ(T)` of a bounded linear map `T : E →L[𝕜] F` is defined as the
-distance from `T` to the maps of rank at most `n`. This file gives the two variational bounds that
-make it computable from the geometry of `T`, in the spirit of the Courant–Fischer principle.
+The approximation number $`a_n(T)` of a bounded linear map $`T \colon E \to F` over $`\Bbbk` is
+defined as the distance from $`T` to the maps of rank at most $`n`. This file gives the two
+variational bounds that make it computable from the geometry of $`T`, in the spirit of the
+Courant–Fischer principle.
 
-* **Coercive subspaces bound `aₙ(T)` from below.** If `V ≤ E` has rank greater than `n` and
-  `c ‖x‖ ≤ ‖T x‖` for every `x ∈ V`, then `c ≤ aₙ(T)`. Every map `R` of rank at most `n` kills a
-  nonzero vector of `V`, and on that vector `T - R` agrees with `T`. This needs neither an inner
-  product nor completeness, only a normed source space. Over `ℝ` or `ℂ` it suffices to check the
-  bound on unit vectors, and the subspace may be given as the span of `n + 1` linearly
-  independent vectors.
-* **Orthogonal tails compute `aₙ(T)`.** On a complete inner product space `E`, `aₙ(T)` is the
-  infimum, over subspaces `V` of rank at most `n`, of the operator norm of `T` restricted to
-  `Vᗮ`. Composing `T` with the orthogonal projection onto `V` gives an approximant of rank at
-  most `n` whose error is `T` on `Vᗮ`. Conversely, for an approximant `R` of rank at most `n` the
-  subspace `V = (ker R)ᗮ` has rank at most `n`, and `R` vanishes up to norm zero on
-  `Vᗮ = closure (ker R)`, so `T` restricted to `Vᗮ` is no larger than `T - R`. The norm of that
-  restriction is the supremum of `‖T x‖` over `x ∈ Vᗮ` with `‖x‖ ≤ 1`, which gives the formula
-  in the classical form `aₙ(T) = inf_V sup {‖T x‖ : x ∈ Vᗮ, ‖x‖ ≤ 1}`.
-* **The converse min–max localization.** The coercive-subspace bound has a converse on a pair of
-  spaces `E`, `F` exactly when every strict lower bound `r < aₙ(T)` is beaten by a uniform
-  coercivity bound on the span of `n + 1` linearly independent vectors. This is the property
-  `TauCeti.HasMinMaxLowerBound 𝕜 E F`; it says that `aₙ(T)` is the supremum of the coercivity
-  constants of `T` on `(n + 1)`-dimensional subspaces, and it is the input from which the Ky Fan
-  triangle inequality for approximation numbers is derived.
-* **Complete source spaces have the localization property.** Over `ℝ` or `ℂ`, let `E` be
-  complete and `c ≥ 0`. Either `T` is `c`-coercive on an `(n + 1)`-dimensional span, or `T` is
-  `c`-contractive on the orthogonal complement of a subspace of rank at most `n`. This is the
-  argument behind Sylvester's law of inertia, applied to the hermitian form `‖T x‖² - c² ‖x‖²`.
-  A maximal subspace on which the form is nonnegative has dimension at most `n`, unless the
-  first alternative holds. The form is nonpositive on the subspace orthogonal to it for the form,
-  and that subspace is the orthogonal complement of a subspace of rank at most `n`, by the Riesz
-  representation of the form. For `r < c < aₙ(T)`, the second alternative would give
-  `aₙ(T) ≤ c` by the orthogonal-tail bound.
+* *Coercive subspaces bound $`a_n(T)` from below.* If $`V \le E` has rank greater than $`n` and
+  $`c \|x\| \le \|T x\|` for every $`x \in V`, then $`c \le a_n(T)`. Every map $`R` of rank at most
+  $`n` kills a nonzero vector of $`V`, and on that vector $`T - R` agrees with $`T`. This needs
+  neither an inner product nor completeness, only a normed source space. Over $`\mathbb{R}` or
+  $`\mathbb{C}` it suffices to check the bound on unit vectors, and the subspace may be given as the
+  span of $`n + 1` linearly independent vectors.
+* *Orthogonal tails compute $`a_n(T)`.* On a complete inner product space $`E`, $`a_n(T)` is the
+  infimum, over subspaces $`V` of rank at most $`n`, of the operator norm of $`T` restricted to
+  $`V^\perp`. Composing $`T` with the orthogonal projection onto $`V` gives an approximant of rank
+  at most $`n` whose error is $`T` on $`V^\perp`. Conversely, for an approximant $`R` of rank at
+  most $`n` the subspace $`V = (\ker R)^\perp` has rank at most $`n`, and $`R` vanishes up to norm
+  zero on $`V^\perp = \operatorname{closure}(\ker R)`, so $`T` restricted to $`V^\perp` is no larger
+  than $`T - R`. The norm of that restriction is the supremum of $`\|T x\|` over $`x \in V^\perp`
+  with $`\|x\| \le 1`, which gives the formula in the classical form
+  $`a_n(T) = \inf_V \sup \{\|T x\| : x \in V^\perp, \|x\| \le 1\}`.
+* *The converse min–max localization.* The coercive-subspace bound has a converse on a pair of
+  spaces $`E`, $`F` exactly when every strict lower bound $`r < a_n(T)` is beaten by a uniform
+  coercivity bound on the span of $`n + 1` linearly independent vectors. This is the property
+  {forward}`TauCeti.HasMinMaxLowerBound` for $`𝕜`, $`E`, $`F`; it says that $`a_n(T)` is the
+  supremum of the coercivity constants of $`T` on $`(n + 1)`-dimensional subspaces, and it is the
+  input from which the Ky Fan triangle inequality for approximation numbers is derived.
+* *Complete source spaces have the localization property.* Over $`\mathbb{R}` or $`\mathbb{C}`, let
+  $`E` be complete and $`c \ge 0`. Either $`T` is $`c`-coercive on an $`(n + 1)`-dimensional span,
+  or $`T` is $`c`-contractive on the orthogonal complement of a subspace of rank at most $`n`. This
+  is the argument behind Sylvester's law of inertia, applied to the hermitian form
+  $`\|T x\|^2 - c^2 \|x\|^2`. A maximal subspace on which the form is nonnegative has dimension at
+  most $`n`, unless the first alternative holds. The form is nonpositive on the subspace orthogonal
+  to it for the form, and that subspace is the orthogonal complement of a subspace of rank at most
+  $`n`, by the Riesz representation of the form. For $`r < c < a_n(T)`, the second alternative would
+  give $`a_n(T) \le c` by the orthogonal-tail bound.
 
 ## Main declarations
 
-* `ContinuousLinearMap.le_singularValue_of_lt_rank`: a subspace of rank greater than `n` on
-  which `T` is `c`-coercive forces `c ≤ aₙ(T)`.
-* `ContinuousLinearMap.le_singularValue_of_lt_rank_of_unit_norm`: the same, with the coercivity
-  bound checked on unit vectors.
-* `ContinuousLinearMap.le_singularValue_of_linearIndependent`: the same, for the span of `n + 1`
-  linearly independent vectors.
-* `ContinuousLinearMap.singularValue_id`: the approximation numbers of the identity are `1`
-  below the rank of the space and `0` from it on.
-* `ContinuousLinearMap.singularValue_le_nnnorm_comp_orthogonal`: `aₙ(T) ≤ ‖T|_{Vᗮ}‖` for every
-  subspace `V` of rank at most `n`.
-* `ContinuousLinearMap.singularValue_eq_iInf_nnnorm_comp_orthogonal`: on a complete inner product
-  space, `aₙ(T)` is the infimum of `‖T|_{Vᗮ}‖` over subspaces `V` of rank at most `n`.
-* `ContinuousLinearMap.singularValue_eq_iInf_sSup_image_orthogonal_inter_unitClosedBall`: the same,
-  with `‖T|_{Vᗮ}‖` written as the supremum of `‖T x‖` over the closed unit ball of `Vᗮ`.
-* `ContinuousLinearMap.sq_singularValue_le_singularValue_adjoint_comp_self`: between Hilbert
-  spaces, `aₙ(T)² ≤ aₙ(T† T)`.
-* `ContinuousLinearMap.exists_linearIndependent_or_exists_rank_le`: on a complete inner product
-  space, `T` is `c`-coercive on the span of `n + 1` linearly independent vectors or
-  `c`-contractive on the orthogonal complement of a subspace of rank at most `n`.
-* `ContinuousLinearMap.singularValue_orthogonalProjectionOnto_comp_comp_subtypeL_le`: compressing a
-  map to subspaces of its source and target does not increase its approximation numbers.
-* `TauCeti.HasMinMaxLowerBound`: the converse min–max localization property of a pair of spaces.
-* `TauCeti.hasMinMaxLowerBound_iff_forall_isLUB`: a pair has this property exactly when, for every
-  `T` and `n`, `aₙ(T)` is the least upper bound of the coercivity constants of `T` on spans of
-  `n + 1` linearly independent vectors.
-* `TauCeti.HasMinMaxLowerBound.exists_rank_eq_coercive`: on a pair with the property, a strict
-  lower bound for the first `i` approximation numbers of `T` is a coercivity constant of `T` on a
-  subspace of rank `i`.
-* `TauCeti.HasMinMaxLowerBound.of_completeSpace`: a complete inner product space has the
+* {forward}`ContinuousLinearMap.le_singularValue_of_lt_rank`: a subspace of rank greater than $`n`
+  on which $`T` is $`c`-coercive forces $`c \le a_n(T)`.
+* {forward}`ContinuousLinearMap.le_singularValue_of_lt_rank_of_unit_norm`: the same, with the
+  coercivity bound checked on unit vectors.
+* {forward}`ContinuousLinearMap.le_singularValue_of_linearIndependent`: the same, for the span of
+  $`n + 1` linearly independent vectors.
+* {forward}`ContinuousLinearMap.singularValue_id`: the approximation numbers of the identity are
+  $`1` below the rank of the space and $`0` from it on.
+* {forward}`ContinuousLinearMap.singularValue_le_nnnorm_comp_orthogonal`:
+  $`a_n(T) \le \|T|_{V^\perp}\|` for every subspace $`V` of rank at most $`n`.
+* {forward}`ContinuousLinearMap.singularValue_eq_iInf_nnnorm_comp_orthogonal`: on a complete inner
+  product space, $`a_n(T)` is the infimum of $`\|T|_{V^\perp}\|` over subspaces $`V` of rank at most
+  $`n`.
+* {forward}`ContinuousLinearMap.singularValue_eq_iInf_sSup_image_orthogonal_inter_unitClosedBall`:
+  the same, with $`\|T|_{V^\perp}\|` written as the supremum of $`\|T x\|` over the closed unit ball
+  of $`V^\perp`.
+* {forward}`ContinuousLinearMap.sq_singularValue_le_singularValue_adjoint_comp_self`: between
+  Hilbert spaces, $`a_n(T)^2 \le a_n(T^\dagger T)`.
+* {forward}`ContinuousLinearMap.exists_linearIndependent_or_exists_rank_le`: on a complete inner
+  product space, $`T` is $`c`-coercive on the span of $`n + 1` linearly independent vectors or
+  $`c`-contractive on the orthogonal complement of a subspace of rank at most $`n`.
+* {forward}`ContinuousLinearMap.singularValue_orthogonalProjectionOnto_comp_comp_subtypeL_le`:
+  compressing a map to subspaces of its source and target does not increase its approximation
+  numbers.
+* {forward}`TauCeti.HasMinMaxLowerBound`: the converse min–max localization property of a pair of
+  spaces.
+* {forward}`TauCeti.hasMinMaxLowerBound_iff_forall_isLUB`: a pair has this property exactly when,
+  for every $`T` and $`n`, $`a_n(T)` is the least upper bound of the coercivity constants of $`T` on
+  spans of $`n + 1` linearly independent vectors.
+* {forward}`TauCeti.HasMinMaxLowerBound.exists_rank_eq_coercive`: on a pair with the property, a
+  strict lower bound for the first $`i` approximation numbers of $`T` is a coercivity constant of
+  $`T` on a subspace of rank $`i`.
+* {forward}`TauCeti.HasMinMaxLowerBound.of_completeSpace`: a complete inner product space has the
   converse min–max localization property towards every inner product space.
-* `TauCeti.HasMinMaxLowerBound.exists_singularValue_le_compression`: on a pair with the property,
-  the first `k` approximation numbers of `T` are those of a compression of `T` to
-  finite-dimensional subspaces, up to any `δ > 0`.
-* `TauCeti.HasMinMaxLowerBound.exists_singularValue_le_compression_endomorphism`: the same for an
-  endomorphism, compressed to a single finite-dimensional subspace.
+* {forward}`TauCeti.HasMinMaxLowerBound.exists_singularValue_le_compression`: on a pair with the
+  property, the first $`k` approximation numbers of $`T` are those of a compression of $`T` to
+  finite-dimensional subspaces, up to any $`\delta > 0`.
+* {forward}`TauCeti.HasMinMaxLowerBound.exists_singularValue_le_compression_endomorphism`: the same
+  for an endomorphism, compressed to a single finite-dimensional subspace.
 
 ## References
 
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge Studies in Advanced Mathematics 13,
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge Studies in Advanced Mathematics 13,
   Cambridge University Press (1987), Chapter 2.
-* I. C. Gohberg, M. G. Krein, *Introduction to the Theory of Linear Nonselfadjoint Operators*,
+* I. C. Gohberg, M. G. Krein, _Introduction to the Theory of Linear Nonselfadjoint Operators_,
   Translations of Mathematical Monographs 18, AMS (1969), Chapter II.
 -/
 
@@ -109,8 +118,8 @@ section Coercive
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Coercive-subspace lower bound.** If `V` has rank greater than `n` and `c ‖x‖ ≤ ‖T x‖` for
-every `x ∈ V`, then `c ≤ aₙ(T)`. -/
+/-- *Coercive-subspace lower bound.* If {lean}`V` has rank greater than {lean}`n` and
+$`c \|x\| \le \|T x\|` for every $`x \in V`, then $`c \le a_n(T)`. -/
 theorem le_singularValue_of_lt_rank (T : E →L[𝕜] F) {n : ℕ} {V : Submodule 𝕜 E}
     (hV : (n : Cardinal) < Module.rank 𝕜 V) {c : ℝ} (hc : ∀ x ∈ V, c * ‖x‖ ≤ ‖T x‖) :
     c ≤ T.singularValue n := by
@@ -131,8 +140,8 @@ theorem le_singularValue_of_lt_rank (T : E →L[𝕜] F) {n : ℕ} {V : Submodul
     _ = ‖(T - R) x‖ := by simp [hRx]
     _ ≤ ‖T - R‖ * ‖x‖ := (T - R).le_opNorm x
 
-/-- **Independent-family lower bound.** If `T` is `c`-coercive on the span of `n + 1` linearly
-independent vectors, then `c ≤ aₙ(T)`. -/
+/-- *Independent-family lower bound.* If {lean}`T` is {lean}`c`-coercive on the span of $`n + 1`
+linearly independent vectors, then $`c \le a_n(T)`. -/
 theorem le_singularValue_of_linearIndependent (T : E →L[𝕜] F) {n : ℕ} {v : Fin (n + 1) → E}
     (hv : LinearIndependent 𝕜 v) {c : ℝ}
     (hc : ∀ x ∈ Submodule.span 𝕜 (Set.range v), c * ‖x‖ ≤ ‖T x‖) :
@@ -142,8 +151,8 @@ theorem le_singularValue_of_linearIndependent (T : E →L[𝕜] F) {n : ℕ} {v 
   rw [← Module.finrank_eq_rank, finrank_span_eq_card hv, Fintype.card_fin]
   exact_mod_cast n.lt_succ_self
 
-/-- **Approximation numbers of the identity.** On a normed space of rank `r`, a possibly infinite
-cardinal, `aₙ(id) = 1` for `n < r` and `aₙ(id) = 0` for `r ≤ n`. -/
+/-- *Approximation numbers of the identity.* On a normed space of rank $`r`, a possibly infinite
+cardinal, $`a_n(id) = 1` for $`n < r` and $`a_n(id) = 0` for $`r \le n`. -/
 @[simp]
 theorem singularValue_id (n : ℕ) :
     (ContinuousLinearMap.id 𝕜 E).singularValue n =
@@ -155,8 +164,8 @@ theorem singularValue_id (n : ℕ) :
         (V := ⊤) (by rwa [rank_top]) (c := 1) (by simp)
   · exact singularValue_eq_zero_of_rank_domain_le _ (le_of_not_gt hn)
 
-/-- **Approximation numbers of a finite-dimensional identity.** `aₙ(id) = 1` below the dimension
-and `aₙ(id) = 0` at and above it. -/
+/-- *Approximation numbers of a finite-dimensional identity.* $`a_n(id) = 1` below the dimension
+and $`a_n(id) = 0` at and above it. -/
 theorem singularValue_id_of_finiteDimensional [FiniteDimensional 𝕜 E] (n : ℕ) :
     (ContinuousLinearMap.id 𝕜 E).singularValue n =
       if n < Module.finrank 𝕜 E then 1 else 0 := by
@@ -169,8 +178,8 @@ section UnitNorm
 variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Coercive-subspace lower bound on unit vectors.** If `V` has rank greater than `n` and
-`c ≤ ‖T x‖` for every unit vector `x ∈ V`, then `c ≤ aₙ(T)`. -/
+/-- *Coercive-subspace lower bound on unit vectors.* If {lean}`V` has rank greater than {lean}`n`
+and $`c \le \|T x\|` for every unit vector $`x \in V`, then $`c \le a_n(T)`. -/
 theorem le_singularValue_of_lt_rank_of_unit_norm (T : E →L[𝕜] F) {n : ℕ} {V : Submodule 𝕜 E}
     (hV : (n : Cardinal) < Module.rank 𝕜 V) {c : ℝ}
     (hc : ∀ x ∈ V, ‖x‖ = 1 → c ≤ ‖T x‖) :
@@ -208,8 +217,8 @@ theorem nnnorm_sub_comp_starProjection_le (T : E →L[𝕜] F) (V : Submodule �
       rw [← Submodule.starProjection_orthogonal_val]
       exact_mod_cast Vᗮ.norm_starProjection_apply_le x
 
-/-- **Orthogonal-tail upper bound.** For every subspace `V` of rank at most `n`, `aₙ(T)` is at
-most the operator norm of `T` restricted to `Vᗮ`. -/
+/-- *Orthogonal-tail upper bound.* For every subspace {lean}`V` of rank at most {lean}`n`, $`a_n(T)`
+is at most the operator norm of {lean}`T` restricted to {lean}`Vᗮ`. -/
 theorem singularValue_le_nnnorm_comp_orthogonal (T : E →L[𝕜] F) {n : ℕ} {V : Submodule 𝕜 E}
     (hV : Module.rank 𝕜 V ≤ n) : T.singularValue n ≤ ‖T ∘L Vᗮ.subtypeL‖₊ := by
   have : FiniteDimensional 𝕜 V :=
@@ -217,9 +226,9 @@ theorem singularValue_le_nnnorm_comp_orthogonal (T : E →L[𝕜] F) {n : ℕ} {
   exact (T.singularValue_le_nnnorm_sub (T.rank_comp_starProjection_le hV)).trans
     (T.nnnorm_sub_comp_starProjection_le V)
 
-/-- **Orthogonal-tail min–max formula.** On a complete inner product space, `aₙ(T)` is the
-infimum, over subspaces `V` of rank at most `n`, of the operator norm of `T` restricted
-to `Vᗮ`. -/
+/-- *Orthogonal-tail min–max formula.* On a complete inner product space, $`a_n(T)` is the
+infimum, over subspaces $`V` of rank at most {lean}`n`, of the operator norm of {lean}`T` restricted
+to $`V^\perp`. -/
 theorem singularValue_eq_iInf_nnnorm_comp_orthogonal [CompleteSpace E] (T : E →L[𝕜] F) (n : ℕ) :
     T.singularValue n =
       ⨅ V : {V : Submodule 𝕜 E // Module.rank 𝕜 V ≤ n}, ‖T ∘L V.valᗮ.subtypeL‖₊ := by
@@ -246,9 +255,9 @@ theorem singularValue_eq_iInf_nnnorm_comp_orthogonal [CompleteSpace E] (T : E �
     _ ≤ ‖T - R‖₊ * ‖x‖₊ := (T - R).le_opNNNorm x
 
 open Metric in
-/-- **Orthogonal-tail min–max formula, closed-unit-ball form.** On a complete inner product
-space, `aₙ(T)` is the infimum, over subspaces `V` of rank at most `n`, of the supremum of `‖T x‖`
-over the vectors `x ∈ Vᗮ` with `‖x‖ ≤ 1`. -/
+/-- *Orthogonal-tail min–max formula, closed-unit-ball form.* On a complete inner product space,
+$`a_n(T)` is the infimum, over subspaces $`V` of rank at most {lean}`n`, of the supremum of
+$`\|T x\|` over the vectors $`x \in V^\perp` with $`\|x\| \le 1`. -/
 theorem singularValue_eq_iInf_sSup_image_orthogonal_inter_unitClosedBall [CompleteSpace E]
     (T : E →L[𝕜] F) (n : ℕ) :
     T.singularValue n = ⨅ V : {V : Submodule 𝕜 E // Module.rank 𝕜 V ≤ n},
@@ -268,8 +277,8 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- **Approximation numbers of the Gram operator.** Between Hilbert spaces,
-`aₙ(T)² ≤ aₙ(T† T)`. -/
+/-- *Approximation numbers of the Gram operator.* Between Hilbert spaces,
+$`a_n(T)^2 \le a_n(T^\dagger T)`. -/
 theorem sq_singularValue_le_singularValue_adjoint_comp_self (T : E →L[𝕜] F) (n : ℕ) :
     T.singularValue n ^ 2 ≤ (T† ∘L T).singularValue n := by
   -- On `Vᗮ`, with `V` of rank at most `n`, the C⋆-identity gives
@@ -302,10 +311,11 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
 
 open Submodule
 
-/-- Let `T` be `c`-coercive on the span of a linearly independent family `v`, and let `L`
-represent the hermitian form `⟪T x, T y⟫ - c² ⟪x, y⟫`. A vector `y` orthogonal to every `L (v i)`,
-on which `T` is more than `c`-coercive, extends `v` to a linearly independent family on whose span
-`T` is still `c`-coercive. -/
+/-- Let {lean}`T` be {lean}`c`-coercive on the span of a linearly independent family {lean}`v`, and
+let {lean}`L` represent the hermitian form $`\langle T x, T y\rangle - c^2 \langle x, y\rangle`. A
+vector {lean}`y` orthogonal to every $`L(v(i))`, on which {lean}`T` is more than {lean}`c`-coercive,
+extends {lean}`v` to a linearly independent family on whose span {lean}`T` is still
+{lean}`c`-coercive. -/
 private theorem linearIndependent_snoc_of_mem_orthogonal (T : E →L[𝕜] F) {c : ℝ} (hc : 0 ≤ c)
     {L : E →ₗ[𝕜] E} (hL : ∀ x y, ⟪L x, y⟫_𝕜 = ⟪T x, T y⟫_𝕜 - ((c ^ 2 : ℝ) : 𝕜) * ⟪x, y⟫_𝕜)
     {k : ℕ} {v : Fin k → E} (hv : LinearIndependent 𝕜 v)
@@ -340,10 +350,11 @@ private theorem linearIndependent_snoc_of_mem_orthogonal (T : E →L[𝕜] F) {c
     nlinarith [mul_le_mul_of_nonneg_left hsq_y.le (sq_nonneg ‖a‖)]
   exact (pow_le_pow_iff_left₀ (by positivity) (norm_nonneg _) two_ne_zero).mp key
 
-/-- **Coercive subspace or contractive orthogonal tail.** Let `T : E →L[𝕜] F` be a bounded linear
-map on a complete inner product space, `n : ℕ` and `c ≥ 0`. Either `T` is `c`-coercive,
-`c ‖x‖ ≤ ‖T x‖`, on the span of `n + 1` linearly independent vectors, or there is a subspace
-`U` of rank at most `n` on whose orthogonal complement `‖T x‖ ≤ c ‖x‖`. -/
+/-- *Coercive subspace or contractive orthogonal tail.* Let {lean}`T : E →L[𝕜] F` be a bounded
+linear map on a complete inner product space, $`n : \mathbb{N}` and $`c \ge 0`. Either {lean}`T` is
+{lean}`c`-coercive, $`c \|x\| \le \|T x\|`, on the span of $`n + 1` linearly independent vectors, or
+there is a subspace $`U` of rank at most {lean}`n` on whose orthogonal complement
+$`\|T x\| \le c \|x\|`. -/
 theorem exists_linearIndependent_or_exists_rank_le [CompleteSpace E] (T : E →L[𝕜] F) (n : ℕ)
     {c : ℝ} (hc : 0 ≤ c) :
     (∃ v : Fin (n + 1) → E, LinearIndependent 𝕜 v ∧
@@ -393,8 +404,8 @@ section Compression
 variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
 
-/-- Compressing `T` to subspaces `V ≤ E` and `W ≤ F`, by the inclusion of `V` and the orthogonal
-projection onto `W`, does not increase its approximation numbers. -/
+/-- Compressing {lean}`T` to subspaces $`V \le E` and $`W \le F`, by the inclusion of {lean}`V` and
+the orthogonal projection onto {lean}`W`, does not increase its approximation numbers. -/
 theorem singularValue_orthogonalProjectionOnto_comp_comp_subtypeL_le (W : Submodule 𝕜 F)
     [W.HasOrthogonalProjection] (V : Submodule 𝕜 E) (T : E →L[𝕜] F) (n : ℕ) :
     (W.orthogonalProjectionOnto.comp (T.comp V.subtypeL)).singularValue n ≤ T.singularValue n :=
@@ -420,15 +431,15 @@ section HasMinMaxLowerBound
 variable (𝕜 E F : Type*) [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- A pair of spaces `E`, `F` has the **converse min–max localization property** when, for every
-bounded linear map `T : E →L[𝕜] F` and every `n`, each nonnegative strict lower bound
-`0 ≤ r < aₙ(T)` is improved by a uniform coercivity bound `s ‖x‖ ≤ ‖T x‖`, with `r < s`, on the
-span of some `n + 1` linearly independent vectors.
+/-- A pair of spaces {lean}`E`, {lean}`F` has the *converse min–max localization property* when, for
+every bounded linear map $`T \colon E \to F` over $`\Bbbk` and every $`n`, each nonnegative strict
+lower bound $`0 \le r < a_n(T)` is improved by a uniform coercivity bound $`s \|x\| \le \|T x\|`,
+with $`r < s`, on the span of some $`n + 1` linearly independent vectors.
 
 Together with the coercive-subspace bound
-`ContinuousLinearMap.le_singularValue_of_linearIndependent` this says that `aₙ(T)` is the supremum
-of the coercivity constants of `T` on `(n + 1)`-dimensional subspaces
-(`HasMinMaxLowerBound.isLUB_singularValue`). -/
+{name}`ContinuousLinearMap.le_singularValue_of_linearIndependent` this says that $`a_n(T)` is the
+supremum of the coercivity constants of $`T` on $`(n + 1)`-dimensional subspaces
+({forward}`HasMinMaxLowerBound.isLUB_singularValue`). -/
 def HasMinMaxLowerBound : Prop :=
   ∀ (T : E →L[𝕜] F) (n : ℕ) {r : ℝ}, 0 ≤ r → r < T.singularValue n →
     ∃ s : ℝ, r < s ∧ ∃ v : Fin (n + 1) → E, LinearIndependent 𝕜 v ∧
@@ -436,16 +447,17 @@ def HasMinMaxLowerBound : Prop :=
 
 variable {𝕜 E F}
 
-/-- Unfolding `HasMinMaxLowerBound`. -/
+/-- Unfolding {name}`HasMinMaxLowerBound`. -/
 theorem hasMinMaxLowerBound_iff : HasMinMaxLowerBound 𝕜 E F ↔
     ∀ (T : E →L[𝕜] F) (n : ℕ) {r : ℝ}, 0 ≤ r → r < T.singularValue n →
       ∃ s : ℝ, r < s ∧ ∃ v : Fin (n + 1) → E, LinearIndependent 𝕜 v ∧
         ∀ x ∈ Submodule.span 𝕜 (Set.range v), s * ‖x‖ ≤ ‖T x‖ :=
   Iff.rfl
 
-/-- **Coercive subspaces of a prescribed rank.** On a pair with the converse min–max localization
-property, if `0 ≤ t` lies strictly below the first `i` approximation numbers of `T`, then `T` is
-`t`-coercive on a subspace of rank `i`. The source may be seminormed. -/
+/-- *Coercive subspaces of a prescribed rank.* On a pair with the converse min–max localization
+property, if $`0 \le t` lies strictly below the first {lean}`i` approximation numbers of {lean}`T`,
+then {lean}`T` is {lean}`t`-coercive on a subspace of rank {lean}`i`. The source may be seminormed.
+-/
 theorem HasMinMaxLowerBound.exists_rank_eq_coercive (h : HasMinMaxLowerBound 𝕜 E F)
     (T : E →L[𝕜] F) {i : ℕ} {t : ℝ} (ht : 0 ≤ t) (hi : ∀ k < i, t < T.singularValue k) :
     ∃ V : Submodule 𝕜 E, Module.rank 𝕜 V = i ∧ ∀ x ∈ V, t * ‖x‖ ≤ ‖T x‖ := by
@@ -462,9 +474,9 @@ end HasMinMaxLowerBound
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The set of coercivity constants of `T` on spans of `n + 1` linearly independent vectors is
-bounded above by `aₙ(T)`, and `aₙ(T)` is its least upper bound exactly on pairs with the converse
-min–max localization property. -/
+/-- The set of coercivity constants of $`T` on spans of $`n + 1` linearly independent vectors is
+bounded above by $`a_n(T)`, and $`a_n(T)` is its least upper bound exactly on pairs with the
+converse min–max localization property. -/
 theorem hasMinMaxLowerBound_iff_forall_isLUB :
     HasMinMaxLowerBound 𝕜 E F ↔ ∀ (T : E →L[𝕜] F) (n : ℕ),
       IsLUB {s : ℝ≥0 | ∃ v : Fin (n + 1) → E, LinearIndependent 𝕜 v ∧
@@ -483,9 +495,9 @@ theorem hasMinMaxLowerBound_iff_forall_isLUB :
     obtain ⟨s, ⟨v, hv, hs⟩, hrs⟩ := (lt_isLUB_iff (h T n)).mp (by exact_mod_cast hr)
     exact ⟨s, by exact_mod_cast hrs, v, hv, hs⟩
 
-/-- **Finite-restriction supremum.** On a pair with the converse min–max localization property,
-`aₙ(T)` is the least upper bound of the coercivity constants of `T` on spans of `n + 1` linearly
-independent vectors. -/
+/-- *Finite-restriction supremum.* On a pair with the converse min–max localization property,
+$`a_n(T)` is the least upper bound of the coercivity constants of {lean}`T` on spans of $`n + 1`
+linearly independent vectors. -/
 theorem HasMinMaxLowerBound.isLUB_singularValue (h : HasMinMaxLowerBound 𝕜 E F)
     (T : E →L[𝕜] F) (n : ℕ) :
     IsLUB {s : ℝ≥0 | ∃ v : Fin (n + 1) → E, LinearIndependent 𝕜 v ∧
@@ -497,11 +509,11 @@ section CompleteSpace
 variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [SeminormedAddCommGroup F] [InnerProductSpace 𝕜 F]
 
-/-- **Converse min–max localization.** If `E` is a complete inner product space, then for every
-bounded `T : E →L[𝕜] F` into an inner product space and every `0 ≤ r < aₙ(T)`, the map `T` is
-`s`-coercive with `r < s` on the span of `n + 1` linearly independent vectors. Thus `aₙ(T)` is the
-supremum of the coercivity constants of `T` on `(n + 1)`-dimensional subspaces
-(`TauCeti.HasMinMaxLowerBound.isLUB_singularValue`). -/
+/-- *Converse min–max localization.* If {lean}`E` is a complete inner product space, then for every
+bounded {lean}`T : E →L[𝕜] F` into an inner product space and every $`0 \le r < a_n(T)`, the map
+{lean}`T` is $`s`-coercive with $`r < s` on the span of $`n + 1` linearly independent vectors. Thus
+$`a_n(T)` is the supremum of the coercivity constants of {lean}`T` on $`(n + 1)`-dimensional
+subspaces ({name}`TauCeti.HasMinMaxLowerBound.isLUB_singularValue`). -/
 theorem HasMinMaxLowerBound.of_completeSpace [CompleteSpace E] : HasMinMaxLowerBound 𝕜 E F := by
   refine hasMinMaxLowerBound_iff.mpr fun T n r hr0 hr ↦ ?_
   -- For `c` strictly between `r` and `aₙ(T)`, a contractive orthogonal tail would give
@@ -524,10 +536,10 @@ section Compression
 variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
 
-/-- **Finite-dimensional compressions.** On a pair with the converse min–max localization
-property, for every `k` and `δ > 0` there is a finite-dimensional subspace `V` such that the
-compression `V → T(V)` of `T`, followed by the orthogonal projection onto `T(V)`, lowers none of
-the first `k` approximation numbers of `T` by more than `δ`. -/
+/-- *Finite-dimensional compressions.* On a pair with the converse min–max localization property,
+for every {lean}`k` and $`\delta > 0` there is a finite-dimensional subspace $`V` such that the
+compression $`V \to T(V)` of {lean}`T`, followed by the orthogonal projection onto $`T(V)`, lowers
+none of the first {lean}`k` approximation numbers of {lean}`T` by more than {lean}`δ`. -/
 theorem HasMinMaxLowerBound.exists_singularValue_le_compression (h : HasMinMaxLowerBound 𝕜 E F)
     (T : E →L[𝕜] F) (k : ℕ) {δ : ℝ} (hδ : 0 < δ) :
     ∃ (V : Submodule 𝕜 E) (_ : FiniteDimensional 𝕜 V), ∀ n < k,
@@ -571,12 +583,13 @@ theorem HasMinMaxLowerBound.exists_singularValue_le_compression (h : HasMinMaxLo
     exact hvs x hx'
   · exact (le_of_not_gt hδn).trans (le_add_of_nonneg_left (NNReal.coe_nonneg _))
 
-/-- **Finite-dimensional compressions of endomorphisms.** On a space with the converse min–max
-localization property towards itself, for every `k` and `δ > 0` there is a finite-dimensional
-subspace `U` such that the compression `P_U T|_U : U → U` of an endomorphism `T` lowers none of the
-first `k` approximation numbers of `T` by more than `δ`. Unlike
-`TauCeti.HasMinMaxLowerBound.exists_singularValue_le_compression`, the same subspace is used for
-the source and the target, so that the compression of a positive operator is positive. -/
+/-- *Finite-dimensional compressions of endomorphisms.* On a space with the converse min–max
+localization property towards itself, for every {lean}`k` and $`\delta > 0` there is a
+finite-dimensional subspace $`U` such that the compression $`P_U T|_U : U \to U` of an endomorphism
+{lean}`T` lowers none of the first {lean}`k` approximation numbers of {lean}`T` by more than
+{lean}`δ`. Unlike {name}`TauCeti.HasMinMaxLowerBound.exists_singularValue_le_compression`, the same
+subspace is used for the source and the target, so that the compression of a positive operator is
+positive. -/
 theorem HasMinMaxLowerBound.exists_singularValue_le_compression_endomorphism
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] (h : HasMinMaxLowerBound 𝕜 E E)
     (T : E →L[𝕜] E) (k : ℕ) {δ : ℝ} (hδ : 0 < δ) :

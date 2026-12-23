@@ -7,36 +7,41 @@ module
 
 public import TauCeti.Analysis.OperatorIdeal.Family
 public import TauCeti.Analysis.OperatorIdeal.Carrier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normed ideals of an operator-ideal family
 
-An operator-ideal family `Φ` restricts, on each Hilbert-space pair `E`, `F`, to the operator gauge
-`Φ.operatorGauge E F`. Its finite-gauge submodule is the operator ideal of the family, which is
-stable under composition with bounded operators on either side, and its carrier is the normed
-space of operators of finite gauge.
+An operator-ideal family $`\Phi` restricts, on each Hilbert-space pair $`E`, $`F`, to the operator
+gauge $`\operatorname{operatorGauge}_\Phi(E, F)`. Its finite-gauge submodule is the operator ideal
+of the family, which is stable under composition with bounded operators on either side, and its
+carrier is the normed space of operators of finite gauge.
 
-A family is complete (`OperatorIdealFamily.IsComplete`) when all of its carriers are Banach spaces.
-This holds as soon as every gauge is lower semicontinuous for the operator-norm topology.
+A family is complete
+({forward (full := TauCeti.OperatorIdealFamily.IsComplete)}`OperatorIdealFamily.IsComplete`) when
+all of its carriers are Banach spaces. This holds as soon as every gauge is lower semicontinuous for
+the operator-norm topology.
 
 ## Main declarations
 
-* `TauCeti.OperatorIdealFamily.operatorGauge`: the operator gauge of a family on a Hilbert-space
-  pair.
-* `TauCeti.OperatorIdealFamily.comp_left_mem_finiteSubmodule`,
-  `TauCeti.OperatorIdealFamily.comp_right_mem_finiteSubmodule`: the ideal is stable under
+* {forward}`TauCeti.OperatorIdealFamily.operatorGauge`: the operator gauge of a family on a
+  Hilbert-space pair.
+* {forward}`TauCeti.OperatorIdealFamily.comp_left_mem_finiteSubmodule`,
+  {forward}`TauCeti.OperatorIdealFamily.comp_right_mem_finiteSubmodule`: the ideal is stable under
   composition.
-* `TauCeti.OperatorIdealFamily.mul_left_mem_finiteSubmodule`,
-  `TauCeti.OperatorIdealFamily.mul_right_mem_finiteSubmodule`: on a single Hilbert space, the
-  ideal is a two-sided ideal of the bounded operators.
-* `TauCeti.OperatorIdealFamily.IsComplete`: every carrier of the family is complete.
-* `TauCeti.OperatorIdealFamily.isComplete_of_lowerSemicontinuous`: a family with lower
+* {forward}`TauCeti.OperatorIdealFamily.mul_left_mem_finiteSubmodule`,
+  {forward}`TauCeti.OperatorIdealFamily.mul_right_mem_finiteSubmodule`: on a single Hilbert space,
+  the ideal is a two-sided ideal of the bounded operators.
+* {forward}`TauCeti.OperatorIdealFamily.IsComplete`: every carrier of the family is complete.
+* {forward}`TauCeti.OperatorIdealFamily.isComplete_of_lowerSemicontinuous`: a family with lower
   semicontinuous gauges is complete.
 
 ## References
 
-* B. Simon, *Trace Ideals and Their Applications*, second edition, AMS, 2005, Chapter 2.
-* I. C. Gohberg, M. G. Krein, *Introduction to the Theory of Linear Nonselfadjoint Operators*,
+* B. Simon, _Trace Ideals and Their Applications_, second edition, AMS, 2005, Chapter 2.
+* I. C. Gohberg, M. G. Krein, _Introduction to the Theory of Linear Nonselfadjoint Operators_,
   AMS, 1969, Chapter III.
 -/
 

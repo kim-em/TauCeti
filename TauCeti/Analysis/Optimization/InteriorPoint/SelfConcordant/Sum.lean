@@ -9,31 +9,36 @@ public import TauCeti.Analysis.Optimization.InteriorPoint.SelfConcordant.Basic
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.MeanInequalitiesPow
 import Mathlib.Order.CompleteLattice.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weighted sums of self-concordant functions
 
-If `f i` is self-concordant on `U i` and `1 ≤ α i` for every `i` in a finite set `s`, then
-`x ↦ ∑ i ∈ s, α i * f i x` is self-concordant on `⋂ i ∈ s, U i`. For `s = ∅` the sum is the zero
-function on the whole space.
+If $`f(i)` is self-concordant on $`U(i)` and $`1 \le \alpha i` for every $`i` in a finite set $`s`,
+then $`x \mapsto \sum_{i \in s} \alpha(i) \cdot f(i, x)` is self-concordant on
+$`\bigcap i \in s, U i`. For $`s = \emptyset` the sum is the zero function on the whole space.
 
 The proof combines two closure rules. For a sum the second derivatives add, and
-`a ^ (3 / 2) + b ^ (3 / 2) ≤ (a + b) ^ (3 / 2)` for `a, b ≥ 0` (`Real.add_rpow_le_rpow_add`).
-For a multiple `c * f` with `1 ≤ c` the third derivative is multiplied by `c ≤ c ^ (3 / 2)`.
-The weight bound is needed: `(-log) / 4` is not self-concordant on `(0, ∞)`.
+$`a^{3 / 2} + b^{3 / 2} \le (a + b)^{3 / 2}` for $`a, b \ge 0` ({name}`Real.add_rpow_le_rpow_add`).
+For a multiple $`c \cdot f` with $`1 \le c` the third derivative is multiplied by
+$`c \le c^{3 / 2}`. The weight bound is needed: $`(-\log) / 4` is not self-concordant on
+$`(0, \infty)`.
 
 ## Main results
 
-* `TauCeti.SelfConcordantOn.add`: `f + g` is self-concordant on `U ∩ V`.
-* `TauCeti.SelfConcordantOn.const_mul`: `c * f` is self-concordant on `U` for `1 ≤ c`.
-* `TauCeti.SelfConcordantOn.sum`: a weighted sum with weights at least `1` is self-concordant on
-  the intersection of the domains.
+* {forward}`TauCeti.SelfConcordantOn.add`: $`f + g` is self-concordant on $`U \cap V`.
+* {forward}`TauCeti.SelfConcordantOn.const_mul`: $`c \cdot f` is self-concordant on $`U` for
+  $`1 \le c`.
+* {forward}`TauCeti.SelfConcordantOn.sum`: a weighted sum with weights at least $`1` is
+  self-concordant on the intersection of the domains.
 
 ## References
 
-* S. Boyd and L. Vandenberghe, *Convex Optimization*, Cambridge University Press, 2004, §9.6.2,
+* S. Boyd and L. Vandenberghe, _Convex Optimization_, Cambridge University Press, 2004, §9.6.2,
   p. 499.
-* A. Nemirovski, *Interior Point Polynomial Time Methods in Convex Programming*, lecture notes,
+* A. Nemirovski, _Interior Point Polynomial Time Methods in Convex Programming_, lecture notes,
   1996, Proposition 2.1.1 (ii), p. 19.
 -/
 
@@ -47,8 +52,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace SelfConcordantOn
 
-/-- The sum of a function that is self-concordant on `U` and a function that is self-concordant
-on `V` is self-concordant on `U ∩ V`. -/
+/-- The sum of a function that is self-concordant on {lean}`U` and a function that is
+self-concordant on {lean}`V` is self-concordant on $`U \cap V`. -/
 theorem add {f g : E → ℝ} {U V : Set E} (hf : SelfConcordantOn f U)
     (hg : SelfConcordantOn g V) : SelfConcordantOn (fun x ↦ f x + g x) (U ∩ V) where
   isOpen := hf.isOpen.inter hg.isOpen
@@ -68,8 +73,8 @@ theorem add {f g : E → ℝ} {U V : Set E} (hf : SelfConcordantOn f U)
       Real.add_rpow_le_rpow_add (hf.iteratedFDeriv_two_self_nonneg hx.1 v)
         (hg.iteratedFDeriv_two_self_nonneg hx.2 v) (by norm_num)]
 
-/-- A multiple `c * f` of a self-concordant function `f` with `1 ≤ c` is self-concordant on the
-same set. -/
+/-- A multiple $`c \cdot f` of a self-concordant function {lean}`f` with $`1 \le c` is
+self-concordant on the same set. -/
 theorem const_mul {f : E → ℝ} {U : Set E} (hf : SelfConcordantOn f U) {c : ℝ} (hc : 1 ≤ c) :
     SelfConcordantOn (fun x ↦ c * f x) U where
   isOpen := hf.isOpen
@@ -91,8 +96,9 @@ theorem const_mul {f : E → ℝ} {U : Set E} (hf : SelfConcordantOn f U) {c : �
             (mul_nonneg zero_le_two (Real.rpow_nonneg hB _))
       _ = _ := by ring
 
-/-- **Weighted sums.** If `f i` is self-concordant on `U i` and `1 ≤ α i` for every `i ∈ s`, then
-`x ↦ ∑ i ∈ s, α i * f i x` is self-concordant on `⋂ i ∈ s, U i`. -/
+/-- *Weighted sums.* If $`f(i)` is self-concordant on $`U(i)` and $`1 \le \alpha i` for every
+$`i \in s`, then $`x \mapsto \sum_{i \in s} \alpha(i) \cdot f(i, x)` is self-concordant on
+{lean}`⋂ i ∈ s, U i`. -/
 theorem sum {κ : Type*} (s : Finset κ) {f : κ → E → ℝ} {U : κ → Set E} {α : κ → ℝ}
     (hf : ∀ i ∈ s, SelfConcordantOn (f i) (U i)) (hα : ∀ i ∈ s, 1 ≤ α i) :
     SelfConcordantOn (fun x ↦ ∑ i ∈ s, α i * f i x) (⋂ i ∈ s, U i) := by

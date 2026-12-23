@@ -10,53 +10,63 @@ public import TauCeti.Analysis.OrthogonalPolynomials.System
 public import TauCeti.LinearAlgebra.Matrix.Hankel
 import TauCeti.LinearAlgebra.Matrix.CornerMinor
 import TauCeti.MeasureTheory.Function.PolynomialMemLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hankel determinants of the moments and the monic orthogonal polynomials
 
-For a measure `μ` on `ℝ` with finite moments `μₖ = ∫ xᵏ dμ` (Mathlib's
-`ProbabilityTheory.moment id k μ`), the Hankel matrix `(μ_{i+j})_{i,j<n}` is the Gram matrix of the
-pairing `⟨p, q⟩ = ∫ p q dμ` on the monomials `1, x, …, xⁿ⁻¹`. Replacing the monomials by the monic
-orthogonal polynomials `monic μ k`, which leaves the determinant unchanged, makes it diagonal, so
-the Hankel determinant `Δₙ = det (μ_{i+j})_{i,j<n}` is the product `h₀ h₁ ⋯ h_{n-1}` of the
-squared norms `h_k = ⟨monic μ k, monic μ k⟩` (DLMF 18.2.27). Hence `Δₙ > 0` exactly when the
-support of `μ` has at least `n` points, and `h_n = Δ_{n+1} / Δ_n`.
+For a measure $`\mu` on $`\mathbb{R}` with finite moments $`\mu_k = \int x^k \, d\mu` (Mathlib's
+{forward_lean}`ProbabilityTheory.moment id k μ`), the Hankel matrix $`(\mu_{i+j})_{i,j<n}` is the
+Gram matrix of the pairing $`\langle p, q\rangle = \int p q \, d\mu` on the monomials
+$`1, x, \ldots, x^{n-1}`. Replacing the monomials by the monic orthogonal polynomials
+{forward_lean (ns := TauCeti.OrthogonalPolynomials)}`monic μ k`, which leaves the determinant
+unchanged, makes it diagonal, so the Hankel determinant $`\Delta_n = \det (\mu_{i+j})_{i,j<n}` is
+the product $`h_0 h_1 \cdots h_{n-1}` of the squared norms
+$`h_k = \langle\operatorname{monic}(\mu, k), \operatorname{monic}(\mu, k)\rangle` (DLMF 18.2.27).
+Hence $`\Delta_n > 0` exactly when the support of $`\mu` has at least $`n` points, and
+$`h_n = \Delta_{n+1} / \Delta_n`.
 
-Replacing the last column of the bordered moment matrix, whose rows are `(μ_i, …, μ_{i+n})` for
-`i < n` and whose last row is `(1, x, …, xⁿ)`, by the combination with the coefficients of
-`monic μ n`, gives the determinant formula `Δₙ · p_n(x) = det (…)` (DLMF 18.2.29).
+Replacing the last column of the bordered moment matrix, whose rows are
+$`(\mu_i, \ldots, \mu_{i+n})` for $`i < n` and whose last row is $`(1, x, \ldots, x^n)`, by the
+combination with the coefficients of
+{forward_lean (ns := TauCeti.OrthogonalPolynomials)}`monic μ n`, gives the determinant formula
+$`\Delta_n \cdot p_n(x) = \det (\ldots)` (DLMF 18.2.29).
 
 ## Main results
 
-* `TauCeti.OrthogonalPolynomials.pairing_eq_rieszFunctional_moment`: with finite moments, the
-  pairing `⟨p, q⟩` is the Riesz functional of the moments applied to `p * q`.
-* `TauCeti.OrthogonalPolynomials.hankelDet_moment_eq_prod`: `Δₙ = ∏_{k<n} h_k`, for every measure
-  with finite moments.
-* `TauCeti.OrthogonalPolynomials.hankelDet_moment_pos_iff`: with finite moments, `Δₙ > 0` iff the
-  support of `μ` has at least `n` points.
-* `TauCeti.OrthogonalPolynomials.hankelDet_pos`: the Hankel determinants of an orthogonality
-  measure are positive.
-* `TauCeti.OrthogonalPolynomials.normSq_monic_eq`: `h_n = Δ_{n+1} / Δ_n`, for every measure with
-  finite moments; when `Δ_n = 0` both sides vanish.
-* `TauCeti.OrthogonalPolynomials.det_moment_eq_hankelDet_mul_eval_monic`: with finite moments, the
-  bordered moment determinant is `Δₙ · p_n(x)`.
-* `TauCeti.OrthogonalPolynomials.eval_monic_eq_det`: for an orthogonality measure,
-  `p_{n+1}(x)` is the bordered moment determinant divided by `Δ_{n+1}`.
+* {forward}`TauCeti.OrthogonalPolynomials.pairing_eq_rieszFunctional_moment`: with finite moments,
+  the pairing $`\langle p, q\rangle` is the Riesz functional of the moments applied to $`p \cdot q`.
+* {forward}`TauCeti.OrthogonalPolynomials.hankelDet_moment_eq_prod`: $`\Delta_n = \prod_{k<n} h_k`,
+  for every measure with finite moments.
+* {forward}`TauCeti.OrthogonalPolynomials.hankelDet_moment_pos_iff`: with finite moments,
+  $`\Delta_n > 0` iff the support of $`\mu` has at least $`n` points.
+* {forward}`TauCeti.OrthogonalPolynomials.hankelDet_pos`: the Hankel determinants of an
+  orthogonality measure are positive.
+* {forward}`TauCeti.OrthogonalPolynomials.normSq_monic_eq`: $`h_n = \Delta_{n+1} / \Delta_n`, for
+  every measure with finite moments; when $`\Delta_n = 0` both sides vanish.
+* {forward}`TauCeti.OrthogonalPolynomials.det_moment_eq_hankelDet_mul_eval_monic`: with finite
+  moments, the bordered moment determinant is $`\Delta_n \cdot p_n(x)`.
+* {forward}`TauCeti.OrthogonalPolynomials.eval_monic_eq_det`: for an orthogonality measure,
+  $`p_{n+1}(x)` is the bordered moment determinant divided by $`\Delta_{n+1}`.
 
-The determinant formula is adapted from B. Braams, `lean-DLMF`,
-<https://github.com/bjbraams/lean-DLMF>, file `DLMF/OrthogonalPolynomials/GeneralIdentities.lean`
-(`monic_moment_determinant`, `hankelDeterminant_succ_eq_squaredNorm_mul`).
+The determinant formula is adapted from B. Braams,
+[lean-DLMF](https://github.com/bjbraams/lean-DLMF), {url}`https://github.com/bjbraams/lean-DLMF`,
+file DLMF/OrthogonalPolynomials/GeneralIdentities.lean (the source's determinant lemma for monic
+moments, the source's lemma that the Hankel determinant of size n+1 is the squared norm times the
+one of size n).
 
 ## References
 
-* T. S. Chihara, *An Introduction to Orthogonal Polynomials*, Gordon and Breach, 1978, Ch. I,
+* T. S. Chihara, _An Introduction to Orthogonal Polynomials_, Gordon and Breach, 1978, Ch. I,
   (3.4), p. 12, and Theorem 3.4, p. 15.
-* W. Gautschi, *Orthogonal Polynomials: Computation and Approximation*, Oxford University Press,
+* W. Gautschi, _Orthogonal Polynomials: Computation and Approximation_, Oxford University Press,
   2004, Theorem 1.2, p. 2.
-* M. E. H. Ismail, *Classical and Quantum Orthogonal Polynomials in One Variable*, Cambridge
+* M. E. H. Ismail, _Classical and Quantum Orthogonal Polynomials in One Variable_, Cambridge
   University Press, 2005, (2.1.6), p. 17.
-* K. Schmüdgen, *The Moment Problem*, Springer GTM 277, 2017, Proposition 3.11, p. 65.
-* *NIST Digital Library of Mathematical Functions*, §18.2(ii), 18.2.27 and 18.2.29.
+* K. Schmüdgen, _The Moment Problem_, Springer GTM 277, 2017, Proposition 3.11, p. 65.
+* _NIST Digital Library of Mathematical Functions_, §18.2(ii), 18.2.27 and 18.2.29.
 -/
 
 public section
@@ -72,8 +82,8 @@ section FiniteMoments
 variable (hint : ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ)
 include hint
 
-/-- With finite moments, the pairing `⟨p, q⟩ = ∫ p q dμ` is the Riesz functional of the moment
-sequence `μₖ = ∫ xᵏ dμ` applied to `p * q`. -/
+/-- With finite moments, the pairing $`\langle p, q\rangle = \int p q \, d\mu` is the Riesz
+functional of the moment sequence $`\mu_k = \int x^k \, d\mu` applied to $`p \cdot q`. -/
 theorem pairing_eq_rieszFunctional_moment (p q : ℝ[X]) :
     pairing μ p q = rieszFunctional (moment id · μ) (p * q) := by
   have h := integral_eval_eq_sum_support (μ := μ) (g := id) (q := p * q) fun k _ => hint k
@@ -81,9 +91,9 @@ theorem pairing_eq_rieszFunctional_moment (p q : ℝ[X]) :
   rw [pairing_def, h, rieszFunctional_apply, Polynomial.sum_def]
   simp [moment_def]
 
-/-- **The Hankel determinants as products of squared norms** (DLMF 18.2.27). For a measure with
-finite moments, the Hankel determinant `Δₙ = det (μ_{i+j})_{i,j<n}` of its moments is the product
-`h₀ h₁ ⋯ h_{n-1}` of the squared norms of the monic orthogonal polynomials. -/
+/-- *The Hankel determinants as products of squared norms* (DLMF 18.2.27). For a measure with finite
+moments, the Hankel determinant $`\Delta_n = \det (\mu_{i+j})_{i,j<n}` of its moments is the product
+$`h_0 h_1 \cdots h_{n-1}` of the squared norms of the monic orthogonal polynomials. -/
 theorem hankelDet_moment_eq_prod (n : ℕ) :
     hankelDet (moment id · μ) n = ∏ k ∈ Finset.range n, normSq μ (monic μ) k := by
   have h := det_apply_mul_eq_hankelDet_of_monic (L := rieszFunctional (moment id · μ))
@@ -97,8 +107,8 @@ theorem hankelDet_moment_eq_prod (n : ℕ) :
     diagonal_apply]
   by_cases hij : i = j <;> simp [hij, Fin.val_inj]
 
-/-- **Positivity of the Hankel determinants.** For a measure with finite moments, `Δₙ > 0` iff the
-support of `μ` has at least `n` points. -/
+/-- *Positivity of the Hankel determinants.* For a measure with finite moments, $`\Delta_n > 0` iff
+the support of {lean}`μ` has at least {lean}`n` points. -/
 theorem hankelDet_moment_pos_iff {n : ℕ} :
     0 < hankelDet (moment id · μ) n ↔ (n : ℕ∞) ≤ μ.support.encard := by
   rw [hankelDet_moment_eq_prod hint]
@@ -112,9 +122,9 @@ theorem hankelDet_moment_pos_iff {n : ℕ} :
   exact (normSq_def μ (monic μ) K).trans <| pairing_eq_zero_of_forall_mem_support
     (fun _ hx => eval_monic_eq_zero_of_mem_support hint hK.symm hx) _
 
-/-- **The squared norms as quotients of Hankel determinants.** For a measure with finite moments,
-`h_n = Δ_{n+1} / Δ_n`. When `Δ_n = 0`, that is when the support has fewer than `n` points, both
-sides are `0`. -/
+/-- *The squared norms as quotients of Hankel determinants.* For a measure with finite moments,
+$`h_n = \Delta_{n+1} / \Delta_n`. When $`\Delta_n = 0`, that is when the support has fewer than
+{lean}`n` points, both sides are $`0`. -/
 theorem normSq_monic_eq (n : ℕ) :
     normSq μ (monic μ) n =
       hankelDet (moment id · μ) (n + 1) / hankelDet (moment id · μ) n := by
@@ -125,9 +135,10 @@ theorem normSq_monic_eq (n : ℕ) :
     exact normSq_monic_eq_zero_of_le hint hk0 (Finset.mem_range.1 hk).le
   · rw [mul_div_cancel_left₀ _ h0]
 
-/-- **The determinant formula for the monic orthogonal polynomials** (DLMF 18.2.29), in product
-form. For a measure with finite moments, the determinant of the bordered moment matrix, with rows
-`(μ_i, …, μ_{i+n})` for `i < n` and last row `(1, x, …, xⁿ)`, is `Δₙ · p_n(x)`. -/
+/-- *The determinant formula for the monic orthogonal polynomials* (DLMF 18.2.29), in product form.
+For a measure with finite moments, the determinant of the bordered moment matrix, with rows
+$`(\mu_i, \ldots, \mu_{i+n})` for $`i < n` and last row $`(1, x, \ldots, x^n)`, is
+$`\Delta_n \cdot p_n(x)`. -/
 theorem det_moment_eq_hankelDet_mul_eval_monic (n : ℕ) (x : ℝ) :
     (Matrix.of fun i j : Fin (n + 1) =>
       if (i : ℕ) = n then x ^ (j : ℕ) else moment id (i + j) μ).det =
@@ -172,9 +183,10 @@ theorem hankelDet_pos (hμ : IsOrthogonalityMeasure μ) (n : ℕ) :
     0 < hankelDet (moment id · μ) n :=
   (hankelDet_moment_pos_iff hμ.integrable_pow).2 (hμ.natCast_le_encard_support n)
 
-/-- **The determinant formula for the monic orthogonal polynomials** (DLMF 18.2.29). For an
-orthogonality measure, `p_{n+1}(x)` is the determinant of the bordered moment matrix, with rows
-`(μ_i, …, μ_{i+n+1})` for `i ≤ n` and last row `(1, x, …, x^{n+1})`, divided by `Δ_{n+1}`. -/
+/-- *The determinant formula for the monic orthogonal polynomials* (DLMF 18.2.29). For an
+orthogonality measure, $`p_{n+1}(x)` is the determinant of the bordered moment matrix, with rows
+$`(\mu_i, \ldots, \mu_{i+n+1})` for $`i \le n` and last row $`(1, x, \ldots, x^{n+1})`, divided by
+$`\Delta_{n+1}`. -/
 theorem eval_monic_eq_det (hμ : IsOrthogonalityMeasure μ) (n : ℕ) (x : ℝ) :
     (monic μ (n + 1)).eval x = (Matrix.of fun i j : Fin (n + 2) =>
       if (i : ℕ) = n + 1 then x ^ (j : ℕ) else moment id (i + j) μ).det /

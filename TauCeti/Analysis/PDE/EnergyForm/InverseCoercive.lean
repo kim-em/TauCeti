@@ -8,58 +8,66 @@ module
 public import TauCeti.Analysis.PDE.Ellipticity.InverseCoercive
 public import TauCeti.Analysis.PDE.EnergyForm.Sobolev
 import TauCeti.Analysis.PDE.EnergyForm.Garding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Normalizing inverse-coercive coefficients in the `H¹` energy form
+# Normalizing inverse-coercive coefficients in the $`H^1` energy form
 
-Let `a` be a measurable coefficient field which is uniformly elliptic on `Ω` in the
-almost-everywhere inverse-coercive sense (`TauCeti.PDE.IsUniformlyEllipticAE`) with constants
-`λ, Λ`. Dividing `a`, together with a drift `b` and a mass coefficient `c`, by `λ` multiplies the
-energy form `a(u, v)` on `H¹(Ω)` by `λ⁻¹` and normalizes the ellipticity constants to
-`(1, Λ / λ)`; changing the principal part on a null set gives a field satisfying the pointwise
-operator-bound predicate `TauCeti.PDE.UniformlyEllipticOn` everywhere on `Ω`, without changing the
-energy form. This lets estimates proved for the operator-bound
-predicate be applied to inverse-coercive coefficients, with constants depending only on `Λ / λ`.
+Let $`a` be a measurable coefficient field which is uniformly elliptic on $`\Omega` in the
+almost-everywhere inverse-coercive sense ({name}`TauCeti.PDE.IsUniformlyEllipticAE`) with constants
+$`\lambda, \Lambda`. Dividing $`a`, together with a drift $`b` and a mass coefficient $`c`, by
+$`\lambda` multiplies the energy form $`a(u, v)` on $`H^1(\Omega)` by $`\lambda^{-1}` and normalizes
+the ellipticity constants to $`(1, \Lambda / \lambda)`; changing the principal part on a null set
+gives a field satisfying the pointwise operator-bound predicate
+{name}`TauCeti.PDE.UniformlyEllipticOn` everywhere on $`\Omega`, without changing the energy form.
+This lets estimates proved for the operator-bound predicate be applied to inverse-coercive
+coefficients, with constants depending only on $`\Lambda / \lambda`.
 
-* `TauCeti.PDE.IsUniformlyEllipticAE.exists_uniformlyEllipticOn_energyFormH1_eq`: the normalized
-  field, with constants `1` and any bound `ratio` for `Λ / λ`, and the identity
-  `a'(u, v) = λ⁻¹ a(u, v)`, where the lower-order coefficients `b, c` of `a` become `λ⁻¹ b, λ⁻¹ c`
-  in `a'`.
-* `TauCeti.PDE.IsUniformlyEllipticAE.exists_uniformlyEllipticOn_energyFormH1_eq_zero`: a weak
-  solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0` is a weak solution of the equation with
-  coefficients `(a', λ⁻¹ b, λ⁻¹ c)` for a measurable field `a'` satisfying the operator bound with
-  constants `1` and any bound `ratio` for `Λ / λ`.
-* `TauCeti.PDE.IsUniformlyEllipticAE.exists_uniformlyEllipticOn_energyFormH1_nonpos` and
-  `TauCeti.PDE.IsUniformlyEllipticAE.exists_uniformlyEllipticOn_energyFormH1_nonneg`: the same for
-  weak subsolutions and supersolutions.
-* `TauCeti.PDE.IsUniformlyEllipticAE.exists_uniformlyEllipticOn_energyFormH1_eq_divergence`: a
-  weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = ∂ᵢFⁱ` solves the normalized equation with datum
-  `λ⁻¹ F`.
-* `TauCeti.PDE.IsUniformlyEllipticAE.exists_uniformlyEllipticOn_energyFormH1_eq_add_divergence`:
-  the same for the right-hand side `f + ∂ᵢFⁱ`, with both data divided by `λ`, and, in the same
-  namespace, `exists_uniformlyEllipticOn_setIntegral_sub_setIntegral_le_energyFormH1` for weak
-  supersolutions with that right-hand side.
+* {forward}`TauCeti.PDE.IsUniformlyEllipticAE.exists_uniformlyEllipticOn_energyFormH1_eq`: the
+  normalized field, with constants $`1` and any bound $`\mathrm{ratio}` for $`\Lambda / \lambda`,
+  and the identity $`a'(u, v) = \lambda^{-1} a(u, v)`, where the lower-order coefficients $`b, c` of
+  $`a` become $`\lambda^{-1} b, \lambda^{-1} c` in $`a'`.
+* {forward}`TauCeti.PDE.IsUniformlyEllipticAE.exists_uniformlyEllipticOn_energyFormH1_eq_zero`: a
+  weak solution of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = 0` is a weak
+  solution of the equation with coefficients $`(a', \lambda^{-1} b, \lambda^{-1} c)` for a
+  measurable field $`a'` satisfying the operator bound with constants $`1` and any bound
+  $`\mathrm{ratio}` for $`\Lambda / \lambda`.
+* {forward}`TauCeti.PDE.IsUniformlyEllipticAE.exists_uniformlyEllipticOn_energyFormH1_nonpos` and
+  {forward}`TauCeti.PDE.IsUniformlyEllipticAE.exists_uniformlyEllipticOn_energyFormH1_nonneg`: the
+  same for weak subsolutions and supersolutions.
+* {forward}`TauCeti.PDE.IsUniformlyEllipticAE.exists_uniformlyEllipticOn_energyFormH1_eq_divergence`:
+  a weak solution of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = \partial_i F^i`
+  solves the normalized equation with datum $`\lambda^{-1} F`.
+* {forward}`TauCeti.PDE.IsUniformlyEllipticAE.exists_uniformlyEllipticOn_energyFormH1_eq_add_divergence`:
+  the same for the right-hand side $`f + \partial_i F^i`, with both data divided by $`\lambda`, and,
+  in the same namespace,
+  {forward (full := TauCeti.PDE.IsUniformlyEllipticAE.exists_uniformlyEllipticOn_setIntegral_sub_setIntegral_le_energyFormH1)}`exists_uniformlyEllipticOn_setIntegral_sub_setIntegral_le_energyFormH1`
+  for weak supersolutions with that right-hand side.
 
-The normalization transfers the drift-free diagonal lower bounds to inverse-coercive `a`, for a
+The normalization transfers the drift-free diagonal lower bounds to inverse-coercive $`a`, for a
 drift vanishing almost everywhere and almost everywhere bounds on the mass coefficient:
 
-* `TauCeti.PDE.IsUniformlyEllipticAE.div_mul_norm_sq_le_energyFormH1_self_of_zero_drift`:
-  `λ/(P² + 1) ‖u‖²_{H¹} ≤ a(u, u)` when `c ≥ 0`, under a Poincaré inequality `‖u‖ ≤ P ‖∇u‖`;
-* `TauCeti.PDE.IsUniformlyEllipticAE.min_mul_norm_sq_le_energyFormH1_self_of_zero_drift`:
-  `min λ δ ‖u‖²_{H¹} ≤ a(u, u)` when `c ≥ δ`.
+* {forward}`TauCeti.PDE.IsUniformlyEllipticAE.div_mul_norm_sq_le_energyFormH1_self_of_zero_drift`:
+  $`\lambda/(P^2 + 1) \|u\|^2_{H^1} \le a(u, u)` when $`c \ge 0`, under a Poincaré inequality
+  $`\|u\| \le P \|\nabla u\|`;
+* {forward}`TauCeti.PDE.IsUniformlyEllipticAE.min_mul_norm_sq_le_energyFormH1_self_of_zero_drift`:
+  $`\min(\lambda, \delta) \|u\|^2_{H^1} \le a(u, u)` when $`c \ge \delta`.
 
-With lower-order terms bounded almost everywhere, `‖b‖ ≤ β` and `|c| ≤ γ` with no sign condition,
-the energy form is bounded and satisfies Gårding's inequality with the constants of Evans,
-§6.2.2, Theorem 2, without normalizing `a`:
+With lower-order terms bounded almost everywhere, $`\|b\| \le \beta` and $`|c| \le \gamma` with no
+sign condition, the energy form is bounded and satisfies Gårding's inequality with the constants of
+Evans, §6.2.2, Theorem 2, without normalizing $`a`:
 
-* `TauCeti.PDE.IsUniformlyEllipticAE.memLp_energyIntegrand`: the energy density is essentially
-  bounded by `Λ + β + γ`;
-* `TauCeti.PDE.IsUniformlyEllipticAE.norm_energyFormH1_le`:
-  `|a(u, v)| ≤ (Λ + β + γ) ‖u‖_{H¹} ‖v‖_{H¹}`, with the inverse-coercive `Λ`;
-* `TauCeti.PDE.IsUniformlyEllipticAE.garding_energyFormH1_self_norm_of_norm_le`:
-  `(λ/2)‖u‖²_{H¹} - (λ/2 + γ + β²/(2λ))‖u‖²_{L²} ≤ a(u, u)`, and
-  `TauCeti.PDE.UniformlyEllipticOn.garding_energyFormH1_self_norm_of_norm_le`, the same bound for
-  pointwise operator-bound ellipticity, derived from it.
+* {forward}`TauCeti.PDE.IsUniformlyEllipticAE.memLp_energyIntegrand`: the energy density is
+  essentially bounded by $`\Lambda + \beta + \gamma`;
+* {forward}`TauCeti.PDE.IsUniformlyEllipticAE.norm_energyFormH1_le`:
+  $`|a(u, v)| \le (\Lambda + \beta + \gamma) \|u\|_{H^1} \|v\|_{H^1}`, with the inverse-coercive
+  $`\Lambda`;
+* {forward}`TauCeti.PDE.IsUniformlyEllipticAE.garding_energyFormH1_self_norm_of_norm_le`:
+  $`(\lambda/2)\|u\|^2_{H^1} - (\lambda/2 + \gamma + \beta^2/(2\lambda))\|u\|^2_{L^2} \le a(u, u)`,
+  and {forward}`TauCeti.PDE.UniformlyEllipticOn.garding_energyFormH1_self_norm_of_norm_le`, the same
+  bound for pointwise operator-bound ellipticity, derived from it.
 -/
 
 public section
@@ -76,14 +84,16 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpac
 
 namespace IsUniformlyEllipticAE
 
-/-- **Normalizing an inverse-coercive coefficient field.** For a measurable field `a` which is
-inverse-coercive on `Ω` with constants `λ, Λ`, and any `ratio` with `Λ ≤ ratio · λ` (for instance
-`ratio = Λ / λ`), there is a measurable field `a'` satisfying the pointwise operator-bound
-predicate on `Ω` with constants `1` and `ratio` such that, for every drift `b` and mass
-coefficient `c`, the energy form of `a'` with the lower-order coefficients `λ⁻¹ b` and `λ⁻¹ c` is
-`λ⁻¹` times that of `a` with `b` and `c` on `H¹(Ω)`. So the operators with coefficients `(a, b, c)`
-and `(a', λ⁻¹ b, λ⁻¹ c)` have the same weak solutions, subsolutions and supersolutions. (The
-construction takes `a'` equal to `λ⁻¹ a` almost everywhere on `Ω`.) -/
+/-- *Normalizing an inverse-coercive coefficient field.* For a measurable field {lean}`a` which is
+inverse-coercive on $`\Omega` with constants $`\lambda, \Lambda`, and any {lean}`ratio` with
+$`\Lambda \le \mathrm{ratio} \cdot \lambda` (for instance $`\mathrm{ratio} = \Lambda / \lambda`),
+there is a measurable field $`a'` satisfying the pointwise operator-bound predicate on $`\Omega`
+with constants $`1` and {lean}`ratio` such that, for every drift $`b` and mass coefficient $`c`, the
+energy form of $`a'` with the lower-order coefficients $`\lambda^{-1} b` and $`\lambda^{-1} c` is
+$`\lambda^{-1}` times that of {lean}`a` with $`b` and $`c` on $`H^1(\Omega)`. So the operators with
+coefficients $`(a, b, c)` and $`(a', \lambda^{-1} b, \lambda^{-1} c)` have the same weak solutions,
+subsolutions and supersolutions. (The construction takes $`a'` equal to $`\lambda^{-1} a` almost
+everywhere on $`\Omega`.) -/
 theorem exists_uniformlyEllipticOn_energyFormH1_eq
     (h : IsUniformlyEllipticAE mu (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam) {ratio : ℝ}
     (hratio : Lam ≤ ratio * lam) (ha : AEStronglyMeasurable a (mu.restrict Omega)) :
@@ -100,11 +110,13 @@ theorem exists_uniformlyEllipticOn_energyFormH1_eq
   rw [← energyFormH1_smul_coefficients]
   exact energyFormH1_congr_ae haa'.symm .rfl .rfl u v
 
-/-- **Weak solutions for a normalized coefficient field.** Let `a` be measurable and
-inverse-coercive on `Ω` with constants `λ, Λ`, `Λ ≤ ratio · λ`. A weak solution `u ∈ H¹(Ω)` of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0`, that is `a(u, v) = 0` for every `v ∈ H¹₀(Ω)`, is also a weak
-solution of the equation with drift `λ⁻¹ b` and mass coefficient `λ⁻¹ c` for a measurable field
-`a'` satisfying the pointwise operator-bound predicate on `Ω` with constants `1` and `ratio`. -/
+/-- *Weak solutions for a normalized coefficient field.* Let {lean}`a` be measurable and
+inverse-coercive on $`\Omega` with constants $`\lambda, \Lambda`,
+$`\Lambda \le \mathrm{ratio} \cdot \lambda`. A weak solution $`u \in H^1(\Omega)` of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = 0`, that is $`a(u, v) = 0` for every
+$`v \in H^1_0(\Omega)`, is also a weak solution of the equation with drift $`\lambda^{-1} b` and
+mass coefficient $`\lambda^{-1} c` for a measurable field $`a'` satisfying the pointwise
+operator-bound predicate on $`\Omega` with constants $`1` and {lean}`ratio`. -/
 theorem exists_uniformlyEllipticOn_energyFormH1_eq_zero
     (h : IsUniformlyEllipticAE mu (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam) {ratio : ℝ}
     (hratio : Lam ≤ ratio * lam) (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -118,12 +130,13 @@ theorem exists_uniformlyEllipticOn_energyFormH1_eq_zero
   obtain ⟨a', h', ha', heq⟩ := h.exists_uniformlyEllipticOn_energyFormH1_eq hratio ha
   exact ⟨a', h', ha', fun v => by rw [heq, hu v, mul_zero]⟩
 
-/-- **Weak subsolutions for a normalized coefficient field.** Let `a` be measurable and
-inverse-coercive on `Ω` with constants `λ, Λ`, `Λ ≤ ratio · λ`. A weak subsolution `u ∈ H¹(Ω)` of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≤ 0`, that is `a(u, v) ≤ 0` for every nonnegative `v ∈ H¹₀(Ω)`, is
-also a weak subsolution of the equation with drift `λ⁻¹ b` and mass coefficient `λ⁻¹ c` for a
-measurable field `a'` satisfying the pointwise operator-bound predicate on `Ω` with constants `1`
-and `ratio`. -/
+/-- *Weak subsolutions for a normalized coefficient field.* Let {lean}`a` be measurable and
+inverse-coercive on $`\Omega` with constants $`\lambda, \Lambda`,
+$`\Lambda \le \mathrm{ratio} \cdot \lambda`. A weak subsolution $`u \in H^1(\Omega)` of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \le 0`, that is $`a(u, v) \le 0` for
+every nonnegative $`v \in H^1_0(\Omega)`, is also a weak subsolution of the equation with drift
+$`\lambda^{-1} b` and mass coefficient $`\lambda^{-1} c` for a measurable field $`a'` satisfying the
+pointwise operator-bound predicate on $`\Omega` with constants $`1` and {lean}`ratio`. -/
 theorem exists_uniformlyEllipticOn_energyFormH1_nonpos
     (h : IsUniformlyEllipticAE mu (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam) {ratio : ℝ}
     (hratio : Lam ≤ ratio * lam) (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -142,12 +155,13 @@ theorem exists_uniformlyEllipticOn_energyFormH1_nonpos
     rw [heq]
     exact mul_nonpos_of_nonneg_of_nonpos (inv_nonneg.2 h.pos.le) (hu v hv)⟩
 
-/-- **Weak supersolutions for a normalized coefficient field.** Let `a` be measurable and
-inverse-coercive on `Ω` with constants `λ, Λ`, `Λ ≤ ratio · λ`. A weak supersolution
-`u ∈ H¹(Ω)` of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≥ 0`, that is `a(u, v) ≥ 0` for every nonnegative
-`v ∈ H¹₀(Ω)`, is also a weak supersolution of the equation with drift `λ⁻¹ b` and mass coefficient
-`λ⁻¹ c` for a measurable field `a'` satisfying the pointwise operator-bound predicate on `Ω` with
-constants `1` and `ratio`. -/
+/-- *Weak supersolutions for a normalized coefficient field.* Let {lean}`a` be measurable and
+inverse-coercive on $`\Omega` with constants $`\lambda, \Lambda`,
+$`\Lambda \le \mathrm{ratio} \cdot \lambda`. A weak supersolution $`u \in H^1(\Omega)` of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \ge 0`, that is $`a(u, v) \ge 0` for
+every nonnegative $`v \in H^1_0(\Omega)`, is also a weak supersolution of the equation with drift
+$`\lambda^{-1} b` and mass coefficient $`\lambda^{-1} c` for a measurable field $`a'` satisfying the
+pointwise operator-bound predicate on $`\Omega` with constants $`1` and {lean}`ratio`. -/
 theorem exists_uniformlyEllipticOn_energyFormH1_nonneg
     (h : IsUniformlyEllipticAE mu (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam) {ratio : ℝ}
     (hratio : Lam ≤ ratio * lam) (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -166,11 +180,15 @@ theorem exists_uniformlyEllipticOn_energyFormH1_nonneg
     rw [heq]
     exact mul_nonneg (inv_nonneg.2 h.pos.le) (hu v hv)⟩
 
-/-- **Divergence-form equations for a normalized coefficient field.** Let `a` be measurable and
-inverse-coercive on `Ω` with constants `λ, Λ`, `Λ ≤ ratio · λ`. A weak solution `u ∈ H¹(Ω)` of
-`-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = ∂ᵢFⁱ`, that is `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`, is
-a weak solution of `-∂ᵢ(a'ⁱʲ ∂ⱼu) + λ⁻¹ bⁱ ∂ᵢu + λ⁻¹ c u = ∂ᵢ(λ⁻¹ F)ⁱ` for a measurable field `a'`
-satisfying the pointwise operator-bound predicate on `Ω` with constants `1` and `ratio`. -/
+/-- *Divergence-form equations for a normalized coefficient field.* Let {lean}`a` be measurable and
+inverse-coercive on $`\Omega` with constants $`\lambda, \Lambda`,
+$`\Lambda \le \mathrm{ratio} \cdot \lambda`. A weak solution $`u \in H^1(\Omega)` of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = \partial_i F^i`, that is
+$`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in H^1_0(\Omega)`, is a weak
+solution of
+$`-\partial_i(a'^{ij} \partial_j u) + \lambda^{-1} b^i \partial_i u + \lambda^{-1} c u = \partial_i(\lambda^{-1} F)^i`
+for a measurable field $`a'` satisfying the pointwise operator-bound predicate on $`\Omega` with
+constants $`1` and {lean}`ratio`. -/
 theorem exists_uniformlyEllipticOn_energyFormH1_eq_divergence
     (h : IsUniformlyEllipticAE mu (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam) {ratio : ℝ}
     (hratio : Lam ≤ ratio * lam) (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -186,12 +204,15 @@ theorem exists_uniformlyEllipticOn_energyFormH1_eq_divergence
   refine ⟨a', h', ha', fun v => ?_⟩
   simp only [heq, hu v, inner_smul_left, RCLike.conj_to_real, integral_const_mul, mul_neg]
 
-/-- **Weak solutions with a right-hand side for a normalized coefficient field.** Let `a` be
-measurable and inverse-coercive on `Ω` with constants `λ, Λ`, `Λ ≤ ratio · λ`. A weak solution
-`u ∈ H¹(Ω)` of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = f + ∂ᵢFⁱ`, that is
-`a(u, v) = ∫_Ω f v - ∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`, is a weak solution of
-`-∂ᵢ(a'ⁱʲ ∂ⱼu) + λ⁻¹ bⁱ ∂ᵢu + λ⁻¹ c u = λ⁻¹ f + ∂ᵢ(λ⁻¹ Fⁱ)` for a measurable field `a'` satisfying
-the pointwise operator-bound predicate on `Ω` with constants `1` and `ratio`. -/
+/-- *Weak solutions with a right-hand side for a normalized coefficient field.* Let {lean}`a` be
+measurable and inverse-coercive on $`\Omega` with constants $`\lambda, \Lambda`,
+$`\Lambda \le \mathrm{ratio} \cdot \lambda`. A weak solution $`u \in H^1(\Omega)` of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = f + \partial_i F^i`, that is
+$`a(u, v) = \int_\Omega f v - \int_\Omega \langle F, \nabla v \rangle` for every
+$`v \in H^1_0(\Omega)`, is a weak solution of
+$`-\partial_i(a'^{ij} \partial_j u) + \lambda^{-1} b^i \partial_i u + \lambda^{-1} c u = \lambda^{-1} f + \partial_i(\lambda^{-1} F^i)`
+for a measurable field $`a'` satisfying the pointwise operator-bound predicate on $`\Omega` with
+constants $`1` and {lean}`ratio`. -/
 theorem exists_uniformlyEllipticOn_energyFormH1_eq_add_divergence
     (h : IsUniformlyEllipticAE mu (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam) {ratio : ℝ}
     (hratio : Lam ≤ ratio * lam) (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -211,12 +232,15 @@ theorem exists_uniformlyEllipticOn_energyFormH1_eq_add_divergence
   simp only [heq, hu v, Pi.smul_apply, smul_eq_mul, real_inner_smul_left, mul_assoc,
     integral_const_mul, mul_sub]
 
-/-- **Weak supersolutions with a right-hand side for a normalized coefficient field.** Let `a` be
-measurable and inverse-coercive on `Ω` with constants `λ, Λ`, `Λ ≤ ratio · λ`. A weak supersolution
-`u ∈ H¹(Ω)` of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≥ f + ∂ᵢFⁱ`, that is
-`∫_Ω f v - ∫_Ω ⟪F, ∇v⟫ ≤ a(u, v)` for every nonnegative `v ∈ H¹₀(Ω)`, is a weak supersolution of
-`-∂ᵢ(a'ⁱʲ ∂ⱼu) + λ⁻¹ bⁱ ∂ᵢu + λ⁻¹ c u ≥ λ⁻¹ f + ∂ᵢ(λ⁻¹ Fⁱ)` for a measurable field `a'` satisfying
-the pointwise operator-bound predicate on `Ω` with constants `1` and `ratio`. -/
+/-- *Weak supersolutions with a right-hand side for a normalized coefficient field.* Let {lean}`a`
+be measurable and inverse-coercive on $`\Omega` with constants $`\lambda, \Lambda`,
+$`\Lambda \le \mathrm{ratio} \cdot \lambda`. A weak supersolution $`u \in H^1(\Omega)` of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \ge f + \partial_i F^i`, that is
+$`\int_\Omega f v - \int_\Omega \langle F, \nabla v \rangle \le a(u, v)` for every nonnegative
+$`v \in H^1_0(\Omega)`, is a weak supersolution of
+$`-\partial_i(a'^{ij} \partial_j u) + \lambda^{-1} b^i \partial_i u + \lambda^{-1} c u \ge \lambda^{-1} f + \partial_i(\lambda^{-1} F^i)`
+for a measurable field $`a'` satisfying the pointwise operator-bound predicate on $`\Omega` with
+constants $`1` and {lean}`ratio`. -/
 theorem exists_uniformlyEllipticOn_setIntegral_sub_setIntegral_le_energyFormH1
     (h : IsUniformlyEllipticAE mu (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam) {ratio : ℝ}
     (hratio : Lam ≤ ratio * lam) (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -241,10 +265,11 @@ theorem exists_uniformlyEllipticOn_setIntegral_sub_setIntegral_le_energyFormH1
     ← mul_sub]
   exact mul_le_mul_of_nonneg_left (hu v hv) (inv_nonneg.2 h.pos.le)
 
-/-! ### Diagonal lower bounds without drift -/
+/-! ## Diagonal lower bounds without drift -/
 
-/-- The drift-free energy dominates the Dirichlet energy: `λ ‖∇u‖²_{L²} ≤ a(u, u)` for every
-`u ∈ H¹(Ω)`, under the hypotheses of the two bounds below. -/
+/-- The drift-free energy dominates the Dirichlet energy:
+$`\lambda \|\nabla u\|^2_{L^2} \le a(u, u)` for every $`u \in H^1(\Omega)`, under the hypotheses of
+the two bounds below. -/
 private theorem mul_norm_gradient_sq_le_energyFormH1_self_of_zero_drift
     (h : IsUniformlyEllipticAE mu (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -268,12 +293,13 @@ private theorem mul_norm_gradient_sq_le_energyFormH1_self_of_zero_drift
     _ ≤ energyFormH1 a b c u u :=
         energyFormH1_le_energyFormH1_of_mass_nonneg_ae hcoeff hc hc_nonneg u
 
-/-- **An `H¹`-norm lower bound from a Poincaré inequality, for an inverse-coercive principal
-coefficient.** For a measurable inverse-coercive principal coefficient `a` with lower constant
-`λ`, a drift vanishing almost everywhere on `Ω` and an essentially bounded mass coefficient
-`c ≥ 0` almost everywhere on `Ω`, if `‖u‖_{L²} ≤ P ‖∇u‖_{L²}`, then
+/-- *An $`H^1`-norm lower bound from a Poincaré inequality, for an inverse-coercive principal
+coefficient.* For a measurable inverse-coercive principal coefficient {lean}`a` with lower constant
+$`\lambda`, a drift vanishing almost everywhere on $`\Omega` and an essentially bounded mass
+coefficient $`c \ge 0` almost everywhere on $`\Omega`, if $`\|u\|_{L^2} \le P \|\nabla u\|_{L^2}`,
+then
 
-`λ/(P² + 1) · ‖u‖²_{H¹} ≤ a(u, u)`. -/
+$`\lambda/(P^2 + 1) \cdot \|u\|^2_{H^1} \le a(u, u)`. -/
 theorem div_mul_norm_sq_le_energyFormH1_self_of_zero_drift {P : ℝ}
     (h : IsUniformlyEllipticAE mu (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -287,16 +313,16 @@ theorem div_mul_norm_sq_le_energyFormH1_self_of_zero_drift {P : ℝ}
   simpa using W1p.mul_norm_sq_le_of_gradient_sub_value_bound (P := P) (by simpa using h.pos.le)
     (A := lam) (B := 0) (by simpa using key) hu
 
-/-- **An `H¹`-norm lower bound from a mass floor, for an inverse-coercive principal
-coefficient.** For a measurable inverse-coercive principal coefficient `a` with lower constant
-`λ`, a drift vanishing almost everywhere on `Ω` and an essentially bounded mass coefficient with
-`δ ≤ c` almost everywhere on `Ω`,
+/-- *An $`H^1`-norm lower bound from a mass floor, for an inverse-coercive principal coefficient.*
+For a measurable inverse-coercive principal coefficient {lean}`a` with lower constant $`\lambda`, a
+drift vanishing almost everywhere on $`\Omega` and an essentially bounded mass coefficient with
+$`\delta \le c` almost everywhere on $`\Omega`,
 
-`min λ δ · ‖u‖²_{H¹} ≤ a(u, u)`
+$`\min(\lambda, \delta) \cdot \|u\|^2_{H^1} \le a(u, u)`
 
-for every `u ∈ H¹(Ω)`: the ellipticity floor controls the gradient and the mass floor controls
-the value. For `δ > 0` this is coercivity on all of `H¹(Ω)`, with no Poincaré inequality and no
-boundary condition. -/
+for every $`u \in H^1(\Omega)`: the ellipticity floor controls the gradient and the mass floor
+controls the value. For $`\delta > 0` this is coercivity on all of $`H^1(\Omega)`, with no Poincaré
+inequality and no boundary condition. -/
 theorem min_mul_norm_sq_le_energyFormH1_self_of_zero_drift {delta : ℝ}
     (h : IsUniformlyEllipticAE mu (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -319,10 +345,11 @@ theorem min_mul_norm_sq_le_energyFormH1_self_of_zero_drift {delta : ℝ}
 variable {beta gamma : ℝ}
 
 omit [mu.IsAddHaarMeasure] in
-/-- **Inverse-coercive coefficients have an essentially bounded energy density.** For a
-measurable inverse-coercive principal coefficient `a` with upper constant `Λ` and measurable
-lower-order coefficients with `‖b‖ ≤ β` and `|c| ≤ γ` almost everywhere on `Ω`, the pointwise
-energy forms are bounded by `Λ + β + γ` almost everywhere on `Ω`. -/
+/-- *Inverse-coercive coefficients have an essentially bounded energy density.* For a measurable
+inverse-coercive principal coefficient {lean}`a` with upper constant $`\Lambda` and measurable
+lower-order coefficients with $`\|b\| \le \beta` and $`|c| \le \gamma` almost everywhere on
+$`\Omega`, the pointwise energy forms are bounded by $`\Lambda + \beta + \gamma` almost everywhere
+on $`\Omega`. -/
 theorem memLp_energyIntegrand
     (h : IsUniformlyEllipticAE mu (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -334,14 +361,15 @@ theorem memLp_energyIntegrand
   memLp_energyIntegrand_of_ae_bounds (h.pos.le.trans h.le) ha hb hc h.ae_upper_bound hb_bound
     hc_bound
 
-/-- **Boundedness of the energy form for inverse-coercive coefficients.** For an inverse-coercive
-principal coefficient with upper constant `Λ` and lower-order coefficients with `‖b‖ ≤ β` and
-`|c| ≤ γ` almost everywhere on `Ω`,
+/-- *Boundedness of the energy form for inverse-coercive coefficients.* For an inverse-coercive
+principal coefficient with upper constant $`\Lambda` and lower-order coefficients with
+$`\|b\| \le \beta` and $`|c| \le \gamma` almost everywhere on $`\Omega`,
 
-`|a(u, v)| ≤ (Λ + β + γ) ‖u‖_{H¹} ‖v‖_{H¹}`
+$`|a(u, v)| \le (\Lambda + \beta + \gamma) \|u\|_{H^1} \|v\|_{H^1}`
 
-for all `u, v ∈ H¹(Ω)`. The constant is the inverse-coercive `Λ` itself, through the mixed bound
-`|η ⬝ a(x) ξ| ≤ Λ ‖η‖ ‖ξ‖` (`TauCeti.PDE.IsUniformlyEllipticAE.ae_upper_bound`). -/
+for all $`u, v \in H^1(\Omega)`. The constant is the inverse-coercive $`\Lambda` itself, through the
+mixed bound $`|\eta \cdot a(x) \xi| \le \Lambda \|\eta\| \|\xi\|`
+({name}`TauCeti.PDE.IsUniformlyEllipticAE.ae_upper_bound`). -/
 theorem norm_energyFormH1_le
     (h : IsUniformlyEllipticAE mu (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (hb_bound : ∀ᵐ x ∂mu.restrict Omega, ‖b x‖ ≤ beta)
@@ -349,14 +377,16 @@ theorem norm_energyFormH1_le
     ‖energyFormH1 a b c u v‖ ≤ (Lam + beta + gamma) * (‖u‖ * ‖v‖) :=
   norm_energyFormH1_le_of_bounds (h.pos.le.trans h.le) h.ae_upper_bound hb_bound hc_bound u v
 
-/-- **Gårding's inequality for inverse-coercive coefficients.** For a measurable inverse-coercive
-principal coefficient `a` with lower constant `λ`, not necessarily symmetric, and measurable
-lower-order coefficients with `‖b‖ ≤ β` and `|c| ≤ γ` almost everywhere on `Ω`, of either sign,
+/-- *Gårding's inequality for inverse-coercive coefficients.* For a measurable inverse-coercive
+principal coefficient {lean}`a` with lower constant $`\lambda`, not necessarily symmetric, and
+measurable lower-order coefficients with $`\|b\| \le \beta` and $`|c| \le \gamma` almost everywhere
+on $`\Omega`, of either sign,
 
-`(λ/2)‖u‖²_{H¹} - (λ/2 + γ + β²/(2λ))‖u‖²_{L²} ≤ a(u, u)`
+$`(\lambda/2)\|u\|^2_{H^1} - (\lambda/2 + \gamma + \beta^2/(2\lambda))\|u\|^2_{L^2} \le a(u, u)`
 
-for every `u ∈ H¹(Ω)`, in particular on `H¹₀(Ω)`. The lower constant enters through
-`λ‖ξ‖² ≤ ξ ⬝ a(x) ξ` alone; the upper constant only makes the energy density bounded. -/
+for every $`u \in H^1(\Omega)`, in particular on $`H^1_0(\Omega)`. The lower constant enters through
+$`\lambda\|\xi\|^2 \le \xi \cdot a(x) \xi` alone; the upper constant only makes the energy density
+bounded. -/
 theorem garding_energyFormH1_self_norm_of_norm_le
     (h : IsUniformlyEllipticAE mu (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -377,15 +407,15 @@ theorem garding_energyFormH1_self_norm_of_norm_le
 
 end IsUniformlyEllipticAE
 
-/-- **Gårding's inequality in `H¹`-norm form, without a sign condition on `c`.** For a uniformly
-elliptic principal coefficient with lower constant `λ` and a mass coefficient bounded by `γ`, of
-either sign,
+/-- *Gårding's inequality in $`H^1`-norm form, without a sign condition on {lean}`c`.* For a
+uniformly elliptic principal coefficient with lower constant $`\lambda` and a mass coefficient
+bounded by $`\gamma`, of either sign,
 
-`(λ/2)‖u‖²_{H¹} - (λ/2 + γ + β²/2λ)‖u‖²_{L²} ≤ a(u,u)`.
+$`(\lambda/2)\|u\|^2_{H^1} - (\lambda/2 + \gamma + \beta^2/2\lambda)\|u\|^2_{L^2} \le a(u,u)`.
 
 This is the inverse-coercive version
-`TauCeti.PDE.IsUniformlyEllipticAE.garding_energyFormH1_self_norm_of_norm_le`, whose constants do
-not involve the upper ellipticity constant. -/
+{name}`TauCeti.PDE.IsUniformlyEllipticAE.garding_energyFormH1_self_norm_of_norm_le`, whose constants
+do not involve the upper ellipticity constant. -/
 theorem UniformlyEllipticOn.garding_energyFormH1_self_norm_of_norm_le
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ} {beta gamma : ℝ}
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)

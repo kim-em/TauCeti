@@ -8,31 +8,36 @@ module
 public import TauCeti.Analysis.OperatorIdeal.Family.Schatten.Scale
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Projection
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schatten gauges of projections and identities
 
-An orthogonal projection onto a subspace of dimension `k` has approximation numbers `1` below `k`
-and `0` from `k` on (`Submodule.singularValue_starProjection`), and the identity of a space of
-dimension `k` likewise (`ContinuousLinearMap.singularValue_id`). Hence their extended Schatten
-gauges (`TauCeti.schattenGauge`) are `k^(1/p)` for `p < ∞`, and `1` (or `0` when `k = 0`) at
-`p = ∞` (`TauCeti.schattenGauge_eq_of_singularValue_eq_ite`). In particular a rank-one orthogonal
-projection has gauge `1` for every `p` (`TauCeti.schattenGauge_starProjection_of_finrank_eq_one`):
-the approximation numbers are indexed from `0`, so `a₀ = 1`.
+An orthogonal projection onto a subspace of dimension $`k` has approximation numbers $`1` below $`k`
+and $`0` from $`k` on ({name}`Submodule.singularValue_starProjection`), and the identity of a space
+of dimension $`k` likewise ({name}`ContinuousLinearMap.singularValue_id`). Hence their extended
+Schatten gauges ({name}`TauCeti.schattenGauge`) are $`k^{1/p}` for $`p < \infty`, and $`1` (or $`0`
+when $`k = 0`) at $`p = \infty` ({forward}`TauCeti.schattenGauge_eq_of_singularValue_eq_ite`). In
+particular a rank-one orthogonal projection has gauge $`1` for every $`p`
+({forward}`TauCeti.schattenGauge_starProjection_of_finrank_eq_one`): the approximation numbers are
+indexed from $`0`, so $`a_0 = 1`.
 
 Every approximation number of the orthogonal projection onto an infinite-dimensional subspace is
-`1`, so its gauge is `∞` for every `p`, including `p = ∞`, where the projection is not compact
-(`TauCeti.schattenGauge_starProjection_of_not_finiteDimensional`). The identity is the projection
-onto `⊤`; in particular on an infinite-dimensional space its gauge is `∞` for every `p`
-(`TauCeti.schattenGauge_id_of_not_finiteDimensional`): the compact endpoint of the scale is the
-compact operators, not all bounded operators. Since a projection onto a finite-dimensional
-subspace has `∞`-gauge at most `1` (`TauCeti.schattenGauge_top_starProjection_le_one`), the
-compression bound `‖X‖_p ≤ liminf ‖P_i X P_i‖_p` fails at `p = ∞` for `X = 1` on an
-infinite-dimensional space (`TauCeti.not_schattenGauge_top_id_le_liminf`).
+$`1`, so its gauge is $`\infty` for every $`p`, including $`p = \infty`, where the projection is not
+compact ({forward}`TauCeti.schattenGauge_starProjection_of_not_finiteDimensional`). The identity is
+the projection onto $`\top`; in particular on an infinite-dimensional space its gauge is $`\infty`
+for every $`p` ({forward}`TauCeti.schattenGauge_id_of_not_finiteDimensional`): the compact endpoint
+of the scale is the compact operators, not all bounded operators. Since a projection onto a
+finite-dimensional subspace has $`\infty`-gauge at most $`1`
+({forward}`TauCeti.schattenGauge_top_starProjection_le_one`), the compression bound
+$`\|X\|_p \le \liminf \|P_i X P_i\|_p` fails at $`p = \infty` for $`X = 1` on an
+infinite-dimensional space ({forward}`TauCeti.not_schattenGauge_top_id_le_liminf`).
 
 ## References
 
-* B. Simon, *Trace Ideals and Their Applications*, second edition, AMS, 2005, Chapter 2.
+* B. Simon, _Trace Ideals and Their Applications_, second edition, AMS, 2005, Chapter 2.
 -/
 
 public section
@@ -48,8 +53,9 @@ variable {𝕜 : Type*} [RCLike 𝕜] (p : ℝ≥0∞) [Fact (1 ≤ p)] {E F : T
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- An operator whose approximation numbers are `1` below `k` and `0` from `k` on has extended
-Schatten gauge `k^(1/p)` for `p < ∞`, and `1` (or `0` if `k = 0`) at `p = ∞`. -/
+/-- An operator whose approximation numbers are $`1` below {lean}`k` and $`0` from {lean}`k` on has
+extended Schatten gauge $`k^{1/p}` for $`p < \infty`, and $`1` (or $`0` if $`k = 0`) at
+$`p = \infty`. -/
 theorem schattenGauge_eq_of_singularValue_eq_ite {X : E →L[𝕜] F} {k : ℕ}
     (hX : ∀ n, X.singularValue n = if n < k then 1 else 0) :
     schattenGauge p X =
@@ -72,8 +78,8 @@ theorem schattenGauge_eq_of_singularValue_eq_ite {X : E →L[𝕜] F} {k : ℕ}
       rw [hX n, ite_eq_left (Finset.mem_range.1 hn), ENNReal.coe_one, ENNReal.one_rpow]]
     simp
 
-/-- An operator all of whose approximation numbers are `1` has infinite extended Schatten gauge
-for every `p`. -/
+/-- An operator all of whose approximation numbers are $`1` has infinite extended Schatten gauge
+for every {lean}`p`. -/
 theorem schattenGauge_eq_top_of_singularValue_eq_one {X : E →L[𝕜] F}
     (hX : ∀ n, X.singularValue n = 1) : schattenGauge p X = ∞ := by
   by_cases hp' : p = ∞
@@ -88,8 +94,8 @@ theorem schattenGauge_eq_top_of_singularValue_eq_one {X : E →L[𝕜] F}
       ENat.card_eq_top_of_infinite, ENat.toENNReal_top]
     exact ENNReal.top_rpow_of_pos (by positivity)
 
-/-- The extended Schatten gauge of the orthogonal projection onto a finite-dimensional subspace
-of dimension `k` is `k^(1/p)` for `p < ∞`, and `1` (or `0` if `k = 0`) at `p = ∞`. -/
+/-- The extended Schatten gauge of the orthogonal projection onto a finite-dimensional subspace of
+dimension $`k` is $`k^{1/p}` for $`p < \infty`, and $`1` (or $`0` if $`k = 0`) at $`p = \infty`. -/
 theorem schattenGauge_starProjection (U : Submodule 𝕜 E) [FiniteDimensional 𝕜 U] :
     schattenGauge p U.starProjection =
       if p = ∞ then (if 0 < finrank 𝕜 U then 1 else 0)
@@ -99,20 +105,20 @@ theorem schattenGauge_starProjection (U : Submodule 𝕜 E) [FiniteDimensional �
 
 omit [Fact (1 ≤ p)] in
 /-- An orthogonal projection onto a finite-dimensional subspace has extended Schatten
-`∞`-gauge at most `1`. -/
+$`\infty`-gauge at most $`1`. -/
 theorem schattenGauge_top_starProjection_le_one (U : Submodule 𝕜 E) [FiniteDimensional 𝕜 U] :
     schattenGauge ∞ U.starProjection ≤ 1 := by
   rw [schattenGauge_starProjection]
   split_ifs <;> simp
 
-/-- A rank-one orthogonal projection has extended Schatten gauge `1` for every `p`. -/
+/-- A rank-one orthogonal projection has extended Schatten gauge $`1` for every {lean}`p`. -/
 theorem schattenGauge_starProjection_of_finrank_eq_one (U : Submodule 𝕜 E)
     [FiniteDimensional 𝕜 U] (hU : finrank 𝕜 U = 1) : schattenGauge p U.starProjection = 1 := by
   rw [schattenGauge_starProjection, hU]
   simp
 
 /-- The orthogonal projection onto an infinite-dimensional subspace has extended Schatten gauge
-`∞` for every `p`, including `p = ∞`. -/
+$`\infty` for every {lean}`p`, including $`p = \infty`. -/
 theorem schattenGauge_starProjection_of_not_finiteDimensional (U : Submodule 𝕜 E)
     [U.HasOrthogonalProjection] (hU : ¬FiniteDimensional 𝕜 U) :
     schattenGauge p U.starProjection = ∞ :=
@@ -121,26 +127,26 @@ theorem schattenGauge_starProjection_of_not_finiteDimensional (U : Submodule �
     exact (Cardinal.natCast_lt_aleph0 (n := n)).trans_le
       (not_lt.1 fun h ↦ hU (Module.rank_lt_aleph0_iff.1 h))
 
-/-- On a finite-dimensional space of dimension `k`, the identity has extended Schatten gauge
-`k^(1/p)` for `p < ∞`, and `1` (or `0` if `k = 0`) at `p = ∞`. -/
+/-- On a finite-dimensional space of dimension $`k`, the identity has extended Schatten gauge
+$`k^{1/p}` for $`p < \infty`, and $`1` (or $`0` if $`k = 0`) at $`p = \infty`. -/
 theorem schattenGauge_id_of_finiteDimensional [FiniteDimensional 𝕜 E] :
     schattenGauge p (ContinuousLinearMap.id 𝕜 E) =
       if p = ∞ then (if 0 < finrank 𝕜 E then 1 else 0)
       else (finrank 𝕜 E : ℝ≥0∞) ^ (1 / p.toReal) := by
   rw [← Submodule.starProjection_top, schattenGauge_starProjection, finrank_top]
 
-/-- **The compact endpoint.** On an infinite-dimensional space, the identity has extended
-Schatten gauge `∞` for every `p`, including `p = ∞`. -/
+/-- *The compact endpoint.* On an infinite-dimensional space, the identity has extended
+Schatten gauge $`\infty` for every {lean}`p`, including $`p = \infty`. -/
 theorem schattenGauge_id_of_not_finiteDimensional (hE : ¬FiniteDimensional 𝕜 E) :
     schattenGauge p (ContinuousLinearMap.id 𝕜 E) = ∞ := by
   rw [← Submodule.starProjection_top]
   exact schattenGauge_starProjection_of_not_finiteDimensional p ⊤
     fun h ↦ hE (Submodule.topEquiv.finiteDimensional)
 
-/-- **The compression bound stops at `p < ∞`.** On an infinite-dimensional space, the identity
-has extended Schatten `∞`-gauge `∞`, while its compressions `P_i 1 P_i` by orthogonal
-projections onto finite-dimensional subspaces have `∞`-gauge at most `1`; so
-`‖1‖_∞ ≤ liminf ‖P_i 1 P_i‖_∞` fails along every nontrivial filter. -/
+/-- *The compression bound stops at $`p < \infty`.* On an infinite-dimensional space, the identity
+has extended Schatten $`\infty`-gauge $`\infty`, while its compressions $`P_i 1 P_i` by orthogonal
+projections onto finite-dimensional subspaces have $`\infty`-gauge at most $`1`; so
+$`\|1\|_{\infty} \le \liminf \|P_i 1 P_i\|_{\infty}` fails along every nontrivial filter. -/
 theorem not_schattenGauge_top_id_le_liminf (hE : ¬FiniteDimensional 𝕜 E) {ι : Type*}
     {l : Filter ι} [l.NeBot] (U : ι → Submodule 𝕜 E) [∀ i, FiniteDimensional 𝕜 (U i)] :
     ¬schattenGauge ∞ (ContinuousLinearMap.id 𝕜 E) ≤

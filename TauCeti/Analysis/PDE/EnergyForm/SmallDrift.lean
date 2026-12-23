@@ -7,28 +7,35 @@ module
 
 public import TauCeti.Analysis.PDE.EnergyForm.Sobolev
 import TauCeti.Analysis.PDE.EnergyForm.Garding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy form under a small drift, and splitting off the mass term
 
-Facts about the energy form `TauCeti.PDE.energyFormH1` of
-`L u = -∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u`, used to treat the drift and the mass term separately.
+Facts about the energy form {name}`TauCeti.PDE.energyFormH1` of
+$`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u`, used to treat the drift and the
+mass term separately.
 
-* `TauCeti.PDE.energyFormH1_eq_energyFormH1_zero_add_setIntegral`: with bounded coefficients,
-  `a_{b,c}(u, v) = a_{b,0}(u, v) + ∫_Ω c u v`, so the mass term can be moved to the right-hand
-  side of an equation.
-* `TauCeti.PDE.energyFormH1_add_const_left_eq_add_setIntegral`: consequently, on a domain of
-  finite measure, `a_{b,c}(u + δ, v) = a_{b,c}(u, v) + ∫_Ω c δ v` for every constant `δ`.
-* `TauCeti.PDE.energyFormH1_add_const_left_eq_of_ae_mul_eq`: the shift can instead be absorbed
-  into the mass coefficient, `a_{b,c'}(u + δ, v) = a_{b,c}(u, v)` when `c' (u + δ) = c u`.
-* `TauCeti.PDE.exists_forall_energyFormH1_add_const_eq_zero`: in particular, a weak solution
-  `u ≥ -T` of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0` shifted by `δ ≥ 2T` is a weak solution with a mass
-  coefficient `c'`, `|c'| ≤ |c|`.
-* `TauCeti.PDE.UniformlyEllipticOn.mul_norm_gradient_sq_le_energyFormH1_self_of_small_drift`:
+* {forward}`TauCeti.PDE.energyFormH1_eq_energyFormH1_zero_add_setIntegral`: with bounded
+  coefficients, $`a_{b,c}(u, v) = a_{b,0}(u, v) + \int_{\Omega} c u v`, so the mass term can be
+  moved to the right-hand side of an equation.
+* {forward}`TauCeti.PDE.energyFormH1_add_const_left_eq_add_setIntegral`: consequently, on a domain
+  of finite measure, $`a_{b,c}(u + \delta, v) = a_{b,c}(u, v) + \int_{\Omega} c \delta v` for every
+  constant $`\delta`.
+* {forward}`TauCeti.PDE.energyFormH1_add_const_left_eq_of_ae_mul_eq`: the shift can instead be
+  absorbed into the mass coefficient, $`a_{b,c'}(u + \delta, v) = a_{b,c}(u, v)` when
+  $`c' (u + \delta) = c u`.
+* {forward}`TauCeti.PDE.exists_forall_energyFormH1_add_const_eq_zero`: in particular, a weak
+  solution $`u \ge -T` of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = 0` shifted
+  by $`\delta \ge 2T` is a weak solution with a mass coefficient $`c'`, $`|c'| \le |c|`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.mul_norm_gradient_sq_le_energyFormH1_self_of_small_drift`:
   Gårding's inequality absorbs a drift that is small against the gradient,
-  `2β ‖u‖_{L²} ≤ λ ‖∇u‖_{L²}`, giving `(λ/4) ‖∇u‖²_{L²} ≤ a(u, u)`. On `H¹₀` of a ball of radius
-  `ρ` this holds when `2βρ ≤ λ`, by the Poincaré inequality
-  `TauCeti.W1p.norm_value_le_mul_norm_gradient_of_eq_ball`.
+  $`2\beta \|u\|_{L^2} \le \lambda \|\nabla u\|_{L^2}`, giving
+  $`(\lambda/4) \|\nabla u\|^2_{L^2} \le a(u, u)`. On $`H^1_0` of a ball of radius $`\rho` this
+  holds when $`2\beta\rho \le \lambda`, by the Poincaré inequality
+  {name (scope := "TauCeti.Analysis.Sobolev.FiniteMeasure")}`TauCeti.W1p.norm_value_le_mul_norm_gradient_of_eq_ball`.
 -/
 
 public section
@@ -46,12 +53,13 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.Is
   {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ}
   {lam Lam beta gamma : ℝ}
 
-/-- **Splitting off the mass term.** With an essentially bounded energy density for the principal
-and drift coefficients and a bounded mass coefficient `c`, the energy form of
-`-∂ᵢ(aⁱʲ ∂ⱼ·) + bⁱ ∂ᵢ + c` is that of `-∂ᵢ(aⁱʲ ∂ⱼ·) + bⁱ ∂ᵢ` plus the `L²` pairing of `c u` with
-`v`:
+/-- *Splitting off the mass term.* With an essentially bounded energy density for the principal and
+drift coefficients and a bounded mass coefficient {lean}`c`, the energy form of
+$`-\partial_i(a^{ij} \partial_j \cdot) + b^i \partial_i + c` is that of
+$`-\partial_i(a^{ij} \partial_j \cdot) + b^i \partial_i` plus the $`L^2` pairing of $`c u` with
+{lean}`v`:
 
-`a_{b,c}(u, v) = a_{b,0}(u, v) + ∫_Ω c u v`. -/
+$`a_{b,c}(u, v) = a_{b,0}(u, v) + \int_{\Omega} c u v`. -/
 theorem energyFormH1_eq_energyFormH1_zero_add_setIntegral {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ}
     (hab : MemLp (fun x => energyIntegrand (a x) (b x) 0) ⊤ (mu.restrict Omega))
@@ -69,14 +77,14 @@ theorem energyFormH1_eq_energyFormH1_zero_add_setIntegral {a : EuclideanSpace �
     Pi.zero_apply]
   ring
 
-/-- **Shifting by a constant in the presence of a mass term.** On a domain of finite measure, with
-an essentially bounded energy density for the principal and drift coefficients and a bounded mass
-coefficient `c`, adding a constant `δ` to the left argument of the energy form adds the pairing of
-`c δ` with the right argument:
+/-- *Shifting by a constant in the presence of a mass term.* On a domain of finite measure, with an
+essentially bounded energy density for the principal and drift coefficients and a bounded mass
+coefficient {lean}`c`, adding a constant {lean}`δ` to the left argument of the energy form adds the
+pairing of $`c \delta` with the right argument:
 
-`a_{b,c}(u + δ, v) = a_{b,c}(u, v) + ∫_Ω c δ v`.
+$`a_{b,c}(u + \delta, v) = a_{b,c}(u, v) + \int_{\Omega} c \delta v`.
 
-Without a mass term this is `TauCeti.PDE.energyFormH1_add_const_left`. -/
+Without a mass term this is {name}`TauCeti.PDE.energyFormH1_add_const_left`. -/
 theorem energyFormH1_add_const_left_eq_add_setIntegral [IsFiniteMeasure (mu.restrict Omega)]
     (hab : MemLp (fun x => energyIntegrand (a x) (b x) 0) ⊤ (mu.restrict Omega))
     (hc : MemLp c ⊤ (mu.restrict Omega)) (u v : W1p mu Omega 2) (δ : ℝ) :
@@ -98,14 +106,15 @@ theorem energyFormH1_add_const_left_eq_add_setIntegral [IsFiniteMeasure (mu.rest
   · filter_upwards [W1p.value_const_ae (mu := mu) (Omega := Omega) (p := 2) δ] with x hx
     rw [hx]
 
-/-- **Absorbing a constant shift into the mass coefficient.** On a domain of finite measure, if
-the mass coefficients `c` and `c'` satisfy `c' (u + δ) = c u` almost everywhere on `Ω`, then the
-energy forms agree:
+/-- *Absorbing a constant shift into the mass coefficient.* On a domain of finite measure, if the
+mass coefficients {lean}`c` and {lean}`c'` satisfy $`c' (u + \delta) = c u` almost everywhere on
+$`\Omega`, then the energy forms agree:
 
-`a_{b,c'}(u + δ, v) = a_{b,c}(u, v)`.
+$`a_{b,c'}(u + \delta, v) = a_{b,c}(u, v)`.
 
-So if `u` solves `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0` weakly, then `u + δ` solves the equation with
-the mass coefficient `c'`, for instance `c' = c u / (u + δ)` where `u + δ` does not vanish. -/
+So if {lean}`u` solves $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = 0` weakly, then
+$`u + \delta` solves the equation with the mass coefficient {lean}`c'`, for instance
+$`c' = c u / (u + \delta)` where $`u + \delta` does not vanish. -/
 theorem energyFormH1_add_const_left_eq_of_ae_mul_eq [IsFiniteMeasure (mu.restrict Omega)]
     {c' : EuclideanSpace ℝ ι → ℝ} (u v : W1p mu Omega 2) {δ : ℝ}
     (h : ∀ᵐ x ∂mu.restrict Omega, c' x * (W1p.value u x + δ) = c x * W1p.value u x) :
@@ -116,11 +125,12 @@ theorem energyFormH1_add_const_left_eq_of_ae_mul_eq [IsFiniteMeasure (mu.restric
   simp only [energyIntegrand_apply, jetField_apply, W1p.gradient_add_const, massForm_apply, hx,
     hc]
 
-/-- **A shifted solution with an adjusted mass coefficient.** On a domain of finite measure, let
-`u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u = 0` weakly with `u ≥ -T` almost everywhere,
-`T ≥ 0`, and let `δ ≥ 2T`. Then `u + δ` solves the same equation with a measurable mass
-coefficient `c'`, `|c'| ≤ |c|`, namely `c' = c u / (u + δ)` where `u ≥ -T`
-(`TauCeti.PDE.energyFormH1_add_const_left_eq_of_ae_mul_eq`). -/
+/-- *A shifted solution with an adjusted mass coefficient.* On a domain of finite measure, let
+$`u \in H^1(\Omega)` solve $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u = 0` weakly
+with $`u \ge -T` almost everywhere, $`T \ge 0`, and let $`\delta \ge 2T`. Then $`u + \delta` solves
+the same equation with a measurable mass coefficient $`c'`, $`|c'| \le |c|`, namely
+$`c' = c u / (u + \delta)` where $`u \ge -T`
+({name}`TauCeti.PDE.energyFormH1_add_const_left_eq_of_ae_mul_eq`). -/
 theorem exists_forall_energyFormH1_add_const_eq_zero [IsFiniteMeasure (mu.restrict Omega)]
     (hc : AEStronglyMeasurable c (mu.restrict Omega)) {u : W1p mu Omega 2} {T δ : ℝ}
     (hT : 0 ≤ T) (hδ : 2 * T ≤ δ)
@@ -154,15 +164,16 @@ namespace UniformlyEllipticOn
 
 variable [DecidableEq ι]
 
-/-- **Coercivity under a small drift.** Let `a` be uniformly elliptic on `Ω` with constants
-`λ, Λ`, let the drift satisfy `‖b‖ ≤ β`, and let the mass coefficient satisfy `0 ≤ c ≤ γ` on `Ω`.
-If the drift is small against the gradient of `u`, `2β ‖u‖_{L²} ≤ λ ‖∇u‖_{L²}`, then Gårding's
-inequality absorbs the drift term:
+/-- *Coercivity under a small drift.* Let {lean}`a` be uniformly elliptic on $`\Omega` with
+constants $`\lambda, \Lambda`, let the drift satisfy $`\|b\| \le \beta`, and let the mass
+coefficient satisfy $`0 \le c \le \gamma` on $`\Omega`. If the drift is small against the gradient
+of {lean}`u`, $`2\beta \|u\|_{L^2} \le \lambda \|\nabla u\|_{L^2}`, then Gårding's inequality
+absorbs the drift term:
 
-`(λ/4) ‖∇u‖²_{L²} ≤ a(u, u)`.
+$`(\lambda/4) \|\nabla u\|^2_{L^2} \le a(u, u)`.
 
-On `H¹₀(Ω)` the smallness holds when `2βP ≤ λ` for a Poincaré constant `P` of `Ω`, for instance
-when `2βρ ≤ λ` on a ball of radius `ρ`. -/
+On $`H^1_0(\Omega)` the smallness holds when $`2\beta P \le \lambda` for a Poincaré constant $`P` of
+$`\Omega`, for instance when $`2\beta\rho \le \lambda` on a ball of radius $`\rho`. -/
 theorem mul_norm_gradient_sq_le_energyFormH1_self_of_small_drift
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))

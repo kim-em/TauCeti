@@ -11,54 +11,63 @@ import Mathlib.Analysis.PSeries
 import TauCeti.Analysis.OperatorIdeal.Family.TraceClass.Diagonal
 import Mathlib.Data.Nat.Log
 import Mathlib.NumberTheory.Harmonic.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dixmier measurability, singularity, and diagonal models
 
-An operator `T : E →L[ℂ] E` on a complex Hilbert space is **Dixmier measurable**
-(`TauCeti.IsDixmierMeasurable`) when it belongs to the logarithmic ideal `L^(1,∞)` and all complex
-Dixmier traces `Tr_ω(T)` (`TauCeti.complexDixmierTrace`) associated to dilation-invariant
-generalized limits `ω` agree.
+An operator $`T`, a continuous $`\mathbb{C}`-linear map from $`E` to $`E`, on a complex Hilbert
+space is *Dixmier measurable* ({forward}`TauCeti.IsDixmierMeasurable`) when it belongs to the
+logarithmic ideal $`L^{1,\infty}` and all complex Dixmier traces $`\operatorname{Tr}_{\omega}(T)`
+({name}`TauCeti.complexDixmierTrace`) associated to dilation-invariant generalized limits $`\omega`
+agree.
 
 We establish the algebraic closure properties of Dixmier-measurable operators, bundle the
-Dixmier-measurable subspace of `E →L[ℂ] E` (`TauCeti.dixmierMeasurableSubmodule`, lying between the
-trace class and `L^(1,∞)`), and prove that ordinary convergence of the logarithmic means
-`T.kyFanLogMean` is a sufficient condition for Dixmier measurability (on the positive cone for any
-limit, and for arbitrary operators when the logarithmic means tend to `0`, covering trace-class and
+Dixmier-measurable subspace of the continuous linear operators on $`E`
+({forward}`TauCeti.dixmierMeasurableSubmodule`, lying between the trace class and $`L^{1,\infty}`),
+and prove that ordinary convergence of the logarithmic means
+{name (scope := "TauCeti.Analysis.OperatorIdeal.Family.Logarithmic")}`ContinuousLinearMap.kyFanLogMean`
+of $`T` is a sufficient condition for Dixmier measurability (on the positive cone for any limit, and
+for arbitrary operators when the logarithmic means tend to $`0`, covering trace-class and
 finite-rank operators).
 
-On `ℓ²(ℕ, ℂ)` we construct the positive harmonic diagonal operator `diag((j + 1)⁻¹)`
-(`TauCeti.harmonicDiagonalCLM`), which lies in `L^(1,∞)` and is Dixmier measurable with trace `1`,
-and establish the three benchmark singularity and non-uniqueness phenomena for Dixmier traces: a
-monotone sequence of positive operators of trace `0` converging in operator norm to, and having as
-Loewner least upper bound, a positive Dixmier-measurable operator in `L^(1,∞)` of trace `1`; a
-positive Dixmier-measurable operator in `L^(1,∞) \ L¹` with vanishing Dixmier trace; and a positive
-operator in `L^(1,∞)` that is not Dixmier measurable.
+On $`\mathcal{l}^2(\mathbb{N}, \mathbb{C})` we construct the positive harmonic diagonal operator
+$`\operatorname{diag}((j + 1)^{-1})` ({forward}`TauCeti.harmonicDiagonalCLM`), which lies in
+$`L^{1,\infty}` and is Dixmier measurable with trace $`1`, and establish the three benchmark
+singularity and non-uniqueness phenomena for Dixmier traces: a monotone sequence of positive
+operators of trace $`0` converging in operator norm to, and having as Loewner least upper bound, a
+positive Dixmier-measurable operator in $`L^{1,\infty}` of trace $`1`; a positive Dixmier-measurable
+operator in $`L^{1,\infty} \setminus L^1` with vanishing Dixmier trace; and a positive operator in
+$`L^{1,\infty}` that is not Dixmier measurable.
 
 ## Main declarations
 
-* `TauCeti.IsDixmierMeasurable`: membership in `L^(1,∞)` together with invariance of `Tr_ω(T)`
-  across dilation-invariant `ω`.
-* `TauCeti.dixmierMeasurableSubmodule`: the `ℂ`-submodule of Dixmier-measurable operators in
-  `E →L[ℂ] E`, satisfying `L¹ ≤ M ≤ L^(1,∞)`.
-* `TauCeti.isDixmierMeasurable_of_isPositive_of_tendsto_kyFanLogMean`,
-  `TauCeti.isDixmierMeasurable_of_tendsto_kyFanLogMean_zero`: ordinary convergence of logarithmic
-  means implies Dixmier measurability.
-* `TauCeti.harmonicDiagonalCLM`, `TauCeti.kyFanGauge_harmonicDiagonalCLM`,
-  `TauCeti.tendsto_kyFanLogMean_harmonicDiagonalCLM`,
-  `TauCeti.exists_monotone_tendsto_isLUB_complexDixmierTrace_eq_zero_ne`: the harmonic diagonal
-  model, its Ky Fan gauges and logarithmic-mean limit, and singularity / non-normality of `Tr_ω`.
-* `TauCeti.exists_isPositive_mem_logarithmic_notMem_traceClass_complexDixmierTrace_eq_zero`:
-  positive operator in `L^(1,∞) \ L¹` with vanishing Dixmier trace.
-* `TauCeti.exists_isPositive_mem_logarithmic_not_isDixmierMeasurable`: positive operator in
-  `L^(1,∞)` that is not Dixmier measurable.
+* {forward}`TauCeti.IsDixmierMeasurable`: membership in $`L^{1,\infty}` together with invariance of
+  $`\operatorname{Tr}_{\omega}(T)` across dilation-invariant $`\omega`.
+* {forward}`TauCeti.dixmierMeasurableSubmodule`: the $`\mathbb{C}`-submodule of Dixmier-measurable
+  operators in the space of continuous $`\mathbb{C}`-linear maps from $`E` to $`E`, satisfying
+  $`L^1 \le M \le L^{1,\infty}`.
+* {forward}`TauCeti.isDixmierMeasurable_of_isPositive_of_tendsto_kyFanLogMean`,
+  {forward}`TauCeti.isDixmierMeasurable_of_tendsto_kyFanLogMean_zero`: ordinary convergence of
+  logarithmic means implies Dixmier measurability.
+* {forward}`TauCeti.harmonicDiagonalCLM`, {forward}`TauCeti.kyFanGauge_harmonicDiagonalCLM`,
+  {forward}`TauCeti.tendsto_kyFanLogMean_harmonicDiagonalCLM`,
+  {forward}`TauCeti.exists_monotone_tendsto_isLUB_complexDixmierTrace_eq_zero_ne`: the harmonic
+  diagonal model, its Ky Fan gauges and logarithmic-mean limit, and singularity / non-normality of
+  $`\operatorname{Tr}_{\omega}`.
+* {forward}`TauCeti.exists_isPositive_mem_logarithmic_notMem_traceClass_complexDixmierTrace_eq_zero`:
+  positive operator in $`L^{1,\infty} \setminus L^1` with vanishing Dixmier trace.
+* {forward}`TauCeti.exists_isPositive_mem_logarithmic_not_isDixmierMeasurable`: positive operator in
+  $`L^{1,\infty}` that is not Dixmier measurable.
 
 ## References
 
-* J. Dixmier, *Existence de traces non normales*, C. R. Acad. Sci. Paris Sér. A-B 262 (1966),
+* J. Dixmier, _Existence de traces non normales_, C. R. Acad. Sci. Paris Sér. A-B 262 (1966),
   A1107–A1108.
-* A. Connes, *Noncommutative Geometry*, Academic Press, 1994, Chapter IV, §2.β.
-* F. Sukochev, D. Zanin, *ζ-function and heat kernel formulae*, J. Funct. Anal. 260 (2011),
+* A. Connes, _Noncommutative Geometry_, Academic Press, 1994, Chapter IV, §2.β.
+* F. Sukochev, D. Zanin, _ζ-function and heat kernel formulae_, J. Funct. Anal. 260 (2011),
   2451–2482.
 -/
 
@@ -79,15 +88,15 @@ section Measurable
 variable {E F : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace ℂ F] [CompleteSpace F]
 
-/-- An operator `T : E →L[ℂ] E` is **Dixmier measurable** when it belongs to the logarithmic ideal
-`L^(1,∞)` and all complex Dixmier traces `Tr_ω(T)` associated to dilation-invariant generalized
-limits `ω` coincide. -/
+/-- An operator {lean}`T : E →L[ℂ] E` is *Dixmier measurable* when it belongs to the logarithmic
+ideal $`L^{1,\infty}` and all complex Dixmier traces $`\operatorname{Tr}_{\omega}(T)` associated to
+dilation-invariant generalized limits $`\omega` coincide. -/
 def IsDixmierMeasurable (T : E →L[ℂ] E) : Prop :=
   T ∈ ((logarithmic ℂ).operatorGauge E E).finiteSubmodule ∧
     ∀ ⦃ω₁ ω₂ : GeneralizedLimit⦄, ω₁.IsDilationInvariant → ω₂.IsDilationInvariant →
       complexDixmierTrace ω₁ T = complexDixmierTrace ω₂ T
 
-/-- Definitional characterization of `TauCeti.IsDixmierMeasurable`. -/
+/-- Definitional characterization of {name}`TauCeti.IsDixmierMeasurable`. -/
 theorem isDixmierMeasurable_iff {T : E →L[ℂ] E} :
     IsDixmierMeasurable T ↔
       T ∈ ((logarithmic ℂ).operatorGauge E E).finiteSubmodule ∧
@@ -95,7 +104,7 @@ theorem isDixmierMeasurable_iff {T : E →L[ℂ] E} :
           complexDixmierTrace ω₁ T = complexDixmierTrace ω₂ T :=
   Iff.rfl
 
-/-- Every Dixmier-measurable operator belongs to the logarithmic ideal `L^(1,∞)`. -/
+/-- Every Dixmier-measurable operator belongs to the logarithmic ideal $`L^{1,\infty}`. -/
 theorem IsDixmierMeasurable.mem_finiteSubmodule {T : E →L[ℂ] E} (h : IsDixmierMeasurable T) :
     T ∈ ((logarithmic ℂ).operatorGauge E E).finiteSubmodule := h.1
 
@@ -105,8 +114,8 @@ theorem IsDixmierMeasurable.complexDixmierTrace_eq {T : E →L[ℂ] E} (h : IsDi
     {ω₁ ω₂ : GeneralizedLimit} (h₁ : ω₁.IsDilationInvariant) (h₂ : ω₂.IsDilationInvariant) :
     complexDixmierTrace ω₁ T = complexDixmierTrace ω₂ T := h.2 h₁ h₂
 
-/-- `T` is Dixmier measurable if and only if `T` belongs to `L^(1,∞)` and there is a single complex
-number assigned to `T` by every dilation-invariant generalized limit. -/
+/-- {lean}`T` is Dixmier measurable if and only if {lean}`T` belongs to $`L^{1,\infty}` and there is
+a single complex number assigned to {lean}`T` by every dilation-invariant generalized limit. -/
 theorem isDixmierMeasurable_iff_exists_eq {T : E →L[ℂ] E} :
     IsDixmierMeasurable T ↔
       T ∈ ((logarithmic ℂ).operatorGauge E E).finiteSubmodule ∧
@@ -116,8 +125,9 @@ theorem isDixmierMeasurable_iff_exists_eq {T : E →L[ℂ] E} :
   obtain ⟨ω₀, hω₀⟩ := GeneralizedLimit.exists_isDilationInvariant
   exact ⟨complexDixmierTrace ω₀ T, fun ω hω ↦ h hω hω₀⟩
 
-/-- On positive operators, Dixmier measurability is membership in `L^(1,∞)` together with agreement
-of the real-valued `dixmierTrace` across all dilation-invariant generalized limits. -/
+/-- On positive operators, Dixmier measurability is membership in $`L^{1,\infty}` together with
+agreement of the real-valued {name}`dixmierTrace` across all dilation-invariant generalized limits.
+-/
 theorem isDixmierMeasurable_iff_of_isPositive {T : E →L[ℂ] E} (hT : T.IsPositive) :
     IsDixmierMeasurable T ↔
       T ∈ ((logarithmic ℂ).operatorGauge E E).finiteSubmodule ∧
@@ -125,14 +135,14 @@ theorem isDixmierMeasurable_iff_of_isPositive {T : E →L[ℂ] E} (hT : T.IsPosi
           dixmierTrace ω₁ T = dixmierTrace ω₂ T := by
   simp [IsDixmierMeasurable, complexDixmierTrace_of_isPositive _ hT]
 
-/-- For a positive operator whose logarithmic means converge in the ordinary sense to `L`, every
-generalized limit gives `Tr_ω(T) = L`. -/
+/-- For a positive operator whose logarithmic means converge in the ordinary sense to {lean}`L`,
+every generalized limit gives $`\operatorname{Tr}_{\omega}(T) = L`. -/
 theorem complexDixmierTrace_eq_of_isPositive_of_tendsto_kyFanLogMean (ω : GeneralizedLimit)
     {T : E →L[ℂ] E} (hT : T.IsPositive) {L : ℝ} (hlim : Tendsto T.kyFanLogMean atTop (𝓝 L)) :
     complexDixmierTrace ω T = L := by
   rw [complexDixmierTrace_of_isPositive ω hT, dixmierTrace_eq_of_tendsto ω hlim]
 
-/-- **Ordinary convergence of the logarithmic means implies Dixmier measurability** for positive
+/-- *Ordinary convergence of the logarithmic means implies Dixmier measurability* for positive
 operators. -/
 theorem isDixmierMeasurable_of_isPositive_of_tendsto_kyFanLogMean {T : E →L[ℂ] E}
     (hT : T.IsPositive) {L : ℝ} (hlim : Tendsto T.kyFanLogMean atTop (𝓝 L)) :
@@ -141,7 +151,7 @@ theorem isDixmierMeasurable_of_isPositive_of_tendsto_kyFanLogMean {T : E →L[�
     rw [complexDixmierTrace_eq_of_isPositive_of_tendsto_kyFanLogMean ω₁ hT hlim,
       complexDixmierTrace_eq_of_isPositive_of_tendsto_kyFanLogMean ω₂ hT hlim]⟩
 
-/-- For any operator whose logarithmic means converge to `0`, every Dixmier trace vanishes. -/
+/-- For any operator whose logarithmic means converge to $`0`, every Dixmier trace vanishes. -/
 theorem complexDixmierTrace_eq_zero_of_tendsto_kyFanLogMean_zero (ω : GeneralizedLimit)
     {T : E →L[ℂ] E} (hlim : Tendsto T.kyFanLogMean atTop (𝓝 0)) :
     complexDixmierTrace ω T = 0 := by
@@ -159,7 +169,7 @@ theorem complexDixmierTrace_eq_zero_of_tendsto_kyFanLogMean_zero (ω : Generaliz
     hzero fun k hk ↦ (gauge_posPart_le _ _).trans (gauge_imaginaryPart_le _ T),
     hzero fun k hk ↦ (gauge_negPart_le _ _).trans (gauge_imaginaryPart_le _ T)]; simp
 
-/-- Ordinary convergence of the logarithmic means to `0` implies Dixmier measurability for an
+/-- Ordinary convergence of the logarithmic means to $`0` implies Dixmier measurability for an
 arbitrary bounded operator. -/
 theorem isDixmierMeasurable_of_tendsto_kyFanLogMean_zero {T : E →L[ℂ] E}
     (hlim : Tendsto T.kyFanLogMean atTop (𝓝 0)) : IsDixmierMeasurable T :=
@@ -167,19 +177,21 @@ theorem isDixmierMeasurable_of_tendsto_kyFanLogMean_zero {T : E →L[ℂ] E}
     (complexDixmierTrace_eq_zero_of_tendsto_kyFanLogMean_zero ω₁ hlim).trans
       (complexDixmierTrace_eq_zero_of_tendsto_kyFanLogMean_zero ω₂ hlim).symm⟩
 
-/-- Trace-class operators are Dixmier measurable (with Dixmier trace `0`). -/
+/-- Trace-class operators are Dixmier measurable (with Dixmier trace $`0`). -/
 theorem isDixmierMeasurable_of_mem_traceClass {T : E →L[ℂ] E}
     (hT : T ∈ ((traceClass ℂ).operatorGauge E E).finiteSubmodule) : IsDixmierMeasurable T :=
   isDixmierMeasurable_of_tendsto_kyFanLogMean_zero
     (tendsto_kyFanLogMean_of_summable ((mem_finiteSubmodule_traceClass_iff T).1 hT))
 
-/-- Finite-rank operators are Dixmier measurable (with Dixmier trace `0`). -/
+/-- Finite-rank operators are Dixmier measurable (with Dixmier trace $`0`). -/
 theorem isDixmierMeasurable_of_rank_le {T : E →L[ℂ] E} {n : ℕ} (hT : T.rank ≤ n) :
     IsDixmierMeasurable T :=
   ⟨mem_finiteSubmodule_logarithmic_of_rank_le hT, fun ω₁ ω₂ _ _ ↦ by
     rw [complexDixmierTrace_eq_zero_of_rank_le ω₁ hT, complexDixmierTrace_eq_zero_of_rank_le ω₂ hT]⟩
 
-/-- Every commutator `A T - T A` with `T ∈ L^(1,∞)` is Dixmier measurable (with trace `0`). -/
+/-- Every commutator {lean}`A ∘L T - T ∘L A` with $`T \in L^{1,\infty}` is Dixmier measurable (with
+trace $`0`).
+-/
 theorem _root_.ContinuousLinearMap.isDixmierMeasurable_comp_sub_comp (A : E →L[ℂ] E) {T : E →L[ℂ] E}
     (hT : T ∈ ((logarithmic ℂ).operatorGauge E E).finiteSubmodule) :
     IsDixmierMeasurable (A ∘L T - T ∘L A) :=
@@ -203,12 +215,12 @@ theorem isDixmierMeasurable_neg_iff {T : E →L[ℂ] E} :
     IsDixmierMeasurable (-T) ↔ IsDixmierMeasurable T :=
   ⟨fun h ↦ neg_neg T ▸ h.neg, IsDixmierMeasurable.neg⟩
 
-/-- Dixmier measurability is preserved under `star`. -/
+/-- Dixmier measurability is preserved under {name}`star`. -/
 theorem IsDixmierMeasurable.star {T : E →L[ℂ] E} (h : IsDixmierMeasurable T) :
     IsDixmierMeasurable (star T) :=
   ⟨(star_mem_finiteSubmodule_iff T).2 h.1, fun _ _ h₁ h₂ ↦ by simp [h.2 h₁ h₂]⟩
 
-/-- Taking `star` preserves Dixmier measurability. -/
+/-- Taking {name}`star` preserves Dixmier measurability. -/
 @[simp]
 theorem isDixmierMeasurable_star_iff {T : E →L[ℂ] E} :
     IsDixmierMeasurable (star T) ↔ IsDixmierMeasurable T :=
@@ -236,8 +248,9 @@ theorem IsDixmierMeasurable.sub {S T : E →L[ℂ] E} (hS : IsDixmierMeasurable 
     (hT : IsDixmierMeasurable T) : IsDixmierMeasurable (S - T) :=
   sub_eq_add_neg S T ▸ hS.add hT.neg
 
-/-- A bounded operator is Dixmier measurable whenever the four positive parts `(ℜ T)⁺`, `(ℜ T)⁻`,
-`(ℑ T)⁺`, `(ℑ T)⁻` of its real and imaginary parts are Dixmier measurable. -/
+/-- A bounded operator is Dixmier measurable whenever the four positive parts $`(\mathfrak{R} T)^+`,
+$`(\mathfrak{R} T)^-`, $`(\mathfrak{I} T)^+`, $`(\mathfrak{I} T)^-` of its real and imaginary parts
+are Dixmier measurable. -/
 theorem isDixmierMeasurable_of_parts {T : E →L[ℂ] E}
     (hre_pos : IsDixmierMeasurable (ℜ T : E →L[ℂ] E)⁺)
     (hre_neg : IsDixmierMeasurable (ℜ T : E →L[ℂ] E)⁻)
@@ -260,7 +273,7 @@ theorem _root_.Unitary.isDixmierMeasurable_conj_iff (u : unitary (E →L[ℂ] E)
     IsDixmierMeasurable ((u : E →L[ℂ] E) ∘L T ∘L star (u : E →L[ℂ] E)) ↔ IsDixmierMeasurable T :=
   (Unitary.linearIsometryEquiv u).isDixmierMeasurable_conjStarAlgEquiv_iff T
 
-/-- The `ℂ`-submodule of Dixmier-measurable operators in `E →L[ℂ] E`. -/
+/-- The $`\mathbb{C}`-submodule of Dixmier-measurable operators in {lean}`E →L[ℂ] E`. -/
 def dixmierMeasurableSubmodule (E : Type*)
     [NormedAddCommGroup E] [InnerProductSpace ℂ E] [CompleteSpace E] : Submodule ℂ (E →L[ℂ] E) where
   carrier := {T | IsDixmierMeasurable T}
@@ -268,26 +281,28 @@ def dixmierMeasurableSubmodule (E : Type*)
   add_mem' hS hT := hS.add hT
   smul_mem' c _ hT := hT.smul c
 
-/-- Membership in `TauCeti.dixmierMeasurableSubmodule` is `TauCeti.IsDixmierMeasurable`. -/
+/-- Membership in {name}`TauCeti.dixmierMeasurableSubmodule` is {name}`TauCeti.IsDixmierMeasurable`.
+-/
 @[simp]
 theorem mem_dixmierMeasurableSubmodule_iff {T : E →L[ℂ] E} :
     T ∈ dixmierMeasurableSubmodule E ↔ IsDixmierMeasurable T := Iff.rfl
 
 variable (E) in
-/-- The Dixmier-measurable operators form a submodule of the logarithmic ideal `L^(1,∞)`. -/
+/-- The Dixmier-measurable operators form a submodule of the logarithmic ideal $`L^{1,\infty}`. -/
 theorem dixmierMeasurableSubmodule_le_logarithmic :
     dixmierMeasurableSubmodule E ≤ ((logarithmic ℂ).operatorGauge E E).finiteSubmodule :=
   fun _ hT ↦ hT.mem_finiteSubmodule
 
 variable (E) in
-/-- Every trace-class operator lies in `TauCeti.dixmierMeasurableSubmodule`. -/
+/-- Every trace-class operator lies in {name}`TauCeti.dixmierMeasurableSubmodule`. -/
 theorem finiteSubmodule_traceClass_le_dixmierMeasurableSubmodule :
     ((traceClass ℂ).operatorGauge E E).finiteSubmodule ≤ dixmierMeasurableSubmodule E :=
   fun _ hT ↦ isDixmierMeasurable_of_mem_traceClass hT
 
 end Measurable
 
-/-! ### Diagonal models on `ℓ²(ℕ, ℂ)` and singularity / non-normality -/
+/-! ### Diagonal models on $`\mathcal{l}^2(\mathbb{N}, \mathbb{C})` and singularity / non-normality
+-/
 
 section DiagonalModels
 
@@ -298,32 +313,35 @@ private theorem harmonicEntry_antitone : Antitone fun j : ℕ ↦ ((j : ℝ≥0)
 
 private noncomputable def harmonicSeq : ℓ^∞(ℕ, ℂ) := lp.ofAntitone ℂ harmonicEntry_antitone
 
-/-- The **harmonic diagonal operator** `diag((j + 1)⁻¹)` on `ℓ²(ℕ, ℂ)`: the canonical positive
-Dixmier-measurable operator in `L^(1,∞)` with Dixmier trace `1`. -/
+/-- The *harmonic diagonal operator* $`\operatorname{diag}((j + 1)^{-1})` on
+$`\mathcal{l}^2(\mathbb{N}, \mathbb{C})`: the canonical positive Dixmier-measurable operator in
+$`L^{1,\infty}` with Dixmier trace $`1`. -/
 noncomputable def harmonicDiagonalCLM : ℓ^2(ℕ, ℂ) →L[ℂ] ℓ^2(ℕ, ℂ) :=
   lp.diagonalCLM (p := 2) harmonicSeq
 
-/-- Coordinate formula for `TauCeti.harmonicDiagonalCLM`. -/
+/-- Coordinate formula for {name}`TauCeti.harmonicDiagonalCLM`. -/
 @[simp]
 theorem harmonicDiagonalCLM_apply (x : ℓ^2(ℕ, ℂ)) (j : ℕ) :
     harmonicDiagonalCLM x j = ((j : ℂ) + 1)⁻¹ * x j := by simp [harmonicDiagonalCLM, harmonicSeq]
 
-/-- The `k`-th Ky Fan prefix gauge of `TauCeti.harmonicDiagonalCLM` is `∑ j < k, (j + 1)⁻¹`. -/
+/-- The {lean}`k`-th Ky Fan prefix gauge of {name}`TauCeti.harmonicDiagonalCLM` is
+$`\sum_{j < k} (j + 1)^{-1}`. -/
 @[simp]
 theorem kyFanGauge_harmonicDiagonalCLM (k : ℕ) :
     harmonicDiagonalCLM.kyFanGauge k = ∑ j ∈ Finset.range k, ((j : ℝ≥0) + 1)⁻¹ := by
   simp [harmonicDiagonalCLM, harmonicSeq]
 
-/-- The harmonic diagonal operator is positive on `ℓ²(ℕ, ℂ)`. -/
+/-- The harmonic diagonal operator is positive on $`\mathcal{l}^2(\mathbb{N}, \mathbb{C})`. -/
 theorem isPositive_harmonicDiagonalCLM : harmonicDiagonalCLM.IsPositive :=
   lp.isPositive_diagonalCLM_ofAntitone harmonicEntry_antitone
 
-/-- The logarithmic Ky Fan means of `TauCeti.harmonicDiagonalCLM` converge to `1`. -/
+/-- The logarithmic Ky Fan means of {name}`TauCeti.harmonicDiagonalCLM` converge to $`1`. -/
 theorem tendsto_kyFanLogMean_harmonicDiagonalCLM :
     Tendsto harmonicDiagonalCLM.kyFanLogMean atTop (𝓝 1) :=
   tendsto_kyFanLogMean_of_singularValue_eq fun j ↦ by simp [harmonicDiagonalCLM, harmonicSeq]
 
-/-- Every generalized limit assigns real Dixmier trace `1` to `TauCeti.harmonicDiagonalCLM`. -/
+/-- Every generalized limit assigns real Dixmier trace $`1` to {name}`TauCeti.harmonicDiagonalCLM`.
+-/
 @[simp]
 theorem dixmierTrace_harmonicDiagonalCLM (ω : GeneralizedLimit) :
     dixmierTrace ω harmonicDiagonalCLM = 1 :=
@@ -334,22 +352,25 @@ theorem isDixmierMeasurable_harmonicDiagonalCLM : IsDixmierMeasurable harmonicDi
   isDixmierMeasurable_of_isPositive_of_tendsto_kyFanLogMean isPositive_harmonicDiagonalCLM
     tendsto_kyFanLogMean_harmonicDiagonalCLM
 
-/-- The harmonic diagonal operator belongs to the logarithmic ideal `L^(1,∞)`. -/
+/-- The harmonic diagonal operator belongs to the logarithmic ideal $`L^{1,\infty}`. -/
 theorem harmonicDiagonalCLM_mem_logarithmic :
     harmonicDiagonalCLM ∈ ((logarithmic ℂ).operatorGauge ℓ^2(ℕ, ℂ) ℓ^2(ℕ, ℂ)).finiteSubmodule :=
   isDixmierMeasurable_harmonicDiagonalCLM.mem_finiteSubmodule
 
-/-- Every generalized limit assigns complex Dixmier trace `1` to `TauCeti.harmonicDiagonalCLM`. -/
+/-- Every generalized limit assigns complex Dixmier trace $`1` to
+{name}`TauCeti.harmonicDiagonalCLM`. -/
 @[simp]
 theorem complexDixmierTrace_harmonicDiagonalCLM (ω : GeneralizedLimit) :
     complexDixmierTrace ω harmonicDiagonalCLM = 1 := by
   rw [complexDixmierTrace_of_isPositive ω isPositive_harmonicDiagonalCLM,
     dixmierTrace_harmonicDiagonalCLM, Complex.ofReal_one]
 
-/-- **Singularity and non-normality of the Dixmier trace.** On `ℓ²(ℕ, ℂ)` there exist a monotone
-sequence `S` of positive operators and a positive Dixmier-measurable operator `T` in `L^(1,∞)` such
-that `S` converges to `T` in operator norm and has `T` as its least upper bound in the Loewner
-order, yet `Tr_ω(Sₙ) = 0` for every `n` and `ω` while `Tr_ω(T) = 1`. -/
+/-- *Singularity and non-normality of the Dixmier trace.* On
+$`\mathcal{l}^2(\mathbb{N}, \mathbb{C})` there exist a monotone sequence $`S` of positive operators
+and a positive Dixmier-measurable operator $`T` in $`L^{1,\infty}` such that $`S` converges to $`T`
+in operator norm and has $`T` as its least upper bound in the Loewner order, yet
+$`\operatorname{Tr}_{\omega}(S_n) = 0` for every $`n` and $`\omega` while
+$`\operatorname{Tr}_{\omega}(T) = 1`. -/
 theorem exists_monotone_tendsto_isLUB_complexDixmierTrace_eq_zero_ne :
     ∃ (S : ℕ → ℓ^2(ℕ, ℂ) →L[ℂ] ℓ^2(ℕ, ℂ)) (T : ℓ^2(ℕ, ℂ) →L[ℂ] ℓ^2(ℕ, ℂ)),
       T ∈ ((logarithmic ℂ).operatorGauge ℓ^2(ℕ, ℂ) ℓ^2(ℕ, ℂ)).finiteSubmodule ∧
@@ -418,8 +439,9 @@ private theorem not_summable_invMulLogSeq : ¬ Summable invMulLogSeq := fun hsum
   exact Real.not_summable_natCast_inv <| (summable_nat_add_iff 2).1 <|
     (hdom.mul_left 2).congr fun k ↦ by rw [← mul_assoc, mul_inv_cancel₀ two_ne_zero, one_mul]
 
-/-- On the tail `[K, N + 1)`, bounding `(log (j + 2))⁻¹ ≤ (log (K + 2))⁻¹` dominates `invMulLogSeq`
-by `(log (K + 2))⁻¹` times the harmonic sum `∑_{j < N + 1} (j + 1)⁻¹`. -/
+/-- On the tail $`[K, N + 1)`, bounding $`(\log (j + 2))^{-1} \le (\log (K + 2))^{-1}` dominates
+{name}`invMulLogSeq` by $`(\log (K + 2))^{-1}` times the harmonic sum
+$`\sum_{j < N + 1} (j + 1)^{-1}`. -/
 private theorem sum_Ico_invMulLogSeq_le (K N : ℕ) :
     ∑ j ∈ Finset.Ico K (N + 1), invMulLogSeq j ≤
       (Real.log ((K : ℝ) + 2))⁻¹ * (1 + Real.log ((N : ℝ) + 2)) := by
@@ -469,9 +491,10 @@ private theorem tendsto_kyFanLogMean_invMulLogSeq :
     linarith [sum_Ico_invMulLogSeq_le K N]
   have hδlt : δ < ε / 2 := hK; linarith
 
-/-- **A positive operator in `L^(1,∞) \ L¹` with vanishing Dixmier trace.** On `ℓ²(ℕ, ℂ)` there
-exists a positive Dixmier-measurable operator in `L^(1,∞)` that is not trace class yet satisfies
-`dixmierTrace ω T = 0` and `complexDixmierTrace ω T = 0` for every generalized limit `ω`. -/
+/-- *A positive operator in $`L^{1,\infty} \setminus L^1` with vanishing Dixmier trace.* On
+$`\mathcal{l}^2(\mathbb{N}, \mathbb{C})` there exists a positive Dixmier-measurable operator in
+$`L^{1,\infty}` that is not trace class yet satisfies $`\operatorname{dixmierTrace}(\omega, T) = 0`
+and $`\operatorname{complexDixmierTrace}(\omega, T) = 0` for every generalized limit $`\omega`. -/
 theorem exists_isPositive_mem_logarithmic_notMem_traceClass_complexDixmierTrace_eq_zero :
     ∃ T : ℓ^2(ℕ, ℂ) →L[ℂ] ℓ^2(ℕ, ℂ), T.IsPositive ∧
       T ∈ ((logarithmic ℂ).operatorGauge ℓ^2(ℕ, ℂ) ℓ^2(ℕ, ℂ)).finiteSubmodule ∧
@@ -627,9 +650,10 @@ private theorem oscSeq_eq_inv_of_mem_Ico {r j : ℕ}
     (hj : j ∈ Finset.Ico (lacunaryScale (2 * r)) (lacunaryScale (2 * r + 1))) :
     oscSeq j = ((j : ℝ) + 1)⁻¹ := by simp [oscSeq, lacunaryStage_eq_of_mem_Ico hj]
 
-/-- On the even stage `[lacunaryScale (2 * r), q)` with `q ≤ lacunaryScale (2 * r + 1)`, every index
-lies in stage `2 * r`, where `oscSeq j = (j + 1)⁻¹`, so the block sum equals
-`H_q - H_(lacunaryScale (2 * r))`. -/
+/-- On the even stage $`[\operatorname{lacunaryScale}(2 \cdot r), q)` with
+{lean}`q ≤ lacunaryScale (2 * r + 1)`, every index lies in stage $`2 \cdot r`, where
+$`\operatorname{oscSeq}(j) = (j + 1)^{-1}`, so the block sum equals
+$`H_q - H_{\operatorname{lacunaryScale}(2 \cdot r)}`. -/
 private theorem sum_Ico_oscSeq_eq_harmonic_sub {r q : ℕ} (hBq : lacunaryScale (2 * r) ≤ q)
     (hqB : q ≤ lacunaryScale (2 * r + 1)) :
     ∑ j ∈ Finset.Ico (lacunaryScale (2 * r)) q, oscSeq j =
@@ -675,9 +699,10 @@ private theorem one_half_le_oscDiag_kyFanLogMean {S r k : ℕ} (hk : 0 < k) (hkS
         fun _ _ _ ↦ oscSeq_nonneg _)
   rw [kyFanLogMean_def, le_div_iff₀ hlogq]; linarith [Real.log_pos one_lt_two]
 
-/-- **Non-uniqueness of the Dixmier trace (`ω`-dependence).** On `ℓ²(ℕ, ℂ)` there exists a
-positive operator in `L^(1,∞)` that is not Dixmier measurable: two dilation-invariant generalized
-limits assign it strictly different Dixmier traces. -/
+/-- *Non-uniqueness of the Dixmier trace ($`\omega`-dependence).* On
+$`\mathcal{l}^2(\mathbb{N}, \mathbb{C})` there exists a positive operator in $`L^{1,\infty}` that is
+not Dixmier measurable: two dilation-invariant generalized limits assign it strictly different
+Dixmier traces. -/
 theorem exists_isPositive_mem_logarithmic_not_isDixmierMeasurable :
     ∃ T : ℓ^2(ℕ, ℂ) →L[ℂ] ℓ^2(ℕ, ℂ), T.IsPositive ∧
       T ∈ ((logarithmic ℂ).operatorGauge ℓ^2(ℕ, ℂ) ℓ^2(ℕ, ℂ)).finiteSubmodule ∧

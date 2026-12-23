@@ -12,35 +12,40 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic.Module
 import TauCeti.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solutions of a scalar linear equation
 
-An absolutely continuous solution of `f' = k • f` almost everywhere on a compact real interval
+An absolutely continuous solution of $`f' = k \cdot f` almost everywhere on a compact real interval
 is the exponential solution with its prescribed initial value. No differentiability at every
 point, nor an integrability assumption on a separately supplied velocity, is needed.
-The product `exp (-k * t) • f t` has zero derivative almost everywhere, so the AC
+The product $`\exp(-k \cdot t) \cdot f(t)` has zero derivative almost everywhere, so the AC
 fundamental theorem of calculus makes this product constant on the entire interval.
 
-For imaginary `k`, this identifies plane curves whose velocity is a fixed rotation and scaling
+For imaginary $`k`, this identifies plane curves whose velocity is a fixed rotation and scaling
 of their position relative to a center. Such equations describe equality in the area–energy
 inequality for closed plane curves.
 
-For a continuous, time-dependent real coefficient `g`, a differentiable solution of `P' = g • P`
-on an interval `J`, open or closed, is `P t = exp (∫ₛᵗ g) • P s` for all `s, t ∈ J`
-(`TauCeti.eq_exp_integral_smul_of_hasDerivWithinAt_smul`), by the integrating factor
-`exp (-∫ₛᵘ g)`. For a constant coefficient `c`, a function with `v' = c • v` within `[[s, t]]`
-at every time between `s` and `t` is `v t = exp (c (t - s)) • v s`
-(`TauCeti.eq_exp_smul_of_hasDerivWithinAt_smul`); in particular, a function with `v' = c • v`
-within `Iic a` at every time `τ ≤ a` is `v τ = exp (c (τ - a)) • v a` for `τ ≤ a`
-(`TauCeti.eq_exp_smul_of_hasDerivWithinAt_smul_of_le`). For a continuous forcing `g`, the
-function `c exp (K (t - a)) + ∫ s in a..t, exp (K (t - s)) g s` solves the forced equation
-`B' = K B + g` with `B a = c` (`TauCeti.hasDerivAt_mul_exp_add_integral_exp_mul`).
+For a continuous, time-dependent real coefficient $`g`, a differentiable solution of
+$`P' = g \cdot P` on an interval $`J`, open or closed, is
+$`P(t) = \exp\left(\int_s^t g\right) \cdot P(s)` for all $`s, t \in J`
+({forward}`TauCeti.eq_exp_integral_smul_of_hasDerivWithinAt_smul`), by the integrating factor
+$`\exp\left(-\int_s^u g\right)`. For a constant coefficient $`c`, a function with $`v' = c \cdot v`
+within $`[[s, t]]` at every time between $`s` and $`t` is $`v t = \exp (c (t - s)) \cdot v s`
+({forward}`TauCeti.eq_exp_smul_of_hasDerivWithinAt_smul`); in particular, a function with
+$`v' = c \cdot v` within $`(-\infty, a]` at every time $`\tau \le a` is
+$`v \tau = \exp (c (\tau - a)) \cdot v a` for $`\tau \le a`
+({forward}`TauCeti.eq_exp_smul_of_hasDerivWithinAt_smul_of_le`). For a continuous forcing $`g`, the
+function $`c \exp(K (t - a)) + \int_a^t \exp(K (t - s)) g(s) \, ds` solves the forced equation
+$`B' = K B + g` with $`B(a) = c` ({forward}`TauCeti.hasDerivAt_mul_exp_add_integral_exp_mul`).
 
-For a complex coefficient `k` with a known primitive `A` on a preconnected set of times `s`, a
-solution of `f' = k • f` within `s` is `f b = exp (A b - A a) • f a` for all `a, b ∈ s`
-(`IsPreconnected.eq_exp_sub_smul_of_hasDerivWithinAt`). With `A t = t i`, this says that a
-solution of `f' = i f` is rotated by the angle `b - a`.
+For a complex coefficient $`k` with a known primitive $`A` on a preconnected set of times $`s`, a
+solution of $`f' = k \cdot f` within $`s` is $`f(b) = \exp(A(b) - A(a)) \cdot f(a)` for all
+$`a, b \in s` ({forward}`IsPreconnected.eq_exp_sub_smul_of_hasDerivWithinAt`). With $`A(t) = t i`,
+this says that a solution of $`f' = i f` is rotated by the angle $`b - a`.
 -/
 
 public section
@@ -53,7 +58,7 @@ namespace AbsolutelyContinuousOnInterval
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   {f : ℝ → E} {a b : ℝ} {k : ℂ}
 
-/-- An absolutely continuous solution of `f' = k • f` almost everywhere is the exponential
+/-- An absolutely continuous solution of $`f' = k \cdot f` almost everywhere is the exponential
 solution, at every point of its parameter interval. The interval may have either orientation. -/
 theorem eq_exp_smul_of_ae_hasDerivAt_smul (hf : AbsolutelyContinuousOnInterval f a b)
     (hd : ∀ᵐ t, t ∈ uIoc a b → HasDerivAt f (k • f t) t)
@@ -85,8 +90,8 @@ theorem eq_exp_smul_of_ae_hasDerivAt_smul (hf : AbsolutelyContinuousOnInterval f
       congr 2
       ring
 
-/-- An absolutely continuous curve has velocity `k • (f - c)` almost everywhere exactly
-when it is an exponential curve about `c`, with arbitrary amplitude in the complex normed space. -/
+/-- An absolutely continuous curve has velocity $`k \cdot (f - c)` almost everywhere exactly when it
+is an exponential curve about {lean}`c`, with arbitrary amplitude in the complex normed space. -/
 theorem ae_hasDerivAt_smul_sub_iff (hf : AbsolutelyContinuousOnInterval f a b) (c : E) (k : ℂ) :
     (∀ᵐ t, t ∈ uIoc a b → HasDerivAt f (k • (f t - c)) t) ↔
       ∃ w : E, ∀ t ∈ uIcc a b, f t = c + exp (k * t) • w := by
@@ -125,9 +130,10 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- **Integrating factor.** On an order-connected set `J`, a solution of the linear equation
-`P' = g • P` within `J`, with real coefficient `g` continuous on `J`, satisfies
-`P t = exp (∫ₛᵗ g) • P s` for all `s, t ∈ J`, in either order. -/
+/-- *Integrating factor.* On an order-connected set {lean}`J`, a solution of the linear equation
+$`P' = g \cdot P` within {lean}`J`, with real coefficient {lean}`g` continuous on {lean}`J`,
+satisfies $`P(t) = \exp\left(\int_s^t g\right) \cdot P(s)` for all $`s, t \in J`, in either order.
+-/
 theorem eq_exp_integral_smul_of_hasDerivWithinAt_smul {J : Set ℝ} (hJc : J.OrdConnected)
     {g : ℝ → ℝ} (hg : ContinuousOn g J) {P : ℝ → V}
     (hP : ∀ u ∈ J, HasDerivWithinAt P (g u • P u) J u) {s t : ℝ} (hs : s ∈ J) (ht : t ∈ J) :
@@ -159,9 +165,9 @@ theorem eq_exp_integral_smul_of_hasDerivWithinAt_smul {J : Set ℝ} (hJc : J.Ord
   rw [hGs, neg_zero, Real.exp_zero, one_smul] at hconst
   rw [← hconst, smul_smul, ← Real.exp_add, ← hGt, add_neg_cancel, Real.exp_zero, one_smul]
 
-/-- **Constant-coefficient solutions.** If `v' = c • v` within `[[s, t]]` at every time between
-`s` and `t`, then `v t = exp (c (t - s)) • v s`. The times `s` and `t` may come in either order,
-and only one-sided derivatives are needed at the endpoints. -/
+/-- *Constant-coefficient solutions.* If $`v' = c \cdot v` within $`[[s, t]]` at every time between
+{lean}`s` and {lean}`t`, then $`v t = \exp (c (t - s)) \cdot v s`. The times {lean}`s` and {lean}`t`
+may come in either order, and only one-sided derivatives are needed at the endpoints. -/
 theorem eq_exp_smul_of_hasDerivWithinAt_smul {v : ℝ → V} {c s t : ℝ}
     (hv : ∀ τ ∈ uIcc s t, HasDerivWithinAt v (c • v τ) (uIcc s t) τ) :
     v t = Real.exp (c * (t - s)) • v s := by
@@ -169,19 +175,19 @@ theorem eq_exp_smul_of_hasDerivWithinAt_smul {v : ℝ → V} {c s t : ℝ}
     left_mem_uIcc right_mem_uIcc
   rwa [intervalIntegral.integral_const, smul_eq_mul, mul_comm] at h
 
-/-- **Constant-coefficient solutions on a closed left half-line.** If `v' = c • v` within `Iic a`
-at every time `τ ≤ a`, then `v τ = exp (c (τ - a)) • v a` for every `τ ≤ a`. Only a left
-derivative is needed at `a`, so `v` need not solve the equation, nor be differentiable, after
-time `a`. -/
+/-- *Constant-coefficient solutions on a closed left half-line.* If $`v' = c \cdot v` within
+{lean}`Iic a` at every time $`\tau \le a`, then $`v \tau = \exp (c (\tau - a)) \cdot v a` for every
+$`\tau \le a`. Only a left derivative is needed at {lean}`a`, so {lean}`v` need not solve the
+equation, nor be differentiable, after time {lean}`a`. -/
 theorem eq_exp_smul_of_hasDerivWithinAt_smul_of_le {v : ℝ → V} {c a : ℝ}
     (hv : ∀ τ, τ ≤ a → HasDerivWithinAt v (c • v τ) (Iic a) τ) {τ : ℝ} (hτ : τ ≤ a) :
     v τ = Real.exp (c * (τ - a)) • v a := by
   have hsub : uIcc a τ ⊆ Iic a := fun ρ hρ ↦ (uIcc_of_ge hτ ▸ hρ).2
   exact eq_exp_smul_of_hasDerivWithinAt_smul fun σ hσ ↦ (hv σ (hsub hσ)).mono hsub
 
-/-- **Variation of constants for a scalar forced equation.** For a continuous forcing `g`, the
-function `r ↦ c exp (K (r - a)) + ∫ s in a..r, exp (K (r - s)) g s` solves the scalar linear
-equation `B' = K B + g`, with `B a = c`. -/
+/-- *Variation of constants for a scalar forced equation.* For a continuous forcing {lean}`g`, the
+function $`r \mapsto c \exp(K (r - a)) + \int_a^r \exp(K (r - s)) g(s) \, ds` solves the scalar
+linear equation $`B' = K B + g`, with $`B(a) = c`. -/
 theorem hasDerivAt_mul_exp_add_integral_exp_mul {g : ℝ → ℝ} (hg : Continuous g) (a c K t : ℝ) :
     HasDerivAt (fun r ↦ c * Real.exp (K * (r - a)) +
         ∫ s in a..r, Real.exp (K * (r - s)) * g s)
@@ -210,9 +216,10 @@ namespace IsPreconnected
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V]
 
-/-- **Integrating factor with a given primitive.** On a preconnected set of times `s`, let `A` be a
-primitive of the complex coefficient `k` within `s`. A solution of `f' = k • f` within `s` then
-satisfies `f b = exp (A b - A a) • f a` for all `a, b ∈ s`. -/
+/-- *Integrating factor with a given primitive.* On a preconnected set of times {lean}`s`, let
+{lean}`A` be a primitive of the complex coefficient {lean}`k` within {lean}`s`. A solution of
+$`f' = k \cdot f` within {lean}`s` then satisfies {lean}`f b = exp (A b - A a) • f a` for all
+$`a, b \in s`. -/
 theorem eq_exp_sub_smul_of_hasDerivWithinAt {s : Set ℝ} (hs : IsPreconnected s) {A k : ℝ → ℂ}
     {f : ℝ → V} (hA : ∀ t ∈ s, HasDerivWithinAt A (k t) s t)
     (hf : ∀ t ∈ s, HasDerivWithinAt f (k t • f t) s t) {a b : ℝ} (ha : a ∈ s) (hb : b ∈ s) :

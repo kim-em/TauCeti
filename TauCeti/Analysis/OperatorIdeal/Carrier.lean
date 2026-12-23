@@ -9,46 +9,52 @@ public import Mathlib.Analysis.Normed.Operator.NormedSpace
 public import Mathlib.Topology.Semicontinuity.Basic
 import Mathlib.Algebra.Module.Submodule.Equiv
 import TauCeti.Analysis.Normed.Operator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operator gauges and their normed carriers
 
-An operator gauge `g : OperatorGauge 𝕜 E F` assigns an extended value `g A ∈ [0, ∞]` to every
-bounded operator `A : E →L[𝕜] F` between normed spaces. It is subadditive, absolutely
-homogeneous, and dominates the operator norm. Examples are the Schatten and Ky Fan gauges on
-Hilbert spaces, and the nuclear and absolutely summing gauges on Banach spaces; the operator-ideal
-families of `TauCeti.Analysis.OperatorIdeal.Family` restrict to operator gauges on each pair of
-Hilbert spaces.
+An operator gauge $`g`, an {name}`TauCeti.OperatorGauge` for $`\mathbb{k}`, $`E` and $`F`, assigns
+an extended value $`g A \in [0, \infty]` to every bounded operator $`A`, a continuous
+$`\mathbb{k}`-linear map from $`E` to $`F`, between normed spaces. It is subadditive, absolutely
+homogeneous, and dominates the operator norm. Examples are the Schatten and Ky Fan gauges on Hilbert
+spaces, and the nuclear and absolutely summing gauges on Banach spaces; the operator-ideal families
+of {module -checked}`TauCeti.Analysis.OperatorIdeal.Family` restrict to operator gauges on each pair
+of Hilbert spaces.
 
-The operators of finite gauge form the submodule `g.finiteSubmodule` of `E →L[𝕜] F`. The finite
-real value of the gauge is a norm on it, in general finer than the operator norm. Since that norm
-differs from the operator norm, the finite-gauge operators are packaged as a separate type
-`g.Carrier` rather than as the subtype of `g.finiteSubmodule`, which would inherit the operator
-norm.
+The operators of finite gauge form the submodule {forward}`TauCeti.OperatorGauge.finiteSubmodule`
+of $`g` in the space $`E \to_{L}[\mathbb{k}] F` of bounded operators. The finite real value of the
+gauge is a norm on it, in general finer than the operator norm. Since that norm differs from the
+operator norm, the finite-gauge operators are packaged as a separate type
+{forward}`TauCeti.OperatorGauge.Carrier` of $`g` rather than as the subtype of the submodule
+{forward}`TauCeti.OperatorGauge.finiteSubmodule` of $`g`, which would inherit the operator norm.
 
-When `F` is a normed space, the carrier `g.Carrier` is a normed space over `𝕜` with
-`‖T‖ = (g T).toReal`. No information is lost in passing to the real norm, since `‖T‖ₑ = g T`, and
-the inclusion into bounded operators is a contraction. If moreover `F` is complete and the gauge
-is lower semicontinuous for the operator-norm topology, then the carrier is a Banach space: a
-Cauchy sequence for the gauge norm is Cauchy for the operator norm, and lower semicontinuity
-bounds the gauge of the distance to its operator-norm limit.
+When $`F` is a normed space, the carrier {forward}`TauCeti.OperatorGauge.Carrier` of $`g` is a
+normed space over $`\mathbb{k}` with $`\|T\| = \operatorname{toReal}(g(T))`. No information is lost
+in passing to the real norm, since $`\|T\|_{e} = g(T)`, and the inclusion into bounded operators is
+a contraction. If moreover $`F` is complete and the gauge is lower semicontinuous for the
+operator-norm topology, then the carrier is a Banach space: a Cauchy sequence for the gauge norm is
+Cauchy for the operator norm, and lower semicontinuity bounds the gauge of the distance to its
+operator-norm limit.
 
 ## Main declarations
 
-* `TauCeti.OperatorGauge`: an extended gauge on bounded operators.
-* `TauCeti.OperatorGauge.finiteSubmodule`: the submodule of operators of finite gauge.
-* `TauCeti.OperatorGauge.Carrier`: the normed space of operators of finite gauge.
-* `TauCeti.OperatorGauge.Carrier.norm_def`, `TauCeti.OperatorGauge.Carrier.enorm_eq_gauge`: the
-  norm of the carrier is the gauge.
-* `TauCeti.OperatorGauge.Carrier.toContinuousLinearMapL`: the contractive inclusion of the carrier
-  into bounded operators.
-* `TauCeti.OperatorGauge.completeSpace_carrier_of_lowerSemicontinuous`: a lower semicontinuous
-  gauge into a Banach space has a complete carrier.
+* {forward}`TauCeti.OperatorGauge`: an extended gauge on bounded operators.
+* {forward}`TauCeti.OperatorGauge.finiteSubmodule`: the submodule of operators of finite gauge.
+* {forward}`TauCeti.OperatorGauge.Carrier`: the normed space of operators of finite gauge.
+* {forward}`TauCeti.OperatorGauge.Carrier.norm_def`,
+  {forward}`TauCeti.OperatorGauge.Carrier.enorm_eq_gauge`: the norm of the carrier is the gauge.
+* {forward}`TauCeti.OperatorGauge.Carrier.toContinuousLinearMapL`: the contractive inclusion of the
+  carrier into bounded operators.
+* {forward}`TauCeti.OperatorGauge.completeSpace_carrier_of_lowerSemicontinuous`: a lower
+  semicontinuous gauge into a Banach space has a complete carrier.
 
 ## References
 
-* A. Pietsch, *Operator Ideals*, North-Holland, 1980, Chapter 6.
-* B. Simon, *Trace Ideals and Their Applications*, second edition, AMS, 2005, Chapter 2.
+* A. Pietsch, _Operator Ideals_, North-Holland, 1980, Chapter 6.
+* B. Simon, _Trace Ideals and Their Applications_, second edition, AMS, 2005, Chapter 2.
 -/
 
 public section
@@ -63,8 +69,8 @@ variable (𝕜 E F : Type*) [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- An operator gauge on `E →L[𝕜] F`: an extended nonnegative function on bounded operators that
-is subadditive, absolutely homogeneous and dominates the operator norm. -/
+/-- An operator gauge on {lean}`E →L[𝕜] F`: an extended nonnegative function on bounded operators
+that is subadditive, absolutely homogeneous and dominates the operator norm. -/
 structure OperatorGauge where
   /-- The gauge of a bounded operator. -/
   toFun : (E →L[𝕜] F) → ℝ≥0∞
@@ -143,7 +149,7 @@ theorem mem_finiteSubmodule {A : E →L[𝕜] F} : A ∈ g.finiteSubmodule ↔ g
 variable (g) in
 /-- The operators of finite gauge, normed by the finite real value of the gauge.
 
-This is a separate type from the subtype of `g.finiteSubmodule`, which carries the operator
+This is a separate type from the subtype of {lean}`g.finiteSubmodule`, which carries the operator
 norm. -/
 @[ext]
 structure Carrier where
@@ -291,7 +297,7 @@ section Lift
 variable {D : Type*} [AddCommMonoid D] [Module 𝕜 D]
   (T : D →ₗ[𝕜] E →L[𝕜] F) (hT : ∀ x, T x ∈ g.finiteSubmodule)
 
-/-- The linear map into the carrier whose underlying operator at `x` is `T x`. -/
+/-- The linear map into the carrier whose underlying operator at $`x` is $`T(x)`. -/
 def _root_.LinearMap.liftOperatorGaugeCarrier : D →ₗ[𝕜] g.Carrier :=
   T.codRestrictOfInjective (toContinuousLinearMapL g).toLinearMap toContinuousLinearMap_injective
     fun x ↦ ⟨⟨T x, hT x⟩, rfl⟩

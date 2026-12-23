@@ -9,40 +9,44 @@ public import TauCeti.Analysis.Complex.Herglotz.Basic
 public import TauCeti.Analysis.Complex.Pick.Schur
 public import TauCeti.Analysis.PositiveDefinite.CircleMoment
 import TauCeti.Analysis.Complex.UpperHalfPlane.Cayley
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Schur function of a measure on the unit circle
 
-The Herglotz transform `F(z) = ∫ (ζ + z) / (ζ - z) dμ(ζ)` of a probability measure `μ` on the unit
-circle, its Carathéodory function, is holomorphic on the unit disc with nonnegative real part and
-`F(0) = 1`. The *Schur function* of `μ` is the function `f` with
-`F(z) = (1 + z f(z)) / (1 - z f(z))`, that is
-`f(z) = (F(z) - 1) / (z (F(z) + 1))` for `z ≠ 0` and `f(0) = F'(0) / 2`. This file proves that it is
-a Schur function: it is holomorphic on the unit disc and bounded there by `1`.
+The Herglotz transform $`F(z) = \int \frac{\zeta + z}{\zeta - z} \, d\mu(\zeta)` of a probability
+measure $`\mu` on the unit circle, its Carathéodory function, is holomorphic on the unit disc with
+nonnegative real part and $`F(0) = 1`. The _Schur function_ of $`\mu` is the function $`f` with
+$`F(z) = \frac{1 + z f(z)}{1 - z f(z)}`, that is $`f(z) = (F(z) - 1) / (z(F(z) + 1))` for $`z \ne 0`
+and $`f(0) = F'(0) / 2`. This file proves that it is a Schur function: it is holomorphic on the unit
+disc and bounded there by $`1`.
 
-The definition makes sense for every measure. The bound needs total mass one: if `F(0) ≠ 1`, then
-`f` has a pole at `0`.
+The definition makes sense for every measure. The bound needs total mass one: if $`F(0) \ne 1`, then
+$`f` has a pole at $`0`.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.measureSchur μ`: the Schur function of `μ`.
+* {forward_lean}`MeasureTheory.Measure.measureSchur μ`: the Schur function of $`\mu`.
 
 ## Main results
 
-* `MeasureTheory.Measure.isSchurFunction_measureSchur`: for a probability measure,
-  `measureSchur μ` is a Schur function.
-* `MeasureTheory.Measure.herglotzTransform_eq_one_add_div_one_sub`: on the unit disc the
-  Herglotz transform of a probability measure is `(1 + z f(z)) / (1 - z f(z))` with
-  `f = measureSchur μ`.
-* `MeasureTheory.Measure.measureSchur_zero`: the value at `0` is the moment `∫ ζ⁻¹ dμ(ζ)`.
-* `Circle.eqOn_measureSchur_dirac`: the Schur function of the unit mass at `ζ` is the constant
-  `ζ⁻¹` on the unit disc.
+* {forward}`MeasureTheory.Measure.isSchurFunction_measureSchur`: for a probability measure,
+  {forward_lean (ns := MeasureTheory.Measure)}`measureSchur μ` is a Schur function.
+* {forward}`MeasureTheory.Measure.herglotzTransform_eq_one_add_div_one_sub`: on the unit disc the
+  Herglotz transform of a probability measure is $`\frac{1 + z f(z)}{1 - z f(z)}` with
+  {forward_lean (ns := MeasureTheory.Measure)}`f = measureSchur μ`.
+* {forward}`MeasureTheory.Measure.measureSchur_zero`: the value at $`0` is the moment
+  $`\int \zeta^{-1} \, d\mu(\zeta)`.
+* {forward}`Circle.eqOn_measureSchur_dirac`: the Schur function of the unit mass at $`\zeta` is the
+  constant $`\zeta^{-1}` on the unit disc.
 
 ## References
 
-* B. Simon, *OPUC on one foot*, Bull. Amer. Math. Soc. 42 (2005), (2.4) and (2.5) in §2 of the
+* B. Simon, _OPUC on one foot_, Bull. Amer. Math. Soc. 42 (2005), (2.4) and (2.5) in §2 of the
   preprint arXiv:math/0502485v1.
-* S. Khrushchev, *Orthogonal Polynomials and Continued Fractions: From Euler's Point of View*,
+* S. Khrushchev, _Orthogonal Polynomials and Continued Fractions: From Euler's Point of View_,
   Encyclopedia of Mathematics and its Applications 122, Cambridge University Press, 2008,
   Theorem 8.2, p. 323.
 -/
@@ -57,24 +61,25 @@ open TauCeti
 
 namespace MeasureTheory.Measure
 
-/-- The **Schur function** of a measure `μ` on the unit circle: with `F` the Herglotz transform of
-`μ`, it is `(F(z) - 1) / (z (F(z) + 1))` for `z ≠ 0` and `F'(0) / 2` at `0`. For a probability
-measure this is the value at `0` that makes it continuous there. -/
+/-- The *Schur function* of a measure {lean}`μ` on the unit circle: with $`F` the Herglotz transform
+of {lean}`μ`, it is $`(F(z) - 1) / (z(F(z) + 1))` for $`z \ne 0` and $`F'(0) / 2` at $`0`. For a
+probability measure this is the value at $`0` that makes it continuous there. -/
 def measureSchur (μ : Measure Circle) (z : ℂ) : ℂ :=
   if z = 0 then deriv μ.herglotzTransform 0 / 2
   else (μ.herglotzTransform z - 1) / (z * (μ.herglotzTransform z + 1))
 
-/-- The Schur function of a measure away from `0`. -/
+/-- The Schur function of a measure away from $`0`. -/
 theorem measureSchur_of_ne_zero (μ : Measure Circle) {z : ℂ} (hz : z ≠ 0) :
     measureSchur μ z = (μ.herglotzTransform z - 1) / (z * (μ.herglotzTransform z + 1)) :=
   ite_eq_right hz
 
-/-- The Schur function of a measure at `0` is half the derivative of the Herglotz transform. -/
+/-- The Schur function of a measure at $`0` is half the derivative of the Herglotz transform. -/
 theorem measureSchur_zero_eq_deriv (μ : Measure Circle) :
     measureSchur μ 0 = deriv μ.herglotzTransform 0 / 2 :=
   ite_eq_left rfl
 
-/-- The value at `0` of the Schur function of a finite measure is the moment `∫ ζ⁻¹ dμ(ζ)`. -/
+/-- The value at $`0` of the Schur function of a finite measure is the moment
+$`\int \zeta^{-1} \, d\mu(\zeta)`. -/
 @[simp]
 theorem measureSchur_zero (μ : Measure Circle) [IsFiniteMeasure μ] :
     measureSchur μ 0 = μ.circleMoment (-1) := by
@@ -85,7 +90,7 @@ theorem measureSchur_zero (μ : Measure Circle) [IsFiniteMeasure μ] :
   rw [zpow_neg_one, sub_zero]
   field_simp
 
-/-- The function `(F - 1) / (F + 1)`, with `F` the Herglotz transform of a finite measure, is a
+/-- The function $`(F - 1) / (F + 1)`, with $`F` the Herglotz transform of a finite measure, is a
 Schur function. -/
 theorem isSchurFunction_herglotzTransform_sub_one_div_add_one (μ : Measure Circle)
     [IsFiniteMeasure μ] :
@@ -103,8 +108,8 @@ theorem isSchurFunction_herglotzTransform_sub_one_div_add_one (μ : Measure Circ
     rw [mem_closedBall_zero_iff]
     rwa [← mul_sub_one, ← mul_add_one, mul_div_mul_left _ _ I_ne_zero] at h
 
-/-- The Schur function of a probability measure is the divided difference at `0` of
-`(F - 1) / (F + 1)`, with `F` the Herglotz transform. -/
+/-- The Schur function of a probability measure is the divided difference at $`0` of
+$`(F - 1) / (F + 1)`, with $`F` the Herglotz transform. -/
 theorem measureSchur_eq_dslope (μ : Measure Circle) [IsProbabilityMeasure μ] :
     measureSchur μ =
       dslope (fun z ↦ (μ.herglotzTransform z - 1) / (μ.herglotzTransform z + 1)) 0 := by
@@ -120,15 +125,15 @@ theorem measureSchur_eq_dslope (μ : Measure Circle) [IsProbabilityMeasure μ] :
   · rw [measureSchur_of_ne_zero μ hz, dslope_of_ne _ hz, slope_def_field, h0]
     simp [div_div, mul_comm z]
 
-/-- **The Schur function of a probability measure is a Schur function** (Khrushchev, Theorem 8.2;
-Simon, (2.4) and (2.5)): it is holomorphic on the open unit disc and bounded there by `1`. -/
+/-- *The Schur function of a probability measure is a Schur function* (Khrushchev, Theorem 8.2;
+Simon, (2.4) and (2.5)): it is holomorphic on the open unit disc and bounded there by $`1`. -/
 theorem isSchurFunction_measureSchur (μ : Measure Circle) [IsProbabilityMeasure μ] :
     IsSchurFunction (measureSchur μ) := by
   rw [measureSchur_eq_dslope]
   exact (isSchurFunction_herglotzTransform_sub_one_div_add_one μ).dslope_zero (by simp)
 
-/-- On the unit disc the Herglotz transform `F` of a probability measure is recovered from its
-Schur function `f` by `F(z) = (1 + z f(z)) / (1 - z f(z))` (Simon, (2.4)). -/
+/-- On the unit disc the Herglotz transform $`F` of a probability measure is recovered from its
+Schur function $`f` by $`F(z) = \frac{1 + z f(z)}{1 - z f(z)}` (Simon, (2.4)). -/
 theorem herglotzTransform_eq_one_add_div_one_sub (μ : Measure Circle) [IsProbabilityMeasure μ]
     {z : ℂ} (hz : z ∈ ball 0 1) :
     μ.herglotzTransform z = (1 + z * measureSchur μ z) / (1 - z * measureSchur μ z) := by
@@ -150,8 +155,8 @@ namespace Circle
 
 open MeasureTheory.Measure
 
-/-- The Schur function of the unit mass at a point `ζ` of the circle is the constant `ζ⁻¹` on the
-unit disc. -/
+/-- The Schur function of the unit mass at a point {lean}`ζ` of the circle is the constant
+$`\zeta^{-1}` on the unit disc. -/
 theorem eqOn_measureSchur_dirac (ζ : Circle) :
     EqOn (measureSchur (Measure.dirac ζ)) (fun _ ↦ (ζ : ℂ)⁻¹) (ball 0 1) := by
   intro z hz

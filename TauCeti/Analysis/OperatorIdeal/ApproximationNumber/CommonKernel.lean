@@ -10,24 +10,28 @@ public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Basic
 import Mathlib.Analysis.InnerProductSpace.Completion
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Completion
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.MinMax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation numbers and common kernels of functionals
 
-On an inner product space `E`, complete or not, the approximation number `aₙ(T)` of a bounded
-linear map `T : E →L[𝕜] F` is at most the norm of `T` restricted to the common kernel of any `n`
-continuous linear functionals (`ContinuousLinearMap.singularValue_le_nnnorm_comp_iInf_ker`).
+On an inner product space $`E`, complete or not, the approximation number $`a_n(T)` of a bounded
+linear map $`T : E \to_{L[\Bbbk]} F` is at most the norm of $`T` restricted to the common
+kernel of any $`n` continuous linear functionals
+({forward}`ContinuousLinearMap.singularValue_le_nnnorm_comp_iInf_ker`).
 
-On the completion the functionals have Riesz representatives spanning a space of rank at most
-`n`, so the orthogonal-tail bound applies. A bounded right inverse of the finite-dimensional
-information map supplies the bounded lifts required by
-`ContinuousLinearMap.denseRange_kerToCompletion`. Kernel density transfers the restriction norm,
-and `ContinuousLinearMap.singularValue_completion` transfers the approximation number.
+On the completion the functionals have Riesz representatives spanning a space of rank at most $`n`,
+so the orthogonal-tail bound applies. A bounded right inverse of the finite-dimensional information
+map supplies the bounded lifts required by {name}`ContinuousLinearMap.denseRange_kerToCompletion`.
+Kernel density transfers the restriction norm, and
+{name}`ContinuousLinearMap.singularValue_completion` transfers the approximation number.
 
 ## Main results
 
-* `ContinuousLinearMap.singularValue_le_nnnorm_comp_iInf_ker`: `aₙ(T) ≤ ‖T|_K‖` for `K` the
-  common kernel of `n` continuous linear functionals.
+* {forward}`ContinuousLinearMap.singularValue_le_nnnorm_comp_iInf_ker`: $`a_n(T) \le \|T|_K\|` for
+  $`K` the common kernel of $`n` continuous linear functionals.
 -/
 
 public section
@@ -39,9 +43,9 @@ namespace ContinuousLinearMap
 variable {𝕜 E F : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Common-kernel bound for approximation numbers.** On an inner product space, complete or
-not, `aₙ(T)` is at most the norm of `T` restricted to the common kernel of `n` continuous linear
-functionals. -/
+/-- *Common-kernel bound for approximation numbers.* On an inner product space, complete or not,
+$`a_n(T)` is at most the norm of {lean}`T` restricted to the common kernel of {lean}`n` continuous
+linear functionals. -/
 theorem singularValue_le_nnnorm_comp_iInf_ker (T : E →L[𝕜] F) {n : ℕ}
     (L : Fin n → StrongDual 𝕜 E) :
     T.singularValue n ≤ ‖T ∘L (⨅ i, LinearMap.ker (L i : E →ₗ[𝕜] 𝕜)).subtypeL‖₊ := by

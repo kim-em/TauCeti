@@ -10,47 +10,51 @@ public import TauCeti.Analysis.Normed.Operator.Compact.Finite.Rank
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.Analysis.SpecialFunctions.Pow.Summable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation numbers, rank, and compactness
 
-The approximation numbers `aₙ(T)` of a bounded linear map `T : E →L[𝕜] F` measure its distance
-to the maps of rank at most `n`. This file relates their vanishing and their decay to rank,
-finite-rank approximability and compactness.
+The approximation numbers $`a_n(T)` of a bounded linear map $`T` from $`E` to $`F` (continuous and
+$`\Bbbk`-linear) measure its distance to the maps of rank at most $`n`. This file relates their
+vanishing and their decay to rank, finite-rank approximability and compactness.
 
-* Over a complete field, `aₙ(T) = 0` exactly when `rank T ≤ n`. The maps of rank greater than
-  `n` form an open set, so a limit of maps of rank at most `n` again has rank at most `n`. No
-  finite dimension is needed.
-* `aₙ(T) → 0` exactly when `T` is the operator-norm limit of a sequence `(Rₙ)` with
-  `rank Rₙ ≤ n`.
+* Over a complete field, $`a_n(T) = 0` exactly when $`\operatorname{rank} T \le n`. The maps of rank
+  greater than $`n` form an open set, so a limit of maps of rank at most $`n` again has rank at most
+  $`n`. No finite dimension is needed.
+* $`a_n(T) \to 0` exactly when $`T` is the operator-norm limit of a sequence $`(R_n)` with
+  $`\operatorname{rank} R_n \le n`.
 * Over a locally compact field and with a complete target, such a limit is a compact operator.
-* Conversely, a compact operator into an inner product space satisfies `aₙ(T) → 0`: the image of
-  the unit ball is covered by finitely many `ε`-balls, and composing `T` with the orthogonal
-  projection onto the span of their centres gives a finite-rank map within `ε` of `T`. The target
-  need not be complete.
+* Conversely, a compact operator into an inner product space satisfies $`a_n(T) \to 0`: the image of
+  the unit ball is covered by finitely many $`\varepsilon`-balls, and composing $`T` with the
+  orthogonal projection onto the span of their centres gives a finite-rank map within $`\varepsilon`
+  of $`T`. The target need not be complete.
 
 Combining the two directions, a bounded operator into a Hilbert space is compact exactly when its
 approximation numbers tend to zero.
 
 ## Main declarations
 
-* `ContinuousLinearMap.singularValue_eq_zero_iff_rank_le`: `aₙ(T) = 0 ↔ rank T ≤ n`.
-* `ContinuousLinearMap.tendsto_singularValue_nhds_zero_iff`: `aₙ(T) → 0` exactly when `T` is
-  a limit of maps `Rₙ` with `rank Rₙ ≤ n`.
-* `ContinuousLinearMap.isCompactOperator_of_tendsto_singularValue`: if `aₙ(T) → 0` and the
-  target is complete, `T` is compact.
-* `ContinuousLinearMap.isCompactOperator_of_summable_singularValue_rpow`: if `Σ aₙ(T)^r < ∞` for
-  some `r > 0` and the target is complete, `T` is compact.
-* `IsCompactOperator.tendsto_singularValue`: a compact operator into an inner product space has
-  `aₙ(T) → 0`.
-* `ContinuousLinearMap.isCompactOperator_iff_tendsto_singularValue`: an operator into a Hilbert
-  space is compact exactly when `aₙ(T) → 0`.
+* {forward}`ContinuousLinearMap.singularValue_eq_zero_iff_rank_le`:
+  $`a_n(T) = 0 \leftrightarrow \operatorname{rank} T \le n`.
+* {forward}`ContinuousLinearMap.tendsto_singularValue_nhds_zero_iff`: $`a_n(T) \to 0` exactly when
+  $`T` is a limit of maps $`R_n` with $`\operatorname{rank} R_n \le n`.
+* {forward}`ContinuousLinearMap.isCompactOperator_of_tendsto_singularValue`: if $`a_n(T) \to 0` and
+  the target is complete, $`T` is compact.
+* {forward}`ContinuousLinearMap.isCompactOperator_of_summable_singularValue_rpow`: if
+  $`\Sigma a_n(T)^r < \infty` for some $`r > 0` and the target is complete, $`T` is compact.
+* {forward}`IsCompactOperator.tendsto_singularValue`: a compact operator into an inner product space
+  has $`a_n(T) \to 0`.
+* {forward}`ContinuousLinearMap.isCompactOperator_iff_tendsto_singularValue`: an operator into a
+  Hilbert space is compact exactly when $`a_n(T) \to 0`.
 
 ## References
 
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge Studies in Advanced Mathematics 13,
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge Studies in Advanced Mathematics 13,
   Cambridge University Press (1987), §2.2.
-* I. C. Gohberg, M. G. Krein, *Introduction to the Theory of Linear Nonselfadjoint Operators*,
+* I. C. Gohberg, M. G. Krein, _Introduction to the Theory of Linear Nonselfadjoint Operators_,
   Translations of Mathematical Monographs 18, AMS (1969), Chapter II, §2.
 -/
 
@@ -64,8 +68,9 @@ namespace ContinuousLinearMap
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Finite-rank approximation.** The approximation numbers of `T` tend to zero exactly when `T`
-is the operator-norm limit of a sequence of bounded maps `Rₙ` with `rank Rₙ ≤ n`. -/
+/-- *Finite-rank approximation.* The approximation numbers of {lean}`T` tend to zero exactly when
+{lean}`T` is the operator-norm limit of a sequence of bounded maps $`R_n` with
+$`\operatorname{rank} R_n \le n`. -/
 theorem tendsto_singularValue_nhds_zero_iff {T : E →L[𝕜] F} :
     Tendsto T.singularValue atTop (𝓝 0) ↔
       ∃ R : ℕ → E →L[𝕜] F, (∀ n, (R n).rank ≤ n) ∧ Tendsto R atTop (𝓝 T) := by
@@ -94,8 +99,9 @@ namespace ContinuousLinearMap
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- **Rank characterization.** Over a complete field, `aₙ(T) = 0` exactly when `rank T ≤ n`: a map
-approximated arbitrarily well by maps of rank at most `n` has rank at most `n` itself. -/
+/-- *Rank characterization.* Over a complete field, $`a_n(T) = 0` exactly when
+$`\operatorname{rank} T \le n`: a map approximated arbitrarily well by maps of rank at most
+{lean}`n` has rank at most {lean}`n` itself. -/
 theorem singularValue_eq_zero_iff_rank_le {T : E →L[𝕜] F} {n : ℕ} :
     T.singularValue n = 0 ↔ T.rank ≤ n := by
   refine ⟨fun h ↦ ?_, singularValue_eq_zero_of_rank_le⟩
@@ -120,15 +126,15 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜] [LocallyCompactSpace 
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedAddCommGroup F] [NormedSpace 𝕜 F]
   [CompleteSpace F]
 
-/-- **Approximability implies compactness.** Over a locally compact field, a bounded map into a
+/-- *Approximability implies compactness.* Over a locally compact field, a bounded map into a
 Banach space whose approximation numbers tend to zero is a compact operator. -/
 theorem isCompactOperator_of_tendsto_singularValue {T : E →L[𝕜] F}
     (h : Tendsto T.singularValue atTop (𝓝 0)) : IsCompactOperator T := by
   obtain ⟨R, hR, hRT⟩ := tendsto_singularValue_nhds_zero_iff.mp h
   exact isCompactOperator_of_tendsto hRT (.of_forall fun n ↦ isCompactOperator_of_rank_le (hR n))
 
-/-- A bounded map into a Banach space whose approximation numbers have summable `r`-th powers, for
-some real `r > 0`, is a compact operator. -/
+/-- A bounded map into a Banach space whose approximation numbers have summable {lean}`r`-th powers,
+for some real $`r > 0`, is a compact operator. -/
 theorem isCompactOperator_of_summable_singularValue_rpow {T : E →L[𝕜] F} {r : ℝ} (hr : 0 < r)
     (h : Summable fun n ↦ T.singularValue n ^ r) : IsCompactOperator T := by
   refine isCompactOperator_of_tendsto_singularValue (NNReal.tendsto_coe.1 ?_)
@@ -143,7 +149,7 @@ section InnerProductSpace
 variable {𝕜 E F : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
 
-/-- **Compactness implies approximability on an inner product space target.** The approximation
+/-- *Compactness implies approximability on an inner product space target.* The approximation
 numbers of a compact operator into an inner product space tend to zero. The target need not be
 complete. -/
 theorem IsCompactOperator.tendsto_singularValue {T : E →L[𝕜] F} (hT : IsCompactOperator T) :
@@ -176,7 +182,7 @@ theorem IsCompactOperator.tendsto_singularValue {T : E →L[𝕜] F} (hT : IsCom
     (NNReal.coe_le_coe.mpr (T.antitone_singularValue hn)).trans hN
   exact NNReal.coe_lt_coe.mp (this.trans_lt (half_lt_self (NNReal.coe_pos.mpr hb)))
 
-/-- **Compactness characterization on a Hilbert space target.** A bounded operator into a
+/-- *Compactness characterization on a Hilbert space target.* A bounded operator into a
 Hilbert space is compact exactly when its approximation numbers tend to zero. -/
 theorem ContinuousLinearMap.isCompactOperator_iff_tendsto_singularValue [CompleteSpace F]
     {T : E →L[𝕜] F} : IsCompactOperator T ↔ Tendsto T.singularValue atTop (𝓝 0) :=

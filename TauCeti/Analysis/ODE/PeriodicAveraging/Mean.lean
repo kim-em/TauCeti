@@ -6,19 +6,26 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Integral.IntervalAverage
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The mean over a period
 
-`PeriodicAveraging.mean` specializes Mathlib's normalized interval average to the interval
-from zero to a period. It is the time-average used to form the averaged vector field of a
-periodic ODE `x′ = ε f(t, x)`. `PeriodicAveraging.mean_eq_smul_integral` gives the Bochner integral
-formula, `PeriodicAveraging.integral_eq_smul_mean` recovers the integral from the mean over a
-nonzero period, and the evaluation and linearity lemmas describe how the mean acts on functions.
-`PeriodicAveraging.norm_mean_le` and `PeriodicAveraging.norm_mean_le_of_forall_norm_le` bound
-the mean by the mean of the norm and by a uniform bound on the function, and
-`PeriodicAveraging.lipschitzWith_mean` transfers a uniform Lipschitz bound in a parameter to the
-mean.
+{forward (full := TauCeti.PeriodicAveraging.mean)}`PeriodicAveraging.mean` specializes Mathlib's
+normalized interval average to the interval from zero to a period. It is the time-average used to
+form the averaged vector field of a periodic ODE $`x' = \varepsilon f(t, x)`.
+{forward (full := TauCeti.PeriodicAveraging.mean_eq_smul_integral)}`PeriodicAveraging.mean_eq_smul_integral`
+gives the Bochner integral formula,
+{forward (full := TauCeti.PeriodicAveraging.integral_eq_smul_mean)}`PeriodicAveraging.integral_eq_smul_mean`
+recovers the integral from the mean over a nonzero period, and the evaluation and linearity lemmas
+describe how the mean acts on functions.
+{forward (full := TauCeti.PeriodicAveraging.norm_mean_le)}`PeriodicAveraging.norm_mean_le` and
+{forward (full := TauCeti.PeriodicAveraging.norm_mean_le_of_forall_norm_le)}`PeriodicAveraging.norm_mean_le_of_forall_norm_le`
+bound the mean by the mean of the norm and by a uniform bound on the function, and
+{forward (full := TauCeti.PeriodicAveraging.lipschitzWith_mean)}`PeriodicAveraging.lipschitzWith_mean`
+transfers a uniform Lipschitz bound in a parameter to the mean.
 -/
 
 public section
@@ -30,8 +37,8 @@ namespace TauCeti.PeriodicAveraging
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The mean of `f` over one period `P`, taken as the normalized average from `0` to `P`.
-The definition does not require `f` to be periodic. -/
+/-- The mean of {lean}`f` over one period {lean}`P`, taken as the normalized average from $`0` to
+{lean}`P`. The definition does not require {lean}`f` to be periodic. -/
 noncomputable def mean (P : ℝ) (f : ℝ → E) : E :=
   ⨍ t in (0 : ℝ)..P, f t
 
@@ -39,11 +46,12 @@ noncomputable def mean (P : ℝ) (f : ℝ → E) : E :=
 theorem mean_def (P : ℝ) (f : ℝ → E) : mean P f = ⨍ t in (0 : ℝ)..P, f t := by
   rfl
 
-/-- The mean over `P` is the oriented Bochner interval integral scaled by `P⁻¹`. -/
+/-- The mean over {lean}`P` is the oriented Bochner interval integral scaled by $`P^{-1}`. -/
 theorem mean_eq_smul_integral (P : ℝ) (f : ℝ → E) : mean P f = P⁻¹ • ∫ t in 0..P, f t := by
   rw [mean_def, interval_average_eq, sub_zero]
 
-/-- Over a nonzero period `P`, the oriented integral from `0` to `P` is `P` times the mean. -/
+/-- Over a nonzero period {lean}`P`, the oriented integral from $`0` to {lean}`P` is {lean}`P` times
+the mean. -/
 theorem integral_eq_smul_mean {P : ℝ} (hP : P ≠ 0) (f : ℝ → E) :
     ∫ t in 0..P, f t = P • mean P f := by
   rw [mean_eq_smul_integral, smul_smul, mul_inv_cancel₀ hP, one_smul]
@@ -97,7 +105,7 @@ theorem _root_.ContinuousLinearMap.mean_comp {F : Type*}
     mean P (fun t => L (f t)) = L (mean P f) := by
   simp only [mean_eq_smul_integral, L.intervalIntegral_comp_comm hf, map_smul]
 
-/-- The mean of a constant `c` over a nonzero period in a real Banach space is `c`. -/
+/-- The mean of a constant {lean}`c` over a nonzero period in a real Banach space is {lean}`c`. -/
 @[simp]
 theorem mean_const [CompleteSpace E] {P : ℝ} (hP : P ≠ 0) (c : E) : mean P (fun _ => c) = c := by
   have h := integral_eq_smul_mean hP fun _ => c
@@ -105,14 +113,14 @@ theorem mean_const [CompleteSpace E] {P : ℝ} (hP : P ≠ 0) (c : E) : mean P (
   exact (smul_right_injective E hP h).symm
 
 /-- The norm of the period mean is at most the period mean of the norm. By
-`PeriodicAveraging.mean_eq_smul_integral`, the right-hand side is `P⁻¹ * ∫ t in 0..P, ‖f t‖`.
-No integrability or sign condition on `P` is needed. -/
+{name}`PeriodicAveraging.mean_eq_smul_integral`, the right-hand side is
+{lean}`P⁻¹ * ∫ t in 0..P, ‖f t‖`. No integrability or sign condition on {lean}`P` is needed. -/
 theorem norm_mean_le (P : ℝ) (f : ℝ → E) : ‖mean P f‖ ≤ mean P (fun t => ‖f t‖) := by
   rw [mean_def, mean_def, average_eq', average_eq']
   exact norm_integral_le_integral_norm f
 
-/-- A uniform bound `M` on `‖f‖` bounds the norm of the period mean of `f` by `M`, for every
-period `P`. -/
+/-- A uniform bound {lean}`M` on $`\|f\|` bounds the norm of the period mean of {lean}`f` by
+{lean}`M`, for every period {lean}`P`. -/
 theorem norm_mean_le_of_forall_norm_le {P M : ℝ} {f : ℝ → E} (hM : ∀ t, ‖f t‖ ≤ M) :
     ‖mean P f‖ ≤ M := by
   rcases eq_or_ne P 0 with rfl | hP
@@ -125,9 +133,9 @@ theorem norm_mean_le_of_forall_norm_le {P M : ℝ} {f : ℝ → E} (hM : ∀ t, 
       rw [sub_zero]
       field_simp [abs_ne_zero.2 hP]
 
-/-- If a family `g x` of functions integrable over the period interval is `K`-Lipschitz in the
-parameter `x` uniformly in time, then its period mean is `K`-Lipschitz in `x`, for every
-period `P`. -/
+/-- If a family {lean}`g x` of functions integrable over the period interval is {lean}`K`-Lipschitz
+in the parameter {lean}`x` uniformly in time, then its period mean is {lean}`K`-Lipschitz in
+{lean}`x`, for every period {lean}`P`. -/
 theorem lipschitzWith_mean {X : Type*} [PseudoMetricSpace X] {P : ℝ} {K : ℝ≥0} {g : X → ℝ → E}
     (hg : ∀ t, LipschitzWith K fun x => g x t)
     (hint : ∀ x, IntervalIntegrable (g x) volume 0 P) :

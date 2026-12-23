@@ -9,40 +9,48 @@ public import Mathlib.Analysis.ODE.Basic
 public import TauCeti.Analysis.ODE.OneStep.Consistency
 import Mathlib.Topology.UniformSpace.HeineCantor
 import TauCeti.Analysis.ODE.UniformTime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euler polygons in a Lipschitz rectangle
 
-The Euler polygon of a field `f : ℝ → E → E` on a mesh with nodes `t_k` and steps `h k`, started
-at `y₀`, is the piecewise linear curve through the explicit Euler values
-`Y (k + 1) = Y k + h k • f (t_k) (Y k)`: on `[t_k, t_(k+1)]` it is
-`Y k + (t - t_k) • f (t_k) (Y k)`.
-It is written as `y₀ + ∑ k < N, min (max (t - t_k) 0) (h k) • f (t_k) (Y k)`, which also defines
-it outside the mesh.
+The Euler polygon of a field $`f : \mathbb{R} \to E \to E` on a mesh with nodes $`t_k` and steps
+$`h(k)`, started at $`y_0`, is the piecewise linear curve through the explicit Euler values
+$`Y (k + 1) = Y k + h k \cdot f (t_k) (Y k)`: on $`[t_k, t_{k+1}]` it is
+$`Y k + (t - t_k) \cdot f (t_k) (Y k)`. It is written as
+$`y_0 + \sum_{k < N} \min(\max(t - t_k, 0), h(k)) \cdot f(t_k, Y(k))`, which also defines it outside
+the mesh.
 
-On the rectangle `D = [t₀, t₀ + a] × closedBall y₀ b`, if `‖f‖ ≤ A` on `D` with `0 ≤ A` and
-`A a ≤ b`, the Euler values and the polygon never leave the ball, and the polygon moves at speed
-at most `A`. If `f` is moreover continuous in time and `L`-Lipschitz in the state on `D`, then on
-a complete space the Euler polygons converge uniformly, as the largest step tends to `0`, to a
-solution of `y' = f (t, y)` with graph in `D`. The proof does not use uniform continuity of `f` on
-`D`, so it needs no finite dimension: the solution comes from Picard–Lindelöf, the time variation of
-`s ↦ f (s, y s)` bounds the local defects of `y`, and the discrete stability of one-step methods,
-in the form that only compares the two sequences, bounds the error at the nodes.
+On the rectangle $`D = [t_0, t_0 + a] \times \operatorname{closedBall}(y_0, b)`, if $`\|f\| \le A`
+on $`D` with $`0 \le A` and $`A a \le b`, the Euler values and the polygon never leave the ball, and
+the polygon moves at speed at most $`A`. If $`f` is moreover continuous in time and $`L`-Lipschitz
+in the state on $`D`, then on a complete space the Euler polygons converge uniformly, as the largest
+step tends to $`0`, to a solution of $`y' = f(t, y)` with graph in $`D`. The proof does not use
+uniform continuity of $`f` on $`D`, so it needs no finite dimension: the solution comes from
+Picard–Lindelöf, the time variation of $`s \mapsto f(s, y(s))` bounds the local defects of $`y`, and
+the discrete stability of one-step methods, in the form that only compares the two sequences, bounds
+the error at the nodes.
 
 ## Main results
 
-* `TauCeti.eulerPolygon`: the Euler polygon.
-* `TauCeti.eulerPolygon_meshNode`: at the nodes the polygon takes the explicit Euler values.
-* `TauCeti.norm_eulerPolygon_sub_le`: the polygon moves at speed at most a bound for the slopes.
-* `TauCeti.eulerPolygon_mem_closedBall`: the Euler values and polygons stay in the rectangle.
-* `TauCeti.norm_eulerPolygon_sub_le_of_isIntegralCurveOn`: an explicit bound for the distance
-  between an Euler polygon and a solution, in terms of the largest step and a modulus of
-  continuity of `s ↦ f (s, y s)`.
-* `TauCeti.exists_eulerPolygon_uniform_limit`: uniform convergence of Euler polygons to a solution.
+* {forward}`TauCeti.eulerPolygon`: the Euler polygon.
+* {forward}`TauCeti.eulerPolygon_meshNode`: at the nodes the polygon takes the explicit Euler
+  values.
+* {forward}`TauCeti.norm_eulerPolygon_sub_le`: the polygon moves at speed at most a bound for the
+  slopes.
+* {forward}`TauCeti.eulerPolygon_mem_closedBall`: the Euler values and polygons stay in the
+  rectangle.
+* {forward}`TauCeti.norm_eulerPolygon_sub_le_of_isIntegralCurveOn`: an explicit bound for the
+  distance between an Euler polygon and a solution, in terms of the largest step and a modulus of
+  continuity of $`s \mapsto f(s, y(s))`.
+* {forward}`TauCeti.exists_eulerPolygon_uniform_limit`: uniform convergence of Euler polygons to a
+  solution.
 
 ## References
 
-* E. Hairer, S. P. Nørsett, G. Wanner, *Solving Ordinary Differential Equations I*, 2nd ed.,
+* E. Hairer, S. P. Nørsett, G. Wanner, _Solving Ordinary Differential Equations I_, 2nd ed.,
   Springer, 1993, Section I.7: (7.3a), Lemma 7.1 and Theorem 7.3.
 -/
 
@@ -57,9 +65,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-! ### The Euler polygon -/
 
-/-- The Euler polygon of `f` on the mesh with first node `t₀`, steps `h` and `N` steps, started at
-`y₀`: on `[t_k, t_(k+1)]` it is `Y k + (t - t_k) • f (t_k) (Y k)`, where `Y` are the explicit Euler
-values. Before `t₀` it is `y₀` and after `t_N` it is `Y N`, for nonnegative steps. -/
+/-- The Euler polygon of {lean}`f` on the mesh with first node {lean}`t₀`, steps {lean}`h` and
+{lean}`N` steps, started at {lean}`y₀`: on $`[t_k, t_{k+1}]` it is
+$`Y k + (t - t_k) \cdot f (t_k) (Y k)`, where $`Y` are the explicit Euler values. Before {lean}`t₀`
+it is {lean}`y₀` and after $`t_N` it is $`Y(N)`, for nonnegative steps. -/
 def eulerPolygon (f : ℝ → E → E) (t₀ : ℝ) (h : ℕ → ℝ) (y₀ : E) (N : ℕ) (t : ℝ) : E :=
   y₀ + ∑ k ∈ range N, min (max (t - meshNode t₀ h k) 0) (h k) •
     f (meshNode t₀ h k) (oneStepSeq (fun r u _ ↦ f r u) t₀ h y₀ k)
@@ -118,8 +127,8 @@ theorem eulerPolygon_of_mem_Icc {f : ℝ → E → E} {t₀ t : ℝ} {h : ℕ �
       rw [eulerPolygon_of_meshNode_le (f := f) (y₀ := y₀) hh' ht.1, max_eq_left (sub_nonneg.2 ht.1),
         min_eq_left (by linarith [ht.2, meshNode_succ t₀ h N])]
 
-/-- On a mesh with nonnegative steps, the Euler polygon takes the explicit Euler value `Y n` at
-the node `t_n`, for `n ≤ N`. -/
+/-- On a mesh with nonnegative steps, the Euler polygon takes the explicit Euler value $`Y(n)` at
+the node $`t_n`, for $`n \le N`. -/
 theorem eulerPolygon_meshNode {f : ℝ → E → E} {t₀ : ℝ} {h : ℕ → ℝ} {y₀ : E} {N n : ℕ}
     (hh : ∀ k < N, 0 ≤ h k) (hn : n ≤ N) :
     eulerPolygon f t₀ h y₀ N (meshNode t₀ h n) = oneStepSeq (fun r u _ ↦ f r u) t₀ h y₀ n := by
@@ -128,9 +137,9 @@ theorem eulerPolygon_meshNode {f : ℝ → E → E} {t₀ : ℝ} {h : ℕ → �
       (Set.left_mem_Icc.2 (by simpa using hh n hn))
   · exact eulerPolygon_of_meshNode_le hh le_rfl
 
-/-- **The Euler polygon moves at speed at most `A`.** On a mesh with nonnegative steps, if the
-slopes satisfy `‖f (t_k) (Y k)‖ ≤ A` for `k < N`, then for `t₀ ≤ s ≤ t`,
-`‖y_h(t) - y_h(s)‖ ≤ A (min t t_N - min s t_N)`. -/
+/-- *The Euler polygon moves at speed at most {lean}`A`.* On a mesh with nonnegative steps, if the
+slopes satisfy $`\|f (t_k) (Y k)\| \le A` for $`k < N`, then for $`t_0 \le s \le t`,
+$`\|y_h(t) - y_h(s)\| \le A (\min t t_N - \min s t_N)`. -/
 theorem norm_eulerPolygon_sub_le {f : ℝ → E → E} {t₀ A s t : ℝ} {h : ℕ → ℝ} {y₀ : E} {N : ℕ}
     (hh : ∀ k < N, 0 ≤ h k)
     (hf : ∀ k < N, ‖f (meshNode t₀ h k) (oneStepSeq (fun r u _ ↦ f r u) t₀ h y₀ k)‖ ≤ A)
@@ -162,10 +171,11 @@ theorem norm_eulerPolygon_sub_le {f : ℝ → E → E} {t₀ A s t : ℝ} {h : �
   exact (mul_le_mul_of_nonneg_left (hf k (mem_range.1 hk)) (hc k (mem_range.1 hk))).trans_eq
     (mul_comm _ _)
 
-/-- **Euler polygons stay in the rectangle.** Let `0 ≤ A`, `A a ≤ b` and `‖f t u‖ ≤ A` on
-`[t₀, t₀ + a] × closedBall y₀ b`. On a mesh with nonnegative steps and `t_N ≤ t₀ + a`, the explicit
-Euler values `Y n` with `n ≤ N` lie in `closedBall y₀ b`, and the Euler polygon satisfies
-`‖y_h(t) - y₀‖ ≤ A (t - t₀)` for `t ∈ [t₀, t_N]`. No continuity of `f` is needed. -/
+/-- *Euler polygons stay in the rectangle.* Let $`0 \le A`, $`A a \le b` and $`\|f t u\| \le A` on
+$`[t_0, t_0 + a] \times \operatorname{closedBall}(y_0, b)`. On a mesh with nonnegative steps and
+$`t_N \le t_0 + a`, the explicit Euler values $`Y(n)` with $`n \le N` lie in
+{lean}`closedBall y₀ b`, and the Euler polygon satisfies $`\|y_h(t) - y_0\| \le A (t - t_0)` for
+$`t \in [t_0, t_N]`. No continuity of {lean}`f` is needed. -/
 theorem eulerPolygon_mem_closedBall {f : ℝ → E → E} {t₀ a b A : ℝ} {y₀ : E} (hA : 0 ≤ A)
     (hAa : A * a ≤ b)
     (hbd : ∀ t ∈ Set.Icc t₀ (t₀ + a), ∀ u ∈ closedBall y₀ b, ‖f t u‖ ≤ A)
@@ -201,12 +211,13 @@ theorem eulerPolygon_mem_closedBall {f : ℝ → E → E} {t₀ a b A : ℝ} {y�
 
 /-! ### Convergence -/
 
-/-- **The error of the Euler values at the nodes.** In the setting of
-`TauCeti.eulerPolygon_mem_closedBall`, let `f t` be `L`-Lipschitz on `closedBall y₀ b` for
-`t ∈ [t₀, t₀ + a]`, and let `y` be a solution on `[t₀, t₀ + a]` with `y t₀ = y₀` and values in the
-ball, such that `f (s, y s)` and `f (s', y s')` are within `η` whenever `|s - s'| ≤ δ`. On a mesh
-with steps in `[0, δ]` and `t_N ≤ t₀ + a`, the explicit Euler values satisfy
-`‖y (t_n) - Y n‖ ≤ gronwallBound 0 L η (t_n - t₀)` for `n ≤ N`. -/
+/-- *The error of the Euler values at the nodes.* In the setting of
+{name}`TauCeti.eulerPolygon_mem_closedBall`, let $`f(t)` be {lean}`L`-Lipschitz on
+{lean}`closedBall y₀ b` for $`t \in [t_0, t_0 + a]`, and let {lean}`y` be a solution on
+$`[t_0, t_0 + a]` with {lean}`y t₀ = y₀` and values in the ball, such that $`f(s, y(s))` and
+$`f(s', y(s'))` are within {lean}`η` whenever $`|s - s'| \le \delta`. On a mesh with steps in
+$`[0, \delta]` and $`t_N \le t_0 + a`, the explicit Euler values satisfy
+$`\|y(t_n) - Y(n)\| \le \operatorname{gronwallBound}(0, L, \eta, t_n - t_0)` for $`n \le N`. -/
 theorem norm_sub_oneStepSeq_le_of_isIntegralCurveOn {f : ℝ → E → E} {y : ℝ → E}
     {t₀ a b A δ η : ℝ} {L : ℝ≥0} {y₀ : E} (hAa : A * a ≤ b)
     (hbd : ∀ t ∈ Set.Icc t₀ (t₀ + a), ∀ u ∈ closedBall y₀ b, ‖f t u‖ ≤ A)
@@ -243,9 +254,10 @@ theorem norm_sub_oneStepSeq_le_of_isIntegralCurveOn {f : ℝ → E → E} {y : �
     hdef (fun k _ ↦ by simp) hn
   simpa [hy₀] using this
 
-/-- **Distance between an Euler polygon and a solution.** In the setting of
-`TauCeti.norm_sub_oneStepSeq_le_of_isIntegralCurveOn`, with `0 ≤ δ`, the Euler polygon satisfies
-`‖y_h(t) - y t‖ ≤ 2 A δ + gronwallBound 0 L η a` for every `t ∈ [t₀, t_N]`. -/
+/-- *Distance between an Euler polygon and a solution.* In the setting of
+{name}`TauCeti.norm_sub_oneStepSeq_le_of_isIntegralCurveOn`, with $`0 \le \delta`, the Euler polygon
+satisfies $`\|y_h(t) - y(t)\| \le 2 A \delta + \operatorname{gronwallBound}(0, L, \eta, a)` for
+every $`t \in [t_0, t_N]`. -/
 theorem norm_eulerPolygon_sub_le_of_isIntegralCurveOn {f : ℝ → E → E} {y : ℝ → E}
     {t₀ a b A δ η : ℝ} {L : ℝ≥0} {y₀ : E} (hAa : A * a ≤ b)
     (hbd : ∀ t ∈ Set.Icc t₀ (t₀ + a), ∀ u ∈ closedBall y₀ b, ‖f t u‖ ≤ A)
@@ -290,11 +302,12 @@ theorem norm_eulerPolygon_sub_le_of_isIntegralCurveOn {f : ℝ → E → E} {y :
       rw [norm_sub_rev (oneStepSeq _ _ _ _ _), norm_sub_rev (y _) (y t)]
       linarith
 
-/-- **Uniform convergence of Euler polygons.** Let `E` be complete, `0 ≤ A`, `A a ≤ b`, and on
-`D = [t₀, t₀ + a] × closedBall y₀ b` let `f` be continuous in time, bounded by `A` and
-`L`-Lipschitz in the state. Then there is a solution `y` of `y' = f (t, y)` on `[t₀, t₀ + a]` with
-`y t₀ = y₀` and graph in `D`, and for every `ε > 0` there is `δ > 0` such that every Euler polygon
-on a mesh of `[t₀, t₀ + a]` with steps in `[0, δ]` is uniformly within `ε` of `y`. -/
+/-- *Uniform convergence of Euler polygons.* Let {lean}`E` be complete, $`0 \le A`, $`A a \le b`,
+and on $`D = [t_0, t_0 + a] \times \operatorname{closedBall}(y_0, b)` let {lean}`f` be continuous in
+time, bounded by {lean}`A` and {lean}`L`-Lipschitz in the state. Then there is a solution $`y` of
+$`y' = f(t, y)` on $`[t_0, t_0 + a]` with $`y t_0 = y_0` and graph in $`D`, and for every
+$`\varepsilon > 0` there is $`\delta > 0` such that every Euler polygon on a mesh of
+$`[t_0, t_0 + a]` with steps in $`[0, \delta]` is uniformly within $`\varepsilon` of $`y`. -/
 theorem exists_eulerPolygon_uniform_limit [CompleteSpace E] {f : ℝ → E → E} {t₀ a b A : ℝ}
     {L : ℝ≥0} {y₀ : E} (hA : 0 ≤ A) (hAa : A * a ≤ b)
     (hf : ∀ u ∈ closedBall y₀ b, ContinuousOn (f · u) (Set.Icc t₀ (t₀ + a)))

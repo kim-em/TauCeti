@@ -7,13 +7,15 @@ module
 
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.MinMax
 
+set_option doc.verso true
+
 /-!
 # Approximation numbers of orthogonal projections
 
-An orthogonal projection onto a subspace of dimension `r` has approximation numbers equal to
-`1` at indices below `r`, and `0` thereafter. This gives an exact finite-rank model for the
+An orthogonal projection onto a subspace of dimension $`r` has approximation numbers equal to
+$`1` at indices below $`r`, and $`0` thereafter. This gives an exact finite-rank model for the
 zero-based indexing of approximation numbers. For an infinite-dimensional subspace all the
-approximation numbers are `1`.
+approximation numbers are $`1`.
 
 The formula uses cardinal dimension and only assumes that the subspace admits an orthogonal
 projection. Neither the ambient space nor the subspace is required to be finite-dimensional,
@@ -21,7 +23,7 @@ and the ambient space need not be complete.
 
 ## References
 
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge Studies in Advanced Mathematics 13,
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge Studies in Advanced Mathematics 13,
   Cambridge University Press (1987), Chapter 2.
 -/
 
@@ -31,8 +33,8 @@ namespace Submodule
 
 variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
 
-/-- The approximation numbers of an orthogonal projection are `1` below the dimension of
-its range and `0` at every other index. This also applies to infinite-dimensional ranges. -/
+/-- The approximation numbers of an orthogonal projection are $`1` below the dimension of
+its range and $`0` at every other index. This also applies to infinite-dimensional ranges. -/
 @[simp]
 theorem singularValue_starProjection (U : Submodule 𝕜 E) [U.HasOrthogonalProjection] (n : ℕ) :
     U.starProjection.singularValue n = if (n : Cardinal) < Module.rank 𝕜 U then 1 else 0 := by

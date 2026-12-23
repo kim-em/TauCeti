@@ -14,28 +14,39 @@ import Mathlib.Tactic.Ring
 import TauCeti.Analysis.InnerProductSpace.Gram.QuadraticBounds
 import TauCeti.LinearAlgebra.Matrix.Module
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonlinear stability of Runge–Kutta steps
 
-`ButcherTableau.isAlgebraicallyStable_iff_dotProduct_mulVec_nonneg` restates algebraic
-stability through the quadratic form of the symmetric matrix `ButcherTableau.algStabMatrix`.
-`ButcherTableau.norm_add_weighted_sum_sq` expresses the change in squared norm in terms of
-the weights and `ButcherTableau.algStabMatrix`; for an algebraically stable tableau,
-`ButcherTableau.norm_add_weighted_sum_le_of_isAlgebraicallyStable` turns it into a norm bound.
-For two `ButcherTableau.IsStage` solutions
-of the same nonnegative step, `ButcherTableau.norm_sub_le_of_isAlgebraicallyStable` gives
-contractivity when the field is dissipative at the stage times.
-`ButcherTableau.isStage_unique` uses a weighted quadratic-form bound on the inverse tableau
-and a one-sided Lipschitz bound to prove uniqueness of the stages.
+{forward (full := TauCeti.ButcherTableau.isAlgebraicallyStable_iff_dotProduct_mulVec_nonneg)}`ButcherTableau.isAlgebraicallyStable_iff_dotProduct_mulVec_nonneg`
+restates algebraic stability through the quadratic form of the symmetric matrix
+{forward (full := TauCeti.ButcherTableau.algStabMatrix)}`ButcherTableau.algStabMatrix`.
+{forward (full := TauCeti.ButcherTableau.norm_add_weighted_sum_sq)}`ButcherTableau.norm_add_weighted_sum_sq`
+expresses the change in squared norm in terms of the weights and
+{forward (full := TauCeti.ButcherTableau.algStabMatrix)}`ButcherTableau.algStabMatrix`;
+for an algebraically stable tableau,
+{forward (full := TauCeti.ButcherTableau.norm_add_weighted_sum_le_of_isAlgebraicallyStable)}`ButcherTableau.norm_add_weighted_sum_le_of_isAlgebraicallyStable`
+turns it into a norm bound. For two
+{name (full := TauCeti.ButcherTableau.IsStage)}`ButcherTableau.IsStage` solutions of the same
+nonnegative step,
+{forward (full := TauCeti.ButcherTableau.norm_sub_le_of_isAlgebraicallyStable)}`ButcherTableau.norm_sub_le_of_isAlgebraicallyStable`
+gives contractivity when the field is dissipative at the stage times.
+{forward (full := TauCeti.ButcherTableau.isStage_unique)}`ButcherTableau.isStage_unique` uses a
+weighted quadratic-form bound on the inverse tableau and a one-sided Lipschitz bound to prove
+uniqueness of the stages.
 
 ## References
 
-* K. Burrage and J. C. Butcher, *Stability criteria for implicit Runge–Kutta methods*,
-  SIAM J. Numer. Anal. **16** (1979), 46–57, Theorems 2.2 and 3.3.
-* K. Dekker, [*On the iteration error in algebraically stable Runge–Kutta methods*](
-  https://ir.cwi.nl/pub/6716), Report NW 138/82, Mathematisch Centrum, Amsterdam, 1982,
+* K. Burrage and J. C. Butcher, _Stability criteria for implicit Runge–Kutta methods_,
+  SIAM J. Numer. Anal. *16* (1979), 46–57, Theorems 2.2 and 3.3.
+* K. Dekker, [_On the iteration error in algebraically stable Runge–Kutta methods_][Dekker1982],
+  Report NW 138/82, Mathematisch Centrum, Amsterdam, 1982,
   Section 2, Lemmas 4.1 and 4.2, and the remark following Lemma 4.2.
+
+[Dekker1982]: https://ir.cwi.nl/pub/6716
 -/
 
 public section
@@ -46,26 +57,26 @@ namespace TauCeti.ButcherTableau
 
 variable {s : ℕ} (T : ButcherTableau s)
 
-/-- The algebraic-stability matrix `BA + AᵀB − bbᵀ`, where `B` is diagonal with entries `b`
-(Burrage and Butcher, 1979; see Dekker, 1982, equation (2.3)). -/
+/-- The algebraic-stability matrix $`BA + A^\top B - bb^\top`, where $`B` is diagonal with entries
+{name}`b` (Burrage and Butcher, 1979; see Dekker, 1982, equation (2.3)). -/
 def algStabMatrix : Matrix (Fin s) (Fin s) ℝ :=
   fun i j ↦ T.b i * T.A i j + T.b j * T.A j i - T.b i * T.b j
 
-/-- The `(i, j)` entry of the algebraic-stability matrix. -/
+/-- The $`(i, j)` entry of the algebraic-stability matrix. -/
 @[simp] theorem algStabMatrix_apply (i j : Fin s) :
     T.algStabMatrix i j = T.b i * T.A i j + T.b j * T.A j i - T.b i * T.b j := (rfl)
 
 /-- A tableau is algebraically stable when its weights are nonnegative and
-`algStabMatrix` is positive semidefinite (Burrage and Butcher, 1979; see Dekker, 1982,
+{name}`algStabMatrix` is positive semidefinite (Burrage and Butcher, 1979; see Dekker, 1982,
 Section 2). -/
 structure IsAlgebraicallyStable : Prop where
-  /-- All weights `b i` are nonnegative. -/
+  /-- All weights {forward_lean}`b i` are nonnegative. -/
   weights_nonneg : ∀ i, 0 ≤ T.b i
-  /-- The algebraic-stability matrix `algStabMatrix` is positive semidefinite. -/
+  /-- The algebraic-stability matrix {name}`algStabMatrix` is positive semidefinite. -/
   posSemidef : T.algStabMatrix.PosSemidef
 
-/-- The algebraic-stability matrix `BA + AᵀB − bbᵀ`, where `B = diag b`, as a matrix
-identity. -/
+/-- The algebraic-stability matrix $`BA + A^\top B - bb^\top`, where $`B = \operatorname{diag}(b)`,
+as a matrix identity. -/
 theorem algStabMatrix_eq :
     T.algStabMatrix =
       Matrix.diagonal T.b * T.A + T.Aᵀ * Matrix.diagonal T.b - Matrix.vecMulVec T.b T.b := by
@@ -91,7 +102,7 @@ theorem isAlgebraicallyStable_iff :
 
 variable {T} in
 /-- Algebraic stability in terms of the quadratic form of the algebraic-stability matrix: the
-weights are nonnegative and `0 ≤ ξ ⬝ᵥ (M *ᵥ ξ)` for every real vector `ξ`. -/
+weights are nonnegative and $`0 \le \xi \cdot (M \xi)` for every real vector $`\xi`. -/
 theorem isAlgebraicallyStable_iff_dotProduct_mulVec_nonneg :
     T.IsAlgebraicallyStable ↔
       (∀ i, 0 ≤ T.b i) ∧ ∀ ξ : Fin s → ℝ, 0 ≤ ξ ⬝ᵥ (T.algStabMatrix *ᵥ ξ) := by
@@ -100,8 +111,8 @@ theorem isAlgebraicallyStable_iff_dotProduct_mulVec_nonneg :
 
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- The squared-norm identity for a Runge–Kutta update with initial difference `d`
-and slope differences `v`. Compare the energy calculation in the proof of Dekker (1982),
+/-- The squared-norm identity for a Runge–Kutta update with initial difference {lean}`d`
+and slope differences {lean}`v`. Compare the energy calculation in the proof of Dekker (1982),
 Lemma 4.1. -/
 theorem norm_add_weighted_sum_sq (d : E) (h : ℝ) (v : Fin s → E) :
     ‖d + h • ∑ i, T.b i • v i‖ ^ 2 = ‖d‖ ^ 2 +
@@ -132,10 +143,10 @@ theorem norm_add_weighted_sum_sq (d : E) (h : ℝ) (v : Fin s → E) :
     Finset.sum_add_distrib, hswap]
   ring
 
-/-- For an algebraically stable tableau and `h ≥ 0`, the vector `d + h • ∑ i, b i • v i` has norm
-at most `‖d‖` as soon as every `v i` has nonpositive inner product with the corresponding stage
-value `d + h • ∑ j, A i j • v j`. This is the energy estimate behind contractivity; compare the
-proof of Dekker (1982), Lemma 4.1. -/
+/-- For an algebraically stable tableau and $`h \ge 0`, the vector {lean}`d + h • ∑ i, T.b i • v i`
+has norm at most $`\|d\|` as soon as every $`v_i` has nonpositive inner product with the
+corresponding stage value $`d + h \sum_j A_{ij} v_j`. This is the energy estimate behind
+contractivity; compare the proof of Dekker (1982), Lemma 4.1. -/
 theorem norm_add_weighted_sum_le_of_isAlgebraicallyStable {T : ButcherTableau s}
     (hT : T.IsAlgebraicallyStable) {d : E} {h : ℝ} {v : Fin s → E} (hh : 0 ≤ h)
     (hv : ∀ i, ⟪v i, d + h • ∑ j, T.A i j • v j⟫_ℝ ≤ 0) :
@@ -151,9 +162,10 @@ theorem norm_add_weighted_sum_le_of_isAlgebraicallyStable {T : ButcherTableau s}
   have hgram' := mul_nonneg (sq_nonneg h) hgram
   exact (sub_le_self _ hgram').trans (add_le_of_nonpos_right hwork')
 
-/-- Algebraic stability makes a Runge–Kutta step contractive for nonnegative step size `h`
-when `f` is dissipative on the stage pairs of two `IsStage` solutions. This is the contractivity
-direction of Burrage and Butcher (1979), Theorem 2.2; see Dekker (1982), Theorem 2.1. -/
+/-- Algebraic stability makes a Runge–Kutta step contractive for nonnegative step size {lean}`h`
+when {lean}`f` is dissipative on the stage pairs of two {name}`IsStage` solutions. This is the
+contractivity direction of Burrage and Butcher (1979), Theorem 2.2; see Dekker (1982), Theorem 2.1.
+-/
 theorem norm_sub_le_of_isAlgebraicallyStable {T : ButcherTableau s} (hT : T.IsAlgebraicallyStable)
     {f : ℝ → E → E} {t h : ℝ} {y y' : E} {k k' : Fin s → E}
     (hf : ∀ i, ⟪f (t + T.c i * h) (y + h • ∑ j, T.A i j • k j) -
@@ -173,10 +185,10 @@ theorem norm_sub_le_of_isAlgebraicallyStable {T : ButcherTableau s} (hT : T.IsAl
   rw [← isStage_iff.mp hk i, ← isStage_iff.mp hk' i] at hi
   simpa only [v] using hi
 
-/-- Two `IsStage` solutions from the same initial value agree for a nonnegative step
-when the weighted quadratic form of the inverse tableau is bounded below by `α`
-and the one-sided Lipschitz bound `μ` on their stage pairs satisfies `h * μ < α`.
-Compare Dekker (1982), Lemma 4.2 and the following remark, for `μ = 0`. -/
+/-- Two {name}`IsStage` solutions from the same initial value agree for a nonnegative step
+when the weighted quadratic form of the inverse tableau is bounded below by {lean}`α`
+and the one-sided Lipschitz bound {lean}`μ` on their stage pairs satisfies $`h \cdot \mu < \alpha`.
+Compare Dekker (1982), Lemma 4.2 and the following remark, for $`\mu = 0`. -/
 theorem isStage_unique {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     (hA : IsUnit T.A.det) {d : Fin s → ℝ} (hd : ∀ i, 0 < d i) {α : ℝ}
     (hbound : ∀ ξ : Fin s → ℝ,

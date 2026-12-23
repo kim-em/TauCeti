@@ -9,60 +9,81 @@ public import TauCeti.Analysis.OrthogonalPolynomials.Basic
 public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.Polynomial.Sequence
 import Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal systems, their constants and the orthonormal polynomials
 
-A sequence of real polynomials `p 0, p 1, …` is an *orthogonal system* for a measure `μ` on `ℝ`
-(`IsOrthogonal μ p`) if `p n` has degree exactly `n`, is nonzero, and `⟨p m, p n⟩ = 0` for
-`m ≠ n`, where `⟨p, q⟩ = ∫ p q dμ` is the pairing of `TauCeti.OrthogonalPolynomials.pairing`.
-For an orthogonality measure the orthogonal systems are exactly the sequences `c_n • monic μ n`
-with `c_n ≠ 0`: an orthogonal system is determined by its standardization, the choice of the
-leading coefficients `k_n`. This file sets up the constants of a system (DLMF 18.2.5–18.2.7):
-the squared norms `h_n = ⟨p n, p n⟩`, the moments `h'_n = ∫ x p_n(x)² dμ` (DLMF's h-tilde), the
-leading coefficient `k_n` and the next coefficient `k'_n` (Mathlib's `nextCoeff`), and the two
-standardizations used throughout: the monic one, `monic μ`, and the orthonormal one,
-`orthonormal μ`.
+A sequence of real polynomials $`p 0, p 1, \ldots` is an _orthogonal system_ for a measure $`\mu` on
+$`\mathbb{R}` ({forward_lean (ns := TauCeti.OrthogonalPolynomials.IsOrthogonal)}`IsOrthogonal μ p`)
+if $`p n` has degree exactly $`n`, is nonzero, and $`\langle p m, p n\rangle = 0` for $`m \ne n`,
+where $`\langle p, q\rangle = \int p q \, d\mu` is the pairing of
+{name}`TauCeti.OrthogonalPolynomials.pairing`. For an orthogonality measure the orthogonal systems
+are exactly the sequences $`c_n \cdot \operatorname{monic}(\mu, n)` with $`c_n \ne 0`: an orthogonal
+system is determined by its standardization, the choice of the leading coefficients $`k_n`. This
+file sets up the constants of a system (DLMF 18.2.5–18.2.7): the squared norms
+$`h_n = \langle p n, p n\rangle`, the moments $`h'_n = \int x \, p_n(x)^2 \, d\mu` (DLMF's h-tilde),
+the leading coefficient $`k_n` and the next coefficient $`k'_n` (Mathlib's
+{name}`Polynomial.nextCoeff`), and the two standardizations used throughout: the monic one,
+{forward_lean (ns := TauCeti.OrthogonalPolynomials.IsOrthogonal)}`monic μ`, and the orthonormal one,
+{forward_lean (ns := TauCeti.OrthogonalPolynomials.IsOrthogonal)}`orthonormal μ`.
 
 ## Main definitions
 
-* `TauCeti.OrthogonalPolynomials.IsOrthogonal μ p`: `p` is an orthogonal system for `μ`.
-* `TauCeti.OrthogonalPolynomials.normSq μ p n`: the squared norm `h_n = ⟨p n, p n⟩`.
-* `TauCeti.OrthogonalPolynomials.normSqX μ p n`: the moment `h'_n = ∫ x p_n(x)² dμ(x)`.
-* `TauCeti.OrthogonalPolynomials.orthonormal μ n`: the orthonormal polynomial
-  `h_n^{-1/2} • monic μ n` with positive leading coefficient.
+* {forward_lean}`TauCeti.OrthogonalPolynomials.IsOrthogonal μ p`: $`p` is an orthogonal system for
+  $`\mu`.
+* {forward_lean}`TauCeti.OrthogonalPolynomials.normSq μ p n`: the squared norm
+  $`h_n = \langle p n, p n\rangle`.
+* {forward_lean}`TauCeti.OrthogonalPolynomials.normSqX μ p n`: the moment
+  $`h'_n = \int x \, p_n(x)^2 \, d\mu(x)`.
+* {forward_lean}`TauCeti.OrthogonalPolynomials.orthonormal μ n`: the orthonormal polynomial
+  $`h_n^{-1/2} \cdot \operatorname{monic}(\mu, n)` with positive leading coefficient.
 
 ## Main results
 
-* `IsOrthogonal.pairing_eq`: `⟨p m, p n⟩ = h_n δ_{mn}`, and `IsOrthogonal.tsum_sum_dirac_eq` its
-  form for weighted point masses; `normSq_pos_of_natDegree_lt`: `h_n > 0` when `p n ≠ 0` has
-  degree less than the number of points of the support, and `IsOrthogonalityMeasure.normSq_pos`
+* {forward (full := TauCeti.OrthogonalPolynomials.IsOrthogonal.pairing_eq)}`IsOrthogonal.pairing_eq`:
+  $`\langle p m, p n\rangle = h_n \delta_{mn}`, and
+  {forward (full := TauCeti.OrthogonalPolynomials.IsOrthogonal.tsum_sum_dirac_eq)}`IsOrthogonal.tsum_sum_dirac_eq`
+  its form for weighted point masses;
+  {forward (full := TauCeti.OrthogonalPolynomials.normSq_pos_of_natDegree_lt)}`normSq_pos_of_natDegree_lt`:
+  $`h_n > 0` when $`p n \ne 0` has degree less than the number of points of the support, and
+  {forward (full := TauCeti.OrthogonalPolynomials.IsOrthogonalityMeasure.normSq_pos)}`IsOrthogonalityMeasure.normSq_pos`
   for an orthogonality measure.
-* `IsOrthogonal.pairing_eq_zero_of_natDegree_lt`: `p n` is orthogonal to every polynomial of
-  degree `< n`.
-* `isOrthogonal_iff`: for an orthogonality measure, the orthogonal systems are the sequences of
-  nonzero multiples of `monic μ n`; `IsOrthogonal.eq_C_leadingCoeff_mul_monic` gives the
-  multiple, `k_n`, for every `n` up to the number of points of the support.
-* `isOrthogonal_monic`: the monic standardization is an orthogonal system.
-* `orthonormal_spec`: the orthonormal standardization is an orthogonal system with `h_n = 1` and
-  `k_n > 0`.
-* `eq_sum_pairing_of_natDegree_lt`: the finite orthogonal expansion
-  `q = ∑_{k ≤ deg q} (⟨q, p_k⟩ / h_k) p_k` when `deg q` is less than the number of points of the
-  support; `eq_sum_pairing` for an orthogonality measure.
-* `IsOrthogonal.nextCoeff_zero`, `IsOrthogonal.nextCoeff_succ`: `k'₀ = 0`, and `k'_{n+1}` is the
-  coefficient of `xⁿ` in `p (n + 1)`.
-* `IsOrthogonal.coeff_self`: the coefficient of `xⁿ` in `p n` is its leading coefficient `k_n`.
+* {forward (full := TauCeti.OrthogonalPolynomials.IsOrthogonal.pairing_eq_zero_of_natDegree_lt)}`IsOrthogonal.pairing_eq_zero_of_natDegree_lt`:
+  $`p n` is orthogonal to every polynomial of degree $`< n`.
+* {forward (full := TauCeti.OrthogonalPolynomials.isOrthogonal_iff)}`isOrthogonal_iff`: for an
+  orthogonality measure, the orthogonal systems are the sequences of nonzero multiples of
+  {forward_lean (ns := TauCeti.OrthogonalPolynomials.IsOrthogonal)}`monic μ n`;
+  {forward (full := TauCeti.OrthogonalPolynomials.IsOrthogonal.eq_C_leadingCoeff_mul_monic)}`IsOrthogonal.eq_C_leadingCoeff_mul_monic`
+  gives the multiple, $`k_n`, for every $`n` up to the number of points of the support.
+* {forward (full := TauCeti.OrthogonalPolynomials.isOrthogonal_monic)}`isOrthogonal_monic`: the
+  monic standardization is an orthogonal system.
+* {forward (full := TauCeti.OrthogonalPolynomials.orthonormal_spec)}`orthonormal_spec`: the
+  orthonormal standardization is an orthogonal system with $`h_n = 1` and $`k_n > 0`.
+* {forward (full := TauCeti.OrthogonalPolynomials.eq_sum_pairing_of_natDegree_lt)}`eq_sum_pairing_of_natDegree_lt`:
+  the finite orthogonal expansion $`q = \sum_{k \le \deg q} (\langle q, p_k\rangle / h_k) p_k` when
+  $`\deg q` is less than the number of points of the support;
+  {forward (full := TauCeti.OrthogonalPolynomials.eq_sum_pairing)}`eq_sum_pairing` for an
+  orthogonality measure.
+* {forward (full := TauCeti.OrthogonalPolynomials.IsOrthogonal.nextCoeff_zero)}`IsOrthogonal.nextCoeff_zero`,
+  {forward (full := TauCeti.OrthogonalPolynomials.IsOrthogonal.nextCoeff_succ)}`IsOrthogonal.nextCoeff_succ`:
+  $`k'_0 = 0`, and $`k'_{n+1}` is the coefficient of $`x^n` in $`p(n + 1)`.
+* {forward (full := TauCeti.OrthogonalPolynomials.IsOrthogonal.coeff_self)}`IsOrthogonal.coeff_self`:
+  the coefficient of $`x^n` in $`p n` is its leading coefficient $`k_n`.
 
 ## References
 
-* T. S. Chihara, *An Introduction to Orthogonal Polynomials*, Gordon and Breach, 1978, Ch. I,
+* T. S. Chihara, _An Introduction to Orthogonal Polynomials_, Gordon and Breach, 1978, Ch. I,
   §2 (Definition 2.2, Theorem 2.2 and its corollary).
-* *NIST Digital Library of Mathematical Functions*, §18.2(iii), 18.2.5–18.2.7.
+* _NIST Digital Library of Mathematical Functions_, §18.2(iii), 18.2.5–18.2.7.
 
 The finite orthogonal expansion and the orthogonality to lower degrees follow the orthogonal
-expansion part of the lean-DLMF project (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/OrthogonalPolynomials/Basic/General.lean` (`expansion`,
-`integral_mul_eq_zero_of_degree_lt`), adapted with AI assistance to the present definitions.
+expansion part of the lean-DLMF project ({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/OrthogonalPolynomials/Basic/General.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/OrthogonalPolynomials/Basic/General.lean)
+(the source's orthogonal expansion lemma, the source's lemma that the integral of a product with a
+polynomial of lower degree vanishes), adapted with AI assistance to the present definitions.
 -/
 
 public section
@@ -73,63 +94,65 @@ namespace TauCeti.OrthogonalPolynomials
 
 variable {μ : Measure ℝ} {p : ℕ → ℝ[X]} {q : ℝ[X]}
 
-/-- A sequence of real polynomials `p` is an *orthogonal system* for the measure `μ` if `p n` is
-a nonzero polynomial of degree exactly `n` and `⟨p m, p n⟩ = 0` whenever `m ≠ n`
-(DLMF 18.2.1–18.2.4_5). -/
+/-- A sequence of real polynomials {lean}`p` is an _orthogonal system_ for the measure {lean}`μ`
+if $`p n` is a nonzero polynomial of degree exactly $`n` and $`\langle p m, p n\rangle = 0`
+whenever $`m \ne n` (DLMF 18.2.1–18.2.4\_5). -/
 structure IsOrthogonal (μ : Measure ℝ) (p : ℕ → ℝ[X]) : Prop where
-  /-- `p n` has degree `n`. -/
+  /-- {lean}`p n` has degree {lean}`n`. -/
   natDegree_eq : ∀ n, (p n).natDegree = n
-  /-- `p n` is nonzero. -/
+  /-- {lean}`p n` is nonzero. -/
   ne_zero : ∀ n, p n ≠ 0
   /-- Distinct members of the system are orthogonal. -/
   pairing_eq_zero : ∀ m n, m ≠ n → pairing μ (p m) (p n) = 0
 
-/-- The squared norm `h_n = ⟨p n, p n⟩ = ∫ p_n(x)² dμ(x)` of the `n`-th member of a sequence of
-polynomials (DLMF 18.2.5). -/
+/-- The squared norm $`h_n = \langle p n, p n\rangle = \int p_n(x)^2 \, d\mu(x)` of the {lean}`n`-th
+member of a sequence of polynomials (DLMF 18.2.5). -/
 noncomputable def normSq (μ : Measure ℝ) (p : ℕ → ℝ[X]) (n : ℕ) : ℝ :=
   pairing μ (p n) (p n)
 
-/-- The moment `h'_n = ∫ x p_n(x)² dμ(x)` of the `n`-th member of a sequence of polynomials
-(DLMF 18.2.6). -/
+/-- The moment $`h'_n = \int x \, p_n(x)^2 \, d\mu(x)` of the {lean}`n`-th member of a sequence of
+polynomials (DLMF 18.2.6). -/
 noncomputable def normSqX (μ : Measure ℝ) (p : ℕ → ℝ[X]) (n : ℕ) : ℝ :=
   ∫ x, x * (p n).eval x ^ 2 ∂μ
 
-/-- The `n`-th *orthonormal polynomial* `h_n^{-1/2} • monic μ n` of `μ`, where `h_n` is the
-squared norm of the monic polynomial `monic μ n`. For an orthogonality measure it has norm `1` and
-a positive leading coefficient (`orthonormal_spec`); when `h_n = 0` it is the junk value `0`. -/
+/-- The {lean}`n`-th _orthonormal polynomial_ $`h_n^{-1/2} \cdot \operatorname{monic}(\mu, n)` of
+{lean}`μ`, where $`h_n` is the squared norm of the monic polynomial {lean}`monic μ n`. For an
+orthogonality measure it has norm $`1` and a positive leading coefficient
+({forward}`orthonormal_spec`); when $`h_n = 0` it is the junk value $`0`. -/
 noncomputable def orthonormal (μ : Measure ℝ) (n : ℕ) : ℝ[X] :=
   C (Real.sqrt (normSq μ (monic μ) n))⁻¹ * monic μ n
 
-/-- `h_n` is the pairing of `p n` with itself. -/
+/-- $`h_n` is the pairing of {lean}`p n` with itself. -/
 theorem normSq_def (μ : Measure ℝ) (p : ℕ → ℝ[X]) (n : ℕ) :
     normSq μ p n = pairing μ (p n) (p n) := (rfl)
 
-/-- `h'_n` is the integral of `x p_n(x)²`. -/
+/-- $`h'_n` is the integral of $`x p_n(x)^2`. -/
 theorem normSqX_def (μ : Measure ℝ) (p : ℕ → ℝ[X]) (n : ℕ) :
     normSqX μ p n = ∫ x, x * (p n).eval x ^ 2 ∂μ := (rfl)
 
-/-- The orthonormal polynomial is `monic μ n` divided by the square root of its squared norm. -/
+/-- The orthonormal polynomial is {lean}`monic μ n` divided by the square root of its squared norm.
+-/
 theorem orthonormal_def (μ : Measure ℝ) (n : ℕ) :
     orthonormal μ n = C (Real.sqrt (normSq μ (monic μ) n))⁻¹ * monic μ n := (rfl)
 
-/-- `h_n ≥ 0`, for every measure. -/
+/-- $`h_n \ge 0`, for every measure. -/
 theorem normSq_nonneg (μ : Measure ℝ) (p : ℕ → ℝ[X]) (n : ℕ) : 0 ≤ normSq μ p n :=
   pairing_self_nonneg μ (p n)
 
-/-- `h'_n` is the pairing `⟨x p_n, p_n⟩`. -/
+/-- $`h'_n` is the pairing $`\langle x p_n, p_n\rangle`. -/
 theorem normSqX_eq_pairing (μ : Measure ℝ) (p : ℕ → ℝ[X]) (n : ℕ) :
     normSqX μ p n = pairing μ (X * p n) (p n) := by
   simp only [normSqX_def, pairing_def, eval_mul, eval_X, mul_assoc, sq]
 
-/-- `h₀` of the monic system is `μ.real Set.univ = (μ Set.univ).toReal`: the total mass `μ(ℝ)`
-when `μ` is finite, and `0` when it is infinite. -/
+/-- $`h_0` of the monic system is {lean}`μ.real Set.univ = (μ Set.univ).toReal`: the total mass
+$`\mu(\mathbb{R})` when {lean}`μ` is finite, and $`0` when it is infinite. -/
 @[simp]
 theorem normSq_monic_zero (μ : Measure ℝ) : normSq μ (monic μ) 0 = μ.real Set.univ := by
   simp [normSq_def, pairing_def]
 
-/-- Once a squared norm `h_k` of the monic orthogonal polynomials vanishes, so do all later ones:
-`monic μ k` vanishes on the support, and `monic μ n` differs from `X ^ (n - k) * monic μ k` by a
-polynomial of degree less than `n`. -/
+/-- Once a squared norm $`h_k` of the monic orthogonal polynomials vanishes, so do all later ones:
+{lean}`monic μ k` vanishes on the support, and {lean}`monic μ n` differs from
+{lean}`X ^ (n - k) * monic μ k` by a polynomial of degree less than {lean}`n`. -/
 theorem normSq_monic_eq_zero_of_le
     (hint : ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ) {k n : ℕ} (hk : normSq μ (monic μ) k = 0)
     (hkn : k ≤ n) : normSq μ (monic μ) n = 0 := by
@@ -152,29 +175,30 @@ theorem normSq_monic_eq_zero_of_le
         rw [normSq_def, sub_add_cancel]
     _ = 0 := by rw [pairing_add_right hint, h1, h2, add_zero]
 
-/-- The leading coefficient `k_n` of the orthonormal polynomial is `h_n^{-1/2}`, `h_n` being the
-squared norm of `monic μ n`. -/
+/-- The leading coefficient $`k_n` of the orthonormal polynomial is $`h_n^{-1/2}`, $`h_n` being the
+squared norm of {lean}`monic μ n`. -/
 @[simp]
 theorem leadingCoeff_orthonormal (μ : Measure ℝ) (n : ℕ) :
     (orthonormal μ n).leadingCoeff = (Real.sqrt (normSq μ (monic μ) n))⁻¹ :=
   (monic_monic μ n).leadingCoeff_C_mul _
 
-/-- The orthonormal polynomial of degree `0` is the constant `m^{-1/2}`, where
-`m = μ.real Set.univ = (μ Set.univ).toReal` is the total mass `μ(ℝ)` when `μ` is finite. When
-`m = 0` (the zero measure, or a measure of infinite total mass) it is the junk value `0`. -/
+/-- The orthonormal polynomial of degree $`0` is the constant $`m^{-1/2}`, where $`m` =
+{lean}`μ.real Set.univ` = {lean}`(μ Set.univ).toReal` is the total mass $`\mu(\mathbb{R})` when
+{lean}`μ` is finite. When $`m = 0` (the zero measure, or a measure of infinite total mass) it is the
+junk value $`0`. -/
 @[simp]
 theorem orthonormal_zero (μ : Measure ℝ) :
     orthonormal μ 0 = C (Real.sqrt (μ.real Set.univ))⁻¹ := by
   simp [orthonormal_def]
 
-/-- With finite moments, a nonzero member `p n` of a sequence of polynomials whose degree is less
-than the number of points of the support of `μ` has positive squared norm `h_n > 0`. -/
+/-- With finite moments, a nonzero member {lean}`p n` of a sequence of polynomials whose degree is
+less than the number of points of the support of {lean}`μ` has positive squared norm $`h_n > 0`. -/
 theorem normSq_pos_of_natDegree_lt (hint : ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ) {n : ℕ}
     (hn : p n ≠ 0) (hdeg : ((p n).natDegree : ℕ∞) < μ.support.encard) : 0 < normSq μ p n :=
   pairing_self_pos_of_natDegree_lt hint hn hdeg
 
 /-- For an orthogonality measure, every nonzero member of a sequence of polynomials has positive
-squared norm `h_n > 0`. -/
+squared norm $`h_n > 0`. -/
 theorem IsOrthogonalityMeasure.normSq_pos (hμ : IsOrthogonalityMeasure μ) {n : ℕ}
     (hn : p n ≠ 0) : 0 < normSq μ p n :=
   hμ.pairing_self_pos hn
@@ -184,20 +208,20 @@ namespace IsOrthogonal
 variable (hp : IsOrthogonal μ p)
 include hp
 
-/-- `p n` has degree `n`. -/
+/-- {lean}`p n` has degree {lean}`n`. -/
 theorem degree_eq (n : ℕ) : (p n).degree = n := by
   rw [degree_eq_natDegree (hp.ne_zero n), hp.natDegree_eq]
 
-/-- **Orthogonality relation.** `⟨p m, p n⟩ = h_n δ_{mn}` (DLMF 18.2.5). -/
+/-- *Orthogonality relation.* $`\langle p m, p n\rangle = h_n \delta_{mn}` (DLMF 18.2.5). -/
 theorem pairing_eq (m n : ℕ) : pairing μ (p m) (p n) = if m = n then normSq μ p n else 0 := by
   split_ifs with h
   · rw [h, normSq_def]
   · exact hp.pairing_eq_zero m n h
 
 omit hp in
-/-- **Orthogonality relation for weighted point masses** (DLMF 18.2.5_5). For the measure
-`∑_{x ∈ S} w x δ_x`, the weighted sums `∑_{x ∈ S} w x p_m(x) p_n(x)` vanish for `m ≠ n` and equal
-`h_n` for `m = n`. -/
+/-- *Orthogonality relation for weighted point masses* (DLMF 18.2.5\_5). For the measure
+$`\sum_{x \in S} w(x) \, \delta_x`, the weighted sums $`\sum_{x \in S} w(x) \, p_m(x) \, p_n(x)`
+vanish for $`m \ne n` and equal $`h_n` for $`m = n`. -/
 theorem tsum_sum_dirac_eq {S : Set ℝ} {w : ℝ → NNReal}
     (hp : IsOrthogonal (Measure.sum fun x : S => (w x : ENNReal) • Measure.dirac (x : ℝ)) p)
     (m n : ℕ) :
@@ -206,12 +230,12 @@ theorem tsum_sum_dirac_eq {S : Set ℝ} {w : ℝ → NNReal}
       else 0 := by
   rw [← pairing_sum_dirac, hp.pairing_eq]
 
-/-- The first `n` members of an orthogonal system span the polynomials of degree `< n`. -/
+/-- The first {lean}`n` members of an orthogonal system span the polynomials of degree $`< n`. -/
 theorem span_image_Iio (n : ℕ) : Submodule.span ℝ (p '' Set.Iio n) = degreeLT ℝ n :=
   Sequence.span_degreeLT ⟨p, hp.degree_eq⟩ fun i _ => (leadingCoeff_ne_zero.2 (hp.ne_zero i)).isUnit
 
-/-- With finite moments, a member `p n` of an orthogonal system is orthogonal to every polynomial
-of degree `< n` (DLMF §18.2(iii)). -/
+/-- With finite moments, a member {lean}`p n` of an orthogonal system is orthogonal to every
+polynomial of degree $`< n` (DLMF §18.2(iii)). -/
 theorem pairing_eq_zero_of_natDegree_lt (hint : ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ)
     {n : ℕ} (hq : q.natDegree < n) : pairing μ (p n) q = 0 := by
   refine pairing_eq_zero_of_mem_span hint (fun k hk => hp.pairing_eq_zero n k
@@ -219,9 +243,9 @@ theorem pairing_eq_zero_of_natDegree_lt (hint : ∀ n : ℕ, Integrable (fun x :
   rw [hp.span_image_Iio, mem_degreeLT]
   exact degree_le_natDegree.trans_lt (by exact_mod_cast hq)
 
-/-- **Standardization.** With finite moments, if the support of `μ` has at least `n` points, the
-`n`-th member of an orthogonal system is its leading coefficient `k_n` times the monic orthogonal
-polynomial `monic μ n`. -/
+/-- *Standardization.* With finite moments, if the support of {lean}`μ` has at least {lean}`n`
+points, the {lean}`n`-th member of an orthogonal system is its leading coefficient $`k_n` times the
+monic orthogonal polynomial {lean}`monic μ n`. -/
 theorem eq_C_leadingCoeff_mul_monic (hint : ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ) {n : ℕ}
     (hn : (n : ℕ∞) ≤ μ.support.encard) :
     p n = C (p n).leadingCoeff * monic μ n := by
@@ -232,25 +256,25 @@ theorem eq_C_leadingCoeff_mul_monic (hint : ∀ n : ℕ, Integrable (fun x : ℝ
       fun r hr => by rw [pairing_C_mul_left, hp.pairing_eq_zero_of_natDegree_lt hint hr, mul_zero],
     ← mul_assoc, ← C_mul, mul_inv_cancel₀ hlc, C_1, one_mul]
 
-/-- `k'₀ = 0`: the next coefficient of the constant `p 0` is `0`. Not a `simp` lemma, since its
-left side does not determine the measure `μ`. -/
+/-- $`k'_0 = 0`: the next coefficient of the constant {lean}`p 0` is $`0`. Not a {tactic}`simp`
+lemma, since its left side does not determine the measure {lean}`μ`. -/
 theorem nextCoeff_zero : (p 0).nextCoeff = 0 :=
   nextCoeff_eq_zero.2 (Or.inl (hp.natDegree_eq 0))
 
-/-- `k'_{n+1}` is the coefficient of `xⁿ` in `p (n + 1)`. -/
+/-- $`k'_{n+1}` is the coefficient of $`x^n` in {lean}`p (n + 1)`. -/
 theorem nextCoeff_succ (n : ℕ) : (p (n + 1)).nextCoeff = (p (n + 1)).coeff n := by
   rw [nextCoeff_of_natDegree_pos (by rw [hp.natDegree_eq]; exact n.succ_pos), hp.natDegree_eq,
     Nat.add_sub_cancel]
 
-/-- The coefficient of `xⁿ` in `p n` is its leading coefficient `k_n`. -/
+/-- The coefficient of $`x^n` in {lean}`p n` is its leading coefficient $`k_n`. -/
 theorem coeff_self (n : ℕ) : (p n).coeff n = (p n).leadingCoeff :=
   (congrArg (p n).coeff (hp.natDegree_eq n)).symm.trans coeff_natDegree
 
 end IsOrthogonal
 
-/-- **Orthogonal systems are the standardizations of the monic one.** For an orthogonality measure
-`μ`, a sequence of polynomials is an orthogonal system iff each member is a nonzero multiple of
-the monic orthogonal polynomial of the same degree (Chihara, Ch. I, Definition 2.2 and the
+/-- *Orthogonal systems are the standardizations of the monic one.* For an orthogonality measure
+{lean}`μ`, a sequence of polynomials is an orthogonal system iff each member is a nonzero multiple
+of the monic orthogonal polynomial of the same degree (Chihara, Ch. I, Definition 2.2 and the
 corollary to Theorem 2.2). -/
 theorem isOrthogonal_iff (hμ : IsOrthogonalityMeasure μ) (p : ℕ → ℝ[X]) :
     IsOrthogonal μ p ↔ ∀ n, ∃ c : ℝ, c ≠ 0 ∧ p n = C c * monic μ n := by
@@ -265,7 +289,7 @@ theorem isOrthogonal_iff (hμ : IsOrthogonalityMeasure μ) (p : ℕ → ℝ[X]) 
   · rw [pairing_comm, pairing_monic_monic_eq_zero hμ.integrable_pow h, mul_zero, mul_zero]
   · rw [pairing_monic_monic_eq_zero hμ.integrable_pow h, mul_zero, mul_zero]
 
-/-- The monic standardization `k_n = 1`: for a measure with finite moments, the monic orthogonal
+/-- The monic standardization $`k_n = 1`: for a measure with finite moments, the monic orthogonal
 polynomials form an orthogonal system. -/
 theorem isOrthogonal_monic (hint : ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ) :
     IsOrthogonal μ (monic μ) where
@@ -276,8 +300,8 @@ theorem isOrthogonal_monic (hint : ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n
     · rw [pairing_comm, pairing_monic_monic_eq_zero hint h]
     · exact pairing_monic_monic_eq_zero hint h
 
-/-- **The orthonormal standardization.** For an orthogonality measure, the orthonormal
-polynomials form an orthogonal system with `h_n = 1` and positive leading coefficients `k_n`. -/
+/-- *The orthonormal standardization.* For an orthogonality measure, the orthonormal
+polynomials form an orthogonal system with $`h_n = 1` and positive leading coefficients $`k_n`. -/
 theorem orthonormal_spec (hμ : IsOrthogonalityMeasure μ) :
     IsOrthogonal μ (orthonormal μ) ∧ (∀ n, normSq μ (orthonormal μ) n = 1) ∧
       ∀ n, 0 < (orthonormal μ n).leadingCoeff := by
@@ -289,9 +313,10 @@ theorem orthonormal_spec (hμ : IsOrthogonalityMeasure μ) :
   · rw [leadingCoeff_orthonormal]
     exact inv_pos.2 (Real.sqrt_pos.2 (hpos n))
 
-/-- **Finite orthogonal expansion.** For a measure with finite moments and an orthogonal system
-`p`, every polynomial `q` whose degree is less than the number of points of the support of `μ` is
-`q = ∑_{k ≤ deg q} (⟨q, p_k⟩ / h_k) p_k` (Chihara, Ch. I, Theorem 2.2). -/
+/-- *Finite orthogonal expansion.* For a measure with finite moments and an orthogonal system
+{lean}`p`, every polynomial {lean}`q` whose degree is less than the number of points of the support
+of {lean}`μ` is $`q = \sum_{k \le \deg q} (\langle q, p_k\rangle / h_k) p_k` (Chihara, Ch. I,
+Theorem 2.2). -/
 theorem eq_sum_pairing_of_natDegree_lt (hint : ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ)
     (hp : IsOrthogonal μ p) (hq : (q.natDegree : ℕ∞) < μ.support.encard) :
     q = ∑ k ∈ Finset.range (q.natDegree + 1), C (pairing μ q (p k) / normSq μ p k) * p k := by
@@ -321,8 +346,9 @@ theorem eq_sum_pairing_of_natDegree_lt (hint : ∀ n : ℕ, Integrable (fun x : 
   exact (pairing_self_pos_of_natDegree_lt hint hr
     ((Nat.cast_le.2 (Nat.lt_succ_iff.1 hdeg)).trans_lt hq)).ne' hrr
 
-/-- **Finite orthogonal expansion.** For an orthogonality measure and an orthogonal system `p`,
-every polynomial is `q = ∑_{k ≤ deg q} (⟨q, p_k⟩ / h_k) p_k` (Chihara, Ch. I, Theorem 2.2). -/
+/-- *Finite orthogonal expansion.* For an orthogonality measure and an orthogonal system {lean}`p`,
+every polynomial is $`q = \sum_{k \le \deg q} (\langle q, p_k\rangle / h_k) p_k` (Chihara, Ch. I,
+Theorem 2.2). -/
 theorem eq_sum_pairing (hμ : IsOrthogonalityMeasure μ) (hp : IsOrthogonal μ p) (q : ℝ[X]) :
     q = ∑ k ∈ Finset.range (q.natDegree + 1), C (pairing μ q (p k) / normSq μ p k) * p k :=
   eq_sum_pairing_of_natDegree_lt hμ.integrable_pow hp

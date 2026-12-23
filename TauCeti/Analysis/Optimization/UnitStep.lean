@@ -14,35 +14,41 @@ import TauCeti.Analysis.Calculus.Gradient.SecondOrder
 import TauCeti.Analysis.InnerProductSpace.RelativeNormBound
 import TauCeti.Analysis.InnerProductSpace.Coercive
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unit step near a nondegenerate minimizer
 
-Let `f` be a `C²` function on a finite-dimensional real inner product space, and let the iterates
-`x k → x⋆` of a line search method `x (k + 1) = x k + α k • p k` approach a point where
-`∇ f x⋆ = 0` and the Hessian `H = D(∇ f)(x⋆)` is positive definite. If the directions `p k ≠ 0`
-satisfy the Dennis–Moré type condition `‖∇ f (x k) + D(∇ f)(x k) (p k)‖ / ‖p k‖ → 0`, then the
-unit step is eventually a Wolfe step for every `c₁ < 1/2` and `c₂ > 0`, and if the steps are
-eventually `1` the convergence is superlinear
-(`TauCeti.eventually_isWolfeStep_one_and_superlinear`).
+Let $`f` be a $`C^2` function on a finite-dimensional real inner product space, and let the iterates
+$`x k \to x^\star` of a line search method $`x (k + 1) = x k + \alpha k \cdot p k` approach a point
+where $`\nabla f x^\star = 0` and the Hessian $`H = D(\nabla f)(x^\star)` is positive definite. If
+the directions $`p k \ne 0` satisfy the Dennis–Moré type condition
+$`\|\nabla f (x k) + D(\nabla f)(x k) (p k)\| / \|p k\| \to 0`, then the unit step is eventually a
+Wolfe step for every $`c_1 < 1/2` and $`c_2 > 0`, and if the steps are eventually $`1` the
+convergence is superlinear ({forward}`TauCeti.eventually_isWolfeStep_one_and_superlinear`).
 
-The proof compares everything with the fixed Hessian `H`. Since `∇ f` is `C¹`, it is strictly
-differentiable at `x⋆`: for every `ε > 0`, `‖∇ f y - ∇ f z - H (y - z)‖ ≤ ε ‖y - z‖` for `y`, `z`
-near `x⋆`, and integrating along a segment gives the second-order bound
-`f y ≤ f z + ⟪∇ f z, y - z⟫ + ⟪H (y - z), y - z⟫ / 2 + ε / 2 * ‖y - z‖²`
-(`ApproximatesLinearOn.le_add_inner_gradient_add_inner_div_two`). Positive definiteness of `H`
-gives `m ‖v‖² ≤ ⟪H v, v⟫` with `m > 0` (finite dimension), so `‖p k‖ ≤ (2 / m) ‖∇ f (x k)‖ → 0`,
-and with `s k = ∇ f (x k) + H (p k) = o(‖p k‖)` the decrease and curvature conditions reduce to
-inequalities between `⟪∇ f (x k), p k⟫ ≈ -⟪H (p k), p k⟫` and `‖p k‖²`.
+The proof compares everything with the fixed Hessian $`H`. Since $`\nabla f` is $`C^1`, it is
+strictly differentiable at $`x^\star`: for every $`\varepsilon > 0`,
+$`\|\nabla f y - \nabla f z - H (y - z)\| \le \varepsilon \|y - z\|` for $`y`, $`z` near $`x^\star`,
+and integrating along a segment gives the second-order bound
+$`f y \le f z + \langle \nabla f z, y - z\rangle + \langle H (y - z), y - z\rangle / 2 + \varepsilon / 2 \cdot \|y - z\|^2`
+({name}`ApproximatesLinearOn.le_add_inner_gradient_add_inner_div_two`). Positive definiteness of
+$`H` gives $`m \|v\|^2 \le \langle H v, v\rangle` with $`m > 0` (finite dimension), so
+$`\|p k\| \le (2 / m) \|\nabla f (x k)\| \to 0`, and with
+$`s k = \nabla f (x k) + H (p k) = o(\|p k\|)` the decrease and curvature conditions reduce to
+inequalities between $`\langle \nabla f (x k), p k\rangle \approx -\langle H (p k), p k\rangle` and
+$`\|p k\|^2`.
 
 ## Main results
 
-* `TauCeti.eventually_isWolfeStep_one_and_superlinear`: the unit step and the superlinear rate
-  (Nocedal–Wright, Theorem 3.6, with `c₁ < 1/2`).
+* {forward}`TauCeti.eventually_isWolfeStep_one_and_superlinear`: the unit step and the superlinear
+  rate (Nocedal–Wright, Theorem 3.6, with $`c_1 < 1/2`).
 
 ## References
 
-* J. Nocedal and S. J. Wright, *Numerical Optimization*, 2nd ed., Springer, 2006, Theorem 3.6,
+* J. Nocedal and S. J. Wright, _Numerical Optimization_, 2nd ed., Springer, 2006, Theorem 3.6,
   p. 46.
 -/
 
@@ -55,9 +61,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-/-- Along iterates `x k → x⋆` of a `C²` function, the condition
-`‖∇ f (x k) + D(∇ f)(x k) (p k)‖ / ‖p k‖ → 0` holds with the Hessian at `x⋆` in place of the
-Hessian at `x k`. -/
+/-- Along iterates $`x k \to x^\star` of a $`C^2` function, the condition
+$`\|\nabla f (x k) + D(\nabla f)(x k) (p k)\| / \|p k\| \to 0` holds with the Hessian at $`x^\star`
+in place of the Hessian at $`x k`. -/
 private theorem eventually_norm_gradient_add_le {f : E → ℝ} (hf : ContDiff ℝ 2 f) {x p : ℕ → E}
     {xs : E} (hp : ∀ k, p k ≠ 0) (hlim : Tendsto x atTop (𝓝 xs))
     (hdir : Tendsto (fun k => ‖∇ f (x k) + fderiv ℝ (∇ f) (x k) (p k)‖ / ‖p k‖) atTop (𝓝 0))
@@ -81,8 +87,9 @@ private theorem eventually_norm_gradient_add_le {f : E → ℝ} (hf : ContDiff �
         add_le_add h1.le (h3.trans (mul_le_mul_of_nonneg_right h2 (norm_nonneg _)))
     _ = η * ‖p k‖ := by ring
 
-/-- The directions tend to `0`: with `s k = ∇ f (x k) + H (p k) = o(‖p k‖)` and
-`m ‖v‖ ≤ ‖H v‖`, eventually `‖p k‖ ≤ (2 / m) ‖∇ f (x k)‖`, and `∇ f (x k) → ∇ f x⋆ = 0`. -/
+/-- The directions tend to $`0`: with $`s k = \nabla f (x k) + H (p k) = o(\|p k\|)` and
+$`m \|v\| \le \|H v\|`, eventually $`\|p k\| \le (2 / m) \|\nabla f (x k)\|`, and
+$`\nabla f (x k) \to \nabla f x^\star = 0`. -/
 private theorem tendsto_direction_zero {f : E → ℝ} (hf : ContDiff ℝ 2 f) {x p : ℕ → E} {xs : E}
     {m : ℝ} (hm : 0 < m) (hlim : Tendsto x atTop (𝓝 xs)) (hg : ∇ f xs = 0)
     (hH : ∀ v, m * ‖v‖ ≤ ‖fderiv ℝ (∇ f) xs v‖)
@@ -98,9 +105,9 @@ private theorem tendsto_direction_zero {f : E → ℝ} (hf : ContDiff ℝ 2 f) {
   rw [div_mul_eq_mul_div, le_div_iff₀ hm]
   linarith
 
-/-- The sufficient decrease condition for the unit step from `y` along `q`, from the linear
-approximation of `∇ f` by `H` on a convex set, the coercivity of `H`, and
-`|⟪∇ f y, q⟫ + ⟪H q, q⟫| ≤ t ‖q‖²` with `t` small. -/
+/-- The sufficient decrease condition for the unit step from {lean}`y` along {lean}`q`, from the
+linear approximation of $`\nabla f` by {lean}`H` on a convex set, the coercivity of {lean}`H`, and
+$`|\langle \nabla f y, q\rangle + \langle H q, q\rangle| \le t \|q\|^2` with {lean}`t` small. -/
 private theorem decrease_of_estimates {f : E → ℝ} {H : E →L[ℝ] E} {c₁ m : ℝ} {t : ℝ≥0}
     {s : Set E} {y q : E} (hc₁ : c₁ < 1 / 2) (hf : Differentiable ℝ f)
     (hcoer : ∀ v, m * ‖v‖ ^ 2 ≤ ⟪H v, v⟫_ℝ) (ht : (3 / 2 - c₁) * t ≤ (1 / 2 - c₁) * m)
@@ -114,9 +121,9 @@ private theorem decrease_of_estimates {f : E → ℝ} {H : E →L[ℝ] E} {c₁ 
   have h3 := mul_le_mul_of_nonneg_right ht (sq_nonneg ‖q‖)
   linarith
 
-/-- The curvature condition for the unit step from `y` along `q`, from the linear approximation of
-`∇ f` by `H` on a set, the coercivity of `H`, and `|⟪∇ f y, q⟫ + ⟪H q, q⟫| ≤ t ‖q‖²` with `t`
-small. -/
+/-- The curvature condition for the unit step from {lean}`y` along {lean}`q`, from the linear
+approximation of $`\nabla f` by {lean}`H` on a set, the coercivity of {lean}`H`, and
+$`|\langle \nabla f y, q\rangle + \langle H q, q\rangle| \le t \|q\|^2` with {lean}`t` small. -/
 private theorem curvature_of_estimates {f : E → ℝ} {H : E →L[ℝ] E} {c₂ m : ℝ} {t : ℝ≥0}
     {s : Set E} {y q : E} (hc₂ : 0 ≤ c₂) (hcoer : ∀ v, m * ‖v‖ ^ 2 ≤ ⟪H v, v⟫_ℝ)
     (ht : (2 + c₂) * t ≤ c₂ * m) (hest : ApproximatesLinearOn (∇ f) H s t) (hy : y ∈ s)
@@ -132,9 +139,9 @@ private theorem curvature_of_estimates {f : E → ℝ} {H : E →L[ℝ] E} {c₂
   have h3 := mul_le_mul_of_nonneg_right ht (sq_nonneg ‖q‖)
   linarith [(abs_le.1 hres).1, (abs_le.1 hdiff).1]
 
-/-- Part (i) of `eventually_isWolfeStep_one_and_superlinear`, from the estimates on `s k`, the
-coercivity of the Hessian `H` at `x⋆`, the strict differentiability of `∇ f` at `x⋆` and the
-convergence of `x k` and `x k + p k` to `x⋆`. -/
+/-- Part (i) of {forward}`eventually_isWolfeStep_one_and_superlinear`, from the estimates on $`s k`,
+the coercivity of the Hessian {lean}`H` at $`x^\star`, the strict differentiability of $`\nabla f`
+at $`x^\star` and the convergence of $`x k` and $`x k + p k` to $`x^\star`. -/
 private theorem eventually_isWolfeStep_one {f : E → ℝ} {H : E →L[ℝ] E} {c₁ c₂ m : ℝ}
     {x p : ℕ → E} {xs : E} (hc₁ : c₁ < 1 / 2) (hc₂ : 0 < c₂) (hf : Differentiable ℝ f)
     (hstrict : HasStrictFDerivAt (∇ f) H xs) (hm : 0 < m)
@@ -162,8 +169,9 @@ private theorem eventually_isWolfeStep_one {f : E → ℝ} {H : E →L[ℝ] E} {
   · rw [one_smul]
     exact curvature_of_estimates hc₂.le hcoer ht2 hest' hxk hxpk hres
 
-/-- Part (ii) of `eventually_isWolfeStep_one_and_superlinear`: with unit steps, `H` applied to the
-new error `x k + p k - x⋆` is `(H (x k - x⋆) - ∇ f (x k)) + s k`, of size `o(‖x k - x⋆‖)`. -/
+/-- Part (ii) of {forward}`eventually_isWolfeStep_one_and_superlinear`: with unit steps, {lean}`H`
+applied to the new error $`x k + p k - x^\star` is $`(H (x k - x^\star) - \nabla f (x k)) + s k`, of
+size $`o(\|x k - x^\star\|)`. -/
 private theorem tendsto_superlinear {f : E → ℝ} {H : E →L[ℝ] E} {m : ℝ} {x p : ℕ → E}
     {α : ℕ → ℝ} {xs : E} (hstrict : HasStrictFDerivAt (∇ f) H xs)
     (hx : ∀ k, x (k + 1) = x k + α k • p k) (hg : ∇ f xs = 0)
@@ -200,11 +208,12 @@ private theorem tendsto_superlinear {f : E → ℝ} {H : E →L[ℝ] E} {m : ℝ
   have hfin : ‖e'‖ ≤ b / 2 * ‖e‖ := le_of_mul_le_mul_left (by linarith) hm
   exact (div_le_of_le_mul₀ (norm_nonneg _) (by positivity) hfin).trans_lt (by linarith)
 
-/-- **The unit step near a nondegenerate minimizer** (Nocedal–Wright, Theorem 3.6, with
-`c₁ < 1/2`). Let `f` be `C²` on a finite-dimensional space, `x (k + 1) = x k + α k • p k` with
-`p k ≠ 0`, `x k → x⋆`, `∇ f x⋆ = 0`, the Hessian at `x⋆` positive definite, and
-`‖∇ f (x k) + D(∇ f)(x k) (p k)‖ / ‖p k‖ → 0`. Then the unit step is eventually a Wolfe step for
-`c₁ < 1/2` and `c₂ > 0`, and if `α k = 1` eventually, the convergence is superlinear. -/
+/-- *The unit step near a nondegenerate minimizer* (Nocedal–Wright, Theorem 3.6, with $`c_1 < 1/2`).
+Let {lean}`f` be $`C^2` on a finite-dimensional space, $`x (k + 1) = x k + \alpha k \cdot p k` with
+$`p k \ne 0`, $`x k \to x^\star`, $`\nabla f x^\star = 0`, the Hessian at $`x^\star` positive
+definite, and $`\|\nabla f (x k) + D(\nabla f)(x k) (p k)\| / \|p k\| \to 0`. Then the unit step is
+eventually a Wolfe step for $`c_1 < 1/2` and $`c_2 > 0`, and if $`\alpha k = 1` eventually, the
+convergence is superlinear. -/
 theorem eventually_isWolfeStep_one_and_superlinear [FiniteDimensional ℝ E] {f : E → ℝ}
     {c₁ c₂ : ℝ} {x p : ℕ → E} {α : ℕ → ℝ} {xs : E} (hc₁ : c₁ < 1 / 2) (hc₂ : 0 < c₂)
     (hf : ContDiff ℝ 2 f) (hp : ∀ k, p k ≠ 0) (hx : ∀ k, x (k + 1) = x k + α k • p k)

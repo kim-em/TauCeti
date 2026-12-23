@@ -16,47 +16,52 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear singularly perturbed systems: the Riccati and Chang transformations
 
-For the constant coefficient system `x' = A x + B y`, `ε y' = C x + D y` with `D` invertible, the
-change of variables `v = y + L x`, `u = x + ε H v` decouples the fast variable from the slow one,
-`u' = (A - B L) u`, `ε v' = (D + ε L B) v`, when `L = L(ε)` solves the algebraic Riccati equation
+For the constant coefficient system $`x' = A x + B y`, $`\varepsilon y' = C x + D y` with $`D`
+invertible, the change of variables $`v = y + L x`, $`u = x + \varepsilon H v` decouples the fast
+variable from the slow one, $`u' = (A - B L) u`, $`\varepsilon v' = (D + \varepsilon L B) v`, when
+$`L = L(\varepsilon)` solves the algebraic Riccati equation
 
-`D L - ε L A + ε L B L - C = 0`
+$`D L - \varepsilon L A + \varepsilon L B L - C = 0`
 
-and `H = H(ε)` solves the linear equation
+and $`H = H(\varepsilon)` solves the linear equation
 
-`-H (D + ε L B) + ε (A - B L) H - B = 0`
+$`-H (D + \varepsilon L B) + \varepsilon (A - B L) H - B = 0`
 
-(Chang's transformation). Both are regular perturbations of invertible linear equations, `D L = C`
-and `-H D = B`, so the implicit function theorem solves them for small `ε`, with
-`L(0) = D⁻¹ C`, `L'(0) = D⁻¹ L₀ (A - B L₀)`, `H(0) = -B D⁻¹` and
-`H'(0) = (-H₀ L₀ B + (A - B L₀) H₀) D⁻¹`.
+(Chang's transformation). Both are regular perturbations of invertible linear equations, $`D L = C`
+and $`-H D = B`, so the implicit function theorem solves them for small $`\varepsilon`, with
+$`L(0) = D^{-1} C`, $`L'(0) = D^{-1} L_0 (A - B L_0)`, $`H(0) = -B D^{-1}` and
+$`H'(0) = (-H_0 L_0 B + (A - B L_0) H_0) D^{-1}`.
 
-The sources treat time-dependent coefficients with `D` stable; for constant coefficients the
-algebra needs only `D` invertible, the slow and fast spaces may be any Banach spaces, and the
-equations are solved for `ε` of both signs near `0`.
+The sources treat time-dependent coefficients with $`D` stable; for constant coefficients the
+algebra needs only $`D` invertible, the slow and fast spaces may be any Banach spaces, and the
+equations are solved for $`\varepsilon` of both signs near $`0`.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_add_apply_of_riccati`: if `L` solves the Riccati equation, `v = y + L x`
-  satisfies `ε v' = (D + ε L B) v`.
-* `TauCeti.hasDerivAt_add_smul_apply_of_chang`: if moreover `H` solves Chang's equation,
-  `u = x + ε H v` satisfies `u' = (A - B L) u`.
-* `ContinuousLinearMap.exists_hasStrictDerivAt_riccati`,
-  `ContinuousLinearMap.exists_hasStrictDerivAt_chang`: the
-  solutions `L(ε)` and `H(ε)` near `ε = 0`, strictly differentiable at `0`, for an invertible
-  `D : F ≃L[ℝ] F`.
-* `TauCeti.exists_riccati_solution`, `TauCeti.chang_decoupling`: the same on an interval
-  `(-ε₀, ε₀)`, for `IsUnit D`, together with the decoupled equations for `0 < ε < ε₀`.
+* {forward}`TauCeti.hasDerivAt_add_apply_of_riccati`: if $`L` solves the Riccati equation,
+  $`v = y + L x` satisfies $`\varepsilon v' = (D + \varepsilon L B) v`.
+* {forward}`TauCeti.hasDerivAt_add_smul_apply_of_chang`: if moreover $`H` solves Chang's equation,
+  $`u = x + \varepsilon H v` satisfies $`u' = (A - B L) u`.
+* {forward}`ContinuousLinearMap.exists_hasStrictDerivAt_riccati`,
+  {forward}`ContinuousLinearMap.exists_hasStrictDerivAt_chang`: the solutions $`L(\varepsilon)` and
+  $`H(\varepsilon)` near $`\varepsilon = 0`, strictly differentiable at $`0`, for an invertible
+  $`D`, a continuous $`\mathbb{R}`-linear equivalence from $`F` to $`F`.
+* {forward}`TauCeti.exists_riccati_solution`, {forward}`TauCeti.chang_decoupling`: the same on an
+  interval $`(-\varepsilon_0, \varepsilon_0)`, for {name}`IsUnit` $`D`, together with the decoupled
+  equations for $`0 < \varepsilon < \varepsilon_0`.
 
 ## References
 
-* R. E. O'Malley, Jr., *Singular Perturbation Methods for Ordinary Differential Equations*,
+* R. E. O'Malley, Jr., _Singular Perturbation Methods for Ordinary Differential Equations_,
   Applied Mathematical Sciences 89, Springer, 1991, §2B, pp. 30–31 and 35–36.
-* K. W. Chang, *Singular perturbations of a general boundary value problem*, SIAM J. Math.
+* K. W. Chang, _Singular perturbations of a general boundary value problem_, SIAM J. Math.
   Anal. 3 (1972), 520–526.
 -/
 
@@ -72,9 +77,10 @@ namespace TauCeti
 
 /-! ### The decoupled equations -/
 
-/-- **The fast variable of the Riccati transformation.** If `D L - ε L A + ε L B L - C = 0` and
-`x' = A x + B y`, `ε y' = C x + D y` at `t`, then `v = y + L x` satisfies
-`ε v' = (D + ε L B) v` at `t`. -/
+/-- *The fast variable of the Riccati transformation.* If
+$`D L - \varepsilon L A + \varepsilon L B L - C = 0` and $`x' = A x + B y`,
+$`\varepsilon y' = C x + D y` at {lean}`t`, then $`v = y + L x` satisfies
+$`\varepsilon v' = (D + \varepsilon L B) v` at {lean}`t`. -/
 theorem hasDerivAt_add_apply_of_riccati {A : E →L[ℝ] E} {B : F →L[ℝ] E} {C : E →L[ℝ] F}
     {D : F →L[ℝ] F} {ε : ℝ} (hε : ε ≠ 0) {L : E →L[ℝ] F}
     (hL : D ∘L L - ε • (L ∘L A) + ε • (L ∘L B ∘L L) - C = 0) {x : ℝ → E} {y : ℝ → F} {t : ℝ}
@@ -89,9 +95,10 @@ theorem hasDerivAt_add_apply_of_riccati {A : E →L[ℝ] E} {B : F →L[ℝ] E} 
   linear_combination (norm := skip) (-ε⁻¹) • h
   match_scalars <;> field_simp <;> ring
 
-/-- **The slow variable of Chang's transformation.** If `L` solves the Riccati equation, `H`
-solves `-H (D + ε L B) + ε (A - B L) H - B = 0`, and `x' = A x + B y`, `ε y' = C x + D y` at `t`,
-then `u = x + ε H (y + L x)` satisfies `u' = (A - B L) u` at `t`. -/
+/-- *The slow variable of Chang's transformation.* If {lean}`L` solves the Riccati equation,
+{lean}`H` solves $`-H (D + \varepsilon L B) + \varepsilon (A - B L) H - B = 0`, and
+$`x' = A x + B y`, $`\varepsilon y' = C x + D y` at {lean}`t`, then
+$`u = x + \varepsilon H (y + L x)` satisfies $`u' = (A - B L) u` at {lean}`t`. -/
 theorem hasDerivAt_add_smul_apply_of_chang {A : E →L[ℝ] E} {B : F →L[ℝ] E} {C : E →L[ℝ] F}
     {D : F →L[ℝ] F} {ε : ℝ} (hε : ε ≠ 0) {L : E →L[ℝ] F} {H : F →L[ℝ] E}
     (hL : D ∘L L - ε • (L ∘L A) + ε • (L ∘L B ∘L L) - C = 0)
@@ -116,35 +123,35 @@ namespace ContinuousLinearMap
 
 /-! ### Solving the two equations -/
 
-/-- The equivalence `M ↦ D ∘ M` used to solve the Riccati equation. -/
+/-- The equivalence $`M \mapsto D \circ M` used to solve the Riccati equation. -/
 private theorem refl_arrowCongr_apply (D : F ≃L[ℝ] F) (M : E →L[ℝ] F) :
     ((ContinuousLinearEquiv.refl ℝ E).arrowCongr D) M = (D : F →L[ℝ] F) ∘L M := by
   ext v
   simp
 
-/-- The inverse of `M ↦ D ∘ M` is `M ↦ D⁻¹ ∘ M`. -/
+/-- The inverse of $`M \mapsto D \circ M` is $`M \mapsto D^{-1} \circ M`. -/
 private theorem refl_arrowCongr_symm_apply (D : F ≃L[ℝ] F) (M : E →L[ℝ] F) :
     ((ContinuousLinearEquiv.refl ℝ E).arrowCongr D).symm M = (D.symm : F →L[ℝ] F) ∘L M := by
   ext v
   simp
 
-/-- The equivalence `M ↦ -(M ∘ D)` used to solve Chang's equation. -/
+/-- The equivalence $`M \mapsto -(M \circ D)` used to solve Chang's equation. -/
 private theorem symm_arrowCongr_trans_neg_apply (D : F ≃L[ℝ] F) (M : F →L[ℝ] E) :
     ((D.symm.arrowCongr (ContinuousLinearEquiv.refl ℝ E)).trans
       (ContinuousLinearEquiv.neg ℝ)) M = -(M ∘L (D : F →L[ℝ] F)) := by
   ext v
   simp
 
-/-- The inverse of `M ↦ -(M ∘ D)` is `M ↦ -(M ∘ D⁻¹)`. -/
+/-- The inverse of $`M \mapsto -(M \circ D)` is $`M \mapsto -(M \circ D^{-1})`. -/
 private theorem symm_arrowCongr_trans_neg_symm_apply (D : F ≃L[ℝ] F) (M : F →L[ℝ] E) :
     ((D.symm.arrowCongr (ContinuousLinearEquiv.refl ℝ E)).trans
       (ContinuousLinearEquiv.neg ℝ)).symm M = -(M ∘L (D.symm : F →L[ℝ] F)) := by
   ext v
   simp
 
-/-- **The Riccati equation.** For `D : F ≃L[ℝ] F`, the equation
-`D L - ε L A + ε L B L - C = 0` has a solution `L ε` for `ε` near `0`, with `L 0 = D⁻¹ C` and
-`L' 0 = D⁻¹ L₀ (A - B L₀)`. -/
+/-- *The Riccati equation.* For {lean}`D : F ≃L[ℝ] F`, the equation
+$`D L - \varepsilon L A + \varepsilon L B L - C = 0` has a solution $`L \varepsilon` for
+$`\varepsilon` near $`0`, with $`L 0 = D^{-1} C` and $`L' 0 = D^{-1} L_0 (A - B L_0)`. -/
 theorem exists_hasStrictDerivAt_riccati [CompleteSpace F] (A : E →L[ℝ] E) (B : F →L[ℝ] E)
     (C : E →L[ℝ] F) (D : F ≃L[ℝ] F) :
     ∃ L : ℝ → E →L[ℝ] F, L 0 = (D.symm : F →L[ℝ] F) ∘L C ∧
@@ -170,9 +177,11 @@ theorem exists_hasStrictDerivAt_riccati [CompleteSpace F] (A : E →L[ℝ] E) (B
     rw [sub_eq_zero, ← hε]
     module
 
-/-- **Chang's equations.** For `D : F ≃L[ℝ] F` there are `L ε` and `H ε`, for `ε` near `0`,
-solving the Riccati equation and `-H (D + ε L B) + ε (A - B L) H - B = 0`, with `L 0 = D⁻¹ C`,
-`H 0 = -B D⁻¹`, `L' 0 = D⁻¹ L₀ (A - B L₀)` and `H' 0 = (-H₀ L₀ B + (A - B L₀) H₀) D⁻¹`. -/
+/-- *Chang's equations.* For {lean}`D : F ≃L[ℝ] F` there are $`L \varepsilon` and $`H \varepsilon`,
+for $`\varepsilon` near $`0`, solving the Riccati equation and
+$`-H (D + \varepsilon L B) + \varepsilon (A - B L) H - B = 0`, with $`L 0 = D^{-1} C`,
+$`H 0 = -B D^{-1}`, $`L' 0 = D^{-1} L_0 (A - B L_0)` and
+$`H' 0 = (-H_0 L_0 B + (A - B L_0) H_0) D^{-1}`. -/
 theorem exists_hasStrictDerivAt_chang [CompleteSpace E] [CompleteSpace F] (A : E →L[ℝ] E)
     (B : F →L[ℝ] E) (C : E →L[ℝ] F) (D : F ≃L[ℝ] F) :
     ∃ (L : ℝ → E →L[ℝ] F) (H : ℝ → F →L[ℝ] E),
@@ -218,14 +227,15 @@ namespace TauCeti
 
 /-! ### The headline forms -/
 
-/-- The inverse of a unit of `F →L[ℝ] F` is the inverse of the corresponding equivalence. -/
+/-- The inverse of a unit of {lean}`F →L[ℝ] F` is the inverse of the corresponding equivalence. -/
 private theorem inverse_units (u : (F →L[ℝ] F)ˣ) :
     (u : F →L[ℝ] F).inverse = ((ContinuousLinearEquiv.ofUnit u).symm : F →L[ℝ] F) :=
   ContinuousLinearMap.inverse_equiv (ContinuousLinearEquiv.ofUnit u)
 
-/-- **The Riccati equation** of the linear singularly perturbed system `x' = A x + B y`,
-`ε y' = C x + D y` with `D` invertible: `D L - ε L A + ε L B L - C = 0` has a solution `L ε` on an
-interval `(-ε₀, ε₀)`, with `L 0 = D⁻¹ C` and `L' 0 = D⁻¹ L₀ (A - B L₀)`. -/
+/-- *The Riccati equation* of the linear singularly perturbed system $`x' = A x + B y`,
+$`\varepsilon y' = C x + D y` with {lean}`D` invertible:
+$`D L - \varepsilon L A + \varepsilon L B L - C = 0` has a solution $`L \varepsilon` on an interval
+$`(-\varepsilon_0, \varepsilon_0)`, with $`L 0 = D^{-1} C` and $`L' 0 = D^{-1} L_0 (A - B L_0)`. -/
 theorem exists_riccati_solution [CompleteSpace F] {A : E →L[ℝ] E} {B : F →L[ℝ] E}
     {C : E →L[ℝ] F} {D : F →L[ℝ] F} (hD : IsUnit D) :
     ∃ ε₀ > (0 : ℝ), ∃ L : ℝ → E →L[ℝ] F, L 0 = D.inverse ∘L C ∧
@@ -238,11 +248,13 @@ theorem exists_riccati_solution [CompleteSpace F] {A : E →L[ℝ] E} {B : F →
   rw [Real.ball_zero_eq_Ioo] at h
   exact ⟨ε₀, hε₀, L, inverse_units u ▸ hL0, inverse_units u ▸ hL'.hasDerivAt, h⟩
 
-/-- **Chang's transformation** for `x' = A x + B y`, `ε y' = C x + D y` with `D` invertible: on
-an interval `(-ε₀, ε₀)` there are `L ε` solving the Riccati equation and `H ε` solving
-`-H (D + ε L B) + ε (A - B L) H - B = 0`, both differentiable at `0` with `L 0 = D⁻¹ C`,
-`H 0 = -B D⁻¹`, and for `0 < ε < ε₀` the variables `v = y + L x`, `u = x + ε H v` of every
-solution satisfy the decoupled equations `u' = (A - B L) u`, `ε v' = (D + ε L B) v`. -/
+/-- *Chang's transformation* for $`x' = A x + B y`, $`\varepsilon y' = C x + D y` with {lean}`D`
+invertible: on an interval $`(-\varepsilon_0, \varepsilon_0)` there are $`L \varepsilon` solving the
+Riccati equation and $`H \varepsilon` solving
+$`-H (D + \varepsilon L B) + \varepsilon (A - B L) H - B = 0`, both differentiable at $`0` with
+$`L 0 = D^{-1} C`, $`H 0 = -B D^{-1}`, and for $`0 < \varepsilon < \varepsilon_0` the variables
+$`v = y + L x`, $`u = x + \varepsilon H v` of every solution satisfy the decoupled equations
+$`u' = (A - B L) u`, $`\varepsilon v' = (D + \varepsilon L B) v`. -/
 theorem chang_decoupling [CompleteSpace E] [CompleteSpace F] {A : E →L[ℝ] E} {B : F →L[ℝ] E}
     {C : E →L[ℝ] F} {D : F →L[ℝ] F} (hD : IsUnit D) :
     ∃ ε₀ > (0 : ℝ), ∃ (L : ℝ → E →L[ℝ] F) (H : ℝ → F →L[ℝ] E),

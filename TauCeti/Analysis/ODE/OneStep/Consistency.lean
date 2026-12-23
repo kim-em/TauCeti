@@ -9,46 +9,52 @@ public import Mathlib.Analysis.ODE.Basic
 public import TauCeti.Analysis.ODE.OneStep.Convergence
 import Mathlib.Topology.UniformSpace.HeineCantor
 import TauCeti.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Consistency implies convergence
 
-A one-step method with increment function `Φ` is *consistent* with the differential equation
-`y' = f (t, y)` if `Φ t u 0 = f t u`: for vanishing steps its increment is the vector field. This
-file proves that a consistent method whose increment function is continuous, and Lipschitz in the
-state for small steps, converges: along a solution `y` on `[a, b]`, the numerical solution started
-at `y a` is uniformly close to `y` at the nodes of every mesh in `[a, b]` with small enough steps.
-No differentiability of `f` or `Φ` and no order of the method is assumed.
+A one-step method with increment function $`\Phi` is _consistent_ with the differential equation
+$`y' = f(t, y)` if $`\Phi t u 0 = f t u`: for vanishing steps its increment is the vector field.
+This file proves that a consistent method whose increment function is continuous, and Lipschitz in
+the state for small steps, converges: along a solution $`y` on $`[a, b]`, the numerical solution
+started at $`y(a)` is uniformly close to $`y` at the nodes of every mesh in $`[a, b]` with small
+enough steps. No differentiability of $`f` or $`\Phi` and no order of the method is assumed.
 
 The proof has two steps.
 
-* The defect of a solution is `o(s)` uniformly in time. By the mean value inequality the defect
-  `y (t + s) - y t - s • Φ t (y t) s` is at most `s` times the largest distance between
-  `y' r = Φ r (y r) 0` and `Φ t (y t) s` for `r ∈ [t, t + s]`, and this distance is small by
-  uniform continuity of `(r, s) ↦ Φ r (y r) s` on the compact rectangle `[a, b] × [0, h₀]`.
-* A defect of at most `τ s` with Lipschitz constant `L` gives the global error bound
-  `gronwallBound 0 L τ (b - a)`, by the convergence theorem `TauCeti.norm_sub_oneStepSeq_le`
-  with `p = 0`; this bound tends to `0` with `τ`.
+* The defect of a solution is $`o(s)` uniformly in time. By the mean value inequality the defect
+  $`y(t + s) - y(t) - s \cdot \Phi(t, y(t), s)` is at most $`s` times the largest distance between
+  $`y'(r) = \Phi(r, y(r), 0)` and $`\Phi(t, y(t), s)` for $`r \in [t, t + s]`, and this distance is
+  small by uniform continuity of $`(r, s) \mapsto \Phi(r, y(r), s)` on the compact rectangle
+  $`[a, b] \times [0, h_0]`.
+* A defect of at most $`\tau s` with Lipschitz constant $`L` gives the global error bound
+  {forward_lean}`gronwallBound 0 L τ (b - a)`, by the convergence theorem
+  {name}`TauCeti.norm_sub_oneStepSeq_le` with $`p = 0`; this bound tends to $`0` with $`\tau`.
 
 Neither step requires the meshes to be uniform.
 
 ## Main results
 
-* `TauCeti.exists_forall_norm_oneStepDefect_le_of_consistent`: for a method consistent along a
-  solution `y`, with `(r, s) ↦ Φ r (y r) s` continuous on `[a, b] × [0, h₀]`, the defect of `y` is
-  at most `τ s` for all steps `s` below some `δ > 0`, for every `τ > 0`.
-* `TauCeti.exists_forall_norm_sub_oneStepSeq_le_of_forall_norm_oneStepDefect_le`: a method whose
-  defect along `y` is `o(s)` uniformly in time, and whose increment function is Lipschitz in the
-  state, converges on every family of meshes whose largest step tends to `0`.
-* `TauCeti.exists_forall_norm_sub_oneStepSeq_le_of_consistent`: **consistency implies
-  convergence** for jointly continuous increment functions, Lipschitz in the state for steps in
-  `[0, h₀]`.
+* {forward}`TauCeti.exists_forall_norm_oneStepDefect_le_of_consistent`: for a method consistent
+  along a solution $`y`, with $`(r, s) \mapsto \Phi(r, y(r), s)` continuous on
+  $`[a, b] \times [0, h_0]`, the defect of $`y` is at most $`\tau s` for all steps $`s` below some
+  $`\delta > 0`, for every $`\tau > 0`.
+* {forward}`TauCeti.exists_forall_norm_sub_oneStepSeq_le_of_forall_norm_oneStepDefect_le`: a method
+  whose defect along $`y` is $`o(s)` uniformly in time, and whose increment function is Lipschitz in
+  the state, converges on every family of meshes whose largest step tends to $`0`.
+* {forward}`TauCeti.exists_forall_norm_sub_oneStepSeq_le_of_consistent`: *consistency implies
+  convergence* for jointly continuous increment functions, Lipschitz in the state for steps in
+  $`[0, h_0]`.
 
 ## References
 
-* E. Süli, *Numerical Solution of Ordinary Differential Equations*, lecture notes, University of
-  Oxford, 2022, Theorem 5 with Definition 2. There the space is `ℝ` and the mesh is uniform.
-* D. Mirzaei, *Lecture notes: numerical solution of ODEs*, arXiv:2412.19959, 2024, Theorem 2.4.
+* E. Süli, _Numerical Solution of Ordinary Differential Equations_, lecture notes, University of
+  Oxford, 2022, Theorem 5 with Definition 2. There the space is $`\mathbb{R}` and the mesh is
+  uniform.
+* D. Mirzaei, _Lecture notes: numerical solution of ODEs_, arXiv:2412.19959, 2024, Theorem 2.4.
 -/
 
 public section
@@ -60,8 +66,8 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- If the derivative of a solution stays within `η` of the increment of a one-step method
-on `[t, t + s]`, its defect over that step has norm at most `s η`. -/
+/-- If the derivative of a solution stays within {lean}`η` of the increment of a one-step method
+on $`[t, t + s]`, its defect over that step has norm at most $`s \eta`. -/
 theorem norm_oneStepDefect_le_of_isIntegralCurveOn {f : ℝ → E → E} {Φ : ℝ → E → ℝ → E}
     {y : ℝ → E} {a b t s η : ℝ} (hy : IsIntegralCurveOn y f (Icc a b))
     (ht : a ≤ t) (hs : 0 ≤ s) (hts : t + s ≤ b)
@@ -74,11 +80,11 @@ theorem norm_oneStepDefect_le_of_isIntegralCurveOn {f : ℝ → E → E} {Φ : �
   simpa only [add_sub_cancel_left, Real.norm_of_nonneg hs, oneStepDefect_def, mul_comm]
     using hmvt
 
-/-- **The defect of a consistent method is `o(s)`.** Let `y` be a solution of `y' = f (t, y)` on
-`[a, b]`, let the increment function satisfy `Φ r (y r) 0 = f r (y r)` on `[a, b]`, and let
-`(r, s) ↦ Φ r (y r) s` be continuous on `[a, b] × [0, h₀]`. Then for every `τ > 0` there is
-`δ > 0` such that the defect of `y` is at most `τ s` for every time `t ≥ a` and step
-`s ∈ [0, δ]` with `t + s ≤ b`. -/
+/-- *The defect of a consistent method is $`o(s)`.* Let {lean}`y` be a solution of $`y' = f(t, y)`
+on $`[a, b]`, let the increment function satisfy $`\Phi(r, y(r), 0) = f(r, y(r))` on $`[a, b]`, and
+let $`(r, s) \mapsto \Phi(r, y(r), s)` be continuous on $`[a, b] \times [0, h_0]`. Then for every
+$`\tau > 0` there is $`\delta > 0` such that the defect of {lean}`y` is at most $`\tau s` for every
+time $`t \ge a` and step $`s \in [0, \delta]` with $`t + s \le b`. -/
 theorem exists_forall_norm_oneStepDefect_le_of_consistent {f : ℝ → E → E} {Φ : ℝ → E → ℝ → E}
     {y : ℝ → E} {a b h₀ : ℝ} (hh₀ : 0 < h₀) (hy : IsIntegralCurveOn y f (Icc a b))
     (hcont : ContinuousOn (fun q : ℝ × ℝ ↦ Φ q.1 (y q.1) q.2) (Icc a b ×ˢ Icc 0 h₀))
@@ -103,12 +109,14 @@ theorem exists_forall_norm_oneStepDefect_le_of_consistent {f : ℝ → E → E} 
     exact this.le
   simpa only [mul_comm] using norm_oneStepDefect_le_of_isIntegralCurveOn hy ht hs hts hbound
 
-/-- **Convergence of methods with defect `o(s)`.** Let the defect of a curve `y` be `o(s)`
-uniformly in time: for every `τ > 0` there is `δ > 0` with `‖oneStepDefect Φ y t s‖ ≤ τ s` for
-every time `t ≥ a` and step `s ∈ [0, δ]` with `t + s ≤ b`. Let `u ↦ Φ t u s` be `L`-Lipschitz for
-`t ≥ a` and `s ∈ [0, h₀]` with `t + s ≤ b`, where `h₀ > 0`. Then for every `ε > 0` there is
-`δ > 0` such that on every mesh with first node `a`, steps in `[0, δ]` and `t_N ≤ b`, the
-numerical solution started at `y a` is within `ε` of `y` at the nodes `t_n` with `n ≤ N`. -/
+/-- *Convergence of methods with defect $`o(s)`.* Let the defect of a curve {lean}`y` be $`o(s)`
+uniformly in time: for every $`\tau > 0` there is $`\delta > 0` with
+$`\|\operatorname{oneStepDefect}(\Phi, y, t, s)\| \le \tau s` for every time $`t \ge a` and step
+$`s \in [0, \delta]` with $`t + s \le b`. Let $`u \mapsto \Phi t u s` be {lean}`L`-Lipschitz for
+$`t \ge a` and $`s \in [0, h_0]` with $`t + s \le b`, where $`h_0 > 0`. Then for every
+$`\varepsilon > 0` there is $`\delta > 0` such that on every mesh with first node {lean}`a`, steps
+in $`[0, \delta]` and $`t_N \le b`, the numerical solution started at {lean}`y a` is within
+{lean}`ε` of {lean}`y` at the nodes $`t_n` with $`n \le N`. -/
 theorem exists_forall_norm_sub_oneStepSeq_le_of_forall_norm_oneStepDefect_le
     {Φ : ℝ → E → ℝ → E} {y : ℝ → E} {a b h₀ : ℝ} {L : ℝ≥0} (hh₀ : 0 < h₀)
     (hΦ : ∀ t s, a ≤ t → 0 ≤ s → s ≤ h₀ → t + s ≤ b → LipschitzWith L fun u ↦ Φ t u s)
@@ -136,16 +144,17 @@ theorem exists_forall_norm_sub_oneStepSeq_le_of_forall_norm_oneStepDefect_le
   exact gronwallBound_mono le_rfl hτ.le L.coe_nonneg (sub_le_sub_right
     ((meshNode_le_meshNode_of_le hh0 hn).trans hb) a)
 
-/-- **Consistency implies convergence.** Let `y` be a solution of `y' = f (t, y)` on `[a, b]`,
-and let the increment function `Φ` be jointly continuous, consistent with `f`
-(`Φ t u 0 = f t u`) and `L`-Lipschitz in the state for every time and every step in `[0, h₀]`,
-where `h₀ > 0`. Then for every `ε > 0` there is `δ > 0` such that on every mesh with first node
-`a`, steps in `[0, δ]` and `t_N ≤ b`, the numerical solution started at `y a` is within `ε` of
-`y` at the nodes `t_n` with `n ≤ N`.
+/-- *Consistency implies convergence.* Let {lean}`y` be a solution of $`y' = f(t, y)` on $`[a, b]`,
+and let the increment function {lean}`Φ` be jointly continuous, consistent with {lean}`f`
+($`\Phi t u 0 = f t u`) and {lean}`L`-Lipschitz in the state for every time and every step in
+$`[0, h_0]`, where $`h_0 > 0`. Then for every $`\varepsilon > 0` there is $`\delta > 0` such that on
+every mesh with first node {lean}`a`, steps in $`[0, \delta]` and $`t_N \le b`, the numerical
+solution started at {lean}`y a` is within {lean}`ε` of {lean}`y` at the nodes $`t_n` with
+$`n \le N`.
 
-Continuity and consistency are only used along `y`; for that weaker form combine
-`TauCeti.exists_forall_norm_oneStepDefect_le_of_consistent` with
-`TauCeti.exists_forall_norm_sub_oneStepSeq_le_of_forall_norm_oneStepDefect_le`. -/
+Continuity and consistency are only used along {lean}`y`; for that weaker form combine
+{name}`TauCeti.exists_forall_norm_oneStepDefect_le_of_consistent` with
+{name}`TauCeti.exists_forall_norm_sub_oneStepSeq_le_of_forall_norm_oneStepDefect_le`. -/
 theorem exists_forall_norm_sub_oneStepSeq_le_of_consistent {f : ℝ → E → E} {Φ : ℝ → E → ℝ → E}
     {y : ℝ → E} {a b h₀ : ℝ} {L : ℝ≥0} (hh₀ : 0 < h₀) (hy : IsIntegralCurveOn y f (Icc a b))
     (hcont : Continuous fun q : ℝ × E × ℝ ↦ Φ q.1 q.2.1 q.2.2)

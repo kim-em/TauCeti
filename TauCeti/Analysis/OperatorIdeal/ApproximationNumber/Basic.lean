@@ -9,23 +9,29 @@ public import Mathlib.Analysis.Normed.Operator.NNNorm
 public import Mathlib.LinearAlgebra.Dimension.DivisionRing
 public import Mathlib.Topology.MetricSpace.Lipschitz
 public import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation numbers of bounded operators
 
-For a bounded linear map `T : E →L[𝕜] F` between seminormed spaces, the `n`-th approximation
-number `aₙ(T)` is the distance in operator norm from `T` to the bounded maps of rank at most `n`:
-`aₙ(T) = inf {‖T - R‖ : rank R ≤ n}`. The indexing is zero-based, so `a₀(T) = ‖T‖`. On
-finite-dimensional Hilbert spaces the approximation numbers are the singular values, and in
-general they are the basic `s`-number sequence measuring how well `T` is approximated by
-finite-rank maps.
+For a bounded $`\Bbbk`-linear map $`T \colon E \to F` (a {name}`ContinuousLinearMap`) between
+seminormed spaces, the $`n`-th approximation number $`a_n(T)` is the distance in operator norm
+from $`T` to the bounded maps of rank at most $`n`:
+$`a_n(T) = \inf \{\|T - R\| : \operatorname{rank} R \le n\}`. The indexing is zero-based, so
+$`a_0(T) = \|T\|`. On finite-dimensional Hilbert spaces the approximation numbers are the singular
+values, and in general they are the basic $`s`-number sequence measuring how well $`T` is
+approximated by finite-rank maps.
 
-The sequence is `ContinuousLinearMap.singularValue T : ℕ → ℝ≥0`. This file proves its
-elementary calculus: the infimum characterization, antitonicity, the bound by the operator norm,
-the additive and multiplicative index laws `a_{m+n}(S + T) ≤ aₘ(S) + aₙ(T)` and
-`a_{m+n}(S T) ≤ aₘ(S) aₙ(T)`, the two-sided ideal inequality `aₙ(A T B) ≤ ‖A‖ aₙ(T) ‖B‖`, scalar
-homogeneity, and Lipschitz continuity in operator norm. It also defines the Ky Fan gauge
-`Kₖ(T) = ∑_{n<k} aₙ(T)`, the prefix sums from which the Ky Fan operator ideals are built.
+The sequence {forward}`ContinuousLinearMap.singularValue` sends $`T` to a function
+$`\mathbb{N} \to \mathbb{R}_{\ge 0}`. This file proves its elementary
+calculus: the infimum characterization, antitonicity, the bound by the operator norm, the additive
+and multiplicative index laws $`a_{m+n}(S + T) \le a_m(S) + a_n(T)` and
+$`a_{m+n}(S T) \le a_m(S) a_n(T)`, the two-sided ideal inequality
+$`a_n(A T B) \le \|A\| a_n(T) \|B\|`, scalar homogeneity, and Lipschitz continuity in operator norm.
+It also defines the Ky Fan gauge $`K_k(T) = \sum_{n<k} a_n(T)`, the prefix sums from which the Ky
+Fan operator ideals are built.
 
 No completeness, finite dimension, or inner product is assumed: the scalars form any nontrivially
 normed field and the spaces are seminormed. Spaces in different universes are allowed, so the
@@ -33,29 +39,30 @@ laws apply to rectangular maps.
 
 ## Main declarations
 
-* `ContinuousLinearMap.singularValue`: the approximation numbers `aₙ(T)`.
-* `ContinuousLinearMap.isGLB_singularValue`: `aₙ(T)` is the infimum of `‖T - R‖` over bounded
-  maps `R` of rank at most `n`.
-* `ContinuousLinearMap.singularValue_eq_zero_of_rank_le`: `aₙ(T) = 0` when `rank T ≤ n`.
-* `ContinuousLinearMap.singularValue_eq_zero_of_rank_domain_le`: `aₙ(T) = 0` when the source has
-  rank at most `n`.
-* `ContinuousLinearMap.singularValue_zero`: `a₀(T) = ‖T‖`.
-* `ContinuousLinearMap.antitone_singularValue`: `n ↦ aₙ(T)` is antitone.
-* `ContinuousLinearMap.iSup_singularValue`: `supₙ aₙ(T) = ‖T‖`.
-* `ContinuousLinearMap.singularValue_add_index_le`: `a_{m+n}(S + T) ≤ aₘ(S) + aₙ(T)`.
-* `ContinuousLinearMap.singularValue_comp_add_le_mul`: `a_{m+n}(S T) ≤ aₘ(S) aₙ(T)`.
-* `ContinuousLinearMap.singularValue_comp_comp_le`: `aₙ(A T B) ≤ ‖A‖ aₙ(T) ‖B‖`.
-* `ContinuousLinearMap.singularValue_comp_comp_le_of_norm_le_one`: `aₙ(A T B) ≤ aₙ(T)` for
-  contractions `A` and `B`.
-* `ContinuousLinearMap.singularValue_smul`: `aₙ(c T) = ‖c‖ aₙ(T)`.
-* `ContinuousLinearMap.lipschitzWith_singularValue`: `T ↦ aₙ(T)` is `1`-Lipschitz.
-* `ContinuousLinearMap.kyFanGauge`: the Ky Fan gauge `Kₖ(T) = ∑_{n<k} aₙ(T)`.
+* {forward}`ContinuousLinearMap.singularValue`: the approximation numbers $`a_n(T)`.
+* {forward}`ContinuousLinearMap.isGLB_singularValue`: $`a_n(T)` is the infimum of $`\|T - R\|` over
+  bounded maps $`R` of rank at most $`n`.
+* {forward}`ContinuousLinearMap.singularValue_eq_zero_of_rank_le`: $`a_n(T) = 0` when
+  $`\operatorname{rank} T \le n`.
+* {forward}`ContinuousLinearMap.singularValue_eq_zero_of_rank_domain_le`: $`a_n(T) = 0` when the
+  source has rank at most $`n`.
+* {forward}`ContinuousLinearMap.singularValue_zero`: $`a_0(T) = \|T\|`.
+* {forward}`ContinuousLinearMap.antitone_singularValue`: $`n \mapsto a_n(T)` is antitone.
+* {forward}`ContinuousLinearMap.iSup_singularValue`: $`\sup_n a_n(T) = \|T\|`.
+* {forward}`ContinuousLinearMap.singularValue_add_index_le`: $`a_{m+n}(S + T) \le a_m(S) + a_n(T)`.
+* {forward}`ContinuousLinearMap.singularValue_comp_add_le_mul`: $`a_{m+n}(S T) \le a_m(S) a_n(T)`.
+* {forward}`ContinuousLinearMap.singularValue_comp_comp_le`: $`a_n(A T B) \le \|A\| a_n(T) \|B\|`.
+* {forward}`ContinuousLinearMap.singularValue_comp_comp_le_of_norm_le_one`: $`a_n(A T B) \le a_n(T)`
+  for contractions $`A` and $`B`.
+* {forward}`ContinuousLinearMap.singularValue_smul`: $`a_n(c T) = \|c\| a_n(T)`.
+* {forward}`ContinuousLinearMap.lipschitzWith_singularValue`: $`T \mapsto a_n(T)` is $`1`-Lipschitz.
+* {forward}`ContinuousLinearMap.kyFanGauge`: the Ky Fan gauge $`K_k(T) = \sum_{n<k} a_n(T)`.
 
 ## References
 
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge Studies in Advanced Mathematics 13,
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge Studies in Advanced Mathematics 13,
   Cambridge University Press (1987), §§2.2–2.3.
-* I. C. Gohberg, M. G. Krein, *Introduction to the Theory of Linear Nonselfadjoint Operators*,
+* I. C. Gohberg, M. G. Krein, _Introduction to the Theory of Linear Nonselfadjoint Operators_,
   Translations of Mathematical Monographs 18, AMS (1969), Chapter II.
 -/
 
@@ -71,52 +78,53 @@ variable {𝕜 E F G H : Type*} [NontriviallyNormedField 𝕜]
 
 /-! ### The approximation numbers -/
 
-/-- The `n`-th approximation number `aₙ(T)` of a bounded linear map `T`: the infimum of the
-operator norms `‖T - R‖` over all bounded linear maps `R` of rank at most `n`. The indexing is
-zero-based, so `a₀(T) = ‖T‖` (`singularValue_zero`).
+/-- The {lean}`n`-th approximation number $`a_n(T)` of a bounded linear map {lean}`T`: the infimum
+of the operator norms $`\|T - R\|` over all bounded linear maps $`R` of rank at most {lean}`n`. The
+indexing is zero-based, so $`a_0(T) = \|T\|` ({forward}`singularValue_zero`).
 
-On finite-dimensional Hilbert spaces these are the singular values of `T`. -/
+On finite-dimensional Hilbert spaces these are the singular values of {lean}`T`. -/
 noncomputable def singularValue (T : E →L[𝕜] F) (n : ℕ) : ℝ≥0 :=
   ⨅ R : {R : E →L[𝕜] F // R.rank ≤ n}, ‖T - R.val‖₊
 
-/-- `aₙ(T)` is the infimum of `‖T - R‖` over the bounded maps `R` of rank at most `n`. -/
+/-- $`a_n(T)` is the infimum of $`\|T - R\|` over the bounded maps $`R` of rank at most {lean}`n`.
+-/
 theorem singularValue_def (T : E →L[𝕜] F) (n : ℕ) :
     T.singularValue n = ⨅ R : {R : E →L[𝕜] F // R.rank ≤ n}, ‖T - R.val‖₊ := by
   rw [singularValue]
 
-/-- **Approximation upper bound.** Every bounded map of rank at most `n` bounds `aₙ(T)`. -/
+/-- *Approximation upper bound.* Every bounded map of rank at most {lean}`n` bounds $`a_n(T)`. -/
 theorem singularValue_le_nnnorm_sub (T : E →L[𝕜] F) {n : ℕ} {R : E →L[𝕜] F} (hR : R.rank ≤ n) :
     T.singularValue n ≤ ‖T - R‖₊ := by
   rw [singularValue_def]
   exact ciInf_le (OrderBot.bddBelow _) (⟨R, hR⟩ : {R : E →L[𝕜] F // R.rank ≤ n})
 
-/-- **Lower-bound characterization.** `c ≤ aₙ(T)` exactly when `c ≤ ‖T - R‖` for every bounded
-map `R` of rank at most `n`. -/
+/-- *Lower-bound characterization.* $`c \le a_n(T)` exactly when $`c \le \|T - R\|` for every
+bounded map $`R` of rank at most {lean}`n`. -/
 theorem le_singularValue_iff {T : E →L[𝕜] F} {n : ℕ} {c : ℝ≥0} :
     c ≤ T.singularValue n ↔ ∀ R : E →L[𝕜] F, R.rank ≤ n → c ≤ ‖T - R‖₊ := by
   unfold singularValue
   exact le_ciInf_iff (f := fun R : {R : E →L[𝕜] F // R.rank ≤ n} ↦ ‖T - R.val‖₊)
     (OrderBot.bddBelow _) |>.trans Subtype.forall
 
-/-- **Infimum formula.** `aₙ(T)` is the greatest lower bound of the operator norms `‖T - R‖`
-over the bounded maps `R` of rank at most `n`. -/
+/-- *Infimum formula.* $`a_n(T)` is the greatest lower bound of the operator norms $`\|T - R\|`
+over the bounded maps $`R` of rank at most {lean}`n`. -/
 theorem isGLB_singularValue (T : E →L[𝕜] F) (n : ℕ) :
     IsGLB {x | ∃ R : E →L[𝕜] F, R.rank ≤ n ∧ ‖T - R‖₊ = x} (T.singularValue n) := by
   refine ⟨?_, fun c hc ↦ le_singularValue_iff.mpr fun R hR ↦ hc ⟨R, hR, rfl⟩⟩
   rintro _ ⟨R, hR, rfl⟩
   exact T.singularValue_le_nnnorm_sub hR
 
-/-- **Near-best approximants.** If `aₙ(T) < c`, some bounded map of rank at most `n` lies within
-operator-norm distance `c` of `T`. -/
+/-- *Near-best approximants.* If $`a_n(T) < c`, some bounded map of rank at most {lean}`n` lies
+within operator-norm distance {lean}`c` of {lean}`T`. -/
 theorem exists_rank_le_nnnorm_sub_lt {T : E →L[𝕜] F} {n : ℕ} {c : ℝ≥0}
     (h : T.singularValue n < c) : ∃ R : E →L[𝕜] F, R.rank ≤ n ∧ ‖T - R‖₊ < c := by
   unfold singularValue at h
   obtain ⟨⟨R, hR⟩, hlt⟩ := exists_lt_of_ciInf_lt h
   exact ⟨R, hR, hlt⟩
 
-/-- **Best approximants.** A bounded map `R` of rank at most `n` attains the infimum, that is its
-distance to `T` is `aₙ(T)`, exactly when it is at least as close to `T` as every other bounded map
-of rank at most `n`. -/
+/-- *Best approximants.* A bounded map {lean}`R` of rank at most {lean}`n` attains the infimum, that
+is its distance to {lean}`T` is $`a_n(T)`, exactly when it is at least as close to {lean}`T` as
+every other bounded map of rank at most {lean}`n`. -/
 theorem singularValue_eq_nnnorm_sub_iff {T R : E →L[𝕜] F} {n : ℕ} (hR : R.rank ≤ n) :
     T.singularValue n = ‖T - R‖₊ ↔
       ∀ R' : E →L[𝕜] F, R'.rank ≤ n → ‖T - R‖₊ ≤ ‖T - R'‖₊ :=
@@ -127,18 +135,18 @@ theorem singularValue_eq_nnnorm_sub_iff {T R : E →L[𝕜] F} {n : ℕ} (hR : R
 theorem singularValue_le_nnnorm (T : E →L[𝕜] F) (n : ℕ) : T.singularValue n ≤ ‖T‖₊ := by
   simpa using T.singularValue_le_nnnorm_sub (R := 0) (by simp)
 
-/-- **Vanishing from rank.** A bounded map of rank at most `n` has `aₙ(T) = 0`. -/
+/-- *Vanishing from rank.* A bounded map of rank at most {lean}`n` has $`a_n(T) = 0`. -/
 theorem singularValue_eq_zero_of_rank_le {T : E →L[𝕜] F} {n : ℕ} (hT : T.rank ≤ n) :
     T.singularValue n = 0 := by
   simpa using T.singularValue_le_nnnorm_sub hT
 
-/-- **Dimension cutoff.** If the source has rank at most `n`, then `aₙ(T) = 0`. -/
+/-- *Dimension cutoff.* If the source has rank at most {lean}`n`, then $`a_n(T) = 0`. -/
 theorem singularValue_eq_zero_of_rank_domain_le (T : E →L[𝕜] F) {n : ℕ}
     (hE : Module.rank 𝕜 E ≤ n) : T.singularValue n = 0 :=
   singularValue_eq_zero_of_rank_le <| Cardinal.lift_le_natCast_iff.mp <|
     (lift_rank_range_le (T : E →ₗ[𝕜] F)).trans (by simpa using hE)
 
-/-- **Zeroth approximation number.** `a₀(T) = ‖T‖`, since only the zero map has rank `0`. -/
+/-- *Zeroth approximation number.* $`a_0(T) = \|T\|`, since only the zero map has rank $`0`. -/
 @[simp]
 theorem singularValue_zero (T : E →L[𝕜] F) : T.singularValue 0 = ‖T‖₊ := by
   refine (T.singularValue_le_nnnorm 0).antisymm (le_singularValue_iff.mpr fun R hR ↦ ?_)
@@ -154,7 +162,7 @@ theorem antitone_singularValue (T : E →L[𝕜] F) : Antitone T.singularValue :
 theorem bddAbove_range_singularValue (T : E →L[𝕜] F) : BddAbove (Set.range T.singularValue) :=
   ⟨‖T‖₊, Set.forall_mem_range.2 T.singularValue_le_nnnorm⟩
 
-/-- The supremum of the approximation numbers is the operator norm, attained at `a₀(T)`. -/
+/-- The supremum of the approximation numbers is the operator norm, attained at $`a_0(T)`. -/
 @[simp]
 theorem iSup_singularValue (T : E →L[𝕜] F) : ⨆ n, T.singularValue n = ‖T‖₊ :=
   (ciSup_le T.singularValue_le_nnnorm).antisymm
@@ -165,7 +173,7 @@ theorem iSup_singularValue (T : E →L[𝕜] F) : ⨆ n, T.singularValue n = ‖
 theorem zero_singularValue (n : ℕ) : (0 : E →L[𝕜] F).singularValue n = 0 :=
   singularValue_eq_zero_of_rank_le (by simp)
 
-/-- **Mixed-index additive inequality.** `a_{m+n}(S + T) ≤ aₘ(S) + aₙ(T)`. -/
+/-- *Mixed-index additive inequality.* $`a_{m+n}(S + T) \le a_m(S) + a_n(T)`. -/
 theorem singularValue_add_index_le (S T : E →L[𝕜] F) (m n : ℕ) :
     (S + T).singularValue (m + n) ≤ S.singularValue m + T.singularValue n := by
   rw [S.singularValue_def m, T.singularValue_def n]
@@ -175,12 +183,12 @@ theorem singularValue_add_index_le (S T : E →L[𝕜] F) (m n : ℕ) :
   rw [add_sub_add_comm]
   exact nnNorm_add_le _ _
 
-/-- **Perturbative triangle bound.** `aₙ(S + T) ≤ aₙ(S) + ‖T‖`. -/
+/-- *Perturbative triangle bound.* $`a_n(S + T) \le a_n(S) + \|T\|`. -/
 theorem singularValue_add_le (S T : E →L[𝕜] F) (n : ℕ) :
     (S + T).singularValue n ≤ S.singularValue n + ‖T‖₊ := by
   simpa using S.singularValue_add_index_le T n 0
 
-/-- **Lipschitz bound at a fixed index.** `|aₙ(S) - aₙ(T)| ≤ ‖S - T‖`. -/
+/-- *Lipschitz bound at a fixed index.* $`|a_n(S) - a_n(T)| \le \|S - T\|`. -/
 theorem abs_singularValue_sub_singularValue_le (S T : E →L[𝕜] F) (n : ℕ) :
     |(S.singularValue n : ℝ) - T.singularValue n| ≤ ‖S - T‖ := by
   have key (S T : E →L[𝕜] F) : (S.singularValue n : ℝ) ≤ T.singularValue n + ‖S - T‖ := by
@@ -190,18 +198,19 @@ theorem abs_singularValue_sub_singularValue_le (S T : E →L[𝕜] F) (n : ℕ) 
   rw [abs_sub_le_iff]
   exact ⟨sub_le_iff_le_add'.mpr (key S T), sub_le_iff_le_add'.mpr (norm_sub_rev T S ▸ key T S)⟩
 
-/-- **Lipschitz continuity.** At each index, `T ↦ aₙ(T)` is `1`-Lipschitz in operator norm. -/
+/-- *Lipschitz continuity.* At each index, $`T \mapsto a_n(T)` is $`1`-Lipschitz in operator norm.
+-/
 theorem lipschitzWith_singularValue (n : ℕ) :
     LipschitzWith 1 fun T : E →L[𝕜] F ↦ T.singularValue n :=
   LipschitzWith.of_dist_le_mul fun S T ↦ by
     simpa [NNReal.dist_eq, dist_eq_norm] using abs_singularValue_sub_singularValue_le S T n
 
-/-- **Norm continuity.** At each index, `T ↦ aₙ(T)` is continuous in operator norm. -/
+/-- *Norm continuity.* At each index, $`T \mapsto a_n(T)` is continuous in operator norm. -/
 @[fun_prop]
 theorem continuous_singularValue (n : ℕ) : Continuous fun T : E →L[𝕜] F ↦ T.singularValue n :=
   (lipschitzWith_singularValue n).continuous
 
-/-- **Mixed-index product inequality.** `a_{m+n}(S T) ≤ aₘ(S) aₙ(T)`. -/
+/-- *Mixed-index product inequality.* $`a_{m+n}(S T) \le a_m(S) a_n(T)`. -/
 theorem singularValue_comp_add_le_mul (S : F →L[𝕜] G) (T : E →L[𝕜] F) (m n : ℕ) :
     (S.comp T).singularValue (m + n) ≤ S.singularValue m * T.singularValue n := by
   rw [S.singularValue_def m, T.singularValue_def n]
@@ -231,7 +240,7 @@ theorem singularValue_comp_le_right (T : F →L[𝕜] G) (B : E →L[𝕜] F) (n
     (T.comp B).singularValue n ≤ T.singularValue n * ‖B‖₊ := by
   simpa using T.singularValue_comp_add_le_mul B n 0
 
-/-- **Two-sided ideal inequality.** `aₙ(A T B) ≤ ‖A‖ aₙ(T) ‖B‖`. -/
+/-- *Two-sided ideal inequality.* $`a_n(A T B) \le \|A\| a_n(T) \|B\|`. -/
 theorem singularValue_comp_comp_le (A : G →L[𝕜] H) (T : F →L[𝕜] G) (B : E →L[𝕜] F) (n : ℕ) :
     (A.comp (T.comp B)).singularValue n ≤ ‖A‖₊ * T.singularValue n * ‖B‖₊ :=
   (A.singularValue_comp_le_left _ n).trans <| by
@@ -239,7 +248,8 @@ theorem singularValue_comp_comp_le (A : G →L[𝕜] H) (T : F →L[𝕜] G) (B 
     gcongr
     exact T.singularValue_comp_le_right B n
 
-/-- **Compression by contractions.** `aₙ(A T B) ≤ aₙ(T)` when `‖A‖ ≤ 1` and `‖B‖ ≤ 1`. -/
+/-- *Compression by contractions.* $`a_n(A T B) \le a_n(T)` when $`\|A\| \le 1` and $`\|B\| \le 1`.
+-/
 theorem singularValue_comp_comp_le_of_norm_le_one {A : G →L[𝕜] H} {B : E →L[𝕜] F}
     (hA : ‖A‖ ≤ 1) (hB : ‖B‖ ≤ 1) (T : F →L[𝕜] G) (n : ℕ) :
     (A.comp (T.comp B)).singularValue n ≤ T.singularValue n := by
@@ -250,7 +260,7 @@ theorem singularValue_comp_comp_le_of_norm_le_one {A : G →L[𝕜] H} {B : E �
     _ ≤ 1 * T.singularValue n * 1 := by gcongr
     _ = T.singularValue n := by simp
 
-/-- **Scalar homogeneity.** `aₙ(c T) = ‖c‖ aₙ(T)`. -/
+/-- *Scalar homogeneity.* $`a_n(c T) = \|c\| a_n(T)`. -/
 @[simp]
 theorem singularValue_smul (c : 𝕜) (T : E →L[𝕜] F) (n : ℕ) :
     (c • T).singularValue n = ‖c‖₊ * T.singularValue n := by
@@ -272,12 +282,12 @@ theorem singularValue_smul (c : 𝕜) (T : E →L[𝕜] F) (n : ℕ) :
 
 /-! ### The Ky Fan gauge -/
 
-/-- The Ky Fan gauge `Kₖ(T) = ∑_{n<k} aₙ(T)`: the sum of the first `k` approximation numbers
-of `T`. -/
+/-- The Ky Fan gauge $`K_k(T) = \sum_{n<k} a_n(T)`: the sum of the first {lean}`k` approximation
+numbers of {lean}`T`. -/
 noncomputable def kyFanGauge (T : E →L[𝕜] F) (k : ℕ) : ℝ≥0 :=
   ∑ n ∈ Finset.range k, T.singularValue n
 
-/-- `Kₖ(T)` is the sum of the approximation numbers `aₙ(T)` for `n < k`. -/
+/-- $`K_k(T)` is the sum of the approximation numbers $`a_n(T)` for $`n < k`. -/
 theorem kyFanGauge_def (T : E →L[𝕜] F) (k : ℕ) :
     T.kyFanGauge k = ∑ n ∈ Finset.range k, T.singularValue n := by
   rw [kyFanGauge]
@@ -299,7 +309,7 @@ theorem kyFanGauge_succ (T : E →L[𝕜] F) (k : ℕ) :
     T.kyFanGauge (k + 1) = T.kyFanGauge k + T.singularValue k :=
   Finset.sum_range_succ _ _
 
-/-- The first Ky Fan gauge is the operator norm: `K₁(T) = ‖T‖`. -/
+/-- The first Ky Fan gauge is the operator norm: $`K_1(T) = \|T\|`. -/
 @[simp]
 theorem kyFanGauge_one (T : E →L[𝕜] F) : T.kyFanGauge 1 = ‖T‖₊ := by
   simp [kyFanGauge_succ]
@@ -308,30 +318,30 @@ theorem kyFanGauge_one (T : E →L[𝕜] F) : T.kyFanGauge 1 = ‖T‖₊ := by
 theorem monotone_kyFanGauge (T : E →L[𝕜] F) : Monotone T.kyFanGauge :=
   fun _ _ hkl ↦ Finset.sum_le_sum_of_subset (Finset.range_mono hkl)
 
-/-- **Ky Fan lower comparison.** For `0 < k`, `‖T‖ ≤ Kₖ(T)`. -/
+/-- *Ky Fan lower comparison.* For $`0 < k`, $`\|T\| \le K_k(T)`. -/
 theorem nnnorm_le_kyFanGauge (T : E →L[𝕜] F) {k : ℕ} (hk : 0 < k) : ‖T‖₊ ≤ T.kyFanGauge k :=
   T.kyFanGauge_one ▸ T.monotone_kyFanGauge hk
 
-/-- **Ky Fan upper comparison.** `Kₖ(T) ≤ k ‖T‖`. -/
+/-- *Ky Fan upper comparison.* $`K_k(T) \le k \|T\|`. -/
 theorem kyFanGauge_le_mul_nnnorm (T : E →L[𝕜] F) (k : ℕ) : T.kyFanGauge k ≤ k * ‖T‖₊ := by
   simpa [kyFanGauge] using
     Finset.sum_le_sum fun n (_ : n ∈ Finset.range k) ↦ T.singularValue_le_nnnorm n
 
-/-- **Ky Fan comparison with the last term.** Since the approximation numbers decrease,
-`(k + 1) aₖ(T) ≤ Kₖ₊₁(T)`. -/
+/-- *Ky Fan comparison with the last term.* Since the approximation numbers decrease,
+$`(k + 1) a_k(T) \le K_{k+1}(T)`. -/
 theorem mul_singularValue_le_kyFanGauge_succ (T : E →L[𝕜] F) (k : ℕ) :
     (k + 1) * T.singularValue k ≤ T.kyFanGauge (k + 1) := by
   simpa [kyFanGauge] using Finset.card_nsmul_le_sum (Finset.range (k + 1)) T.singularValue
     (T.singularValue k) fun n hn ↦
       T.antitone_singularValue (Nat.lt_succ_iff.1 (Finset.mem_range.1 hn))
 
-/-- **Ky Fan homogeneity.** `Kₖ(c T) = ‖c‖ Kₖ(T)`. -/
+/-- *Ky Fan homogeneity.* $`K_k(c T) = \|c\| K_k(T)`. -/
 @[simp]
 theorem kyFanGauge_smul (c : 𝕜) (T : E →L[𝕜] F) (k : ℕ) :
     (c • T).kyFanGauge k = ‖c‖₊ * T.kyFanGauge k := by
   simp [kyFanGauge, Finset.mul_sum]
 
-/-- **Ky Fan two-sided ideal inequality.** `Kₖ(A T B) ≤ ‖A‖ Kₖ(T) ‖B‖`. -/
+/-- *Ky Fan two-sided ideal inequality.* $`K_k(A T B) \le \|A\| K_k(T) \|B\|`. -/
 theorem kyFanGauge_comp_comp_le (A : G →L[𝕜] H) (T : F →L[𝕜] G) (B : E →L[𝕜] F) (k : ℕ) :
     (A.comp (T.comp B)).kyFanGauge k ≤ ‖A‖₊ * T.kyFanGauge k * ‖B‖₊ := by
   simp only [kyFanGauge, Finset.mul_sum, Finset.sum_mul]

@@ -10,52 +10,58 @@ public import TauCeti.Analysis.OperatorIdeal.Family.KyFan.Dominance
 public import TauCeti.Analysis.OperatorIdeal.Family.Modulus
 public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import TauCeti.Analysis.SpecialFunctions.Log.NatCastAdd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The logarithmic operator ideal `L^(1,∞)`
+# The logarithmic operator ideal $`L^{1,\infty}`
 
-The logarithmic ideal (the Marcinkiewicz or Dixmier–Macaev ideal) `L^(1,∞)` consists of the
-operators whose Ky Fan sums `K_N(T) = a₀(T) + ⋯ + a_(N-1)(T)` of approximation numbers grow at most
-logarithmically. Its gauge is
+The logarithmic ideal (the Marcinkiewicz or Dixmier–Macaev ideal) $`L^{1,\infty}` consists of the
+operators whose Ky Fan sums $`K_N(T) = a_0(T) + \cdots + a_{N-1}(T)` of approximation numbers grow
+at most logarithmically. Its gauge is
 
-`‖T‖_(1,∞) = sup_(N ≥ 1) (log (1 + N))⁻¹ ∑_(j < N) aⱼ(T)`,
+$`\|T\|_{1,\infty} = \sup_{N \ge 1} (\log (1 + N))^{-1} \sum_{j < N} a_j(T)`,
 
-with value `∞` outside the ideal. This is the domain of the Dixmier traces: on a positive
-endomorphism `T` in the ideal, a Dixmier trace is a generalized limit of the logarithmic means
-`(log (1 + N))⁻¹ K_N(T)`, and it extends linearly to all endomorphisms in the ideal.
+with value $`\infty` outside the ideal. This is the domain of the Dixmier traces: on a positive
+endomorphism $`T` in the ideal, a Dixmier trace is a generalized limit of the logarithmic means
+$`(\log (1 + N))^{-1} K_N(T)`, and it extends linearly to all endomorphisms in the ideal.
 
 The four operator-ideal laws follow from those of the Ky Fan gauges, each of which is subadditive,
 homogeneous and satisfies the two-sided ideal inequality. The gauge dominates the operator norm
-because its first term is `‖T‖ / log 2` and `log 2 ≤ 1`. The gauge is not the extension of a
-symmetric gauge in the sense of `TauCeti.SymmetricGauge`, which is normalized to take the value `1`
-on a sequence with a single entry `1`; here that value is `1 / log 2`.
+because its first term is $`\|T\| / \log 2` and $`\log 2 \le 1`. The gauge is not the extension of a
+symmetric gauge in the sense of {name}`TauCeti.SymmetricGauge`, which is normalized to take the
+value $`1` on a sequence with a single entry $`1`; here that value is $`1 / \log 2`.
 
-Since the gauge is a supremum of continuous functions of `T`, it is lower semicontinuous, so the
+Since the gauge is a supremum of continuous functions of $`T`, it is lower semicontinuous, so the
 normed carriers of the family are complete; it is monotone for Ky Fan domination and hence
-invariant under adjoints. Members of the ideal are compact, since `(N + 1) a_N(T) ≤ K_(N+1)(T)`
-forces `a_N(T) = O(log N / N)`. Trace-class operators, and in particular finite-rank operators,
+invariant under adjoints. Members of the ideal are compact, since $`(N + 1) a_N(T) \le K_{N+1}(T)`
+forces $`a_N(T) = O(\log N / N)`. Trace-class operators, and in particular finite-rank operators,
 lie in the ideal.
 
 ## Main declarations
 
-* `TauCeti.OperatorIdealFamily.logarithmic`: the logarithmic operator-ideal family `L^(1,∞)`.
-* `TauCeti.OperatorIdealFamily.gauge_logarithmic_le_iff`: `‖T‖_(1,∞) ≤ C` exactly when
-  `K_N(T) ≤ C log (1 + N)` for every `N`.
-* `TauCeti.OperatorIdealFamily.mem_finiteSubmodule_logarithmic_iff`: membership in `L^(1,∞)` is
-  logarithmic growth of the Ky Fan sums.
-* `ContinuousLinearMap.kyFanLogMean`: the logarithmic Ky Fan means `(log (N + 2))⁻¹ K_(N+1)(T)`.
-* `TauCeti.OperatorIdealFamily.mem_finiteSubmodule_logarithmic_iff_bddAbove`: membership in
-  `L^(1,∞)` is boundedness of the logarithmic means.
-* `TauCeti.OperatorIdealFamily.isCompactOperator_of_mem_finiteSubmodule_logarithmic`: members of
-  `L^(1,∞)` are compact.
-* `TauCeti.OperatorIdealFamily.finiteSubmodule_traceClass_le_logarithmic`: trace-class operators
-  lie in `L^(1,∞)`.
-* `TauCeti.SymmetricOperatorIdealFamily.logarithmic`: the adjoint-invariant diagonal family.
+* {forward}`TauCeti.OperatorIdealFamily.logarithmic`: the logarithmic operator-ideal family
+  $`L^{1,\infty}`.
+* {forward}`TauCeti.OperatorIdealFamily.gauge_logarithmic_le_iff`: $`\|T\|_{1,\infty} \le C` exactly
+  when $`K_N(T) \le C \log (1 + N)` for every $`N`.
+* {forward}`TauCeti.OperatorIdealFamily.mem_finiteSubmodule_logarithmic_iff`: membership in
+  $`L^{1,\infty}` is logarithmic growth of the Ky Fan sums.
+* {forward}`ContinuousLinearMap.kyFanLogMean`: the logarithmic Ky Fan means
+  $`(\log (N + 2))^{-1} K_{N+1}(T)`.
+* {forward}`TauCeti.OperatorIdealFamily.mem_finiteSubmodule_logarithmic_iff_bddAbove`: membership in
+  $`L^{1,\infty}` is boundedness of the logarithmic means.
+* {forward}`TauCeti.OperatorIdealFamily.isCompactOperator_of_mem_finiteSubmodule_logarithmic`:
+  members of $`L^{1,\infty}` are compact.
+* {forward}`TauCeti.OperatorIdealFamily.finiteSubmodule_traceClass_le_logarithmic`: trace-class
+  operators lie in $`L^{1,\infty}`.
+* {forward}`TauCeti.SymmetricOperatorIdealFamily.logarithmic`: the adjoint-invariant diagonal
+  family.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Academic Press, 1994, Chapter IV, §2.β.
-* A. Connes, H. Moscovici, *The local index formula in noncommutative geometry*, Geom. Funct. Anal.
+* A. Connes, _Noncommutative Geometry_, Academic Press, 1994, Chapter IV, §2.β.
+* A. Connes, H. Moscovici, _The local index formula in noncommutative geometry_, Geom. Funct. Anal.
   5 (1995), §1.
 -/
 
@@ -75,12 +81,13 @@ variable {𝕜 E F G H : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
   [SeminormedAddCommGroup G] [NormedSpace 𝕜 G] [SeminormedAddCommGroup H] [NormedSpace 𝕜 H]
 
-/-- The **logarithmic Ky Fan means** of `T`. The value at `N` is `(log (N + 2))⁻¹ K_(N+1)(T)`,
-the mean `(log (1 + M))⁻¹ ∑_(j < M) aⱼ(T)` at `M = N + 1 ≥ 1`. -/
+/-- The *logarithmic Ky Fan means* of {lean}`T`. The value at {lean}`N` is
+$`(\log (N + 2))^{-1} K_{N+1}(T)`, the mean $`(\log (1 + M))^{-1} \sum_{j < M} a_j(T)` at
+$`M = N + 1 \ge 1`. -/
 noncomputable def kyFanLogMean (T : E →L[𝕜] F) (N : ℕ) : ℝ :=
   T.kyFanGauge (N + 1) / Real.log (N + 2)
 
-/-- Unfolding lemma for `ContinuousLinearMap.kyFanLogMean`. -/
+/-- Unfolding lemma for {name}`ContinuousLinearMap.kyFanLogMean`. -/
 theorem kyFanLogMean_def (T : E →L[𝕜] F) (N : ℕ) :
     T.kyFanLogMean N = T.kyFanGauge (N + 1) / Real.log (N + 2) :=
   (rfl)
@@ -89,7 +96,8 @@ theorem kyFanLogMean_def (T : E →L[𝕜] F) (N : ℕ) :
 theorem kyFanLogMean_nonneg (T : E →L[𝕜] F) (N : ℕ) : 0 ≤ T.kyFanLogMean N :=
   div_nonneg (NNReal.coe_nonneg _) (Real.log_natCast_add_pos one_lt_two N).le
 
-/-- The logarithmic means are homogeneous: those of `c T` are `‖c‖` times those of `T`. -/
+/-- The logarithmic means are homogeneous: those of {lean}`c • T` are $`\|c\|` times those of
+{lean}`T`. -/
 @[simp]
 theorem kyFanLogMean_smul (c : 𝕜) (T : E →L[𝕜] F) (N : ℕ) :
     (c • T).kyFanLogMean N = ‖c‖ * T.kyFanLogMean N := by
@@ -100,7 +108,7 @@ theorem kyFanLogMean_smul (c : 𝕜) (T : E →L[𝕜] F) (N : ℕ) :
 theorem kyFanLogMean_zero : (0 : E →L[𝕜] F).kyFanLogMean = 0 :=
   funext fun N ↦ by simpa using kyFanLogMean_smul (0 : 𝕜) (0 : E →L[𝕜] F) N
 
-/-- Ky Fan domination `Kₖ(S) ≤ Kₖ(T)` passes to the logarithmic means. -/
+/-- Ky Fan domination $`K_k(S) \le K_k(T)` passes to the logarithmic means. -/
 theorem kyFanLogMean_le_of_forall_kyFanGauge_le {S : G →L[𝕜] H} {T : E →L[𝕜] F}
     (h : ∀ k, S.kyFanGauge k ≤ T.kyFanGauge k) (N : ℕ) : S.kyFanLogMean N ≤ T.kyFanLogMean N := by
   rw [kyFanLogMean_def, kyFanLogMean_def]
@@ -122,7 +130,7 @@ theorem kyFanLogMean_comp_comp_le (A : G →L[𝕜] H) (T : F →L[𝕜] G) (B :
   · exact_mod_cast kyFanGauge_comp_comp_le A T B (N + 1)
 
 /-- The logarithmic means of a trace-class operator tend to zero: its Ky Fan sums are bounded by
-`∑ⱼ aⱼ(T)` while `log (N + 2)` tends to infinity. -/
+$`\sum_j a_j(T)` while $`\log (N + 2)` tends to infinity. -/
 theorem tendsto_kyFanLogMean_of_summable {T : E →L[𝕜] F} (hT : Summable T.singularValue) :
     Tendsto T.kyFanLogMean atTop (𝓝 0) := by
   have hlim := (Real.tendsto_log_natCast_add_atTop 2).inv_tendsto_atTop.const_mul
@@ -136,8 +144,8 @@ theorem tendsto_kyFanLogMean_of_summable {T : E →L[𝕜] F} (hT : Summable T.s
 
 end Seminormed
 
-/-- The logarithmic means are subadditive: `(S + T)` has means at most the sum of those of `S`
-and `T`, by the Ky Fan triangle inequality. -/
+/-- The logarithmic means are subadditive: $`(S + T)` has means at most the sum of those of
+{lean}`S` and {lean}`T`, by the Ky Fan triangle inequality. -/
 theorem kyFanLogMean_add_le {𝕜 E F : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
     [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] (S T : E →L[𝕜] F) (N : ℕ) :
@@ -153,14 +161,15 @@ namespace TauCeti
 
 namespace OperatorIdealFamily
 
-/-- The weights `log (N + 2)` of the logarithmic gauge are nonzero. -/
+/-- The weights $`\log (N + 2)` of the logarithmic gauge are nonzero. -/
 private theorem ofReal_log_add_two_ne_zero (N : ℕ) : ENNReal.ofReal (Real.log (N + 2)) ≠ 0 :=
   (ENNReal.ofReal_pos.2 (Real.log_natCast_add_pos one_lt_two N)).ne'
 
 variable (𝕜 : Type u) [RCLike 𝕜]
 
-/-- The **logarithmic operator-ideal family** `L^(1,∞)`, with gauge
-`sup_(N ≥ 1) (log (1 + N))⁻¹ ∑_(j < N) aⱼ(T)`. The supremum is indexed by `N + 1` for `N : ℕ`. -/
+/-- The *logarithmic operator-ideal family* $`L^{1,\infty}`, with gauge
+$`\sup_{N \ge 1} (\log (1 + N))^{-1} \sum_{j < N} a_j(T)`. The supremum is indexed by $`N + 1` for
+$`N : \mathbb{N}`. -/
 noncomputable def logarithmic : OperatorIdealFamily.{u, v, w} 𝕜 where
   gauge T := ⨆ N : ℕ, (T.kyFanGauge (N + 1) : ℝ≥0∞) / ENNReal.ofReal (Real.log (N + 2))
   gauge_add_le S T := iSup_le fun N ↦
@@ -205,15 +214,15 @@ variable {E : Type v} {F : Type w}
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- The logarithmic gauge is the supremum over `N ≥ 1` of `K_N(T) / log (1 + N)`, indexed by
-`N + 1`. -/
+/-- The logarithmic gauge is the supremum over $`N \ge 1` of $`K_N(T) / \log (1 + N)`, indexed by
+$`N + 1`. -/
 @[simp]
 theorem gauge_logarithmic (T : E →L[𝕜] F) :
     (logarithmic.{u, v, w} 𝕜).gauge T =
       ⨆ N : ℕ, (T.kyFanGauge (N + 1) : ℝ≥0∞) / ENNReal.ofReal (Real.log (N + 2)) := (rfl)
 
-/-- **The logarithmic growth bound.** `‖T‖_(1,∞) ≤ C` exactly when `K_N(T) ≤ C log (1 + N)` for
-every `N`. -/
+/-- *The logarithmic growth bound.* $`\|T\|_{1,\infty} \le C` exactly when
+$`K_N(T) \le C \log (1 + N)` for every $`N`. -/
 theorem gauge_logarithmic_le_iff {T : E →L[𝕜] F} {C : ℝ≥0∞} :
     (logarithmic.{u, v, w} 𝕜).gauge T ≤ C ↔
       ∀ N : ℕ, (T.kyFanGauge N : ℝ≥0∞) ≤ C * ENNReal.ofReal (Real.log (1 + N)) := by
@@ -229,14 +238,14 @@ theorem gauge_logarithmic_le_iff {T : E →L[𝕜] F} {C : ℝ≥0∞} :
   | zero => simp
   | succ N => exact h N
 
-/-- The Ky Fan sums of `T` grow at most like `‖T‖_(1,∞) log (1 + N)`. -/
+/-- The Ky Fan sums of {lean}`T` grow at most like $`\|T\|_{1,\infty} \log (1 + N)`. -/
 theorem kyFanGauge_le_gauge_logarithmic_mul (T : E →L[𝕜] F) (N : ℕ) :
     (T.kyFanGauge N : ℝ≥0∞) ≤
       (logarithmic.{u, v, w} 𝕜).gauge T * ENNReal.ofReal (Real.log (1 + N)) :=
   gauge_logarithmic_le_iff.1 le_rfl N
 
-/-- **The approximation-number bound.** `(N + 1) a_N(T) ≤ ‖T‖_(1,∞) log (N + 2)`, so the
-approximation numbers of a member of `L^(1,∞)` are `O(log N / N)`. -/
+/-- *The approximation-number bound.* $`(N + 1) a_N(T) \le \|T\|_{1,\infty} \log (N + 2)`, so the
+approximation numbers of a member of $`L^{1,\infty}` are $`O(\log N / N)`. -/
 theorem mul_singularValue_le_gauge_logarithmic_mul (T : E →L[𝕜] F) (N : ℕ) :
     ((N : ℝ≥0∞) + 1) * T.singularValue N ≤
       (logarithmic.{u, v, w} 𝕜).gauge T * ENNReal.ofReal (Real.log (N + 2)) := by
@@ -245,8 +254,8 @@ theorem mul_singularValue_le_gauge_logarithmic_mul (T : E →L[𝕜] F) (N : ℕ
         exact_mod_cast T.mul_singularValue_le_kyFanGauge_succ N
     _ ≤ _ := hN ▸ kyFanGauge_le_gauge_logarithmic_mul T (N + 1)
 
-/-- **Membership in `L^(1,∞)`.** An operator lies in the logarithmic ideal exactly when its Ky Fan
-sums grow at most logarithmically, `∑_(j < N) aⱼ(T) ≤ C log (1 + N)`. -/
+/-- *Membership in $`L^{1,\infty}`.* An operator lies in the logarithmic ideal exactly when its Ky
+Fan sums grow at most logarithmically, $`\sum_{j < N} a_j(T) \le C \log (1 + N)`. -/
 theorem mem_finiteSubmodule_logarithmic_iff (T : E →L[𝕜] F) :
     T ∈ ((logarithmic.{u, v, w} 𝕜).operatorGauge E F).finiteSubmodule ↔
       ∃ C : ℝ, ∀ N : ℕ, (T.kyFanGauge N : ℝ) ≤ C * Real.log (1 + N) := by
@@ -274,14 +283,14 @@ theorem ofReal_kyFanLogMean_le_gauge_logarithmic (T : E →L[𝕜] F) (N : ℕ) 
   exact le_iSup (fun N : ℕ ↦ (T.kyFanGauge (N + 1) : ℝ≥0∞) /
     ENNReal.ofReal (Real.log (N + 2))) N
 
-/-- For `T` in `L^(1,∞)`, each logarithmic mean is at most `‖T‖_(1,∞)`. -/
+/-- For {lean}`T` in $`L^{1,\infty}`, each logarithmic mean is at most $`\|T\|_{1,\infty}`. -/
 theorem kyFanLogMean_le_toReal_gauge_logarithmic {T : E →L[𝕜] F}
     (hT : T ∈ ((logarithmic 𝕜).operatorGauge E F).finiteSubmodule) (N : ℕ) :
     T.kyFanLogMean N ≤ ((logarithmic 𝕜).gauge T).toReal := by
   rw [OperatorGauge.mem_finiteSubmodule, operatorGauge_apply] at hT
   exact (ENNReal.ofReal_le_iff_le_toReal hT.ne).1 (ofReal_kyFanLogMean_le_gauge_logarithmic T N)
 
-/-- **Membership in `L^(1,∞)` by the logarithmic means.** An operator lies in the logarithmic
+/-- *Membership in $`L^{1,\infty}` by the logarithmic means.* An operator lies in the logarithmic
 ideal exactly when its logarithmic Ky Fan means are bounded. -/
 theorem mem_finiteSubmodule_logarithmic_iff_bddAbove (T : E →L[𝕜] F) :
     T ∈ ((logarithmic 𝕜).operatorGauge E F).finiteSubmodule ↔
@@ -298,7 +307,7 @@ theorem mem_finiteSubmodule_logarithmic_iff_bddAbove (T : E →L[𝕜] F) :
     push_cast
     ring
 
-/-- Operators with the same approximation numbers lie in `L^(1,∞)` simultaneously, even across
+/-- Operators with the same approximation numbers lie in $`L^{1,\infty}` simultaneously, even across
 different Hilbert-space universes. -/
 theorem _root_.ContinuousLinearMap.SameSingularValues.mem_finiteSubmodule_logarithmic_iff
     {G H : Type*} [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] [CompleteSpace G]
@@ -309,8 +318,8 @@ theorem _root_.ContinuousLinearMap.SameSingularValues.mem_finiteSubmodule_logari
   rw [mem_finiteSubmodule_logarithmic_iff_bddAbove, mem_finiteSubmodule_logarithmic_iff_bddAbove,
     h.kyFanLogMean_eq]
 
-/-- Conjugation by a linear isometric equivalence preserves membership in `L^(1,∞)`, even across
-different Hilbert-space universes. -/
+/-- Conjugation by a linear isometric equivalence preserves membership in $`L^{1,\infty}`, even
+across different Hilbert-space universes. -/
 theorem _root_.LinearIsometryEquiv.conjStarAlgEquiv_mem_finiteSubmodule_logarithmic_iff
     (e : E ≃ₗᵢ[𝕜] F) (T : E →L[𝕜] E) :
     e.conjStarAlgEquiv T ∈ ((logarithmic 𝕜).operatorGauge F F).finiteSubmodule ↔
@@ -318,14 +327,15 @@ theorem _root_.LinearIsometryEquiv.conjStarAlgEquiv_mem_finiteSubmodule_logarith
   (ContinuousLinearMap.sameSingularValues_comp_linearIsometryEquiv T e.symm
     e).mem_finiteSubmodule_logarithmic_iff
 
-/-- An operator whose logarithmic means are bounded by a bounded sequence lies in `L^(1,∞)`. -/
+/-- An operator whose logarithmic means are bounded by a bounded sequence lies in $`L^{1,\infty}`.
+-/
 theorem mem_finiteSubmodule_logarithmic_of_forall_kyFanLogMean_le {T : E →L[𝕜] F} (g : ℕ →ᵇ ℝ)
     (h : ∀ N, T.kyFanLogMean N ≤ g N) :
     T ∈ ((logarithmic 𝕜).operatorGauge E F).finiteSubmodule :=
   (mem_finiteSubmodule_logarithmic_iff_bddAbove T).2 ⟨‖g‖, Set.forall_mem_range.2 fun N ↦
     (h N).trans ((le_abs_self _).trans (g.norm_coe_le_norm N))⟩
 
-/-- The logarithmic means of a member of `L^(1,∞)` form a bounded sequence. -/
+/-- The logarithmic means of a member of $`L^{1,\infty}` form a bounded sequence. -/
 theorem exists_coe_eq_kyFanLogMean {T : E →L[𝕜] F}
     (hT : T ∈ ((logarithmic 𝕜).operatorGauge E F).finiteSubmodule) :
     ∃ f : ℕ →ᵇ ℝ, ⇑f = T.kyFanLogMean :=
@@ -334,8 +344,8 @@ theorem exists_coe_eq_kyFanLogMean {T : E →L[𝕜] F}
       rw [Real.norm_of_nonneg (T.kyFanLogMean_nonneg N)]
       exact kyFanLogMean_le_toReal_gauge_logarithmic hT N, rfl⟩
 
-/-- **Members of `L^(1,∞)` are compact.** Their approximation numbers are `O(log N / N)`, so they
-tend to zero. -/
+/-- *Members of $`L^{1,\infty}` are compact.* Their approximation numbers are $`O(\log N / N)`, so
+they tend to zero. -/
 theorem isCompactOperator_of_mem_finiteSubmodule_logarithmic {T : E →L[𝕜] F}
     (hT : T ∈ ((logarithmic.{u, v, w} 𝕜).operatorGauge E F).finiteSubmodule) :
     IsCompactOperator T := by
@@ -363,7 +373,8 @@ theorem isCompactOperator_of_mem_finiteSubmodule_logarithmic {T : E →L[𝕜] F
   rw [mul_div_assoc', le_div_iff₀ (by positivity)]
   linarith
 
-/-- **Trace-class operators lie in `L^(1,∞)`**, with `‖T‖_(1,∞) ≤ ‖T‖₁ / log 2`. -/
+/-- *Trace-class operators lie in $`L^{1,\infty}`*, with $`\|T\|_{1,\infty} \le \|T\|_1 / \log 2`.
+-/
 theorem gauge_logarithmic_le_gauge_traceClass_div (T : E →L[𝕜] F) :
     (logarithmic.{u, v, w} 𝕜).gauge T ≤
       (traceClass.{u, v, w} 𝕜).gauge T / ENNReal.ofReal (Real.log 2) := by
@@ -373,7 +384,7 @@ theorem gauge_logarithmic_le_gauge_traceClass_div (T : E →L[𝕜] F) :
   linarith [N.cast_nonneg (α := ℝ)]
 
 variable (E F) in
-/-- **Inclusion of the trace class in `L^(1,∞)`.** -/
+/-- *Inclusion of the trace class in $`L^{1,\infty}`.* -/
 theorem finiteSubmodule_traceClass_le_logarithmic :
     ((traceClass.{u, v, w} 𝕜).operatorGauge E F).finiteSubmodule ≤
       ((logarithmic.{u, v, w} 𝕜).operatorGauge E F).finiteSubmodule := by
@@ -382,7 +393,7 @@ theorem finiteSubmodule_traceClass_le_logarithmic :
   refine (gauge_logarithmic_le_gauge_traceClass_div T).trans_lt (ENNReal.div_lt_top hT.ne ?_)
   simpa using Real.log_pos one_lt_two
 
-/-- **Finite-rank operators lie in `L^(1,∞)`.** -/
+/-- *Finite-rank operators lie in $`L^{1,\infty}`.* -/
 theorem mem_finiteSubmodule_logarithmic_of_rank_le {T : E →L[𝕜] F} {n : ℕ} (hT : T.rank ≤ n) :
     T ∈ ((logarithmic.{u, v, w} 𝕜).operatorGauge E F).finiteSubmodule :=
   finiteSubmodule_traceClass_le_logarithmic E F <| (mem_finiteSubmodule_traceClass_iff T).2 <|
@@ -411,7 +422,7 @@ end OperatorIdealFamily
 
 namespace SymmetricOperatorIdealFamily
 
-/-- The adjoint-invariant diagonal-universe logarithmic family `L^(1,∞)`. -/
+/-- The adjoint-invariant diagonal-universe logarithmic family $`L^{1,\infty}`. -/
 noncomputable def logarithmic (𝕜 : Type u) [RCLike 𝕜] :
     SymmetricOperatorIdealFamily.{u, v} 𝕜 where
   toOperatorIdealFamily := OperatorIdealFamily.logarithmic.{u, v, v} 𝕜

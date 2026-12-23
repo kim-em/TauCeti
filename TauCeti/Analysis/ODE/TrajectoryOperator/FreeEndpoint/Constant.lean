@@ -11,47 +11,53 @@ import TauCeti.Analysis.Fredholm.Stabilization
 import TauCeti.Analysis.ODE.TrajectoryOperator.Kernel
 import TauCeti.MeasureTheory.Function.LpSeminorm.Exp
 import TauCeti.MeasureTheory.Measure.Lebesgue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free endpoint variables at a constant symmetric coefficient
 
-Let `B` be a bounded symmetric operator on a real inner product space `E`. This is the linearized
-coefficient along a constant trajectory of a negative gradient flow: at a point `x` of a critical
-manifold `C` of a Morse–Bott function, `B` is the Hessian at `x`, with `ker B = T_x C`. On the
-spaces weighted by `exp w`, the trajectory operator `u ↦ u' + B u` sees only the solutions decaying
-to `0`. Free endpoint variables in subspaces `K 0` and `K 1` of `ker B` are attached at `-∞` and at
-`+∞` through `C¹` cutoffs `χ 0` and `χ 1` with `χ 0 + χ 1 = 1`, `χ 0 → 1` at `-∞` and `χ 1 → 1` at
-`+∞`. This file computes the kernel of the resulting extended operator
-(`TauCeti.Analysis.ODE.TrajectoryOperator.FreeEndpoint`) and decides when it is onto.
+Let $`B` be a bounded symmetric operator on a real inner product space $`E`. This is the linearized
+coefficient along a constant trajectory of a negative gradient flow: at a point $`x` of a critical
+manifold $`C` of a Morse–Bott function, $`B` is the Hessian at $`x`, with $`\ker B = T_x C`. On the
+spaces weighted by $`\exp w`, the trajectory operator $`u \mapsto u' + B u` sees only the solutions
+decaying to $`0`. Free endpoint variables in subspaces $`K 0` and $`K 1` of $`\ker B` are attached
+at $`-\infty` and at $`+\infty` through $`C^1` cutoffs $`\chi 0` and $`\chi 1` with
+$`\chi 0 + \chi 1 = 1`, $`\chi 0 \to 1` at $`-\infty` and $`\chi 1 \to 1` at $`+\infty`. This file
+computes the kernel of the resulting extended operator
+({module}`TauCeti.Analysis.ODE.TrajectoryOperator.FreeEndpoint`) and decides when it is onto.
 
-* **The solutions with weighted asymptotics are the constants**
-  (`TauCeti.mem_weightedAsymptoticSolutions_const_iff`). For a weight `w` bounded below, a solution
-  `u` of `u' + B u = 0` whose weighted difference `exp w • (u - χ 0 • v 0 - χ 1 • v 1)` from free
-  variables `v i ∈ K i` is square integrable is the constant `u = v 0 = v 1`. The input is that a
-  constant symmetric coefficient has no nonzero square-integrable solution
-  (`LinearMap.IsSymmetric.eq_zero_of_hasDerivAt_of_memLp`).
-* **The kernel of the extended operator**
-  (`TauCeti.WeakDerivStep.mem_ker_coprod_endTailL_const_iff`) consists of the pairs of the zero
-  path and equal free variables at the two ends: these are the constant solutions at the points of
-  `K 0 ⊓ K 1`, and the kernel has dimension `dim (K 0 ⊓ K 1)`
-  (`TauCeti.WeakDerivStep.finrank_ker_coprod_endTailL_const`).
-* **When the extended operator is onto.** For finite-dimensional `E`, take the weight slope `w'`
-  tending to `δ⁻ < 0` at `-∞` and to `δ⁺ > 0` at `+∞`, below the spectral gaps of `B` at `0`.
-  Then the extended operator is onto exactly when `K 0 ⊔ K 1 = ker B`
-  (`TauCeti.WeakDerivStep.surjective_coprod_endTailL_const_iff`). The proof compares the index
-  `dim K 0 + dim K 1 - dim ker B` of the extended operator with the dimension of its kernel.
+* *The solutions with weighted asymptotics are the constants*
+  ({forward}`TauCeti.mem_weightedAsymptoticSolutions_const_iff`). For a weight $`w` bounded below, a
+  solution $`u` of $`u' + B u = 0` whose weighted difference
+  $`\exp w \cdot (u - \chi 0 \cdot v 0 - \chi 1 \cdot v 1)` from free variables $`v i \in K i` is
+  square integrable is the constant $`u = v 0 = v 1`. The input is that a constant symmetric
+  coefficient has no nonzero square-integrable solution
+  ({name}`LinearMap.IsSymmetric.eq_zero_of_hasDerivAt_of_memLp`).
+* *The kernel of the extended operator*
+  ({forward}`TauCeti.WeakDerivStep.mem_ker_coprod_endTailL_const_iff`) consists of the pairs of the
+  zero path and equal free variables at the two ends: these are the constant solutions at the points
+  of $`K 0 \sqcap K 1`, and the kernel has dimension $`\dim (K 0 \sqcap K 1)`
+  ({forward}`TauCeti.WeakDerivStep.finrank_ker_coprod_endTailL_const`).
+* *When the extended operator is onto.* For finite-dimensional $`E`, take the weight slope $`w'`
+  tending to $`\delta^- < 0` at $`-\infty` and to $`\delta^+ > 0` at $`+\infty`, below the spectral
+  gaps of $`B` at $`0`. Then the extended operator is onto exactly when $`K 0 \sqcup K 1 = \ker B`
+  ({forward}`TauCeti.WeakDerivStep.surjective_coprod_endTailL_const_iff`). The proof compares the
+  index $`\dim K 0 + \dim K 1 - \dim \ker B` of the extended operator with the dimension of its
+  kernel.
 
-With `K 0 = K 1 = ker B` this says that the constant trajectory at a point of a critical manifold
+With $`K 0 = K 1 = \ker B` this says that the constant trajectory at a point of a critical manifold
 is a regular point of the Morse–Bott trajectory problem with free endpoints: the extended operator
-is onto (`TauCeti.WeakDerivStep.surjective_coprod_endTailL_ker_const`), and its kernel is the
-tangent space `ker B = T_x C` of the constant trajectories. The universal transversality argument
-by variations of the metric needs a nonconstant trajectory, so the constant trajectories are
-treated separately in this way. With `K 0 = ker B` and `K 1 = 0`, fixing the endpoint at `+∞`, the
-extended operator is onto with zero kernel, hence bijective.
+is onto ({forward}`TauCeti.WeakDerivStep.surjective_coprod_endTailL_ker_const`), and its kernel is
+the tangent space $`\ker B = T_x C` of the constant trajectories. The universal transversality
+argument by variations of the metric needs a nonconstant trajectory, so the constant trajectories
+are treated separately in this way. With $`K 0 = \ker B` and $`K 1 = 0`, fixing the endpoint at
+$`+\infty`, the extended operator is onto with zero kernel, hence bijective.
 
 ## References
 
-* F. Bourgeois, *A Morse–Bott approach to contact homology*, PhD thesis, Stanford, 2002,
+* F. Bourgeois, _A Morse–Bott approach to contact homology_, PhD thesis, Stanford, 2002,
   Chapter 4 (Fredholm theory for Morse–Bott asymptotics, with free asymptotic variables).
 -/
 
@@ -67,12 +73,13 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {B : E →L[ℝ] E}
   {w : ℝ → ℝ} {K : Fin 2 → Submodule ℝ E} {χ : Fin 2 → ℝ → ℝ}
 
-/-- **The solutions with weighted asymptotics of a constant symmetric equation are constant.** Let
-`B` be a bounded symmetric operator, `w` a weight bounded below, and `χ 0`, `χ 1` cutoffs adding up
-to `1` with `χ 0 → 1` at `-∞` and `χ 1 → 1` at `+∞`. For free variables in subspaces `K i` of
-`ker B`, a pair `(x, v)` is the initial value of a solution of `u' + B u = 0` with square-integrable
-weighted difference `exp w • (u - χ 0 • v 0 - χ 1 • v 1)` exactly when `x = v 0 = v 1`: the
-solution is the constant `x`. -/
+/-- *The solutions with weighted asymptotics of a constant symmetric equation are constant.* Let
+{lean}`B` be a bounded symmetric operator, {lean}`w` a weight bounded below, and {lean}`χ 0`,
+{lean}`χ 1` cutoffs adding up to $`1` with $`\chi 0 \to 1` at $`-\infty` and $`\chi 1 \to 1` at
+$`+\infty`. For free variables in subspaces $`K i` of $`\ker B`, a pair $`(x, v)` is the initial
+value of a solution of $`u' + B u = 0` with square-integrable weighted difference
+$`\exp w \cdot (u - \chi 0 \cdot v 0 - \chi 1 \cdot v 1)` exactly when $`x = v 0 = v 1`: the
+solution is the constant $`x`. -/
 theorem mem_weightedAsymptoticSolutions_const_iff (hB : (B : E →ₗ[ℝ] E).IsSymmetric)
     (hK : ∀ i, K i ≤ LinearMap.ker (B : E →ₗ[ℝ] E)) (hbdd : BddBelow (range w))
     (hsum : ∀ s, ∑ i, χ i s = 1) (hbot : Tendsto (χ 0) atBot (𝓝 1))
@@ -130,12 +137,13 @@ section Kernel
 variable [CompleteSpace E] [∀ i, FiniteDimensional ℝ (K i)]
   {hmem : ∀ i, ∀ v ∈ K i, MemLp (endTail w (χ i) (.id ℝ E) (fun _ ↦ B) v) 2}
 
-/-- **The kernel of the extended operator at a constant symmetric coefficient.** Let `B` be a
-bounded symmetric operator, `w` a weight bounded below with continuous derivative `c`, and attach
-free variables in subspaces `K 0` and `K 1` of `ker B` through `C¹` cutoffs `χ 0` and `χ 1` adding
-up to `1`, with `χ 0 → 1` at `-∞` and `χ 1 → 1` at `+∞`. For the class `AL` of `B - c • id`, a pair
-`(ξ, v)` lies in the kernel of the extended operator exactly when `ξ = 0` and `v 0 = v 1`: the
-kernel consists of the constant solutions at the points of `K 0 ⊓ K 1`. -/
+/-- *The kernel of the extended operator at a constant symmetric coefficient.* Let {lean}`B` be a
+bounded symmetric operator, {lean}`w` a weight bounded below with continuous derivative {lean}`c`,
+and attach free variables in subspaces {lean}`K 0` and {lean}`K 1` of $`\ker B` through $`C^1`
+cutoffs {lean}`χ 0` and {lean}`χ 1` adding up to $`1`, with $`\chi 0 \to 1` at $`-\infty` and
+$`\chi 1 \to 1` at $`+\infty`. For the class {lean}`AL` of $`B - c \cdot id`, a pair $`(\xi, v)`
+lies in the kernel of the extended operator exactly when $`\xi = 0` and $`v 0 = v 1`: the kernel
+consists of the constant solutions at the points of {lean}`K 0 ⊓ K 1`. -/
 theorem mem_ker_coprod_endTailL_const_iff (hB : (B : E →ₗ[ℝ] E).IsSymmetric)
     (hK : ∀ i, K i ≤ LinearMap.ker (B : E →ₗ[ℝ] E)) (hw : ∀ s, HasDerivAt w (c s) s)
     (hc : Continuous c) (hbdd : BddBelow (range w)) (hχ : ∀ i, ContDiff ℝ 1 (χ i))
@@ -177,9 +185,9 @@ theorem mem_ker_coprod_endTailL_const_iff (hB : (B : E →ₗ[ℝ] E).IsSymmetri
     exact endTailL_eq_zero_of_sum_eq_one hmem (fun i ↦ (hχ i).differentiable one_ne_zero) hsum
       (hBK 0) (Fin.forall_fin_two.2 ⟨rfl, h2.symm⟩)
 
-/-- **The dimension of the kernel of the extended operator at a constant symmetric coefficient.**
-Under the hypotheses of `TauCeti.WeakDerivStep.mem_ker_coprod_endTailL_const_iff`, the kernel of
-the extended operator has the dimension of `K 0 ⊓ K 1`, the space of constant solutions. -/
+/-- *The dimension of the kernel of the extended operator at a constant symmetric coefficient.*
+Under the hypotheses of {name}`TauCeti.WeakDerivStep.mem_ker_coprod_endTailL_const_iff`, the kernel
+of the extended operator has the dimension of {lean}`K 0 ⊓ K 1`, the space of constant solutions. -/
 theorem finrank_ker_coprod_endTailL_const (hB : (B : E →ₗ[ℝ] E).IsSymmetric)
     (hK : ∀ i, K i ≤ LinearMap.ker (B : E →ₗ[ℝ] E)) (hw : ∀ s, HasDerivAt w (c s) s)
     (hc : Continuous c) (hbdd : BddBelow (range w)) (hχ : ∀ i, ContDiff ℝ 1 (χ i))
@@ -220,13 +228,14 @@ section Surjective
 variable [FiniteDimensional ℝ E]
   {hmem : ∀ i, ∀ v ∈ K i, MemLp (endTail w (χ i) (.id ℝ E) (fun _ ↦ B) v) 2}
 
-/-- **When the extended operator at a constant symmetric coefficient is onto.** Let `B` be a
-symmetric operator on a finite-dimensional real inner product space, and let the weight `w` have
-continuous slope `c` tending to `δ⁻ < 0` at `-∞` and to `δ⁺ > 0` at `+∞`, below the spectral gaps
-of `B` at `0`: `B` has no eigenvalue in `[δ⁻, 0)` or in `(0, δ⁺]`. Attach free variables in
-subspaces `K 0` and `K 1` of `ker B` through `C¹` cutoffs `χ 0` and `χ 1` adding up to `1`, with
-`χ 0 → 1` at `-∞` and `χ 1 → 1` at `+∞`. Then the extended operator is onto exactly when
-`K 0 ⊔ K 1 = ker B`. -/
+/-- *When the extended operator at a constant symmetric coefficient is onto.* Let {lean}`B` be a
+symmetric operator on a finite-dimensional real inner product space, and let the weight {lean}`w`
+have continuous slope {lean}`c` tending to $`\delta^- < 0` at $`-\infty` and to $`\delta^+ > 0` at
+$`+\infty`, below the spectral gaps of {lean}`B` at $`0`: {lean}`B` has no eigenvalue in
+$`[\delta^-, 0)` or in $`(0, \delta^+]`. Attach free variables in subspaces {lean}`K 0` and
+{lean}`K 1` of $`\ker B` through $`C^1` cutoffs {lean}`χ 0` and {lean}`χ 1` adding up to $`1`, with
+$`\chi 0 \to 1` at $`-\infty` and $`\chi 1 \to 1` at $`+\infty`. Then the extended operator is onto
+exactly when $`K 0 \sqcup K 1 = \ker B`. -/
 theorem surjective_coprod_endTailL_const_iff (hB : (B : E →ₗ[ℝ] E).IsSymmetric)
     (hK : ∀ i, K i ≤ LinearMap.ker (B : E →ₗ[ℝ] E)) (hw : ∀ s, HasDerivAt w (c s) s)
     (hc : Continuous c) {δminus δplus : ℝ} (hcbot : Tendsto c atBot (𝓝 δminus))
@@ -273,12 +282,13 @@ theorem surjective_coprod_endTailL_const_iff (hB : (B : E →ₗ[ℝ] E).IsSymme
     rw [h01] at hdim
     omega
 
-/-- **The constant trajectory at a critical manifold is regular.** Let `B` be a symmetric operator
-on a finite-dimensional real inner product space, such as the Hessian at a point of a critical
-manifold of a Morse–Bott function, and let the weight `w` have continuous slope `c` tending to
-`δ⁻ < 0` at `-∞` and to `δ⁺ > 0` at `+∞`, below the spectral gaps of `B` at `0`. With the free
-variables `ker B` at both ends, attached through `C¹` cutoffs `χ 0` and `χ 1` adding up to `1`
-with `χ 0 → 1` at `-∞` and `χ 1 → 1` at `+∞`, the extended operator is onto. -/
+/-- *The constant trajectory at a critical manifold is regular.* Let {lean}`B` be a symmetric
+operator on a finite-dimensional real inner product space, such as the Hessian at a point of a
+critical manifold of a Morse–Bott function, and let the weight {lean}`w` have continuous slope
+{lean}`c` tending to $`\delta^- < 0` at $`-\infty` and to $`\delta^+ > 0` at $`+\infty`, below the
+spectral gaps of {lean}`B` at $`0`. With the free variables $`\ker B` at both ends, attached through
+$`C^1` cutoffs {lean}`χ 0` and {lean}`χ 1` adding up to $`1` with $`\chi 0 \to 1` at $`-\infty` and
+$`\chi 1 \to 1` at $`+\infty`, the extended operator is onto. -/
 theorem surjective_coprod_endTailL_ker_const (hB : (B : E →ₗ[ℝ] E).IsSymmetric)
     (hw : ∀ s, HasDerivAt w (c s) s) (hc : Continuous c) {δminus δplus : ℝ}
     (hcbot : Tendsto c atBot (𝓝 δminus)) (hctop : Tendsto c atTop (𝓝 δplus))

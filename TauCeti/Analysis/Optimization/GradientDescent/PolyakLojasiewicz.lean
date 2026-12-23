@@ -7,28 +7,32 @@ module
 
 public import TauCeti.Analysis.Optimization.GradientDescent.Basic
 public import TauCeti.Analysis.Optimization.PolyakLojasiewicz.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear convergence of gradient descent under the Polyak–Łojasiewicz condition
 
-Let `f` be `K`-smooth and satisfy the Polyak–Łojasiewicz condition with modulus `μ`, and write
-`f⋆ = ⨅ y, f y`. Sufficient decrease and the Polyak–Łojasiewicz inequality together give, for
-`0 ≤ η` with `η * K ≤ 2`, the one-step contraction of the objective gap
+Let $`f` be $`K`-smooth and satisfy the Polyak–Łojasiewicz condition with modulus $`\mu`, and write
+$`f^\star = \inf_{y} f(y)`. Sufficient decrease and the Polyak–Łojasiewicz inequality together give,
+for $`0 \le \eta` with $`\eta \cdot K \le 2`, the one-step contraction of the objective gap
 
-`f (x - η • ∇ f x) - f⋆ ≤ (1 - 2 * μ * η * (1 - K * η / 2)) * (f x - f⋆)`,
+$`f(x - \eta \nabla f(x)) - f^\star \le (1 - 2 \mu \eta (1 - K \eta / 2)) (f(x) - f^\star)`,
 
-and hence the linear rate `f (x k) - f⋆ ≤ (1 - 2 * μ * η * (1 - K * η / 2)) ^ k * (f x₀ - f⋆)`
-along gradient descent. For the step `η = 1 / K` the factor is `1 - μ / K`. No convexity is
-assumed, and the rate holds for every real `μ`; it is a linear rate when the factor lies in
-`[0, 1)`. A factor below `0` can only occur when `f` is constant, and then both sides vanish.
+and hence the linear rate
+$`f(x(k)) - f^\star \le (1 - 2 \mu \eta (1 - K \eta / 2))^k (f(x_0) - f^\star)` along gradient
+descent. For the step $`\eta = 1 / K` the factor is $`1 - \mu / K`. No convexity is assumed, and the
+rate holds for every real $`\mu`; it is a linear rate when the factor lies in $`[0, 1)`. A factor
+below $`0` can only occur when $`f` is constant, and then both sides vanish.
 
 ## Main statements
 
-* `TauCeti.PolyakLojasiewicz.apply_gradientStep_sub_iInf_le`: the one-step contraction.
-* `TauCeti.gradientDescent_polyakLojasiewicz_rate_of_mul_le_two`: the linear rate for
-  `0 ≤ η` with `η * K ≤ 2`.
-* `TauCeti.gradientDescent_polyakLojasiewicz_rate`: the linear rate `(1 - μ / K) ^ k` for the
-  step `1 / K`.
+* {forward}`TauCeti.PolyakLojasiewicz.apply_gradientStep_sub_iInf_le`: the one-step contraction.
+* {forward}`TauCeti.gradientDescent_polyakLojasiewicz_rate_of_mul_le_two`: the linear rate for
+  $`0 \le \eta` with $`\eta \cdot K \le 2`.
+* {forward}`TauCeti.gradientDescent_polyakLojasiewicz_rate`: the linear rate $`(1 - \mu / K)^k` for
+  the step $`1 / K`.
 
 ## References
 
@@ -46,10 +50,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   {K : ℝ≥0} {μ η : ℝ} {f : E → ℝ}
 
-/-- **One step of gradient descent under the Polyak–Łojasiewicz condition.** For a `K`-smooth
-function satisfying the Polyak–Łojasiewicz condition with modulus `μ`, `0 ≤ η` and `η * K ≤ 2`,
-the gradient step contracts the objective gap:
-`f (gradientStep f η x) - ⨅ y, f y ≤ (1 - 2 * μ * η * (1 - K * η / 2)) * (f x - ⨅ y, f y)`. -/
+/-- *One step of gradient descent under the Polyak–Łojasiewicz condition.* For a {lean}`K`-smooth
+function satisfying the Polyak–Łojasiewicz condition with modulus {lean}`μ`, $`0 \le \eta` and
+$`\eta \cdot K \le 2`, the gradient step contracts the objective gap:
+{lean}`f (gradientStep f η x) - ⨅ y, f y ≤ (1 - 2 * μ * η * (1 - K * η / 2)) * (f x - ⨅ y, f y)`. -/
 theorem PolyakLojasiewicz.apply_gradientStep_sub_iInf_le (hpl : PolyakLojasiewicz μ f)
     (hf : LipschitzSmoothWith ℝ K f) (hη : 0 ≤ η) (hηK : η * K ≤ 2) (x : E) :
     f (gradientStep f η x) - ⨅ y, f y ≤
@@ -57,10 +61,10 @@ theorem PolyakLojasiewicz.apply_gradientStep_sub_iInf_le (hpl : PolyakLojasiewic
   have hc : 0 ≤ η * (1 - K * η / 2) := mul_nonneg hη (by linarith)
   linear_combination hf.apply_gradientStep_le_sub_mul η x + mul_le_mul_of_nonneg_left (hpl.le x) hc
 
-/-- **The linear rate of gradient descent under the Polyak–Łojasiewicz condition.** For a
-`K`-smooth function satisfying the Polyak–Łojasiewicz condition with modulus `μ`, `0 ≤ η` and
-`η * K ≤ 2`, the iterates of gradient descent satisfy
-`f (x k) - ⨅ y, f y ≤ (1 - 2 * μ * η * (1 - K * η / 2)) ^ k * (f x₀ - ⨅ y, f y)`. -/
+/-- *The linear rate of gradient descent under the Polyak–Łojasiewicz condition.* For a
+{lean}`K`-smooth function satisfying the Polyak–Łojasiewicz condition with modulus {lean}`μ`,
+$`0 \le \eta` and $`\eta \cdot K \le 2`, the iterates of gradient descent satisfy
+$`f(x(k)) - \inf_{y} f(y) \le (1 - 2 \mu \eta (1 - K \eta / 2))^k (f(x_0) - \inf_{y} f(y))`. -/
 theorem gradientDescent_polyakLojasiewicz_rate_of_mul_le_two (hf : LipschitzSmoothWith ℝ K f)
     (hpl : PolyakLojasiewicz μ f) (hη : 0 ≤ η) (hηK : η * K ≤ 2) (x₀ : E) (k : ℕ) :
     f (gradientDescent f η x₀ k) - ⨅ y, f y ≤
@@ -79,11 +83,11 @@ theorem gradientDescent_polyakLojasiewicz_rate_of_mul_le_two (hf : LipschitzSmoo
       le_antisymm (nonpos_of_mul_nonneg_right ((hgap _).trans (hstep x)) hq) (hgap x)
     rw [hzero, hzero, mul_zero]
 
-/-- **The linear rate of gradient descent with step `1 / K` under the Polyak–Łojasiewicz
-condition.** For a `K`-smooth function satisfying the Polyak–Łojasiewicz condition with modulus
-`μ`, the iterates of gradient descent with step `1 / K` satisfy
-`f (x k) - ⨅ y, f y ≤ (1 - μ / K) ^ k * (f x₀ - ⨅ y, f y)`. For `K = 0` the step and `μ / K` are
-`0`, and the bound reads `f x₀ - ⨅ y, f y ≤ f x₀ - ⨅ y, f y`. -/
+/-- *The linear rate of gradient descent with step $`1 / K` under the Polyak–Łojasiewicz condition.*
+For a {lean}`K`-smooth function satisfying the Polyak–Łojasiewicz condition with modulus {lean}`μ`,
+the iterates of gradient descent with step $`1 / K` satisfy
+$`f(x(k)) - \inf_{y} f(y) \le (1 - \mu / K)^k (f(x_0) - \inf_{y} f(y))`. For $`K = 0` the step and
+$`\mu / K` are $`0`, and the bound reads {lean}`f x₀ - ⨅ y, f y ≤ f x₀ - ⨅ y, f y`. -/
 theorem gradientDescent_polyakLojasiewicz_rate (hf : LipschitzSmoothWith ℝ K f)
     (hpl : PolyakLojasiewicz μ f) (x₀ : E) (k : ℕ) :
     f (gradientDescent f (1 / K) x₀ k) - ⨅ y, f y ≤ (1 - μ / K) ^ k * (f x₀ - ⨅ y, f y) := by

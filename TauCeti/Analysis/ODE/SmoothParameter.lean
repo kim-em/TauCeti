@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import TauCeti.Analysis.Calculus.ContinuousMap.Local
 public import TauCeti.Analysis.Calculus.ImplicitFunction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth parameter dependence for autonomous ODEs
@@ -22,17 +25,17 @@ norm therefore suffices: no globally smooth extension or smooth bump function is
 
 ## Main results
 
-* `ODE.exists_contDiffOn_picard_solution`: a `C^(n+1)` family of solutions on an open parameter
-  neighbourhood, for `n` finite or infinite, for a `C^(n+1)` field on an open neighbourhood of the
-  base parameter and state. Each path stays in that domain and satisfies the Picard equation,
-  the ODE at interior times, and its right-hand version at the initial endpoint.
-* `ODE.exists_contDiffAt_picard_solution`: the finite-order germ version.
-* `TauCeti.ODE.exists_lipschitzOnWith_eventually_path_mem`: a Lipschitz set around the base state
-  that contains all nearby paths of a family continuous in the parameter.
+* {forward}`ODE.exists_contDiffOn_picard_solution`: a $`C^{n+1}` family of solutions on an open
+  parameter neighbourhood, for $`n` finite or infinite, for a $`C^{n+1}` field on an open
+  neighbourhood of the base parameter and state. Each path stays in that domain and satisfies the
+  Picard equation, the ODE at interior times, and its right-hand version at the initial endpoint.
+* {forward}`ODE.exists_contDiffAt_picard_solution`: the finite-order germ version.
+* {forward}`TauCeti.ODE.exists_lipschitzOnWith_eventually_path_mem`: a Lipschitz set around the base
+  state that contains all nearby paths of a family continuous in the parameter.
 
 ## References
 
-* J. Dieudonné, *Foundations of Modern Analysis*, Academic Press, 1969, Chapter X.
+* J. Dieudonné, _Foundations of Modern Analysis_, Academic Press, 1969, Chapter X.
 -/
 
 public section
@@ -70,7 +73,7 @@ private theorem isOpen_picardDomain {s : Set (E × F)} (hs : IsOpen s) :
   filter_upwards [hnear] with q hq t
   simpa using hq (mem_univ t)
 
-/-- The locally defined Picard residual, totalized by `ContinuousMap.mkD`. -/
+/-- The locally defined Picard residual, totalized by {name}`ContinuousMap.mkD`. -/
 private def picardResidual (f : E × F → F) (x₀ : F)
     (p : E × C(Icc (0 : ℝ) 1, F)) : C(Icc (0 : ℝ) 1, F) :=
   p.2 - ContinuousMap.const _ x₀ - ContinuousMap.unitIntervalIntegral
@@ -164,8 +167,8 @@ private theorem picard_solution_derivatives [CompleteSpace F] (f : E × F → F)
       ((heq.mono (Icc_subset_Icc_left ht.1)).eventuallyEq_of_mem (Icc_mem_nhdsGE ht.2))
       (heq ⟨ht.1, ht.2.le⟩)⟩
 
-/-- A field that is `C^(n+1)` on an open neighbourhood of a parameter and state, and locally zero
-in the state at that parameter, admits a `C^(n+1)` parameter family of solutions on `[0,1]`.
+/-- A field that is $`C^{n+1}` on an open neighbourhood of a parameter and state, and locally zero
+in the state at that parameter, admits a $`C^{n+1}` parameter family of solutions on $`[0,1]`.
 The paths stay in the smoothness domain. The equation holds at interior times and from the right
 at zero.
 Both parameter and state spaces may be arbitrary Banach spaces. -/
@@ -226,8 +229,8 @@ theorem exists_contDiffOn_picard_solution [CompleteSpace E] [CompleteSpace F]
   exact ⟨hpath, hpicard,
     picard_solution_derivatives f hf.continuousOn x₀ p (γ p) hpath hpicard⟩
 
-/-- A field that is `C^(n+1)` at the base parameter and state of Banach spaces, and locally zero
-in the state at that parameter, admits a `C^(n+1)` germ of a family of solutions on `[0,1]`. -/
+/-- A field that is $`C^{n+1}` at the base parameter and state of Banach spaces, and locally zero
+in the state at that parameter, admits a $`C^{n+1}` germ of a family of solutions on $`[0,1]`. -/
 theorem exists_contDiffAt_picard_solution [CompleteSpace E] [CompleteSpace F]
     (n : ℕ) (f : E × F → F) (p₀ : E) (x₀ : F)
     (hf : ContDiffAt ℝ (n + 1) f (p₀, x₀))
@@ -259,9 +262,10 @@ namespace TauCeti
 variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- For a field that is `C^1` at `(p₀, x₀)` and a family of paths in `[0, 1]` that is continuous at
-`p₀` with constant value `x₀` there, there are a Lipschitz set `S` around `x₀` and a neighbourhood
-`P` of `p₀` such that `F (p, ·)` is Lipschitz on `S` for `p ∈ P`, and nearby paths stay in `S`. -/
+/-- For a field that is $`C^1` at $`(p_0, x_0)` and a family of paths in $`[0, 1]` that is
+continuous at {lean}`p₀` with constant value {lean}`x₀` there, there are a Lipschitz set $`S` around
+{lean}`x₀` and a neighbourhood $`P` of {lean}`p₀` such that $`F (p, \cdot)` is Lipschitz on $`S` for
+$`p \in P`, and nearby paths stay in $`S`. -/
 theorem ODE.exists_lipschitzOnWith_eventually_path_mem
     {F : E × V → V} {p₀ : E} {x₀ : V} (hF : ContDiffAt ℝ 1 F (p₀, x₀))
     {γ : E → C(Icc (0 : ℝ) 1, V)} (hγ : ContinuousAt γ p₀)

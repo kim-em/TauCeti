@@ -10,19 +10,23 @@ public import TauCeti.MeasureTheory.Function.BoundedMeanOscillation
 import TauCeti.Analysis.Calculus.BumpFunction.Convolution
 import TauCeti.Analysis.PDE.Ellipticity.Integral
 import TauCeti.MeasureTheory.Function.BoundedMeanOscillation.Sarason
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean oscillation of mollified coefficient fields
 
-Let `a` be a measurable coefficient field on `ℝ^{n+1}`, uniformly elliptic with constants `λ, Λ`,
-whose VMO modulus at a scale `r₀` is at most `δ`. A mollification
-`TauCeti.PDE.mollifiedCoeff φ a` at a scale at most `r₀` then deviates in mean from an elliptic
-constant matrix by at most a dimensional multiple of `δ` on every ball of radius at most `r₀`
-(`TauCeti.PDE.exists_setAverage_norm_mollifiedCoeff_sub_le`). The BMO distance from `a` to its
-mollification is controlled by Sarason's estimate `TauCeti.bmoSeminorm_sub_normed_convolution_le`.
+Let $`a` be a measurable coefficient field on $`\mathbb{R}^{n+1}`, uniformly elliptic with constants
+$`\lambda, \Lambda`, whose VMO modulus at a scale $`r_0` is at most $`\delta`. A mollification
+{forward_lean}`TauCeti.PDE.mollifiedCoeff φ a` at a scale at most $`r_0` then deviates in mean from
+an elliptic constant matrix by at most a dimensional multiple of $`\delta` on every ball of radius
+at most $`r_0` ({forward}`TauCeti.PDE.exists_setAverage_norm_mollifiedCoeff_sub_le`). The BMO
+distance from $`a` to its mollification is controlled by Sarason's estimate
+{name}`TauCeti.bmoSeminorm_sub_normed_convolution_le`.
 
 So the mollifications of a coefficient field of vanishing mean oscillation have small mean
-oscillation below one common radius. This is what lets the interior and global `W^{1,p}` regularity
+oscillation below one common radius. This is what lets the interior and global $`W^{1,p}` regularity
 theorems for such coefficients apply an estimate uniform in the coefficients to the mollified
 problems.
 -/
@@ -41,11 +45,12 @@ namespace PDE
 variable {n : ℕ} {lam Lam : ℝ}
   {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
 
-/-- **Mollified coefficients keep a small mean oscillation.** If the VMO modulus of `a` at the
-scale `r₀` is at most `δ`, then on every ball of radius at most `r₀` a mollification of `a` at a
-scale at most `r₀` deviates in mean from an elliptic constant matrix by at most a dimensional
-multiple of `δ`: the BMO distance from `a` to its mollification is controlled by Sarason's
-estimate `TauCeti.bmoSeminorm_sub_normed_convolution_le`. -/
+/-- *Mollified coefficients keep a small mean oscillation.* If the VMO modulus of {lean}`a` at the
+scale {lean}`r₀` is at most {lean}`δ`, then on every ball of radius at most {lean}`r₀` a
+mollification of {lean}`a` at a scale at most {lean}`r₀` deviates in mean from an elliptic constant
+matrix by at most a dimensional multiple of {lean}`δ`: the BMO distance from {lean}`a` to its
+mollification is controlled by Sarason's estimate
+{name}`TauCeti.bmoSeminorm_sub_normed_convolution_le`. -/
 theorem exists_setAverage_norm_mollifiedCoeff_sub_le (ha : AEStronglyMeasurable a volume)
     (hell : UniformlyEllipticOn univ a lam Lam) {r₀ δ : ℝ} (hδ : 0 ≤ δ)
     (hη : vmoModulus (fun x => toEuclideanCLM (𝕜 := ℝ) (a x)) volume r₀ ≤ ENNReal.ofReal δ)

@@ -8,27 +8,36 @@ module
 public import TauCeti.Analysis.PDE.EnergyForm.Sobolev
 public import TauCeti.Analysis.Sobolev.WeakDeriv.Divergence.Trace
 import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moving a drift off a test function
 
-Let `b` be a vector field smooth on an open set `Ω` of Euclidean space, with divergence
-`div b = tr Db`. For a test function `φ` on `Ω` and `u ∈ W^{1,2}(Ω)`, integrating
-`div (φ b) = φ div b + ⟪∇φ, b⟫` against `u` moves the derivative from `φ` onto `u`:
+Let $`b` be a vector field smooth on an open set $`\Omega` of Euclidean space, with divergence
+$`\operatorname{div}(b) = \operatorname{tr}(Db)`. For a test function $`\varphi` on $`\Omega` and
+$`u \in W^{1,2}(\Omega)`, integrating
+$`\operatorname{div}(\varphi b) = \varphi \operatorname{div}(b) + \langle \nabla\varphi, b\rangle`
+against $`u` moves the derivative from $`\varphi` onto $`u`:
 
-`∫_Ω ⟪b, ∇φ⟫ u = -∫_Ω (⟪b, ∇u⟫ + (div b) u) φ`.
+$`\int_\Omega \langle b, \nabla\varphi\rangle u = -\int_\Omega (\langle b, \nabla u\rangle + \operatorname{div}(b) u) \varphi`.
 
-In terms of energy forms, the drift `b` acting on the test function becomes the drift `-b` and the
-mass `-div b` acting on `u` (`TauCeti.PDE.energyFormH1_drift_ofTestFunctionₗ`). No bound on `b`
-is needed, since `φ` has compact support in `Ω`. A lower-order energy form against a test function
-is the integral `∫_Ω (⟪b, ∇u⟫ + c u) φ` (`TauCeti.PDE.energyFormH1_zero_ofTestFunctionₗ`); for a
-constant drift `e` and two test functions it is `∫_Ω (∂_e f) g`
-(`TauCeti.PDE.energyFormH1_zero_const_ofTestFunctionₗ_ofTestFunctionₗ`).
+In terms of energy forms, the drift $`b` acting on the test function becomes the drift $`-b` and the
+mass $`-\operatorname{div}(b)` acting on $`u`
+({forward}`TauCeti.PDE.energyFormH1_drift_ofTestFunctionₗ`). No bound on $`b` is needed, since
+$`\varphi` has compact support in $`\Omega`. A lower-order energy form against a test function is
+the integral $`\int_\Omega (\langle b, \nabla u\rangle + c u) \varphi`
+({forward}`TauCeti.PDE.energyFormH1_zero_ofTestFunctionₗ`); for a constant drift $`e` and two test
+functions it is $`\int_\Omega (\partial_e f) g`
+({forward}`TauCeti.PDE.energyFormH1_zero_const_ofTestFunctionₗ_ofTestFunctionₗ`).
 
-A constant drift `e` is divergence free, so the drift form is antisymmetric as soon as one of its
-two arguments vanishes on the boundary: `∫_Ω ⟪e, ∇v⟫ u = -∫_Ω ⟪e, ∇u⟫ v` for `v ∈ W^{1,2}_0(Ω)` and
-`u ∈ W^{1,2}(Ω)` (`TauCeti.PDE.energyFormH1_zero_const_eq_neg_of_mem_w1p0Submodule`), by density
-of the test functions in `W^{1,2}_0(Ω)`.
+A constant drift $`e` is divergence free, so the drift form is antisymmetric as soon as one of its
+two arguments vanishes on the boundary:
+$`\int_\Omega \langle e, \nabla v\rangle u = -\int_\Omega \langle e, \nabla u\rangle v` for
+$`v \in W^{1,2}_0(\Omega)` and $`u \in W^{1,2}(\Omega)`
+({forward}`TauCeti.PDE.energyFormH1_zero_const_eq_neg_of_mem_w1p0Submodule`), by density of the test
+functions in $`W^{1,2}_0(\Omega)`.
 -/
 
 public section
@@ -43,8 +52,8 @@ namespace TauCeti.PDE
 variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
   {Omega : Opens (EuclideanSpace ℝ ι)} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
 
-/-- The lower-order energy form of `u ∈ W^{1,2}(Ω)` against a test function `φ` is
-`∫_Ω (⟪b, ∇u⟫ + c u) φ`. -/
+/-- The lower-order energy form of $`u \in W^{1,2}(\Omega)` against a test function {lean}`φ` is
+$`\int_\Omega (\langle b, \nabla u\rangle + c u) \varphi`. -/
 theorem energyFormH1_zero_ofTestFunctionₗ (c : EuclideanSpace ℝ ι → ℝ) (u : W1p mu Omega 2)
     (φ : 𝓓(Omega, ℝ)) :
     energyFormH1 0 b c u (W1p.ofTestFunctionₗ mu Omega 2 φ) =
@@ -56,8 +65,8 @@ theorem energyFormH1_zero_ofTestFunctionₗ (c : EuclideanSpace ℝ ι → ℝ) 
     dotProduct_zero, driftForm_apply, jetField_apply, massForm_apply, hx]
   ring
 
-/-- The energy form with only a constant drift `e`, between two test functions `f` and `g`, is
-`∫_Ω (∂_e f) g`. -/
+/-- The energy form with only a constant drift {lean}`e`, between two test functions {lean}`f` and
+{lean}`g`, is $`\int_\Omega (\partial_e f) g`. -/
 theorem energyFormH1_zero_const_ofTestFunctionₗ_ofTestFunctionₗ (e : EuclideanSpace ℝ ι)
     (f g : 𝓓(Omega, ℝ)) :
     energyFormH1 0 (fun _ ↦ e) 0 (W1p.ofTestFunctionₗ mu Omega 2 f)
@@ -69,8 +78,8 @@ theorem energyFormH1_zero_const_ofTestFunctionₗ_ofTestFunctionₗ (e : Euclide
   rw [W1p.gradient_ofTestFunctionₗ, hx, real_inner_comm, inner_gradient_left,
     TestFunction.lineDerivOp_apply_eq_fderiv, Pi.zero_apply, zero_mul, add_zero]
 
-/-- The drift form of a test function against `u`, as an integral over `Ω` involving the
-divergence of `φ b`. -/
+/-- The drift form of a test function against {lean}`u`, as an integral over $`\Omega` involving the
+divergence of $`\varphi b`. -/
 private theorem energyFormH1_drift_ofTestFunctionₗ_eq_integral (hb : ContDiffOn ℝ ∞ b Omega)
     (u : W1p mu Omega 2) (φ : 𝓓(Omega, ℝ)) :
     energyFormH1 0 b 0 (W1p.ofTestFunctionₗ mu Omega 2 φ) u =
@@ -87,8 +96,8 @@ private theorem energyFormH1_drift_ofTestFunctionₗ_eq_integral (hb : ContDiffO
     real_inner_comm (b x)]
   ring
 
-/-- The form with drift `-b` and mass `-div b` of `u` against a test function `φ`, as an integral
-over `Ω`. -/
+/-- The form with drift $`-b` and mass $`-\operatorname{div}(b)` of {lean}`u` against a test
+function {lean}`φ`, as an integral over $`\Omega`. -/
 private theorem energyFormH1_neg_ofTestFunctionₗ_eq_integral (hb : ContDiffOn ℝ ∞ b Omega)
     (u : W1p mu Omega 2) (φ : 𝓓(Omega, ℝ)) :
     energyFormH1 0 (-b) (fun x ↦ -LinearMap.trace ℝ (EuclideanSpace ℝ ι)
@@ -107,9 +116,10 @@ private theorem energyFormH1_neg_ofTestFunctionₗ_eq_integral (hb : ContDiffOn 
     real_inner_comm (b x)]
   ring
 
-/-- **The drift on a test function, moved onto a Sobolev function.** For a vector field `b` smooth
-on `Ω`, a test function `φ` on `Ω` and `u ∈ W^{1,2}(Ω)`,
-`∫_Ω ⟪b, ∇φ⟫ u = ∫_Ω (⟪-b, ∇u⟫ - (div b) u) φ`, where `div b = tr Db`. -/
+/-- *The drift on a test function, moved onto a Sobolev function.* For a vector field {lean}`b`
+smooth on $`\Omega`, a test function {lean}`φ` on $`\Omega` and $`u \in W^{1,2}(\Omega)`,
+$`\int_\Omega \langle b, \nabla\varphi\rangle u = \int_\Omega (\langle -b, \nabla u\rangle - \operatorname{div}(b) u) \varphi`,
+where $`\operatorname{div}(b) = \operatorname{tr}(Db)`. -/
 theorem energyFormH1_drift_ofTestFunctionₗ (hb : ContDiffOn ℝ ∞ b Omega) (u : W1p mu Omega 2)
     (φ : 𝓓(Omega, ℝ)) :
     energyFormH1 0 b 0 (W1p.ofTestFunctionₗ mu Omega 2 φ) u =
@@ -150,9 +160,10 @@ theorem energyFormH1_drift_ofTestFunctionₗ (hb : ContDiffOn ℝ ∞ b Omega) (
     energyFormH1_neg_ofTestFunctionₗ_eq_integral hb, integral_sub hA hC,
     integral_sub (f := fun x ↦ -innerSL ℝ (W1p.gradient u x) (Φ x)) hB.neg hC, integral_neg, hkey]
 
-/-- **A constant drift is antisymmetric on `W^{1,2}_0(Ω) × W^{1,2}(Ω)`.** For a constant vector
-`e`, `v ∈ W^{1,2}_0(Ω)` and `u ∈ W^{1,2}(Ω)`, `∫_Ω ⟪e, ∇v⟫ u = -∫_Ω ⟪e, ∇u⟫ v`: the constant drift
-is divergence free, and `v` vanishes on the boundary. -/
+/-- *A constant drift is antisymmetric on $`W^{1,2}_0(\Omega) \times W^{1,2}(\Omega)`.* For a
+constant vector {lean}`e`, $`v \in W^{1,2}_0(\Omega)` and $`u \in W^{1,2}(\Omega)`,
+$`\int_\Omega \langle e, \nabla v\rangle u = -\int_\Omega \langle e, \nabla u\rangle v`: the
+constant drift is divergence free, and {lean}`v` vanishes on the boundary. -/
 theorem energyFormH1_zero_const_eq_neg_of_mem_w1p0Submodule (e : EuclideanSpace ℝ ι)
     {v : W1p mu Omega 2} (hv : v ∈ w1p0Submodule mu Omega 2) (u : W1p mu Omega 2) :
     energyFormH1 0 (fun _ ↦ e) 0 v u = -energyFormH1 0 (fun _ ↦ e) 0 u v := by

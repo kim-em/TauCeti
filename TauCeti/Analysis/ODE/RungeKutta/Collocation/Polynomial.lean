@@ -9,44 +9,51 @@ public import Mathlib.Analysis.Calculus.Deriv.Pow
 public import TauCeti.Analysis.ODE.RungeKutta.Collocation.Basic
 import TauCeti.Analysis.ODE.RungeKutta.Solvability
 import TauCeti.LinearAlgebra.Lagrange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The collocation polynomial
 
-An `E`-valued polynomial of degree at most `s` is written through its coefficients
-`p : Fin (s + 1) → E` as `polyValue p σ = ∑ₘ σ ^ m • p m`, with derivative
-`polyDeriv p σ = ∑ₘ m σ ^ (m - 1) • p m`; it stands for `u (t₀ + σ)`. For nodes `c` and a step `h`,
-a collocation polynomial for `y' = f (t, y)` satisfies `u (t₀) = y₀` and
-`u' (t₀ + c i h) = f (t₀ + c i h, u (t₀ + c i h))` for every stage `i`.
+An $`E`-valued polynomial of degree at most $`s` is written through its coefficients
+{forward_lean (ns := TauCeti)}`p : Fin (s + 1) → E` as
+$`\operatorname{polyValue}(p, \sigma) = \sum_m \sigma^m \cdot p(m)`, with derivative
+$`\operatorname{polyDeriv}(p, \sigma) = \sum_m m \sigma^{m - 1} \cdot p(m)`; it stands for
+$`u (t_0 + \sigma)`. For nodes $`c` and a step $`h`, a collocation polynomial for $`y' = f(t, y)`
+satisfies $`u (t_0) = y_0` and $`u'(t_0 + c_i h) = f(t_0 + c_i h, u(t_0 + c_i h))` for every stage
+$`i`.
 
-For a tableau satisfying `C(s)`, the slopes `kⱼ = u' (t₀ + cⱼ h)` of every such polynomial solve
-the stage equations, since `u (t₀ + c i h) - y₀ = h ∑ⱼ A i j kⱼ` is the quadrature of `u'` by the
-row `A i`; with `B(s)`, `u (t₀ + h) = y₀ + h ∑ⱼ bⱼ kⱼ` is the Runge–Kutta step. This holds for
-every `h`. For distinct nodes, the coefficients of `u'` are recovered from its values at the
-nodes `cⱼ h` when `h ≠ 0`. With the unique solvability of the stage equations for `f` Lipschitz in
-the state and `|h|` small, for `0 < |h| < h₀` the collocation polynomial exists and is unique, its
-slopes at the nodes are the stages of the collocation tableau, and its value at `t₀ + h` is the
-Runge–Kutta step. At `h = 0` uniqueness fails for `s ≥ 2`, since the `s` collocation conditions
-coincide.
+For a tableau satisfying $`C(s)`, the slopes $`k_j = u'(t_0 + c_j h)` of every such polynomial solve
+the stage equations, since $`u(t_0 + c_i h) - y_0 = h \sum_j A_{ij} k_j` is the quadrature of $`u'`
+by the row {forward_lean (ns := TauCeti.ButcherTableau.SimplifyingB)}`A i`; with $`B(s)`,
+$`u(t_0 + h) = y_0 + h \sum_j b_j k_j` is the Runge–Kutta step. This holds for every $`h`. For
+distinct nodes, the coefficients of $`u'` are recovered from its values at the nodes $`c_j h` when
+$`h \ne 0`. With the unique solvability of the stage equations for $`f` Lipschitz in the state and
+$`|h|` small, for $`0 < |h| < h_0` the collocation polynomial exists and is unique, its slopes at
+the nodes are the stages of the collocation tableau, and its value at $`t_0 + h` is the Runge–Kutta
+step. At $`h = 0` uniqueness fails for $`s \ge 2`, since the $`s` collocation conditions coincide.
 
 ## Main definitions
 
-* `TauCeti.polyValue p σ` and `TauCeti.polyDeriv p σ`: an `E`-valued polynomial of degree at most
-  `s` and its derivative (`TauCeti.hasDerivAt_polyValue`).
+* {forward}`TauCeti.polyValue` and {forward}`TauCeti.polyDeriv`, applied to coefficients $`p` and
+  a point $`σ`: an $`E`-valued polynomial of degree at most $`s` and its derivative
+  ({forward}`TauCeti.hasDerivAt_polyValue`).
 
 ## Main results
 
-* `TauCeti.smul_sum_smul_polyDeriv_of_sum_mul_pow`: a quadrature rule exact on the monomials of
-  degree `< q` integrates the derivative of a polynomial of degree at most `q` exactly.
-* `TauCeti.ButcherTableau.SimplifyingC.isStage_polyDeriv`: under `C(η)`, the slopes of a
-  collocation polynomial of degree at most `η` at the nodes solve the stage equations.
-* `TauCeti.ButcherTableau.SimplifyingB.polyValue_eq`: under `B(q)`, the value after one step of a
-  polynomial of degree at most `q` is the Runge–Kutta step.
-* `TauCeti.sum_coeff_basis_smul_polyDeriv`: the coefficients of `u'` from its values at distinct
-  nodes.
-* `TauCeti.existsUnique_collocationPolynomial`: for `0 < |h| < h₀`, the collocation polynomial
-  exists and is unique, its slopes are the stages of the collocation tableau, and its value at
-  `t₀ + h` is the Runge–Kutta step.
+* {forward}`TauCeti.smul_sum_smul_polyDeriv_of_sum_mul_pow`: a quadrature rule exact on the
+  monomials of degree $`< q` integrates the derivative of a polynomial of degree at most $`q`
+  exactly.
+* {forward}`TauCeti.ButcherTableau.SimplifyingC.isStage_polyDeriv`: under $`C(\eta)`, the slopes of
+  a collocation polynomial of degree at most $`\eta` at the nodes solve the stage equations.
+* {forward}`TauCeti.ButcherTableau.SimplifyingB.polyValue_eq`: under $`B(q)`, the value after one
+  step of a polynomial of degree at most $`q` is the Runge–Kutta step.
+* {forward}`TauCeti.sum_coeff_basis_smul_polyDeriv`: the coefficients of $`u'` from its values at
+  distinct nodes.
+* {forward}`TauCeti.existsUnique_collocationPolynomial`: for $`0 < |h| < h_0`, the collocation
+  polynomial exists and is unique, its slopes are the stages of the collocation tableau, and its
+  value at $`t_0 + h` is the Runge–Kutta step.
 
 ## References
 
@@ -67,43 +74,45 @@ section Polynomial
 
 variable {E : Type*} [AddCommMonoid E] [Module ℝ E]
 
-/-- The `E`-valued polynomial `σ ↦ ∑ₘ σ ^ m • p m` of degree at most `s` with coefficients
-`p : Fin (s + 1) → E`. -/
+/-- The {lean}`E`-valued polynomial $`\sigma \mapsto \sum_m \sigma^m \cdot p(m)` of degree at most
+{lean}`s` with coefficients {lean}`p : Fin (s + 1) → E`. -/
 noncomputable def polyValue (p : Fin (s + 1) → E) (σ : ℝ) : E :=
   ∑ m : Fin (s + 1), σ ^ (m : ℕ) • p m
 
-/-- The defining formula of `polyValue`. -/
+/-- The defining formula of {name}`polyValue`. -/
 theorem polyValue_def (p : Fin (s + 1) → E) (σ : ℝ) :
     polyValue p σ = ∑ m : Fin (s + 1), σ ^ (m : ℕ) • p m :=
   (rfl)
 
-/-- The derivative `σ ↦ ∑ₘ m σ ^ (m - 1) • p m` of the polynomial `polyValue p`. -/
+/-- The derivative $`\sigma \mapsto \sum_m m \sigma^{m - 1} \cdot p(m)` of the polynomial
+{lean}`polyValue p`. -/
 noncomputable def polyDeriv (p : Fin (s + 1) → E) (σ : ℝ) : E :=
   ∑ m : Fin (s + 1), ((m : ℕ) * σ ^ ((m : ℕ) - 1)) • p m
 
-/-- The defining formula of `polyDeriv`. -/
+/-- The defining formula of {name}`polyDeriv`. -/
 theorem polyDeriv_def (p : Fin (s + 1) → E) (σ : ℝ) :
     polyDeriv p σ = ∑ m : Fin (s + 1), ((m : ℕ) * σ ^ ((m : ℕ) - 1)) • p m :=
   (rfl)
 
-/-- The polynomial is its constant coefficient plus `∑_{n < s} σ ^ (n + 1) • p (n + 1)`. -/
+/-- The polynomial is its constant coefficient plus $`\sum_{n < s} \sigma^{n + 1} \cdot p (n + 1)`.
+-/
 theorem polyValue_eq_add_sum (p : Fin (s + 1) → E) (σ : ℝ) :
     polyValue p σ = p 0 + ∑ n : Fin s, σ ^ ((n : ℕ) + 1) • p n.succ := by
   simp [polyValue_def, Fin.sum_univ_succ]
 
-/-- The value of the polynomial at `0` is its constant coefficient. -/
+/-- The value of the polynomial at $`0` is its constant coefficient. -/
 @[simp]
 theorem polyValue_zero (p : Fin (s + 1) → E) : polyValue p 0 = p 0 := by
   simp [polyValue_eq_add_sum]
 
-/-- The derivative is `∑_{n < s} (n + 1) σ ^ n • p (n + 1)`. -/
+/-- The derivative is $`\sum_{n < s} (n + 1) \sigma^n \cdot p (n + 1)`. -/
 theorem polyDeriv_eq_sum (p : Fin (s + 1) → E) (σ : ℝ) :
     polyDeriv p σ = ∑ n : Fin s, (((n : ℕ) + 1 : ℝ) * σ ^ (n : ℕ)) • p n.succ := by
   simp [polyDeriv_def, Fin.sum_univ_succ]
 
 end Polynomial
 
-/-- `polyDeriv p` is the derivative of `polyValue p`. -/
+/-- {lean}`polyDeriv p` is the derivative of {lean}`polyValue p`. -/
 theorem hasDerivAt_polyValue {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (p : Fin (s + 1) → E) (σ : ℝ) : HasDerivAt (polyValue p) (polyDeriv p σ) σ := by
   have h := HasDerivAt.sum (u := (Finset.univ : Finset (Fin (s + 1)))) fun m _ ↦
@@ -115,10 +124,11 @@ theorem hasDerivAt_polyValue {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 
-/-- **Quadrature of a derivative.** If the weights `w` at the nodes `c` integrate the monomials of
-degree `< q` exactly over `[0, γ]`, `∑ⱼ wⱼ cⱼ ^ n = γ ^ (n + 1) / (n + 1)`, then
-`h ∑ⱼ wⱼ u' (t₀ + cⱼ h) = u (t₀ + γ h) - u (t₀)` for every polynomial `u` of degree at most `q`,
-for any number of nodes. -/
+/-- *Quadrature of a derivative.* If the weights {lean}`w` at the nodes {lean}`c` integrate the
+monomials of degree $`< q` exactly over $`[0, \gamma]`,
+$`\sum_j w_j c_j^n = \gamma^{n + 1} / (n + 1)`, then
+$`h \sum_j w_j u'(t_0 + c_j h) = u(t_0 + \gamma h) - u(t_0)` for every polynomial $`u` of degree at
+most {lean}`q`, for any number of nodes. -/
 theorem smul_sum_smul_polyDeriv_of_sum_mul_pow {q : ℕ} {w c : Fin s → ℝ} {γ : ℝ}
     (hw : ∀ n < q, ∑ j, w j * c j ^ n = γ ^ (n + 1) / (n + 1)) (p : Fin (q + 1) → E) (h : ℝ) :
     h • ∑ j, w j • polyDeriv p (c j * h) = polyValue p (γ * h) - p 0 := by
@@ -140,25 +150,26 @@ namespace ButcherTableau
 
 variable {T : ButcherTableau s}
 
-/-- Under `C(η)`, `h ∑ⱼ A i j u' (t₀ + cⱼ h) = u (t₀ + c i h) - u (t₀)` for every polynomial `u`
-of degree at most `η`. -/
+/-- Under $`C(\eta)`, $`h \sum_j A_{ij} u'(t_0 + c_j h) = u(t_0 + c_i h) - u(t_0)` for every
+polynomial $`u` of degree at most {lean}`η`. -/
 theorem SimplifyingC.smul_sum_A_smul_polyDeriv {η : ℕ} (hC : T.SimplifyingC η)
     (p : Fin (η + 1) → E)
     (h : ℝ) (i : Fin s) :
     h • ∑ j, T.A i j • polyDeriv p (T.c j * h) = polyValue p (T.c i * h) - p 0 :=
   smul_sum_smul_polyDeriv_of_sum_mul_pow (fun n hn ↦ simplifyingC_iff.1 hC n hn i) p h
 
-/-- Under `B(q)`, `h ∑ⱼ bⱼ u' (t₀ + cⱼ h) = u (t₀ + h) - u (t₀)` for every polynomial `u` of
-degree at most `q`. -/
+/-- Under $`B(q)`, $`h \sum_j b_j u'(t_0 + c_j h) = u(t_0 + h) - u(t_0)` for every polynomial $`u`
+of degree at most {lean}`q`. -/
 theorem SimplifyingB.smul_sum_b_smul_polyDeriv {q : ℕ} (hB : T.SimplifyingB q)
     (p : Fin (q + 1) → E) (h : ℝ) :
     h • ∑ j, T.b j • polyDeriv p (T.c j * h) = polyValue p h - p 0 := by
   simpa using smul_sum_smul_polyDeriv_of_sum_mul_pow (γ := 1)
     (fun n hn ↦ by rw [simplifyingB_iff.1 hB n hn, one_pow]) p h
 
-/-- **Collocation gives stages.** Under `C(η)`, the slopes `u' (t₀ + cⱼ h)` of a polynomial `u`
-of degree at most `η` with `u (t₀) = y₀` and `u' (t₀ + c i h) = f (t₀ + c i h, u (t₀ + c i h))`
-for every `i` solve the stage equations, for every step `h`. -/
+/-- *Collocation gives stages.* Under $`C(\eta)`, the slopes $`u'(t_0 + c_j h)` of a polynomial $`u`
+of degree at most {lean}`η` with $`u (t_0) = y_0` and
+$`u'(t_0 + c_i h) = f(t_0 + c_i h, u(t_0 + c_i h))` for every {lean}`i` solve the stage equations,
+for every step {lean}`h`. -/
 theorem SimplifyingC.isStage_polyDeriv {η : ℕ} (hC : T.SimplifyingC η) {f : ℝ → E → E}
     {t₀ : ℝ} {y₀ : E} {h : ℝ} {p : Fin (η + 1) → E} (h0 : polyValue p 0 = y₀)
     (hcol : ∀ i, polyDeriv p (T.c i * h) = f (t₀ + T.c i * h) (polyValue p (T.c i * h))) :
@@ -167,8 +178,9 @@ theorem SimplifyingC.isStage_polyDeriv {η : ℕ} (hC : T.SimplifyingC η) {f : 
   rw [hC.smul_sum_A_smul_polyDeriv, ← h0, polyValue_zero, add_sub_cancel]
   exact hcol i
 
-/-- **Collocation gives the step.** Under `B(q)`, a polynomial `u` of degree at most `q` with
-`u (t₀) = y₀` satisfies `u (t₀ + h) = y₀ + h ∑ⱼ bⱼ u' (t₀ + cⱼ h)`, for every step `h`. -/
+/-- *Collocation gives the step.* Under $`B(q)`, a polynomial $`u` of degree at most {lean}`q` with
+$`u (t_0) = y_0` satisfies $`u(t_0 + h) = y_0 + h \sum_j b_j u'(t_0 + c_j h)`, for every step
+{lean}`h`. -/
 theorem SimplifyingB.polyValue_eq {q : ℕ} (hB : T.SimplifyingB q) {y₀ : E} {h : ℝ}
     {p : Fin (q + 1) → E}
     (h0 : polyValue p 0 = y₀) :
@@ -179,9 +191,10 @@ end ButcherTableau
 
 variable {c : Fin s → ℝ}
 
-/-- For distinct nodes `c` and the Lagrange basis `ℓⱼ` of the nodes, the coefficients of the
-derivative of a polynomial of degree at most `s` are recovered from its values at the points
-`cⱼ h`: `∑ⱼ (ℓⱼ).coeff n • u' (cⱼ h) = (n + 1) hⁿ • p (n + 1)`. -/
+/-- For distinct nodes {lean}`c` and the Lagrange basis $`\mathcal{l}_j` of the nodes, the
+coefficients of the derivative of a polynomial of degree at most {lean}`s` are recovered from its
+values at the points $`c_j h`:
+$`\sum_j \operatorname{coeff}(\ell_j, n) \cdot u'(c_j h) = (n + 1) h^n \cdot p(n + 1)`. -/
 theorem sum_coeff_basis_smul_polyDeriv (hc : Injective c) (p : Fin (s + 1) → E) (h : ℝ)
     (n : Fin s) :
     ∑ j, (Lagrange.basis univ c j).coeff n • polyDeriv p (c j * h) =
@@ -202,9 +215,10 @@ theorem sum_coeff_basis_smul_polyDeriv (hc : Injective c) (p : Fin (s + 1) → E
   rw [Finset.sum_comm]
   simp [← Finset.sum_smul, key]
 
-/-- The interpolating polynomial of the slopes: for distinct nodes and `h ≠ 0`, the polynomial
-with constant coefficient `y₀` and `p (n + 1) = ((n + 1) hⁿ)⁻¹ ∑ⱼ (ℓⱼ).coeff n • kⱼ` has slope
-`kᵢ` at `c i h`. -/
+/-- The interpolating polynomial of the slopes: for distinct nodes and $`h \ne 0`, the polynomial
+with constant coefficient {lean}`y₀` and
+$`p(n + 1) = ((n + 1) h^n)^{-1} \sum_j \operatorname{coeff}(\ell_j, n) \cdot k_j` has slope $`k_i`
+at {forward_lean (ns := TauCeti.ButcherTableau.SimplifyingB)}`c i h`. -/
 private theorem polyDeriv_cons (hc : Injective c) {h : ℝ} (hh : h ≠ 0) (y₀ : E)
     (k : Fin s → E) (i : Fin s) :
     polyDeriv (Fin.cons y₀ fun n : Fin s ↦ ((((n : ℕ) + 1 : ℝ) * h ^ (n : ℕ))⁻¹ •
@@ -226,14 +240,15 @@ private theorem polyDeriv_cons (hc : Injective c) {h : ℝ} (hh : h ≠ 0) (y₀
   rw [Finset.sum_comm]
   simp [← Finset.sum_smul, heval]
 
-/-- **The collocation polynomial.** Let `E` be complete, the nodes `c` distinct and `f`
-`L`-Lipschitz in the state for every time (no continuity in time is needed). There is `h₀ > 0`
-such that for `0 < |h| < h₀` the collocation polynomial `u (t₀ + σ) = polyValue p σ`, with
-`u (t₀) = y₀` and `u' (t₀ + c i h) = f (t₀ + c i h, u (t₀ + c i h))` for every `i`, exists and is
-unique, the slopes `u' (t₀ + cⱼ h)` of a collocation polynomial solve the stage equations of the
-collocation tableau, and `u (t₀ + h)` is its Runge–Kutta step. Those two conclusions hold for
-every step `h` (`TauCeti.ButcherTableau.SimplifyingC.isStage_polyDeriv`,
-`TauCeti.ButcherTableau.SimplifyingB.polyValue_eq`). -/
+/-- *The collocation polynomial.* Let {lean}`E` be complete, the nodes {lean}`c` distinct and
+{lean}`f` {lean}`L`-Lipschitz in the state for every time (no continuity in time is needed). There
+is $`h_0 > 0` such that for $`0 < |h| < h_0` the collocation polynomial
+$`u(t_0 + \sigma) = \operatorname{polyValue}(p, \sigma)`, with $`u (t_0) = y_0` and
+$`u'(t_0 + c_i h) = f(t_0 + c_i h, u(t_0 + c_i h))` for every $`i`, exists and is unique, the slopes
+$`u'(t_0 + c_j h)` of a collocation polynomial solve the stage equations of the collocation tableau,
+and $`u (t_0 + h)` is its Runge–Kutta step. Those two conclusions hold for every step $`h`
+({name}`TauCeti.ButcherTableau.SimplifyingC.isStage_polyDeriv`,
+{name}`TauCeti.ButcherTableau.SimplifyingB.polyValue_eq`). -/
 theorem existsUnique_collocationPolynomial {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] (hc : Injective c) {f : ℝ → E → E} {L : NNReal}
     (hL : ∀ t, LipschitzWith L (f t)) (t₀ : ℝ) (y₀ : E) :

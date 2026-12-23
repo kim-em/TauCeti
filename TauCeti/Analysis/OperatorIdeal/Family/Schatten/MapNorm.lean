@@ -10,44 +10,52 @@ import TauCeti.Analysis.InnerProductSpace.RankOne
 import TauCeti.Analysis.OperatorIdeal.Family.Schatten.Density
 import TauCeti.Analysis.OperatorIdeal.Family.Schatten.Projection
 import TauCeti.Analysis.RCLike.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `S_p` norm of a linear map on Hilbert–Schmidt operators
+# The $`S_p` norm of a linear map on Hilbert–Schmidt operators
 
-For a linear map `T : S₂(E, F) → S₂(E', F')` between Hilbert–Schmidt classes and an exponent
-`1 ≤ p ≤ ∞`, the **`S_p` norm** of `T` is
+For a linear map $`T : S_2(E, F) \to S_2(E', F')` between Hilbert–Schmidt classes and an exponent
+$`1 \le p \le \infty`, the *$`S_p` norm* of $`T` is
 
-`‖T‖_p = sup { ‖T A‖_p : A ∈ S₂(E, F), ‖A‖_p ≤ 1 } ∈ [0, ∞]`
+$`\|T\|_p = \sup \{ \|T A\|_p : A \in S_2(E, F), \|A\|_p \le 1 \} \in [0, \infty]`
 
-(`TauCeti.schattenMapNorm`), where `‖·‖_p` is the extended Schatten gauge. It measures `T` on
-`S₂ ∩ S_p` with the `S_p` norm on both sides. It may be infinite, and when `p < 2` it may vanish
-for a nonzero `T`: a linear map that is zero on `S_p` and not on `S₂` has `‖T‖_p = 0`.
+({forward}`TauCeti.schattenMapNorm`), where $`\|\cdot\|_p` is the extended Schatten gauge. It
+measures $`T` on $`S_2 \cap S_p` with the $`S_p` norm on both sides. It may be infinite, and when
+$`p < 2` it may vanish for a nonzero $`T`: a linear map that is zero on $`S_p` and not on $`S_2` has
+$`\|T\|_p = 0`.
 
-* `‖T A‖_p ≤ ‖T‖_p ‖A‖_p` for `A` of finite `p`-gauge
-  (`TauCeti.schattenGauge_apply_le_schattenMapNorm_mul`).
-* `‖·‖_p` is a seminorm with values in `[0, ∞]` (`TauCeti.schattenMapNorm_add_le`,
-  `TauCeti.schattenMapNorm_smul`, `TauCeti.schattenMapNorm_zero`).
-* Composition: `‖S ∘ T‖_p ≤ ‖S‖_p ‖T‖_p`, read in `[0, ∞]` with `0 · ∞ = 0`, unless `‖S‖_p = 0`
-  and `‖T‖_p = ∞` (`TauCeti.schattenMapNorm_comp_le`). A bounded operator on `S₂` of norm
-  `0` vanishes on the dense finite-rank operators, so it is `0`
-  (`TauCeti.eq_zero_of_schattenMapNorm_eq_zero`), and the bound holds with no exception when `S`
-  is bounded on `S₂` (`TauCeti.schattenMapNorm_coe_comp_le`).
-* For bounded `V : F → F'` and `W : E' → E`, the two-sided multiplication `A ↦ V A W`
-  (`TauCeti.SchattenClass.compCompₗ`) has `‖·‖_p ≤ ‖V‖ ‖W‖`
-  (`TauCeti.schattenMapNorm_compCompₗ_le`); for isometries `U : F → F'` and `U' : E → E'`, the
-  map `A ↦ U A U'†` has `‖·‖_p ≤ 1` (`TauCeti.schattenMapNorm_compCompₗ_adjoint_le`).
-* A map fixing a nonzero operator of finite `p`-gauge has `‖T‖_p ≥ 1`
-  (`TauCeti.one_le_schattenMapNorm_of_apply_eq_self`); so the identity of `S₂(E, F)` for
-  nonzero `E` and `F` has `‖id‖_p = 1` (`TauCeti.schattenMapNorm_id`), while on the zero space
-  every map has `‖·‖_p = 0` (`TauCeti.schattenMapNorm_of_subsingleton`).
-* At `p = 2` the `S_p` norm of a bounded operator on `S₂` is its operator norm
-  (`TauCeti.schattenMapNorm_two`).
-* For `T` bounded on `S₂` the supremum may be taken over finite-rank operators only
-  (`ContinuousLinearMap.schattenMapNorm_eq_iSup_finiteRange`). Boundedness matters: a
-  discontinuous linear map on `S₂` can vanish on every finite-rank operator and have `‖T‖_p ≠ 0`.
+* $`\|T A\|_p \le \|T\|_p \|A\|_p` for $`A` of finite $`p`-gauge
+  ({forward}`TauCeti.schattenGauge_apply_le_schattenMapNorm_mul`).
+* $`\|\cdot\|_p` is a seminorm with values in $`[0, \infty]`
+  ({forward}`TauCeti.schattenMapNorm_add_le`, {forward}`TauCeti.schattenMapNorm_smul`,
+  {forward}`TauCeti.schattenMapNorm_zero`).
+* Composition: $`\|S \circ T\|_p \le \|S\|_p \|T\|_p`, read in $`[0, \infty]` with
+  $`0 \cdot \infty = 0`, unless $`\|S\|_p = 0` and $`\|T\|_p = \infty`
+  ({forward}`TauCeti.schattenMapNorm_comp_le`). A bounded operator on $`S_2` of norm $`0` vanishes
+  on the dense finite-rank operators, so it is $`0`
+  ({forward}`TauCeti.eq_zero_of_schattenMapNorm_eq_zero`), and the bound holds with no exception
+  when $`S` is bounded on $`S_2` ({forward}`TauCeti.schattenMapNorm_coe_comp_le`).
+* For bounded $`V : F \to F'` and $`W : E' \to E`, the two-sided multiplication $`A \mapsto V A W`
+  ({name}`TauCeti.SchattenClass.compCompₗ`) has $`\|\cdot\|_p \le \|V\| \|W\|`
+  ({forward}`TauCeti.schattenMapNorm_compCompₗ_le`); for isometries $`U : F \to F'` and
+  $`U' : E \to E'`, the map $`A \mapsto U A U'^\dagger` has $`\|\cdot\|_p \le 1`
+  ({forward}`TauCeti.schattenMapNorm_compCompₗ_adjoint_le`).
+* A map fixing a nonzero operator of finite $`p`-gauge has $`\|T\|_p \ge 1`
+  ({forward}`TauCeti.one_le_schattenMapNorm_of_apply_eq_self`); so the identity of $`S_2(E, F)` for
+  nonzero $`E` and $`F` has $`\|id\|_p = 1` ({forward}`TauCeti.schattenMapNorm_id`), while on the
+  zero space every map has $`\|\cdot\|_p = 0` ({forward}`TauCeti.schattenMapNorm_of_subsingleton`).
+* At $`p = 2` the $`S_p` norm of a bounded operator on $`S_2` is its operator norm
+  ({forward}`TauCeti.schattenMapNorm_two`).
+* For $`T` bounded on $`S_2` the supremum may be taken over finite-rank operators only
+  ({forward}`ContinuousLinearMap.schattenMapNorm_eq_iSup_finiteRange`). Boundedness matters: a
+  discontinuous linear map on $`S_2` can vanish on every finite-rank operator and have
+  $`\|T\|_p \ne 0`.
 
-The completely bounded norm `‖T‖_{cb,p}` is the supremum of this norm over the amplifications
-`T^{(m)} : S₂(E^m, F^m) → S₂(E'^m, F'^m)`, `[A_{ij}] ↦ [T A_{ij}]`.
+The completely bounded norm $`\|T\|_{cb,p}` is the supremum of this norm over the amplifications
+$`T^{(m)} : S_2(E^m, F^m) \to S_2(E'^m, F'^m)`, $`[A_{ij}] \mapsto [T A_{ij}]`.
 
 ## References
 
@@ -73,8 +81,8 @@ variable {𝕜 : Type*} [RCLike 𝕜] (p : ℝ≥0∞) [Fact (1 ≤ p)]
   [NormedAddCommGroup E''] [InnerProductSpace 𝕜 E''] [CompleteSpace E'']
   [NormedAddCommGroup F''] [InnerProductSpace 𝕜 F''] [CompleteSpace F'']
 
-/-- The **`S_p` norm** `‖T‖_p ∈ [0, ∞]` of a linear map `T : S₂(E, F) → S₂(E', F')`: the
-supremum of `‖T A‖_p` over Hilbert–Schmidt operators `A` with `‖A‖_p ≤ 1`. -/
+/-- The *$`S_p` norm* $`\|T\|_p \in [0, \infty]` of a linear map $`T : S_2(E, F) \to S_2(E', F')`:
+the supremum of $`\|T A\|_p` over Hilbert–Schmidt operators $`A` with $`\|A\|_p \le 1`. -/
 def schattenMapNorm (T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F') : ℝ≥0∞ :=
   ⨆ (A : SchattenClass 𝕜 2 E F) (_ : schattenGauge p A.toContinuousLinearMap ≤ 1),
     schattenGauge p (T A).toContinuousLinearMap
@@ -100,7 +108,8 @@ theorem schattenMapNorm_le {T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenCl
     schattenMapNorm p T ≤ c :=
   iSup₂_le h
 
-/-- An element of `S₂` of finite nonzero `p`-gauge `a` has a rescaling `a⁻¹ A` of `p`-gauge `1`. -/
+/-- An element of $`S_2` of finite nonzero {lean}`p`-gauge $`a` has a rescaling $`a^{-1} A` of
+{lean}`p`-gauge $`1`. -/
 private theorem schattenGauge_smul_inv_toReal {A : SchattenClass 𝕜 2 E F}
     (h₀ : schattenGauge p A.toContinuousLinearMap ≠ 0)
     (hA : schattenGauge p A.toContinuousLinearMap ≠ ∞) :
@@ -110,7 +119,8 @@ private theorem schattenGauge_smul_inv_toReal {A : SchattenClass 𝕜 2 E F}
   rw [OperatorGauge.Carrier.toContinuousLinearMap_smul, schattenGauge_smul, ← RCLike.ofReal_inv,
     RCLike.eNorm_ofReal_inv_toReal h₀, ENNReal.inv_mul_cancel h₀ hA]
 
-/-- **The defining bound.** `‖T A‖_p ≤ ‖T‖_p ‖A‖_p` for `A` of finite `p`-gauge. -/
+/-- *The defining bound.* $`\|T A\|_p \le \|T\|_p \|A\|_p` for {lean}`A` of finite {lean}`p`-gauge.
+-/
 theorem schattenGauge_apply_le_schattenMapNorm_mul
     (T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F')
     {A : SchattenClass 𝕜 2 E F} (hA : schattenGauge p A.toContinuousLinearMap ≠ ∞) :
@@ -137,7 +147,7 @@ theorem schattenMapNorm_zero :
   nonpos_iff_eq_zero.1 <| schattenMapNorm_le fun A _ ↦ by
     simp [OperatorGauge.Carrier.toContinuousLinearMap_zero, schattenGauge_eq_zero_iff]
 
-/-- `‖S + T‖_p ≤ ‖S‖_p + ‖T‖_p`. -/
+/-- $`\|S + T\|_p \le \|S\|_p + \|T\|_p`. -/
 theorem schattenMapNorm_add_le (S T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F') :
     schattenMapNorm p (S + T) ≤ schattenMapNorm p S + schattenMapNorm p T :=
   schattenMapNorm_le fun A hA ↦ by
@@ -145,27 +155,27 @@ theorem schattenMapNorm_add_le (S T : SchattenClass 𝕜 2 E F →ₗ[𝕜] Scha
     exact (schattenGauge_add_le p _ _).trans (add_le_add
       (schattenGauge_apply_le_schattenMapNorm S hA) (schattenGauge_apply_le_schattenMapNorm T hA))
 
-/-- A sum of maps of finite `S_p` norm has finite `S_p` norm. -/
+/-- A sum of maps of finite $`S_p` norm has finite $`S_p` norm. -/
 theorem schattenMapNorm_add_ne_top {S T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F'}
     (hS : schattenMapNorm p S ≠ ∞) (hT : schattenMapNorm p T ≠ ∞) :
     schattenMapNorm p (S + T) ≠ ∞ :=
   ne_top_of_le_ne_top (ENNReal.add_ne_top.2 ⟨hS, hT⟩) (schattenMapNorm_add_le S T)
 
-/-- `‖c T‖_p = |c| ‖T‖_p`. -/
+/-- $`\|c T\|_p = |c| \|T\|_p`. -/
 theorem schattenMapNorm_smul (c : 𝕜) (T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F') :
     schattenMapNorm p (c • T) = ‖c‖ₑ * schattenMapNorm p T := by
   simp only [schattenMapNorm, LinearMap.smul_apply,
     OperatorGauge.Carrier.toContinuousLinearMap_smul, schattenGauge_smul, ENNReal.mul_iSup]
 
-/-- A scalar multiple of a map of finite `S_p` norm has finite `S_p` norm. -/
+/-- A scalar multiple of a map of finite $`S_p` norm has finite $`S_p` norm. -/
 theorem schattenMapNorm_smul_ne_top (c : 𝕜)
     {T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F'} (hT : schattenMapNorm p T ≠ ∞) :
     schattenMapNorm p (c • T) ≠ ∞ := by
   rw [schattenMapNorm_smul]
   exact ENNReal.mul_ne_top eNorm_ne_top hT
 
-/-- **Composition.** `‖S ∘ T‖_p ≤ ‖S‖_p ‖T‖_p` in `[0, ∞]`, unless `‖S‖_p = 0` and
-`‖T‖_p = ∞`. -/
+/-- *Composition.* $`\|S \circ T\|_p \le \|S\|_p \|T\|_p` in $`[0, \infty]`, unless $`\|S\|_p = 0`
+and $`\|T\|_p = \infty`. -/
 theorem schattenMapNorm_comp_le (S : SchattenClass 𝕜 2 E' F' →ₗ[𝕜] SchattenClass 𝕜 2 E'' F'')
     (T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F')
     (h : schattenMapNorm p S ≠ 0 ∨ schattenMapNorm p T ≠ ∞) :
@@ -179,14 +189,14 @@ theorem schattenMapNorm_comp_le (S : SchattenClass 𝕜 2 E' F' →ₗ[𝕜] Sch
     exact le_top
   · exact (schattenGauge_apply_le_schattenMapNorm_mul S hfin).trans (by gcongr)
 
-/-- A composite of maps of finite `S_p` norm has finite `S_p` norm. -/
+/-- A composite of maps of finite $`S_p` norm has finite $`S_p` norm. -/
 theorem schattenMapNorm_comp_ne_top {S : SchattenClass 𝕜 2 E' F' →ₗ[𝕜] SchattenClass 𝕜 2 E'' F''}
     {T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F'} (hS : schattenMapNorm p S ≠ ∞)
     (hT : schattenMapNorm p T ≠ ∞) : schattenMapNorm p (S ∘ₗ T) ≠ ∞ :=
   ne_top_of_le_ne_top (ENNReal.mul_ne_top hS hT) (schattenMapNorm_comp_le S T (.inr hT))
 
-/-- **Lower bound from a fixed vector.** If `T A = A` for some nonzero `A` of finite `p`-gauge,
-then `1 ≤ ‖T‖_p`. -/
+/-- *Lower bound from a fixed vector.* If {lean}`T A = A` for some nonzero {lean}`A` of finite
+{lean}`p`-gauge, then $`1 \le \|T\|_p`. -/
 theorem one_le_schattenMapNorm_of_apply_eq_self
     {T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E F} {A : SchattenClass 𝕜 2 E F}
     (hTA : T A = A) (hA₀ : A ≠ 0) (hA : schattenGauge p A.toContinuousLinearMap ≠ ∞) :
@@ -198,23 +208,23 @@ theorem one_le_schattenMapNorm_of_apply_eq_self
   calc (1 : ℝ≥0∞) = schattenGauge p (T B).toContinuousLinearMap := by rw [hTB, h1]
     _ ≤ _ := schattenGauge_apply_le_schattenMapNorm T h1.le
 
-/-- The identity has `‖id‖_p ≤ 1`. -/
+/-- The identity has $`\|id\|_p \le 1`. -/
 theorem schattenMapNorm_id_le :
     schattenMapNorm p (LinearMap.id : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E F) ≤ 1 :=
   schattenMapNorm_le fun _ hA ↦ hA
 
-/-- The identity has finite `S_p` norm. -/
+/-- The identity has finite $`S_p` norm. -/
 theorem schattenMapNorm_id_ne_top :
     schattenMapNorm p (LinearMap.id : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E F) ≠ ∞ :=
   ne_top_of_le_ne_top ENNReal.one_ne_top schattenMapNorm_id_le
 
-/-- On the zero space every map has `‖T‖_p = 0`. -/
+/-- On the zero space every map has $`\|T\|_p = 0`. -/
 theorem schattenMapNorm_of_subsingleton [Subsingleton (SchattenClass 𝕜 2 E F)]
     (T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F') :
     schattenMapNorm p T = 0 := by
   rw [Subsingleton.elim T 0, schattenMapNorm_zero]
 
-/-- **Two-sided multiplication.** `A ↦ V A W` has `‖·‖_p ≤ ‖V‖ ‖W‖`. -/
+/-- *Two-sided multiplication.* $`A \mapsto V A W` has $`\|\cdot\|_p \le \|V\| \|W\|`. -/
 theorem schattenMapNorm_compCompₗ_le (V : F →L[𝕜] F') (W : E' →L[𝕜] E) :
     schattenMapNorm p (SchattenClass.compCompₗ V W) ≤ ‖V‖ₑ * ‖W‖ₑ :=
   schattenMapNorm_le fun A hA ↦ by
@@ -225,13 +235,13 @@ theorem schattenMapNorm_compCompₗ_le (V : F →L[𝕜] F') (W : E' →L[𝕜] 
       _ ≤ ‖V‖ₑ * 1 * ‖W‖ₑ := by gcongr
       _ = _ := by rw [mul_one]
 
-/-- Two-sided multiplication by bounded operators has finite `S_p` norm. -/
+/-- Two-sided multiplication by bounded operators has finite $`S_p` norm. -/
 theorem _root_.ContinuousLinearMap.schattenMapNorm_compCompₗ_ne_top (V : F →L[𝕜] F')
     (W : E' →L[𝕜] E) : schattenMapNorm p (SchattenClass.compCompₗ V W) ≠ ∞ :=
   ne_top_of_le_ne_top (ENNReal.mul_ne_top eNorm_ne_top eNorm_ne_top)
     (schattenMapNorm_compCompₗ_le V W)
 
-/-- An isometric conjugation `A ↦ U A U'†` has `‖·‖_p ≤ 1`. -/
+/-- An isometric conjugation $`A \mapsto U A U'^\dagger` has $`\|\cdot\|_p \le 1`. -/
 theorem schattenMapNorm_compCompₗ_adjoint_le (U : F →ₗᵢ[𝕜] F') (U' : E →ₗᵢ[𝕜] E') :
     schattenMapNorm p (SchattenClass.compCompₗ U.toContinuousLinearMap
       (U'.toContinuousLinearMap†) : SchattenClass 𝕜 2 E F →ₗ[𝕜] _) ≤ 1 :=
@@ -240,7 +250,7 @@ theorem schattenMapNorm_compCompₗ_adjoint_le (U : F →ₗᵢ[𝕜] F') (U' : 
       schattenGauge_linearIsometry_comp_comp_adjoint]
     exact hA
 
-/-- **The identity of a nonzero `S₂`** has `‖id‖_p = 1`. -/
+/-- *The identity of a nonzero $`S_2`* has $`\|id\|_p = 1`. -/
 @[simp]
 theorem schattenMapNorm_id [Nontrivial E] [Nontrivial F] :
     schattenMapNorm p (LinearMap.id : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E F) = 1 := by
@@ -256,7 +266,7 @@ theorem schattenMapNorm_id [Nontrivial E] [Nontrivial F] :
     (fun h ↦ by simpa [A, he, hf] using congrArg OperatorGauge.Carrier.toContinuousLinearMap h)
     (hfin p).ne
 
-/-- **The Hilbert–Schmidt endpoint.** At `p = 2` the `S_p` norm of a bounded operator on `S₂` is
+/-- *The Hilbert–Schmidt endpoint.* At $`p = 2` the $`S_p` norm of a bounded operator on $`S_2` is
 its operator norm. -/
 @[simp]
 theorem schattenMapNorm_two (T : SchattenClass 𝕜 2 E F →L[𝕜] SchattenClass 𝕜 2 E' F') :
@@ -269,8 +279,8 @@ theorem schattenMapNorm_two (T : SchattenClass 𝕜 2 E F →L[𝕜] SchattenCla
       (by rw [← SchattenClass.enorm_eq_schattenGauge]; exact eNorm_ne_top)
     rwa [← SchattenClass.enorm_eq_schattenGauge, ← SchattenClass.enorm_eq_schattenGauge] at h
 
-/-- **A bounded map of norm zero is zero.** If `T` is bounded on `S₂` and `‖T‖_p = 0`, then
-`T = 0`: it vanishes on the finite-rank operators, which are dense in `S₂`. -/
+/-- *A bounded map of norm zero is zero.* If {lean}`T` is bounded on $`S_2` and $`\|T\|_p = 0`, then
+$`T = 0`: it vanishes on the finite-rank operators, which are dense in $`S_2`. -/
 theorem eq_zero_of_schattenMapNorm_eq_zero
     {T : SchattenClass 𝕜 2 E F →L[𝕜] SchattenClass 𝕜 2 E' F'}
     (hT : schattenMapNorm p (T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F') = 0) :
@@ -283,8 +293,8 @@ theorem eq_zero_of_schattenMapNorm_eq_zero
   rw [hT, zero_mul, nonpos_iff_eq_zero, schattenGauge_eq_zero_iff] at h
   exact OperatorGauge.Carrier.toContinuousLinearMap_injective h
 
-/-- **Bounding the norm on finite-rank operators.** If `T` is bounded on `S₂` and `‖T A‖_p ≤ c` for
-every finite-rank `A` with `‖A‖_p ≤ 1`, then `‖T‖_p ≤ c`. -/
+/-- *Bounding the norm on finite-rank operators.* If {lean}`T` is bounded on $`S_2` and
+$`\|T A\|_p \le c` for every finite-rank $`A` with $`\|A\|_p \le 1`, then $`\|T\|_p \le c`. -/
 theorem schattenMapNorm_le_of_finiteRange
     {T : SchattenClass 𝕜 2 E F →L[𝕜] SchattenClass 𝕜 2 E' F'} {c : ℝ≥0∞}
     (h : ∀ A : ContinuousLinearMap.finiteRange 𝕜 E F, schattenGauge p A.val ≤ 1 →
@@ -307,8 +317,8 @@ theorem schattenMapNorm_le_of_finiteRange
   rw [eDist_eq_eNorm_sub, SchattenClass.enorm_eq_schattenGauge]
   simpa [B] using hY
 
-/-- **The `S_p` norm is a supremum over finite-rank operators.** If `T` is bounded on `S₂`, then
-`‖T‖_p = sup { ‖T A‖_p : A of finite rank, ‖A‖_p ≤ 1 }`. -/
+/-- *The $`S_p` norm is a supremum over finite-rank operators.* If {lean}`T` is bounded on $`S_2`,
+then $`\|T\|_p = \sup \{ \|T A\|_p : A \text{ of finite rank}, \|A\|_p \le 1 \}`. -/
 theorem _root_.ContinuousLinearMap.schattenMapNorm_eq_iSup_finiteRange
     (T : SchattenClass 𝕜 2 E F →L[𝕜] SchattenClass 𝕜 2 E' F') :
     schattenMapNorm p (T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F') =
@@ -318,8 +328,8 @@ theorem _root_.ContinuousLinearMap.schattenMapNorm_eq_iSup_finiteRange
     (iSup₂_le fun A hA ↦ schattenGauge_apply_le_schattenMapNorm
       (T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F') (by simpa using hA))
 
-/-- **Composition with a bounded map.** If `S` is bounded on `S₂`, then `‖S ∘ T‖_p ≤ ‖S‖_p ‖T‖_p`
-in `[0, ∞]` with no exception. -/
+/-- *Composition with a bounded map.* If {lean}`S` is bounded on $`S_2`, then
+$`\|S \circ T\|_p \le \|S\|_p \|T\|_p` in $`[0, \infty]` with no exception. -/
 theorem schattenMapNorm_coe_comp_le (S : SchattenClass 𝕜 2 E' F' →L[𝕜] SchattenClass 𝕜 2 E'' F'')
     (T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F') :
     schattenMapNorm p ((S : SchattenClass 𝕜 2 E' F' →ₗ[𝕜] SchattenClass 𝕜 2 E'' F'') ∘ₗ T) ≤

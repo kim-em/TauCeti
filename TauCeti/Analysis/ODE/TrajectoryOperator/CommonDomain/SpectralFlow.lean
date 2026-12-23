@@ -15,65 +15,71 @@ import TauCeti.Analysis.Normed.Operator.Spectrum
 import TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.Conjugation
 import TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.Identity
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of the trajectory operator over a common domain and the spectral flow
 
-Let `ι : D →L[ℝ] H` be a compact operator from a Banach space into a Hilbert space, and let `A` be
-a continuous path of `ι`-symmetric operators `D → H` with invertible limits at `±∞`, which differs
-from its limit at `∞` on every bounded interval by operators bounded through `ι`. Over the common
-domain `D`, the operator `D_A u = (ι ∘ u)' + A u` from `L²(ℝ, D) ∩ W^{1,2}(ℝ, H)` to `L²(ℝ, H)`
-(`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`) is then Fredholm
-(`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`). The index formula of Robbin
-and Salamon identifies its index with the spectral flow `TauCeti.domainSpectralFlow ι A a b` of `A`
-over any interval `[a, b]` outside which `A` is invertible. In the convention of the operator
-`d/ds - A`, whose coefficient is `-A`, this is the formula `ind (∂ₛ - A) = -SF(A)` for the
-linearized Floer operator. This file proves, for the paths whose crossings stay in a
-finite-dimensional block, that the index is the spectral flow over `[a, b]` for every `a` far
-enough to the left and every `b` far enough to the right. The general formula, for every
-continuous path, is
-`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_domainSpectralFlow`, in
-`TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.ContinuousPath`.
+Let $`\iota : D \to H`, a continuous $`\mathbb{R}`-linear map, be a compact operator from a Banach
+space into a Hilbert space, and let $`A` be a continuous path of $`\iota`-symmetric operators
+$`D \to H` with invertible limits at $`\pm\infty`, which differs from its limit at $`\infty` on
+every bounded interval by operators bounded through $`\iota`. Over the common domain $`D`, the
+operator $`D_A u = (\iota \circ u)' + A u` from $`L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)` to
+$`L^2(\mathbb{R}, H)` ({name}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`) is then
+Fredholm ({name}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`). The index
+formula of Robbin and Salamon identifies its index with the spectral flow
+$`\operatorname{domainSpectralFlow}(\iota, A, a, b)` of $`A` over any interval $`[a, b]` outside
+which $`A` is invertible. In the convention of the operator $`d/ds - A`, whose coefficient is $`-A`,
+this is the formula $`\operatorname{ind}(\partial_s - A) = -\operatorname{SF}(A)` for the linearized
+Floer operator. This file proves, for the paths whose crossings stay in a finite-dimensional block,
+that the index is the spectral flow over $`[a, b]` for every $`a` far enough to the left and every
+$`b` far enough to the right. The general formula, for every continuous path, is
+{name (scope := "TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.ContinuousPath")}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_domainSpectralFlow`,
+in {module -checked}`TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.ContinuousPath`.
 
-* **Finite-dimensional paths.** For a continuous path of symmetric operators on a
-  finite-dimensional real inner product space `E` with invertible limits, the index of `D_A` over
-  the common domain `E` is the spectral flow `TauCeti.domainSpectralFlow 1 A a b` for all `a` far
-  enough to the left and `b` far enough to the right
-  (`eventually_index_familyDomainTrajectoryOperator_one_eq_domainSpectralFlow` in the namespace
-  `TauCeti.WeakDerivStep`).
-  This combines the index formula for bounded paths in finite dimensions,
-  `TauCeti.WeakDerivStep.eventually_index_trajectoryOperator_eq_spectralFlow`, with the comparison
-  `TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_one` of the two indices and the
-  comparison `TauCeti.domainSpectralFlow_one` of the two spectral flows.
-* **Splitting off an invertible block.** Let `A₁` be such a finite-dimensional path, and let `A₂`
-  be a continuous path of `ι`-symmetric operators `D → H` which is invertible at every time, with
-  invertible limits, and which differs from its limit at `∞` on every bounded interval by operators
-  bounded through `ι`. Over the common domain `E ⊕ D` embedded by `1 ⊕ ι`, the index of
-  `D_{A₁ ⊕ A₂}` is the spectral flow of `A₁ ⊕ A₂` from `a` to `b` for all `a` far enough to the
-  left and `b` far enough to the right
-  (`eventually_index_familyDomainTrajectoryOperator_withLpProdMap_eq_domainSpectralFlow`
-  in the namespace `TauCeti.WeakDerivStep`).
-  Both the index and the spectral flow are additive under direct sums
-  (`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_withLpProdMap`,
-  `TauCeti.domainSpectralFlow_withLpProdMap`), the invertible block contributes to neither
-  (`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_zero_of_forall_isInvertible`,
-  `TauCeti.domainSpectralFlow_eq_zero_of_forall_isInvertible`), and the finite-dimensional block
-  is the previous case.
-* **Changing the trivialization.** If an isomorphism `W : D ≃ D'` and an isometry `U : H ≃ K`
-  intertwine `ι` and `ι' : D' → K`, the formula for a path `A` follows from the formula for the
-  conjugated path `U ∘ A(s) ∘ W⁻¹`
-  (`eventually_index_familyDomainTrajectoryOperator_eq_domainSpectralFlow_of_comp_comp_symm` in
-  the namespace `TauCeti.WeakDerivStep`), since both the index and the spectral flow are unchanged
-  by the conjugation (`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_comp_comp_symm`,
-  `TauCeti.domainSpectralFlow_comp_comp_symm`).
+* *Finite-dimensional paths.* For a continuous path of symmetric operators on a finite-dimensional
+  real inner product space $`E` with invertible limits, the index of $`D_A` over the common domain
+  $`E` is the spectral flow {name}`TauCeti.domainSpectralFlow` of $`1`, $`A`, $`a` and $`b` for all
+  $`a` far enough to the left and $`b` far enough to the right
+  ({forward (full := TauCeti.WeakDerivStep.eventually_index_familyDomainTrajectoryOperator_one_eq_domainSpectralFlow)}`eventually_index_familyDomainTrajectoryOperator_one_eq_domainSpectralFlow`
+  in the namespace {name}`TauCeti.WeakDerivStep`). This combines the index formula for bounded paths
+  in finite dimensions,
+  {name}`TauCeti.WeakDerivStep.eventually_index_trajectoryOperator_eq_spectralFlow`, with the
+  comparison {name}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_one` of the two
+  indices and the comparison {name}`TauCeti.domainSpectralFlow_one` of the two spectral flows.
+* *Splitting off an invertible block.* Let $`A_1` be such a finite-dimensional path, and let $`A_2`
+  be a continuous path of $`\iota`-symmetric operators $`D \to H` which is invertible at every time,
+  with invertible limits, and which differs from its limit at $`\infty` on every bounded interval by
+  operators bounded through $`\iota`. Over the common domain $`E \oplus D` embedded by
+  $`1 \oplus \iota`, the index of $`D_{A_1 \oplus A_2}` is the spectral flow of $`A_1 \oplus A_2`
+  from $`a` to $`b` for all $`a` far enough to the left and $`b` far enough to the right
+  ({forward (full := TauCeti.WeakDerivStep.eventually_index_familyDomainTrajectoryOperator_withLpProdMap_eq_domainSpectralFlow)}`eventually_index_familyDomainTrajectoryOperator_withLpProdMap_eq_domainSpectralFlow`
+  in the namespace {name}`TauCeti.WeakDerivStep`). Both the index and the spectral flow are additive
+  under direct sums
+  ({name}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_withLpProdMap`,
+  {name}`TauCeti.domainSpectralFlow_withLpProdMap`), the invertible block contributes to neither
+  ({name}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_zero_of_forall_isInvertible`,
+  {name}`TauCeti.domainSpectralFlow_eq_zero_of_forall_isInvertible`), and the finite-dimensional
+  block is the previous case.
+* *Changing the trivialization.* If an isomorphism $`W : D \simeq D'` and an isometry
+  $`U : H \simeq K` intertwine $`\iota` and $`\iota' : D' \to K`, the formula for a path $`A`
+  follows from the formula for the conjugated path $`U \circ A(s) \circ W^{-1}`
+  ({forward (full := TauCeti.WeakDerivStep.eventually_index_familyDomainTrajectoryOperator_eq_domainSpectralFlow_of_comp_comp_symm)}`eventually_index_familyDomainTrajectoryOperator_eq_domainSpectralFlow_of_comp_comp_symm`
+  in the namespace {name}`TauCeti.WeakDerivStep`), since both the index and the spectral flow are
+  unchanged by the conjugation
+  ({name}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_comp_comp_symm`,
+  {name}`TauCeti.domainSpectralFlow_comp_comp_symm`).
 
-The block form is the local normal form of the index formula: near a crossing `B₀`, the kernel of
-`B₀` is finite-dimensional, and splitting it off leaves a block on which the path stays invertible.
+The block form is the local normal form of the index formula: near a crossing $`B_0`, the kernel of
+$`B_0` is finite-dimensional, and splitting it off leaves a block on which the path stays
+invertible.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1--33, §4.
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1--33, §4.
 -/
 
 public section
@@ -92,12 +98,13 @@ section FiniteDimensional
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {A : ℝ → E →L[ℝ] E}
 
-/-- **The index is the spectral flow, on a finite-dimensional common domain.** Let `A` be a
-continuous path of symmetric operators on a finite-dimensional real inner product space `E`, with
-invertible limits at `±∞`. Over the common domain `E` embedded in itself by the identity, for every
-`a` far enough to the left and every `b` far enough to the right, the index of
-`u ↦ (1 ∘ u)' + A u` from `L²(ℝ, E) ∩ W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is the spectral flow
-`TauCeti.domainSpectralFlow 1 A a b`. -/
+/-- *The index is the spectral flow, on a finite-dimensional common domain.* Let {lean}`A` be a
+continuous path of symmetric operators on a finite-dimensional real inner product space {lean}`E`,
+with invertible limits at $`\pm\infty`. Over the common domain {lean}`E` embedded in itself by the
+identity, for every $`a` far enough to the left and every $`b` far enough to the right, the index of
+$`u \mapsto (1 \circ u)' + A u` from $`L^2(\mathbb{R}, E) \cap W^{1,2}(\mathbb{R}, E)` to
+$`L^2(\mathbb{R}, E)` is the spectral flow {name}`TauCeti.domainSpectralFlow` of $`1`, $`A`, $`a`
+and $`b`. -/
 theorem eventually_index_familyDomainTrajectoryOperator_one_eq_domainSpectralFlow
     (hA : Continuous A) (hsym : ∀ s, (A s : E →ₗ[ℝ] E).IsSymmetric) {Bbot Btop : E →L[ℝ] E}
     (hBbot : Bbot.IsInvertible) (hBtop : Btop.IsInvertible) (hbot : Tendsto A atBot (𝓝 Bbot))
@@ -129,16 +136,17 @@ variable {E D H : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [Finit
   [InnerProductSpace ℝ H] [CompleteSpace H] {ι : D →L[ℝ] H} {A₁ : ℝ → E →L[ℝ] E}
   {A₂ : ℝ → D →L[ℝ] H}
 
-/-- **The index is the spectral flow, for paths whose crossings lie in a finite-dimensional
-block.** Let `ι : D → H` be a compact operator from a Banach space into a Hilbert space. Let `A₁` be
-a continuous path of symmetric operators on a finite-dimensional real inner product space `E`, and
-`A₂` a continuous path of `ι`-symmetric operators `D → H` which is invertible at every time. Suppose
-that both have invertible limits at `±∞`, and that `A₂` differs from its limit at `∞` on every
-bounded interval by operators bounded through `ι`, as in
-`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`. Over the common domain `E ⊕ D`
-embedded by `1 ⊕ ι`, for every `a` far enough to the left and every `b` far enough to the right,
-the index of `u ↦ ((1 ⊕ ι) ∘ u)' + (A₁ ⊕ A₂) u` is the spectral flow of `A₁ ⊕ A₂` from `a` to
-`b`. -/
+/-- *The index is the spectral flow, for paths whose crossings lie in a finite-dimensional block.*
+Let $`\iota : D \to H` be a compact operator from a Banach space into a Hilbert space. Let
+{lean}`A₁` be a continuous path of symmetric operators on a finite-dimensional real inner product
+space {lean}`E`, and {lean}`A₂` a continuous path of {lean}`ι`-symmetric operators $`D \to H` which
+is invertible at every time. Suppose that both have invertible limits at $`\pm\infty`, and that
+{lean}`A₂` differs from its limit at $`\infty` on every bounded interval by operators bounded
+through {lean}`ι`, as in {name}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`.
+Over the common domain $`E \oplus D` embedded by $`1 \oplus \iota`, for every $`a` far enough to the
+left and every $`b` far enough to the right, the index of
+$`u \mapsto ((1 \oplus \iota) \circ u)' + (A_1 \oplus A_2) u` is the spectral flow of
+$`A_1 \oplus A_2` from $`a` to $`b`. -/
 theorem eventually_index_familyDomainTrajectoryOperator_withLpProdMap_eq_domainSpectralFlow
     (hι : IsCompactOperator ι) (hA₁ : Continuous A₁) (hA₂ : Continuous A₂)
     (hsym₁ : ∀ s, (A₁ s : E →ₗ[ℝ] E).IsSymmetric)
@@ -206,9 +214,9 @@ variable {D H D' K : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAd
   [NormedAddCommGroup K] [InnerProductSpace ℝ K] [CompleteSpace K] {ι : D →L[ℝ] H}
   {ι' : D' →L[ℝ] K}
 
-/-- **Transport of the index formula along a change of trivialization.** If `W : D ≃ D'` and the
-isometry `U : H ≃ K` intertwine `ι` and `ι'`, and the index formula holds for the conjugated path
-`U ∘ A(s) ∘ W⁻¹`, then it holds for `A`. -/
+/-- *Transport of the index formula along a change of trivialization.* If $`W : D \simeq D'` and the
+isometry $`U : H \simeq K` intertwine {lean}`ι` and {lean}`ι'`, and the index formula holds for the
+conjugated path $`U \circ A(s) \circ W^{-1}`, then it holds for {lean}`A`. -/
 theorem eventually_index_familyDomainTrajectoryOperator_eq_domainSpectralFlow_of_comp_comp_symm
     (W : D ≃L[ℝ] D') (U : H ≃ₗᵢ[ℝ] K)
     (hUV : ι' ∘L (W : D →L[ℝ] D') = (U : H →L[ℝ] K) ∘L ι) {A : ℝ → D →L[ℝ] H}

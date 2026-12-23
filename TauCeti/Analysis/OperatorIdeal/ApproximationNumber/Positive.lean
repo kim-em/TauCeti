@@ -7,48 +7,57 @@ module
 
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.KyFan
 import TauCeti.Analysis.InnerProductSpace.Positive.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ky Fan gauges of positive operators
 
-For a positive operator `T` on a Hilbert space, the Ky Fan gauge
-`Kₖ(T) = a₀(T) + ⋯ + aₖ₋₁(T)` is the supremum of the diagonal sums `∑ᵢ re ⟪vᵢ, T vᵢ⟫` along
-orthonormal families of at most `k` vectors (`ContinuousLinearMap.IsPositive.kyFanGauge_le_iff`).
-This is Ky Fan's maximum principle for positive operators: one orthonormal family does the work of
-the two families in the general principle `ContinuousLinearMap.norm_sum_inner_le_kyFanGauge`.
+For a positive operator $`T` on a Hilbert space, the Ky Fan gauge
+$`K_k(T) = a_0(T) + \cdots + a_{k-1}(T)` is the supremum of the diagonal sums
+$`\sum_i \operatorname{re} \langle v_i, T v_i \rangle` along orthonormal families of at most $`k`
+vectors ({forward}`ContinuousLinearMap.IsPositive.kyFanGauge_le_iff`). This is Ky Fan's maximum
+principle for positive operators: one orthonormal family does the work of the two families in the
+general principle {name}`ContinuousLinearMap.norm_sum_inner_le_kyFanGauge`.
 
-The upper bound is the general principle. For the lower bound, the converse min–max
-localization `TauCeti.HasMinMaxLowerBound.exists_singularValue_le_compression_endomorphism`
-approximates the first `k` approximation numbers of `T` by those of a compression of `T` to a
-finite-dimensional subspace `U`, and the compression is again positive. On `U` the leading
-singular pairs attain the Ky Fan sum as `∑ᵢ ⟪uᵢ, T vᵢ⟫`, and positivity of the quadratic form,
-`2 re ⟪u, T v⟫ ≤ re ⟪u, T u⟫ + re ⟪v, T v⟫`, shows that the diagonal sum along `(vᵢ)` attains it
-too (`LinearMap.IsPositive.exists_orthonormal_sum_re_inner_eq_kyFanSum`).
+The upper bound is the general principle. For the lower bound, the converse min–max localization
+{name}`TauCeti.HasMinMaxLowerBound.exists_singularValue_le_compression_endomorphism` approximates
+the first $`k` approximation numbers of $`T` by those of a compression of $`T` to a
+finite-dimensional subspace $`U`, and the compression is again positive. On $`U` the leading
+singular pairs attain the Ky Fan sum as $`\sum_i \langle u_i, T v_i \rangle`, and positivity of the
+quadratic form,
+$`2 \operatorname{re} \langle u, T v \rangle \le \operatorname{re} \langle u, T u \rangle + \operatorname{re} \langle v, T v \rangle`,
+shows that the diagonal sum along $`(v_i)` attains it too
+({name}`LinearMap.IsPositive.exists_orthonormal_sum_re_inner_eq_kyFanSum`).
 
 The variational description gives the converse of the Ky Fan triangle inequality for positive
-operators, `Kₖ(S) + Kₗ(T) ≤ Kₖ₊ₗ(S + T)`
-(`ContinuousLinearMap.IsPositive.kyFanGauge_add_kyFanGauge_le`): two nearly maximizing families span
-a subspace of dimension at most `k + l`, and the diagonal sums of `S` and `T` along each family
-are at most their traces on that subspace. Combined with `Kₖ(S + T) ≤ Kₖ(S) + Kₖ(T)`, this is the
-estimate making the logarithmic means `Kₙ(T) / log (1 + n)` additive in the limit on positive
-operators, and hence Dixmier traces additive on the positive part of the logarithmic ideal.
+operators, $`K_k(S) + K_l(T) \le K_{k+l}(S + T)`
+({forward}`ContinuousLinearMap.IsPositive.kyFanGauge_add_kyFanGauge_le`): two nearly maximizing
+families span a subspace of dimension at most $`k + l`, and the diagonal sums of $`S` and $`T` along
+each family are at most their traces on that subspace. Combined with
+$`K_k(S + T) \le K_k(S) + K_k(T)`, this is the estimate making the logarithmic means
+$`K_n(T) / \log (1 + n)` additive in the limit on positive operators, and hence Dixmier traces
+additive on the positive part of the logarithmic ideal.
 
 ## Main declarations
 
-* `ContinuousLinearMap.IsPositive.exists_orthonormal_kyFanGauge_le_sum_re_inner_add`: up to any
-  `ε > 0`, some orthonormal family of at most `k` vectors attains `Kₖ(T)` on the diagonal.
-* `ContinuousLinearMap.IsPositive.kyFanGauge_le_iff`: Ky Fan's maximum principle for positive
-  operators.
-* `ContinuousLinearMap.IsPositive.kyFanGauge_add_kyFanGauge_le`: `Kₖ(S) + Kₗ(T) ≤ Kₖ₊ₗ(S + T)`
-  for positive `S` and `T`.
-* `ContinuousLinearMap.IsPositive.kyFanGauge_mono`: `Kₖ(S) ≤ Kₖ(T)` when `0 ≤ S ≤ T`.
+* {forward}`ContinuousLinearMap.IsPositive.exists_orthonormal_kyFanGauge_le_sum_re_inner_add`: up to
+  any $`\varepsilon > 0`, some orthonormal family of at most $`k` vectors attains $`K_k(T)` on the
+  diagonal.
+* {forward}`ContinuousLinearMap.IsPositive.kyFanGauge_le_iff`: Ky Fan's maximum principle for
+  positive operators.
+* {forward}`ContinuousLinearMap.IsPositive.kyFanGauge_add_kyFanGauge_le`:
+  $`K_k(S) + K_l(T) \le K_{k+l}(S + T)` for positive $`S` and $`T`.
+* {forward}`ContinuousLinearMap.IsPositive.kyFanGauge_mono`: $`K_k(S) \le K_k(T)` when
+  $`0 \le S \le T`.
 
 ## References
 
 * K. Fan, *Maximum properties and inequalities for the eigenvalues of completely continuous
-  operators*, Proc. Nat. Acad. Sci. U.S.A. **37** (1951), 760–766.
-* A. Connes, *Noncommutative Geometry*, Academic Press, 1994, Chapter IV, §2.β.
-* B. Simon, *Trace Ideals and Their Applications*, second edition, AMS, 2005, Chapter 1.
+  operators*, Proc. Nat. Acad. Sci. U.S.A. *37* (1951), 760–766.
+* A. Connes, _Noncommutative Geometry_, Academic Press, 1994, Chapter IV, §2.β.
+* B. Simon, _Trace Ideals and Their Applications_, second edition, AMS, 2005, Chapter 1.
 -/
 
 public section
@@ -60,9 +69,11 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpac
 
 namespace ContinuousLinearMap
 
-/-- **Ky Fan's maximum principle for positive operators**, approximate attainment: for a positive
-operator `T` on a Hilbert space and `ε > 0`, some orthonormal family of at most `k` vectors has
-`a₀(T) + ⋯ + aₖ₋₁(T) ≤ ∑ᵢ re ⟪vᵢ, T vᵢ⟫ + ε`. -/
+/-- *Ky Fan's maximum principle for positive operators*, approximate attainment: for a positive
+operator {lean}`T` on a Hilbert space and $`\varepsilon > 0`, some orthonormal family of at most
+{lean}`k` vectors has
+$`a_0(T) + \cdots + a_{k-1}(T) \le \sum_i \operatorname{re} \langle v_i, T v_i \rangle + \varepsilon`.
+-/
 theorem IsPositive.exists_orthonormal_kyFanGauge_le_sum_re_inner_add
     {T : E →L[𝕜] E} (hT : T.IsPositive) (k : ℕ) {ε : ℝ} (hε : 0 < ε) :
     ∃ (m : ℕ) (v : Fin m → E), m ≤ k ∧ Orthonormal 𝕜 v ∧
@@ -93,9 +104,10 @@ theorem IsPositive.exists_orthonormal_kyFanGauge_le_sum_re_inner_add
         rw [mul_div_assoc', div_le_iff₀ (by positivity)]
         nlinarith
 
-/-- **Ky Fan's maximum principle for positive operators.** For a positive operator `T` on a Hilbert
-space, `a₀(T) + ⋯ + aₖ₋₁(T) ≤ c` exactly when `∑ᵢ re ⟪vᵢ, T vᵢ⟫ ≤ c` for every orthonormal family
-`(vᵢ)` of at most `k` vectors. -/
+/-- *Ky Fan's maximum principle for positive operators.* For a positive operator {lean}`T` on a
+Hilbert space, $`a_0(T) + \cdots + a_{k-1}(T) \le c` exactly when
+$`\sum_i \operatorname{re} \langle v_i, T v_i \rangle \le c` for every orthonormal family $`(v_i)`
+of at most {lean}`k` vectors. -/
 theorem IsPositive.kyFanGauge_le_iff {T : E →L[𝕜] E} (hT : T.IsPositive)
     {k : ℕ} {c : ℝ} :
     (T.kyFanGauge k : ℝ) ≤ c ↔ ∀ m ≤ k, ∀ v : Fin m → E, Orthonormal 𝕜 v →
@@ -109,10 +121,10 @@ theorem IsPositive.kyFanGauge_le_iff {T : E →L[𝕜] E} (hT : T.IsPositive)
   · obtain ⟨m, v, hm, hv, hle⟩ := hT.exists_orthonormal_kyFanGauge_le_sum_re_inner_add k hε
     linarith [h m hm v hv]
 
-/-- **Ky Fan superadditivity for positive operators.** For positive operators `S` and `T` on a
-Hilbert space, `Kₖ(S) + Kₗ(T) ≤ Kₖ₊ₗ(S + T)`, where `Kₖ` is the sum of the first `k` approximation
-numbers. Together with the triangle inequality `Kₖ(S + T) ≤ Kₖ(S) + Kₖ(T)` this gives
-`Kₖ(S + T) ≤ Kₖ(S) + Kₖ(T) ≤ K₂ₖ(S + T)`. -/
+/-- *Ky Fan superadditivity for positive operators.* For positive operators {lean}`S` and {lean}`T`
+on a Hilbert space, $`K_k(S) + K_l(T) \le K_{k+l}(S + T)`, where $`K_k` is the sum of the first
+{lean}`k` approximation numbers. Together with the triangle inequality
+$`K_k(S + T) \le K_k(S) + K_k(T)` this gives $`K_k(S + T) \le K_k(S) + K_k(T) \le K_{2k}(S + T)`. -/
 theorem IsPositive.kyFanGauge_add_kyFanGauge_le {S T : E →L[𝕜] E}
     (hS : S.IsPositive) (hT : T.IsPositive) (k l : ℕ) :
     S.kyFanGauge k + T.kyFanGauge l ≤ (S + T).kyFanGauge (k + l) := by
@@ -159,7 +171,7 @@ theorem IsPositive.kyFanGauge_add_kyFanGauge_le {S T : E →L[𝕜] E}
           exact_mod_cast (S + T).monotone_kyFanGauge (by simpa using hU)
   linarith
 
-/-- **Loewner monotonicity of Ky Fan gauges.** If `0 ≤ S ≤ T`, then `Kₖ(S) ≤ Kₖ(T)`. -/
+/-- *Loewner monotonicity of Ky Fan gauges.* If $`0 \le S \le T`, then $`K_k(S) \le K_k(T)`. -/
 theorem IsPositive.kyFanGauge_mono {S T : E →L[𝕜] E} (hS : S.IsPositive) (hST : S ≤ T) (k : ℕ) :
     S.kyFanGauge k ≤ T.kyFanGauge k := by
   have hT : T.IsPositive := by simpa using hS.add (le_def.1 hST)

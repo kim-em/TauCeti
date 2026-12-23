@@ -8,36 +8,42 @@ module
 public import TauCeti.Analysis.PDE.EnergyForm.Sobolev
 import TauCeti.Analysis.PDE.EnergyForm.Integrated.Symmetry
 import TauCeti.MeasureTheory.Function.Lp.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy form across Hölder conjugate exponents
 
-For `u ∈ W^{1,p}(Ω)` and `v ∈ W^{1,q}(Ω)` the drift- and mass-free energy form
-`a(u, v) = ∫_Ω ⟪∇v, a ∇u⟫` is defined for any exponents. When `p` and `q` are Hölder conjugate and
-`a` is uniformly elliptic, its density is integrable, so the form is additive in `u` and continuous
-in `v ∈ W^{1,q}(Ω)`.
+For $`u \in W^{1,p}(\Omega)` and $`v \in W^{1,q}(\Omega)` the drift- and mass-free energy form
+$`a(u, v) = \int_\Omega \langle \nabla v, a \nabla u \rangle` is defined for any exponents. When
+$`p` and $`q` are Hölder conjugate and $`a` is uniformly elliptic, its density is integrable, so the
+form is additive in $`u` and continuous in $`v \in W^{1,q}(\Omega)`.
 
-Continuity in `v` lets an equation `a(u, v) = -∫_Ω ⟪F, ∇v⟫` with `F ∈ Lᵖ(Ω)` pass from the test
-functions `v ∈ C_c^∞(Ω)` to their closure `W^{1,q}_0(Ω)`: a weak solution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in the usual sense, tested against `C_c^∞(Ω)`, is a solution tested against
-all of `W^{1,q}_0(Ω)`. This is how the `W^{1,p}` theory of the Dirichlet problem below the exponent
-`2`, where `u` need not lie in `H¹(Ω)`, compares its solutions with the usual weak solutions.
+Continuity in $`v` lets an equation $`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` with
+$`F \in L^p(\Omega)` pass from the test functions $`v \in C_c^{\infty}(\Omega)` to their closure
+$`W^{1,q}_0(\Omega)`: a weak solution of $`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in the
+usual sense, tested against $`C_c^{\infty}(\Omega)`, is a solution tested against all of
+$`W^{1,q}_0(\Omega)`. This is how the $`W^{1,p}` theory of the Dirichlet problem below the exponent
+$`2`, where $`u` need not lie in $`H^1(\Omega)`, compares its solutions with the usual weak
+solutions.
 
 ## Main declarations
 
-* `TauCeti.PDE.energyFormIntegral_jetField_eq_setIntegral`: the drift- and mass-free energy form
-  of `u ∈ W^{1,p}(Ω)` against `v ∈ W^{1,q}(Ω)` is the set integral of `⟪∇v, a ∇u⟫`.
-* `TauCeti.PDE.UniformlyEllipticOn.energyFormIntegral_jetField_sub_left`: for Hölder conjugate `p`
-  and `q` and uniformly elliptic `a`, the form is additive in `u`.
-* `TauCeti.PDE.UniformlyEllipticOn.continuous_energyFormIntegral_jetField_right`: it is continuous
-  in `v ∈ W^{1,q}(Ω)`.
-* `TauCeti.PDE.UniformlyEllipticOn.forall_energyFormIntegral_eq_iff_forall_testFunction`: the
-  equation `a(u, v) = -∫_Ω ⟪F, ∇v⟫` holds for every `v ∈ W^{1,q}_0(Ω)` exactly when it holds for
-  every `v ∈ C_c^∞(Ω)`.
-* `TauCeti.PDE.forall_energyFormIntegral_eq_iff_of_forall_exists_gradient_ae_eq`: for `2 ≤ q`, on
-  a domain of finite measure, it holds for every `v ∈ W^{1,q}_0(Ω)` exactly when it holds for every
-  `v ∈ H¹₀(Ω)` with `∇v ∈ L^q(Ω)`, provided every such `v` has the gradient of an element of
-  `W^{1,q}_0(Ω)`.
+* {forward}`TauCeti.PDE.energyFormIntegral_jetField_eq_setIntegral`: the drift- and mass-free energy
+  form of $`u \in W^{1,p}(\Omega)` against $`v \in W^{1,q}(\Omega)` is the set integral of
+  $`\langle \nabla v, a \nabla u \rangle`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.energyFormIntegral_jetField_sub_left`: for Hölder
+  conjugate $`p` and $`q` and uniformly elliptic $`a`, the form is additive in $`u`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.continuous_energyFormIntegral_jetField_right`: it is
+  continuous in $`v \in W^{1,q}(\Omega)`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.forall_energyFormIntegral_eq_iff_forall_testFunction`:
+  the equation $`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` holds for every
+  $`v \in W^{1,q}_0(\Omega)` exactly when it holds for every $`v \in C_c^{\infty}(\Omega)`.
+* {forward}`TauCeti.PDE.forall_energyFormIntegral_eq_iff_of_forall_exists_gradient_ae_eq`: for
+  $`2 \le q`, on a domain of finite measure, it holds for every $`v \in W^{1,q}_0(\Omega)` exactly
+  when it holds for every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^q(\Omega)`, provided every
+  such $`v` has the gradient of an element of $`W^{1,q}_0(\Omega)`.
 -/
 
 public section
@@ -54,8 +60,9 @@ open scoped ENNReal InnerProductSpace Distributions Gradient
 variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
   {Omega : Opens (EuclideanSpace ℝ ι)} {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
 
-/-- The drift- and mass-free energy form of `u ∈ W^{1,p}(Ω)` against `v ∈ W^{1,q}(Ω)` is the
-integral of `⟪∇v, a ∇u⟫` over `Ω`. -/
+/-- The drift- and mass-free energy form of $`u \in W^{1,p}(\Omega)` against
+$`v \in W^{1,q}(\Omega)` is the integral of $`\langle \nabla v, a \nabla u \rangle` over $`\Omega`.
+-/
 theorem energyFormIntegral_jetField_eq_setIntegral (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
     (u : W1p mu Omega p) (v : W1p mu Omega q) :
     energyFormIntegral (mu.restrict Omega) a 0 0 (jetField u) (jetField v) =
@@ -63,10 +70,11 @@ theorem energyFormIntegral_jetField_eq_setIntegral (a : EuclideanSpace ℝ ι �
   rw [energyFormIntegral_zero_zero_eq_integral]
   simp only [jetField_apply]
 
-/-- **Additivity of the energy form across Hölder conjugate exponents.** For Hölder conjugate `p`
-and `q` and a measurable uniformly elliptic `a`, the drift- and mass-free energy form
-`a(u, v) = ∫_Ω ⟪∇v, a ∇u⟫` of `u ∈ W^{1,p}(Ω)` against `v ∈ W^{1,q}(Ω)` satisfies
-`a(u₁ - u₂, v) = a(u₁, v) - a(u₂, v)`. -/
+/-- *Additivity of the energy form across Hölder conjugate exponents.* For Hölder conjugate
+{lean}`p` and {lean}`q` and a measurable uniformly elliptic {lean}`a`, the drift- and mass-free
+energy form $`a(u, v) = \int_\Omega \langle \nabla v, a \nabla u \rangle` of
+$`u \in W^{1,p}(\Omega)` against $`v \in W^{1,q}(\Omega)` satisfies
+$`a(u_1 - u_2, v) = a(u_1, v) - a(u_2, v)`. -/
 theorem UniformlyEllipticOn.energyFormIntegral_jetField_sub_left [DecidableEq ι]
     [p.HolderConjugate q] {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -88,11 +96,12 @@ theorem UniformlyEllipticOn.energyFormIntegral_jetField_sub_left [DecidableEq ι
   rw [hx]
   simp only [Pi.sub_apply, map_sub]
 
-/-- **Continuity of the energy form in the test function.** For Hölder conjugate `p` and `q`, a
-measurable uniformly elliptic `a` and `u ∈ W^{1,p}(Ω)`, the drift- and mass-free energy form
-`v ↦ a(u, v) = ∫_Ω ⟪∇v, a ∇u⟫` is continuous on `W^{1,q}(Ω)`: it is the form of the transposed
-coefficient with its arguments exchanged, continuous in its first argument
-(`TauCeti.PDE.UniformlyEllipticOn.continuous_energyFormIntegral_jetField_left`). -/
+/-- *Continuity of the energy form in the test function.* For Hölder conjugate {lean}`p` and
+{lean}`q`, a measurable uniformly elliptic {lean}`a` and $`u \in W^{1,p}(\Omega)`, the drift- and
+mass-free energy form $`v \mapsto a(u, v) = \int_\Omega \langle \nabla v, a \nabla u \rangle` is
+continuous on $`W^{1,q}(\Omega)`: it is the form of the transposed coefficient with its arguments
+exchanged, continuous in its first argument
+({name}`TauCeti.PDE.UniformlyEllipticOn.continuous_energyFormIntegral_jetField_left`). -/
 theorem UniformlyEllipticOn.continuous_energyFormIntegral_jetField_right [DecidableEq ι]
     [p.HolderConjugate q] {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -105,14 +114,18 @@ theorem UniformlyEllipticOn.continuous_energyFormIntegral_jetField_right [Decida
   exact energyFormIntegral_zero_drift_transpose_apply (μ := mu.restrict Omega) (a := a)
     (c := 0) (U := jetField v) (V := jetField u)
 
-/-- **Weak solutions tested against `C_c^∞(Ω)` are tested against `W^{1,q}_0(Ω)`.** Let `p` and `q`
-be Hölder conjugate, let `a` be measurable and uniformly elliptic on `Ω`, let `F ∈ Lᵖ(Ω; ℝⁿ)` and
-`u ∈ W^{1,p}(Ω)`. Then `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ W^{1,q}_0(Ω)` exactly when
+/-- *Weak solutions tested against $`C_c^{\infty}(\Omega)` are tested against $`W^{1,q}_0(\Omega)`.*
+Let {lean}`p` and {lean}`q` be Hölder conjugate, let {lean}`a` be measurable and uniformly elliptic
+on $`\Omega`, let $`F \in L^p(\Omega; \mathbb{R}^n)` and $`u \in W^{1,p}(\Omega)`. Then
+$`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in W^{1,q}_0(\Omega)` exactly
+when
 
-`∫_Ω ⟪∇φ, a ∇u⟫ = -∫_Ω ⟪F, ∇φ⟫` for every `φ ∈ C_c^∞(Ω)`,
+$`\int_\Omega \langle \nabla \varphi, a \nabla u \rangle = -\int_\Omega \langle F, \nabla \varphi \rangle`
+for every $`\varphi \in C_c^{\infty}(\Omega)`,
 
-that is, when `u` is a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in the usual sense. Both sides of
-the equation are continuous in `v ∈ W^{1,q}(Ω)`, and `W^{1,q}_0(Ω)` is the closure of `C_c^∞(Ω)`. -/
+that is, when {lean}`u` is a weak solution of $`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i`
+in the usual sense. Both sides of the equation are continuous in $`v \in W^{1,q}(\Omega)`, and
+$`W^{1,q}_0(\Omega)` is the closure of $`C_c^{\infty}(\Omega)`. -/
 theorem UniformlyEllipticOn.forall_energyFormIntegral_eq_iff_forall_testFunction
     [DecidableEq ι] [p.HolderConjugate q] {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -151,12 +164,15 @@ theorem UniformlyEllipticOn.forall_energyFormIntegral_eq_iff_forall_testFunction
         exact hu φ
     exact hsub v.property
 
-/-- **The `W^{1,q}_0(Ω)` test class.** Let `Ω` have finite measure and `2 ≤ q`, and suppose that
-every `v ∈ H¹₀(Ω)` with `∇v ∈ L^q(Ω)` has the gradient of an element of `W^{1,q}_0(Ω)`. A function
-`u ∈ W^{1,p}(Ω)` satisfies `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ W^{1,q}_0(Ω)` exactly when it
-satisfies `∫_Ω ⟪∇v, a ∇u⟫ = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)` with `∇v ∈ L^q(Ω)`. The first is
-the usual weak formulation; below the exponent `2`, the second is the one in which solutions are
-constructed by density and estimated by duality. -/
+/-- *The $`W^{1,q}_0(\Omega)` test class.* Let $`\Omega` have finite measure and $`2 \le q`, and
+suppose that every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^q(\Omega)` has the gradient of an
+element of $`W^{1,q}_0(\Omega)`. A function $`u \in W^{1,p}(\Omega)` satisfies
+$`a(u, v) = -\int_\Omega \langle F, \nabla v \rangle` for every $`v \in W^{1,q}_0(\Omega)` exactly
+when it satisfies
+$`\int_\Omega \langle \nabla v, a \nabla u \rangle = -\int_\Omega \langle F, \nabla v \rangle` for
+every $`v \in H^1_0(\Omega)` with $`\nabla v \in L^q(\Omega)`. The first is the usual weak
+formulation; below the exponent $`2`, the second is the one in which solutions are constructed by
+density and estimated by duality. -/
 theorem forall_energyFormIntegral_eq_iff_of_forall_exists_gradient_ae_eq
     (hfin : mu Omega ≠ ∞) (h2q : 2 ≤ q)
     (hW : ∀ v : W1p0 mu Omega 2, MemLp (W1p.gradient (v : W1p mu Omega 2)) q (mu.restrict Omega) →

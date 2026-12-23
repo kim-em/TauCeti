@@ -13,41 +13,47 @@ import Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Calculus.IteratedDeriv.Basic
 import TauCeti.Analysis.ODE.NonlinearCaratheodory.Interval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second-order linear equations on an open interval
 
-Let `I ⊆ ℝ` be an open interval and let `q : ℝ → 𝕜` be continuous on `I`, with `𝕜 = ℝ` or `ℂ`.
-This file proves the basic theory of the scalar equation
+Let $`I \subseteq \mathbb{R}` be an open interval and let $`q : \mathbb{R} \to \mathbb{k}` be
+continuous on $`I`, with $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`. This file proves the basic
+theory of the scalar equation
 
-  `w'' = q(x) w`
+  $`w'' = q(x) w`
 
-on `I`, for solutions that are `C²` on `I`, with the equation written with `iteratedDeriv 2`:
-* a solution `(w, v)` of the first-order system `w' = v`, `v' = q w` on an open set is such a
-  solution (`TauCeti.contDiffOn_two_of_hasDerivAt`);
-* the reflection `t ↦ w(-t)` of a solution is a solution of `w'' = q(-t) w` on `-I`
-  (`TauCeti.contDiffOn_iteratedDeriv_eq_mul_comp_neg`);
-* for every `t₀ ∈ I` and all `w₀, w₁ : 𝕜` there is a solution with `w(t₀) = w₀` and
-  `w'(t₀) = w₁` (`TauCeti.exists_contDiffOn_iteratedDeriv_eq_mul`);
-* two solutions with the same value and derivative at one point of `I` agree on `I`
-  (`TauCeti.eqOn_of_iteratedDeriv_eq_mul`);
-* if the Wronskian `u w' - u' w` of two solutions vanishes at a point where `u` does not vanish,
-  then `w` is a constant multiple of `u` on all of `I`, including at the zeros of `u`
-  (`TauCeti.eqOn_mul_of_wronskian_eq_zero`). The Wronskian itself is constant on `I` without any
-  continuity of `q` (`TauCeti.wronskian_eq_of_iteratedDeriv_eq_mul`).
+on $`I`, for solutions that are $`C^2` on $`I`, with the equation written with
+$`\operatorname{iteratedDeriv}(2)`:
+* a solution $`(w, v)` of the first-order system $`w' = v`, $`v' = q w` on an open set is such a
+  solution ({forward}`TauCeti.contDiffOn_two_of_hasDerivAt`);
+* the reflection $`t \mapsto w(-t)` of a solution is a solution of $`w'' = q(-t) w` on $`-I`
+  ({forward}`TauCeti.contDiffOn_iteratedDeriv_eq_mul_comp_neg`);
+* for every $`t_0 \in I` and all $`w_0, w_1 : \mathbb{k}` there is a solution with $`w(t_0) = w_0`
+  and $`w'(t_0) = w_1` ({forward}`TauCeti.exists_contDiffOn_iteratedDeriv_eq_mul`);
+* two solutions with the same value and derivative at one point of $`I` agree on $`I`
+  ({forward}`TauCeti.eqOn_of_iteratedDeriv_eq_mul`);
+* if the Wronskian $`u w' - u' w` of two solutions vanishes at a point where $`u` does not vanish,
+  then $`w` is a constant multiple of $`u` on all of $`I`, including at the zeros of $`u`
+  ({forward}`TauCeti.eqOn_mul_of_wronskian_eq_zero`). The Wronskian itself is constant on $`I`
+  without any continuity of $`q`
+  ({name (scope := "TauCeti.Analysis.ODE.Wronskian")}`TauCeti.wronskian_eq_of_iteratedDeriv_eq_mul`).
 
-Nothing is assumed about `q` at the ends of `I`, which may be infinite. These are the facts about
-the solution space used to compare solutions through their asymptotic behaviour at an end of `I`.
+Nothing is assumed about $`q` at the ends of $`I`, which may be infinite. These are the facts about
+the solution space used to compare solutions through their asymptotic behaviour at an end of $`I`.
 
-The proof writes the equation as the first-order system `(w, w')' = (w', q w)`, whose right side
-is Lipschitz in the state with the locally integrable constant `‖q‖ + 1`, and applies the
+The proof writes the equation as the first-order system $`(w, w')' = (w', q w)`, whose right side
+is Lipschitz in the state with the locally integrable constant $`\|q\| + 1`, and applies the
 Carathéodory theorem on an interval
-(`TauCeti.exists_continuousOn_forall_mem_eq_picard_of_lipschitzWith` and
-`TauCeti.eqOn_of_forall_mem_eq_picard_of_lipschitzWith`).
+({name}`TauCeti.exists_continuousOn_forall_mem_eq_picard_of_lipschitzWith` and
+{name}`TauCeti.eqOn_of_forall_mem_eq_picard_of_lipschitzWith`).
 
 ## References
 
-* E. A. Coddington, N. Levinson, *Theory of Ordinary Differential Equations*, McGraw–Hill,
+* E. A. Coddington, N. Levinson, _Theory of Ordinary Differential Equations_, McGraw–Hill,
   1955, Chapter 3.
 -/
 
@@ -60,7 +66,7 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [RCLike 𝕜] {I : Set ℝ} {q u w : ℝ → 𝕜}
 
-/-- The first-order system `(w, w')' = (w', c w)` has Lipschitz constant `‖c‖ + 1`. -/
+/-- The first-order system $`(w, w')' = (w', c w)` has Lipschitz constant $`\|c\| + 1`. -/
 private lemma lipschitzWith_secondOrderSystem (c : 𝕜) :
     LipschitzWith (‖c‖₊ + 1) (fun p : 𝕜 × 𝕜 ↦ (p.2, c * p.1)) := by
   refine LipschitzWith.of_dist_le_mul fun p p' ↦ ?_
@@ -73,11 +79,11 @@ private lemma lipschitzWith_secondOrderSystem (c : 𝕜) :
   have hp := norm_nonneg (p.2 - p'.2)
   exact max_le (by nlinarith) (by nlinarith)
 
-/-- **Solutions of the first-order system are `C²` solutions.** A function `w` with `w' = v` and
-`v' = q w` on an open set, with `q` continuous there, is a `C²` solution of `w'' = q w` there.
-This is the bridge from the first-order-system form of the equation to the `ContDiffOn` and
-`iteratedDeriv 2` form used in this file; the converse direction is
-`ContDiffOn.hasDerivAt_and_hasDerivAt_deriv`. -/
+/-- *Solutions of the first-order system are $`C^2` solutions.* A function {lean}`w` with $`w' = v`
+and $`v' = q w` on an open set, with {lean}`q` continuous there, is a $`C^2` solution of
+$`w'' = q w` there. This is the bridge from the first-order-system form of the equation to the
+{name}`ContDiffOn` and $`\operatorname{iteratedDeriv}(2)` form used in this file; the converse
+direction is {name}`ContDiffOn.hasDerivAt_and_hasDerivAt_deriv`. -/
 theorem contDiffOn_two_of_hasDerivAt {v : ℝ → 𝕜} (hI : IsOpen I) (hq : ContinuousOn q I)
     (hw : ∀ x ∈ I, HasDerivAt w (v x) x) (hv : ∀ x ∈ I, HasDerivAt v (q x * w x) x) :
     ContDiffOn ℝ 2 w I ∧ ∀ x ∈ I, iteratedDeriv 2 w x = q x * w x := by
@@ -95,8 +101,10 @@ theorem contDiffOn_two_of_hasDerivAt {v : ℝ → 𝕜} (hI : IsOpen I) (hq : Co
   exact (hq.mul fun x hx ↦ (hw x hx).continuousAt.continuousWithinAt).congr
     fun x hx ↦ (hdw x hx).deriv
 
-/-- **Reflection of solutions of `w'' = q w`.** If `w` is a solution of `w'' = q w`, `C²` on `I`,
-then its reflection `t ↦ w(-t)` is a solution of `w'' = q(-t) w`, `C²` on `-I`. -/
+/-- *Reflection of solutions of $`w'' = q w`.* If {lean}`w` is a solution of $`w'' = q w`, $`C^2` on
+{lean}`I`, then its reflection $`t \mapsto w(-t)` is a solution of $`w'' = q(-t) w`, $`C^2` on
+$`-I`.
+-/
 theorem contDiffOn_iteratedDeriv_eq_mul_comp_neg (hw : ContDiffOn ℝ 2 w I)
     (hwq : ∀ x ∈ I, iteratedDeriv 2 w x = q x * w x) :
     ContDiffOn ℝ 2 (fun t ↦ w (-t)) (Neg.neg ⁻¹' I) ∧
@@ -108,7 +116,8 @@ variable (hI : IsOpen I) (hIc : I.OrdConnected) (hq : ContinuousOn q I)
 include hI hIc hq
 
 omit hIc in
-/-- The hypotheses of the Carathéodory theorem on `I` for the system `(w, w')' = (w', q w)`. -/
+/-- The hypotheses of the Carathéodory theorem on {lean}`I` for the system $`(w, w')' = (w', q w)`.
+-/
 private lemma secondOrderSystem_hyps :
     (∀ p : 𝕜 × 𝕜, LocallyIntegrableOn (fun t ↦ (p.2, q t * p.1)) I) ∧
     LocallyIntegrableOn (fun t ↦ ((‖q t‖₊ + 1 : ℝ≥0) : ℝ)) I ∧
@@ -118,8 +127,8 @@ private lemma secondOrderSystem_hyps :
   simp only [NNReal.coe_add, coe_nnNorm, NNReal.coe_one]
   exact (hq.norm.add continuousOn_const).locallyIntegrableOn hI.measurableSet
 
-/-- A solution of `w'' = q w` on `I` gives a solution `(w, w')` of the integral equation of the
-first-order system on `I`. -/
+/-- A solution of $`w'' = q w` on {lean}`I` gives a solution $`(w, w')` of the integral equation of
+the first-order system on {lean}`I`. -/
 private lemma eq_picard_of_iteratedDeriv_eq_mul (hw : ContDiffOn ℝ 2 w I)
     (hwq : ∀ x ∈ I, iteratedDeriv 2 w x = q x * w x) {t₀ : ℝ} (ht₀ : t₀ ∈ I) :
     ContinuousOn (fun t ↦ (w t, deriv w t)) I ∧ ∀ t ∈ I, (w t, deriv w t) =
@@ -138,9 +147,9 @@ private lemma eq_picard_of_iteratedDeriv_eq_mul (hw : ContDiffOn ℝ 2 w I)
     (fun x hx ↦ hd x (hsub hx)) ((hc.mono hsub).intervalIntegrable)]
   abel
 
-/-- **Existence of solutions of `w'' = q w`.** If `q` is continuous on the open interval `I`, then
-for every `t₀ ∈ I` and all `w₀, w₁` the equation `w'' = q w` has a solution, `C²` on `I`, with
-`w(t₀) = w₀` and `w'(t₀) = w₁`. -/
+/-- *Existence of solutions of $`w'' = q w`.* If {lean}`q` is continuous on the open interval
+{lean}`I`, then for every $`t_0 \in I` and all $`w_0, w_1` the equation $`w'' = q w` has a solution,
+$`C^2` on {lean}`I`, with $`w(t_0) = w_0` and $`w'(t_0) = w_1`. -/
 theorem exists_contDiffOn_iteratedDeriv_eq_mul {t₀ : ℝ} (ht₀ : t₀ ∈ I) (w₀ w₁ : 𝕜) :
     ∃ w : ℝ → 𝕜, ContDiffOn ℝ 2 w I ∧ (∀ x ∈ I, iteratedDeriv 2 w x = q x * w x) ∧
       w t₀ = w₀ ∧ deriv w t₀ = w₁ := by
@@ -165,9 +174,9 @@ theorem exists_contDiffOn_iteratedDeriv_eq_mul {t₀ : ℝ} (ht₀ : t₀ ∈ I)
   rw [(hX1 t₀ ht₀).deriv, hX t₀ ht₀]
   simp
 
-/-- **Uniqueness of solutions of `w'' = q w`.** If `q` is continuous on the open interval `I`, then
-two solutions of `w'' = q w`, `C²` on `I`, with the same value and derivative at a point `t₀ ∈ I`
-agree on `I`. -/
+/-- *Uniqueness of solutions of $`w'' = q w`.* If {lean}`q` is continuous on the open interval
+{lean}`I`, then two solutions of $`w'' = q w`, $`C^2` on {lean}`I`, with the same value and
+derivative at a point $`t_0 \in I` agree on {lean}`I`. -/
 theorem eqOn_of_iteratedDeriv_eq_mul (hu : ContDiffOn ℝ 2 u I)
     (huq : ∀ x ∈ I, iteratedDeriv 2 u x = q x * u x) (hw : ContDiffOn ℝ 2 w I)
     (hwq : ∀ x ∈ I, iteratedDeriv 2 w x = q x * w x) {t₀ : ℝ} (ht₀ : t₀ ∈ I)
@@ -180,9 +189,10 @@ theorem eqOn_of_iteratedDeriv_eq_mul (hu : ContDiffOn ℝ 2 u I)
   exact congrArg Prod.fst
     (eqOn_of_forall_mem_eq_picard_of_lipschitzWith hF hL hLip hIc ht₀ huc hwc hup hwp ht)
 
-/-- **Solutions with vanishing Wronskian are proportional.** If `q` is continuous on the open
-interval `I`, `u` and `w` solve `w'' = q w` on `I`, and their Wronskian `u w' - u' w` vanishes at
-a point `t₀ ∈ I` with `u(t₀) ≠ 0`, then `w = (w(t₀) / u(t₀)) u` on `I`. -/
+/-- *Solutions with vanishing Wronskian are proportional.* If {lean}`q` is continuous on the open
+interval {lean}`I`, {lean}`u` and {lean}`w` solve $`w'' = q w` on {lean}`I`, and their Wronskian
+$`u w' - u' w` vanishes at a point $`t_0 \in I` with $`u(t_0) \ne 0`, then
+$`w = (w(t_0) / u(t_0)) u` on {lean}`I`. -/
 theorem eqOn_mul_of_wronskian_eq_zero (hu : ContDiffOn ℝ 2 u I)
     (huq : ∀ x ∈ I, iteratedDeriv 2 u x = q x * u x) (hw : ContDiffOn ℝ 2 w I)
     (hwq : ∀ x ∈ I, iteratedDeriv 2 w x = q x * w x) {t₀ : ℝ} (ht₀ : t₀ ∈ I) (hu₀ : u t₀ ≠ 0)

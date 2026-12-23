@@ -12,26 +12,28 @@ public import TauCeti.Analysis.OperatorIdeal.Family.Carrier
 import Mathlib.Analysis.SpecialFunctions.Pow.Continuity
 import TauCeti.Analysis.MeanInequalities
 
+set_option doc.verso true
+
 /-!
 # Finite-exponent Schatten operator ideals
 
-The Schatten family for a finite real exponent `p ≥ 1` is the operator-ideal family
-induced by the ℓᵖ symmetric gauge. Its gauge on a bounded map `T` between real or complex
-Hilbert spaces is `(∑' n, aₙ(T)^p)^(1/p)`, where `aₙ` are the zero-based approximation
-numbers. In particular, membership is equivalent to summability of their `p`-th powers.
+The Schatten family for a finite real exponent $`p \ge 1` is the operator-ideal family induced by
+the ℓᵖ symmetric gauge. Its gauge on a bounded map $`T` between real or complex Hilbert spaces is
+$`\left(\sum_{n} a_n(T)^p\right)^{1/p}`, where $`a_n` are the zero-based approximation numbers. In
+particular, membership is equivalent to summability of their $`p`-th powers.
 
 The family inherits the triangle inequality, homogeneity, domination of the operator norm,
 two-sided ideal inequalities and adjoint invariance from the symmetric-gauge construction.
 Its normed carriers are complete, since the gauge is lower semicontinuous in operator norm.
 
-The Schatten gauges decrease as the exponent grows, because `ℓᵖ` norms do; hence the Schatten
-ideals increase with `p`, `S_p ⊆ S_q` for `1 ≤ p ≤ q`. The endpoints `p = 1` and `p = 2` are the
-trace-class and Hilbert–Schmidt families, and the operator-norm family is the endpoint `p = ∞`
-(`TauCeti.SymmetricGauge.operatorIdealFamily_supGauge`).
+The Schatten gauges decrease as the exponent grows, because $`\mathcal{l}^p` norms do; hence the
+Schatten ideals increase with $`p`, $`S_p \subseteq S_q` for $`1 \le p \le q`. The endpoints
+$`p = 1` and $`p = 2` are the trace-class and Hilbert–Schmidt families, and the operator-norm family
+is the endpoint $`p = \infty` ({name}`TauCeti.SymmetricGauge.operatorIdealFamily_supGauge`).
 
 ## References
 
-* B. Simon, *Trace Ideals and Their Applications*, second edition, AMS, 2005, Chapter 2.
+* B. Simon, _Trace Ideals and Their Applications_, second edition, AMS, 2005, Chapter 2.
 -/
 
 public section
@@ -44,12 +46,12 @@ namespace TauCeti
 
 namespace OperatorIdealFamily
 
-/-- The Schatten `p` operator-ideal family, induced by the ℓᵖ symmetric gauge. -/
+/-- The Schatten {lean}`p` operator-ideal family, induced by the ℓᵖ symmetric gauge. -/
 noncomputable def schatten (𝕜 : Type u) [RCLike 𝕜] (p : ℝ) (hp : 1 ≤ p) :
     OperatorIdealFamily.{u, v, w} 𝕜 :=
   (SymmetricGauge.lpGauge p hp).operatorIdealFamily 𝕜
 
-/-- The Schatten `p` family is the family induced by the ℓᵖ symmetric gauge. -/
+/-- The Schatten {lean}`p` family is the family induced by the ℓᵖ symmetric gauge. -/
 theorem schatten_def (𝕜 : Type u) [RCLike 𝕜] (p : ℝ) (hp : 1 ≤ p) :
     schatten.{u, v, w} 𝕜 p hp = (SymmetricGauge.lpGauge p hp).operatorIdealFamily 𝕜 := by
   rw [schatten]
@@ -58,7 +60,7 @@ variable {𝕜 : Type u} [RCLike 𝕜] {E : Type v} {F : Type w}
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- The Schatten gauge is the ℓᵖ sum of the approximation numbers, with value `∞`
+/-- The Schatten gauge is the ℓᵖ sum of the approximation numbers, with value $`\infty`
 when that power sum diverges. -/
 @[simp]
 theorem gauge_schatten (p : ℝ) (hp : 1 ≤ p) (T : E →L[𝕜] F) :
@@ -66,7 +68,7 @@ theorem gauge_schatten (p : ℝ) (hp : 1 ≤ p) (T : E →L[𝕜] F) :
   rw [schatten, SymmetricGauge.operatorIdealFamily_gauge, SymmetricGauge.opGauge_def,
     SymmetricGauge.extend_lpGauge]
 
-/-- An operator belongs to the Schatten `p` ideal exactly when the `p`-th powers of its
+/-- An operator belongs to the Schatten {lean}`p` ideal exactly when the {lean}`p`-th powers of its
 approximation numbers are summable. -/
 theorem mem_finiteSubmodule_schatten_iff (p : ℝ) (hp : 1 ≤ p) (T : E →L[𝕜] F) :
     T ∈ ((schatten 𝕜 p hp).operatorGauge E F).finiteSubmodule ↔
@@ -88,16 +90,16 @@ theorem lowerSemicontinuous_gauge_schatten (p : ℝ) (hp : 1 ≤ p) :
           (ContinuousLinearMap.continuous_singularValue n))).lowerSemicontinuous)
     (fun _ _ h ↦ ENNReal.rpow_le_rpow h (by positivity))
 
-/-- **Monotonicity of the Schatten scale.** For `1 ≤ p ≤ q`, the Schatten `q` gauge of an operator
-is at most its Schatten `p` gauge. -/
+/-- *Monotonicity of the Schatten scale.* For $`1 \le p \le q`, the Schatten {lean}`q` gauge of an
+operator is at most its Schatten {lean}`p` gauge. -/
 theorem gauge_schatten_le_of_le {p q : ℝ} (hp : 1 ≤ p) (hq : 1 ≤ q) (hpq : p ≤ q)
     (T : E →L[𝕜] F) : (schatten 𝕜 q hq).gauge T ≤ (schatten 𝕜 p hp).gauge T := by
   simpa only [gauge_schatten] using
     ENNReal.Lq_le_Lp_tsum (fun n ↦ (T.singularValue n : ℝ≥0∞)) (zero_lt_one.trans_le hp) hpq
 
 variable (E F) in
-/-- **Inclusion of Schatten ideals.** For `1 ≤ p ≤ q`, every operator in the Schatten `p` ideal
-lies in the Schatten `q` ideal. -/
+/-- *Inclusion of Schatten ideals.* For $`1 \le p \le q`, every operator in the Schatten {lean}`p`
+ideal lies in the Schatten {lean}`q` ideal. -/
 theorem finiteSubmodule_schatten_le_of_le {p q : ℝ} (hp : 1 ≤ p) (hq : 1 ≤ q) (hpq : p ≤ q) :
     ((schatten 𝕜 p hp).operatorGauge E F).finiteSubmodule ≤
       ((schatten 𝕜 q hq).operatorGauge E F).finiteSubmodule := by
@@ -115,12 +117,12 @@ end OperatorIdealFamily
 
 namespace SymmetricOperatorIdealFamily
 
-/-- The adjoint-invariant diagonal-universe Schatten `p` family. -/
+/-- The adjoint-invariant diagonal-universe Schatten {lean}`p` family. -/
 noncomputable def schatten (𝕜 : Type u) [RCLike 𝕜] (p : ℝ) (hp : 1 ≤ p) :
     SymmetricOperatorIdealFamily.{u, v} 𝕜 :=
   (SymmetricGauge.lpGauge p hp).symmetricOperatorIdealFamily 𝕜
 
-/-- The symmetric Schatten `p` family is the family induced by the ℓᵖ symmetric gauge. -/
+/-- The symmetric Schatten {lean}`p` family is the family induced by the ℓᵖ symmetric gauge. -/
 theorem schatten_def (𝕜 : Type u) [RCLike 𝕜] (p : ℝ) (hp : 1 ≤ p) :
     schatten.{u, v} 𝕜 p hp = (SymmetricGauge.lpGauge p hp).symmetricOperatorIdealFamily 𝕜 := by
   rw [schatten]

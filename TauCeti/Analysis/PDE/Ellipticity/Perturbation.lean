@@ -7,24 +7,29 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Average
 public import TauCeti.Analysis.PDE.Ellipticity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient fields frozen off a set
 
 Coefficients in perturbative regularity estimates are often only known to be close to an elliptic
-matrix `A` on a set `s`, and are frozen at `A` off it: the field `s.piecewise a (fun _ => A)` stays
-within `δ` of `A` everywhere, in operator norm of the bilinear forms
-(`TauCeti.PDE.norm_matrixBilinearForm_piecewise_sub_le`).
+matrix $`A` on a set $`s`, and are frozen at $`A` off it: the field
+$`\operatorname{piecewise}(s, a, x \mapsto A)` stays within $`\delta` of $`A` everywhere, in
+operator norm of the bilinear forms
+({forward}`TauCeti.PDE.norm_matrixBilinearForm_piecewise_sub_le`).
 
-Divergence-form equations are invariant under `a ↦ a / λ`, so perturbative estimates are
-normalized by dividing the coefficients by the ellipticity constant `λ > 0`. This divides the
-deviation of `a` from a frozen matrix `A` by `λ`, pointwise
-(`TauCeti.PDE.norm_matrixBilinearForm_inv_smul_sub_inv_smul_le`) and in mean
-(`TauCeti.PDE.setAverage_norm_matrixBilinearForm_inv_smul_sub_inv_smul_le`): a deviation at most
-`δ λ` becomes one at most `δ`. A frozen matrix uniformly elliptic with constants `λ, Λ`, with
-`Λ ≤ ratio · λ`, and within `δ λ` of `a` in mean becomes one uniformly elliptic with constants
-`1, ratio` and within `δ` of `λ⁻¹ a` in mean
-(`TauCeti.PDE.uniformlyEllipticOn_inv_smul_and_setAverage_le_of_le_mul`).
+Divergence-form equations are invariant under $`a \mapsto a / \lambda`, so perturbative estimates
+are normalized by dividing the coefficients by the ellipticity constant $`\lambda > 0`. This divides
+the deviation of $`a` from a frozen matrix $`A` by $`\lambda`, pointwise
+({forward}`TauCeti.PDE.norm_matrixBilinearForm_inv_smul_sub_inv_smul_le`) and in mean
+({forward}`TauCeti.PDE.setAverage_norm_matrixBilinearForm_inv_smul_sub_inv_smul_le`): a deviation at
+most $`\delta \lambda` becomes one at most $`\delta`. A frozen matrix uniformly elliptic with
+constants $`\lambda, \Lambda`, with $`\Lambda \le \mathrm{ratio} \cdot \lambda`, and within
+$`\delta \lambda` of $`a` in mean becomes one uniformly elliptic with constants $`1, \mathrm{ratio}`
+and within $`\delta` of $`\lambda^{-1} a` in mean
+({forward}`TauCeti.PDE.uniformlyEllipticOn_inv_smul_and_setAverage_le_of_le_mul`).
 -/
 
 public section
@@ -37,9 +42,9 @@ open Matrix MeasureTheory
 
 variable {X n : Type*} [Fintype n] {a : X → Matrix n n ℝ}
 
-/-- **A coefficient field frozen off a set.** Replacing a coefficient field `a` by a matrix `A` off
-a set `s` keeps its bilinear forms within `δ ≥ 0` of that of `A` everywhere, as soon as they are
-within `δ` on `s`. -/
+/-- *A coefficient field frozen off a set.* Replacing a coefficient field {lean}`a` by a matrix
+{lean}`A` off a set {lean}`s` keeps its bilinear forms within $`\delta \ge 0` of that of {lean}`A`
+everywhere, as soon as they are within {lean}`δ` on {lean}`s`. -/
 lemma norm_matrixBilinearForm_piecewise_sub_le {s : Set X} [DecidablePred (· ∈ s)]
     {A : Matrix n n ℝ} {δ : ℝ} (hδ : 0 ≤ δ)
     (ha : ∀ x ∈ s, ‖matrixBilinearForm (a x) - matrixBilinearForm A‖ ≤ δ) (x : X) :
@@ -52,8 +57,9 @@ lemma norm_matrixBilinearForm_piecewise_sub_le {s : Set X} [DecidablePred (· �
     simp only [FunLike.coe_sub, Pi.sub_apply, sub_self, zero_apply, norm_zero]
     positivity
 
-/-- **Normalizing a deviation from a frozen matrix.** If the bilinear forms of `A` and `B` are
-within `δ λ` in operator norm, with `λ > 0`, then those of `λ⁻¹ A` and `λ⁻¹ B` are within `δ`. -/
+/-- *Normalizing a deviation from a frozen matrix.* If the bilinear forms of {lean}`A` and {lean}`B`
+are within $`\delta \lambda` in operator norm, with $`\lambda > 0`, then those of $`\lambda^{-1} A`
+and $`\lambda^{-1} B` are within {lean}`δ`. -/
 lemma norm_matrixBilinearForm_inv_smul_sub_inv_smul_le {A B : Matrix n n ℝ} {lam δ : ℝ}
     (hlam : 0 < lam) (h : ‖matrixBilinearForm A - matrixBilinearForm B‖ ≤ δ * lam) :
     ‖matrixBilinearForm (lam⁻¹ • A) - matrixBilinearForm (lam⁻¹ • B)‖ ≤ δ := by
@@ -61,9 +67,10 @@ lemma norm_matrixBilinearForm_inv_smul_sub_inv_smul_le {A B : Matrix n n ℝ} {l
   rw [← matrixBilinearForm_sub] at h
   exact norm_matrixBilinearForm_inv_smul_le_of_le_mul hlam h
 
-/-- **Normalizing a mean deviation from a frozen matrix.** If the mean over `s` of the deviation of
-the bilinear forms of a coefficient field `a` from that of a matrix `A` is at most `δ λ`, with
-`λ > 0`, then the mean deviation of `λ⁻¹ a` from `λ⁻¹ A` is at most `δ`. -/
+/-- *Normalizing a mean deviation from a frozen matrix.* If the mean over {lean}`s` of the deviation
+of the bilinear forms of a coefficient field {lean}`a` from that of a matrix {lean}`A` is at most
+$`\delta \lambda`, with $`\lambda > 0`, then the mean deviation of $`\lambda^{-1} a` from
+$`\lambda^{-1} A` is at most {lean}`δ`. -/
 lemma setAverage_norm_matrixBilinearForm_inv_smul_sub_inv_smul_le [MeasurableSpace X]
     {μ : Measure X} {s : Set X} {A : Matrix n n ℝ} {lam δ : ℝ} (hlam : 0 < lam)
     (h : ⨍ x in s, ‖matrixBilinearForm (a x) - matrixBilinearForm A‖ ∂μ ≤ δ * lam) :
@@ -72,10 +79,12 @@ lemma setAverage_norm_matrixBilinearForm_inv_smul_sub_inv_smul_le [MeasurableSpa
     abs_of_pos (inv_pos.2 hlam)] at h ⊢
   rwa [average_const_mul, inv_mul_le_iff₀ hlam, mul_comm]
 
-/-- **Normalizing a frozen matrix.** If a matrix `A` is uniformly elliptic on `Ω` with constants
-`λ, Λ`, where `Λ ≤ ratio · λ`, and the mean over `s` of the deviation of a coefficient field `a`
-from `A` is at most `δ λ`, then `λ⁻¹ A` is uniformly elliptic on `Ω` with constants `1, ratio`,
-and the mean deviation of `λ⁻¹ a` from it is at most `δ`. -/
+/-- *Normalizing a frozen matrix.* If a matrix {lean}`A` is uniformly elliptic on {lean}`Ω` with
+constants $`\lambda, \Lambda`, where $`\Lambda \le \mathrm{ratio} \cdot \lambda`, and the mean over
+{lean}`s` of the deviation of a coefficient field {lean}`a` from {lean}`A` is at most
+$`\delta \lambda`, then $`\lambda^{-1} A` is uniformly elliptic on {lean}`Ω` with constants
+$`1, \mathrm{ratio}`, and the mean deviation of $`\lambda^{-1} a` from it is at most {lean}`δ`.
+-/
 lemma uniformlyEllipticOn_inv_smul_and_setAverage_le_of_le_mul [DecidableEq n] {Y : Type*}
     [MeasurableSpace X] {μ : Measure X} {s : Set X} {Ω : Set Y} {A : Matrix n n ℝ}
     {lam Lam ratio δ : ℝ}

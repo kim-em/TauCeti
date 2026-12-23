@@ -7,31 +7,35 @@ module
 
 public import TauCeti.Analysis.PDE.EnergyForm.Integrated.Basic
 public import TauCeti.Analysis.PDE.SymmetricEnergy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetry of integrated zero-drift energy forms
 
 The energy method and the Dirichlet spectrum need symmetric bilinear forms.
-`TauCeti.Analysis.PDE.SymmetricEnergy` proves the corresponding finite-dimensional facts for the
-pointwise jet integrand.  This file passes those facts through the Bochner integral for raw jet
+{module}`TauCeti.Analysis.PDE.SymmetricEnergy` proves the corresponding finite-dimensional facts for
+the pointwise jet integrand. This file passes those facts through the Bochner integral for raw jet
 fields.
 
-The inputs are coefficient fields and raw value-gradient jets
-`U V : X → ℝ × EuclideanSpace ℝ n` rather than Sobolev functions.  Applied to the jets of
-`H¹(Ω)` functions, these lemmas give the symmetry of the weak form without unfolding the
-integrand (`TauCeti.PDE.energyFormH1_comm_of_isSymm_ae`).
+The inputs are coefficient fields and raw value-gradient jets $`U, V` of type
+{forward_lean}`X → ℝ × EuclideanSpace ℝ n` rather than Sobolev functions. Applied to the jets of
+$`H^1(\Omega)` functions, these lemmas give the symmetry of the weak form without unfolding the
+integrand
+({name (scope := "TauCeti.Analysis.PDE.EnergyForm.Sobolev")}`TauCeti.PDE.energyFormH1_comm_of_isSymm_ae`).
 
 ## Main declarations
 
-* `TauCeti.PDE.energyFormIntegral_zero_drift_transpose_apply`: transposing the principal
+* {forward}`TauCeti.PDE.energyFormIntegral_zero_drift_transpose_apply`: transposing the principal
   coefficient swaps the two jet fields under the integral.
-* `TauCeti.PDE.energyFormIntegral_zero_drift_comm_of_isSymm_ae`: a.e. symmetric principal
+* {forward}`TauCeti.PDE.energyFormIntegral_zero_drift_comm_of_isSymm_ae`: a.e. symmetric principal
   coefficients make the zero-drift integrated form symmetric.
-* `TauCeti.PDE.energyFormIntegral_zero_drift_swap_eq_of_isSymm_ae`: bundled symmetry of the
+* {forward}`TauCeti.PDE.energyFormIntegral_zero_drift_swap_eq_of_isSymm_ae`: bundled symmetry of the
   zero-drift integrated form under a.e. symmetric principal coefficients.
-* `TauCeti.PDE.energyFormIntegral_coefficientSymmetricPart_self`: the diagonal integrated
+* {forward}`TauCeti.PDE.energyFormIntegral_coefficientSymmetricPart_self`: the diagonal integrated
   energy is unchanged by replacing the principal coefficient by its symmetric part.
-* `TauCeti.PDE.energyFormIntegral_coefficientSymmetricPart_zero_drift_apply`: the
+* {forward}`TauCeti.PDE.energyFormIntegral_coefficientSymmetricPart_zero_drift_apply`: the
   symmetric-part zero-drift form is the average of the original form and its transpose, under the
   natural integrability hypotheses.
 -/

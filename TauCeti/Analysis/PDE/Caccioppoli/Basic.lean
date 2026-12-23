@@ -9,61 +9,68 @@ public import TauCeti.Analysis.PDE.EnergyForm.Sobolev
 public import TauCeti.Analysis.Sobolev.W1p.CompactSupport
 public import TauCeti.Analysis.Calculus.BumpFunction.Cutoff
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Caccioppoli inequality for weak solutions
 
-Let `u ∈ H¹(Ω)` be a weak solution of the divergence-form equation
+Let $`u \in H^1(\Omega)` be a weak solution of the divergence-form equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω`, with `f ∈ L²(Ω)`,
+$`-\partial_i(a^{ij} \partial_j u) = f` in $`\Omega`, with $`f \in L^2(\Omega)`,
 
-meaning `∫_Ω ⟨a ∇u, ∇v⟩ = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`; no boundary condition is imposed on
-`u`. If the coefficient `a` is measurable and uniformly elliptic with constants `0 < λ ≤ Λ`,
-then for every smooth cutoff `ζ` compactly supported in `Ω`,
+meaning $`\int_{\Omega} \langle a \nabla u, \nabla v\rangle = \int_{\Omega} f v` for every
+$`v \in H^1_0(\Omega)`; no boundary condition is imposed on $`u`. If the coefficient $`a` is
+measurable and uniformly elliptic with constants $`0 < \lambda \le \Lambda`, then for every smooth
+cutoff $`\zeta` compactly supported in $`\Omega`,
 
-`∫_Ω ζ² ‖∇u‖² ≤ (2Λ/λ)² ∫_Ω ‖∇ζ‖² u² + (2/λ) ∫_Ω ζ² f u`.
+$`\int_{\Omega} \zeta^2 \|\nabla u\|^2 \le (2\Lambda/\lambda)^2 \int_{\Omega} \|\nabla \zeta\|^2 u^2 + (2/\lambda) \int_{\Omega} \zeta^2 f u`.
 
-This is the **Caccioppoli inequality** (the reverse Poincaré, or interior energy, inequality):
-the gradient of a solution on the region where `ζ = 1` is controlled by the solution itself on
-the support of `ζ`. The constants depend only on the ellipticity constants `λ` and `Λ`, and not
-on `Ω`, on the dimension, or on any regularity of the coefficients beyond measurability. It is
-the basic interior estimate of elliptic regularity theory: it is an ingredient in
-difference-quotient proofs of interior `H²` regularity under additional coefficient regularity,
-and its variant for the truncations `(u - k)⁺` of subsolutions, not proved here, is the starting
+This is the *Caccioppoli inequality* (the reverse Poincaré, or interior energy, inequality): the
+gradient of a solution on the region where $`\zeta = 1` is controlled by the solution itself on the
+support of $`\zeta`. The constants depend only on the ellipticity constants $`\lambda` and
+$`\Lambda`, and not on $`\Omega`, on the dimension, or on any regularity of the coefficients beyond
+measurability. It is the basic interior estimate of elliptic regularity theory: it is an ingredient
+in difference-quotient proofs of interior $`H^2` regularity under additional coefficient regularity,
+and its variant for the truncations $`(u - k)^+` of subsolutions, not proved here, is the starting
 point of De Giorgi's iteration.
 
-The proof tests the equation against `ζ² u`, which lies in `H¹₀(Ω)` because `ζ` is compactly
-supported in `Ω`, and whose gradient is `ζ² ∇u + 2ζu ∇ζ`. Ellipticity bounds the first term of
-`⟨a ∇u, ∇(ζ² u)⟩` below by `λζ²‖∇u‖²`, and Young's inequality absorbs half of it into the cross
-term `2ζu ⟨a ∇u, ∇ζ⟩`.
+The proof tests the equation against $`\zeta^2 u`, which lies in $`H^1_0(\Omega)` because $`\zeta`
+is compactly supported in $`\Omega`, and whose gradient is
+$`\zeta^2 \nabla u + 2\zeta u \nabla \zeta`. Ellipticity bounds the first term of
+$`\langle a \nabla u, \nabla(\zeta^2 u)\rangle` below by $`\lambda \zeta^2 \|\nabla u\|^2`, and
+Young's inequality absorbs half of it into the cross term
+$`2\zeta u \langle a \nabla u, \nabla \zeta\rangle`.
 
 ## Main declarations
 
-* `TauCeti.PDE.W1p.setIntegral_sq_mul_norm_gradient_sq_le_of_pointwise`: the common
+* {forward}`TauCeti.PDE.W1p.setIntegral_sq_mul_norm_gradient_sq_le_of_pointwise`: the common
   integration and absorption step for Caccioppoli inequalities.
-* `TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_add_setIntegral_of_cutoff`,
-  `TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_of_cutoff`: the common localization
-  of a cutoff Caccioppoli inequality to concentric balls, with a nonnegative datum density or
-  with a zeroth-order term.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_setIntegral_sq_mul_norm_gradient_sq_le_energyFormH1`:
-  the common testing step against `ψ² u`, for any right-hand side.
-* `TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le`: the Caccioppoli
+* {forward}`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_add_setIntegral_of_cutoff`,
+  {forward}`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_of_cutoff`: the common
+  localization of a cutoff Caccioppoli inequality to concentric balls, with a nonnegative datum
+  density or with a zeroth-order term.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_setIntegral_sq_mul_norm_gradient_sq_le_energyFormH1`:
+  the common testing step against $`\psi^2 u`, for any right-hand side.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le`: the Caccioppoli
   inequality.
-* `TauCeti.PDE.exists_norm_gradient_restrictL_ball_le`: the homogeneous concentric-ball
+* {forward}`TauCeti.PDE.exists_norm_gradient_restrictL_ball_le`: the homogeneous concentric-ball
   estimate for additive Haar measures in native Sobolev norms, with multiplier
-  `(2Λ/λ) c / (R - ρ)`, where `c > 0` depends only on the dimension.
+  $`(2\Lambda/\lambda) c / (R - \rho)`, where $`c > 0` depends only on the dimension.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §6.3.1 (the energy estimate in the proof of
-  Theorem 1, interior `H²` regularity).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, §6.3.1 (the energy estimate in the proof of
+  Theorem 1, interior $`H^2` regularity).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   §8.2 and §8.6.
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, Theorem 4.4.
 * The native Sobolev norm estimate is adapted from Otis Chodosh's formalization,
-  `exists_norm_gradient_restrictL_ball_le` in
-  [`ForTauCeti/Analysis/PDE/Caccioppoli/Norm.lean`](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/fe6fa284d9cc53f70c80ba9c9be619cb13ab1b89/ForTauCeti/Analysis/PDE/Caccioppoli/Norm.lean).
+  {forward (full := TauCeti.PDE.exists_norm_gradient_restrictL_ball_le)}`exists_norm_gradient_restrictL_ball_le`
+  in
+  [the source file ForTauCeti/Analysis/PDE/Caccioppoli/Norm.lean](https://github.com/riccardobrasca/ColdingMinicozziTheory/blob/fe6fa284d9cc53f70c80ba9c9be619cb13ab1b89/ForTauCeti/Analysis/PDE/Caccioppoli/Norm.lean).
 -/
 
 public section
@@ -192,9 +199,9 @@ theorem W1p.setIntegral_norm_gradient_sq_mul_value_sq_le (w : W1p mu Omega 2)
       · exact ae_mono (Measure.restrict_mono inter_subset_left le_rfl) hg0
       · exact (inter_subset_inter_right _ hts).eventuallySubset
 
-/-- Bound the zeroth-order term of a Caccioppoli inequality by an integral over a set containing
-the support of a cutoff with `ψ² ≤ 1`. The comparison function may dominate the Sobolev value only
-almost everywhere. -/
+/-- Bound the zeroth-order term of a Caccioppoli inequality by an integral over a set containing the
+support of a cutoff with $`\psi^2 \le 1`. The comparison function may dominate the Sobolev value
+only almost everywhere. -/
 theorem W1p.setIntegral_sq_mul_value_sq_le (w : W1p mu Omega 2) {ψ : EuclideanSpace ℝ ι → ℝ}
     (hψ1 : ∀ x, ψ x ^ 2 ≤ 1)
     {S : Set (EuclideanSpace ℝ ι)} (hts : tsupport ψ ⊆ S)
@@ -223,20 +230,21 @@ theorem W1p.setIntegral_sq_mul_value_sq_le (w : W1p mu Omega 2) {ψ : EuclideanS
       · exact (inter_subset_inter_right _ hts).eventuallySubset
 
 open Filter Metric in
-/-- **Localizing a cutoff Caccioppoli inequality with a datum to concentric balls.** There is a
-constant `C > 0`, depending only on the dimension, such that the following holds for every additive
-Haar measure `μ`. Let `w ∈ H¹(Ω)`, `A ≥ 0`, and let `g` be integrable and almost everywhere
-nonnegative on `Ω`, and suppose that every smooth `ψ` compactly supported in `Ω` satisfies
+/-- *Localizing a cutoff Caccioppoli inequality with a datum to concentric balls.* There is a
+constant $`C > 0`, depending only on the dimension, such that the following holds for every additive
+Haar measure $`\mu`. Let $`w \in H^1(\Omega)`, $`A \ge 0`, and let $`g` be integrable and almost
+everywhere nonnegative on $`\Omega`, and suppose that every smooth $`\psi` compactly supported in
+$`\Omega` satisfies
 
-`∫_Ω ψ² ‖∇w‖² ≤ A ∫_Ω ‖∇ψ‖² w² + ∫_Ω ψ² g`.
+$`\int_{\Omega} \psi^2 \|\nabla w\|^2 \le A \int_{\Omega} \|\nabla \psi\|^2 w^2 + \int_{\Omega} \psi^2 g`.
 
-Then for every pair of balls `B(x₀, r) ⊆ B(x₀, R) ⊆ Ω` with `r < R`,
+Then for every pair of balls $`B(x_0, r) \subseteq B(x_0, R) \subseteq \Omega` with $`r < R`,
 
-`∫_{B(x₀, r)} ‖∇w‖² ≤ A (C / (R - r))² ∫_{B(x₀, R)} w² + ∫_{B(x₀, R)} g`.
-For `r ≤ 0` the inner ball is empty and the bound is trivial.
+$`\int_{B(x_0, r)} \|\nabla w\|^2 \le A (C / (R - r))^2 \int_{B(x_0, R)} w^2 + \int_{B(x_0, R)} g`.
+For $`r \le 0` the inner ball is empty and the bound is trivial.
 
-The cutoff is one on `B(x₀, r)`, takes values in `[0, 1]`, is supported in `B(x₀, R)`, and has
-gradient at most `C / (R - r)`. -/
+The cutoff is one on $`B(x_0, r)`, takes values in $`[0, 1]`, is supported in $`B(x_0, R)`, and has
+gradient at most $`C / (R - r)`. -/
 theorem exists_setIntegral_ball_norm_gradient_sq_le_add_setIntegral_of_cutoff :
     ∃ C : ℝ, 0 < C ∧ ∀ {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
       {Omega : Opens (EuclideanSpace ℝ ι)} (w : W1p mu Omega 2) {A : ℝ}
@@ -309,19 +317,19 @@ theorem exists_setIntegral_ball_norm_gradient_sq_le_add_setIntegral_of_cutoff :
     _ = _ := by ring
 
 open Filter Metric in
-/-- **Localizing a cutoff Caccioppoli inequality to concentric balls.** There is a constant
-`C > 0`, depending only on the dimension, such that the following holds for every additive Haar
-measure `μ`. Let `w ∈ H¹(Ω)` and `A, B ≥ 0`, and suppose that every smooth `ψ` compactly
-supported in `Ω` satisfies
+/-- *Localizing a cutoff Caccioppoli inequality to concentric balls.* There is a constant $`C > 0`,
+depending only on the dimension, such that the following holds for every additive Haar measure
+$`\mu`. Let $`w \in H^1(\Omega)` and $`A, B \ge 0`, and suppose that every smooth $`\psi` compactly
+supported in $`\Omega` satisfies
 
-`∫_Ω ψ² ‖∇w‖² ≤ A ∫_Ω ‖∇ψ‖² w² + B ∫_Ω ψ² w²`.
+$`\int_{\Omega} \psi^2 \|\nabla w\|^2 \le A \int_{\Omega} \|\nabla \psi\|^2 w^2 + B \int_{\Omega} \psi^2 w^2`.
 
-Then for every pair of balls `B(x₀, r) ⊆ B(x₀, R) ⊆ Ω` with `r < R`,
+Then for every pair of balls $`B(x_0, r) \subseteq B(x_0, R) \subseteq \Omega` with $`r < R`,
 
-`∫_{B(x₀, r)} ‖∇w‖² ≤ (A (C / (R - r))² + B) ∫_{B(x₀, R)} w²`.
+$`\int_{B(x_0, r)} \|\nabla w\|^2 \le (A (C / (R - r))^2 + B) \int_{B(x_0, R)} w^2`.
 
-This is `TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_add_setIntegral_of_cutoff` with
-the datum `g = B w²`. -/
+This is {name}`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_add_setIntegral_of_cutoff`
+with the datum $`g = B w^2`. -/
 theorem exists_setIntegral_ball_norm_gradient_sq_le_of_cutoff :
     ∃ C : ℝ, 0 < C ∧ ∀ {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
       {Omega : Opens (EuclideanSpace ℝ ι)} (w : W1p mu Omega 2) {A B : ℝ}
@@ -348,16 +356,18 @@ theorem exists_setIntegral_ball_norm_gradient_sq_le_of_cutoff :
 
 variable [DecidableEq ι]
 
-/-- **The testing step of the Caccioppoli inequality**, for any right-hand side. Let `a` be
-measurable and uniformly elliptic on `Ω` with constants `0 < λ ≤ Λ`, let `u ∈ H¹(Ω)`, and let `ψ` be
-smooth and compactly supported, either with support in `Ω` or with `u ∈ H¹₀(Ω)`. The test function
-`v = ψ² u` lies in `H¹₀(Ω)`, has `∇v = ψ (ψ ∇u + u ∇ψ) + ψ u ∇ψ` almost everywhere, and
+/-- *The testing step of the Caccioppoli inequality*, for any right-hand side. Let {lean}`a` be
+measurable and uniformly elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda`, let
+$`u \in H^1(\Omega)`, and let {lean}`ψ` be smooth and compactly supported, either with support in
+$`\Omega` or with $`u \in H^1_0(\Omega)`. The test function $`v = \psi^2 u` lies in
+$`H^1_0(\Omega)`, has $`\nabla v = \psi (\psi \nabla u + u \nabla\psi) + \psi u \nabla\psi` almost
+everywhere, and
 
-`∫_Ω ψ² ‖∇u‖² ≤ (2Λ/λ)² ∫_Ω ‖∇ψ‖² u² + (2/λ) a(u, v)`.
+$`\int_{\Omega} \psi^2 \|\nabla u\|^2 \le (2\Lambda/\lambda)^2 \int_{\Omega} \|\nabla \psi\|^2 u^2 + (2/\lambda) a(u, v)`.
 
-The second alternative allows cutoffs whose support meets `∂Ω`, as in estimates up to the boundary
-for solutions of the Dirichlet problem. The caller evaluates `a(u, v)` through the weak form of
-its equation. -/
+The second alternative allows cutoffs whose support meets $`\partial\Omega`, as in estimates up to
+the boundary for solutions of the Dirichlet problem. The caller evaluates $`a(u, v)` through the
+weak form of its equation. -/
 theorem UniformlyEllipticOn.exists_setIntegral_sq_mul_norm_gradient_sq_le_energyFormH1
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) (u : W1p mu Omega 2)
@@ -416,15 +426,16 @@ theorem UniformlyEllipticOn.exists_setIntegral_sq_mul_norm_gradient_sq_le_energy
     exact W1p.setIntegral_sq_mul_norm_gradient_sq_le_of_pointwise hlam u hψ hgradM hE hpt
       le_rfl
 
-/-- **The Caccioppoli inequality.** Let `a` be measurable and uniformly elliptic on `Ω` with
-constants `0 < λ ≤ Λ`, and let `u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f` in `Ω`, in
-the sense that `a(u, v) = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`, with no boundary condition on `u`.
-Then for every smooth `ψ` compactly supported in `Ω`,
+/-- *The Caccioppoli inequality.* Let {lean}`a` be measurable and uniformly elliptic on $`\Omega`
+with constants $`0 < \lambda \le \Lambda`, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = f` in $`\Omega`, in the sense that
+$`a(u, v) = \int_{\Omega} f v` for every $`v \in H^1_0(\Omega)`, with no boundary condition on
+{lean}`u`. Then for every smooth {lean}`ψ` compactly supported in $`\Omega`,
 
-`∫_Ω ψ² ‖∇u‖² ≤ (2Λ/λ)² ∫_Ω ‖∇ψ‖² u² + (2/λ) ∫_Ω ψ² f u`.
+$`\int_{\Omega} \psi^2 \|\nabla u\|^2 \le (2\Lambda/\lambda)^2 \int_{\Omega} \|\nabla \psi\|^2 u^2 + (2/\lambda) \int_{\Omega} \psi^2 f u`.
 
-For `f = 0` the last term vanishes, and the gradient of `u` where `ψ = 1` is bounded by `u`
-itself on the support of `ψ`. -/
+For $`f = 0` the last term vanishes, and the gradient of {lean}`u` where $`\psi = 1` is bounded by
+{lean}`u` itself on the support of {lean}`ψ`. -/
 theorem UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) {f : Lp ℝ 2 (mu.restrict Omega)}
@@ -451,18 +462,19 @@ theorem UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le
 local notation "E" => EuclideanSpace ℝ ι
 
 open Metric in
-/-- **The homogeneous Caccioppoli estimate in native Sobolev norms.** For concentric balls
-`B(p, ρ) ⊆ B(p, R) ⊆ Ω` with `ρ < R`, an additive Haar measure, and a uniformly elliptic
-coefficient field that is a.e. strongly measurable on `Ω`, a homogeneous weak solution satisfies
+/-- *The homogeneous Caccioppoli estimate in native Sobolev norms.* For concentric balls
+$`B(p, \rho) \subseteq B(p, R) \subseteq \Omega` with $`\rho < R`, an additive Haar measure, and a
+uniformly elliptic coefficient field that is a.e. strongly measurable on $`\Omega`, a homogeneous
+weak solution satisfies
 
-`‖∇w‖_{L²(B(p, ρ))} ≤ (2Λ/λ) c / (R - ρ) * ‖w‖_{L²(B(p, R))}`.
+$`\|\nabla w\|_{L^2(B(p, \rho))} \le (2\Lambda/\lambda) c / (R - \rho) \cdot \|w\|_{L^2(B(p, R))}`.
 
-Here `c > 0` depends only on the dimension. The same constant works for all additive Haar
-measures, coefficient fields satisfying these hypotheses, solutions, domains and radii;
-the full multiplier also contains the ellipticity factor `2Λ/λ`.
-Both norms are those of the native Sobolev restrictions. This is the homogeneous specialization
-of `TauCeti.PDE.UniformlyEllipticOn.exists_setIntegral_sq_mul_norm_gradient_sq_le_energyFormH1`
-and `TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_of_cutoff`. -/
+Here $`c > 0` depends only on the dimension. The same constant works for all additive Haar measures,
+coefficient fields satisfying these hypotheses, solutions, domains and radii; the full multiplier
+also contains the ellipticity factor $`2\Lambda/\lambda`. Both norms are those of the native Sobolev
+restrictions. This is the homogeneous specialization of
+{name}`TauCeti.PDE.UniformlyEllipticOn.exists_setIntegral_sq_mul_norm_gradient_sq_le_energyFormH1`
+and {name}`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_of_cutoff`. -/
 theorem exists_norm_gradient_restrictL_ball_le :
     ∃ c : ℝ, 0 < c ∧ ∀ {μ : Measure E} [μ.IsAddHaarMeasure] {Ω : Opens E}
       {a : E → Matrix ι ι ℝ} {lam Lam : ℝ} {w : W1p μ Ω 2} {p : E} {ρ R : ℝ},

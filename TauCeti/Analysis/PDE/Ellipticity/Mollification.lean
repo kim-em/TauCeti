@@ -16,22 +16,27 @@ import TauCeti.Analysis.Matrix.EuclideanLin
 import TauCeti.Analysis.Matrix.EuclideanLin.Measurable
 import TauCeti.Analysis.PDE.Ellipticity.Integral
 import TauCeti.Topology.MetricSpace.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mollified coefficient fields
 
-The mollification `TauCeti.PDE.mollifiedCoeff φ a` of a measurable coefficient field `a` on
-`ℝ^{n+1}` by a normalized bump `φ` is taken in the operators on `ℝ^{n+1}` and read back as a
-matrix. Since the operators of uniformly elliptic matrices with constants `λ, Λ` form a closed
-convex set, mollification keeps a uniformly elliptic field uniformly elliptic with the same
-constants (`TauCeti.PDE.uniformlyEllipticOn_mollifiedCoeff`). A mollified field is measurable,
-continuous and Hölder on bounded sets, and along bumps of radii tending to zero the mollified
-fields converge to the field almost everywhere (`TauCeti.PDE.ae_tendsto_mollifiedCoeff`).
-Locally, mollifying a field of operators at radius `rOut` keeps it elliptic at every point whose
-ball of radius `rOut` lies in a measurable set where the field is elliptic
-(`ContDiffBump.mul_norm_sq_le_inner_normed_convolution`).
+The mollification {forward_lean}`TauCeti.PDE.mollifiedCoeff φ a` of a measurable coefficient field
+$`a` on $`\mathbb{R}^{n+1}` by a normalized bump $`\varphi` is taken in the operators on
+$`\mathbb{R}^{n+1}` and read back as a matrix. Since the operators of uniformly elliptic matrices
+with constants $`\lambda, \Lambda` form a closed convex set, mollification keeps a uniformly
+elliptic field uniformly elliptic with the same constants
+({forward}`TauCeti.PDE.uniformlyEllipticOn_mollifiedCoeff`). A mollified field is measurable,
+continuous and Hölder on bounded sets, and along bumps of radii tending to zero the mollified fields
+converge to the field almost everywhere ({forward}`TauCeti.PDE.ae_tendsto_mollifiedCoeff`). Locally,
+mollifying a field of operators at radius {forward_lean (ns := ContDiffBump)}`rOut` keeps it
+elliptic at every point whose ball of radius {forward_lean (ns := ContDiffBump)}`rOut` lies in a
+measurable set where the field is elliptic
+({forward}`ContDiffBump.mul_norm_sq_le_inner_normed_convolution`).
 
-These are the smooth approximating coefficients of the interior and global `W^{1,p}` regularity
+These are the smooth approximating coefficients of the interior and global $`W^{1,p}` regularity
 theorems for divergence-form equations.
 -/
 
@@ -50,7 +55,7 @@ variable {n : ℕ} {lam Lam : ℝ}
   {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
 
 /-- The mollification of a coefficient field by a normalized bump, taken in the operators on
-`ℝ^{n+1}` and read back as a matrix. -/
+$`\mathbb{R}^{n+1}` and read back as a matrix. -/
 def mollifiedCoeff (φ : ContDiffBump (0 : EuclideanSpace ℝ (Fin (n + 1))))
     (a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ) :
     EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ := fun x =>
@@ -76,7 +81,8 @@ theorem uniformlyEllipticOn_mollifiedCoeff (ha : AEStronglyMeasurable a volume)
       (.of_forall fun y => (toEuclideanCLM_mem_ellipticCLMSet_iff _).2
         ((uniformlyEllipticOn_iff.1 hell).2.2 (mem_univ y))) x
 
-/-- A mollified coefficient field is `α`-Hölder on every bounded set, for every `α ≤ 1`. -/
+/-- A mollified coefficient field is {lean}`α`-Hölder on every bounded set, for every
+$`\alpha \le 1`. -/
 theorem exists_holderOnWith_mollifiedCoeff (ha : AEStronglyMeasurable a volume)
     (hell : UniformlyEllipticOn univ a lam Lam)
     (φ : ContDiffBump (0 : EuclideanSpace ℝ (Fin (n + 1)))) {α : ℝ≥0} (hα : α ≤ 1)
@@ -135,10 +141,11 @@ open scoped InnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {μ : Measure E} [μ.IsAddHaarMeasure]
 
-/-- Mollification at radius `rOut` keeps a locally integrable field of operators elliptic with
-constant `λ` at every point `y` whose ball `B(y, rOut)` lies in the measurable set `W` where the
-field is elliptic. This is a local, operator-valued counterpart of
-`TauCeti.PDE.uniformlyEllipticOn_mollifiedCoeff`. -/
+/-- Mollification at radius {forward_lean (ns := ContDiffBump)}`rOut` keeps a locally integrable
+field of operators elliptic with constant $`\lambda` at every point {lean}`y` whose ball
+$`B(y, \operatorname{rOut})` lies in the measurable set {lean}`W` where the field is elliptic. This
+is a local, operator-valued counterpart of {name}`TauCeti.PDE.uniformlyEllipticOn_mollifiedCoeff`.
+-/
 theorem _root_.ContDiffBump.mul_norm_sq_le_inner_normed_convolution (φ : ContDiffBump (0 : E))
     {A : E → E →L[ℝ] E} (hA : LocallyIntegrable A μ) {W : Set E} (hW : MeasurableSet W)
     (hell : ∀ y ∈ W, ∀ ξ, lam * ‖ξ‖ ^ 2 ≤ ⟪A y ξ, ξ⟫_ℝ) {y : E} (hy : ball y φ.rOut ⊆ W)

@@ -11,23 +11,26 @@ public import TauCeti.Analysis.Sobolev.Trace.Reflection.TimeSlice
 public import TauCeti.LinearAlgebra.BilinearForm.Dual.Form
 import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
 import TauCeti.Analysis.InnerProductSpace.Nondegenerate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending the acoustical field below an initial slice
 
 Geodesics starting at the initial time require metric coefficients on an open neighbourhood
-of the initial data. Given an admissible fluid field `U = (ρ, v, s)`, reflect the pair
-`(c(ρ, s), v)` across the initial time. Reflection is linear, so in general this differs
+of the initial data. Given an admissible fluid field $`U = (\rho, v, s)`, reflect the pair
+$`(c(\rho, s), v)` across the initial time. Reflection is linear, so in general this differs
 from computing the sound speed of a reflected state. The extension need not solve Euler.
 
-`TauCeti.CompressibleEuler.EquationOfState.exists_open_acoustical_extension` gives an open
+{forward}`TauCeti.CompressibleEuler.EquationOfState.exists_open_acoustical_extension` gives an open
 domain on which the reflected field is as regular as the data and has positive speed.
 At positive orders some reflection weights are negative, so positivity below the slice
 may require restricting the sampling domain. At and above the slice the speed is unchanged.
 
-`ContDiffOn.acousticalForm` gives regularity in the space of continuous bilinear forms.
+{name}`ContDiffOn.acousticalForm` gives regularity in the space of continuous bilinear forms.
 For the Euclidean spatial metric the extension is Lorentzian, with timelike material
-direction `B = (1, v)` and timelike covector `dt`. See D. Christodoulou and S. Miao,
+direction $`B = (1, v)` and timelike covector $`dt`. See D. Christodoulou and S. Miao,
 *Compressible Flow and Euler's
 Equations*, §1.3, for the acoustical metric.
 -/
@@ -39,12 +42,14 @@ open scoped RealInnerProductSpace
 
 namespace TauCeti.CompressibleEuler
 
-/-- Reflect the acoustical field of an admissible `Cᵏ` state across `t₀`. On an open
+/-- Reflect the acoustical field of an admissible $`C^k` state across {lean}`t₀`. On an open
 neighbourhood whose future part is exactly the original domain, the reflected speed is
-positive, the field and metric are `Cᵏ`, the metric is Lorentzian, and both `(1, v)` and the
-time differential `dt` are timelike.
-For a classical solution the admissibility hypothesis is `IsSolution.mem_domain`. The same
-statement applies to a barotropic law via `BarotropicEquationOfState.toEquationOfState`. -/
+positive, the field and metric are $`C^k`, the metric is Lorentzian, and both $`(1, v)` and the
+time differential $`dt` are timelike.
+For a classical solution the admissibility hypothesis is
+{name (scope := "TauCeti.Analysis.PDE.CompressibleEuler.Solution")}`TauCeti.CompressibleEuler.EquationOfState.IsSolution.mem_domain`.
+The same
+statement applies to a barotropic law via {name}`BarotropicEquationOfState.toEquationOfState`. -/
 theorem EquationOfState.exists_open_acoustical_extension
     {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
     (e : EquationOfState) {t₀ : ℝ} {k : ℕ} {W : Set (ℝ × V)} (hW : IsOpen W)

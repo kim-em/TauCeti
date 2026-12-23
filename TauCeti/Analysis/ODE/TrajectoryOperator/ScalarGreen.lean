@@ -11,46 +11,52 @@ public import TauCeti.Analysis.ODE.TrajectoryOperator.Kernel
 import Mathlib.MeasureTheory.Function.ContinuousMapDense
 import TauCeti.Analysis.ODE.Caratheodory
 import TauCeti.Data.ENNReal.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trajectory operator of an expanding scalar coefficient
 
-Let `b : ℝ → ℝ` be a continuous essentially bounded scalar coefficient whose equation `v' = b v`
-has a positive solution `g` that grows at a uniform exponential rate: for constants `K` and
-`α > 0`,
+Let $`b : \mathbb{R} \to \mathbb{R}` be a continuous essentially bounded scalar coefficient whose
+equation $`v' = b v` has a positive solution $`g` that grows at a uniform exponential rate: for
+constants $`K` and $`\alpha > 0`,
 
-`g s ≤ K exp (-α (t - s)) g t` whenever `s ≤ t`.
+$`g s \le K \exp (-\alpha (t - s)) g t` whenever $`s \le t`.
 
-This file studies the trajectory operator `d/ds - b(s) : W^{1,p}(ℝ, E) → Lᵖ(ℝ, E)`
-(`TauCeti.WeakDerivStep.trajectoryOperator` of the `L∞` class `AL` of `-b(s) • id`, which exists
-because `b` is essentially bounded) through the Green integral
-`G f (s) = -g s ∫_{t > s} f t / g t dt` of `TauCeti.Analysis.ODE.GreenIntegral.Scalar`.
+This file studies the trajectory operator
+$`d/ds - b(s) : W^{1,p}(\mathbb{R}, E) \to L^p(\mathbb{R}, E)`
+({name}`TauCeti.WeakDerivStep.trajectoryOperator` of the $`L^\infty` class $`AL` of
+$`-b(s) \cdot id`, which exists because $`b` is essentially bounded) through the Green integral
+$`G f (s) = -g s \int_{t > s} f t / g t dt` of {module}`TauCeti.Analysis.ODE.GreenIntegral.Scalar`.
 
-On every real Banach space `E` and for every `1 ≤ p ≤ ∞` the operator is injective: a solution of
-`u' = b u` is a multiple of `g`, and `g` is not in `Lᵖ`. For `1 ≤ p < ∞`, it moreover
-satisfies `‖u‖_{Lᵖ} ≤ 2 K / α ‖u' - b u‖_{Lᵖ}`, is bijective, and
-its inverse is the Green integral: `u = G (u' - b u)` almost everywhere for every
-`u ∈ W^{1,p}(ℝ, E)`. A typical coefficient is `b → 1` at both ends, as for the operator on a neck
-glued from `d/ds + tanh` and `d/ds - tanh` (`TauCeti.Analysis.ODE.TrajectoryOperator.Neck`).
+On every real Banach space $`E` and for every $`1 \le p \le \infty` the operator is injective: a
+solution of $`u' = b u` is a multiple of $`g`, and $`g` is not in $`L^p`. For $`1 \le p < \infty`,
+it moreover satisfies $`\|u\|_{L^p} \le 2 K / \alpha \|u' - b u\|_{L^p}`, is bijective, and its
+inverse is the Green integral: $`u = G(u' - b u)` almost everywhere for every
+$`u \in W^{1,p}(\mathbb{R}, E)`. A typical coefficient is $`b \to 1` at both ends, as for the
+operator on a neck glued from $`d/ds + \tanh` and $`d/ds - \tanh`
+({module -checked}`TauCeti.Analysis.ODE.TrajectoryOperator.Neck`).
 
 ## Main declarations
 
-* `TauCeti.WeakDerivStep.injective_trajectoryOperator_of_scalarGrowth`: `d/ds - b` is injective
-  on `W^{1,p}(ℝ, E)` for every real Banach space `E` and every `1 ≤ p ≤ ∞`.
-* `TauCeti.WeakDerivStep.norm_prev_le_mul_norm_trajectoryOperator_of_scalarGrowth` and
-  `TauCeti.WeakDerivStep.norm_le_mul_norm_trajectoryOperator_of_scalarGrowth`: the a priori
-  estimates for `d/ds - b` on `W^{1,p}(ℝ, E)`, for `1 ≤ p < ∞`.
-* `TauCeti.WeakDerivStep.bijective_trajectoryOperator_of_scalarGrowth`: `d/ds - b` is bijective,
-  for `1 ≤ p < ∞`.
-* `TauCeti.WeakDerivStep.prev_ae_eq_scalarGreenIntegral_of_trajectoryOperator_ae_eq`: its inverse
-  is the Green integral on all of `Lᵖ(ℝ, E)`, for `1 ≤ p < ∞`.
+* {forward}`TauCeti.WeakDerivStep.injective_trajectoryOperator_of_scalarGrowth`: $`d/ds - b` is
+  injective on $`W^{1,p}(\mathbb{R}, E)` for every real Banach space $`E` and every
+  $`1 \le p \le \infty`.
+* {forward}`TauCeti.WeakDerivStep.norm_prev_le_mul_norm_trajectoryOperator_of_scalarGrowth` and
+  {forward}`TauCeti.WeakDerivStep.norm_le_mul_norm_trajectoryOperator_of_scalarGrowth`: the a priori
+  estimates for $`d/ds - b` on $`W^{1,p}(\mathbb{R}, E)`, for $`1 \le p < \infty`.
+* {forward}`TauCeti.WeakDerivStep.bijective_trajectoryOperator_of_scalarGrowth`: $`d/ds - b` is
+  bijective, for $`1 \le p < \infty`.
+* {forward}`TauCeti.WeakDerivStep.prev_ae_eq_scalarGreenIntegral_of_trajectoryOperator_ae_eq`: its
+  inverse is the Green integral on all of $`L^p(\mathbb{R}, E)`, for $`1 \le p < \infty`.
 
 ## References
 
-* W. A. Coppel, *Dichotomies in Stability Theory*, Lecture Notes in Mathematics **629**,
-  Springer (1978) (exponential dichotomies and the Green function of `u' = A(t) u + f`).
-* K. J. Palmer, *Exponential dichotomies and transversal homoclinic points*, J. Differential
-  Equations **55** (1984), 225--256 (the operator `u ↦ u' - A(t) u` under exponential
+* W. A. Coppel, _Dichotomies in Stability Theory_, Lecture Notes in Mathematics *629*,
+  Springer (1978) (exponential dichotomies and the Green function of $`u' = A(t) u + f`).
+* K. J. Palmer, _Exponential dichotomies and transversal homoclinic points_, J. Differential
+  Equations *55* (1984), 225--256 (the operator $`u \mapsto u' - A(t) u` under exponential
   dichotomies).
 -/
 
@@ -75,11 +81,12 @@ variable (hg : ∀ s, HasDerivAt g (b s * g s) s) (hpos : ∀ s, 0 < g s)
     fun s ↦ -b s • ContinuousLinearMap.id ℝ E)
 include hg hpos hK hα hAL
 
-/-- **The Green integral is a `W^{1,p}` solution.** If `g` is a positive solution of `v' = b v`
-with `g s ≤ K exp (-α (t - s)) g t` for `s ≤ t` and `α > 0`, then for every continuous compactly
-supported `f` with values in a real Banach space and `1 ≤ p ≤ ∞`, some `u ∈ W^{1,p}(ℝ, E)`
-represented by the Green integral of `f` solves `u' - b u = f`. The coefficient of the trajectory
-operator is any `L∞` class `AL` of `-b(s) • id`. -/
+/-- *The Green integral is a $`W^{1,p}` solution.* If {lean}`g` is a positive solution of
+$`v' = b v` with $`g s \le K \exp (-\alpha (t - s)) g t` for $`s \le t` and $`\alpha > 0`, then for
+every continuous compactly supported {lean}`f` with values in a real Banach space and
+$`1 \le p \le \infty`, some $`u \in W^{1,p}(\mathbb{R}, E)` represented by the Green integral of
+{lean}`f` solves $`u' - b u = f`. The coefficient of the trajectory operator is any $`L^\infty`
+class {lean}`AL` of $`-b(s) \cdot id`. -/
 theorem exists_prev_ae_eq_scalarGreenIntegral_and_trajectoryOperator_ae_eq [CompleteSpace E]
     {f : ℝ → E} (hf : Continuous f) (hfc : HasCompactSupport f) :
     ∃ u : WeakDerivStep volume ⊤ p
@@ -98,11 +105,12 @@ theorem exists_prev_ae_eq_scalarGreenIntegral_and_trajectoryOperator_ae_eq [Comp
     hvp hfp
   exact ⟨u, hux, hu⟩
 
-/-- **`d/ds - b` is injective.** Let `b` be continuous and essentially bounded, so that
-`-b(s) • id` has an `L∞` class `AL`, and let `g` be a positive solution of `v' = b v` with
-`g s ≤ K exp (-α (t - s)) g t` for `s ≤ t` and `α > 0`. Then on every real Banach space `E` and
-for every `1 ≤ p ≤ ∞`, `u' = b u` has no nonzero solution in `W^{1,p}(ℝ, E)`: a solution is a
-multiple `g • x` of `g`, and `t ↦ (g t)⁻¹ • (g t • x) = x` would be integrable on `(0, ∞)`. -/
+/-- *$`d/ds - b` is injective.* Let {lean}`b` be continuous and essentially bounded, so that
+$`-b(s) \cdot id` has an $`L^\infty` class {lean}`AL`, and let {lean}`g` be a positive solution of
+$`v' = b v` with $`g s \le K \exp (-\alpha (t - s)) g t` for $`s \le t` and $`\alpha > 0`. Then on
+every real Banach space {lean}`E` and for every $`1 \le p \le \infty`, $`u' = b u` has no nonzero
+solution in $`W^{1,p}(\mathbb{R}, E)`: a solution is a multiple $`g \cdot x` of {lean}`g`, and
+$`t \mapsto (g t)^{-1} \cdot (g t \cdot x) = x` would be integrable on $`(0, \infty)`. -/
 theorem injective_trajectoryOperator_of_scalarGrowth [CompleteSpace E] (hb : Continuous b) :
     Function.Injective (trajectoryOperator (p := p) AL) := by
   refine (injective_iff_map_eq_zero _).2 fun u hu0 ↦ norm_le_zero_iff.1 ?_
@@ -141,11 +149,11 @@ theorem injective_trajectoryOperator_of_scalarGrowth [CompleteSpace E] (hb : Con
 
 variable [CompleteSpace E]
 
-/-- **The a priori estimate for `d/ds - b`.** Let `E` be a real Banach space,
-let `b` be continuous and essentially bounded, so that `-b(s) • id` has an `L∞` class `AL`, and let
-`g` be a positive solution of `v' = b v` with `g s ≤ K exp (-α (t - s)) g t` for `s ≤ t` and
-`α > 0`. Then for `1 ≤ p < ∞` every `u ∈ W^{1,p}(ℝ, E)` satisfies
-`‖u‖_{Lᵖ} ≤ 2 K / α ‖u' - b u‖_{Lᵖ}`. -/
+/-- *The a priori estimate for $`d/ds - b`.* Let {lean}`E` be a real Banach space, let {lean}`b` be
+continuous and essentially bounded, so that $`-b(s) \cdot id` has an $`L^\infty` class {lean}`AL`,
+and let {lean}`g` be a positive solution of $`v' = b v` with $`g s \le K \exp (-\alpha (t - s)) g t`
+for $`s \le t` and $`\alpha > 0`. Then for $`1 \le p < \infty` every $`u \in W^{1,p}(\mathbb{R}, E)`
+satisfies $`\|u\|_{L^p} \le 2 K / \alpha \|u' - b u\|_{L^p}`. -/
 theorem norm_prev_le_mul_norm_trajectoryOperator_of_scalarGrowth (hb : Continuous b)
     (hp : p ≠ ∞)
     (u : WeakDerivStep volume ⊤ p
@@ -170,10 +178,11 @@ theorem norm_prev_le_mul_norm_trajectoryOperator_of_scalarGrowth (hb : Continuou
       ← sub_eq_add_neg]
   rwa [hG, ← hf] at key
 
-/-- **The graph-norm estimate for `d/ds - b`.** Under the hypotheses of
-`TauCeti.WeakDerivStep.norm_prev_le_mul_norm_trajectoryOperator_of_scalarGrowth`, every
-`u ∈ W^{1,p}(ℝ, E)` satisfies
-`‖u‖ ≤ (1 + (1 + ‖AL‖) 2 K / α) ‖u' - b u‖_{Lᵖ}`, where `AL` is the `L∞` class of `-b(s) • id`. -/
+/-- *The graph-norm estimate for $`d/ds - b`.* Under the hypotheses of
+{name}`TauCeti.WeakDerivStep.norm_prev_le_mul_norm_trajectoryOperator_of_scalarGrowth`, every
+$`u \in W^{1,p}(\mathbb{R}, E)` satisfies
+$`\|u\| \le (1 + (1 + \|AL\|) 2 K / \alpha) \|u' - b u\|_{L^p}`, where {lean}`AL` is the $`L^\infty`
+class of $`-b(s) \cdot id`. -/
 theorem norm_le_mul_norm_trajectoryOperator_of_scalarGrowth (hb : Continuous b) (hp : p ≠ ∞)
     (u : WeakDerivStep volume ⊤ p
       (ContinuousLinearMap.id ℝ (Lp E p (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))) :
@@ -181,9 +190,11 @@ theorem norm_le_mul_norm_trajectoryOperator_of_scalarGrowth (hb : Continuous b) 
   norm_le_mul_norm_trajectoryOperator_of_norm_prev_le u
     (norm_prev_le_mul_norm_trajectoryOperator_of_scalarGrowth hg hpos hK hα hAL hb hp u)
 
-/-- **`d/ds - b` is surjective.** Under the hypotheses of
-`TauCeti.WeakDerivStep.norm_prev_le_mul_norm_trajectoryOperator_of_scalarGrowth`, the equation
-`u' - b u = f` has a solution `u ∈ W^{1,p}(ℝ, E)` for every `f ∈ Lᵖ(ℝ, E)`. -/
+/-- *$`d/ds - b` is surjective.* Under the hypotheses of
+{name}`TauCeti.WeakDerivStep.norm_prev_le_mul_norm_trajectoryOperator_of_scalarGrowth`, the equation
+$`u' - b u = f` has a solution $`u \in W^{1,p}(\mathbb{R}, E)` for every
+$`f \in L^p(\mathbb{R}, E)`.
+-/
 theorem surjective_trajectoryOperator_of_scalarGrowth (hb : Continuous b) (hp : p ≠ ∞) :
     Function.Surjective (trajectoryOperator (p := p) AL) :=
   surjective_trajectoryOperator_of_forall_norm_le hp
@@ -191,20 +202,22 @@ theorem surjective_trajectoryOperator_of_scalarGrowth (hb : Continuous b) (hp : 
       (exists_prev_ae_eq_scalarGreenIntegral_and_trajectoryOperator_ae_eq hg hpos hK hα hAL
         hf.continuous hfc).imp fun _ h ↦ h.2
 
-/-- **`d/ds - b` is bijective.** Let `E` be a real Banach space, let `b` be
-continuous and essentially bounded, so that `-b(s) • id` has an `L∞` class `AL`, and let `g` be a
-positive solution of `v' = b v` with `g s ≤ K exp (-α (t - s)) g t` for `s ≤ t` and `α > 0`. Then
-for `1 ≤ p < ∞` the trajectory operator `u ↦ u' - b u` with coefficient `AL` is a bijection from
-`W^{1,p}(ℝ, E)` onto `Lᵖ(ℝ, E)`. -/
+/-- *$`d/ds - b` is bijective.* Let {lean}`E` be a real Banach space, let {lean}`b` be continuous
+and essentially bounded, so that $`-b(s) \cdot id` has an $`L^\infty` class {lean}`AL`, and let
+{lean}`g` be a positive solution of $`v' = b v` with $`g s \le K \exp (-\alpha (t - s)) g t` for
+$`s \le t` and $`\alpha > 0`. Then for $`1 \le p < \infty` the trajectory operator
+$`u \mapsto u' - b u` with coefficient {lean}`AL` is a bijection from $`W^{1,p}(\mathbb{R}, E)` onto
+$`L^p(\mathbb{R}, E)`. -/
 theorem bijective_trajectoryOperator_of_scalarGrowth (hb : Continuous b) (hp : p ≠ ∞) :
     Function.Bijective (trajectoryOperator (p := p) AL) :=
   ⟨injective_trajectoryOperator_of_scalarGrowth hg hpos hK hα hAL hb,
     surjective_trajectoryOperator_of_scalarGrowth hg hpos hK hα hAL hb hp⟩
 
 /-- The density step of
-`TauCeti.WeakDerivStep.prev_ae_eq_scalarGreenIntegral_of_trajectoryOperator_ae_eq`: comparing `u`
-with the solution for a continuous compactly supported forcing term `ε`-close to `f` in `Lᵖ`
-bounds the `Lᵖ` distance between `u` and the Green integral of `f` by `4 K / α ε`. -/
+{forward}`TauCeti.WeakDerivStep.prev_ae_eq_scalarGreenIntegral_of_trajectoryOperator_ae_eq`:
+comparing {lean}`u` with the solution for a continuous compactly supported forcing term
+{lean}`ε`-close to {lean}`f` in $`L^p` bounds the $`L^p` distance between {lean}`u` and the Green
+integral of {lean}`f` by $`4 K / \alpha \varepsilon`. -/
 private theorem eLpNorm_prev_sub_scalarGreenIntegral_le (hb : Continuous b) (hp : p ≠ ∞)
     {f : ℝ → E} (hfp : MemLp f p volume)
     {u : WeakDerivStep volume ⊤ p
@@ -261,12 +274,12 @@ private theorem eLpNorm_prev_sub_scalarGreenIntegral_le (hb : Continuous b) (hp 
     _ ≤ c * ε + c * ε := add_le_add h₁ h₂
     _ = (c + c) * ε := (add_mul _ _ _).symm
 
-/-- **The inverse of `d/ds - b` is the Green integral.** Under the hypotheses of
-`TauCeti.WeakDerivStep.bijective_trajectoryOperator_of_scalarGrowth`, if `u ∈ W^{1,p}(ℝ, E)`
-solves `u' - b u = f`, then
-`u s = -g s ∫_{t > s} f t / g t dt` for almost every `s`. The forcing term `f` is any
-representative of an element of `Lᵖ(ℝ, E)`: the formula holds for continuous compactly supported
-`f` by construction, and extends to all of `Lᵖ` by density, since both sides are bounded in `f`. -/
+/-- *The inverse of $`d/ds - b` is the Green integral.* Under the hypotheses of
+{name}`TauCeti.WeakDerivStep.bijective_trajectoryOperator_of_scalarGrowth`, if
+$`u \in W^{1,p}(\mathbb{R}, E)` solves $`u' - b u = f`, then $`u s = -g s \int_{t > s} f t / g t dt`
+for almost every $`s`. The forcing term {lean}`f` is any representative of an element of
+$`L^p(\mathbb{R}, E)`: the formula holds for continuous compactly supported {lean}`f` by
+construction, and extends to all of $`L^p` by density, since both sides are bounded in {lean}`f`. -/
 theorem prev_ae_eq_scalarGreenIntegral_of_trajectoryOperator_ae_eq (hb : Continuous b)
     (hp : p ≠ ∞) {f : ℝ → E}
     {u : WeakDerivStep volume ⊤ p

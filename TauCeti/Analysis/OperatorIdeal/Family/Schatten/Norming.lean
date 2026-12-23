@@ -12,43 +12,50 @@ import TauCeti.Analysis.InnerProductSpace.RankOne
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Schmidt
 import TauCeti.Analysis.OperatorIdeal.Family.Schatten.Compression
 import TauCeti.Analysis.OperatorIdeal.Family.Schatten.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norming the trace norm and the operator norm by finite-rank operators
 
-For a bounded operator `X : F →L[𝕜] E` between Hilbert spaces, the trace pairing
-`B ↦ Tr (X B)` with finite-rank operators `B : E →L[𝕜] F` recovers the extended trace norm and the
-operator norm:
+For a bounded operator $`X`, a continuous $`\Bbbk`-linear map from $`F` to $`E`, between Hilbert
+spaces, the trace pairing $`B \mapsto \operatorname{Tr}(X B)` with finite-rank operators $`B`,
+continuous $`\Bbbk`-linear maps from $`E` to $`F` recovers the extended trace norm and the operator
+norm:
 
-* `‖X‖₁ = sup { |Tr (X B)| : B of finite rank, ‖B‖ ≤ 1 }` in `[0, ∞]`
-  (`ContinuousLinearMap.nuclearENorm_eq_iSup_trace_comp`), where both sides are `∞` when `X` is not
-  trace class;
-* `‖X‖ = sup { |Tr (X B)| : B of finite rank, ‖B‖₁ ≤ 1 }`
-  (`ContinuousLinearMap.enorm_eq_iSup_trace_comp`).
+* $`\|X\|_1 = \sup \{ |\operatorname{Tr}(X B)| : B \text{ of finite rank}, \|B\| \le 1 \}` in
+  $`[0, \infty]` ({forward}`ContinuousLinearMap.nuclearENorm_eq_iSup_trace_comp`), where both sides
+  are $`\infty` when $`X` is not trace class;
+* $`\|X\| = \sup \{ |\operatorname{Tr}(X B)| : B \text{ of finite rank}, \|B\|_1 \le 1 \}`
+  ({forward}`ContinuousLinearMap.enorm_eq_iSup_trace_comp`).
 
-The upper bounds are `|Tr Y| ≤ ‖Y‖₁` with the ideal bounds `‖X B‖₁ ≤ ‖X‖₁ ‖B‖` and
-`‖X B‖₁ ≤ ‖X‖ ‖B‖₁` (`ContinuousLinearMap.enorm_trace_comp_le_nuclearENorm_mul`,
-`ContinuousLinearMap.enorm_trace_comp_le_mul_nuclearENorm`). For the operator norm the rank-one
-operators `x ⊗ v*` with `‖x‖ < 1` and `v = X x / ‖X x‖` give `Tr (X (x ⊗ v*)) = ‖X x‖`, so
-rank-one `B` already suffice. For the trace norm, a compact `T` has a Schmidt decomposition
-`T = Σᵢ σᵢ fᵢ ⊗ eᵢ*`, and the partial isometries `Σ_{i ∈ s} eᵢ ⊗ fᵢ*` over finite sets `s` have
-norm at most `1` (`Orthonormal.norm_sum_rankOne_le_one`) and pair with `T` to `Σ_{i ∈ s} σᵢ`,
-whose supremum bounds `‖T‖₁`.
-A general `X` is reduced to its compressions `X P` by the projections `P` onto
-finite-dimensional subspaces, by the lower semicontinuity bound `‖X‖₁ ≤ liminf ‖X P‖₁`
-(`TauCeti.schattenGauge_le_liminf_schattenGauge_of_tendsto`), using `Tr ((X P) B) = Tr (X (P B))`.
+The upper bounds are $`|\operatorname{Tr} Y| \le \|Y\|_1` with the ideal bounds
+$`\|X B\|_1 \le \|X\|_1 \|B\|` and $`\|X B\|_1 \le \|X\| \|B\|_1`
+({forward}`ContinuousLinearMap.enorm_trace_comp_le_nuclearENorm_mul`,
+{forward}`ContinuousLinearMap.enorm_trace_comp_le_mul_nuclearENorm`). For the operator norm the
+rank-one operators $`x \otimes v^*` with $`\|x\| < 1` and $`v = X x / \|X x\|` give
+$`\operatorname{Tr} (X (x \otimes v^*)) = \|X x\|`, so rank-one $`B` already suffice. For the trace
+norm, a compact $`T` has a Schmidt decomposition $`T = \Sigma_i \sigma_i f_i \otimes e_i^*`, and the
+partial isometries $`\Sigma_{i \in s} e_i \otimes f_i^*` over finite sets $`s` have norm at most
+$`1` ({name}`Orthonormal.norm_sum_rankOne_le_one`) and pair with $`T` to
+$`\Sigma_{i \in s} \sigma_i`, whose supremum bounds $`\|T\|_1`. A general $`X` is reduced to its
+compressions $`X P` by the projections $`P` onto finite-dimensional subspaces, by the lower
+semicontinuity bound $`\|X\|_1 \le \liminf \|X P\|_1`
+({name}`TauCeti.schattenGauge_le_liminf_schattenGauge_of_tendsto`), using
+$`\operatorname{Tr}((X(P))(B)) = \operatorname{Tr}(X(P(B)))`.
 
 ## Main results
 
-* `ContinuousLinearMap.enorm_trace_comp_le_nuclearENorm_mul`,
-  `ContinuousLinearMap.enorm_trace_comp_le_mul_nuclearENorm`:
-  `|Tr (X B)| ≤ ‖X‖₁ ‖B‖, ‖X‖ ‖B‖₁`.
-* `ContinuousLinearMap.nuclearENorm_eq_iSup_trace_comp`: norming of `‖X‖₁`.
-* `ContinuousLinearMap.enorm_eq_iSup_trace_comp`: norming of `‖X‖`.
+* {forward}`ContinuousLinearMap.enorm_trace_comp_le_nuclearENorm_mul`,
+  {forward}`ContinuousLinearMap.enorm_trace_comp_le_mul_nuclearENorm`:
+  $`|\operatorname{Tr}(X B)| \le \|X\|_1 \|B\|, \|X\| \|B\|_1`.
+* {forward}`ContinuousLinearMap.nuclearENorm_eq_iSup_trace_comp`: norming of $`\|X\|_1`.
+* {forward}`ContinuousLinearMap.enorm_eq_iSup_trace_comp`: norming of $`\|X\|`.
 
 ## References
 
-* B. Simon, *Trace Ideals and Their Applications*, second edition, AMS, 2005, Chapter 3.
+* B. Simon, _Trace Ideals and Their Applications_, second edition, AMS, 2005, Chapter 3.
 -/
 
 public section
@@ -64,27 +71,27 @@ variable {𝕜 : Type*} [RCLike 𝕜] {E F : Type*}
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- **Trace bound, trace norm on the left.** `|Tr (X B)| ≤ ‖X‖₁ ‖B‖`. -/
+/-- *Trace bound, trace norm on the left.* $`|\operatorname{Tr}(X B)| \le \|X\|_1 \|B\|`. -/
 theorem enorm_trace_comp_le_nuclearENorm_mul (X : F →L[𝕜] E) (B : E →L[𝕜] F) :
     ‖(X ∘L B).trace‖ₑ ≤ X.nuclearENorm * ‖B‖ₑ :=
   (enorm_trace_le _).trans (by simpa using schattenGauge_comp_le_right 1 X B)
 
-/-- **Trace bound, trace norm on the right.** `|Tr (X B)| ≤ ‖X‖ ‖B‖₁`. -/
+/-- *Trace bound, trace norm on the right.* $`|\operatorname{Tr}(X B)| \le \|X\| \|B\|_1`. -/
 theorem enorm_trace_comp_le_mul_nuclearENorm (X : F →L[𝕜] E) (B : E →L[𝕜] F) :
     ‖(X ∘L B).trace‖ₑ ≤ ‖X‖ₑ * B.nuclearENorm :=
   (enorm_trace_le _).trans (by simpa using schattenGauge_comp_le_left 1 X B)
 
 omit [CompleteSpace F] in
-/-- A finite-rank `B` satisfying `p` contributes `|Tr (X B)|` to the supremum of `|Tr (X B)|`
-over finite-rank `B` satisfying `p`. -/
+/-- A finite-rank {lean}`B` satisfying {lean}`p` contributes $`|\operatorname{Tr}(X B)|` to the
+supremum of $`|\operatorname{Tr}(X B)|` over finite-rank {lean}`B` satisfying {lean}`p`. -/
 private theorem enorm_trace_comp_le_iSup (X : F →L[𝕜] E) {p : (E →L[𝕜] F) → Prop}
     {B : E →L[𝕜] F} (hrank : ∃ k : ℕ, B.rank ≤ k) (hB : p B) :
     ‖(X ∘L B).trace‖ₑ ≤ ⨆ (B : E →L[𝕜] F) (_ : ∃ k : ℕ, B.rank ≤ k) (_ : p B),
       ‖(X ∘L B).trace‖ₑ :=
   le_iSup_of_le B (le_iSup_of_le hrank (le_iSup_of_le hB le_rfl))
 
-/-- **Norming the operator norm.** For a bounded `X`,
-`‖X‖ = sup { |Tr (X B)| : B of finite rank, ‖B‖₁ ≤ 1 }`. -/
+/-- *Norming the operator norm.* For a bounded {lean}`X`,
+$`\|X\| = \sup \{ |\operatorname{Tr}(X B)| : B \text{ of finite rank}, \|B\|_1 \le 1 \}`. -/
 theorem enorm_eq_iSup_trace_comp (X : F →L[𝕜] E) :
     ‖X‖ₑ = ⨆ (B : E →L[𝕜] F) (_ : ∃ k : ℕ, B.rank ≤ k) (_ : B.nuclearENorm ≤ 1),
       ‖(X ∘L B).trace‖ₑ := by
@@ -120,8 +127,8 @@ theorem enorm_eq_iSup_trace_comp (X : F →L[𝕜] E) :
         gcongr
         exact enorm_trace_comp_le_iSup X ⟨1, by exact_mod_cast rank_rankOne_le x v⟩ hB
 
-/-- **Trace-norm bound for compact operators.** For a compact `T`, `‖T‖₁` is at most the
-supremum of `|Tr (T B)|` over finite-rank `B` with `‖B‖ ≤ 1`. -/
+/-- *Trace-norm bound for compact operators.* For a compact {lean}`T`, $`\|T\|_1` is at most the
+supremum of $`|\operatorname{Tr}(T B)|` over finite-rank $`B` with $`\|B\| \le 1`. -/
 private theorem nuclearENorm_le_iSup_trace_comp_of_isCompactOperator {T : F →L[𝕜] E}
     (hT : IsCompactOperator T) :
     T.nuclearENorm ≤ ⨆ (B : E →L[𝕜] F) (_ : ∃ k : ℕ, B.rank ≤ k) (_ : ‖B‖ ≤ 1),
@@ -152,8 +159,8 @@ private theorem nuclearENorm_le_iSup_trace_comp_of_isCompactOperator {T : F →L
   rw [htrace]
   simp [-map_sum, Real.eNorm_of_nonneg (Finset.sum_nonneg hσ), ENNReal.ofReal_sum_of_nonneg hσ]
 
-/-- The trace norm of a compression `X P` to a finite-dimensional subspace is at most the
-supremum of `|Tr (X B)|` over finite-rank contractions `B`. -/
+/-- The trace norm of a compression $`X P` to a finite-dimensional subspace is at most the
+supremum of $`|\operatorname{Tr}(X B)|` over finite-rank contractions $`B`. -/
 private theorem nuclearENorm_comp_starProjection_le (X : F →L[𝕜] E) (U : Submodule 𝕜 F)
     [FiniteDimensional 𝕜 U] :
     (X ∘L U.starProjection).nuclearENorm ≤
@@ -172,9 +179,9 @@ private theorem nuclearENorm_comp_starProjection_le (X : F →L[𝕜] E) (U : Su
   rw [comp_assoc]
   exact enorm_trace_comp_le_iSup X ⟨k, hrank⟩ hnorm
 
-/-- **Norming the trace norm.** For a bounded `X`,
-`‖X‖₁ = sup { |Tr (X B)| : B of finite rank, ‖B‖ ≤ 1 }` in `[0, ∞]`; in particular `X` is trace
-class exactly when these pairings are bounded. -/
+/-- *Norming the trace norm.* For a bounded {lean}`X`,
+$`\|X\|_1 = \sup \{ |\operatorname{Tr}(X B)| : B \text{ of finite rank}, \|B\| \le 1 \}` in
+$`[0, \infty]`; in particular {lean}`X` is trace class exactly when these pairings are bounded. -/
 theorem nuclearENorm_eq_iSup_trace_comp (X : F →L[𝕜] E) :
     X.nuclearENorm = ⨆ (B : E →L[𝕜] F) (_ : ∃ k : ℕ, B.rank ≤ k) (_ : ‖B‖ ≤ 1),
       ‖(X ∘L B).trace‖ₑ := by

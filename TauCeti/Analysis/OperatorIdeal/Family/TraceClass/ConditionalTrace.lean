@@ -7,59 +7,69 @@ module
 
 public import TauCeti.Algebra.Ring.Commute
 public import TauCeti.Analysis.OperatorIdeal.Family.TraceClass.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conditional trace relative to a symmetry
 
-Let `F` be a bounded operator on a Hilbert space `E`, typically a symmetry: `F² = 1`. The
-**conditional trace** of a bounded operator `T` relative to `F` is
+Let $`F` be a bounded operator on a Hilbert space $`E`, typically a symmetry: $`F^2 = 1`. The
+*conditional trace* of a bounded operator $`T` relative to $`F` is
 
-`Tr′ T = ½ Tr (F (F T + T F))`,
+$`\operatorname{Tr}' T = \tfrac{1}{2} \operatorname{Tr}(F(FT + TF))`,
 
-defined when the anticommutator `F T + T F` is trace class. The operators with this property form
-a submodule, the domain of `Tr′`, which contains the trace class and every operator anticommuting
-with `F`, and the conditional trace is linear on it. When `F² = 1` it extends the trace,
-`Tr′ T = Tr T` for trace-class `T`, but its domain is much larger: an operator `T` with
-`F T = -T F` has `Tr′ T = 0`, although it need not even be compact.
+defined when the anticommutator $`FT + TF` is trace class. The operators with this property form a
+submodule, the domain of $`\operatorname{Tr}'`, which contains the trace class and every operator
+anticommuting with $`F`, and the conditional trace is linear on it. When $`F^2 = 1` it extends the
+trace, $`\operatorname{Tr}' T = \operatorname{Tr} T` for trace-class $`T`, but its domain is much
+larger: an operator $`T` with $`FT = -TF` has $`\operatorname{Tr}' T = 0`, although it need not
+even be compact.
 
 The conditional trace is the integral of the cycle defining the Chern character of a finitely
-summable Fredholm module `(H, F, π)` with `F² = 1`. Its character is the cyclic cocycle
-`τₙ(a₀, …, aₙ) = Tr′ (π(a₀) [F, π(a₁)] ⋯ [F, π(aₙ)])`, with the grading inserted before `π(a₀)`
-in the even case. The operator inside `Tr′` need not be trace class, because the product of `n`
-commutators in the Schatten class `Sₙ₊₁` is not, but its anticommutator with `F` is a product
-of `n + 1` of them. The identities proved here are those that this cycle uses:
+summable Fredholm module $`(H, F, \pi)` with $`F^2 = 1`. Its character is the cyclic cocycle
+$`\tau_n(a_0, \ldots, a_n) = \operatorname{Tr}' (\pi(a_0) [F, \pi(a_1)] \cdots [F, \pi(a_n)])`, with
+the grading inserted before $`\pi(a_0)` in the even case. The operator inside $`\operatorname{Tr}'`
+need not be trace class, because the product of $`n` commutators in the Schatten class $`S_{n+1}` is
+not, but its anticommutator with $`F` is a product of $`n + 1` of them. The identities proved here
+are those that this cycle uses:
 
-* the commutator `[F, X] = F X - X F` of `F` with any bounded `X` lies in the domain and has
-  conditional trace zero (`ContinuousLinearMap.conditionalTrace_mul_sub_mul`). In the even case,
-  for a grading `γ` anticommuting with `F`, the same holds for `γ (F X + X F)`
-  (`ContinuousLinearMap.conditionalTrace_mul_mul_add_mul`). These are the closedness of the cycle;
-* for `η` anticommuting with `F`, such as a product of an odd number of commutators `[F, π(aᵢ)]`
-  when `F² = 1`, the anticommutator of `X η` with `F` is `[F, X] η`, so
-  `Tr′ (X η) = ½ Tr (F [F, X] η)` (`ContinuousLinearMap.conditionalTrace_mul_of_anticommute`).
+* the commutator $`[F, X] = FX - XF` of $`F` with any bounded $`X` lies in the domain and has
+  conditional trace zero ({forward}`ContinuousLinearMap.conditionalTrace_mul_sub_mul`). In the even
+  case, for a grading $`\gamma` anticommuting with $`F`, the same holds for $`\gamma(FX + XF)`
+  ({forward}`ContinuousLinearMap.conditionalTrace_mul_mul_add_mul`). These are the closedness of the
+  cycle;
+* for $`\eta` anticommuting with $`F`, such as a product of an odd number of commutators
+  $`[F, \pi(a_i)]` when $`F^2 = 1`, the anticommutator of $`X \eta` with $`F` is $`[F, X] \eta`, so
+  $`\operatorname{Tr}'(X \eta) = \tfrac{1}{2} \operatorname{Tr}(F [F, X] \eta)`
+  ({forward}`ContinuousLinearMap.conditionalTrace_mul_of_anticommute`).
 
 ## Main definitions
 
-* `ContinuousLinearMap.conditionalTraceDomain F`: the submodule of operators `T` with `F T + T F`
-  trace class.
-* `ContinuousLinearMap.conditionalTrace F T`: the conditional trace `½ Tr (F (F T + T F))`.
+* {forward}`ContinuousLinearMap.conditionalTraceDomain` of $`F`: the submodule of operators $`T`
+  with $`FT + TF` trace class.
+* {forward}`ContinuousLinearMap.conditionalTrace` of $`F` and $`T`: the conditional trace
+  $`\tfrac{1}{2} \operatorname{Tr}(F(FT + TF))`.
 
 ## Main results
 
-* `ContinuousLinearMap.conditionalTrace_eq_trace`: if `F² = 1`, the conditional trace of a
-  trace-class operator is its trace.
-* `ContinuousLinearMap.conditionalTrace_add`, `ContinuousLinearMap.conditionalTrace_smul`:
-  linearity on the domain.
-* `ContinuousLinearMap.conditionalTrace_eq_zero_of_anticommute`: an operator anticommuting with
-  `F` has conditional trace zero.
-* `ContinuousLinearMap.conditionalTrace_mul_sub_mul`,
-  `ContinuousLinearMap.conditionalTrace_mul_mul_add_mul`,
-  `ContinuousLinearMap.conditionalTrace_mul_of_anticommute`: the commutator identities above.
-* `ContinuousLinearMap.enorm_conditionalTrace_le`: `|Tr′ T| ≤ ½ ‖F‖ ‖F T + T F‖₁`.
+* {forward}`ContinuousLinearMap.conditionalTrace_eq_trace`: if $`F^2 = 1`, the conditional trace of
+  a trace-class operator is its trace.
+* {forward}`ContinuousLinearMap.conditionalTrace_add`,
+  {forward}`ContinuousLinearMap.conditionalTrace_smul`: linearity on the domain.
+* {forward}`ContinuousLinearMap.conditionalTrace_eq_zero_of_anticommute`: an operator anticommuting
+  with $`F` has conditional trace zero.
+* {forward}`ContinuousLinearMap.conditionalTrace_mul_sub_mul`,
+  {forward}`ContinuousLinearMap.conditionalTrace_mul_mul_add_mul`,
+  {forward}`ContinuousLinearMap.conditionalTrace_mul_of_anticommute`: the commutator identities
+  above.
+* {forward}`ContinuousLinearMap.enorm_conditionalTrace_le`:
+  $`|\operatorname{Tr}' T| \le \tfrac{1}{2} \|F\| \, \|FT + TF\|_1`.
 
 ## References
 
-* A. Connes, *Noncommutative Geometry*, Academic Press (1994), Chapter IV, §1, p. 299.
-* A. Connes, *Non-commutative differential geometry*, Publ. Math. IHÉS 62 (1985), Part I, §1.
+* A. Connes, _Noncommutative Geometry_, Academic Press (1994), Chapter IV, §1, p. 299.
+* A. Connes, _Non-commutative differential geometry_, Publ. Math. IHÉS 62 (1985), Part I, §1.
 -/
 
 public section
@@ -74,14 +84,14 @@ variable {𝕜 E : Type*} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpac
 
 /-! ### The domain and the definition -/
 
-/-- The **domain of the conditional trace** relative to `F`: the submodule of operators `T` whose
-anticommutator `F T + T F` with `F` is trace class. -/
+/-- The *domain of the conditional trace* relative to {lean}`F`: the submodule of operators $`T`
+whose anticommutator $`FT + TF` with {lean}`F` is trace class. -/
 noncomputable def conditionalTraceDomain (F : E →L[𝕜] E) : Submodule 𝕜 (E →L[𝕜] E) :=
   ((traceClass 𝕜).operatorGauge E E).finiteSubmodule.comap
     (LinearMap.mulLeft 𝕜 F + LinearMap.mulRight 𝕜 F)
 
-/-- An operator lies in the domain of the conditional trace relative to `F` exactly when its
-anticommutator `F T + T F` with `F` is trace class. -/
+/-- An operator lies in the domain of the conditional trace relative to {lean}`F` exactly when its
+anticommutator $`FT + TF` with {lean}`F` is trace class. -/
 @[simp]
 theorem mem_conditionalTraceDomain {F T : E →L[𝕜] E} :
     T ∈ F.conditionalTraceDomain ↔
@@ -89,21 +99,21 @@ theorem mem_conditionalTraceDomain {F T : E →L[𝕜] E} :
   rw [conditionalTraceDomain, Submodule.mem_comap, LinearMap.add_apply, LinearMap.mulLeft_apply,
     LinearMap.mulRight_apply]
 
-/-- The **conditional trace** `Tr′ T = ½ Tr (F (F T + T F))` of a bounded operator `T` relative to
-`F`. It is meaningful for `T` in `F.conditionalTraceDomain`, where `F T + T F` is trace class; when
-`F² = 1` it takes the junk value `0` outside this domain
-(`ContinuousLinearMap.conditionalTrace_of_notMem`). -/
+/-- The *conditional trace* $`\operatorname{Tr}' T = \tfrac{1}{2} \operatorname{Tr}(F(FT + TF))` of
+a bounded operator {lean}`T` relative to {lean}`F`. It is meaningful for {lean}`T` in
+{lean}`F.conditionalTraceDomain`, where $`FT + TF` is trace class; when $`F^2 = 1` it takes the junk
+value $`0` outside this domain ({forward}`ContinuousLinearMap.conditionalTrace_of_notMem`). -/
 noncomputable def conditionalTrace (F T : E →L[𝕜] E) : 𝕜 :=
   2⁻¹ * (F * (F * T + T * F)).trace
 
-/-- The conditional trace relative to `F` is `½ Tr (F (F T + T F))`. -/
+/-- The conditional trace relative to {lean}`F` is $`\tfrac{1}{2} \operatorname{Tr}(F(FT + TF))`. -/
 theorem conditionalTrace_def (F T : E →L[𝕜] E) :
     F.conditionalTrace T = 2⁻¹ * (F * (F * T + T * F)).trace :=
   (rfl)
 
 variable {F S T : E →L[𝕜] E}
 
-/-- **The junk value.** If `F² = 1`, the conditional trace vanishes outside its domain. -/
+/-- *The junk value.* If $`F^2 = 1`, the conditional trace vanishes outside its domain. -/
 theorem conditionalTrace_of_notMem (hF : F * F = 1) (hT : T ∉ F.conditionalTraceDomain) :
     F.conditionalTrace T = 0 := by
   refine (conditionalTrace_def F T).trans ?_
@@ -120,7 +130,7 @@ theorem finiteSubmodule_traceClass_le_conditionalTraceDomain (F : E →L[𝕜] E
   fun _ hT ↦ mem_conditionalTraceDomain.2 <|
     add_mem (mul_left_mem_finiteSubmodule F hT) (mul_right_mem_finiteSubmodule hT F)
 
-/-- **The conditional trace extends the trace.** If `F² = 1`, the conditional trace of a
+/-- *The conditional trace extends the trace.* If $`F^2 = 1`, the conditional trace of a
 trace-class operator is its trace. -/
 theorem conditionalTrace_eq_trace (hF : F * F = 1)
     (hT : T ∈ ((traceClass 𝕜).operatorGauge E E).finiteSubmodule) :
@@ -136,7 +146,7 @@ theorem conditionalTrace_eq_trace (hF : F * F = 1)
 
 /-! ### Linearity on the domain -/
 
-/-- For `T` in the domain, `F (F T + T F)` is trace class. -/
+/-- For {lean}`T` in the domain, {lean}`F * (F * T + T * F)` is trace class. -/
 private theorem mul_anticommutator_mem_traceClass (hT : T ∈ F.conditionalTraceDomain) :
     F * (F * T + T * F) ∈ ((traceClass 𝕜).operatorGauge E E).finiteSubmodule :=
   mul_left_mem_finiteSubmodule F (mem_conditionalTraceDomain.1 hT)
@@ -180,58 +190,59 @@ theorem conditionalTrace_sub (hS : S ∈ F.conditionalTraceDomain)
 
 /-! ### Commutator identities -/
 
-/-- An operator anticommuting with `F` lies in the domain of the conditional trace: its
-anticommutator with `F` vanishes. -/
+/-- An operator anticommuting with {lean}`F` lies in the domain of the conditional trace: its
+anticommutator with {lean}`F` vanishes. -/
 theorem mem_conditionalTraceDomain_of_anticommute (h : F * T = -(T * F)) :
     T ∈ F.conditionalTraceDomain := by
   rw [mem_conditionalTraceDomain, h, neg_add_cancel]
   exact zero_mem _
 
-/-- **Operators anticommuting with `F` have conditional trace zero**, whether or not they are
+/-- *Operators anticommuting with {lean}`F` have conditional trace zero*, whether or not they are
 trace class. -/
 theorem conditionalTrace_eq_zero_of_anticommute (h : F * T = -(T * F)) :
     F.conditionalTrace T = 0 := by
   rw [conditionalTrace_def, h, neg_add_cancel, mul_zero, trace_zero, mul_zero]
 
-/-- If `F² = 1`, the commutator `[F, X] = F X - X F` with any bounded operator `X` lies in the
-domain of the conditional trace. -/
+/-- If $`F^2 = 1`, the commutator $`[F, X] = FX - XF` with any bounded operator {lean}`X` lies in
+the domain of the conditional trace. -/
 theorem mul_sub_mul_mem_conditionalTraceDomain (hF : F * F = 1) (X : E →L[𝕜] E) :
     F * X - X * F ∈ F.conditionalTraceDomain :=
   mem_conditionalTraceDomain_of_anticommute (mul_mul_sub_mul_eq_neg_of_mul_self_eq_one hF X)
 
-/-- **The conditional trace kills commutators with `F`.** If `F² = 1`, the commutator
-`[F, X] = F X - X F` with any bounded operator `X` has conditional trace zero. -/
+/-- *The conditional trace kills commutators with {lean}`F`.* If $`F^2 = 1`, the commutator
+$`[F, X] = FX - XF` with any bounded operator {lean}`X` has conditional trace zero. -/
 theorem conditionalTrace_mul_sub_mul (hF : F * F = 1) (X : E →L[𝕜] E) :
     F.conditionalTrace (F * X - X * F) = 0 :=
   conditionalTrace_eq_zero_of_anticommute (mul_mul_sub_mul_eq_neg_of_mul_self_eq_one hF X)
 
-/-- If `F² = 1` and the grading `γ` anticommutes with `F`, then `γ (F X + X F)` lies in the domain
-of the conditional trace for every bounded operator `X`. -/
+/-- If $`F^2 = 1` and the grading {lean}`γ` anticommutes with {lean}`F`, then $`\gamma(FX + XF)`
+lies in the domain of the conditional trace for every bounded operator {lean}`X`. -/
 theorem mul_mul_add_mul_mem_conditionalTraceDomain (hF : F * F = 1) {γ : E →L[𝕜] E}
     (hγ : γ * F = -(F * γ)) (X : E →L[𝕜] E) :
     γ * (F * X + X * F) ∈ F.conditionalTraceDomain := by
   rw [mul_mul_add_mul_eq_neg_of_mul_eq_neg_mul hγ]
   exact neg_mem (mul_sub_mul_mem_conditionalTraceDomain hF _)
 
-/-- **The graded conditional trace kills graded commutators with `F`.** If `F² = 1` and the
-grading `γ` anticommutes with `F`, then `Tr′ (γ (F X + X F)) = 0` for every bounded operator
-`X`. -/
+/-- *The graded conditional trace kills graded commutators with {lean}`F`.* If $`F^2 = 1` and the
+grading {lean}`γ` anticommutes with {lean}`F`, then $`\operatorname{Tr}'(\gamma(F(X) + X(F))) = 0`
+for every bounded operator {lean}`X`. -/
 theorem conditionalTrace_mul_mul_add_mul (hF : F * F = 1) {γ : E →L[𝕜] E}
     (hγ : γ * F = -(F * γ)) (X : E →L[𝕜] E) :
     F.conditionalTrace (γ * (F * X + X * F)) = 0 := by
   rw [mul_mul_add_mul_eq_neg_of_mul_eq_neg_mul hγ, conditionalTrace_neg,
     conditionalTrace_mul_sub_mul hF, neg_zero]
 
-/-- If `η` anticommutes with `F`, then `X η` lies in the domain of the conditional trace exactly
-when `[F, X] η` is trace class. -/
+/-- If {lean}`η` anticommutes with {lean}`F`, then $`X \eta` lies in the domain of the conditional
+trace exactly when $`[F, X] \eta` is trace class. -/
 theorem mul_mem_conditionalTraceDomain_iff_of_anticommute {η : E →L[𝕜] E}
     (hη : F * η = -(η * F)) (X : E →L[𝕜] E) :
     X * η ∈ F.conditionalTraceDomain ↔
       (F * X - X * F) * η ∈ ((traceClass 𝕜).operatorGauge E E).finiteSubmodule := by
   rw [mem_conditionalTraceDomain, mul_mul_add_mul_mul_eq_of_mul_eq_neg_mul hη]
 
-/-- **The conditional trace of a product with an anticommuting factor.** If `η` anticommutes with
-`F`, then `Tr′ (X η) = ½ Tr (F [F, X] η)` for every bounded operator `X`. -/
+/-- *The conditional trace of a product with an anticommuting factor.* If {lean}`η` anticommutes
+with {lean}`F`, then $`\operatorname{Tr}'(X \eta) = \tfrac{1}{2} \operatorname{Tr}(F [F, X] \eta)`
+for every bounded operator {lean}`X`. -/
 theorem conditionalTrace_mul_of_anticommute {η : E →L[𝕜] E} (hη : F * η = -(η * F))
     (X : E →L[𝕜] E) :
     F.conditionalTrace (X * η) = 2⁻¹ * (F * ((F * X - X * F) * η)).trace := by
@@ -239,8 +250,9 @@ theorem conditionalTrace_mul_of_anticommute {η : E →L[𝕜] E} (hη : F * η 
 
 /-! ### The trace-norm bound -/
 
-/-- **The conditional trace is bounded by the trace norm of the anticommutator**:
-`|Tr′ T| ≤ ½ ‖F‖ ‖F T + T F‖₁`. Outside the domain the right-hand side is infinite. -/
+/-- *The conditional trace is bounded by the trace norm of the anticommutator*:
+$`|\operatorname{Tr}' T| \le \tfrac{1}{2} \|F\| \, \|FT + TF\|_1`. Outside the domain the right-hand
+side is infinite. -/
 theorem enorm_conditionalTrace_le (F T : E →L[𝕜] E) :
     ‖F.conditionalTrace T‖ₑ ≤ 2⁻¹ * ‖F‖ₑ * (F * T + T * F).nuclearENorm := by
   have h2 : ‖(2⁻¹ : 𝕜)‖ₑ = 2⁻¹ := by

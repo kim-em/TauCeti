@@ -14,69 +14,78 @@ import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
 import TauCeti.MeasureTheory.Function.LpSeminorm.IntervalIndicator
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Duhamel
 import TauCeti.MeasureTheory.Integral.RieszPotential.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Quadratic Duhamel equations in `L^q` in time
+# Quadratic Duhamel equations in $`L^q` in time
 
-Let `X` be a Banach space and `Y` a normed space, let `B : X →L[ℝ] X →L[ℝ] Y` be bilinear, and let
-`S t : Y →L[ℝ] X`, `t > 0`, be strongly continuous. This file solves the integral equation
+Let $`X` be a Banach space and $`Y` a normed space, let $`B`, a continuous $`\mathbb{R}`-linear map
+from $`X` to the continuous $`\mathbb{R}`-linear maps from $`X` to $`Y`, be bilinear, and let
+$`S(t)`, a continuous $`\mathbb{R}`-linear map from $`Y` to $`X`, $`t > 0`, be strongly continuous.
+This file solves the integral equation
 
-`u t = U t + ∫ s in 0..t, S (t - s) (B (u s) (u s))` for almost every `t ∈ (0, T)`
+$`u(t) = U(t) + \int_0^t S(t - s)(B(u(s), u(s)))\,ds` for almost every $`t \in (0, T)`
 
-in `L^q(0, T; X)`, `2 < q < ∞`, when `S t (B x y)` is bounded by `C t ^ (-(1 - 1 / q)) ‖x‖ ‖y‖`.
+in $`L^q(0, T; X)`, $`2 < q < \infty`, when $`S(t)(B(x, y))` is bounded by
+$`C t^{-(1 - 1 / q)} \|x\| \|y\|`.
 
-If `u, v ∈ L^q`, then `‖u‖ ‖v‖ ∈ L^{q/2}`. Convolution with `t ^ (-(1 - 1 / q))` maps `L^{q/2}` to
-`L^q` by the Hardy–Littlewood–Sobolev inequality in dimension one, so the Duhamel integral is again
-in `L^q`. The estimate is scale invariant: its constant `TauCeti.duhamelConst q` depends neither on
-`S` nor on `T`. The Duhamel integral converges at almost every time, but not in general at every
-time, so the equation is imposed almost everywhere. The theory of
-`TauCeti.Analysis.ODE.WeaklySingular.Quadratic` treats the same equation for continuous functions
-with a time weight.
+If $`u, v \in L^q`, then $`\|u\| \|v\| \in L^{q/2}`. Convolution with $`t^{-(1 - 1 / q)}` maps
+$`L^{q/2}` to $`L^q` by the Hardy–Littlewood–Sobolev inequality in dimension one, so the Duhamel
+integral is again in $`L^q`. The estimate is scale invariant: its constant
+{forward_lean}`TauCeti.duhamelConst q` depends neither on $`S` nor on $`T`. The Duhamel integral
+converges at almost every time, but not in general at every time, so the equation is imposed almost
+everywhere. The theory of {module -checked}`TauCeti.Analysis.ODE.WeaklySingular.Quadratic` treats
+the same equation for continuous functions with a time weight.
 
 ## Smallness in a seminorm
 
-Existence on `(0, T)` for every `T` requires a small free term `U`. In applications only part of the
-norm of `X` can be small for all `T`. If `X` is a Sobolev space `H¹`, for example, the norm of
-`∇U` in `L^q(0, T; L²)` may be bounded in `T` while the norm of `U` in `L^q(0, T; L²)` grows. The
-existence theorems therefore involve a continuous linear map `D` on `X`, in the example the
-gradient, with three estimates for `t > 0`:
+Existence on $`(0, T)` for every $`T` requires a small free term $`U`. In applications only part of
+the norm of $`X` can be small for all $`T`. If $`X` is a Sobolev space $`H^1`, for example, the norm
+of $`\nabla U` in $`L^q(0, T; L^2)` may be bounded in $`T` while the norm of $`U` in
+$`L^q(0, T; L^2)` grows. The existence theorems therefore involve a continuous linear map $`D` on
+$`X`, in the example the gradient, with three estimates for $`t > 0`:
 
-* `‖S t (B x y)‖ ≤ C t ^ (-(1 - 1 / q)) ‖D x‖ ‖y‖`,
-* `‖S t (B x y)‖ ≤ C t ^ (-(1 - 1 / q)) ‖x‖ ‖D y‖`,
-* `‖D (S t (B x y))‖ ≤ C t ^ (-(1 - 1 / q)) ‖D x‖ ‖D y‖`.
+* $`\|S t (B x y)\| \le C t^{-(1 - 1 / q)} \|D x\| \|y\|`,
+* $`\|S t (B x y)\| \le C t^{-(1 - 1 / q)} \|x\| \|D y\|`,
+* $`\|D (S t (B x y))\| \le C t^{-(1 - 1 / q)} \|D x\| \|D y\|`.
 
-A solution then exists as soon as `4 C K ‖D U‖_q < 1`, where `K = TauCeti.duhamelConst q`
-(`TauCeti.exists_memLp_eq_add_integral_clm_apply_bilin`, which applies the fixed-point lemma
-`ContinuousLinearMap.exists_add_apply_apply_eq_of_seminorm`). Since the norm of `D U` in
-`L^q(0, T')` tends to `0` as `T' → 0`, a solution exists on a short interval for every `U`. For
-`D = id` the three estimates coincide, and smallness is measured in the norm of `X`.
+A solution then exists as soon as $`4 C K \|D U\|_q < 1`, where
+{forward_lean}`K = TauCeti.duhamelConst q`
+({forward}`TauCeti.exists_memLp_eq_add_integral_clm_apply_bilin`, which applies the fixed-point
+lemma {name}`ContinuousLinearMap.exists_add_apply_apply_eq_of_seminorm`). Since the norm of $`D U`
+in $`L^q(0, T')` tends to $`0` as $`T' \to 0`, a solution exists on a short interval for every $`U`.
+For $`D = \operatorname{id}` the three estimates coincide, and smallness is measured in the norm of
+$`X`.
 
 ## Main results
 
-* `TauCeti.duhamelConst`, `TauCeti.eLpNorm_le_of_le_setLIntegral_rpow_mul`: the
+* {forward}`TauCeti.duhamelConst`, {forward}`TauCeti.eLpNorm_le_of_le_setLIntegral_rpow_mul`: the
   Hardy–Littlewood–Sobolev inequality for products on a time interval.
-* `TauCeti.ae_eq_zero_of_enorm_le_setLIntegral_rpow_mul`: the uniqueness statement for the
+* {forward}`TauCeti.ae_eq_zero_of_enorm_le_setLIntegral_rpow_mul`: the uniqueness statement for the
   corresponding integral inequality, with no smallness assumption.
-* `TauCeti.ae_intervalIntegrable_clm_apply_bilin`,
-  `TauCeti.eLpNorm_clm_integral_clm_apply_bilin_le`: convergence of the bilinear Duhamel integral,
-  and its estimate in `L^q`.
-* `TauCeti.ae_eq_of_ae_eq_add_integral_clm_apply_bilin`: uniqueness.
-* `TauCeti.eLpNorm_clm_sub_le_of_ae_eq_add_integral_clm_apply_bilin`: the difference of two
+* {forward}`TauCeti.ae_intervalIntegrable_clm_apply_bilin`,
+  {forward}`TauCeti.eLpNorm_clm_integral_clm_apply_bilin_le`: convergence of the bilinear Duhamel
+  integral, and its estimate in $`L^q`.
+* {forward}`TauCeti.ae_eq_of_ae_eq_add_integral_clm_apply_bilin`: uniqueness.
+* {forward}`TauCeti.eLpNorm_clm_sub_le_of_ae_eq_add_integral_clm_apply_bilin`: the difference of two
   solutions is bounded by the difference of their free terms, when the solutions are small.
-* `TauCeti.exists_memLp_eq_add_integral_clm_apply_bilin`: existence if `D U` is small.
-* `TauCeti.eLpNorm_clm_le_two_mul_of_ae_eq_add_integral_clm_apply_bilin`: every solution then has
-  `‖D u‖_q ≤ 2 ‖D U‖_q`.
-* `TauCeti.eLpNorm_sub_le_of_ae_eq_add_integral_clm_apply_bilin`: Lipschitz dependence of the
-  solution on a small free term.
-* `TauCeti.exists_pos_memLp_eq_add_integral_clm_apply_bilin`: existence on a short interval.
+* {forward}`TauCeti.exists_memLp_eq_add_integral_clm_apply_bilin`: existence if $`D U` is small.
+* {forward}`TauCeti.eLpNorm_clm_le_two_mul_of_ae_eq_add_integral_clm_apply_bilin`: every solution
+  then has $`\|D u\|_q \le 2 \|D U\|_q`.
+* {forward}`TauCeti.eLpNorm_sub_le_of_ae_eq_add_integral_clm_apply_bilin`: Lipschitz dependence of
+  the solution on a small free term.
+* {forward}`TauCeti.exists_pos_memLp_eq_add_integral_clm_apply_bilin`: existence on a short
+  interval.
 
 ## References
 
 * E. B. Fabes, B. F. Jones, N. M. Rivière, *The initial value problem for the Navier–Stokes
-  equations with data in `Lᵖ`*, Arch. Rational Mech. Anal. 45 (1972), 222–240: integral equations of
-  this kind in mixed Lebesgue spaces.
+  equations with data in $`L^p`*, Arch. Rational Mech. Anal. 45 (1972), 222–240: integral equations
+  of this kind in mixed Lebesgue spaces.
 * H. Bahouri, J.-Y. Chemin, R. Danchin, *Fourier Analysis and Nonlinear Partial Differential
-  Equations*, Springer, 2011, Chapter 5: the fixed-point argument in `L⁴(0, T; \dot H^1)`.
+  Equations*, Springer, 2011, Chapter 5: the fixed-point argument in $`L^4(0, T; \dot H^1)`.
 -/
 
 public section
@@ -92,9 +101,9 @@ section Scalar
 
 variable {q C : ℝ≥0} {T t : ℝ}
 
-/-- For `f, g ∈ L^q(0, T)`, `2 < q`, the Riesz potential of order `1 / q` of the product `f g`,
-extended by zero, is in `L^q`. The constant depends only on `q`. This is Hölder's inequality
-followed by the Hardy–Littlewood–Sobolev inequality. -/
+/-- For $`f, g \in L^q(0, T)`, $`2 < q`, the Riesz potential of order $`1 / q` of the product
+$`f g`, extended by zero, is in $`L^q`. The constant depends only on {lean}`q`. This is Hölder's
+inequality followed by the Hardy–Littlewood–Sobolev inequality. -/
 private theorem exists_eLpNorm_rieszPotential_indicator_mul_le (hq : 2 < q) :
     ∃ K : ℝ≥0, ∀ (T : ℝ) (f g : ℝ → ℝ≥0∞),
       eLpNorm (rieszPotential volume (q : ℝ)⁻¹ ((Ioo 0 T).indicator (f * g))) q volume ≤
@@ -117,8 +126,8 @@ private theorem exists_eLpNorm_rieszPotential_indicator_mul_le (hq : 2 < q) :
   rw [eLpNorm_indicator_eq_eLpNorm_restrict measurableSet_Ioo.nullMeasurableSet]
   exact eLpNorm_le_eLpNorm_mul_eLpNorm_ennreal_of_pos (by exact_mod_cast one_pos.trans hp)
 
-/-- On a time interval, the weakly singular integral of `f g` up to the time `t` is at most the
-Riesz potential of the extension of `f g` by zero. -/
+/-- On a time interval, the weakly singular integral of $`f g` up to the time {lean}`t` is at most
+the Riesz potential of the extension of $`f g` by zero. -/
 private theorem setLIntegral_rpow_mul_le_rieszPotential (ht : t ≤ T) (f g : ℝ → ℝ≥0∞) :
     ∫⁻ s in Ioo 0 t, ‖t - s‖ₑ ^ (-(1 - (q : ℝ)⁻¹)) * (f s * g s) ≤
       rieszPotential volume (q : ℝ)⁻¹ ((Ioo 0 T).indicator (f * g)) t := by
@@ -128,16 +137,17 @@ private theorem setLIntegral_rpow_mul_le_rieszPotential (ht : t ≤ T) (f g : �
     neg_sub]
 
 /-- The constant of the Hardy–Littlewood–Sobolev inequality on a time interval in the form
-`TauCeti.eLpNorm_le_of_le_setLIntegral_rpow_mul`. It depends only on `q`, and it is meaningful for
-`2 < q`. -/
+{forward}`TauCeti.eLpNorm_le_of_le_setLIntegral_rpow_mul`. It depends only on {lean}`q`, and it is
+meaningful for $`2 < q`. -/
 noncomputable def duhamelConst (q : ℝ≥0) : ℝ≥0 :=
   open scoped Classical in
   if hq : 2 < q then (exists_eLpNorm_rieszPotential_indicator_mul_le hq).choose else 0
 
-/-- **The Hardy–Littlewood–Sobolev inequality for products on a time interval.** Let `2 < q`. If
-`φ t ≤ C ∫ s in (0, t), (t - s) ^ (-(1 - 1 / q)) f(s) g(s)` for almost every `t ∈ (0, T)`, then
-`‖φ‖_q ≤ K C ‖f‖_q ‖g‖_q` in `L^q(0, T)`, where `K = TauCeti.duhamelConst q` depends only on
-`q`. The inequality is scale invariant, so `K` does not depend on `T`. -/
+/-- *The Hardy–Littlewood–Sobolev inequality for products on a time interval.* Let $`2 < q`. If
+$`\varphi(t) \le C \int_0^t (t - s)^{-(1 - 1 / q)} f(s) g(s)\,ds` for almost every $`t \in (0, T)`,
+then $`\|\varphi\|_q \le K C \|f\|_q \|g\|_q` in $`L^q(0, T)`, where
+{forward_lean}`K = TauCeti.duhamelConst q` depends only on {lean}`q`. The inequality is scale
+invariant, so $`K` does not depend on {lean}`T`. -/
 theorem eLpNorm_le_of_le_setLIntegral_rpow_mul (hq : 2 < q) {φ f g : ℝ → ℝ≥0∞}
     (hφ : AEStronglyMeasurable φ (volume.restrict (Ioo 0 T)))
     (h : ∀ᵐ t ∂volume.restrict (Ioo 0 T),
@@ -161,8 +171,8 @@ theorem eLpNorm_le_of_le_setLIntegral_rpow_mul (hq : 2 < q) {φ f g : ℝ → �
         exact (eLpNorm_mono_measure _ Measure.restrict_le_self).trans (hK T f g)
     _ = _ := by ring
 
-/-- For `f, g ∈ L^q(0, T)`, `2 < q`, the weakly singular integral
-`∫ s in (0, t), (t - s) ^ (-(1 - 1 / q)) f(s) g(s)` is finite for almost every `t ∈ (0, T)`. -/
+/-- For $`f, g \in L^q(0, T)`, $`2 < q`, the weakly singular integral
+$`\int_0^t (t - s)^{-(1 - 1 / q)} f(s) g(s)\,ds` is finite for almost every $`t \in (0, T)`. -/
 theorem ae_setLIntegral_rpow_mul_lt_top (hq : 2 < q) {f g : ℝ → ℝ≥0∞}
     (hf : eLpNorm f q (volume.restrict (Ioo 0 T)) ≠ ∞)
     (hg : eLpNorm g q (volume.restrict (Ioo 0 T)) ≠ ∞) :
@@ -175,8 +185,8 @@ theorem ae_setLIntegral_rpow_mul_lt_top (hq : 2 < q) {f g : ℝ → ℝ≥0∞}
     ae_restrict_mem measurableSet_Ioo] with t ht htT
   exact (setLIntegral_rpow_mul_le_rieszPotential htT.2.le f g).trans_lt ht
 
-/-- One step of the uniqueness proof: if `w = 0` on `(0, A)`, and the norm of `g` on `[A, A')` is
-small, then `w = 0` on `(0, A')`. -/
+/-- One step of the uniqueness proof: if $`w = 0` on $`(0, A)`, and the norm of {lean}`g` on
+$`[A, A')` is small, then $`w = 0` on $`(0, A')`. -/
 private theorem ae_eq_zero_of_ae_eq_zero_of_eLpNorm_indicator_le {V W : Type*}
     [NormedAddCommGroup V] [NormedAddCommGroup W] (hq : 2 < q) {w : ℝ → W} {g : ℝ → V}
     {A A' : ℝ} {ε : ℝ≥0} (hε : duhamelConst q * C * ε ≤ 1 / 2)
@@ -213,10 +223,11 @@ private theorem ae_eq_zero_of_ae_eq_zero_of_eLpNorm_indicator_le {V W : Type*}
   exact hhalf.not_gt (by
     simpa [mul_comm, div_eq_mul_inv] using ENNReal.half_lt_self hne hw.eLpNorm_ne_top)
 
-/-- **Uniqueness for weakly singular integral inequalities in `L^q`.** Let `2 < q`, and let `w` and
-`g` be in `L^q(0, T)`. If `‖w t‖ ≤ C ∫ s in (0, t), (t - s) ^ (-(1 - 1 / q)) ‖g s‖ ‖w s‖` for almost
-every `t ∈ (0, T)`, then `w = 0` almost everywhere on `(0, T)`. Neither `C` nor `g` need be
-small. -/
+/-- *Uniqueness for weakly singular integral inequalities in $`L^q`.* Let $`2 < q`, and let
+{lean}`w` and {lean}`g` be in $`L^q(0, T)`. If
+$`\|w(t)\| \le C \int_0^t (t - s)^{-(1 - 1 / q)} \|g(s)\| \|w(s)\|\,ds` for almost every
+$`t \in (0, T)`, then $`w = 0` almost everywhere on $`(0, T)`. Neither {lean}`C` nor {lean}`g` need
+be small. -/
 theorem ae_eq_zero_of_enorm_le_setLIntegral_rpow_mul {V W : Type*} [NormedAddCommGroup V]
     [NormedAddCommGroup W] (hq : 2 < q) {w : ℝ → W} {g : ℝ → V}
     (hw : MemLp w q (volume.restrict (Ioo 0 T))) (hg : MemLp g q (volume.restrict (Ioo 0 T)))
@@ -261,8 +272,8 @@ variable {X Y Z : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCo
   [NormedSpace ℝ Y] [NormedAddCommGroup Z] [NormedSpace ℝ Z] {S : ℝ → Y →L[ℝ] X}
   {B : X →L[ℝ] X →L[ℝ] Y} {D : X →L[ℝ] Z} {q C : ℝ≥0} {T t : ℝ} {f : ℝ → Y} {u v U : ℝ → X}
 
-/-- The bilinear Duhamel integral at a time in `(0, T)` depends only on the classes of its arguments
-for almost everywhere equality on `(0, T)`. -/
+/-- The bilinear Duhamel integral at a time in $`(0, T)` depends only on the classes of its
+arguments for almost everywhere equality on $`(0, T)`. -/
 theorem integral_clm_apply_bilin_congr_ae {u' v' : ℝ → X}
     (hu : u =ᵐ[volume.restrict (Ioo 0 T)] u') (hv : v =ᵐ[volume.restrict (Ioo 0 T)] v')
     (ht : t ∈ Ioo 0 T) :
@@ -276,9 +287,9 @@ theorem integral_clm_apply_bilin_congr_ae {u' v' : ℝ → X}
   rw [hus, hvs]
 
 /-- The bilinear Duhamel integral inherits linear relations between its integrands: if
-`B (u s) (v s) = a • B (u₁ s) (v₁ s) + b • B (u₂ s) (v₂ s)` for almost every `s ∈ (0, T)`, and the
-integrals of the two terms on the right converge, then the same relation holds between the
-integrals at almost every `t ∈ (0, T)`. -/
+{lean}`∀ s, B (u s) (v s) = a • B (u₁ s) (v₁ s) + b • B (u₂ s) (v₂ s)` for almost every
+$`s \in (0, T)`, and the integrals of the two terms on the right converge, then the same relation
+holds between the integrals at almost every $`t \in (0, T)`. -/
 private theorem ae_integral_clm_apply_bilin_eq_smul_add_smul {u₁ v₁ u₂ v₂ : ℝ → X} (a b : ℝ)
     (h : ∀ᵐ s ∂volume.restrict (Ioo 0 T),
       B (u s) (v s) = a • B (u₁ s) (v₁ s) + b • B (u₂ s) (v₂ s))
@@ -301,7 +312,7 @@ private theorem ae_integral_clm_apply_bilin_eq_smul_add_smul {u₁ v₁ u₂ v�
     with s hs
   rw [hs, map_add, map_smul, map_smul]
 
-/-- A singular bound for a function on `(0, t)`, integrated. -/
+/-- A singular bound for a function on $`(0, t)`, integrated. -/
 private theorem setLIntegral_enorm_le_of_norm_le {V₁ V₂ W : Type*} [NormedAddCommGroup V₁]
     [NormedAddCommGroup V₂] [NormedAddCommGroup W] {a : ℝ} {F : ℝ → W} {f : ℝ → V₁} {g : ℝ → V₂}
     (h : ∀ s ∈ Ioo 0 t, ‖F s‖ ≤ C * (t - s) ^ a * (‖f s‖ * ‖g s‖)) :
@@ -319,10 +330,11 @@ section Bilinear
 variable {V₁ V₂ W : Type*} [NormedAddCommGroup V₁] [NormedSpace ℝ V₁] [NormedAddCommGroup V₂]
   [NormedSpace ℝ V₂] [NormedAddCommGroup W] [NormedSpace ℝ W] {P₁ : X →L[ℝ] V₁} {P₂ : X →L[ℝ] V₂}
 
-/-- **Convergence of a bilinear Duhamel integral in `L^q`.** Let `2 < q`, let `S` take values in
-the operators from `Y` to any normed space, and let `P₁`, `P₂` be continuous linear maps with
-`‖S t (B x y)‖ ≤ C t ^ (-(1 - 1 / q)) ‖P₁ x‖ ‖P₂ y‖` for `t ∈ (0, T)`. For `u, v ∈ L^q(0, T)` the
-integral `∫ s in 0..t, S (t - s) (B (u s) (v s))` converges for almost every `t ∈ (0, T)`. -/
+/-- *Convergence of a bilinear Duhamel integral in $`L^q`.* Let $`2 < q`, let {lean}`S` take values
+in the operators from {lean}`Y` to any normed space, and let {lean}`P₁`, {lean}`P₂` be continuous
+linear maps with $`\|S t (B x y)\| \le C t^{-(1 - 1 / q)} \|P_1 x\| \|P_2 y\|` for $`t \in (0, T)`.
+For $`u, v \in L^q(0, T)` the integral $`\int_0^t S(t - s)(B(u(s), v(s)))\,ds` converges for almost
+every $`t \in (0, T)`. -/
 theorem ae_intervalIntegrable_clm_apply_bilin {S : ℝ → Y →L[ℝ] W} (hq : 2 < q)
     (hS : ∀ y, ContinuousOn (S · y) (Ioi 0))
     (h : ∀ t ∈ Ioo 0 T, ∀ x y,
@@ -347,10 +359,10 @@ theorem ae_intervalIntegrable_clm_apply_bilin {S : ℝ → Y →L[ℝ] W} (hq : 
     h _ ⟨sub_pos.2 hs.2, by linarith [hs.1, htT.2]⟩ _ _).trans_lt
     (ENNReal.mul_lt_top ENNReal.coe_lt_top ht)
 
-/-- **The bilinear estimate in `L^q`.** Let `2 < q` and let `P`, `P₁`, `P₂` be continuous linear
-maps with `‖P (S t (B x y))‖ ≤ C t ^ (-(1 - 1 / q)) ‖P₁ x‖ ‖P₂ y‖` for `t > 0`. Then
-`t ↦ P (∫ s in 0..t, S (t - s) (B (u s) (v s)))` has norm at most
-`K C ‖P₁ u‖_q ‖P₂ v‖_q` in `L^q(0, T)`, where `K = TauCeti.duhamelConst q`. -/
+/-- *The bilinear estimate in $`L^q`.* Let $`2 < q` and let {lean}`P`, {lean}`P₁`, {lean}`P₂` be
+continuous linear maps with $`\|P (S t (B x y))\| \le C t^{-(1 - 1 / q)} \|P_1 x\| \|P_2 y\|` for
+$`t > 0`. Then {lean}`fun t ↦ P (∫ s in 0..t, S (t - s) (B (u s) (v s)))` has norm at most
+$`K C \|P_1 u\|_q \|P_2 v\|_q` in $`L^q(0, T)`, where {forward_lean}`K = TauCeti.duhamelConst q`. -/
 theorem eLpNorm_clm_integral_clm_apply_bilin_le (hq : 2 < q)
     (hS : ∀ y, ContinuousOn (S · y) (Ioi 0)) (P : X →L[ℝ] W)
     (h : ∀ t, 0 < t → ∀ x y,
@@ -383,7 +395,7 @@ theorem eLpNorm_clm_integral_clm_apply_bilin_le (hq : 2 < q)
   refine (eNorm_integral_le_lintegral_eNorm _).trans_eq (lintegral_congr fun s ↦ ?_)
   rw [ContinuousLinearMap.comp_apply, hι]
 
-/-- The bilinear estimate for classes in `L^q(0, T)`. -/
+/-- The bilinear estimate for classes in $`L^q(0, T)`. -/
 private theorem norm_compLpL_le_of_ae_eq_integral [Fact (1 ≤ (q : ℝ≥0∞))] (hq : 2 < q)
     (hS : ∀ y, ContinuousOn (S · y) (Ioi 0)) {P : X →L[ℝ] W}
     (h : ∀ t, 0 < t → ∀ x y,
@@ -407,10 +419,10 @@ private theorem norm_compLpL_le_of_ae_eq_integral [Fact (1 ≤ (q : ℝ≥0∞))
 
 end Bilinear
 
-/-- **Uniqueness for quadratic Duhamel equations in `L^q`.** Let `2 < q` and let
-`‖S t (B x y)‖ ≤ C t ^ (-(1 - 1 / q)) ‖x‖ ‖y‖` for `t > 0`. Two functions `u, v ∈ L^q(0, T)` that
-satisfy `u t = U t + ∫ s in 0..t, S (t - s) (B (u s) (u s))` for almost every `t ∈ (0, T)` agree
-almost everywhere. No smallness is assumed. -/
+/-- *Uniqueness for quadratic Duhamel equations in $`L^q`.* Let $`2 < q` and let
+$`\|S t (B x y)\| \le C t^{-(1 - 1 / q)} \|x\| \|y\|` for $`t > 0`. Two functions
+$`u, v \in L^q(0, T)` that satisfy $`u(t) = U(t) + \int_0^t S(t - s)(B(u(s), u(s)))\,ds` for almost
+every $`t \in (0, T)` agree almost everywhere. No smallness is assumed. -/
 theorem ae_eq_of_ae_eq_add_integral_clm_apply_bilin (hq : 2 < q)
     (hS : ∀ y, ContinuousOn (S · y) (Ioi 0))
     (hSB : ∀ t, 0 < t → ∀ x y, ‖S t (B x y)‖ ≤ C * t ^ (-(1 - (q : ℝ)⁻¹)) * (‖x‖ * ‖y‖))
@@ -445,16 +457,18 @@ theorem ae_eq_of_ae_eq_add_integral_clm_apply_bilin (hq : 2 < q)
       (norm_add_le _ _).trans (add_le_add (hSB _ hts _ _) (hSB _ hts _ _))
     _ = _ := by ring
 
-/-- **Lipschitz dependence for quadratic Duhamel equations in `L^q`.** Let `2 < q`, let
-`‖S t (B x y)‖ ≤ C t ^ (-(1 - 1 / q)) ‖D x‖ ‖y‖` for `t > 0`, and let `P` be a continuous linear
-map for which `‖P (S t (B x y))‖` is bounded both by `C t ^ (-(1 - 1 / q)) ‖D x‖ ‖P y‖` and by
-`C t ^ (-(1 - 1 / q)) ‖P x‖ ‖D y‖`. Let `u, v ∈ L^q(0, T)` satisfy
-`u t = U t + ∫ s in 0..t, S (t - s) (B (u s) (u s))` and the same equation with free term `V`, for
-almost every `t ∈ (0, T)`. If `κ = K C (‖D u‖_q + ‖D v‖_q) < 1`, where
-`K = TauCeti.duhamelConst q`, then `‖P (u - v)‖_q ≤ (1 - κ)⁻¹ ‖P (U - V)‖_q`.
+/-- *Lipschitz dependence for quadratic Duhamel equations in $`L^q`.* Let $`2 < q`, let
+$`\|S t (B x y)\| \le C t^{-(1 - 1 / q)} \|D x\| \|y\|` for $`t > 0`, and let {lean}`P` be a
+continuous linear map for which $`\|P (S t (B x y))\|` is bounded both by
+$`C t^{-(1 - 1 / q)} \|D x\| \|P y\|` and by $`C t^{-(1 - 1 / q)} \|P x\| \|D y\|`. Let
+$`u, v \in L^q(0, T)` satisfy $`u(t) = U(t) + \int_0^t S(t - s)(B(u(s), u(s)))\,ds` and the same
+equation with free term {lean}`V`, for almost every $`t \in (0, T)`. If
+$`\kappa = K C (\|D u\|_q + \|D v\|_q) < 1`, where {forward_lean}`K = TauCeti.duhamelConst q`, then
+$`\|P (u - v)\|_q \le (1 - \kappa)^{-1} \|P (U - V)\|_q`.
 
-For `P = D` both bounds on `P` follow from a bound on `D (S t (B x y))` by `‖D x‖ ‖D y‖`, and for
-`P = id` they are the bounds on `S t (B x y)` by `‖D x‖ ‖y‖` and by `‖x‖ ‖D y‖`. -/
+For $`P = D` both bounds on {lean}`P` follow from a bound on $`D(S(t)(B(x, y)))` by
+$`\|D x\| \|D y\|`, and for $`P = \operatorname{id}` they are the bounds on $`S(t)(B(x, y))` by
+$`\|D x\| \|y\|` and by $`\|x\| \|D y\|`. -/
 theorem eLpNorm_clm_sub_le_of_ae_eq_add_integral_clm_apply_bilin {W : Type*}
     [NormedAddCommGroup W] [NormedSpace ℝ W] {V : ℝ → X} (hq : 2 < q)
     (hS : ∀ y, ContinuousOn (S · y) (Ioi 0))
@@ -535,7 +549,7 @@ variable (hq : 2 < q) (hS : ∀ y, ContinuousOn (S · y) (Ioi 0))
 
 include hq hS hl
 
-/-- The bilinear Duhamel integral of functions in `L^q(0, T)` is in `L^q(0, T)`. -/
+/-- The bilinear Duhamel integral of functions in $`L^q(0, T)` is in $`L^q(0, T)`. -/
 theorem memLp_integral_clm_apply_bilin (hu : MemLp u q (volume.restrict (Ioo 0 T)))
     (hv : MemLp v q (volume.restrict (Ioo 0 T))) :
     MemLp (fun t ↦ ∫ s in 0..t, S (t - s) (B (u s) (v s))) q (volume.restrict (Ioo 0 T)) :=
@@ -547,7 +561,7 @@ theorem memLp_integral_clm_apply_bilin (hu : MemLp u q (volume.restrict (Ioo 0 T
 
 include hr hD
 
-/-- The Duhamel term as a continuous bilinear map on `L^q(0, T)`. -/
+/-- The Duhamel term as a continuous bilinear map on $`L^q(0, T)`. -/
 private theorem exists_duhamel_bilin_Lp (T : ℝ) [Fact (1 ≤ (q : ℝ≥0∞))] :
     ∃ Q : Lp X q (volume.restrict (Ioo 0 T)) →L[ℝ] Lp X q (volume.restrict (Ioo 0 T)) →L[ℝ]
         Lp X q (volume.restrict (Ioo 0 T)),
@@ -611,13 +625,14 @@ private theorem exists_duhamel_bilin_Lp (T : ℝ) [Fact (1 ≤ (q : ℝ≥0∞))
 
 variable [CompleteSpace X]
 
-/-- **Existence for quadratic Duhamel equations in `L^q`.** Let `2 < q`, and let `S t (B x y)`
-satisfy, for `t > 0`, the bounds `C t ^ (-(1 - 1 / q)) ‖D x‖ ‖y‖` and
-`C t ^ (-(1 - 1 / q)) ‖x‖ ‖D y‖` in `X`, and `C t ^ (-(1 - 1 / q)) ‖D x‖ ‖D y‖` after applying the
-continuous linear map `D`. Let `U ∈ L^q(0, T)` with `4 K C ‖D U‖_q < 1`, where
-`K = TauCeti.duhamelConst q`. Then `u t = U t + ∫ s in 0..t, S (t - s) (B (u s) (u s))` has a
-solution in `L^q(0, T)`, for almost every `t`, with `‖D u‖_q ≤ 2 ‖D U‖_q` and
-`‖u‖_q ≤ 2 ‖U‖_q`. The norm of `U` need not be small. -/
+/-- *Existence for quadratic Duhamel equations in $`L^q`.* Let $`2 < q`, and let $`S(t)(B(x, y))`
+satisfy, for $`t > 0`, the bounds $`C t^{-(1 - 1 / q)} \|D x\| \|y\|` and
+$`C t^{-(1 - 1 / q)} \|x\| \|D y\|` in {lean}`X`, and $`C t^{-(1 - 1 / q)} \|D x\| \|D y\|` after
+applying the continuous linear map {lean}`D`. Let $`U \in L^q(0, T)` with $`4 K C \|D U\|_q < 1`,
+where {forward_lean}`K = TauCeti.duhamelConst q`. Then
+$`u(t) = U(t) + \int_0^t S(t - s)(B(u(s), u(s)))\,ds` has a solution in $`L^q(0, T)`, for almost
+every $`t`, with $`\|D u\|_q \le 2 \|D U\|_q` and $`\|u\|_q \le 2 \|U\|_q`. The norm of {lean}`U`
+need not be small. -/
 theorem exists_memLp_eq_add_integral_clm_apply_bilin
     (hU : MemLp U q (volume.restrict (Ioo 0 T)))
     (hsmall : 4 * duhamelConst q * C *
@@ -655,11 +670,11 @@ theorem exists_memLp_eq_add_integral_clm_apply_bilin
     rw [hw, Pi.add_apply, h₁, h₂] at h₃
     exact h₃
 
-/-- **The a priori bound for small free terms.** Under the hypotheses of
-`TauCeti.exists_memLp_eq_add_integral_clm_apply_bilin`, every solution `u ∈ L^q(0, T)` of
-`u t = U t + ∫ s in 0..t, S (t - s) (B (u s) (u s))` with `4 K C ‖D U‖_q < 1`, where
-`K = TauCeti.duhamelConst q`, satisfies `‖D u‖_q ≤ 2 ‖D U‖_q`: it is the solution constructed
-there, by uniqueness. -/
+/-- *The a priori bound for small free terms.* Under the hypotheses of
+{name}`TauCeti.exists_memLp_eq_add_integral_clm_apply_bilin`, every solution $`u \in L^q(0, T)` of
+$`u(t) = U(t) + \int_0^t S(t - s)(B(u(s), u(s)))\,ds` with $`4 K C \|D U\|_q < 1`, where
+{forward_lean}`K = TauCeti.duhamelConst q`, satisfies $`\|D u\|_q \le 2 \|D U\|_q`: it is the
+solution constructed there, by uniqueness. -/
 theorem eLpNorm_clm_le_two_mul_of_ae_eq_add_integral_clm_apply_bilin
     (hU : MemLp U q (volume.restrict (Ioo 0 T)))
     (hsmall : 4 * duhamelConst q * C *
@@ -682,12 +697,13 @@ theorem eLpNorm_clm_le_two_mul_of_ae_eq_add_integral_clm_apply_bilin
   have huw := ae_eq_of_ae_eq_add_integral_clm_apply_bilin hq hS hSB hu hw hu_eq hw_eq
   exact (eLpNorm_congr_ae (huw.mono fun t (ht : u t = w t) ↦ congrArg D ht)).trans_le hwD
 
-/-- **Lipschitz dependence on the free term for quadratic Duhamel equations in `L^q`.** Under the
-hypotheses of `TauCeti.exists_memLp_eq_add_integral_clm_apply_bilin`, let `U, V ∈ L^q(0, T)` with
-`4 K C ‖D U‖_q ≤ ρ` and `4 K C ‖D V‖_q ≤ ρ` for some `ρ < 1`, where `K = TauCeti.duhamelConst q`.
-Then any solutions `u, v ∈ L^q(0, T)` of `u t = U t + ∫ s in 0..t, S (t - s) (B (u s) (u s))` and
-of the same equation with free term `V` satisfy `‖D (u - v)‖_q ≤ (1 - ρ)⁻¹ ‖D (U - V)‖_q` and
-`‖u - v‖_q ≤ (1 - ρ)⁻¹ ‖U - V‖_q`. -/
+/-- *Lipschitz dependence on the free term for quadratic Duhamel equations in $`L^q`.* Under the
+hypotheses of {name}`TauCeti.exists_memLp_eq_add_integral_clm_apply_bilin`, let
+$`U, V \in L^q(0, T)` with $`4 K C \|D U\|_q \le \rho` and $`4 K C \|D V\|_q \le \rho` for some
+$`\rho < 1`, where {forward_lean}`K = TauCeti.duhamelConst q`. Then any solutions
+$`u, v \in L^q(0, T)` of $`u(t) = U(t) + \int_0^t S(t - s)(B(u(s), u(s)))\,ds` and of the same
+equation with free term {lean}`V` satisfy $`\|D (u - v)\|_q \le (1 - \rho)^{-1} \|D (U - V)\|_q` and
+$`\|u - v\|_q \le (1 - \rho)^{-1} \|U - V\|_q`. -/
 theorem eLpNorm_sub_le_of_ae_eq_add_integral_clm_apply_bilin {V : ℝ → X} {ρ : ℝ≥0∞} (hρ : ρ < 1)
     (hU : MemLp U q (volume.restrict (Ioo 0 T))) (hV : MemLp V q (volume.restrict (Ioo 0 T)))
     (hUs : 4 * duhamelConst q * C * eLpNorm (fun t ↦ D (U t)) q (volume.restrict (Ioo 0 T)) ≤ ρ)
@@ -727,10 +743,11 @@ theorem eLpNorm_sub_le_of_ae_eq_add_integral_clm_apply_bilin {V : ℝ → X} {ρ
   simp only [ContinuousLinearMap.id_apply] at h
   exact h.trans (by gcongr)
 
-/-- **Local existence for quadratic Duhamel equations in `L^q`.** Under the hypotheses of
-`TauCeti.exists_memLp_eq_add_integral_clm_apply_bilin` on `S`, `B` and `D`, for every
-`U ∈ L^q(0, T)`, `T > 0`, the equation `u t = U t + ∫ s in 0..t, S (t - s) (B (u s) (u s))` has a
-solution in `L^q(0, T')` for some `T' ∈ (0, T]`. -/
+/-- *Local existence for quadratic Duhamel equations in $`L^q`.* Under the hypotheses of
+{name}`TauCeti.exists_memLp_eq_add_integral_clm_apply_bilin` on {lean}`S`, {lean}`B` and {lean}`D`,
+for every $`U \in L^q(0, T)`, $`T > 0`, the equation
+$`u(t) = U(t) + \int_0^t S(t - s)(B(u(s), u(s)))\,ds` has a solution in $`L^q(0, T')` for some
+$`T' \in (0, T]`. -/
 theorem exists_pos_memLp_eq_add_integral_clm_apply_bilin (hT : 0 < T)
     (hU : MemLp U q (volume.restrict (Ioo 0 T))) :
     ∃ T' ∈ Ioc 0 T, ∃ u : ℝ → X, MemLp u q (volume.restrict (Ioo 0 T')) ∧

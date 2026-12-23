@@ -11,35 +11,40 @@ import Mathlib.Analysis.Analytic.Order
 import Mathlib.Analysis.SpecialFunctions.Exp
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Analysis.SpecificLimits.Normed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Divergence of the direct approach for `|R(∞)| > 1`
+# Divergence of the direct approach for $`|R(\infty)| > 1`
 
-A Runge–Kutta method with `|R(∞)| > 1` does not converge in the algebraic component when it is
+A Runge–Kutta method with $`|R(\infty)| > 1` does not converge in the algebraic component when it is
 applied by the direct approach to a differential-algebraic equation of index one. This file shows it
-on the problem `y' = 1`, `0 = z - e^y` with `y 0 = 0`, `z 0 = 1`, whose solution is `y t = t`,
-`z t = e^t`.
+on the problem $`y' = 1`, $`0 = z - e^y` with $`y(0) = 0`, $`z(0) = 1`, whose solution is
+$`y(t) = t`, $`z t = e^t`.
 
-On this problem the stage equations have exactly one solution, and for `∑ i, b i = 1` the
-`y`-component is exact. The `z`-component satisfies the recursion `daeTestZ`, and its error obeys
-`e (n + 1) = R(∞) e n + e^(n h) d(h)`, with the one-step defect
-`d(h) = ∑ i, (bᵀ A⁻¹) i e^(h (A 𝟙) i) + R(∞) - e^h`. Hence
-`e n (e^h - R(∞)) = d(h) (e^(n h) - R(∞)^n)`. The defect is an analytic function of `h`. Unless it
-is identically zero, in which case the method is exact on this problem, it is at least a multiple of
-a power of `h` near `0`, and the factor `R(∞)^n` dominates this power.
+On this problem the stage equations have exactly one solution, and for $`\sum_i b_i = 1` the
+$`y`-component is exact. The $`z`-component satisfies the recursion
+{forward (full := TauCeti.ButcherTableau.daeTestZ)}`daeTestZ`, and its error obeys
+$`e (n + 1) = R(\infty) e n + e^{n h} d(h)`, with the one-step defect
+$`d(h) = \sum_i (b^T A^{-1})_i e^{h (A \mathbb{1})_i} + R(\infty) - e^h`. Hence
+$`e n (e^h - R(\infty)) = d(h) (e^{n h} - R(\infty)^n)`. The defect is an analytic function of $`h`.
+Unless it is identically zero, in which case the method is exact on this problem, it is at least a
+multiple of a power of $`h` near $`0`, and the factor $`R(\infty)^n` dominates this power.
 
 ## Main definitions
 
-* `TauCeti.ButcherTableau.daeTestZ`: the `z`-values of the direct approach on the test problem.
-* `TauCeti.ButcherTableau.daeTestDefect`: the one-step defect `d(h)`.
+* {forward}`TauCeti.ButcherTableau.daeTestZ`: the $`z`-values of the direct approach on the test
+  problem.
+* {forward}`TauCeti.ButcherTableau.daeTestDefect`: the one-step defect $`d(h)`.
 
 ## Main results
 
-* `TauCeti.ButcherTableau.isDAEStage_daeTest_iff`: the stages on the test problem.
-* `TauCeti.ButcherTableau.daeTestZ_sub_exp_mul`: the formula for the error.
-* `TauCeti.ButcherTableau.tendsto_daeTestZ_of_one_lt`: if `|R(∞)| > 1` and the defect is not
-  identically zero, then for every `t ≠ 0` the error at `t` after `N` steps of size `t / N` tends to
-  infinity.
+* {forward}`TauCeti.ButcherTableau.isDAEStage_daeTest_iff`: the stages on the test problem.
+* {forward}`TauCeti.ButcherTableau.daeTestZ_sub_exp_mul`: the formula for the error.
+* {forward}`TauCeti.ButcherTableau.tendsto_daeTestZ_of_one_lt`: if $`|R(\infty)| > 1` and the defect
+  is not identically zero, then for every $`t \ne 0` the error at $`t` after $`N` steps of size
+  $`t / N` tends to infinity.
 
 ## References
 
@@ -57,40 +62,40 @@ namespace ButcherTableau
 
 variable {s : ℕ} (T : ButcherTableau s)
 
-/-- The `z`-values of the direct approach with step `h` for `y' = 1`, `0 = z - e^y`, starting at
-`y = 0`, `z = 1`. The `n`-th step starts at `y = n h`, which is the value of the method if
-`∑ i, b i = 1`, and its stages are `Z i = exp (n h + h ∑ j, A i j)`. -/
+/-- The $`z`-values of the direct approach with step {lean}`h` for $`y' = 1`, $`0 = z - e^y`,
+starting at $`y = 0`, $`z = 1`. The $`n`-th step starts at $`y = n h`, which is the value of the
+method if $`\sum_i b_i = 1`, and its stages are $`Z_i = \exp(n h + h \sum_j A_{ij})`. -/
 noncomputable def daeTestZ (h : ℝ) : ℕ → ℝ
   | 0 => 1
   | n + 1 => T.daeStepZ (daeTestZ h n) fun i ↦ Real.exp (n * h + h * ∑ j, T.A i j)
 
-/-- The initial value of `daeTestZ`. -/
+/-- The initial value of {name}`daeTestZ`. -/
 @[simp]
 theorem daeTestZ_zero (h : ℝ) : T.daeTestZ h 0 = 1 := by
   rw [daeTestZ]
 
-/-- The recursion of `daeTestZ`: one step of the direct approach. -/
+/-- The recursion of {name}`daeTestZ`: one step of the direct approach. -/
 theorem daeTestZ_succ (h : ℝ) (n : ℕ) : T.daeTestZ h (n + 1) =
     T.daeStepZ (T.daeTestZ h n) fun i ↦ Real.exp (n * h + h * ∑ j, T.A i j) := by
   rw [daeTestZ]
 
-/-- The one-step defect `d(h) = ∑ i, (bᵀ A⁻¹) i e^(h (A 𝟙) i) + R(∞) - e^h` of the direct approach
-for `y' = 1`, `0 = z - e^y`: the error of the first step. -/
+/-- The one-step defect $`d(h) = \sum_i (b^T A^{-1})_i e^{h (A \mathbb{1})_i} + R(\infty) - e^h` of
+the direct approach for $`y' = 1`, $`0 = z - e^y`: the error of the first step. -/
 noncomputable def daeTestDefect (h : ℝ) : ℝ :=
   ∑ i, (T.b ᵥ* T.A⁻¹) i * Real.exp (h * ∑ j, T.A i j) + T.stabilityAtInfinity - Real.exp h
 
-/-- The defining formula of `daeTestDefect`. -/
+/-- The defining formula of {name}`daeTestDefect`. -/
 theorem daeTestDefect_def (h : ℝ) : T.daeTestDefect h =
     ∑ i, (T.b ᵥ* T.A⁻¹) i * Real.exp (h * ∑ j, T.A i j) + T.stabilityAtInfinity - Real.exp h :=
   (rfl)
 
-/-- The defect vanishes at step `0`. -/
+/-- The defect vanishes at step $`0`. -/
 @[simp]
 theorem daeTestDefect_zero : T.daeTestDefect 0 = 0 := by
   simp [daeTestDefect_def, sum_vecMul_inv_add_stabilityAtInfinity]
 
-/-- **The stages on the test problem.** For `y' = 1`, `0 = z - e^y` the stage equations of the
-direct approach have exactly one solution, `Y i = y + h ∑ j, A i j` and `Z i = exp (Y i)`. -/
+/-- *The stages on the test problem.* For $`y' = 1`, $`0 = z - e^y` the stage equations of the
+direct approach have exactly one solution, $`Y_i = y + h \sum_j A_{ij}` and $`Z_i = \exp(Y_i)`. -/
 theorem isDAEStage_daeTest_iff {h y : ℝ} {Y Z : Fin s → ℝ} :
     T.IsDAEStage (fun _ ↦ (1 : ℝ)) (fun w : ℝ × ℝ ↦ w.2 - Real.exp w.1) h y Y Z ↔
       (Y = fun i ↦ y + h * ∑ j, T.A i j) ∧ Z = fun i ↦ Real.exp (y + h * ∑ j, T.A i j) := by
@@ -98,17 +103,17 @@ theorem isDAEStage_daeTest_iff {h y : ℝ} {Y Z : Fin s → ℝ} :
   refine and_congr_right fun hY ↦ ?_
   simp only [hY]
 
-/-- For `y' = 1` the `y`-component of a method with `∑ i, b i = 1` is exact. -/
+/-- For $`y' = 1` the {lean}`y`-component of a method with $`\sum_i b_i = 1` is exact. -/
 theorem daeStepY_one {F : Type*} (hb : ∑ i, T.b i = 1) (h y : ℝ) (Y : Fin s → ℝ)
     (Z : Fin s → F) : T.daeStepY (fun _ ↦ (1 : ℝ)) h y Y Z = y + h := by
   simp [daeStepY_def, hb]
 
-/-- `e^((n + 1) h) = e^(n h) e^h`. -/
+/-- $`e^{(n + 1) h} = e^{n h} e^h`. -/
 private theorem exp_succ_mul (n : ℕ) (h : ℝ) :
     Real.exp ((n + 1 : ℕ) * h) = Real.exp (n * h) * Real.exp h := by
   rw [Nat.cast_succ, add_one_mul, Real.exp_add]
 
-/-- The recursion for the error on the test problem: `e (n + 1) = R(∞) e n + e^(n h) d(h)`. -/
+/-- The recursion for the error on the test problem: $`e (n + 1) = R(\infty) e n + e^{n h} d(h)`. -/
 theorem daeTestZ_succ_sub_exp (h : ℝ) (n : ℕ) :
     T.daeTestZ h (n + 1) - Real.exp ((n + 1 : ℕ) * h) =
       T.stabilityAtInfinity * (T.daeTestZ h n - Real.exp (n * h)) +
@@ -123,8 +128,8 @@ theorem daeTestZ_succ_sub_exp (h : ℝ) (n : ℕ) :
   rw [hsum, exp_succ_mul, daeTestDefect_def]
   ring
 
-/-- **The error on the test problem**, multiplied by `e^h - R(∞)`, is
-`d(h) (e^(n h) - R(∞)^n)`. -/
+/-- *The error on the test problem*, multiplied by $`e^h - R(\infty)`, is
+$`d(h) (e^{n h} - R(\infty)^n)`. -/
 theorem daeTestZ_sub_exp_mul (h : ℝ) (n : ℕ) :
     (T.daeTestZ h n - Real.exp (n * h)) * (Real.exp h - T.stabilityAtInfinity) =
       T.daeTestDefect h * (Real.exp (n * h) - T.stabilityAtInfinity ^ n) := by
@@ -134,8 +139,8 @@ theorem daeTestZ_sub_exp_mul (h : ℝ) (n : ℕ) :
     rw [daeTestZ_succ_sub_exp, exp_succ_mul, pow_succ]
     linear_combination T.stabilityAtInfinity * ih
 
-/-- If the defect vanishes at the step `h`, the direct approach with step `h` is exact on the test
-problem. -/
+/-- If the defect vanishes at the step {lean}`h`, the direct approach with step {lean}`h` is exact
+on the test problem. -/
 theorem daeTestZ_eq_exp {h : ℝ} (hd : T.daeTestDefect h = 0) (n : ℕ) :
     T.daeTestZ h n = Real.exp (n * h) := by
   induction n with
@@ -144,8 +149,8 @@ theorem daeTestZ_eq_exp {h : ℝ} (hd : T.daeTestDefect h = 0) (n : ℕ) :
 
 variable {T}
 
-/-- If the defect is not identically zero, then near `0` it is at least a multiple of a power of
-`h`, because it is analytic. -/
+/-- If the defect is not identically zero, then near $`0` it is at least a multiple of a power of
+$`h`, because it is analytic. -/
 private theorem exists_pow_isBigO_daeTestDefect (hd : ∃ h, T.daeTestDefect h ≠ 0) :
     ∃ v : ℕ, (fun h : ℝ ↦ h ^ v) =O[𝓝 0] T.daeTestDefect := by
   have han : AnalyticOnNhd ℝ T.daeTestDefect Set.univ := fun x _ ↦ by
@@ -160,11 +165,11 @@ private theorem exists_pow_isBigO_daeTestDefect (hd : ∃ h, T.daeTestDefect h �
   refine ⟨analyticOrderNatAt T.daeTestDefect 0, ?_⟩
   simpa using ((han 0 (Set.mem_univ 0)).isTheta_pow_sub h0).2
 
-/-- **Divergence of the direct approach for `|R(∞)| > 1`.** On the problem `y' = 1`,
-`0 = z - e^y`, if the one-step defect `d(h)` is not zero for all `h`, then the error of the
-`z`-component at `t ≠ 0`, computed with `N` steps of size `t / N`, tends to infinity with `N`.
-The matrix `A` is then invertible, since for a singular `A` the number `stabilityAtInfinity` is
-`1`. -/
+/-- *Divergence of the direct approach for $`|R(\infty)| > 1`.* On the problem $`y' = 1`,
+$`0 = z - e^y`, if the one-step defect $`d(h)` is not zero for all $`h`, then the error of the
+$`z`-component at $`t \ne 0`, computed with $`N` steps of size $`t / N`, tends to infinity with
+$`N`. The matrix {name}`A` is then invertible, since for a singular {name}`A` the number
+{name}`stabilityAtInfinity` is $`1`. -/
 theorem tendsto_daeTestZ_of_one_lt (hR : 1 < |T.stabilityAtInfinity|)
     (hd : ∃ h, T.daeTestDefect h ≠ 0) {t : ℝ} (ht : t ≠ 0) :
     Tendsto (fun N : ℕ ↦ |T.daeTestZ (t / N) N - Real.exp t|) atTop atTop := by

@@ -12,62 +12,68 @@ import Mathlib.Analysis.InnerProductSpace.Continuous
 import Mathlib.Topology.Instances.Matrix
 import TauCeti.Analysis.Complex.Inner
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # AN- and BN-stability of Runge–Kutta methods
 
-For the linear test equation `y' = λ(t) y` on `ℂ`, one step of size `h` of a Runge–Kutta method
-from `y` multiplies `y` by `K(Z) = 1 + bᵀ Z (1 - A Z)⁻¹ 𝟙`, where `Z = diag z`,
-`z i = h λ(t + c i h)` and `det (1 - A Z) ≠ 0`. The method is AN-stable when `‖K(Z)‖ ≤ 1`
-whenever every `z i` has nonpositive real part (and `z i = z j` whenever the nodes `c i` and `c j`
-agree), so that the step does not expand solutions of any dissipative linear equation, autonomous
-or not.
+For the linear test equation $`y' = \lambda(t) y` on $`\mathbb{C}`, one step of size $`h` of a
+Runge–Kutta method from $`y` multiplies $`y` by $`K(Z) = 1 + b^T Z (1 - A Z)^{-1} 𝟙`, where
+$`Z = \operatorname{diag} z`, $`z_i = h \lambda(t + c_i h)` and $`\det(1 - A Z) \ne 0`. The method
+is AN-stable when $`\|K(Z)\| \le 1` whenever every $`z_i` has nonpositive real part (and
+$`z_i = z_j` whenever the nodes $`c_i` and $`c_j` agree), so that the step does not expand solutions
+of any dissipative linear equation, autonomous or not.
 
-The vector `u = (1 - A Z)⁻¹ 𝟙` of stage values satisfies `u = 𝟙 + A (z ⊙ u)`, and the energy
-identity `ButcherTableau.norm_add_weighted_sum_sq` on `ℂ`, viewed as a real inner product space,
-gives
-`‖K‖² = 1 + 2 ∑ i, b i Re (z i) ‖u i‖² - ∑ i j, M i j ⟪z i u i, z j u j⟫_ℝ`
-with `M` the algebraic-stability matrix. Hence an algebraically stable tableau is AN-stable.
-Conversely, if `‖K(ε ζ)‖ ≤ 1` for all small `ε > 0` whenever `Re ζ ≤ 0`, then letting `z` tend
-to `0` along `-ε eᵢ` and `i ε ξ` (with `u → 𝟙`) recovers `b i ≥ 0` and `ξᵀ M ξ ≥ 0`. For pairwise
+The vector $`u = (1 - A Z)^{-1} 𝟙` of stage values satisfies $`u = 𝟙 + A (z \odot u)`, and the
+energy identity {name}`TauCeti.ButcherTableau.norm_add_weighted_sum_sq` on $`\mathbb{C}`, viewed as
+a real inner product space, gives
+$`\|K\|^2 = 1 + 2 \sum_i b_i \operatorname{Re}(z_i) \|u_i\|^2 - Q`, where
+$`Q = \sum_{i,j} M_{ij} \langle z_i u_i, z_j u_j \rangle_{\mathbb{R}}` and $`M` is the
+algebraic-stability matrix. Hence an algebraically stable tableau is AN-stable. Conversely, if
+$`\|K(\varepsilon \zeta)\| \le 1` for all small $`\varepsilon > 0` whenever
+$`\operatorname{Re} \zeta \le 0`, then letting $`z` tend to $`0` along $`-\varepsilon e_i` and
+$`i \varepsilon \xi` (with $`u \to 𝟙`) recovers $`b_i \ge 0` and $`\xi^T M \xi \ge 0`. For pairwise
 distinct nodes AN-stability gives this hypothesis, so AN-stability is equivalent to algebraic
 stability.
 
-A tableau is BN-stable when two of its steps on `ℂ`, for a field that is dissipative at every
-time, differ by at most the difference of their starting values. Algebraic stability gives
-BN-stability by `ButcherTableau.norm_sub_le_of_isAlgebraicallyStable`. Conversely, any admissible
-`z` is realised by a linear field `f r v = λ r v` with `λ (c i) = z i`, whose step from `1` is
-`K(Z)`, so BN-stability gives AN-stability, and hence, for pairwise distinct nodes, algebraic
-stability.
+A tableau is BN-stable when two of its steps on $`\mathbb{C}`, for a field that is dissipative at
+every time, differ by at most the difference of their starting values. Algebraic stability gives
+BN-stability by {name}`TauCeti.ButcherTableau.norm_sub_le_of_isAlgebraicallyStable`. Conversely, any
+admissible $`z` is realised by a linear field $`f(r, v) = \lambda(r) v` with $`\lambda(c_i) = z_i`,
+whose step from $`1` is $`K(Z)`, so BN-stability gives AN-stability, and hence, for pairwise
+distinct nodes, algebraic stability.
 
 ## Main declarations
 
-* `TauCeti.ButcherTableau.anStabilityFunction`: the factor `K(Z)` of one step.
-* `TauCeti.ButcherTableau.IsANStable`: AN-stability.
-* `TauCeti.ButcherTableau.IsBNStable`: BN-stability on `ℂ`.
+* {forward}`TauCeti.ButcherTableau.anStabilityFunction`: the factor $`K(Z)` of one step.
+* {forward}`TauCeti.ButcherTableau.IsANStable`: AN-stability.
+* {forward}`TauCeti.ButcherTableau.IsBNStable`: BN-stability on $`\mathbb{C}`.
 
 ## Main results
 
-* `TauCeti.ButcherTableau.norm_one_add_sum_sq`: the identity for `‖K‖²` above.
-* `TauCeti.ButcherTableau.isANStable_of_isAlgebraicallyStable`: algebraic stability implies
+* {forward}`TauCeti.ButcherTableau.norm_one_add_sum_sq`: the identity for $`\|K\|^2` above.
+* {forward}`TauCeti.ButcherTableau.isANStable_of_isAlgebraicallyStable`: algebraic stability implies
   AN-stability.
-* `TauCeti.ButcherTableau.isAlgebraicallyStable_of_eventually_anStabilityFunction_le`: if
-  `‖K(ε ζ)‖ ≤ 1` for small `ε > 0` whenever `Re ζ ≤ 0`, the tableau is algebraically stable.
-* `TauCeti.ButcherTableau.isAlgebraicallyStable_of_isANStable`: for pairwise distinct nodes,
-  AN-stability implies algebraic stability.
-* `TauCeti.ButcherTableau.isANStable_of_isBNStable`: BN-stability implies AN-stability.
-* `TauCeti.ButcherTableau.isANStable_iff_isAlgebraicallyStable`: the two are equivalent for
+* {forward}`TauCeti.ButcherTableau.isAlgebraicallyStable_of_eventually_anStabilityFunction_le`: if
+  $`\|K(\varepsilon \zeta)\| \le 1` for small $`\varepsilon > 0` whenever
+  $`\operatorname{Re} \zeta \le 0`, the tableau is algebraically stable.
+* {forward}`TauCeti.ButcherTableau.isAlgebraicallyStable_of_isANStable`: for pairwise distinct
+  nodes, AN-stability implies algebraic stability.
+* {forward}`TauCeti.ButcherTableau.isANStable_of_isBNStable`: BN-stability implies AN-stability.
+* {forward}`TauCeti.ButcherTableau.isANStable_iff_isAlgebraicallyStable`: the two are equivalent for
   pairwise distinct nodes.
-* `TauCeti.ButcherTableau.isBNStable_iff_isAlgebraicallyStable`: for pairwise distinct nodes,
-  BN-stability is equivalent to algebraic stability.
+* {forward}`TauCeti.ButcherTableau.isBNStable_iff_isAlgebraicallyStable`: for pairwise distinct
+  nodes, BN-stability is equivalent to algebraic stability.
 
 ## References
 
-* K. Burrage and J. C. Butcher, *Stability criteria for implicit Runge–Kutta methods*,
-  SIAM J. Numer. Anal. **16** (1979), 46–57.
-* K. Dekker, [*On the iteration error in algebraically stable Runge–Kutta methods*](
-  https://ir.cwi.nl/pub/6716), Report NW 138/82, Mathematisch Centrum, Amsterdam, 1982,
-  Section 2 and Theorem 2.1.
+* K. Burrage and J. C. Butcher, _Stability criteria for implicit Runge–Kutta methods_,
+  SIAM J. Numer. Anal. *16* (1979), 46–57.
+* K. Dekker,
+  [_On the iteration error in algebraically stable Runge–Kutta methods_](https://ir.cwi.nl/pub/6716),
+  Report NW 138/82, Mathematisch Centrum, Amsterdam, 1982, Section 2 and Theorem 2.1.
 -/
 
 public section
@@ -79,48 +85,49 @@ namespace TauCeti.ButcherTableau
 
 variable {s : ℕ} (T : ButcherTableau s)
 
-/-- The **AN-stability function** `K(Z) = 1 + bᵀ Z (1 - A Z)⁻¹ 𝟙` of the diagonal matrix
-`Z = diag z`. For `y' = λ(t) y` on `ℂ` with `z i = h λ(t + c i h)` and `det (1 - A Z) ≠ 0`, one
-step of size `h` from `y` leads to `K(Z) y`. -/
+/-- The *AN-stability function* $`K(Z) = 1 + b^T Z (1 - A Z)^{-1} 𝟙` of the diagonal matrix
+{forward_lean}`Z = diag z`. For $`y' = \lambda(t) y` on $`\mathbb{C}` with
+$`z_i = h \lambda(t + c_i h)` and {forward_lean}`det (1 - A Z) ≠ 0`, one step of size $`h` from $`y`
+leads to $`K(Z) y`. -/
 noncomputable def anStabilityFunction (z : Fin s → ℂ) : ℂ :=
   1 + ∑ i, (T.b i : ℂ) * z i *
     ((1 - T.A.map ((↑) : ℝ → ℂ) * diagonal z)⁻¹ *ᵥ fun _ ↦ (1 : ℂ)) i
 
-/-- Unfolding `anStabilityFunction`, with no condition on `det (1 - A Z)`. -/
+/-- Unfolding {name}`anStabilityFunction`, with no condition on {forward_lean}`det (1 - A Z)`. -/
 theorem anStabilityFunction_def (z : Fin s → ℂ) :
     T.anStabilityFunction z = 1 + ∑ i, (T.b i : ℂ) * z i *
       ((1 - T.A.map ((↑) : ℝ → ℂ) * diagonal z)⁻¹ *ᵥ fun _ ↦ (1 : ℂ)) i :=
   (rfl)
 
-/-- A tableau is **AN-stable** when `‖K(Z)‖ ≤ 1` for every `z` with nonpositive real parts,
-equal entries at equal nodes, and `det (1 - A Z) ≠ 0` (Burrage and Butcher, 1979). -/
+/-- A tableau is *AN-stable* when $`\|K(Z)\| \le 1` for every $`z` with nonpositive real parts,
+equal entries at equal nodes, and {forward_lean}`det (1 - A Z) ≠ 0` (Burrage and Butcher, 1979). -/
 def IsANStable : Prop :=
   ∀ z : Fin s → ℂ, (∀ i, (z i).re ≤ 0) → (∀ i j, T.c i = T.c j → z i = z j) →
     (1 - T.A.map ((↑) : ℝ → ℂ) * diagonal z).det ≠ 0 → ‖T.anStabilityFunction z‖ ≤ 1
 
 variable {T}
 
-/-- Unfolding `IsANStable`. -/
+/-- Unfolding {name}`IsANStable`. -/
 theorem isANStable_iff : T.IsANStable ↔
     ∀ z : Fin s → ℂ, (∀ i, (z i).re ≤ 0) → (∀ i j, T.c i = T.c j → z i = z j) →
       (1 - T.A.map ((↑) : ℝ → ℂ) * diagonal z).det ≠ 0 → ‖T.anStabilityFunction z‖ ≤ 1 :=
   Iff.rfl
 
-/-- The entries of `(1 - A Z) u` are `u i - ∑ j, A i j (z j u j)`. -/
+/-- The entries of {forward_lean}`(1 - A Z) u` are $`u_i - \sum_j A_{ij} (z_j u_j)`. -/
 private theorem one_sub_mul_diagonal_mulVec_apply (z u : Fin s → ℂ) (i : Fin s) :
     ((1 - T.A.map ((↑) : ℝ → ℂ) * diagonal z) *ᵥ u) i =
       u i - ∑ j, (T.A i j : ℂ) * (z j * u j) := by
   rw [sub_mulVec, one_mulVec, Pi.sub_apply]
   simp only [mulVec, dotProduct, mul_diagonal, map_apply, mul_assoc]
 
-/-- The equation `u = 𝟙 + A (z ⊙ u)` says `(1 - A Z) u = 𝟙`. -/
+/-- The equation $`u = 𝟙 + A (z \odot u)` says $`(1 - A Z) u = 𝟙`. -/
 private theorem one_sub_mul_diagonal_mulVec_eq_one_iff {z u : Fin s → ℂ} :
     (1 - T.A.map ((↑) : ℝ → ℂ) * diagonal z) *ᵥ u = (fun _ ↦ 1) ↔
       ∀ i, u i = 1 + ∑ j, (T.A i j : ℂ) * (z j * u j) := by
   simp only [funext_iff, one_sub_mul_diagonal_mulVec_apply, sub_eq_iff_eq_add]
 
-/-- The vector `u = (1 - A Z)⁻¹ 𝟙` solves `u i = 1 + ∑ j, A i j (z j u j)` when
-`det (1 - A Z) ≠ 0`. -/
+/-- The vector $`u = (1 - A Z)^{-1} 𝟙` solves $`u_i = 1 + \sum_j A_{ij} (z_j u_j)` when
+{forward_lean}`det (1 - A Z) ≠ 0`. -/
 theorem one_sub_mul_diagonal_inv_mulVec_apply {z : Fin s → ℂ}
     (hz : (1 - T.A.map ((↑) : ℝ → ℂ) * diagonal z).det ≠ 0) (i : Fin s) :
     ((1 - T.A.map ((↑) : ℝ → ℂ) * diagonal z)⁻¹ *ᵥ fun _ ↦ (1 : ℂ)) i =
@@ -129,8 +136,8 @@ theorem one_sub_mul_diagonal_inv_mulVec_apply {z : Fin s → ℂ}
   refine one_sub_mul_diagonal_mulVec_eq_one_iff.mp ?_ i
   rw [mulVec_mulVec, mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr hz), one_mulVec]
 
-/-- `K(Z)` computed from any solution `u` of `u i = 1 + ∑ j, A i j (z j u j)`, when
-`det (1 - A Z) ≠ 0`. -/
+/-- $`K(Z)` computed from any solution {lean}`u` of $`u_i = 1 + \sum_j A_{ij} (z_j u_j)`, when
+{forward_lean}`det (1 - A Z) ≠ 0`. -/
 theorem anStabilityFunction_eq_of_forall_eq {z u : Fin s → ℂ}
     (hz : (1 - T.A.map ((↑) : ℝ → ℂ) * diagonal z).det ≠ 0)
     (hu : ∀ i, u i = 1 + ∑ j, (T.A i j : ℂ) * (z j * u j)) :
@@ -140,16 +147,17 @@ theorem anStabilityFunction_eq_of_forall_eq {z u : Fin s → ℂ}
       nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr hz), one_mulVec]
   rw [anStabilityFunction, hu']
 
-/-- With `d = 1`, `h = 1` and slopes `z j u j`, the stage value `d + h • ∑ j, A i j • (z j u j)` of
-the energy identity on `ℂ` is `u i`. -/
+/-- With $`d = 1`, $`h = 1` and slopes $`z_j u_j`, the stage value
+$`d + h \cdot \sum_j A_{ij} \cdot (z_j u_j)` of the energy identity on $`\mathbb{C}` is {lean}`u i`.
+-/
 private theorem one_add_one_smul_sum {u z : Fin s → ℂ}
     (hu : ∀ i, u i = 1 + ∑ j, (T.A i j : ℂ) * (z j * u j)) (i : Fin s) :
     (1 : ℂ) + (1 : ℝ) • ∑ j, T.A i j • (z j * u j) = u i := by
   simp only [one_smul, Complex.real_smul, hu i]
 
-/-- **The AN-stability identity.** If `u i = 1 + ∑ j, A i j (z j u j)` for every `i`, then
-`‖1 + ∑ i, b i z i u i‖² = 1 + 2 ∑ i, b i Re (z i) ‖u i‖² - ∑ i j, M i j ⟪z i u i, z j u j⟫_ℝ`,
-where `M` is the algebraic-stability matrix and `ℂ` is a real inner product space. -/
+/-- *The AN-stability identity.* If $`u_i = 1 + \sum_j A_{ij} (z_j u_j)` for every $`i`, then
+$`\|1 + \sum_i b_i z_i u_i\|^2 = 1 + 2 \sum_i b_i \operatorname{Re}(z_i) \|u_i\|^2 - \sum_{i,j} M_{ij} \langle z_i u_i, z_j u_j \rangle_{\mathbb{R}}`,
+where $`M` is the algebraic-stability matrix and $`\mathbb{C}` is a real inner product space. -/
 theorem norm_one_add_sum_sq {z u : Fin s → ℂ}
     (hu : ∀ i, u i = 1 + ∑ j, (T.A i j : ℂ) * (z j * u j)) :
     ‖1 + ∑ i, (T.b i : ℂ) * z i * u i‖ ^ 2 =
@@ -160,7 +168,7 @@ theorem norm_one_add_sum_sq {z u : Fin s → ℂ}
     Complex.real_inner_mul_self_left] at h
   simp only [mul_assoc, h]
 
-/-- **Algebraic stability implies AN-stability** (Burrage and Butcher, 1979). The condition on
+/-- *Algebraic stability implies AN-stability* (Burrage and Butcher, 1979). The condition on
 equal nodes is not used. -/
 theorem isANStable_of_isAlgebraicallyStable (hT : T.IsAlgebraicallyStable) : T.IsANStable := by
   intro z hz _ hdet
@@ -175,8 +183,8 @@ theorem isANStable_of_isAlgebraicallyStable (hT : T.IsAlgebraicallyStable) : T.I
 
 /-! ### The converse -/
 
-/-- Along `z = ε ζ` with `ε → 0`, the matrix `1 - A Z` is eventually invertible and the vector
-`(1 - A Z)⁻¹ 𝟙` tends to `𝟙`. -/
+/-- Along $`z = \varepsilon \zeta` with $`\varepsilon \to 0`, the matrix {forward_lean}`1 - A Z` is
+eventually invertible and the vector $`(1 - A Z)^{-1} 𝟙` tends to $`𝟙`. -/
 private theorem tendsto_one_sub_mul_diagonal_inv_mulVec (ζ : Fin s → ℂ) :
     (∀ᶠ ε : ℝ in 𝓝 0, (1 - T.A.map ((↑) : ℝ → ℂ) * diagonal fun i ↦ (ε : ℂ) * ζ i).det ≠ 0) ∧
       Tendsto (fun ε : ℝ ↦ (1 - T.A.map ((↑) : ℝ → ℂ) * diagonal fun i ↦ (ε : ℂ) * ζ i)⁻¹ *ᵥ
@@ -195,9 +203,11 @@ private theorem tendsto_one_sub_mul_diagonal_inv_mulVec (ζ : Fin s → ℂ) :
     (continuous_const (y := fun _ : Fin s ↦ (1 : ℂ)))).tendsto 1).comp h1
   simpa [N, Function.comp_def] using h2
 
-/-- Along `z = ε ζ` with `ε > 0` small, `‖K(ε ζ)‖ ≤ 1` and `norm_one_add_sum_sq` give
-`2 ∑ i, b i Re (ζ i) ‖u i‖² ≤ ε ∑ i j, M i j ⟪ζ i u i, ζ j u j⟫_ℝ` for
-`u = (1 - ε A diag ζ)⁻¹ 𝟙`. -/
+/-- Along $`z = \varepsilon \zeta` with $`\varepsilon > 0` small, $`\|K(\varepsilon \zeta)\| \le 1`
+and {name}`norm_one_add_sum_sq` give
+$`2 \sum_i b_i \operatorname{Re}(\zeta_i) \|u_i\|^2 \le \varepsilon \sum_{i,j} M_{ij} \langle \zeta_i u_i, \zeta_j u_j \rangle_{\mathbb{R}}`
+for $`u = (1 - \varepsilon A \operatorname{diag} \zeta)^{-1} 𝟙`.
+-/
 private theorem eventually_two_mul_sum_le_mul_sum {ζ : Fin s → ℂ}
     (hT : ∀ᶠ ε : ℝ in 𝓝[>] 0, ‖T.anStabilityFunction fun i ↦ (ε : ℂ) * ζ i‖ ≤ 1)
     {u : ℝ → Fin s → ℂ}
@@ -228,8 +238,8 @@ private theorem eventually_two_mul_sum_le_mul_sum {ζ : Fin s → ℂ}
   rw [hP, hQ] at hsq
   nlinarith
 
-/-- Along `z = ε ζ` with `ε → 0⁺`, the inequality of `eventually_two_mul_sum_le_mul_sum` passes to
-the limit `u → 𝟙`. -/
+/-- Along $`z = \varepsilon \zeta` with $`\varepsilon \to 0^+`, the inequality of
+{name}`eventually_two_mul_sum_le_mul_sum` passes to the limit $`u \to 𝟙`. -/
 private theorem sum_mul_re_nonpos_and {ζ : Fin s → ℂ}
     (hT : ∀ᶠ ε : ℝ in 𝓝[>] 0, ‖T.anStabilityFunction fun i ↦ (ε : ℂ) * ζ i‖ ≤ 1) :
     ∑ i, T.b i * (ζ i).re ≤ 0 ∧
@@ -261,10 +271,10 @@ private theorem sum_mul_re_nonpos_and {ζ : Fin s → ℂ}
     simp only [h0, mul_zero, zero_mul, Finset.sum_const_zero] at hε
     exact nonneg_of_mul_nonneg_right hε (Set.mem_Ioi.mp hpos)
 
-/-- **A tableau whose AN-stability function is bounded by `1` near `0` is algebraically stable.**
-If `‖K(ε ζ)‖ ≤ 1` for all small `ε > 0` whenever every `ζ i` has nonpositive real part, then the
-tableau is algebraically stable (Burrage and Butcher, 1979). No condition on the nodes is
-needed. -/
+/-- *A tableau whose AN-stability function is bounded by $`1` near $`0` is algebraically stable.* If
+$`\|K(\varepsilon \zeta)\| \le 1` for all small $`\varepsilon > 0` whenever every $`\zeta i` has
+nonpositive real part, then the tableau is algebraically stable (Burrage and Butcher, 1979). No
+condition on the nodes is needed. -/
 theorem isAlgebraicallyStable_of_eventually_anStabilityFunction_le
     (hT : ∀ ζ : Fin s → ℂ, (∀ i, (ζ i).re ≤ 0) →
       ∀ᶠ ε : ℝ in 𝓝[>] 0, ‖T.anStabilityFunction fun i ↦ (ε : ℂ) * ζ i‖ ≤ 1) :
@@ -289,7 +299,7 @@ theorem isAlgebraicallyStable_of_eventually_anStabilityFunction_le
       simp [Complex.inner]
       ring
 
-/-- **AN-stability implies algebraic stability for pairwise distinct nodes** (Burrage and
+/-- *AN-stability implies algebraic stability for pairwise distinct nodes* (Burrage and
 Butcher, 1979). -/
 theorem isAlgebraicallyStable_of_isANStable (hc : Function.Injective T.c) (hT : T.IsANStable) :
     T.IsAlgebraicallyStable :=
@@ -309,16 +319,16 @@ theorem isANStable_iff_isAlgebraicallyStable (hc : Function.Injective T.c) :
 /-! ### BN-stability -/
 
 variable (T) in
-/-- A tableau is **BN-stable** when, on `ℂ` viewed as a real inner product space, two steps of
-size `h ≥ 0` for a field `f` that is dissipative at every time differ by at most the difference
-of their starting values (Burrage and Butcher, 1979). -/
+/-- A tableau is *BN-stable* when, on $`\mathbb{C}` viewed as a real inner product space, two steps
+of size $`h \ge 0` for a field $`f` that is dissipative at every time differ by at most the
+difference of their starting values (Burrage and Butcher, 1979). -/
 def IsBNStable : Prop :=
   ∀ f : ℝ → ℂ → ℂ, (∀ r u v, ⟪f r u - f r v, u - v⟫_ℝ ≤ 0) →
     ∀ (t h : ℝ) (y y' : ℂ) (k k' : Fin s → ℂ), 0 ≤ h → T.IsStage f t y h k →
       T.IsStage f t y' h k' →
         ‖(y + h • ∑ i, T.b i • k i) - (y' + h • ∑ i, T.b i • k' i)‖ ≤ ‖y - y'‖
 
-/-- Unfolding `IsBNStable`. -/
+/-- Unfolding {name}`IsBNStable`. -/
 theorem isBNStable_iff : T.IsBNStable ↔
     ∀ f : ℝ → ℂ → ℂ, (∀ r u v, ⟪f r u - f r v, u - v⟫_ℝ ≤ 0) →
       ∀ (t h : ℝ) (y y' : ℂ) (k k' : Fin s → ℂ), 0 ≤ h → T.IsStage f t y h k →
@@ -326,13 +336,13 @@ theorem isBNStable_iff : T.IsBNStable ↔
           ‖(y + h • ∑ i, T.b i • k i) - (y' + h • ∑ i, T.b i • k' i)‖ ≤ ‖y - y'‖ :=
   Iff.rfl
 
-/-- **Algebraic stability implies BN-stability**: the case `F = ℂ` of
-`norm_sub_le_of_isAlgebraicallyStable`. -/
+/-- *Algebraic stability implies BN-stability*: the case $`F = \mathbb{C}` of
+{name}`norm_sub_le_of_isAlgebraicallyStable`. -/
 theorem isBNStable_of_isAlgebraicallyStable (hT : T.IsAlgebraicallyStable) : T.IsBNStable :=
   fun _ hf _ _ _ _ _ _ hh hk hk' ↦
     norm_sub_le_of_isAlgebraicallyStable hT (fun _ ↦ hf _ _ _) hh hk hk'
 
-/-- **BN-stability implies AN-stability** (Dekker, 1982, Theorem 2.1). -/
+/-- *BN-stability implies AN-stability* (Dekker, 1982, Theorem 2.1). -/
 theorem isANStable_of_isBNStable (hT : T.IsBNStable) : T.IsANStable := by
   classical
   intro z hz hzc hdet

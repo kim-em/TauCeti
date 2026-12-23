@@ -9,50 +9,62 @@ public import Mathlib.Analysis.InnerProductSpace.PiL2
 public import Mathlib.Analysis.Normed.Lp.MeasurableSpace
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Piecewise
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-horizon optimal control problems
 
-A `TauCeti.ControlProblem n m` is a set `U` of control values in `ℝᵐ`, dynamics
-`f : ℝⁿ → ℝᵐ → ℝⁿ`, a running cost `L : ℝⁿ → ℝᵐ → ℝ`, a terminal cost `g : ℝⁿ → ℝ` and a terminal
-time `T`, where `ℝⁿ` is `EuclideanSpace ℝ (Fin n)`. A control is a measurable function
-`α : ℝ → ℝᵐ` with values in `U`. Its trajectory from the initial time `t` and the initial state `x`
-is a solution in Carathéodory's sense: a curve `y`, continuous on `[t, T]`, with
-`y s = x + ∫ r in t..s, f (y r) (α r)` for every `s ∈ [t, T]`. Nothing is asked of `y` outside
-`[t, T]`. An admissible pair also asks that `s ↦ f (y s) (α s)` and `s ↦ L (y s) (α s)` be
-integrable on `[t, T]`, since Mathlib's integral of a function that is not integrable is `0`. The
-cost of a pair is `∫ s in t..T, L (y s) (α s) + g (y T)`.
+A {forward_lean}`TauCeti.ControlProblem n m` is a set
+{forward (full := TauCeti.ControlProblem.U)}`U` of control values in $`\mathbb{R}^m`, dynamics
+$`f : \mathbb{R}^n \to \mathbb{R}^m \to \mathbb{R}^n`, a running cost
+$`L : \mathbb{R}^n \to \mathbb{R}^m \to \mathbb{R}`, a terminal cost
+$`g : \mathbb{R}^n \to \mathbb{R}` and a terminal time
+{forward (full := TauCeti.ControlProblem.T)}`T`, where $`\mathbb{R}^n` is
+{forward_lean}`EuclideanSpace ℝ (Fin n)`. A control is a measurable function
+$`\alpha : \mathbb{R} \to \mathbb{R}^m` with values in
+{forward (full := TauCeti.ControlProblem.U)}`U`. Its trajectory from the initial time $`t` and the
+initial state $`x` is a solution in Carathéodory's sense: a curve $`y`, continuous on $`[t, T]`,
+with $`y(s) = x + \int_t^s f(y(r), \alpha(r))\,dr` for every $`s \in [t, T]`. Nothing is asked of
+$`y` outside $`[t, T]`. An admissible pair also asks that $`s \mapsto f(y(s), \alpha(s))` and
+$`s \mapsto L(y(s), \alpha(s))` be integrable on $`[t, T]`, since Mathlib's integral of a function
+that is not integrable is $`0`. The cost of a pair is $`\int_t^T L(y(s), \alpha(s))\,ds + g(y(T))`.
 
 ## Main definitions
 
-* `TauCeti.ControlProblem`: a finite-horizon optimal control problem.
-* `TauCeti.ControlProblem.IsAdmissiblePair`: a control together with its trajectory.
-* `TauCeti.ControlProblem.cost` and `TauCeti.ControlProblem.costs`: the cost of a pair, and the set
-  of costs of the admissible pairs from `(t, x)`.
+* {forward}`TauCeti.ControlProblem`: a finite-horizon optimal control problem.
+* {forward}`TauCeti.ControlProblem.IsAdmissiblePair`: a control together with its trajectory.
+* {forward}`TauCeti.ControlProblem.cost` and {forward}`TauCeti.ControlProblem.costs`: the cost of a
+  pair, and the set of costs of the admissible pairs from $`(t, x)`.
 
 ## Main results
 
-* `TauCeti.ControlProblem.IsAdmissiblePair.apply_initial`: a trajectory starts at its initial
-  state, and `TauCeti.ControlProblem.IsAdmissiblePair.cost_terminal`: from the terminal time every
-  admissible pair costs `g x`.
-* `TauCeti.ControlProblem.IsAdmissiblePair.restrict`: an admissible pair from `(t, x)` is
-  admissible from `(τ, y τ)` for every `τ ≥ t`, and
-  `TauCeti.ControlProblem.IsAdmissiblePair.cost_eq_integral_add_cost` splits its cost at `τ`.
-* `TauCeti.ControlProblem.IsAdmissiblePair.piecewise`: following an admissible pair `(α, y)` from
-  `(t, x)` before `τ` and an admissible pair `(β, z)` from `(τ, y τ)` from `τ` on gives an
-  admissible pair from `(t, x)`; `TauCeti.ControlProblem.IsAdmissiblePair.cost_piecewise` computes
-  its cost.
+* {forward}`TauCeti.ControlProblem.IsAdmissiblePair.apply_initial`: a trajectory starts at its
+  initial state, and {forward}`TauCeti.ControlProblem.IsAdmissiblePair.cost_terminal`: from the
+  terminal time every admissible pair costs
+  {forward_lean (ns := TauCeti.ControlProblem.IsAdmissiblePair)}`g x`.
+* {forward}`TauCeti.ControlProblem.IsAdmissiblePair.restrict`: an admissible pair from $`(t, x)` is
+  admissible from $`(\tau, y \tau)` for every $`\tau \ge t`, and
+  {forward}`TauCeti.ControlProblem.IsAdmissiblePair.cost_eq_integral_add_cost` splits its cost at
+  $`\tau`.
+* {forward}`TauCeti.ControlProblem.IsAdmissiblePair.piecewise`: following an admissible pair
+  $`(\alpha, y)` from $`(t, x)` before $`\tau` and an admissible pair $`(\beta, z)` from
+  $`(\tau, y \tau)` from $`\tau` on gives an admissible pair from $`(t, x)`;
+  {forward}`TauCeti.ControlProblem.IsAdmissiblePair.cost_piecewise` computes its cost.
 
 ## Provenance
 
 Adapted to the terminal-value convention from PDEAtlas (https://github.com/lean-dojo/PDEAtlas),
-commit `69b65dd`, `PDE/Hyperbolic/HamiltonJacobi/Control/{Response,Restart}.lean`,
-Apache-2.0.
+commit [69b65dd][PDEAtlas-69b65dd], the files Response.lean and Restart.lean of
+PDE/Hyperbolic/HamiltonJacobi/Control, Apache-2.0.
 
 ## References
 
-* D. Liberzon, *Calculus of Variations and Optimal Control Theory: A Concise Introduction*,
+* D. Liberzon, _Calculus of Variations and Optimal Control Theory: A Concise Introduction_,
   Princeton University Press, 2012, §3.3.1 and §5.1.
+
+[PDEAtlas-69b65dd]: https://github.com/lean-dojo/PDEAtlas/tree/69b65dd04186182aa355898ce14a82f2ba3a8834
 -/
 
 public section
@@ -61,12 +73,16 @@ open MeasureTheory Set
 
 namespace TauCeti
 
-/-- A finite-horizon optimal control problem: a set `U` of control values in `ℝᵐ`, dynamics
-`f : ℝⁿ → ℝᵐ → ℝⁿ`, a running cost `L`, a terminal cost `g` and a terminal time `T`. -/
+/-- A finite-horizon optimal control problem: a set {forward (full := TauCeti.ControlProblem.U)}`U`
+of control values in $`\mathbb{R}^m`, dynamics
+$`f : \mathbb{R}^n \to \mathbb{R}^m \to \mathbb{R}^n`, a running cost
+{forward (full := TauCeti.ControlProblem.L)}`L`, a terminal cost
+{forward (full := TauCeti.ControlProblem.g)}`g` and a terminal time
+{forward (full := TauCeti.ControlProblem.T)}`T`. -/
 structure ControlProblem (n m : ℕ) where
   /-- The set of control values. -/
   U : Set (EuclideanSpace ℝ (Fin m))
-  /-- The dynamics `y' = f(y, u)`. -/
+  /-- The dynamics $`y' = f(y, u)`. -/
   f : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m) → EuclideanSpace ℝ (Fin n)
   /-- The running cost. -/
   L : EuclideanSpace ℝ (Fin n) → EuclideanSpace ℝ (Fin m) → ℝ
@@ -79,10 +95,11 @@ namespace ControlProblem
 
 variable {n m : ℕ} (P : ControlProblem n m)
 
-/-- An admissible pair from the initial time `t` and the initial state `x`: a measurable control
-`α` with values in `U` and a trajectory `y`, continuous on `[t, T]`, along which the velocity
-`f(y, α)` and the running cost `L(y, α)` are integrable on `[t, T]`, and which satisfies
-`y s = x + ∫ r in t..s, f (y r) (α r)` for every `s ∈ [t, T]`. -/
+/-- An admissible pair from the initial time {lean}`t` and the initial state {lean}`x`: a measurable
+control {lean}`α` with values in {name}`U` and a trajectory {lean}`y`, continuous on $`[t, T]`,
+along which the velocity $`f(y, \alpha)` and the running cost $`L(y, \alpha)` are integrable on
+$`[t, T]`, and which satisfies $`y(s) = x + \int_t^s f(y(r), \alpha(r))\,dr` for every
+$`s \in [t, T]`. -/
 structure IsAdmissiblePair (t : ℝ) (x : EuclideanSpace ℝ (Fin n))
     (α : ℝ → EuclideanSpace ℝ (Fin m)) (y : ℝ → EuclideanSpace ℝ (Fin n)) : Prop where
   measurable : Measurable α
@@ -92,13 +109,13 @@ structure IsAdmissiblePair (t : ℝ) (x : EuclideanSpace ℝ (Fin n))
   integrableOn_L : IntegrableOn (fun s ↦ P.L (y s) (α s)) (Icc t P.T)
   eq_integral : ∀ s ∈ Icc t P.T, y s = x + ∫ r in t..s, P.f (y r) (α r)
 
-/-- The cost of a control `α` and a trajectory `y` from the initial time `t`:
-`∫ s in t..T, L (y s) (α s) + g (y T)`. -/
+/-- The cost of a control {lean}`α` and a trajectory {lean}`y` from the initial time {lean}`t`:
+$`\int_t^T L(y(s), \alpha(s))\,ds + g(y(T))`. -/
 noncomputable def cost (t : ℝ) (α : ℝ → EuclideanSpace ℝ (Fin m))
     (y : ℝ → EuclideanSpace ℝ (Fin n)) : ℝ :=
   (∫ s in t..P.T, P.L (y s) (α s)) + P.g (y P.T)
 
-/-- The set of costs of the admissible pairs from `(t, x)`. -/
+/-- The set of costs of the admissible pairs from $`(t, x)`. -/
 def costs (t : ℝ) (x : EuclideanSpace ℝ (Fin n)) : Set ℝ :=
   {c | ∃ α y, P.IsAdmissiblePair t x α y ∧ P.cost t α y = c}
 
@@ -126,21 +143,22 @@ theorem cost_mem_costs (h : P.IsAdmissiblePair t x α y) : P.cost t α y ∈ P.c
 theorem apply_initial (h : P.IsAdmissiblePair t x α y) (ht : t ≤ P.T) : y t = x := by
   simpa using h.eq_integral t ⟨le_rfl, ht⟩
 
-/-- From the terminal time, every admissible pair from `x` costs `g x`. -/
+/-- From the terminal time, every admissible pair from {lean}`x` costs {forward_lean}`g x`. -/
 theorem cost_terminal (h : P.IsAdmissiblePair P.T x α y) : P.cost P.T α y = P.g x := by
   rw [cost_self, h.apply_initial le_rfl]
 
-/-- The velocity along an admissible pair is integrable on subintervals of `[t, T]`. -/
+/-- The velocity along an admissible pair is integrable on subintervals of $`[t, T]`. -/
 theorem intervalIntegrable_f (h : P.IsAdmissiblePair t x α y) {a b : ℝ} (ha : a ∈ Icc t P.T)
     (hb : b ∈ Icc t P.T) : IntervalIntegrable (fun s ↦ P.f (y s) (α s)) volume a b :=
   (h.integrableOn_f.mono_set (uIcc_subset_Icc ha hb)).intervalIntegrable
 
-/-- The running cost along an admissible pair is integrable on subintervals of `[t, T]`. -/
+/-- The running cost along an admissible pair is integrable on subintervals of $`[t, T]`. -/
 theorem intervalIntegrable_L (h : P.IsAdmissiblePair t x α y) {a b : ℝ} (ha : a ∈ Icc t P.T)
     (hb : b ∈ Icc t P.T) : IntervalIntegrable (fun s ↦ P.L (y s) (α s)) volume a b :=
   (h.integrableOn_L.mono_set (uIcc_subset_Icc ha hb)).intervalIntegrable
 
-/-- An admissible pair from `(t, x)` is admissible from `(τ, y τ)` for every `τ ≥ t`. -/
+/-- An admissible pair from $`(t, x)` is admissible from {lean}`(τ, y τ)` for every $`\tau \ge t`.
+-/
 theorem restrict (h : P.IsAdmissiblePair t x α y) (htτ : t ≤ τ) :
     P.IsAdmissiblePair τ (y τ) α y where
   measurable := h.measurable
@@ -155,8 +173,8 @@ theorem restrict (h : P.IsAdmissiblePair t x α y) (htτ : t ≤ τ) :
       intervalIntegral.integral_add_adjacent_intervals
         (h.intervalIntegrable_f ⟨le_rfl, hτ.1.trans hτ.2⟩ hτ) (h.intervalIntegrable_f hτ hs')]
 
-/-- The cost of an admissible pair from `t` is its running cost on `[t, τ]` plus its cost from
-`τ`. -/
+/-- The cost of an admissible pair from {lean}`t` is its running cost on $`[t, \tau]` plus its cost
+from {lean}`τ`. -/
 theorem cost_eq_integral_add_cost (h : P.IsAdmissiblePair t x α y) (htτ : t ≤ τ)
     (hτ : τ ≤ P.T) :
     P.cost t α y = (∫ s in t..τ, P.L (y s) (α s)) + P.cost τ α y := by
@@ -165,8 +183,9 @@ theorem cost_eq_integral_add_cost (h : P.IsAdmissiblePair t x α y) (htτ : t �
   rw [cost, cost, ← add_assoc, intervalIntegral.integral_add_adjacent_intervals
     (h.intervalIntegrable_L ht ⟨htτ, hτ⟩) (h.intervalIntegrable_L ⟨htτ, hτ⟩ hT)]
 
-/-- Following an admissible pair `(α, y)` from `(t, x)` before `τ ≥ t` and an admissible pair
-`(β, z)` from `(τ, y τ)` from `τ` on gives an admissible pair from `(t, x)`. -/
+/-- Following an admissible pair $`(\alpha, y)` from $`(t, x)` before $`\tau \ge t` and an
+admissible pair $`(\beta, z)` from {lean}`(τ, y τ)` from {lean}`τ` on gives an admissible pair from
+$`(t, x)`. -/
 theorem piecewise (h₁ : P.IsAdmissiblePair t x α y) (h₂ : P.IsAdmissiblePair τ (y τ) β z)
     (htτ : t ≤ τ) : P.IsAdmissiblePair t x ((Iio τ).piecewise α β) ((Iio τ).piecewise y z) := by
   have hf := integrableOn_piecewise_Iio h₁.integrableOn_f h₂.integrableOn_f
@@ -202,8 +221,9 @@ theorem piecewise (h₁ : P.IsAdmissiblePair t x α y) (h₂ : P.IsAdmissiblePai
       (hi ⟨le_rfl, htτ.trans hτ'.2⟩ hτ') (hi hτ' hs), ← heq,
       integral_piecewise_Iio_left htτ, integral_piecewise_Iio_right hτs, add_assoc]
 
-/-- The cost of the concatenation of `(α, y)` before `τ` and `(β, z)` from `τ` on is the running
-cost of `(α, y)` on `[t, τ]` plus the cost of `(β, z)` from `τ`. -/
+/-- The cost of the concatenation of $`(\alpha, y)` before {lean}`τ` and $`(\beta, z)` from
+{lean}`τ` on is the running cost of $`(\alpha, y)` on $`[t, \tau]` plus the cost of $`(\beta, z)`
+from {lean}`τ`. -/
 theorem cost_piecewise (h₁ : P.IsAdmissiblePair t x α y) (h₂ : P.IsAdmissiblePair τ (y τ) β z)
     (htτ : t ≤ τ) (hτ : τ ≤ P.T) :
     P.cost t ((Iio τ).piecewise α β) ((Iio τ).piecewise y z) =

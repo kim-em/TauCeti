@@ -12,44 +12,56 @@ public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Complex.CauchyIntegral
 import TauCeti.Analysis.Complex.RealDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kolosov's formulas
 
-Identify `ℝ²` with `ℂ` and a plane displacement field `u = (u₁, u₂)` with `u₁ + iu₂ : ℂ → ℂ`. Its
-divergence is `TauCeti.planeDiv u = ∂₁u₁ + ∂₂u₂`, and the plane Lamé operator with Lamé constants
-`λ`, `μ` is `TauCeti.planeLameOperator λ μ u = μΔu + (λ + μ)∇ div u`, with the Laplacian
-`Δu = ∂₁₁u + ∂₂₂u` and the gradient `∇ div u = ∂₁ div u + i ∂₂ div u` written through real
-derivatives.
+Identify $`\mathbb{R}^2` with $`\mathbb{C}` and a plane displacement field $`u = (u_1, u_2)` with
+$`u_1 + iu_2 : \mathbb{C} \to \mathbb{C}`. Its divergence is
+$`\operatorname{planeDiv}(u) = \partial_1 u_1 + \partial_2 u_2`, and the plane Lamé operator with
+Lamé constants $`\lambda`, $`\mu` is
+$`\operatorname{planeLameOperator}(\lambda, \mu, u) = \mu\Delta u + (\lambda + \mu)\nabla \operatorname{div} u`,
+with the Laplacian $`\Delta u = \partial_{11} u + \partial_{22} u` and the gradient
+$`\nabla \operatorname{div} u = \partial_1 \operatorname{div} u + i\, \partial_2 \operatorname{div} u`
+written through real derivatives.
 
-**Kolosov's formulas** (`TauCeti.planeLameOperator_kolosov`): for `λ + μ ≠ 0` (in elasticity
-`μ > 0` and `λ + μ > 0`), `κ = (λ + 3μ)/(λ + μ)` and holomorphic `φ`, `ψ` on an open set `Ω`, the
-displacement `2μ(u₁ + iu₂) = κφ(z) − z conj(φ′(z)) − conj(ψ(z))` solves the homogeneous plane Lamé
-system on `Ω`.
+*Kolosov's formulas* ({forward}`TauCeti.planeLameOperator_kolosov`): for $`\lambda + \mu \ne 0` (in
+elasticity $`\mu > 0` and $`\lambda + \mu > 0`), $`\kappa = (\lambda + 3\mu)/(\lambda + \mu)` and
+holomorphic $`\varphi`, $`\psi` on an open set $`\Omega`, the displacement
+$`2\mu(u_1 + iu_2) = \kappa\varphi(z) - z\,\overline{\varphi'(z)} - \overline{\psi(z)}` solves the
+homogeneous plane Lamé system on $`\Omega`.
 
 The proof goes through the Wirtinger form of the operator
-(`TauCeti.planeLameOperator_eq_of_fderiv_eq`): if near `z` the real derivative of `u` is
-`v ↦ A v + B conj v`, and `DA(z) v = a₁ v + a₂ conj v`, `DB(z) v = b₁ v + b₂ conj v`, then
-`Δu(z) = 2a₂ + 2b₁` and `∇ div u(z) = 2 conj a₁ + 2a₂`, since `div u = 2 Re A` near `z`. For
-Kolosov's displacement `2μA = κφ′ − conj φ′` and `2μB = −(z conj φ'' + conj ψ′)`, so
-`2μa₁ = κφ''` and `2μa₂ = 2μb₁ = −conj φ''`, and the operator is
-`−2 conj φ'' + (λ + μ)(κ − 1) conj φ'' / μ = 0`.
+({forward}`TauCeti.planeLameOperator_eq_of_fderiv_eq`): if near $`z` the real derivative of $`u` is
+$`v \mapsto A v + B \overline{v}`, and $`DA(z) v = a_1 v + a_2 \overline{v}`,
+$`DB(z) v = b_1 v + b_2 \overline{v}`, then $`\Delta u(z) = 2a_2 + 2b_1` and
+$`\nabla \operatorname{div} u(z) = 2\overline{a_1} + 2a_2`, since
+$`\operatorname{div} u = 2 \operatorname{Re} A` near $`z`. For Kolosov's displacement
+$`2\mu A = \kappa\varphi' - \overline{\varphi'}` and
+$`2\mu B = -(z\,\overline{\varphi''} + \overline{\psi'})`, so $`2\mu a_1 = \kappa\varphi''` and
+$`2\mu a_2 = 2\mu b_1 = -\overline{\varphi''}`, and the operator is
+$`-2\overline{\varphi''} + (\lambda + \mu)(\kappa - 1)\overline{\varphi''} / \mu = 0`.
 
 ## Main definitions
 
-* `TauCeti.planeDiv u`: the divergence of a plane vector field.
-* `TauCeti.planeLameOperator λ μ u`: the plane Lamé operator `μΔu + (λ + μ)∇ div u`.
+* {forward_lean}`TauCeti.planeDiv u`: the divergence of a plane vector field.
+* $`\operatorname{planeLameOperator}(\lambda, \mu, u)`: the plane Lamé operator
+  $`\mu\Delta u + (\lambda + \mu)\nabla \operatorname{div} u`.
 
-Their defining formulas are `TauCeti.planeDiv_def` and `TauCeti.planeLameOperator_def`.
+Their defining formulas are {forward}`TauCeti.planeDiv_def` and
+{forward}`TauCeti.planeLameOperator_def`.
 
 ## Main statements
 
-* `TauCeti.planeLameOperator_eq_of_fderiv_eq`: the Lamé operator in Wirtinger form.
-* `TauCeti.planeLameOperator_kolosov`: Kolosov's formulas solve the plane Lamé system.
+* {forward}`TauCeti.planeLameOperator_eq_of_fderiv_eq`: the Lamé operator in Wirtinger form.
+* {forward}`TauCeti.planeLameOperator_kolosov`: Kolosov's formulas solve the plane Lamé system.
 
 ## References
 
-* N. I. Muskhelishvili, *Some Basic Problems of the Mathematical Theory of Elasticity*,
+* N. I. Muskhelishvili, _Some Basic Problems of the Mathematical Theory of Elasticity_,
   Noordhoff, 1953, Chapter 5, §§ 32–33.
 -/
 
@@ -61,7 +73,8 @@ open Complex ComplexConjugate Filter Topology
 
 namespace TauCeti
 
-/-- The divergence `∂₁u₁ + ∂₂u₂` of a plane vector field `u = u₁ + iu₂ : ℂ → ℂ`. -/
+/-- The divergence $`\partial_1 u_1 + \partial_2 u_2` of a plane vector field
+$`u = u_1 + iu_2 : \mathbb{C} \to \mathbb{C}`. -/
 def planeDiv (u : ℂ → ℂ) (z : ℂ) : ℝ :=
   (fderiv ℝ u z 1).re + (fderiv ℝ u z I).im
 
@@ -69,8 +82,8 @@ def planeDiv (u : ℂ → ℂ) (z : ℂ) : ℝ :=
 theorem planeDiv_def (u : ℂ → ℂ) (z : ℂ) :
     planeDiv u z = (fderiv ℝ u z 1).re + (fderiv ℝ u z I).im := (rfl)
 
-/-- The plane Lamé operator `μΔu + (λ + μ)∇ div u` of `u = u₁ + iu₂ : ℂ → ℂ`, with values in
-`ℂ = ℝ²`. -/
+/-- The plane Lamé operator $`\mu\Delta u + (\lambda + \mu)\nabla \operatorname{div} u` of
+$`u = u_1 + iu_2 : \mathbb{C} \to \mathbb{C}`, with values in $`\mathbb{C} = \mathbb{R}^2`. -/
 def planeLameOperator (lam mu : ℝ) (u : ℂ → ℂ) (z : ℂ) : ℂ :=
   mu * (iteratedFDeriv ℝ 2 u z ![1, 1] + iteratedFDeriv ℝ 2 u z ![I, I]) +
     (lam + mu) * ((fderiv ℝ (planeDiv u) z 1 : ℂ) + I * (fderiv ℝ (planeDiv u) z I : ℂ))
@@ -82,11 +95,13 @@ theorem planeLameOperator_def (lam mu : ℝ) (u : ℂ → ℂ) (z : ℂ) :
         (lam + mu) * ((fderiv ℝ (planeDiv u) z 1 : ℂ) + I * (fderiv ℝ (planeDiv u) z I : ℂ)) :=
   (rfl)
 
-/-- **The plane Lamé operator in Wirtinger form.** Suppose that near `z` the real derivative of `u`
-is `v ↦ A w v + B w conj v`, where `A` and `B` are real differentiable at `z` with
-`DA(z) v = a₁ v + a₂ conj v` and `DB(z) v = b₁ v + b₂ conj v`. Then `Δu(z) = 2 a₂ + 2 b₁`,
-`∂₁ div u + i ∂₂ div u = 2 conj a₁ + 2 a₂`, and the plane Lamé operator is
-`μ (2 a₂ + 2 b₁) + (λ + μ) (2 conj a₁ + 2 a₂)`. -/
+/-- *The plane Lamé operator in Wirtinger form.* Suppose that near {lean}`z` the real derivative of
+{lean}`u` is $`v \mapsto A(w) v + B(w) \overline{v}`, where {lean}`A` and {lean}`B` are real
+differentiable at {lean}`z` with $`DA(z) v = a_1 v + a_2 \overline{v}` and
+$`DB(z) v = b_1 v + b_2 \overline{v}`. Then $`\Delta u(z) = 2 a_2 + 2 b_1`,
+$`\partial_1 \operatorname{div} u + i\, \partial_2 \operatorname{div} u = 2 \overline{a_1} + 2 a_2`,
+and the plane Lamé operator is $`\mu (2 a_2 + 2 b_1) + (\lambda + \mu) (2 \overline{a_1} + 2 a_2)`.
+-/
 theorem planeLameOperator_eq_of_fderiv_eq (lam mu : ℝ) {u A B : ℂ → ℂ} {z a₁ a₂ b₁ b₂ : ℂ}
     (hAB : ∀ᶠ w in 𝓝 z, ∀ v, fderiv ℝ u w v = A w * v + B w * conj v)
     (hA : HasFDerivAt A ((a₁ • ContinuousLinearMap.id ℝ ℂ) +
@@ -133,10 +148,12 @@ theorem planeLameOperator_eq_of_fderiv_eq (lam mu : ℝ) {u A B : ℂ → ℂ} {
   rw [planeLameOperator_def, h2, h2, hd1, hdI, hgrad, map_one, conj_I]
   linear_combination (mu : ℂ) * (a₁ - a₂ - b₁ + b₂) * I_mul_I
 
-/-- **Kolosov's formulas.** For `λ + μ ≠ 0` (in elasticity `μ > 0` and `λ + μ > 0`),
-`κ = (λ + 3μ)/(λ + μ)` and holomorphic `φ`, `ψ` on an open set `Ω ⊆ ℂ`, the displacement `u` with
-`2μ(u₁ + iu₂) = κφ(z) − z conj(φ′(z)) − conj(ψ(z))` solves the homogeneous plane Lamé system
-`μΔu + (λ + μ)∇ div u = 0` on `Ω`. For `μ = 0` the displacement is `0` with Lean's division. -/
+/-- *Kolosov's formulas.* For $`\lambda + \mu \ne 0` (in elasticity $`\mu > 0` and
+$`\lambda + \mu > 0`), $`\kappa = (\lambda + 3\mu)/(\lambda + \mu)` and holomorphic {lean}`φ`,
+{lean}`ψ` on an open set $`\Omega \subseteq \mathbb{C}`, the displacement $`u` with
+$`2\mu(u_1 + iu_2) = \kappa\varphi(z) - z\,\overline{\varphi'(z)} - \overline{\psi(z)}` solves the
+homogeneous plane Lamé system $`\mu\Delta u + (\lambda + \mu)\nabla \operatorname{div} u = 0` on
+{lean}`Ω`. For $`\mu = 0` the displacement is $`0` with Lean's division. -/
 theorem planeLameOperator_kolosov {Ω : Set ℂ} (hΩ : IsOpen Ω) {lam mu : ℝ}
     (hlam : lam + mu ≠ 0) {φ ψ : ℂ → ℂ} (hφ : DifferentiableOn ℂ φ Ω)
     (hψ : DifferentiableOn ℂ ψ Ω) {z : ℂ} (hz : z ∈ Ω) :

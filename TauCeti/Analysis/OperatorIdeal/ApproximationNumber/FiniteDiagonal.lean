@@ -7,49 +7,52 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.SingularValues
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Schmidt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation numbers of finite diagonal maps
 
-A bounded map `T : E →L[𝕜] F` is diagonal with respect to an orthonormal basis `(eᵢ)` of `E` when
-the images `T eᵢ` are pairwise orthogonal. Then `‖T x‖² = ∑ᵢ ‖⟪eᵢ, x⟫‖² ‖T eᵢ‖²`
-(`HilbertBasis.hasSum_norm_sq_inner_mul_norm_sq_apply`), and the approximation numbers of
-`T` are the norms `‖T eᵢ‖` listed in nonincreasing order, followed by zeros. No relation between
-the dimensions of `E` and `F` is needed, and the target need be neither complete nor
+A bounded $`𝕜`-linear map $`T : E \to F` is diagonal with respect to an orthonormal basis $`(e_i)`
+of $`E` when the images $`T e_i` are pairwise orthogonal. Then
+$`\|T(x)\|^2 = \sum_i \|\langle e_i, x\rangle\|^2 \, \|T(e_i)\|^2`
+({name}`HilbertBasis.hasSum_norm_sq_inner_mul_norm_sq_apply`), and the approximation numbers of $`T`
+are the norms $`\|T e_i\|` listed in nonincreasing order, followed by zeros. No relation between the
+dimensions of $`E` and $`F` is needed, and the target need be neither complete nor
 finite-dimensional.
 
 Both directions are the finite cases of the bounds for a Hilbert basis,
-`HilbertBasis.singularValue_le_of_pairwise_inner_eq_zero` and
-`HilbertBasis.le_singularValue_of_pairwise_inner_eq_zero`, which come from the min–max bounds for
-approximation numbers. If every basis vector
-outside an `n`-element index set is sent to a vector of norm at most `c`, then `T` is bounded by `c`
-on the orthogonal complement of the span of that set, so `aₙ(T) ≤ c`. If more than `n` basis
-vectors are sent to vectors of norm at least `c`, then `T` is `c`-coercive on their span, so
-`c ≤ aₙ(T)`.
+{name}`HilbertBasis.singularValue_le_of_pairwise_inner_eq_zero` and
+{name}`HilbertBasis.le_singularValue_of_pairwise_inner_eq_zero`, which come from the min–max bounds
+for approximation numbers. If every basis vector outside an $`n`-element index set is sent to a
+vector of norm at most $`c`, then $`T` is bounded by $`c` on the orthogonal complement of the span
+of that set, so $`a_n(T) \le c`. If more than $`n` basis vectors are sent to vectors of norm at
+least $`c`, then $`T` is $`c`-coercive on their span, so $`c \le a_n(T)`.
 
-The main application is the rectangular diagonal map. For orthonormal bases `(eᵢ)_{i < m}` of `E`
-and `(fⱼ)_{j < n}` of `F` and scalars `(dₖ)`, it is the map whose matrix in these bases has `dₖ` at
-position `(k, k)` for `k < min m n` and zeros elsewhere, so that `D eₖ = dₖ fₖ` for `k < min m n`
-and `D eₖ = 0` otherwise (`Matrix.toLin_of_ite_val_eq_apply`). This is the shape of the middle
-factor in the rectangular singular value factorization
-`LinearMap.exists_linearIsometryEquiv_eq_comp_toLin_comp`. Its approximation numbers are the
-magnitudes `‖dₖ‖`, `k < min m n`, arranged in nonincreasing order, and they vanish from index
-`min m n` on.
+The main application is the rectangular diagonal map. For orthonormal bases $`(e_i)_{i < m}` of $`E`
+and $`(f_j)_{j < n}` of $`F` and scalars $`(d_k)`, it is the map whose matrix in these bases has
+$`d_k` at position $`(k, k)` for $`k < \min(m, n)` and zeros elsewhere, so that $`D e_k = d_k f_k`
+for $`k < \min(m, n)` and $`D e_k = 0` otherwise ({name}`Matrix.toLin_of_ite_val_eq_apply`). This is
+the shape of the middle factor in the rectangular singular value factorization
+{name}`LinearMap.exists_linearIsometryEquiv_eq_comp_toLin_comp`. Its approximation numbers are the
+magnitudes $`\|d_k\|`, $`k < \min(m, n)`, arranged in nonincreasing order, and they vanish from
+index $`\min(m, n)` on.
 
 ## Main declarations
 
-* `ContinuousLinearMap.singularValue_le_of_pairwise_inner_eq_zero` and
-  `ContinuousLinearMap.le_singularValue_of_pairwise_inner_eq_zero`: the upper and lower bounds
-  for a map with pairwise orthogonal basis images.
-* `ContinuousLinearMap.singularValue_eq_of_pairwise_inner_eq_zero`: the approximation numbers are
-  the sorted norms `‖T eᵢ‖`.
-* `Matrix.singularValue_toLin_of_ite_val_eq`,
-  `Matrix.singularValue_toLin_of_ite_val_eq_eq_zero_of_le`: the approximation numbers of a
+* {forward}`ContinuousLinearMap.singularValue_le_of_pairwise_inner_eq_zero` and
+  {forward}`ContinuousLinearMap.le_singularValue_of_pairwise_inner_eq_zero`: the upper and lower
+  bounds for a map with pairwise orthogonal basis images.
+* {forward}`ContinuousLinearMap.singularValue_eq_of_pairwise_inner_eq_zero`: the approximation
+  numbers are the sorted norms $`\|T e_i\|`.
+* {forward}`Matrix.singularValue_toLin_of_ite_val_eq`,
+  {forward}`Matrix.singularValue_toLin_of_ite_val_eq_eq_zero_of_le`: the approximation numbers of a
   rectangular diagonal map.
 
 ## References
 
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge Studies in Advanced Mathematics 13,
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge Studies in Advanced Mathematics 13,
   Cambridge University Press (1987), Chapter 2.
 -/
 
@@ -65,9 +68,9 @@ namespace ContinuousLinearMap
 
 variable {T : E →L[𝕜] F} {e : OrthonormalBasis ι 𝕜 E}
 
-/-- **Upper bound for a diagonal map.** Let `T` send an orthonormal basis `(eᵢ)` to pairwise
-orthogonal vectors. If `‖T eᵢ‖ ≤ c` for every index outside a set of at most `n` indices, then
-`aₙ(T) ≤ c`. -/
+/-- *Upper bound for a diagonal map.* Let {lean}`T` send an orthonormal basis $`(e_i)` to pairwise
+orthogonal vectors. If $`\|T e_i\| \le c` for every index outside a set of at most {lean}`n`
+indices, then $`a_n(T) \le c`. -/
 theorem singularValue_le_of_pairwise_inner_eq_zero
     (hT : Pairwise fun i j ↦ ⟪T (e i), T (e j)⟫_𝕜 = 0) {n : ℕ} {s : Finset ι}
     (hs : s.card ≤ n) {c : ℝ≥0} (hc : ∀ i ∉ s, ‖T (e i)‖ ≤ c) : T.singularValue n ≤ c := by
@@ -76,9 +79,9 @@ theorem singularValue_le_of_pairwise_inner_eq_zero
   exact e.toHilbertBasis.singularValue_le_of_pairwise_inner_eq_zero (by simpa using hT) hs
     (by simpa using hc)
 
-/-- **Lower bound for a diagonal map.** Let `T` send an orthonormal basis `(eᵢ)` to pairwise
-orthogonal vectors. If `c ≤ ‖T eᵢ‖` for every index in a set of more than `n` indices, then
-`c ≤ aₙ(T)`. -/
+/-- *Lower bound for a diagonal map.* Let {lean}`T` send an orthonormal basis $`(e_i)` to pairwise
+orthogonal vectors. If $`c \le \|T e_i\|` for every index in a set of more than {lean}`n` indices,
+then $`c \le a_n(T)`. -/
 theorem le_singularValue_of_pairwise_inner_eq_zero
     (hT : Pairwise fun i j ↦ ⟪T (e i), T (e j)⟫_𝕜 = 0) {n : ℕ} {s : Finset ι}
     (hs : n < s.card) {c : ℝ} (hc : ∀ i ∈ s, c ≤ ‖T (e i)‖) : c ≤ T.singularValue n := by
@@ -87,11 +90,11 @@ theorem le_singularValue_of_pairwise_inner_eq_zero
   exact e.toHilbertBasis.le_singularValue_of_pairwise_inner_eq_zero (by simpa using hT) hs
     (by simpa using hc)
 
-/-- **Approximation numbers of a diagonal map.** Let `T` send an orthonormal basis `(eᵢ)` to
-pairwise orthogonal vectors, and let `π` list `p` indices so that the norms `‖T e_{π k}‖` are
-nonincreasing and `T eᵢ = 0` at every unlisted index. Then `aₖ(T) = ‖T e_{π k}‖` for `k < p`.
-From index `p` on the approximation numbers vanish: this is
-`ContinuousLinearMap.singularValue_le_of_pairwise_inner_eq_zero` with `c = 0`. -/
+/-- *Approximation numbers of a diagonal map.* Let {lean}`T` send an orthonormal basis $`(e_i)` to
+pairwise orthogonal vectors, and let {lean}`π` list {lean}`p` indices so that the norms
+$`\|T e_{\pi k}\|` are nonincreasing and $`T e_i = 0` at every unlisted index. Then
+$`a_k(T) = \|T e_{\pi k}\|` for $`k < p`. From index {lean}`p` on the approximation numbers vanish:
+this is {name}`ContinuousLinearMap.singularValue_le_of_pairwise_inner_eq_zero` with $`c = 0`. -/
 theorem singularValue_eq_of_pairwise_inner_eq_zero
     (hT : Pairwise fun i j ↦ ⟪T (e i), T (e j)⟫_𝕜 = 0) {p : ℕ} (π : Fin p ↪ ι)
     (hπ : Antitone fun k ↦ ‖T (e (π k))‖) (h0 : ∀ i, i ∉ Set.range π → T (e i) = 0)
@@ -126,10 +129,11 @@ private theorem pairwise_inner_toLin_of_ite_val_eq (e : OrthonormalBasis (Fin m)
       (by simpa using congrArg Fin.val h))), mul_zero, mul_zero]
   all_goals simp
 
-/-- **Approximation numbers of a rectangular diagonal map.** Let `D : E → F` have the matrix with
-`dₖ` at position `(k, k)` for `k < min m n` and zeros elsewhere in orthonormal bases of the
-`m`-dimensional space `E` and the `n`-dimensional space `F`. If `σ` lists the indices below
-`min m n` so that the magnitudes `‖d (σ k)‖` are nonincreasing, then `aₖ(D) = ‖d (σ k)‖`. -/
+/-- *Approximation numbers of a rectangular diagonal map.* Let $`D : E \to F` have the matrix with
+$`d_k` at position $`(k, k)` for {lean}`k < min m n` and zeros elsewhere in orthonormal bases of the
+{lean}`m`-dimensional space {lean}`E` and the {lean}`n`-dimensional space {lean}`F`. If {lean}`σ`
+lists the indices below {lean}`min m n` so that the magnitudes {lean}`‖d (σ k)‖` are nonincreasing,
+then $`a_k(D) = \|d (\sigma k)\|`. -/
 theorem singularValue_toLin_of_ite_val_eq [FiniteDimensional 𝕜 E]
     (e : OrthonormalBasis (Fin m) 𝕜 E) (f : OrthonormalBasis (Fin n) 𝕜 F) (d : ℕ → 𝕜)
     (σ : Fin (min m n) ≃ Fin (min m n)) (hσ : Antitone fun k ↦ ‖d (σ k)‖) (k : Fin (min m n)) :
@@ -152,8 +156,8 @@ theorem singularValue_toLin_of_ite_val_eq [FiniteDimensional 𝕜 E]
     (pairwise_inner_toLin_of_ite_val_eq e f d) π (by simpa only [hnorm] using hσ) h0 k]
   exact NNReal.coe_injective (by simpa using hnorm k)
 
-/-- **Vanishing tail of a rectangular diagonal map.** The approximation numbers of the rectangular
-diagonal map vanish from index `min m n` on. -/
+/-- *Vanishing tail of a rectangular diagonal map.* The approximation numbers of the rectangular
+diagonal map vanish from index {lean}`min m n` on. -/
 theorem singularValue_toLin_of_ite_val_eq_eq_zero_of_le [FiniteDimensional 𝕜 E]
     (e : OrthonormalBasis (Fin m) 𝕜 E) (f : OrthonormalBasis (Fin n) 𝕜 F) (d : ℕ → 𝕜) {k : ℕ}
     (hk : min m n ≤ k) :

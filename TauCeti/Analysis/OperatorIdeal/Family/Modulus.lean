@@ -8,42 +8,51 @@ module
 public import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Basic
 public import TauCeti.Analysis.InnerProductSpace.Modulus
 public import TauCeti.Analysis.OperatorIdeal.Family.Carrier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operator-ideal gauges of moduli, adjoints, and Jordan–Cartesian parts
 
-Every operator-ideal family whose sources and targets lie in one universe assigns the same gauge
-to a bounded operator `A : E →L[𝕜] F`, to its modulus `|A| = √(A† A) : E →L[𝕜] E`, and to its
-adjoint `A† : F →L[𝕜] E`, without assuming Ky Fan dominance. It also bounds the gauges of the
-positive and negative parts of any endomorphism `A : E →L[𝕜] E` (for any real algebra structure
-compatible with the `𝕜`-action) and, over `ℂ`, of its real and imaginary parts by `Φ(A)`.
+Every operator-ideal family whose sources and targets lie in one universe assigns the same gauge to
+a bounded operator $`A`, a continuous $`\mathbb{k}`-linear map from $`E` to $`F`, to its modulus
+$`|A| = \sqrt{A^\dagger A}`, a continuous $`\mathbb{k}`-linear map from $`E` to $`E`, and to its
+adjoint $`A^\dagger`, a continuous
+$`\mathbb{k}`-linear map from $`F` to $`E`, without assuming Ky Fan dominance. It also bounds the
+gauges of the positive and negative parts of any endomorphism $`A`, a continuous
+$`\mathbb{k}`-linear map from $`E` to $`E` (for any real algebra structure compatible with the
+$`\mathbb{k}`-action) and, over $`\mathbb{C}`, of its real and imaginary parts by $`\Phi(A)`.
 Consequently, every operator ideal in one universe is closed under moduli, adjoints, Cartesian
 parts, and positive and negative parts, so linear functionals defined on the positive cone of an
 operator ideal extend across self-adjoint and Cartesian decompositions.
 
 ## Main declarations
 
-* `TauCeti.OperatorIdealFamily.gauge_modulus`, `TauCeti.OperatorIdealFamily.gauge_adjoint`,
-  `TauCeti.OperatorIdealFamily.gauge_star`: `Φ(|A|) = Φ(A)`, `Φ(A†) = Φ(A)`, and `Φ(star A) = Φ(A)`.
-* `TauCeti.OperatorIdealFamily.modulus_mem_finiteSubmodule_iff`,
-  `TauCeti.OperatorIdealFamily.adjoint_mem_finiteSubmodule_iff`,
-  `TauCeti.OperatorIdealFamily.star_mem_finiteSubmodule_iff`: ideal invariance under moduli,
-  adjoints, and `star`.
-* `TauCeti.OperatorIdealFamily.gauge_posPart_le`, `TauCeti.OperatorIdealFamily.gauge_negPart_le`,
-  `TauCeti.OperatorIdealFamily.posPart_mem_finiteSubmodule`,
-  `TauCeti.OperatorIdealFamily.negPart_mem_finiteSubmodule`,
-  `TauCeti.OperatorIdealFamily.mem_finiteSubmodule_iff_posPart_and_negPart`: gauge bounds and ideal
-  closure under positive and negative parts.
-* `TauCeti.OperatorIdealFamily.gauge_realPart_le`,
-  `TauCeti.OperatorIdealFamily.gauge_imaginaryPart_le`,
-  `TauCeti.OperatorIdealFamily.realPart_mem_finiteSubmodule`,
-  `TauCeti.OperatorIdealFamily.imaginaryPart_mem_finiteSubmodule`,
-  `TauCeti.OperatorIdealFamily.mem_finiteSubmodule_iff_realPart_and_imaginaryPart`: gauge bounds and
-  ideal closure under real and imaginary parts over `ℂ`.
+* {forward}`TauCeti.OperatorIdealFamily.gauge_modulus`,
+  {forward}`TauCeti.OperatorIdealFamily.gauge_adjoint`,
+  {forward}`TauCeti.OperatorIdealFamily.gauge_star`: $`\Phi(|A|) = \Phi(A)`,
+  $`\Phi(A^\dagger) = \Phi(A)`, and $`\Phi(\operatorname{star}(A)) = \Phi(A)`.
+* {forward}`TauCeti.OperatorIdealFamily.modulus_mem_finiteSubmodule_iff`,
+  {forward}`TauCeti.OperatorIdealFamily.adjoint_mem_finiteSubmodule_iff`,
+  {forward}`TauCeti.OperatorIdealFamily.star_mem_finiteSubmodule_iff`: ideal invariance under
+  moduli, adjoints, and {name}`star`.
+* {forward}`TauCeti.OperatorIdealFamily.gauge_posPart_le`,
+  {forward}`TauCeti.OperatorIdealFamily.gauge_negPart_le`,
+  {forward}`TauCeti.OperatorIdealFamily.posPart_mem_finiteSubmodule`,
+  {forward}`TauCeti.OperatorIdealFamily.negPart_mem_finiteSubmodule`,
+  {forward}`TauCeti.OperatorIdealFamily.mem_finiteSubmodule_iff_posPart_and_negPart`: gauge bounds
+  and ideal closure under positive and negative parts.
+* {forward}`TauCeti.OperatorIdealFamily.gauge_realPart_le`,
+  {forward}`TauCeti.OperatorIdealFamily.gauge_imaginaryPart_le`,
+  {forward}`TauCeti.OperatorIdealFamily.realPart_mem_finiteSubmodule`,
+  {forward}`TauCeti.OperatorIdealFamily.imaginaryPart_mem_finiteSubmodule`,
+  {forward}`TauCeti.OperatorIdealFamily.mem_finiteSubmodule_iff_realPart_and_imaginaryPart`: gauge
+  bounds and ideal closure under real and imaginary parts over $`\mathbb{C}`.
 
 ## References
 
-* B. Simon, *Trace Ideals and Their Applications*, second edition, AMS, 2005, Chapter 2.
+* B. Simon, _Trace Ideals and Their Applications_, second edition, AMS, 2005, Chapter 2.
 -/
 
 public section
@@ -63,7 +72,7 @@ variable {E F : Type v}
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
 /-- Every operator-ideal family in one universe assigns the same gauge to an operator and to its
-modulus `|A| = √(A† A)`. -/
+modulus $`|A| = \sqrt{A^\dagger A}`. -/
 @[simp]
 theorem gauge_modulus (Φ : OperatorIdealFamily.{u, v, v} 𝕜) (A : E →L[𝕜] F) :
     Φ.gauge A.modulus = Φ.gauge A := by
@@ -96,7 +105,7 @@ theorem gauge_adjoint (Φ : OperatorIdealFamily.{u, v, v} 𝕜) (A : E →L[𝕜
     Φ.gauge (adjoint A) = Φ.gauge A :=
   (gauge_adjoint_le Φ A).antisymm (by simpa using gauge_adjoint_le Φ (adjoint A))
 
-/-- On endomorphisms, every operator-ideal gauge in one universe is invariant under `star`. -/
+/-- On endomorphisms, every operator-ideal gauge in one universe is invariant under {name}`star`. -/
 @[simp]
 theorem gauge_star (Φ : OperatorIdealFamily.{u, v, v} 𝕜) (A : E →L[𝕜] E) :
     Φ.gauge (star A) = Φ.gauge A := by rw [star_eq_adjoint, gauge_adjoint]
@@ -108,7 +117,7 @@ theorem adjoint_mem_finiteSubmodule_iff {Φ : OperatorIdealFamily.{u, v, v} 𝕜
       A ∈ (Φ.operatorGauge E F).finiteSubmodule := by simp [OperatorGauge.mem_finiteSubmodule]
 
 /-- On endomorphisms, membership in the ideal of an operator-ideal family in one universe is
-invariant under `star`. -/
+invariant under {name}`star`. -/
 theorem star_mem_finiteSubmodule_iff {Φ : OperatorIdealFamily.{u, v, v} 𝕜} (A : E →L[𝕜] E) :
     star A ∈ (Φ.operatorGauge E E).finiteSubmodule ↔
       A ∈ (Φ.operatorGauge E E).finiteSubmodule := by simp [OperatorGauge.mem_finiteSubmodule]
@@ -178,8 +187,8 @@ open scoped ComplexStarModule
 
 variable {G : Type v} [NormedAddCommGroup G] [InnerProductSpace ℂ G] [CompleteSpace G]
 
-/-- In any operator-ideal family in one universe over `ℂ`, the real part of an endomorphism has
-gauge at most that of the operator. -/
+/-- In any operator-ideal family in one universe over $`\mathbb{C}`, the real part of an
+endomorphism has gauge at most that of the operator. -/
 theorem gauge_realPart_le (Φ : OperatorIdealFamily.{0, v, v} ℂ) (A : G →L[ℂ] G) :
     Φ.gauge (ℜ A : G →L[ℂ] G) ≤ Φ.gauge A := by
   have h2 : ‖(2 : ℂ)⁻¹‖ₑ = 2⁻¹ := by rw [eNorm_eq_nnNorm]; norm_num
@@ -192,30 +201,30 @@ theorem gauge_realPart_le (Φ : OperatorIdealFamily.{0, v, v} ℂ) (A : G →L[�
         rw [gauge_star, ← two_mul, ← mul_assoc,
           ENNReal.inv_mul_cancel two_ne_zero ENNReal.ofNat_ne_top, one_mul]
 
-/-- In any operator-ideal family in one universe over `ℂ`, the imaginary part of an endomorphism has
-gauge at most that of the operator. -/
+/-- In any operator-ideal family in one universe over $`\mathbb{C}`, the imaginary part of an
+endomorphism has gauge at most that of the operator. -/
 theorem gauge_imaginaryPart_le (Φ : OperatorIdealFamily.{0, v, v} ℂ) (A : G →L[ℂ] G) :
     Φ.gauge (ℑ A : G →L[ℂ] G) ≤ Φ.gauge A := by
   simpa [eNorm_eq_nnNorm] using gauge_realPart_le Φ (-Complex.I • A)
 
-/-- Every operator ideal in one universe over `ℂ` is closed under taking the real part of an
-endomorphism. -/
+/-- Every operator ideal in one universe over $`\mathbb{C}` is closed under taking the real part of
+an endomorphism. -/
 theorem realPart_mem_finiteSubmodule {Φ : OperatorIdealFamily.{0, v, v} ℂ} {A : G →L[ℂ] G}
     (hA : A ∈ (Φ.operatorGauge G G).finiteSubmodule) :
     (ℜ A : G →L[ℂ] G) ∈ (Φ.operatorGauge G G).finiteSubmodule := by
   rw [OperatorGauge.mem_finiteSubmodule, operatorGauge_apply] at hA ⊢
   exact (gauge_realPart_le Φ A).trans_lt hA
 
-/-- Every operator ideal in one universe over `ℂ` is closed under taking the imaginary part of an
-endomorphism. -/
+/-- Every operator ideal in one universe over $`\mathbb{C}` is closed under taking the imaginary
+part of an endomorphism. -/
 theorem imaginaryPart_mem_finiteSubmodule {Φ : OperatorIdealFamily.{0, v, v} ℂ} {A : G →L[ℂ] G}
     (hA : A ∈ (Φ.operatorGauge G G).finiteSubmodule) :
     (ℑ A : G →L[ℂ] G) ∈ (Φ.operatorGauge G G).finiteSubmodule := by
   rw [OperatorGauge.mem_finiteSubmodule, operatorGauge_apply] at hA ⊢
   exact (gauge_imaginaryPart_le Φ A).trans_lt hA
 
-/-- An endomorphism lies in the ideal of an operator-ideal family in one universe over `ℂ` if and
-only if its real and imaginary parts do. -/
+/-- An endomorphism lies in the ideal of an operator-ideal family in one universe over $`\mathbb{C}`
+if and only if its real and imaginary parts do. -/
 theorem mem_finiteSubmodule_iff_realPart_and_imaginaryPart {Φ : OperatorIdealFamily.{0, v, v} ℂ}
     (A : G →L[ℂ] G) :
     A ∈ (Φ.operatorGauge G G).finiteSubmodule ↔

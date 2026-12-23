@@ -9,29 +9,33 @@ public import TauCeti.Analysis.ODE.Propagator.Holomorphic.Basic
 public import Mathlib.Analysis.Analytic.Basic
 import TauCeti.Analysis.Complex.CauchyIntegralPolydisc
 import TauCeti.Analysis.ODE.Propagator.ParameterContinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic dependence of the propagator on several complex parameters
 
-Let `V` be a finite-dimensional complex normed space, `U ⊆ V` open, and
-`P : V → ℝ → E →L[ℂ] E` a family of coefficients satisfying the hypotheses of
-`TauCeti.differentiableOn_propagator` with `V` in place of `ℂ`: integrable on `[a, b]`,
-holomorphic in the parameter for almost every time, and dominated on compact sets of parameters by
-an integrable function. Then the propagator `z ↦ N_{P z}(t, s)` is jointly analytic on `U`
-(`TauCeti.analyticOnNhd_propagator`).
+Let $`V` be a finite-dimensional complex normed space, $`U \subseteq V` open, and
+$`P : V \to \mathbb{R} \to \mathcal{L}_{\mathbb{C}}(E)` a family of continuous complex-linear
+coefficients satisfying the hypotheses of
+{name}`TauCeti.differentiableOn_propagator` with $`V` in place of $`\mathbb{C}`: integrable on
+$`[a, b]`, holomorphic in the parameter for almost every time, and dominated on compact sets of
+parameters by an integrable function. Then the propagator $`z \mapsto N_{P z}(t, s)` is jointly
+analytic on $`U` ({forward}`TauCeti.analyticOnNhd_propagator`).
 
 This is how solutions of linear differential equations with several complex parameters, for
-instance the basic solutions of Mathieu's equation `w'' + (a - 2q cos 2z) w = 0` as functions of
-`(z, a, q)`, are shown to be jointly analytic.
+instance the basic solutions of Mathieu's equation $`w'' + (a - 2q \cos 2z) w = 0` as functions of
+$`(z, a, q)`, are shown to be jointly analytic.
 
-The propagator is continuous on `U` by `TauCeti.continuousOn_propagator_parameter`, and along each
-complex line in `V` it is holomorphic by the one-parameter theorem
-`TauCeti.differentiableOn_propagator`, so Osgood's lemma
-(`ContinuousOn.analyticAt_of_lineDifferentiableAt`) makes it analytic.
+The propagator is continuous on $`U` by {name}`TauCeti.continuousOn_propagator_parameter`, and along
+each complex line in $`V` it is holomorphic by the one-parameter theorem
+{name}`TauCeti.differentiableOn_propagator`, so Osgood's lemma
+({name}`ContinuousOn.analyticAt_of_lineDifferentiableAt`) makes it analytic.
 
 ## References
 
-* R. C. Gunning, H. Rossi, *Analytic Functions of Several Complex Variables*, Prentice-Hall,
+* R. C. Gunning, H. Rossi, _Analytic Functions of Several Complex Variables_, Prentice-Hall,
   1965, Chapter I, §A (Osgood's lemma).
 -/
 
@@ -45,12 +49,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E
   {V : Type*} [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
   {P : V → ℝ → E →L[ℂ] E} {U : Set V} {a b s t : ℝ}
 
-/-- **Analytic dependence of the propagator on several parameters.** Let `U` be an open subset of
-a finite-dimensional complex normed space `V`, and `P : V → ℝ → E →L[ℂ] E` such that `P z` is
-integrable on `[a, b]` for `z ∈ U`, `z ↦ P z r` is holomorphic on `U` for almost every
-`r ∈ [a, b]`, and for every compact `K ⊆ U` there is an integrable `m` on `[a, b]` with
-`‖P z r‖ ≤ m r` for all `z ∈ K` and almost every `r ∈ [a, b]`. Then for `s, t ∈ [a, b]` the
-propagator `z ↦ N_{P z}(t, s)` is analytic on `U`. -/
+/-- *Analytic dependence of the propagator on several parameters.* Let {lean}`U` be an open subset
+of a finite-dimensional complex normed space {lean}`V`, and {lean}`P : V → ℝ → E →L[ℂ] E` such that
+$`P(z)` is integrable on $`[a, b]` for $`z \in U`, $`z \mapsto P z r` is holomorphic on {lean}`U`
+for almost every $`r \in [a, b]`, and for every compact $`K \subseteq U` there is an integrable $`m`
+on $`[a, b]` with $`\|P z r\| \le m r` for all $`z \in K` and almost every $`r \in [a, b]`. Then for
+$`s, t \in [a, b]` the propagator $`z \mapsto N_{P z}(t, s)` is analytic on {lean}`U`. -/
 theorem analyticOnNhd_propagator (hU : IsOpen U)
     (hP : ∀ z ∈ U, IntegrableOn (P z) (Icc a b))
     (hPd : ∀ᵐ r, r ∈ Icc a b → DifferentiableOn ℂ (P · r) U)

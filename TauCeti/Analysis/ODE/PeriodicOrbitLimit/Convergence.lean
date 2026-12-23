@@ -18,58 +18,65 @@ import TauCeti.Topology.Connected.TotallyDisconnected
 import TauCeti.Topology.ContinuousMap.Ascoli
 import TauCeti.Topology.OmegaLimit
 import TauCeti.Analysis.ODE.PeriodicOrbitLimit.Accumulation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Loops with square-integrable defect converge to periodic orbits
 
-Let `X : ℝ → V → V` be a continuous time-dependent vector field on a real normed space,
-`1`-periodic in time, and let `u : ℝ × ℝ → V` be a `C¹` map on the half-cylinder `s > a`
-whose loops `t ↦ u(s, t)` are `1`-periodic and stay in a compact set `K`, with defect
-`∂_t u(s, t) - X(t, u(s, t))` (`TauCeti.sliceDefect`). If the square of its norm has finite
-integral over `(a, ∞) × [0, 1]`, the loops accumulate at `1`-periodic solutions of `x' = X(t, x)`
-along sequences `s_n → ∞` (`TauCeti.Analysis.ODE.PeriodicOrbitLimit.Accumulation`). This file
-upgrades the accumulation to convergence along the whole end.
+Let $`X : \mathbb{R} \to V \to V` be a continuous time-dependent vector field on a real normed
+space, $`1`-periodic in time, and let $`u : \mathbb{R} \times \mathbb{R} \to V` be a $`C^1` map on
+the half-cylinder $`s > a` whose loops $`t \mapsto u(s, t)` are $`1`-periodic and stay in a compact
+set $`K`, with defect $`\partial_t u(s, t) - X(t, u(s, t))` ({name}`TauCeti.sliceDefect`). If the
+square of its norm has finite integral over $`(a, \infty) \times [0, 1]`, the loops accumulate at
+$`1`-periodic solutions of $`x' = X(t, x)` along sequences $`s_n \to \infty`
+({module}`TauCeti.Analysis.ODE.PeriodicOrbitLimit.Accumulation`). This file upgrades the
+accumulation to convergence along the whole end.
 
-If the derivative of `u` is bounded by `C` — for which a bound on `(a, ∞) × [0, 1]` suffices when
-the loops are `1`-periodic (`TauCeti.norm_fderiv_le_of_periodic`) — the loops depend `C`-Lipschitz
-continuously on `s` in the uniform distance and form a compact family by the Arzelà–Ascoli theorem.
-For every `ε > 0` and every late `s` some loop at a time in `[s, s + ε]` has squared defect
-integral below `ε` (`TauCeti.eventually_exists_mem_Icc_integral_norm_sq_sliceDefect_lt`), so every
-cluster point of the loops in the topology of uniform convergence is approached by loops at
-`σ_n → ∞` with defect tending to zero (`TauCeti.exists_tendstoUniformly_of_mapClusterPt`) and is a
-`1`-periodic solution (`TauCeti.periodic_and_hasDerivAt_of_mapClusterPt`). These cluster points form
-the ω-limit set of a continuous curve in a compact set, which is preconnected. If the `1`-periodic
-solutions in `K` that arise as uniform cluster points of the loops are isolated from each other in
-the uniform distance, it is therefore a single solution `x`, and the loops converge uniformly to
-`x` as `s → ∞` (`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_atTop_of_mapClusterPt` and
-`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_atTop`). This is how nondegeneracy of the
-periodic orbits in the end's homotopy sector turns the accumulation along a sequence into
+If the derivative of $`u` is bounded by $`C` — for which a bound on $`(a, \infty) \times [0, 1]`
+suffices when the loops are $`1`-periodic ({forward}`TauCeti.norm_fderiv_le_of_periodic`) — the
+loops depend $`C`-Lipschitz continuously on $`s` in the uniform distance and form a compact family
+by the Arzelà–Ascoli theorem. For every $`\varepsilon > 0` and every late $`s` some loop at a time
+in $`[s, s + \varepsilon]` has squared defect integral below $`\varepsilon`
+({name}`TauCeti.eventually_exists_mem_Icc_integral_norm_sq_sliceDefect_lt`), so every cluster point
+of the loops in the topology of uniform convergence is approached by loops at $`\sigma_n \to \infty`
+with defect tending to zero ({forward}`TauCeti.exists_tendstoUniformly_of_mapClusterPt`) and is a
+$`1`-periodic solution ({forward}`TauCeti.periodic_and_hasDerivAt_of_mapClusterPt`). These cluster
+points form the ω-limit set of a continuous curve in a compact set, which is preconnected. If the
+$`1`-periodic solutions in $`K` that arise as uniform cluster points of the loops are isolated from
+each other in the uniform distance, it is therefore a single solution $`x`, and the loops converge
+uniformly to $`x` as $`s \to \infty`
+({forward}`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_atTop_of_mapClusterPt` and
+{forward}`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_atTop`). This is how nondegeneracy of
+the periodic orbits in the end's homotopy sector turns the accumulation along a sequence into
 convergence along the whole end.
 
-The defect does not see the direction of `s`, so reflecting `(s, t) ↦ (-s, t)` gives the same
-convergence statement on a half-cylinder `s < a` at the negative end `s → -∞`
-(`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_atBot`; the negative-end accumulation
-statement is in `TauCeti.Analysis.ODE.PeriodicOrbitLimit.Accumulation`). For the Floer
+The defect does not see the direction of $`s`, so reflecting $`(s, t) \mapsto (-s, t)` gives the
+same convergence statement on a half-cylinder $`s < a` at the negative end $`s \to -\infty`
+({forward}`TauCeti.exists_periodic_hasDerivAt_tendstoUniformly_atBot`; the negative-end accumulation
+statement is in {module}`TauCeti.Analysis.ODE.PeriodicOrbitLimit.Accumulation`). For the Floer
 equation this is the output end of a Floer trajectory or of a pair of pants.
 
 The same compactness gives estimates that are uniform in the loops and in the length of the
 cylinder, as needed along the necks of a breaking sequence of Floer cylinders:
 
-* every `C¹` periodic loop in `K` with small enough defect is uniformly close to a periodic
-  solution in `K` (`TauCeti.exists_pos_forall_exists_periodic_hasDerivAt_dist_lt`);
-* if the periodic solutions in `K` are isolated, they are uniformly separated: two of them that are
-  uniformly close coincide (`TauCeti.exists_pos_forall_eq_of_forall_dist_lt`);
-* hence, for loops with derivative bounded by `C`, if the squared defect integrates to less than a
-  constant `δ` over a strip `(a, b) × [0, 1]`, then all loops at `s ∈ [a + η, b - η]` are uniformly
-  close to one single periodic solution, with `δ` and the margin `η` independent of the map and of
-  `b - a` (`TauCeti.exists_pos_forall_exists_periodic_hasDerivAt_forall_dist_lt`).
+* every $`C^1` periodic loop in $`K` with small enough defect is uniformly close to a periodic
+  solution in $`K` ({forward}`TauCeti.exists_pos_forall_exists_periodic_hasDerivAt_dist_lt`);
+* if the periodic solutions in $`K` are isolated, they are uniformly separated: two of them that are
+  uniformly close coincide ({forward}`TauCeti.exists_pos_forall_eq_of_forall_dist_lt`);
+* hence, for loops with derivative bounded by $`C`, if the squared defect integrates to less than a
+  constant $`\delta` over a strip $`(a, b) \times [0, 1]`, then all loops at
+  $`s \in [a + \eta, b - \eta]` are uniformly close to one single periodic solution, with $`\delta`
+  and the margin $`\eta` independent of the map and of $`b - a`
+  ({forward}`TauCeti.exists_pos_forall_exists_periodic_hasDerivAt_forall_dist_lt`).
 
 ## References
 
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 1, the convergence of finite-energy Floer trajectories to periodic
   orbits.
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, the chapter on Floer
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, the chapter on Floer
   homology.
 -/
 
@@ -88,8 +95,8 @@ section Convergence
 
 variable {K : Set V} {C : ℝ}
 
-/-- On the strip `(a, b) × ℝ` where `u` is `C¹`, the loop at `s ∈ (a, b)` is `C¹` and its defect is
-the defect of `u`. -/
+/-- On the strip $`(a, b) \times \mathbb{R}` where {lean}`u` is $`C^1`, the loop at $`s \in (a, b)`
+is $`C^1` and its defect is the defect of {lean}`u`. -/
 private theorem contDiff_slice_and_sliceDefect_eq {b : ℝ} (hu : ContDiffOn ℝ 1 u (Ioo a b ×ˢ univ))
     {s : ℝ} (hs : s ∈ Ioo a b) :
     ContDiff ℝ 1 (fun t ↦ u (s, t)) ∧
@@ -98,9 +105,9 @@ private theorem contDiff_slice_and_sliceDefect_eq {b : ℝ} (hu : ContDiffOn ℝ
     fun t ↦ sliceDefect_eq_deriv_sub ((hu.differentiableOn one_ne_zero).differentiableAt
       ((isOpen_Ioo.prod isOpen_univ).mem_nhds ⟨hs, mem_univ t⟩))⟩
 
-/-- If the squared defect of a map, `C¹` on the strip `(a, b) × ℝ`, integrates to less than `h δ`
-over a rectangle `[s, s + h] × [0, 1]` inside the strip, then some loop at a time `σ ∈ [s, s + h]`
-has squared defect integral below `δ`. -/
+/-- If the squared defect of a map, $`C^1` on the strip $`(a, b) \times \mathbb{R}`, integrates to
+less than $`h \delta` over a rectangle $`[s, s + h] \times [0, 1]` inside the strip, then some loop
+at a time $`\sigma \in [s, s + h]` has squared defect integral below {lean}`δ`. -/
 private theorem exists_mem_Icc_integral_norm_sq_sliceDefect_lt_of_setLIntegral_lt {b : ℝ}
     (hu : ContDiffOn ℝ 1 u (Ioo a b ×ˢ univ)) (hX : Continuous (uncurry X)) {s h δ : ℝ}
     (hh : 0 < h) (hs : Icc s (s + h) ⊆ Ioo a b)
@@ -131,9 +138,9 @@ private theorem exists_mem_Icc_integral_norm_sq_sliceDefect_lt_of_setLIntegral_l
         rw [heq]
         exact ENNReal.ofReal_le_ofReal (hge σ hσ)
 
-/-- Near a cluster point `y` of the loops in the topology of uniform convergence there are loops
-with arbitrarily small defect: some loops at `σ_n → ∞`, with `σ_n > a`, converge uniformly to `y`
-while their squared defect integrals tend to `0`. -/
+/-- Near a cluster point {lean}`y` of the loops in the topology of uniform convergence there are
+loops with arbitrarily small defect: some loops at $`\sigma_n \to \infty`, with $`\sigma_n > a`,
+converge uniformly to {lean}`y` while their squared defect integrals tend to $`0`. -/
 theorem exists_tendstoUniformly_of_mapClusterPt (hu : ContDiffOn ℝ 1 u (Ioi a ×ˢ univ))
     (hX : Continuous (uncurry X))
     (hfin : ∫⁻ z in Ioi a ×ˢ Icc 0 1, ENNReal.ofReal (‖sliceDefect X u z‖ ^ 2) ≠ ⊤)
@@ -193,12 +200,12 @@ theorem exists_tendstoUniformly_of_mapClusterPt (hu : ContDiffOn ℝ 1 u (Ioi a 
     _ = (C + 1) * (1 / (n + 1)) := by ring
     _ < δ := hn
 
-/-- **The ω-limit loops are periodic solutions.** Let `X` be a continuous, `1`-periodic
-time-dependent vector field and let `u` be `C¹` on the half-cylinder `s > a`, with derivative
-bounded by `C` and with `1`-periodic loops `t ↦ u(s, t)` in a compact set `K`. If the squared norm
-of the defect `∂_t u - X(t, u)` has finite integral over `(a, ∞) × [0, 1]`, then every cluster point
-of the loops as `s → ∞`, in the topology of uniform convergence, is a `1`-periodic solution of
-`x' = X(t, x)`. -/
+/-- *The ω-limit loops are periodic solutions.* Let {lean}`X` be a continuous, $`1`-periodic
+time-dependent vector field and let {lean}`u` be $`C^1` on the half-cylinder $`s > a`, with
+derivative bounded by {lean}`C` and with $`1`-periodic loops $`t \mapsto u(s, t)` in a compact set
+{lean}`K`. If the squared norm of the defect $`\partial_t u - X(t, u)` has finite integral over
+$`(a, \infty) \times [0, 1]`, then every cluster point of the loops as $`s \to \infty`, in the
+topology of uniform convergence, is a $`1`-periodic solution of $`x' = X(t, x)`. -/
 theorem periodic_and_hasDerivAt_of_mapClusterPt (hu : ContDiffOn ℝ 1 u (Ioi a ×ˢ univ))
     (hper : ∀ s, a < s → Periodic (fun t ↦ u (s, t)) 1) (hK : IsCompact K)
     (huK : ∀ s, a < s → ∀ t, u (s, t) ∈ K) (hX : Continuous (uncurry X))
@@ -217,8 +224,8 @@ theorem periodic_and_hasDerivAt_of_mapClusterPt (hu : ContDiffOn ℝ 1 u (Ioi a 
     ((hσy.tendsto_at t).comp hψ.tendsto_atTop) (hux.tendsto_at t)
   exact hyx ▸ ⟨hxper, hx⟩
 
-/-- A derivative bound on the strip `(a, ∞) × [0, 1]` extends to the half-cylinder `(a, ∞) × ℝ`
-when the slices `t ↦ u(s, t)` are `1`-periodic. -/
+/-- A derivative bound on the strip $`(a, \infty) \times [0, 1]` extends to the half-cylinder
+$`(a, \infty) \times \mathbb{R}` when the slices $`t \mapsto u(s, t)` are $`1`-periodic. -/
 theorem norm_fderiv_le_of_periodic (hper : ∀ s, a < s → Periodic (fun t ↦ u (s, t)) 1)
     (hC : ∀ z ∈ Ioi a ×ˢ Icc 0 1, ‖fderiv ℝ u z‖ ≤ C) {z : ℝ × ℝ}
     (hz : z ∈ Ioi a ×ˢ (univ : Set ℝ)) : ‖fderiv ℝ u z‖ ≤ C := by
@@ -231,14 +238,15 @@ theorem norm_fderiv_le_of_periodic (hper : ∀ s, a < s → Periodic (fun t ↦ 
   refine hC _ ⟨by simpa only [Prod.fst_add, add_zero] using hz.1, ?_, ?_⟩ <;>
     simp only [Prod.snd_add] <;> linarith [Int.floor_le z.2, Int.lt_floor_add_one z.2]
 
-/-- **Convergence of the loops when uniform cluster-point orbits are isolated.** Let `X` be a
-continuous, `1`-periodic time-dependent vector field and let `u` be `C¹` on the half-cylinder
-`s > a`, with derivative bounded by `C` and with `1`-periodic loops `t ↦ u(s, t)` in a compact set
-`K`. Suppose that the squared norm of the defect `∂_t u - X(t, u)` has finite integral over
-`(a, ∞) × [0, 1]`, and that the `1`-periodic solutions of `x' = X(t, x)` in `K` that are uniform
-cluster points of the loops as `s → ∞` are isolated from each other: each has a uniform
-neighbourhood containing no other such cluster point. Then the loops converge uniformly, as
-`s → ∞`, to a single `1`-periodic solution `x`. -/
+/-- *Convergence of the loops when uniform cluster-point orbits are isolated.* Let {lean}`X` be a
+continuous, $`1`-periodic time-dependent vector field and let {lean}`u` be $`C^1` on the
+half-cylinder $`s > a`, with derivative bounded by {lean}`C` and with $`1`-periodic loops
+$`t \mapsto u(s, t)` in a compact set {lean}`K`. Suppose that the squared norm of the defect
+$`\partial_t u - X(t, u)` has finite integral over $`(a, \infty) \times [0, 1]`, and that the
+$`1`-periodic solutions of $`x' = X(t, x)` in {lean}`K` that are uniform cluster points of the loops
+as $`s \to \infty` are isolated from each other: each has a uniform neighbourhood containing no
+other such cluster point. Then the loops converge uniformly, as $`s \to \infty`, to a single
+$`1`-periodic solution $`x`. -/
 theorem exists_periodic_hasDerivAt_tendstoUniformly_atTop_of_mapClusterPt
     (hu : ContDiffOn ℝ 1 u (Ioi a ×ˢ univ)) (hper : ∀ s, a < s → Periodic (fun t ↦ u (s, t)) 1)
     (hK : IsCompact K) (huK : ∀ s, a < s → ∀ t, u (s, t) ∈ K) (hX : Continuous (uncurry X))
@@ -310,13 +318,13 @@ theorem exists_periodic_hasDerivAt_tendstoUniformly_atTop_of_mapClusterPt
   obtain ⟨hxper, hx', _⟩ := hO x hxO
   exact ⟨UniformFun.toFun x, hxper, hx', UniformFun.tendsto_iff_tendstoUniformly.1 hx⟩
 
-/-- **Convergence of the loops to an isolated periodic solution.** Let `X` be a continuous,
-`1`-periodic time-dependent vector field and let `u` be `C¹` on the half-cylinder `s > a`, with
-derivative bounded by `C` and with `1`-periodic loops `t ↦ u(s, t)` in a compact set `K`. Suppose
-that the squared norm of the defect `∂_t u - X(t, u)` has finite integral over `(a, ∞) × [0, 1]`,
-and that the `1`-periodic solutions of `x' = X(t, x)` in `K` are isolated: each has a uniform
-neighbourhood containing no other. Then the loops converge uniformly, as `s → ∞`, to a single
-`1`-periodic solution `x`. -/
+/-- *Convergence of the loops to an isolated periodic solution.* Let {lean}`X` be a continuous,
+$`1`-periodic time-dependent vector field and let {lean}`u` be $`C^1` on the half-cylinder $`s > a`,
+with derivative bounded by {lean}`C` and with $`1`-periodic loops $`t \mapsto u(s, t)` in a compact
+set {lean}`K`. Suppose that the squared norm of the defect $`\partial_t u - X(t, u)` has finite
+integral over $`(a, \infty) \times [0, 1]`, and that the $`1`-periodic solutions of $`x' = X(t, x)`
+in {lean}`K` are isolated: each has a uniform neighbourhood containing no other. Then the loops
+converge uniformly, as $`s \to \infty`, to a single $`1`-periodic solution $`x`. -/
 theorem exists_periodic_hasDerivAt_tendstoUniformly_atTop (hu : ContDiffOn ℝ 1 u (Ioi a ×ˢ univ))
     (hper : ∀ s, a < s → Periodic (fun t ↦ u (s, t)) 1) (hK : IsCompact K)
     (huK : ∀ s, a < s → ∀ t, u (s, t) ∈ K) (hX : Continuous (uncurry X))
@@ -340,18 +348,19 @@ open LinearIsometryEquiv (negFst)
 
 /-! ### Negative ends
 
-The defect only involves the `t`-derivative of `u`, so it is unchanged by the reflection
-`(s, t) ↦ (-s, t)` of the cylinder. The loops of `u` on the half-cylinder `s < a` are the loops of
-the reflected map `(s, t) ↦ u(-s, t)` on the half-cylinder `s > -a`, with the same defects, and the
-convergence result above transfers to the negative end `s → -∞`. -/
+The defect only involves the $`t`-derivative of $`u`, so it is unchanged by the reflection
+$`(s, t) \mapsto (-s, t)` of the cylinder. The loops of $`u` on the half-cylinder $`s < a` are the
+loops of the reflected map $`(s, t) \mapsto u(-s, t)` on the half-cylinder $`s > -a`, with the same
+defects, and the convergence result above transfers to the negative end $`s \to -\infty`. -/
 
-/-- **Convergence of the loops to an isolated periodic solution at the negative end.** Let `X` be
-a continuous, `1`-periodic time-dependent vector field and let `u` be `C¹` on the half-cylinder
-`s < a`, with derivative bounded by `C` and with `1`-periodic loops `t ↦ u(s, t)` in a compact set
-`K`. Suppose that the squared norm of the defect `∂_t u - X(t, u)` has finite integral over
-`(-∞, a) × [0, 1]`, and that the `1`-periodic solutions of `x' = X(t, x)` in `K` are isolated: each
-has a uniform neighbourhood containing no other. Then the loops converge uniformly, as `s → -∞`,
-to a single `1`-periodic solution `x`. -/
+/-- *Convergence of the loops to an isolated periodic solution at the negative end.* Let {lean}`X`
+be a continuous, $`1`-periodic time-dependent vector field and let {lean}`u` be $`C^1` on the
+half-cylinder $`s < a`, with derivative bounded by {lean}`C` and with $`1`-periodic loops
+$`t \mapsto u(s, t)` in a compact set {lean}`K`. Suppose that the squared norm of the defect
+$`\partial_t u - X(t, u)` has finite integral over $`(-\infty, a) \times [0, 1]`, and that the
+$`1`-periodic solutions of $`x' = X(t, x)` in {lean}`K` are isolated: each has a uniform
+neighbourhood containing no other. Then the loops converge uniformly, as $`s \to -\infty`, to a
+single $`1`-periodic solution $`x`. -/
 theorem exists_periodic_hasDerivAt_tendstoUniformly_atBot {K : Set V} {C : ℝ}
     (hu : ContDiffOn ℝ 1 u (Iio a ×ˢ univ)) (hper : ∀ s, s < a → Periodic (fun t ↦ u (s, t)) 1)
     (hK : IsCompact K) (huK : ∀ s, s < a → ∀ t, u (s, t) ∈ K) (hX : Continuous (uncurry X))
@@ -383,11 +392,11 @@ section Neck
 
 variable {K : Set V}
 
-/-- **Loops with small defect are close to periodic solutions.** Let `X` be a continuous,
-`1`-periodic time-dependent vector field and `K` a compact set. For every `ε > 0` there is `δ > 0`
-such that every `C¹`, `1`-periodic loop `γ` in `K` whose defect `γ' - X(t, γ)` has squared `L²` norm
-below `δ` over `[0, 1]` is uniformly within `ε` of a `1`-periodic solution of `x' = X(t, x)` with
-values in `K`. -/
+/-- *Loops with small defect are close to periodic solutions.* Let {lean}`X` be a continuous,
+$`1`-periodic time-dependent vector field and {lean}`K` a compact set. For every $`\varepsilon > 0`
+there is $`\delta > 0` such that every $`C^1`, $`1`-periodic loop $`\gamma` in {lean}`K` whose
+defect $`\gamma' - X(t, \gamma)` has squared $`L^2` norm below $`\delta` over $`[0, 1]` is uniformly
+within {lean}`ε` of a $`1`-periodic solution of $`x' = X(t, x)` with values in {lean}`K`. -/
 theorem exists_pos_forall_exists_periodic_hasDerivAt_dist_lt (hK : IsCompact K)
     (hX : Continuous (uncurry X)) (hXper : ∀ v, Periodic (fun t ↦ X t v) 1) {ε : ℝ}
     (hε : 0 < ε) :
@@ -407,10 +416,11 @@ theorem exists_pos_forall_exists_periodic_hasDerivAt_dist_lt (hK : IsCompact K)
   obtain ⟨t, ht⟩ := hfar (ψ n) x hxper hx hxK
   exact ht.not_gt (by rw [dist_comm]; exact hn t)
 
-/-- **Isolated periodic solutions are uniformly separated.** Let `X` be a continuous, `1`-periodic
-time-dependent vector field and `K` a compact set. If the `1`-periodic solutions of `x' = X(t, x)`
-in `K` are isolated, each having a uniform neighbourhood containing no other, then there is
-`ε > 0` such that two of them that are uniformly within `ε` of each other coincide. -/
+/-- *Isolated periodic solutions are uniformly separated.* Let {lean}`X` be a continuous,
+$`1`-periodic time-dependent vector field and {lean}`K` a compact set. If the $`1`-periodic
+solutions of $`x' = X(t, x)` in {lean}`K` are isolated, each having a uniform neighbourhood
+containing no other, then there is $`\varepsilon > 0` such that two of them that are uniformly
+within $`\varepsilon` of each other coincide. -/
 theorem exists_pos_forall_eq_of_forall_dist_lt (hK : IsCompact K) (hX : Continuous (uncurry X))
     (hXper : ∀ v, Periodic (fun t ↦ X t v) 1)
     (hiso : ∀ x : ℝ → V, Periodic x 1 → (∀ t, HasDerivAt x (X t (x t)) t) → (∀ t, x t ∈ K) →
@@ -443,11 +453,12 @@ theorem exists_pos_forall_eq_of_forall_dist_lt (hK : IsCompact K) (hX : Continuo
       _ = ε := add_halves ε
   exact hne _ (hxzn.trans hyzn.symm)
 
-/-- Let every `C¹`, `1`-periodic loop in `K` with squared defect integral below `δ` be within
-`e / 2` of a periodic solution in `K`. Let `u` be `C¹` on a strip `(a, b) × ℝ`, with derivative
-bounded by `C ≥ 0` and `1`-periodic loops in `K`, and let `[s, s + h]` lie in `(a, b)`, where
-`C h ≤ e / 2`. If the squared defect integrates to less than `h δ` over `(a, b) × [0, 1]`, then
-the loop at `s` is within `e` of a periodic solution in `K`. -/
+/-- Let every $`C^1`, $`1`-periodic loop in {lean}`K` with squared defect integral below {lean}`δ`
+be within $`e / 2` of a periodic solution in {lean}`K`. Let {lean}`u` be $`C^1` on a strip
+$`(a, b) \times \mathbb{R}`, with derivative bounded by $`C \ge 0` and $`1`-periodic loops in
+{lean}`K`, and let $`[s, s + h]` lie in $`(a, b)`, where $`C h \le e / 2`. If the squared defect
+integrates to less than $`h \delta` over $`(a, b) \times [0, 1]`, then the loop at {lean}`s` is
+within {lean}`e` of a periodic solution in {lean}`K`. -/
 private theorem exists_periodic_hasDerivAt_forall_dist_lt_of_Icc_subset {b C δ e h s : ℝ}
     (hclose : ∀ γ : ℝ → V, ContDiff ℝ 1 γ → Periodic γ 1 → (∀ t, γ t ∈ K) →
       ∫ t in (0 : ℝ)..1, ‖deriv γ t - X t (γ t)‖ ^ 2 < δ →
@@ -479,21 +490,22 @@ private theorem exists_periodic_hasDerivAt_forall_dist_lt_of_Icc_subset {b C δ 
           hCh)) (hxd t)
     _ = e := add_halves e
 
-/-- **A long cylinder with small defect stays near a single periodic solution.** Let `X` be a
-continuous, `1`-periodic time-dependent vector field and `K` a compact set in which the
-`1`-periodic solutions of `x' = X(t, x)` are isolated, each having a uniform neighbourhood
-containing no other. For every bound `C` and every `ε > 0` there are `δ > 0` and a margin `η > 0`
-with the following property, uniformly in the length of the strip. Let `u` be `C¹` on a strip
-`(a, b) × ℝ` with `a + η ≤ b - η`, with derivative bounded by `C` and `1`-periodic loops
-`t ↦ u(s, t)` in `K`. If the squared defect `‖∂_t u - X(t, u)‖²` integrates to less than `δ` over
-`(a, b) × [0, 1]`, then there is a single `1`-periodic solution `x` in `K` such that every loop at
-`s ∈ [a + η, b - η]` is uniformly within `ε` of `x`.
+/-- *A long cylinder with small defect stays near a single periodic solution.* Let {lean}`X` be a
+continuous, $`1`-periodic time-dependent vector field and {lean}`K` a compact set in which the
+$`1`-periodic solutions of $`x' = X(t, x)` are isolated, each having a uniform neighbourhood
+containing no other. For every bound {lean}`C` and every $`\varepsilon > 0` there are $`\delta > 0`
+and a margin $`\eta > 0` with the following property, uniformly in the length of the strip. Let $`u`
+be $`C^1` on a strip $`(a, b) \times \mathbb{R}` with $`a + \eta \le b - \eta`, with derivative
+bounded by {lean}`C` and $`1`-periodic loops $`t \mapsto u(s, t)` in {lean}`K`. If the squared
+defect $`\|\partial_t u - X(t, u)\|^2` integrates to less than $`\delta` over
+$`(a, b) \times [0, 1]`, then there is a single $`1`-periodic solution $`x` in {lean}`K` such that
+every loop at $`s \in [a + \eta, b - \eta]` is uniformly within {lean}`ε` of $`x`.
 
 Each loop with small defect is close to some periodic solution
-(`TauCeti.exists_pos_forall_exists_periodic_hasDerivAt_dist_lt`); the loops vary continuously
-in `s`, and distinct periodic solutions are uniformly separated
-(`TauCeti.exists_pos_forall_eq_of_forall_dist_lt`), so by connectedness of `[a + η, b - η]` the
-solution does not change along the strip. -/
+({name}`TauCeti.exists_pos_forall_exists_periodic_hasDerivAt_dist_lt`); the loops vary continuously
+in $`s`, and distinct periodic solutions are uniformly separated
+({name}`TauCeti.exists_pos_forall_eq_of_forall_dist_lt`), so by connectedness of
+$`[a + \eta, b - \eta]` the solution does not change along the strip. -/
 theorem exists_pos_forall_exists_periodic_hasDerivAt_forall_dist_lt (hK : IsCompact K)
     (hX : Continuous (uncurry X)) (hXper : ∀ v, Periodic (fun t ↦ X t v) 1)
     (hiso : ∀ x : ℝ → V, Periodic x 1 → (∀ t, HasDerivAt x (X t (x t)) t) → (∀ t, x t ∈ K) →

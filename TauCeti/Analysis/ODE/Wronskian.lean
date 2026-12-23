@@ -9,59 +9,64 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Calculus.IteratedDeriv.Basic
 import Mathlib.LinearAlgebra.Matrix.Nondegenerate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Wronskian of a scalar second-order linear equation
 
-For two solutions `φ`, `ψ` of the equation `f'' = q f` on a preconnected open subset of `ℝ` or
-`ℂ`, with values in a normed commutative algebra and without a first-order term, the Wronskian
-`ψ φ' - φ ψ'` has derivative `ψ q φ - φ q ψ = 0`, so it is constant. For the fundamental pair of
-global solutions with `φ(a) = 0`, `φ'(a) = 1` and `ψ(a) = 1` it is identically one.
+For two solutions $`\varphi`, $`\psi` of the equation $`f'' = q f` on a preconnected open subset of
+$`\mathbb{R}` or $`\mathbb{C}`, with values in a normed commutative algebra and without a
+first-order term, the Wronskian $`\psi \varphi' - \varphi \psi'` has derivative
+$`\psi q \varphi - \varphi q \psi = 0`, so it is constant. For the fundamental pair of global
+solutions with $`\varphi(a) = 0`, $`\varphi'(a) = 1` and $`\psi(a) = 1` it is identically one.
 
-For an equation in Sturm–Liouville form `(p f')' + q f = 0`, written out as
-`p f'' + p' f' + q f = 0`, again with values in a normed commutative algebra (for instance
-complex-valued functions of a real variable), the product `p (f g' - f' g)` of `p` with the
-Wronskian of two solutions has derivative `(q₁ - q₂) f g` when `f` solves the equation with `q₁`
-and `g` with `q₂` (Lagrange's identity). For arbitrary twice differentiable `f` and `g` the
-derivative is `f (p g')' - (p f')' g`. For a common `q` this is Abel's identity:
-`p (f g' - f' g)` is constant on every open preconnected set where both solve the equation. Only
-the values of `p'` and `q` at the points of the set enter, so no regularity of `q` is needed, and
-`p` may vanish.
+For an equation in Sturm–Liouville form $`(p f')' + q f = 0`, written out as
+$`p f'' + p' f' + q f = 0`, again with values in a normed commutative algebra (for instance
+complex-valued functions of a real variable), the product $`p (f g' - f' g)` of $`p` with the
+Wronskian of two solutions has derivative $`(q_1 - q_2) f g` when $`f` solves the equation with
+$`q_1` and $`g` with $`q_2` (Lagrange's identity). For arbitrary twice differentiable $`f` and $`g`
+the derivative is $`f (p g')' - (p f')' g`. For a common $`q` this is Abel's identity:
+$`p (f g' - f' g)` is constant on every open preconnected set where both solve the equation. Only
+the values of $`p'` and $`q` at the points of the set enter, so no regularity of $`q` is needed, and
+$`p` may vanish.
 
 With a first-order term, Abel's identity holds pointwise over any nontrivially normed field: if
-`f` and `g` satisfy `y'' + p y' + q y = 0` at a point `t`, the Wronskian `f g' - f' g` has
-derivative `-p (f g' - f' g)` at `t`. For `P y'' + Q y' + R y = 0` at a point `t`, where the
-scalars `P`, `Q`, `R` are the coefficients evaluated at `t` and `P ≠ 0`, this gives
-`-(Q / P) (f g' - f' g)`.
+$`f` and $`g` satisfy $`y'' + p y' + q y = 0` at a point $`t`, the Wronskian $`f g' - f' g` has
+derivative $`-p (f g' - f' g)` at $`t`. For $`P y'' + Q y' + R y = 0` at a point $`t`, where the
+scalars $`P`, $`Q`, $`R` are the coefficients evaluated at $`t` and $`P \ne 0`, this gives
+$`-(Q / P) (f g' - f' g)`.
 
 ## Main results
 
-* `DifferentiableAt.wronskian_mul_left`: multiplying both functions by the same differentiable
-  factor multiplies their Wronskian by its square.
-* `DifferentiableAt.eq_and_eq_of_wronskian_ne_zero`: coefficient uniqueness for constant
+* {forward}`DifferentiableAt.wronskian_mul_left`: multiplying both functions by the same
+  differentiable factor multiplies their Wronskian by its square.
+* {forward}`DifferentiableAt.eq_and_eq_of_wronskian_ne_zero`: coefficient uniqueness for constant
   linear combinations agreeing near a point with nonzero Wronskian.
-* `TauCeti.wronskian_eq_of_hasDerivAt`: the Wronskian of two solutions of `f'' = q f` on a
+* {forward}`TauCeti.wronskian_eq_of_hasDerivAt`: the Wronskian of two solutions of $`f'' = q f` on a
   preconnected open set is constant.
-* `TauCeti.wronskian_eq_of_iteratedDeriv_eq_mul`: the same for `C²` solutions, with the equation
-  written with `iteratedDeriv 2` and the Wronskian with `deriv`.
-* `TauCeti.wronskian_eq_one_of_hasDerivAt`: the Wronskian of the fundamental pair is one.
-* `HasDerivAt.mul_wronskian`: Lagrange's identity `(p (f g' - f' g))' = f (p g')' - (p f')' g` at a
-  point, for arbitrary twice differentiable `f` and `g`.
-* `TauCeti.hasDerivAt_mul_wronskian_of_sturmLiouville`: Lagrange's identity
-  `(p (f g' - f' g))' = (q₁ - q₂) f g` for the expanded Sturm–Liouville equation.
-* `TauCeti.mul_wronskian_eq_of_sturmLiouville`: Abel's identity, `p (f g' - f' g)` is constant on
-  an open preconnected set.
-* `TauCeti.wronskian_ne_zero_of_sturmLiouville`: if `p (f g' - f' g)` is nonzero at one point of
-  such a set, the Wronskian `f g' - f' g` vanishes nowhere on it.
-* `HasDerivAt.wronskian_of_secondOrderLinearEquation`: Abel's identity at a point, for
-  `y'' + p y' + q y = 0`.
-* `DifferentiableAt.hasDerivAt_wronskian_of_secondOrderLinearEquation`: Abel's identity at a
-  point `t` for `P y'' + Q y' + R y = 0` with scalar coefficients `P ≠ 0`, `Q`, `R` (the
-  coefficients evaluated at `t`), written with `deriv`.
+* {forward}`TauCeti.wronskian_eq_of_iteratedDeriv_eq_mul`: the same for $`C^2` solutions, with the
+  equation written with $`\operatorname{iteratedDeriv}(2)` and the Wronskian with {name}`deriv`.
+* {forward}`TauCeti.wronskian_eq_one_of_hasDerivAt`: the Wronskian of the fundamental pair is one.
+* {forward}`HasDerivAt.mul_wronskian`: Lagrange's identity
+  $`(p (f g' - f' g))' = f (p g')' - (p f')' g` at a point, for arbitrary twice differentiable $`f`
+  and $`g`.
+* {forward}`TauCeti.hasDerivAt_mul_wronskian_of_sturmLiouville`: Lagrange's identity
+  $`(p (f g' - f' g))' = (q_1 - q_2) f g` for the expanded Sturm–Liouville equation.
+* {forward}`TauCeti.mul_wronskian_eq_of_sturmLiouville`: Abel's identity, $`p (f g' - f' g)` is
+  constant on an open preconnected set.
+* {forward}`TauCeti.wronskian_ne_zero_of_sturmLiouville`: if $`p (f g' - f' g)` is nonzero at one
+  point of such a set, the Wronskian $`f g' - f' g` vanishes nowhere on it.
+* {forward}`HasDerivAt.wronskian_of_secondOrderLinearEquation`: Abel's identity at a point, for
+  $`y'' + p y' + q y = 0`.
+* {forward}`DifferentiableAt.hasDerivAt_wronskian_of_secondOrderLinearEquation`: Abel's identity at
+  a point $`t` for $`P y'' + Q y' + R y = 0` with scalar coefficients $`P \ne 0`, $`Q`, $`R` (the
+  coefficients evaluated at $`t`), written with {name}`deriv`.
 
 ## References
 
-* Gerald Teschl, *Ordinary Differential Equations and Dynamical Systems*, §3.7 (Abel's identity)
+* Gerald Teschl, _Ordinary Differential Equations and Dynamical Systems_, §3.7 (Abel's identity)
   and Ch. 5 (Sturm–Liouville equations and Lagrange's identity).
 -/
 
@@ -108,9 +113,10 @@ section FirstOrderTerm
 
 variable [NontriviallyNormedField 𝕜]
 
-/-- **Abel's identity** at a point: if `f` and `g` have derivatives `f'`, `g'` at `t`, these have
-derivatives `f''`, `g''` at `t`, and both satisfy `y'' + p y' + q y = 0` at `t`, then the
-Wronskian `f g' - f' g` has derivative `-p (f g' - f' g)` at `t`. -/
+/-- *Abel's identity* at a point: if {lean}`f` and {lean}`g` have derivatives {lean}`f'`, {lean}`g'`
+at {lean}`t`, these have derivatives {lean}`f''`, {lean}`g''` at {lean}`t`, and both satisfy
+$`y'' + p y' + q y = 0` at {lean}`t`, then the Wronskian $`f g' - f' g` has derivative
+$`-p (f g' - f' g)` at {lean}`t`. -/
 theorem _root_.HasDerivAt.wronskian_of_secondOrderLinearEquation {f f' g g' : 𝕜 → 𝕜}
     {f'' g'' p q t : 𝕜}
     (hf : HasDerivAt f (f' t) t) (hf' : HasDerivAt f' f'' t)
@@ -119,10 +125,11 @@ theorem _root_.HasDerivAt.wronskian_of_secondOrderLinearEquation {f f' g g' : �
     HasDerivAt (fun s ↦ f s * g' s - f' s * g s) (-p * (f t * g' t - f' t * g t)) t :=
   ((hf.mul hg').sub (hf'.mul hg)).congr_deriv (by linear_combination f t * hge - g t * hfe)
 
-/-- **Abel's identity** at a point `t` for the equation `P y'' + Q y' + R y = 0`, where the
-scalars `P`, `Q`, `R` are the coefficients evaluated at `t` and the leading one is `P ≠ 0`: if
-`f`, `g`, `f'` and `g'` are differentiable at `t` and `f`, `g` satisfy the equation at `t`, then
-the Wronskian `f g' - f' g` has derivative `-(Q / P) (f g' - f' g)` at `t`. -/
+/-- *Abel's identity* at a point {lean}`t` for the equation $`P y'' + Q y' + R y = 0`, where the
+scalars {lean}`P`, {lean}`Q`, {lean}`R` are the coefficients evaluated at {lean}`t` and the leading
+one is $`P \ne 0`: if {lean}`f`, {lean}`g`, $`f'` and $`g'` are differentiable at {lean}`t` and
+{lean}`f`, {lean}`g` satisfy the equation at {lean}`t`, then the Wronskian $`f g' - f' g` has
+derivative $`-(Q / P) (f g' - f' g)` at {lean}`t`. -/
 theorem _root_.DifferentiableAt.hasDerivAt_wronskian_of_secondOrderLinearEquation {f g : 𝕜 → 𝕜}
     {P Q R t : 𝕜} (hP : P ≠ 0)
     (hf : DifferentiableAt 𝕜 f t) (hdf : DifferentiableAt 𝕜 (deriv f) t)
@@ -146,8 +153,8 @@ section RCLike
 variable {𝔸 : Type*} [RCLike 𝕜] [NormedCommRing 𝔸] [NormedAlgebra 𝕜 𝔸]
   {q φ φ' ψ ψ' u w : 𝕜 → 𝔸} {s : Set 𝕜}
 
-/-- The Wronskian `ψ φ' - φ ψ'` of two solutions of `f'' = q f` on a preconnected open set `s`
-of `ℝ` or `ℂ` is constant on `s`. -/
+/-- The Wronskian $`\psi \varphi' - \varphi \psi'` of two solutions of $`f'' = q f` on a
+preconnected open set {lean}`s` of $`\mathbb{R}` or $`\mathbb{C}` is constant on {lean}`s`. -/
 theorem wronskian_eq_of_hasDerivAt (hs : IsOpen s) (hs' : IsPreconnected s)
     (hφ : ∀ t ∈ s, HasDerivAt φ (φ' t) t) (hφ' : ∀ t ∈ s, HasDerivAt φ' (q t * φ t) t)
     (hψ : ∀ t ∈ s, HasDerivAt ψ (ψ' t) t) (hψ' : ∀ t ∈ s, HasDerivAt ψ' (q t * ψ t) t)
@@ -159,9 +166,9 @@ theorem wronskian_eq_of_hasDerivAt (hs : IsOpen s) (hs' : IsPreconnected s)
     (fun r hr ↦ (hderiv r hr).differentiableAt.differentiableWithinAt)
     (fun r hr ↦ (hderiv r hr).deriv) ht ha
 
-/-- **The Wronskian of `C²` solutions is constant.** For two solutions `u`, `w` of `w'' = q w`,
-`C²` on a preconnected open set `s`, the Wronskian `u w' - u' w` takes the same value at any two
-points of `s`. No continuity of `q` is needed. -/
+/-- *The Wronskian of $`C^2` solutions is constant.* For two solutions {lean}`u`, {lean}`w` of
+$`w'' = q w`, $`C^2` on a preconnected open set {lean}`s`, the Wronskian $`u w' - u' w` takes the
+same value at any two points of {lean}`s`. No continuity of {lean}`q` is needed. -/
 theorem wronskian_eq_of_iteratedDeriv_eq_mul (hs : IsOpen s) (hs' : IsPreconnected s)
     (hu : ContDiffOn 𝕜 2 u s) (huq : ∀ x ∈ s, iteratedDeriv 2 u x = q x * u x)
     (hw : ContDiffOn 𝕜 2 w s) (hwq : ∀ x ∈ s, iteratedDeriv 2 w x = q x * w x) {x y : 𝕜}
@@ -173,9 +180,10 @@ theorem wronskian_eq_of_iteratedDeriv_eq_mul (hs : IsOpen s) (hs' : IsPreconnect
     (fun t ht ↦ (hu.hasDerivAt_and_hasDerivAt_deriv hs ht).1)
     (fun t ht ↦ huq t ht ▸ (hu.hasDerivAt_and_hasDerivAt_deriv hs ht).2) hx hy
 
-/-- The Wronskian `ψ φ' - φ ψ'` of the fundamental pair of solutions of `f'' = q f` at `a`, with
-`φ(a) = 0`, `φ'(a) = 1` and `ψ(a) = 1`, is identically one. The value `ψ'(a)` is irrelevant,
-since it is multiplied by `φ(a) = 0`. -/
+/-- The Wronskian $`\psi \varphi' - \varphi \psi'` of the fundamental pair of solutions of
+$`f'' = q f` at {lean}`a`, with $`\varphi(a) = 0`, $`\varphi'(a) = 1` and $`\psi(a) = 1`, is
+identically one. The value $`\psi'(a)` is irrelevant, since it is multiplied by $`\varphi(a) = 0`.
+-/
 theorem wronskian_eq_one_of_hasDerivAt {a : 𝕜}
     (hφ : ∀ t, HasDerivAt φ (φ' t) t) (hφ' : ∀ t, HasDerivAt φ' (q t * φ t) t)
     (hψ : ∀ t, HasDerivAt ψ (ψ' t) t) (hψ' : ∀ t, HasDerivAt ψ' (q t * ψ t) t)
@@ -192,10 +200,10 @@ section SturmLiouville
 
 variable {𝔸 : Type*} {p f g : 𝕜 → 𝔸}
 
-/-- **Lagrange's identity** at a point `z`, for functions with values in a normed commutative
-algebra: `p (f g' - f' g)` has derivative `f (p g'' + p' g') - (p f'' + p' f') g` at `z`. No
-differential equation is assumed, and `f'` and `g'` need to be the derivatives of `f` and `g` only
-at `z`. -/
+/-- *Lagrange's identity* at a point {lean}`z`, for functions with values in a normed commutative
+algebra: $`p (f g' - f' g)` has derivative $`f (p g'' + p' g') - (p f'' + p' f') g` at {lean}`z`. No
+differential equation is assumed, and {lean}`f'` and {lean}`g'` need to be the derivatives of
+{lean}`f` and {lean}`g` only at {lean}`z`. -/
 theorem _root_.HasDerivAt.mul_wronskian [NontriviallyNormedField 𝕜]
     [NormedCommRing 𝔸] [NormedAlgebra 𝕜 𝔸] {f' g' : 𝕜 → 𝔸} {p' f'' g'' : 𝔸} {z : 𝕜}
     (hp : HasDerivAt p p' z) (hf : HasDerivAt f (f' z) z) (hf' : HasDerivAt f' f'' z)
@@ -204,10 +212,10 @@ theorem _root_.HasDerivAt.mul_wronskian [NontriviallyNormedField 𝕜]
       (f z * (p z * g'' + p' * g' z) - (p z * f'' + p' * f' z) * g z) z :=
   (hp.fun_mul ((hf.fun_mul hg').fun_sub (hf'.fun_mul hg))).congr_deriv (by ring)
 
-/-- **Lagrange's identity** for the Sturm–Liouville equation `(p f')' + q f = 0`, written out as
-`p f'' + p' f' + q f = 0`, for functions with values in a normed commutative algebra. If `f`
-solves it at `z` with `q = q₁` and `g` with `q = q₂`, then `p (f g' - f' g)` has derivative
-`(q₁ - q₂) f g` at `z`. -/
+/-- *Lagrange's identity* for the Sturm–Liouville equation $`(p f')' + q f = 0`, written out as
+$`p f'' + p' f' + q f = 0`, for functions with values in a normed commutative algebra. If {lean}`f`
+solves it at {lean}`z` with $`q = q_1` and {lean}`g` with $`q = q_2`, then $`p (f g' - f' g)` has
+derivative $`(q_1 - q_2) f g` at {lean}`z`. -/
 theorem hasDerivAt_mul_wronskian_of_sturmLiouville [NontriviallyNormedField 𝕜]
     [NormedCommRing 𝔸] [NormedAlgebra 𝕜 𝔸] {p' q₁ q₂ : 𝔸} {z : 𝕜}
     (hp : HasDerivAt p p' z)
@@ -221,8 +229,8 @@ theorem hasDerivAt_mul_wronskian_of_sturmLiouville [NontriviallyNormedField 𝕜
 
 variable [RCLike 𝕜] [NormedCommRing 𝔸] [NormedAlgebra 𝕜 𝔸] {p' q : 𝕜 → 𝔸} {V : Set 𝕜}
 
-/-- **Abel's identity** for the Sturm–Liouville equation `p f'' + p' f' + q f = 0`, for functions
-with values in a normed commutative algebra: the product `p (f g' - f' g)` of `p` with the
+/-- *Abel's identity* for the Sturm–Liouville equation $`p f'' + p' f' + q f = 0`, for functions
+with values in a normed commutative algebra: the product $`p (f g' - f' g)` of {lean}`p` with the
 Wronskian of two solutions is constant on every open preconnected set on which both solve the
 equation. -/
 theorem mul_wronskian_eq_of_sturmLiouville (hV : IsOpen V) (hVc : IsPreconnected V)
@@ -243,9 +251,9 @@ theorem mul_wronskian_eq_of_sturmLiouville (hV : IsOpen V) (hVc : IsPreconnected
     (fun y hy ↦ (hW y hy).differentiableAt.differentiableWithinAt) (fun y hy ↦ (hW y hy).deriv)
     hx hz
 
-/-- If the product `p (f g' - f' g)` of `p` with the Wronskian of two solutions of the
-Sturm–Liouville equation `p f'' + p' f' + q f = 0` is nonzero at one point of an open preconnected
-set, then the Wronskian `f g' - f' g` vanishes nowhere on that set. -/
+/-- If the product $`p (f g' - f' g)` of {lean}`p` with the Wronskian of two solutions of the
+Sturm–Liouville equation $`p f'' + p' f' + q f = 0` is nonzero at one point of an open preconnected
+set, then the Wronskian $`f g' - f' g` vanishes nowhere on that set. -/
 theorem wronskian_ne_zero_of_sturmLiouville (hV : IsOpen V) (hVc : IsPreconnected V)
     (hp : ∀ z ∈ V, HasDerivAt p (p' z) z)
     (hf : DifferentiableOn 𝕜 f V) (hf' : DifferentiableOn 𝕜 (deriv f) V)

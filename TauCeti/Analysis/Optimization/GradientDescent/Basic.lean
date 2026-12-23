@@ -9,49 +9,59 @@ public import TauCeti.Analysis.Optimization.LipschitzSmooth
 public import Mathlib.Topology.Algebra.InfiniteSum.Defs
 import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Topology.Algebra.InfiniteSum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gradient descent with a fixed step size
 
-Let `f` be a real function on a real Hilbert space. Gradient descent with step size `η` moves
-from `x` to `gradientStep f η x = x - η • ∇ f x`, and its iterates from `x₀` are
-`gradientDescent f η x₀ k = (gradientStep f η)^[k] x₀`.
+Let $`f` be a real function on a real Hilbert space. Gradient descent with step size $`\eta` moves
+from $`x` to $`\operatorname{gradientStep}(f, \eta, x) = x - \eta \cdot \nabla f(x)`, and its
+iterates from $`x_0` are
+{forward_lean (ns := TauCeti)}`gradientDescent f η x₀ k = (gradientStep f η)^[k] x₀`.
 
-For a `K`-smooth `f`, sufficient decrease at every iterate telescopes to
-`η * (1 - K * η / 2) * ∑_{i < k} ‖∇ f (x i)‖ ^ 2 ≤ f x₀ - f (x k)`, for every real `η`. If moreover
-`f` is bounded below by `m` and `0 < η` with `η * K < 2`, the squared gradient norms along the
-iterates are summable, so the gradients tend to `0`, and their sum is at most
-`(f x₀ - m) / (η * (1 - K * η / 2))`. For `η * K ≤ 1` this gives the familiar bounds
-`∑_{i < k} ‖∇ f (x i)‖ ^ 2 ≤ 2 * (f x₀ - m) / η` and, for `k ≥ 1`, some `i < k` with
-`‖∇ f (x i)‖ ^ 2 ≤ 2 * (f x₀ - m) / (η * k)`. No convexity is assumed: these are the guarantees of
-gradient descent on a nonconvex smooth function.
+For a $`K`-smooth $`f`, sufficient decrease at every iterate telescopes to
+$`\eta \cdot (1 - K \cdot \eta / 2) \cdot \sum_{i < k} \|\nabla f(x_i)\|^2 \le f(x_0) - f(x_k)`, for
+every real $`\eta`. If moreover $`f` is bounded below by $`m` and $`0 < \eta` with
+$`\eta \cdot K < 2`, the squared gradient norms along the iterates are summable, so the gradients
+tend to $`0`, and their sum is at most $`(f(x_0) - m) / (\eta \cdot (1 - K \cdot \eta / 2))`. For
+$`\eta \cdot K \le 1` this gives the familiar bounds
+$`\sum_{i < k} \|\nabla f(x_i)\|^2 \le 2 \cdot (f(x_0) - m) / \eta` and, for $`k \ge 1`, some
+$`i < k` with $`\|\nabla f(x_i)\|^2 \le 2 \cdot (f(x_0) - m) / (\eta \cdot k)`. No convexity is
+assumed: these are the guarantees of gradient descent on a nonconvex smooth function.
 
 ## Main definitions
 
-* `TauCeti.gradientStep`: one step `x ↦ x - η • ∇ f x` of gradient descent.
-* `TauCeti.gradientDescent`: the iterates of gradient descent.
+* {forward}`TauCeti.gradientStep`: one step $`x \mapsto x - \eta \cdot \nabla f x` of gradient
+  descent.
+* {forward}`TauCeti.gradientDescent`: the iterates of gradient descent.
 
 ## Main statements
 
-* `TauCeti.LipschitzSmoothWith.apply_gradientStep_le_sub_mul`: sufficient decrease for a gradient
-  step, `f (gradientStep f η x) ≤ f x - η * (1 - K * η / 2) * ‖∇ f x‖ ^ 2` for every real `η`.
-* `TauCeti.LipschitzSmoothWith.apply_gradientStep_le`: for `0 ≤ η` with `η * K ≤ 1`, a gradient
-  step decreases `f` by at least `η / 2 * ‖∇ f x‖ ^ 2`.
-* `TauCeti.LipschitzSmoothWith.antitone_apply_gradientDescent`: for `0 ≤ η` with `η * K ≤ 2`, the
-  values of `f` along gradient descent are nonincreasing.
-* `TauCeti.gradientDescent_mul_sum_norm_gradient_sq_le`: the telescoped sufficient decrease.
-* `TauCeti.gradientDescent_sum_norm_gradient_sq_le_of_mul_lt_two`,
-  `TauCeti.gradientDescent_sum_norm_gradient_sq_le`: the bounds on the sum of the squared gradient
-  norms, for `η * K < 2` and for `η * K ≤ 1`.
-* `TauCeti.exists_norm_gradient_gradientDescent_sq_le`: the best squared gradient norm among the
-  first `k` iterates is at most `2 * (f x₀ - m) / (η * k)`.
-* `TauCeti.summable_norm_gradient_gradientDescent_sq`,
-  `TauCeti.tendsto_gradient_gradientDescent`: summability of the squared gradient norms and
-  convergence of the gradients to `0`.
+* {forward}`TauCeti.LipschitzSmoothWith.apply_gradientStep_le_sub_mul`: sufficient decrease for a
+  gradient step,
+  $`f(\operatorname{gradientStep}(f, \eta, x)) \le f(x) - \eta \cdot (1 - K \cdot \eta / 2) \cdot \|\nabla f(x)\|^2`
+  for every real $`\eta`.
+* {forward}`TauCeti.LipschitzSmoothWith.apply_gradientStep_le`: for $`0 \le \eta` with
+  $`\eta \cdot K \le 1`, a gradient step decreases $`f` by at least
+  $`\eta / 2 \cdot \|\nabla f(x)\|^2`.
+* {forward}`TauCeti.LipschitzSmoothWith.antitone_apply_gradientDescent`: for $`0 \le \eta` with
+  $`\eta \cdot K \le 2`, the values of $`f` along gradient descent are nonincreasing.
+* {forward}`TauCeti.gradientDescent_mul_sum_norm_gradient_sq_le`: the telescoped sufficient
+  decrease.
+* {forward}`TauCeti.gradientDescent_sum_norm_gradient_sq_le_of_mul_lt_two`,
+  {forward}`TauCeti.gradientDescent_sum_norm_gradient_sq_le`: the bounds on the sum of the squared
+  gradient norms, for $`\eta \cdot K < 2` and for $`\eta \cdot K \le 1`.
+* {forward}`TauCeti.exists_norm_gradient_gradientDescent_sq_le`: the best squared gradient norm
+  among the first $`k` iterates is at most $`2 \cdot (f(x_0) - m) / (\eta \cdot k)`.
+* {forward}`TauCeti.summable_norm_gradient_gradientDescent_sq`,
+  {forward}`TauCeti.tendsto_gradient_gradientDescent`: summability of the squared gradient norms and
+  convergence of the gradients to $`0`.
 
 ## References
 
-* Yu. Nesterov, *Lectures on convex optimization*, 2nd ed., Springer, 2018, (1.2.20)–(1.2.22).
+* Yu. Nesterov, _Lectures on convex optimization_, 2nd ed., Springer, 2018, (1.2.20)–(1.2.22).
 -/
 
 public section
@@ -64,10 +74,12 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   {K : ℝ≥0} {f : E → ℝ} {η m : ℝ}
 
-/-- One step of gradient descent with step size `η`: `x ↦ x - η • ∇ f x`. -/
+/-- One step of gradient descent with step size {lean}`η`: $`x \mapsto x - \eta \cdot \nabla f x`.
+-/
 noncomputable def gradientStep (f : E → ℝ) (η : ℝ) (x : E) : E := x - η • ∇ f x
 
-/-- The `k`-th iterate of gradient descent on `f` with step size `η`, started at `x₀`. -/
+/-- The {lean}`k`-th iterate of gradient descent on {lean}`f` with step size {lean}`η`, started at
+{lean}`x₀`. -/
 noncomputable def gradientDescent (f : E → ℝ) (η : ℝ) (x₀ : E) (k : ℕ) : E :=
   (gradientStep f η)^[k] x₀
 
@@ -87,8 +99,8 @@ theorem gradientDescent_succ (f : E → ℝ) (η : ℝ) (x₀ : E) (k : ℕ) :
     gradientDescent f η x₀ (k + 1) = gradientStep f η (gradientDescent f η x₀ k) := by
   rw [gradientDescent_def, gradientDescent_def, Function.iterate_succ_apply']
 
-/-- Running gradient descent for `k + n` steps is running it for `k` steps from the `n`-th
-iterate. -/
+/-- Running gradient descent for $`k + n` steps is running it for {lean}`k` steps from the
+{lean}`n`-th iterate. -/
 theorem gradientDescent_add (f : E → ℝ) (η : ℝ) (x₀ : E) (k n : ℕ) :
     gradientDescent f η x₀ (k + n) = gradientDescent f η (gradientDescent f η x₀ n) k := by
   simp only [gradientDescent_def, Function.iterate_add_apply]
@@ -97,16 +109,16 @@ theorem gradientDescent_add (f : E → ℝ) (η : ℝ) (x₀ : E) (k n : ℕ) :
 theorem gradientStep_eq_self_iff {x : E} (hη : η ≠ 0) : gradientStep f η x = x ↔ ∇ f x = 0 := by
   rw [gradientStep_def, sub_eq_self, smul_eq_zero, or_iff_right hη]
 
-/-- **Sufficient decrease for a gradient step.** For a `K`-smooth function and every real step
-size `η`, `f (gradientStep f η x) ≤ f x - η * (1 - K * η / 2) * ‖∇ f x‖ ^ 2`. -/
+/-- *Sufficient decrease for a gradient step.* For a {lean}`K`-smooth function and every real step
+size {lean}`η`, {lean}`f (gradientStep f η x) ≤ f x - η * (1 - K * η / 2) * ‖∇ f x‖ ^ 2`. -/
 theorem LipschitzSmoothWith.apply_gradientStep_le_sub_mul (hf : LipschitzSmoothWith ℝ K f)
     (η : ℝ) (x : E) : f (gradientStep f η x) ≤ f x - η * (1 - K * η / 2) * ‖∇ f x‖ ^ 2 := by
   rw [gradientStep_def]
   exact hf.apply_sub_smul_gradient_le x η
 
-/-- Sufficient decrease along gradient descent: for a `K`-smooth function and every real step
-size `η`, each iterate decreases `f` by at least `η * (1 - K * η / 2)` times the squared gradient
-norm at the previous iterate. -/
+/-- Sufficient decrease along gradient descent: for a {lean}`K`-smooth function and every real step
+size {lean}`η`, each iterate decreases {lean}`f` by at least $`\eta \cdot (1 - K \cdot \eta / 2)`
+times the squared gradient norm at the previous iterate. -/
 theorem LipschitzSmoothWith.apply_gradientDescent_succ_le_sub_mul
     (hf : LipschitzSmoothWith ℝ K f) (η : ℝ) (x₀ : E) (k : ℕ) :
     f (gradientDescent f η x₀ (k + 1)) ≤
@@ -115,8 +127,9 @@ theorem LipschitzSmoothWith.apply_gradientDescent_succ_le_sub_mul
   rw [gradientDescent_succ]
   exact hf.apply_gradientStep_le_sub_mul η _
 
-/-- **Sufficient decrease for a short step.** For a `K`-smooth function, `0 ≤ η` and
-`η * K ≤ 1`, the gradient step satisfies `f (gradientStep f η x) ≤ f x - η / 2 * ‖∇ f x‖ ^ 2`. -/
+/-- *Sufficient decrease for a short step.* For a {lean}`K`-smooth function, $`0 \le \eta` and
+$`\eta \cdot K \le 1`, the gradient step satisfies
+{lean}`f (gradientStep f η x) ≤ f x - η / 2 * ‖∇ f x‖ ^ 2`. -/
 theorem LipschitzSmoothWith.apply_gradientStep_le (hf : LipschitzSmoothWith ℝ K f) (hη : 0 ≤ η)
     (hηK : η * K ≤ 1) (x : E) : f (gradientStep f η x) ≤ f x - η / 2 * ‖∇ f x‖ ^ 2 := by
   have h := hf.apply_gradientStep_le_sub_mul η x
@@ -124,8 +137,8 @@ theorem LipschitzSmoothWith.apply_gradientStep_le (hf : LipschitzSmoothWith ℝ 
     mul_nonneg (mul_nonneg hη (sub_nonneg.2 hηK)) (sq_nonneg _)
   linarith
 
-/-- For a `K`-smooth function, `0 ≤ η` and `η * K ≤ 2`, the values of `f` along gradient descent
-are nonincreasing. -/
+/-- For a {lean}`K`-smooth function, $`0 \le \eta` and $`\eta \cdot K \le 2`, the values of
+{lean}`f` along gradient descent are nonincreasing. -/
 theorem LipschitzSmoothWith.antitone_apply_gradientDescent (hf : LipschitzSmoothWith ℝ K f)
     (hη : 0 ≤ η) (hηK : η * K ≤ 2) (x₀ : E) : Antitone fun k ↦ f (gradientDescent f η x₀ k) := by
   refine antitone_nat_of_succ_le fun k ↦ ?_
@@ -134,8 +147,10 @@ theorem LipschitzSmoothWith.antitone_apply_gradientDescent (hf : LipschitzSmooth
     mul_nonneg (mul_nonneg hη (by linarith)) (sq_nonneg _)
   linarith
 
-/-- **Telescoped sufficient decrease.** For a `K`-smooth function and every real step size `η`,
-`η * (1 - K * η / 2) * ∑_{i < k} ‖∇ f (x i)‖ ^ 2 ≤ f x₀ - f (x k)` along gradient descent. -/
+/-- *Telescoped sufficient decrease.* For a {lean}`K`-smooth function and every real step size
+{lean}`η`,
+$`\eta \cdot (1 - K \cdot \eta / 2) \cdot \sum_{i < k} \|\nabla f(x_i)\|^2 \le f(x_0) - f(x_k)`
+along gradient descent. -/
 theorem gradientDescent_mul_sum_norm_gradient_sq_le (hf : LipschitzSmoothWith ℝ K f) (η : ℝ)
     (x₀ : E) (k : ℕ) :
     η * (1 - K * η / 2) * ∑ i ∈ range k, ‖∇ f (gradientDescent f η x₀ i)‖ ^ 2 ≤
@@ -146,9 +161,9 @@ theorem gradientDescent_mul_sum_norm_gradient_sq_le (hf : LipschitzSmoothWith �
     rw [sum_range_succ]
     linear_combination ih + hf.apply_gradientDescent_succ_le_sub_mul η x₀ k
 
-/-- For a `K`-smooth function bounded below by `m`, `0 < η` and `η * K < 2`, the squared
-gradient norms along gradient descent satisfy
-`∑_{i < k} ‖∇ f (x i)‖ ^ 2 ≤ (f x₀ - m) / (η * (1 - K * η / 2))`. -/
+/-- For a {lean}`K`-smooth function bounded below by {lean}`m`, $`0 < \eta` and $`\eta \cdot K < 2`,
+the squared gradient norms along gradient descent satisfy
+$`\sum_{i < k} \|\nabla f(x_i)\|^2 \le (f(x_0) - m) / (\eta \cdot (1 - K \cdot \eta / 2))`. -/
 theorem gradientDescent_sum_norm_gradient_sq_le_of_mul_lt_two (hf : LipschitzSmoothWith ℝ K f)
     (hm : ∀ y, m ≤ f y) (hη : 0 < η) (hηK : η * K < 2) (x₀ : E) (k : ℕ) :
     ∑ i ∈ range k, ‖∇ f (gradientDescent f η x₀ i)‖ ^ 2 ≤ (f x₀ - m) / (η * (1 - K * η / 2)) := by
@@ -156,8 +171,9 @@ theorem gradientDescent_sum_norm_gradient_sq_le_of_mul_lt_two (hf : LipschitzSmo
   rw [le_div_iff₀' hc]
   linarith [gradientDescent_mul_sum_norm_gradient_sq_le hf η x₀ k, hm (gradientDescent f η x₀ k)]
 
-/-- For a `K`-smooth function bounded below by `m`, `0 < η` and `η * K ≤ 1`, the squared
-gradient norms along gradient descent satisfy `∑_{i < k} ‖∇ f (x i)‖ ^ 2 ≤ 2 * (f x₀ - m) / η`. -/
+/-- For a {lean}`K`-smooth function bounded below by {lean}`m`, $`0 < \eta` and
+$`\eta \cdot K \le 1`, the squared gradient norms along gradient descent satisfy
+$`\sum_{i < k} \|\nabla f(x_i)\|^2 \le 2 \cdot (f(x_0) - m) / \eta`. -/
 theorem gradientDescent_sum_norm_gradient_sq_le (hf : LipschitzSmoothWith ℝ K f)
     (hm : ∀ y, m ≤ f y) (hη : 0 < η) (hηK : η * K ≤ 1) (x₀ : E) (k : ℕ) :
     ∑ i ∈ range k, ‖∇ f (gradientDescent f η x₀ i)‖ ^ 2 ≤ 2 * (f x₀ - m) / η := by
@@ -167,9 +183,9 @@ theorem gradientDescent_sum_norm_gradient_sq_le (hf : LipschitzSmoothWith ℝ K 
   rw [div_le_div_iff₀ (mul_pos hη (by linarith)) hη]
   nlinarith [mul_nonneg h0 (mul_nonneg hη.le (sub_nonneg.2 hηK))]
 
-/-- **The rate of gradient descent on a smooth function.** For a `K`-smooth function bounded below
-by `m`, `0 < η`, `η * K ≤ 1` and `k ≥ 1`, some iterate `x i` with `i < k` satisfies
-`‖∇ f (x i)‖ ^ 2 ≤ 2 * (f x₀ - m) / (η * k)`. -/
+/-- *The rate of gradient descent on a smooth function.* For a {lean}`K`-smooth function bounded
+below by {lean}`m`, $`0 < \eta`, $`\eta \cdot K \le 1` and $`k \ge 1`, some iterate $`x_i` with
+$`i < k` satisfies $`\|\nabla f(x_i)\|^2 \le 2 \cdot (f(x_0) - m) / (\eta \cdot k)`. -/
 theorem exists_norm_gradient_gradientDescent_sq_le (hf : LipschitzSmoothWith ℝ K f)
     (hm : ∀ y, m ≤ f y) (hη : 0 < η) (hηK : η * K ≤ 1) (x₀ : E) {k : ℕ} (hk : 1 ≤ k) :
     ∃ i < k, ‖∇ f (gradientDescent f η x₀ i)‖ ^ 2 ≤ 2 * (f x₀ - m) / (η * k) := by
@@ -182,16 +198,16 @@ theorem exists_norm_gradient_gradientDescent_sq_le (hf : LipschitzSmoothWith ℝ
   obtain ⟨i, hi, h⟩ := exists_le_of_sum_le (nonempty_range_iff.2 (by omega)) hle
   exact ⟨i, mem_range.1 hi, h⟩
 
-/-- For a `K`-smooth function bounded below, `0 < η` and `η * K < 2`, the squared gradient norms
-along gradient descent are summable. -/
+/-- For a {lean}`K`-smooth function bounded below, $`0 < \eta` and $`\eta \cdot K < 2`, the squared
+gradient norms along gradient descent are summable. -/
 theorem summable_norm_gradient_gradientDescent_sq (hf : LipschitzSmoothWith ℝ K f)
     (hm : ∀ y, m ≤ f y) (hη : 0 < η) (hηK : η * K < 2) (x₀ : E) :
     Summable fun i ↦ ‖∇ f (gradientDescent f η x₀ i)‖ ^ 2 :=
   summable_of_sum_range_le (fun _ ↦ sq_nonneg _) fun k ↦
     gradientDescent_sum_norm_gradient_sq_le_of_mul_lt_two hf hm hη hηK x₀ k
 
-/-- For a `K`-smooth function bounded below, `0 < η` and `η * K < 2`, the gradients along
-gradient descent tend to `0`. -/
+/-- For a {lean}`K`-smooth function bounded below, $`0 < \eta` and $`\eta \cdot K < 2`, the
+gradients along gradient descent tend to $`0`. -/
 theorem tendsto_gradient_gradientDescent (hf : LipschitzSmoothWith ℝ K f)
     (hm : ∀ y, m ≤ f y) (hη : 0 < η) (hηK : η * K < 2) (x₀ : E) :
     Tendsto (fun k ↦ ∇ f (gradientDescent f η x₀ k)) atTop (𝓝 0) := by

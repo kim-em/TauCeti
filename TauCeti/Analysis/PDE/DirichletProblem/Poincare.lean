@@ -9,50 +9,59 @@ public import TauCeti.Analysis.PDE.DirichletProblem
 import TauCeti.Algebra.Order.Ring.Basic
 import TauCeti.Analysis.PDE.EnergyForm.Garding
 import TauCeti.Analysis.PDE.EnergyForm.Poincare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirichlet problem on domains contained in a slab or a ball
 
-Consider a uniformly elliptic operator with bounded coefficients, nonnegative potential and
-drift bounded by `β`. If the domain lies in a slab of width `P` or a ball of diameter `P`, the
-Poincaré inequality gives coercivity when `β P < λ`, where `λ` is the lower ellipticity constant.
-Lax–Milgram then gives the unique zero-boundary solution, and on a ball-contained domain it
-also gives the solution with prescribed Sobolev boundary values.
+Consider a uniformly elliptic operator with bounded coefficients, nonnegative potential and drift
+bounded by $`\beta`. If the domain lies in a slab of width $`P` or a ball of diameter $`P`, the
+Poincaré inequality gives coercivity when $`\beta P < \lambda`, where $`\lambda` is the lower
+ellipticity constant. Lax–Milgram then gives the unique zero-boundary solution, and on a
+ball-contained domain it also gives the solution with prescribed Sobolev boundary values.
 
 ## The Poisson problem
 
-Specialising to `a = 1`, `b = 0`, `c = 0` on a domain contained in a ball gives
-`TauCeti.PDE.existsUnique_isWeakSolutionDirichlet_laplacian_of_subset_ball`: the Poisson problem
-`-Δu = f` in `Ω`, `u = 0` on `∂Ω`, has a unique weak solution whenever `Ω` is contained in a
-ball. Unfolded through `TauCeti.PDE.isWeakSolutionDirichlet_one_zero_zero_iff` the variational
-equation reads `∫_Ω ∇v · ∇u = ∫_Ω f v`, the classical weak form of Poisson's equation.
+Specialising to $`a = 1`, $`b = 0`, $`c = 0` on a domain contained in a ball gives
+{forward}`TauCeti.PDE.existsUnique_isWeakSolutionDirichlet_laplacian_of_subset_ball`: the Poisson
+problem $`-\Delta u = f` in $`\Omega`, $`u = 0` on $`\partial\Omega`, has a unique weak solution
+whenever $`\Omega` is contained in a ball. Unfolded through
+{name}`TauCeti.PDE.isWeakSolutionDirichlet_one_zero_zero_iff` the variational equation reads
+$`\int_{\Omega} \nabla v \cdot \nabla u = \int_{\Omega} f v`, the classical weak form of Poisson's
+equation.
 
 ## Main results
 
-All names below are relative to `TauCeti.PDE`.
+All names below are relative to the namespace TauCeti.PDE.
 
-* `UniformlyEllipticOn.isCoercive_energyFormH1L0_of_subset_ball` gives coercivity on `H¹₀(Ω)`
-  when `Ω ⊆ B(z, R)` and `2βR < λ`.
-* `UniformlyEllipticOn.existsUnique_isWeakSolutionDirichlet_of_subset_slab` and
-  `UniformlyEllipticOn.existsUnique_isWeakSolutionDirichlet_of_subset_ball` give the unique
-  zero-boundary weak solution for square-integrable forcing on the respective domains.
-* `UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball`
-  gives the unique solution with prescribed Sobolev boundary values and `H⁻¹` forcing on a domain
-  contained in a ball.
-* `UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_isBounded`
-  solves `-div(a ∇u) + c u = f - div G` on a bounded domain with `c ≥ 0`, square-integrable
-  `f` and `G`, and prescribed boundary values `u - g ∈ H¹₀(Ω)`.
-* `existsUnique_isWeakSolutionDirichlet_laplacian_of_subset_ball` gives the unique weak solution
-  to the zero-boundary Poisson problem on a domain contained in a ball.
-* `exists_energyFormH1_eq_integral_of_subset_ball` gives the Poisson solution in integral form,
-  tested against every `v ∈ H¹₀(Ω)`.
-* `exists_isCoercive_laplacian_of_isBounded` gives coercivity of the Laplacian energy form on
-  `H¹₀(Ω)` for every bounded `Ω`.
+* {forward (full := TauCeti.PDE.UniformlyEllipticOn.isCoercive_energyFormH1L0_of_subset_ball)}`UniformlyEllipticOn.isCoercive_energyFormH1L0_of_subset_ball`
+  gives coercivity on $`H^1_0(\Omega)` when $`\Omega \subseteq B(z, R)` and $`2\beta R < \lambda`.
+* {forward (full := TauCeti.PDE.UniformlyEllipticOn.existsUnique_isWeakSolutionDirichlet_of_subset_slab)}`UniformlyEllipticOn.existsUnique_isWeakSolutionDirichlet_of_subset_slab`
+  and
+  {forward (full := TauCeti.PDE.UniformlyEllipticOn.existsUnique_isWeakSolutionDirichlet_of_subset_ball)}`UniformlyEllipticOn.existsUnique_isWeakSolutionDirichlet_of_subset_ball`
+  give the unique zero-boundary weak solution for square-integrable forcing on the respective
+  domains.
+* {forward (full := TauCeti.PDE.UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball)}`UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball`
+  gives the unique solution with prescribed Sobolev boundary values and $`H^{-1}` forcing on a
+  domain contained in a ball.
+* {forward (full := TauCeti.PDE.UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_isBounded)}`UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_isBounded`
+  solves $`-\operatorname{div}(a \nabla u) + c(u) = f - \operatorname{div}(G)` on a bounded domain
+  with $`c \ge 0`, square-integrable $`f` and $`G`, and prescribed boundary values
+  $`u - g \in H^1_0(\Omega)`.
+* {forward (full := TauCeti.PDE.existsUnique_isWeakSolutionDirichlet_laplacian_of_subset_ball)}`existsUnique_isWeakSolutionDirichlet_laplacian_of_subset_ball`
+  gives the unique weak solution to the zero-boundary Poisson problem on a domain contained in a
+  ball.
+* {forward (full := TauCeti.PDE.exists_energyFormH1_eq_integral_of_subset_ball)}`exists_energyFormH1_eq_integral_of_subset_ball`
+  gives the Poisson solution in integral form, tested against every $`v \in H^1_0(\Omega)`.
+* {forward (full := TauCeti.PDE.exists_isCoercive_laplacian_of_isBounded)}`exists_isCoercive_laplacian_of_isBounded`
+  gives coercivity of the Laplacian energy form on $`H^1_0(\Omega)` for every bounded $`\Omega`.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, Section 6.2.2 (existence of weak solutions);
-D. Gilbarg and N. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+L. C. Evans, _Partial Differential Equations_, Section 6.2.2 (existence of weak solutions);
+D. Gilbarg and N. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
 Chapter 8, Theorem 8.3.
 -/
 
@@ -76,13 +85,14 @@ variable {n : ℕ} {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
 
 namespace UniformlyEllipticOn
 
-/-- **Existence and uniqueness for a domain trapped in a slab.** If `Ω ⊆ ℝ^{n+1}` lies between
-the hyperplanes `xᵢ = s` and `xᵢ = t`, the principal part is uniformly elliptic with constants
-`λ ≤ Λ`, the drift is bounded by `β`, the mass coefficient is bounded by `γ` and nonnegative,
-and the drift is small in the sense `β(t - s) < λ`, then the Dirichlet problem has exactly one
-weak solution for every `f ∈ L²(Ω)`. The Poincaré constant of the slab is its width, and the
-domain need not be bounded: boundedness in one direction is enough. Neither `0 ≤ β` nor `s ≤ t`
-is assumed, since either failing forces `Ω` to be empty. -/
+/-- *Existence and uniqueness for a domain trapped in a slab.* If
+$`\Omega \subseteq \mathbb{R}^{n+1}` lies between the hyperplanes $`x_i = s` and $`x_i = t`, the
+principal part is uniformly elliptic with constants $`\lambda \le \Lambda`, the drift is bounded by
+$`\beta`, the mass coefficient is bounded by $`\gamma` and nonnegative, and the drift is small in
+the sense $`\beta(t - s) < \lambda`, then the Dirichlet problem has exactly one weak solution for
+every $`f \in L^2(\Omega)`. The Poincaré constant of the slab is its width, and the domain need not
+be bounded: boundedness in one direction is enough. Neither $`0 \le \beta` nor $`s \le t` is
+assumed, since either failing forces $`\Omega` to be empty. -/
 theorem existsUnique_isWeakSolutionDirichlet_of_subset_slab
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) a lam Lam)
     (ha : AEStronglyMeasurable a (volume.restrict Omega))
@@ -111,11 +121,13 @@ theorem existsUnique_isWeakSolutionDirichlet_of_subset_slab
       (fun x hx => (hb_bound x hx).trans (le_max_left beta 0)) hc_bound hc_nonneg
       (fun x hx => Icc_subset_Icc_right (le_max_right s t) (hslab x hx)) w.property) f
 
-/-- **Coercivity on a domain inside a ball.** For `Ω ⊆ B(z, R) ⊆ ℝ^{n+1}` with a uniformly
-elliptic principal part, a drift bounded by `β`, a bounded nonnegative mass coefficient and the
-smallness condition `2βR < λ`, the energy form is coercive on `H¹₀(Ω)`. The Poincaré constant
-used is the diameter bound `2R`, not the sharp one, so the smallness condition is not sharp
-either. Neither `0 ≤ β` nor `0 ≤ R` is assumed, since either failing forces `Ω` to be empty. -/
+/-- *Coercivity on a domain inside a ball.* For
+$`\Omega \subseteq B(z, R) \subseteq \mathbb{R}^{n+1}` with a uniformly elliptic principal part, a
+drift bounded by $`\beta`, a bounded nonnegative mass coefficient and the smallness condition
+$`2\beta R < \lambda`, the energy form is coercive on $`H^1_0(\Omega)`. The Poincaré constant used
+is the diameter bound $`2R`, not the sharp one, so the smallness condition is not sharp either.
+Neither $`0 \le \beta` nor $`0 \le R` is assumed, since either failing forces $`\Omega` to be empty.
+-/
 theorem isCoercive_energyFormH1L0_of_subset_ball
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) a lam Lam)
     (ha : AEStronglyMeasurable a (volume.restrict Omega))
@@ -138,11 +150,12 @@ theorem isCoercive_energyFormH1L0_of_subset_ball
       (fun x hx => (hb_bound x hx).trans (le_max_left beta 0)) hc_bound hc_nonneg
       (hball.trans (Metric.ball_subset_ball (le_max_left R 0))) w.property
 
-/-- **Existence and uniqueness for a domain inside a ball.** For `Ω ⊆ B(z, R) ⊆ ℝ^{n+1}` with a
-uniformly elliptic principal part, a drift bounded by `β`, a bounded nonnegative mass
-coefficient and the smallness condition `2βR < λ`, the Dirichlet problem has exactly one weak
-solution for every `f ∈ L²(Ω)`. The energy form is coercive by
-`TauCeti.PDE.UniformlyEllipticOn.isCoercive_energyFormH1L0_of_subset_ball`. -/
+/-- *Existence and uniqueness for a domain inside a ball.* For
+$`\Omega \subseteq B(z, R) \subseteq \mathbb{R}^{n+1}` with a uniformly elliptic principal part, a
+drift bounded by $`\beta`, a bounded nonnegative mass coefficient and the smallness condition
+$`2\beta R < \lambda`, the Dirichlet problem has exactly one weak solution for every
+$`f \in L^2(\Omega)`. The energy form is coercive by
+{name}`TauCeti.PDE.UniformlyEllipticOn.isCoercive_energyFormH1L0_of_subset_ball`. -/
 theorem existsUnique_isWeakSolutionDirichlet_of_subset_ball
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) a lam Lam)
     (ha : AEStronglyMeasurable a (volume.restrict Omega))
@@ -162,12 +175,14 @@ theorem existsUnique_isWeakSolutionDirichlet_of_subset_ball
     (h.isCoercive_energyFormH1L0_of_subset_ball ha hb hc hb_bound hc_bound hc_nonneg hball hsmall
       hcoeff) f
 
-/-- **The Dirichlet problem with boundary values in `H¹(Ω)`, for a domain inside a ball.** Under
-the hypotheses of
-`TauCeti.PDE.UniformlyEllipticOn.existsUnique_isWeakSolutionDirichlet_of_subset_ball`, for every
-`ℓ ∈ H⁻¹(Ω)` and every `g ∈ H¹(Ω)` there is exactly one `u ∈ H¹(Ω)` with `u - g ∈ H¹₀(Ω)` and
-`a(u, v) = ℓ v` for every `v ∈ H¹₀(Ω)`: the weak solution of `L u = ℓ` in `Ω`, `u = g` on
-`∂Ω`. For `f ∈ L²(Ω)` the forcing `v ↦ ∫_Ω f v` is `TauCeti.PDE.dirichletForcing f`. -/
+/-- *The Dirichlet problem with boundary values in $`H^1(\Omega)`, for a domain inside a ball.*
+Under the hypotheses of
+{name}`TauCeti.PDE.UniformlyEllipticOn.existsUnique_isWeakSolutionDirichlet_of_subset_ball`, for
+every $`\mathcal{l} \in H^{-1}(\Omega)` and every $`g \in H^1(\Omega)` there is exactly one
+$`u \in H^1(\Omega)` with $`u - g \in H^1_0(\Omega)` and $`a(u, v) = \mathcal{l} v` for every
+$`v \in H^1_0(\Omega)`: the weak solution of $`L u = \mathcal{l}` in $`\Omega`, $`u = g` on
+$`\partial\Omega`. For $`f \in L^2(\Omega)` the forcing $`v \mapsto \int_{\Omega} f v` is
+{name}`TauCeti.PDE.dirichletForcing` applied to $`f`. -/
 theorem existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) a lam Lam)
     (ha : AEStronglyMeasurable a (volume.restrict Omega))
@@ -189,14 +204,17 @@ theorem existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball
       hcoeff) g ℓ
 
 attribute [local instance] W1p0.instNormedAddCommGroup W1p0.instInnerProductSpace in
-/-- **Weak solvability of the Dirichlet problem with a nonnegative zero-order term on a bounded
-domain.** The Dirichlet problem `-∂ᵢ(aⁱʲ ∂ⱼu) + c u = f - div G` in `Ω`, `u = g` on `∂Ω`, with `a`
-uniformly elliptic and measurable on `Ω`, `c` measurable with `0 ≤ c ≤ γ`, `f ∈ L²(Ω)` and
-`G ∈ L²(Ω; ℝ^{n+1})`, has exactly one weak solution on a bounded `Ω`: exactly one `u ∈ H¹(Ω)` with
-`u - g ∈ H¹₀(Ω)` and `∫_Ω ⟨a ∇u, ∇v⟩ + ∫_Ω c u v = ∫_Ω ⟨G, ∇v⟩ + ∫_Ω f v` for every
-`v ∈ H¹₀(Ω)`. The energy form is coercive on `H¹₀(Ω)` since `Ω` lies in a ball, and Lax–Milgram
-applies, by
-`UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball`. -/
+/-- *Weak solvability of the Dirichlet problem with a nonnegative zero-order term on a bounded
+domain.* The Dirichlet problem $`-\partial_i(a^{ij} \partial_j u) + c u = f - \operatorname{div} G`
+in $`\Omega`, $`u = g` on $`\partial\Omega`, with {lean}`a` uniformly elliptic and measurable on
+$`\Omega`, {lean}`c` measurable with $`0 \le c \le \gamma`, $`f \in L^2(\Omega)` and
+$`G \in L^2(\Omega; \mathbb{R}^{n+1})`, has exactly one weak solution on a bounded $`\Omega`:
+exactly one $`u \in H^1(\Omega)` with $`u - g \in H^1_0(\Omega)` and
+$`\int_{\Omega} \langle a \nabla u, \nabla v\rangle + \int_{\Omega} c u v = \int_{\Omega} \langle G, \nabla v\rangle + \int_{\Omega} f v`
+for every $`v \in H^1_0(\Omega)`. The energy form is coercive on $`H^1_0(\Omega)` since $`\Omega`
+lies in a ball, and Lax–Milgram applies, by
+{name}`UniformlyEllipticOn.existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball`.
+-/
 theorem existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_isBounded
     {f : EuclideanSpace ℝ (Fin (n + 1)) → ℝ}
     {G : EuclideanSpace ℝ (Fin (n + 1)) → EuclideanSpace ℝ (Fin (n + 1))}
@@ -236,13 +254,14 @@ end UniformlyEllipticOn
 
 /-! ### The Poisson problem -/
 
-/-- **The Poisson problem on a ball-contained domain.** For `Ω ⊆ B(z, R) ⊆ ℝ^{n+1}` and every
-`f ∈ L²(Ω)` there is exactly one `u ∈ H¹₀(Ω)` solving `-Δu = f` in `Ω`, `u = 0` on `∂Ω`,
-weakly. This is the constant-coefficient case `a = 1`, `b = 0`, `c = 0` of
-`TauCeti.PDE.UniformlyEllipticOn.existsUnique_isWeakSolutionDirichlet_of_subset_ball`, where the
-drift smallness condition is vacuous; unfolded through
-`TauCeti.PDE.isWeakSolutionDirichlet_one_zero_zero_iff` the equation reads
-`∫_Ω ∇v · ∇u = ∫_Ω f v`. -/
+/-- *The Poisson problem on a ball-contained domain.* For
+$`\Omega \subseteq B(z, R) \subseteq \mathbb{R}^{n+1}` and every $`f \in L^2(\Omega)` there is
+exactly one $`u \in H^1_0(\Omega)` solving $`-\Delta u = f` in $`\Omega`, $`u = 0` on
+$`\partial\Omega`, weakly. This is the constant-coefficient case $`a = 1`, $`b = 0`, $`c = 0` of
+{name}`TauCeti.PDE.UniformlyEllipticOn.existsUnique_isWeakSolutionDirichlet_of_subset_ball`, where
+the drift smallness condition is vacuous; unfolded through
+{name}`TauCeti.PDE.isWeakSolutionDirichlet_one_zero_zero_iff` the equation reads
+$`\int_{\Omega} \nabla v \cdot \nabla u = \int_{\Omega} f v`. -/
 theorem existsUnique_isWeakSolutionDirichlet_laplacian_of_subset_ball
     {z : EuclideanSpace ℝ (Fin (n + 1))} {R : ℝ}
     (hball : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) ⊆ Metric.ball z R)
@@ -253,9 +272,10 @@ theorem existsUnique_isWeakSolutionDirichlet_laplacian_of_subset_ball
     aestronglyMeasurable_const (beta := 0) (fun _ _ => by simp) (gamma := 0)
     (fun _ _ => by simp) (fun _ _ => le_rfl) hball (by simp) f
 
-/-- **The energy form of `-Δ` is coercive on a bounded domain.** On a bounded open
-`Ω ⊆ ℝ^{n+1}` the coefficients of `-Δ` satisfy the integrability condition of the energy form, and
-the form is coercive on `H¹₀(Ω)` by the Poincaré inequality on a ball containing `Ω`. -/
+/-- *The energy form of $`-\Delta` is coercive on a bounded domain.* On a bounded open
+$`\Omega \subseteq \mathbb{R}^{n+1}` the coefficients of $`-\Delta` satisfy the integrability
+condition of the energy form, and the form is coercive on $`H^1_0(\Omega)` by the Poincaré
+inequality on a ball containing $`\Omega`. -/
 theorem exists_isCoercive_laplacian_of_isBounded
     (hOmega : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ (Fin (n + 1))))) :
     ∃ hcoeff : MemLp (fun x ↦ energyIntegrand
@@ -276,8 +296,8 @@ theorem exists_isCoercive_laplacian_of_isBounded
     (beta := 0) (fun _ _ ↦ by simp) (gamma := 0) (fun _ _ ↦ by simp) (fun _ _ ↦ le_rfl) hball
     (by simp) hcoeff⟩
 
-/-- The weak solution in `H¹₀(Ω)` of `-Δw = h`, for a domain `Ω` contained in a ball and a
-right-hand side `h` in `L²(Ω)`, tested against `H¹₀(Ω)`. -/
+/-- The weak solution in $`H^1_0(\Omega)` of $`-\Delta w = h`, for a domain $`\Omega` contained in a
+ball and a right-hand side {lean}`h` in $`L^2(\Omega)`, tested against $`H^1_0(\Omega)`. -/
 theorem exists_energyFormH1_eq_integral_of_subset_ball
     {z : EuclideanSpace ℝ (Fin (n + 1))} {R : ℝ}
     (hball : (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) ⊆ Metric.ball z R)

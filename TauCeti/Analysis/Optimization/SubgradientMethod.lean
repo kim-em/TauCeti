@@ -8,46 +8,51 @@ module
 public import Mathlib.Analysis.InnerProductSpace.Basic
 public import Mathlib.Analysis.Real.Sqrt
 import TauCeti.Analysis.InnerProductSpace.CompleteSquare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The subgradient method
 
-Let `f : E → ℝ` be a function on a real inner product space. The subgradient method with steps
-`η i` moves from the iterate `x i` against a vector `g i`:
+Let $`f : E \to \mathbb{R}` be a function on a real inner product space. The subgradient method with
+steps $`\eta i` moves from the iterate $`x(i)` against a vector $`g(i)`:
 
-`x (i + 1) = x i - η i • g i`.
+$`x (i + 1) = x i - \eta i \cdot g i`.
 
-The vector `g i` is meant to be a subgradient of `f` at `x i`. The results below use only the
-subgradient inequality `f (x i) + ⟪g i, u - x i⟫ ≤ f u` at a single comparator `u`, typically a
-minimizer of `f`. By `TauCeti.mem_subdifferential_coe_iff`, this inequality holds for every `u`
-exactly when `g i` lies in the subdifferential
-`TauCeti.subdifferential (innerₗ E) (fun z ↦ (f z : EReal)) (x i)`.
+The vector $`g(i)` is meant to be a subgradient of $`f` at $`x(i)`. The results below use only the
+subgradient inequality $`f(x(i)) + \langle g(i), u - x(i) \rangle \le f(u)` at a single comparator
+$`u`, typically a minimizer of $`f`. By
+{name (scope := "TauCeti.Analysis.Convex.Subdifferential.Basic")}`TauCeti.mem_subdifferential_coe_iff`,
+this inequality holds for every $`u` exactly when $`g(i)` lies in the subdifferential
+{name (scope := "TauCeti.Analysis.Convex.Subdifferential.Basic")}`TauCeti.subdifferential` with
+respect to {name}`innerₗ` on $`E` of the function $`z \mapsto f(z)` coerced to {name}`EReal`, at
+$`x(i)`.
 
-The bounds control the best objective value among the iterates `x 0, …, x k`: if `η i > 0` and
-`‖g i‖ ≤ G` for `i ≤ k`, then some `i ≤ k` has
+The bounds control the best objective value among the iterates $`x 0, \ldots, x k`: if $`\eta i > 0`
+and $`\|g i\| \le G` for $`i \le k`, then some $`i \le k` has
 
-`f (x i) - f u ≤ (‖x 0 - u‖ ^ 2 + G ^ 2 * ∑_{j ≤ k} η j ^ 2) / (2 * ∑_{j ≤ k} η j)`,
+$`f(x(i)) - f(u) \le (\|x(0) - u\|^2 + G^2 \cdot \sum_{j \le k} \eta(j)^2) / (2 \cdot \sum_{j \le k} \eta(j))`,
 
-and with the constant step `R / (G * √(k + 1))`, where `‖x 0 - u‖ ≤ R`, some `i ≤ k` has
-`f (x i) - f u ≤ R * G / √(k + 1)`.
+and with the constant step $`R / (G \cdot \sqrt{k + 1})`, where $`\|x 0 - u\| \le R`, some
+$`i \le k` has $`f(x(i)) - f(u) \le R \cdot G / \sqrt{k + 1}`.
 
 ## Main results
 
-* `TauCeti.norm_sub_smul_sub_sq_le`: one step with `η ≥ 0` from `x` against a vector `g` satisfying
-  the subgradient inequality at `u` gives
-  `‖x - η • g - u‖ ^ 2 ≤ ‖x - u‖ ^ 2 - 2 * η * (f x - f u) + η ^ 2 * ‖g‖ ^ 2`.
-* `TauCeti.subgradientMethod_sum_mul_sub_le`: for non-negative steps, the weighted objective gaps
-  satisfy
-  `2 * ∑_{i < n} η i * (f (x i) - f u) + ‖x n - u‖ ^ 2 ≤
-    ‖x 0 - u‖ ^ 2 + ∑_{i < n} η i ^ 2 * ‖g i‖ ^ 2`.
-* `TauCeti.subgradientMethod_rate`: the bound on the best of the iterates `x 0, …, x k` for any
-  positive steps.
-* `TauCeti.subgradientMethod_rate_mul_div_sqrt`: the bound `R * G / √(k + 1)` for the constant
-  step `R / (G * √(k + 1))`.
+* {forward}`TauCeti.norm_sub_smul_sub_sq_le`: one step with $`\eta \ge 0` from $`x` against a vector
+  $`g` satisfying the subgradient inequality at $`u` gives
+  $`\|x - \eta \cdot g - u\|^2 \le \|x - u\|^2 - 2 \cdot \eta \cdot (f(x) - f(u)) + \eta^2 \cdot \|g\|^2`.
+* {forward}`TauCeti.subgradientMethod_sum_mul_sub_le`: for non-negative steps, the weighted
+  objective gaps satisfy
+  $`2 \cdot \sum_{i < n} \eta(i) \cdot (f(x(i)) - f(u)) + \|x(n) - u\|^2 \le \|x(0) - u\|^2 + \sum_{i < n} \eta(i)^2 \cdot \|g(i)\|^2`.
+* {forward}`TauCeti.subgradientMethod_rate`: the bound on the best of the iterates
+  $`x 0, \ldots, x k` for any positive steps.
+* {forward}`TauCeti.subgradientMethod_rate_mul_div_sqrt`: the bound $`R \cdot G / \sqrt{k + 1}` for
+  the constant step $`R / (G \cdot \sqrt{k + 1})`.
 
 ## References
 
-* Yu. Nesterov, *Lectures on convex optimization*, 2nd ed., Springer, 2018, Section 3.2.3.
+* Yu. Nesterov, _Lectures on convex optimization_, 2nd ed., Springer, 2018, Section 3.2.3.
 -/
 
 public section
@@ -59,10 +64,10 @@ namespace TauCeti
 
 variable {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E] {f : E → ℝ} {u : E}
 
-/-- **One step of the subgradient method.** If `η ≥ 0` and `g` satisfies the subgradient
-inequality `f x + ⟪g, u - x⟫ ≤ f u` at the comparator `u`, then the step from `x` to
-`x - η • g` satisfies
-`‖x - η • g - u‖ ^ 2 ≤ ‖x - u‖ ^ 2 - 2 * η * (f x - f u) + η ^ 2 * ‖g‖ ^ 2`. -/
+/-- *One step of the subgradient method.* If $`\eta \ge 0` and {lean}`g` satisfies the subgradient
+inequality {lean}`f x + ⟪g, u - x⟫ ≤ f u` at the comparator {lean}`u`, then the step from {lean}`x`
+to $`x - \eta \cdot g` satisfies
+{lean}`‖x - η • g - u‖ ^ 2 ≤ ‖x - u‖ ^ 2 - 2 * η * (f x - f u) + η ^ 2 * ‖g‖ ^ 2`. -/
 theorem norm_sub_smul_sub_sq_le {x g : E} {η : ℝ} (hη : 0 ≤ η) (hf : f x + ⟪g, u - x⟫ ≤ f u) :
     ‖x - η • g - u‖ ^ 2 ≤ ‖x - u‖ ^ 2 - 2 * η * (f x - f u) + η ^ 2 * ‖g‖ ^ 2 := by
   have hstep := norm_add_smul_sub_sq x g u (-η)
@@ -76,11 +81,12 @@ theorem norm_sub_smul_sub_sq_le {x g : E} {η : ℝ} (hη : 0 ≤ η) (hf : f x 
 
 variable {η : ℕ → ℝ} {g x : ℕ → E}
 
-/-- **The weighted descent inequality of the subgradient method.** Let
-`x (i + 1) = x i - η i • g i` with `η i ≥ 0` for `i < n`, and let each `g i` with `i < n` satisfy
-the subgradient inequality `f (x i) + ⟪g i, u - x i⟫ ≤ f u` at the comparator `u`. Then
-`2 * ∑_{i < n} η i * (f (x i) - f u) + ‖x n - u‖ ^ 2 ≤
-  ‖x 0 - u‖ ^ 2 + ∑_{i < n} η i ^ 2 * ‖g i‖ ^ 2`. -/
+/-- *The weighted descent inequality of the subgradient method.* Let
+$`x (i + 1) = x i - \eta i \cdot g i` with $`\eta i \ge 0` for $`i < n`, and let each $`g(i)` with
+$`i < n` satisfy the subgradient inequality $`f(x(i)) + \langle g(i), u - x(i) \rangle \le f(u)` at
+the comparator {lean}`u`. Then
+$`2 \cdot \sum_{i < n} \eta(i) \cdot (f(x(i)) - f(u)) + \|x(n) - u\|^2 \le \|x(0) - u\|^2 + \sum_{i < n} \eta(i)^2 \cdot \|g(i)\|^2`.
+-/
 theorem subgradientMethod_sum_mul_sub_le {n : ℕ} (hx : ∀ i < n, x (i + 1) = x i - η i • g i)
     (hη : ∀ i < n, 0 ≤ η i) (hf : ∀ i < n, f (x i) + ⟪g i, u - x i⟫ ≤ f u) :
     2 * ∑ i ∈ range n, η i * (f (x i) - f u) + ‖x n - u‖ ^ 2 ≤
@@ -95,11 +101,12 @@ theorem subgradientMethod_sum_mul_sub_le {n : ℕ} (hx : ∀ i < n, x (i + 1) = 
     rw [sum_range_succ, sum_range_succ]
     linear_combination ih + hstep
 
-/-- **The rate of the subgradient method.** Let `x (i + 1) = x i - η i • g i` for `i < k`, let
-`η i > 0` for `i ≤ k`, and let each `g i` with `i ≤ k` satisfy `‖g i‖ ≤ G` and the subgradient
-inequality `f (x i) + ⟪g i, u - x i⟫ ≤ f u` at the comparator `u`. Then some iterate `x i` with
-`i ≤ k` satisfies
-`f (x i) - f u ≤ (‖x 0 - u‖ ^ 2 + G ^ 2 * ∑_{j ≤ k} η j ^ 2) / (2 * ∑_{j ≤ k} η j)`. -/
+/-- *The rate of the subgradient method.* Let $`x (i + 1) = x i - \eta i \cdot g i` for $`i < k`,
+let $`\eta i > 0` for $`i \le k`, and let each $`g(i)` with $`i \le k` satisfy $`\|g i\| \le G` and
+the subgradient inequality $`f(x(i)) + \langle g(i), u - x(i) \rangle \le f(u)` at the comparator
+{lean}`u`. Then some iterate $`x(i)` with $`i \le k` satisfies
+$`f(x(i)) - f(u) \le (\|x(0) - u\|^2 + G^2 \cdot \sum_{j \le k} \eta(j)^2) / (2 \cdot \sum_{j \le k} \eta(j))`.
+-/
 theorem subgradientMethod_rate {G : ℝ} {k : ℕ} (hx : ∀ i < k, x (i + 1) = x i - η i • g i)
     (hη : ∀ i ≤ k, 0 < η i) (hf : ∀ i ≤ k, f (x i) + ⟪g i, u - x i⟫ ≤ f u)
     (hG : ∀ i ≤ k, ‖g i‖ ≤ G) :
@@ -136,11 +143,11 @@ theorem subgradientMethod_rate {G : ℝ} {k : ℕ} (hx : ∀ i < k, x (i + 1) = 
   have hik := Nat.lt_succ_iff.1 (mem_range.1 hi)
   exact ⟨i, hik, le_of_mul_le_mul_left hiB (hη i hik)⟩
 
-/-- **The rate of the subgradient method with a constant step.** Let `‖x 0 - u‖ ≤ R` and let
-`x (i + 1) = x i - (R / (G * √(k + 1))) • g i` for `i < k`, where each `g i` with `i ≤ k`
-satisfies `‖g i‖ ≤ G` and the subgradient inequality `f (x i) + ⟪g i, u - x i⟫ ≤ f u` at the
-comparator `u`. Then some iterate `x i` with `i ≤ k` satisfies
-`f (x i) - f u ≤ R * G / √(k + 1)`. -/
+/-- *The rate of the subgradient method with a constant step.* Let {lean}`‖x 0 - u‖ ≤ R` and let
+$`x(i + 1) = x(i) - (R / (G \cdot \sqrt{k + 1})) \cdot g(i)` for $`i < k`, where each $`g(i)` with
+$`i \le k` satisfies $`\|g i\| \le G` and the subgradient inequality
+$`f(x(i)) + \langle g(i), u - x(i) \rangle \le f(u)` at the comparator {lean}`u`. Then some iterate
+$`x(i)` with $`i \le k` satisfies $`f(x(i)) - f(u) \le R \cdot G / \sqrt{k + 1}`. -/
 theorem subgradientMethod_rate_mul_div_sqrt {R G : ℝ} {k : ℕ}
     (hx : ∀ i < k, x (i + 1) = x i - (R / (G * √(k + 1))) • g i)
     (hf : ∀ i ≤ k, f (x i) + ⟪g i, u - x i⟫ ≤ f u) (hG : ∀ i ≤ k, ‖g i‖ ≤ G)

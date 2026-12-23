@@ -8,53 +8,61 @@ module
 public import TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain
 public import TauCeti.Analysis.ODE.TrajectoryOperator.FreeEndpoint
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free endpoint variables along parameter families
 
-Let `ι : D →L[ℝ] H` embed a Banach space `D` into a Banach space `H`, and let `A x : ℝ → D →L[ℝ] H`
-be a family of coefficients depending on a parameter `x`, with limit `A₀ x i` at the end `i`, such
-as the asymptotic operators `-J ∂ₜ - S` of a family of Floer cylinders at a degenerate end. The
-extended trajectory operator of `TauCeti.Analysis.ODE.TrajectoryOperator.FreeEndpoint` adjoins to
-the weighted trajectory operator the free endpoint variables `v i ∈ ker A₀ x i`, through their
-end tails `endTail w (χ i) ι (A x) (v i) = exp w • (χ i' • ι v i + χ i • A x v i)`
-(`TauCeti.WeakDerivStep.endTailL`). Its domain moves with `x`, since the kernels of the asymptotic
-operators do. On a range of parameters where these kernels have constant dimension they form a
-bundle, with continuous local parametrizations by a fixed space. This file shows that the end tails
-of the free variables read through such parametrizations depend continuously on the parameter, so
-that the extended operators form a continuous family of operators between fixed spaces.
+Let a continuous $`\mathbb{R}`-linear map $`\iota` from $`D` to $`H` embed a Banach space $`D` into
+a Banach space $`H`, and let $`A(x)`, for each $`x` a map from $`\mathbb{R}` to the continuous
+$`\mathbb{R}`-linear maps from $`D` to $`H`, be a family of coefficients depending on a parameter
+$`x`, with limit $`A_0 x i` at the end $`i`, such as the asymptotic operators $`-J \partial_t - S`
+of a family of Floer cylinders at a degenerate end. The extended trajectory operator of
+{module}`TauCeti.Analysis.ODE.TrajectoryOperator.FreeEndpoint` adjoins to the weighted trajectory
+operator the free endpoint variables $`v i \in \ker A_0 x i`, through their end tails
+$`\operatorname{endTail}(w, \chi(i), \iota, A(x), v(i)) = \exp w \cdot (\chi(i') \cdot \iota(v, i) + \chi(i) \cdot A(x, v, i))`
+({name}`TauCeti.WeakDerivStep.endTailL`). Its domain moves with $`x`, since the kernels of the
+asymptotic operators do. On a range of parameters where these kernels have constant dimension they
+form a bundle, with continuous local parametrizations by a fixed space. This file shows that the end
+tails of the free variables read through such parametrizations depend continuously on the parameter,
+so that the extended operators form a continuous family of operators between fixed spaces.
 
-* **Continuity of the end tails** (`TauCeti.tendsto_eLpNorm_sum_endTail_sub`): if the weighted-tail
-  condition holds on a set `S` of parameters with constants independent of the parameter, the
-  coefficients `A x s` are continuous in `x` for each `s`, and the free variables
-  `u x i ∈ ker A₀ x i` are continuous in `x`, then the sums of their end tails converge in `Lᵖ`,
-  for `p < ∞`. The pointwise bound `TauCeti.norm_endTail_le`, which is linear in the free variable,
-  dominates them uniformly near `x₀`, so this is dominated convergence.
-* **Continuity of the free-variable operators**
-  (`TauCeti.WeakDerivStep.continuous_endTailL_comp_piMap_rangeRestrict`): for continuous
-  parametrizations `P x i : V i →L[ℝ] D` of the free variables, with `A₀ x i ∘ P x i = 0`, the
-  operators `v ↦ endTailL w χ ι (A x) (P x v)` from the fixed space `Π i, V i` to `Lᵖ(ℝ, H)` depend
-  continuously on `x ∈ S`. So do the extended operators
-  `(ξ, v) ↦ D_{A x - w' ι} ξ + endTailL w χ ι (A x) (P x v)` when the weighted coefficients depend
-  continuously on `x` in `L∞`
-  (`TauCeti.WeakDerivStep.continuous_coprod_endTailL_comp_piMap_rangeRestrict`). The parameters
-  in `S` where they are Fredholm then form a relatively open set, on which the index is locally
-  constant, by `ContinuousLinearMap.IsFredholm.eventually_isFredholm_and_index_eq`.
-* **The kernel bundle of the asymptotic operators.** If the asymptotic operators `A₀ x i` are
-  Fredholm at `x₀` and continuous in `x`, then near `x₀` there are continuous parametrizations
-  `P x i : ker A₀ x₀ i →L[ℝ] D`, injective with range `ker A₀ x i` wherever the kernel has the
-  dimension it has at `x₀`
-  (`ContinuousLinearMap.IsFredholm.exists_continuousOn_ker_parametrization`).
-  On every set `S` of such parameters with a uniform weighted-tail condition, they satisfy the
-  hypotheses above, so the end tails of all the kernel elements, read through `P`, depend
+* *Continuity of the end tails* ({forward}`TauCeti.tendsto_eLpNorm_sum_endTail_sub`): if the
+  weighted-tail condition holds on a set $`S` of parameters with constants independent of the
+  parameter, the coefficients $`A(x, s)` are continuous in $`x` for each $`s`, and the free
+  variables $`u x i \in \ker A_0 x i` are continuous in $`x`, then the sums of their end tails
+  converge in $`L^p`, for $`p < \infty`. The pointwise bound {name}`TauCeti.norm_endTail_le`, which
+  is linear in the free variable, dominates them uniformly near $`x_0`, so this is dominated
+  convergence.
+* *Continuity of the free-variable operators*
+  ({forward}`TauCeti.WeakDerivStep.continuous_endTailL_comp_piMap_rangeRestrict`): for continuous
+  parametrizations $`P(x, i)`, continuous $`\mathbb{R}`-linear maps from $`V(i)` to $`D`, of the
+  free variables, with $`A_0 x i \circ P x i = 0`, the operators
+  $`v \mapsto \operatorname{endTailL}(w, \chi, \iota, A(x), P(x, v))` from the fixed space
+  $`\Pi i, V i` to $`L^p(\mathbb{R}, H)` depend continuously on $`x \in S`. So do the extended
+  operators
+  $`(\xi, v) \mapsto D_{A(x) - w' \iota} \xi + \operatorname{endTailL}(w, \chi, \iota, A(x), P(x, v))`
+  when the weighted coefficients depend continuously on $`x` in $`L^\infty`
+  ({forward}`TauCeti.WeakDerivStep.continuous_coprod_endTailL_comp_piMap_rangeRestrict`). The
+  parameters in $`S` where they are Fredholm then form a relatively open set, on which the index is
+  locally constant, by {name}`ContinuousLinearMap.IsFredholm.eventually_isFredholm_and_index_eq`.
+* *The kernel bundle of the asymptotic operators.* If the asymptotic operators $`A_0 x i` are
+  Fredholm at $`x_0` and continuous in $`x`, then near $`x_0` there are continuous parametrizations
+  $`P(x, i)`, continuous $`\mathbb{R}`-linear maps from $`\ker A_0 x_0 i` to $`D`,, injective with
+  range $`\ker A_0 x i` wherever the kernel has the dimension it has at $`x_0`
+  ({name (scope := "TauCeti.Analysis.Fredholm.ConstantNullity")}`ContinuousLinearMap.IsFredholm.exists_continuousOn_ker_parametrization`).
+  On every set $`S` of such parameters with a uniform weighted-tail condition, they satisfy the
+  hypotheses above, so the end tails of all the kernel elements, read through $`P`, depend
   continuously on the parameter. Where the dimension of a kernel drops, the free variables do not
   form a bundle, and the change of index is the subject of the weight crossing theorem instead.
 
 ## References
 
-* F. Bourgeois, *A Morse–Bott approach to contact homology*, PhD thesis, Stanford, 2002,
+* F. Bourgeois, _A Morse–Bott approach to contact homology_, PhD thesis, Stanford, 2002,
   Chapter 4 (Fredholm theory for Morse–Bott asymptotics, with free asymptotic variables).
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, second edition,
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, second edition,
   Appendix A.2 (Fredholm families and their kernel bundles).
 -/
 
@@ -74,12 +82,12 @@ variable {X D H : Type*} [TopologicalSpace X] [NormedAddCommGroup D] [NormedSpac
   {χ : κ → ℝ → ℝ} {A : X → ℝ → D →L[ℝ] H} {A₀ : X → κ → D →L[ℝ] H} {S : Set X} {x₀ : X}
   {C ε : ℝ}
 
-/-- **The end tails of continuous free variables depend continuously on the parameter.** Let the
-coefficients `A x` satisfy the weighted-tail condition at each end `i`, toward the limit `A₀ x i`,
-with constants `C` and `ε` that do not depend on `x ∈ S`, and let `A x s` be continuous in `x`
-within `S` at `x₀ ∈ S` for every `s`. If the free variables `u x i ∈ ker A₀ x i` are continuous in
-`x` within `S` at `x₀`, the sums of their end tails tend to that at `x₀` in `Lᵖ` for every finite
-`p`. -/
+/-- *The end tails of continuous free variables depend continuously on the parameter.* Let the
+coefficients $`A(x)` satisfy the weighted-tail condition at each end $`i`, toward the limit
+$`A_0 x i`, with constants {lean}`C` and {lean}`ε` that do not depend on $`x \in S`, and let
+$`A(x, s)` be continuous in $`x` within {lean}`S` at $`x_0 \in S` for every $`s`. If the free
+variables $`u x i \in \ker A_0 x i` are continuous in $`x` within {lean}`S` at {lean}`x₀`, the sums
+of their end tails tend to that at {lean}`x₀` in $`L^p` for every finite {lean}`p`. -/
 theorem tendsto_eLpNorm_sum_endTail_sub [(𝓝[S] x₀).IsCountablyGenerated] {p : ℝ≥0∞} (hp0 : p ≠ 0)
     (hp : p ≠ ∞)
     (hw : Continuous w) (hχ : ∀ i, ContDiff ℝ 1 (χ i))
@@ -136,12 +144,14 @@ variable {p : ℝ≥0∞} [Fact (1 ≤ p)] {V : κ → Type*} [∀ i, NormedAddC
 
 local notation "μ⊤" => volume.restrict ((⊤ : Opens ℝ) : Set ℝ)
 
-/-- **The free-variable operators of a parameter family are continuous.** Let the weighted-tail
-condition hold on a set `S` of parameters with constants independent of the parameter, with `A x s`
-continuous in `x ∈ S` for every `s`. If the parametrizations `P x i : V i →L[ℝ] D` of the free
-variables at the ends are continuous on `S`, with values in the kernels of the asymptotic operators
-`A₀ x i`, then the operators `v ↦ endTailL w χ ι (A x) (P x v)` from the fixed space `Π i, V i`
-to `Lᵖ(ℝ, H)` depend continuously on `x ∈ S`, for every finite `p`. -/
+/-- *The free-variable operators of a parameter family are continuous.* Let the weighted-tail
+condition hold on a set {lean}`S` of parameters with constants independent of the parameter, with
+$`A(x, s)` continuous in $`x \in S` for every $`s`. If the parametrizations $`P(x, i)`, continuous
+$`\mathbb{R}`-linear maps from $`V(i)` to $`D`, of the free variables at the ends are continuous on
+{lean}`S`, with values in the kernels of the asymptotic operators $`A_0 x i`, then the operators
+$`v \mapsto \operatorname{endTailL}(w, \chi, \iota, A(x), P(x, v))` from the fixed space
+{lean}`Π i, V i` to $`L^p(\mathbb{R}, H)` depend continuously on $`x \in S`, for every finite
+{lean}`p`. -/
 theorem continuous_endTailL_comp_piMap_rangeRestrict [FirstCountableTopology X] (hp : p ≠ ∞)
     (hw : Continuous w) (hχ : ∀ i, ContDiff ℝ 1 (χ i))
     (hχ' : ∀ i, HasCompactSupport (deriv (χ i))) (hA : ∀ x ∈ S, Continuous (A x))
@@ -170,11 +180,13 @@ theorem continuous_endTailL_comp_piMap_rangeRestrict [FirstCountableTopology X] 
   simp only [Opens.coe_top, Measure.restrict_univ, ContinuousLinearMap.coe_piMap', Pi.map_apply,
     ContinuousLinearMap.coe_codRestrict_apply]
 
-/-- **The extended operators of a parameter family are continuous.** Under the hypotheses of
-`TauCeti.WeakDerivStep.continuous_endTailL_comp_piMap_rangeRestrict`, if moreover the weighted
-coefficients `AL x` depend continuously on `x ∈ S` in `L∞`, the extended operators
-`(ξ, v) ↦ D_{AL x} ξ + endTailL w χ ι (A x) (P x v)`, between the fixed spaces of weighted paths
-and free variables `Π i, V i` and `Lᵖ(ℝ, H)`, depend continuously on `x ∈ S`. -/
+/-- *The extended operators of a parameter family are continuous.* Under the hypotheses of
+{name}`TauCeti.WeakDerivStep.continuous_endTailL_comp_piMap_rangeRestrict`, if moreover the weighted
+coefficients $`\operatorname{AL}(x)` depend continuously on $`x \in S` in $`L^\infty`, the extended
+operators
+$`(\xi, v) \mapsto D_{\operatorname{AL}(x)} \xi + \operatorname{endTailL}(w, \chi, \iota, A(x), P(x, v))`,
+between the fixed spaces of weighted paths and free variables {lean}`Π i, V i` and
+$`L^p(\mathbb{R}, H)`, depend continuously on $`x \in S`. -/
 theorem continuous_coprod_endTailL_comp_piMap_rangeRestrict [FirstCountableTopology X]
     [CompleteSpace H] (hp : p ≠ ∞) (hw : Continuous w) (hχ : ∀ i, ContDiff ℝ 1 (χ i))
     (hχ' : ∀ i, HasCompactSupport (deriv (χ i))) (hA : ∀ x ∈ S, Continuous (A x))

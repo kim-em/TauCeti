@@ -8,16 +8,19 @@ module
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Equivalence
 import TauCeti.LinearAlgebra.Dimension.LinearMap
 
+set_option doc.verso true
+
 /-!
 # Approximation numbers under isometric changes of coordinates
 
-The approximation-number sequence is unchanged by isometric changes of coordinates in the domain
-and codomain. The changes of coordinates may be semilinear, for a ring automorphism `σ` of the
-scalars and its inverse `σ'`: a `σ`-semilinear isometric equivalence `e : E' ≃ E` in the domain
-and a `σ'`-semilinear one `f : F ≃ F'` in the codomain make `f ∘ T ∘ e` linear again. The
-linear case is `σ = σ' = id`; over `ℂ` the other case of interest is `σ = σ' = conj`, where `e`
-and `f` are conjugate-linear isometries such as complex conjugation on `L²`, and `f ∘ T ∘ e` is
-the transpose-type operator `J T J`.
+The approximation-number sequence is unchanged by isometric changes of coordinates in the domain and
+codomain. The changes of coordinates may be semilinear, for a ring automorphism $`\sigma` of the
+scalars and its inverse $`\sigma'`: a $`\sigma`-semilinear isometric equivalence $`e : E' \simeq E`
+in the domain and a $`\sigma'`-semilinear one $`f : F \simeq F'` in the codomain make
+$`f \circ T \circ e` linear again. The linear case is $`\sigma = \sigma' = id`; over $`\mathbb{C}`
+the other case of interest is $`\sigma = \sigma' = \operatorname{conj}`, where $`e` and $`f` are
+conjugate-linear isometries such as complex conjugation on $`L^2`, and $`f \circ T \circ e` is the
+transpose-type operator $`J T J`.
 
 Consequently, two operators related by such a change have the same approximation-number
 sequence and Ky Fan prefix gauges. This permits transferring approximation-number invariants
@@ -26,7 +29,8 @@ applies to seminormed spaces without finite-dimensionality or completeness assum
 
 ## Provenance
 
-Adapted from `ForTauCeti/Analysis/OperatorIdeal/ApproximationNumber/Isometry.lean`
+Adapted from
+[ForTauCeti/Analysis/OperatorIdeal/ApproximationNumber/Isometry.lean](https://github.com/AIQ-Kitware/aiq-dkps-formalization/blob/HEAD/ForTauCeti/Analysis/OperatorIdeal/ApproximationNumber/Isometry.lean)
 in [AIQ-Kitware/aiq-dkps-formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization)
 (Kitware, Inc., Apache-2.0), there for linear isometric equivalences.
 -/
@@ -92,10 +96,10 @@ variable {E F E' F' : Type*}
   [SeminormedAddCommGroup E'] [NormedSpace 𝕜 E']
   [SeminormedAddCommGroup F'] [NormedSpace 𝕜 F']
 
-/-- Isometric changes of domain and codomain, semilinear for a ring automorphism `σ` and its
-inverse `σ'`, preserve the canonical nonnegative approximation numbers, even across different
-universes. For `σ = σ' = id` these are linear isometric changes of coordinates; for
-`σ = σ' = conj` conjugate-linear ones. -/
+/-- Isometric changes of domain and codomain, semilinear for a ring automorphism {lean}`σ` and its
+inverse {lean}`σ'`, preserve the canonical nonnegative approximation numbers, even across different
+universes. For $`\sigma = \sigma' = id` these are linear isometric changes of coordinates; for
+$`\sigma = \sigma' = \operatorname{conj}` conjugate-linear ones. -/
 @[simp] theorem singularValue_comp_linearIsometryEquiv
     (T : E →L[𝕜] F) (e : E' ≃ₛₗᵢ[σ] E) (f : F ≃ₛₗᵢ[σ'] F') (n : ℕ) :
     (f.toLinearIsometry.toContinuousLinearMap.comp
@@ -113,8 +117,8 @@ universes. For `σ = σ' = id` these are linear isometric changes of coordinates
     simp
   rwa [heq] at h
 
-/-- A change of isometric coordinates, semilinear for `σ` and its inverse `σ'`, preserves the
-equivalence class of the approximation-number sequence. -/
+/-- A change of isometric coordinates, semilinear for {lean}`σ` and its inverse {lean}`σ'`,
+preserves the equivalence class of the approximation-number sequence. -/
 @[simp] theorem sameSingularValues_comp_linearIsometryEquiv
     (T : E →L[𝕜] F) (e : E' ≃ₛₗᵢ[σ] E) (f : F ≃ₛₗᵢ[σ'] F') :
     SameSingularValues
@@ -124,8 +128,8 @@ equivalence class of the approximation-number sequence. -/
   intro n
   exact singularValue_comp_linearIsometryEquiv T e f n
 
-/-- Ky Fan prefix gauges are invariant under isometric coordinate changes, semilinear for `σ` and
-its inverse `σ'`. -/
+/-- Ky Fan prefix gauges are invariant under isometric coordinate changes, semilinear for {lean}`σ`
+and its inverse {lean}`σ'`. -/
 @[simp] theorem kyFanGauge_comp_linearIsometryEquiv
     (T : E →L[𝕜] F) (e : E' ≃ₛₗᵢ[σ] E) (f : F ≃ₛₗᵢ[σ'] F') (k : ℕ) :
     (f.toLinearIsometry.toContinuousLinearMap.comp

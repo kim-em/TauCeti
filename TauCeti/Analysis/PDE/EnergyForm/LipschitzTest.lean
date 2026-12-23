@@ -18,19 +18,21 @@ import TauCeti.Analysis.Calculus.FDeriv.Integrable.Lipschitz
 import TauCeti.Analysis.Normed.Operator.Holder
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 
+set_option doc.verso true
+
 /-!
 # Compact Lipschitz tests for a weak divergence inequality
 
 A weak divergence inequality tested against smooth nonnegative functions also holds for
 nonnegative compactly supported Lipschitz tests. For two fluxes and functions within
-`ε` of each other, testing with opposite shifted cutoff differences controls the
+$`\varepsilon` of each other, testing with opposite shifted cutoff differences controls the
 cutoff-weighted pairing of the derivative difference with the flux difference by the
 source terms and a cutoff-derivative term. This gives an energy comparison for weak
 supersolutions.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Claim 9.22.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Claim 9.22.
 * [LeanEval submissions](https://github.com/frenzymath/lean-eval-submissions)
 * [Poincaré conjecture formalization](https://github.com/frenzymath/PoincareConjecture)
 -/

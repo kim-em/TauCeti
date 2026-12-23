@@ -9,52 +9,63 @@ public import Mathlib.Analysis.Calculus.FDeriv.Affine
 public import TauCeti.Analysis.Optimization.NonlinearProgramming.LinearizedCone
 import TauCeti.Geometry.Convex.Cone.Alternative
 import TauCeti.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constraint qualifications of a nonlinear program
 
-At a point `x` of the feasible set of the inequality constraints `g i ≤ 0` and the equality
-constraints `h j = 0`, the tangent cone of the feasible set always lies in the linearized cone
-(`TauCeti.NonlinearProgramming.posTangentConeAt_feasibleSet_subset_linearizedCone`). A
-*constraint qualification* is a condition on the constraints under which the two cones, or their
+At a point $`x` of the feasible set of the inequality constraints $`g i \le 0` and the equality
+constraints $`h(j) = 0`, the tangent cone of the feasible set always lies in the linearized cone
+({name}`TauCeti.NonlinearProgramming.posTangentConeAt_feasibleSet_subset_linearizedCone`). A
+_constraint qualification_ is a condition on the constraints under which the two cones, or their
 polars, agree; it is what turns the first-order condition at a local minimizer, which is phrased
 with the tangent cone, into the existence of Karush–Kuhn–Tucker multipliers, which are phrased
 with the derivatives of the constraints. This file defines the four classical ones and proves the
 implications between them that need no implicit function theorem.
 
-* *LICQ*: the derivatives of the active inequality constraints and of all the equality
+* _LICQ_: the derivatives of the active inequality constraints and of all the equality
   constraints are linearly independent.
-* *MFCQ* (Mangasarian–Fromovitz): the derivatives of the equality constraints are linearly
+* _MFCQ_ (Mangasarian–Fromovitz): the derivatives of the equality constraints are linearly
   independent, and some direction decreases every active inequality constraint to first order
   while keeping every equality constraint stationary to first order.
-* *Abadie's condition*: the tangent cone equals the linearized cone.
-* *Guignard's condition*: every continuous linear functional that is nonpositive on the tangent
+* _Abadie's condition_: the tangent cone equals the linearized cone.
+* _Guignard's condition_: every continuous linear functional that is nonpositive on the tangent
   cone is nonpositive on the linearized cone, so that at a feasible point the two cones have the
   same polar.
 
-As for the linearized cone, the definitions use `fderiv`, which is `0` at a point where a
+As for the linearized cone, the definitions use {name}`fderiv`, which is $`0` at a point where a
 constraint is not differentiable.
 
 ## Main definitions
 
-* `TauCeti.NonlinearProgramming.LICQ g h x`: the linear independence constraint qualification.
-* `TauCeti.NonlinearProgramming.MFCQ g h x`: the Mangasarian–Fromovitz constraint qualification.
-* `TauCeti.NonlinearProgramming.AbadieCQ g h x`: Abadie's constraint qualification.
-* `TauCeti.NonlinearProgramming.GuignardCQ g h x`: Guignard's constraint qualification.
+* {forward}`TauCeti.NonlinearProgramming.LICQ` of $`g`, $`h` and $`x`: the linear independence
+  constraint qualification.
+* {forward}`TauCeti.NonlinearProgramming.MFCQ` of $`g`, $`h` and $`x`: the Mangasarian–Fromovitz
+  constraint qualification.
+* {forward}`TauCeti.NonlinearProgramming.AbadieCQ` of $`g`, $`h` and $`x`: Abadie's constraint
+  qualification.
+* {forward}`TauCeti.NonlinearProgramming.GuignardCQ` of $`g`, $`h` and $`x`: Guignard's constraint
+  qualification.
 
 ## Main statements
 
-* `TauCeti.NonlinearProgramming.LICQ.mfcq`: with finitely many constraints, LICQ implies MFCQ.
-* `TauCeti.NonlinearProgramming.LICQ.subtype_sumElim`: LICQ survives turning active inequality
-  constraints into equality constraints.
-* `TauCeti.NonlinearProgramming.mfcq_iff_forall_eq_zero_of_sum_smul_fderiv_eq_zero`: the dual form
-  of MFCQ. MFCQ holds exactly when the only nonnegative multipliers `μ` of
-  the inequality constraints vanishing on the inactive ones, and multipliers `ν` of the equality
-  constraints, with `∑ i, μ i • fderiv ℝ (g i) x + ∑ j, ν j • fderiv ℝ (h j) x = 0`, are `0`.
-* `TauCeti.NonlinearProgramming.abadieCQ_of_continuousAffineMap`: finitely many affine inequality
-  constraints, together with any affine equality constraints, satisfy Abadie's condition at every
-  feasible point.
-* `TauCeti.NonlinearProgramming.AbadieCQ.guignardCQ`: Abadie's condition implies Guignard's.
+* {forward}`TauCeti.NonlinearProgramming.LICQ.mfcq`: with finitely many constraints, LICQ implies
+  MFCQ.
+* {forward}`TauCeti.NonlinearProgramming.LICQ.subtype_sumElim`: LICQ survives turning active
+  inequality constraints into equality constraints.
+* {forward}`TauCeti.NonlinearProgramming.mfcq_iff_forall_eq_zero_of_sum_smul_fderiv_eq_zero`: the
+  dual form of MFCQ. MFCQ holds exactly when the only nonnegative multipliers $`\mu` of the
+  inequality constraints vanishing on the inactive ones, and multipliers $`\nu` of the equality
+  constraints, with
+  $`\sum_i \mu(i) \cdot \operatorname{fderiv}(\mathbb{R}, g(i), x) + \sum_j \nu(j) \cdot \operatorname{fderiv}(\mathbb{R}, h(j), x) = 0`,
+  are $`0`.
+* {forward}`TauCeti.NonlinearProgramming.abadieCQ_of_continuousAffineMap`: finitely many affine
+  inequality constraints, together with any affine equality constraints, satisfy Abadie's condition
+  at every feasible point.
+* {forward}`TauCeti.NonlinearProgramming.AbadieCQ.guignardCQ`: Abadie's condition implies
+  Guignard's.
 
 ## References
 
@@ -65,7 +76,7 @@ constraint is not differentiable.
 * D. P. Bertsekas and A. E. Ozdaglar, *Pseudonormality and a Lagrange multiplier theory for
   constrained optimization*, J. Optim. Theory Appl. 114 (2002), 287–343, pp. 292–293 (Guignard's
   condition).
-* F. Pacaud, *Sensitivity analysis for parametric nonlinear programming: a tutorial*,
+* F. Pacaud, _Sensitivity analysis for parametric nonlinear programming: a tutorial_,
   arXiv:2504.15851, Proposition 2.7 (the dual form of MFCQ).
 -/
 
@@ -77,18 +88,19 @@ namespace TauCeti.NonlinearProgramming
 
 variable {E ι κ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The *linear independence constraint qualification* at `x`: the derivatives
-`fderiv ℝ (g i) x` of the inequality constraints active at `x` (that is, `g i x = 0`) together
-with the derivatives `fderiv ℝ (h j) x` of all the equality constraints form a linearly
-independent family, indexed by the sum of the type of active indices and `κ`. -/
+/-- The _linear independence constraint qualification_ at {lean}`x`: the derivatives
+$`\operatorname{fderiv}(\mathbb{R}, g(i), x)` of the inequality constraints active at {lean}`x`
+(that is, $`g(i)(x) = 0`) together with the derivatives
+$`\operatorname{fderiv}(\mathbb{R}, h(j), x)` of all the equality constraints form a linearly
+independent family, indexed by the sum of the type of active indices and {lean}`κ`. -/
 def LICQ (g : ι → E → ℝ) (h : κ → E → ℝ) (x : E) : Prop :=
   LinearIndependent ℝ
     (Sum.elim (fun i : {i // g i x = 0} ↦ fderiv ℝ (g i) x) fun j ↦ fderiv ℝ (h j) x)
 
-/-- The *Mangasarian–Fromovitz constraint qualification* at `x`: the derivatives of the equality
-constraints are linearly independent, and some direction `d` has `fderiv ℝ (g i) x d < 0` for
-every inequality constraint active at `x` and `fderiv ℝ (h j) x d = 0` for every equality
-constraint. -/
+/-- The _Mangasarian–Fromovitz constraint qualification_ at {lean}`x`: the derivatives of the
+equality constraints are linearly independent, and some direction $`d` has
+$`\operatorname{fderiv}(\mathbb{R}, g(i), x, d) < 0` for every inequality constraint active at
+{lean}`x` and $`\operatorname{fderiv}(\mathbb{R}, h(j), x, d) = 0` for every equality constraint. -/
 structure MFCQ (g : ι → E → ℝ) (h : κ → E → ℝ) (x : E) : Prop where
   /-- The derivatives of the equality constraints are linearly independent. -/
   linearIndependent : LinearIndependent ℝ fun j ↦ fderiv ℝ (h j) x
@@ -97,15 +109,15 @@ structure MFCQ (g : ι → E → ℝ) (h : κ → E → ℝ) (x : E) : Prop wher
   exists_forall_fderiv_lt :
     ∃ d, (∀ i, g i x = 0 → fderiv ℝ (g i) x d < 0) ∧ ∀ j, fderiv ℝ (h j) x d = 0
 
-/-- *Abadie's constraint qualification* at `x`: the tangent cone of the feasible set at `x`
-equals the linearized cone. -/
+/-- _Abadie's constraint qualification_ at {lean}`x`: the tangent cone of the feasible set at
+{lean}`x` equals the linearized cone. -/
 def AbadieCQ (g : ι → E → ℝ) (h : κ → E → ℝ) (x : E) : Prop :=
   posTangentConeAt (feasibleSet g h) x = (linearizedCone g h x : Set E)
 
-/-- *Guignard's constraint qualification* at `x`: every continuous linear functional that is
-nonpositive on the tangent cone of the feasible set at `x` is nonpositive on the linearized cone.
-Since the tangent cone always lies in the linearized cone, this says that the two cones have the
-same polar. -/
+/-- _Guignard's constraint qualification_ at {lean}`x`: every continuous linear functional that is
+nonpositive on the tangent cone of the feasible set at {lean}`x` is nonpositive on the linearized
+cone. Since the tangent cone always lies in the linearized cone, this says that the two cones have
+the same polar. -/
 def GuignardCQ (g : ι → E → ℝ) (h : κ → E → ℝ) (x : E) : Prop :=
   ∀ φ : StrongDual ℝ E, (∀ d ∈ posTangentConeAt (feasibleSet g h) x, φ d ≤ 0) →
     ∀ d ∈ linearizedCone g h x, φ d ≤ 0
@@ -135,7 +147,7 @@ theorem abadieCQ_iff_linearizedCone_subset :
   ⟨fun hA ↦ hA.ge, fun hA ↦
     (posTangentConeAt_feasibleSet_subset_linearizedCone g h x).antisymm hA⟩
 
-/-- **Abadie's condition implies Guignard's.** -/
+/-- *Abadie's condition implies Guignard's.* -/
 theorem AbadieCQ.guignardCQ (hA : AbadieCQ g h x) : GuignardCQ g h x :=
   fun _ hφ d hd ↦ hφ d (hA ▸ hd)
 
@@ -145,7 +157,7 @@ theorem LICQ.linearIndependent_fderiv (hl : LICQ g h x) :
     LinearIndependent ℝ fun j ↦ fderiv ℝ (h j) x :=
   hl.comp Sum.inr Sum.inr_injective
 
-/-- **LICQ implies MFCQ** for finitely many constraints. -/
+/-- *LICQ implies MFCQ* for finitely many constraints. -/
 theorem LICQ.mfcq [Finite ι] [Finite κ] (hl : LICQ g h x) : MFCQ g h x := by
   -- Linearly independent functionals take any prescribed values at a single vector, so some
   -- direction `d` has `fderiv ℝ (g i) x d = -1` for every active `i` and
@@ -165,10 +177,10 @@ theorem LICQ.mfcq [Finite ι] [Finite κ] (hl : LICQ g h x) : MFCQ g h x := by
   · simpa using congrFun hd (Sum.inr j)
 
 /-- LICQ survives turning active inequality constraints into equality constraints. If every
-inequality constraint `g i` with `¬ p i` is active at `x`, then LICQ for `g` and `h` gives LICQ
-for the program with inequality constraints `g i` for `p i` and equality constraints `g i` for
-`¬ p i` together with `h`: the family of LICQ of the new program is a reindexing of the original
-one. -/
+inequality constraint $`g(i)` with $`\neg p i` is active at {lean}`x`, then LICQ for {lean}`g` and
+{lean}`h` gives LICQ for the program with inequality constraints $`g(i)` for $`p(i)` and equality
+constraints $`g(i)` for $`\neg p i` together with {lean}`h`: the family of LICQ of the new program
+is a reindexing of the original one. -/
 theorem LICQ.subtype_sumElim (p : ι → Prop) (hp : ∀ i, ¬ p i → g i x = 0) (hl : LICQ g h x) :
     LICQ (fun i : {i // p i} ↦ g i) (Sum.elim (fun i : {i // ¬ p i} ↦ g i) h) x := by
   let e : {i : {i // p i} // g i x = 0} ⊕ ({i // ¬ p i} ⊕ κ) → {i // g i x = 0} ⊕ κ :=
@@ -185,11 +197,11 @@ section DualForm
 
 variable [Fintype ι] [Fintype κ]
 
-/-- Under MFCQ, the only nonnegative multipliers `μ` of the inequality constraints vanishing on
-the inactive ones, and multipliers `ν` of the equality constraints, with
-`∑ i, μ i • fderiv ℝ (g i) x + ∑ j, ν j • fderiv ℝ (h j) x = 0`, are `μ = 0` and `ν = 0`. This
-is the forward implication of the dual form of MFCQ,
-`mfcq_iff_forall_eq_zero_of_sum_smul_fderiv_eq_zero`. -/
+/-- Under MFCQ, the only nonnegative multipliers {lean}`μ` of the inequality constraints vanishing
+on the inactive ones, and multipliers {lean}`ν` of the equality constraints, with
+{lean}`∑ i, μ i • fderiv ℝ (g i) x + ∑ j, ν j • fderiv ℝ (h j) x = 0`, are $`\mu = 0` and
+$`\nu = 0`. This is the forward implication of the dual form of MFCQ,
+{forward}`mfcq_iff_forall_eq_zero_of_sum_smul_fderiv_eq_zero`. -/
 theorem MFCQ.eq_zero_of_sum_smul_fderiv_eq_zero (hm : MFCQ g h x) {μ : ι → ℝ} {ν : κ → ℝ}
     (hμ : 0 ≤ μ) (hμg : ∀ i, g i x ≠ 0 → μ i = 0)
     (hsum : ∑ i, μ i • fderiv ℝ (g i) x + ∑ j, ν j • fderiv ℝ (h j) x = 0) :
@@ -212,10 +224,11 @@ theorem MFCQ.eq_zero_of_sum_smul_fderiv_eq_zero (hm : MFCQ g h x) {μ : ι → �
   ext j
   exact Fintype.linearIndependent_iff.1 hlin ν (by simpa [hμ0] using hsum) j
 
-/-- **The dual form of MFCQ.** MFCQ holds at `x` exactly when the only nonnegative multipliers
-`μ` of the inequality constraints vanishing on the inactive ones, and multipliers `ν` of the
-equality constraints, with `∑ i, μ i • fderiv ℝ (g i) x + ∑ j, ν j • fderiv ℝ (h j) x = 0`, are
-`μ = 0` and `ν = 0`. -/
+/-- *The dual form of MFCQ.* MFCQ holds at {lean}`x` exactly when the only nonnegative multipliers
+$`\mu` of the inequality constraints vanishing on the inactive ones, and multipliers $`\nu` of the
+equality constraints, with
+$`\sum_i \mu(i) \cdot \operatorname{fderiv}(\mathbb{R}, g(i), x) + \sum_j \nu(j) \cdot \operatorname{fderiv}(\mathbb{R}, h(j), x) = 0`,
+are $`\mu = 0` and $`\nu = 0`. -/
 theorem mfcq_iff_forall_eq_zero_of_sum_smul_fderiv_eq_zero :
     MFCQ g h x ↔ ∀ (μ : ι → ℝ) (ν : κ → ℝ), 0 ≤ μ → (∀ i, g i x ≠ 0 → μ i = 0) →
       ∑ i, μ i • fderiv ℝ (g i) x + ∑ j, ν j • fderiv ℝ (h j) x = 0 → μ = 0 ∧ ν = 0 := by
@@ -261,7 +274,7 @@ theorem mfcq_iff_forall_eq_zero_of_sum_smul_fderiv_eq_zero :
 
 end DualForm
 
-/-- **Affine constraints satisfy Abadie's condition.** Finitely many affine inequality
+/-- *Affine constraints satisfy Abadie's condition.* Finitely many affine inequality
 constraints, together with any affine equality constraints, satisfy Abadie's condition at every
 feasible point. -/
 theorem abadieCQ_of_continuousAffineMap [Finite ι] (g : ι → E →ᴬ[ℝ] ℝ) (h : κ → E →ᴬ[ℝ] ℝ)

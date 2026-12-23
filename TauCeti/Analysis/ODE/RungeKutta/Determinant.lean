@@ -17,35 +17,38 @@ import TauCeti.Analysis.SpecialFunctions.Exp.ExponentialPolynomial
 import TauCeti.Data.Matrix.DotProduct
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Reverse
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Runge–Kutta methods do not conserve the determinant
 
-For a matrix differential equation `Y' = A₀ Y` with trace-free `A₀`, the determinant of the exact
-solution is constant (Liouville). No consistent Runge–Kutta method conserves it in dimension
-`n ≥ 3`: there are a trace-free `A₀`, a step size, a starting value and a stage vector whose
-step changes the determinant (`TauCeti.ButcherTableau.exists_det_step_ne`).
+For a matrix differential equation $`Y' = A_0 Y` with trace-free $`A_0`, the determinant of the
+exact solution is constant (Liouville). No consistent Runge–Kutta method conserves it in dimension
+$`n \ge 3`: there are a trace-free $`A_0`, a step size, a starting value and a stage vector whose
+step changes the determinant ({forward}`TauCeti.ButcherTableau.exists_det_step_ne`).
 
-The proof takes `A₀ = diag d` with `∑ d_r = 0`, `h = 1` and `Y₀ = 1`. Where `det (1 - d_r A) ≠ 0`
-for every `r`, the stage equations have a diagonal solution and the step is
-`diag (R(d_r))`, where `R(z) = 1 + z bᵀ (1 - z A)⁻¹ 𝟙 = P(z) / Q(z)` is the stability function,
-with `Q(z) = det (1 - z A)` (Mathlib's `Matrix.charpolyRev`) and `P` a polynomial. If the
-determinant `∏ R(d_r)` were always `1`, then `d = (t, t, -2t, 0, …)` and `(2t, -2t, 0, …)` would
-give `R(2t) = R(t)²` near `0`; since `R'(0) = ∑ b_i = 1`, the doubling relation forces
-`log R(t) = t`, so `P(t) = Q(t) e^t` near `0`, which is impossible for nonzero polynomials
-(`TauCeti.finite_setOf_sum_eval_mul_exp_eq_zero`).
+The proof takes $`A_0 = \operatorname{diag}(d)` with $`\sum d_r = 0`, $`h = 1` and $`Y_0 = 1`. Where
+$`\det(1 - d_r(A)) \ne 0` for every $`r`, the stage equations have a diagonal solution and the step
+is $`\operatorname{diag}(R(d_r))`, where $`R(z) = 1 + z b^T (1 - z A)^{-1} 𝟙 = P(z) / Q(z)` is the
+stability function, with $`Q(z) = \det(1 - z(A))` (Mathlib's {name}`Matrix.charpolyRev`) and $`P` a
+polynomial. If the determinant $`\prod R(d_r)` were always $`1`, then $`d = (t, t, -2t, 0, \ldots)`
+and $`(2t, -2t, 0, \ldots)` would give $`R(2t) = R(t)^2` near $`0`; since $`R'(0) = \sum b_i = 1`,
+the doubling relation forces $`\log R(t) = t`, so $`P(t) = Q(t) e^t` near $`0`, which is impossible
+for nonzero polynomials ({name}`TauCeti.finite_setOf_sum_eval_mul_exp_eq_zero`).
 
-The consistency hypothesis `∑ b_i = 1` is needed: for `b = 0` the step is the identity. So is
-`n ≥ 3`: for `n = 2` the implicit midpoint rule conserves the determinant of trace-free systems.
+The consistency hypothesis $`\sum b_i = 1` is needed: for $`b = 0` the step is the identity. So is
+$`n \ge 3`: for $`n = 2` the implicit midpoint rule conserves the determinant of trace-free systems.
 
 ## Main results
 
-* `TauCeti.ButcherTableau.exists_det_step_ne`: for `n ≥ 3` and `∑ b_i = 1`, a step of the method
-  on some trace-free linear system `Y' = A₀ Y` changes `det Y`.
+* {forward}`TauCeti.ButcherTableau.exists_det_step_ne`: for $`n \ge 3` and $`\sum b_i = 1`, a step
+  of the method on some trace-free linear system $`Y' = A_0 Y` changes $`\det Y`.
 
 ## References
 
-* E. Hairer, C. Lubich and G. Wanner, *Geometric Numerical Integration*, 2nd ed., Springer, 2006,
+* E. Hairer, C. Lubich and G. Wanner, _Geometric Numerical Integration_, 2nd ed., Springer, 2006,
   Theorem IV.3.3, p. 106, with Lemmas IV.3.1 and IV.3.2, pp. 105–106.
 -/
 
@@ -57,15 +60,15 @@ namespace TauCeti.ButcherTableau
 
 variable {s : ℕ} (T : ButcherTableau s)
 
-/-- The polynomial `bᵀ adj (1 - X A) 𝟙`. -/
+/-- The polynomial $`b^T \operatorname{adj}(1 - X A) 𝟙`. -/
 private noncomputable def realStabAux : ℝ[X] :=
   (C ∘ T.b) ⬝ᵥ (1 - (X : ℝ[X]) • T.A.map C).adjugate *ᵥ 1
 
-/-- The numerator `P = Q + X bᵀ adj (1 - X A) 𝟙` of the stability function, whose denominator is
-`Q = A.charpolyRev`. -/
+/-- The numerator $`P = Q + X b^T \operatorname{adj}(1 - X A) 𝟙` of the stability function, whose
+denominator is $`Q =` {lean}`T.A.charpolyRev`. -/
 private noncomputable def realStabNum : ℝ[X] := T.A.charpolyRev + X * T.realStabAux
 
-/-- `bᵀ adj (1 - X A) 𝟙` evaluated at `x`. -/
+/-- $`b^T \operatorname{adj}(1 - X A) 𝟙` evaluated at {lean}`x`. -/
 private theorem eval_realStabAux (x : ℝ) :
     T.realStabAux.eval x = T.b ⬝ᵥ (1 - x • T.A).adjugate *ᵥ 1 := by
   have hb : evalRingHom x ∘ C ∘ T.b = T.b := by ext; simp
@@ -73,14 +76,14 @@ private theorem eval_realStabAux (x : ℝ) :
   rw [realStabAux, ← coe_evalRingHom, RingHom.map_dotProduct_mulVec, ← RingHom.mapMatrix_apply,
     RingHom.map_adjugate, mapMatrix_evalRingHom_one_sub_X_smul, hb, h1]
 
-/-- `P(x) = det (1 - x A) + x bᵀ adj (1 - x A) 𝟙`. -/
+/-- $`P(x) = \det(1 - x A) + x b^T \operatorname{adj}(1 - x A) 𝟙`. -/
 private theorem eval_realStabNum (x : ℝ) : T.realStabNum.eval x = (1 - x • T.A).det +
     x * (T.b ⬝ᵥ (1 - x • T.A).adjugate *ᵥ 1) := by
   rw [realStabNum, eval_add, eval_mul, eval_X, eval_realStabAux,
     eval_charpolyRev_eq_det_one_sub_smul]
 
-/-- Where `Q(x) ≠ 0`, the vector `u = (1 - x A)⁻¹ 𝟙` solves `u = 𝟙 + x A u`, and
-`1 + x bᵀ u = P(x) / Q(x)`. -/
+/-- Where $`Q(x) \ne 0`, the vector $`u = (1 - x A)^{-1} 𝟙` solves $`u = 𝟙 + x A u`, and
+$`1 + x b^T u = P(x) / Q(x)`. -/
 private theorem stage_and_eq_div {x : ℝ} (hx : T.A.charpolyRev.eval x ≠ 0) :
     (∀ i, ((1 - x • T.A)⁻¹ *ᵥ 1) i = 1 + x * ∑ j, T.A i j * ((1 - x • T.A)⁻¹ *ᵥ 1) j) ∧
       1 + x * ∑ i, T.b i * ((1 - x • T.A)⁻¹ *ᵥ 1) i =
@@ -100,14 +103,14 @@ private theorem stage_and_eq_div {x : ℝ} (hx : T.A.charpolyRev.eval x ≠ 0) :
     rw [← dotProduct, hw]
     field_simp
 
-/-- `P(0) = 1`. -/
+/-- $`P(0) = 1`. -/
 private theorem eval_zero_realStabNum : T.realStabNum.eval 0 = 1 := by
   rw [eval_realStabNum, zero_smul, sub_zero, det_one, zero_mul, add_zero]
 
-/-- The stability function `R = P / Q`. -/
+/-- The stability function $`R = P / Q`. -/
 private noncomputable def realStab (x : ℝ) : ℝ := T.realStabNum.eval x / T.A.charpolyRev.eval x
 
-/-- `R'(0) = ∑ b_i`. -/
+/-- $`R'(0) = \sum b_i`. -/
 private theorem hasDerivAt_realStab : HasDerivAt T.realStab (∑ i, T.b i) 0 := by
   have h := (T.realStabNum.hasDerivAt 0).div (T.A.charpolyRev.hasDerivAt 0)
     (by rw [Matrix.eval_charpolyRev]; exact one_ne_zero)
@@ -116,8 +119,10 @@ private theorem hasDerivAt_realStab : HasDerivAt T.realStab (∑ i, T.b i) 0 := 
     rw [realStab, Pi.div_apply]
   simp [realStabNum, eval_realStabAux, dotProduct_one]
 
-/-- For `A₀ = diag d` with `Q(d r) ≠ 0` for every `r`, the stage equations of `Y' = A₀ Y` with
-`h = 1` and `Y₀ = 1` have a solution whose step has determinant `∏ r, R(d r)`. -/
+/-- For {forward_lean}`A₀ = diag d` with $`Q(d r) \ne 0` for every $`r`, the stage equations of
+$`Y' = A_0 Y` with $`h = 1` and $`Y_0 = 1` have a solution whose step has determinant
+$`\prod_r R(d(r))`.
+-/
 private theorem exists_isStage_diagonal {n : ℕ} (d : Fin n → ℝ)
     (hd : ∀ r, T.A.charpolyRev.eval (d r) ≠ 0) :
     ∃ k : Fin s → Fin n → Fin n → ℝ,
@@ -151,13 +156,13 @@ private theorem exists_isStage_diagonal {n : ℕ} (d : Fin n → ℝ)
     rw [← hR r]
     simp only [Finset.mul_sum, mul_left_comm (d r)]
 
-/-- `R(0) = 1`. -/
+/-- $`R(0) = 1`. -/
 private theorem realStab_zero : T.realStab 0 = 1 := by
   rw [realStab, eval_zero_realStabNum, Matrix.eval_charpolyRev, div_one]
 
-/-- For `A₀ = diag (a, b, c, 0, …, 0)` of order `m + 3` with `Q(a)`, `Q(b)`, `Q(c)` nonzero, the
-stage equations of `Y' = A₀ Y` with `h = 1` and `Y₀ = 1` have a solution whose step has
-determinant `R(a) R(b) R(c)`. -/
+/-- For $`A_0 = \operatorname{diag}(a, b, c, 0, \ldots, 0)` of order $`m + 3` with $`Q(a)`, $`Q(b)`,
+$`Q(c)` nonzero, the stage equations of $`Y' = A_0 Y` with $`h = 1` and $`Y_0 = 1` have a solution
+whose step has determinant $`R(a) R(b) R(c)`. -/
 private theorem exists_isStage_diagonal_cons (m : ℕ) {a b c : ℝ}
     (ha : T.A.charpolyRev.eval a ≠ 0) (hb : T.A.charpolyRev.eval b ≠ 0)
     (hc : T.A.charpolyRev.eval c ≠ 0) :
@@ -174,7 +179,7 @@ private theorem exists_isStage_diagonal_cons (m : ℕ) {a b c : ℝ}
   refine ⟨k, hk, hdet.trans ?_⟩
   simp [Fin.prod_univ_succ, realStab_zero, mul_assoc]
 
-/-- `Q` is nonzero and `R` is positive on an interval around `0`. -/
+/-- $`Q` is nonzero and $`R` is positive on an interval around $`0`. -/
 private theorem exists_pos_forall_abs_lt :
     ∃ ε > 0, ∀ x, |x| < ε → T.A.charpolyRev.eval x ≠ 0 ∧ 0 < T.realStab x := by
   have h1 : ∀ᶠ x in 𝓝 (0 : ℝ), T.A.charpolyRev.eval x ≠ 0 :=
@@ -185,9 +190,9 @@ private theorem exists_pos_forall_abs_lt :
       (by rw [realStab_zero]; exact one_pos)
   simpa [Metric.eventually_nhds_iff, Real.dist_eq] using h1.and h2
 
-/-- **Runge–Kutta methods do not conserve the determinant.** For `n ≥ 3` and a consistent
-tableau (`∑ b_i = 1`), there are a trace-free `A₀`, a step size `h`, a starting value `Y₀` and a
-stage vector `k` of the method on `Y' = A₀ Y` whose step changes the determinant. -/
+/-- *Runge–Kutta methods do not conserve the determinant.* For $`n \ge 3` and a consistent tableau
+($`\sum b_i = 1`), there are a trace-free $`A_0`, a step size $`h`, a starting value $`Y_0` and a
+stage vector $`k` of the method on $`Y' = A_0 Y` whose step changes the determinant. -/
 theorem exists_det_step_ne {n : ℕ} (hn : 3 ≤ n) (hb : ∑ i, T.b i = 1) :
     ∃ A₀ : Matrix (Fin n) (Fin n) ℝ, A₀.trace = 0 ∧
       ∃ (h : ℝ) (Y₀ : Fin n → Fin n → ℝ) (k : Fin s → Fin n → Fin n → ℝ),

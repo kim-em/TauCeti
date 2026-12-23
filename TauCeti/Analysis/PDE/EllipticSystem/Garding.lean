@@ -14,35 +14,44 @@ import TauCeti.Analysis.PDE.EllipticSystem.Legendre
 import TauCeti.Data.Matrix.DotProduct
 import TauCeti.MeasureTheory.Integral.Bochner.Finset
 import TauCeti.Topology.Algebra.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gårding's inequality for systems with constant coefficients
 
-Let `A` be a constant coefficient tensor of a system of `N` equations in `d` variables satisfying
-the Legendre–Hadamard condition `A(ζ ⊗ η) : (ζ ⊗ η) ≥ λ |ζ|² |η|²`. Then
+Let $`A` be a constant coefficient tensor of a system of $`N` equations in $`d` variables satisfying
+the Legendre–Hadamard condition
+$`A(\zeta \otimes \eta) : (\zeta \otimes \eta) \ge \lambda |\zeta|^2 |\eta|^2`. Then
 
-`∫_Ω A∇u : ∇u ≥ λ ‖∇u‖²_{L²(Ω)}` for every `u ∈ H¹₀(Ω)^N`
+$`\int_\Omega A\nabla u : \nabla u \ge \lambda \|\nabla u\|^2_{L^2(\Omega)}` for every
+$`u \in H^1_0(\Omega)^N`
 
-on every open set `Ω ⊆ ℝ^d` (`TauCeti.PDE.garding_of_constant`), for every real `λ` and every
-additive Haar measure. Unlike the Legendre condition, the Legendre–Hadamard condition does not bound
-the integrand `A∇u : ∇u` below pointwise; the inequality holds only after integration.
-For a smooth compactly supported `φ` (`TauCeti.PDE.garding_of_constant_of_hasCompactSupport`),
-Plancherel's theorem turns `∂_α` into multiplication by `2πi ξ_α`, so that
-`∫ A∇φ : ∇φ = ∫ Re ((ζ(ξ) ⊗ ξ)^* A (ζ(ξ) ⊗ ξ)) dξ` with `ζ(ξ) = 2πi φ̂(ξ)`. The Legendre–Hadamard
-condition applied to the real and imaginary parts of `ζ(ξ)` (`TauCeti.PDE.legendreHadamard_complex`)
-bounds the integrand below by `λ |ζ(ξ)|² |ξ|²`, whose integral is `λ ∫ |∇φ|²`. Both sides of the
-inequality are continuous on `H¹(Ω)^N`, and test functions are dense in `H¹₀(Ω)`.
+on every open set $`\Omega \subseteq \mathbb{R}^d` ({forward}`TauCeti.PDE.garding_of_constant`), for
+every real $`\lambda` and every additive Haar measure. Unlike the Legendre condition, the
+Legendre–Hadamard condition does not bound the integrand $`A\nabla u : \nabla u` below pointwise;
+the inequality holds only after integration. For a smooth compactly supported $`\varphi`
+({forward}`TauCeti.PDE.garding_of_constant_of_hasCompactSupport`), Plancherel's theorem turns
+$`\partial_\alpha` into multiplication by $`2\pi i \xi_\alpha`, so that
+$`\int A\nabla\varphi : \nabla\varphi = \int \operatorname{Re}\left((\zeta(\xi) \otimes \xi)^* A (\zeta(\xi) \otimes \xi)\right) d\xi`
+with $`\zeta(\xi) = 2\pi i \hat{\varphi}(\xi)`. The Legendre–Hadamard condition applied to the real
+and imaginary parts of $`\zeta(\xi)` ({name}`TauCeti.PDE.legendreHadamard_complex`) bounds the
+integrand below by $`\lambda |\zeta(\xi)|^2 |\xi|^2`, whose integral is
+$`\lambda \int |\nabla\varphi|^2`. Both sides of the inequality are continuous on $`H^1(\Omega)^N`,
+and test functions are dense in $`H^1_0(\Omega)`.
 
-The constant is optimal: on a nonempty open set, the inequality with constant `λ` implies the
-Legendre–Hadamard condition with constant `λ` (`TauCeti.PDE.legendreHadamard_of_garding`), by
-Hadamard's oscillating test maps (`IsOpen.legendreHadamard_of_integral_nonneg`) applied to the
-bilinear form of `A − λ I`.
+The constant is optimal: on a nonempty open set, the inequality with constant $`\lambda` implies the
+Legendre–Hadamard condition with constant $`\lambda`
+({forward}`TauCeti.PDE.legendreHadamard_of_garding`), by Hadamard's oscillating test maps
+({name}`IsOpen.legendreHadamard_of_integral_nonneg`) applied to the bilinear form of
+$`A - \lambda I`.
 
 ## References
 
 * M. Giaquinta and L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Edizioni della Normale, 2012, Chapter 3.
-* W. McLean, *Strongly Elliptic Systems and Boundary Integral Equations*, Cambridge University
+* W. McLean, _Strongly Elliptic Systems and Boundary Integral Equations_, Cambridge University
   Press, 2000, Chapter 4.
 -/
 
@@ -147,10 +156,10 @@ private theorem garding_volume
   refine h.trans_eq (Finset.sum_congr rfl fun q _ => Finset.sum_congr rfl fun q' _ => ?_)
   simp only [mul_comm (M _ q')]
 
-/-- **Gårding's inequality for smooth compactly supported maps.** If the constant tensor `A`
-satisfies the Legendre–Hadamard condition with constant `λ`, then for every smooth compactly
-supported `φ : ℝ^d → ℝ^N` and every additive Haar measure,
-`∫ A∇φ : ∇φ ≥ λ ∫ |∇φ|²`. -/
+/-- *Gårding's inequality for smooth compactly supported maps.* If the constant tensor {lean}`A`
+satisfies the Legendre–Hadamard condition with constant $`\lambda`, then for every smooth compactly
+supported $`\varphi : \mathbb{R}^d \to \mathbb{R}^N` and every additive Haar measure,
+$`\int A\nabla\varphi : \nabla\varphi \ge \lambda \int |\nabla\varphi|^2`. -/
 theorem garding_of_constant_of_hasCompactSupport {mu : Measure (EuclideanSpace ℝ ι)}
     [mu.IsAddHaarMeasure]
     (hA : ∀ (ζ : κ → ℝ) (η : ι → ℝ), lam * (∑ i, ζ i ^ 2) * (∑ α, η α ^ 2) ≤
@@ -165,9 +174,11 @@ theorem garding_of_constant_of_hasCompactSupport {mu : Measure (EuclideanSpace �
   exact garding_volume hA hφ hc
 
 open scoped Distributions in
-/-- **Gårding's inequality for constant coefficients.** If the constant tensor `A` satisfies the
-Legendre–Hadamard condition with constant `λ`, then `∫_Ω A∇u : ∇u ≥ λ ‖∇u‖²_{L²(Ω)}` for every
-`u ∈ H¹₀(Ω)^N`, on every open set `Ω`, for every real `λ` and every additive Haar measure. -/
+/-- *Gårding's inequality for constant coefficients.* If the constant tensor {lean}`A` satisfies the
+Legendre–Hadamard condition with constant $`\lambda`, then
+$`\int_\Omega A\nabla u : \nabla u \ge \lambda \|\nabla u\|^2_{L^2(\Omega)}` for every
+$`u \in H^1_0(\Omega)^N`, on every open set $`\Omega`, for every real $`\lambda` and every additive
+Haar measure. -/
 theorem garding_of_constant {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
     (Omega : Opens (EuclideanSpace ℝ ι))
     (hA : ∀ (ζ : κ → ℝ) (η : ι → ℝ), lam * (∑ i, ζ i ^ 2) * (∑ α, η α ^ 2) ≤
@@ -201,9 +212,10 @@ theorem garding_of_constant {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaar
   exact closure_minimal (Set.range_subset_iff.2 htest) hS hu
 
 open scoped Distributions in
-/-- **The constant in Gårding's inequality is optimal.** If a constant tensor `A` satisfies
-`∫_Ω A∇u : ∇u ≥ λ ‖∇u‖²_{L²(Ω)}` for every `u ∈ H¹₀(Ω)^N` on a nonempty open set `Ω`, then `A`
-satisfies the Legendre–Hadamard condition with constant `λ`. -/
+/-- *The constant in Gårding's inequality is optimal.* If a constant tensor {lean}`A` satisfies
+$`\int_\Omega A\nabla u : \nabla u \ge \lambda \|\nabla u\|^2_{L^2(\Omega)}` for every
+$`u \in H^1_0(\Omega)^N` on a nonempty open set $`\Omega`, then {lean}`A` satisfies the
+Legendre–Hadamard condition with constant $`\lambda`. -/
 theorem legendreHadamard_of_garding {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
     {Omega : Opens (EuclideanSpace ℝ ι)} (hΩ : (Omega : Set (EuclideanSpace ℝ ι)).Nonempty)
     (h : ∀ u : κ → W1p0 mu Omega 2,

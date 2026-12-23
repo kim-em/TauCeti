@@ -8,64 +8,73 @@ module
 public import Mathlib.Analysis.InnerProductSpace.ProdL2
 public import TauCeti.Analysis.ODE.TrajectoryOperator.HalfLine
 public import TauCeti.LinearAlgebra.Determinant.InfSup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant line of the trajectory operator
 
-Let `A : ℝ → End(E)` be a continuous family of operators on a finite-dimensional real inner product
-space `E` whose limits `A±` at `±∞` have Lyapunov forms, and let
+Let $`A : \mathbb{R} \to \operatorname{End}(E)` be a continuous family of operators on a
+finite-dimensional real inner product space $`E` whose limits $`A\pm` at $`\pm\infty` have Lyapunov
+forms, and let
 
-`D_A u = u' + A u : W^{1,2}(ℝ, E) → L²(ℝ, E)`
+$`D_A u = u' + A u : W^{1,2}(\mathbb{R}, E) \to L^2(\mathbb{R}, E)`
 
-be its trajectory operator. Write `U⁻ = TauCeti.squareIntegrableSolutionsOn A (Iio 0)` and
-`S⁺ = TauCeti.squareIntegrableSolutionsOn A (Ioi 0)` for the initial values of the solutions of
-`v' + A v = 0` that decay in backward and in forward time. For the linearization of the negative
-gradient flow along a trajectory from `p` to `q` these model the tangent spaces of the unstable
-manifold of `p` and of the stable manifold of `q`.
+be its trajectory operator. Write $`U^-` for {name}`TauCeti.squareIntegrableSolutionsOn` of $`A` on
+$`\operatorname{Iio}(0)` and
+$`S^+ = \operatorname{squareIntegrableSolutionsOn}(A, \operatorname{Ioi}(0))` for the initial values
+of the solutions of $`v' + A v = 0` that decay in backward and in forward time. For the
+linearization of the negative gradient flow along a trajectory from $`p` to $`q` these model the
+tangent spaces of the unstable manifold of $`p` and of the stable manifold of $`q`.
 
-This file identifies the determinant line `det (ker D_A) ⊗ (det (coker D_A))^*` of `D_A` with the
-finite-dimensional line `det U⁻ ⊗ det S⁺ ⊗ (det E)^*`
-(`TauCeti.WeakDerivStep.detLineTrajectoryOperatorEquiv`). It is assembled from three
+This file identifies the determinant line
+$`\det(\ker D_A) \otimes (\det(\operatorname{coker} D_A))^*` of $`D_A` with the finite-dimensional
+line $`\det U^- \otimes \det S^+ \otimes (\det E)^*`
+({forward}`TauCeti.WeakDerivStep.detLineTrajectoryOperatorEquiv`). It is assembled from three
 identifications:
 
-* the kernel of `D_A` is `U⁻ ⊓ S⁺`, by evaluating solutions at time `0`
-  (`TauCeti.WeakDerivStep.kerTrajectoryOperatorInfEquiv`);
-* the cokernel of `D_A` is `E ⧸ (U⁻ ⊔ S⁺)` (`TauCeti.WeakDerivStep.cokerTrajectoryOperatorEquiv`):
-  the range of `D_A` is closed, so its cokernel is the orthogonal complement of the range, which
-  consists of the square-integrable solutions of the adjoint equation `w' = A† w`; evaluating these
-  at time `0` gives the orthogonal complement of `U⁻ ⊔ S⁺`, a copy of `E ⧸ (U⁻ ⊔ S⁺)`. The class
-  of a path `v` orthogonal to the range is sent to the class of `w 0`, for the continuous
-  representative `w` of `v` (`TauCeti.WeakDerivStep.cokerTrajectoryOperatorEquiv_mk`);
-* the exact sequence `0 → U⁻ ⊓ S⁺ → U⁻ × S⁺ → E → E ⧸ (U⁻ ⊔ S⁺) → 0` identifies
-  `det (U⁻ ⊓ S⁺) ⊗ (det (E ⧸ (U⁻ ⊔ S⁺)))^*` with `det U⁻ ⊗ det S⁺ ⊗ (det E)^*`
-  (`Submodule.detLineInfSupEquiv`).
+* the kernel of $`D_A` is $`U^- \sqcap S^+`, by evaluating solutions at time $`0`
+  ({forward}`TauCeti.WeakDerivStep.kerTrajectoryOperatorInfEquiv`);
+* the cokernel of $`D_A` is $`E / (U^- \sqcup S^+)`
+  ({forward}`TauCeti.WeakDerivStep.cokerTrajectoryOperatorEquiv`): the range of $`D_A` is closed, so
+  its cokernel is the orthogonal complement of the range, which consists of the square-integrable
+  solutions of the adjoint equation $`w' = A^\dagger w`; evaluating these at time $`0` gives the
+  orthogonal complement of $`U^- \sqcup S^+`, a copy of $`E / (U^- \sqcup S^+)`. The class of a path
+  $`v` orthogonal to the range is sent to the class of $`w(0)`, for the continuous representative
+  $`w` of $`v` ({forward}`TauCeti.WeakDerivStep.cokerTrajectoryOperatorEquiv_mk`);
+* the exact sequence $`0 \to U^- \sqcap S^+ \to U^- \times S^+ \to E \to E / (U^- \sqcup S^+) \to 0`
+  identifies $`\det(U^- \sqcap S^+) \otimes (\det(E / (U^- \sqcup S^+)))^*` with
+  $`\det U^- \otimes \det S^+ \otimes (\det E)^*` ({name}`Submodule.detLineInfSupEquiv`).
 
-When `D_A` is onto, which happens exactly when `U⁻ ⊔ S⁺ = E`
-(`TauCeti.WeakDerivStep.surjective_trajectoryOperator_iff_sup_eq_top`), the cokernel vanishes and
-the identification reads `det (ker D_A) ⊗ det E ≃ det U⁻ ⊗ det S⁺`
-(`TauCeti.WeakDerivStep.detLineKerTrajectoryOperatorEquiv`). This identification needs only the
-kernel, so it is stated for any finite-dimensional real normed space. In Morse theory it is the
+When $`D_A` is onto, which happens exactly when $`U^- \sqcup S^+ = E`
+({name}`TauCeti.WeakDerivStep.surjective_trajectoryOperator_iff_sup_eq_top`), the cokernel vanishes
+and the identification reads $`\det(\ker D_A) \otimes \det E \simeq \det U^- \otimes \det S^+`
+({forward}`TauCeti.WeakDerivStep.detLineKerTrajectoryOperatorEquiv`). This identification needs only
+the kernel, so it is stated for any finite-dimensional real normed space. In Morse theory it is the
 linear algebra relating the orientation of a space of parametrized trajectories carried by the
-determinant line of the linearized operator to the orientation of the transverse intersection of
-the unstable and stable manifolds given by orientations of the unstable manifold, the stable
-manifold and the ambient manifold. The identification of `U⁻` and `S⁺` with the tangent spaces of
-these manifolds is not made here.
+determinant line of the linearized operator to the orientation of the transverse intersection of the
+unstable and stable manifolds given by orientations of the unstable manifold, the stable manifold
+and the ambient manifold. The identification of $`U^-` and $`S^+` with the tangent spaces of these
+manifolds is not made here.
 
 ## Main definitions
 
-* `TauCeti.WeakDerivStep.kerTrajectoryOperatorInfEquiv`: `ker D_A ≃ U⁻ ⊓ S⁺`.
-* `TauCeti.WeakDerivStep.cokerTrajectoryOperatorEquiv`: `L²(ℝ, E) ⧸ range D_A ≃ E ⧸ (U⁻ ⊔ S⁺)`.
-* `TauCeti.WeakDerivStep.detLineTrajectoryOperatorEquiv`: `det D_A ≃ det U⁻ ⊗ det S⁺ ⊗ (det E)^*`.
-* `TauCeti.WeakDerivStep.detLineKerTrajectoryOperatorEquiv`: for transverse `U⁻` and `S⁺`,
-  `det (ker D_A) ⊗ det E ≃ det U⁻ ⊗ det S⁺`.
+* {forward}`TauCeti.WeakDerivStep.kerTrajectoryOperatorInfEquiv`: $`\ker D_A \simeq U^- \sqcap S^+`.
+* {forward}`TauCeti.WeakDerivStep.cokerTrajectoryOperatorEquiv`:
+  $`L^2(\mathbb{R}, E) / \operatorname{range} D_A \simeq E / (U^- \sqcup S^+)`.
+* {forward}`TauCeti.WeakDerivStep.detLineTrajectoryOperatorEquiv`:
+  $`\det D_A \simeq \det U^- \otimes \det S^+ \otimes (\det E)^*`.
+* {forward}`TauCeti.WeakDerivStep.detLineKerTrajectoryOperatorEquiv`: for transverse $`U^-` and
+  $`S^+`, $`\det(\ker D_A) \otimes \det E \simeq \det U^- \otimes \det S^+`.
 
 ## References
 
-* M. Schwarz, *Morse Homology*, Birkhäuser, 1993, Chapter 2 (the kernel and cokernel of the
+* M. Schwarz, _Morse Homology_, Birkhäuser, 1993, Chapter 2 (the kernel and cokernel of the
   linearized trajectory operator as spaces of decaying solutions) and Section 3.1 (coherent
   orientations through determinant lines).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Appendix A.2 (determinant lines of exact sequences).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Appendix A.2 (determinant lines of exact sequences).
 -/
 
 public section
@@ -81,11 +90,11 @@ section Kernel
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {A : ℝ → F →L[ℝ] F}
 
-/-- **The kernel of the trajectory operator is the intersection of the decaying solutions.** For
-a continuous family `A` of operators on a real Banach space `F`, with `L∞` class `AL`,
-evaluation at time `0` identifies the kernel of `D_A u = u' + A u` on `W^{1,2}(ℝ, F)` with the
-initial values of the solutions of `v' + A v = 0` that are square integrable both on `(-∞, 0)` and
-on `(0, ∞)`. -/
+/-- *The kernel of the trajectory operator is the intersection of the decaying solutions.* For a
+continuous family {lean}`A` of operators on a real Banach space {lean}`F`, with $`L^\infty` class
+{lean}`AL`, evaluation at time $`0` identifies the kernel of $`D_A u = u' + A u` on
+$`W^{1,2}(\mathbb{R}, F)` with the initial values of the solutions of $`v' + A v = 0` that are
+square integrable both on $`(-\infty, 0)` and on $`(0, \infty)`. -/
 def kerTrajectoryOperatorInfEquiv [CompleteSpace F] (hA : Continuous A)
     (AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A) :
@@ -94,8 +103,8 @@ def kerTrajectoryOperatorInfEquiv [CompleteSpace F] (hA : Continuous A)
   kerTrajectoryOperatorEquiv hA AL hAL ≪≫ₗ
     LinearEquiv.ofEq _ _ (squareIntegrableSolutionsOn_Iio_inf_Ioi hA).symm
 
-/-- `TauCeti.WeakDerivStep.kerTrajectoryOperatorInfEquiv` evaluates at time `0` any continuous
-representative of the value of a kernel element. -/
+/-- {name}`TauCeti.WeakDerivStep.kerTrajectoryOperatorInfEquiv` evaluates at time $`0` any
+continuous representative of the value of a kernel element. -/
 theorem kerTrajectoryOperatorInfEquiv_apply [CompleteSpace F] (hA : Continuous A)
     (AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A)
@@ -110,15 +119,18 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℝ F]
 
-/-- **The determinant line of the kernel of a transverse trajectory operator.** Let `A` be a
-continuous family of operators on a finite-dimensional real normed space `F`, with `L∞` class `AL`,
-and let `U⁻` and `S⁺` be the initial values of the solutions of `v' + A v = 0` square integrable on
-`(-∞, 0)` and on `(0, ∞)`. Suppose that `U⁻ ⊔ S⁺ = F`; for limits of `A` at `±∞` with Lyapunov
-forms on an inner product space this is the condition for `D_A` to be onto
-(`TauCeti.WeakDerivStep.surjective_trajectoryOperator_iff_sup_eq_top`). Then
-`det (ker D_A) ⊗ det F` is identified with `det U⁻ ⊗ det S⁺`, through the identification of
-the kernel with `U⁻ ⊓ S⁺` (`TauCeti.WeakDerivStep.kerTrajectoryOperatorInfEquiv`) and the short
-exact sequence `0 → U⁻ ⊓ S⁺ → U⁻ × S⁺ → F → 0` (`Submodule.detLineInfEquivOfSupEqTop`). -/
+/-- *The determinant line of the kernel of a transverse trajectory operator.* Let {lean}`A` be a
+continuous family of operators on a finite-dimensional real normed space {lean}`F`, with $`L^\infty`
+class {lean}`AL`, and let $`U^-` and $`S^+` be the initial values of the solutions of
+$`v' + A v = 0` square integrable on $`(-\infty, 0)` and on $`(0, \infty)`. Suppose that
+$`U^- \sqcup S^+ = F`; for limits of {lean}`A` at $`\pm\infty` with Lyapunov forms on an inner
+product space this is the condition for $`D_A` to be onto
+({name}`TauCeti.WeakDerivStep.surjective_trajectoryOperator_iff_sup_eq_top`). Then
+$`\det(\ker D_A) \otimes \det F` is identified with $`\det U^- \otimes \det S^+`, through the
+identification of the kernel with $`U^- \sqcap S^+`
+({name}`TauCeti.WeakDerivStep.kerTrajectoryOperatorInfEquiv`) and the short exact sequence
+$`0 \to U^- \sqcap S^+ \to U^- \times S^+ \to F \to 0`
+({name}`Submodule.detLineInfEquivOfSupEqTop`). -/
 def detLineKerTrajectoryOperatorEquiv (hA : Continuous A)
     (AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A)
@@ -130,9 +142,9 @@ def detLineKerTrajectoryOperatorEquiv (hA : Continuous A)
   LinearEquiv.rTensor _ (LinearEquiv.detLineCongr (kerTrajectoryOperatorInfEquiv hA AL hAL)) ≪≫ₗ
     Submodule.detLineInfEquivOfSupEqTop _ _ h
 
-/-- `TauCeti.WeakDerivStep.detLineKerTrajectoryOperatorEquiv` transports the kernel factor along
-the identification of the kernel with `U⁻ ⊓ S⁺`, and then applies
-`Submodule.detLineInfEquivOfSupEqTop`. -/
+/-- {name}`TauCeti.WeakDerivStep.detLineKerTrajectoryOperatorEquiv` transports the kernel factor
+along the identification of the kernel with $`U^- \sqcap S^+`, and then applies
+{name}`Submodule.detLineInfEquivOfSupEqTop`. -/
 theorem detLineKerTrajectoryOperatorEquiv_tmul (hA : Continuous A)
     (AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A)
@@ -153,8 +165,8 @@ section InnerProduct
 
 variable [FiniteDimensional ℝ E]
 
-/-- An `L∞` class `BL` of the pointwise adjoint of `AL`, with `-BL` an `L∞` class of
-`s ↦ -A(s)†`. -/
+/-- An $`L^\infty` class $`BL` of the pointwise adjoint of {lean}`AL`, with $`-BL` an $`L^\infty`
+class of $`s \mapsto -A(s)^\dagger`. -/
 private def adjointClass (AL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A) :
     Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)) :=
@@ -174,8 +186,8 @@ private theorem neg_adjointClass_ae_eq
       fun s ↦ -ContinuousLinearMap.adjoint (A s) :=
   (exists_ae_eq_adjoint_and_neg_ae_eq_neg_adjoint AL hAL).choose_spec.2
 
-/-- The orthogonal complement of the range of `D_A` is identified with the orthogonal complement
-of `U⁻ ⊔ S⁺` by evaluating the solutions of the adjoint equation at time `0`. -/
+/-- The orthogonal complement of the range of $`D_A` is identified with the orthogonal complement
+of $`U^- \sqcup S^+` by evaluating the solutions of the adjoint equation at time $`0`. -/
 private def orthogonalRangeEquiv (hA : Continuous A) {Aminus Aplus : E →L[ℝ] E}
     (hminus : Aminus.HasLyapunovForm) (hplus : Aplus.HasLyapunovForm)
     (hbot : Tendsto A atBot (𝓝 Aminus)) (htop : Tendsto A atTop (𝓝 Aplus))
@@ -189,8 +201,8 @@ private def orthogonalRangeEquiv (hA : Continuous A) {Aminus Aplus : E →L[ℝ]
     LinearEquiv.ofEq _ _ (squareIntegrableSolutions_neg_adjoint_eq_orthogonal_sup hA hminus hplus
       hbot htop)
 
-/-- `orthogonalRangeEquiv` sends a path orthogonal to the range of `D_A` to the value at time `0`
-of its continuous representative. -/
+/-- {name}`orthogonalRangeEquiv` sends a path orthogonal to the range of $`D_A` to the value at time
+$`0` of its continuous representative. -/
 private theorem coe_orthogonalRangeEquiv (hA : Continuous A) {Aminus Aplus : E →L[ℝ] E}
     (hminus : Aminus.HasLyapunovForm) (hplus : Aplus.HasLyapunovForm)
     (hbot : Tendsto A atBot (𝓝 Aminus)) (htop : Tendsto A atTop (𝓝 Aplus))
@@ -208,14 +220,15 @@ private theorem coe_orthogonalRangeEquiv (hA : Continuous A) {Aminus Aplus : E �
   rw [prev_orthogonalRangeTrajectoryOperatorEquivKer]
   exact hvw
 
-/-- **The cokernel of the trajectory operator.** Let `A` be a continuous family of operators on a
-finite-dimensional real inner product space `E` whose limits at `±∞` have Lyapunov forms, with
-`L∞` class `AL`. The cokernel of `D_A u = u' + A u` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` is
-identified with `E ⧸ (U⁻ ⊔ S⁺)`, the failure of the initial values of the solutions of
-`v' + A v = 0` square integrable on `(-∞, 0)` and on `(0, ∞)` to span `E`. The range of `D_A` is
-closed, a class in the cokernel has a unique representative `v` orthogonal to the range, and this
-representative is a square-integrable solution of the adjoint equation `w' = A† w`; the class is
-sent to the class of `w 0` (`TauCeti.WeakDerivStep.cokerTrajectoryOperatorEquiv_mk`). -/
+/-- *The cokernel of the trajectory operator.* Let {lean}`A` be a continuous family of operators on
+a finite-dimensional real inner product space {lean}`E` whose limits at $`\pm\infty` have Lyapunov
+forms, with $`L^\infty` class {lean}`AL`. The cokernel of $`D_A u = u' + A u` from
+$`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)` is identified with $`E / (U^- \sqcup S^+)`, the
+failure of the initial values of the solutions of $`v' + A v = 0` square integrable on
+$`(-\infty, 0)` and on $`(0, \infty)` to span {lean}`E`. The range of $`D_A` is closed, a class in
+the cokernel has a unique representative $`v` orthogonal to the range, and this representative is a
+square-integrable solution of the adjoint equation $`w' = A^\dagger w`; the class is sent to the
+class of $`w(0)` ({forward}`TauCeti.WeakDerivStep.cokerTrajectoryOperatorEquiv_mk`). -/
 def cokerTrajectoryOperatorEquiv (hA : Continuous A) {Aminus Aplus : E →L[ℝ] E}
     (hminus : Aminus.HasLyapunovForm) (hplus : Aplus.HasLyapunovForm)
     (hbot : Tendsto A atBot (𝓝 Aminus)) (htop : Tendsto A atTop (𝓝 Aplus))
@@ -230,10 +243,11 @@ def cokerTrajectoryOperatorEquiv (hA : Continuous A) {Aminus Aplus : E →L[ℝ]
     (squareIntegrableSolutionsOn A (Iio 0) ⊔
       squareIntegrableSolutionsOn A (Ioi 0)).quotientEquivOrthogonal.symm.toLinearEquiv
 
-/-- **The value of `TauCeti.WeakDerivStep.cokerTrajectoryOperatorEquiv`.** A path `v` orthogonal to
-the range of `D_A`, with continuous representative `w`, is a solution of the adjoint equation
-`w' = A† w`; its class in the cokernel of `D_A` is sent to the class of `w 0` in
-`E ⧸ (U⁻ ⊔ S⁺)`. Every class has such a representative, since the range is closed. -/
+/-- *The value of {name}`TauCeti.WeakDerivStep.cokerTrajectoryOperatorEquiv`.* A path {lean}`v`
+orthogonal to the range of $`D_A`, with continuous representative {lean}`w`, is a solution of the
+adjoint equation $`w' = A^\dagger w`; its class in the cokernel of $`D_A` is sent to the class of
+{lean}`w 0` in $`E / (U^- \sqcup S^+)`. Every class has such a representative, since the range is
+closed. -/
 theorem cokerTrajectoryOperatorEquiv_mk (hA : Continuous A) {Aminus Aplus : E →L[ℝ] E}
     (hminus : Aminus.HasLyapunovForm) (hplus : Aplus.HasLyapunovForm)
     (hbot : Tendsto A atBot (𝓝 Aminus)) (htop : Tendsto A atTop (𝓝 Aplus))
@@ -253,16 +267,18 @@ theorem cokerTrajectoryOperatorEquiv_mk (hA : Continuous A) {Aminus Aplus : E �
     Submodule.quotientEquivOrthogonal_mk _ _ (h0 ▸ Subtype.property _)]
   exact Subtype.ext h0
 
-/-- **The determinant line of the trajectory operator.** Let `A` be a continuous family of
-operators on a finite-dimensional real inner product space `E` whose limits at `±∞` have Lyapunov
-forms, with `L∞` class `AL`, and let `U⁻` and `S⁺` be the initial values of the solutions of
-`v' + A v = 0` square integrable on `(-∞, 0)` and on `(0, ∞)`. The determinant line
-`det (ker D_A) ⊗ (det (coker D_A))^*` of `D_A u = u' + A u` is identified with
-`det U⁻ ⊗ det S⁺ ⊗ (det E)^*`: the kernel and cokernel of `D_A` are `U⁻ ⊓ S⁺` and
-`E ⧸ (U⁻ ⊔ S⁺)` (`TauCeti.WeakDerivStep.kerTrajectoryOperatorInfEquiv`,
-`TauCeti.WeakDerivStep.cokerTrajectoryOperatorEquiv`), and the exact sequence
-`0 → U⁻ ⊓ S⁺ → U⁻ × S⁺ → E → E ⧸ (U⁻ ⊔ S⁺) → 0` relates their determinant lines to those of `U⁻`,
-`S⁺` and `E` (`Submodule.detLineInfSupEquiv`). -/
+/-- *The determinant line of the trajectory operator.* Let {lean}`A` be a continuous family of
+operators on a finite-dimensional real inner product space {lean}`E` whose limits at $`\pm\infty`
+have Lyapunov forms, with $`L^\infty` class {lean}`AL`, and let $`U^-` and $`S^+` be the initial
+values of the solutions of $`v' + A v = 0` square integrable on $`(-\infty, 0)` and on
+$`(0, \infty)`. The determinant line $`\det(\ker D_A) \otimes (\det(\operatorname{coker} D_A))^*` of
+$`D_A u = u' + A u` is identified with $`\det U^- \otimes \det S^+ \otimes (\det E)^*`: the kernel
+and cokernel of $`D_A` are $`U^- \sqcap S^+` and $`E / (U^- \sqcup S^+)`
+({name}`TauCeti.WeakDerivStep.kerTrajectoryOperatorInfEquiv`,
+{name}`TauCeti.WeakDerivStep.cokerTrajectoryOperatorEquiv`), and the exact sequence
+$`0 \to U^- \sqcap S^+ \to U^- \times S^+ \to E \to E / (U^- \sqcup S^+) \to 0` relates their
+determinant lines to those of $`U^-`, $`S^+` and {lean}`E` ({name}`Submodule.detLineInfSupEquiv`).
+-/
 def detLineTrajectoryOperatorEquiv (hA : Continuous A) {Aminus Aplus : E →L[ℝ] E}
     (hminus : Aminus.HasLyapunovForm) (hplus : Aplus.HasLyapunovForm)
     (hbot : Tendsto A atBot (𝓝 Aminus)) (htop : Tendsto A atTop (𝓝 Aplus))
@@ -279,9 +295,9 @@ def detLineTrajectoryOperatorEquiv (hA : Continuous A) {Aminus Aplus : E →L[�
         (cokerTrajectoryOperatorEquiv hA hminus hplus hbot htop AL hAL)).symm.dualMap ≪≫ₗ
     (Submodule.detLineInfSupEquiv _ _).symm
 
-/-- `TauCeti.WeakDerivStep.detLineTrajectoryOperatorEquiv` transports `x ⊗ φ` along the
-identifications of the kernel and the cokernel of `D_A`, and then applies the inverse of
-`Submodule.detLineInfSupEquiv`. -/
+/-- {name}`TauCeti.WeakDerivStep.detLineTrajectoryOperatorEquiv` transports $`x \otimes \varphi`
+along the identifications of the kernel and the cokernel of $`D_A`, and then applies the inverse of
+{name}`Submodule.detLineInfSupEquiv`. -/
 theorem detLineTrajectoryOperatorEquiv_tmul (hA : Continuous A) {Aminus Aplus : E →L[ℝ] E}
     (hminus : Aminus.HasLyapunovForm) (hplus : Aplus.HasLyapunovForm)
     (hbot : Tendsto A atBot (𝓝 Aminus)) (htop : Tendsto A atTop (𝓝 Aplus))

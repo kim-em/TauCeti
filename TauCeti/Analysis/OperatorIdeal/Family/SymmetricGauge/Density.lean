@@ -8,42 +8,48 @@ module
 public import TauCeti.Analysis.OperatorIdeal.Family.Carrier
 public import TauCeti.Analysis.OperatorIdeal.Family.SymmetricGauge
 import TauCeti.Analysis.InnerProductSpace.Projection.Approximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density of finite-rank operators in symmetrically normed ideals
 
-Let `Φ` be a symmetric gauge and `X` a bounded operator between Hilbert spaces with finite
-induced gauge `Φ(X) < ∞`. Suppose that `Φ(A_i X) → 0` for every uniformly bounded net `A_i`
-converging strongly to `0`, and that the same holds for the adjoint `X†`. This file shows that
-compressions `Q_i X P_i` with `Q_i → 1` and `P_i† → 1` strongly then converge to `X` in `Φ`, and
-deduces that the finite-rank operators are dense in the ideal of `Φ` when every member has this
-property.
+Let $`\Phi` be a symmetric gauge and $`X` a bounded operator between Hilbert spaces with finite
+induced gauge $`\Phi(X) < \infty`. Suppose that $`\Phi(A_i X) \to 0` for every uniformly bounded net
+$`A_i` converging strongly to $`0`, and that the same holds for the adjoint $`X^\dagger`. This file
+shows that compressions $`Q_i X P_i` with $`Q_i \to 1` and $`P_i^\dagger \to 1` strongly then
+converge to $`X` in $`\Phi`, and deduces that the finite-rank operators are dense in the ideal of
+$`\Phi` when every member has this property.
 
 The hypothesis is genuinely needed: the supremum gauge induces the operator norm, whose ideal
 contains every bounded operator, and finite-rank operators are not dense in it on an
 infinite-dimensional space. For a weighted gauge with non-summable weights it holds by dominated
-convergence (`TauCeti.Analysis.OperatorIdeal.Family.SymmetricGauge.Weighted.Density`).
+convergence
+({module -checked}`TauCeti.Analysis.OperatorIdeal.Family.SymmetricGauge.Weighted.Density`).
 
-The argument writes `X − Q X P = (1 − Q) X + Q X (1 − P)` and `X (1 − P) = ((1 − P†) X†)†`, and
-compresses by the orthogonal projections onto spans of finite sets to obtain finite-rank
-approximations. It is the argument of `TauCeti.Analysis.OperatorIdeal.Family.Schatten.Density`,
-stated for an arbitrary symmetric gauge.
+The argument writes $`X - Q X P = (1 - Q) X + Q X (1 - P)` and
+$`X (1 - P) = ((1 - P^\dagger) X^\dagger)^\dagger`, and compresses by the orthogonal projections
+onto spans of finite sets to obtain finite-rank approximations. It is the argument of
+{module -checked}`TauCeti.Analysis.OperatorIdeal.Family.Schatten.Density`, stated for an arbitrary
+symmetric gauge.
 
 ## Main results
 
-* `TauCeti.SymmetricGauge.tendsto_opGauge_comp_right_of_tendsto_adjoint_apply`: `Φ(X B_i) → 0`
-  for uniformly bounded `B_i` whose adjoints converge strongly to `0`.
-* `TauCeti.SymmetricGauge.tendsto_opGauge_sub_comp_comp`,
-  `TauCeti.SymmetricGauge.tendsto_opGauge_sub_starProjection_comp_comp`: `Φ(X − Q_i X P_i) → 0`.
-* `TauCeti.SymmetricGauge.exists_rank_le_opGauge_sub_lt`,
-  `TauCeti.SymmetricGauge.dense_setOf_rank_le_operatorIdealFamily`: finite-rank operators are
-  dense in the ideal.
+* {forward}`TauCeti.SymmetricGauge.tendsto_opGauge_comp_right_of_tendsto_adjoint_apply`:
+  $`\Phi(X B_i) \to 0` for uniformly bounded $`B_i` whose adjoints converge strongly to $`0`.
+* {forward}`TauCeti.SymmetricGauge.tendsto_opGauge_sub_comp_comp`,
+  {forward}`TauCeti.SymmetricGauge.tendsto_opGauge_sub_starProjection_comp_comp`:
+  $`\Phi(X - Q_i X P_i) \to 0`.
+* {forward}`TauCeti.SymmetricGauge.exists_rank_le_opGauge_sub_lt`,
+  {forward}`TauCeti.SymmetricGauge.dense_setOf_rank_le_operatorIdealFamily`: finite-rank operators
+  are dense in the ideal.
 
 ## References
 
 * I. C. Gohberg, M. G. Krein, *Introduction to the Theory of Linear Nonselfadjoint Operators in
   Hilbert Space*, Translations of Mathematical Monographs 18, AMS (1969), Chapter III.
-* B. Simon, *Trace Ideals and Their Applications*, second edition, AMS, 2005, Chapter 2.
+* B. Simon, _Trace Ideals and Their Applications_, second edition, AMS, 2005, Chapter 2.
 -/
 
 public section
@@ -61,9 +67,9 @@ variable (Φ : SymmetricGauge) {𝕜 : Type u} [RCLike 𝕜] {E : Type v} {F : T
   [NormedAddCommGroup E'] [InnerProductSpace 𝕜 E'] [CompleteSpace E']
   {ι : Type*} {l : Filter ι}
 
-/-- Let `X` be an operator such that `Φ(A_i X†) → 0` for uniformly bounded `A_i` converging
-strongly to `0`. If the operators `B_i` are uniformly bounded with adjoints converging strongly to
-`0`, then `Φ(X B_i) → 0`. -/
+/-- Let {lean}`X` be an operator such that $`\Phi(A_i X^\dagger) \to 0` for uniformly bounded $`A_i`
+converging strongly to $`0`. If the operators $`B_i` are uniformly bounded with adjoints converging
+strongly to $`0`, then $`\Phi(X B_i) \to 0`. -/
 theorem tendsto_opGauge_comp_right_of_tendsto_adjoint_apply {X : E →L[𝕜] F}
     (hX : ∀ {A : ι → E →L[𝕜] E'} {C : ℝ≥0}, (∀ i, ‖A i‖₊ ≤ C) →
       (∀ x, Tendsto (fun i ↦ A i x) l (𝓝 0)) →
@@ -77,10 +83,10 @@ theorem tendsto_opGauge_comp_right_of_tendsto_adjoint_apply {X : E →L[𝕜] F}
   refine (hX hB' hlim).congr fun i ↦ ?_
   rw [← adjoint_comp, opGauge_adjoint]
 
-/-- **Approximation by compressions.** Let `X` be an operator such that `Φ(A_i X) → 0` and
-`Φ(A'_i X†) → 0` for uniformly bounded `A_i`, `A'_i` converging strongly to `0`. If `P_i`, `Q_i`
-are uniformly bounded operators such that `Q_i → 1` and `P_i† → 1` strongly, then
-`Φ(X − Q_i X P_i) → 0`. -/
+/-- *Approximation by compressions.* Let {lean}`X` be an operator such that $`\Phi(A_i X) \to 0` and
+$`\Phi(A'_i X^\dagger) \to 0` for uniformly bounded $`A_i`, $`A'_i` converging strongly to $`0`. If
+$`P_i`, $`Q_i` are uniformly bounded operators such that $`Q_i \to 1` and $`P_i^\dagger \to 1`
+strongly, then $`\Phi(X - Q_i X P_i) \to 0`. -/
 theorem tendsto_opGauge_sub_comp_comp {X : E →L[𝕜] F}
     (hX : ∀ {A : ι → F →L[𝕜] F} {C : ℝ≥0}, (∀ i, ‖A i‖₊ ≤ C) →
       (∀ y, Tendsto (fun i ↦ A i y) l (𝓝 0)) → Tendsto (fun i ↦ Φ.opGauge (A i ∘L X)) l (𝓝 0))
@@ -117,11 +123,12 @@ theorem tendsto_opGauge_sub_comp_comp {X : E →L[𝕜] F}
   rw [eNorm_eq_nnNorm]
   exact_mod_cast hQ i
 
-/-- **Approximation by compressions to subspaces.** Let `X` be an operator such that
-`Φ(A_i X) → 0` and `Φ(A'_i X†) → 0` for uniformly bounded `A_i`, `A'_i` converging strongly to
-`0`. If the orthogonal projections onto the closed subspaces `U_i` of `E` and `V_i` of `F` converge
-strongly to the identities, then `Φ(X − P_{V_i} X P_{U_i}) → 0`. For finite-dimensional `U_i` and
-`V_i` the compressions have finite rank. -/
+/-- *Approximation by compressions to subspaces.* Let {lean}`X` be an operator such that
+$`\Phi(A_i X) \to 0` and $`\Phi(A'_i X^\dagger) \to 0` for uniformly bounded $`A_i`, $`A'_i`
+converging strongly to $`0`. If the orthogonal projections onto the closed subspaces $`U_i` of
+{lean}`E` and $`V_i` of {lean}`F` converge strongly to the identities, then
+$`\Phi(X - P_{V_i} X P_{U_i}) \to 0`. For finite-dimensional $`U_i` and $`V_i` the compressions have
+finite rank. -/
 theorem tendsto_opGauge_sub_starProjection_comp_comp {X : E →L[𝕜] F}
     (hX : ∀ {A : ι → F →L[𝕜] F} {C : ℝ≥0}, (∀ i, ‖A i‖₊ ≤ C) →
       (∀ y, Tendsto (fun i ↦ A i y) l (𝓝 0)) → Tendsto (fun i ↦ Φ.opGauge (A i ∘L X)) l (𝓝 0))
@@ -142,9 +149,9 @@ theorem tendsto_opGauge_sub_starProjection_comp_comp {X : E →L[𝕜] F}
     exact Submodule.starProjection_norm_le _
   · simpa [(isSelfAdjoint_starProjection _).adjoint_eq] using hU x
 
-/-- **Finite-rank approximation.** Let `X` be an operator such that `Φ(A_i X) → 0` and
-`Φ(A'_i X†) → 0` for all uniformly bounded nets `A_i`, `A'_i` converging strongly to `0`. Then
-`X` is approximated in `Φ` by finite-rank operators. -/
+/-- *Finite-rank approximation.* Let {lean}`X` be an operator such that $`\Phi(A_i X) \to 0` and
+$`\Phi(A'_i X^\dagger) \to 0` for all uniformly bounded nets $`A_i`, $`A'_i` converging strongly to
+$`0`. Then {lean}`X` is approximated in {lean}`Φ` by finite-rank operators. -/
 theorem exists_rank_le_opGauge_sub_lt {X : E →L[𝕜] F}
     (hX : ∀ {ι : Type (max v w)} {l : Filter ι} {A : ι → F →L[𝕜] F} {C : ℝ≥0},
       (∀ i, ‖A i‖₊ ≤ C) → (∀ y, Tendsto (fun i ↦ A i y) l (𝓝 0)) →
@@ -172,11 +179,11 @@ theorem exists_rank_le_opGauge_sub_lt {X : E →L[𝕜] F}
   exact rank_comp_starProjection_le _ (Module.finrank_eq_rank 𝕜 (U s)).ge
 
 variable (E F) in
-/-- **Finite-rank operators are dense in a symmetrically normed ideal.** Suppose that every
-operator `X : E →L F` and every operator `X' : F →L E` of finite induced gauge satisfy
-`Φ(A_i X) → 0` and `Φ(A'_i X') → 0` for all uniformly bounded nets `A_i`, `A'_i` converging
-strongly to `0`. Then the finite-rank operators are dense in the normed carrier of the ideal of
-`Φ`. -/
+/-- *Finite-rank operators are dense in a symmetrically normed ideal.* Suppose that every operator
+$`X : E \to L F` and every operator $`X' : F \to L E` of finite induced gauge satisfy
+$`\Phi(A_i X) \to 0` and $`\Phi(A'_i X') \to 0` for all uniformly bounded nets $`A_i`, $`A'_i`
+converging strongly to $`0`. Then the finite-rank operators are dense in the normed carrier of the
+ideal of {lean}`Φ`. -/
 theorem dense_setOf_rank_le_operatorIdealFamily
     (hΦ : ∀ X : E →L[𝕜] F, Φ.opGauge X < ∞ → ∀ {ι : Type (max v w)} {l : Filter ι}
       {A : ι → F →L[𝕜] F} {C : ℝ≥0}, (∀ i, ‖A i‖₊ ≤ C) →

@@ -8,46 +8,49 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Schmidt
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.MinMax
 public import TauCeti.Topology.Order.DecreasingRearrangement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation numbers from a Schmidt series
 
-Let `T : E →L[𝕜] F` send a Hilbert basis `(bᵢ)` of `E` to pairwise orthogonal vectors. Then
-`aₙ(T)` is the `n`-th term of the decreasing rearrangement `TauCeti.decreasingRearrangement` of
-the family `i ↦ ‖T bᵢ‖`: the supremum of the common lower bounds of `n + 1` distinct norms
-`‖T bᵢ‖`, and of zero. The index type is arbitrary and no enumeration of the indices is chosen.
-When `‖T bᵢ‖` tends to zero cofinitely, for instance when `T` is compact, this lists the norms
-`‖T bᵢ‖` in nonincreasing order with multiplicity, padded by zeros. In general a rearranged term
-need not be one of the norms: if `‖T bᵢ‖ = 1 - 1 / (i + 2)` for `i : ℕ`, every rearranged term
-is `1`.
+Let $`T`, a continuous $`\Bbbk`-linear map from $`E` to $`F`, send a Hilbert basis $`(b_i)` of $`E`
+to pairwise orthogonal vectors. Then $`a_n(T)` is the $`n`-th term of the decreasing rearrangement
+{name}`TauCeti.decreasingRearrangement` of the family $`i \mapsto \|T b_i\|`: the supremum of the
+common lower bounds of $`n + 1` distinct norms $`\|T b_i\|`, and of zero. The index type is
+arbitrary and no enumeration of the indices is chosen. When $`\|T b_i\|` tends to zero cofinitely,
+for instance when $`T` is compact, this lists the norms $`\|T b_i\|` in nonincreasing order with
+multiplicity, padded by zeros. In general a rearranged term need not be one of the norms: if
+$`\|T b_i\| = 1 - 1 / (i + 2)` for $`i : \mathbb{N}`, every rearranged term is $`1`.
 
-Both bounds come from the min–max bounds for approximation numbers. At most `n` indices have
-`‖T bᵢ‖` above the `n`-th rearranged value `rₙ`, and `T` is bounded by `rₙ` on the orthogonal
-complement of their span, so `aₙ(T) ≤ rₙ`. Below `rₙ` every threshold is exceeded on `n + 1`
-indices, and `T` is coercive with that constant on their span, so `rₙ ≤ aₙ(T)`. Neither bound
-uses compactness, and the target `F` need not be complete (a Hilbert basis already forces the
-source `E` to be complete).
+Both bounds come from the min–max bounds for approximation numbers. At most $`n` indices have
+$`\|T b_i\|` above the $`n`-th rearranged value $`r_n`, and $`T` is bounded by $`r_n` on the
+orthogonal complement of their span, so $`a_n(T) \le r_n`. Below $`r_n` every threshold is exceeded
+on $`n + 1` indices, and $`T` is coercive with that constant on their span, so $`r_n \le a_n(T)`.
+Neither bound uses compactness, and the target $`F` need not be complete (a Hilbert basis already
+forces the source $`E` to be complete).
 
-For a compact operator from a Hilbert space such a basis exists, and combining this with the
-Schmidt series gives its singular value decomposition: countable orthonormal families `(eᵢ)` and
-`(fᵢ)` and positive numbers `σᵢ → 0` with `T = ∑ᵢ σᵢ ⟪eᵢ, ·⟫ fᵢ` in operator norm, whose
-decreasing rearrangement is the sequence of approximation numbers of `T`.
+For a compact operator from a Hilbert space such a basis exists, and combining this with the Schmidt
+series gives its singular value decomposition: countable orthonormal families $`(e_i)` and $`(f_i)`
+and positive numbers $`\sigma_i \to 0` with $`T = \sum_i \sigma_i \langle e_i, \cdot \rangle f_i` in
+operator norm, whose decreasing rearrangement is the sequence of approximation numbers of $`T`.
 
 ## Main declarations
 
-* `HilbertBasis.singularValue_le_of_pairwise_inner_eq_zero` and
-  `HilbertBasis.le_singularValue_of_pairwise_inner_eq_zero`: the upper and lower bounds for a map
-  with pairwise orthogonal basis images.
-* `HilbertBasis.singularValue_eq_decreasingRearrangement`: `aₙ(T)` is the `n`-th term of the
-  decreasing rearrangement of `i ↦ ‖T bᵢ‖`.
-* `IsCompactOperator.exists_orthonormal_hasSum_rankOne`: the singular value decomposition of a
-  compact operator from a Hilbert space.
+* {forward}`HilbertBasis.singularValue_le_of_pairwise_inner_eq_zero` and
+  {forward}`HilbertBasis.le_singularValue_of_pairwise_inner_eq_zero`: the upper and lower bounds for
+  a map with pairwise orthogonal basis images.
+* {forward}`HilbertBasis.singularValue_eq_decreasingRearrangement`: $`a_n(T)` is the $`n`-th term of
+  the decreasing rearrangement of $`i \mapsto \|T b_i\|`.
+* {forward}`IsCompactOperator.exists_orthonormal_hasSum_rankOne`: the singular value decomposition
+  of a compact operator from a Hilbert space.
 
 ## References
 
-* I. C. Gohberg, M. G. Krein, *Introduction to the Theory of Linear Nonselfadjoint Operators*,
+* I. C. Gohberg, M. G. Krein, _Introduction to the Theory of Linear Nonselfadjoint Operators_,
   Translations of Mathematical Monographs 18, AMS (1969), Chapter II, §2.
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge Studies in Advanced Mathematics 13,
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge Studies in Advanced Mathematics 13,
   Cambridge University Press (1987), §2.11.
 -/
 
@@ -63,9 +66,9 @@ namespace HilbertBasis
 
 variable (b : HilbertBasis ι 𝕜 E) {T : E →L[𝕜] F}
 
-/-- **Upper bound for a diagonal map.** Let `T` send the Hilbert basis `(bᵢ)` to pairwise
-orthogonal vectors. If `‖T bᵢ‖ ≤ c` for every index outside a set of at most `n` indices, then
-`aₙ(T) ≤ c`. -/
+/-- *Upper bound for a diagonal map.* Let {lean}`T` send the Hilbert basis $`(b_i)` to pairwise
+orthogonal vectors. If $`\|T b_i\| \le c` for every index outside a set of at most {lean}`n`
+indices, then $`a_n(T) \le c`. -/
 theorem singularValue_le_of_pairwise_inner_eq_zero
     (hT : Pairwise fun i j ↦ ⟪T (b i), T (b j)⟫_𝕜 = 0) {n : ℕ} {s : Finset ι}
     (hs : s.card ≤ n) {c : ℝ≥0} (hc : ∀ i ∉ s, ‖T (b i)‖ ≤ c) : T.singularValue n ≤ c := by
@@ -81,9 +84,9 @@ theorem singularValue_le_of_pairwise_inner_eq_zero
       (Submodule.subset_span (Finset.mem_coe.mpr (Finset.mem_image_of_mem b hi)))
   simpa using b.norm_apply_le_of_forall_inner_eq_zero hT hc hx
 
-/-- **Lower bound for a diagonal map.** Let `T` send the Hilbert basis `(bᵢ)` to pairwise
-orthogonal vectors. If `c ≤ ‖T bᵢ‖` for every index in a set of more than `n` indices, then
-`c ≤ aₙ(T)`. -/
+/-- *Lower bound for a diagonal map.* Let {lean}`T` send the Hilbert basis $`(b_i)` to pairwise
+orthogonal vectors. If $`c \le \|T b_i\|` for every index in a set of more than {lean}`n` indices,
+then $`c \le a_n(T)`. -/
 theorem le_singularValue_of_pairwise_inner_eq_zero
     (hT : Pairwise fun i j ↦ ⟪T (b i), T (b j)⟫_𝕜 = 0) {n : ℕ} {s : Finset ι}
     (hs : n < s.card) {c : ℝ} (hc : ∀ i ∈ s, c ≤ ‖T (b i)‖) : c ≤ T.singularValue n := by
@@ -105,11 +108,11 @@ theorem le_singularValue_of_pairwise_inner_eq_zero
     simpa only [LinearMap.mem_ker, innerₛₗ_apply_apply] using hle hx
   exact b.mul_norm_le_norm_apply_of_forall_inner_eq_zero hT hc hx'
 
-/-- **Approximation numbers of a map with orthogonal basis images.** If `T` sends the Hilbert
-basis `(bᵢ)` to pairwise orthogonal vectors, then `aₙ(T)` is the `n`-th term of the decreasing
-rearrangement of the norms `‖T bᵢ‖`: the supremum of the common lower bounds of `n + 1` distinct
-norms, and of zero. When `‖T bᵢ‖` tends to zero cofinitely, this lists the norms with
-multiplicity, padded by zeros. -/
+/-- *Approximation numbers of a map with orthogonal basis images.* If {lean}`T` sends the Hilbert
+basis $`(b_i)` to pairwise orthogonal vectors, then $`a_n(T)` is the {lean}`n`-th term of the
+decreasing rearrangement of the norms $`\|T b_i\|`: the supremum of the common lower bounds of
+$`n + 1` distinct norms, and of zero. When $`\|T b_i\|` tends to zero cofinitely, this lists the
+norms with multiplicity, padded by zeros. -/
 theorem singularValue_eq_decreasingRearrangement
     (hT : Pairwise fun i j ↦ ⟪T (b i), T (b j)⟫_𝕜 = 0) (n : ℕ) :
     (T.singularValue n : ℝ) = TauCeti.decreasingRearrangement (fun i ↦ ‖T (b i)‖) n := by
@@ -141,11 +144,12 @@ universe u
 
 variable {E : Type u} [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
 
-/-- **Singular value decomposition of a compact operator.** A compact operator `T` from a
-Hilbert space to an inner product space is the operator-norm sum `T = ∑ᵢ σᵢ ⟪eᵢ, ·⟫ fᵢ` of a
-countable family of rank-one maps, where `(eᵢ)` and `(fᵢ)` are orthonormal families and the
-singular values `σᵢ` are positive and tend to zero. Their decreasing rearrangement is the sequence
-of approximation numbers of `T`. -/
+/-- *Singular value decomposition of a compact operator.* A compact operator {lean}`T` from a
+Hilbert space to an inner product space is the operator-norm sum
+$`T = \sum_i \sigma_i \langle e_i, \cdot \rangle f_i` of a countable family of rank-one maps, where
+$`(e_i)` and $`(f_i)` are orthonormal families and the singular values $`\sigma_i` are positive and
+tend to zero. Their decreasing rearrangement is the sequence of approximation numbers of {lean}`T`.
+-/
 theorem IsCompactOperator.exists_orthonormal_hasSum_rankOne {T : E →L[𝕜] F}
     (hTc : IsCompactOperator T) :
     ∃ (ι : Type u) (e : ι → E) (f : ι → F) (σ : ι → ℝ), Countable ι ∧ Orthonormal 𝕜 e ∧

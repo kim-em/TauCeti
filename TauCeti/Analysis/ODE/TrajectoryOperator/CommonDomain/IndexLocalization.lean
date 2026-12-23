@@ -11,54 +11,63 @@ import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.MeasureTheory.Function.Lp.StoppedPath
 import TauCeti.MeasureTheory.Measure.OpenPos
 import TauCeti.Topology.Order.ProjIcc
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of the trajectory operator is localized at the crossings
 
-Let `ι : D →L[ℝ] H` be a compact embedding of a Banach space `D` into a Hilbert space `H`, and let
-`A : ℝ → (D →L[ℝ] H)` be a continuous path of `ι`-symmetric operators,
-`⟪A(s) x, ι y⟫ = ⟪ι x, A(s) y⟫`, converging to invertible operators `B₋` and `B₊` at `-∞` and
-`∞`, and differing from `B₊` on bounded windows by operators bounded through `ι`. By
-`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`, the operator
-`D_A u = (ι ∘ u)' + A u` from `L²(ℝ, D) ∩ W^{1,2}(ℝ, H)` to `L²(ℝ, H)` is Fredholm. A typical case
-is the linearized Floer operator, where `A(s) = J₀ ∂ₜ + S(s, t)` with `D = H¹` and `H = L²`.
+Let $`\iota`, a continuous $`\mathbb{R}`-linear map from $`D` to $`H`, be a compact embedding of a
+Banach space $`D` into a Hilbert space $`H`, and let $`A`, a map from $`\mathbb{R}` to the
+continuous $`\mathbb{R}`-linear maps from $`D` to $`H`, be a continuous path of $`\iota`-symmetric
+operators, $`\langle A(s) x, \iota y\rangle = \langle \iota x, A(s) y\rangle`, converging to
+invertible operators $`B_-` and $`B_+` at $`-\infty` and $`\infty`, and differing from $`B_+` on
+bounded windows by operators bounded through $`\iota`. By
+{name}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`, the operator
+$`D_A u = (\iota \circ u)' + A u` from $`L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)` to
+$`L^2(\mathbb{R}, H)` is Fredholm. A typical case is the linearized Floer operator, where
+$`A(s) = J_0 \partial_t + S(s, t)` with $`D = H^1` and $`H = L^2`.
 
-This file shows that the index of `D_A` only sees the times `s` at which `A(s)` is not invertible,
-the *crossings* of `A`, in the same way as the spectral flow `TauCeti.domainSpectralFlow` does.
+This file shows that the index of $`D_A` only sees the times $`s` at which $`A(s)` is not
+invertible, the _crossings_ of $`A`, in the same way as the spectral flow
+{name (scope := "TauCeti.Analysis.Fredholm.Spectral.CommonDomain")}`TauCeti.domainSpectralFlow`
+does.
 
-* **No crossings, no index.** If every `A(s)` is invertible, then `D_A` has index zero
-  (`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_zero_of_forall_isInvertible`).
-  Stop the path at time `t`: the path `s ↦ A (min s t)` runs from `B₋` to the invertible operator
-  `A(t)`, so its trajectory operator is Fredholm for every `t`. It depends continuously on `t`,
-  so its index does not depend on `t`. As `t → -∞` the stopped paths converge uniformly to the
-  constant path `B₋`, whose operator is invertible, and as `t → ∞` they converge uniformly to `A`.
-  Since the index is locally constant on Fredholm operators, it is `0` for very negative `t` and
-  the index of `D_A` for very positive `t`. The continuity of `A` is essential: a path jumping from
-  `B` to `-B` has no crossings, but its index need not vanish.
-* **Localization.** If `A(s)` is invertible for every `s` outside an interval `(a, b)`, then the
-  index of `D_A` is the index for the path that is constant outside `[a, b]`,
-  `Set.IccExtend` of the restriction of `A` to `[a, b]`
-  (`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_of_ae_eq_IccExtend`). Cut `A` at
-  `a` and at `b` and apply the catenation law
-  `TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_add` twice: the two outer pieces
-  have no crossings, so they contribute nothing.
+* *No crossings, no index.* If every $`A(s)` is invertible, then $`D_A` has index zero
+  ({forward}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_zero_of_forall_isInvertible`).
+  Stop the path at time $`t`: the path $`s \mapsto A(\min(s, t))` runs from $`B_-` to the invertible
+  operator $`A(t)`, so its trajectory operator is Fredholm for every $`t`. It depends continuously
+  on $`t`, so its index does not depend on $`t`. As $`t \to -\infty` the stopped paths converge
+  uniformly to the constant path $`B_-`, whose operator is invertible, and as $`t \to \infty` they
+  converge uniformly to $`A`. Since the index is locally constant on Fredholm operators, it is $`0`
+  for very negative $`t` and the index of $`D_A` for very positive $`t`. The continuity of $`A` is
+  essential: a path jumping from $`B` to $`-B` has no crossings, but its index need not vanish.
+* *Localization.* If $`A(s)` is invertible for every $`s` outside an interval $`(a, b)`, then the
+  index of $`D_A` is the index for the path that is constant outside $`[a, b]`,
+  {name}`Set.IccExtend` of the restriction of $`A` to $`[a, b]`
+  ({forward}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_of_ae_eq_IccExtend`). Cut
+  $`A` at $`a` and at $`b` and apply the catenation law
+  {name}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_add` twice: the two outer
+  pieces have no crossings, so they contribute nothing.
 
 These are the counterparts for the index of the vanishing of the spectral flow of a path of
-invertible operators (`TauCeti.domainSpectralFlow_eq_zero_of_forall_isInvertible`) and of its
-additivity under concatenation. They reduce the identification of the index of `D_A` with the
-spectral flow of `A` to paths that are constant outside a compact interval.
+invertible operators
+({name (scope := "TauCeti.Analysis.Fredholm.Spectral.CommonDomain")}`TauCeti.domainSpectralFlow_eq_zero_of_forall_isInvertible`)
+and of its additivity under concatenation. They reduce the identification of the index of $`D_A`
+with the spectral flow of $`A` to paths that are constant outside a compact interval.
 
 ## Main results
 
-* `TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_zero_of_forall_isInvertible`: a
-  path of invertible operators has index zero.
-* `TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_of_ae_eq_IccExtend`: the index
-  only depends on the path over an interval outside which it is invertible.
+* {forward}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_zero_of_forall_isInvertible`:
+  a path of invertible operators has index zero.
+* {forward}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_of_ae_eq_IccExtend`: the
+  index only depends on the path over an interval outside which it is invertible.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1–33, §4 (the index of `d/ds + A(s)` satisfies the axioms of the spectral flow).
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1–33, §4 (the index of $`d/ds + A(s)` satisfies the axioms of the spectral flow).
 -/
 
 public section
@@ -77,8 +86,8 @@ variable {D H : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddComm
 
 /-! ### Reparametrized paths -/
 
-/-- For a continuous path, an almost everywhere bound of `A s - B` through `ι` on bounded windows
-holds at every time of every compact interval. -/
+/-- For a continuous path, an almost everywhere bound of $`A(s) - B` through {lean}`ι` on bounded
+windows holds at every time of every compact interval. -/
 theorem exists_forall_norm_sub_apply_le {B : D →L[ℝ] H} (hA : Continuous A)
     (hc : ∀ T, ∃ c, ∀ᵐ s ∂volume, s ∈ Ioo (-T) T → ∀ x, ‖(A s - B) x‖ ≤ c * ‖ι x‖) (R : ℝ) :
     ∃ c, ∀ r ∈ Icc (-R) R, ∀ x, ‖(A r - B) x‖ ≤ c * ‖ι x‖ := by
@@ -91,9 +100,9 @@ theorem exists_forall_norm_sub_apply_le {B : D →L[ℝ] H} (hA : Continuous A)
   have hr' : r ∈ Ioo (-(R + 1)) (R + 1) := ⟨by linarith [hr.1], by linarith [hr.2]⟩
   exact hP.closure_subset (isOpen_Ioo.subset_closure_of_ae_le (t := {s | ∀ x, _}) hc hr')
 
-/-- If `A r - B` is bounded through `ι` for `r` in compact intervals, then so is `A (φ s) - B'` for
-`s` in bounded windows, for a continuous reparametrization `φ` and any `B'` with `B' - B`
-bounded through `ι`. -/
+/-- If $`A(r) - B` is bounded through {lean}`ι` for $`r` in compact intervals, then so is
+$`A(\varphi(s)) - B'` for $`s` in bounded windows, for a continuous reparametrization {lean}`φ` and
+any {lean}`B'` with $`B' - B` bounded through {lean}`ι`. -/
 theorem exists_ae_norm_comp_sub_apply_le {B B' : D →L[ℝ] H}
     (hb : ∀ R, ∃ c, ∀ r ∈ Icc (-R) R, ∀ x, ‖(A r - B) x‖ ≤ c * ‖ι x‖)
     (hB' : ∃ c, ∀ x, ‖(B' - B) x‖ ≤ c * ‖ι x‖) {φ : ℝ → ℝ} (hφ : Continuous φ) (T : ℝ) :
@@ -108,7 +117,8 @@ theorem exists_ae_norm_comp_sub_apply_le {B B' : D →L[ℝ] H}
   rw [show (A (φ s) - B') x = (A (φ s) - B) x - (B' - B) x by simp, add_mul]
   exact (norm_sub_le _ _).trans (add_le_add (hc _ hφs x) (hc' x))
 
-/-- A bound through `ι` of `A r - B` on compact intervals gives one at each single time. -/
+/-- A bound through {lean}`ι` of {lean}`A r - B` on compact intervals gives one at each single time.
+-/
 theorem exists_norm_sub_apply_le {B : D →L[ℝ] H}
     (hb : ∀ R, ∃ c, ∀ r ∈ Icc (-R) R, ∀ x, ‖(A r - B) x‖ ≤ c * ‖ι x‖) (r : ℝ) :
     ∃ c, ∀ x, ‖(A r - B) x‖ ≤ c * ‖ι x‖ :=
@@ -118,11 +128,12 @@ theorem exists_norm_sub_apply_le {B : D →L[ℝ] H}
 
 variable [CompleteSpace D] [CompleteSpace H] {Bbot Btop : D →L[ℝ] H} {AL : Lp (D →L[ℝ] H) ∞ μ₀}
 
-/-- **A path of invertible operators has index zero.** Let `ι` be compact and let `A` be a
-continuous path of invertible `ι`-symmetric operators, converging to invertible operators `Bbot`
-and `Btop` at `-∞` and `∞`, and differing from `Btop` on every bounded interval by an operator
-bounded through `ι`, as in `TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`.
-Then `u ↦ (ι ∘ u)' + A u` has index zero. -/
+/-- *A path of invertible operators has index zero.* Let {lean}`ι` be compact and let {lean}`A` be a
+continuous path of invertible {lean}`ι`-symmetric operators, converging to invertible operators
+{lean}`Bbot` and {lean}`Btop` at $`-\infty` and $`\infty`, and differing from {lean}`Btop` on every
+bounded interval by an operator bounded through {lean}`ι`, as in
+{name}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`. Then
+$`u \mapsto (\iota \circ u)' + A u` has index zero. -/
 theorem index_familyDomainTrajectoryOperator_eq_zero_of_forall_isInvertible
     (hι : IsCompactOperator ι) (hA : Continuous A)
     (hSymm : ∀ s x y, ⟪A s x, ι y⟫_ℝ = ⟪ι x, A s y⟫_ℝ) (hInv : ∀ s, (A s).IsInvertible)
@@ -162,12 +173,13 @@ theorem index_familyDomainTrajectoryOperator_eq_zero_of_forall_isInvertible
   rw [← ht₁, ← hconst, ht₀, familyDomainTrajectoryOperator_toLp_const,
     index_domainTrajectoryOperator hSymmbot hBbot]
 
-/-- **The index is localized on an interval containing the crossings.** Let `ι` be compact and let
-`A` be a continuous path of `ι`-symmetric operators as in
-`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`, with invertible limits `Bbot`
-and `Btop` at `-∞` and `∞`. If `A s` is invertible for every `s` outside `(a, b)`, then
-`u ↦ (ι ∘ u)' + A u` has the same index as the operator of the path `Set.IccExtend` of `A` on
-`[a, b]`, which is `A a` before `a`, `A` on `[a, b]` and `A b` after `b`. -/
+/-- *The index is localized on an interval containing the crossings.* Let {lean}`ι` be compact and
+let {lean}`A` be a continuous path of {lean}`ι`-symmetric operators as in
+{name}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`, with invertible limits
+{lean}`Bbot` and {lean}`Btop` at $`-\infty` and $`\infty`. If $`A(s)` is invertible for every $`s`
+outside $`(a, b)`, then $`u \mapsto (\iota \circ u)' + A u` has the same index as the operator of
+the path {name}`Set.IccExtend` of {lean}`A` on $`[a, b]`, which is {lean}`A a` before {lean}`a`,
+{lean}`A` on $`[a, b]` and {lean}`A b` after {lean}`b`. -/
 theorem index_familyDomainTrajectoryOperator_eq_of_ae_eq_IccExtend (hι : IsCompactOperator ι)
     (hA : Continuous A) (hSymm : ∀ s x y, ⟪A s x, ι y⟫_ℝ = ⟪ι x, A s y⟫_ℝ) {a b : ℝ}
     (hab : a ≤ b) (hInv : ∀ s ∉ Ioo a b, (A s).IsInvertible) (hBbot : Bbot.IsInvertible)

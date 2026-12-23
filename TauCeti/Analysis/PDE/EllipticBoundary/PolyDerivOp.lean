@@ -19,41 +19,46 @@ import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.LinearAlgebra.Dimension.RankNullity
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordinary differential operators with constant coefficients
 
-For a complex polynomial `p` and a function `v : ℝ → ℂ`, `Polynomial.polyDerivOp p v` is
-`p(D_t) v`, where `D_t = -i d/dt` is the derivative normalised as in Fourier analysis, so that
-`D_t e^{iτt} = τ e^{iτt}`:
-`p(D_t) v = ∑_k p_k (-i)^k v⁽ᵏ⁾`. With this normalisation the operator obtained by freezing the
-coefficients of a linear partial differential operator at a boundary point and Fourier transforming
-in the tangential variables is `p(D_t)` for the polynomial `τ ↦ L°(ξ′ + nτ)`, and its
-exponential solutions are `e^{iτt}` for the roots `τ` of `p` (`Polynomial.polyDerivOp_cexp`).
+For a complex polynomial $`p` and a function $`v : \mathbb{R} \to \mathbb{C}`,
+{forward_lean}`Polynomial.polyDerivOp p v` is $`p(D_t) v`, where $`D_t = -i d/dt` is the derivative
+normalised as in Fourier analysis, so that $`D_t e^{i\tau t} = \tau e^{i\tau t}`:
+$`p(D_t) v = \sum_k p_k (-i)^k v^{(k)}`. With this normalisation the operator obtained by freezing
+the coefficients of a linear partial differential operator at a boundary point and Fourier
+transforming in the tangential variables is $`p(D_t)` for the polynomial
+$`\tau \mapsto L^\circ(\xi' + n\tau)`, and its exponential solutions are $`e^{i\tau t}` for the
+roots $`\tau` of $`p` ({forward}`Polynomial.polyDerivOp_cexp`).
 
-On smooth functions `p ↦ p(D_t)` is a homomorphism of algebras: it is additive and homogeneous
-in `p` and turns products into composites (`Polynomial.polyDerivOp_mul`). It commutes with
-differentiation and with translations.
+On smooth functions $`p \mapsto p(D_t)` is a homomorphism of algebras: it is additive and
+homogeneous in $`p` and turns products into composites ({forward}`Polynomial.polyDerivOp_mul`). It
+commutes with differentiation and with translations.
 
-The smooth solutions of `p(D_t) v = 0` form the subspace `Polynomial.polyDerivOpKer p` of
-`ℝ → ℂ`. For `p ≠ 0` a solution is determined by its first `deg p` derivatives at one point
-(`Polynomial.eq_zero_of_polyDerivOp_eq_zero_of_iteratedDeriv_eq_zero`), and the space of
-solutions has dimension exactly `deg p` (`Polynomial.finrank_polyDerivOpKer`): factoring off a
-root `σ` of `p`, the operator `D_t - σ` maps the solutions of `p(D_t)v = 0` onto those of the
-quotient, with the exponential `e^{iσt}` in its kernel.
+The smooth solutions of $`p(D_t) v = 0` form the subspace
+{forward_lean}`Polynomial.polyDerivOpKer p` of $`\mathbb{R} \to \mathbb{C}`. For $`p \ne 0` a
+solution is determined by its first $`\deg p` derivatives at one point
+({forward}`Polynomial.eq_zero_of_polyDerivOp_eq_zero_of_iteratedDeriv_eq_zero`), and the space of
+solutions has dimension exactly $`\deg p` ({forward}`Polynomial.finrank_polyDerivOpKer`): factoring
+off a root $`\sigma` of $`p`, the operator $`D_t - \sigma` maps the solutions of $`p(D_t)v = 0` onto
+those of the quotient, with the exponential $`e^{i\sigma t}` in its kernel.
 
 ## Main definitions
 
-* `Polynomial.polyDerivOp p v`: the function `p(D_t) v`.
-* `Polynomial.polyDerivOpKer p`: the subspace of smooth solutions of `p(D_t) v = 0`.
+* {forward_lean}`Polynomial.polyDerivOp p v`: the function $`p(D_t) v`.
+* {forward_lean}`Polynomial.polyDerivOpKer p`: the subspace of smooth solutions of $`p(D_t) v = 0`.
 
 ## Main results
 
-* `Polynomial.polyDerivOp_mul`: `(pq)(D_t) v = p(D_t)(q(D_t) v)` for smooth `v`.
-* `Polynomial.polyDerivOp_cexp`: `p(D_t) e^{iτt} = p(τ) e^{iτt}`.
-* `Polynomial.eq_zero_of_polyDerivOp_eq_zero_of_iteratedDeriv_eq_zero`: uniqueness for the
+* {forward}`Polynomial.polyDerivOp_mul`: $`(pq)(D_t) v = p(D_t)(q(D_t) v)` for smooth $`v`.
+* {forward}`Polynomial.polyDerivOp_cexp`: $`p(D_t) e^{i\tau t} = p(\tau) e^{i\tau t}`.
+* {forward}`Polynomial.eq_zero_of_polyDerivOp_eq_zero_of_iteratedDeriv_eq_zero`: uniqueness for the
   initial value problem.
-* `Polynomial.finrank_polyDerivOpKer`: the solutions form a space of dimension `deg p`.
+* {forward}`Polynomial.finrank_polyDerivOpKer`: the solutions form a space of dimension $`\deg p`.
 
 ## References
 
@@ -71,7 +76,7 @@ open scoped ContDiff
 
 namespace Polynomial
 
-/-- `p(D_t) v` for `D_t = -i d/dt`: the function `t ↦ ∑_k p_k (-i)^k v⁽ᵏ⁾(t)`. -/
+/-- $`p(D_t) v` for $`D_t = -i d/dt`: the function $`t \mapsto \sum_k p_k (-i)^k v^{(k)}(t)`. -/
 def polyDerivOp (p : ℂ[X]) (v : ℝ → ℂ) (t : ℝ) : ℂ :=
   ∑ k ∈ Finset.range (p.natDegree + 1), p.coeff k * (-I) ^ k * iteratedDeriv k v t
 
@@ -182,7 +187,7 @@ theorem _root_.ContDiff.polyDerivOp (hv : ContDiff ℝ ∞ v) (p : ℂ[X]) :
   exact ContDiff.sum fun k _ ↦
     contDiff_const.mul (hv.iteratedDeriv_right (m := ∞) (i := k) (by simp))
 
-/-- `p(D_t)` commutes with `d/dt` on smooth functions. -/
+/-- $`p(D_t)` commutes with $`d/dt` on smooth functions. -/
 theorem polyDerivOp_deriv (hv : ContDiff ℝ ∞ v) (p : ℂ[X]) :
     polyDerivOp p (deriv v) = deriv (polyDerivOp p v) := by
   ext t
@@ -193,7 +198,7 @@ theorem polyDerivOp_deriv (hv : ContDiff ℝ ∞ v) (p : ℂ[X]) :
   refine Finset.sum_congr rfl fun k _ ↦ ?_
   rw [deriv_const_mul _ (hd k t), ← iteratedDeriv_succ', iteratedDeriv_succ]
 
-/-- `p(D_t)` commutes with every iterated derivative on smooth functions. -/
+/-- $`p(D_t)` commutes with every iterated derivative on smooth functions. -/
 theorem polyDerivOp_iteratedDeriv (hv : ContDiff ℝ ∞ v) (p : ℂ[X]) (n : ℕ) :
     polyDerivOp p (iteratedDeriv n v) = iteratedDeriv n (polyDerivOp p v) := by
   induction n with
@@ -202,12 +207,12 @@ theorem polyDerivOp_iteratedDeriv (hv : ContDiff ℝ ∞ v) (p : ℂ[X]) (n : �
     rw [iteratedDeriv_succ, iteratedDeriv_succ, polyDerivOp_deriv
       (hv.iteratedDeriv_right (m := ∞) (i := n) (by simp)), ih]
 
-/-- `p(D_t)` commutes with translations. -/
+/-- $`p(D_t)` commutes with translations. -/
 theorem polyDerivOp_comp_add_const (p : ℂ[X]) (v : ℝ → ℂ) (s t : ℝ) :
     polyDerivOp p (fun x ↦ v (x + s)) t = polyDerivOp p v (t + s) := by
   simp only [polyDerivOp, iteratedDeriv_comp_add_const]
 
-/-- `(X p)(D_t) = D_t ∘ p(D_t)` on smooth functions. -/
+/-- $`(X p)(D_t) = D_t \circ p(D_t)` on smooth functions. -/
 theorem polyDerivOp_X_mul (hv : ContDiff ℝ ∞ v) (p : ℂ[X]) (t : ℝ) :
     polyDerivOp (X * p) v t = -I * deriv (polyDerivOp p v) t := by
   induction p using Polynomial.induction_on' generalizing t with
@@ -225,7 +230,7 @@ theorem polyDerivOp_X_mul (hv : ContDiff ℝ ∞ v) (p : ℂ[X]) (t : ℝ) :
     rw [this, deriv_const_mul _ (hd t), iteratedDeriv_succ]
     ring
 
-/-- On smooth functions `p ↦ p(D_t)` turns products into composites. -/
+/-- On smooth functions $`p \mapsto p(D_t)` turns products into composites. -/
 theorem polyDerivOp_mul (hv : ContDiff ℝ ∞ v) (p q : ℂ[X]) :
     polyDerivOp (p * q) v = polyDerivOp p (polyDerivOp q v) := by
   have hX : ∀ n, polyDerivOp (X ^ n * q) v = polyDerivOp (X ^ n) (polyDerivOp q v) := by
@@ -243,7 +248,7 @@ theorem polyDerivOp_mul (hv : ContDiff ℝ ∞ v) (p q : ℂ[X]) :
 
 /-! ### Exponential solutions -/
 
-/-- `p(D_t) e^{iτt} = p(τ) e^{iτt}`. -/
+/-- $`p(D_t) e^{i\tau t} = p(\tau) e^{i\tau t}`. -/
 theorem polyDerivOp_cexp (p : ℂ[X]) (τ : ℂ) (t : ℝ) :
     polyDerivOp p (fun s : ℝ ↦ exp (I * τ * s)) t = p.eval τ * exp (I * τ * t) := by
   rw [polyDerivOp, eval_eq_sum_range, Finset.sum_mul]
@@ -254,7 +259,7 @@ theorem polyDerivOp_cexp (p : ℂ[X]) (τ : ℂ) (t : ℝ) :
 
 /-! ### First-order equations -/
 
-/-- A differentiable solution of `(D_t - σ) v = 0` is `v(t) = e^{iσ(t - s)} v(s)`. -/
+/-- A differentiable solution of $`(D_t - \sigma) v = 0` is $`v(t) = e^{i\sigma(t - s)} v(s)`. -/
 theorem eq_exp_mul_of_polyDerivOp_X_sub_C_eq_zero {σ : ℂ} (hv : Differentiable ℝ v)
     (h : ∀ t, polyDerivOp (X - C σ) v t = 0) (s t : ℝ) :
     v t = exp (I * σ * (t - s)) * v s := by
@@ -269,8 +274,8 @@ theorem eq_exp_mul_of_polyDerivOp_X_sub_C_eq_zero {σ : ℂ} (hv : Differentiabl
     (mem_univ s) (mem_univ t)
   rwa [smul_eq_mul, ← mul_sub] at this
 
-/-- The equation `(D_t - σ) u = w` with smooth right-hand side has a smooth solution, namely
-`u(t) = i e^{iσt} ∫_0^t e^{-iσs} w(s) ds`. -/
+/-- The equation $`(D_t - \sigma) u = w` with smooth right-hand side has a smooth solution, namely
+$`u(t) = i e^{i\sigma t} \int_0^t e^{-i\sigma s} w(s) \, ds`. -/
 theorem exists_polyDerivOp_X_sub_C_eq (σ : ℂ) (hw : ContDiff ℝ ∞ w) :
     ∃ u, ContDiff ℝ ∞ u ∧ polyDerivOp (X - C σ) u = w := by
   set g : ℝ → ℂ := fun s ↦ exp (-(I * σ * s)) * w s with hg_def
@@ -295,7 +300,7 @@ theorem exists_polyDerivOp_X_sub_C_eq (σ : ℂ) (hw : ContDiff ℝ ∞ w) :
 
 /-! ### The space of solutions -/
 
-/-- The smooth solutions of `p(D_t) v = 0`, a subspace of `ℝ → ℂ`. -/
+/-- The smooth solutions of $`p(D_t) v = 0`, a subspace of $`\mathbb{R} \to \mathbb{C}`. -/
 def polyDerivOpKer (p : ℂ[X]) : Submodule ℂ (ℝ → ℂ) where
   carrier := {v | ContDiff ℝ ∞ v ∧ ∀ t, polyDerivOp p v t = 0}
   add_mem' {v w} hv hw := ⟨hv.1.add hw.1, fun t ↦ by
@@ -313,7 +318,7 @@ theorem polyDerivOp_eq_zero_of_mem_polyDerivOpKer (hv : v ∈ polyDerivOpKer p) 
   ext t
   exact (mem_polyDerivOpKer.mp hv).2 t
 
-/-- The solutions of `q(D_t) v = 0` solve `(pq)(D_t) v = 0`. -/
+/-- The solutions of $`q(D_t) v = 0` solve $`(pq)(D_t) v = 0`. -/
 theorem polyDerivOpKer_le_of_dvd (h : q ∣ p) : polyDerivOpKer q ≤ polyDerivOpKer p := by
   obtain ⟨r, rfl⟩ := h
   intro v hv
@@ -340,12 +345,12 @@ theorem comp_add_const_mem_polyDerivOpKer (hv : v ∈ polyDerivOpKer p) (s : ℝ
   ⟨hv.1.comp (contDiff_id.add contDiff_const), fun t ↦ by
     rw [polyDerivOp_comp_add_const, hv.2]⟩
 
-/-- `r(D_t)` maps the solutions of `(q r)(D_t) v = 0` to solutions of `q(D_t) w = 0`. -/
+/-- $`r(D_t)` maps the solutions of $`(q r)(D_t) v = 0` to solutions of $`q(D_t) w = 0`. -/
 theorem polyDerivOp_mem_polyDerivOpKer_of_mul {r : ℂ[X]} (hv : v ∈ polyDerivOpKer (q * r)) :
     polyDerivOp r v ∈ polyDerivOpKer q :=
   ⟨hv.1.polyDerivOp r, fun t ↦ by rw [← polyDerivOp_mul hv.1]; exact hv.2 t⟩
 
-/-- `e^{iσt}` solves `p(D_t) v = 0` for every root `σ` of `p`. -/
+/-- $`e^{i\sigma t}` solves $`p(D_t) v = 0` for every root {lean}`σ` of {lean}`p`. -/
 theorem cexp_mem_polyDerivOpKer {σ : ℂ} (hσ : p.IsRoot σ) :
     (fun t : ℝ ↦ exp (I * σ * t)) ∈ polyDerivOpKer p :=
   ⟨(contDiff_const.mul ofRealCLM.contDiff).cexp, fun t ↦ by
@@ -353,8 +358,8 @@ theorem cexp_mem_polyDerivOpKer {σ : ℂ} (hσ : p.IsRoot σ) :
 
 /-! ### Uniqueness for the initial value problem -/
 
-/-- **Uniqueness for the initial value problem.** A smooth solution of `p(D_t) v = 0`, `p ≠ 0`,
-whose derivatives of order less than `deg p` vanish at one point is zero. -/
+/-- *Uniqueness for the initial value problem.* A smooth solution of $`p(D_t) v = 0`, $`p \ne 0`,
+whose derivatives of order less than $`\deg p` vanish at one point is zero. -/
 theorem eq_zero_of_polyDerivOp_eq_zero_of_iteratedDeriv_eq_zero (hp : p ≠ 0) (hv : ContDiff ℝ ∞ v)
     (h : ∀ t, polyDerivOp p v t = 0) {t₀ : ℝ} (h₀ : ∀ k < p.natDegree, iteratedDeriv k v t₀ = 0) :
     v = 0 := by
@@ -378,7 +383,7 @@ theorem eq_zero_of_polyDerivOp_eq_zero_of_iteratedDeriv_eq_zero (hp : p ≠ 0) (
     rw [eq_exp_mul_of_polyDerivOp_X_sub_C_eq_zero hdv (fun t ↦ by rw [hy]; rfl) t₀ t,
       ← iteratedDeriv_zero (f := v), h₀ 0 (by rw [hn]; omega), mul_zero, Pi.zero_apply]
 
-/-- The first `n` derivatives at `0` of the solutions of `p(D_t) v = 0`, as a linear map. -/
+/-- The first {lean}`n` derivatives at $`0` of the solutions of $`p(D_t) v = 0`, as a linear map. -/
 private def initialData (p : ℂ[X]) (n : ℕ) : polyDerivOpKer p →ₗ[ℂ] Fin n → ℂ where
   toFun v k := iteratedDeriv k (v : ℝ → ℂ) 0
   map_add' v w := by
@@ -397,7 +402,7 @@ private theorem initialData_injective (hp : p ≠ 0) :
     (t₀ := 0) fun k hk ↦ congrFun hv ⟨k, hk⟩
   exact Subtype.ext this
 
-/-- For `p ≠ 0` the solutions of `p(D_t) v = 0` form a finite-dimensional space. -/
+/-- For $`p \ne 0` the solutions of $`p(D_t) v = 0` form a finite-dimensional space. -/
 theorem finiteDimensional_polyDerivOpKer (hp : p ≠ 0) :
     FiniteDimensional ℂ (polyDerivOpKer p) :=
   FiniteDimensional.of_injective _ (initialData_injective hp)
@@ -439,10 +444,10 @@ private theorem finrank_polyDerivOpKer_of_ne_zero (hp : p ≠ 0) :
     rw [hn] at hle
     omega
 
-/-- **Dimension of the space of solutions.** The smooth solutions of `p(D_t) v = 0` form a space
-of dimension `deg p`. For `p ≠ 0` this space is finite-dimensional
-(`Polynomial.finiteDimensional_polyDerivOpKer`); for `p = 0` it is the infinite-dimensional space
-of all smooth functions, whose `finrank` is `0` by convention. -/
+/-- *Dimension of the space of solutions.* The smooth solutions of $`p(D_t) v = 0` form a space of
+dimension $`\deg p`. For $`p \ne 0` this space is finite-dimensional
+({name}`Polynomial.finiteDimensional_polyDerivOpKer`); for $`p = 0` it is the infinite-dimensional
+space of all smooth functions, whose {name (full := Set.finrank)}`finrank` is $`0` by convention. -/
 theorem finrank_polyDerivOpKer (p : ℂ[X]) :
     Module.finrank ℂ (polyDerivOpKer p) = p.natDegree := by
   rcases eq_or_ne p 0 with rfl | hp

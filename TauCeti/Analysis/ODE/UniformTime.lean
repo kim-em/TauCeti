@@ -6,36 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.ODE.ExistUnique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A uniform time of existence for ODEs
 
 Picard–Lindelöf produces a solution through a single initial point at a single initial time.
-Extending a solution past a finite endpoint of its interval of definition needs more: a *single*
-time `ε > 0` that works for **every** initial point near a given one, together with control on
-where the resulting solutions go. This file supplies both by shrinking Mathlib's Picard–Lindelöf
+Extending a solution past a finite endpoint of its interval of definition needs more: a _single_
+time $`\varepsilon > 0` that works for *every* initial point near a given one, together with control
+on where the resulting solutions go. This file supplies both by shrinking Mathlib's Picard–Lindelöf
 solution space until all of its curves lie in a prescribed neighbourhood.
 
-For an autonomous field `g` (in `x' = g x`), the time `ε` is uniform over all initial times. For a
-nonautonomous field `V : ℝ × E → E` (in `x' = V (t, x)`) that is continuous and Lipschitz in the
-state, uniformly in time, near `(t₀, x₀)`, the common interval is uniform over initial times
-near `t₀`; no regularity in time beyond continuity is assumed.
+For an autonomous field $`g` (in $`x' = g(x)`), the time $`\varepsilon` is uniform over all initial
+times. For a nonautonomous field $`V : \mathbb{R} \times E \to E` (in $`x' = V(t, x)`) that is
+continuous and Lipschitz in the state, uniformly in time, near $`(t_0, x_0)`, the common interval is
+uniform over initial times near $`t_0`; no regularity in time beyond continuity is assumed.
 
 ## Main results
 
-* `IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt_and_mem`: the Picard–Lindelöf
+* {forward}`IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt_and_mem`: the Picard–Lindelöf
   solution through a point of the inner ball stays in the outer ball.
-* `TauCeti.exists_forall_mem_Ioo_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt_and_mem`:
-  near a point `(t₀, x₀)`, solutions of a nonautonomous ODE through all nearby initial states at
-  all nearby initial times exist on one common interval around `t₀` and stay in a prescribed
+* {forward}`TauCeti.exists_forall_mem_Ioo_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt_and_mem`:
+  near a point $`(t_0, x_0)`, solutions of a nonautonomous ODE through all nearby initial states at
+  all nearby initial times exist on one common interval around $`t_0` and stay in a prescribed
   neighbourhood.
-* `ContDiffAt.exists_forall_mem_ball_exists_eq_forall_mem_Ioo_hasDerivAt_and_mem`: for a `C^1`
-  autonomous vector field and a neighbourhood `u` of `c`, there are a radius `r > 0` and a time
-  `ε > 0` such that, for every initial time `t₀`, every initial point of `ball c r` carries a
-  solution on `Ioo (t₀ - ε) (t₀ + ε)` staying in `u`.
-* `LocallyLipschitz.exists_eq_forall_mem_Icc_hasDerivWithinAt`: for an autonomous locally
-  Lipschitz vector field, every initial point carries a solution on `Icc (t₀ - ε) (t₀ + ε)` for
-  every initial time `t₀`, with `ε > 0` depending only on the initial point.
+* {forward}`ContDiffAt.exists_forall_mem_ball_exists_eq_forall_mem_Ioo_hasDerivAt_and_mem`: for a
+  $`C^1` autonomous vector field and a neighbourhood $`u` of $`c`, there are a radius $`r > 0` and a
+  time $`\varepsilon > 0` such that, for every initial time $`t_0`, every initial point of
+  $`\operatorname{ball}(c, r)` carries a solution on $`(t_0 - \varepsilon, t_0 + \varepsilon)`
+  staying in $`u`.
+* {forward}`LocallyLipschitz.exists_eq_forall_mem_Icc_hasDerivWithinAt`: for an autonomous locally
+  Lipschitz vector field, every initial point carries a solution on
+  $`[t_0 - \varepsilon, t_0 + \varepsilon]` for every initial time $`t_0`, with $`\varepsilon > 0`
+  depending only on the initial point.
 -/
 
 public section
@@ -47,10 +52,10 @@ namespace IsPicardLindelof
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
 
-/-- **Picard–Lindelöf (Cauchy–Lipschitz) theorem**, differential form, with the solution kept in
-the ball. Under the hypotheses `IsPicardLindelof f t₀ x₀ a r L K`, every initial state `x` within
-`r` of `x₀` carries a solution of `α' t = f t (α t)` on `Icc tmin tmax` with `α t₀ = x` whose
-values stay within `a` of `x₀`. -/
+/-- *Picard–Lindelöf (Cauchy–Lipschitz) theorem*, differential form, with the solution kept in the
+ball. Under the hypotheses {lean}`IsPicardLindelof f t₀ x₀ a r L K`, every initial state {lean}`x`
+within {lean}`r` of {lean}`x₀` carries a solution of $`\alpha'(t) = f(t, \alpha(t))` on
+{lean}`Icc tmin tmax` with $`\alpha t_0 = x` whose values stay within {lean}`a` of {lean}`x₀`. -/
 theorem exists_eq_forall_mem_Icc_hasDerivWithinAt_and_mem {f : ℝ → E → E}
     {tmin tmax : ℝ} {t₀ : Icc tmin tmax} {x₀ x : E} {a r L K : ℝ≥0}
     (hf : IsPicardLindelof f t₀ x₀ a r L K) (hx : x ∈ closedBall x₀ r) :
@@ -73,12 +78,12 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] {V : ℝ × E → E}
 
-/-- **A uniform time of existence for nonautonomous ODEs.** If `V` is continuous near `(t₀, x₀)`
-and Lipschitz in the state, uniformly in time, near `(t₀, x₀)`, then for every neighbourhood `W`
-of `(t₀, x₀)` there are `r > 0` and `τ > 0` such that through every state `x` within `r` of `x₀`,
-at every initial time `t₁` within `τ` of `t₀`, a solution of `z' t = V (t, z t)` exists on the
-whole interval `Ioo (t₀ - τ) (t₀ + τ)` with graph in `W`. No differentiability in time is
-assumed. -/
+/-- *A uniform time of existence for nonautonomous ODEs.* If {lean}`V` is continuous near
+$`(t_0, x_0)` and Lipschitz in the state, uniformly in time, near $`(t_0, x_0)`, then for every
+neighbourhood {lean}`W` of $`(t_0, x_0)` there are $`r > 0` and $`\tau > 0` such that through every
+state $`x` within $`r` of {lean}`x₀`, at every initial time $`t_1` within $`\tau` of {lean}`t₀`, a
+solution of $`z'(t) = V(t, z(t))` exists on the whole interval $`(t_0 - \tau, t_0 + \tau)` with
+graph in {lean}`W`. No differentiability in time is assumed. -/
 theorem exists_forall_mem_Ioo_forall_mem_closedBall_exists_eq_forall_mem_Ioo_hasDerivAt_and_mem
     {t₀ : ℝ} {x₀ : E} (hVc : ∀ᶠ p in 𝓝 (t₀, x₀), ContinuousAt V p)
     (hVL : ∃ (K : ℝ≥0) (s : Set (ℝ × E)), s ∈ 𝓝 (t₀, x₀) ∧
@@ -140,10 +145,11 @@ namespace ContDiffAt
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   {g : E → E} {c : E} {u : Set E}
 
-/-- **Uniform time of existence.** For an autonomous vector field `g` that is `C^1` at `c` and a
-neighbourhood `u` of `c`, there are a radius `r > 0` and a time `ε > 0` such that, for every
-initial time `t₀`, every initial point in `ball c r` carries a solution of `f' t = g (f t)` on all
-of `Ioo (t₀ - ε) (t₀ + ε)`, which moreover stays inside `u`.
+/-- *Uniform time of existence.* For an autonomous vector field {lean}`g` that is $`C^1` at
+{lean}`c` and a neighbourhood {lean}`u` of {lean}`c`, there are a radius $`r > 0` and a time
+$`\varepsilon > 0` such that, for every initial time $`t_0`, every initial point in
+$`\operatorname{ball}(c, r)` carries a solution of $`f'(t) = g(f(t))` on all of
+$`(t_0 - \varepsilon, t_0 + \varepsilon)`, which moreover stays inside {lean}`u`.
 
 Picard–Lindelöf alone gives a time of existence depending on the initial point; the content here
 is that it can be chosen uniformly, and that the solutions do not escape a prescribed
@@ -170,13 +176,14 @@ theorem exists_forall_mem_ball_exists_eq_forall_mem_Ioo_hasDerivAt_and_mem
 
 end ContDiffAt
 
-/-- **Picard–Lindelöf for a locally Lipschitz field.** An autonomous locally Lipschitz field
-on a complete space has, from every initial point and at every initial time `t₀`, a solution on
-`[t₀ - ε, t₀ + ε]`, where `ε > 0` depends only on the initial point.
+/-- *Picard–Lindelöf for a locally Lipschitz field.* An autonomous locally Lipschitz field on a
+complete space has, from every initial point and at every initial time $`t_0`, a solution on
+$`[t_0 - \varepsilon, t_0 + \varepsilon]`, where $`\varepsilon > 0` depends only on the initial
+point.
 
 The construction of the Picard–Lindelöf data follows Mathlib's
-`IsPicardLindelof.of_contDiffAt_one`, whose proof uses only the local Lipschitz continuity of
-the `C¹` field. -/
+{name}`IsPicardLindelof.of_contDiffAt_one`, whose proof uses only the local Lipschitz continuity of
+the $`C^1` field. -/
 theorem LocallyLipschitz.exists_eq_forall_mem_Icc_hasDerivWithinAt {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] {v : E → E}
     (hv : LocallyLipschitz v) (y : E) :

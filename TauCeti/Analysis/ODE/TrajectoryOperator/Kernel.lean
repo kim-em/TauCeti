@@ -20,74 +20,82 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.Analysis.ODE.Caratheodory
 import TauCeti.Analysis.Sobolev.WeakDeriv.Interval
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of the trajectory operator consists of classical solutions
 
-Let `A : ℝ → End(F)` be a continuous family of bounded operators on a real Banach space `F`. An
-element `u` of the kernel of the trajectory operator `D_A u = u' + A u` on the weak-derivative
-graph over `Lᵖ(ℝ, F)` is a weak solution of `u' = -A u`. Since `A u` is locally integrable, `u` is
-almost everywhere a constant plus a primitive of `-A u`; that primitive is continuous, so along it
-the integrand `-A u` is continuous, and the primitive is a classical `C¹` solution. Conversely,
-every classical solution `v` of `v' + A v = 0` with `v ∈ Lᵖ` comes from the kernel of `D_A`: its
-derivative `-A v` is again in `Lᵖ` because `A` is essentially bounded.
+Let $`A : \mathbb{R} \to \operatorname{End}(F)` be a continuous family of bounded operators on a
+real Banach space $`F`. An element $`u` of the kernel of the trajectory operator $`D_A u = u' + A u`
+on the weak-derivative graph over $`L^p(\mathbb{R}, F)` is a weak solution of $`u' = -A u`. Since
+$`A u` is locally integrable, $`u` is almost everywhere a constant plus a primitive of $`-A u`; that
+primitive is continuous, so along it the integrand $`-A u` is continuous, and the primitive is a
+classical $`C^1` solution. Conversely, every classical solution $`v` of $`v' + A v = 0` with
+$`v \in L^p` comes from the kernel of $`D_A`: its derivative $`-A v` is again in $`L^p` because $`A`
+is essentially bounded.
 
-For `p = 2` this identifies the kernel of `D_A` with the space
-`TauCeti.squareIntegrableSolutions A` of initial values `v 0` of square-integrable solutions of
-`v' + A v = 0`, by evaluating the continuous representative at time `0`; that this is injective is
-uniqueness of solutions of linear equations. Neither symmetry of `A`, finite dimensionality of `F`
-nor any Fredholm property of `D_A` is used. The resulting formula for the index of `D_A` as a
-difference of dimensions of spaces of square-integrable solutions is
-`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_sub_finrank_of_isClosed_range`.
+For $`p = 2` this identifies the kernel of $`D_A` with the space
+{forward_lean}`TauCeti.squareIntegrableSolutions A` of initial values $`v(0)` of square-integrable
+solutions of $`v' + A v = 0`, by evaluating the continuous representative at time $`0`; that this is
+injective is uniqueness of solutions of linear equations. Neither symmetry of $`A`, finite
+dimensionality of $`F` nor any Fredholm property of $`D_A` is used. The resulting formula for the
+index of $`D_A` as a difference of dimensions of spaces of square-integrable solutions is
+{name (scope := "TauCeti.Analysis.ODE.EnergyEstimate.Index")}`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_finrank_sub_finrank_of_isClosed_range`.
 
 ## Main declarations
 
-* `TauCeti.squareIntegrableSolutions`: the initial values of the square-integrable solutions of
-  `v' + A(s) v = 0`.
-* `TauCeti.squareIntegrableSolutions_neg_comp_neg`: reflecting time, `s ↦ v (-s)`, identifies the
-  square-integrable solutions of `v' + A(s) v = 0` with those of `w' - A(-s) w = 0`.
-* `TauCeti.squareIntegrableSolutions_neg_smul_id_eq_bot`: a scalar equation `v' = b v` has no
-  nonzero square-integrable solution when its scalar solution `g` is not square integrable.
-* `LinearMap.IsSymmetric.eq_zero_of_hasDerivAt_of_memLp`,
-  `LinearMap.IsSymmetric.squareIntegrableSolutions_const_eq_bot`: for a constant symmetric
-  coefficient `B`, invertible or not, `v' + B v = 0` has no nonzero square-integrable solution.
-* `TauCeti.mem_squareIntegrableSolutions_iff_of_apply_eq_toLp`: for a block-diagonal coefficient
-  on an `L²` product the equation decouples, and the square-integrable solutions are the pairs of
-  square-integrable solutions of the two blocks.
-* `TauCeti.hasDerivAt_exp_smul_sub_smul_id`: multiplication by `exp w` turns solutions of
-  `v' + A v = 0` into solutions of `u' + (A - w') u = 0`.
-* `TauCeti.squareIntegrableSolutions_sub_smul_id_le`: for a bounded-below weight `w`, the
-  square-integrable solutions of `u' + (A - w') u = 0` have initial values among those of
-  `v' + A v = 0`.
-* `TauCeti.forall_hasDerivAt_iff_forall_hasDerivAt_exp_neg_smul_add`: the change of unknown
-  `u = exp (-w) • ξ + S` turns the weighted equation for `ξ` into `u' + A u = 0`.
-* `TauCeti.WeakDerivStep.exists_hasDerivAt_of_trajectoryOperator_eq_zero`: an element of the
-  kernel of `D_A` has a classical solution of `v' = -A v` as representative.
-* `TauCeti.WeakDerivStep.exists_trajectoryOperator_ae_eq_of_hasDerivAt`: an `Lᵖ` classical
-  solution of `v' = g - A v`, with `g ∈ Lᵖ`, is the value of an element `u` with `D_A u = g`.
-* `TauCeti.WeakDerivStep.exists_trajectoryOperator_eq_zero_of_hasDerivAt`: an `Lᵖ` classical
-  solution of `v' = -A v` is the value of an element of the kernel of `D_A`.
-* `TauCeti.WeakDerivStep.exists_prev_ae_eq_of_contDiff_of_hasCompactSupport`: a compactly
-  supported `C¹` path is the value of an element of the weak-derivative graph over `Lᵖ(ℝ, F)`.
-* `TauCeti.WeakDerivStep.kerTrajectoryOperatorEquiv`: the kernel of `D_A` on `W^{1,2}(ℝ, F)` is
-  linearly equivalent to `TauCeti.squareIntegrableSolutions A`.
-  It evaluates at time `0` the continuous representative vanishing at infinity
-  (`TauCeti.WeakDerivStep.kerTrajectoryOperatorEquiv_apply_eq_toZeroAtInfty`).
-* `TauCeti.WeakDerivStep.finrank_ker_trajectoryOperator`: the kernel of `D_A` on
-  `W^{1,2}(ℝ, F)` has the dimension of `TauCeti.squareIntegrableSolutions A`.
-* `TauCeti.WeakDerivStep.finrank_ker_trajectoryOperator_neg_comp_neg`: the kernels of `D_A` and
-  of `D_{-A(-·)}` have the same dimension.
-* `TauCeti.WeakDerivStep.finiteDimensional_ker_trajectoryOperator`: that kernel is finite
-  dimensional when `F` is.
-* `TauCeti.WeakDerivStep.ker_trajectoryOperator_eq_bot_iff`: `D_A` is injective on
-  `W^{1,2}(ℝ, F)` exactly when `v' + A v = 0` has no nonzero square-integrable solution.
+* {forward}`TauCeti.squareIntegrableSolutions`: the initial values of the square-integrable
+  solutions of $`v' + A(s) v = 0`.
+* {forward}`TauCeti.squareIntegrableSolutions_neg_comp_neg`: reflecting time, $`s \mapsto v (-s)`,
+  identifies the square-integrable solutions of $`v' + A(s) v = 0` with those of
+  $`w' - A(-s) w = 0`.
+* {forward}`TauCeti.squareIntegrableSolutions_neg_smul_id_eq_bot`: a scalar equation $`v' = b v` has
+  no nonzero square-integrable solution when its scalar solution $`g` is not square integrable.
+* {forward}`LinearMap.IsSymmetric.eq_zero_of_hasDerivAt_of_memLp`,
+  {forward}`LinearMap.IsSymmetric.squareIntegrableSolutions_const_eq_bot`: for a constant symmetric
+  coefficient $`B`, invertible or not, $`v' + B v = 0` has no nonzero square-integrable solution.
+* {forward}`TauCeti.mem_squareIntegrableSolutions_iff_of_apply_eq_toLp`: for a block-diagonal
+  coefficient on an $`L^2` product the equation decouples, and the square-integrable solutions are
+  the pairs of square-integrable solutions of the two blocks.
+* {forward}`TauCeti.hasDerivAt_exp_smul_sub_smul_id`: multiplication by $`\exp w` turns solutions of
+  $`v' + A v = 0` into solutions of $`u' + (A - w') u = 0`.
+* {forward}`TauCeti.squareIntegrableSolutions_sub_smul_id_le`: for a bounded-below weight $`w`, the
+  square-integrable solutions of $`u' + (A - w') u = 0` have initial values among those of
+  $`v' + A v = 0`.
+* {forward}`TauCeti.forall_hasDerivAt_iff_forall_hasDerivAt_exp_neg_smul_add`: the change of unknown
+  $`u = \exp (-w) \cdot \xi + S` turns the weighted equation for $`\xi` into $`u' + A u = 0`.
+* {forward}`TauCeti.WeakDerivStep.exists_hasDerivAt_of_trajectoryOperator_eq_zero`: an element of
+  the kernel of $`D_A` has a classical solution of $`v' = -A v` as representative.
+* {forward}`TauCeti.WeakDerivStep.exists_trajectoryOperator_ae_eq_of_hasDerivAt`: an $`L^p`
+  classical solution of $`v' = g - A v`, with $`g \in L^p`, is the value of an element $`u` with
+  $`D_A u = g`.
+* {forward}`TauCeti.WeakDerivStep.exists_trajectoryOperator_eq_zero_of_hasDerivAt`: an $`L^p`
+  classical solution of $`v' = -A v` is the value of an element of the kernel of $`D_A`.
+* {forward}`TauCeti.WeakDerivStep.exists_prev_ae_eq_of_contDiff_of_hasCompactSupport`: a compactly
+  supported $`C^1` path is the value of an element of the weak-derivative graph over
+  $`L^p(\mathbb{R}, F)`.
+* {forward}`TauCeti.WeakDerivStep.kerTrajectoryOperatorEquiv`: the kernel of $`D_A` on
+  $`W^{1,2}(\mathbb{R}, F)` is linearly equivalent to {forward}`TauCeti.squareIntegrableSolutions`
+  of $`A`. It evaluates at time $`0` the continuous representative vanishing at infinity
+  ({forward}`TauCeti.WeakDerivStep.kerTrajectoryOperatorEquiv_apply_eq_toZeroAtInfty`).
+* {forward}`TauCeti.WeakDerivStep.finrank_ker_trajectoryOperator`: the kernel of $`D_A` on
+  $`W^{1,2}(\mathbb{R}, F)` has the dimension of
+  {forward_lean}`TauCeti.squareIntegrableSolutions A`.
+* {forward}`TauCeti.WeakDerivStep.finrank_ker_trajectoryOperator_neg_comp_neg`: the kernels of
+  $`D_A` and of $`D_{-A(-\cdot)}` have the same dimension.
+* {forward}`TauCeti.WeakDerivStep.finiteDimensional_ker_trajectoryOperator`: that kernel is finite
+  dimensional when $`F` is.
+* {forward}`TauCeti.WeakDerivStep.ker_trajectoryOperator_eq_bot_iff`: $`D_A` is injective on
+  $`W^{1,2}(\mathbb{R}, F)` exactly when $`v' + A v = 0` has no nonzero square-integrable solution.
 
 ## References
 
-* M. Schwarz, *Morse Homology*, Birkhäuser, 1993, Chapter 2 (the kernel and cokernel of the
+* M. Schwarz, _Morse Homology_, Birkhäuser, 1993, Chapter 2 (the kernel and cokernel of the
   linearized trajectory operator as spaces of decaying solutions).
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1--33.
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1--33.
 -/
 
 public section
@@ -101,10 +109,10 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The initial values at time `0` of the square-integrable solutions `v : ℝ → F` of the linear
-equation `v' + A(s) v = 0` on the whole line. For the coefficient of a trajectory operator
-`D_A = d/ds + A`, this is a model of the kernel of `D_A`
-(`TauCeti.WeakDerivStep.kerTrajectoryOperatorEquiv`). -/
+/-- The initial values at time $`0` of the square-integrable solutions $`v : \mathbb{R} \to F` of
+the linear equation $`v' + A(s) v = 0` on the whole line. For the coefficient of a trajectory
+operator $`D_A = d/ds + A`, this is a model of the kernel of $`D_A`
+({forward}`TauCeti.WeakDerivStep.kerTrajectoryOperatorEquiv`). -/
 def squareIntegrableSolutions (A : ℝ → F →L[ℝ] F) : Submodule ℝ F where
   carrier := {x | ∃ v : ℝ → F, v 0 = x ∧ (∀ s, HasDerivAt v (-A s (v s)) s) ∧ MemLp v 2}
   zero_mem' := ⟨0, rfl, fun s ↦ by simp, MemLp.zero⟩
@@ -115,15 +123,16 @@ def squareIntegrableSolutions (A : ℝ → F →L[ℝ] F) : Submodule ℝ F wher
     rintro c _ ⟨v, rfl, hv, hv2⟩
     exact ⟨c • v, rfl, fun s ↦ by simpa using (hv s).const_smul c, hv2.const_smul c⟩
 
-/-- A vector lies in `TauCeti.squareIntegrableSolutions A` when it is the value at time `0` of a
-square-integrable solution of `v' + A v = 0`. -/
+/-- A vector lies in {lean}`TauCeti.squareIntegrableSolutions A` when it is the value at time $`0`
+of a square-integrable solution of $`v' + A v = 0`. -/
 theorem mem_squareIntegrableSolutions {A : ℝ → F →L[ℝ] F} {x : F} :
     x ∈ squareIntegrableSolutions A ↔
       ∃ v : ℝ → F, v 0 = x ∧ (∀ s, HasDerivAt v (-A s (v s)) s) ∧ MemLp v 2 :=
   Iff.rfl
 
-/-- Reflecting time turns a square-integrable solution of `v' + A(s) v = 0` into the
-square-integrable solution `s ↦ v (-s)` of `w' - A(-s) w = 0`, with the same initial value. -/
+/-- Reflecting time turns a square-integrable solution of $`v' + A(s) v = 0` into the
+square-integrable solution $`s \mapsto v (-s)` of $`w' - A(-s) w = 0`, with the same initial value.
+-/
 private theorem mem_squareIntegrableSolutions_neg_comp_neg {A : ℝ → F →L[ℝ] F} {x : F}
     (hx : x ∈ squareIntegrableSolutions A) :
     x ∈ squareIntegrableSolutions fun s ↦ -A (-s) := by
@@ -132,17 +141,17 @@ private theorem mem_squareIntegrableSolutions_neg_comp_neg {A : ℝ → F →L[�
   · simpa [Function.comp_def] using (hv (-s)).scomp s (hasDerivAt_neg s)
   · simpa [Function.comp_def] using hv2.comp_measurePreserving (Measure.measurePreserving_neg _)
 
-/-- **Time reversal of square-integrable solutions.** The equations `v' + A(s) v = 0` and
-`w' - A(-s) w = 0` have the same initial values of square-integrable solutions: `s ↦ v (-s)`
-solves the second equation exactly when `v` solves the first, and reflection preserves `L²`. -/
+/-- *Time reversal of square-integrable solutions.* The equations $`v' + A(s) v = 0` and
+$`w' - A(-s) w = 0` have the same initial values of square-integrable solutions: $`s \mapsto v (-s)`
+solves the second equation exactly when $`v` solves the first, and reflection preserves $`L^2`. -/
 theorem squareIntegrableSolutions_neg_comp_neg (A : ℝ → F →L[ℝ] F) :
     squareIntegrableSolutions (fun s ↦ -A (-s)) = squareIntegrableSolutions A := by
   refine le_antisymm (fun x hx ↦ ?_) fun x hx ↦ mem_squareIntegrableSolutions_neg_comp_neg hx
   simpa using mem_squareIntegrableSolutions_neg_comp_neg hx
 
-/-- If the scalar equation `g' = b g` has a solution with `g 0 = 1` that is not square
-integrable, then `v' = b v` has no nonzero square-integrable solution in `F`: every solution is
-`g(s) • v 0`. -/
+/-- If the scalar equation $`g' = b g` has a solution with {lean}`g 0 = 1` that is not square
+integrable, then $`v' = b v` has no nonzero square-integrable solution in {lean}`F`: every solution
+is $`g(s) \cdot v 0`. -/
 theorem squareIntegrableSolutions_neg_smul_id_eq_bot {b g : ℝ → ℝ} (hb : Continuous b)
     (hg : ∀ s, HasDerivAt g (b s * g s) s) (hg0 : g 0 = 1) (hg2 : ¬ MemLp g 2) :
     squareIntegrableSolutions (fun s ↦ -b s • ContinuousLinearMap.id ℝ F) = ⊥ := by
@@ -167,11 +176,11 @@ section Prod
 variable {F₁ F₂ : Type*} [NormedAddCommGroup F₁] [NormedSpace ℝ F₁]
   [NormedAddCommGroup F₂] [NormedSpace ℝ F₂]
 
-/-- **Square-integrable solutions of a block-diagonal equation.** If the coefficient `A(s)` acts on
-the `L²` product `F₁ × F₂` as `A₁(s)` on the first factor and `A₂(s)` on the second, then a vector
-is the initial value of a square-integrable solution of `v' + A v = 0` exactly when its two
-components are initial values of square-integrable solutions of `v₁' + A₁ v₁ = 0` and
-`v₂' + A₂ v₂ = 0`. -/
+/-- *Square-integrable solutions of a block-diagonal equation.* If the coefficient $`A(s)` acts on
+the $`L^2` product $`F_1 \times F_2` as $`A_1(s)` on the first factor and $`A_2(s)` on the second,
+then a vector is the initial value of a square-integrable solution of $`v' + A v = 0` exactly when
+its two components are initial values of square-integrable solutions of $`v_1' + A_1 v_1 = 0` and
+$`v_2' + A_2 v_2 = 0`. -/
 theorem mem_squareIntegrableSolutions_iff_of_apply_eq_toLp
     {A : ℝ → WithLp 2 (F₁ × F₂) →L[ℝ] WithLp 2 (F₁ × F₂)} {A₁ : ℝ → F₁ →L[ℝ] F₁}
     {A₂ : ℝ → F₂ →L[ℝ] F₂} (hA : ∀ s x, A s x = WithLp.toLp 2 (A₁ s x.fst, A₂ s x.snd))
@@ -200,9 +209,9 @@ theorem mem_squareIntegrableSolutions_iff_of_apply_eq_toLp
       simp [e, ← WithLp.toLp_add]
 
 end Prod
-/-- **Conjugation by an exponential weight.** If `u' = -T u` at `s` and `w` has derivative `w'`
-at `s`, then `exp w • u` solves the shifted equation `(exp w • u)' = -(T - w' • id) (exp w • u)` at
-`s`. -/
+/-- *Conjugation by an exponential weight.* If $`u' = -T u` at {lean}`s` and {lean}`w` has
+derivative {lean}`w'` at {lean}`s`, then $`\exp w \cdot u` solves the shifted equation
+$`(\exp w \cdot u)' = -(T - w' \cdot id) (\exp w \cdot u)` at {lean}`s`. -/
 theorem hasDerivAt_exp_smul_sub_smul_id {T : F →L[ℝ] F} {u : ℝ → F} {w : ℝ → ℝ} {w' s : ℝ}
     (hw : HasDerivAt w w' s) (hu : HasDerivAt u (-T (u s)) s) :
     HasDerivAt (fun s ↦ Real.exp (w s) • u s)
@@ -212,11 +221,11 @@ theorem hasDerivAt_exp_smul_sub_smul_id {T : F →L[ℝ] F} {u : ℝ → F} {w :
     ContinuousLinearMap.id_apply, map_smul]
   module
 
-/-- **Weighted solutions are square-integrable solutions.** Let `w` have derivative `w'` and be
-bounded below. If `u` is a square-integrable solution of `u' + (A - w') u = 0`, then
-`v = exp (w 0 - w) • u` is a square-integrable solution of `v' + A v = 0` with the same initial
-value. In terms of the trajectory operator, the kernel of `D_A` on the weighted space
-`{u | exp w • u ∈ W^{1,2}}` is contained in its kernel on `W^{1,2}`. -/
+/-- *Weighted solutions are square-integrable solutions.* Let {lean}`w` have derivative {lean}`w'`
+and be bounded below. If $`u` is a square-integrable solution of $`u' + (A - w') u = 0`, then
+$`v = \exp (w 0 - w) \cdot u` is a square-integrable solution of $`v' + A v = 0` with the same
+initial value. In terms of the trajectory operator, the kernel of $`D_A` on the weighted space
+$`\{u \mid \exp w \cdot u \in W^{1,2}\}` is contained in its kernel on $`W^{1,2}`. -/
 theorem squareIntegrableSolutions_sub_smul_id_le {A : ℝ → F →L[ℝ] F} {w w' : ℝ → ℝ}
     (hw : ∀ s, HasDerivAt w (w' s) s) (hbdd : BddBelow (range w)) :
     squareIntegrableSolutions (fun s ↦ A s - w' s • ContinuousLinearMap.id ℝ F) ≤
@@ -238,10 +247,10 @@ theorem squareIntegrableSolutions_sub_smul_id_le {A : ℝ → F →L[ℝ] F} {w 
     gcongr
     exact hm ⟨s, rfl⟩
 
-/-- **Change of unknown in the weighted equation.** Write a path as `ξ = exp w • (u - S)`, where
-`S` has derivative `S'`. Then `ξ` solves the weighted equation
-`ξ' = w' ξ - A ξ - exp w • (S' + A S)` exactly when `u = exp (-w) • ξ + S` solves
-`u' + A u = 0`. -/
+/-- *Change of unknown in the weighted equation.* Write a path as $`\xi = \exp w \cdot (u - S)`,
+where {lean}`S` has derivative {lean}`S'`. Then {lean}`ξ` solves the weighted equation
+$`\xi' = w' \xi - A \xi - \exp w \cdot (S' + A S)` exactly when $`u = \exp (-w) \cdot \xi + S`
+solves $`u' + A u = 0`. -/
 theorem forall_hasDerivAt_iff_forall_hasDerivAt_exp_neg_smul_add {A : ℝ → F →L[ℝ] F}
     {w w' : ℝ → ℝ} (hw : ∀ s, HasDerivAt w (w' s) s) {S S' ξ : ℝ → F}
     (hS : ∀ s, HasDerivAt S (S' s) s) :
@@ -280,9 +289,9 @@ open scoped RealInnerProductSpace
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {B : E →L[ℝ] E}
 
-/-- **A constant symmetric coefficient has no nonzero square-integrable solution.** If `B` is a
+/-- *A constant symmetric coefficient has no nonzero square-integrable solution.* If {lean}`B` is a
 bounded symmetric operator on a real inner product space, invertible or not, every
-square-integrable solution of `v' + B v = 0` on the whole line vanishes. -/
+square-integrable solution of $`v' + B v = 0` on the whole line vanishes. -/
 theorem eq_zero_of_hasDerivAt_of_memLp (hB : (B : E →ₗ[ℝ] E).IsSymmetric) {v : ℝ → E}
     (hv : ∀ s, HasDerivAt v (-B (v s)) s) (hv2 : MemLp v 2) : v = 0 := by
   -- `ψ = ‖v‖²` has derivative `-2 φ` for `φ = ⟪B v, v⟫`, and `φ' = -2 ‖B v‖² ≤ 0`. So `ψ'` is
@@ -329,9 +338,9 @@ theorem eq_zero_of_hasDerivAt_of_memLp (hB : (B : E →ₗ[ℝ] E).IsSymmetric) 
       exact key a Real.volume_Iic fun s hs ↦ hanti hs self_mem_Iic hs
   simpa [ψ] using hψa
 
-/-- **A constant symmetric coefficient has no nonzero square-integrable solution.** For a
-bounded symmetric operator `B` on a real inner product space, invertible or not, the equation
-`v' + B v = 0` has no nonzero square-integrable solution. -/
+/-- *A constant symmetric coefficient has no nonzero square-integrable solution.* For a
+bounded symmetric operator {lean}`B` on a real inner product space, invertible or not, the equation
+$`v' + B v = 0` has no nonzero square-integrable solution. -/
 theorem squareIntegrableSolutions_const_eq_bot (hB : (B : E →ₗ[ℝ] E).IsSymmetric) :
     squareIntegrableSolutions (fun _ ↦ B) = ⊥ := by
   rw [eq_bot_iff]
@@ -347,9 +356,10 @@ section Banach
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
   {p : ℝ≥0∞} [Fact (1 ≤ p)] {A : ℝ → F →L[ℝ] F}
 
-/-- **Elements of the kernel are classical solutions.** If `A` is continuous and `u` lies in the
-kernel of the trajectory operator `D_A u = u' + A u` on the weak-derivative graph over `Lᵖ(ℝ, F)`,
-then the value of `u` agrees almost everywhere with a classical solution `v` of `v' = -A v`. -/
+/-- *Elements of the kernel are classical solutions.* If {lean}`A` is continuous and {lean}`u` lies
+in the kernel of the trajectory operator $`D_A u = u' + A u` on the weak-derivative graph over
+$`L^p(\mathbb{R}, F)`, then the value of {lean}`u` agrees almost everywhere with a classical
+solution $`v` of $`v' = -A v`. -/
 theorem exists_hasDerivAt_of_trajectoryOperator_eq_zero (hA : Continuous A)
     {AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A)
@@ -383,10 +393,11 @@ theorem exists_hasDerivAt_of_trajectoryOperator_eq_zero (hA : Continuous A)
   exact ((hcont.integral_hasStrictDerivAt 0 t).hasDerivAt.const_add c).congr_of_eventuallyEq
     (Eventually.of_forall hv)
 
-/-- **Classical solutions give elements of the weak-derivative graph.** If `v` is a classical
-solution of `v' = g - A v` with `v` and `g` in `Lᵖ(ℝ, F)`, then `v` is the value of an element `u`
-of the weak-derivative graph over `Lᵖ(ℝ, F)` with `D_A u = g`. No continuity of `A` is needed: the
-derivative `g - A v` lies in `Lᵖ` because `A` is essentially bounded. -/
+/-- *Classical solutions give elements of the weak-derivative graph.* If {lean}`v` is a classical
+solution of $`v' = g - A v` with {lean}`v` and {lean}`g` in $`L^p(\mathbb{R}, F)`, then {lean}`v` is
+the value of an element $`u` of the weak-derivative graph over $`L^p(\mathbb{R}, F)` with
+$`D_A u = g`. No continuity of {lean}`A` is needed: the derivative $`g - A v` lies in $`L^p` because
+{lean}`A` is essentially bounded. -/
 theorem exists_trajectoryOperator_ae_eq_of_hasDerivAt
     {AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A) {v g : ℝ → F}
@@ -421,9 +432,9 @@ theorem exists_trajectoryOperator_ae_eq_of_hasDerivAt
     ((h.congr_ae hx.symm).congr_ae_deriv hd)
   exact ⟨u, by rw [hu]; exact hf, by rw [hux]; exact hx⟩
 
-/-- **Classical solutions lie in the kernel.** If `v` is a classical solution of `v' = -A v` that
-lies in `Lᵖ(ℝ, F)`, then `v` is the value of an element `u` of the weak-derivative graph over
-`Lᵖ(ℝ, F)` with `D_A u = 0`. -/
+/-- *Classical solutions lie in the kernel.* If {lean}`v` is a classical solution of $`v' = -A v`
+that lies in $`L^p(\mathbb{R}, F)`, then {lean}`v` is the value of an element $`u` of the
+weak-derivative graph over $`L^p(\mathbb{R}, F)` with $`D_A u = 0`. -/
 theorem exists_trajectoryOperator_eq_zero_of_hasDerivAt
     {AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A) {v : ℝ → F}
@@ -437,8 +448,8 @@ theorem exists_trajectoryOperator_eq_zero_of_hasDerivAt
     (fun s ↦ by simpa using hv s) hvp MemLp.zero
   exact ⟨u, Lp.eq_zero_iff_ae_eq_zero.2 hu, hux⟩
 
-/-- A compactly supported `C¹` path is the value of an element of the weak-derivative graph over
-`Lᵖ(ℝ, F)`. -/
+/-- A compactly supported $`C^1` path is the value of an element of the weak-derivative graph over
+$`L^p(\mathbb{R}, F)`. -/
 theorem exists_prev_ae_eq_of_contDiff_of_hasCompactSupport {v : ℝ → F} (hv : ContDiff ℝ 1 v)
     (hvs : HasCompactSupport v) :
     ∃ u : WeakDerivStep volume ⊤ p
@@ -460,8 +471,8 @@ section SquareIntegrable
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
   {A : ℝ → F →L[ℝ] F}
 
-/-- The continuous representative of an element of the kernel of `D_A`, a classical solution of
-`v' = -A v`. -/
+/-- The continuous representative of an element of the kernel of $`D_A`, a classical solution of
+$`v' = -A v`. -/
 private def kerSolution (hA : Continuous A)
     {AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A)
@@ -502,8 +513,8 @@ private theorem kerSolution_eq (hA : Continuous A)
   rw [Opens.coe_top, Measure.restrict_univ] at h
   exact (Continuous.ae_eq_iff_eq volume (continuous_kerSolution hA hAL u) hv).1 h
 
-/-- Evaluation at time `0` of the continuous representative, as a linear map from the kernel of
-`D_A` to `F`. -/
+/-- Evaluation at time $`0` of the continuous representative, as a linear map from the kernel of
+$`D_A` to {lean}`F`. -/
 private def kerEval (hA : Continuous A)
     {AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A) :
@@ -537,7 +548,7 @@ private theorem kerEval_mem (hA : Continuous A)
   have h := (Lp.memLp (prev _ u.val)).ae_eq (prev_ae_eq_kerSolution hA hAL u)
   simpa using h
 
-/-- A solution vanishing at time `0` vanishes identically, so evaluation is injective. -/
+/-- A solution vanishing at time $`0` vanishes identically, so evaluation is injective. -/
 private theorem kerEval_injective (hA : Continuous A)
     {AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A) :
@@ -563,7 +574,7 @@ private theorem exists_kerEval_eq (hA : Continuous A)
   rw [kerEval_apply, kerSolution_eq hA hAL ⟨u, hu⟩
     (Differentiable.continuous fun s ↦ (hv s).differentiableAt) huv]
 
-/-- Evaluation at time `0` is a bijection onto the square-integrable solutions. -/
+/-- Evaluation at time $`0` is a bijection onto the square-integrable solutions. -/
 private theorem bijective_codRestrict_kerEval (hA : Continuous A)
     {AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A) :
@@ -571,18 +582,18 @@ private theorem bijective_codRestrict_kerEval (hA : Continuous A)
   ⟨fun _ _ h ↦ kerEval_injective hA hAL (congrArg Subtype.val h), fun x ↦
     (exists_kerEval_eq hA hAL x.property).imp fun _ h ↦ Subtype.ext h⟩
 
-/-- **The kernel of the trajectory operator is the space of square-integrable solutions.** For a
-continuous family `A` of bounded operators on a real Banach space `F`, with `L∞` class `AL`,
-evaluating the continuous representative at time `0` is a linear equivalence from the kernel of
-`D_A u = u' + A u` on `W^{1,2}(ℝ, F)` to the initial values of the square-integrable solutions of
-`v' + A v = 0`. -/
+/-- *The kernel of the trajectory operator is the space of square-integrable solutions.* For a
+continuous family {lean}`A` of bounded operators on a real Banach space {lean}`F`, with $`L^\infty`
+class {lean}`AL`, evaluating the continuous representative at time $`0` is a linear equivalence from
+the kernel of $`D_A u = u' + A u` on $`W^{1,2}(\mathbb{R}, F)` to the initial values of the
+square-integrable solutions of $`v' + A v = 0`. -/
 def kerTrajectoryOperatorEquiv (hA : Continuous A)
     (AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A) :
     (trajectoryOperator (p := 2) AL).ker ≃ₗ[ℝ] squareIntegrableSolutions A :=
   LinearEquiv.ofBijective _ (bijective_codRestrict_kerEval hA hAL)
 
-/-- The equivalence `kerTrajectoryOperatorEquiv` evaluates at time `0` any continuous
+/-- The equivalence {name}`kerTrajectoryOperatorEquiv` evaluates at time $`0` any continuous
 representative of the value of a kernel element. -/
 theorem kerTrajectoryOperatorEquiv_apply (hA : Continuous A)
     (AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
@@ -595,8 +606,9 @@ theorem kerTrajectoryOperatorEquiv_apply (hA : Continuous A)
   rw [kerTrajectoryOperatorEquiv, LinearEquiv.ofBijective_apply, LinearMap.codRestrict_apply,
     kerEval_apply, kerSolution_eq hA hAL u hv huv]
 
-/-- The equivalence `kerTrajectoryOperatorEquiv` evaluates at time `0` the continuous
-representative vanishing at infinity `TauCeti.WeakDerivStep.toZeroAtInfty` of a kernel element. -/
+/-- The equivalence {name}`kerTrajectoryOperatorEquiv` evaluates at time $`0` the continuous
+representative vanishing at infinity {name}`TauCeti.WeakDerivStep.toZeroAtInfty` of a kernel
+element. -/
 theorem kerTrajectoryOperatorEquiv_apply_eq_toZeroAtInfty (hA : Continuous A)
     (AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A)
@@ -606,8 +618,8 @@ theorem kerTrajectoryOperatorEquiv_apply_eq_toZeroAtInfty (hA : Continuous A)
   kerTrajectoryOperatorEquiv_apply hA AL hAL u (toZeroAtInfty _ u.val).continuous
     (ae_restrict_of_ae (prev_ae_eq_toZeroAtInfty _ u.val))
 
-/-- The kernel of `D_A u = u' + A u` on `W^{1,2}(ℝ, F)` has the dimension of the space of
-square-integrable solutions of `v' + A v = 0`. -/
+/-- The kernel of $`D_A u = u' + A u` on $`W^{1,2}(\mathbb{R}, F)` has the dimension of the space of
+square-integrable solutions of $`v' + A v = 0`. -/
 theorem finrank_ker_trajectoryOperator (hA : Continuous A)
     (AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A) :
@@ -615,10 +627,11 @@ theorem finrank_ker_trajectoryOperator (hA : Continuous A)
       Module.finrank ℝ (squareIntegrableSolutions A) :=
   (kerTrajectoryOperatorEquiv hA AL hAL).finrank_eq
 
-/-- **Time reversal preserves the kernel of the trajectory operator.** For a continuous family `A`
-of operators on a real Banach space `F`, the kernels of `D_A u = u' + A u` and of the trajectory
-operator `u ↦ u' - A(-s) u` of the reflected coefficient on `W^{1,2}(ℝ, F)` have the same
-dimension: `u ↦ u (-·)` exchanges their solutions. -/
+/-- *Time reversal preserves the kernel of the trajectory operator.* For a continuous family
+{lean}`A` of operators on a real Banach space {lean}`F`, the kernels of $`D_A u = u' + A u` and of
+the trajectory operator $`u \mapsto u' - A(-s) u` of the reflected coefficient on
+$`W^{1,2}(\mathbb{R}, F)` have the same dimension: $`u \mapsto u (-\cdot)` exchanges their
+solutions. -/
 theorem finrank_ker_trajectoryOperator_neg_comp_neg (hA : Continuous A)
     (AL RL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A)
@@ -629,17 +642,20 @@ theorem finrank_ker_trajectoryOperator_neg_comp_neg (hA : Continuous A)
   rw [finrank_ker_trajectoryOperator hR RL hRL, finrank_ker_trajectoryOperator hA AL hAL,
     squareIntegrableSolutions_neg_comp_neg]
 
-/-- The kernel of the trajectory operator `D_A u = u' + A u` on `W^{1,2}(ℝ, F)` is finite
-dimensional when `F` is: it embeds into the initial values of the solutions of `v' + A v = 0`. -/
+/-- The kernel of the trajectory operator $`D_A u = u' + A u` on $`W^{1,2}(\mathbb{R}, F)` is finite
+dimensional when {lean}`F` is: it embeds into the initial values of the solutions of
+$`v' + A v = 0`.
+-/
 theorem finiteDimensional_ker_trajectoryOperator [FiniteDimensional ℝ F] (hA : Continuous A)
     (AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A) :
     FiniteDimensional ℝ (trajectoryOperator (p := 2) AL).ker :=
   (kerTrajectoryOperatorEquiv hA AL hAL).symm.finiteDimensional
 
-/-- **Injectivity of the trajectory operator.** For a continuous family `A` of bounded operators on
-a real Banach space `F`, the trajectory operator `D_A u = u' + A u` on `W^{1,2}(ℝ, F)` is injective
-exactly when `v' + A v = 0` has no nonzero square-integrable solution. -/
+/-- *Injectivity of the trajectory operator.* For a continuous family {lean}`A` of bounded operators
+on a real Banach space {lean}`F`, the trajectory operator $`D_A u = u' + A u` on
+$`W^{1,2}(\mathbb{R}, F)` is injective exactly when $`v' + A v = 0` has no nonzero square-integrable
+solution. -/
 theorem ker_trajectoryOperator_eq_bot_iff (hA : Continuous A)
     (AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A) :

@@ -11,42 +11,52 @@ import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.SpecialFunctions.Integrability.Basic
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
 import TauCeti.Analysis.Calculus.IntervalIntegral.ParametricPrimitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The averaging operator of the turning point expansions
 
 The coefficients of the uniform Airy expansions at a turning point are defined with the average
 
-`I(ζ) = ζ ^ (-1/2) ∫₀^ζ h(v) v ^ (-1/2) dv` for `ζ > 0`, `I(0) = 2 h(0)`, and
-`I(ζ) = (-ζ) ^ (-1/2) ∫_ζ^0 h(v) (-v) ^ (-1/2) dv` for `ζ < 0`.
+$`I(\zeta) = \zeta^{-1/2} \int_0^{\zeta} h(v) v^{-1/2} dv` for $`\zeta > 0`, $`I(0) = 2 h(0)`, and
+$`I(\zeta) = (-\zeta)^{-1/2} \int_{\zeta}^0 h(v) (-v)^{-1/2} dv` for $`\zeta < 0`.
 
-The substitution `v = s² ζ` removes both singularities: on both sides of `0`, and at `0`,
+The substitution $`v = s^2 \zeta` removes both singularities: on both sides of $`0`, and at $`0`,
 
-`I(ζ) = 2 ∫₀¹ h(s² ζ) ds`.
+$`I(\zeta) = 2 \int_0^1 h(s^2 \zeta) ds`.
 
-So `I` is as smooth as `h`, across the turning point `ζ = 0` too.
+So $`I` is as smooth as $`h`, across the turning point $`\zeta = 0` too.
 
 ## Main definitions
 
-* `TauCeti.turningPointAverage`: the average `I` of a function `h : ℝ → ℂ`.
+* {forward}`TauCeti.turningPointAverage`: the average $`I` of a function
+  $`h : \mathbb{R} \to \mathbb{C}`.
 
 ## Main results
 
-* `TauCeti.turningPointAverage_eq_integral`: the formula `I(ζ) = 2 ∫₀¹ h(s² ζ) ds`.
-* `TauCeti.turningPointAverage_smul`, `TauCeti.turningPointAverage_neg`,
-  `TauCeti.turningPointAverage_add`, `TauCeti.turningPointAverage_sub`: linearity in `h`.
-* `TauCeti.sqrt_mul_turningPointAverage`, `TauCeti.sqrt_neg_mul_turningPointAverage`: the
-  integrals `√|ζ| I(ζ)` on the two sides of `0`.
-* `TauCeti.hasDerivAt_sqrt_mul_turningPointAverage_of_pos`,
-  `TauCeti.hasDerivAt_sqrt_neg_mul_turningPointAverage_of_neg`: the characterizing derivatives
-  `d/dζ (√|ζ| I(ζ)) = ± h(ζ) / √|ζ|` for `ζ ≷ 0`, where `h` is continuous.
-* `TauCeti.contDiffOn_turningPointAverage_of_convex`: if `h` is `Cⁿ` on a convex set containing
-  `0`, so is `I`.
-* `TauCeti.contDiffOn_turningPointAverage`: the same on an open interval with endpoints in `EReal`.
+* {forward}`TauCeti.turningPointAverage_eq_integral`: the formula
+  $`I(\zeta) = 2 \int_0^1 h(s^2 \zeta) ds`.
+* {forward}`TauCeti.turningPointAverage_smul`, {forward}`TauCeti.turningPointAverage_neg`,
+  {forward}`TauCeti.turningPointAverage_add`, {forward}`TauCeti.turningPointAverage_sub`: linearity
+  in $`h`.
+* {forward}`TauCeti.sqrt_mul_turningPointAverage`,
+  {forward}`TauCeti.sqrt_neg_mul_turningPointAverage`: the integrals $`\sqrt{|}\zeta| I(\zeta)` on
+  the two sides of $`0`.
+* {forward}`TauCeti.hasDerivAt_sqrt_mul_turningPointAverage_of_pos`,
+  {forward}`TauCeti.hasDerivAt_sqrt_neg_mul_turningPointAverage_of_neg`: the characterizing
+  derivatives
+  $`\frac{d}{d\zeta} \left(\sqrt{|\zeta|} I(\zeta)\right) = \pm h(\zeta) / \sqrt{|\zeta|}` for
+  $`\zeta \gtrless 0`, where $`h` is continuous.
+* {forward}`TauCeti.contDiffOn_turningPointAverage_of_convex`: if $`h` is $`C^n` on a convex set
+  containing $`0`, so is $`I`.
+* {forward}`TauCeti.contDiffOn_turningPointAverage`: the same on an open interval with endpoints in
+  {name}`EReal`.
 
 ## References
 
-* F. W. J. Olver, *Asymptotics and Special Functions*, A K Peters, 1997, Chapter 11, Lemma 7.1,
+* F. W. J. Olver, _Asymptotics and Special Functions_, A K Peters, 1997, Chapter 11, Lemma 7.1,
   p. 410.
 -/
 
@@ -56,10 +66,10 @@ open MeasureTheory Set
 
 namespace TauCeti
 
-/-- The average of `h : ℝ → ℂ` used in the uniform expansions at a turning point:
-`ζ ^ (-1/2) ∫₀^ζ h(v) v ^ (-1/2) dv` for `ζ > 0`, `2 h(0)` at `0`, and
-`(-ζ) ^ (-1/2) ∫_ζ^0 h(v) (-v) ^ (-1/2) dv` for `ζ < 0`. Where the integral does not converge, it is
-`0` by convention. -/
+/-- The average of $`h : \mathbb{R} \to \mathbb{C}` used in the uniform expansions at a turning
+point: $`\zeta^{-1/2} \int_0^{\zeta} h(v) v^{-1/2} dv` for $`\zeta > 0`, $`2 h(0)` at $`0`, and
+$`(-\zeta)^{-1/2} \int_{\zeta}^0 h(v) (-v)^{-1/2} dv` for $`\zeta < 0`. Where the integral does not
+converge, it is $`0` by convention. -/
 noncomputable def turningPointAverage (h : ℝ → ℂ) (ζ : ℝ) : ℂ :=
   if 0 < ζ then ((√ζ : ℝ) : ℂ)⁻¹ * ∫ v in (0 : ℝ)..ζ, h v / ((√v : ℝ) : ℂ)
   else if ζ = 0 then 2 * h 0
@@ -67,22 +77,22 @@ noncomputable def turningPointAverage (h : ℝ → ℂ) (ζ : ℝ) : ℂ :=
 
 variable {h : ℝ → ℂ} {ζ : ℝ}
 
-/-- The average at `0` is `2 h(0)`. -/
+/-- The average at $`0` is $`2 h(0)`. -/
 @[simp]
 theorem turningPointAverage_zero : turningPointAverage h 0 = 2 * h 0 := by
   rw [turningPointAverage, ite_eq_right (lt_irrefl _), ite_eq_left rfl]
 
-/-- The average at a point `ζ > 0`. -/
+/-- The average at a point $`\zeta > 0`. -/
 theorem turningPointAverage_of_pos (hζ : 0 < ζ) : turningPointAverage h ζ =
     ((√ζ : ℝ) : ℂ)⁻¹ * ∫ v in (0 : ℝ)..ζ, h v / ((√v : ℝ) : ℂ) := by
   rw [turningPointAverage, ite_eq_left hζ]
 
-/-- The average at a point `ζ < 0`. -/
+/-- The average at a point $`\zeta < 0`. -/
 theorem turningPointAverage_of_neg (hζ : ζ < 0) : turningPointAverage h ζ =
     ((√(-ζ) : ℝ) : ℂ)⁻¹ * ∫ v in ζ..0, h v / ((√(-v) : ℝ) : ℂ) := by
   rw [turningPointAverage, ite_eq_right hζ.not_gt, ite_eq_right hζ.ne]
 
-/-- The average commutes with the reflection `v ↦ -v`. -/
+/-- The average commutes with the reflection $`v \mapsto -v`. -/
 theorem turningPointAverage_comp_neg (h : ℝ → ℂ) (ζ : ℝ) :
     turningPointAverage (fun v ↦ h (-v)) ζ = turningPointAverage h (-ζ) := by
   rcases lt_trichotomy ζ 0 with hζ | rfl | hζ
@@ -93,7 +103,7 @@ theorem turningPointAverage_comp_neg (h : ℝ → ℂ) (ζ : ℝ) :
       ← neg_zero, ← intervalIntegral.integral_comp_neg fun v ↦ h v / ((√(-v) : ℝ) : ℂ)]
     simp
 
-/-- The substitution `v = s² ζ` for `ζ > 0`. -/
+/-- The substitution $`v = s^2 \zeta` for $`\zeta > 0`. -/
 private theorem turningPointAverage_eq_integral_of_pos (h : ℝ → ℂ) (hζ : 0 < ζ) :
     turningPointAverage h ζ = 2 * ∫ s in (0 : ℝ)..1, h (s ^ 2 * ζ) := by
   have hsub := intervalIntegral.integral_deriv_smul_comp_of_deriv_nonneg
@@ -122,8 +132,10 @@ private theorem turningPointAverage_eq_integral_of_pos (h : ℝ → ℂ) (hζ : 
   rw [hζ']
   ring
 
-/-- **The average without singularities.** For every `h` and every `ζ`, of either sign or zero,
-`I(ζ) = 2 ∫₀¹ h(s² ζ) ds`. If `h` is not integrable, both sides are `0` by convention. -/
+/-- *The average without singularities.* For every {lean}`h` and every {lean}`ζ`, of either sign or
+zero, $`I(\zeta) = 2 \int_0^1 h(s^2 \zeta) ds`. If {lean}`h` is not integrable, both sides are $`0`
+by convention.
+-/
 theorem turningPointAverage_eq_integral (h : ℝ → ℂ) (ζ : ℝ) :
     turningPointAverage h ζ = 2 * ∫ s in (0 : ℝ)..1, h (s ^ 2 * ζ) := by
   rcases lt_trichotomy ζ 0 with hζ | rfl | hζ
@@ -133,12 +145,12 @@ theorem turningPointAverage_eq_integral (h : ℝ → ℂ) (ζ : ℝ) :
   · simp
   · exact turningPointAverage_eq_integral_of_pos h hζ
 
-/-- The average of a constant `c` is `2 c`. -/
+/-- The average of a constant {lean}`c` is {lean}`2 * c`. -/
 @[simp]
 theorem turningPointAverage_const (c : ℂ) (ζ : ℝ) : turningPointAverage (fun _ ↦ c) ζ = 2 * c := by
   simp [turningPointAverage_eq_integral]
 
-/-- The average is homogeneous: `I(c h) = c I(h)`. -/
+/-- The average is homogeneous: $`I(c h) = c I(h)`. -/
 @[simp]
 theorem turningPointAverage_smul (c : ℂ) (h : ℝ → ℂ) (ζ : ℝ) :
     turningPointAverage (c • h) ζ = c • turningPointAverage h ζ := by
@@ -146,14 +158,15 @@ theorem turningPointAverage_smul (c : ℂ) (h : ℝ → ℂ) (ζ : ℝ) :
     intervalIntegral.integral_const_mul]
   ring
 
-/-- The average of `-h` is `-I(h)`. -/
+/-- The average of $`-h` is $`-I(h)`. -/
 @[simp]
 theorem turningPointAverage_neg (h : ℝ → ℂ) (ζ : ℝ) :
     turningPointAverage (-h) ζ = -turningPointAverage h ζ := by
   simp [turningPointAverage_eq_integral]
 
-/-- The average is additive at `ζ` when `s ↦ h₁(s² ζ)` and `s ↦ h₂(s² ζ)` are integrable on
-`[0, 1]`, for instance when `h₁` and `h₂` are continuous between `0` and `ζ`. -/
+/-- The average is additive at {lean}`ζ` when $`s \mapsto h_1(s^2 \zeta)` and
+$`s \mapsto h_2(s^2 \zeta)` are integrable on $`[0, 1]`, for instance when {lean}`h₁` and {lean}`h₂`
+are continuous between $`0` and {lean}`ζ`. -/
 theorem turningPointAverage_add {h₁ h₂ : ℝ → ℂ}
     (hh₁ : IntervalIntegrable (fun s ↦ h₁ (s ^ 2 * ζ)) volume 0 1)
     (hh₂ : IntervalIntegrable (fun s ↦ h₂ (s ^ 2 * ζ)) volume 0 1) :
@@ -162,7 +175,7 @@ theorem turningPointAverage_add {h₁ h₂ : ℝ → ℂ}
     intervalIntegral.integral_add hh₁ hh₂, mul_add]
 
 /-- The average of a difference, under the integrability hypotheses of
-`turningPointAverage_add`. -/
+{name}`turningPointAverage_add`. -/
 theorem turningPointAverage_sub {h₁ h₂ : ℝ → ℂ}
     (hh₁ : IntervalIntegrable (fun s ↦ h₁ (s ^ 2 * ζ)) volume 0 1)
     (hh₂ : IntervalIntegrable (fun s ↦ h₂ (s ^ 2 * ζ)) volume 0 1) :
@@ -170,8 +183,8 @@ theorem turningPointAverage_sub {h₁ h₂ : ℝ → ℂ}
   simp only [turningPointAverage_eq_integral, Pi.sub_apply,
     intervalIntegral.integral_sub hh₁ hh₂, mul_sub]
 
-/-- `√ζ I(ζ) = ∫₀^ζ h(v) v ^ (-1/2) dv`. For `ζ ≤ 0` both sides are `0`, since `√v = 0` for
-`v ≤ 0`. -/
+/-- $`\sqrt{\zeta} I(\zeta) = \int_0^{\zeta} h(v) v^{-1/2} dv`. For $`\zeta \le 0` both sides are
+$`0`, since $`\sqrt{v} = 0` for $`v \le 0`. -/
 theorem sqrt_mul_turningPointAverage (h : ℝ → ℂ) (ζ : ℝ) :
     ((√ζ : ℝ) : ℂ) * turningPointAverage h ζ = ∫ v in (0 : ℝ)..ζ, h v / ((√v : ℝ) : ℂ) := by
   rcases le_or_gt ζ 0 with hζ | hζ
@@ -184,8 +197,8 @@ theorem sqrt_mul_turningPointAverage (h : ℝ → ℂ) (ζ : ℝ) :
   · have hsqrt : ((√ζ : ℝ) : ℂ) ≠ 0 := by exact_mod_cast (Real.sqrt_pos.2 hζ).ne'
     rw [turningPointAverage_of_pos hζ, mul_inv_cancel_left₀ hsqrt]
 
-/-- `√(-ζ) I(ζ) = ∫_ζ^0 h(v) (-v) ^ (-1/2) dv`, the counterpart of
-`sqrt_mul_turningPointAverage` for `ζ < 0`. For `ζ ≥ 0` both sides are `0`. -/
+/-- $`\sqrt{-\zeta} I(\zeta) = \int_{\zeta}^0 h(v) (-v)^{-1/2} dv`, the counterpart of
+{name}`sqrt_mul_turningPointAverage` for $`\zeta < 0`. For $`\zeta \ge 0` both sides are $`0`. -/
 theorem sqrt_neg_mul_turningPointAverage (h : ℝ → ℂ) (ζ : ℝ) :
     ((√(-ζ) : ℝ) : ℂ) * turningPointAverage h ζ = ∫ v in ζ..0, h v / ((√(-v) : ℝ) : ℂ) := by
   have hpos := sqrt_mul_turningPointAverage (fun v ↦ h (-v)) (-ζ)
@@ -195,8 +208,9 @@ theorem sqrt_neg_mul_turningPointAverage (h : ℝ → ℂ) (ζ : ℝ) :
   simp only [neg_neg, neg_zero] at hrefl
   rw [hpos, hrefl]
 
-/-- **The derivative of the average for `ζ > 0`.** If `h` is continuous on `[0, b)` and
-`0 < ζ < b`, then `√ζ I(ζ)` has derivative `h(ζ) / √ζ` at `ζ`. -/
+/-- *The derivative of the average for $`\zeta > 0`.* If {lean}`h` is continuous on $`[0, b)` and
+$`0 < \zeta < b`, then $`\sqrt{\zeta} I(\zeta)` has derivative $`h(\zeta) / \sqrt{\zeta}` at
+{lean}`ζ`. -/
 theorem hasDerivAt_sqrt_mul_turningPointAverage_of_pos {b : ℝ} (hh : ContinuousOn h (Ico 0 b))
     (hζ : 0 < ζ) (hζb : ζ < b) :
     HasDerivAt (fun ξ ↦ ((√ξ : ℝ) : ℂ) * turningPointAverage h ξ) (h ζ / ((√ζ : ℝ) : ℂ)) ζ := by
@@ -220,8 +234,9 @@ theorem hasDerivAt_sqrt_mul_turningPointAverage_of_pos {b : ℝ} (hh : Continuou
     (hg.continuousAt (Ioo_mem_nhds hζ hζb))).congr_of_eventuallyEq ?_
   exact Filter.Eventually.of_forall fun ξ ↦ sqrt_mul_turningPointAverage h ξ
 
-/-- **The derivative of the average for `ζ < 0`.** If `h` is continuous on `(a, 0]` and
-`a < ζ < 0`, then `√(-ζ) I(ζ)` has derivative `-h(ζ) / √(-ζ)` at `ζ`. -/
+/-- *The derivative of the average for $`\zeta < 0`.* If {lean}`h` is continuous on $`(a, 0]` and
+$`a < \zeta < 0`, then $`\sqrt{-\zeta} I(\zeta)` has derivative $`-h(\zeta) / \sqrt{-\zeta}` at
+{lean}`ζ`. -/
 theorem hasDerivAt_sqrt_neg_mul_turningPointAverage_of_neg {a : ℝ}
     (hh : ContinuousOn h (Ioc a 0)) (hζ : ζ < 0) (haζ : a < ζ) :
     HasDerivAt (fun ξ ↦ ((√(-ξ) : ℝ) : ℂ) * turningPointAverage h ξ)
@@ -234,8 +249,8 @@ theorem hasDerivAt_sqrt_neg_mul_turningPointAverage_of_neg {a : ℝ}
   simp only [neg_neg, Function.comp_def, turningPointAverage_comp_neg] at hd
   simpa using hd
 
-/-- If `h` is `Cⁿ` on a convex set containing `0`, then so is its average. The set need not be
-open, and `n = ∞` is allowed. -/
+/-- If {lean}`h` is $`C^n` on a convex set containing $`0`, then so is its average. The set need not
+be open, and $`n = \infty` is allowed. -/
 theorem contDiffOn_turningPointAverage_of_convex {s : Set ℝ} (hs : Convex ℝ s) (h0 : 0 ∈ s)
     {n : ℕ∞} (hh : ContDiffOn ℝ n h s) : ContDiffOn ℝ n (turningPointAverage h) s := by
   rcases s.subsingleton_or_nontrivial with hsub | hnt
@@ -249,8 +264,9 @@ theorem contDiffOn_turningPointAverage_of_convex {s : Set ℝ} (hs : Convex ℝ 
     fun ζ hζ ↦ ⟨hζ, right_mem_Icc.2 zero_le_one⟩)).congr fun ζ _ ↦
       turningPointAverage_eq_integral h ζ
 
-/-- **Smoothness of the average across the turning point.** If `h` is `Cⁿ` on the open interval
-`(α, β)`, with endpoints in `EReal` and `α < 0 < β`, then so is its average. -/
+/-- *Smoothness of the average across the turning point.* If {lean}`h` is $`C^n` on the open
+interval $`(\alpha, \beta)`, with endpoints in {name}`EReal` and $`\alpha < 0 < \beta`, then so is
+its average. -/
 theorem contDiffOn_turningPointAverage {α β : EReal} (hα : α < 0) (hβ : 0 < β) {n : ℕ}
     (hh : ContDiffOn ℝ n h (((↑) : ℝ → EReal) ⁻¹' Ioo α β)) :
     ContDiffOn ℝ n (turningPointAverage h) (((↑) : ℝ → EReal) ⁻¹' Ioo α β) :=

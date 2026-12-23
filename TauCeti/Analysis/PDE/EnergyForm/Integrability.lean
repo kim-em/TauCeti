@@ -7,34 +7,40 @@ module
 
 public import TauCeti.Analysis.PDE.EnergyForm.Measurability
 public import Mathlib.MeasureTheory.Integral.IntegrableOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability of pointwise PDE energy densities
 
 The energy bilinear form of a divergence-form operator is defined by integrating the pointwise
-scalar density
-`x ↦ energyIntegrand (a x) (b x) (c x) (U x) (V x)`.  The preceding finite-dimensional files
-give the measurability of this density and the pointwise bound with explicit coefficient
-constants.  This file packages the next handoff: bounded measurable coefficient fields and
-measurable jet fields whose norm product is integrable produce integrable scalar energy
-densities.  In particular, this applies to square-integrable jet fields, and specializes on
-finite-measure domains to bounded jet fields.
+scalar density $`x \mapsto \operatorname{energyIntegrand}(a(x), b(x), c(x), U(x), V(x))`. The
+preceding finite-dimensional files give the measurability of this density and the pointwise bound
+with explicit coefficient constants. This file packages the next handoff: bounded measurable
+coefficient fields and measurable jet fields whose norm product is integrable produce integrable
+scalar energy densities. In particular, this applies to square-integrable jet fields, and
+specializes on finite-measure domains to bounded jet fields.
 
 The statements concern raw jet fields rather than Sobolev functions, and the coefficient bounds
 are stated inline as bounded-measurable-coefficient hypotheses.
 
 ## Main declarations
 
-* `TauCeti.PDE.integrable_energyIntegrand_apply₂_of_integrable_norm_mul`: coefficient bounds and
-  an integrable product of jet norms give scalar-density integrability.
-* `TauCeti.PDE.integrable_energyIntegrand_apply₂_of_memLp_two`: coefficient bounds and
+* {forward}`TauCeti.PDE.integrable_energyIntegrand_apply₂_of_integrable_norm_mul`: coefficient
+  bounds and an integrable product of jet norms give scalar-density integrability.
+* {forward}`TauCeti.PDE.integrable_energyIntegrand_apply₂_of_memLp_two`: coefficient bounds and
   square-integrable jet fields give scalar-density integrability.
-* `TauCeti.PDE.integrable_energyIntegrand_apply₂_of_bounds`: the bounded finite-measure
+* {forward}`TauCeti.PDE.integrable_energyIntegrand_apply₂_of_bounds`: the bounded finite-measure
   specialization.
-* `TauCeti.PDE.integrable_energyIntegrand_apply_of_bounds`: the fixed-jet specialization.
-* The corresponding `UniformlyEllipticOn.*_on` lemmas replace the raw principal coefficient
-  bound by the uniform-ellipticity hypothesis `UniformlyEllipticOn` on an a.e.-supported
-  domain.
+* {forward}`TauCeti.PDE.integrable_energyIntegrand_apply_of_bounds`: the fixed-jet specialization.
+* The corresponding lemmas
+  {forward}`TauCeti.PDE.UniformlyEllipticOn.integrable_energyIntegrand_apply₂_of_integrable_norm_mul_on`,
+  {forward}`TauCeti.PDE.UniformlyEllipticOn.integrable_energyIntegrand_apply₂_of_memLp_two_on`,
+  {forward}`TauCeti.PDE.UniformlyEllipticOn.integrable_energyIntegrand_apply₂_of_bounds_on` and
+  {forward}`TauCeti.PDE.UniformlyEllipticOn.integrable_energyIntegrand_apply_of_bounds_on` replace
+  the raw principal coefficient bound by the uniform-ellipticity hypothesis
+  {name}`TauCeti.PDE.UniformlyEllipticOn` on an a.e.-supported domain.
 -/
 
 public section
@@ -110,7 +116,7 @@ lemma integrable_energyIntegrand_apply₂_of_bounds [IsFiniteMeasure μ]
   have hR : 0 ≤ R := (norm_nonneg (U x)).trans hUx
   exact mul_le_mul hUx hVx (norm_nonneg (V x)) hR
 
-/-- Fixed-jet specialization of `integrable_energyIntegrand_apply₂_of_bounds`. -/
+/-- Fixed-jet specialization of {name}`integrable_energyIntegrand_apply₂_of_bounds`. -/
 lemma integrable_energyIntegrand_apply_of_bounds [IsFiniteMeasure μ]
     {a : α → Matrix n n ℝ} {b : α → EuclideanSpace ℝ n} {c : α → ℝ} {Lam beta gamma : ℝ}
     (hLam : 0 ≤ Lam) (ha : AEStronglyMeasurable a μ) (hb : AEStronglyMeasurable b μ)
@@ -134,9 +140,10 @@ variable {lam Lam beta gamma R S : ℝ}
 
 /-- Uniform-ellipticity wrapper for scalar energy-density integrability.
 
-If `μ` is a.e. supported on `Ω`, the named principal coefficient hypothesis
-`UniformlyEllipticOn Ω a λ Λ` supplies the a.e. bilinear upper bound required by
-`integrable_energyIntegrand_apply₂_of_integrable_norm_mul`. -/
+If {lean}`μ` is a.e. supported on {lean}`Ω`, the named principal coefficient hypothesis
+{name}`UniformlyEllipticOn` for {lean}`Ω`, {lean}`a`, {lean}`lam` and {lean}`Lam` supplies the a.e.
+bilinear upper bound required by
+{name}`integrable_energyIntegrand_apply₂_of_integrable_norm_mul`. -/
 lemma integrable_energyIntegrand_apply₂_of_integrable_norm_mul_on
     (h : UniformlyEllipticOn Ω a lam Lam) (hΩ : ∀ᵐ x ∂μ, x ∈ Ω)
     (ha : AEStronglyMeasurable a μ) (hb : AEStronglyMeasurable b μ)
@@ -169,7 +176,7 @@ lemma integrable_energyIntegrand_apply₂_of_bounds_on [IsFiniteMeasure μ]
     (hΩ.mono fun _ hx => h.upper_bound hx) hb_bound hc_bound hU_bound hV_bound
 
 /-- Fixed-jet specialization of
-`UniformlyEllipticOn.integrable_energyIntegrand_apply₂_of_bounds_on`. -/
+{name}`UniformlyEllipticOn.integrable_energyIntegrand_apply₂_of_bounds_on`. -/
 lemma integrable_energyIntegrand_apply_of_bounds_on [IsFiniteMeasure μ]
     (h : UniformlyEllipticOn Ω a lam Lam) (hΩ : ∀ᵐ x ∂μ, x ∈ Ω)
     (ha : AEStronglyMeasurable a μ) (hb : AEStronglyMeasurable b μ) (hc : AEStronglyMeasurable c μ)

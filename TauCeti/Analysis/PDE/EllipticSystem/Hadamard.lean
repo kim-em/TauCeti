@@ -14,26 +14,29 @@ import TauCeti.Analysis.Calculus.Gradient.Energy
 import TauCeti.Analysis.Calculus.Variational.SecondVariation
 import TauCeti.Analysis.Distribution.AELeOfIntegral
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hadamard's necessary condition
 
-At each point of an open set where a `C¹` map minimizes a `C²` gradient energy against
+At each point of an open set where a $`C^1` map minimizes a $`C^2` gradient energy against
 smooth compactly supported variations, the integrand's Hessian is nonnegative on
-rank-one matrices (`IsOpen.hadamard_legendreHadamard`). The measure can be Lebesgue
+rank-one matrices ({forward}`IsOpen.hadamard_legendreHadamard`). The measure can be Lebesgue
 measure or any measure finite on compact sets and positive on nonempty open sets.
 
 We take the second variation on the support of each test map, assuming finite measure there
-(`TauCeti.PDE.integral_fderiv_fderiv_classicalGradMatrix_nonneg`). For any continuous
-field of bilinear forms, nonnegativity on test gradients after integration implies
-rank-one nonnegativity throughout the open set (`IsOpen.legendreHadamard_of_integral_nonneg`).
-Testing with both sine and cosine of the same linear phase cancels the mixed terms.
-The coefficient of the squared frequency is then the pairing with a squared cutoff,
-to which `TauCeti.nonneg_of_forall_integral_sq_smul_nonneg` applies.
+({forward}`TauCeti.PDE.integral_fderiv_fderiv_classicalGradMatrix_nonneg`). For any continuous field
+of bilinear forms, nonnegativity on test gradients after integration implies rank-one nonnegativity
+throughout the open set ({forward}`IsOpen.legendreHadamard_of_integral_nonneg`). Testing with both
+sine and cosine of the same linear phase cancels the mixed terms. The coefficient of the squared
+frequency is then the pairing with a squared cutoff, to which
+{name}`TauCeti.nonneg_of_forall_integral_sq_smul_nonneg` applies.
 
 ## References
 
-* J. Hadamard, *Sur une question de calcul des variations*, Bull. Soc. Math. France 30 (1902).
+* J. Hadamard, _Sur une question de calcul des variations_, Bull. Soc. Math. France 30 (1902).
 * M. Giaquinta and L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, 2nd ed., Edizioni della Normale, 2012, Chapter 3.
 -/
@@ -50,8 +53,8 @@ variable {ι κ : Type*} [Fintype ι] {Ω : Set (EuclideanSpace ℝ ι)}
 
 variable [Fintype κ] {μ : Measure (EuclideanSpace ℝ ι)}
 
-/-- If a field minimizes the integral of a `C²` function against smooth compactly supported
-gradient perturbations in `Ω`, the second variation is nonnegative in each such direction
+/-- If a field minimizes the integral of a $`C^2` function against smooth compactly supported
+gradient perturbations in {lean}`Ω`, the second variation is nonnegative in each such direction
 provided its support has finite measure and the field is continuous there. -/
 theorem integral_fderiv_fderiv_classicalGradMatrix_nonneg
     {F : (κ × ι → ℝ) → ℝ} {U : EuclideanSpace ℝ ι → κ × ι → ℝ}
@@ -82,9 +85,9 @@ variable [IsFiniteMeasureOnCompacts μ]
   {A : EuclideanSpace ℝ ι → (κ × ι → ℝ) →L[ℝ] (κ × ι → ℝ) →L[ℝ] ℝ}
 
 /-- Let the measure be finite on compact sets and positive on nonempty open sets.
-If a field of bilinear forms is continuous on an open set `Ω` and has nonnegative integral
-on gradients of smooth, compactly supported test maps in `Ω`, it is nonnegative on
-rank-one matrices at every point of `Ω`. -/
+If a field of bilinear forms is continuous on an open set {lean}`Ω` and has nonnegative integral
+on gradients of smooth, compactly supported test maps in {lean}`Ω`, it is nonnegative on
+rank-one matrices at every point of {lean}`Ω`. -/
 theorem _root_.IsOpen.legendreHadamard_of_integral_nonneg [μ.IsOpenPosMeasure] (hΩ : IsOpen Ω)
     (hA : ContinuousOn A Ω)
     (h : ∀ φ : EuclideanSpace ℝ ι → κ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →
@@ -141,11 +144,12 @@ theorem _root_.IsOpen.legendreHadamard_of_integral_nonneg [μ.IsOpenPosMeasure] 
   exact hn.not_ge (nonneg_of_forall_quadratic_nonneg
     (a := ∫ y, W y ∂μ) (b := 0) (c := ∫ y, Q φ y ∂μ) fun t ↦ by linear_combination hpoly t)
 
-/-- **Hadamard's necessary condition.** Let the measure be finite on compact sets and
-positive on nonempty open sets. If a `C¹` map `u` on an open set `Ω` minimizes the integral of
-a `C²` function `F` of its gradient against smooth compactly supported variations in `Ω`,
-then for every `x ∈ Ω` the Hessian of `F` at `∇u(x)` is nonnegative on all rank-one
-directions. It suffices to compare energies on the topological support of each variation. -/
+/-- *Hadamard's necessary condition.* Let the measure be finite on compact sets and positive on
+nonempty open sets. If a $`C^1` map {lean}`u` on an open set {lean}`Ω` minimizes the integral of a
+$`C^2` function {lean}`F` of its gradient against smooth compactly supported variations in
+{lean}`Ω`, then for every $`x \in \Omega` the Hessian of {lean}`F` at $`\nabla u(x)` is nonnegative
+on all rank-one directions. It suffices to compare energies on the topological support of each
+variation. -/
 theorem _root_.IsOpen.hadamard_legendreHadamard [μ.IsOpenPosMeasure] (hΩ : IsOpen Ω)
     {F : (κ × ι → ℝ) → ℝ} (hF : ContDiff ℝ 2 F) (hu : ContDiffOn ℝ 1 u Ω)
     (hmin : ∀ φ : EuclideanSpace ℝ ι → κ → ℝ, ContDiff ℝ ∞ φ → HasCompactSupport φ →

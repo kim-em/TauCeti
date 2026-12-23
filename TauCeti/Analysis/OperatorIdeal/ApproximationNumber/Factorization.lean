@@ -11,35 +11,40 @@ import Mathlib.Analysis.InnerProductSpace.Completion
 import TauCeti.Analysis.InnerProductSpace.Gram.Factor
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Completion
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.MinMax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar factorization of operators through Euclidean space
 
-For every bounded operator `T : H₁ →L[𝕜] H₂` between seminormed inner product spaces over `ℝ` or
-`ℂ` and every scalar `0 ≤ c < aₙ(T)` strictly below the `n`-th approximation number, the scalar
-multiple `c • id` on `EuclideanSpace 𝕜 (Fin (n + 1))` factors through `T` via contractions:
-`B ∘L T ∘L A = c • id` with `‖A‖ ≤ 1` and `‖B‖ ≤ 1`. Neither `H₁` nor `H₂` needs to be complete
-or separated.
+For every bounded operator $`T`, a continuous $`\Bbbk`-linear map from $`H_1` to $`H_2`, between
+seminormed inner product spaces over $`\mathbb{R}` or $`\mathbb{C}` and every scalar
+$`0 \le c < a_n(T)` strictly below the $`n`-th approximation number, the scalar multiple
+$`c \cdot id` on {forward_lean}`EuclideanSpace 𝕜 (Fin (n + 1))` factors through $`T` via
+contractions: $`B \circ T \circ A = c \cdot \operatorname{id}` with $`\|A\| \le 1` and
+$`\|B\| \le 1`. Neither $`H_1` nor $`H_2` needs to be complete or separated.
 
 This factorization isolates the geometric content of approximation numbers on inner product spaces
 independently of abstract s-number axioms. In particular, it drives the uniqueness theorem showing
 that every s-number sequence coincides with the approximation numbers on inner product spaces
-(`TauCeti.SNumbers.IsSNumberSequence.eq_singularValue`), as well as lower bounds comparing
-approximation numbers with other ideal norms and s-number families.
+({name (scope := "TauCeti.Analysis.Normed.Operator.SNumbers.Uniqueness")}`TauCeti.SNumbers.IsSNumberSequence.eq_singularValue`),
+as well as lower bounds comparing approximation numbers with other ideal norms and s-number
+families.
 
 ## Main declarations
 
-* `ContinuousLinearMap.exists_comp_comp_eq_smul_id`: for `0 ≤ c < aₙ(T)` between seminormed inner
-  product spaces, `B ∘L T ∘L A = c • id` on `EuclideanSpace 𝕜 (Fin (n + 1))` with `‖A‖ ≤ 1` and
-  `‖B‖ ≤ 1`.
+* {forward}`ContinuousLinearMap.exists_comp_comp_eq_smul_id`: for $`0 \le c < a_n(T)` between
+  seminormed inner product spaces, $`B \circ T \circ A = c \cdot \operatorname{id}` on
+  {forward_lean}`EuclideanSpace 𝕜 (Fin (n + 1))` with $`\|A\| \le 1` and $`\|B\| \le 1`.
 
 ## References
 
-* A. Pietsch, *s-Numbers of operators in Banach spaces*, Studia Math. 51 (1974), Theorem 8.2.
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge Studies in Advanced Mathematics 13,
+* A. Pietsch, _s-Numbers of operators in Banach spaces_, Studia Math. 51 (1974), Theorem 8.2.
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge Studies in Advanced Mathematics 13,
   Cambridge University Press (1987), Theorem 2.11.9.
-* M. Ullrich, Lean-SNumbers (Apache-2.0), <https://github.com/mario-ullrich/Lean-SNumbers>,
-  `SNumbers/Uniqueness.lean`: an earlier Lean formalization of the scalar-factorization step on
+* M. Ullrich, Lean-SNumbers (Apache-2.0), {url}`https://github.com/mario-ullrich/Lean-SNumbers`,
+  file SNumbers/Uniqueness.lean: an earlier Lean formalization of the scalar-factorization step on
   Hilbert spaces.
 -/
 
@@ -49,11 +54,13 @@ open UniformSpace
 
 namespace ContinuousLinearMap
 
-/-- **Scalar factorization through Euclidean space.** For every bounded linear map
-`T : H₁ →L[𝕜] H₂` between seminormed inner product spaces over `ℝ` or `ℂ` and every
-`0 ≤ c < aₙ(T)` there exist contractions `A : EuclideanSpace 𝕜 (Fin (n + 1)) →L[𝕜] H₁` and
-`B : H₂ →L[𝕜] EuclideanSpace 𝕜 (Fin (n + 1))` such that `B ∘L T ∘L A = c • id`. Neither `H₁` nor
-`H₂` needs to be complete or separated. -/
+/-- *Scalar factorization through Euclidean space.* For every bounded linear map
+{lean}`T : H₁ →L[𝕜] H₂` between seminormed inner product spaces over $`\mathbb{R}` or $`\mathbb{C}`
+and every $`0 \le c < a_n(T)` there exist contractions $`A` of type
+{lean}`EuclideanSpace 𝕜 (Fin (n + 1)) →L[𝕜] H₁` and $`B` of type
+{lean}`H₂ →L[𝕜] EuclideanSpace 𝕜 (Fin (n + 1))` such that
+$`B \circ T \circ A = c \cdot \operatorname{id}`. Neither {lean}`H₁` nor {lean}`H₂` needs to be
+complete or separated. -/
 theorem exists_comp_comp_eq_smul_id {𝕜 H₁ H₂ : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup H₁] [InnerProductSpace 𝕜 H₁]
     [SeminormedAddCommGroup H₂] [InnerProductSpace 𝕜 H₂]

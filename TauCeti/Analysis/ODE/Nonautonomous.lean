@@ -20,26 +20,30 @@ set_option doc.verso true
 # Global solutions of nonautonomous globally Lipschitz ODEs
 
 Let $`E` be a real Banach space and $`v : \mathbb{R} \to E \to E` be a time-dependent vector field
-that is continuous in time at each fixed state (`∀ x, Continuous (v · x)`) and Lipschitz in the
-spatial variable uniformly in time (`∀ t, LipschitzWith K (v t)`). Joint continuity on
+that is continuous in time at each fixed state
+($`\forall x, \operatorname{Continuous}(v(\cdot, x))`) and Lipschitz in the spatial variable
+uniformly in time ($`\forall t, \operatorname{LipschitzWith}(K, v(t))`). Joint continuity on
 $`\mathbb{R} \times E` follows automatically from
-{name}`continuous_prod_of_continuous_lipschitzWith'`. Unlike `TauCeti.timeDependentFlow`, no
-Lipschitz regularity in the time variable is assumed, so $`v` may be driven by a merely continuous
-path $`w : \mathbb{R} \to E` (such as a Brownian trajectory in an additive-noise integral equation
-`X t = x + w t + ∫_0^t F (X s) ds`, reduced by $`Z = X - w` to `Z' t = F (Z t + w t)`).
+{name}`continuous_prod_of_continuous_lipschitzWith'`. Unlike
+{name (scope := "TauCeti.Dynamics.Flow.TimeDependent")}`TauCeti.timeDependentFlow`, no Lipschitz
+regularity in the time variable is assumed, so $`v` may be driven by a merely continuous path
+$`w : \mathbb{R} \to E` (such as a Brownian trajectory in an additive-noise integral equation
+$`X(t) = x + w(t) + \int_0^t F(X(s))\,ds`, reduced by $`Z = X - w` to $`Z'(t) = F(Z(t) + w(t))`).
 
-This file constructs the unique global solution `ODE.nonautonomousSolution v hvc hv t₀ x : ℝ → E`
-with prescribed value $`x` at initial time $`t_0`. When $`t \mapsto v t x` is bounded on the whole
-line, the weighted Picard operator on `ℝ →ᵇ E` with weight `cosh (2 k t)` is a global contraction
-with factor $`1 / 2`. For general continuous time dependence, clamping time to $`[-R, R]` via
+This file constructs the unique global solution {forward}`ODE.nonautonomousSolution`, which,
+applied to $`v`, its continuity and Lipschitz hypotheses, $`t_0` and $`x`, is a curve
+$`\mathbb{R} \to E` with prescribed value $`x` at initial time $`t_0`. When $`t \mapsto v t x` is
+bounded on the whole line, the weighted Picard operator on the space of bounded continuous
+functions $`\mathbb{R} \to E` with weight $`\cosh(2 k t)` is a global contraction with factor
+$`1 / 2`. For general continuous time dependence, clamping time to $`[-R, R]` via
 {name}`Set.projIcc` produces a bounded-in-time field whose global solutions agree on
-$`(-\min R_1 R_2, \min R_1 R_2)` by {name}`ODE_solution_unique_of_mem_Ioo`, and evaluating at radius
-$`|t| + 1` yields a global solution on $`\mathbb{R}`.
+$`(-\min R_1 R_2, \min R_1 R_2)` by {name}`ODE_solution_unique_of_mem_Ioo`, and evaluating at
+radius $`|t| + 1` yields a global solution on $`\mathbb{R}`.
 
 ## Main declarations
 
-* {forward}`ODE.nonautonomousSolution`: the unique solution on $`\mathbb{R}` of `γ' t = v t (γ t)`
-  with $`\gamma t_0 = x`.
+* {forward}`ODE.nonautonomousSolution`: the unique solution on $`\mathbb{R}` of
+  $`\gamma'(t) = v(t, \gamma(t))` with $`\gamma t_0 = x`.
 * {forward}`ODE.hasDerivAt_nonautonomousSolution` and {forward}`ODE.nonautonomousSolution_self`: it
   solves the initial value problem.
 * {forward}`ODE.nonautonomousSolution_eq_integral`: the integral equation from $`t_0` to $`t`.
@@ -70,7 +74,7 @@ section BoundedTime
 
 variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- Curve carried by a bounded continuous profile {lean}`u` with weight `cosh (2 k t)`. -/
+/-- Curve carried by a bounded continuous profile {lean}`u` with weight $`\cosh(2 k t)`. -/
 private noncomputable def nonautCurve (k : ℝ) (x : E) (u : ℝ →ᵇ E) (t : ℝ) : E :=
   x + Real.cosh (2 * k * t) • u t
 
@@ -291,7 +295,7 @@ variable (v : ℝ → E → E) (hvc : ∀ x, Continuous fun t ↦ v t x) {K : �
 $`v : \mathbb{R} \to E \to E` that is continuous in time at each fixed state and {lean}`K`-Lipschitz
 in {lean}`E` uniformly in time, {lean}`ODE.nonautonomousSolution v hvc hv t₀ x` is the unique curve
 $`\gamma : \mathbb{R} \to E` on the whole real line satisfying $`\gamma t_0 = x` and
-`γ' t = v t (γ t)` for every $`t : \mathbb{R}`. -/
+$`\gamma'(t) = v(t, \gamma(t))` for every $`t : \mathbb{R}`. -/
 noncomputable def nonautonomousSolution (t₀ : ℝ) (x : E) (t : ℝ) : E :=
   nonautonomousZero (v := fun s y ↦ v (t₀ + s) y)
     (fun y ↦ (hvc y).comp (continuous_const.add continuous_id))
@@ -326,7 +330,7 @@ theorem continuous_nonautonomousSolution_apply (t₀ : ℝ) (x : E) :
     (hasDerivAt_nonautonomousSolution v hvc hv t₀ x t).differentiableAt
 
 /-- *The integral equation* of the nonautonomous global solution:
-`γ t = x + ∫ s in t₀..t, v s (γ s)`. -/
+$`\gamma(t) = x + \int_{t_0}^{t} v(s, \gamma(s))\,ds`. -/
 theorem nonautonomousSolution_eq_integral (t₀ : ℝ) (x : E) (t : ℝ) :
     nonautonomousSolution v hvc hv t₀ x t =
       x + ∫ s in t₀..t, v s (nonautonomousSolution v hvc hv t₀ x s) := by
@@ -338,8 +342,8 @@ theorem nonautonomousSolution_eq_integral (t₀ : ℝ) (x : E) (t : ℝ) :
     nonautonomousSolution_self]
   abel
 
-/-- *Interval uniqueness.* Any curve solving `γ' s = v s (γ s)` within an order-connected set
-$`I \subseteq \mathbb{R}` containing {lean}`t₀` agrees on {lean}`I` with
+/-- *Interval uniqueness.* Any curve solving $`\gamma'(s) = v(s, \gamma(s))` within an
+order-connected set $`I \subseteq \mathbb{R}` containing {lean}`t₀` agrees on {lean}`I` with
 {name}`ODE.nonautonomousSolution` through {lean}`γ t₀`. -/
 theorem eqOn_nonautonomousSolution_of_hasDerivWithinAt {I : Set ℝ} (hI : I.OrdConnected)
     {t₀ : ℝ} (ht₀ : t₀ ∈ I) {γ : ℝ → E}
@@ -350,8 +354,8 @@ theorem eqOn_nonautonomousSolution_of_hasDerivWithinAt {I : Set ℝ} (hI : I.Ord
     ht₀ (nonautonomousSolution_self v hvc hv t₀ (γ t₀)).symm hγ
     fun s _ ↦ (hasDerivAt_nonautonomousSolution v hvc hv t₀ (γ t₀) s).hasDerivWithinAt
 
-/-- *Global uniqueness.* Every curve solving `γ' t = v t (γ t)` on $`\mathbb{R}` coincides with
-{name}`ODE.nonautonomousSolution` through its value at any chosen time {lean}`t₀`. -/
+/-- *Global uniqueness.* Every curve solving $`\gamma'(t) = v(t, \gamma(t))` on $`\mathbb{R}`
+coincides with {name}`ODE.nonautonomousSolution` through its value at any chosen time {lean}`t₀`. -/
 theorem eq_nonautonomousSolution {γ : ℝ → E} (hγ : ∀ t, HasDerivAt γ (v t (γ t)) t) (t₀ : ℝ) :
     γ = nonautonomousSolution v hvc hv t₀ (γ t₀) :=
   funext fun t ↦ eqOn_nonautonomousSolution_of_hasDerivWithinAt v hvc hv ordConnected_univ
@@ -405,8 +409,9 @@ theorem continuous_nonautonomousSolution :
   rw [← nonautonomousSolution_trans v hvc hv t₀ p.1 p.2.2 x]
   exact dist_nonautonomousSolution_le v hvc hv p.1 _ p.2.1 p.2.2
 
-/-- *Time reversal.* Reflecting time around $`0` turns the solution of `γ' t = v t (γ t)` into the
-solution of the time-reversed negated field $`(u, z) \mapsto -v (-u) z` started at time $`-t_0`. -/
+/-- *Time reversal.* Reflecting time around $`0` turns the solution of
+$`\gamma'(t) = v(t, \gamma(t))` into the solution of the time-reversed negated field
+$`(u, z) \mapsto -v (-u) z` started at time $`-t_0`. -/
 theorem nonautonomousSolution_neg (t₀ : ℝ) (x : E) (t : ℝ) :
     nonautonomousSolution v hvc hv t₀ x (-t) =
       nonautonomousSolution (fun u z ↦ -v (-u) z) (fun z ↦ ((hvc z).comp continuous_neg).neg)

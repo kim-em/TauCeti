@@ -7,24 +7,30 @@ module
 
 public import TauCeti.Analysis.PDE.EnergyForm.Sobolev
 public import TauCeti.Analysis.Sobolev.W1p.CompactSupport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The equation of a cutoff of a weak solution
 
-Let `a` be measurable and uniformly elliptic on an open set `Ω`, and let `w ∈ H¹(Ω)` solve
-`-∂ᵢ(aⁱʲ ∂ⱼw) = 0` weakly against `H¹₀(Ω)`. For a smooth `η` with `η` and `∇η` bounded on `Ω`, the
-product `η w` solves
+Let $`a` be measurable and uniformly elliptic on an open set $`\Omega`, and let $`w \in H^1(\Omega)`
+solve $`-\partial_i(a^{ij} \partial_j w) = 0` weakly against $`H^1_0(\Omega)`. For a smooth $`\eta`
+with $`\eta` and $`\nabla\eta` bounded on $`\Omega`, the product $`\eta w` solves
 
-`-∂ᵢ(aⁱʲ ∂ⱼ(η w)) = f - ∂ᵢGⁱ` against `H¹₀(Ω)`, with `f = -⟪∇η, a ∇w⟫` and `G = w a ∇η`.
+$`-\partial_i(a^{ij} \partial_j(\eta w)) = f - \partial_i G^i` against $`H^1_0(\Omega)`, with
+$`f = -\langle \nabla\eta, a \nabla w \rangle` and $`G = w a \nabla\eta`.
 
-No regularity of `a` beyond measurability is needed, and `η` need not be compactly supported in
-`Ω`.
+No regularity of $`a` beyond measurability is needed, and $`\eta` need not be compactly supported in
+$`\Omega`.
 
 ## Main declarations
 
-* `TauCeti.PDE.energyFormH1_contDiffSMul_eq_setIntegral`: the equation of `η w`, as one integral.
-* `TauCeti.PDE.aestronglyMeasurable_cutoffData`: the data `f` and `G` are measurable.
-* `TauCeti.PDE.energyFormH1_contDiffSMul_eq_add`: the equation of `η w` in the form `f - div G`.
+* {forward}`TauCeti.PDE.energyFormH1_contDiffSMul_eq_setIntegral`: the equation of $`\eta w`, as one
+  integral.
+* {forward}`TauCeti.PDE.aestronglyMeasurable_cutoffData`: the data $`f` and $`G` are measurable.
+* {forward}`TauCeti.PDE.energyFormH1_contDiffSMul_eq_add`: the equation of $`\eta w` in the form
+  $`f - \operatorname{div}(G)`.
 -/
 
 public section
@@ -41,9 +47,11 @@ namespace PDE
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure]
 
-/-- **A cutoff of a weak solution.** If `w ∈ H¹(Ω)` solves `-∂ᵢ(aⁱʲ ∂ⱼw) = 0` weakly and `η` is
-smooth with `η` and `∇η` bounded on `Ω`, then `η w` solves
-`-∂ᵢ(aⁱʲ ∂ⱼ(η w)) = -⟪∇η, a ∇w⟫ - ∂ᵢ(w aⁱʲ ∂ⱼη)` against `H¹₀(Ω)`. -/
+/-- *A cutoff of a weak solution.* If $`w \in H^1(\Omega)` solves
+$`-\partial_i(a^{ij} \partial_j w) = 0` weakly and {lean}`η` is smooth with {lean}`η` and
+$`\nabla\eta` bounded on $`\Omega`, then $`\eta w` solves
+$`-\partial_i(a^{ij} \partial_j(\eta w)) = -\langle \nabla\eta, a \nabla w \rangle - \partial_i(w a^{ij} \partial_j \eta)`
+against $`H^1_0(\Omega)`. -/
 theorem energyFormH1_contDiffSMul_eq_setIntegral {Omega : Opens (EuclideanSpace ℝ ι)}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -73,9 +81,10 @@ theorem energyFormH1_contDiffSMul_eq_setIntegral {Omega : Opens (EuclideanSpace 
   ring
 
 omit [DecidableEq ι] in
-/-- The data `f = -⟪∇η, a ∇w⟫` and `G = w a ∇η` of the equation of a cutoff `η w` of a weak
-solution (`TauCeti.PDE.energyFormH1_contDiffSMul_eq_add`) are measurable. The field `G` is written
-as the vector representing the functional `ξ ↦ w ⟪∇η, aᵀ ξ⟫`. -/
+/-- The data $`f = -\langle \nabla\eta, a \nabla w \rangle` and $`G = w a \nabla\eta` of the
+equation of a cutoff $`\eta w` of a weak solution
+({forward}`TauCeti.PDE.energyFormH1_contDiffSMul_eq_add`) are measurable. The field $`G` is written
+as the vector representing the functional $`\xi \mapsto w \langle \nabla\eta, a^T \xi \rangle`. -/
 theorem aestronglyMeasurable_cutoffData {Omega : Opens (EuclideanSpace ℝ ι)}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} (ha : AEStronglyMeasurable a (mu.restrict Omega))
     (w : W1p mu Omega 2) {η : EuclideanSpace ℝ ι → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) :
@@ -96,9 +105,10 @@ theorem aestronglyMeasurable_cutoffData {Omega : Opens (EuclideanSpace ℝ ι)}
     (InnerProductSpace.toDual ℝ _).symm.continuous.comp_aestronglyMeasurable
       ((Lp.aestronglyMeasurable (W1p.value w)).smul hflux)⟩
 
-/-- **A cutoff of a weak solution, as `f - div G`.** In the setting of
-`TauCeti.PDE.energyFormH1_contDiffSMul_eq_setIntegral`, `η w` solves
-`-∂ᵢ(aⁱʲ ∂ⱼ(η w)) = f - div G` against `H¹₀(Ω)` with `f = -⟪∇η, a ∇w⟫` and `G = w a ∇η`. -/
+/-- *A cutoff of a weak solution, as $`f - \operatorname{div}(G)`.* In the setting of
+{name}`TauCeti.PDE.energyFormH1_contDiffSMul_eq_setIntegral`, $`\eta w` solves
+$`-\partial_i(a^{ij} \partial_j(\eta w)) = f - \operatorname{div}(G)` against $`H^1_0(\Omega)` with
+$`f = -\langle \nabla\eta, a \nabla w \rangle` and $`G = w a \nabla\eta`. -/
 theorem energyFormH1_contDiffSMul_eq_add {Omega : Opens (EuclideanSpace ℝ ι)}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)

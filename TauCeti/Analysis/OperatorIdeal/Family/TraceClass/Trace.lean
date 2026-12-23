@@ -9,68 +9,81 @@ public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Schmidt
 public import TauCeti.Analysis.OperatorIdeal.Family.TraceClass
 import Mathlib.Analysis.InnerProductSpace.Trace
 import TauCeti.Analysis.InnerProductSpace.Parseval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace of a trace-class operator
 
-Let `E` be a Hilbert space over `𝕜 = ℝ` or `ℂ`. An operator `T : E →L[𝕜] E` is trace class when
-its approximation numbers `aₙ(T)` are summable. Its **trace** is the sum of its diagonal entries
-along a Hilbert basis `(bᵢ)` of `E`,
+Let $`E` be a Hilbert space over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`. An operator $`T`, a
+continuous $`\mathbb{k}`-linear map from $`E` to $`E`, is trace class when its approximation numbers
+$`a_n(T)` are summable. Its *trace* is the sum of its diagonal entries along a Hilbert basis
+$`(b_i)` of $`E`,
 
-`Tr T = ∑ᵢ ⟪bᵢ, T bᵢ⟫`,
+$`\operatorname{Tr} T = \sum_i \langle b_i, T b_i \rangle`,
 
 and this file proves that the sum converges and does not depend on the basis. The trace is the
 functional from which the conditional trace and the Chern characters of finitely summable
 Fredholm modules are built, and it pairs the trace class with the bounded operators.
 
-The trace is linear on the trace class and bounded by the trace norm, `|Tr T| ≤ ∑ₙ aₙ(T)`, so it
-is a continuous linear functional of norm at most one on the normed trace-class carrier. It is
-tracial against bounded operators, `Tr (A T) = Tr (T A)`, it conjugates under the adjoint,
-`Tr T† = conj (Tr T)`, and on a finite-dimensional space it is the trace of the underlying linear
-map.
+The trace is linear on the trace class and bounded by the trace norm,
+$`|\operatorname{Tr} T| \le \sum_n a_n(T)`, so it is a continuous linear functional of norm at most
+one on the normed trace-class carrier. It is tracial against bounded operators,
+$`\operatorname{Tr}(A(T)) = \operatorname{Tr}(T(A))`, it conjugates under the adjoint,
+$`\operatorname{Tr} T^\dagger = \operatorname{conj}(\operatorname{Tr} T)`, and on a
+finite-dimensional space it is the trace of the underlying linear map.
 
 ## Main definitions
 
-* `ContinuousLinearMap.trace`: the trace of a trace-class operator, with the junk value `0`
-  outside the trace class.
-* `TauCeti.traceClassTraceCLM`: the trace as a continuous linear functional on the normed
+* {forward}`ContinuousLinearMap.trace`: the trace of a trace-class operator, with the junk value
+  $`0` outside the trace class.
+* {forward}`TauCeti.traceClassTraceCLM`: the trace as a continuous linear functional on the normed
   trace-class carrier.
 
 ## Main results
 
-* `HilbertBasis.hasSum_inner_apply_of_hasSum_rankOne`: if `T = ∑ₖ ⟪uₖ, ·⟫ vₖ` with
-  `∑ₖ ‖uₖ‖ ‖vₖ‖ < ∞`, the diagonal entries of `T` along any Hilbert basis sum to `∑ₖ ⟪uₖ, vₖ⟫`.
-* `ContinuousLinearMap.exists_hasSum_rankOne_of_mem_traceClass`: every trace-class operator is
-  such a series, with `∑ₖ ‖uₖ‖ ‖vₖ‖ ≤ ∑ₙ aₙ(T)`.
-* `ContinuousLinearMap.hasSum_inner_apply_trace`: `Tr T = ∑ᵢ ⟪bᵢ, T bᵢ⟫` along every Hilbert
-  basis.
-* `ContinuousLinearMap.trace_eq_tsum_of_hasSum_rankOne`: `Tr T = ∑ₖ ⟪uₖ, vₖ⟫` for every such
-  series, and `ContinuousLinearMap.trace_rankOne`: `Tr (⟪y, ·⟫ x) = ⟪y, x⟫`.
-* `ContinuousLinearMap.enorm_trace_le`: `|Tr T| ≤ ∑ₙ aₙ(T)`.
-* `ContinuousLinearMap.trace_comp_comm`: `Tr (A T) = Tr (T A)` for bounded `A`.
-* `ContinuousLinearMap.trace_adjoint_eq_conj_trace`: `Tr T† = conj (Tr T)` (the name
-  `ContinuousLinearMap.trace_adjoint` is the finite-dimensional `LinearMap.trace` statement).
-* `ContinuousLinearMap.trace_eq_linearMap_trace`: in finite dimension, the trace is
-  `LinearMap.trace`.
+* {forward}`HilbertBasis.hasSum_inner_apply_of_hasSum_rankOne`: if
+  $`T = \sum_k \langle u_k, \cdot \rangle v_k` with $`\sum_k \|u_k\| \|v_k\| < \infty`, the diagonal
+  entries of $`T` along any Hilbert basis sum to $`\sum_k \langle u_k, v_k \rangle`.
+* {forward}`ContinuousLinearMap.exists_hasSum_rankOne_of_mem_traceClass`: every trace-class operator
+  is such a series, with $`\sum_k \|u_k\| \|v_k\| \le \sum_n a_n(T)`.
+* {forward}`ContinuousLinearMap.hasSum_inner_apply_trace`:
+  $`\operatorname{Tr} T = \sum_i \langle b_i, T b_i \rangle` along every Hilbert basis.
+* {forward}`ContinuousLinearMap.trace_eq_tsum_of_hasSum_rankOne`:
+  $`\operatorname{Tr} T = \sum_k \langle u_k, v_k \rangle` for every such series, and
+  {forward}`ContinuousLinearMap.trace_rankOne`:
+  $`\operatorname{Tr}(\langle y, \cdot \rangle x) = \langle y, x \rangle`.
+* {forward}`ContinuousLinearMap.enorm_trace_le`: $`|\operatorname{Tr} T| \le \sum_n a_n(T)`.
+* {forward}`ContinuousLinearMap.trace_comp_comm`:
+  $`\operatorname{Tr}(A(T)) = \operatorname{Tr}(T(A))` for bounded $`A`.
+* {forward}`ContinuousLinearMap.trace_adjoint_eq_conj_trace`:
+  $`\operatorname{Tr} T^\dagger = \operatorname{conj}(\operatorname{Tr} T)` (the name
+  {name (scope := "TauCeti.Analysis.InnerProductSpace.Trace.Free")}`ContinuousLinearMap.trace_adjoint`
+  is the finite-dimensional {name}`LinearMap.trace` statement).
+* {forward}`ContinuousLinearMap.trace_eq_linearMap_trace`: in finite dimension, the trace is
+  {name}`LinearMap.trace`.
 
 ## Implementation notes
 
-The singular value decomposition `T = ∑ₖ σₖ ⟪eₖ, ·⟫ fₖ` of a compact operator
-(`IsCompactOperator.exists_orthonormal_hasSum_rankOne`) writes a trace-class operator as a series
-of rank-one operators whose norms sum to at most `∑ₙ aₙ(T)`. Along any Hilbert basis the double
-series `∑ₖ ∑ᵢ ⟪uₖ, bᵢ⟫ ⟪bᵢ, vₖ⟫` then converges absolutely, so its two iterated sums agree: summing
-over `i` first gives `∑ₖ ⟪uₖ, vₖ⟫` by Parseval's identity, and summing over `k` first gives the
-diagonal sum. Both the independence of the basis and the trace property come from this, since
-`A T` and `T A` are the series `∑ₖ ⟪uₖ, ·⟫ A vₖ` and `∑ₖ ⟪A† uₖ, ·⟫ vₖ`.
+The singular value decomposition $`T = \sum_k \sigma_k \langle e_k, \cdot \rangle f_k` of a compact
+operator ({name}`IsCompactOperator.exists_orthonormal_hasSum_rankOne`) writes a trace-class operator
+as a series of rank-one operators whose norms sum to at most $`\sum_n a_n(T)`. Along any Hilbert
+basis the double series $`\sum_k \sum_i \langle u_k, b_i \rangle \langle b_i, v_k \rangle` then
+converges absolutely, so its two iterated sums agree: summing over $`i` first gives
+$`\sum_k \langle u_k, v_k \rangle` by Parseval's identity, and summing over $`k` first gives the
+diagonal sum. Both the independence of the basis and the trace property come from this, since $`A T`
+and $`T A` are the series $`\sum_k \langle u_k, \cdot \rangle A v_k` and
+$`\sum_k \langle A^\dagger u_k, \cdot \rangle v_k`.
 
-The definition sums along a Hilbert basis chosen once and for all, and is `0` outside the trace
+The definition sums along a Hilbert basis chosen once and for all, and is $`0` outside the trace
 class so that it does not depend on that choice.
 
 ## References
 
-* M. Reed, B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, revised
+* M. Reed, B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, revised
   edition, Academic Press, 1980, §VI.6.
-* B. Simon, *Trace Ideals and Their Applications*, second edition, AMS, 2005, Chapter 3.
+* B. Simon, _Trace Ideals and Their Applications_, second edition, AMS, 2005, Chapter 3.
 -/
 
 public section
@@ -89,9 +102,10 @@ namespace HilbertBasis
 
 variable {ι κ : Type*} (b : HilbertBasis ι 𝕜 E) {T : E →L[𝕜] E} {u v : κ → E}
 
-/-- **Diagonal sums of a nuclear series.** If `T = ∑ₖ ⟪uₖ, ·⟫ vₖ` in operator norm with
-`∑ₖ ‖uₖ‖ ‖vₖ‖ < ∞`, then the diagonal entries `⟪bᵢ, T bᵢ⟫` of `T` along any Hilbert basis sum to
-`∑ₖ ⟪uₖ, vₖ⟫`. -/
+/-- *Diagonal sums of a nuclear series.* If $`T = \sum_k \langle u_k, \cdot \rangle v_k` in operator
+norm with $`\sum_k \|u_k\| \|v_k\| < \infty`, then the diagonal entries
+$`\langle b_i, T b_i \rangle` of {lean}`T` along any Hilbert basis sum to
+$`\sum_k \langle u_k, v_k \rangle`. -/
 theorem hasSum_inner_apply_of_hasSum_rankOne (huv : Summable fun k ↦ ‖u k‖ * ‖v k‖)
     (hT : HasSum (fun k ↦ rankOne 𝕜 (v k) (u k)) T) :
     HasSum (fun i ↦ ⟪b i, T (b i)⟫_𝕜) (∑' k, ⟪u k, v k⟫_𝕜) := by
@@ -119,8 +133,9 @@ variable [CompleteSpace E] [CompleteSpace F] {T : E →L[𝕜] E}
 
 /-! ### Trace-class operators as nuclear series -/
 
-/-- **Trace-class operators are nuclear series.** A trace-class operator is an operator-norm sum
-`T = ∑ₖ ⟪uₖ, ·⟫ vₖ` of rank-one operators with `∑ₖ ‖uₖ‖ ‖vₖ‖ ≤ ∑ₙ aₙ(T)`. -/
+/-- *Trace-class operators are nuclear series.* A trace-class operator is an operator-norm sum
+$`T = \sum_k \langle u_k, \cdot \rangle v_k` of rank-one operators with
+$`\sum_k \|u_k\| \|v_k\| \le \sum_n a_n(T)`. -/
 theorem exists_hasSum_rankOne_of_mem_traceClass {T : E →L[𝕜] F}
     (hT : T ∈ ((traceClass 𝕜).operatorGauge E F).finiteSubmodule) :
     ∃ (κ : Type u) (u : κ → E) (v : κ → F), Summable (fun k ↦ ‖u k‖ * ‖v k‖) ∧
@@ -143,8 +158,9 @@ theorem exists_hasSum_rankOne_of_mem_traceClass {T : E →L[𝕜] F}
   · simpa only [hnorm] using Real.tsum_le_of_sum_le (fun k ↦ (hσ0 k).le) hle
   · simpa using hTσ
 
-/-- **Nuclear series are trace class.** An operator-norm sum `T = ∑ₖ ⟪uₖ, ·⟫ vₖ` of rank-one
-operators with `∑ₖ ‖uₖ‖ ‖vₖ‖ < ∞` is a trace-class operator. -/
+/-- *Nuclear series are trace class.* An operator-norm sum
+$`T = \sum_k \langle u_k, \cdot \rangle v_k` of rank-one operators with
+$`\sum_k \|u_k\| \|v_k\| < \infty` is a trace-class operator. -/
 theorem mem_traceClass_of_hasSum_rankOne {κ : Type*} {u : κ → E} {v : κ → F} {T : E →L[𝕜] F}
     (huv : Summable fun k ↦ ‖u k‖ * ‖v k‖) (hT : HasSum (fun k ↦ rankOne 𝕜 (v k) (u k)) T) :
     T ∈ ((traceClass 𝕜).operatorGauge E F).finiteSubmodule := by
@@ -157,10 +173,10 @@ theorem mem_traceClass_of_hasSum_rankOne {κ : Type*} {u : κ → E} {v : κ →
 /-! ### The trace -/
 
 open scoped Classical in
-/-- The **trace** `Tr T = ∑ᵢ ⟪bᵢ, T bᵢ⟫` of a trace-class operator `T` on a Hilbert space, summed
-along a Hilbert basis `(bᵢ)`. The sum converges and does not depend on the basis
-(`ContinuousLinearMap.hasSum_inner_apply_trace`). Outside the trace class the trace takes the junk
-value `0`. -/
+/-- The *trace* $`\operatorname{Tr} T = \sum_i \langle b_i, T b_i \rangle` of a trace-class operator
+{lean}`T` on a Hilbert space, summed along a Hilbert basis $`(b_i)`. The sum converges and does not
+depend on the basis ({forward}`ContinuousLinearMap.hasSum_inner_apply_trace`). Outside the trace
+class the trace takes the junk value $`0`. -/
 noncomputable def trace (T : E →L[𝕜] E) : 𝕜 :=
   if T ∈ ((traceClass 𝕜).operatorGauge E E).finiteSubmodule then
     ∑' x : (exists_hilbertBasis 𝕜 E).choose, ⟪(x : E), T x⟫_𝕜
@@ -172,8 +188,8 @@ theorem trace_of_notMem (hT : T ∉ ((traceClass 𝕜).operatorGauge E E).finite
     T.trace = 0 :=
   ite_eq_right hT
 
-/-- **The trace as a diagonal sum.** For a trace-class operator `T` and any Hilbert basis `(bᵢ)`,
-the diagonal entries `⟪bᵢ, T bᵢ⟫` sum to `Tr T`. -/
+/-- *The trace as a diagonal sum.* For a trace-class operator {lean}`T` and any Hilbert basis
+$`(b_i)`, the diagonal entries $`\langle b_i, T b_i \rangle` sum to $`\operatorname{Tr} T`. -/
 theorem hasSum_inner_apply_trace {ι : Type*} (b : HilbertBasis ι 𝕜 E)
     (hT : T ∈ ((traceClass 𝕜).operatorGauge E E).finiteSubmodule) :
     HasSum (fun i ↦ ⟪b i, T (b i)⟫_𝕜) T.trace := by
@@ -184,14 +200,16 @@ theorem hasSum_inner_apply_trace {ι : Type*} (b : HilbertBasis ι 𝕜 E)
   rw [trace, ite_eq_left hT, h₀.tsum_eq]
   exact b.hasSum_inner_apply_of_hasSum_rankOne huv hTuv
 
-/-- **The trace as a diagonal sum.** `Tr T = ∑ᵢ ⟪bᵢ, T bᵢ⟫` along any Hilbert basis. -/
+/-- *The trace as a diagonal sum.* $`\operatorname{Tr} T = \sum_i \langle b_i, T b_i \rangle` along
+any Hilbert basis. -/
 theorem trace_eq_tsum_inner_apply {ι : Type*} (b : HilbertBasis ι 𝕜 E)
     (hT : T ∈ ((traceClass 𝕜).operatorGauge E E).finiteSubmodule) :
     T.trace = ∑' i, ⟪b i, T (b i)⟫_𝕜 :=
   (hasSum_inner_apply_trace b hT).tsum_eq.symm
 
-/-- **The trace of a nuclear series.** If `T = ∑ₖ ⟪uₖ, ·⟫ vₖ` in operator norm with
-`∑ₖ ‖uₖ‖ ‖vₖ‖ < ∞`, then `Tr T = ∑ₖ ⟪uₖ, vₖ⟫`. -/
+/-- *The trace of a nuclear series.* If $`T = \sum_k \langle u_k, \cdot \rangle v_k` in operator
+norm with $`\sum_k \|u_k\| \|v_k\| < \infty`, then
+$`\operatorname{Tr} T = \sum_k \langle u_k, v_k \rangle`. -/
 theorem trace_eq_tsum_of_hasSum_rankOne {κ : Type*} {u v : κ → E}
     (huv : Summable fun k ↦ ‖u k‖ * ‖v k‖) (hT : HasSum (fun k ↦ rankOne 𝕜 (v k) (u k)) T) :
     T.trace = ∑' k, ⟪u k, v k⟫_𝕜 := by
@@ -199,7 +217,7 @@ theorem trace_eq_tsum_of_hasSum_rankOne {κ : Type*} {u v : κ → E}
   exact (hasSum_inner_apply_trace b (mem_traceClass_of_hasSum_rankOne huv hT)).unique
     (b.hasSum_inner_apply_of_hasSum_rankOne huv hT)
 
-/-- The trace of the rank-one operator `z ↦ ⟪y, z⟫ x` is `⟪y, x⟫`. -/
+/-- The trace of the rank-one operator $`z \mapsto \langle y, z \rangle x` is {lean}`⟪y, x⟫_𝕜`. -/
 @[simp]
 theorem trace_rankOne (x y : E) : (rankOne 𝕜 x y).trace = ⟪y, x⟫_𝕜 := by
   simpa using trace_eq_tsum_of_hasSum_rankOne (T := rankOne 𝕜 x y) (u := fun _ : Unit ↦ y)
@@ -244,8 +262,8 @@ theorem trace_sub {S : E →L[𝕜] E} (hS : S ∈ ((traceClass 𝕜).operatorGa
     (S - T).trace = S.trace - T.trace := by
   rw [sub_eq_add_neg, trace_add hS (Submodule.neg_mem _ hT), trace_neg, sub_eq_add_neg]
 
-/-- **The trace is bounded by the trace norm**: `|Tr T| ≤ ∑ₙ aₙ(T)`. Outside the trace class the
-right-hand side is infinite. -/
+/-- *The trace is bounded by the trace norm*: $`|\operatorname{Tr} T| \le \sum_n a_n(T)`. Outside
+the trace class the right-hand side is infinite. -/
 theorem enorm_trace_le (T : E →L[𝕜] E) : ‖T.trace‖ₑ ≤ T.nuclearENorm := by
   by_cases hT : T ∈ ((traceClass 𝕜).operatorGauge E E).finiteSubmodule
   · obtain ⟨κ, u, v, huv, hle, hTuv⟩ := exists_hasSum_rankOne_of_mem_traceClass hT
@@ -265,7 +283,7 @@ theorem enorm_trace_le (T : E →L[𝕜] E) : ‖T.trace‖ₑ ≤ T.nuclearENor
       not_ne_iff.1 ((mem_finiteSubmodule_traceClass_iff_nuclearENorm_ne_top T).not.1 hT)
     simp [hT']
 
-/-- **The trace is bounded by the trace norm**: `|Tr T| ≤ ∑ₙ aₙ(T)`. -/
+/-- *The trace is bounded by the trace norm*: $`|\operatorname{Tr} T| \le \sum_n a_n(T)`. -/
 theorem norm_trace_le (hT : T ∈ ((traceClass 𝕜).operatorGauge E E).finiteSubmodule) :
     ‖T.trace‖ ≤ T.nuclearENorm.toReal := by
   have hne := (mem_finiteSubmodule_traceClass_iff_nuclearENorm_ne_top T).1 hT
@@ -275,8 +293,8 @@ theorem norm_trace_le (hT : T ∈ ((traceClass 𝕜).operatorGauge E E).finiteSu
 
 /-! ### The trace property and the adjoint -/
 
-/-- **The trace property.** For a trace-class operator `T : F →L[𝕜] E` and a bounded operator
-`A : E →L[𝕜] F`, `Tr (A T) = Tr (T A)`. -/
+/-- *The trace property.* For a trace-class operator {lean}`T : F →L[𝕜] E` and a bounded operator
+{lean}`A : E →L[𝕜] F`, $`\operatorname{Tr}(A(T)) = \operatorname{Tr}(T(A))`. -/
 theorem trace_comp_comm {T : F →L[𝕜] E} (A : E →L[𝕜] F)
     (hT : T ∈ ((traceClass 𝕜).operatorGauge F E).finiteSubmodule) :
     (A ∘L T).trace = (T ∘L A).trace := by
@@ -296,7 +314,7 @@ theorem trace_comp_comm {T : F →L[𝕜] E} (A : E →L[𝕜] F)
     calc ‖u k‖ * ‖A (v k)‖ ≤ ‖u k‖ * (‖A‖ * ‖v k‖) := by gcongr; exact le_opNorm _ _
       _ = ‖A‖ * (‖u k‖ * ‖v k‖) := by ring
 
-/-- **The trace of the adjoint** is the complex conjugate of the trace. Outside the trace class
+/-- *The trace of the adjoint* is the complex conjugate of the trace. Outside the trace class
 both sides vanish. -/
 @[simp]
 theorem trace_adjoint_eq_conj_trace (T : E →L[𝕜] E) : (adjoint T).trace = conj T.trace := by
@@ -314,7 +332,7 @@ theorem trace_adjoint_eq_conj_trace (T : E →L[𝕜] E) : (adjoint T).trace = c
 
 /-! ### Finite dimension -/
 
-/-- **The trace in finite dimension.** On a finite-dimensional space every operator is trace
+/-- *The trace in finite dimension.* On a finite-dimensional space every operator is trace
 class, and its trace is the trace of the underlying linear map. -/
 theorem trace_eq_linearMap_trace [FiniteDimensional 𝕜 E] (T : E →L[𝕜] E) :
     T.trace = LinearMap.trace 𝕜 E T := by
@@ -334,8 +352,8 @@ namespace TauCeti
 
 variable (𝕜 E) [CompleteSpace E]
 
-/-- **The trace on the normed trace class**, a continuous linear functional of norm at most `1`:
-`|Tr T| ≤ ∑ₙ aₙ(T)`. -/
+/-- *The trace on the normed trace class*, a continuous linear functional of norm at most $`1`:
+$`|\operatorname{Tr} T| \le \sum_n a_n(T)`. -/
 noncomputable def traceClassTraceCLM : ((traceClass 𝕜).operatorGauge E E).Carrier →L[𝕜] 𝕜 :=
   LinearMap.mkContinuous
     { toFun T := T.toContinuousLinearMap.trace
@@ -348,13 +366,13 @@ noncomputable def traceClassTraceCLM : ((traceClass 𝕜).operatorGauge E E).Car
 
 variable {𝕜 E}
 
-/-- Applying `TauCeti.traceClassTraceCLM` takes the trace of the underlying operator. -/
+/-- Applying {name}`TauCeti.traceClassTraceCLM` takes the trace of the underlying operator. -/
 @[simp]
 theorem traceClassTraceCLM_apply (T : ((traceClass 𝕜).operatorGauge E E).Carrier) :
     traceClassTraceCLM 𝕜 E T = T.toContinuousLinearMap.trace :=
   (rfl)
 
-/-- The trace has norm at most `1` on the normed trace class. -/
+/-- The trace has norm at most $`1` on the normed trace class. -/
 theorem norm_traceClassTraceCLM_le : ‖traceClassTraceCLM 𝕜 E‖ ≤ 1 :=
   LinearMap.mkContinuous_norm_le _ zero_le_one _
 

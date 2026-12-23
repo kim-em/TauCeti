@@ -15,14 +15,14 @@ set_option doc.verso true
 /-!
 # The modified equation of a one-step method
 
-Backward error analysis interprets a one-step method $`\Phi_h` for `y' = f y` as the exact flow of a
-modified equation $`z' = f_1 z + h f_2 z + h^2 f_3 z + \cdots`, a formal series in the step size
+Backward error analysis interprets a one-step method $`\Phi_h` for $`y' = f(y)` as the exact flow of
+a modified equation $`z' = f_1 z + h f_2 z + h^2 f_3 z + \cdots`, a formal series in the step size
 $`h`. If the method has the expansion $`\Phi_h y = y + h d_1 y + h^2 d_2 y + \cdots`, comparing it
 with the Taylor series of the flow of the modified equation determines the coefficients recursively:
-`f_j = d_j - ∑_{i ≥ 2} 1 / i! ∑_{k₁ + ⋯ + k_i = j} D_{k₁} ⋯ D_{k_{i-1}} f_{k_i}`, where
-$`D_k g = g' f_k` is the Lie derivative along $`f_k` and the inner sum runs over the compositions of
-$`j` into $`i` positive parts. The Lie derivative {name}`TauCeti.lieDeriv` is imported from
-{module}`TauCeti.Analysis.Calculus.FDeriv.LieDeriv`.
+$`f_j = d_j - \sum_{i \ge 2} \frac{1}{i!} \sum_{k_1 + \cdots + k_i = j} D_{k_1} \cdots D_{k_{i-1}} f_{k_i}`,
+where $`D_k g = g' f_k` is the Lie derivative along $`f_k` and the inner sum runs over the
+compositions of $`j` into $`i` positive parts. The Lie derivative {name}`TauCeti.lieDeriv` is
+imported from {module}`TauCeti.Analysis.Calculus.FDeriv.LieDeriv`.
 
 This file defines the coefficients $`f_j` by this recursion, for arbitrary families $`d` of maps
 (no smoothness is assumed; the Fréchet derivative of a map that is not differentiable is $`0`), and
@@ -32,12 +32,13 @@ error.
 
 ## Main definitions
 
-* {forward}`TauCeti.lieWord`: the iterated Lie derivative `D_{k₁} ⋯ D_{k_{i-1}} F_{k_i}` of a word.
+* {forward}`TauCeti.lieWord`: the iterated Lie derivative $`D_{k_1} \cdots D_{k_{i-1}} F_{k_i}` of a
+  word.
 * {forward}`TauCeti.modifiedCoeff`: the coefficient $`f_j` of the modified equation, through the
   iterated recursion {forward}`TauCeti.modAux`.
 * {forward}`TauCeti.flowCoeff`: the formal coefficient $`(1 / j!) D^{j-1} f`; for $`j \ge 1` and a
   smooth field $`f` it is the coefficient of $`h^j` in the Taylor expansion of the exact flow of
-  `y' = f y`.
+  $`y' = f(y)`.
 
 ## Main results
 
@@ -49,9 +50,9 @@ error.
 ## Implementation notes
 
 The recursion for $`f_j` refers to the $`f_k` with $`k < j` only, but through a sum over
-compositions, so it is defined by iteration: `TauCeti.modAux 𝕜 d n` is the $`n`-th approximation,
-starting from zero, and the approximations are stationary at each index $`j` from the $`j`-th one
-on.
+compositions, so it is defined by iteration: {forward}`TauCeti.modAux` applied to 𝕜, $`d` and $`n`
+is the $`n`-th approximation, starting from zero, and the approximations are stationary at each
+index $`j` from the $`j`-th one on.
 
 ## References
 
@@ -68,9 +69,9 @@ noncomputable section
 variable (𝕜 : Type*) [NontriviallyNormedField 𝕜] {E : Type*} [AddCommGroup E] [Module 𝕜 E]
   [TopologicalSpace E]
 
-/-- The iterated Lie derivative `D_{k₁} ⋯ D_{k_{i-1}} F_{k_i}` of a word $`[k_1, \ldots, k_i]` in a
-family {lean}`F` of vector fields, with $`D_k g = g' F_k` the Lie derivative along $`F_k`. The empty
-word gives $`0`. -/
+/-- The iterated Lie derivative $`D_{k_1} \cdots D_{k_{i-1}} F_{k_i}` of a word
+$`[k_1, \ldots, k_i]` in a family {lean}`F` of vector fields, with $`D_k g = g' F_k` the Lie
+derivative along $`F_k`. The empty word gives $`0`. -/
 def lieWord (F : ℕ → E → E) : List ℕ → E → E
   | [] => 0
   | [k] => F k
@@ -129,7 +130,7 @@ theorem lieWord_replicate_succ (F : ℕ → E → E) (k n : ℕ) :
 
 /-- The recursion of the modified equation, run $`n` times: the $`n`-th approximation of the
 coefficients $`f_j` defined by
-`f_j = d_j - ∑_{i ≥ 2} 1 / i! ∑_{k₁ + ⋯ + k_i = j} D_{k₁} ⋯ D_{k_{i-1}} f_{k_i}`,
+$`f_j = d_j - \sum_{i \ge 2} \frac{1}{i!} \sum_{k_1 + \cdots + k_i = j} D_{k_1} \cdots D_{k_{i-1}} f_{k_i}`,
 starting from zero. The inner sum runs over the compositions of $`j` of length $`i`. The $`n`-th
 approximation of $`f_j` is the final value as soon as $`1 \le j \le n`
 ({forward}`TauCeti.modAux_eq_modifiedCoeff`). -/
@@ -179,7 +180,7 @@ theorem modAux_eq_modifiedCoeff (d : ℕ → E → E) {j n : ℕ} (hj : j ≠ 0)
     rw [ih k hkj hk0 (by lia), ih k hkj hk0 (by lia)]
 
 /-- *The recursion of the modified equation*: for $`j \ge 1`,
-`f_j = d_j - ∑_{i ≥ 2} 1 / i! ∑_{k₁ + ⋯ + k_i = j} D_{k₁} ⋯ D_{k_{i-1}} f_{k_i}`,
+$`f_j = d_j - \sum_{i \ge 2} \frac{1}{i!} \sum_{k_1 + \cdots + k_i = j} D_{k_1} \cdots D_{k_{i-1}} f_{k_i}`,
 the sum running over the compositions of {lean}`j` of length at least two. -/
 theorem modifiedCoeff_eq_sub_sum (d : ℕ → E → E) {j : ℕ} (hj : j ≠ 0) :
     modifiedCoeff 𝕜 d j = d j - ∑ c : Composition j with 2 ≤ c.length,
@@ -201,8 +202,8 @@ theorem modifiedCoeff_one (d : ℕ → E → E) : modifiedCoeff 𝕜 d 1 = d 1 :
 /-- The formal coefficient $`(1 / j!) D^{j-1} f`, with $`D` the Lie derivative along {lean}`f`. No
 smoothness or flow is assumed. For $`j \ge 1` and a smooth field {lean}`f`, it is the coefficient of
 $`h^j` in the Taylor expansion $`\varphi_h y = y + h f y + (h^2 / 2) (f' f) y + \cdots` of the exact
-flow of `y' = f y`. At $`j = 0` the value is {lean}`f` itself (as $`0 - 1 = 0` in $`\mathbb{N}`), a
-convention that is not used. -/
+flow of $`y' = f(y)`. At $`j = 0` the value is {lean}`f` itself (as $`0 - 1 = 0` in $`\mathbb{N}`),
+a convention that is not used. -/
 def flowCoeff (f : E → E) (j : ℕ) : E → E :=
   ((j.factorial : 𝕜)⁻¹) • (fun g ↦ lieDeriv 𝕜 g f)^[j - 1] f
 
@@ -230,7 +231,7 @@ theorem modifiedCoeff_eq_sub_flowCoeff (d : ℕ → E → E) {j : ℕ} (hj : 2 �
     exact absurd (Finset.mem_filter.mpr ⟨Finset.mem_univ _, by simpa using hj⟩) hnot
 
 /-- *The modified equation of a method of order {lean}`p`.* If $`d_1 = f` and the Taylor
-coefficients $`d_j` of the method agree with the flow coefficients `flowCoeff 𝕜 f j` for
+coefficients $`d_j` of the method agree with the flow coefficients {lean}`flowCoeff 𝕜 f` at $`j` for
 $`2 \le j \le p`, where $`p \ge 1`, then the modified equation is
 $`z' = f z + h^p f_{p+1} z + \cdots`: $`f_j = 0` for $`2 \le j \le p`, and
 $`f_{p+1} = d_{p+1} - (1 / (p+1)!) D^p f` is the leading coefficient of the local error. -/

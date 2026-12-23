@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Convex.Strong.InnerProductSpace
 import Mathlib.Analysis.Calculus.LocalExtr.Basic
 import TauCeti.Analysis.Convex.Strong
 
+set_option doc.verso true
+
 /-!
 # The Polyak–Łojasiewicz condition
 
@@ -34,8 +36,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteS
 
 namespace TauCeti
 
-/-- A lower-bounded objective satisfies the **Polyak–Łojasiewicz condition** with modulus
-`μ` if twice `μ` times the gap above its infimum is bounded by its squared gradient norm. -/
+/-- A lower-bounded objective satisfies the *Polyak–Łojasiewicz condition* with modulus {lean}`μ` if
+twice {lean}`μ` times the gap above its infimum is bounded by its squared gradient norm. -/
 structure PolyakLojasiewicz (μ : ℝ) (f : E → ℝ) : Prop where
   /-- The objective has a real lower bound. -/
   bddBelow : BddBelow (range f)

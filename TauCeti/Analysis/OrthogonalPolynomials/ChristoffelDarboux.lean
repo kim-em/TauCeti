@@ -10,6 +10,8 @@ import TauCeti.MeasureTheory.Function.L2Space
 import Mathlib.Topology.Algebra.Polynomial
 import TauCeti.RingTheory.Polynomial.ThreeTermRecurrence
 
+set_option doc.verso true
+
 /-!
 # The Christoffel–Darboux kernel
 
@@ -29,7 +31,7 @@ Since `K_n(x, x) > 0`, the bracket is positive when `k_n / k_{n+1} > 0`.
 
 The kernel reproduces polynomials of degree at most `n`:
 `∫ q(y) K_n(x, y) dμ(y) = q(x)`, and it annihilates the square-integrable functions orthogonal
-to `p_0, …, p_n` (DLMF 18.2.12_5). Both follow from
+to `p_0, …, p_n` (DLMF 18.2.12\_5). Both follow from
 `∫ f(y) K_n(x, y) dμ(y) = ∑_{ℓ ≤ n} (∫ f p_ℓ dμ / h_ℓ) p_ℓ(x)`.
 
 ## Main definitions
@@ -56,15 +58,15 @@ to `p_0, …, p_n` (DLMF 18.2.12_5). Both follow from
 
 ## References
 
-* G. E. Andrews, R. Askey and R. Roy, *Special Functions*, Encyclopedia of Mathematics and its
+* G. E. Andrews, R. Askey and R. Roy, _Special Functions_, Encyclopedia of Mathematics and its
   Applications 71, Cambridge University Press, 1999: Theorem 5.2.4 and Remark 5.2.2, p. 246,
   Theorem 5.2.5 and Corollary 5.2.6, p. 247, Lemma 5.6.2, p. 260.
-* T. S. Chihara, *An Introduction to Orthogonal Polynomials*, Gordon and Breach, 1978: Ch. I,
+* T. S. Chihara, _An Introduction to Orthogonal Polynomials_, Gordon and Breach, 1978: Ch. I,
   Theorems 4.5 and 4.6, pp. 23–24.
-* *NIST Digital Library of Mathematical Functions*, §18.2(v), 18.2.12, 18.2.12_5, 18.2.13.
+* _NIST Digital Library of Mathematical Functions_, §18.2(v), 18.2.12, 18.2.12\_5, 18.2.13.
 
 The kernel and the derivation of the confluent form from a polynomial identity are adapted from
-B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>), file
+B. Braams, `lean-DLMF` ({url}`https://github.com/bjbraams/lean-DLMF`), file
 `DLMF/OrthogonalPolynomials/Basic/NormsAndKernels.lean` (`christoffelDarbouxKernel`,
 `christoffel_darboux_diagonal`), with AI assistance; the identity itself follows from the
 three-term recurrence `X_mul_eq_recurrence` by the telescoping identity
@@ -79,43 +81,46 @@ namespace TauCeti.OrthogonalPolynomials
 
 variable {μ : Measure ℝ} {p : ℕ → ℝ[X]}
 
-/-- The Christoffel–Darboux kernel `K_n(x, y) = ∑_{ℓ ≤ n} p_ℓ(x) p_ℓ(y) / h_ℓ` of a sequence of
-polynomials `p` and a measure `μ`, where `h_ℓ = ⟨p_ℓ, p_ℓ⟩` (DLMF 18.2.12). A member with
-`h_ℓ = 0` contributes the junk value `0`. -/
+/-- The Christoffel–Darboux kernel
+$`K_n(x, y) = \sum_{\mathcal{l} \le n} p_{\mathcal{l}}(x) p_{\mathcal{l}}(y) / h_{\mathcal{l}}` of a
+sequence of polynomials {lean}`p` and a measure {lean}`μ`, where
+$`h_{\mathcal{l}} = \langle p_{\mathcal{l}}, p_{\mathcal{l}}\rangle` (DLMF 18.2.12). A member with
+$`h_{\mathcal{l}} = 0` contributes the junk value $`0`. -/
 noncomputable def cdKernel (μ : Measure ℝ) (p : ℕ → ℝ[X]) (n : ℕ) (x y : ℝ) : ℝ :=
   ∑ ℓ ∈ range (n + 1), (p ℓ).eval x * (p ℓ).eval y / normSq μ p ℓ
 
-/-- `K_n(x, y)` is the sum of the `p_ℓ(x) p_ℓ(y) / h_ℓ` over `ℓ ≤ n`. -/
+/-- $`K_n(x, y)` is the sum of the $`p_{\mathcal{l}}(x) p_{\mathcal{l}}(y) / h_{\mathcal{l}}` over
+$`\mathcal{l} \le n`. -/
 theorem cdKernel_def (μ : Measure ℝ) (p : ℕ → ℝ[X]) (n : ℕ) (x y : ℝ) :
     cdKernel μ p n x y = ∑ ℓ ∈ range (n + 1), (p ℓ).eval x * (p ℓ).eval y / normSq μ p ℓ :=
   (rfl)
 
-/-- `K_0(x, y) = p_0(x) p_0(y) / h_0`. -/
+/-- $`K_0(x, y) = p_0(x) p_0(y) / h_0`. -/
 @[simp]
 theorem cdKernel_zero (μ : Measure ℝ) (p : ℕ → ℝ[X]) (x y : ℝ) :
     cdKernel μ p 0 x y = (p 0).eval x * (p 0).eval y / normSq μ p 0 := by
   rw [cdKernel_def, sum_range_one]
 
-/-- `K_{n+1}(x, y) = K_n(x, y) + p_{n+1}(x) p_{n+1}(y) / h_{n+1}` (DLMF 18.2.16). -/
+/-- $`K_{n+1}(x, y) = K_n(x, y) + p_{n+1}(x) p_{n+1}(y) / h_{n+1}` (DLMF 18.2.16). -/
 theorem cdKernel_succ (μ : Measure ℝ) (p : ℕ → ℝ[X]) (n : ℕ) (x y : ℝ) :
     cdKernel μ p (n + 1) x y =
       cdKernel μ p n x y + (p (n + 1)).eval x * (p (n + 1)).eval y / normSq μ p (n + 1) := by
   rw [cdKernel_def, sum_range_succ, ← cdKernel_def]
 
-/-- The kernel is symmetric: `K_n(x, y) = K_n(y, x)`. -/
+/-- The kernel is symmetric: $`K_n(x, y) = K_n(y, x)`. -/
 theorem cdKernel_comm (μ : Measure ℝ) (p : ℕ → ℝ[X]) (n : ℕ) (x y : ℝ) :
     cdKernel μ p n x y = cdKernel μ p n y x := by
   simp only [cdKernel_def]
   exact sum_congr rfl fun ℓ _ ↦ by rw [mul_comm]
 
-/-- `K_n(x, x) ≥ 0`, for every measure and every sequence of polynomials. -/
+/-- $`K_n(x, x) \ge 0`, for every measure and every sequence of polynomials. -/
 theorem cdKernel_self_nonneg (μ : Measure ℝ) (p : ℕ → ℝ[X]) (n : ℕ) (x : ℝ) :
     0 ≤ cdKernel μ p n x x := by
   rw [cdKernel_def]
   exact sum_nonneg fun ℓ _ ↦ div_nonneg (mul_self_nonneg _) (normSq_nonneg μ p ℓ)
 
-/-- **The kernel does not depend on the standardization**: multiplying `p_ℓ` by a nonzero
-constant `c_ℓ` for every `ℓ ≤ n` does not change `K_n`. -/
+/-- *The kernel does not depend on the standardization*: multiplying $`p_{\mathcal{l}}` by a nonzero
+constant $`c_{\mathcal{l}}` for every $`\mathcal{l} \le n` does not change $`K_n`. -/
 theorem cdKernel_C_mul (μ : Measure ℝ) (p : ℕ → ℝ[X]) {n : ℕ} {c : ℕ → ℝ}
     (hc : ∀ ℓ ≤ n, c ℓ ≠ 0) (x y : ℝ) :
     cdKernel μ (fun ℓ ↦ C (c ℓ) * p ℓ) n x y = cdKernel μ p n x y := by
@@ -124,10 +129,10 @@ theorem cdKernel_C_mul (μ : Measure ℝ) (p : ℕ → ℝ[X]) {n : ℕ} {c : �
   have := hc ℓ (mem_range_succ_iff.1 hℓ)
   field_simp
 
-/-! ## The Christoffel–Darboux identity -/
+/-! # The Christoffel–Darboux identity -/
 
-/-- The Christoffel–Darboux identity with the constant written as `a_n / h_n`: the recurrence
-divided by `h_n` is symmetric, with off-diagonal coefficients `c_n / h_n = a_{n-1} / h_{n-1}`. -/
+/-- The Christoffel–Darboux identity with the constant written as $`a_n / h_n`: the recurrence
+divided by $`h_n` is symmetric, with off-diagonal coefficients $`c_n / h_n = a_{n-1} / h_{n-1}`. -/
 private theorem sub_mul_cdKernel_eq_recA (hμ : IsOrthogonalityMeasure μ) (hp : IsOrthogonal μ p)
     (n : ℕ) (x y : ℝ) :
     (x - y) * cdKernel μ p n x y = recA p n / normSq μ p n *
@@ -157,10 +162,10 @@ private theorem sub_mul_cdKernel_eq_recA (hμ : IsOrthogonalityMeasure μ) (hp :
   rw [← h, cdKernel_def]
   exact congrArg _ (sum_congr rfl fun ℓ _ ↦ by ring)
 
-/-- **The Christoffel–Darboux identity**, multiplied by `x - y` (DLMF 18.2.12). For an orthogonal
-system `p` of an orthogonality measure `μ`, with leading coefficients `k_n` and squared norms
-`h_n`, `(x - y) K_n(x, y) = (k_n / (h_n k_{n+1})) (p_{n+1}(x) p_n(y) - p_n(x) p_{n+1}(y))` for
-all real `x` and `y`. -/
+/-- *The Christoffel–Darboux identity*, multiplied by $`x - y` (DLMF 18.2.12). For an orthogonal
+system {lean}`p` of an orthogonality measure {lean}`μ`, with leading coefficients $`k_n` and squared
+norms $`h_n`, $`(x - y) K_n(x, y) = (k_n / (h_n k_{n+1})) (p_{n+1}(x) p_n(y) - p_n(x) p_{n+1}(y))`
+for all real {lean}`x` and {lean}`y`. -/
 theorem sub_mul_cdKernel (hμ : IsOrthogonalityMeasure μ) (hp : IsOrthogonal μ p) (n : ℕ)
     (x y : ℝ) :
     (x - y) * cdKernel μ p n x y =
@@ -168,34 +173,37 @@ theorem sub_mul_cdKernel (hμ : IsOrthogonalityMeasure μ) (hp : IsOrthogonal μ
         ((p (n + 1)).eval x * (p n).eval y - (p n).eval x * (p (n + 1)).eval y) := by
   rw [sub_mul_cdKernel_eq_recA hμ hp, recA_def, div_div, mul_comm (p (n + 1)).leadingCoeff]
 
-/-- **The Christoffel–Darboux identity** (DLMF 18.2.12; Chihara, Ch. I, Theorem 4.5;
-Andrews–Askey–Roy, Theorem 5.2.4). For an orthogonal system `p` of an orthogonality measure `μ`
-and `x ≠ y`,
-`K_n(x, y) = (k_n / (h_n k_{n+1})) (p_{n+1}(x) p_n(y) - p_n(x) p_{n+1}(y)) / (x - y)`. -/
+/-- *The Christoffel–Darboux identity* (DLMF 18.2.12; Chihara, Ch. I, Theorem 4.5;
+Andrews–Askey–Roy, Theorem 5.2.4). For an orthogonal system {lean}`p` of an orthogonality measure
+{lean}`μ` and $`x \ne y`,
+$`K_n(x, y) = (k_n / (h_n k_{n+1})) (p_{n+1}(x) p_n(y) - p_n(x) p_{n+1}(y)) / (x - y)`. -/
 theorem cdKernel_eq (hμ : IsOrthogonalityMeasure μ) (hp : IsOrthogonal μ p) (n : ℕ) {x y : ℝ}
     (hxy : x ≠ y) :
     cdKernel μ p n x y = (p n).leadingCoeff / (normSq μ p n * (p (n + 1)).leadingCoeff) *
       (((p (n + 1)).eval x * (p n).eval y - (p n).eval x * (p (n + 1)).eval y) / (x - y)) := by
   rw [← mul_div_assoc, eq_div_iff (sub_ne_zero.2 hxy), mul_comm, sub_mul_cdKernel hμ hp]
 
-/-- The kernel `K_n(t, y)` as the value at `t` of a combination of `p_0, …, p_n`. -/
+/-- The kernel $`K_n(t, y)` as the value at {lean}`t` of a combination of $`p_0, \ldots, p_n`. -/
 theorem sum_eval_div_normSq_mul_eval (μ : Measure ℝ) (p : ℕ → ℝ[X]) (n : ℕ) (t y : ℝ) :
     ∑ ℓ ∈ range (n + 1), (p ℓ).eval y / normSq μ p ℓ * (p ℓ).eval t = cdKernel μ p n t y := by
   rw [cdKernel_def]
   exact sum_congr rfl fun ℓ _ ↦ by ring
 
-/-- The *kernel polynomial* `q_n = ∑_{ℓ ≤ n} (p_ℓ(y) / h_ℓ) p_ℓ` at `y` of a sequence of polynomials
-`p` and a measure `μ`, where `h_ℓ = ⟨p_ℓ, p_ℓ⟩` (DLMF 18.2.14). A member with `h_ℓ = 0` contributes
-the junk value `0`. -/
+/-- The _kernel polynomial_
+$`q_n = \sum_{\mathcal{l} \le n} (p_{\mathcal{l}}(y) / h_{\mathcal{l}}) p_{\mathcal{l}}` at
+{lean}`y` of a sequence of polynomials {lean}`p` and a measure {lean}`μ`, where
+$`h_{\mathcal{l}} = \langle p_{\mathcal{l}}, p_{\mathcal{l}}\rangle` (DLMF 18.2.14). A member with
+$`h_{\mathcal{l}} = 0` contributes the junk value $`0`. -/
 noncomputable def kernelPolynomial (μ : Measure ℝ) (p : ℕ → ℝ[X]) (y : ℝ) (n : ℕ) : ℝ[X] :=
   ∑ ℓ ∈ range (n + 1), C ((p ℓ).eval y / normSq μ p ℓ) * p ℓ
 
-/-- The kernel polynomial is the sum of the `(p_ℓ(y) / h_ℓ) p_ℓ` over `ℓ ≤ n`. -/
+/-- The kernel polynomial is the sum of the
+$`(p_{\mathcal{l}}(y) / h_{\mathcal{l}}) p_{\mathcal{l}}` over $`\mathcal{l} \le n`. -/
 theorem kernelPolynomial_def (μ : Measure ℝ) (p : ℕ → ℝ[X]) (y : ℝ) (n : ℕ) :
     kernelPolynomial μ p y n = ∑ ℓ ∈ range (n + 1), C ((p ℓ).eval y / normSq μ p ℓ) * p ℓ :=
   (rfl)
 
-/-- The kernel polynomial at `y` takes the value `K_n(x, y)` at `x`. -/
+/-- The kernel polynomial at {lean}`y` takes the value $`K_n(x, y)` at {lean}`x`. -/
 @[simp]
 theorem eval_kernelPolynomial (μ : Measure ℝ) (p : ℕ → ℝ[X]) (y : ℝ) (n : ℕ) (x : ℝ) :
     (kernelPolynomial μ p y n).eval x = cdKernel μ p n x y := by
@@ -212,9 +220,9 @@ private theorem X_sub_C_mul_kernelPolynomial (hμ : IsOrthogonalityMeasure μ)
   simp only [eval_mul, eval_sub, eval_X, eval_C, eval_kernelPolynomial]
   exact sub_mul_cdKernel hμ hp n t y
 
-/-- **The Christoffel–Darboux identity for polynomials** (DLMF 18.2.17): for every real `y`,
-`p_n(y) p_{n+1} - p_{n+1}(y) p_n = (h_n k_{n+1} / k_n) (X - y) q_n`, where `q_n` is the kernel
-polynomial at `y`. -/
+/-- *The Christoffel–Darboux identity for polynomials* (DLMF 18.2.17): for every real {lean}`y`,
+$`p_n(y) p_{n+1} - p_{n+1}(y) p_n = (h_n k_{n+1} / k_n) (X - y) q_n`, where $`q_n` is the kernel
+polynomial at {lean}`y`. -/
 theorem kernelPolynomial_mul_sub (hμ : IsOrthogonalityMeasure μ) (hp : IsOrthogonal μ p) (y : ℝ)
     (n : ℕ) :
     C ((p n).eval y) * p (n + 1) - C ((p (n + 1)).eval y) * p n =
@@ -227,9 +235,9 @@ theorem kernelPolynomial_mul_sub (hμ : IsOrthogonalityMeasure μ) (hp : IsOrtho
     ← C_mul, div_mul_div_cancel₀ hn, div_self (mul_ne_zero hh hn'), C_1, one_mul]
   ring
 
-/-- **The confluent Christoffel–Darboux identity** (DLMF 18.2.13; Chihara, Ch. I, Theorem 4.6;
-Andrews–Askey–Roy, Theorem 5.2.5). For an orthogonal system `p` of an orthogonality measure `μ`,
-`K_n(x, x) = (k_n / (h_n k_{n+1})) (p'_{n+1}(x) p_n(x) - p'_n(x) p_{n+1}(x))`. -/
+/-- *The confluent Christoffel–Darboux identity* (DLMF 18.2.13; Chihara, Ch. I, Theorem 4.6;
+Andrews–Askey–Roy, Theorem 5.2.5). For an orthogonal system {lean}`p` of an orthogonality measure
+{lean}`μ`, $`K_n(x, x) = (k_n / (h_n k_{n+1})) (p'_{n+1}(x) p_n(x) - p'_n(x) p_{n+1}(x))`. -/
 theorem cdKernel_self (hμ : IsOrthogonalityMeasure μ) (hp : IsOrthogonal μ p) (n : ℕ) (x : ℝ) :
     cdKernel μ p n x x = (p n).leadingCoeff / (normSq μ p n * (p (n + 1)).leadingCoeff) *
       ((derivative (p (n + 1))).eval x * (p n).eval x -
@@ -242,8 +250,8 @@ theorem cdKernel_self (hμ : IsOrthogonalityMeasure μ) (hp : IsOrthogonal μ p)
     one_mul, mul_zero, zero_add, eval_kernelPolynomial] at hd
   exact hd
 
-/-- For an orthogonal system of a nonzero finite measure, `K_n(x, x) > 0`: the term `ℓ = 0` is
-positive, since `p_0` is a nonzero constant. -/
+/-- For an orthogonal system of a nonzero finite measure, $`K_n(x, x) > 0`: the term
+$`\mathcal{l} = 0` is positive, since $`p_0` is a nonzero constant. -/
 theorem cdKernel_self_pos [IsFiniteMeasure μ] (hμ : μ ≠ 0) (hp : IsOrthogonal μ p) (n : ℕ)
     (x : ℝ) : 0 < cdKernel μ p n x x := by
   let : NeZero μ := ⟨hμ⟩
@@ -259,16 +267,16 @@ theorem cdKernel_self_pos [IsFiniteMeasure μ] (hμ : μ ≠ 0) (hp : IsOrthogon
   simp only [eval_C, integral_const, smul_eq_mul]
   exact mul_pos measureReal_univ_pos (mul_self_pos.2 (by rwa [hC, eval_C] at h0))
 
-/-- `K_n(y, y) > 0` for an orthogonal system of an orthogonality measure. -/
+/-- $`K_n(y, y) > 0` for an orthogonal system of an orthogonality measure. -/
 theorem IsOrthogonalityMeasure.cdKernel_self_pos (hμ : IsOrthogonalityMeasure μ)
     (hp : IsOrthogonal μ p) (n : ℕ) (y : ℝ) : 0 < cdKernel μ p n y y := by
   have := hμ.isFiniteMeasure
   refine OrthogonalPolynomials.cdKernel_self_pos (fun h ↦ hμ.support_infinite ?_) hp n y
   simp [h]
 
-/-- **Positivity of the Christoffel–Darboux bracket** (Andrews–Askey–Roy, Corollary 5.2.6). For
-an orthogonal system `p` of an orthogonality measure with `k_n / k_{n+1} > 0`,
-`p'_{n+1}(x) p_n(x) - p'_n(x) p_{n+1}(x) > 0` for every real `x`. -/
+/-- *Positivity of the Christoffel–Darboux bracket* (Andrews–Askey–Roy, Corollary 5.2.6). For
+an orthogonal system {lean}`p` of an orthogonality measure with $`k_n / k_{n+1} > 0`,
+$`p'_{n+1}(x) p_n(x) - p'_n(x) p_{n+1}(x) > 0` for every real {lean}`x`. -/
 theorem IsOrthogonal.eval_derivative_mul_eval_sub_pos (hp : IsOrthogonal μ p)
     (hμ : IsOrthogonalityMeasure μ) {n : ℕ}
     (hk : 0 < (p n).leadingCoeff / (p (n + 1)).leadingCoeff) (x : ℝ) :
@@ -278,11 +286,12 @@ theorem IsOrthogonal.eval_derivative_mul_eval_sub_pos (hp : IsOrthogonal μ p)
   rw [cdKernel_self hμ hp, mul_comm (normSq μ p n), ← div_div] at hpos
   exact (pos_iff_pos_of_mul_pos hpos).1 (div_pos hk (hμ.normSq_pos (hp.ne_zero n)))
 
-/-! ## The reproducing property -/
+/-! # The reproducing property -/
 
-/-- **The integral against the Christoffel–Darboux kernel.** If `f p_ℓ` is integrable for every
-`ℓ ≤ n` with `h_ℓ ≠ 0`, then
-`∫ f(y) K_n(x, y) dμ(y) = ∑_{ℓ ≤ n} (∫ f p_ℓ dμ / h_ℓ) p_ℓ(x)`. -/
+/-- *The integral against the Christoffel–Darboux kernel.* If $`f p_{\mathcal{l}}` is integrable for
+every $`\mathcal{l} \le n` with $`h_{\mathcal{l}} \ne 0`, then
+$`\int f(y) K_n(x, y) \, d\mu(y) = \sum_{\ell \le n} \left(\int f p_\ell \, d\mu / h_\ell\right) p_\ell(x)`.
+-/
 theorem integral_mul_cdKernel {n : ℕ} {f : ℝ → ℝ}
     (hf : ∀ ℓ ≤ n, normSq μ p ℓ ≠ 0 → Integrable (fun y ↦ f y * (p ℓ).eval y) μ) (x : ℝ) :
     ∫ y, f y * cdKernel μ p n x y ∂μ =
@@ -298,7 +307,7 @@ theorem integral_mul_cdKernel {n : ℕ} {f : ℝ → ℝ}
       exact integrable_zero _ _ _
     · exact (hf ℓ (mem_range_succ_iff.1 hℓ) h0).const_mul _
 
-/-- **The reproducing property** (DLMF 18.2.12_5; Andrews–Askey–Roy, Lemma 5.6.2). For an
+/-- *The reproducing property* (DLMF 18.2.12\_5; Andrews–Askey–Roy, Lemma 5.6.2). For an
 orthogonal system `p` of an orthogonality measure `μ` and a polynomial `q` of degree at most
 `n`, `∫ q(y) K_n(x, y) dμ(y) = q(x)`. -/
 theorem integral_mul_cdKernel_of_natDegree_le (hμ : IsOrthogonalityMeasure μ)
@@ -316,7 +325,7 @@ theorem integral_mul_cdKernel_of_natDegree_le (hμ : IsOrthogonalityMeasure μ)
   conv_rhs => rw [eq_sum_pairing hμ hp q]
   simp only [eval_finsetSum, eval_mul, eval_C]
 
-/-- **The kernel annihilates the orthogonal complement** (DLMF 18.2.12_5). For a
+/-- *The kernel annihilates the orthogonal complement* (DLMF 18.2.12\_5). For a
 square-integrable `f` with `∫ f p_ℓ dμ = 0` for every `ℓ ≤ n`,
 `∫ f(y) K_n(x, y) dμ(y) = 0`. No assumption on `μ` or `p` is needed: a member `p_ℓ` that is not
 square-integrable has `h_ℓ = 0` and does not enter the kernel. -/

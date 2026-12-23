@@ -9,60 +9,73 @@ public import TauCeti.Analysis.OrthogonalPolynomials.System
 import Mathlib.MeasureTheory.Function.L2Space
 import Mathlib.Topology.Algebra.Polynomial
 import TauCeti.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Least-squares approximation by orthogonal polynomials
 
-Let `μ` be a measure on `ℝ` with finite moments, with pairing `⟨p, q⟩ = ∫ p q dμ` on the real
-polynomials. This file proves the two extremal properties of orthogonal polynomials in `L²(μ)`.
+Let $`\mu` be a measure on $`\mathbb{R}` with finite moments, with pairing
+$`\langle p, q\rangle = \int p\, q \, d\mu` on the real polynomials. This file proves the two
+extremal properties of orthogonal polynomials in $`L^2(\mu)`.
 
-* Among the monic polynomials of degree `n`, the monic orthogonal polynomial `monic μ n` has the
-  least squared norm `∫ q² dμ`, and it is the only minimizer when the support of `μ` has at least
-  `n` points.
-* For an orthogonal system `p` with squared norms `h_k` and a function `f ∈ L²(μ)` with
-  coefficients `λ_k = (∫ f p_k dμ) / h_k`, the partial sum `S_n f = ∑_{k ≤ n} λ_k p_k` is a best
-  approximation of `f` in `L²(μ)` by polynomials of degree at most `n`, and every best
-  approximation equals it `μ`-almost everywhere.
+* Among the monic polynomials of degree $`n`, the monic orthogonal polynomial
+  {forward_lean (ns := TauCeti.OrthogonalPolynomials)}`monic μ n` has the least squared norm
+  $`\int q^2 \, d\mu`, and it is the only minimizer when the support of $`\mu` has at least $`n`
+  points.
+* For an orthogonal system $`p` with squared norms $`h_k` and a function $`f \in L^2(\mu)` with
+  coefficients $`\lambda_k = \left(\int f\, p_k \, d\mu\right) / h_k`, the partial sum
+  $`S_n f = \sum_{k \le n} \lambda_k p_k` is a best approximation of $`f` in $`L^2(\mu)` by
+  polynomials of degree at most $`n`, and every best approximation equals it $`\mu`-almost
+  everywhere.
 
-Both follow from Pythagoras' theorem: the residual is orthogonal to the polynomials of lower
-degree, respectively of degree at most `n`. No support condition is needed for the least-squares
-statements: where `h_k = 0` the polynomial `p_k` vanishes `μ`-almost everywhere, and the term
-`λ_k p_k`, with the junk coefficient `λ_k = (∫ f p_k dμ) / 0 = 0`, is zero.
+Both follow from Pythagoras' theorem: the residual is orthogonal to the polynomials of lower degree,
+respectively of degree at most $`n`. No support condition is needed for the least-squares
+statements: where $`h_k = 0` the polynomial $`p_k` vanishes $`\mu`-almost everywhere, and the term
+$`\lambda_k p_k`, with the junk coefficient
+$`\lambda_k = \left(\int f\, p_k \, d\mu\right) / 0 = 0`, is zero.
 
 ## Main results
 
-* `TauCeti.OrthogonalPolynomials.pairing_self_eq_pairing_monic_add`: for a monic `q` of degree
-  `n`, `⟨q, q⟩ = ⟨monic μ n, monic μ n⟩ + ⟨q - monic μ n, q - monic μ n⟩`.
-* `TauCeti.OrthogonalPolynomials.pairing_monic_le`: `⟨monic μ n, monic μ n⟩ ≤ ⟨q, q⟩` for every
-  monic `q` of degree `n`; `eq_monic_of_pairing_eq`: equality forces `q = monic μ n` when the
-  support of `μ` has at least `n` points.
-* `TauCeti.OrthogonalPolynomials.integral_sub_partialSum_mul_eval_eq_zero`: the residual
-  `f - S_n f` is orthogonal to every polynomial of degree at most `n`.
-* `TauCeti.OrthogonalPolynomials.integral_sq_sub_eval_eq_add`: for `q` of degree at most `n`,
-  `∫ (f - q)² dμ = ∫ (f - S_n f)² dμ + ∫ (S_n f - q)² dμ`.
-* `TauCeti.OrthogonalPolynomials.integral_sq_sub_partialSum_le`: the least-squares property
-  `∫ (f - S_n f)² dμ ≤ ∫ (f - q)² dμ`, for measurable `f`;
-  `ae_eq_partialSum_of_integral_sq_sub_eq`: for `f ∈ L²(μ)`, equality forces `q = S_n f`
-  `μ`-almost everywhere.
+* {forward}`TauCeti.OrthogonalPolynomials.pairing_self_eq_pairing_monic_add`: for a monic $`q` of
+  degree $`n`,
+  $`\langle q, q\rangle = \langle\operatorname{monic}(\mu, n), \operatorname{monic}(\mu, n)\rangle + \langle q - \operatorname{monic}(\mu, n), q - \operatorname{monic}(\mu, n)\rangle`.
+* {forward}`TauCeti.OrthogonalPolynomials.pairing_monic_le`:
+  $`\langle\operatorname{monic}(\mu, n), \operatorname{monic}(\mu, n)\rangle \le \langle q, q\rangle`
+  for every monic $`q` of degree $`n`;
+  {forward (full := TauCeti.OrthogonalPolynomials.eq_monic_of_pairing_eq)}`eq_monic_of_pairing_eq`:
+  equality forces {forward_lean (ns := TauCeti.OrthogonalPolynomials)}`q = monic μ n` when the
+  support of $`\mu` has at least $`n` points.
+* {forward}`TauCeti.OrthogonalPolynomials.integral_sub_partialSum_mul_eval_eq_zero`: the residual
+  $`f - S_n f` is orthogonal to every polynomial of degree at most $`n`.
+* {forward}`TauCeti.OrthogonalPolynomials.integral_sq_sub_eval_eq_add`: for $`q` of degree at most
+  $`n`, $`\int (f - q)^2 \, d\mu = \int (f - S_n f)^2 \, d\mu + \int (S_n f - q)^2 \, d\mu`.
+* {forward}`TauCeti.OrthogonalPolynomials.integral_sq_sub_partialSum_le`: the least-squares property
+  $`\int (f - S_n f)^2 \, d\mu \le \int (f - q)^2 \, d\mu`, for measurable $`f`;
+  {forward (full := TauCeti.OrthogonalPolynomials.ae_eq_partialSum_of_integral_sq_sub_eq)}`ae_eq_partialSum_of_integral_sq_sub_eq`:
+  for $`f \in L^2(\mu)`, equality forces $`q = S_n f` $`\mu`-almost everywhere.
 
-* `TauCeti.OrthogonalPolynomials.integral_sq_sum_mul_eval`: Parseval's identity
-  `∫ (∑ k ∈ s, c_k p_k)² dμ = ∑ k ∈ s, c_k² h_k` for finite orthogonal combinations.
-* `TauCeti.OrthogonalPolynomials.sum_normSq_mul_sq_le_integral_sq`: Bessel's inequality
-  `∑ k ∈ s, h_k λ_k² ≤ ∫ f² dμ` for finite orthogonal families.
+* {forward}`TauCeti.OrthogonalPolynomials.integral_sq_sum_mul_eval`: Parseval's identity
+  $`\int \left(\sum_{k \in s} c_k p_k\right)^2 d\mu = \sum_{k \in s} c_k^2 h_k` for finite
+  orthogonal combinations.
+* {forward}`TauCeti.OrthogonalPolynomials.sum_normSq_mul_sq_le_integral_sq`: Bessel's inequality
+  $`\sum_{k \in s} h_k \lambda_k^2 \le \int f^2 \, d\mu` for finite orthogonal families.
 
 ## References
 
-* W. Gautschi, *Orthogonal Polynomials: Computation and Approximation*, Oxford University Press,
+* W. Gautschi, _Orthogonal Polynomials: Computation and Approximation_, Oxford University Press,
   2004, Theorem 1.24, p. 8.
-* G. E. Andrews, R. Askey, R. Roy, *Special Functions*, Encyclopedia of Mathematics and its
+* G. E. Andrews, R. Askey, R. Roy, _Special Functions_, Encyclopedia of Mathematics and its
   Applications 71, Cambridge University Press, 1999, Theorem 5.7.1, p. 263, and Corollary 5.7.2,
   p. 264.
-* M. E. H. Ismail, *Classical and Quantum Orthogonal Polynomials in One Variable*, Encyclopedia
+* M. E. H. Ismail, _Classical and Quantum Orthogonal Polynomials in One Variable_, Encyclopedia
   of Mathematics and its Applications 98, Cambridge University Press, 2005, Theorem 2.1.5, p. 21.
 
-The least-squares argument is adapted from B. Braams, `lean-DLMF`,
-`DLMF/OrthogonalPolynomials/LeastSquaresProjection.lean` (<https://github.com/bjbraams/lean-DLMF>;
-`polynomial_projection_leastSquares`).
+The least-squares argument is adapted from B. Braams,
+[bjbraams/lean-DLMF](https://github.com/bjbraams/lean-DLMF), the file LeastSquaresProjection.lean in
+its DLMF/OrthogonalPolynomials directory ({url}`https://github.com/bjbraams/lean-DLMF`; the source's
+lemma on least-squares polynomial projection).
 -/
 
 public section
@@ -75,9 +88,11 @@ variable {μ : Measure ℝ} {p : ℕ → ℝ[X]} {q : ℝ[X]} {f : ℝ → ℝ} 
 
 /-! ## The extremal property of the monic orthogonal polynomials -/
 
-/-- **Pythagoras for monic polynomials.** For a measure with finite moments and a monic
-polynomial `q` of degree `n`, `⟨q, q⟩ = ⟨monic μ n, monic μ n⟩ + ⟨q - monic μ n, q - monic μ n⟩`:
-the difference `q - monic μ n` has degree less than `n`, so it is orthogonal to `monic μ n`. -/
+/-- *Pythagoras for monic polynomials.* For a measure with finite moments and a monic polynomial
+{lean}`q` of degree $`n`,
+$`\langle q, q\rangle = \langle\operatorname{monic}(\mu, n), \operatorname{monic}(\mu, n)\rangle + \langle q - \operatorname{monic}(\mu, n), q - \operatorname{monic}(\mu, n)\rangle`:
+the difference {forward_lean}`q - monic μ n` has degree less than $`n`, so it is orthogonal to
+{forward_lean}`monic μ n`. -/
 theorem pairing_self_eq_pairing_monic_add (hint : ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ)
     (hq : q.Monic) :
     pairing μ q q = pairing μ (monic μ q.natDegree) (monic μ q.natDegree) +
@@ -92,17 +107,18 @@ theorem pairing_self_eq_pairing_monic_add (hint : ∀ n : ℕ, Integrable (fun x
   rw [pairing_add_left hint, pairing_add_right hint, pairing_add_right hint,
     pairing_comm μ (q - monic μ q.natDegree) (monic μ q.natDegree), horth, add_zero, zero_add]
 
-/-- **The monic extremal property.** For a measure with finite moments, `monic μ n` has the least
-squared norm `∫ q² dμ` among the monic polynomials `q` of degree `n` (Gautschi,
-Theorem 1.24). -/
+/-- *The monic extremal property.* For a measure with finite moments, {forward_lean}`monic μ n` has
+the least squared norm $`\int q^2 \, d\mu` among the monic polynomials {lean}`q` of degree $`n`
+(Gautschi, Theorem 1.24). -/
 theorem pairing_monic_le (hint : ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ) (hq : q.Monic) :
     pairing μ (monic μ q.natDegree) (monic μ q.natDegree) ≤ pairing μ q q := by
   rw [pairing_self_eq_pairing_monic_add hint hq]
   exact le_add_of_nonneg_right (pairing_self_nonneg μ _)
 
-/-- **Uniqueness of the monic minimizer.** For a measure with finite moments whose support has at
-least `n` points, a monic polynomial `q` of degree `n` with `∫ q² dμ = ∫ (monic μ n)² dμ` is
-`monic μ n` (Gautschi, Theorem 1.24). -/
+/-- *Uniqueness of the monic minimizer.* For a measure with finite moments whose support has at
+least $`n` points, a monic polynomial {lean}`q` of degree $`n` with
+$`\int q^2 \, d\mu = \int \operatorname{monic}(\mu, n)^2 \, d\mu` is {forward_lean}`monic μ n`
+(Gautschi, Theorem 1.24). -/
 theorem eq_monic_of_pairing_eq (hint : ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ)
     (hn : (q.natDegree : ℕ∞) ≤ μ.support.encard) (hq : q.Monic)
     (h : pairing μ q q = pairing μ (monic μ q.natDegree) (monic μ q.natDegree)) :
@@ -117,9 +133,9 @@ theorem eq_monic_of_pairing_eq (hint : ∀ n : ℕ, Integrable (fun x : ℝ => x
 
 /-! ## Least squares -/
 
-/-- **Parseval's identity for a finite combination.** For polynomials pairwise orthogonal
-on `s` whose weighted terms `c_k p_k` are square integrable,
-`∫ (∑ k ∈ s, c_k p_k)² dμ = ∑ k ∈ s, c_k² h_k`. -/
+/-- *Parseval's identity for a finite combination.* For polynomials pairwise orthogonal
+on {lean}`s` whose weighted terms $`c_k p_k` are square integrable,
+$`\int \left(\sum_{k \in s} c_k p_k\right)^2 d\mu = \sum_{k \in s} c_k^2 h_k`. -/
 theorem integral_sq_sum_mul_eval {s : Finset ℕ} (c : ℕ → ℝ)
     (hint : ∀ k ∈ s, MemLp (fun x ↦ c k * (p k).eval x) 2 μ)
     (hp : Set.Pairwise ↑s fun i j ↦ pairing μ (p i) (p j) = 0) :
@@ -129,10 +145,11 @@ theorem integral_sq_sum_mul_eval {s : Finset ℕ} (c : ℕ → ℝ)
       simp_rw [mul_mul_mul_comm, integral_const_mul, ← pairing_def, hp hi hj hij, mul_zero])]
   simp_rw [mul_pow, integral_const_mul, normSq_def, pairing_def, sq]
 
-/-- **Bessel's inequality.** For any finite pairwise orthogonal family of polynomials and
-`f ∈ L²(μ)`, `∑ k ∈ s, h_k ((∫ f p_k dμ) / h_k)² ≤ ∫ f² dμ`
-(Andrews–Askey–Roy, Corollary 5.7.2). No moment hypothesis is needed: when `h_k = 0` its
-summand is zero, and otherwise `p_k` is square integrable. -/
+/-- *Bessel's inequality.* For any finite pairwise orthogonal family of polynomials and
+$`f \in L^2(\mu)`,
+$`\sum_{k \in s} h_k \left(\left(\int f\, p_k \, d\mu\right) / h_k\right)^2 \le \int f^2 \, d\mu`
+(Andrews–Askey–Roy, Corollary 5.7.2). No moment hypothesis is needed: when $`h_k = 0` its summand is
+zero, and otherwise $`p_k` is square integrable. -/
 theorem sum_normSq_mul_sq_le_integral_sq {s : Finset ℕ}
     (hp : Set.Pairwise ↑s fun i j ↦ pairing μ (p i) (p j) = 0) {f : ℝ → ℝ} (hf : MemLp f 2 μ) :
     ∑ k ∈ s, normSq μ p k * ((∫ y, f y * (p k).eval y ∂μ) / normSq μ p k) ^ 2 ≤
@@ -169,8 +186,8 @@ theorem sum_normSq_mul_sq_le_integral_sq {s : Finset ℕ}
   rw [hex] at hnonneg
   linarith
 
-/-- The residual of the partial sum is orthogonal to each member `p k`, `k ≤ n`, of the
-system. Where `h_k = 0` both `∫ f p_k dμ` and the pairings with `p_k` vanish. -/
+/-- The residual of the partial sum is orthogonal to each member {lean}`p k`, $`k \le n`, of the
+system. Where $`h_k = 0` both $`\int f\, p_k \, d\mu` and the pairings with $`p_k` vanish. -/
 private theorem integral_sub_partialSum_mul_eval_self
     (hint : ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ) (hp : IsOrthogonal μ p)
     (hf : MemLp f 2 μ) {k : ℕ} (hk : k ≤ n) :
@@ -191,8 +208,8 @@ private theorem integral_sub_partialSum_mul_eval_self
     exact integral_mul_eval_eq_zero_of_pairing_self_eq_zero hint h0 f
   · rw [div_mul_cancel₀ _ h0, sub_self]
 
-/-- The partial sum is the evaluation of a polynomial `s` of degree at most `n` whose residual
-`f - s` is orthogonal to every polynomial of degree at most `n`. -/
+/-- The partial sum is the evaluation of a polynomial $`s` of degree at most {lean}`n` whose
+residual $`f - s` is orthogonal to every polynomial of degree at most {lean}`n`. -/
 private theorem exists_partialSum_eq_eval (hint : ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ)
     (hp : IsOrthogonal μ p) (hf : MemLp f 2 μ) (n : ℕ) :
     ∃ s : ℝ[X], s.natDegree ≤ n ∧
@@ -226,10 +243,10 @@ private theorem exists_partialSum_eq_eval (hint : ∀ n : ℕ, Integrable (fun x
     simp_rw [eval_smul, smul_eq_mul, mul_left_comm _ a]
     rw [integral_const_mul, ht, mul_zero]
 
-/-- **Orthogonality of the residual.** For a measure with finite moments, an orthogonal system
-`p` and `f ∈ L²(μ)`, the residual `f - S_n f` of the partial sum
-`S_n f = ∑_{k ≤ n} ((∫ f p_k dμ) / h_k) p_k` is orthogonal to every polynomial of degree at most
-`n`. -/
+/-- *Orthogonality of the residual.* For a measure with finite moments, an orthogonal system
+{lean}`p` and $`f \in L^2(\mu)`, the residual $`f - S_n f` of the partial sum
+$`S_n f = \sum_{k \le n} \left(\left(\int f\, p_k \, d\mu\right) / h_k\right) p_k` is orthogonal to
+every polynomial of degree at most {lean}`n`. -/
 theorem integral_sub_partialSum_mul_eval_eq_zero
     (hint : ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ) (hp : IsOrthogonal μ p)
     (hf : MemLp f 2 μ) (hq : q.natDegree ≤ n) :
@@ -239,10 +256,10 @@ theorem integral_sub_partialSum_mul_eval_eq_zero
   simp_rw [hS]
   exact horth q hq
 
-/-- **Pythagoras for the partial sum.** For a measure with finite moments, an orthogonal system
-`p`, `f ∈ L²(μ)` and a polynomial `q` of degree at most `n`,
-`∫ (f - q)² dμ = ∫ (f - S_n f)² dμ + ∫ (S_n f - q)² dμ`, where
-`S_n f = ∑_{k ≤ n} ((∫ f p_k dμ) / h_k) p_k`. -/
+/-- *Pythagoras for the partial sum.* For a measure with finite moments, an orthogonal system
+{lean}`p`, $`f \in L^2(\mu)` and a polynomial {lean}`q` of degree at most {lean}`n`,
+$`\int (f - q)^2 \, d\mu = \int (f - S_n f)^2 \, d\mu + \int (S_n f - q)^2 \, d\mu`, where
+$`S_n f = \sum_{k \le n} \left(\left(\int f\, p_k \, d\mu\right) / h_k\right) p_k`. -/
 theorem integral_sq_sub_eval_eq_add (hint : ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ)
     (hp : IsOrthogonal μ p) (hf : MemLp f 2 μ) (hq : q.natDegree ≤ n) :
     ∫ x, (f x - q.eval x) ^ 2 ∂μ =
@@ -263,11 +280,12 @@ theorem integral_sq_sub_eval_eq_add (hint : ∀ n : ℕ, Integrable (fun x : ℝ
   simp only [eval_sub] at hcross
   rwa [hcross, mul_zero, add_zero] at h
 
-/-- **Least squares.** For a measure with finite moments, an orthogonal system `p` and a
-measurable function `f`, the partial sum `S_n f = ∑_{k ≤ n} ((∫ f p_k dμ) / h_k) p_k`
-approximates `f` in `L²(μ)` at least as well as every polynomial `q` of degree at most `n`
-(Andrews–Askey–Roy, Theorem 5.7.1; Ismail, Theorem 2.1.5). For `f ∉ L²(μ)` both integrals are
-zero, as `f - S_n f` and `f - q` are not square integrable. -/
+/-- *Least squares.* For a measure with finite moments, an orthogonal system {lean}`p` and a
+measurable function {lean}`f`, the partial sum
+$`S_n f = \sum_{k \le n} \left(\left(\int f\, p_k \, d\mu\right) / h_k\right) p_k` approximates
+{lean}`f` in $`L^2(\mu)` at least as well as every polynomial {lean}`q` of degree at most {lean}`n`
+(Andrews–Askey–Roy, Theorem 5.7.1; Ismail, Theorem 2.1.5). For $`f \notin L^2(\mu)` both integrals
+are zero, as $`f - S_n f` and $`f - q` are not square integrable. -/
 theorem integral_sq_sub_partialSum_le (hint : ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ)
     (hp : IsOrthogonal μ p) (hf : AEStronglyMeasurable f μ) (hq : q.natDegree ≤ n) :
     ∫ x, (f x - ∑ k ∈ range (n + 1),
@@ -285,9 +303,10 @@ theorem integral_sq_sub_partialSum_le (hint : ∀ n : ℕ, Integrable (fun x : �
     · have h := ((memLp_two_iff_integrable_sq (hf.sub hS.aestronglyMeasurable)).2 hi).add hS
       rwa [sub_add_cancel] at h
 
-/-- **Uniqueness of the least-squares approximation.** A polynomial `q` of degree at most `n`
-that approximates `f ∈ L²(μ)` as well as the partial sum
-`S_n f = ∑_{k ≤ n} ((∫ f p_k dμ) / h_k) p_k` equals it `μ`-almost everywhere. -/
+/-- *Uniqueness of the least-squares approximation.* A polynomial {lean}`q` of degree at most
+{lean}`n` that approximates $`f \in L^2(\mu)` as well as the partial sum
+$`S_n f = \sum_{k \le n} \left(\left(\int f\, p_k \, d\mu\right) / h_k\right) p_k` equals it
+{lean}`μ`-almost everywhere. -/
 theorem ae_eq_partialSum_of_integral_sq_sub_eq
     (hint : ∀ n : ℕ, Integrable (fun x : ℝ => x ^ n) μ) (hp : IsOrthogonal μ p)
     (hf : MemLp f 2 μ) (hq : q.natDegree ≤ n)

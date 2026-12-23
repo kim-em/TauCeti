@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.OperatorIdeal.Family.TraceClass
 
+set_option doc.verso true
+
 /-!
 # Rank-one operators with the trace norm
 
@@ -50,8 +52,8 @@ private theorem norm_rankOneLinear (x : E) (y : F) :
     gauge_traceClass, ContinuousLinearMap.nuclearENorm_rankOne, ENNReal.toReal_mul,
     toReal_eNorm, toReal_eNorm]
 
-/-- The continuous sesquilinear map sending `x,y` to the trace-class operator
-`z ↦ ⟪y,z⟫ x`. -/
+/-- The continuous sesquilinear map sending $`x,y` to the trace-class operator
+$`z \mapsto \langle y, z \rangle x`. -/
 def traceClassRankOne : E →L[𝕜] F →L⋆[𝕜] ((traceClass 𝕜).operatorGauge F E).Carrier :=
   (rankOneLinear 𝕜).mkContinuous₂ 1 fun x y ↦ by rw [one_mul, norm_rankOneLinear]
 

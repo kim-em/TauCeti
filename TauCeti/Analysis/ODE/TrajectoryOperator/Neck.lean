@@ -13,118 +13,132 @@ import TauCeti.Analysis.ODE.Caratheodory
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Integral.Cosh
 import TauCeti.Topology.MetricSpace.Pseudo.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel and cokernel cancellation on a neck
 
-The operators `D₁ = d/ds + tanh s` and `D₂ = d/ds - tanh s` from `W^{1,2}(ℝ)` to `L²(ℝ)` have
-kernel and cokernel of dimensions `(1, 0)` and `(0, 1)`, the nonzero space spanned by `sech s` in
-each case. Gluing the
-positive end of `D₁` to the negative end of `D₂` along a neck of length `2R` gives the operator
+The operators $`D_1 = d/ds + \operatorname{tanh}(s)` and $`D_2 = d/ds - \operatorname{tanh}(s)` from
+$`W^{1,2}(\mathbb{R})` to $`L^2(\mathbb{R})` have kernel and cokernel of dimensions $`(1, 0)` and
+$`(0, 1)`, the nonzero space spanned by $`\operatorname{sech}(s)` in each case. Gluing the positive
+end of $`D_1` to the negative end of $`D_2` along a neck of length $`2R` gives the operator
 
-`D_R = d/ds - a_R(s)`, `a_R(s) = 1 - tanh (s + R) + tanh (s - R)`
+$`D_R = d/ds - a_R(s)`, $`a_R(s) = 1 - \operatorname{tanh}(s + R) + \operatorname{tanh}(s - R)`
 
-(`TauCeti.neckCoeff`), which is `D₁` near `s = -R` and `D₂` near `s = R`, and whose coefficient
-tends to `1` at both ends. Both statements hold in every `C^k` norm with exponential rates. The
-`k`-th derivative of `a_R` at `s - R` differs from that of `-tanh` at `s` by at most
-`C exp (2 (s - 2 R))`, and at `s + R` from that of `tanh` at `s` by at most
-`C exp (-2 (s + 2 R))`, so the translated operators converge to `D₁` and `D₂` locally in `C^k`
-as `R → ∞`; for each `R` the `k`-th derivative of `a_R - 1` is at most `C exp (2 (|R| - |s|))`.
-All of this follows from the exponential decay of the derivatives of `tanh`
-(`Real.exists_abs_iteratedDeriv_succ_tanh_le`), since `a_R(s) - 1 = tanh (s - R) - tanh (s + R)`.
+({forward}`TauCeti.neckCoeff`), which is $`D_1` near $`s = -R` and $`D_2` near $`s = R`, and whose
+coefficient tends to $`1` at both ends. Both statements hold in every $`C^k` norm with exponential
+rates. The $`k`-th derivative of $`a_R` at $`s - R` differs from that of
+-{name (full := Real.tanh)}`tanh` at $`s` by at most $`C \exp (2 (s - 2 R))`, and at $`s + R` from
+that of {name (full := Real.tanh)}`tanh` at $`s` by at most $`C \exp (-2 (s + 2 R))`, so the
+translated operators converge to $`D_1` and $`D_2` locally in $`C^k` as $`R \to \infty`; for each
+$`R` the $`k`-th derivative of $`a_R - 1` is at most $`C \exp (2 (|R| - |s|))`. All of this follows
+from the exponential decay of the derivatives of {name (full := Real.tanh)}`tanh`
+({name}`Real.exists_abs_iteratedDeriv_succ_tanh_le`), since
+$`a_R(s) - 1 = \operatorname{tanh}(s - R) - \operatorname{tanh}(s + R)`.
 
-This file shows that `D_R` is invertible, for every `R`: the kernel of
-`D₁` cancels against the cokernel of `D₂`, so the index `0 = 1 + (-1)` is additive under gluing
-while the kernel and the cokernel separately are not. It also shows that the inverse is not
-uniformly bounded as the neck grows: as a map into `W^{1,2}` its norm is at least
-`exp (2 R) / 2`, while its values satisfy the `Lᵖ` bound `‖u‖_{Lᵖ} ≤ 2 exp (4 |R|) ‖D_R u‖_{Lᵖ}`,
-which gives the graph-norm bound `‖u‖ ≤ (1 + (1 + ‖a_R‖_{L^∞}) 2 exp (4 |R|)) ‖D_R u‖`. These
-are the two phenomena that the stabilized linear gluing theorem for Cauchy–Riemann operators
-accounts for: an obstruction map from `ker D₁ ⊕ ker D₂` to stabilizing cokernel representatives,
-here a nonzero map `ℝ → ℝ`, and inverse bounds that are uniform only after stabilization.
+This file shows that $`D_R` is invertible, for every $`R`: the kernel of $`D_1` cancels against the
+cokernel of $`D_2`, so the index $`0 = 1 + (-1)` is additive under gluing while the kernel and the
+cokernel separately are not. It also shows that the inverse is not uniformly bounded as the neck
+grows: as a map into $`W^{1,2}` its norm is at least $`\exp (2 R) / 2`, while its values satisfy the
+$`L^p` bound $`\|u\|_{L^p} \le 2 \exp (4 |R|) \|D_R u\|_{L^p}`, which gives the graph-norm bound
+$`\|u\| \le (1 + (1 + \|a_R\|_{L^{\infty}}) 2 \exp (4 |R|)) \|D_R u\|`. These are the two phenomena
+that the stabilized linear gluing theorem for Cauchy–Riemann operators accounts for: an obstruction
+map from $`\ker D_1 \oplus \ker D_2` to stabilizing cokernel representatives, here a nonzero map
+$`\mathbb{R} \to \mathbb{R}`, and inverse bounds that are uniform only after stabilization.
 
-The equation `v' = a_R v` has the explicit positive solution
+The equation $`v' = a_R v` has the explicit positive solution
 
-`F_R(s) = exp s * cosh (s - R) / cosh (s + R)`
+$`F_R(s) = \exp s \cdot \operatorname{cosh}(s - R) / \operatorname{cosh}(s + R)`
 
-(`TauCeti.neckSolution`), with `F_R(s) / exp s → exp (∓ 2 R)` as `s → ±∞`, and the adjoint
-equation `v' = -a_R v` has the solution `1 / F_R`. Neither is square integrable, so neither
-equation has a nonzero square-integrable solution. More precisely `F_R` grows like `exp s` at
-`+∞`, so `D_R` is injective on `W^{1,p}(ℝ, E)` for every real Banach space `E` and every
-`1 ≤ p ≤ ∞` (`TauCeti.WeakDerivStep.injective_trajectoryOperator_of_scalarGrowth`).
+({forward}`TauCeti.neckSolution`), with $`F_R(s) / \exp s \to \exp (\mp 2 R)` as $`s \to \pm\infty`,
+and the adjoint equation $`v' = -a_R v` has the solution $`1 / F_R`. Neither is square integrable,
+so neither equation has a nonzero square-integrable solution. More precisely $`F_R` grows like
+$`\exp s` at $`+\infty`, so $`D_R` is injective on $`W^{1,p}(\mathbb{R}, E)` for every real Banach
+space $`E` and every $`1 \le p \le \infty`
+({name}`TauCeti.WeakDerivStep.injective_trajectoryOperator_of_scalarGrowth`).
 
-The inverse of `D_R` is explicit. Since `F_R(s) = exp s * cosh (s - R) / cosh (s + R)` and the
-second factor lies between `exp (-2 |R|)` and `exp (2 |R|)`, the solution grows at rate `1` up to
-a factor: `F_R(s) ≤ exp (4 |R|) exp (-(t - s)) F_R(t)` for all `s` and `t`. So the Green integral
-of `TauCeti.Analysis.ODE.TrajectoryOperator.ScalarGreen` applies: for a real Banach space `E`
-and `1 ≤ p < ∞`, `D_R` is a bijection from `W^{1,p}(ℝ, E)` onto `Lᵖ(ℝ, E)` with
-`‖u‖_{Lᵖ} ≤ 2 exp (4 |R|) ‖D_R u‖_{Lᵖ}`, and its inverse sends every `f ∈ Lᵖ(ℝ, E)` to
+The inverse of $`D_R` is explicit. Since
+$`F_R(s) = \exp s \cdot \operatorname{cosh}(s - R) / \operatorname{cosh}(s + R)` and the second
+factor lies between $`\exp (-2 |R|)` and $`\exp (2 |R|)`, the solution grows at rate $`1` up to a
+factor: $`F_R(s) \le \exp (4 |R|) \exp (-(t - s)) F_R(t)` for all $`s` and $`t`. So the Green
+integral of {module}`TauCeti.Analysis.ODE.TrajectoryOperator.ScalarGreen` applies: for a real Banach
+space $`E` and $`1 \le p < \infty`, $`D_R` is a bijection from $`W^{1,p}(\mathbb{R}, E)` onto
+$`L^p(\mathbb{R}, E)` with $`\|u\|_{L^p} \le 2 \exp (4 |R|) \|D_R u\|_{L^p}`, and its inverse sends
+every $`f \in L^p(\mathbb{R}, E)` to
 
-`u(s) = -F_R(s) ∫_{t > s} f(t) / F_R(t) dt`.
+$`u(s) = -F_R(s) \int_{t > s} f(t) / F_R(t) dt`.
 
-For the lower bound on the inverse, the translated kernel element `ξ_R(s) = sech (s + R)` of `D₁`
-satisfies `D_R ξ_R = -exp (s - R) / (cosh (s - R) cosh (s + R))`, and pointwise
-`|D_R ξ_R (s)| ≤ 2 exp (-2 R) sech (s - R) = 2 exp (-2 R) ξ_R (-s)`, so
-`‖D_R ξ_R‖ ≤ 2 exp (-2 R) ‖ξ_R‖` in `L²`.
+For the lower bound on the inverse, the translated kernel element
+$`\xi_R(s) = \operatorname{sech}(s + R)` of $`D_1` satisfies
+$`D_R \xi_R = -\exp (s - R) / (\operatorname{cosh}(s - R) \operatorname{cosh}(s + R))`, and
+pointwise
+$`|D_R \xi_R (s)| \le 2 \exp (-2 R) \operatorname{sech}(s - R) = 2 \exp (-2 R) \xi_R (-s)`, so
+$`\|D_R \xi_R\| \le 2 \exp (-2 R) \|\xi_R\|` in $`L^2`.
 
-The operator is written in the convention `D_A u = u' + A u` of
-`TauCeti.WeakDerivStep.trajectoryOperator`, with the coefficient `A(s) = -a_R(s) • id` acting on
-a real Banach space `E`. The scalar example is `E = ℝ`; `E = ℂ` is its
-complexification, the zero Fourier mode of the cylinder operator `∂ₛ + i ∂ₜ - a_R(s)`. The other
-Fourier modes `d/ds - (a_R + 2πk)`, `k ≠ 0`, are invertible with inverse of norm at most `1` for
-every `R ≥ 0` (`TauCeti.Analysis.ODE.TrajectoryOperator.FourierMode`, which applies because
-`|a_R| ≤ 1` and `|a_R'| ≤ 1`), so on the cylinder the cancellation and the growth of the inverse
-are carried by the zero mode alone.
+The operator is written in the convention $`D_A u = u' + A u` of
+{name}`TauCeti.WeakDerivStep.trajectoryOperator`, with the coefficient $`A(s) = -a_R(s) \cdot id`
+acting on a real Banach space $`E`. The scalar example is $`E = \mathbb{R}`; $`E = \mathbb{C}` is
+its complexification, the zero Fourier mode of the cylinder operator
+$`\partial_s + i \partial_t - a_R(s)`. The other Fourier modes $`d/ds - (a_R + 2\pi k)`, $`k \ne 0`,
+are invertible with inverse of norm at most $`1` for every $`R \ge 0`
+({module}`TauCeti.Analysis.ODE.TrajectoryOperator.FourierMode`, which applies because $`|a_R| \le 1`
+and $`|a_R'| \le 1`), so on the cylinder the cancellation and the growth of the inverse are carried
+by the zero mode alone.
 
 ## Main declarations
 
-* `TauCeti.neckCoeff`: the coefficient `a_R(s) = 1 - tanh (s + R) + tanh (s - R)`, with the closed
-  form `TauCeti.neckCoeff_eq`, the bounds `-1 < a_R ≤ 1` for `R ≥ 0` and `|a_R'| ≤ 1`, the limits
-  `1` at both ends, and the exponential comparisons with `-tanh` and `tanh` after translation by
-  `∓R`.
-* `TauCeti.exists_abs_iteratedDeriv_neckCoeff_sub_add_iteratedDeriv_tanh_le` and
-  `TauCeti.exists_abs_iteratedDeriv_neckCoeff_add_sub_iteratedDeriv_tanh_le`: the exponential
-  `C^k` comparisons of the translated coefficients with `-tanh` and `tanh`, with the resulting
-  local `C^k` convergence `TauCeti.tendstoUniformlyOn_iteratedDeriv_neckCoeff_sub` and
-  `TauCeti.tendstoUniformlyOn_iteratedDeriv_neckCoeff_add` as `R → ∞`.
-* `TauCeti.exists_abs_iteratedDeriv_neckCoeff_sub_one_le`: the exponential `C^k` convergence of
-  the coefficient to `1` at both ends.
-* `TauCeti.neckSolution`: the positive solution `F_R` of `v' = a_R v`, with its asymptotics and
-  the growth bound `TauCeti.neckSolution_le_mul_exp_mul_neckSolution`.
-* `TauCeti.squareIntegrableSolutions_neg_neckCoeff_smul_id` and
-  `TauCeti.squareIntegrableSolutions_neckCoeff_smul_id`: neither `v' = a_R v` nor `v' = -a_R v`
-  has a nonzero square-integrable solution.
-* `TauCeti.WeakDerivStep.ker_trajectoryOperator_neg_neckCoeff_smul_id`,
-  `TauCeti.WeakDerivStep.range_trajectoryOperator_neg_neckCoeff_smul_id` and
-  `TauCeti.WeakDerivStep.bijective_trajectoryOperator_neg_neckCoeff_smul_id`: `D_R` has zero kernel
-  and is surjective.
-* `TauCeti.WeakDerivStep.norm_prev_le_mul_norm_trajectoryOperator_neg_neckCoeff_smul_id`: the
-  `Lᵖ` value bound `‖u‖_{Lᵖ} ≤ 2 exp (4 |R|) ‖D_R u‖_{Lᵖ}` (not a graph-norm bound; with
-  `TauCeti.WeakDerivStep.norm_le_mul_norm_trajectoryOperator_of_scalarGrowth` the graph-norm
-  constant is `1 + (1 + ‖a_R‖_{L^∞}) 2 exp (4 |R|)`).
-* `TauCeti.WeakDerivStep.prev_ae_eq_scalarGreenIntegral_neckSolution_of_trajectoryOperator_ae_eq`:
-  the inverse of `D_R` is the integral `-F_R(s) ∫_{t > s} f(t) / F_R(t) dt` on all of `Lᵖ`.
-* `TauCeti.WeakDerivStep.exists_norm_trajectoryOperator_neg_neckCoeff_smul_id_le`: the test path
-  `sech (s + R)` has `‖D_R u‖ ≤ 2 exp (-2 R) ‖u‖`.
-* `TauCeti.WeakDerivStep.exp_div_two_le_of_forall_norm_le_mul_norm_trajectoryOperator_neckCoeff`:
-  hence every bound `‖u‖ ≤ C ‖D_R u‖` has `C ≥ exp (2 R) / 2`; so does every bound
-  `‖u‖_{L²} ≤ C ‖D_R u‖` on the values alone
-  (`exp_div_two_le_of_forall_norm_prev_le_mul_norm_trajectoryOperator_neckCoeff`).
-* `TauCeti.WeakDerivStep.norm_le_norm_trajectoryOperator_neg_fourierModeCoeff_neckCoeff_smul_id`,
-  `TauCeti.WeakDerivStep.ker_trajectoryOperator_neg_fourierModeCoeff_neckCoeff_smul_id` and
-  `TauCeti.WeakDerivStep.range_trajectoryOperator_neg_fourierModeCoeff_neckCoeff_smul_id`: for
-  `R ≥ 0` and `k ≠ 0`, the `k`-th Fourier mode `d/ds - (a_R + 2πk)` of the cylinder operator has
-  zero kernel, is onto, and satisfies `‖u‖ ≤ ‖D u‖`.
+* {forward}`TauCeti.neckCoeff`: the coefficient
+  $`a_R(s) = 1 - \operatorname{tanh}(s + R) + \operatorname{tanh}(s - R)`, with the closed form
+  {forward}`TauCeti.neckCoeff_eq`, the bounds $`-1 < a_R \le 1` for $`R \ge 0` and $`|a_R'| \le 1`,
+  the limits $`1` at both ends, and the exponential comparisons with
+  -{name (full := Real.tanh)}`tanh` and {name (full := Real.tanh)}`tanh` after translation by
+  $`\mp R`.
+* {forward}`TauCeti.exists_abs_iteratedDeriv_neckCoeff_sub_add_iteratedDeriv_tanh_le` and
+  {forward}`TauCeti.exists_abs_iteratedDeriv_neckCoeff_add_sub_iteratedDeriv_tanh_le`: the
+  exponential $`C^k` comparisons of the translated coefficients with
+  -{name (full := Real.tanh)}`tanh` and {name (full := Real.tanh)}`tanh`, with the resulting local
+  $`C^k` convergence {forward}`TauCeti.tendstoUniformlyOn_iteratedDeriv_neckCoeff_sub` and
+  {forward}`TauCeti.tendstoUniformlyOn_iteratedDeriv_neckCoeff_add` as $`R \to \infty`.
+* {forward}`TauCeti.exists_abs_iteratedDeriv_neckCoeff_sub_one_le`: the exponential $`C^k`
+  convergence of the coefficient to $`1` at both ends.
+* {forward}`TauCeti.neckSolution`: the positive solution $`F_R` of $`v' = a_R v`, with its
+  asymptotics and the growth bound {forward}`TauCeti.neckSolution_le_mul_exp_mul_neckSolution`.
+* {forward}`TauCeti.squareIntegrableSolutions_neg_neckCoeff_smul_id` and
+  {forward}`TauCeti.squareIntegrableSolutions_neckCoeff_smul_id`: neither $`v' = a_R v` nor
+  $`v' = -a_R v` has a nonzero square-integrable solution.
+* {forward}`TauCeti.WeakDerivStep.ker_trajectoryOperator_neg_neckCoeff_smul_id`,
+  {forward}`TauCeti.WeakDerivStep.range_trajectoryOperator_neg_neckCoeff_smul_id` and
+  {forward}`TauCeti.WeakDerivStep.bijective_trajectoryOperator_neg_neckCoeff_smul_id`: $`D_R` has
+  zero kernel and is surjective.
+* {forward}`TauCeti.WeakDerivStep.norm_prev_le_mul_norm_trajectoryOperator_neg_neckCoeff_smul_id`:
+  the $`L^p` value bound $`\|u\|_{L^p} \le 2 \exp (4 |R|) \|D_R u\|_{L^p}` (not a graph-norm bound;
+  with {name}`TauCeti.WeakDerivStep.norm_le_mul_norm_trajectoryOperator_of_scalarGrowth` the
+  graph-norm constant is $`1 + (1 + \|a_R\|_{L^{\infty}}) 2 \exp (4 |R|)`).
+* {forward}`TauCeti.WeakDerivStep.prev_ae_eq_scalarGreenIntegral_neckSolution_of_trajectoryOperator_ae_eq`:
+  the inverse of $`D_R` is the integral $`-F_R(s) \int_{t > s} f(t) / F_R(t) dt` on all of $`L^p`.
+* {forward}`TauCeti.WeakDerivStep.exists_norm_trajectoryOperator_neg_neckCoeff_smul_id_le`: the test
+  path $`\operatorname{sech}(s + R)` has $`\|D_R u\| \le 2 \exp (-2 R) \|u\|`.
+* {forward}`TauCeti.WeakDerivStep.exp_div_two_le_of_forall_norm_le_mul_norm_trajectoryOperator_neckCoeff`:
+  hence every bound $`\|u\| \le C \|D_R u\|` has $`C \ge \exp (2 R) / 2`; so does every bound
+  $`\|u\|_{L^2} \le C \|D_R u\|` on the values alone
+  ({forward (full := TauCeti.WeakDerivStep.exp_div_two_le_of_forall_norm_prev_le_mul_norm_trajectoryOperator_neckCoeff)}`exp_div_two_le_of_forall_norm_prev_le_mul_norm_trajectoryOperator_neckCoeff`).
+* {forward}`TauCeti.WeakDerivStep.norm_le_norm_trajectoryOperator_neg_fourierModeCoeff_neckCoeff_smul_id`,
+  {forward}`TauCeti.WeakDerivStep.ker_trajectoryOperator_neg_fourierModeCoeff_neckCoeff_smul_id` and
+  {forward}`TauCeti.WeakDerivStep.range_trajectoryOperator_neg_fourierModeCoeff_neckCoeff_smul_id`:
+  for $`R \ge 0` and $`k \ne 0`, the $`k`-th Fourier mode $`d/ds - (a_R + 2\pi k)` of the cylinder
+  operator has zero kernel, is onto, and satisfies $`\|u\| \le \|D u\|`.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Chapter 10 (gluing, including the linear gluing of
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Chapter 10 (gluing, including the linear gluing of
   Cauchy–Riemann operators).
-* M. Schwarz, *Morse Homology*, Birkhäuser, 1993, Chapter 2 (the linearized trajectory operator
+* M. Schwarz, _Morse Homology_, Birkhäuser, 1993, Chapter 2 (the linearized trajectory operator
   and the additivity of its index under gluing).
-* W. A. Coppel, *Dichotomies in Stability Theory*, Lecture Notes in Mathematics **629**,
-  Springer (1978) (the Green function of `u' = a(t) u + f` under an exponential dichotomy).
+* W. A. Coppel, _Dichotomies in Stability Theory_, Lecture Notes in Mathematics *629*,
+  Springer (1978) (the Green function of $`u' = a(t) u + f` under an exponential dichotomy).
 -/
 
 public section
@@ -136,16 +150,18 @@ open scoped ENNReal Topology
 
 namespace TauCeti
 
-/-! ### The coefficient `a_R` -/
+/-! ### The coefficient $`a_R` -/
 
-/-- The coefficient `a_R(s) = 1 - tanh (s + R) + tanh (s - R)` of the operator `d/ds - a_R` on a
-neck of length `2 R`, obtained by gluing `d/ds + tanh (s + R)` to `d/ds - tanh (s - R)`. -/
+/-- The coefficient $`a_R(s) = 1 - \operatorname{tanh}(s + R) + \operatorname{tanh}(s - R)` of the
+operator $`d/ds - a_R` on a neck of length $`2 R`, obtained by gluing
+$`d/ds + \operatorname{tanh}(s + R)` to $`d/ds - \operatorname{tanh}(s - R)`. -/
 def neckCoeff (R s : ℝ) : ℝ := 1 - tanh (s + R) + tanh (s - R)
 
 theorem neckCoeff_def (R s : ℝ) : neckCoeff R s = 1 - tanh (s + R) + tanh (s - R) := (rfl)
 
-/-- The closed form `a_R(s) = 1 - 2 sinh (2 R) / (cosh (2 s) + cosh (2 R))` of the neck
-coefficient. -/
+/-- The closed form
+$`a_R(s) = 1 - 2 \operatorname{sinh}(2 R) / (\operatorname{cosh}(2 s) + \operatorname{cosh}(2 R))`
+of the neck coefficient. -/
 theorem neckCoeff_eq (R s : ℝ) :
     neckCoeff R s = 1 - 2 * sinh (2 * R) / (cosh (2 * s) + cosh (2 * R)) := by
   have h₁ := (cosh_pos (s + R)).ne'
@@ -170,28 +186,30 @@ theorem contDiff_neckCoeff (R : ℝ) {n : WithTop ℕ∞} : ContDiff ℝ n (neck
   unfold neckCoeff
   fun_prop
 
-/-- The neck coefficient is greater than `-1`. -/
+/-- The neck coefficient is greater than $`-1`. -/
 theorem neg_one_lt_neckCoeff (R s : ℝ) : -1 < neckCoeff R s := by
   rw [neckCoeff_def]
   linarith [tanh_lt_one (s + R), neg_one_lt_tanh (s - R)]
 
-/-- For `R ≥ 0` the neck coefficient is at most `1`. -/
+/-- For $`R \ge 0` the neck coefficient is at most $`1`. -/
 theorem neckCoeff_le_one {R : ℝ} (hR : 0 ≤ R) (s : ℝ) : neckCoeff R s ≤ 1 := by
   rw [neckCoeff_def]
   linarith [tanh_strictMono.monotone (by linarith : s - R ≤ s + R)]
 
-/-- For `R ≥ 0` the neck coefficient satisfies `|a_R| ≤ 1`. -/
+/-- For $`R \ge 0` the neck coefficient satisfies $`|a_R| \le 1`. -/
 theorem abs_neckCoeff_le_one {R : ℝ} (hR : 0 ≤ R) (s : ℝ) : |neckCoeff R s| ≤ 1 :=
   abs_le.2 ⟨(neg_one_lt_neckCoeff R s).le, neckCoeff_le_one hR s⟩
 
-/-- The neck coefficient satisfies `|a_R| ≤ 3` for every `R`. -/
+/-- The neck coefficient satisfies $`|a_R| \le 3` for every {lean}`R`. -/
 theorem abs_neckCoeff_le_three (R s : ℝ) : |neckCoeff R s| ≤ 3 := by
   refine abs_le.2 ⟨by linarith [neg_one_lt_neckCoeff R s], ?_⟩
   rw [neckCoeff_def]
   linarith [tanh_lt_one (s - R), neg_one_lt_tanh (s + R)]
 
-/-- Since `a_R = 1 - 2 sinh (2 R) / (cosh (2 s) + cosh (2 R))`, the coefficient tends to `1`
-along any filter on which `cosh (2 s)` tends to infinity. -/
+/-- Since
+$`a_R = 1 - 2 \operatorname{sinh}(2 R) / (\operatorname{cosh}(2 s) + \operatorname{cosh}(2 R))`, the
+coefficient tends to $`1` along any filter on which $`\operatorname{cosh}(2 s)` tends to infinity.
+-/
 private theorem tendsto_neckCoeff_of_tendsto {l : Filter ℝ} (R : ℝ)
     (h : Tendsto (fun s ↦ cosh (2 * s)) l atTop) :
     Tendsto (neckCoeff R) l (𝓝 1) := by
@@ -199,16 +217,17 @@ private theorem tendsto_neckCoeff_of_tendsto {l : Filter ℝ} (R : ℝ)
     (tendsto_atTop_add_const_right _ (cosh (2 * R)) h).inv_tendsto_atTop)
   simpa [funext (neckCoeff_eq R), div_eq_mul_inv] using this
 
-/-- The neck coefficient tends to `1` at `+∞`. -/
+/-- The neck coefficient tends to $`1` at $`+\infty`. -/
 theorem tendsto_neckCoeff_atTop (R : ℝ) : Tendsto (neckCoeff R) atTop (𝓝 1) :=
   tendsto_neckCoeff_of_tendsto R (tendsto_cosh_atTop.comp (tendsto_id.const_mul_atTop two_pos))
 
-/-- The neck coefficient tends to `1` at `-∞`. -/
+/-- The neck coefficient tends to $`1` at $`-\infty`. -/
 theorem tendsto_neckCoeff_atBot (R : ℝ) : Tendsto (neckCoeff R) atBot (𝓝 1) :=
   tendsto_neckCoeff_of_tendsto R (tendsto_cosh_atBot.comp (tendsto_id.const_mul_atBot two_pos))
 
 /-- The derivative of the neck coefficient,
-`a_R'(s) = 4 sinh (2 R) sinh (2 s) / (cosh (2 s) + cosh (2 R)) ^ 2`. -/
+$`a_R'(s) = 4 \operatorname{sinh}(2 R) \operatorname{sinh}(2 s) / (\operatorname{cosh}(2 s) + \operatorname{cosh}(2 R))^2`.
+-/
 theorem hasDerivAt_neckCoeff (R s : ℝ) :
     HasDerivAt (neckCoeff R)
       (4 * sinh (2 * R) * sinh (2 * s) / (cosh (2 * s) + cosh (2 * R)) ^ 2) s := by
@@ -222,8 +241,8 @@ theorem hasDerivAt_neckCoeff (R s : ℝ) :
     ring
 
 /-- The derivative of the neck coefficient as a difference of two squared hyperbolic secants,
-`a_R'(s) = sech² (s - R) - sech² (s + R)`, from differentiating `1 - tanh (s + R) + tanh (s - R)`
-term by term. -/
+$`a_R'(s) = \operatorname{sech}^2(s - R) - \operatorname{sech}^2(s + R)`, from differentiating
+{lean}`1 - tanh (s + R) + tanh (s - R)` term by term. -/
 theorem hasDerivAt_neckCoeff_one_div_cosh_sq (R s : ℝ) :
     HasDerivAt (neckCoeff R) (1 / cosh (s - R) ^ 2 - 1 / cosh (s + R) ^ 2) s := by
   have h₁ := (hasDerivAt_tanh (s + R)).comp s ((hasDerivAt_id' s).add_const R)
@@ -233,8 +252,9 @@ theorem hasDerivAt_neckCoeff_one_div_cosh_sq (R s : ℝ) :
     simp [neckCoeff_def]
   · ring
 
-/-- The derivative of the neck coefficient, `a_R'(s) = sech² (s - R) - sech² (s + R)`, is a
-difference of two numbers in `(0, 1]`, so `|a_R'| ≤ 1`. -/
+/-- The derivative of the neck coefficient,
+$`a_R'(s) = \operatorname{sech}^2(s - R) - \operatorname{sech}^2(s + R)`, is a difference of two
+numbers in $`(0, 1]`, so $`|a_R'| \le 1`. -/
 theorem abs_deriv_neckCoeff_le_one (R s : ℝ) : |deriv (neckCoeff R) s| ≤ 1 := by
   have hb (x : ℝ) : 0 ≤ 1 / cosh x ^ 2 ∧ 1 / cosh x ^ 2 ≤ 1 := by
     have hx := one_le_cosh x
@@ -242,7 +262,7 @@ theorem abs_deriv_neckCoeff_le_one (R s : ℝ) : |deriv (neckCoeff R) s| ≤ 1 :
   rw [(hasDerivAt_neckCoeff_one_div_cosh_sq R s).deriv, abs_le]
   constructor <;> linarith [hb (s + R), hb (s - R)]
 
-/-- The derivative of the neck coefficient is bounded by `4 |sinh (2 R)| / D`. -/
+/-- The derivative of the neck coefficient is bounded by $`4 |\operatorname{sinh}(2 R)| / D`. -/
 private theorem norm_deriv_neckCoeff_le (R s : ℝ) :
     ‖deriv (neckCoeff R) s‖ ≤ 4 * |sinh (2 * R)| * (cosh (2 * s) + cosh (2 * R))⁻¹ := by
   have hD : 0 < cosh (2 * s) + cosh (2 * R) := add_pos (cosh_pos _) (cosh_pos _)
@@ -264,19 +284,20 @@ private theorem tendsto_deriv_neckCoeff_of_tendsto {l : Filter ℝ} (R : ℝ)
   simpa using (tendsto_const_nhds (x := 4 * |sinh (2 * R)|)).mul
     (tendsto_atTop_add_const_right _ (cosh (2 * R)) h).inv_tendsto_atTop
 
-/-- The derivative of the neck coefficient tends to `0` at `+∞`. -/
+/-- The derivative of the neck coefficient tends to $`0` at $`+\infty`. -/
 theorem tendsto_deriv_neckCoeff_atTop (R : ℝ) : Tendsto (deriv (neckCoeff R)) atTop (𝓝 0) :=
   tendsto_deriv_neckCoeff_of_tendsto R
     (tendsto_cosh_atTop.comp (tendsto_id.const_mul_atTop two_pos))
 
-/-- The derivative of the neck coefficient tends to `0` at `-∞`. -/
+/-- The derivative of the neck coefficient tends to $`0` at $`-\infty`. -/
 theorem tendsto_deriv_neckCoeff_atBot (R : ℝ) : Tendsto (deriv (neckCoeff R)) atBot (𝓝 0) :=
   tendsto_deriv_neckCoeff_of_tendsto R
     (tendsto_cosh_atBot.comp (tendsto_id.const_mul_atBot two_pos))
 
-/-- **The neck near `-R` is `d/ds + tanh s`.** After translation by `-R`, the neck coefficient
-differs from `-tanh` by at most `2 exp (2 (s - 2 R))`; so `a_R(s - R) → -tanh s` uniformly on
-every half-line `s ≤ c`, exponentially fast as `R → ∞`. -/
+/-- *The neck near $`-R` is $`d/ds + \operatorname{tanh}(s)`.* After translation by $`-R`, the neck
+coefficient differs from {lean}`-tanh` by at most $`2 \exp (2 (s - 2 R))`; so
+$`a_R(s - R) \to -\operatorname{tanh}(s)` uniformly on every half-line $`s \le c`, exponentially
+fast as $`R \to \infty`. -/
 theorem abs_neckCoeff_sub_add_tanh_le (R s : ℝ) :
     |neckCoeff R (s - R) + tanh s| ≤ 2 * exp (2 * (s - 2 * R)) := by
   have h : neckCoeff R (s - R) + tanh s = 1 + tanh (s - 2 * R) := by
@@ -285,9 +306,10 @@ theorem abs_neckCoeff_sub_add_tanh_le (R s : ℝ) :
   rw [h, abs_of_pos (by linarith [neg_one_lt_tanh (s - 2 * R)])]
   exact one_add_tanh_le _
 
-/-- **The neck near `R` is `d/ds - tanh s`.** After translation by `R`, the neck coefficient
-differs from `tanh` by at most `2 exp (-2 (s + 2 R))`; so `a_R(s + R) → tanh s` uniformly on
-every half-line `s ≥ c`, exponentially fast as `R → ∞`. -/
+/-- *The neck near {lean}`R` is $`d/ds - \operatorname{tanh}(s)`.* After translation by {lean}`R`,
+the neck coefficient differs from {name}`tanh` by at most $`2 \exp (-2 (s + 2 R))`; so
+$`a_R(s + R) \to \operatorname{tanh}(s)` uniformly on every half-line $`s \ge c`, exponentially fast
+as $`R \to \infty`. -/
 theorem abs_neckCoeff_add_sub_tanh_le (R s : ℝ) :
     |neckCoeff R (s + R) - tanh s| ≤ 2 * exp (-(2 * (s + 2 * R))) := by
   have h : neckCoeff R (s + R) - tanh s = 1 - tanh (s + 2 * R) := by
@@ -296,10 +318,11 @@ theorem abs_neckCoeff_add_sub_tanh_le (R s : ℝ) :
   rw [h, abs_of_pos (by linarith [tanh_lt_one (s + 2 * R)])]
   exact one_sub_tanh_le _
 
-/-! ### Convergence of the coefficient in every `C^k` norm -/
+/-! ### Convergence of the coefficient in every $`C^k` norm -/
 
 /-- Every derivative of positive order of the neck coefficient is the difference
-`tanh⁽ⁿ⁺¹⁾ (s - R) - tanh⁽ⁿ⁺¹⁾ (s + R)` of two translated derivatives of `tanh`. -/
+$`\operatorname{tanh}^{(n+1)}(s - R) - \operatorname{tanh}^{(n+1)}(s + R)` of two translated
+derivatives of {name}`tanh`. -/
 theorem iteratedDeriv_succ_neckCoeff (n : ℕ) (R s : ℝ) :
     iteratedDeriv (n + 1) (neckCoeff R) s =
       iteratedDeriv (n + 1) tanh (s - R) - iteratedDeriv (n + 1) tanh (s + R) := by
@@ -310,11 +333,12 @@ theorem iteratedDeriv_succ_neckCoeff (n : ℕ) (R s : ℝ) :
     iteratedDeriv_neg, iteratedDeriv_comp_add_const, iteratedDeriv_comp_sub_const]
   ring
 
-/-- **The neck near `-R` is `d/ds + tanh s` in every `C^k` norm.** For each order `k` there is a
-constant `C` such that, for every `R` and `s`, the `k`-th derivative of the neck coefficient at
-`s - R` differs from that of `-tanh` at `s` by at most `C exp (2 (s - 2 R))`. So the translated
-coefficients `a_R(· - R)` converge to `-tanh` in `C^k` on every half-line `s ≤ c`,
-exponentially fast as `R → ∞`. At order `0` this is `TauCeti.abs_neckCoeff_sub_add_tanh_le`. -/
+/-- *The neck near $`-R` is $`d/ds + \operatorname{tanh}(s)` in every $`C^k` norm.* For each order
+{lean}`k` there is a constant $`C` such that, for every $`R` and $`s`, the {lean}`k`-th derivative
+of the neck coefficient at $`s - R` differs from that of {lean}`-tanh` at $`s` by at most
+$`C \exp (2 (s - 2 R))`. So the translated coefficients $`a_R(\cdot - R)` converge to {lean}`-tanh`
+in $`C^k` on every half-line $`s \le c`, exponentially fast as $`R \to \infty`. At order $`0` this
+is {name}`TauCeti.abs_neckCoeff_sub_add_tanh_le`. -/
 theorem exists_abs_iteratedDeriv_neckCoeff_sub_add_iteratedDeriv_tanh_le (k : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ R s, |iteratedDeriv k (neckCoeff R) (s - R) + iteratedDeriv k tanh s| ≤
       C * exp (2 * (s - 2 * R)) := by
@@ -329,11 +353,12 @@ theorem exists_abs_iteratedDeriv_neckCoeff_sub_add_iteratedDeriv_tanh_le (k : �
     refine (hC _).trans (mul_le_mul_of_nonneg_left (exp_le_exp.2 ?_) hC₀)
     linarith [neg_abs_le (s - 2 * R)]
 
-/-- **The neck near `R` is `d/ds - tanh s` in every `C^k` norm.** For each order `k` there is a
-constant `C` such that, for every `R` and `s`, the `k`-th derivative of the neck coefficient at
-`s + R` differs from that of `tanh` at `s` by at most `C exp (-2 (s + 2 R))`. So the translated
-coefficients `a_R(· + R)` converge to `tanh` in `C^k` on every half-line `s ≥ c`, exponentially
-fast as `R → ∞`. At order `0` this is `TauCeti.abs_neckCoeff_add_sub_tanh_le`. -/
+/-- *The neck near $`R` is $`d/ds - \operatorname{tanh}(s)` in every $`C^k` norm.* For each order
+{lean}`k` there is a constant $`C` such that, for every $`R` and $`s`, the {lean}`k`-th derivative
+of the neck coefficient at $`s + R` differs from that of {name}`tanh` at $`s` by at most
+$`C \exp (-2 (s + 2 R))`. So the translated coefficients $`a_R(\cdot + R)` converge to {name}`tanh`
+in $`C^k` on every half-line $`s \ge c`, exponentially fast as $`R \to \infty`. At order $`0` this
+is {name}`TauCeti.abs_neckCoeff_add_sub_tanh_le`. -/
 theorem exists_abs_iteratedDeriv_neckCoeff_add_sub_iteratedDeriv_tanh_le (k : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ R s, |iteratedDeriv k (neckCoeff R) (s + R) - iteratedDeriv k tanh s| ≤
       C * exp (-(2 * (s + 2 * R))) := by
@@ -348,9 +373,9 @@ theorem exists_abs_iteratedDeriv_neckCoeff_add_sub_iteratedDeriv_tanh_le (k : �
     refine (hC _).trans (mul_le_mul_of_nonneg_left (exp_le_exp.2 ?_) hC₀)
     linarith [le_abs_self (s + 2 * R)]
 
-/-- The translated neck coefficients `a_R(· - R)` converge to `-tanh` as `R → ∞` in every `C^k`
-norm, uniformly on every half-line `s ≤ c`: the neck operator `d/ds - a_R`, read near `-R`,
-converges to `d/ds + tanh s`. -/
+/-- The translated neck coefficients $`a_R(\cdot - R)` converge to {lean}`-tanh` as $`R \to \infty`
+in every $`C^k` norm, uniformly on every half-line $`s \le c`: the neck operator $`d/ds - a_R`, read
+near $`-R`, converges to $`d/ds + \operatorname{tanh}(s)`. -/
 theorem tendstoUniformlyOn_iteratedDeriv_neckCoeff_sub (k : ℕ) (c : ℝ) :
     TendstoUniformlyOn (fun R s ↦ iteratedDeriv k (neckCoeff R) (s - R))
       (fun s ↦ -iteratedDeriv k tanh s) atTop (Iic c) := by
@@ -364,9 +389,9 @@ theorem tendstoUniformlyOn_iteratedDeriv_neckCoeff_sub (k : ℕ) (c : ℝ) :
   refine (hC R s).trans (mul_le_mul_of_nonneg_left (exp_le_exp.2 ?_) hC₀)
   linarith [mem_Iic.1 hs]
 
-/-- The translated neck coefficients `a_R(· + R)` converge to `tanh` as `R → ∞` in every `C^k`
-norm, uniformly on every half-line `s ≥ c`: the neck operator `d/ds - a_R`, read near `R`,
-converges to `d/ds - tanh s`. -/
+/-- The translated neck coefficients $`a_R(\cdot + R)` converge to {name}`tanh` as $`R \to \infty`
+in every $`C^k` norm, uniformly on every half-line $`s \ge c`: the neck operator $`d/ds - a_R`, read
+near $`R`, converges to $`d/ds - \operatorname{tanh}(s)`. -/
 theorem tendstoUniformlyOn_iteratedDeriv_neckCoeff_add (k : ℕ) (c : ℝ) :
     TendstoUniformlyOn (fun R s ↦ iteratedDeriv k (neckCoeff R) (s + R))
       (iteratedDeriv k tanh) atTop (Ici c) := by
@@ -380,16 +405,17 @@ theorem tendstoUniformlyOn_iteratedDeriv_neckCoeff_add (k : ℕ) (c : ℝ) :
   refine (hC R s).trans (mul_le_mul_of_nonneg_left (exp_le_exp.2 ?_) hC₀)
   linarith [mem_Ici.1 hs]
 
-/-- `a_R(s) - 1 = tanh (s - R) - tanh (s + R)`. -/
+/-- $`a_R(s) - 1 = \operatorname{tanh}(s - R) - \operatorname{tanh}(s + R)`. -/
 theorem neckCoeff_sub_one (R s : ℝ) : neckCoeff R s - 1 = tanh (s - R) - tanh (s + R) := by
   rw [neckCoeff_def]
   ring
 
-/-- **The neck coefficient converges to `1` at both ends in every `C^k` norm.** For each order `k`
-there is a constant `C` such that, for every `R` and `s`, the `k`-th derivative of `a_R - 1` at
-`s` is at most `C exp (2 (|R| - |s|))` in absolute value. So for each fixed neck length the
-coefficient of `d/ds - a_R` converges to its limit `1` at both ends exponentially in `C^k`, at
-the rate `exp (-2 |s|)` set by the ends of the two pieces `d/ds ± tanh s`. -/
+/-- *The neck coefficient converges to $`1` at both ends in every $`C^k` norm.* For each order
+{lean}`k` there is a constant $`C` such that, for every $`R` and $`s`, the {lean}`k`-th derivative
+of $`a_R - 1` at $`s` is at most $`C \exp (2 (|R| - |s|))` in absolute value. So for each fixed neck
+length the coefficient of $`d/ds - a_R` converges to its limit $`1` at both ends exponentially in
+$`C^k`, at the rate $`\exp (-2 |s|)` set by the ends of the two pieces
+$`d/ds \pm \operatorname{tanh}(s)`. -/
 theorem exists_abs_iteratedDeriv_neckCoeff_sub_one_le (k : ℕ) :
     ∃ C, 0 ≤ C ∧ ∀ R s,
       |iteratedDeriv k (fun s ↦ neckCoeff R s - 1) s| ≤ C * exp (2 * (|R| - |s|)) := by
@@ -433,10 +459,11 @@ theorem exists_abs_iteratedDeriv_neckCoeff_sub_one_le (k : ℕ) :
           abs_sub _ _
       _ ≤ _ := by linarith [hb _ hy₁, hb _ hy₂]
 
-/-! ### The solution `F_R` of `v' = a_R v` -/
+/-! ### The solution $`F_R` of $`v' = a_R v` -/
 
-/-- The positive solution `F_R(s) = exp s * cosh (s - R) / cosh (s + R)` of `v' = a_R(s) v`,
-normalized by `F_R(0) = 1`. -/
+/-- The positive solution
+$`F_R(s) = \exp s \cdot \operatorname{cosh}(s - R) / \operatorname{cosh}(s + R)` of
+$`v' = a_R(s) v`, normalized by $`F_R(0) = 1`. -/
 def neckSolution (R s : ℝ) : ℝ := exp s * cosh (s - R) / cosh (s + R)
 
 theorem neckSolution_def (R s : ℝ) :
@@ -453,7 +480,7 @@ theorem neckSolution_zero (R : ℝ) : neckSolution R 0 = 1 := by
   rw [neckSolution_def, zero_sub, zero_add, cosh_neg, exp_zero, one_mul,
     div_self (cosh_pos R).ne']
 
-/-- `F_R` solves `F_R' = a_R F_R`. -/
+/-- $`F_R` solves $`F_R' = a_R F_R`. -/
 theorem hasDerivAt_neckSolution (R s : ℝ) :
     HasDerivAt (neckSolution R) (neckCoeff R s * neckSolution R s) s := by
   have h₁ := (cosh_pos (s + R)).ne'
@@ -468,20 +495,20 @@ theorem hasDerivAt_neckSolution (R s : ℝ) :
     field_simp
     ring
 
-/-- `1 / F_R` solves the adjoint equation `v' = -a_R v`. -/
+/-- $`1 / F_R` solves the adjoint equation $`v' = -a_R v`. -/
 theorem hasDerivAt_inv_neckSolution (R s : ℝ) :
     HasDerivAt (fun s ↦ (neckSolution R s)⁻¹) (-neckCoeff R s * (neckSolution R s)⁻¹) s := by
   have h := (neckSolution_pos R s).ne'
   convert (hasDerivAt_neckSolution R s).inv h using 1
   field_simp
 
-/-- `F_R(s) / exp s → exp (-2 R)` as `s → ∞`. -/
+/-- $`F_R(s) / \exp s \to \exp (-2 R)` as $`s \to \infty`. -/
 theorem tendsto_neckSolution_div_exp_atTop (R : ℝ) :
     Tendsto (fun s ↦ neckSolution R s / exp s) atTop (𝓝 (exp (-(2 * R)))) := by
   refine (tendsto_cosh_sub_div_cosh_add_atTop R).congr fun s ↦ ?_
   rw [neckSolution_def, mul_div_assoc, mul_div_cancel_left₀ _ (exp_pos s).ne']
 
-/-- `F_R(s) / exp s → exp (2 R)` as `s → -∞`. -/
+/-- $`F_R(s) / \exp s \to \exp (2 R)` as $`s \to -\infty`. -/
 theorem tendsto_neckSolution_div_exp_atBot (R : ℝ) :
     Tendsto (fun s ↦ neckSolution R s / exp s) atBot (𝓝 (exp (2 * R))) := by
   have h := ((tendsto_cosh_sub_div_cosh_add_atTop R).inv₀ (exp_pos _).ne').comp
@@ -491,13 +518,13 @@ theorem tendsto_neckSolution_div_exp_atBot (R : ℝ) :
   rw [Function.comp_apply, neckSolution_def, mul_div_assoc, mul_div_cancel_left₀ _ (exp_pos s).ne',
     show -s - R = -(s + R) by ring, show -s + R = -(s - R) by ring, cosh_neg, cosh_neg, inv_div]
 
-/-- `F_R` tends to infinity at `+∞`. -/
+/-- $`F_R` tends to infinity at $`+\infty`. -/
 theorem tendsto_neckSolution_atTop (R : ℝ) : Tendsto (neckSolution R) atTop atTop := by
   refine (tendsto_exp_atTop.atTop_mul_pos (exp_pos _)
     (tendsto_neckSolution_div_exp_atTop R)).congr fun s ↦ ?_
   rw [mul_div_cancel₀ _ (exp_pos s).ne']
 
-/-- `1 / F_R` tends to infinity at `-∞`. -/
+/-- $`1 / F_R` tends to infinity at $`-\infty`. -/
 theorem tendsto_inv_neckSolution_atBot (R : ℝ) :
     Tendsto (fun s ↦ (neckSolution R s)⁻¹) atBot atTop := by
   have h := (tendsto_neckSolution_div_exp_atBot R).inv₀ (exp_pos _).ne'
@@ -506,10 +533,11 @@ theorem tendsto_inv_neckSolution_atBot (R : ℝ) :
   rw [Function.comp_apply, exp_neg, inv_div, ← mul_div_assoc, inv_mul_cancel₀ (exp_pos s).ne',
     one_div]
 
-/-- **`F_R` grows at rate `1` up to the factor `exp (4 |R|)`:**
-`F_R(s) ≤ exp (4 |R|) exp (-(t - s)) F_R(t)` for all `s` and `t`. Indeed `F_R(s) = exp s * c(s)`,
-and the factor `c(s) = cosh (s - R) / cosh (s + R)` lies between `exp (-2 |R|)` and
-`exp (2 |R|)`. -/
+/-- *$`F_R` grows at rate $`1` up to the factor $`\exp (4 |R|)`:*
+$`F_R(s) \le \exp (4 |R|) \exp (-(t - s)) F_R(t)` for all {lean}`s` and {lean}`t`. Indeed
+$`F_R(s) = \exp s \cdot c(s)`, and the factor
+$`c(s) = \operatorname{cosh}(s - R) / \operatorname{cosh}(s + R)` lies between $`\exp (-2 |R|)` and
+$`\exp (2 |R|)`. -/
 theorem neckSolution_le_mul_exp_mul_neckSolution (R s t : ℝ) :
     neckSolution R s ≤ exp (4 * |R|) * exp (-(t - s)) * neckSolution R t := by
   have hshift (x y : ℝ) : cosh (x - y) ≤ exp (2 * |y|) * cosh (x + y) := by
@@ -539,29 +567,29 @@ theorem neckSolution_le_mul_exp_mul_neckSolution (R s t : ℝ) :
         rw [← hexp]
         field_simp
 
-/-- The growth bound of `F_R`, in the form taken by the Green integral of
-`TauCeti.Analysis.ODE.TrajectoryOperator.ScalarGreen`. -/
+/-- The growth bound of $`F_R`, in the form taken by the Green integral of
+{module}`TauCeti.Analysis.ODE.TrajectoryOperator.ScalarGreen`. -/
 private theorem neckSolution_growth (R : ℝ) :
     ∀ s t, s ≤ t → neckSolution R s ≤ exp (4 * |R|) * exp (-1 * (t - s)) * neckSolution R t :=
   fun s t _ ↦ by simpa using neckSolution_le_mul_exp_mul_neckSolution R s t
 
-/-! ### Neither `F_R` nor `1 / F_R` is square integrable -/
+/-! ### Neither $`F_R` nor $`1 / F_R` is square integrable -/
 
 section Banach
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- **`v' = a_R v` has no nonzero square-integrable solution.** Every solution is `F_R(s) • v 0`,
-which grows like `exp s` at `+∞`. In the convention `v' + A v = 0` of
-`TauCeti.squareIntegrableSolutions`, the coefficient is `A(s) = -a_R(s) • id`. -/
+/-- *$`v' = a_R v` has no nonzero square-integrable solution.* Every solution is
+$`F_R(s) \cdot v 0`, which grows like $`\exp s` at $`+\infty`. In the convention $`v' + A v = 0` of
+{name}`TauCeti.squareIntegrableSolutions`, the coefficient is $`A(s) = -a_R(s) \cdot id`. -/
 theorem squareIntegrableSolutions_neg_neckCoeff_smul_id (R : ℝ) :
     squareIntegrableSolutions (fun s ↦ -neckCoeff R s • ContinuousLinearMap.id ℝ F) = ⊥ :=
   squareIntegrableSolutions_neg_smul_id_eq_bot (continuous_neckCoeff R) (hasDerivAt_neckSolution R)
     (neckSolution_zero R) (MeasureTheory.not_memLp_of_tendsto_norm_atTop two_ne_zero
       (tendsto_norm_atTop_atTop.comp (tendsto_neckSolution_atTop R)))
 
-/-- **The adjoint equation `v' = -a_R v` has no nonzero square-integrable solution.** Every
-solution is `F_R(s)⁻¹ • v 0`, which grows like `exp (-s)` at `-∞`. -/
+/-- *The adjoint equation $`v' = -a_R v` has no nonzero square-integrable solution.* Every
+solution is $`F_R(s)^{-1} \cdot v 0`, which grows like $`\exp (-s)` at $`-\infty`. -/
 theorem squareIntegrableSolutions_neckCoeff_smul_id (R : ℝ) :
     squareIntegrableSolutions (fun s ↦ neckCoeff R s • ContinuousLinearMap.id ℝ F) = ⊥ := by
   simpa using squareIntegrableSolutions_neg_smul_id_eq_bot (F := F) (continuous_neckCoeff R).neg
@@ -581,11 +609,13 @@ section TestPath
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The value `ξ_R(s) = sech (s + R) • e` of the test path, the kernel element of `d/ds + tanh`
-translated to the left end of the neck. -/
+/-- The value $`\xi_R(s) = \operatorname{sech}(s + R) \cdot e` of the test path, the kernel element
+of $`d/ds + \operatorname{tanh}` translated to the left end of the neck. -/
 private def neckTestPath (R : ℝ) (e : F) (s : ℝ) : F := (cosh (s + R))⁻¹ • e
 
-/-- The image `D_R ξ_R = -exp (s - R) / (cosh (s - R) cosh (s + R)) • e` of the test path. -/
+/-- The image
+$`D_R \xi_R = -\exp (s - R) / (\operatorname{cosh}(s - R) \operatorname{cosh}(s + R)) \cdot e` of
+the test path. -/
 private def neckTestImage (R : ℝ) (e : F) (s : ℝ) : F :=
   -(exp (s - R) / (cosh (s - R) * cosh (s + R))) • e
 
@@ -604,8 +634,9 @@ private theorem memLp_neckTestPath (R : ℝ) (e : F) : MemLp (neckTestPath R e) 
     (c := ‖e‖) (continuous_neckTestPath R e).aestronglyMeasurable
     (ae_of_all _ fun s ↦ by simp [neckTestPath, norm_smul, mul_comm])
 
-/-- Pointwise, `‖D_R ξ_R (s)‖ ≤ 2 exp (-2 R) ‖ξ_R (-s)‖`: since `cosh (s - R) + sinh (s - R)` is
-`exp (s - R)`, this is `exp (s - R) ≤ 2 exp (-2 R) cosh (s + R)`. -/
+/-- Pointwise, $`\|D_R \xi_R (s)\| \le 2 \exp (-2 R) \|\xi_R (-s)\|`: since
+{lean}`cosh (s - R) + sinh (s - R)` is {lean}`exp (s - R)`, this is
+{lean}`exp (s - R) ≤ 2 * exp (-(2 * R)) * cosh (s + R)`. -/
 private theorem norm_neckTestImage_le (R : ℝ) (e : F) (s : ℝ) :
     ‖neckTestImage R e s‖ ≤ 2 * exp (-(2 * R)) * ‖neckTestPath R e (-s)‖ := by
   have h₁ := cosh_pos (s - R)
@@ -623,7 +654,7 @@ private theorem norm_neckTestImage_le (R : ℝ) (e : F) (s : ℝ) :
   rw [abs_of_pos (by positivity), abs_of_pos (inv_pos.2 h₁), ← mul_assoc]
   gcongr
 
-/-- The test path solves `ξ_R' = D_R ξ_R + a_R ξ_R` classically. -/
+/-- The test path solves $`\xi_R' = D_R \xi_R + a_R \xi_R` classically. -/
 private theorem hasDerivAt_neckTestPath (R : ℝ) (e : F) (s : ℝ) :
     HasDerivAt (neckTestPath R e) (neckTestImage R e s + neckCoeff R s • neckTestPath R e s) s := by
   have h₁ := (cosh_pos (s + R)).ne'
@@ -643,9 +674,10 @@ section Banach
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
-/-- **The glued operator is injective.** For every `1 ≤ p ≤ ∞`, the trajectory operator
-`D_R u = u' - a_R u` on `W^{1,p}(ℝ, F)`, with coefficient `A(s) = -a_R(s) • id` in the convention
-`u' + A u`, has zero kernel: the kernel of `d/ds + tanh` has cancelled. -/
+/-- *The glued operator is injective.* For every $`1 \le p \le \infty`, the trajectory operator
+$`D_R u = u' - a_R u` on $`W^{1,p}(\mathbb{R}, F)`, with coefficient $`A(s) = -a_R(s) \cdot id` in
+the convention $`u' + A u`, has zero kernel: the kernel of $`d/ds + \operatorname{tanh}` has
+cancelled. -/
 theorem ker_trajectoryOperator_neg_neckCoeff_smul_id (R : ℝ) {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
@@ -654,10 +686,10 @@ theorem ker_trajectoryOperator_neg_neckCoeff_smul_id (R : ℝ) {p : ℝ≥0∞} 
   LinearMap.ker_eq_bot.2 (injective_trajectoryOperator_of_scalarGrowth (hasDerivAt_neckSolution R)
     (neckSolution_pos R) (neckSolution_growth R) one_pos hAL (continuous_neckCoeff R))
 
-/-- **The inverse of the glued operator is not uniformly bounded.** For every `R` and every
-nonzero `e`, there is a path `u ∈ W^{1,2}(ℝ, F)` with `u ≠ 0` and
-`‖D_R u‖ ≤ 2 exp (-2 R) ‖u‖_{L²}`; it is `sech (s + R) • e`, the kernel element of `d/ds + tanh`
-at the left end of the neck. -/
+/-- *The inverse of the glued operator is not uniformly bounded.* For every {lean}`R` and every
+nonzero {lean}`e`, there is a path $`u \in W^{1,2}(\mathbb{R}, F)` with $`u \ne 0` and
+$`\|D_R u\| \le 2 \exp (-2 R) \|u\|_{L^2}`; it is $`\operatorname{sech}(s + R) \cdot e`, the kernel
+element of $`d/ds + \operatorname{tanh}` at the left end of the neck. -/
 theorem exists_norm_trajectoryOperator_neg_neckCoeff_smul_id_le (R : ℝ) {e : F} (he : e ≠ 0)
     (AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
@@ -698,10 +730,10 @@ theorem exists_norm_trajectoryOperator_neg_neckCoeff_smul_id_le (R : ℝ) {e : F
             (continuous_neckTestPath R e).aestronglyMeasurable
             (Measure.measurePreserving_neg volume))
 
-/-- **The values of the inverse of the glued operator are not uniformly bounded.** If
-`‖u‖_{L²} ≤ C ‖D_R u‖` for every `u ∈ W^{1,2}(ℝ, F)`, with `F ≠ 0`, then `C ≥ exp (2 R) / 2`. The
-test path is `sech (s + R) • e`
-(`TauCeti.WeakDerivStep.exists_norm_trajectoryOperator_neg_neckCoeff_smul_id_le`). -/
+/-- *The values of the inverse of the glued operator are not uniformly bounded.* If
+$`\|u\|_{L^2} \le C \|D_R u\|` for every $`u \in W^{1,2}(\mathbb{R}, F)`, with $`F \ne 0`, then
+$`C \ge \exp (2 R) / 2`. The test path is $`\operatorname{sech}(s + R) \cdot e`
+({name}`TauCeti.WeakDerivStep.exists_norm_trajectoryOperator_neg_neckCoeff_smul_id_le`). -/
 theorem exp_div_two_le_of_forall_norm_prev_le_mul_norm_trajectoryOperator_neckCoeff
     [Nontrivial F] (R : ℝ) (AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
@@ -725,15 +757,15 @@ theorem exp_div_two_le_of_forall_norm_prev_le_mul_norm_trajectoryOperator_neckCo
   have h3 : exp (2 * R) * exp (-(2 * R)) = 1 := by rw [← exp_add]; simp
   nlinarith [exp_pos (2 * R), exp_pos (-(2 * R))]
 
-/-- **The inverse of the glued operator has norm at least `exp (2 R) / 2`.** If
-`‖u‖ ≤ C ‖D_R u‖` for every `u ∈ W^{1,2}(ℝ, F)`, with `F ≠ 0`, then `C ≥ exp (2 R) / 2`. So the
-bounded inverse of `D_R` (which exists by
-`TauCeti.WeakDerivStep.bijective_trajectoryOperator_neg_neckCoeff_smul_id` when `1 ≤ p < ∞`)
-blows up exponentially in the length of the neck. Its values
-satisfy the `Lᵖ` bound `‖u‖_{Lᵖ} ≤ 2 exp (4 |R|) ‖D_R u‖_{Lᵖ}` by
-`TauCeti.WeakDerivStep.norm_prev_le_mul_norm_trajectoryOperator_neg_neckCoeff_smul_id`, and
-`TauCeti.WeakDerivStep.norm_le_mul_norm_trajectoryOperator_of_scalarGrowth` turns this into the
-graph-norm bound `C = 1 + (1 + ‖AL‖) * 2 exp (4 |R|)`. -/
+/-- *The inverse of the glued operator has norm at least $`\exp (2 R) / 2`.* If
+$`\|u\| \le C \|D_R u\|` for every $`u \in W^{1,2}(\mathbb{R}, F)`, with $`F \ne 0`, then
+$`C \ge \exp (2 R) / 2`. So the bounded inverse of $`D_R` (which exists by
+{forward}`TauCeti.WeakDerivStep.bijective_trajectoryOperator_neg_neckCoeff_smul_id` when
+$`1 \le p < \infty`) blows up exponentially in the length of the neck. Its values satisfy the $`L^p`
+bound $`\|u\|_{L^p} \le 2 \exp (4 |R|) \|D_R u\|_{L^p}` by
+{forward}`TauCeti.WeakDerivStep.norm_prev_le_mul_norm_trajectoryOperator_neg_neckCoeff_smul_id`, and
+{name}`TauCeti.WeakDerivStep.norm_le_mul_norm_trajectoryOperator_of_scalarGrowth` turns this into
+the graph-norm bound {lean}`C = 1 + (1 + ‖AL‖) * 2 * exp (4 * |R|)`. -/
 theorem exp_div_two_le_of_forall_norm_le_mul_norm_trajectoryOperator_neckCoeff
     [Nontrivial F] (R : ℝ) (AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
@@ -750,14 +782,15 @@ section Inverse
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- **The `Lᵖ` value bound for the inverse of the glued operator.** On a real Banach space `E`
-and for `1 ≤ p < ∞`, every `u ∈ W^{1,p}(ℝ, E)` satisfies
-`‖u‖_{Lᵖ} ≤ 2 exp (4 |R|) ‖u' - a_R u‖_{Lᵖ}`. This bounds only the `Lᵖ` norm of `u`, not its
-graph norm; `TauCeti.WeakDerivStep.norm_le_mul_norm_trajectoryOperator_of_scalarGrowth` gives the
-graph-norm bound `‖u‖ ≤ (1 + (1 + ‖AL‖) * 2 exp (4 |R|)) ‖u' - a_R u‖_{Lᵖ}`. Together with the
-lower bound
-`TauCeti.WeakDerivStep.exp_div_two_le_of_forall_norm_le_mul_norm_trajectoryOperator_neckCoeff`,
-the inverse of `D_R` grows exponentially in the length of the neck. -/
+/-- *The $`L^p` value bound for the inverse of the glued operator.* On a real Banach space {lean}`E`
+and for $`1 \le p < \infty`, every $`u \in W^{1,p}(\mathbb{R}, E)` satisfies
+$`\|u\|_{L^p} \le 2 \exp (4 |R|) \|u' - a_R u\|_{L^p}`. This bounds only the $`L^p` norm of
+{lean}`u`, not its graph norm;
+{name}`TauCeti.WeakDerivStep.norm_le_mul_norm_trajectoryOperator_of_scalarGrowth` gives the
+graph-norm bound $`\|u\| \le (1 + (1 + \|AL\|) \cdot 2 \exp (4 |R|)) \|u' - a_R u\|_{L^p}`. Together
+with the lower bound
+{name}`TauCeti.WeakDerivStep.exp_div_two_le_of_forall_norm_le_mul_norm_trajectoryOperator_neckCoeff`,
+the inverse of $`D_R` grows exponentially in the length of the neck. -/
 theorem norm_prev_le_mul_norm_trajectoryOperator_neg_neckCoeff_smul_id (R : ℝ) (hp : p ≠ ∞)
     (AL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
@@ -769,9 +802,10 @@ theorem norm_prev_le_mul_norm_trajectoryOperator_neg_neckCoeff_smul_id (R : ℝ)
     (hasDerivAt_neckSolution R) (neckSolution_pos R) (neckSolution_growth R) one_pos hAL
     (continuous_neckCoeff R) hp u
 
-/-- **The glued operator is bijective.** On a real Banach space `E` and for `1 ≤ p < ∞`, the
-trajectory operator `D_R u = u' - a_R u` is a bijection from `W^{1,p}(ℝ, E)` onto `Lᵖ(ℝ, E)`:
-the kernel of `d/ds + tanh` has cancelled against the cokernel of `d/ds - tanh`. -/
+/-- *The glued operator is bijective.* On a real Banach space {lean}`E` and for $`1 \le p < \infty`,
+the trajectory operator $`D_R u = u' - a_R u` is a bijection from $`W^{1,p}(\mathbb{R}, E)` onto
+$`L^p(\mathbb{R}, E)`: the kernel of $`d/ds + \operatorname{tanh}` has cancelled against the
+cokernel of $`d/ds - \operatorname{tanh}`. -/
 theorem bijective_trajectoryOperator_neg_neckCoeff_smul_id (R : ℝ) (hp : p ≠ ∞)
     (AL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
@@ -780,9 +814,10 @@ theorem bijective_trajectoryOperator_neg_neckCoeff_smul_id (R : ℝ) (hp : p ≠
   bijective_trajectoryOperator_of_scalarGrowth (hasDerivAt_neckSolution R) (neckSolution_pos R)
     (neckSolution_growth R) one_pos hAL (continuous_neckCoeff R) hp
 
-/-- **The glued operator is surjective.** On a real Banach space `E` and for `1 ≤ p < ∞`, the
-trajectory operator `D_R u = u' - a_R u` maps `W^{1,p}(ℝ, E)` onto `Lᵖ(ℝ, E)`:
-the cokernel of `d/ds - tanh` has cancelled against the kernel of `d/ds + tanh`. -/
+/-- *The glued operator is surjective.* On a real Banach space {lean}`E` and for
+$`1 \le p < \infty`, the trajectory operator $`D_R u = u' - a_R u` maps $`W^{1,p}(\mathbb{R}, E)`
+onto $`L^p(\mathbb{R}, E)`: the cokernel of $`d/ds - \operatorname{tanh}` has cancelled against the
+kernel of $`d/ds + \operatorname{tanh}`. -/
 theorem range_trajectoryOperator_neg_neckCoeff_smul_id (R : ℝ) (hp : p ≠ ∞)
     (AL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
@@ -790,14 +825,15 @@ theorem range_trajectoryOperator_neg_neckCoeff_smul_id (R : ℝ) (hp : p ≠ ∞
     (trajectoryOperator (p := p) AL).range = ⊤ :=
   LinearMap.range_eq_top.2 (bijective_trajectoryOperator_neg_neckCoeff_smul_id R hp AL hAL).2
 
-/-- **The inverse of the glued operator, explicitly.** On a real Banach space `E` and
-for `1 ≤ p < ∞`, if `u ∈ W^{1,p}(ℝ, E)` solves `u' - a_R u = f`, for any
-representative `f` of an element of `Lᵖ(ℝ, E)`, then
+/-- *The inverse of the glued operator, explicitly.* On a real Banach space {lean}`E` and
+for $`1 \le p < \infty`, if $`u \in W^{1,p}(\mathbb{R}, E)` solves $`u' - a_R u = f`, for any
+representative {lean}`f` of an element of $`L^p(\mathbb{R}, E)`, then
 
-`u(s) = -F_R(s) ∫_{t > s} f(t) / F_R(t) dt`
+$`u(s) = -F_R(s) \int_{t > s} f(t) / F_R(t) dt`
 
-for almost every `s`, where `F_R(s) = exp s * cosh (s - R) / cosh (s + R)` is the positive
-solution of `v' = a_R v`. -/
+for almost every $`s`, where
+$`F_R(s) = \exp s \cdot \operatorname{cosh}(s - R) / \operatorname{cosh}(s + R)` is the positive
+solution of $`v' = a_R v`. -/
 theorem prev_ae_eq_scalarGreenIntegral_neckSolution_of_trajectoryOperator_ae_eq (R : ℝ)
     (hp : p ≠ ∞) (AL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
@@ -819,11 +855,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 /-! ### The nonzero Fourier modes of the glued cylinder operator -/
 
-/-- **The nonzero Fourier modes of the glued cylinder operator have uniformly bounded inverses.**
-For `R ≥ 0` and `k ≠ 0`, the `k`-th Fourier mode `D u = u' - (a_R + 2πk) u` of the cylinder
-operator `∂ₛ + i ∂ₜ - a_R(s)` satisfies `‖u‖ ≤ ‖D u‖` on `W^{1,2}(ℝ, E)`, uniformly in `R` and
-`k`. For the zero mode `k = 0` every such bound has constant at least `exp (2 R) / 2`
-(`TauCeti.WeakDerivStep.exp_div_two_le_of_forall_norm_le_mul_norm_trajectoryOperator_neckCoeff`).
+/-- *The nonzero Fourier modes of the glued cylinder operator have uniformly bounded inverses.* For
+$`R \ge 0` and $`k \ne 0`, the {lean}`k`-th Fourier mode $`D u = u' - (a_R + 2\pi k) u` of the
+cylinder operator $`\partial_s + i \partial_t - a_R(s)` satisfies $`\|u\| \le \|D u\|` on
+$`W^{1,2}(\mathbb{R}, E)`, uniformly in {lean}`R` and {lean}`k`. For the zero mode $`k = 0` every
+such bound has constant at least $`\exp (2 R) / 2`
+({name}`TauCeti.WeakDerivStep.exp_div_two_le_of_forall_norm_le_mul_norm_trajectoryOperator_neckCoeff`).
 -/
 theorem norm_le_norm_trajectoryOperator_neg_fourierModeCoeff_neckCoeff_smul_id {R : ℝ}
     (hR : 0 ≤ R) {k : ℤ} (hk : k ≠ 0)
@@ -836,9 +873,9 @@ theorem norm_le_norm_trajectoryOperator_neg_fourierModeCoeff_neckCoeff_smul_id {
   norm_le_norm_trajectoryOperator_neg_fourierModeCoeff_smul_id (contDiff_neckCoeff R)
     (abs_neckCoeff_le_one hR) (abs_deriv_neckCoeff_le_one R) hk AL hAL u
 
-/-- **The nonzero Fourier modes of the glued cylinder operator have no kernel.** For `R ≥ 0` and
-`k ≠ 0`, the `k`-th Fourier mode `u' - (a_R + 2πk) u` of the cylinder operator
-`∂ₛ + i ∂ₜ - a_R(s)` has zero kernel on `W^{1,2}(ℝ, E)`. -/
+/-- *The nonzero Fourier modes of the glued cylinder operator have no kernel.* For $`R \ge 0` and
+$`k \ne 0`, the {lean}`k`-th Fourier mode $`u' - (a_R + 2\pi k) u` of the cylinder operator
+$`\partial_s + i \partial_t - a_R(s)` has zero kernel on $`W^{1,2}(\mathbb{R}, E)`. -/
 theorem ker_trajectoryOperator_neg_fourierModeCoeff_neckCoeff_smul_id {R : ℝ} (hR : 0 ≤ R)
     {k : ℤ} (hk : k ≠ 0) (AL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
@@ -847,11 +884,12 @@ theorem ker_trajectoryOperator_neg_fourierModeCoeff_neckCoeff_smul_id {R : ℝ} 
   ker_trajectoryOperator_neg_fourierModeCoeff_smul_id (contDiff_neckCoeff R)
     (abs_neckCoeff_le_one hR) (abs_deriv_neckCoeff_le_one R) hk AL hAL
 
-/-- **The nonzero Fourier modes of the glued cylinder operator are onto.** For `R ≥ 0` and
-`k ≠ 0`, the `k`-th Fourier mode `u' - (a_R + 2πk) u` of the cylinder operator
-`∂ₛ + i ∂ₜ - a_R(s)` maps `W^{1,2}(ℝ, E)` onto `L²(ℝ, E)`; with
-`TauCeti.WeakDerivStep.norm_le_norm_trajectoryOperator_neg_fourierModeCoeff_neckCoeff_smul_id`, it
-is invertible with inverse of norm at most `1`. -/
+/-- *The nonzero Fourier modes of the glued cylinder operator are onto.* For $`R \ge 0` and
+$`k \ne 0`, the {lean}`k`-th Fourier mode $`u' - (a_R + 2\pi k) u` of the cylinder operator
+$`\partial_s + i \partial_t - a_R(s)` maps $`W^{1,2}(\mathbb{R}, E)` onto $`L^2(\mathbb{R}, E)`;
+with
+{name}`TauCeti.WeakDerivStep.norm_le_norm_trajectoryOperator_neg_fourierModeCoeff_neckCoeff_smul_id`,
+it is invertible with inverse of norm at most $`1`. -/
 theorem range_trajectoryOperator_neg_fourierModeCoeff_neckCoeff_smul_id {R : ℝ} (hR : 0 ≤ R)
     {k : ℤ} (hk : k ≠ 0) (AL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]

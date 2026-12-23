@@ -9,32 +9,40 @@ public import TauCeti.Analysis.ODE.Propagator
 public import TauCeti.Analysis.ODE.DysonSeries
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dyson expansion of the propagator
 
-For a coefficient `P : ℝ → E →L[𝕜] E` integrable on `[a, b]` and `s ∈ [a, b]`, the Dyson terms
-`D₀(t) = 1`, `Dₙ₊₁(t) = ∫ r in s..t, P r ∘L Dₙ(r)` (`TauCeti.propagatorDysonTerm`) are the
-iterated integrals `∫_{s<r₁<⋯<rₙ<t} P(rₙ) ⋯ P(r₁)` for `s ≤ t`. Their norms are at most
-`|∫ r in s..t, ‖P r‖| ^ n / n!` (`TauCeti.norm_propagatorDysonTerm_le`), and their sum converges
-to the propagator `N_P(t, s)` (`TauCeti.hasSum_propagatorDysonTerm`).
+For a coefficient $`P`, a function from $`\mathbb{R}` to continuous $`\Bbbk`-linear maps from $`E`
+to $`E`, integrable on $`[a, b]` and $`s \in [a, b]`, the Dyson terms $`D_0(t) = 1`,
+$`D_{n+1}(t) = \int_s^t P(r) \circ D_n(r)\, dr` ({forward}`TauCeti.propagatorDysonTerm`) are the
+iterated integrals $`\int_{s<r_1<\cdots<r_n<t} P(r_n) \cdots P(r_1)` for $`s \le t`. Their norms are
+at most $`\left|\int_s^t \|P(r)\|\, dr\right|^n / n!`
+({forward}`TauCeti.norm_propagatorDysonTerm_le`), and their sum converges to the propagator
+$`N_P(t, s)` ({forward}`TauCeti.hasSum_propagatorDysonTerm`).
 
-For a continuous coefficient on `ℝ`, the propagator from `0` is Tau Ceti's left Dyson series
-`TauCeti.dysonSeriesLeft` (`TauCeti.propagator_zero_eq_dysonSeriesLeft`).
+For a continuous coefficient on $`\mathbb{R}`, the propagator from $`0` is Tau Ceti's left Dyson
+series {name}`TauCeti.dysonSeriesLeft` ({forward}`TauCeti.propagator_zero_eq_dysonSeriesLeft`).
 
 ## Main definitions and results
 
-* `TauCeti.propagatorDysonTerm P s n t`: the `n`-th Dyson term `Dₙ(t)` based at `s`.
-* `TauCeti.norm_propagatorDysonTerm_le`: `‖Dₙ(t)‖ ≤ |∫ r in s..t, ‖P r‖| ^ n / n!`.
-* `TauCeti.norm_propagatorDysonTerm_le_of_norm_le`: `‖Dₙ(t)‖ ≤ |∫ r in s..t, m r| ^ n / n!` when
-  `‖P r‖ ≤ m r` between `s` and `t`.
-* `TauCeti.hasSum_propagatorDysonTerm`: `∑ₙ Dₙ(t) = N_P(t, s)`.
-* `TauCeti.propagator_zero_eq_dysonSeriesLeft`: `N_P(t, 0) = dysonSeriesLeft P t` for continuous
-  `P`.
+* {forward}`TauCeti.propagatorDysonTerm` applied to $`P`, $`s`, $`n`, $`t`: the $`n`-th Dyson term
+  $`D_n(t)` based at $`s`.
+* {forward}`TauCeti.norm_propagatorDysonTerm_le`:
+  $`\|D_n(t)\| \le \left|\int_s^t \|P(r)\|\, dr\right|^n / n!`.
+* {forward}`TauCeti.norm_propagatorDysonTerm_le_of_norm_le`:
+  $`\|D_n(t)\| \le \left|\int_s^t m(r)\, dr\right|^n / n!` when $`\|P r\| \le m r` between $`s` and
+  $`t`.
+* {forward}`TauCeti.hasSum_propagatorDysonTerm`: $`\sum_n D_n(t) = N_P(t, s)`.
+* {forward}`TauCeti.propagator_zero_eq_dysonSeriesLeft`:
+  $`N_P(t, 0) = \operatorname{dysonSeriesLeft}(P, t)` for continuous $`P`.
 
 ## References
 
-* E. A. Coddington, N. Levinson, *Theory of Ordinary Differential Equations*, Chapter 1, §7.
+* E. A. Coddington, N. Levinson, _Theory of Ordinary Differential Equations_, Chapter 1, §7.
 -/
 
 public section
@@ -47,9 +55,9 @@ namespace TauCeti
 variable {𝕜 : Type*} [RCLike 𝕜] {E : Type*}
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E]
 
-/-- The `n`-th **Dyson term** of the coefficient `P` based at `s`: `D₀(t) = 1` and
-`Dₙ₊₁(t) = ∫ r in s..t, P r ∘L Dₙ(r)`. For `s ≤ t` it is the iterated integral of
-`P(rₙ) ⋯ P(r₁)` over `s < r₁ < ⋯ < rₙ < t`. -/
+/-- The $`n`-th *Dyson term* of the coefficient {lean}`P` based at {lean}`s`: $`D_0(t) = 1` and
+$`D_{n+1}(t) = \int_s^t P(r) \circ D_n(r)\, dr`. For $`s \le t` it is the iterated integral of
+$`P(r_n) \cdots P(r_1)` over $`s < r_1 < \cdots < r_n < t`. -/
 noncomputable def propagatorDysonTerm (P : ℝ → E →L[𝕜] E) (s : ℝ) : ℕ → ℝ → E →L[𝕜] E
   | 0 => fun _ ↦ 1
   | n + 1 => fun t ↦ ∫ r in s..t, P r ∘L propagatorDysonTerm P s n r
@@ -71,7 +79,7 @@ theorem propagatorDysonTerm_succ_self (P : ℝ → E →L[𝕜] E) (s : ℝ) (n 
     propagatorDysonTerm P s (n + 1) s = 0 := by
   rw [propagatorDysonTerm_succ, integral_same]
 
-/-- The Dyson terms are continuous on `[a, b]`. -/
+/-- The Dyson terms are continuous on $`[a, b]`. -/
 theorem continuousOn_propagatorDysonTerm (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b)
     (n : ℕ) : ContinuousOn (propagatorDysonTerm P s n) (Icc a b) := by
   induction n with
@@ -83,8 +91,8 @@ theorem continuousOn_propagatorDysonTerm (hP : IntegrableOn P (Icc a b)) (hs : s
     have h := continuousOn_primitive_interval' hI (by rwa [uIcc_of_le hab])
     rwa [uIcc_of_le hab] at h
 
-/-- **The factorial bound on the Dyson terms.**
-`‖Dₙ(t)‖ ≤ |∫ r in s..t, ‖P r‖| ^ n / n!` for `s, t ∈ [a, b]`. -/
+/-- *The factorial bound on the Dyson terms.*
+$`\|D_n(t)\| \le \left|\int_s^t \|P(r)\|\, dr\right|^n / n!` for $`s, t \in [a, b]`. -/
 theorem norm_propagatorDysonTerm_le (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b)
     (n : ℕ) (ht : t ∈ Icc a b) :
     ‖propagatorDysonTerm P s n t‖ ≤ |∫ r in s..t, ‖P r‖| ^ n / n ! := by
@@ -104,9 +112,9 @@ theorem norm_propagatorDysonTerm_le (hP : IntegrableOn P (Icc a b)) (hs : s ∈ 
       (ih (hsub (uIoc_subset_uIcc hr))) (norm_nonneg _))
 
 open scoped Interval in
-/-- **The factorial bound on the Dyson terms under a domination.** If `m` is integrable between
-`s` and `t` and `‖P r‖ ≤ m r` for almost every `r` there, then
-`‖Dₙ(t)‖ ≤ |∫ r in s..t, m r| ^ n / n!` for `s, t ∈ [a, b]`. -/
+/-- *The factorial bound on the Dyson terms under a domination.* If {lean}`m` is integrable between
+{lean}`s` and {lean}`t` and $`\|P r\| \le m r` for almost every $`r` there, then
+$`\|D_n(t)\| \le \left|\int_s^t m(r)\, dr\right|^n / n!` for $`s, t \in [a, b]`. -/
 theorem norm_propagatorDysonTerm_le_of_norm_le {m : ℝ → ℝ} (hP : IntegrableOn P (Icc a b))
     (hm : IntervalIntegrable m volume s t) (hPm : ∀ᵐ r, r ∈ Ι s t → ‖P r‖ ≤ m r)
     (hs : s ∈ Icc a b) (n : ℕ) (ht : t ∈ Icc a b) :
@@ -115,8 +123,8 @@ theorem norm_propagatorDysonTerm_le_of_norm_le {m : ℝ → ℝ} (hP : Integrabl
   gcongr ?_ ^ _ / _
   exact intervalIntegral.abs_integral_norm_le_abs_integral_of_norm_le hm hPm
 
-/-- **The Dyson expansion of the propagator.** For `s, t ∈ [a, b]`, the Dyson terms sum to
-`N_P(t, s)`. -/
+/-- *The Dyson expansion of the propagator.* For $`s, t \in [a, b]`, the Dyson terms sum to
+$`N_P(t, s)`. -/
 theorem hasSum_propagatorDysonTerm [CompleteSpace E] (hP : IntegrableOn P (Icc a b))
     (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
     HasSum (fun n ↦ propagatorDysonTerm P s n t) (propagator P t s) := by
@@ -157,8 +165,8 @@ theorem hasSum_propagatorDysonTerm [CompleteSpace E] (hP : IntegrableOn P (Icc a
   exact hS ht
 
 omit [NormedSpace 𝕜 E] [IsScalarTower ℝ 𝕜 E] in
-/-- **Agreement with the left Dyson series.** For a continuous coefficient
-`P : ℝ → E →L[ℝ] E`, `N_P(t, 0) = dysonSeriesLeft P t`. -/
+/-- *Agreement with the left Dyson series.* For a continuous coefficient
+{lean}`P : ℝ → E →L[ℝ] E`, $`N_P(t, 0) = \operatorname{dysonSeriesLeft}(P, t)`. -/
 theorem propagator_zero_eq_dysonSeriesLeft [CompleteSpace E] {P : ℝ → E →L[ℝ] E}
     (hP : Continuous P) (t : ℝ) : propagator P t 0 = dysonSeriesLeft P t :=
   propagator_eq_of_hasDerivAt (a := min 0 t) (b := max 0 t) hP.continuousOn.integrableOn_Icc

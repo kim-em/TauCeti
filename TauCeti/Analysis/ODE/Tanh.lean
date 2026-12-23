@@ -7,21 +7,27 @@ module
 
 public import TauCeti.Analysis.SpecialFunctions.Hyperbolic
 import TauCeti.Analysis.ODE.Caratheodory
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The linear equations `v' = ± tanh(s) v`
+# The linear equations $`v' = \pm \operatorname{tanh}(s) v`
 
-On a real normed space `F`, the solutions of `v' = tanh(s) v` on the whole line are the paths
-`cosh(s) • x`, and the solutions of `v' = -tanh(s) v` are the paths `(cosh s)⁻¹ • x`, for
-`x ∈ F`. Both classifications follow from uniqueness for linear equations with continuous
-coefficients, `Continuous.eq_of_hasDerivAt_clm_apply`.
+On a real normed space $`F`, the solutions of $`v' = \operatorname{tanh}(s) v` on the whole line are
+the paths $`\operatorname{cosh}(s) \cdot x`, and the solutions of $`v' = -\operatorname{tanh}(s) v`
+are the paths $`(\operatorname{cosh} s)^{-1} \cdot x`, for $`x \in F`. Both classifications follow
+from uniqueness for linear equations with continuous coefficients,
+{name}`Continuous.eq_of_hasDerivAt_clm_apply`.
 
 ## Main declarations
 
-* `TauCeti.eq_cosh_smul_of_hasDerivAt`: every solution of `v' = tanh(s) v` is `cosh(s) • v(0)`.
-* `TauCeti.hasDerivAt_inv_cosh_smul`: the path `(cosh s)⁻¹ • x` solves `v' = -tanh(s) v`.
-* `TauCeti.eq_inv_cosh_smul_of_hasDerivAt`: every solution of `v' = -tanh(s) v` is
-  `(cosh s)⁻¹ • v(0)`.
+* {forward}`TauCeti.eq_cosh_smul_of_hasDerivAt`: every solution of $`v' = \operatorname{tanh}(s) v`
+  is $`\operatorname{cosh}(s) \cdot v(0)`.
+* {forward}`TauCeti.hasDerivAt_inv_cosh_smul`: the path $`(\operatorname{cosh} s)^{-1} \cdot x`
+  solves $`v' = -\operatorname{tanh}(s) v`.
+* {forward}`TauCeti.eq_inv_cosh_smul_of_hasDerivAt`: every solution of
+  $`v' = -\operatorname{tanh}(s) v` is $`(\operatorname{cosh} s)^{-1} \cdot v(0)`.
 -/
 
 public section
@@ -30,8 +36,8 @@ namespace TauCeti
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- Every solution of `v' = tanh(s) v` on the line is `cosh(s) • v(0)`, by uniqueness for linear
-equations. -/
+/-- Every solution of $`v' = \operatorname{tanh}(s) v` on the line is
+$`\operatorname{cosh}(s) \cdot v(0)`, by uniqueness for linear equations. -/
 theorem eq_cosh_smul_of_hasDerivAt {v : ℝ → F}
     (hv : ∀ s, HasDerivAt v (Real.tanh s • v s) s) : v = fun s ↦ Real.cosh s • v 0 := by
   have hB : Continuous fun s ↦ Real.tanh s • ContinuousLinearMap.id ℝ F :=
@@ -42,13 +48,13 @@ theorem eq_cosh_smul_of_hasDerivAt {v : ℝ → F}
     Real.tanh_eq_sinh_div_cosh, div_mul_cancel₀ _ (Real.cosh_pos s).ne']
   exact (Real.hasDerivAt_cosh s).smul_const (v 0)
 
-/-- The path `(cosh s)⁻¹ • x` solves `v' = -tanh(s) v`. -/
+/-- The path $`(\operatorname{cosh} s)^{-1} \cdot x` solves $`v' = -\operatorname{tanh}(s) v`. -/
 theorem hasDerivAt_inv_cosh_smul (x : F) (s : ℝ) :
     HasDerivAt (fun s ↦ (Real.cosh s)⁻¹ • x) (-Real.tanh s • ((Real.cosh s)⁻¹ • x)) s := by
   simpa [smul_smul] using (Real.hasDerivAt_inv_cosh s).smul_const x
 
-/-- Every solution of `v' = -tanh(s) v` on the line is `(cosh s)⁻¹ • v(0)`, by uniqueness for
-linear equations. -/
+/-- Every solution of $`v' = -\operatorname{tanh}(s) v` on the line is
+$`(\operatorname{cosh} s)^{-1} \cdot v(0)`, by uniqueness for linear equations. -/
 theorem eq_inv_cosh_smul_of_hasDerivAt {v : ℝ → F}
     (hv : ∀ s, HasDerivAt v (-Real.tanh s • v s) s) : v = fun s ↦ (Real.cosh s)⁻¹ • v 0 := by
   have hB : Continuous fun s ↦ (-Real.tanh s) • ContinuousLinearMap.id ℝ F :=

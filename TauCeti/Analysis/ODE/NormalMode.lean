@@ -16,37 +16,40 @@ import scripts.DocRoles
 set_option doc.verso true
 
 /-!
-# Normal-mode solutions of `u'' = A u`
+# Normal-mode solutions of $`u'' = A u`
 
 Let $`A` be a bounded linear operator on a real normed space $`E`, for instance the linearized force
-operator of a system of springs divided by the masses. A _normal mode_ of the equation `u'' = A u`
+operator of a system of springs divided by the masses. A _normal mode_ of the equation $`u'' = A u`
 is an eigenvector $`x` of $`A` for an eigenvalue $`-\omega^2`, $`\omega \ge 0`; along such a vector
 the equation decouples into the scalar oscillator $`f'' = -\omega^2 f`. The motion with initial
 position $`x` and initial velocity $`y`, both in this eigenspace, is
 
-`normalModeMotion ω x y t = cos (ω t) • x + (t sinc (ω t)) • y`,
+$`\operatorname{normalModeMotion}(\omega, x, y, t) = \cos(\omega t) \cdot x + (t \operatorname{sinc}(\omega t)) \cdot y`,
 
 which is $`\cos(\omega(t)) \cdot x + (\sin(\omega(t)) / \omega) \cdot y` when $`\omega \ne 0` and
 the uniform motion $`x + t \cdot y` when $`\omega = 0`, so that zero modes need no separate
 treatment.
 
-The solutions of `u'' = A u` are determined by their initial position and velocity
+The solutions of $`u'' = A u` are determined by their initial position and velocity
 ({forward}`TauCeti.eq_of_hasDerivAt_of_hasDerivAt_apply`), since the equation is the first-order
-linear system `(u, u')' = (u', A u)` on $`E \times E`. Consequently, if the initial data are sums of
-eigenvectors, the solution is the corresponding superposition of normal-mode motions
+linear system $`(u, u')' = (u', A u)` on $`E \times E`. Consequently, if the initial data are sums
+of eigenvectors, the solution is the corresponding superposition of normal-mode motions
 ({forward}`TauCeti.eq_sum_normalModeMotion`), with angular frequencies $`\omega`.
 
 ## Main definitions
 
-* `TauCeti.normalModeMotion ω x y`: the motion `t ↦ cos (ω t) • x + (t sinc (ω t)) • y`.
+* $`\operatorname{normalModeMotion}(\omega, x, y)`: the motion
+  $`t \mapsto \cos(\omega t) \cdot x + (t \operatorname{sinc}(\omega t)) \cdot y`.
 
 ## Main results
 
-* {forward}`TauCeti.hasDerivAt_normalModeMotion`: the velocity of `normalModeMotion ω x y` is
-  `normalModeMotion ω y (-(ω ^ 2) • x)`.
+* {forward}`TauCeti.hasDerivAt_normalModeMotion`: the velocity of
+  $`\operatorname{normalModeMotion}(\omega, x, y)` is
+  $`\operatorname{normalModeMotion}(\omega, y, -\omega^2 \cdot x)`.
 * {forward}`TauCeti.hasDerivAt_normalModeMotion_of_apply_eq`: for eigenvectors $`x`, $`y` of $`A`
-  with eigenvalue $`-\omega^2`, the acceleration of `normalModeMotion ω x y` is $`A` applied to it.
-* {forward}`TauCeti.eq_of_hasDerivAt_of_hasDerivAt_apply`: uniqueness for `u'' = A u`.
+  with eigenvalue $`-\omega^2`, the acceleration of $`\operatorname{normalModeMotion}(\omega, x, y)`
+  is $`A` applied to it.
+* {forward}`TauCeti.eq_of_hasDerivAt_of_hasDerivAt_apply`: uniqueness for $`u'' = A u`.
 * {forward}`TauCeti.eq_sum_normalModeMotion`: the solution with initial data a sum of eigenvectors
   is the superposition of the normal-mode motions.
 
@@ -67,11 +70,12 @@ section Module
 variable {E : Type*} [AddCommGroup E] [Module ℝ E]
 
 /-- The *normal-mode motion* of angular frequency {lean}`ω` with initial position {lean}`x` and
-initial velocity {lean}`y`: `t ↦ cos (ω t) • x + (t sinc (ω t)) • y`. For $`\omega \ne 0` this is
-$`\cos(\omega(t)) \cdot x + (\sin(\omega(t)) / \omega) \cdot y`
+initial velocity {lean}`y`:
+$`t \mapsto \cos(\omega t) \cdot x + (t \operatorname{sinc}(\omega t)) \cdot y`. For $`\omega \ne 0`
+this is $`\cos(\omega(t)) \cdot x + (\sin(\omega(t)) / \omega) \cdot y`
 ({forward}`TauCeti.normalModeMotion_of_ne_zero`), and for $`\omega = 0` it is the uniform motion
 $`x + t \cdot y` ({forward}`TauCeti.normalModeMotion_zero_left`). When {lean}`x` and {lean}`y` are
-eigenvectors of $`A` for $`-\omega^2` it solves `u'' = A u`
+eigenvectors of $`A` for $`-\omega^2` it solves $`u'' = A u`
 ({forward}`TauCeti.hasDerivAt_normalModeMotion_of_apply_eq`). -/
 noncomputable def normalModeMotion (ω : ℝ) (x y : E) (t : ℝ) : E :=
   cos (ω * t) • x + (t * sinc (ω * t)) • y
@@ -137,7 +141,8 @@ theorem hasDerivAt_normalModeMotion (ω : ℝ) (x y : E) (t : ℝ) :
 
 /-- If {lean}`x` and {lean}`y` are eigenvectors of {lean}`A` for the eigenvalue $`-\omega^2`, the
 acceleration of the normal-mode motion {lean}`normalModeMotion ω x y` is {lean}`A` applied to its
-position: it solves `u'' = A u`, with velocity given by {name}`TauCeti.hasDerivAt_normalModeMotion`.
+position: it solves $`u'' = A u`, with velocity given by
+{name}`TauCeti.hasDerivAt_normalModeMotion`.
 -/
 theorem hasDerivAt_normalModeMotion_of_apply_eq {A : E →L[ℝ] E} {ω : ℝ} {x y : E}
     (hx : A x = -(ω ^ 2) • x) (hy : A y = -(ω ^ 2) • y) (t : ℝ) :
@@ -145,7 +150,7 @@ theorem hasDerivAt_normalModeMotion_of_apply_eq {A : E →L[ℝ] E} {ω : ℝ} {
   convert hasDerivAt_normalModeMotion ω y (-(ω ^ 2) • x) t using 1
   rw [map_normalModeMotion, hx, hy]
 
-/-- *Uniqueness for `u'' = A u`.* Two solutions of `u'' = A u`, given with their velocities
+/-- *Uniqueness for $`u'' = A u`.* Two solutions of $`u'' = A u`, given with their velocities
 {lean}`u'` and {lean}`w'`, that have the same position and velocity at one time agree at all times.
 -/
 theorem eq_of_hasDerivAt_of_hasDerivAt_apply {A : E →L[ℝ] E} {u u' w w' : ℝ → E}
@@ -161,9 +166,9 @@ theorem eq_of_hasDerivAt_of_hasDerivAt_apply {A : E →L[ℝ] E} {u u' w w' : �
   exact funext fun t ↦ congrArg Prod.fst (congrFun h t)
 
 /-- *Superposition of normal modes.* If the initial position and velocity of a solution of
-`u'' = A u` are sums {lean}`∑ i, x i` and {lean}`∑ i, y i` of eigenvectors `x i`, `y i` of {lean}`A`
-for the eigenvalues $`-(\omega i)^2`, then the solution is the sum of the normal-mode motions of
-angular frequencies $`\omega i`. -/
+$`u'' = A u` are sums {lean}`∑ i, x i` and {lean}`∑ i, y i` of eigenvectors $`x(i)`, $`y(i)` of
+{lean}`A` for the eigenvalues $`-(\omega i)^2`, then the solution is the sum of the normal-mode
+motions of angular frequencies $`\omega i`. -/
 theorem eq_sum_normalModeMotion {ι : Type*} [Fintype ι] {A : E →L[ℝ] E} {ω : ι → ℝ}
     {x y : ι → E} (hx : ∀ i, A (x i) = -(ω i ^ 2) • x i) (hy : ∀ i, A (y i) = -(ω i ^ 2) • y i)
     {u u' : ℝ → E} (hu : ∀ t, HasDerivAt u (u' t) t) (hu' : ∀ t, HasDerivAt u' (A (u t)) t)

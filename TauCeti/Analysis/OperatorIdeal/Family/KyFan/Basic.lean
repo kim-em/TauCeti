@@ -8,22 +8,24 @@ module
 public import TauCeti.Analysis.OperatorIdeal.OperatorNorm
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.KyFan
 
+set_option doc.verso true
+
 /-!
 # The Ky Fan operator-ideal families
 
-For each positive integer `k`, the sum of the first `k` approximation numbers defines
+For each positive integer $`k`, the sum of the first $`k` approximation numbers defines
 an operator-ideal family on real or complex Hilbert spaces. Every bounded operator has
 finite gauge, so the ideal is the whole space of bounded operators, equipped with its
-Ky Fan norm. These carriers are complete. At `k = 1` the family is the operator-norm family.
+Ky Fan norm. These carriers are complete. At $`k = 1` the family is the operator-norm family.
 
-The construction uses `ContinuousLinearMap.kyFanGauge` and its triangle and ideal
+The construction uses {name}`ContinuousLinearMap.kyFanGauge` and its triangle and ideal
 inequalities. Completeness follows from continuity of this gauge and the general
 lower-semicontinuous-gauge criterion for operator-ideal carriers.
 
 ## References
 
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge University Press, 1987, Chapter 2.
-* B. Simon, *Trace Ideals and Their Applications*, second edition, AMS, 2005, Chapter 2.
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge University Press, 1987, Chapter 2.
+* B. Simon, _Trace Ideals and Their Applications_, second edition, AMS, 2005, Chapter 2.
 -/
 
 public section
@@ -40,7 +42,7 @@ namespace OperatorIdealFamily
 
 variable (𝕜 : Type u) [RCLike 𝕜]
 
-/-- The operator-ideal family given by the sum of the first `k` approximation numbers.
+/-- The operator-ideal family given by the sum of the first {lean}`k` approximation numbers.
 The positivity assumption ensures that the gauge dominates the operator norm. -/
 def kyFan (k : ℕ) (hk : 0 < k) : OperatorIdealFamily.{u, v, w} 𝕜 where
   gauge A := A.kyFanGauge k

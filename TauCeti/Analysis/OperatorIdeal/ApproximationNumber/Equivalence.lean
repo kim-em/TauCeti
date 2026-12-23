@@ -7,11 +7,13 @@ module
 
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Basic
 
+set_option doc.verso true
+
 /-!
 # Equality of approximation-number sequences
 
 Two continuous linear maps have the same approximation numbers when their
-`ℝ≥0`-valued singular-value sequences agree at every index. The two maps may
+$`\mathbb{R}\ge0`-valued singular-value sequences agree at every index. The two maps may
 act between different seminormed spaces, including spaces in different universes.
 This relation is reflexive, symmetric, and transitive. Equal sequences also
 have equal Ky Fan prefix gauges, so properties determined solely by approximation
@@ -19,9 +21,10 @@ numbers can be transported between these operators.
 
 ## Provenance
 
-Adapted from `ForTauCeti/Analysis/OperatorIdeal/ApproximationNumber/SameSequence.lean`
-in [AIQ-Kitware/aiq-dkps-formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization)
-(Kitware, Inc., Apache-2.0), using TauCeti's nonnegative `singularValue` sequence.
+Adapted from the file ForTauCeti/Analysis/OperatorIdeal/ApproximationNumber/SameSequence.lean in
+[AIQ-Kitware/aiq-dkps-formalization](https://github.com/AIQ-Kitware/aiq-dkps-formalization)
+(Kitware, Inc., Apache-2.0), using TauCeti's nonnegative {name}`ContinuousLinearMap.singularValue`
+sequence.
 -/
 
 public section

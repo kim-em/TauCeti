@@ -8,26 +8,30 @@ module
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Diagonal
 public import TauCeti.Analysis.OperatorIdeal.Family.HilbertSchmidt
 public import TauCeti.Analysis.OperatorIdeal.Family.TraceClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal operators in the trace-class and Hilbert–Schmidt ideals
 
-On `ℓ²(ℕ, 𝕜)`, the diagonal operator with decreasing nonnegative coefficients `cₙ` has
-approximation numbers `cₙ` (`lp.singularValue_diagonalCLM_ofAntitone`). It is therefore trace
-class exactly when `∑ cₙ < ∞`. More generally, a diagonal operator on `ℓ²(ι, 𝕜)` with bounded
-coefficients `dᵢ` is Hilbert–Schmidt exactly when `∑ ‖dᵢ‖² < ∞`, with no ordering needed: its
-Hilbert–Schmidt energy in the coordinate basis is `∑ ‖dᵢ‖²`.
+On $`\mathcal{l}^2(\mathbb{N}, \mathbb{k})`, the diagonal operator with decreasing nonnegative
+coefficients $`c_n` has approximation numbers $`c_n`
+({name}`lp.singularValue_diagonalCLM_ofAntitone`). It is therefore trace class exactly when
+$`\sum_n c_n < \infty`. More generally, a diagonal operator on $`\mathcal{l}^2(\iota, \mathbb{k})`
+with bounded coefficients $`d_i` is Hilbert–Schmidt exactly when $`\sum_i \|d_i\|^2 < \infty`, with
+no ordering needed: its Hilbert–Schmidt energy in the coordinate basis is $`\sum_i \|d_i\|^2`.
 
 ## Main results
 
-* `lp.diagonalCLM_ofAntitone_mem_traceClass_iff`: a decreasing diagonal operator on `ℓ²` is
-  trace class iff its coefficients are summable.
-* `lp.diagonalCLM_mem_hilbertSchmidt_iff`: a bounded diagonal operator on `ℓ²` is Hilbert–Schmidt
-  iff the squared norms of its coefficients are summable.
+* {forward}`lp.diagonalCLM_ofAntitone_mem_traceClass_iff`: a decreasing diagonal operator on
+  $`\mathcal{l}^2` is trace class iff its coefficients are summable.
+* {forward}`lp.diagonalCLM_mem_hilbertSchmidt_iff`: a bounded diagonal operator on $`\mathcal{l}^2`
+  is Hilbert–Schmidt iff the squared norms of its coefficients are summable.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, revised
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, revised
   edition, Academic Press, 1980, Section VI.6.
 -/
 
@@ -42,8 +46,8 @@ namespace lp
 
 variable {𝕜 : Type u} [RCLike 𝕜]
 
-/-- A diagonal operator on `ℓ²(ℕ, 𝕜)` with decreasing nonnegative coefficients `cₙ` is trace class
-exactly when `∑ cₙ < ∞`. -/
+/-- A diagonal operator on $`\mathcal{l}^2(\mathbb{N}, \mathbb{k})` with decreasing nonnegative
+coefficients $`c_n` is trace class exactly when $`\sum_n c_n < \infty`. -/
 theorem diagonalCLM_ofAntitone_mem_traceClass_iff {c : ℕ → ℝ≥0} (hc : Antitone c) :
     diagonalCLM (p := 2) (ofAntitone 𝕜 hc) ∈
         ((traceClass.{u, u, u} 𝕜).operatorGauge ℓ²(ℕ, 𝕜) ℓ²(ℕ, 𝕜)).finiteSubmodule ↔
@@ -52,8 +56,9 @@ theorem diagonalCLM_ofAntitone_mem_traceClass_iff {c : ℕ → ℝ≥0} (hc : An
     show (diagonalCLM (p := 2) (ofAntitone 𝕜 hc)).singularValue = c from
       funext (singularValue_diagonalCLM_ofAntitone hc)]
 
-/-- A diagonal operator on `ℓ²(ι, 𝕜)` with bounded coefficients `dᵢ` is Hilbert–Schmidt exactly
-when `∑ ‖dᵢ‖² < ∞`: its Hilbert–Schmidt energy in the coordinate basis is `∑ ‖dᵢ‖²`. -/
+/-- A diagonal operator on $`\mathcal{l}^2(\iota, \mathbb{k})` with bounded coefficients $`d_i` is
+Hilbert–Schmidt exactly when $`\sum_i \|d_i\|^2 < \infty`: its Hilbert–Schmidt energy in the
+coordinate basis is $`\sum_i \|d_i\|^2`. -/
 theorem diagonalCLM_mem_hilbertSchmidt_iff {ι : Type*} (d : ℓ^∞(ι, 𝕜)) :
     diagonalCLM (p := 2) d ∈
         ((hilbertSchmidt 𝕜).operatorGauge ℓ²(ι, 𝕜) ℓ²(ι, 𝕜)).finiteSubmodule ↔

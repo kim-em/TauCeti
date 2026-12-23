@@ -7,45 +7,51 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.KyFan
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.EckartYoung
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ky Fan's maximum principle and triangle inequality for approximation numbers
 
-The Ky Fan gauge `Kₖ(T) = a₀(T) + ⋯ + aₖ₋₁(T)` of a bounded linear map `T : E →L[𝕜] F` is the sum
-of its first `k` approximation numbers. Between finite-dimensional inner product spaces it is the
-Ky Fan `k`-sum of singular values `LinearMap.kyFanSum`, by Eckart–Young, and so satisfies Ky Fan's
-triangle inequality `Kₖ(S + T) ≤ Kₖ(S) + Kₖ(T)`.
+The Ky Fan gauge $`K_k(T) = a_0(T) + \cdots + a_{k-1}(T)` of a bounded linear map
+$`T \colon E \to F` (continuous and $`\Bbbk`-linear) is the sum of its first $`k` approximation
+numbers. Between finite-dimensional inner product spaces it is the Ky Fan $`k`-sum of singular
+values {name}`LinearMap.kyFanSum`, by Eckart–Young, and so satisfies Ky Fan's triangle inequality
+$`K_k(S + T) \le K_k(S) + K_k(T)`.
 
 This file carries the triangle inequality to inner product spaces of arbitrary dimension, on every
-pair `E`, `F` with the converse min–max localization property `TauCeti.HasMinMaxLowerBound`. On such
-a pair the first `k` approximation numbers of `S + T` are, up to any `ε > 0`, those of a compression
-of `S + T` to finite-dimensional subspaces `V ≤ E` and `W ≤ F`
-(`TauCeti.HasMinMaxLowerBound.exists_singularValue_le_compression`). Compressing `S` and `T` in the
-same way does not increase their approximation numbers, and the finite-dimensional Ky Fan
+pair $`E`, $`F` with the converse min–max localization property {name}`TauCeti.HasMinMaxLowerBound`.
+On such a pair the first $`k` approximation numbers of $`S + T` are, up to any $`\varepsilon > 0`,
+those of a compression of $`S + T` to finite-dimensional subspaces $`V \le E` and $`W \le F`
+({name}`TauCeti.HasMinMaxLowerBound.exists_singularValue_le_compression`). Compressing $`S` and $`T`
+in the same way does not increase their approximation numbers, and the finite-dimensional Ky Fan
 inequality applies to the compressions. Every pair whose source space is complete has the
-localization property (`TauCeti.HasMinMaxLowerBound.of_completeSpace`), so the triangle
+localization property ({name}`TauCeti.HasMinMaxLowerBound.of_completeSpace`), so the triangle
 inequality holds for bounded linear maps from a Hilbert space to an inner product space.
 
-Ky Fan's maximum principle `‖∑ᵢ ⟪uᵢ, T vᵢ⟫‖ ≤ Kₖ(T)`, for orthonormal families `(uᵢ)` and `(vᵢ)`
-with `k` members, needs no localization: compressing `T` to the spans of the two families reduces
-it to the finite-dimensional principle `LinearMap.norm_sum_inner_le_kyFanSum`.
+Ky Fan's maximum principle $`\left\|\sum_i \langle u_i, T(v_i)\rangle\right\| \le K_k(T)`, for
+orthonormal families $`(u_i)` and $`(v_i)` with $`k` members, needs no localization: compressing
+$`T` to the spans of the two families reduces it to the finite-dimensional principle
+{name}`LinearMap.norm_sum_inner_le_kyFanSum`.
 
 ## Main declarations
 
-* `ContinuousLinearMap.kyFanGauge_eq_kyFanSum`: between finite-dimensional inner product spaces,
-  `Kₖ(T)` is the Ky Fan `k`-sum of the singular values of `T`.
-* `ContinuousLinearMap.norm_sum_inner_le_kyFanGauge`: **Ky Fan's maximum principle**,
-  `‖∑ᵢ ⟪uᵢ, T vᵢ⟫‖ ≤ Kₖ(T)` for orthonormal families `(uᵢ)`, `(vᵢ)` with `k` members.
-* `TauCeti.HasMinMaxLowerBound.kyFanGauge_add_le`: on a pair with the converse min–max
-  localization property, `Kₖ(S + T) ≤ Kₖ(S) + Kₖ(T)`.
-* `ContinuousLinearMap.kyFanGauge_add_le`: **Ky Fan triangle inequality**,
-  `Kₖ(S + T) ≤ Kₖ(S) + Kₖ(T)` for bounded linear maps on a complete inner product space.
+* {forward}`ContinuousLinearMap.kyFanGauge_eq_kyFanSum`: between finite-dimensional inner product
+  spaces, $`K_k(T)` is the Ky Fan $`k`-sum of the singular values of $`T`.
+* {forward}`ContinuousLinearMap.norm_sum_inner_le_kyFanGauge`: *Ky Fan's maximum principle*,
+  $`\left\|\sum_i \langle u_i, T(v_i)\rangle\right\| \le K_k(T)` for orthonormal families $`(u_i)`,
+  $`(v_i)` with $`k` members.
+* {forward}`TauCeti.HasMinMaxLowerBound.kyFanGauge_add_le`: on a pair with the converse min–max
+  localization property, $`K_k(S + T) \le K_k(S) + K_k(T)`.
+* {forward}`ContinuousLinearMap.kyFanGauge_add_le`: *Ky Fan triangle inequality*,
+  $`K_k(S + T) \le K_k(S) + K_k(T)` for bounded linear maps on a complete inner product space.
 
 ## References
 
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge Studies in Advanced Mathematics 13,
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge Studies in Advanced Mathematics 13,
   Cambridge University Press (1987), Chapter 2.
-* I. C. Gohberg, M. G. Krein, *Introduction to the Theory of Linear Nonselfadjoint Operators*,
+* I. C. Gohberg, M. G. Krein, _Introduction to the Theory of Linear Nonselfadjoint Operators_,
   Translations of Mathematical Monographs 18, AMS (1969), Chapter II, §4.
 -/
 
@@ -60,9 +66,9 @@ namespace ContinuousLinearMap
 
 variable [FiniteDimensional 𝕜 E] [FiniteDimensional 𝕜 F]
 
-/-- **Eckart–Young for Ky Fan gauges.** Between finite-dimensional inner product spaces, the Ky Fan
-gauge `Kₖ(T)` of a bounded linear map is the Ky Fan `k`-sum `σ₀(T) + ⋯ + σₖ₋₁(T)` of its singular
-values. -/
+/-- *Eckart–Young for Ky Fan gauges.* Between finite-dimensional inner product spaces, the Ky Fan
+gauge $`K_k(T)` of a bounded linear map is the Ky Fan {lean}`k`-sum
+$`\sigma_0(T) + \cdots + \sigma_{k-1}(T)` of its singular values. -/
 theorem kyFanGauge_eq_kyFanSum (T : E →L[𝕜] F) (k : ℕ) :
     (T.kyFanGauge k : ℝ) = (T : E →ₗ[𝕜] F).kyFanSum k := by
   simp [kyFanGauge_def, LinearMap.kyFanSum_def, singularValue_eq_linearMap_singularValues]
@@ -80,9 +86,9 @@ theorem kyFanGauge_orthogonalProjectionOnto_comp_comp_subtypeL_le (W : Submodule
   exact Finset.sum_le_sum fun n _ ↦
     singularValue_orthogonalProjectionOnto_comp_comp_subtypeL_le W V T n
 
-/-- **Ky Fan's maximum principle.** For a bounded linear map `T` between inner product spaces and
-orthonormal families `(uᵢ)` in `F` and `(vᵢ)` in `E` with `k` members,
-`‖∑ᵢ ⟪uᵢ, T vᵢ⟫‖ ≤ a₀(T) + ⋯ + aₖ₋₁(T)`. -/
+/-- *Ky Fan's maximum principle.* For a bounded linear map {lean}`T` between inner product spaces
+and orthonormal families $`(u_i)` in {lean}`F` and $`(v_i)` in {lean}`E` with $`k` members,
+$`\left\|\sum_i \langle u_i, T(v_i)\rangle\right\| \le a_0(T) + \cdots + a_{k-1}(T)`. -/
 theorem norm_sum_inner_le_kyFanGauge {ι : Type*} [Fintype ι] (T : E →L[𝕜] F) {u : ι → F}
     {v : ι → E} (hu : Orthonormal 𝕜 u) (hv : Orthonormal 𝕜 v) :
     ‖∑ i, ⟪u i, T (v i)⟫_𝕜‖ ≤ T.kyFanGauge (Fintype.card ι) := by
@@ -110,9 +116,9 @@ namespace TauCeti
 
 open ContinuousLinearMap
 
-/-- **Ky Fan triangle inequality from the converse min–max localization.** On a pair of inner
-product spaces with the property `HasMinMaxLowerBound`, the Ky Fan gauges are subadditive:
-`Kₖ(S + T) ≤ Kₖ(S) + Kₖ(T)`. -/
+/-- *Ky Fan triangle inequality from the converse min–max localization.* On a pair of inner
+product spaces with the property {name}`HasMinMaxLowerBound`, the Ky Fan gauges are subadditive:
+$`K_k(S + T) \le K_k(S) + K_k(T)`. -/
 theorem HasMinMaxLowerBound.kyFanGauge_add_le (h : HasMinMaxLowerBound 𝕜 E F)
     (S T : E →L[𝕜] F) (k : ℕ) :
     (S + T).kyFanGauge k ≤ S.kyFanGauge k + T.kyFanGauge k := by
@@ -146,8 +152,8 @@ end TauCeti
 
 namespace ContinuousLinearMap
 
-/-- **Ky Fan triangle inequality.** For bounded linear maps from a complete inner product space to
-an inner product space, the Ky Fan gauges are subadditive: `Kₖ(S + T) ≤ Kₖ(S) + Kₖ(T)`. -/
+/-- *Ky Fan triangle inequality.* For bounded linear maps from a complete inner product space to
+an inner product space, the Ky Fan gauges are subadditive: $`K_k(S + T) \le K_k(S) + K_k(T)`. -/
 theorem kyFanGauge_add_le [CompleteSpace E] (S T : E →L[𝕜] F) (k : ℕ) :
     (S + T).kyFanGauge k ≤ S.kyFanGauge k + T.kyFanGauge k :=
   TauCeti.HasMinMaxLowerBound.of_completeSpace.kyFanGauge_add_le S T k

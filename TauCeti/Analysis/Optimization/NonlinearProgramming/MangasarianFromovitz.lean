@@ -12,50 +12,55 @@ import Mathlib.Analysis.Calculus.TangentCone.Deriv
 import TauCeti.Analysis.Calculus.TangentCone.Basic
 import TauCeti.Analysis.Calculus.TangentCone.LevelSet
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Pi.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tangent cone of a feasible set under the Mangasarian–Fromovitz condition
 
-Consider the feasible set `{y | (∀ i, g i y ≤ 0) ∧ ∀ j, h j y = 0}` of finitely many inequality
-constraints `g i` and equality constraints `h j` on a real Banach space, and a feasible point `x`
-at which every equality constraint is strictly differentiable, with linearly independent
-derivatives. The *Mangasarian–Fromovitz condition* asks moreover for a direction `d₀` that
-strictly decreases every active inequality constraint to first order
-(`fderiv ℝ (g i) x d₀ < 0` when `g i x = 0`) and keeps every equality constraint stationary to
-first order (`fderiv ℝ (h j) x d₀ = 0`).
+Consider the feasible set $`\{y \mid (\forall i,\ g(i, y) \le 0) \land \forall j,\ h(j, y) = 0\}` of
+finitely many inequality constraints $`g(i)` and equality constraints $`h(j)` on a real Banach
+space, and a feasible point $`x` at which every equality constraint is strictly differentiable, with
+linearly independent derivatives. The _Mangasarian–Fromovitz condition_ asks moreover for a
+direction $`d_0` that strictly decreases every active inequality constraint to first order
+($`\operatorname{fderiv}(\mathbb{R}, g(i), x, d_0) < 0` when $`g(i, x) = 0`) and keeps every
+equality constraint stationary to first order
+($`\operatorname{fderiv}(\mathbb{R}, h(j), x, d_0) = 0`).
 
-This file proves that under this condition, when the inactive inequality constraints are
-continuous at `x`, the tangent cone of the feasible set at `x` equals the linearized cone
-`TauCeti.NonlinearProgramming.linearizedCone g h x`: *Abadie's constraint qualification* holds.
-Through Abadie's condition, the Mangasarian–Fromovitz condition yields Karush–Kuhn–Tucker
-multipliers at a local minimizer.
+This file proves that under this condition, when the inactive inequality constraints are continuous
+at $`x`, the tangent cone of the feasible set at $`x` equals the linearized cone
+{name}`TauCeti.NonlinearProgramming.linearizedCone` of $`g`, $`h` and $`x`: _Abadie's constraint
+qualification_ holds. Through Abadie's condition, the Mangasarian–Fromovitz condition yields
+Karush–Kuhn–Tucker multipliers at a local minimizer.
 
 ## Main statements
 
-* `TauCeti.NonlinearProgramming.mem_posTangentConeAt_feasibleSet_of_fderiv_lt`: a direction
+* {forward}`TauCeti.NonlinearProgramming.mem_posTangentConeAt_feasibleSet_of_fderiv_lt`: a direction
   strictly decreasing every active inequality constraint and stationary for every equality
   constraint is tangent to the feasible set.
-* `TauCeti.NonlinearProgramming.posTangentConeAt_feasibleSet_eq_linearizedCone`: the
+* {forward}`TauCeti.NonlinearProgramming.posTangentConeAt_feasibleSet_eq_linearizedCone`: the
   Mangasarian–Fromovitz condition implies Abadie's condition.
 
 ## Implementation notes
 
-The argument has two steps. First, a direction `d` with the strict inequalities of `d₀` is
-tangent: the implicit function theorem, applied to the map `y ↦ (h j y)ⱼ` whose strict derivative
-is onto by linear independence, gives a curve `c` through `x` inside `{h = 0}` with velocity `d`
-(`HasStrictFDerivAt.exists_hasDerivAt_eventually_mem_preimage_singleton`); for small `t > 0` the
-point `c t` is feasible, the active constraints by their negative derivatives along `c` and the
-inactive ones by continuity. Second, a general direction `d` of the linearized cone is the limit
-of `d + ε • d₀` as `ε → 0⁺`, and the tangent cone is closed.
+The argument has two steps. First, a direction $`d` with the strict inequalities of $`d_0` is
+tangent: the implicit function theorem, applied to the map $`y \mapsto (h j y)_j` whose strict
+derivative is onto by linear independence, gives a curve $`c` through $`x` inside $`\{h = 0\}` with
+velocity $`d` ({name}`HasStrictFDerivAt.exists_hasDerivAt_eventually_mem_preimage_singleton`); for
+small $`t > 0` the point $`c(t)` is feasible, the active constraints by their negative derivatives
+along $`c` and the inactive ones by continuity. Second, a general direction $`d` of the linearized
+cone is the limit of $`d + \varepsilon \cdot d_0` as $`\varepsilon \to 0^+`, and the tangent cone is
+closed.
 
 ## References
 
 * N. Andréasson, A. Evgrafov and M. Patriksson, *An Introduction to Optimization: Foundations
   and Fundamental Algorithms*, Chalmers University of Technology, 2005, Proposition 5.36, p. 134.
 * D. P. Bertsekas and A. E. Ozdaglar, Pseudonormality and a Lagrange multiplier theory for
-  constrained optimization, *J. Optim. Theory Appl.* 114 (2002), 287–343, pp. 290–291.
+  constrained optimization, _J. Optim. Theory Appl._ 114 (2002), 287–343, pp. 290–291.
 * O. L. Mangasarian and S. Fromovitz, The Fritz John necessary optimality conditions in the
-  presence of equality and inequality constraints, *J. Math. Anal. Appl.* 17 (1967), 37–47.
+  presence of equality and inequality constraints, _J. Math. Anal. Appl._ 17 (1967), 37–47.
 -/
 
 public section
@@ -67,11 +72,12 @@ namespace TauCeti.NonlinearProgramming
 variable {E ι κ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E]
   [Finite ι] [Finite κ] {g : ι → E → ℝ} {h : κ → E → ℝ} {x d : E}
 
-/-- **Strictly decreasing directions are tangent.** Let `x` be feasible, every inactive
-inequality constraint continuous at `x`, and every equality constraint strictly differentiable
-at `x` with linearly independent derivatives. Then a direction `d` with
-`fderiv ℝ (g i) x d < 0` for every active `i` and `fderiv ℝ (h j) x d = 0` for every `j` lies in
-the tangent cone of the feasible set at `x`. -/
+/-- *Strictly decreasing directions are tangent.* Let {lean}`x` be feasible, every inactive
+inequality constraint continuous at {lean}`x`, and every equality constraint strictly differentiable
+at {lean}`x` with linearly independent derivatives. Then a direction {lean}`d` with
+$`\operatorname{fderiv}(\mathbb{R}, g(i), x, d) < 0` for every active $`i` and
+$`\operatorname{fderiv}(\mathbb{R}, h(j), x, d) = 0` for every $`j` lies in the tangent cone of the
+feasible set at {lean}`x`. -/
 theorem mem_posTangentConeAt_feasibleSet_of_fderiv_lt (hx : x ∈ feasibleSet g h)
     (hgc : ∀ i, g i x ≠ 0 → ContinuousAt (g i) x)
     (hh : ∀ j, HasStrictFDerivAt (h j) (fderiv ℝ (h j) x) x)
@@ -118,11 +124,12 @@ theorem mem_posTangentConeAt_feasibleSet_of_fderiv_lt (hx : x ∈ feasibleSet g 
     exact mem_feasibleSet.2 ⟨hgt, fun j ↦ by simpa [H, hxh j] using congrFun hht j⟩
   simpa [hc0] using hc.hasDerivWithinAt.mem_posTangentConeAt rfl hfeas
 
-/-- **The Mangasarian–Fromovitz condition implies Abadie's condition.** Let `x` be feasible,
-every inactive inequality constraint continuous at `x`, and every equality constraint strictly
-differentiable at `x` with linearly independent derivatives. If some direction `d₀` has
-`fderiv ℝ (g i) x d₀ < 0` for every active `i` and `fderiv ℝ (h j) x d₀ = 0` for every `j`, then
-the tangent cone of the feasible set at `x` is the linearized cone. -/
+/-- *The Mangasarian–Fromovitz condition implies Abadie's condition.* Let {lean}`x` be feasible,
+every inactive inequality constraint continuous at {lean}`x`, and every equality constraint strictly
+differentiable at {lean}`x` with linearly independent derivatives. If some direction $`d_0` has
+$`\operatorname{fderiv}(\mathbb{R}, g(i), x, d_0) < 0` for every active $`i` and
+$`\operatorname{fderiv}(\mathbb{R}, h(j), x, d_0) = 0` for every $`j`, then the tangent cone of the
+feasible set at {lean}`x` is the linearized cone. -/
 theorem posTangentConeAt_feasibleSet_eq_linearizedCone (hx : x ∈ feasibleSet g h)
     (hgc : ∀ i, g i x ≠ 0 → ContinuousAt (g i) x)
     (hh : ∀ j, HasStrictFDerivAt (h j) (fderiv ℝ (h j) x) x)

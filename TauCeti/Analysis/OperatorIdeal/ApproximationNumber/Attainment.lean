@@ -11,39 +11,42 @@ import Mathlib.Analysis.Normed.Operator.Completeness
 import Mathlib.Topology.Algebra.SeparationQuotient.Section
 import TauCeti.Analysis.InnerProductSpace.Projection.Basic
 import TauCeti.Analysis.Normed.Operator.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Attainment of approximation numbers
 
-For a bounded map `T` between finite-dimensional inner product spaces, the span of its first
-`n` right singular vectors minimizes the orthogonal-tail min–max formula. Restricting `T` to
-the orthogonal complement has norm exactly `T.singularValue n`. Composing `T` with the
-projection onto that span therefore gives a best rank-at-most-`n` approximation, including
-when `n` is at or beyond the source dimension.
-For a supplied diagonal basis ordered by decreasing diagonal magnitudes, its first `n`
-vectors give a minimizing span in the original diagonal coordinates.
+For a bounded map $`T` between finite-dimensional inner product spaces, the span of its first $`n`
+right singular vectors minimizes the orthogonal-tail min–max formula. Restricting $`T` to the
+orthogonal complement has norm exactly {name}`ContinuousLinearMap.singularValue` of $`T` at $`n`.
+Composing $`T` with the projection onto that span therefore gives a best rank-at-most-$`n`
+approximation, including when $`n` is at or beyond the source dimension. For a supplied diagonal
+basis ordered by decreasing diagonal magnitudes, its first $`n` vectors give a minimizing span in
+the original diagonal coordinates.
 
-The right singular basis is supplied by `LinearMap.rightSingularBasis`, with its Gram
-relation `LinearMap.adjoint_comp_self_rightSingularBasis`. The tail estimate is
-`ContinuousLinearMap.norm_comp_orthogonal_spanIndices_le_of_adjoint_comp_self_eigenbasis`;
-`ContinuousLinearMap.singularValue_eq_linearMap_singularValues` supplies Eckart–Young.
-Both the right-singular and diagonal minimizer formulas follow from
-`ContinuousLinearMap.nnnorm_comp_orthogonal_spanIndices_of_adjoint_comp_self_eigenbasis`.
+The right singular basis is supplied by {name}`LinearMap.rightSingularBasis`, with its Gram relation
+{name}`LinearMap.adjoint_comp_self_rightSingularBasis`. The tail estimate is
+{name}`ContinuousLinearMap.norm_comp_orthogonal_spanIndices_le_of_adjoint_comp_self_eigenbasis`;
+{name}`ContinuousLinearMap.singularValue_eq_linearMap_singularValues` supplies Eckart–Young. Both
+the right-singular and diagonal minimizer formulas follow from
+{forward}`ContinuousLinearMap.nnnorm_comp_orthogonal_spanIndices_of_adjoint_comp_self_eigenbasis`.
 The explicit projection error is
-`ContinuousLinearMap.nnnorm_sub_comp_rightSingularBasis_starProjection`; its rank bound follows
-from `ContinuousLinearMap.rank_comp_starProjection_le` and
-`OrthonormalBasis.rank_spanIndices_val_lt_le`.
+{forward}`ContinuousLinearMap.nnnorm_sub_comp_rightSingularBasis_starProjection`; its rank bound
+follows from {name}`ContinuousLinearMap.rank_comp_starProjection_le` and
+{name}`OrthonormalBasis.rank_spanIndices_val_lt_le`.
 
-More generally, `IsCompactOperator.exists_rank_le_nnnorm_sub_eq_singularValue` gives a best
-bounded linear approximation of rank at most `n` for compact maps from an inner product space
+More generally, {forward}`IsCompactOperator.exists_rank_le_nnnorm_sub_eq_singularValue` gives a best
+bounded linear approximation of rank at most $`n` for compact maps from an inner product space
 to a seminormed space. In the separation quotient we approximate on finite-dimensional spans
 and take a pointwise limit, then lift the approximant back to the target.
 
 ## References
 
-* C. Eckart and G. Young, *The approximation of one matrix by another of lower rank*,
+* C. Eckart and G. Young, _The approximation of one matrix by another of lower rank_,
   Psychometrika 1 (1936), 211–218.
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge University Press (1987), Chapter 2.
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge University Press (1987), Chapter 2.
 -/
 
 public section
@@ -57,8 +60,8 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [FiniteDimensional 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [FiniteDimensional 𝕜 F]
 
-/-- Any sorted orthonormal eigenbasis of `T† T` gives a minimizing span of its first `n`
-vectors in the orthogonal-tail min–max formula, including indices beyond the dimension. -/
+/-- Any sorted orthonormal eigenbasis of $`T^\dagger T` gives a minimizing span of its first
+{lean}`n` vectors in the orthogonal-tail min–max formula, including indices beyond the dimension. -/
 theorem nnnorm_comp_orthogonal_spanIndices_of_adjoint_comp_self_eigenbasis
     (T : E →L[𝕜] F) {m : ℕ} (e : OrthonormalBasis (Fin m) 𝕜 E) {μ : Fin m → ℝ}
     (hμ : Antitone μ)
@@ -72,8 +75,8 @@ theorem nnnorm_comp_orthogonal_spanIndices_of_adjoint_comp_self_eigenbasis
   rw [coe_nnNorm, T.singularValue_eq_linearMap_singularValues]
   exact T.norm_comp_orthogonal_spanIndices_le_of_adjoint_comp_self_eigenbasis e hμ he n
 
-/-- The span of the first `n` right singular vectors attains the orthogonal-tail min–max
-formula: the norm on its orthogonal complement is the `n`-th approximation number. -/
+/-- The span of the first {lean}`n` right singular vectors attains the orthogonal-tail min–max
+formula: the norm on its orthogonal complement is the {lean}`n`-th approximation number. -/
 @[simp]
 theorem nnnorm_comp_orthogonal_rightSingularBasis_spanIndices (T : E →L[𝕜] F) (n : ℕ) :
     let V := (T : E →ₗ[𝕜] F).rightSingularBasis.spanIndices
@@ -85,10 +88,10 @@ theorem nnnorm_comp_orthogonal_rightSingularBasis_spanIndices (T : E →L[𝕜] 
       (Fin.valOrderEmb _).monotone)
     (T : E →ₗ[𝕜] F).adjoint_comp_self_rightSingularBasis n
 
-/-- Composing with the projection onto the first `n` right singular vectors gives an
-approximation whose error is exactly the `n`-th approximation number, including the zero tail
-at and beyond the source dimension. Its rank is at most `n` by `rank_comp_starProjection_le`
-and `OrthonormalBasis.rank_spanIndices_val_lt_le`. -/
+/-- Composing with the projection onto the first {lean}`n` right singular vectors gives an
+approximation whose error is exactly the {lean}`n`-th approximation number, including the zero tail
+at and beyond the source dimension. Its rank is at most {lean}`n` by
+{name}`rank_comp_starProjection_le` and {name}`OrthonormalBasis.rank_spanIndices_val_lt_le`. -/
 @[simp]
 theorem nnnorm_sub_comp_rightSingularBasis_starProjection (T : E →L[𝕜] F) (n : ℕ) :
     let V := (T : E →ₗ[𝕜] F).rightSingularBasis.spanIndices
@@ -112,9 +115,9 @@ open scoped InnerProductSpace
 variable {𝕜 E ι : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [Fintype ι] [DecidableEq ι] {m : ℕ}
 
-/-- For a diagonal map, an ordering `π` by nonincreasing diagonal magnitudes gives a minimizing
-span of the first `n` reordered basis vectors in the orthogonal-tail min–max formula.
-This includes the zero tail at and beyond the dimension. -/
+/-- For a diagonal map, an ordering {lean}`π` by nonincreasing diagonal magnitudes gives a
+minimizing span of the first {lean}`n` reordered basis vectors in the orthogonal-tail min–max
+formula. This includes the zero tail at and beyond the dimension. -/
 @[simp]
 theorem nnnorm_toLin_diagonal_comp_orthogonal_spanIndices
     (e : OrthonormalBasis ι 𝕜 E) (d : ι → 𝕜) (π : Fin m ≃ ι)
@@ -204,9 +207,9 @@ private theorem exists_approximation_of_normed {T : E →L[𝕜] F}
 
 variable {G : Type*} [SeminormedAddCommGroup G] [NormedSpace 𝕜 G]
 
-/-- **Best approximation of a compact operator.** For a compact map from an inner product
-space to a seminormed space, a bounded linear map of rank at most `n` attains the infimum
-defining the approximation number `aₙ(T)`. -/
+/-- *Best approximation of a compact operator.* For a compact map from an inner product
+space to a seminormed space, a bounded linear map of rank at most {lean}`n` attains the infimum
+defining the approximation number $`a_n(T)`. -/
 theorem exists_rank_le_nnnorm_sub_eq_singularValue {T : E →L[𝕜] G}
     (hT : IsCompactOperator T) (n : ℕ) :
     ∃ R : E →L[𝕜] G, R.rank ≤ n ∧ ‖T - R‖₊ = T.singularValue n := by

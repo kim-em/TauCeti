@@ -7,13 +7,16 @@ module
 
 public import TauCeti.Analysis.OperatorIdeal.Family.HilbertSchmidt
 public import TauCeti.Analysis.OperatorIdeal.Family.Schatten.Scale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The extended Schatten gauge at `p = 2`
+# The extended Schatten gauge at $`p = 2`
 
-The extended Schatten gauge `TauCeti.schattenGauge 2` is the Hilbert–Schmidt gauge
-(`TauCeti.schattenGauge_two`), by `TauCeti.OperatorIdealFamily.schatten_two`. Its real value is
-the Hilbert–Schmidt norm (`TauCeti.toReal_schattenGauge_two`).
+The extended Schatten gauge {name}`TauCeti.schattenGauge` at $`2` is the Hilbert–Schmidt gauge
+({forward}`TauCeti.schattenGauge_two`), by {name}`TauCeti.OperatorIdealFamily.schatten_two`. Its
+real value is the Hilbert–Schmidt norm ({forward}`TauCeti.toReal_schattenGauge_two`).
 -/
 
 public section
@@ -26,8 +29,8 @@ variable {𝕜 : Type*} [RCLike 𝕜] {E F : Type*}
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- **The Hilbert–Schmidt endpoint of the extended scale.** The extended Schatten gauge at
-`p = 2` is the Hilbert–Schmidt gauge. -/
+/-- *The Hilbert–Schmidt endpoint of the extended scale.* The extended Schatten gauge at
+$`p = 2` is the Hilbert–Schmidt gauge. -/
 theorem schattenGauge_two (X : E →L[𝕜] F) :
     schattenGauge 2 X = (OperatorIdealFamily.hilbertSchmidt 𝕜).gauge X := by
   -- `schattenGauge 2` unfolds to `schatten 𝕜 (2 : ℝ≥0∞).toReal h`, where the proof `h` of
@@ -41,7 +44,7 @@ theorem schattenGauge_two (X : E →L[𝕜] F) :
   rw [schattenGauge_of_ne_top 2 ENNReal.ofNat_ne_top]
   exact key _ _ (ENNReal.toReal_ofNat 2)
 
-/-- The real value of the extended Schatten gauge at `p = 2` is the Hilbert–Schmidt norm. -/
+/-- The real value of the extended Schatten gauge at $`p = 2` is the Hilbert–Schmidt norm. -/
 theorem toReal_schattenGauge_two (X : E →L[𝕜] F) :
     (schattenGauge 2 X).toReal = X.hilbertSchmidtNorm := by
   rw [schattenGauge_two, OperatorIdealFamily.toReal_gauge_hilbertSchmidt]

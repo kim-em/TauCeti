@@ -12,95 +12,108 @@ import TauCeti.Analysis.Fredholm.Stabilization
 import TauCeti.Analysis.Sobolev.Leibniz
 import TauCeti.MeasureTheory.Function.LpSeminorm.SMul
 import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Free endpoint variables for the trajectory operator over a common domain
 
-Let `ι : D →L[ℝ] H` embed a Banach space `D` into a Banach space `H`, and let `A(s) : D →L[ℝ] H`
-be a family of operators converging at an end of the line to an operator `A₀` with a kernel, as
-the asymptotic operator `A₀ = -J ∂ₜ - S` of a Floer cylinder or strip with domain `D = H¹` in
-`H = L²` has at a degenerate (Morse–Bott) end. The operator `D_A u = (ι ∘ u)' + A u` from
-`Lᵖ(ℝ, D) ∩ W^{1,p}(ℝ, H)` to `Lᵖ(ℝ, H)` is
-`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator ι`. On the exponentially weighted spaces
-`{u | exp w • u ∈ Lᵖ(ℝ, D) ∩ W^{1,p}(ℝ, H)}` it only sees the solutions decaying to `0`, and the
-solutions converging to a nonzero vector `v ∈ ker A₀` are recovered by adjoining `v` as a free
-variable, extended into the line by a cutoff `χ`:
+Let $`\iota` (a continuous $`\mathbb{R}`-linear map from $`D` to $`H`) embed a Banach space $`D`
+into a Banach space $`H`, and let $`A(s)` (continuous $`\mathbb{R}`-linear maps from $`D` to $`H`)
+be a family of operators converging at an end of the line to an operator $`A_0` with a kernel, as
+the asymptotic operator $`A_0 = -J \partial_t - S` of a Floer cylinder or strip with domain
+$`D = H^1` in $`H = L^2` has at a degenerate (Morse–Bott) end. The operator
+$`D_A u = (\iota \circ u)' + A u` from $`L^p(\mathbb{R}, D) \cap W^{1,p}(\mathbb{R}, H)` to
+$`L^p(\mathbb{R}, H)` is {name}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator` applied to ι.
+On the exponentially weighted spaces
+$`\{u \mid \exp w \cdot u \in L^p(\mathbb{R}, D) \cap W^{1,p}(\mathbb{R}, H)\}` it only sees the
+solutions decaying to $`0`, and the solutions converging to a nonzero vector $`v \in \ker A_0` are
+recovered by adjoining $`v` as a free variable, extended into the line by a cutoff $`\chi`:
 
-`D_extended (u, v) = D_A u + D_A (χ • v)`.
+$`D_{\mathrm{extended}}(u, v) = D_A u + D_A(\chi \cdot v)`.
 
 This file carries the finite-dimensional construction of
-`TauCeti.Analysis.ODE.TrajectoryOperator.FreeEndpoint`, which is the case `D = H`, `ι = id`, over to
-a compactly or otherwise embedded common domain, where `A₀` is unbounded on `H`.
+{module}`TauCeti.Analysis.ODE.TrajectoryOperator.FreeEndpoint`, which is the case $`D = H`,
+$`\iota = id`, over to a compactly or otherwise embedded common domain, where $`A_0` is unbounded on
+$`H`.
 
-Multiplication by `exp w` identifies the weighted spaces with the unweighted ones and conjugates
-`D_A` to the trajectory operator of `A - w' ι`. In these coordinates a free variable `v ∈ D` at an
-end with cutoff `χ` contributes the *end tail*
+Multiplication by $`\exp w` identifies the weighted spaces with the unweighted ones and conjugates
+$`D_A` to the trajectory operator of $`A - w' \iota`. In these coordinates a free variable
+$`v \in D` at an end with cutoff $`\chi` contributes the _end tail_
 
-`TauCeti.endTail w χ ι A v = exp w • (χ' • ι v + χ • A v)`,
+$`\operatorname{endTail}(w, \chi, \iota, A, v) = \exp w \cdot (\chi' \cdot \iota v + \chi \cdot A v)`,
 
-the weighted image of `χ • v` under `D_A`. For a finite family of ends `i` with cutoffs `χ i` and
-spaces of free variables `K i ⊆ D`, `TauCeti.WeakDerivStep.endTailL` sends `(v i)ᵢ` to the class
-of `∑ i, endTail w (χ i) ι A (v i)` in `Lᵖ(ℝ, H)`, and the extended operator is
+the weighted image of $`\chi \cdot v` under $`D_A`. For a finite family of ends $`i` with cutoffs
+$`\chi i` and spaces of free variables $`K i \subseteq D`, {name}`TauCeti.WeakDerivStep.endTailL`
+sends $`(v i)_i` to the class of $`\sum_i \operatorname{endTail}(w, \chi_i, \iota, A, v_i)` in
+$`L^p(\mathbb{R}, H)`, and the extended operator is
 
-`(familyDomainTrajectoryOperator ι AL).coprod (endTailL w χ ι A hmem)`,
+{name}`ContinuousLinearMap.coprod` of {name}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator` ι
+AL and {name}`TauCeti.WeakDerivStep.endTailL` w χ ι A hmem,
 
-with `AL` the class of `A - w' • ι`. The end tail, the map `endTailL` and the index formula
-below are shared with the case `ι = id` and live in
-`TauCeti.Analysis.ODE.TrajectoryOperator.FreeEndpoint`. The results are:
+with $`AL` the class of $`A - w' \cdot \iota`. The end tail, the map
+{name}`TauCeti.WeakDerivStep.endTailL` and the index formula below are shared with the case
+$`\iota = id` and live in {module}`TauCeti.Analysis.ODE.TrajectoryOperator.FreeEndpoint`. The
+results are:
 
-* **the weighted-tail condition** (`TauCeti.memLp_endTail`): if `A₀ v = 0` and
-  `exp w * |χ| * ‖A - A₀‖` is bounded by a two-sided exponential `C exp (-ε |s|)`, then the end
-  tail of `v` lies in every `Lᵖ`. The bound holds when `‖A - A₀‖` decays at a rate `κ` larger than
-  the growth rate `δ` of the weight on the support of the cutoff
-  (`TauCeti.exp_mul_abs_mul_norm_sub_le`);
-* **the weighted conjugation**
-  (`TauCeti.hasWeakLineDerivOn_iff_hasWeakLineDerivOn_exp_neg_smul_add`): a path `ξ` solves the
-  weighted equation `(ι ∘ ξ)' = w' ι ξ - A ξ - exp w • (S' + A S)` weakly exactly when
-  `u = exp (-w) • ξ + S` solves `(ι ∘ u)' + A u = 0` weakly, for any `S` with weak derivative
-  `(ι ∘ S)' = S'`;
-* **the kernel of the extended operator**
-  (`TauCeti.WeakDerivStep.coprod_endTailL_eq_zero_iff_hasWeakLineDerivOn`): `(ξ, v)` lies in it
-  exactly when `u = exp (-w) • ξ + ∑ i, χ i • v i` solves `(ι ∘ u)' + A u = 0` weakly.
-  Conversely, every weak solution `u` whose weighted difference `exp w • (u - ∑ i, χ i • v i)`
-  lies in `Lᵖ(ℝ, D)` comes from the kernel
-  (`TauCeti.WeakDerivStep.exists_coprod_endTailL_eq_zero_of_hasWeakLineDerivOn`);
-* **constant solutions** (in the namespace `TauCeti.WeakDerivStep`,
-  `coprod_endTailL_eq_zero_iff_of_injective_domainTrajectoryOperator_sub_smul`): for a constant
-  coefficient `B`, free variables in `ker B` at two ends with cutoffs `χ 0` and `χ 1 = 1 - χ 0`,
-  and a weight beating `exp (c s)` at both ends, the kernel of the extended operator consists of
-  the constant solutions `(0, (v₀, v₀))` as soon as the autonomous operator of `B - c ι` is
-  injective. A kernel element gives a solution `u` converging to `v 0` and `v 1` at the two ends;
-  the rescaling `exp (c s) • (u - v 1)` is a square-integrable solution for `B - c ι`, so it
-  vanishes;
-* **the index** (`TauCeti.WeakDerivStep.index_coprod_endTailL`, for any Fredholm operator into
-  `Lᵖ(ℝ, H)`): when the weighted operator is Fredholm, so is the extended operator
-  (`ContinuousLinearMap.IsFredholm.coprod_of_finiteDimensional`), and its index is
-  `index D_{A - w' ι} + ∑ i, dim K i`.
+* *the weighted-tail condition* ({name}`TauCeti.memLp_endTail`): if $`A_0 v = 0` and
+  $`\exp w \cdot |\chi| \cdot \|A - A_0\|` is bounded by a two-sided exponential
+  $`C \exp (-\varepsilon |s|)`, then the end tail of $`v` lies in every $`L^p`. The bound holds when
+  $`\|A - A_0\|` decays at a rate $`\kappa` larger than the growth rate $`\delta` of the weight on
+  the support of the cutoff ({name}`TauCeti.exp_mul_abs_mul_norm_sub_le`);
+* *the weighted conjugation*
+  ({forward}`TauCeti.hasWeakLineDerivOn_iff_hasWeakLineDerivOn_exp_neg_smul_add`): a path $`\xi`
+  solves the weighted equation
+  $`(\iota \circ \xi)' = w' \iota \xi - A \xi - \exp w \cdot (S' + A S)` weakly exactly when
+  $`u = \exp (-w) \cdot \xi + S` solves $`(\iota \circ u)' + A u = 0` weakly, for any $`S` with weak
+  derivative $`(\iota \circ S)' = S'`;
+* *the kernel of the extended operator*
+  ({forward}`TauCeti.WeakDerivStep.coprod_endTailL_eq_zero_iff_hasWeakLineDerivOn`): $`(\xi, v)`
+  lies in it exactly when $`u = \exp(-w) \cdot \xi + \sum_i \chi_i \cdot v_i` solves
+  $`(\iota \circ u)' + A u = 0` weakly. Conversely, every weak solution $`u` whose weighted
+  difference $`\exp w \cdot (u - \sum_i \chi_i \cdot v_i)` lies in $`L^p(\mathbb{R}, D)` comes from
+  the kernel
+  ({forward}`TauCeti.WeakDerivStep.exists_coprod_endTailL_eq_zero_of_hasWeakLineDerivOn`);
+* *constant solutions* (in the namespace {name}`TauCeti.WeakDerivStep`,
+  {forward (full := TauCeti.WeakDerivStep.coprod_endTailL_eq_zero_iff_of_injective_domainTrajectoryOperator_sub_smul)}`coprod_endTailL_eq_zero_iff_of_injective_domainTrajectoryOperator_sub_smul`):
+  for a constant coefficient $`B`, free variables in $`\ker B` at two ends with cutoffs $`\chi 0`
+  and $`\chi 1 = 1 - \chi 0`, and a weight beating $`\exp(c(s))` at both ends, the kernel of the
+  extended operator consists of the constant solutions $`(0, (v_0, v_0))` as soon as the autonomous
+  operator of $`B - c \iota` is injective. A kernel element gives a solution $`u` converging to
+  $`v_0` and $`v_1` at the two ends; the rescaling $`\exp(c s) \cdot (u - v_1)` is a
+  square-integrable solution for $`B - c \iota`, so it vanishes;
+* *the index* ({name}`TauCeti.WeakDerivStep.index_coprod_endTailL`, for any Fredholm operator into
+  $`L^p(\mathbb{R}, H)`): when the weighted operator is Fredholm, so is the extended operator
+  ({name}`ContinuousLinearMap.IsFredholm.coprod_of_finiteDimensional`), and its index is
+  $`\operatorname{index} D_{A - w' \iota} + \sum_i \dim K_i`.
 
-**Paths of shifts.** For `p = 2`, with `H` a real Hilbert space and `D` complete, let `B` be
-symmetric through a compact embedding `ι` and let the slope `w'` of the weight tend at `±∞` to
-values `c±` at which `B - c± ι` is invertible. Then the weighted operator, the trajectory operator
-`L²(ℝ, D) ∩ W^{1,2}(ℝ, H) → L²(ℝ, H)` of the path of shifts `B - w' ι`, is Fredholm
-(`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator_sub_smul`, in
-`TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.WeightCrossing`). Its index is the
-signed number of eigenvalues of the pencil `B x = c ι x` between `c₋` and `c₊`
-(`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_sub_smul_eq_finsum_sub_finsum`), so
-the extended operator has that index plus `∑ i, dim K i`
-(`TauCeti.WeakDerivStep.index_coprod_endTailL_sub_smul_eq_finsum_sub_finsum_add`). For a
-decay weight below the nonzero spectral gaps of `B` and the free variables `ker B` at both ends,
-this is `dim ker B`, the dimension of the family of constant solutions. For a smooth weight with
+*Paths of shifts.* For $`p = 2`, with $`H` a real Hilbert space and $`D` complete, let $`B` be
+symmetric through a compact embedding $`\iota` and let the slope $`w'` of the weight tend at
+$`\pm\infty` to values $`c\pm` at which $`B - c\pm \iota` is invertible. Then the weighted operator,
+the trajectory operator $`L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H) \to L^2(\mathbb{R}, H)` of
+the path of shifts $`B - w' \iota`, is Fredholm
+({name}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator_sub_smul`, in
+{module}`TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.WeightCrossing`). Its index is the
+signed number of eigenvalues of the pencil $`B x = c \iota x` between $`c_-` and $`c_+`
+({name}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_sub_smul_eq_finsum_sub_finsum`),
+so the extended operator has that index plus $`\sum_i \dim K_i`
+({forward}`TauCeti.WeakDerivStep.index_coprod_endTailL_sub_smul_eq_finsum_sub_finsum_add`). For a
+decay weight below the nonzero spectral gaps of $`B` and the free variables $`\ker B` at both ends,
+this is $`\dim \ker B`, the dimension of the family of constant solutions. For a smooth weight with
 these slopes and the cutoffs above, the kernel is exactly this family
-(`TauCeti.WeakDerivStep.coprod_endTailL_eq_zero_iff_of_forall_isInvertible_sub_smul`,
-`TauCeti.WeakDerivStep.finrank_ker_coprod_endTailL_eq_finrank_ker`), so the extended operator is
-onto (`TauCeti.WeakDerivStep.surjective_coprod_endTailL_of_forall_isInvertible_sub_smul`): the
+({forward}`TauCeti.WeakDerivStep.coprod_endTailL_eq_zero_iff_of_forall_isInvertible_sub_smul`,
+{forward}`TauCeti.WeakDerivStep.finrank_ker_coprod_endTailL_eq_finrank_ker`), so the extended
+operator is onto
+({forward}`TauCeti.WeakDerivStep.surjective_coprod_endTailL_of_forall_isInvertible_sub_smul`): the
 constant solutions are cut out transversally.
 
 ## References
 
-* R. B. Lockhart and R. C. McOwen, *Elliptic differential operators on noncompact manifolds*,
-  Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) **12** (1985), 409–447 (weighted spaces with asymptotic
+* R. B. Lockhart and R. C. McOwen, _Elliptic differential operators on noncompact manifolds_,
+  Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) *12* (1985), 409–447 (weighted spaces with asymptotic
   kernel elements adjoined).
-* F. Bourgeois, *A Morse–Bott approach to contact homology*, PhD thesis, Stanford, 2002,
+* F. Bourgeois, _A Morse–Bott approach to contact homology_, PhD thesis, Stanford, 2002,
   Chapter 4 (Fredholm theory for Morse–Bott asymptotics, with free asymptotic variables).
 -/
 
@@ -118,11 +131,12 @@ section Conjugation
 variable {D H : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddCommGroup H]
   [NormedSpace ℝ H] {ι : D →L[ℝ] H} {A : ℝ → D →L[ℝ] H}
 
-/-- **The weighted conjugation over a common domain.** Let `w` be a `C¹` weight and `S` a path in
-`D` with `(ι ∘ S)' = S'` weakly. A path `ξ` in `D` solves the weighted equation
-`(ι ∘ ξ)' = w' ι ξ - A ξ - exp w • (S' + A S)` weakly exactly when
-`u = exp (-w) • ξ + S` solves `(ι ∘ u)' + A u = 0` weakly. This is the weak counterpart, over a
-common domain, of `TauCeti.forall_hasDerivAt_iff_forall_hasDerivAt_exp_neg_smul_add`. -/
+/-- *The weighted conjugation over a common domain.* Let {lean}`w` be a $`C^1` weight and {lean}`S`
+a path in {lean}`D` with $`(\iota \circ S)' = S'` weakly. A path {lean}`ξ` in {lean}`D` solves the
+weighted equation $`(\iota \circ \xi)' = w' \iota \xi - A \xi - \exp w \cdot (S' + A S)` weakly
+exactly when $`u = \exp (-w) \cdot \xi + S` solves $`(\iota \circ u)' + A u = 0` weakly. This is the
+weak counterpart, over a common domain, of
+{name}`TauCeti.forall_hasDerivAt_iff_forall_hasDerivAt_exp_neg_smul_add`. -/
 theorem hasWeakLineDerivOn_iff_hasWeakLineDerivOn_exp_neg_smul_add {w : ℝ → ℝ}
     (hw : ContDiff ℝ 1 w) {S ξ : ℝ → D} {S' : ℝ → H}
     (hS : HasWeakLineDerivOn volume ⊤ (fun s ↦ ι (S s)) S' 1) :
@@ -175,8 +189,8 @@ variable {D H : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddComm
 local notation "μ⊤" => volume.restrict ((⊤ : Opens ℝ) : Set ℝ)
 
 omit [∀ i, FiniteDimensional ℝ (K i)] in
-/-- The cutoff extension `S = ∑ i, χ i • v i` of a family of free variables has weak derivative
-`(ι ∘ S)' = ∑ i, χ i' • ι v i`. -/
+/-- The cutoff extension $`S = \sum_i \chi_i \cdot v_i` of a family of free variables has weak
+derivative $`(\iota \circ S)' = \sum_i \chi_i' \cdot \iota v_i`. -/
 private theorem hasWeakLineDerivOn_sum_cutoff (hχ : ∀ i, ContDiff ℝ 1 (χ i)) (v : Π i, K i) :
     HasWeakLineDerivOn volume ⊤ (fun s ↦ ι (∑ i, χ i s • (v i : D)))
       (fun s ↦ ∑ i, deriv (χ i) s • ι (v i)) 1 := by
@@ -186,9 +200,9 @@ private theorem hasWeakLineDerivOn_sum_cutoff (hχ : ∀ i, ContDiff ℝ 1 (χ i
     one_ne_zero).congr_ae_deriv (.of_forall fun s ↦ ?_)
   simp
 
-/-- The weak equation of the extended operator. A class `x ∈ Lᵖ(ℝ, D)` satisfies
-`(ι ∘ x)' = -∑ i, end tail of v i - (A - w' ι) x` weakly exactly when
-`u = exp (-w) • x + ∑ i, χ i • v i` solves `(ι ∘ u)' + A u = 0` weakly. -/
+/-- The weak equation of the extended operator. A class $`x \in L^p(\mathbb{R}, D)` satisfies
+$`(\iota \circ x)' = -\sum_i` (end tail of $`v_i`) $`- (A - w' \iota) x` weakly exactly when
+$`u = \exp(-w) \cdot x + \sum_i \chi_i \cdot v_i` solves $`(\iota \circ u)' + A u = 0` weakly. -/
 private theorem hasWeakLineDerivOn_compLpL_iff (hw : ContDiff ℝ 1 w)
     (hχ : ∀ i, ContDiff ℝ 1 (χ i)) {AL : Lp (D →L[ℝ] H) ∞ μ⊤}
     (hAL : AL =ᵐ[μ⊤] fun s ↦ A s - deriv w s • ι)
@@ -212,10 +226,11 @@ private theorem hasWeakLineDerivOn_compLpL_iff (hw : ContDiff ℝ 1 w)
   exact ⟨fun h ↦ (h.congr_ae hx).congr_ae_deriv hd,
     fun h ↦ (h.congr_ae hx.symm).congr_ae_deriv hd.symm⟩
 
-/-- **The kernel of the extended operator.** Let `AL` be the class of `A - w' • ι`, the trajectory
-operator on the weighted space conjugated by `exp w`. A pair `(ξ, v)` of a path
-`ξ ∈ Lᵖ(ℝ, D) ∩ W^{1,p}(ℝ, H)` and free endpoint variables `v` lies in the kernel of the extended
-operator exactly when `u = exp (-w) • ξ + ∑ i, χ i • v i` solves `(ι ∘ u)' + A u = 0` weakly. -/
+/-- *The kernel of the extended operator.* Let {lean}`AL` be the class of $`A - w' \cdot \iota`, the
+trajectory operator on the weighted space conjugated by $`\exp w`. A pair $`(\xi, v)` of a path
+$`\xi \in L^p(\mathbb{R}, D) \cap W^{1,p}(\mathbb{R}, H)` and free endpoint variables {lean}`v` lies
+in the kernel of the extended operator exactly when
+$`u = \exp(-w) \cdot \xi + \sum_i \chi_i \cdot v_i` solves $`(\iota \circ u)' + A u = 0` weakly. -/
 theorem coprod_endTailL_eq_zero_iff_hasWeakLineDerivOn (hw : ContDiff ℝ 1 w)
     (hχ : ∀ i, ContDiff ℝ 1 (χ i)) {AL : Lp (D →L[ℝ] H) ∞ μ⊤}
     (hAL : AL =ᵐ[μ⊤] fun s ↦ A s - deriv w s • ι)
@@ -230,11 +245,12 @@ theorem coprod_endTailL_eq_zero_iff_hasWeakLineDerivOn (hw : ContDiff ℝ 1 w)
     familyDomainTrajectoryOperator_eq_iff_hasWeakLineDerivOn,
     hasWeakLineDerivOn_compLpL_iff hw hχ hAL hmem]
 
-/-- **Weak solutions with weighted asymptotics come from the kernel.** Let `AL` be the class of
-`A - w' • ι`. If `u` solves `(ι ∘ u)' + A u = 0` weakly and its weighted difference
-`exp w • (u - ∑ i, χ i • v i)` from the free endpoint variables `v` lies in `Lᵖ(ℝ, D)`, then that
-difference is the value of a path `ξ` with `(ξ, v)` in the kernel of the extended operator. This is
-the converse of `TauCeti.WeakDerivStep.coprod_endTailL_eq_zero_iff_hasWeakLineDerivOn`. -/
+/-- *Weak solutions with weighted asymptotics come from the kernel.* Let {lean}`AL` be the class of
+$`A - w' \cdot \iota`. If {lean}`u` solves $`(\iota \circ u)' + A u = 0` weakly and its weighted
+difference $`\exp w \cdot (u - \sum_i \chi_i \cdot v_i)` from the free endpoint variables {lean}`v`
+lies in $`L^p(\mathbb{R}, D)`, then that difference is the value of a path $`\xi` with $`(\xi, v)`
+in the kernel of the extended operator. This is the converse of
+{name}`TauCeti.WeakDerivStep.coprod_endTailL_eq_zero_iff_hasWeakLineDerivOn`. -/
 theorem exists_coprod_endTailL_eq_zero_of_hasWeakLineDerivOn (hw : ContDiff ℝ 1 w)
     (hχ : ∀ i, ContDiff ℝ 1 (χ i)) {AL : Lp (D →L[ℝ] H) ∞ μ⊤}
     (hAL : AL =ᵐ[μ⊤] fun s ↦ A s - deriv w s • ι)
@@ -263,10 +279,11 @@ theorem exists_coprod_endTailL_eq_zero_of_hasWeakLineDerivOn (hw : ContDiff ℝ 
   refine ⟨ξ, ?_, hξ ▸ hv.coeFn_toLp⟩
   rw [ContinuousLinearMap.coprod_apply, hDξ, neg_add_cancel]
 
-/-- **Exponentially decaying solutions of an injective shifted equation vanish.** If `u` solves
-`(ι ∘ u)' + B u = 0` weakly, its rescaling `exp (c s) • u` lies in `Lᵖ(ℝ, D)`, and the autonomous
-operator `v ↦ (ι ∘ v)' + (B - c ι) v` is injective, then `u = 0` almost everywhere: the rescaling
-solves the equation of `B - c ι`. -/
+/-- *Exponentially decaying solutions of an injective shifted equation vanish.* If {lean}`u` solves
+$`(\iota \circ u)' + B u = 0` weakly, its rescaling $`\exp(c(s)) \cdot u` lies in
+$`L^p(\mathbb{R}, D)`, and the autonomous operator $`v \mapsto (\iota \circ v)' + (B - c \iota) v`
+is injective, then $`u = 0` almost everywhere: the rescaling solves the equation of $`B - c \iota`.
+-/
 theorem ae_eq_zero_of_hasWeakLineDerivOn_of_memLp_exp_mul_smul {B : D →L[ℝ] H} {c : ℝ}
     (hinj : Function.Injective
       (domainTrajectoryOperator (mu := volume) (Omega := ⊤) (p := p) ι (B - c • ι)))
@@ -302,14 +319,16 @@ theorem ae_eq_zero_of_hasWeakLineDerivOn_of_memLp_exp_mul_smul {B : D →L[ℝ] 
   rw [hy, hs, Pi.zero_apply, smul_eq_zero] at h0
   exact h0.resolve_left (Real.exp_pos _).ne'
 
-/-- **The kernel of the extended operator of a constant coefficient.** Let `B` be a constant
-coefficient and adjoin free endpoint variables `K 0` and `K 1 ⊆ ker B` through cutoffs `χ 0` and
-`χ 1 = 1 - χ 0`. Suppose that the weight `exp w` grows at both ends faster than `exp (c s)`, in the
-sense that `c s - w s` is bounded above, that `exp (c s) χ 0` lies in `Lᵖ` while `exp (w s) χ 0`
-does not, as for a cutoff `χ 0` equal to `1` near `-∞` and `0` near `+∞`, a decay weight of slopes
-`-δ` and `δ` and `0 < c < δ`, and that the autonomous operator `u ↦ (ι ∘ u)' + (B - c ι) u` is
-injective. Then the kernel of the extended operator consists exactly of the constant solutions:
-`(ξ, v)` lies in it exactly when `ξ = 0` and `v 0 = v 1`. -/
+/-- *The kernel of the extended operator of a constant coefficient.* Let {lean}`B` be a constant
+coefficient and adjoin free endpoint variables {lean}`K 0` and $`K 1 \subseteq \ker B` through
+cutoffs {lean}`χ 0` and {lean}`χ 1 = 1 - χ 0`. Suppose that the weight $`\exp w` grows at both ends
+faster than $`\exp(c(s))`, in the sense that $`c s - w(s)` is bounded above, that
+$`\exp(c(s), \chi, 0)` lies in $`L^p` while $`\exp(w(s), \chi, 0)` does not, as for a cutoff
+{lean}`χ 0` equal to $`1` near $`-\infty` and $`0` near $`+\infty`, a decay weight of slopes
+$`-\delta` and $`\delta` and $`0 < c < \delta`, and that the autonomous operator
+$`u \mapsto (\iota \circ u)' + (B - c \iota) u` is injective. Then the kernel of the extended
+operator consists exactly of the constant solutions: $`(\xi, v)` lies in it exactly when $`\xi = 0`
+and $`v_0 = v_1`. -/
 theorem coprod_endTailL_eq_zero_iff_of_injective_domainTrajectoryOperator_sub_smul
     {B : D →L[ℝ] H} {χ : Fin 2 → ℝ → ℝ} {K : Fin 2 → Submodule ℝ D}
     [∀ i, FiniteDimensional ℝ (K i)] (hw : ContDiff ℝ 1 w) (hχ : ∀ i, ContDiff ℝ 1 (χ i))
@@ -379,16 +398,18 @@ variable {D H : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [CompleteSpace
 
 open scoped InnerProductSpace
 
-/-- **The index of the extended operator of a path of shifts.** Let `H` be a real Hilbert space,
-`ι : D → H` compact and `B` symmetric through `ι`, and let `λ` be a continuous function with limits
-`c₋` at `-∞` and `c₊` at `∞`, at which the shifts `B - c₋ • ι` and `B - c₊ • ι` are invertible;
-for `λ = w'` the operator `u ↦ (ι ∘ u)' + (B - λ(s) • ι) u` from `L²(ℝ, D) ∩ W^{1,2}(ℝ, H)` to
-`L²(ℝ, H)` is the trajectory operator of `B` on the spaces weighted by `exp w`, for `p = 2`.
-Adjoining free endpoint variables `K i` gives an operator of index the number of
-eigenvalues of the pencil `B x = c • ι x` in `(c₊, c₋)`, minus the number in `(c₋, c₊)`, plus
-`∑ i, dim K i`. For a weight with slopes `c₋ < 0 < c₊` below the nonzero spectral gaps of `B` and
-the free variables `ker B` at both ends, this is `-dim ker B + 2 dim ker B = dim ker B`, the
-dimension of the family of constant solutions. -/
+/-- *The index of the extended operator of a path of shifts.* Let {lean}`H` be a real Hilbert space,
+$`\iota : D \to H` compact and {lean}`B` symmetric through {lean}`ι`, and let $`\lambda` be a
+continuous function with limits $`c_-` at $`-\infty` and $`c_+` at $`\infty`, at which the shifts
+$`B - c_- \cdot \iota` and $`B - c_+ \cdot \iota` are invertible; for $`\lambda = w'` the operator
+$`u \mapsto (\iota \circ u)' + (B - \lambda(s) \cdot \iota) u` from
+$`L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)` to $`L^2(\mathbb{R}, H)` is the trajectory
+operator of {lean}`B` on the spaces weighted by $`\exp w`, for $`p = 2`. Adjoining free endpoint
+variables $`K_i` gives an operator of index the number of eigenvalues of the pencil
+$`B x = c \cdot \iota x` in $`(c_+, c_-)`, minus the number in $`(c_-, c_+)`, plus
+$`\sum_i \dim K_i`. For a weight with slopes $`c_- < 0 < c_+` below the nonzero spectral gaps of
+{lean}`B` and the free variables $`\ker B` at both ends, this is
+$`-\dim \ker B + 2 \dim \ker B = \dim \ker B`, the dimension of the family of constant solutions. -/
 theorem index_coprod_endTailL_sub_smul_eq_finsum_sub_finsum_add (hι : IsCompactOperator ι)
     (hSymm : ∀ x y, ⟪B x, ι y⟫_ℝ = ⟪ι x, B y⟫_ℝ) (hlam : Continuous lam)
     (hbot : Tendsto lam atBot (𝓝 cbot)) (htop : Tendsto lam atTop (𝓝 ctop))
@@ -419,14 +440,15 @@ variable {δ : ℝ} (hSymm : ∀ x y, ⟪B x, ι y⟫_ℝ = ⟪ι x, B y⟫_ℝ)
   (hmem : ∀ i, ∀ v ∈ B.ker, MemLp (endTail w (χ i) ι (fun _ ↦ B) v) 2)
 include hSymm hδ hgap hw hbot htop hAL hχ hsum hχbot hχtop
 
-/-- **The kernel at a degenerate end consists of the constant solutions.** Let `H` be a real
-Hilbert space and `B` symmetric through `ι`, with a kernel, and let `δ > 0` lie below the nonzero
-eigenvalues of the pencil `B x = c • ι x`: every shift `B - c • ι` with `0 < |c| ≤ δ` is
-invertible. Give the line a decay weight `exp w` with slopes `-δ` at `-∞` and `δ` at `∞`, and
-adjoin the free variables `ker B` at the two ends, through a cutoff `χ 0` equal to `1` near `-∞`
-and `0` near `+∞` and its complement `χ 1 = 1 - χ 0`. Then `(ξ, v)` lies in the kernel of the
-extended operator exactly when `ξ = 0` and `v 0 = v 1`: the kernel is the family of constant
-solutions `u = v 0 ∈ ker B`. -/
+/-- *The kernel at a degenerate end consists of the constant solutions.* Let {lean}`H` be a real
+Hilbert space and {lean}`B` symmetric through {lean}`ι`, with a kernel, and let $`\delta > 0` lie
+below the nonzero eigenvalues of the pencil $`B x = c \cdot \iota x`: every shift
+$`B - c \cdot \iota` with $`0 < |c| \le \delta` is invertible. Give the line a decay weight
+$`\exp w` with slopes $`-\delta` at $`-\infty` and {lean}`δ` at $`\infty`, and adjoin the free
+variables $`\ker B` at the two ends, through a cutoff {lean}`χ 0` equal to $`1` near $`-\infty` and
+$`0` near $`+\infty` and its complement {lean}`χ 1 = 1 - χ 0`. Then $`(\xi, v)` lies in the kernel
+of the extended operator exactly when $`\xi = 0` and {lean}`v 0 = v 1`: the kernel is the family of
+constant solutions $`u = v 0 \in \ker B`. -/
 theorem coprod_endTailL_eq_zero_iff_of_forall_isInvertible_sub_smul
     (ξ : WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ⊤)) (v : Fin 2 → B.ker) :
     (familyDomainTrajectoryOperator ι AL).coprod (endTailL w χ ι (fun _ ↦ B) hmem) (ξ, v) = 0 ↔
@@ -451,10 +473,10 @@ theorem coprod_endTailL_eq_zero_iff_of_forall_isInvertible_sub_smul
       (.of_forall fun s ↦ by linarith [hm s]) hχbot)]
   exact Iff.rfl.and Subtype.ext_iff.symm
 
-/-- **The kernel at a degenerate end has the dimension of `ker B`.** Under the hypotheses of
-`TauCeti.WeakDerivStep.coprod_endTailL_eq_zero_iff_of_forall_isInvertible_sub_smul`, the kernel of
-the extended operator is the image of the injective map `v₀ ↦ (0, (v₀, v₀))` from `ker B`, the
-family of constant solutions. -/
+/-- *The kernel at a degenerate end has the dimension of $`\ker B`.* Under the hypotheses of
+{name}`TauCeti.WeakDerivStep.coprod_endTailL_eq_zero_iff_of_forall_isInvertible_sub_smul`, the
+kernel of the extended operator is the image of the injective map $`v_0 \mapsto (0, (v_0, v_0))`
+from $`\ker B`, the family of constant solutions. -/
 theorem finrank_ker_coprod_endTailL_eq_finrank_ker :
     Module.finrank ℝ ((familyDomainTrajectoryOperator (p := 2) ι AL).coprod
       (endTailL w χ ι (fun _ ↦ B) hmem)).ker = Module.finrank ℝ B.ker := by
@@ -483,10 +505,10 @@ theorem finrank_ker_coprod_endTailL_eq_finrank_ker :
       exact ⟨h1.symm, by rw [← h2]⟩
   rw [hker, LinearMap.finrank_range_of_inj hL]
 
-/-- **The extended operator at a degenerate end is onto.** Under the hypotheses of
-`TauCeti.WeakDerivStep.coprod_endTailL_eq_zero_iff_of_forall_isInvertible_sub_smul`, with `ι`
-compact, the extended operator is onto: the constant solutions are cut out transversally. Its
-index `-dim ker B + 2 dim ker B` is the dimension of its kernel. -/
+/-- *The extended operator at a degenerate end is onto.* Under the hypotheses of
+{name}`TauCeti.WeakDerivStep.coprod_endTailL_eq_zero_iff_of_forall_isInvertible_sub_smul`, with
+{lean}`ι` compact, the extended operator is onto: the constant solutions are cut out transversally.
+Its index $`-\dim \ker B + 2 \dim \ker B` is the dimension of its kernel. -/
 theorem surjective_coprod_endTailL_of_forall_isInvertible_sub_smul (hι : IsCompactOperator ι) :
     Function.Surjective ((familyDomainTrajectoryOperator (p := 2) ι AL).coprod
       (endTailL w χ ι (fun _ ↦ B) hmem)) := by

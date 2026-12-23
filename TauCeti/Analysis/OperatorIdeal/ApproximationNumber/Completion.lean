@@ -8,60 +8,77 @@ module
 public import TauCeti.Analysis.Normed.Operator.Completion
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Equivalence
 import TauCeti.Topology.Algebra.LinearMapCompletion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation numbers of completed operators
 
-Over a complete nontrivially normed scalar field `𝕜`, extending a bounded linear map
-`T : E →L[𝕜] F` between seminormed spaces to the uniform completions preserves every approximation
-number `aₙ(T)`:
+Over a complete nontrivially normed scalar field $`\mathbb{k}`, extending a bounded linear map $`T`
+from $`E` to $`F` between seminormed spaces to the uniform completions preserves every approximation
+number $`a_n(T)`:
 
-* `aₙ(T.completion) = aₙ(T)` (`ContinuousLinearMap.singularValue_completion`);
-* `aₙ(T.fromCompletion) = aₙ(T)` when `F` is Hausdorff and complete
-  (`ContinuousLinearMap.singularValue_fromCompletion`);
-* `aₙ(toComplL ∘L T) = aₙ(T)` (`ContinuousLinearMap.singularValue_toComplL_comp`).
+* $`a_n` of {name}`ContinuousLinearMap.completion` applied to $`T` equals $`a_n(T)`
+  ({forward}`ContinuousLinearMap.singularValue_completion`);
+* $`a_n` of {name}`ContinuousLinearMap.fromCompletion` applied to $`T` equals $`a_n(T)` when $`F` is
+  Hausdorff and complete ({forward}`ContinuousLinearMap.singularValue_fromCompletion`);
+* $`a_n` of {name (full := UniformSpace.Completion.toComplL)}`toComplL` composed with $`T` equals
+  $`a_n(T)` ({forward}`ContinuousLinearMap.singularValue_toComplL_comp`).
 
-The upper bound `aₙ(T.completion) ≤ aₙ(T)` extends any bounded approximant `R : E →L[𝕜] F` of
-rank at most `n` to `R.completion`, which has rank at most `n`
-(`ContinuousLinearMap.rank_completion_le_of_le`) and preserves the error norm
-(`ContinuousLinearMap.completion_sub`, `ContinuousLinearMap.norm_completion`). Conversely, every
-bounded approximant `R' : Completion E →L[𝕜] Completion F` of rank at most `n` is approximated
-arbitrarily closely in operator norm by `R.completion` for some `R : E →L[𝕜] F` of rank at most `n`
-(`ContinuousLinearMap.exists_rank_le_norm_completion_sub_lt`), giving `aₙ(T) ≤ aₙ(T.completion)`.
+The upper bound $`a_n` of {name}`ContinuousLinearMap.completion` applied to $`T` is at most
+$`a_n(T)` extends any bounded approximant $`R` from $`E` to $`F` of rank at most $`n` to its
+extension {name}`ContinuousLinearMap.completion` of $`R`, which has rank at most $`n`
+({name}`ContinuousLinearMap.rank_completion_le_of_le`) and preserves the error norm
+({name}`ContinuousLinearMap.completion_sub`, {name}`ContinuousLinearMap.norm_completion`).
+Conversely, every bounded approximant $`R'` from the completion of $`E` to the completion of $`F`
+of rank at most $`n` is approximated arbitrarily closely in operator norm by its extension
+{name}`ContinuousLinearMap.completion` of $`R` for some $`R` from $`E` to $`F` of rank at most $`n`
+({name}`ContinuousLinearMap.exists_rank_le_norm_completion_sub_lt`), giving $`a_n(T)` at most $`a_n`
+of {name}`ContinuousLinearMap.completion` applied to $`T`.
 
-Completeness of the scalar field is essential: for the canonical `ℚ`-linear inclusion
-`T : ℚ →L[ℚ] ℝ`, `rank T = 1` gives `a₁(T) = 0`, whereas `T.fromCompletion` identifies with the
-identity on `ℝ`, whose `ℚ`-rank is uncountable and so has `a₁ = 1`.
+Completeness of the scalar field is essential: for the canonical $`\mathbb{Q}`-linear inclusion $`T`
+from $`\mathbb{Q}` to $`\mathbb{R}`, $`\operatorname{rank} T = 1` gives $`a_1(T) = 0`, whereas its
+extension {name}`ContinuousLinearMap.fromCompletion` of $`T` identifies with the identity on
+$`\mathbb{R}`, whose $`\mathbb{Q}`-rank is uncountable and so has $`a_1 = 1`.
 
-Completeness of `𝕜` is not needed to compare the two extensions themselves: when `F` is complete
-and Hausdorff, `T.completion` and `T.fromCompletion` factor through one another via the
-contractions `Completion.toComplL` and `(id 𝕜 F).fromCompletion`, so
-`aₙ(T.fromCompletion) = aₙ(T.completion)` over any nontrivially normed field
-(`ContinuousLinearMap.singularValue_fromCompletion_eq_completion`).
+Completeness of $`\mathbb{k}` is not needed to compare the two extensions themselves: when $`F` is
+complete and Hausdorff, the extension {name}`ContinuousLinearMap.completion` of $`T` and its
+extension {name}`ContinuousLinearMap.fromCompletion` of $`T` factor through one another via the
+contractions {name (full := UniformSpace.Completion.toComplL)}`Completion.toComplL` and the
+extension {name}`ContinuousLinearMap.fromCompletion` of the identity {name}`ContinuousLinearMap.id`
+of $`F` over $`\mathbb{k}`, so $`a_n` of {name}`ContinuousLinearMap.fromCompletion` applied to $`T`
+equals $`a_n` of {name}`ContinuousLinearMap.completion` applied to $`T` over any nontrivially normed
+field ({forward}`ContinuousLinearMap.singularValue_fromCompletion_eq_completion`).
 
 ## Main declarations
 
-* `ContinuousLinearMap.singularValue_fromCompletion_eq_completion`: for complete Hausdorff `F`,
-  `T.fromCompletion.singularValue n = T.completion.singularValue n` over any nontrivially normed
-  field.
-* `ContinuousLinearMap.singularValue_completion`: over a complete scalar field,
-  `T.completion.singularValue n = T.singularValue n`.
-* `ContinuousLinearMap.singularValue_fromCompletion`: over a complete scalar field,
-  `T.fromCompletion.singularValue n = T.singularValue n` when `F` is `T0Space` and `CompleteSpace`.
-* `ContinuousLinearMap.singularValue_toComplL_comp`: over a complete scalar field,
-  `((Completion.toComplL : F →L[𝕜] Completion F) ∘L T).singularValue n = T.singularValue n`.
-* `ContinuousLinearMap.sameSingularValues_completion`,
-  `ContinuousLinearMap.sameSingularValues_fromCompletion`,
-  `ContinuousLinearMap.sameSingularValues_toComplL_comp`: equivalence of approximation-number
-  sequences under completion over a complete scalar field.
-* `ContinuousLinearMap.kyFanGauge_completion`,
-  `ContinuousLinearMap.kyFanGauge_fromCompletion`,
-  `ContinuousLinearMap.kyFanGauge_toComplL_comp`: invariance of Ky Fan prefix gauges under
+* {forward}`ContinuousLinearMap.singularValue_fromCompletion_eq_completion`: for complete Hausdorff
+  $`F`, the $`n`-th {name}`ContinuousLinearMap.singularValue` of
+  {name}`ContinuousLinearMap.fromCompletion` applied to $`T` equals that of
+  {name}`ContinuousLinearMap.completion` applied to $`T` over any nontrivially normed field.
+* {forward}`ContinuousLinearMap.singularValue_completion`: over a complete scalar field, the $`n`-th
+  {name}`ContinuousLinearMap.singularValue` of {name}`ContinuousLinearMap.completion` applied to
+  $`T` equals that of $`T`.
+* {forward}`ContinuousLinearMap.singularValue_fromCompletion`: over a complete scalar field, the
+  $`n`-th {name}`ContinuousLinearMap.singularValue` of {name}`ContinuousLinearMap.fromCompletion`
+  applied to $`T` equals that of $`T` when $`F` is {name}`T0Space` and {name}`CompleteSpace`.
+* {forward}`ContinuousLinearMap.singularValue_toComplL_comp`: over a complete scalar field, the
+  $`n`-th {name}`ContinuousLinearMap.singularValue` of
+  {name (full := UniformSpace.Completion.toComplL)}`Completion.toComplL` (from $`F` to its
+  completion) composed with $`T` equals that of $`T`.
+* {forward}`ContinuousLinearMap.sameSingularValues_completion`,
+  {forward}`ContinuousLinearMap.sameSingularValues_fromCompletion`,
+  {forward}`ContinuousLinearMap.sameSingularValues_toComplL_comp`: equivalence of
+  approximation-number sequences under completion over a complete scalar field.
+* {forward}`ContinuousLinearMap.kyFanGauge_completion`,
+  {forward}`ContinuousLinearMap.kyFanGauge_fromCompletion`,
+  {forward}`ContinuousLinearMap.kyFanGauge_toComplL_comp`: invariance of Ky Fan prefix gauges under
   completion over a complete scalar field.
 
 ## References
 
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge Studies in Advanced Mathematics 13,
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge Studies in Advanced Mathematics 13,
   Cambridge University Press (1987), §2.2.
 -/
 
@@ -78,9 +95,9 @@ variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [SeminormedAddCommGroup F] [NormedSpace 𝕜 F] [T0Space F] [CompleteSpace F]
 
-/-- When the codomain is complete and Hausdorff, the one-sided extension `T.fromCompletion` and
-the two-sided extension `T.completion` have the same approximation numbers over any nontrivially
-normed field: each factors through the other via a contraction. -/
+/-- When the codomain is complete and Hausdorff, the one-sided extension {lean}`T.fromCompletion`
+and the two-sided extension {lean}`T.completion` have the same approximation numbers over any
+nontrivially normed field: each factors through the other via a contraction. -/
 theorem singularValue_fromCompletion_eq_completion (T : E →L[𝕜] F) (n : ℕ) :
     T.fromCompletion.singularValue n = T.completion.singularValue n := by
   refine le_antisymm ?_ ?_

@@ -9,49 +9,56 @@ public import TauCeti.Analysis.InnerProductSpace.HilbertSchmidt.Basic
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.EckartYoung
 
 import TauCeti.Analysis.InnerProductSpace.HilbertBasis.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hilbert–Schmidt energy and approximation numbers
 
-For a bounded operator `T : E →L[𝕜] F` from a Hilbert space to an inner product space and a
-Hilbert basis `(bᵢ)` of the source, the Hilbert–Schmidt energy `E_b(T) = ∑' i, ‖T bᵢ‖ₑ²` is
-defined by an orthonormal expansion, without any spectral theory. This file proves that it is the
-sum of the squares of the approximation numbers:
+For a bounded operator $`T : E \to F`, continuous and $`\Bbbk`-linear, from a Hilbert space to an
+inner product space and a Hilbert basis $`(b_i)` of the source, the Hilbert–Schmidt energy
+$`E_b(T) = \sum'_i \|T b_i\|_e^2` is defined by an orthonormal expansion, without any spectral
+theory. This file proves that it is the sum of the squares of the approximation numbers:
 
-`∑' n, aₙ(T)² = E_b(T)` in `ℝ≥0∞`.
+$`\sum'_n a_n(T)^2 = E_b(T)` in $`\mathbb{R}\ge0\infty`.
 
 So the Hilbert–Schmidt class, defined through columns, is the class of operators whose
-approximation-number sequence is square-summable, and the Hilbert–Schmidt norm is the `ℓ²` norm of
-that sequence. This is the `p = 2` case of the identification of Schatten classes defined by
-approximation numbers with their concrete models.
+approximation-number sequence is square-summable, and the Hilbert–Schmidt norm is the
+$`\mathcal{l}^2` norm of that sequence. This is the $`p = 2` case of the identification of Schatten
+classes defined by approximation numbers with their concrete models.
 
 Both inequalities go through finite-dimensional compressions. For a finite-dimensional subspace
-`V ≤ E`, the compression `C : V → T(V)`, `C x = P_{T(V)} (T x)`, has approximation numbers at most
-those of `T` and energy at most that of `T`. Between finite-dimensional spaces, Eckart–Young
-identifies the approximation numbers of `C` with its singular values, and the energy of `C` is the
+$`V \le E`, the compression $`C : V \to T(V)`, $`C x = P_{T(V)} (T x)`, has approximation numbers at
+most those of $`T` and energy at most that of $`T`. Between finite-dimensional spaces, Eckart–Young
+identifies the approximation numbers of $`C` with its singular values, and the energy of $`C` is the
 square of its Frobenius seminorm, the sum of the squared singular values.
 
-* `E_b(T) ≤ ∑' n, aₙ(T)²`: each finite partial sum `∑_{i ∈ s} ‖T bᵢ‖²` is the energy of the
-  compression of `T` to the span of the `bᵢ` with `i ∈ s`. This direction needs no completeness.
-* `∑' n, aₙ(T)² ≤ E_b(T)`: on a complete source, the converse min–max localization supplies, for
-  every `k` and `δ > 0`, a compression `C` with `aₙ(T) ≤ aₙ(C) + δ` for all `n < k`. Letting
-  `δ → 0` bounds every partial sum `∑_{n < k} aₙ(T)²` by `E_b(T)`.
+* $`E_b(T) \le \sum'_n a_n(T)^2`: each finite partial sum $`\sum_{i \in s} \|T b_i\|^2` is the
+  energy of the compression of $`T` to the span of the $`b_i` with $`i \in s`. This direction needs
+  no completeness.
+* $`\sum'_n a_n(T)^2 \le E_b(T)`: on a complete source, the converse min–max localization supplies,
+  for every $`k` and $`\delta > 0`, a compression $`C` with $`a_n(T) \le a_n(C) + \delta` for all
+  $`n < k`. Letting $`\delta \to 0` bounds every partial sum $`\sum_{n < k} a_n(T)^2` by $`E_b(T)`.
 
 ## Main results
 
-* `ContinuousLinearMap.hilbertSchmidtEnergy_le_tsum_singularValue_sq`: `E_b(T) ≤ ∑' n, aₙ(T)²`.
-* `ContinuousLinearMap.tsum_singularValue_sq_le_hilbertSchmidtEnergy`: `∑' n, aₙ(T)² ≤ E_b(T)`.
-* `ContinuousLinearMap.tsum_singularValue_sq_eq_hilbertSchmidtEnergy`: `∑' n, aₙ(T)² = E_b(T)`.
-* `ContinuousLinearMap.hilbertSchmidtEnergy_ne_top_iff_summable_singularValue_sq`: `T` has finite
-  energy exactly when `n ↦ aₙ(T)²` is summable.
-* `ContinuousLinearMap.sq_hilbertSchmidtNorm_eq_tsum_singularValue_sq`:
-  `‖T‖_HS² = ∑' n, aₙ(T)²`.
+* {forward}`ContinuousLinearMap.hilbertSchmidtEnergy_le_tsum_singularValue_sq`:
+  $`E_b(T) \le \sum'_n a_n(T)^2`.
+* {forward}`ContinuousLinearMap.tsum_singularValue_sq_le_hilbertSchmidtEnergy`:
+  $`\sum'_n a_n(T)^2 \le E_b(T)`.
+* {forward}`ContinuousLinearMap.tsum_singularValue_sq_eq_hilbertSchmidtEnergy`:
+  $`\sum'_n a_n(T)^2 = E_b(T)`.
+* {forward}`ContinuousLinearMap.hilbertSchmidtEnergy_ne_top_iff_summable_singularValue_sq`: $`T` has
+  finite energy exactly when $`n \mapsto a_n(T)^2` is summable.
+* {forward}`ContinuousLinearMap.sq_hilbertSchmidtNorm_eq_tsum_singularValue_sq`:
+  $`\|T\|_{HS}^2 = \sum'_n a_n(T)^2`.
 
 ## References
 
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge Studies in Advanced Mathematics 13,
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge Studies in Advanced Mathematics 13,
   Cambridge University Press (1987), Chapter 2.
-* B. Simon, *Trace Ideals and Their Applications*, second edition, Mathematical Surveys and
+* B. Simon, _Trace Ideals and Their Applications_, second edition, Mathematical Surveys and
   Monographs 120, American Mathematical Society, 2005, Section 2.
 -/
 
@@ -84,8 +91,9 @@ private theorem tsum_singularValue_sq_eq_hilbertSchmidtEnergy_of_finiteDimension
     tsum_eq_sum (s := σ.support) fun n hn ↦ by simp [Finsupp.notMem_support_iff.mp hn],
     Finsupp.sum, ENNReal.ofReal_sum_of_nonneg fun _ _ ↦ sq_nonneg _]
 
-/-- **Lower half of the Hilbert–Schmidt reconciliation.** The Hilbert–Schmidt energy is at most the
-sum of the squared approximation numbers: `E_b(T) ≤ ∑' n, aₙ(T)²`. No completeness is needed. -/
+/-- *Lower half of the Hilbert–Schmidt reconciliation.* The Hilbert–Schmidt energy is at most the
+sum of the squared approximation numbers: $`E_b(T) \le \sum'_n a_n(T)^2`. No completeness is needed.
+-/
 theorem hilbertSchmidtEnergy_le_tsum_singularValue_sq (T : E →L[𝕜] F) (b : HilbertBasis ι 𝕜 E) :
     T.hilbertSchmidtEnergy b ≤ ∑' n, (T.singularValue n : ℝ≥0∞) ^ 2 := by
   classical
@@ -113,8 +121,8 @@ theorem hilbertSchmidtEnergy_le_tsum_singularValue_sq (T : E →L[𝕜] F) (b : 
 variable [CompleteSpace E]
 
 omit [CompleteSpace E] in
-/-- Compressing `T` to a finite-dimensional subspace `V` of the source, with values in `T(V)`,
-does not increase the Hilbert–Schmidt energy. -/
+/-- Compressing {lean}`T` to a finite-dimensional subspace {lean}`V` of the source, with values in
+$`T(V)`, does not increase the Hilbert–Schmidt energy. -/
 private theorem hilbertSchmidtEnergy_compression_le (T : E →L[𝕜] F) (V : Submodule 𝕜 E)
     [FiniteDimensional 𝕜 V] {κ : Type*} (c : HilbertBasis κ 𝕜 V) (b : HilbertBasis ι 𝕜 E) :
     ((V.map (T : E →ₗ[𝕜] F)).orthogonalProjectionOnto.comp
@@ -136,8 +144,8 @@ private theorem hilbertSchmidtEnergy_compression_le (T : E →L[𝕜] F) (V : Su
     _ = T.hilbertSchmidtEnergy b := by rw [one_pow, one_mul, mul_one]
 
 omit [CompleteSpace E] in
-/-- The partial sums of `n ↦ aₙ(T)²` exceed the energy by at most a multiple of any `δ > 0`:
-`∑_{n < k} aₙ(T)² ≤ E_b(T) + δ ∑_{n < k} (2 aₙ(T) + 1)`. -/
+/-- The partial sums of $`n \mapsto a_n(T)^2` exceed the energy by at most a multiple of any
+$`\delta > 0`: $`\sum_{n < k} a_n(T)^2 \le E_b(T) + \delta \sum_{n < k} (2 a_n(T) + 1)`. -/
 private theorem sum_range_singularValue_sq_le (T : E →L[𝕜] F) (b : HilbertBasis ι 𝕜 E) (k : ℕ)
     {δ : ℝ≥0} (hδ : 0 < δ) :
     ∑ n ∈ Finset.range k, (T.singularValue n : ℝ≥0∞) ^ 2 ≤ T.hilbertSchmidtEnergy b +
@@ -172,9 +180,9 @@ private theorem sum_range_singularValue_sq_le (T : E →L[𝕜] F) (b : HilbertB
     _ ≤ _ := by gcongr
 
 omit [CompleteSpace E] in
-/-- **Upper half of the Hilbert–Schmidt reconciliation.** For a bounded operator from a space with
+/-- *Upper half of the Hilbert–Schmidt reconciliation.* For a bounded operator from a space with
 a Hilbert basis to an inner product space, the sum of the squared approximation numbers is at most
-the Hilbert–Schmidt energy: `∑' n, aₙ(T)² ≤ E_b(T)`. -/
+the Hilbert–Schmidt energy: $`\sum'_n a_n(T)^2 \le E_b(T)`. -/
 theorem tsum_singularValue_sq_le_hilbertSchmidtEnergy (T : E →L[𝕜] F) (b : HilbertBasis ι 𝕜 E) :
     ∑' n, (T.singularValue n : ℝ≥0∞) ^ 2 ≤ T.hilbertSchmidtEnergy b := by
   rw [ENNReal.tsum_eq_iSup_nat]
@@ -191,9 +199,9 @@ theorem tsum_singularValue_sq_le_hilbertSchmidtEnergy (T : E →L[𝕜] F) (b : 
   using T.sum_range_singularValue_sq_le b k hδ.1
 
 omit [CompleteSpace E] in
-/-- **Hilbert–Schmidt reconciliation.** For a bounded operator from a space with a Hilbert basis
-`(bᵢ)` to an inner product space, the sum of the squared approximation numbers is the
-Hilbert–Schmidt energy: `∑' n, aₙ(T)² = ∑' i, ‖T bᵢ‖²` in `ℝ≥0∞`. -/
+/-- *Hilbert–Schmidt reconciliation.* For a bounded operator from a space with a Hilbert basis
+$`(b_i)` to an inner product space, the sum of the squared approximation numbers is the
+Hilbert–Schmidt energy: $`\sum'_n a_n(T)^2 = \sum'_i \|T b_i\|^2` in $`\mathbb{R}\ge0\infty`. -/
 theorem tsum_singularValue_sq_eq_hilbertSchmidtEnergy (T : E →L[𝕜] F) (b : HilbertBasis ι 𝕜 E) :
     ∑' n, (T.singularValue n : ℝ≥0∞) ^ 2 = T.hilbertSchmidtEnergy b :=
   (T.tsum_singularValue_sq_le_hilbertSchmidtEnergy b).antisymm
@@ -210,7 +218,7 @@ theorem hilbertSchmidtEnergy_ne_top_iff_summable_singularValue_sq (T : E →L[�
     NNReal.coe_pow]
 
 /-- The square of the Hilbert–Schmidt norm is the sum of the squared approximation numbers,
-`‖T‖_HS² = ∑' n, aₙ(T)²`. When `T` has infinite energy both sides are `0`. -/
+$`\|T\|_{HS}^2 = \sum'_n a_n(T)^2`. When {lean}`T` has infinite energy both sides are $`0`. -/
 theorem sq_hilbertSchmidtNorm_eq_tsum_singularValue_sq (T : E →L[𝕜] F) :
     T.hilbertSchmidtNorm ^ 2 = ∑' n, (T.singularValue n : ℝ) ^ 2 := by
   obtain ⟨_, b, -⟩ := exists_hilbertBasis 𝕜 E

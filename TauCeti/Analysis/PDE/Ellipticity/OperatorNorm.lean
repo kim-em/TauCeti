@@ -6,20 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.Ellipticity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elliptic operators from an operator-norm bound
 
-An operator `M` on Euclidean space with `λ ‖ξ‖² ≤ ⟪M ξ, ξ⟫` for every `ξ` and `‖M‖ ≤ Λ` is elliptic
-with constant `λ` and bounded by `Λ`, by the Cauchy–Schwarz inequality
-(`TauCeti.PDE.mem_ellipticCLMSet_of_le_inner_of_norm_le`). In particular, the conjugate
-`e ∘ T ∘ e⁻¹` of an operator `T` of a real inner product space by a linear isometry `e` onto
-Euclidean space keeps the constants of `T` (`TauCeti.PDE.comp_comp_mem_ellipticCLMSet`).
+An operator $`M` on Euclidean space with $`\lambda \|\xi\|^2 \le \langle M \xi, \xi \rangle` for
+every $`\xi` and $`\|M\| \le \Lambda` is elliptic with constant $`\lambda` and bounded by
+$`\Lambda`, by the Cauchy–Schwarz inequality
+({forward}`TauCeti.PDE.mem_ellipticCLMSet_of_le_inner_of_norm_le`). In particular, the conjugate
+$`e \circ T \circ e^{-1}` of an operator $`T` of a real inner product space by a linear isometry
+$`e` onto Euclidean space keeps the constants of $`T`
+({forward}`TauCeti.PDE.comp_comp_mem_ellipticCLMSet`).
 
-Conversely, a uniformly elliptic coefficient matrix `a(x)` with constants `0 < λ ≤ Λ` is close to a
-multiple of the identity in operator norm: `ξ ↦ ξ - (λ / Λ²) a(x) ξ` has norm at most
-`√(1 - (λ / Λ)²) < 1` (`TauCeti.PDE.UniformlyEllipticOn.norm_sub_smul_toEuclideanCLM_apply_le`), so
-the operator `-div (a ∇u)` is a perturbation of a multiple of the Laplacian.
+Conversely, a uniformly elliptic coefficient matrix $`a(x)` with constants
+$`0 < \lambda \le \Lambda` is close to a multiple of the identity in operator norm:
+$`\xi \mapsto \xi - (\lambda / \Lambda^2) a(x) \xi` has norm at most
+$`\sqrt{1 - (\lambda / \Lambda)^2} < 1`
+({forward}`TauCeti.PDE.UniformlyEllipticOn.norm_sub_smul_toEuclideanCLM_apply_le`), so the operator
+$`-\operatorname{div}(a \nabla u)` is a perturbation of a multiple of the Laplacian.
 -/
 
 public section
@@ -30,8 +37,8 @@ namespace TauCeti
 
 namespace PDE
 
-/-- An operator with `λ ‖ξ‖² ≤ ⟪M ξ, ξ⟫` for every `ξ` and operator norm at most `Λ` is elliptic
-with constant `λ` and bounded by `Λ`. -/
+/-- An operator with $`\lambda \|\xi\|^2 \le \langle M \xi, \xi \rangle` for every $`\xi` and
+operator norm at most $`\Lambda` is elliptic with constant $`\lambda` and bounded by $`\Lambda`. -/
 theorem mem_ellipticCLMSet_of_le_inner_of_norm_le {ι : Type*} [Fintype ι] {lam Lam : ℝ}
     {M : EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι} (hell : ∀ ξ, lam * ‖ξ‖ ^ 2 ≤ ⟪M ξ, ξ⟫_ℝ)
     (hM : ‖M‖ ≤ Lam) : M ∈ ellipticCLMSet lam Lam :=
@@ -40,8 +47,10 @@ theorem mem_ellipticCLMSet_of_le_inner_of_norm_le {ι : Type*} [Fintype ι] {lam
       rw [mul_assoc, mul_left_comm]
       exact mul_le_mul_of_nonneg_left (M.le_of_opNorm_le hM ξ) (norm_nonneg η)⟩
 
-/-- Conjugating an operator `T` of `F` with `λ ‖ξ‖² ≤ ⟪T ξ, ξ⟫` for every `ξ` and `‖T‖ ≤ Λ` by a
-linear isometry `e : F ≃ ℝ^ι` gives an elliptic operator with constant `λ` bounded by `Λ`. -/
+/-- Conjugating an operator {lean}`T` of {lean}`F` with
+$`\lambda \|\xi\|^2 \le \langle T \xi, \xi \rangle` for every $`\xi` and $`\|T\| \le \Lambda` by a
+linear isometry $`e : F \simeq \mathbb{R}^{\iota}` gives an elliptic operator with constant
+$`\lambda` bounded by $`\Lambda`. -/
 theorem comp_comp_mem_ellipticCLMSet {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
     {ι : Type*} [Fintype ι] (e : F ≃ₗᵢ[ℝ] EuclideanSpace ℝ ι) {T : F →L[ℝ] F} {lam Lam : ℝ}
     (hT : ∀ ξ, lam * ‖ξ‖ ^ 2 ≤ ⟪T ξ, ξ⟫_ℝ) (hTΛ : ‖T‖ ≤ Lam) :
@@ -53,10 +62,12 @@ theorem comp_comp_mem_ellipticCLMSet {F : Type*} [NormedAddCommGroup F] [InnerPr
   · rwa [ContinuousLinearMap.opNorm_linearIsometryEquiv_comp,
       ContinuousLinearMap.opNorm_comp_linearIsometryEquiv]
 
-/-- **Uniformly elliptic coefficients are close to a multiple of the identity.** If `a` is
-uniformly elliptic with constants `0 < λ ≤ Λ` at `x`, then `ξ ↦ ξ - (λ / Λ²) a(x) ξ` is a
-contraction: `‖ξ - (λ / Λ²) a(x) ξ‖ ≤ √(1 - (λ / Λ)²) ‖ξ‖`. So `-div (a ∇u)` is a perturbation of
-the Laplacian `-(Λ² / λ) Δ` of relative size `√(1 - (λ / Λ)²) < 1`. -/
+/-- *Uniformly elliptic coefficients are close to a multiple of the identity.* If {lean}`a` is
+uniformly elliptic with constants $`0 < \lambda \le \Lambda` at {lean}`x`, then
+$`\xi \mapsto \xi - (\lambda / \Lambda^2) a(x) \xi` is a contraction:
+$`\|\xi - (\lambda / \Lambda^2) a(x) \xi\| \le \sqrt{1 - (\lambda / \Lambda)^2} \|\xi\|`. So
+$`-\operatorname{div}(a \nabla u)` is a perturbation of the Laplacian
+$`-(\Lambda^2 / \lambda) \Delta` of relative size $`\sqrt{1 - (\lambda / \Lambda)^2} < 1`. -/
 theorem UniformlyEllipticOn.norm_sub_smul_toEuclideanCLM_apply_le {ι X : Type*} [Fintype ι]
     [DecidableEq ι] {Ω : Set X} {a : X → Matrix ι ι ℝ} {lam Lam : ℝ}
     (h : UniformlyEllipticOn Ω a lam Lam) {x : X} (hx : x ∈ Ω) (ξ : EuclideanSpace ℝ ι) :

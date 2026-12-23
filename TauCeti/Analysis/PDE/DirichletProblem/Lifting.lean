@@ -7,34 +7,43 @@ module
 
 public import TauCeti.Analysis.PDE.DirichletProblem
 import TauCeti.Analysis.InnerProductSpace.Variational.Lifting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dirichlet solution operator with boundary liftings
 
-For a bounded energy form coercive on `H¹₀(Ω)`, `dirichletSolutionWithLiftingL` sends a pair
-`(g, ℓ)` to the weak solution with boundary lifting `g ∈ H¹(Ω)` and forcing `ℓ ∈ H⁻¹(Ω)`.
-It is a continuous linear map, with bounds in terms of the coercivity constant and the norm
-of the energy form. No boundedness or boundary regularity of the open domain is needed.
+For a bounded energy form coercive on $`H^1_0(\Omega)`,
+{forward (full := TauCeti.PDE.dirichletSolutionWithLiftingL)}`dirichletSolutionWithLiftingL` sends a
+pair $`(g, \mathcal{l})` to the weak solution with boundary lifting $`g \in H^1(\Omega)` and forcing
+$`\mathcal{l} \in H^{-1}(\Omega)`. It is a continuous linear map, with bounds in terms of the
+coercivity constant and the norm of the energy form. No boundedness or boundary regularity of the
+open domain is needed.
 
-The boundary condition is `u - g ∈ H¹₀(Ω)`. In particular, the solution depends only on the
-class of the lifting modulo `H¹₀(Ω)`, not on its values in the interior. The characterization
-`dirichletSolutionWithLiftingL_eq_iff` allows the operator to be used without unfolding it.
-For zero forcing its action on liftings is an idempotent projection onto weakly homogeneous
-solutions, which fixes every lifting with vanishing gradient when there is no mass term
-(`dirichletSolutionWithLiftingL_eq_self_of_gradient_eq_zero`). More generally, a solved lifting
-can replace the original lifting for any forcing.
+The boundary condition is $`u - g \in H^1_0(\Omega)`. In particular, the solution depends only on
+the class of the lifting modulo $`H^1_0(\Omega)`, not on its values in the interior. The
+characterization
+{forward (full := TauCeti.PDE.dirichletSolutionWithLiftingL_eq_iff)}`dirichletSolutionWithLiftingL_eq_iff`
+allows the operator to be used without unfolding it. For zero forcing its action on liftings is an
+idempotent projection onto weakly homogeneous solutions, which fixes every lifting with vanishing
+gradient when there is no mass term
+({forward (full := TauCeti.PDE.dirichletSolutionWithLiftingL_eq_self_of_gradient_eq_zero)}`dirichletSolutionWithLiftingL_eq_self_of_gradient_eq_zero`).
+More generally, a solved lifting can replace the original lifting for any forcing.
 
-For operator-norm expressions, use `open scoped DirichletLifting` together with the usual
-Sobolev normed-space instances and the two `W1p0.instStrongDualNormed*` shortcuts.
+For operator-norm expressions, use {lit}`open scoped DirichletLifting` together with the usual
+Sobolev normed-space instances and the two shortcuts
+{name}`TauCeti.W1p0.instStrongDualNormedAddCommGroup` and
+{name}`TauCeti.W1p0.instStrongDualNormedSpace`.
 The scope supplies the full canonical seminormed group and real normed space structures on
 joint lifting operators, avoiding expansion of nested Sobolev subtypes in instance synthesis.
 
-The construction uses `IsCoercive.solutionWithLifting`, which adds `g` to the Lax–Milgram
-solution for the correction `u - g` with forcing `ℓ - B(g, ·)`.
+The construction uses {name}`IsCoercive.solutionWithLifting`, which adds $`g` to the Lax–Milgram
+solution for the correction $`u - g` with forcing $`\mathcal{l} - B(g, \cdot)`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.2.1–§6.2.2.
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.2.1–§6.2.2.
 -/
 
 public section
@@ -57,9 +66,9 @@ attribute [local instance] W1p0.instStrongDualNormedAddCommGroup W1p0.instStrong
 
 /-! ### Opt-in operator-space shortcuts
 
-`open scoped DirichletLifting` activates the canonical structures and projection shortcuts
+{lit}`open scoped DirichletLifting` activates the canonical structures and projection shortcuts
 below. They are needed when operator-norm lemmas infer the operator space before its Sobolev
-parameters are known; without them even `norm_nonneg` can exceed the default heartbeat limit.
+parameters are known; without them even {name}`norm_nonneg` can exceed the default heartbeat limit.
 They do not replace the canonical subtype topologies on the input or output spaces. -/
 
 namespace DirichletLifting
@@ -77,18 +86,18 @@ scoped instance instNormedSpace :
   ContinuousLinearMap.toNormedSpace
 
 /-- Addition from the cached seminormed structure, avoiding topology comparisons in
-`norm_add_le`. -/
+{name}`norm_add_le`. -/
 scoped instance instAdd :
     Add ((W1p mu Omega 2 × StrongDual ℝ (W1p0 mu Omega 2)) →L[ℝ] W1p mu Omega 2) :=
   instSeminormedAddCommGroup.toAdd
 
 /-- Subtraction from the cached seminormed structure, avoiding topology comparisons in
-`norm_sub_le`. -/
+{name}`norm_sub_le`. -/
 scoped instance instSub :
     Sub ((W1p mu Omega 2 × StrongDual ℝ (W1p0 mu Omega 2)) →L[ℝ] W1p mu Omega 2) :=
   instSeminormedAddCommGroup.toSub
 
-/-- Norm compatibility with scalar multiplication, cached for `norm_smul`. -/
+/-- Norm compatibility with scalar multiplication, cached for {name}`norm_smul`. -/
 scoped instance instNormSMulClass :
     NormSMulClass ℝ
       ((W1p mu Omega 2 × StrongDual ℝ (W1p0 mu Omega 2)) →L[ℝ] W1p mu Omega 2) := inferInstance
@@ -121,8 +130,8 @@ private theorem exists_lifting_operator :
       T = (liftingCoercive hcoeff hcoercive).solutionWithLifting :=
   ⟨_, rfl⟩
 
-/-- The bounded linear Dirichlet solution map for an `H¹` boundary lifting and `H⁻¹` forcing.
-It is characterized by `dirichletSolutionWithLiftingL_eq_iff`. -/
+/-- The bounded linear Dirichlet solution map for an $`H^1` boundary lifting and $`H^{-1}` forcing.
+It is characterized by {forward}`dirichletSolutionWithLiftingL_eq_iff`. -/
 def dirichletSolutionWithLiftingL :
     (W1p mu Omega 2 × StrongDual ℝ (W1p0 mu Omega 2)) →L[ℝ] W1p mu Omega 2 :=
   (exists_lifting_operator hcoeff hcoercive).choose
@@ -151,7 +160,7 @@ theorem dirichletSolutionWithLiftingL_sub_mem (g : W1p mu Omega 2)
   rw [liftingOperator_eq, ← hw, Submodule.subtypeL_apply, ← ClosedSubmodule.mem_toSubmodule_iff]
   exact w.property
 
-/-- The Dirichlet solution operator satisfies the weak equation against every `H¹₀` test. -/
+/-- The Dirichlet solution operator satisfies the weak equation against every $`H^1_0` test. -/
 @[simp]
 theorem energyFormH1_dirichletSolutionWithLiftingL (g : W1p mu Omega 2)
     (ℓ : StrongDual ℝ (W1p0 mu Omega 2)) (v : W1p0 mu Omega 2) :
@@ -188,7 +197,7 @@ theorem dirichletSolutionWithLiftingL_dirichletSolutionWithLiftingL (g : W1p mu 
   simpa only [liftingOperator_eq] using
     (liftingCoercive hcoeff hcoercive).solutionWithLifting_solutionWithLifting g ℓ' ℓ
 
-/-- Zero boundary lifting recovers the Lax–Milgram solution on `H¹₀`. -/
+/-- Zero boundary lifting recovers the Lax–Milgram solution on $`H^1_0`. -/
 @[simp]
 theorem dirichletSolutionWithLiftingL_zero (ℓ : StrongDual ℝ (W1p0 mu Omega 2)) :
     dirichletSolutionWithLiftingL hcoeff hcoercive (0, ℓ) =
@@ -205,7 +214,7 @@ theorem dirichletSolutionWithLiftingL_coe (w : W1p0 mu Omega 2)
   simpa only [liftingOperator_eq, liftingForm_eq, Submodule.subtypeL_apply] using
     (liftingCoercive hcoeff hcoercive).solutionWithLifting_map w ℓ
 
-/-- With zero lifting and `L²` forcing, the solution is `weakSolutionDirichlet`. -/
+/-- With zero lifting and $`L^2` forcing, the solution is {name}`weakSolutionDirichlet`. -/
 theorem dirichletSolutionWithLiftingL_zero_dirichletForcing (f : Lp ℝ 2 (mu.restrict Omega)) :
     dirichletSolutionWithLiftingL hcoeff hcoercive (0, dirichletForcing f) =
       (weakSolutionDirichlet hcoeff hcoercive f : W1p mu Omega 2) := by
@@ -214,10 +223,10 @@ theorem dirichletSolutionWithLiftingL_zero_dirichletForcing (f : Lp ℝ 2 (mu.re
     ⟨by rw [sub_zero]; exact (weakSolutionDirichlet hcoeff hcoercive f).property,
       hweak.energyFormH1_eq_dirichletForcing⟩
 
-/-- **A lifting with vanishing gradient is its own solution.** With no mass term and zero forcing,
-a boundary lifting `g` with `∇g = 0`, such as a constant or a function constant on each connected
-component of `Ω`, solves the Dirichlet problem with boundary values `g`. No connectedness of `Ω`
-is needed. -/
+/-- *A lifting with vanishing gradient is its own solution.* With no mass term and zero forcing, a
+boundary lifting {lean}`g` with $`\nabla g = 0`, such as a constant or a function constant on each
+connected component of $`\Omega`, solves the Dirichlet problem with boundary values {lean}`g`. No
+connectedness of $`\Omega` is needed. -/
 theorem dirichletSolutionWithLiftingL_eq_self_of_gradient_eq_zero
     (hc : c =ᵐ[mu.restrict Omega] 0) {g : W1p mu Omega 2} (hg : W1p.gradient g = 0) :
     dirichletSolutionWithLiftingL hcoeff hcoercive (g, 0) = g :=

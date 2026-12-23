@@ -9,43 +9,58 @@ public import TauCeti.Analysis.OptimalControl.Hamiltonian
 public import TauCeti.Analysis.OptimalControl.ValueFunction
 public import TauCeti.Analysis.PDE.HamiltonJacobi.Viscosity
 import TauCeti.Analysis.Calculus.FDeriv.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The value function solves the Hamilton–Jacobi–Bellman equation
 
-Under the standing assumptions `TauCeti.ControlProblem.Assumptions`, the value function
-`(t, x) ↦ v(t, x)` of a control problem is a viscosity solution of the Hamilton–Jacobi–Bellman
-equation `-∂ₜv + H(x, Dₓv) = 0` on `(0, T) × ℝⁿ`, where `H` is the Hamiltonian
-`H(x, p) = sup_{u ∈ U} (-p(f(x, u)) - L(x, u))`.
+Under the standing assumptions {name}`TauCeti.ControlProblem.Assumptions`, the value function
+$`(t, x) \mapsto v(t, x)` of a control problem is a viscosity solution of the
+Hamilton–Jacobi–Bellman equation $`-\partial_t v + H(x, D_x v) = 0` on
+$`(0, T) \times \mathbb{R}^n`, where $`H` is the Hamiltonian
+$`H(x, p) = \sup_{u \in U} (-p(f(x, u)) - L(x, u))`.
 
 Both viscosity inequalities come from the dynamic programming principle on a short interval
-`[t, s]` and a first-order expansion of the test function `φ` at `(t, x)`: along every admissible
-pair `(α, y)` from `(t, x)`, the quantity `∫ r in t..s, L(y r, α r) + φ(s, y s) - φ(t, x)` is
-`∫ r in t..s, (∂ₜφ + Dₓφ(f(x, α r)) + L(x, α r))` up to `ε (s - t)`, for all `s - t` below a bound
-independent of the pair, since every trajectory moves at speed at most `M_f`. The subsolution
-inequality uses a constant control; the supersolution inequality uses this uniformity over all
-controls and needs no measurable selection. Only the differentiability of `φ` at `(t, x)` is used,
-and the inequalities hold at every `t < T`.
+$`[t, s]` and a first-order expansion of the test function $`\varphi` at $`(t, x)`: along every
+admissible pair $`(\alpha, y)` from $`(t, x)`, the quantity
+$`\int_t^s L(y(r), \alpha(r))\,dr + \varphi(s, y(s)) - \varphi(t, x)` is
+$`\int_t^s (\partial_t\varphi + D_x\varphi(f(x, \alpha(r))) + L(x, \alpha(r)))\,dr` up to
+$`\varepsilon (s - t)`, for all $`s - t` below a bound independent of the pair, since every
+trajectory moves at speed at most $`M_f`. The subsolution inequality uses a constant control; the
+supersolution inequality uses this uniformity over all controls and needs no measurable selection.
+Only the differentiability of $`\varphi` at $`(t, x)` is used, and the inequalities hold at every
+$`t < T`.
 
 ## Main results
 
-* `TauCeti.ControlProblem.Assumptions.neg_timeFDeriv_add_hamiltonian_le_zero`: at a local
-  maximum of `v - φ`, `-∂ₜφ + H(x, Dₓφ) ≤ 0`.
-* `TauCeti.ControlProblem.Assumptions.zero_le_neg_timeFDeriv_add_hamiltonian`: at a local
-  minimum of `v - φ`, `0 ≤ -∂ₜφ + H(x, Dₓφ)`.
-* `TauCeti.ControlProblem.isHamiltonJacobiViscositySolution_valueFunction`: the value function is
-  a viscosity solution of `-∂ₜv + H(x, Dₓv) = 0` on `(0, T) × ℝⁿ`.
+* {forward}`TauCeti.ControlProblem.Assumptions.neg_timeFDeriv_add_hamiltonian_le_zero`: at a local
+  maximum of $`v - \varphi`, $`-\partial_t\varphi + H(x, D_x\varphi) \le 0`.
+* {forward}`TauCeti.ControlProblem.Assumptions.zero_le_neg_timeFDeriv_add_hamiltonian`: at a local
+  minimum of $`v - \varphi`, $`0 \le -\partial_t\varphi + H(x, D_x\varphi)`.
+* {forward}`TauCeti.ControlProblem.isHamiltonJacobiViscositySolution_valueFunction`: the value
+  function is a viscosity solution of $`-\partial_t v + H(x, D_x v) = 0` on
+  $`(0, T) \times \mathbb{R}^n`.
 
 ## Provenance
 
 Adapted to the terminal-value convention from PDEAtlas (https://github.com/lean-dojo/PDEAtlas),
-commit `69b65dd`, `PDE/Hyperbolic/HamiltonJacobi/Control/{Contact,TestDynamics,Viscosity}.lean`,
+commit [69b65dd][PDEAtlas-69b65dd], files
+[`PDE/Hyperbolic/HamiltonJacobi/Control/`][PDEAtlas-Control] [`Contact.lean`][PDEAtlas-Contact],
+[`TestDynamics.lean`][PDEAtlas-TestDynamics] and [`Viscosity.lean`][PDEAtlas-Viscosity],
 Apache-2.0.
 
 ## References
 
-* D. Liberzon, *Calculus of Variations and Optimal Control Theory: A Concise Introduction*,
+* D. Liberzon, _Calculus of Variations and Optimal Control Theory: A Concise Introduction_,
   Princeton University Press, 2012, §5.3.3, pp. 141–142, and Exercise 5.7.
+
+[PDEAtlas-69b65dd]: https://github.com/lean-dojo/PDEAtlas/tree/69b65dd04186182aa355898ce14a82f2ba3a8834
+[PDEAtlas-Control]: https://github.com/lean-dojo/PDEAtlas/tree/69b65dd04186182aa355898ce14a82f2ba3a8834/PDE/Hyperbolic/HamiltonJacobi/Control
+[PDEAtlas-Contact]: https://github.com/lean-dojo/PDEAtlas/blob/69b65dd04186182aa355898ce14a82f2ba3a8834/PDE/Hyperbolic/HamiltonJacobi/Control/Contact.lean
+[PDEAtlas-TestDynamics]: https://github.com/lean-dojo/PDEAtlas/blob/69b65dd04186182aa355898ce14a82f2ba3a8834/PDE/Hyperbolic/HamiltonJacobi/Control/TestDynamics.lean
+[PDEAtlas-Viscosity]: https://github.com/lean-dojo/PDEAtlas/blob/69b65dd04186182aa355898ce14a82f2ba3a8834/PDE/Hyperbolic/HamiltonJacobi/Control/Viscosity.lean
 -/
 
 public section
@@ -60,8 +75,8 @@ variable {n m : ℕ} {P : ControlProblem n m} {t : ℝ} {x : EuclideanSpace ℝ 
 
 namespace IsAdmissiblePair
 
-/-- A trajectory with speed at most `M_f` stays within `max 1 M_f (s - t)` of its initial point in
-space-time. -/
+/-- A trajectory with speed at most $`M_f` stays within $`\max 1 M_f (s - t)` of its initial point
+in space-time. -/
 theorem dist_le (hMf : ∀ x, ∀ u ∈ P.U, ‖P.f x u‖ ≤ Mf) (h : P.IsAdmissiblePair t x α y) {s : ℝ}
     (hs : s ∈ Icc t P.T) : dist (s, y s) (t, x) ≤ max 1 Mf * (s - t) := by
   have hst := sub_nonneg.2 hs.1
@@ -69,8 +84,8 @@ theorem dist_le (hMf : ∀ x, ∀ u ∈ P.U, ‖P.f x u‖ ≤ Mf) (h : P.IsAdmi
   exact max_le (le_mul_of_one_le_left hst (le_max_left _ _))
     ((h.norm_sub_le_mul hMf hs).trans (mul_le_mul_of_nonneg_right (le_max_right _ _) hst))
 
-/-- Along an admissible pair, `p(y s - x) + ∫ r in t..s, L(y r, α r)` is the integral of
-`p(f(y r, α r)) + L(y r, α r)`. -/
+/-- Along an admissible pair, $`p(y(s) - x) + \int_t^s L(y(r), \alpha(r))\,dr` is the integral of
+$`p(f(y r, \alpha r)) + L(y r, \alpha r)`. -/
 theorem apply_sub_add_integral_L (h : P.IsAdmissiblePair t x α y)
     (p : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ) {s : ℝ} (hs : s ∈ Icc t P.T) :
     p (y s - x) + ∫ r in t..s, P.L (y r) (α r) =
@@ -81,8 +96,9 @@ theorem apply_sub_add_integral_L (h : P.IsAdmissiblePair t x α y)
     (h.intervalIntegrable_f ht hs), intervalIntegral.integral_add hf.intervalIntegrable
     (h.intervalIntegrable_L ht hs)]
 
-/-- Along an admissible pair, for `t ≤ r ≤ s ≤ T`, the integrand `p(f(y r, α r)) + L(y r, α r)`
-is within `(K_f ‖p‖ + K_L) M_f (s - t)` of `p(f(x, α r)) + L(x, α r)`. -/
+/-- Along an admissible pair, for $`t \le r \le s \le T`, the integrand
+$`p(f(y r, \alpha r)) + L(y r, \alpha r)` is within $`(K_f \|p\| + K_L) M_f (s - t)` of
+$`p(f(x, \alpha r)) + L(x, \alpha r)`. -/
 private theorem abs_apply_f_add_L_sub_le_mul (hMf : ∀ x, ∀ u ∈ P.U, ‖P.f x u‖ ≤ Mf)
     (hKf : ∀ u ∈ P.U, LipschitzWith Kf (fun x ↦ P.f x u))
     (hKL : ∀ u ∈ P.U, LipschitzWith KL (fun x ↦ P.L x u)) (h : P.IsAdmissiblePair t x α y)
@@ -95,8 +111,8 @@ private theorem abs_apply_f_add_L_sub_le_mul (hMf : ∀ x, ∀ u ∈ P.U, ‖P.f
   exact (abs_apply_f_add_L_sub_le hKf hKL p (h.mem r) (y r) x).trans
     (mul_le_mul_of_nonneg_left hy (by positivity))
 
-/-- If `c ≤ p(f(x, α r)) + L(x, α r)` along the control, then
-`(s - t) (c - (K_f ‖p‖ + K_L) M_f (s - t)) ≤ p(y s - x) + ∫ r in t..s, L(y r, α r)`. -/
+/-- If $`c \le p(f(x, \alpha r)) + L(x, \alpha r)` along the control, then
+$`(s - t)(c - (K_f \|p\| + K_L) M_f (s - t)) \le p(y(s) - x) + \int_t^s L(y(r), \alpha(r))\,dr`. -/
 theorem mul_sub_le_apply_sub_add_integral_L (hMf : ∀ x, ∀ u ∈ P.U, ‖P.f x u‖ ≤ Mf)
     (hKf : ∀ u ∈ P.U, LipschitzWith Kf (fun x ↦ P.f x u))
     (hKL : ∀ u ∈ P.U, LipschitzWith KL (fun x ↦ P.L x u)) (h : P.IsAdmissiblePair t x α y)
@@ -111,8 +127,8 @@ theorem mul_sub_le_apply_sub_add_integral_L (hMf : ∀ x, ∀ u ∈ P.U, ‖P.f 
     (hf.intervalIntegrable.add (h.intervalIntegrable_L ht hs)) fun r hr ↦ ?_
   linarith [hc r, (abs_le.1 (abs_apply_f_add_L_sub_le_mul hMf hKf hKL h p hs hr)).1]
 
-/-- If `p(f(x, α r)) + L(x, α r) ≤ c` along the control, then
-`p(y s - x) + ∫ r in t..s, L(y r, α r) ≤ (s - t) (c + (K_f ‖p‖ + K_L) M_f (s - t))`. -/
+/-- If $`p(f(x, \alpha r)) + L(x, \alpha r) \le c` along the control, then
+$`p(y(s) - x) + \int_t^s L(y(r), \alpha(r))\,dr \le (s - t)(c + (K_f \|p\| + K_L) M_f (s - t))`. -/
 theorem apply_sub_add_integral_L_le_mul_add (hMf : ∀ x, ∀ u ∈ P.U, ‖P.f x u‖ ≤ Mf)
     (hKf : ∀ u ∈ P.U, LipschitzWith Kf (fun x ↦ P.f x u))
     (hKL : ∀ u ∈ P.U, LipschitzWith KL (fun x ↦ P.L x u)) (h : P.IsAdmissiblePair t x α y)
@@ -130,8 +146,9 @@ theorem apply_sub_add_integral_L_le_mul_add (hMf : ∀ x, ∀ u ∈ P.U, ‖P.f 
 
 end IsAdmissiblePair
 
-/-- A property holding near `(t, x)` holds at `(s, y s)` for every admissible pair `(α, y)` from
-`(t, x)` and every `s ∈ [t, t + δ] ∩ [t, T]`, for a `δ > 0` independent of the pair. -/
+/-- A property holding near $`(t, x)` holds at $`(s, y(s))` for every admissible pair $`(\alpha, y)`
+from $`(t, x)` and every $`s \in [t, t + \delta] \cap [t, T]`, for a $`\delta > 0` independent of
+the pair. -/
 theorem exists_pos_forall_isAdmissiblePair (hMf : ∀ x, ∀ u ∈ P.U, ‖P.f x u‖ ≤ Mf)
     {Q : ℝ × EuclideanSpace ℝ (Fin n) → Prop} (hQ : ∀ᶠ w in 𝓝 (t, x), Q w) :
     ∃ δ > 0, ∀ α y, P.IsAdmissiblePair t x α y → ∀ s ∈ Icc t (t + δ), s ≤ P.T → Q (s, y s) := by
@@ -143,13 +160,14 @@ theorem exists_pos_forall_isAdmissiblePair (hMf : ∀ x, ∀ u ∈ P.U, ‖P.f x
     _ = r / 2 := by field_simp
     _ < r := half_lt_self hr
 
-/-- The first-order expansion of a test function along admissible pairs. If `φ` is differentiable
-at `(t, x)` with `a = ∂ₜφ(t, x)` and `p = Dₓφ(t, x)`, then for every `ε > 0` there is `δ > 0` such
-that along every admissible pair `(α, y)` from `(t, x)` and for `s ∈ [t, t + δ] ∩ [t, T]`, the
-quantity `∫ r in t..s, L(y r, α r) + φ(s, y s) - φ(t, x)` is at least `(s - t) (a + c - ε)` if
-`c ≤ p(f(x, α r)) + L(x, α r)` for every `r`, and at most `(s - t) (a + c + ε)` if
-`p(f(x, α r)) + L(x, α r) ≤ c` for every `r`. A property holding near `(t, x)` also holds at
-`(s, y s)`. -/
+/-- The first-order expansion of a test function along admissible pairs. If {lean}`φ` is
+differentiable at $`(t, x)` with $`a = \partial_t\varphi(t, x)` and $`p = D_x\varphi(t, x)`, then
+for every $`\varepsilon > 0` there is $`\delta > 0` such that along every admissible pair
+$`(\alpha, y)` from $`(t, x)` and for $`s \in [t, t + \delta] \cap [t, T]`, the quantity
+$`\int_t^s L(y(r), \alpha(r))\,dr + \varphi(s, y(s)) - \varphi(t, x)` is at least
+$`(s - t) (a + c - \varepsilon)` if $`c \le p(f(x, \alpha r)) + L(x, \alpha r)` for every $`r`, and
+at most $`(s - t) (a + c + \varepsilon)` if $`p(f(x, \alpha r)) + L(x, \alpha r) \le c` for every
+$`r`. A property holding near $`(t, x)` also holds at $`(s, y(s))`. -/
 private theorem exists_pos_forall_isAdmissiblePair_expansion
     (hMf : ∀ x, ∀ u ∈ P.U, ‖P.f x u‖ ≤ Mf) (hKf : ∀ u ∈ P.U, LipschitzWith Kf (fun x ↦ P.f x u))
     (hKL : ∀ u ∈ P.U, LipschitzWith KL (fun x ↦ P.L x u)) {φ : ℝ × EuclideanSpace ℝ (Fin n) → ℝ}
@@ -204,8 +222,9 @@ namespace Assumptions
 variable (hP : P.Assumptions)
 include hP
 
-/-- The subsolution inequality: if `φ` is differentiable at `(t, x)` with `t < T` and
-`v - φ` has a local maximum there, then `-∂ₜφ(t, x) + H(x, Dₓφ(t, x)) ≤ 0`. -/
+/-- The subsolution inequality: if {lean}`φ` is differentiable at $`(t, x)` with $`t < T` and
+$`v - \varphi` has a local maximum there, then
+$`-\partial_t\varphi(t, x) + H(x, D_x\varphi(t, x)) \le 0`. -/
 theorem neg_timeFDeriv_add_hamiltonian_le_zero {φ : ℝ × EuclideanSpace ℝ (Fin n) → ℝ}
     (hφ : DifferentiableAt ℝ φ (t, x)) (ht : t < P.T)
     (hmax : IsLocalMax (fun w ↦ P.valueFunction w.1 w.2 - φ w) (t, x)) :
@@ -229,8 +248,9 @@ theorem neg_timeFDeriv_add_hamiltonian_le_zero {φ : ℝ × EuclideanSpace ℝ (
     simpa [h.apply_initial ht.le] using hQ
   nlinarith [hup c fun _ ↦ le_rfl, mul_pos (sub_pos.2 hts) hε, hmax']
 
-/-- The supersolution inequality: if `φ` is differentiable at `(t, x)` with `t < T` and
-`v - φ` has a local minimum there, then `0 ≤ -∂ₜφ(t, x) + H(x, Dₓφ(t, x))`. -/
+/-- The supersolution inequality: if {lean}`φ` is differentiable at $`(t, x)` with $`t < T` and
+$`v - \varphi` has a local minimum there, then
+$`0 \le -\partial_t\varphi(t, x) + H(x, D_x\varphi(t, x))`. -/
 theorem zero_le_neg_timeFDeriv_add_hamiltonian {φ : ℝ × EuclideanSpace ℝ (Fin n) → ℝ}
     (hφ : DifferentiableAt ℝ φ (t, x)) (ht : t < P.T)
     (hmin : IsLocalMin (fun w ↦ P.valueFunction w.1 w.2 - φ w) (t, x)) :
@@ -261,7 +281,8 @@ theorem zero_le_neg_timeFDeriv_add_hamiltonian {φ : ℝ × EuclideanSpace ℝ (
 end Assumptions
 
 /-- Under the standing assumptions the value function is a viscosity solution of the
-Hamilton–Jacobi–Bellman equation `-∂ₜv + H(x, Dₓv) = 0` on `(0, T) × ℝⁿ`. -/
+Hamilton–Jacobi–Bellman equation $`-\partial_t v + H(x, D_x v) = 0` on
+$`(0, T) \times \mathbb{R}^n`. -/
 theorem isHamiltonJacobiViscositySolution_valueFunction (hP : P.Assumptions) :
     IsHamiltonJacobiViscositySolution P.hamiltonian (Ioo 0 P.T ×ˢ univ)
       (fun z ↦ P.valueFunction z.1 z.2) where

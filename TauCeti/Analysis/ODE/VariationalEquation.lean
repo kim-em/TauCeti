@@ -12,35 +12,41 @@ import Mathlib.Analysis.Calculus.FDeriv.Partial
 import TauCeti.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.ODE.Gronwall.TwoSided
 import TauCeti.Analysis.ODE.Propagator.ParameterContinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The variational equation of a nonautonomous flow
 
-Let `v : ℝ → E → E` be a time-dependent vector field on a Banach space which is continuous in
-time, Lipschitz in space uniformly in time, and differentiable in space with a derivative
-`Dv_t(x)` that is jointly continuous in `(t, x)`. No differentiability in time is assumed, which
-is the regularity of the velocity field of a fluid whose values depend continuously on time in a
-space of `C¹` fields.
+Let $`v : \mathbb{R} \to E \to E` be a time-dependent vector field on a Banach space which is
+continuous in time, Lipschitz in space uniformly in time, and differentiable in space with a
+derivative $`Dv_t(x)` that is jointly continuous in $`(t, x)`. No differentiability in time is
+assumed, which is the regularity of the velocity field of a fluid whose values depend continuously
+on time in a space of $`C^1` fields.
 
-Write `X(t, s, x)` for `ODE.nonautonomousSolution v _ _ s x t`, the value at time `t` of the
-solution of `y' = v_t(y)` which equals `x` at time `s`. This file proves that `X` is `C¹` jointly
-in its two times and its initial point. Its derivative in `x` is the propagator of the equation
-`ξ' = Dv_τ(X(τ, s, x)) ξ` linearized along the solution, and its derivatives in the two times are
-`∂ₜX(t, s, x) = v_t(X(t, s, x))` and `∂ₛX(t, s, x) = -DₓX(t, s, x) v_s(x)`.
+Write $`X(t, s, x)` for {name}`ODE.nonautonomousSolution` applied to $`v`, its two regularity
+hypotheses, $`s`, $`x` and $`t`: the value at time $`t` of the solution of $`y' = v_t(y)` which
+equals $`x` at time $`s`. This file proves that $`X` is $`C^1`
+jointly in its two times and its initial point. Its derivative in $`x` is the propagator of the
+equation $`\xi' = Dv_\tau(X(\tau, s, x))\, \xi` linearized along the solution, and its derivatives
+in the two times are $`\partial_t X(t, s, x) = v_t(X(t, s, x))` and
+$`\partial_s X(t, s, x) = -D_xX(t, s, x)\, v_s(x)`.
 
 ## Main results
 
-* `ODE.hasFDerivAt_nonautonomousSolution`: `DₓX(t, s, x)` is the propagator of the linearized
-  equation.
-* `ODE.hasDerivAt_fderiv_nonautonomousSolution`: the variational equation
-  `∂ₜDₓX(t, s, x) = Dv_t(X(t, s, x)) ∘ DₓX(t, s, x)`.
-* `ODE.continuous_fderiv_nonautonomousSolution`: `DₓX` is jointly continuous in `(s, x, t)`.
-* `ODE.hasDerivAt_nonautonomousSolution_initialTime`: the derivative in the initial time.
-* `ODE.contDiff_one_nonautonomousSolution`: `X` is jointly `C¹`.
+* {forward}`ODE.hasFDerivAt_nonautonomousSolution`: $`D_xX(t, s, x)` is the propagator of the
+  linearized equation.
+* {forward}`ODE.hasDerivAt_fderiv_nonautonomousSolution`: the variational equation
+  $`\partial_t D_xX(t, s, x) = Dv_t(X(t, s, x)) \circ D_xX(t, s, x)`.
+* {forward}`ODE.continuous_fderiv_nonautonomousSolution`: $`D_xX` is jointly continuous in
+  $`(s, x, t)`.
+* {forward}`ODE.hasDerivAt_nonautonomousSolution_initialTime`: the derivative in the initial time.
+* {forward}`ODE.contDiff_one_nonautonomousSolution`: $`X` is jointly $`C^1`.
 
 ## References
 
-* P. Hartman, *Ordinary Differential Equations*, 2nd ed., Chapter V, Theorem 3.1.
+* P. Hartman, _Ordinary Differential Equations_, 2nd ed., Chapter V, Theorem 3.1.
 -/
 
 public section
@@ -56,8 +62,8 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
 
 omit [CompleteSpace E] in
 include hd hdc in
-/-- Along a continuous curve `γ`, the first-order Taylor expansion of `v τ` at `γ τ` is uniform
-for `τ` in a compact set. -/
+/-- Along a continuous curve {lean}`γ`, the first-order Taylor expansion of $`v \tau` at
+$`\gamma \tau` is uniform for $`\tau` in a compact set. -/
 private theorem exists_forall_norm_taylor_le {γ : ℝ → E} (hγ : Continuous γ) {S : Set ℝ}
     (hS : IsCompact S) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ h : E, ‖h‖ < δ → ∀ τ ∈ S,
@@ -81,9 +87,11 @@ private theorem exists_forall_norm_taylor_le {γ : ℝ → E} (hγ : Continuous 
   simpa using key
 
 include hd hdc in
-/-- **Differentiability in the initial point.** The derivative of the solution of `y' = v_t(y)` at
-time `t` in its value `x` at time `s` is the propagator from `s` to `t` of the equation
-`ξ' = Dv_τ(y τ) ξ` linearized along the solution `y` through `x`. -/
+/-- *Differentiability in the initial point.* The derivative of the solution of $`y' = v_t(y)` at
+time {lean}`t` in its value {lean}`x` at time {lean}`s` is the propagator from {lean}`s` to
+{lean}`t` of the equation $`\xi' = Dv_\tau(y(\tau))\, \xi` linearized along the solution $`y`
+through {lean}`x`.
+-/
 theorem hasFDerivAt_nonautonomousSolution (s : ℝ) (x : E) (t : ℝ) :
     HasFDerivAt (fun y ↦ nonautonomousSolution v hvc hv s y t)
       (propagator (fun τ ↦ fderiv ℝ (v τ) (nonautonomousSolution v hvc hv s x τ)) t s) x := by
@@ -148,8 +156,8 @@ theorem differentiable_nonautonomousSolution (s t : ℝ) :
   fun x ↦ (hasFDerivAt_nonautonomousSolution hvc hv hd hdc s x t).differentiableAt
 
 include hd hdc in
-/-- **The variational equation.** The derivative `DₓX(t, s, x)` of the solution in its initial
-point satisfies `∂ₜDₓX(t, s, x) = Dv_t(X(t, s, x)) ∘ DₓX(t, s, x)`. -/
+/-- *The variational equation.* The derivative $`D_xX(t, s, x)` of the solution in its initial
+point satisfies $`\partial_t D_xX(t, s, x) = Dv_t(X(t, s, x)) \circ D_xX(t, s, x)`. -/
 theorem hasDerivAt_fderiv_nonautonomousSolution (s : ℝ) (x : E) (t : ℝ) :
     HasDerivAt (fun τ ↦ fderiv ℝ (fun y ↦ nonautonomousSolution v hvc hv s y τ) x)
       (fderiv ℝ (v t) (nonautonomousSolution v hvc hv s x t) ∘L
@@ -216,7 +224,7 @@ private theorem hasDerivAt_nonautonomousSolution_initialTime_self (s : ℝ) (x :
     simpa [dist_eq_norm] using this.le
 
 include hd hdc in
-/-- **The derivative in the initial time**: `∂ₛX(t, s, x) = -DₓX(t, s, x) v_s(x)`. -/
+/-- *The derivative in the initial time*: $`\partial_s X(t, s, x) = -D_xX(t, s, x)\, v_s(x)`. -/
 theorem hasDerivAt_nonautonomousSolution_initialTime (s : ℝ) (x : E) (t : ℝ) :
     HasDerivAt (fun r ↦ nonautonomousSolution v hvc hv r x t)
       (-fderiv ℝ (fun y ↦ nonautonomousSolution v hvc hv s y t) x (v s x)) s := by
@@ -228,7 +236,7 @@ theorem hasDerivAt_nonautonomousSolution_initialTime (s : ℝ) (x : E) (t : ℝ)
   simpa [Function.comp_def] using h
 
 include hd hdc in
-/-- **Joint `C¹` regularity.** The solution of `y' = v_t(y)` is `C¹` jointly in its initial time,
+/-- *Joint $`C^1` regularity.* The solution of $`y' = v_t(y)` is $`C^1` jointly in its initial time,
 its initial point and its final time, for a field which is only continuous in time. -/
 theorem contDiff_one_nonautonomousSolution :
     ContDiff ℝ 1 fun p : ℝ × E × ℝ ↦ nonautonomousSolution v hvc hv p.1 p.2.1 p.2.2 := by

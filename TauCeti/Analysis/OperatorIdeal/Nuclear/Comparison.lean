@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.OperatorIdeal.Nuclear.Basic
 public import TauCeti.Analysis.Normed.Operator.Nuclear
 
+set_option doc.verso true
+
 /-!
 # Trace-class gauge bounded by the nuclear norm
 
@@ -22,8 +24,8 @@ requires that additional decomposition and is not asserted here.
 
 ## References
 
-* R. A. Ryan, *Introduction to Tensor Products of Banach Spaces*, Springer, 2002, Chapter 2.
-* B. Simon, *Trace Ideals and Their Applications*, second edition, AMS, 2005, Chapter 2.
+* R. A. Ryan, _Introduction to Tensor Products of Banach Spaces_, Springer, 2002, Chapter 2.
+* B. Simon, _Trace Ideals and Their Applications_, second edition, AMS, 2005, Chapter 2.
 -/
 
 public section

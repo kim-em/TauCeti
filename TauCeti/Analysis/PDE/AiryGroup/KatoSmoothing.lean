@@ -10,32 +10,40 @@ public import TauCeti.Analysis.PDE.AiryGroup.Basic
 import TauCeti.Analysis.Fourier.LpSpace
 import TauCeti.Analysis.Fourier.LpSpace.Substitution
 import TauCeti.MeasureTheory.Function.Lp.LIntegralRpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kato's smoothing identity for the Airy group
 
-For a Schwartz function `f` on the line, the solution `u(t) = W(t) f` of the Airy equation
-`∂ₜu + ∂ₓ³u = 0` with `u(0) = f` gains one derivative in space, in `L²` in time, at every point:
+For a Schwartz function $`f` on the line, the solution $`u(t) = W(t) f` of the Airy equation
+$`\partial_t u + \partial_x^3 u = 0` with $`u(0) = f` gains one derivative in space, in $`L^2` in
+time, at every point:
 
-`∫_ℝ |∂ₓ W(t) f (x)|² dt = ‖f‖₂² / 3` for every `x ∈ ℝ`.
+$`\int_{\mathbb{R}} |\partial_x W(t) f (x)|^2 \, dt = \|f\|_2^2 / 3` for every $`x \in \mathbb{R}`.
 
-This is the sharp global form, due to Kenig, Ponce and Vega, of the local smoothing effect that
-Kato found for the Korteweg–de Vries equation. Writing
-`∂ₓ W(t) f (x) = ∫ 𝐞(t Ψ(ξ)) g(ξ) dξ` with `Ψ(ξ) = 4π²ξ³`, so that `2πtΨ(ξ) = t (2πξ)³`, and
-`g(ξ) = 2πiξ 𝐞(xξ) 𝓕f(ξ)`, the identity is Plancherel's theorem in `t` after the substitution
-`η = Ψ(ξ)` (`TauCeti.lintegral_eNorm_integral_fourierChar_mul_smul_sq`): its right-hand side is
-`∫ |2πξ 𝓕f(ξ)|² / (12π²ξ²) dξ = ‖𝓕f‖₂² / 3`, and `‖𝓕f‖₂ = ‖f‖₂`. The constant does not depend on
-the normalization of the Fourier transform, since both sides are defined without it.
+This is the sharp global form, due to Kenig, Ponce and Vega, of the local smoothing effect that Kato
+found for the Korteweg–de Vries equation. Writing
+$`\partial_x W(t) f (x) = \int \mathbf{e}(t \Psi(\xi)) g(\xi) \, d\xi` with
+$`\Psi(\xi) = 4\pi^2\xi^3`, so that $`2\pi t\Psi(\xi) = t (2\pi\xi)^3`, and
+$`g(\xi) = 2\pi i\xi \, \mathbf{e}(x\xi) \mathcal{F}f(\xi)`, the identity is Plancherel's theorem in
+$`t` after the substitution $`\eta = \Psi(\xi)`
+({name}`TauCeti.lintegral_eNorm_integral_fourierChar_mul_smul_sq`): its right-hand side is
+$`\int |2\pi\xi \mathcal{F}f(\xi)|^2 / (12\pi^2\xi^2) \, d\xi = \|\mathcal{F}f\|_2^2 / 3`, and
+$`\|\mathcal{F}f\|_2 = \|f\|_2`. The constant does not depend on the normalization of the Fourier
+transform, since both sides are defined without it.
 
 ## Main statements
 
-* `SchwartzMap.lintegral_eNorm_deriv_rieszAiry_sq`: `∫ ‖∂ₓ W(t) f (x)‖² dt = ‖f‖₂² / 3`.
+* {forward}`SchwartzMap.lintegral_eNorm_deriv_rieszAiry_sq`:
+  $`\int \|\partial_x W(t) f (x)\|^2 \, dt = \|f\|_2^2 / 3`.
 
 ## References
 
-* C. E. Kenig, G. Ponce, L. Vega, *Oscillatory integrals and regularity of dispersive equations*,
+* C. E. Kenig, G. Ponce, L. Vega, _Oscillatory integrals and regularity of dispersive equations_,
   Indiana Univ. Math. J. 40 (1991), Theorem 4.1 and identity (4.4).
-* T. Kato, *On the Cauchy problem for the (generalized) Korteweg–de Vries equation*, Studies in
+* T. Kato, _On the Cauchy problem for the (generalized) Korteweg–de Vries equation_, Studies in
   Applied Mathematics, Adv. Math. Suppl. Stud. 8 (1983), Section 6.
 -/
 
@@ -46,7 +54,8 @@ open scoped ENNReal SchwartzMap
 
 namespace SchwartzMap
 
-/-- The amplitude `2πiξ 𝐞(xξ) 𝓕f(ξ)` of `∂ₓ W(t) f (x)` as an oscillatory integral in `ξ`. -/
+/-- The amplitude $`2\pi i\xi \, \mathbf{e}(x\xi) \mathcal{F}f(\xi)` of $`\partial_x W(t) f (x)` as
+an oscillatory integral in {lean}`ξ`. -/
 private noncomputable def katoAmplitude (f : 𝓢(ℝ, ℂ)) (x ξ : ℝ) : ℂ :=
   (2 * π * Complex.I * ξ) * ((𝐞 (ξ * x) : ℂ) * 𝓕 f ξ)
 
@@ -63,7 +72,8 @@ private theorem integrable_katoAmplitude (f : 𝓢(ℝ, ℂ)) (x : ℝ) :
   · rw [norm_katoAmplitude, pow_one, Real.norm_eq_abs, mul_assoc]
 
 /-- The derivative of the Airy evolution is the oscillatory integral of the amplitude
-`katoAmplitude` against the phase `𝐞(t · 4π²ξ³) = exp(i t (2πξ)³)`. -/
+{name}`katoAmplitude` against the phase $`\mathbf{e}(t \cdot 4\pi^2\xi^3) = \exp(i t (2\pi\xi)^3)`.
+-/
 private theorem deriv_rieszAiry_eq_integral (f : 𝓢(ℝ, ℂ)) (t x : ℝ) :
     deriv (f.rieszAiry 0 t) x = ∫ ξ, 𝐞 (t * (4 * π ^ 2 * ξ ^ 3)) • katoAmplitude f x ξ := by
   rw [f.deriv_rieszAiry (by norm_num) t, Real.fourierInv_eq]
@@ -75,8 +85,8 @@ private theorem deriv_rieszAiry_eq_integral (f : 𝓢(ℝ, ℂ)) (t x : ℝ) :
     smul_eq_mul, he, RCLike.inner_apply, conj_trivial]
   ring_nf
 
-/-- Off `ξ = 0`, the weight `|Ψ'(ξ)| = 12π²ξ²` exactly absorbs the factor `|2πξ|²` of the
-amplitude, up to the constant `3`. -/
+/-- Off $`\xi = 0`, the weight $`|\Psi'(\xi)| = 12\pi^2\xi^2` exactly absorbs the factor
+$`|2\pi\xi|^2` of the amplitude, up to the constant $`3`. -/
 private theorem eNorm_katoAmplitude_sq_div (f : 𝓢(ℝ, ℂ)) (x : ℝ) {ξ : ℝ} (hξ : ξ ≠ 0) :
     ‖katoAmplitude f x ξ‖ₑ ^ 2 / ‖12 * π ^ 2 * ξ ^ 2‖ₑ = 3⁻¹ * ‖𝓕 f ξ‖ₑ ^ 2 := by
   have hpos : 0 < 12 * π ^ 2 * ξ ^ 2 := by positivity
@@ -88,9 +98,10 @@ private theorem eNorm_katoAmplitude_sq_div (f : 𝓢(ℝ, ℂ)) (x : ℝ) {ξ : 
   simpa [← ofReal_norm, ENNReal.ofReal_mul, ENNReal.ofReal_div_of_pos, ENNReal.ofReal_pow,
     ENNReal.ofReal_inv_of_pos, hpos, abs_of_pos hpos] using congrArg ENNReal.ofReal key
 
-/-- **Kato's smoothing identity for the Airy group.** For a Schwartz function `f` on the line and
-every `x ∈ ℝ`, the solution `W(t) f = e^{-t∂ₓ³} f` of `∂ₜu + ∂ₓ³u = 0` satisfies
-`∫_ℝ |∂ₓ W(t) f (x)|² dt = ‖f‖₂² / 3`. -/
+/-- *Kato's smoothing identity for the Airy group.* For a Schwartz function {lean}`f` on the line
+and every $`x \in \mathbb{R}`, the solution $`W(t) f = e^{-t\partial_x^3} f` of
+$`\partial_t u + \partial_x^3 u = 0` satisfies
+$`\int_{\mathbb{R}} |\partial_x W(t) f (x)|^2 \, dt = \|f\|_2^2 / 3`. -/
 theorem lintegral_eNorm_deriv_rieszAiry_sq (f : 𝓢(ℝ, ℂ)) (x : ℝ) :
     ∫⁻ t, ‖deriv (f.rieszAiry 0 t) x‖ₑ ^ 2 = 3⁻¹ * eLpNorm f 2 volume ^ 2 := by
   have hΨ : ∀ ξ : ℝ, HasDerivAt (fun ξ ↦ 4 * π ^ 2 * ξ ^ 3) (12 * π ^ 2 * ξ ^ 2) ξ := by

@@ -18,75 +18,83 @@ import TauCeti.Analysis.Calculus.FDeriv.Pi.Basic
 import TauCeti.Analysis.Convex.Strong
 import TauCeti.Analysis.MeanInequalities
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Admissible cones and admissible pairs
 
 A fully nonlinear equation of eigenvalue type, such as a complex Hessian equation, prescribes a
-symmetric function `f` of the eigenvalue vector `λ` of a Hermitian form, which is required to lie
-in an open cone `Γ ⊆ ℝⁿ`. The standard hypotheses on
-the pair `(f, Γ)` are the following.
+symmetric function $`f` of the eigenvalue vector `λ` of a Hermitian form, which is required to lie
+in an open cone $`\Gamma \subseteq \mathbb{R}^n`. The standard hypotheses on
+the pair $`(f, \Gamma)` are the following.
 
-* `Γ` is an *admissible cone* (`TauCeti.IsAdmissibleCone`): it is open, invariant under
-  permutations of the coordinates and under positive dilations, and lies between the positive
+* $`\Gamma` is an _admissible cone_ ({forward}`TauCeti.IsAdmissibleCone`): it is open, invariant
+  under permutations of the coordinates and under positive dilations, and lies between the positive
   orthant `Γ_n = {μ | ∀ i, 0 < μ i}` and the half-space `Γ_1 = {μ | 0 < ∑ i, μ i}`.
-* `(f, Γ)` is an *admissible pair* (`TauCeti.IsAdmissiblePair`): `Γ` is an admissible cone and
-  `f` is `C¹` on `Γ`, symmetric, positively homogeneous of degree one and elliptic, that is,
-  `∂_j f > 0` on `Γ` for every `j`.
-* The pair satisfies the *structural condition* of Guo, Phong and Tong with constant `γ`
-  (`TauCeti.HasStructuralConstant`) when `∏_j ∂_j f ≥ γ` on `Γ`.
+* $`(f, \Gamma)` is an _admissible pair_ ({forward}`TauCeti.IsAdmissiblePair`): $`\Gamma` is an
+  admissible cone and $`f` is $`C^1` on $`\Gamma`, symmetric, positively homogeneous of degree one
+  and elliptic, that is, `∂_j f > 0` on $`\Gamma` for every $`j`.
+* The pair satisfies the _structural condition_ of Guo, Phong and Tong with constant $`\gamma`
+  ({forward}`TauCeti.HasStructuralConstant`) when `∏_j ∂_j f ≥ γ` on $`\Gamma`.
 
-Only the values of `f` on `Γ` enter, so the conditions are stated as predicates on a set and a
-function on all of `ℝⁿ`. The model pairs are the Laplace pair `(σ_1, Γ_1)` with constant `1`, and
-the Monge–Ampère pair `((∏_i μ_i)^{1/n}, Γ_n)` with constant `n^{-n}`.
+Only the values of $`f` on $`\Gamma` enter, so the conditions are stated as predicates on a set and
+a function on all of $`\mathbb{R}^n`. The model pairs are the Laplace pair $`(\sigma_1, \Gamma_1)`
+with constant $`1`, and the Monge–Ampère pair $`((\prod_i \mu_i)^{1/n}, \Gamma_n)` with constant
+$`n^{-n}`.
 
-This file proves the basic theory: an admissible pair is positive on `Γ_n`, by Euler's identity
-`∑_j μ_j ∂_j f(μ) = f(μ)`; admissible cones and pairs survive a reindexing of the coordinates
-along an equivalence of index types; admissible pairs and their structural constants restrict to
-smaller admissible cones; and positive combinations `a f₁ + b f₂` on `Γ₁ ∩ Γ₂` are admissible
-pairs, with structural constant `(a c₁ + b c₂)ⁿ` when `f₁` and `f₂` have constants `c₁ⁿ` and
-`c₂ⁿ`, by the superadditivity of the geometric mean (`Real.prod_rpow_inv_card_add_le`). The
-structural constant of a concave pair can be read off from a lower bound on `Γ_n`: if
-`f(μ) ≥ n c (∏_i μ_i)^{1/n}` there, the pair has structural constant `cⁿ`
-(`TauCeti.IsAdmissiblePair.hasStructuralConstant_pow_of_concaveOn`). The proof evaluates the
-tangent inequality `f(ν) ≤ ∑_j ν_j ∂_j f(μ)` of a concave homogeneous function
-(`ConcaveOn.le_apply_of_hasFDerivAt_of_homogeneous`) at `ν_j = 1/∂_j f(μ)`.
+This file proves the basic theory: an admissible pair is positive on $`\Gamma_n`, by Euler's
+identity `∑_j μ_j ∂_j f(μ) = f(μ)`; admissible cones and pairs survive a reindexing of the
+coordinates along an equivalence of index types; admissible pairs and their structural constants
+restrict to smaller admissible cones; and positive combinations $`a f_1 + b f_2` on
+$`\Gamma_1 \cap \Gamma_2` are admissible pairs, with structural constant $`(a c_1 + b c_2)^n` when
+$`f_1` and $`f_2` have constants $`c_1^n` and $`c_2^n`, by the superadditivity of the geometric mean
+({name}`Real.prod_rpow_inv_card_add_le`). The structural constant of a concave pair can be read off
+from a lower bound on $`\Gamma_n`: if `f(μ) ≥ n c (∏_i μ_i)^{1/n}` there, the pair has structural
+constant $`c^n` ({forward}`TauCeti.IsAdmissiblePair.hasStructuralConstant_pow_of_concaveOn`). The
+proof evaluates the tangent inequality `f(ν) ≤ ∑_j ν_j ∂_j f(μ)` of a concave homogeneous function
+({name}`ConcaveOn.le_apply_of_hasFDerivAt_of_homogeneous`) at `ν_j = 1/∂_j f(μ)`.
 
 ## Main definitions
 
-* `TauCeti.IsAdmissibleCone`: admissible cones in `ℝ^ι`.
-* `TauCeti.IsAdmissiblePair`: admissible pairs `(f, Γ)`.
-* `TauCeti.HasStructuralConstant`: the structural condition `∏_j ∂_j f ≥ γ` on `Γ`.
+* {forward}`TauCeti.IsAdmissibleCone`: admissible cones in $`\mathbb{R}^{\iota}`.
+* {forward}`TauCeti.IsAdmissiblePair`: admissible pairs $`(f, \Gamma)`.
+* {forward}`TauCeti.HasStructuralConstant`: the structural condition `∏_j ∂_j f ≥ γ` on $`\Gamma`.
 
 ## Main results
 
-* `TauCeti.IsAdmissibleCone.inter`, `TauCeti.IsAdmissibleCone.iInter`,
-  `TauCeti.isAdmissibleCone_setOf_sum_pos`, `TauCeti.isAdmissibleCone_setOf_forall_pos`: finite
-  intersections of admissible cones, `Γ_1` and `Γ_n` are admissible.
-* `TauCeti.IsAdmissibleCone.comp_equiv`, `TauCeti.IsAdmissiblePair.comp_equiv`: admissible cones
-  and pairs survive a reindexing of the coordinates.
-* `TauCeti.IsAdmissiblePair.sum_mul_fderiv_single`: Euler's identity.
-* `TauCeti.IsAdmissiblePair.pos_of_forall_pos`: an admissible pair is positive on `Γ_n`.
-* `TauCeti.IsAdmissiblePair.fderiv_one_single`: at `e = (1, …, 1)` every partial derivative is
-  `f(e) / n`, by symmetry and Euler's identity.
-* `TauCeti.IsAdmissiblePair.const_smul`, `TauCeti.IsAdmissiblePair.add`, and the corresponding
-  `TauCeti.HasStructuralConstant.const_smul` and `TauCeti.HasStructuralConstant.add`: positive
-  combinations of admissible pairs and their structural constants.
-* `TauCeti.IsAdmissiblePair.hasStructuralConstant_pow_of_concaveOn`: the structural constant of a
-  concave admissible pair from a lower bound on `Γ_n` (Guo–Phong–Tong, Lemma 4).
-* `TauCeti.isAdmissiblePair_sum`, `TauCeti.hasStructuralConstant_sum`: the Laplace pair.
-* `TauCeti.isAdmissiblePair_prod_rpow`, `TauCeti.hasStructuralConstant_prod_rpow`: the
-  Monge–Ampère pair, which is concave by `Real.concaveOn_prod_rpow`; its partial derivatives are
-  `TauCeti.fderiv_prod_rpow_apply_single`.
+* {forward}`TauCeti.IsAdmissibleCone.inter`, {forward}`TauCeti.IsAdmissibleCone.iInter`,
+  {forward}`TauCeti.isAdmissibleCone_setOf_sum_pos`,
+  {forward}`TauCeti.isAdmissibleCone_setOf_forall_pos`: finite intersections of admissible cones,
+  $`\Gamma_1` and $`\Gamma_n` are admissible.
+* {forward}`TauCeti.IsAdmissibleCone.comp_equiv`, {forward}`TauCeti.IsAdmissiblePair.comp_equiv`:
+  admissible cones and pairs survive a reindexing of the coordinates.
+* {forward}`TauCeti.IsAdmissiblePair.sum_mul_fderiv_single`: Euler's identity.
+* {forward}`TauCeti.IsAdmissiblePair.pos_of_forall_pos`: an admissible pair is positive on
+  $`\Gamma_n`.
+* {forward}`TauCeti.IsAdmissiblePair.fderiv_one_single`: at $`e = (1, \ldots, 1)` every partial
+  derivative is $`f(e) / n`, by symmetry and Euler's identity.
+* {forward}`TauCeti.IsAdmissiblePair.const_smul`, {forward}`TauCeti.IsAdmissiblePair.add`, and the
+  corresponding {forward}`TauCeti.HasStructuralConstant.const_smul` and
+  {forward}`TauCeti.HasStructuralConstant.add`: positive combinations of admissible pairs and their
+  structural constants.
+* {forward}`TauCeti.IsAdmissiblePair.hasStructuralConstant_pow_of_concaveOn`: the structural
+  constant of a concave admissible pair from a lower bound on $`\Gamma_n` (Guo–Phong–Tong, Lemma 4).
+* {forward}`TauCeti.isAdmissiblePair_sum`, {forward}`TauCeti.hasStructuralConstant_sum`: the Laplace
+  pair.
+* {forward}`TauCeti.isAdmissiblePair_prod_rpow`, {forward}`TauCeti.hasStructuralConstant_prod_rpow`:
+  the Monge–Ampère pair, which is concave by {name}`Real.concaveOn_prod_rpow`; its partial
+  derivatives are {forward}`TauCeti.fderiv_prod_rpow_apply_single`.
 
 ## References
 
-* B. Guo, D. H. Phong and F. Tong, *On L∞ estimates for complex Monge–Ampère equations*,
+* B. Guo, D. H. Phong and F. Tong, _On L∞ estimates for complex Monge–Ampère equations_,
   Ann. of Math. 198 (2023), §1 and Lemma 4.
-* B. Guo and D. H. Phong, *On L∞ estimates for fully nonlinear partial differential equations*,
+* B. Guo and D. H. Phong, _On L∞ estimates for fully nonlinear partial differential equations_,
   Ann. of Math. 200 (2024), arXiv:2204.12549, (1.2) for the structural condition and the remark
   on positive combinations.
-* G. Székelyhidi, *Fully non-linear elliptic equations on compact Hermitian manifolds*,
+* G. Székelyhidi, _Fully non-linear elliptic equations on compact Hermitian manifolds_,
   J. Differential Geom. 109 (2018), §2.
 -/
 
@@ -100,9 +108,9 @@ variable {ι : Type*} [Fintype ι]
 
 /-! ### Admissible cones -/
 
-/-- An **admissible cone** `Γ ⊆ ℝ^ι`: an open set, invariant under permutations of the coordinates
-and under positive dilations, that contains the positive orthant `Γ_n = {μ | ∀ i, 0 < μ i}` and is
-contained in the half-space `Γ_1 = {μ | 0 < ∑ i, μ i}`. -/
+/-- An *admissible cone* $`\Gamma \subseteq \mathbb{R}^{\iota}`: an open set, invariant under
+permutations of the coordinates and under positive dilations, that contains the positive orthant
+`Γ_n = {μ | ∀ i, 0 < μ i}` and is contained in the half-space `Γ_1 = {μ | 0 < ∑ i, μ i}`. -/
 structure IsAdmissibleCone (Γ : Set (ι → ℝ)) : Prop where
   isOpen : IsOpen Γ
   comp_perm_mem (σ : Equiv.Perm ι) {μ : ι → ℝ} : μ ∈ Γ → μ ∘ σ ∈ Γ
@@ -114,14 +122,14 @@ namespace IsAdmissibleCone
 
 variable {Γ Γ' : Set (ι → ℝ)}
 
-/-- An admissible cone exists only in positive dimension: in `ℝ⁰` the zero vector would lie in
-the positive orthant but not in the half-space `Γ_1`. -/
+/-- An admissible cone exists only in positive dimension: in $`\mathbb{R}^0` the zero vector would
+lie in the positive orthant but not in the half-space $`\Gamma_1`. -/
 theorem nonempty (hΓ : IsAdmissibleCone Γ) : Nonempty ι := by
   by_contra h
   rw [not_nonempty_iff] at h
   simpa using hΓ.sum_pos (hΓ.mem_of_forall_pos (μ := 0) isEmptyElim)
 
-/-- An admissible cone contains the positive orthant `Γ_n`. -/
+/-- An admissible cone contains the positive orthant $`\Gamma_n`. -/
 theorem setOf_forall_pos_subset (hΓ : IsAdmissibleCone Γ) : {μ : ι → ℝ | ∀ i, 0 < μ i} ⊆ Γ :=
   fun _ ↦ hΓ.mem_of_forall_pos
 
@@ -134,7 +142,7 @@ theorem add_mem_of_convex_of_forall_pos (hΓ : IsAdmissibleCone Γ) (hconv : Con
   have ht : (2 : ℝ) * (1 / 2) = 1 := by norm_num
   simpa only [smul_add, smul_smul, ht, one_smul] using hsum
 
-/-- An admissible cone is contained in the half-space `Γ_1`. -/
+/-- An admissible cone is contained in the half-space $`\Gamma_1`. -/
 theorem subset_setOf_sum_pos (hΓ : IsAdmissibleCone Γ) : Γ ⊆ {μ : ι → ℝ | 0 < ∑ i, μ i} :=
   fun _ ↦ hΓ.sum_pos
 
@@ -156,7 +164,7 @@ theorem iInter {κ : Type*} [Finite κ] [Nonempty κ] {Γ : κ → Set (ι → �
   mem_of_forall_pos hμ := Set.mem_iInter.2 fun k ↦ (hΓ k).mem_of_forall_pos hμ
   sum_pos hμ := (hΓ (Classical.arbitrary κ)).sum_pos (Set.mem_iInter.1 hμ _)
 
-/-- Reindexing the coordinates along an equivalence `e` of index types preserves admissible
+/-- Reindexing the coordinates along an equivalence {lean}`e` of index types preserves admissible
 cones. -/
 theorem comp_equiv {ι' : Type*} [Fintype ι'] (hΓ : IsAdmissibleCone Γ) (e : ι ≃ ι') :
     IsAdmissibleCone {μ : ι' → ℝ | μ ∘ e ∈ Γ} where
@@ -198,10 +206,10 @@ theorem isAdmissibleCone_setOf_forall_pos [Nonempty ι] :
 
 variable [DecidableEq ι]
 
-/-- An **admissible pair** `(f, Γ)`: `Γ` is an admissible cone and `f` is `C¹` on `Γ`, symmetric
-under permutations of the coordinates, positively homogeneous of degree one and elliptic, that is,
-its partial derivatives `∂_j f = fderiv ℝ f μ (Pi.single j 1)` are positive on `Γ`. Only the
-values of `f` on `Γ` matter. -/
+/-- An *admissible pair* $`(f, \Gamma)`: {lean}`Γ` is an admissible cone and {lean}`f` is $`C^1` on
+{lean}`Γ`, symmetric under permutations of the coordinates, positively homogeneous of degree one and
+elliptic, that is, its partial derivatives `∂_j f = fderiv ℝ f μ (Pi.single j 1)` are positive on
+{lean}`Γ`. Only the values of {lean}`f` on {lean}`Γ` matter. -/
 structure IsAdmissiblePair (Γ : Set (ι → ℝ)) (f : (ι → ℝ) → ℝ) : Prop where
   isAdmissibleCone : IsAdmissibleCone Γ
   contDiffOn : ContDiffOn ℝ 1 f Γ
@@ -209,8 +217,8 @@ structure IsAdmissiblePair (Γ : Set (ι → ℝ)) (f : (ι → ℝ) → ℝ) : 
   apply_smul {t : ℝ} (ht : 0 < t) {μ : ι → ℝ} : μ ∈ Γ → f (t • μ) = t * f μ
   fderiv_single_pos {μ : ι → ℝ} : μ ∈ Γ → ∀ j, 0 < fderiv ℝ f μ (Pi.single j 1)
 
-/-- The **structural condition** with constant `γ`: the product of the partial derivatives of `f`
-is at least `γ` on `Γ`. -/
+/-- The *structural condition* with constant {lean}`γ`: the product of the partial derivatives of
+{lean}`f` is at least {lean}`γ` on {lean}`Γ`. -/
 structure HasStructuralConstant (Γ : Set (ι → ℝ)) (f : (ι → ℝ) → ℝ) (γ : ℝ) : Prop where
   le_prod_fderiv_single {μ : ι → ℝ} : μ ∈ Γ → γ ≤ ∏ j, fderiv ℝ f μ (Pi.single j 1)
 
@@ -236,24 +244,25 @@ theorem differentiableAt (h : IsAdmissiblePair Γ f) (hμ : μ ∈ Γ) : Differe
   (h.contDiffOn.differentiableOn one_ne_zero μ hμ).differentiableAt
     (h.isAdmissibleCone.isOpen.mem_nhds hμ)
 
-/-- `f (t • μ) = t * f μ` for `t` near `1`, the form of homogeneity used by Euler's identity. -/
+/-- $`f(t \cdot \mu) = t \cdot f(\mu)` for $`t` near $`1`, the form of homogeneity used by Euler's
+identity. -/
 theorem eventually_apply_smul (h : IsAdmissiblePair Γ f) (hμ : μ ∈ Γ) :
     ∀ᶠ t in 𝓝 (1 : ℝ), f (t • μ) = t * f μ := by
   filter_upwards [lt_mem_nhds one_pos] with t ht using h.apply_smul ht hμ
 
-/-- **Euler's identity** for an admissible pair: `Df(μ) μ = f(μ)` on `Γ`. -/
+/-- *Euler's identity* for an admissible pair: `Df(μ) μ = f(μ)` on {lean}`Γ`. -/
 theorem fderiv_apply_self (h : IsAdmissiblePair Γ f) (hμ : μ ∈ Γ) : fderiv ℝ f μ μ = f μ :=
   (h.differentiableAt hμ).hasFDerivAt.apply_self_eq_of_eventually_homogeneous
     (h.eventually_apply_smul hμ)
 
-/-- **Euler's identity** for an admissible pair: `∑_j μ_j ∂_j f(μ) = f(μ)` on `Γ`. -/
+/-- *Euler's identity* for an admissible pair: `∑_j μ_j ∂_j f(μ) = f(μ)` on {lean}`Γ`. -/
 theorem sum_mul_fderiv_single (h : IsAdmissiblePair Γ f) (hμ : μ ∈ Γ) :
     ∑ j, μ j * fderiv ℝ f μ (Pi.single j 1) = f μ := by
   rw [← h.fderiv_apply_self hμ, ContinuousLinearMap.apply_eq_sum_smul_single]
   simp only [smul_eq_mul]
 
-/-- At the symmetric point `e = (1, …, 1)` the partial derivatives of an admissible pair are all
-equal, `∂_i f(e) = ∂_j f(e)`, by the symmetry of `f`. -/
+/-- At the symmetric point $`e = (1, \ldots, 1)` the partial derivatives of an admissible pair are
+all equal, `∂_i f(e) = ∂_j f(e)`, by the symmetry of {lean}`f`. -/
 theorem fderiv_one_single_eq (h : IsAdmissiblePair Γ f) (i j : ι) :
     fderiv ℝ f 1 (Pi.single i 1) = fderiv ℝ f 1 (Pi.single j 1) := by
   have h1 : (1 : ι → ℝ) ∈ Γ := h.isAdmissibleCone.mem_of_forall_pos fun _ ↦ one_pos
@@ -262,8 +271,8 @@ theorem fderiv_one_single_eq (h : IsAdmissiblePair Γ f) (i j : ι) :
     exact h.apply_comp_perm _ hμ
   simpa using (fderiv_comp_perm_apply_single (𝕜 := ℝ) hf j 1).symm
 
-/-- At the symmetric point `e = (1, …, 1)` every partial derivative of an admissible pair is
-`∂_j f(e) = f(e) / n`, by Euler's identity and the symmetry of `f`. -/
+/-- At the symmetric point $`e = (1, \ldots, 1)` every partial derivative of an admissible pair is
+`∂_j f(e) = f(e) / n`, by Euler's identity and the symmetry of {lean}`f`. -/
 theorem fderiv_one_single (h : IsAdmissiblePair Γ f) (j : ι) :
     fderiv ℝ f 1 (Pi.single j 1) = f 1 / Fintype.card ι := by
   have := h.isAdmissibleCone.nonempty
@@ -272,7 +281,7 @@ theorem fderiv_one_single (h : IsAdmissiblePair Γ f) (j : ι) :
   rw [eq_div_iff hn, ← h.sum_mul_fderiv_single h1]
   simp [h.fderiv_one_single_eq _ j, mul_comm]
 
-/-- An admissible pair is positive on the positive orthant `Γ_n`. -/
+/-- An admissible pair is positive on the positive orthant $`\Gamma_n`. -/
 theorem pos_of_forall_pos (h : IsAdmissiblePair Γ f) (hμ : ∀ i, 0 < μ i) : 0 < f μ := by
   have := h.isAdmissibleCone.nonempty
   have hμΓ := h.isAdmissibleCone.mem_of_forall_pos hμ
@@ -317,7 +326,7 @@ theorem add (h₁ : IsAdmissiblePair Γ₁ f₁) (h₂ : IsAdmissiblePair Γ₂ 
     rw [fderiv_add_apply h₁ h₂ hμ]
     exact add_pos (h₁.fderiv_single_pos hμ.1 j) (h₂.fderiv_single_pos hμ.2 j)
 
-/-- Reindexing the coordinates along an equivalence `e` of index types preserves admissible
+/-- Reindexing the coordinates along an equivalence {lean}`e` of index types preserves admissible
 pairs. -/
 theorem comp_equiv {ι' : Type*} [Fintype ι'] [DecidableEq ι'] (h : IsAdmissiblePair Γ f)
     (e : ι ≃ ι') : IsAdmissiblePair {μ : ι' → ℝ | μ ∘ e ∈ Γ} (fun μ ↦ f (μ ∘ e)) := by
@@ -338,13 +347,14 @@ theorem comp_equiv {ι' : Type*} [Fintype ι'] [DecidableEq ι'] (h : IsAdmissib
     convert h.fderiv_single_pos hμ (e.symm j) using 2
     exact Pi.single_comp_equiv e j 1
 
-/-- Every admissible pair satisfies the structural condition with constant `0`. -/
+/-- Every admissible pair satisfies the structural condition with constant $`0`. -/
 theorem hasStructuralConstant_zero (h : IsAdmissiblePair Γ f) : HasStructuralConstant Γ f 0 :=
   ⟨fun hμ ↦ (prod_pos fun j _ ↦ h.fderiv_single_pos hμ j).le⟩
 
-/-- **The structural constant from a lower bound on `Γ_n`** (Guo–Phong–Tong 2023, Lemma 4). A
+/-- *The structural constant from a lower bound on $`\Gamma_n`* (Guo–Phong–Tong 2023, Lemma 4). A
 concave admissible pair with `f(μ) ≥ n c (∏_i μ_i)^{1/n}` on the positive orthant, where
-`n = card ι` and `c ≥ 0`, satisfies the structural condition with constant `cⁿ`. -/
+$`n = \operatorname{card} \iota` and $`c \ge 0`, satisfies the structural condition with constant
+$`c^n`. -/
 theorem hasStructuralConstant_pow_of_concaveOn (h : IsAdmissiblePair Γ f)
     (hf : ConcaveOn ℝ Γ f) {c : ℝ} (hc : 0 ≤ c)
     (hle : ∀ μ : ι → ℝ, (∀ i, 0 < μ i) →
@@ -384,7 +394,7 @@ namespace HasStructuralConstant
 
 variable {Γ Γ' Γ₁ Γ₂ : Set (ι → ℝ)} {f f₁ f₂ : (ι → ℝ) → ℝ} {γ c₁ c₂ : ℝ}
 
-/-- A structural constant on `Γ` is a structural constant on every subset of `Γ`. -/
+/-- A structural constant on {lean}`Γ` is a structural constant on every subset of {lean}`Γ`. -/
 theorem mono (h : HasStructuralConstant Γ f γ) (hsub : Γ' ⊆ Γ) :
     HasStructuralConstant Γ' f γ :=
   ⟨fun hμ ↦ h.le_prod_fderiv_single (hsub hμ)⟩
@@ -394,8 +404,8 @@ theorem of_le {γ' : ℝ} (h : HasStructuralConstant Γ f γ) (hγ : γ' ≤ γ)
     HasStructuralConstant Γ f γ' :=
   ⟨fun hμ ↦ hγ.trans (h.le_prod_fderiv_single hμ)⟩
 
-/-- If `f` has structural constant `γ`, then `c • f` has structural constant `cⁿ γ` for `c ≥ 0`,
-where `n = card ι`. -/
+/-- If {lean}`f` has structural constant {lean}`γ`, then $`c \cdot f` has structural constant
+$`c^n \gamma` for $`c \ge 0`, where $`n = \operatorname{card} \iota`. -/
 theorem const_smul (h : HasStructuralConstant Γ f γ) {c : ℝ} (hc : 0 ≤ c) :
     HasStructuralConstant Γ (c • f) (c ^ Fintype.card ι * γ) := by
   refine ⟨fun {μ} hμ ↦ ?_⟩
@@ -403,9 +413,10 @@ theorem const_smul (h : HasStructuralConstant Γ f γ) {c : ℝ} (hc : 0 ≤ c) 
     prod_mul_distrib, prod_const, card_univ]
   exact mul_le_mul_of_nonneg_left (h.le_prod_fderiv_single hμ) (pow_nonneg hc _)
 
-/-- **Structural constants of a sum** (Guo–Phong 2024). If `f₁` and `f₂` form admissible pairs
-with structural constants `c₁ⁿ` and `c₂ⁿ`, where `n = card ι` and `c₁, c₂ ≥ 0`, then `f₁ + f₂`
-has structural constant `(c₁ + c₂)ⁿ` on `Γ₁ ∩ Γ₂`. -/
+/-- *Structural constants of a sum* (Guo–Phong 2024). If {lean}`f₁` and {lean}`f₂` form admissible
+pairs with structural constants $`c_1^n` and $`c_2^n`, where $`n = \operatorname{card} \iota` and
+$`c_1, c_2 \ge 0`, then $`f_1 + f_2` has structural constant $`(c_1 + c_2)^n` on
+$`\Gamma_1 \cap \Gamma_2`. -/
 theorem add (hs₁ : HasStructuralConstant Γ₁ f₁ (c₁ ^ Fintype.card ι))
     (hs₂ : HasStructuralConstant Γ₂ f₂ (c₂ ^ Fintype.card ι)) (h₁ : IsAdmissiblePair Γ₁ f₁)
     (h₂ : IsAdmissiblePair Γ₂ f₂) (hc₁ : 0 ≤ c₁) (hc₂ : 0 ≤ c₂) :
@@ -433,7 +444,7 @@ end HasStructuralConstant
 
 /-! ### The Laplace pair -/
 
-/-- **The Laplace pair** `(σ_1, Γ_1)` is an admissible pair. -/
+/-- *The Laplace pair* $`(\sigma_1, \Gamma_1)` is an admissible pair. -/
 theorem isAdmissiblePair_sum [Nonempty ι] :
     IsAdmissiblePair {μ : ι → ℝ | 0 < ∑ i, μ i} fun μ ↦ ∑ i, μ i where
   isAdmissibleCone := isAdmissibleCone_setOf_sum_pos
@@ -442,15 +453,15 @@ theorem isAdmissiblePair_sum [Nonempty ι] :
   apply_smul _ _ _ := by simp [← mul_sum]
   fderiv_single_pos _ j := by simp
 
-/-- The partial derivatives of `σ_1` are all `1`, so its structural constant is `1`. -/
+/-- The partial derivatives of $`\sigma_1` are all $`1`, so its structural constant is $`1`. -/
 theorem hasStructuralConstant_sum (Γ : Set (ι → ℝ)) :
     HasStructuralConstant Γ (fun μ ↦ ∑ i, μ i) 1 :=
   ⟨fun _ ↦ by simp⟩
 
 /-! ### The Monge–Ampère pair -/
 
-/-- The partial derivatives of the Monge–Ampère function `(∏_i μ_i)^{1/n}` on `Γ_n`, where
-`n = card ι`: `∂_j f(μ) = n⁻¹ (∏_i μ_i)^{1/n} / μ_j`. -/
+/-- The partial derivatives of the Monge–Ampère function $`(\prod_i \mu_i)^{1/n}` on $`\Gamma_n`,
+where $`n = \operatorname{card} \iota`: `∂_j f(μ) = n⁻¹ (∏_i μ_i)^{1/n} / μ_j`. -/
 theorem fderiv_prod_rpow_apply_single {μ : ι → ℝ} (hμ : ∀ i, 0 < μ i) (j : ι) :
     fderiv ℝ (fun ν : ι → ℝ ↦ (∏ i, ν i) ^ (Fintype.card ι : ℝ)⁻¹) μ (Pi.single j 1) =
       (Fintype.card ι : ℝ)⁻¹ * (∏ i, μ i) ^ (Fintype.card ι : ℝ)⁻¹ / μ j := by
@@ -464,7 +475,8 @@ theorem fderiv_prod_rpow_apply_single {μ : ι → ℝ} (hμ : ∀ i, 0 < μ i) 
   field_simp
   rw [← mul_prod_erase univ μ (mem_univ j), mul_comm (μ j)]
 
-/-- **The Monge–Ampère pair** `((∏_i μ_i)^{1/n}, Γ_n)`, `n = card ι`, is an admissible pair. -/
+/-- *The Monge–Ampère pair* $`((\prod_i \mu_i)^{1/n}, \Gamma_n)`, $`n = \operatorname{card} \iota`,
+is an admissible pair. -/
 theorem isAdmissiblePair_prod_rpow [Nonempty ι] :
     IsAdmissiblePair {μ : ι → ℝ | ∀ i, 0 < μ i}
       fun μ ↦ (∏ i, μ i) ^ (Fintype.card ι : ℝ)⁻¹ where
@@ -478,8 +490,8 @@ theorem isAdmissiblePair_prod_rpow [Nonempty ι] :
     exact div_pos (mul_pos (inv_pos.2 (Nat.cast_pos.2 Fintype.card_pos))
       (Real.rpow_pos_of_pos (prod_pos fun i _ ↦ hμ i) _)) (hμ j)
 
-/-- The Monge–Ampère pair satisfies the structural condition with constant `n⁻ⁿ`, where
-`n = card ι`. -/
+/-- The Monge–Ampère pair satisfies the structural condition with constant $`n^{-n}`, where
+$`n = \operatorname{card} \iota`. -/
 theorem hasStructuralConstant_prod_rpow :
     HasStructuralConstant {μ : ι → ℝ | ∀ i, 0 < μ i}
       (fun μ ↦ (∏ i, μ i) ^ (Fintype.card ι : ℝ)⁻¹)

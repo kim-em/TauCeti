@@ -15,60 +15,65 @@ import TauCeti.Analysis.Convex.Function.Minimizer
 import TauCeti.Analysis.Convex.Strong
 import TauCeti.Analysis.Normed.Module.Dual.Basic
 import TauCeti.Analysis.Variational.FirstVariation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mirror descent
 
-Let `K` be a subset of a real normed space `F`, `ψ : F → ℝ` a mirror map, `η` a step size and
-`g t` continuous linear functionals, the linear losses. Mirror descent starts at a point
-`x 0 ∈ K` and moves at round `t` to a minimizer over `K` of `y ↦ η * g t y + bregmanDiv ψ y (x t)`:
-it trades the new linear loss against the Bregman divergence from the current iterate. For
-`ψ = ‖·‖ ^ 2 / 2` on a real inner product space and `g t = ⟪v t, ·⟫` (always possible on a Hilbert
-space), the minimizer is the metric projection of `x t - η • v t` onto `K`, so mirror descent
-generalizes online gradient descent with constant step; for the negative entropy on the
-probability simplex, started at a point with positive coordinates, it is the exponentiated
-gradient method.
+Let $`K` be a subset of a real normed space $`F`, $`\psi : F \to \mathbb{R}` a mirror map, $`\eta` a
+step size and $`g(t)` continuous linear functionals, the linear losses. Mirror descent starts at a
+point $`x 0 \in K` and moves at round $`t` to a minimizer over $`K` of
+$`y \mapsto \eta \cdot g(t, y) + \operatorname{bregmanDiv}(\psi, y, x(t))`: it trades the new linear
+loss against the Bregman divergence from the current iterate. For $`\psi = \|\cdot\|^2 / 2` on a
+real inner product space and $`g(t) = \langle v(t), \cdot \rangle` (always possible on a Hilbert
+space), the minimizer is the metric projection of $`x t - \eta \cdot v t` onto $`K`, so mirror
+descent generalizes online gradient descent with constant step; for the negative entropy on the
+probability simplex, started at a point with positive coordinates, it is the exponentiated gradient
+method.
 
-This file proves its regret bound: if `ψ` is `μ`-strongly convex on `K` with `μ > 0`, `η > 0`
-and `ψ` is differentiable at the iterates, then against every `u ∈ K`
+This file proves its regret bound: if $`\psi` is $`\mu`-strongly convex on $`K` with $`\mu > 0`,
+$`\eta > 0` and $`\psi` is differentiable at the iterates, then against every $`u \in K`
 
-`∑_{t < T} g t (x t - u) ≤ bregmanDiv ψ u (x 0) / η + η / (2 * μ) * ∑_{t < T} ‖g t‖ ^ 2`,
+$`\sum_{t < T} g(t, x(t) - u) \le \operatorname{bregmanDiv}(\psi, u, x(0)) / \eta + \eta / (2 \mu) \cdot \sum_{t < T} \|g(t)\|^2`,
 
-where `‖g t‖` is the operator norm, that is the dual norm. By the linearization of the regret,
-the same bound holds for the regret on convex losses `f t` of which `g t` is a subgradient at the
-iterate `x t`.
+where $`\|g t\|` is the operator norm, that is the dual norm. By the linearization of the regret,
+the same bound holds for the regret on convex losses $`f(t)` of which $`g(t)` is a subgradient at
+the iterate $`x(t)`.
 
 The proof combines, at each round, the first-order condition at the constrained minimizer
-`x (t + 1)` with the three-point identity of Bregman divergences. The divergence from the
-comparator then decreases by at least `η * g t (x t - u)` minus a term bounded by
-`η ^ 2 / (2 * μ) * ‖g t‖ ^ 2` through strong convexity, and the divergences telescope. Only
-differentiability of `ψ` at the iterates is used, not on an open set containing them.
+$`x(t + 1)` with the three-point identity of Bregman divergences. The divergence from the
+comparator then decreases by at least $`\eta \cdot g(t, x(t) - u)` minus a term bounded by
+$`\eta^2 / (2 \mu) \cdot \|g(t)\|^2` through strong convexity, and the divergences telescope. Only
+differentiability of $`\psi` at the iterates is used, not on an open set containing them.
 
-The iterates exist and are unique for each start in `K` when `K` is complete and `ψ` is lower
-semicontinuous and `μ`-strongly convex on `K` with `μ > 0`.
+The iterates exist and are unique for each start in $`K` when $`K` is complete and $`\psi` is lower
+semicontinuous and $`\mu`-strongly convex on $`K` with $`\mu > 0`.
 
 ## Main definitions
 
-* `TauCeti.OnlineConvexOptimization.IsMirrorDescent K ψ η g x`: each `x t` lies in `K` and
-  `x (t + 1)` minimizes `y ↦ η * g t y + bregmanDiv ψ y (x t)` over `K`.
+* {forward}`TauCeti.OnlineConvexOptimization.IsMirrorDescent` applied to K, ψ, η, g and x: each
+  $`x(t)` lies in $`K` and $`x(t + 1)` minimizes
+  $`y \mapsto \eta \cdot g(t, y) + \operatorname{bregmanDiv}(\psi, y, x(t))` over $`K`.
 
 ## Main results
 
-* `TauCeti.OnlineConvexOptimization.existsUnique_isMirrorDescent`: for a lower semicontinuous
-  mirror map that is strongly convex with positive modulus on a complete set, the iterates of
-  mirror descent from a given start in the set exist and are unique.
-* `TauCeti.OnlineConvexOptimization.sum_apply_sub_le_of_isMirrorDescent`: the regret bound on the
-  linear losses.
-* `TauCeti.OnlineConvexOptimization.regret_le_of_isMirrorDescent`: the regret bound on convex
-  losses with subgradients `g t`.
+* {forward}`TauCeti.OnlineConvexOptimization.existsUnique_isMirrorDescent`: for a lower
+  semicontinuous mirror map that is strongly convex with positive modulus on a complete set, the
+  iterates of mirror descent from a given start in the set exist and are unique.
+* {forward}`TauCeti.OnlineConvexOptimization.sum_apply_sub_le_of_isMirrorDescent`: the regret bound
+  on the linear losses.
+* {forward}`TauCeti.OnlineConvexOptimization.regret_le_of_isMirrorDescent`: the regret bound on
+  convex losses with subgradients $`g(t)`.
 
 ## References
 
-* F. Orabona, *A modern introduction to online learning*, arXiv:1912.13213, Lemma 6.10 and
-  Theorem 6.11, with constant step `η`.
-* S. Bubeck, *Convex optimization: algorithms and complexity*, Foundations and Trends in Machine
+* F. Orabona, _A modern introduction to online learning_, arXiv:1912.13213, Lemma 6.10 and
+  Theorem 6.11, with constant step $`\eta`.
+* S. Bubeck, _Convex optimization: algorithms and complexity_, Foundations and Trends in Machine
   Learning 8 (2015), Theorem 4.2.
-* E. Hazan, *Introduction to online convex optimization*, 2nd ed., MIT Press, 2022, Theorem 5.6.
+* E. Hazan, _Introduction to online convex optimization_, 2nd ed., MIT Press, 2022, Theorem 5.6.
 -/
 
 public section
@@ -80,9 +85,10 @@ namespace TauCeti.OnlineConvexOptimization
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
   {K : Set F} {ψ : F → ℝ} {μ η : ℝ} {g : ℕ → StrongDual ℝ F} {x : ℕ → F}
 
-/-- The sequence `x` consists of iterates of mirror descent on `K` with the mirror map `ψ`, the
-step `η` and the linear losses `g`: for every `t`, `x t` lies in `K` and `x (t + 1)` minimizes
-`y ↦ η * g t y + bregmanDiv ψ y (x t)` over `K`. -/
+/-- The sequence {lean}`x` consists of iterates of mirror descent on {lean}`K` with the mirror map
+{lean}`ψ`, the step {lean}`η` and the linear losses {lean}`g`: for every $`t`, $`x(t)` lies in
+{lean}`K` and $`x(t + 1)` minimizes
+$`y \mapsto \eta \cdot g(t, y) + \operatorname{bregmanDiv}(\psi, y, x(t))` over {lean}`K`. -/
 def IsMirrorDescent (K : Set F) (ψ : F → ℝ) (η : ℝ) (g : ℕ → StrongDual ℝ F) (x : ℕ → F) :
     Prop :=
   ∀ t, x t ∈ K ∧ IsMinOn (fun y ↦ η * g t y + bregmanDiv ψ y (x t)) K (x (t + 1))
@@ -94,11 +100,13 @@ theorem isMirrorDescent_iff :
 
 namespace IsMirrorDescent
 
-/-- Each iterate of mirror descent lies in `K`. -/
+/-- Each iterate of mirror descent lies in {lean}`K`. -/
 theorem mem (hx : IsMirrorDescent K ψ η g x) (t : ℕ) : x t ∈ K :=
   (hx t).1
 
-/-- The iterate `x (t + 1)` minimizes `y ↦ η * g t y + bregmanDiv ψ y (x t)` over `K`. -/
+/-- The iterate {lean}`x (t + 1)` minimizes
+$`y \mapsto \eta \cdot g(t, y) + \operatorname{bregmanDiv}(\psi, y, x(t))` over {lean}`K`.
+-/
 theorem isMinOn (hx : IsMirrorDescent K ψ η g x) (t : ℕ) :
     IsMinOn (fun y ↦ η * g t y + bregmanDiv ψ y (x t)) K (x (t + 1)) :=
   (hx t).2
@@ -113,10 +121,10 @@ private theorem mul_add_bregmanDiv_eq (ψ : F → ℝ) (η : ℝ) (φ : StrongDu
   simp only [bregmanDiv_def, sub_apply, smul_apply, smul_eq_mul, map_sub]
   ring
 
-/-- **Existence and uniqueness of the iterates of mirror descent.** If `K` is complete and the
-mirror map `ψ` is lower semicontinuous and `μ`-strongly convex on `K` with `μ > 0`, then for every
-step `η`, linear losses `g` and start `x₀ ∈ K` there is exactly one sequence of iterates of mirror
-descent starting at `x₀`. -/
+/-- *Existence and uniqueness of the iterates of mirror descent.* If {lean}`K` is complete and the
+mirror map {lean}`ψ` is lower semicontinuous and {lean}`μ`-strongly convex on {lean}`K` with
+$`\mu > 0`, then for every step {lean}`η`, linear losses {lean}`g` and start $`x_0 \in K` there is
+exactly one sequence of iterates of mirror descent starting at {lean}`x₀`. -/
 theorem existsUnique_isMirrorDescent (hψ : StrongConvexOn K μ ψ) (hμ : 0 < μ)
     (hlsc : LowerSemicontinuousOn ψ K) (hK : IsComplete K) (η : ℝ) (g : ℕ → StrongDual ℝ F)
     {x₀ : F} (hx₀ : x₀ ∈ K) : ∃! x, x 0 = x₀ ∧ IsMirrorDescent K ψ η g x := by
@@ -142,8 +150,9 @@ theorem existsUnique_isMirrorDescent (hψ : StrongConvexOn K μ ψ) (hμ : 0 < �
     have := huniq n (y n) (y (n + 1)) ⟨hy.mem (n + 1), hy.isMinOn n⟩
     rw [this, ih]
 
-/-- One round of mirror descent: the Bregman divergence from the comparator `u ∈ K` decreases
-from `x t` to `x (t + 1)` by at least `η * g t (x t - u) - η ^ 2 / (2 * μ) * ‖g t‖ ^ 2`. -/
+/-- One round of mirror descent: the Bregman divergence from the comparator $`u \in K` decreases
+from {lean}`x t` to {lean}`x (t + 1)` by at least
+{lean}`η * g t (x t - u) - η ^ 2 / (2 * μ) * ‖g t‖ ^ 2`. -/
 private theorem mul_apply_sub_le (hψ : StrongConvexOn K μ ψ) (hμ : 0 < μ)
     (hx : IsMirrorDescent K ψ η g x) {t : ℕ} (hdt : DifferentiableAt ℝ ψ (x t))
     (hdt' : DifferentiableAt ℝ ψ (x (t + 1))) {u : F} (hu : u ∈ K) :
@@ -173,11 +182,12 @@ private theorem mul_apply_sub_le (hψ : StrongConvexOn K μ ψ) (hμ : 0 < μ)
     at h0 h3 hq ⊢
   linarith
 
-/-- **The regret bound of mirror descent** on linear losses. If the mirror map `ψ` is
-`μ`-strongly convex on `K` with `μ > 0`, `η > 0`, `x` are the iterates of mirror descent and `ψ`
-is differentiable at `x t` for every `t ≤ T`, then for every `u ∈ K` the regret on the linear
-losses `g t` satisfies
-`∑_{t < T} g t (x t - u) ≤ bregmanDiv ψ u (x 0) / η + η / (2 * μ) * ∑_{t < T} ‖g t‖ ^ 2`. -/
+/-- *The regret bound of mirror descent* on linear losses. If the mirror map {lean}`ψ` is
+{lean}`μ`-strongly convex on {lean}`K` with $`\mu > 0`, $`\eta > 0`, {lean}`x` are the iterates of
+mirror descent and {lean}`ψ` is differentiable at $`x(t)` for every $`t \le T`, then for every
+$`u \in K` the regret on the linear losses $`g(t)` satisfies
+$`\sum_{t < T} g(t, x(t) - u) \le \operatorname{bregmanDiv}(\psi, u, x(0)) / \eta + \eta / (2 \mu) \cdot \sum_{t < T} \|g(t)\|^2`.
+-/
 theorem sum_apply_sub_le_of_isMirrorDescent (hψ : StrongConvexOn K μ ψ) (hμ : 0 < μ)
     (hη : 0 < η) (hx : IsMirrorDescent K ψ η g x) {T : ℕ}
     (hd : ∀ t ≤ T, DifferentiableAt ℝ ψ (x t)) {u : F} (hu : u ∈ K) :
@@ -196,13 +206,14 @@ theorem sum_apply_sub_le_of_isMirrorDescent (hψ : StrongConvexOn K μ ψ) (hμ 
   rw [hrhs, le_div_iff₀ hη]
   linarith
 
-/-- **The regret bound of mirror descent.** If the mirror map `ψ` is `μ`-strongly convex on `K`
-with `μ > 0`, `η > 0`, `x` are the iterates of mirror descent for the linear losses `g`, `ψ` is
-differentiable at `x t` for every `t ≤ T`, and `u ∈ K` is a comparator at which each `g t` with
-`t < T` satisfies the subgradient inequality `f t (x t) + g t (u - x t) ≤ f t u` of the loss `f t`
-at `x t`, then
-`regret f x T u ≤ bregmanDiv ψ u (x 0) / η + η / (2 * μ) * ∑_{t < T} ‖g t‖ ^ 2`. This holds in
-particular when each `g t` is a subgradient of `f t` at `x t` relative to `K`. -/
+/-- *The regret bound of mirror descent.* If the mirror map {lean}`ψ` is {lean}`μ`-strongly convex
+on {lean}`K` with $`\mu > 0`, $`\eta > 0`, {lean}`x` are the iterates of mirror descent for the
+linear losses {lean}`g`, {lean}`ψ` is differentiable at $`x(t)` for every $`t \le T`, and $`u \in K`
+is a comparator at which each $`g(t)` with $`t < T` satisfies the subgradient inequality
+$`f(t, x(t)) + g(t, u - x(t)) \le f(t, u)` of the loss $`f(t)` at $`x(t)`, then
+$`\operatorname{regret}(f, x, T, u) \le \operatorname{bregmanDiv}(\psi, u, x(0)) / \eta + \eta / (2 \mu) \cdot \sum_{t < T} \|g(t)\|^2`.
+This holds in particular when each $`g(t)` is a subgradient of $`f(t)` at $`x(t)` relative to
+{lean}`K`. -/
 theorem regret_le_of_isMirrorDescent (hψ : StrongConvexOn K μ ψ) (hμ : 0 < μ) (hη : 0 < η)
     (hx : IsMirrorDescent K ψ η g x) (f : ℕ → F → ℝ) {T : ℕ}
     (hd : ∀ t ≤ T, DifferentiableAt ℝ ψ (x t)) {u : F} (hu : u ∈ K)

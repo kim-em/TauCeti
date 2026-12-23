@@ -8,27 +8,31 @@ module
 public import TauCeti.Analysis.ODE.RungeKutta.Basic
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 import TauCeti.Analysis.Calculus.ImplicitFunction.FixedPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The smooth branch of Runge–Kutta stages
 
-For a Butcher tableau `T` with `s` stages, a field `f : ℝ → E → E` on a real Banach space `E`,
-a time `t` and a point `y`, the stage equations
-`k i = f (t + c i * h) (y + h • ∑ j, A i j • k j)` have at `h = 0` the unique solution
-`k i = f t y`. If `f` is `C^n` at `(t, y)` (for some `n ≥ 1`, finite or analytic), the implicit
-function theorem continues this solution to a branch `h ↦ k h` of class `C^n` on an interval
-`(-δ, δ)`, and every branch of solutions that is continuous at `0` agrees with it near `0`.
+For a Butcher tableau $`T` with $`s` stages, a field $`f : \mathbb{R} \to E \to E` on a real Banach
+space $`E`, a time $`t` and a point $`y`, the stage equations
+$`k(i) = f(t + c(i) \cdot h, y + h \cdot \sum_j A(i, j) \cdot k(j))` have at $`h = 0` the unique
+solution $`k(i) = f(t, y)`. If $`f` is $`C^n` at $`(t, y)` (for some $`n \ge 1`, finite or
+analytic), the implicit function theorem continues this solution to a branch $`h \mapsto k h` of
+class $`C^n` on an interval $`(-\delta, \delta)`, and every branch of solutions that is continuous
+at $`0` agrees with it near $`0`.
 
-Continuity at `0` cannot be dropped from the uniqueness: for implicit Euler on `f(y) = y²` at
-`y = 1`, the stage equation `k = (1 + h k)²` has a second root of size about `1 / h²`.
+Continuity at $`0` cannot be dropped from the uniqueness: for implicit Euler on $`f(y) = y^2` at
+$`y = 1`, the stage equation $`k = (1 + h k)^2` has a second root of size about $`1 / h^2`.
 
 ## Main results
 
-* `TauCeti.ButcherTableau.exists_stageBranch_of_contDiffAt`: existence of a `C^n` branch of
-  stage vectors on a ball around `h = 0`, and its uniqueness among the branches continuous at
-  `0`, for `f` of class `C^n` at `(t, y)`.
-* `TauCeti.ButcherTableau.exists_stageBranch`: the same for `f` of class `C^r` on `ℝ × E`,
-  `1 ≤ r`.
+* {forward}`TauCeti.ButcherTableau.exists_stageBranch_of_contDiffAt`: existence of a $`C^n` branch
+  of stage vectors on a ball around $`h = 0`, and its uniqueness among the branches continuous at
+  $`0`, for $`f` of class $`C^n` at $`(t, y)`.
+* {forward}`TauCeti.ButcherTableau.exists_stageBranch`: the same for $`f` of class $`C^r` on
+  $`\mathbb{R} \times E`, $`1 \le r`.
 
 ## References
 
@@ -48,7 +52,8 @@ namespace ButcherTableau
 variable {s : ℕ} (T : ButcherTableau s)
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E → E} {t : ℝ} {y : E}
 
-/-- The stage map `(h, K) ↦ Φ(h, K)` is `C^n` at `(0, K)` when `f` is `C^n` at `(t, y)`. -/
+/-- The stage map $`(h, K) \mapsto \Phi(h, K)` is $`C^n` at $`(0, K)` when {lean}`f` is $`C^n` at
+$`(t, y)`. -/
 private theorem contDiffAt_stageMap {n : WithTop ℕ∞} (hf : ContDiffAt ℝ n (uncurry f) (t, y))
     (K : Fin s → E) :
     ContDiffAt ℝ n (fun p : ℝ × (Fin s → E) => T.stageMap f t y p.1 p.2) (0, K) := by
@@ -63,10 +68,10 @@ private theorem contDiffAt_stageMap {n : WithTop ℕ∞} (hf : ContDiffAt ℝ n 
   -- `uncurry f ∘ g` unfolds to the stage component `p ↦ f (g p).1 (g p).2`.
   exact hf'.comp (0, K) hg.contDiffAt
 
-/-- **The stage branch.** Let `E` be complete and let `f` be `C^n` at `(t, y)` for some
-`n ≠ 0, ∞` (finite order, or analytic). Then there are `δ > 0` and a map `k`, of class `C^n` on
-`(-δ, δ)`, whose values solve the stage equations there; every branch `k'` of solutions near `0`
-that is continuous at `0` agrees with `k` near `0`. -/
+/-- *The stage branch.* Let {lean}`E` be complete and let {lean}`f` be $`C^n` at $`(t, y)` for some
+$`n \ne 0, \infty` (finite order, or analytic). Then there are $`\delta > 0` and a map $`k`, of
+class $`C^n` on $`(-\delta, \delta)`, whose values solve the stage equations there; every branch
+$`k'` of solutions near $`0` that is continuous at $`0` agrees with $`k` near $`0`. -/
 theorem exists_stageBranch_of_contDiffAt [CompleteSpace E] {n : WithTop ℕ∞} (hn : n ≠ 0)
     (hn' : n ≠ ∞) (hf : ContDiffAt ℝ n (uncurry f) (t, y)) :
     ∃ δ > 0, ∃ k : ℝ → Fin s → E, ContDiffOn ℝ n k (Metric.ball 0 δ) ∧
@@ -105,9 +110,10 @@ theorem exists_stageBranch_of_contDiffAt [CompleteSpace E] {n : WithTop ℕ∞} 
   filter_upwards [htend.eventually hψeq, hst] with h h1 h2
   exact (h1.1 (isStage_iff_isFixedPt.1 h2)).symm
 
-/-- **The stage branch** for a field `f` of class `C^r` on `ℝ × E`, `1 ≤ r`: for every `t` and
-`y` there are `δ > 0` and a `C^r` branch of stage vectors on `(-δ, δ)`, and every branch of
-solutions near `0` that is continuous at `0` agrees with it near `0`. -/
+/-- *The stage branch* for a field {lean}`f` of class $`C^r` on $`\mathbb{R} \times E`, $`1 \le r`:
+for every {lean}`t` and {lean}`y` there are $`\delta > 0` and a $`C^r` branch of stage vectors on
+$`(-\delta, \delta)`, and every branch of solutions near $`0` that is continuous at $`0` agrees with
+it near $`0`. -/
 theorem exists_stageBranch [CompleteSpace E] {r : ℕ} (hr : 1 ≤ r)
     (hf : ContDiff ℝ r (uncurry f)) (t : ℝ) (y : E) :
     ∃ δ > 0, ∃ k : ℝ → Fin s → E, ContDiffOn ℝ r k (Metric.ball 0 δ) ∧

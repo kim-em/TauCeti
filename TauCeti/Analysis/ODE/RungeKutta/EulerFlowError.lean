@@ -9,37 +9,41 @@ public import TauCeti.Analysis.ODE.RungeKutta.ExplicitEuler
 public import TauCeti.Dynamics.Flow.Interval
 import TauCeti.Analysis.ODE.Gronwall.IntegralCurve
 import TauCeti.Analysis.ODE.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The explicit Euler method along a flow: the error from regularity of the field
 
-Let `w : ℝ → E → E` be a field that is `K`-Lipschitz in the state for `t ∈ [0, b]`, Lipschitz in
-time with a constant growing linearly in the state,
-`‖w r x - w s x‖ ≤ Λ (1 + ‖x‖) |r - s|` for `r, s ∈ [0, b]`, and bounded at the origin,
-`‖w t 0‖ ≤ B₀` on `[0, b]`, and let `ψ` be a flow of `w` on `[0, b]`. The explicit Euler method
-started at `x` on a mesh of `[0, b]` with steps at most `hmax` errs at time `b` by at most
-`gronwallBound 0 K (M x * hmax / 2) b`, where
-`M x = (Λ + K²) (exp (K b) ‖x‖ + B₀ · gronwallBound 0 K 1 b) + Λ + K B₀`.
+Let $`w : \mathbb{R} \to E \to E` be a field that is $`K`-Lipschitz in the state for
+$`t \in [0, b]`, Lipschitz in time with a constant growing linearly in the state,
+$`\|w r x - w s x\| \le \Lambda (1 + \|x\|) |r - s|` for $`r, s \in [0, b]`, and bounded at the
+origin, $`\|w t 0\| \le B_0` on $`[0, b]`, and let $`\psi` be a flow of $`w` on $`[0, b]`. The
+explicit Euler method started at $`x` on a mesh of $`[0, b]` with steps at most $`\mathit{hmax}`
+errs at time $`b` by at most {name}`gronwallBound` $`(0, K, M(x) \cdot \mathit{hmax} / 2, b)`, where
+$`M(x) = (\Lambda + K^2) (\exp(K b) \|x\| + B_0 \cdot \operatorname{gronwallBound}(0, K, 1, b)) + \Lambda + K B_0`.
 
 The hypotheses are checkable on the field. Grönwall's inequality
-(`IsIntegralCurveOn.norm_le_of_norm_le`) bounds the trajectory by
-`P = exp (K b) ‖x‖ + B₀ · gronwallBound 0 K 1 b`, so the speed is at most `K P + B₀` and
-`r ↦ w r (ψ r x)` is `M x`-Lipschitz on `[0, b]` (`IsIntegralCurveOn.lipschitzOnWith_velocity`);
-then the error bound of the explicit Euler method in terms of that Lipschitz constant,
-`TauCeti.explicitEuler_error_le`, applies.
+({name}`IsIntegralCurveOn.norm_le_of_norm_le`) bounds the trajectory by
+$`P = \exp(K b) \|x\| + B_0 \cdot \operatorname{gronwallBound}(0, K, 1, b)`, so the speed is at most
+$`K P + B_0` and $`r \mapsto w(r, \psi(r, x))` is $`M(x)`-Lipschitz on $`[0, b]`
+({name}`IsIntegralCurveOn.lipschitzOnWith_velocity`); then the error bound of the explicit Euler
+method in terms of that Lipschitz constant, {name}`TauCeti.explicitEuler_error_le`, applies.
 
-The same route bounds the error at every node along any integral curve on `[a, b]`, started from
-any initial value `y₀`, with the initial error propagated by `gronwallBound ‖y a - y₀‖`.
+The same route bounds the error at every node along any integral curve on $`[a, b]`, started from
+any initial value $`y_0`, with the initial error propagated by
+$`\operatorname{gronwallBound}(\|y(a) - y_0\|, \ldots)`.
 
 ## Main results
 
-* `TauCeti.explicitEuler_error_le_of_norm_sub_le`: the nodal Euler error bound along an integral
-  curve on `[a, b]`.
-* `TauCeti.norm_flow_sub_euler_le`: the Euler error bound along the flow.
+* {forward}`TauCeti.explicitEuler_error_le_of_norm_sub_le`: the nodal Euler error bound along an
+  integral curve on $`[a, b]`.
+* {forward}`TauCeti.norm_flow_sub_euler_le`: the Euler error bound along the flow.
 
 ## References
 
-* J. Benton, G. Deligiannidis and A. Doucet, *Error bounds for flow matching methods*,
+* J. Benton, G. Deligiannidis and A. Doucet, _Error bounds for flow matching methods_,
   Transactions on Machine Learning Research, 2024, arXiv:2305.16860.
 -/
 
@@ -52,12 +56,14 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **The explicit Euler error from regularity of the field.** Let `f` be `K`-Lipschitz in space
-on `[a, b]`, Lipschitz in time with linear growth, `‖f r x - f s x‖ ≤ Λ (1 + ‖x‖) |r - s|`, and
-bounded by `B₀` at the origin there. Along an integral curve `y` of `f` on `[a, b]`, the explicit
-Euler method started at `y₀` on a mesh in `[a, b]` with steps in `[0, hmax]` errs at every node
-`t_n` by at most `gronwallBound ‖y a - y₀‖ K (M * hmax / 2) (t_n - a)`, with
-`M = (Λ + K²) (exp (K (b - a)) ‖y a‖ + B₀ · gronwallBound 0 K 1 (b - a)) + Λ + K B₀`. -/
+/-- *The explicit Euler error from regularity of the field.* Let {lean}`f` be {lean}`K`-Lipschitz in
+space on $`[a, b]`, Lipschitz in time with linear growth,
+$`\|f r x - f s x\| \le \Lambda (1 + \|x\|) |r - s|`, and bounded by {lean}`B₀` at the origin there.
+Along an integral curve {lean}`y` of {lean}`f` on $`[a, b]`, the explicit Euler method started at
+{lean}`y₀` on a mesh in $`[a, b]` with steps in {lean}`[0, hmax]` errs at every node $`t_n` by at
+most $`\operatorname{gronwallBound}(\|y(a) - y_0\|, K, M \cdot \mathit{hmax} / 2, t_n - a)`, with
+$`M = (\Lambda + K^2) (\exp(K (b - a)) \|y(a)\| + B_0 \cdot \operatorname{gronwallBound}(0, K, 1, b - a)) + \Lambda + K B_0`.
+-/
 theorem explicitEuler_error_le_of_norm_sub_le {f : ℝ → E → E} {y : ℝ → E} {a b : ℝ}
     {K Λ : ℝ≥0} {B₀ : ℝ} (hy : IsIntegralCurveOn y f (Icc a b))
     (hK : ∀ t ∈ Icc a b, LipschitzWith K (f t))
@@ -105,12 +111,14 @@ theorem explicitEuler_error_le_of_norm_sub_le {f : ℝ → E → E} {y : ℝ →
   have h := explicitEuler_error_le hy hM hK y₀ hh hb hn
   rwa [hMeq] at h
 
-/-- **The Euler error from regularity of the field.** Along a flow `ψ` on `[0, b]` of a field `w`
-that is `K`-Lipschitz in space for `t ∈ [0, b]`, Lipschitz in time with linear growth,
-`‖w r x - w s x‖ ≤ Λ (1 + ‖x‖) |r - s|`, and bounded by `B₀` at the origin, the explicit Euler
-method started at `x` on a mesh of `[0, b]` with steps in `[0, hmax]` errs at time `b` by at most
-`gronwallBound 0 K (M x * hmax / 2) b`, with
-`M x = (Λ + K²) (exp (K b) ‖x‖ + B₀ · gronwallBound 0 K 1 b) + Λ + K B₀`. -/
+/-- *The Euler error from regularity of the field.* Along a flow {lean}`ψ` on $`[0, b]` of a field
+{lean}`w` that is {lean}`K`-Lipschitz in space for $`t \in [0, b]`, Lipschitz in time with linear
+growth, $`\|w r x - w s x\| \le \Lambda (1 + \|x\|) |r - s|`, and bounded by {lean}`B₀` at the
+origin, the explicit Euler method started at {lean}`x` on a mesh of $`[0, b]` with steps in
+{lean}`[0, hmax]` errs at time {lean}`b` by at most {name}`gronwallBound`
+$`(0, K, M(x) \cdot \mathit{hmax} / 2, b)`, with
+$`M(x) = (\Lambda + K^2) (\exp(K b) \|x\| + B_0 \cdot \operatorname{gronwallBound}(0, K, 1, b)) + \Lambda + K B_0`.
+-/
 theorem norm_flow_sub_euler_le {w ψ : ℝ → E → E} {K Λ : ℝ≥0} {b B₀ hmax : ℝ}
     (hK : ∀ t ∈ Icc 0 b, LipschitzWith K (w t))
     (hΛ : ∀ r ∈ Icc 0 b, ∀ s ∈ Icc 0 b, ∀ x, ‖w r x - w s x‖ ≤ Λ * (1 + ‖x‖) * |r - s|)

@@ -11,44 +11,49 @@ public import TauCeti.Analysis.Optimization.NonlinearProgramming.Lagrangian
 import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import TauCeti.Analysis.Calculus.LocalExtr.SecondOrderNecessary
 import TauCeti.Analysis.Optimization.NonlinearProgramming.MangasarianFromovitz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second-order necessary condition of nonlinear programming
 
-For a nonlinear program with objective `f`, finitely many inequality constraints `g i ≤ 0` and
-equality constraints `h j = 0` in a real Banach space, this file proves the second-order
-necessary condition under the linear independence constraint qualification. Let `x` be a local
-minimizer of `f` on the feasible set at which LICQ holds, with every inactive constraint
-continuous at `x`, and let `(μ, ν)` be a Karush–Kuhn–Tucker multiplier at `x` (under LICQ there
-is exactly one, `IsLocalMinOn.existsUnique_isKKTMultiplier_of_licq`). If `f`, the constraints
-`g i` with `μ i ≠ 0` and the `h j` are `C²` at `x`, then the Hessian of the Lagrangian,
-`lagrangianHessian f g h x μ ν`, is nonnegative on the critical cone `criticalCone f g h x`.
+For a nonlinear program with objective $`f`, finitely many inequality constraints $`g i \le 0` and
+equality constraints $`h j = 0` in a real Banach space, this file proves the second-order necessary
+condition under the linear independence constraint qualification. Let $`x` be a local minimizer of
+$`f` on the feasible set at which LICQ holds, with every inactive constraint continuous at $`x`, and
+let $`(\mu, \nu)` be a Karush–Kuhn–Tucker multiplier at $`x` (under LICQ there is exactly one,
+{name (scope := "TauCeti.Analysis.Optimization.NonlinearProgramming.Gauvin")}`IsLocalMinOn.existsUnique_isKKTMultiplier_of_licq`).
+If $`f`, the constraints $`g i` with $`\mu i \ne 0` and the $`h j` are $`C^2` at $`x`, then the
+Hessian of the Lagrangian, $`\operatorname{lagrangianHessian}(f, g, h, x, \mu, \nu)`, is nonnegative
+on the critical cone $`\operatorname{criticalCone}(f, g, h, x)`.
 
 The critical cone may be larger than the subspace on which every active constraint is held at
-equality to first order: an active constraint with multiplier `0` is held only to the
-first-order inequality (`TauCeti.NonlinearProgramming.IsKKTMultiplier.mem_criticalCone_iff`).
+equality to first order: an active constraint with multiplier $`0` is held only to the
+first-order inequality ({name}`TauCeti.NonlinearProgramming.IsKKTMultiplier.mem_criticalCone_iff`).
 The condition on the critical cone is accordingly stronger than the one on that subspace.
 
-The proof goes through the set `T` of feasible points at which every constraint `g i` with
-`μ i ≠ 0` vanishes. It is the feasible set of the program whose inequality constraints are the
-`g i` with `μ i = 0` and whose equality constraints are the `g i` with `μ i ≠ 0` and the `h j`.
-That program satisfies LICQ at `x` too (`TauCeti.NonlinearProgramming.LICQ.subtype_sumElim`),
-since its constraint family is a reindexing of the original one; so by
-`TauCeti.NonlinearProgramming.posTangentConeAt_feasibleSet_eq_linearizedCone` every critical
-direction is tangent to `T` at `x`. On `T` the Lagrangian equals `f`, so it has a
-local minimum on `T` at `x`, and it is stationary at `x`. The second-order necessary condition on
-a set, `IsLocalMinOn.fderiv_fderiv_self_nonneg_of_mem_posTangentConeAt`, concludes.
+The proof goes through the set $`T` of feasible points at which every constraint $`g i` with
+$`\mu i \ne 0` vanishes. It is the feasible set of the program whose inequality constraints are the
+$`g i` with $`\mu i = 0` and whose equality constraints are the $`g i` with $`\mu i \ne 0` and the
+$`h j`. That program satisfies LICQ at $`x` too
+({name}`TauCeti.NonlinearProgramming.LICQ.subtype_sumElim`), since its constraint family is a
+reindexing of the original one; so by
+{name}`TauCeti.NonlinearProgramming.posTangentConeAt_feasibleSet_eq_linearizedCone` every critical
+direction is tangent to $`T` at $`x`. On $`T` the Lagrangian equals $`f`, so it has a local minimum
+on $`T` at $`x`, and it is stationary at $`x`. The second-order necessary condition on a set,
+{name}`IsLocalMinOn.fderiv_fderiv_self_nonneg_of_mem_posTangentConeAt`, concludes.
 
 ## Main statements
 
-* `IsLocalMinOn.lagrangianHessian_nonneg_of_licq`: the second-order necessary condition under
-  LICQ.
+* {forward}`IsLocalMinOn.lagrangianHessian_nonneg_of_licq`: the second-order necessary condition
+  under LICQ.
 
 ## References
 
-* F. Pacaud, *Sensitivity analysis for parametric nonlinear programming: a tutorial*,
+* F. Pacaud, _Sensitivity analysis for parametric nonlinear programming: a tutorial_,
   arXiv:2504.15851, Theorem 2.4, p. 5.
-* A. Nemirovski, *Optimization II: Numerical Methods for Nonlinear Continuous Optimization*,
+* A. Nemirovski, _Optimization II: Numerical Methods for Nonlinear Continuous Optimization_,
   lecture notes, Technion, 1999, Theorem 8.2.7, p. 167 (on the subspace where every active
   constraint is held at equality).
 -/
@@ -64,9 +69,9 @@ variable {E ι κ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteS
   {μ : ι → ℝ} {ν : κ → ℝ}
 
 /-- Under LICQ, a critical direction is tangent to the set of feasible points at which every
-constraint `g i` with a nonzero multiplier vanishes, the feasible set of the program with
-inequality constraints `g i` for `μ i = 0` and equality constraints `g i` for `μ i ≠ 0` and
-`h j`. -/
+constraint $`g i` with a nonzero multiplier vanishes, the feasible set of the program with
+inequality constraints $`g i` for $`\mu i = 0` and equality constraints $`g i` for $`\mu i \ne 0`
+and $`h j`. -/
 private theorem IsKKTMultiplier.mem_posTangentConeAt_of_mem_criticalCone
     (hkkt : IsKKTMultiplier f g h x μ ν) (hx : x ∈ feasibleSet g h)
     (hgc : ∀ i, g i x ≠ 0 → ContinuousAt (g i) x)
@@ -91,12 +96,12 @@ private theorem IsKKTMultiplier.mem_posTangentConeAt_of_mem_criticalCone
   exact mem_linearizedCone.2 ⟨fun i hi ↦ hdg i hi,
     Sum.forall.2 ⟨fun i ↦ hdμ i ((hkkt.nonneg i).lt_of_ne' i.property), hdh⟩⟩
 
-/-- **The second-order necessary condition.** Let `x` be a local minimizer of `f` on the feasible
-set at which the linear independence constraint qualification holds, with every inactive
-inequality constraint continuous at `x`, and let `(μ, ν)` be a Karush–Kuhn–Tucker multiplier at
-`x`. If `f`, the inequality constraints with a nonzero multiplier (which are active) and the
-equality constraints are `C²` at `x`, then the Hessian of the Lagrangian is nonnegative on every
-direction of the critical cone. -/
+/-- *The second-order necessary condition.* Let {lean}`x` be a local minimizer of {lean}`f` on the
+feasible set at which the linear independence constraint qualification holds, with every inactive
+inequality constraint continuous at {lean}`x`, and let $`(\mu, \nu)` be a Karush–Kuhn–Tucker
+multiplier at {lean}`x`. If {lean}`f`, the inequality constraints with a nonzero multiplier (which
+are active) and the equality constraints are $`C^2` at {lean}`x`, then the Hessian of the Lagrangian
+is nonnegative on every direction of the critical cone. -/
 theorem _root_.IsLocalMinOn.lagrangianHessian_nonneg_of_licq
     (hmin : IsLocalMinOn f (feasibleSet g h) x) (hx : x ∈ feasibleSet g h)
     (hkkt : IsKKTMultiplier f g h x μ ν) (hf : ContDiffAt ℝ 2 f x)

@@ -11,70 +11,81 @@ public import TauCeti.Analysis.Sobolev.GraphStep.Multiplication
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Analysis.Normed.Operator.Compact.Estimate
 import TauCeti.Analysis.SpecialFunctions.SmoothTransition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The semi-Fredholm estimate for the trajectory operator over a compactly embedded domain
 
-Let `ι : D →L[ℝ] H` embed a Banach space `D` into a Hilbert space `H`, and let
-`A : ℝ → (D →L[ℝ] H)` be an essentially bounded family of operators, given as a class `AL` in
-`L∞(ℝ, D →L[ℝ] H)`. The operator `D_A u = (ι ∘ u)' + A(s) u(s)` from `L²(ℝ, D) ∩ W^{1,2}(ℝ, H)`
-to `L²(ℝ, H)` is `TauCeti.WeakDerivStep.familyDomainTrajectoryOperator ι AL`. A typical case is
-the linearized Floer operator on a strip or a cylinder in a unitary trivialization, where
-`A(s) = J₀ ∂ₜ + S(s, t)` acts on loops or paths in `t`, with `D = H¹` and `H = L²`.
+Let $`\iota`, a continuous $`\mathbb{R}`-linear map from $`D` to $`H`, embed a Banach space $`D`
+into a Hilbert space $`H`, and let $`A`, a family indexed by $`s \in \mathbb{R}` of continuous
+$`\mathbb{R}`-linear maps from $`D` to $`H`, be an essentially bounded family of operators, given as
+a class $`AL` in $`L^\infty(\mathbb{R}, D \to_{L[\mathbb{R}]} H)`. The operator
+$`D_A u = (\iota \circ u)' + A(s) u(s)` from $`L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)` to
+$`L^2(\mathbb{R}, H)` is {name}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator` applied to
+$`\iota` and $`AL`. A typical case is the linearized Floer operator on a strip
+or a cylinder in a unitary trivialization, where
+$`A(s) = J_0 \partial_t + S(s, t)` acts on loops or paths in $`t`, with $`D = H^1` and $`H = L^2`.
 
-Suppose that `A(s)` converges to invertible `ι`-symmetric operators `B₋` and `B₊`
-(`⟪B x, ι y⟫ = ⟪ι x, B y⟫`) as `s → -∞` and `s → ∞`, and that on every bounded interval `A(s)`
-differs from `B₊` by an operator of lower order, bounded through `ι`: for every `T` there is `c`
-with `‖(A(s) - B₊) x‖ ≤ c ‖ι x‖` for almost every `s ∈ (-T, T)`. For `A(s) = J₀ ∂ₜ + S(s, t)` and
-`B₊ = J₀ ∂ₜ + S₊(t)` this is the bound of the multiplication operator `S(s, ·) - S₊` on `L²`. Then
-the semi-Fredholm estimate
+Suppose that $`A(s)` converges to invertible $`\iota`-symmetric operators $`B_-` and $`B_+`
+($`\langle B x, \iota y \rangle = \langle \iota x, B y \rangle`) as $`s \to -\infty` and
+$`s \to \infty`, and that on every bounded interval $`A(s)` differs from $`B_+` by an operator of
+lower order, bounded through $`\iota`: for every $`T` there is $`c` with
+$`\|(A(s) - B_+) x\| \le c \|\iota x\|` for almost every $`s \in (-T, T)`. For
+$`A(s) = J_0 \partial_t + S(s, t)` and $`B_+ = J_0 \partial_t + S_+(t)` this is the bound of the
+multiplication operator $`S(s, \cdot) - S_+` on $`L^2`. Then the semi-Fredholm estimate
 
-`‖u‖ ≤ C (‖D_A u‖ + ‖ι ∘ u‖_{L²((-T, T), H)})`
+$`\|u\| \le C (\|D_A u\| + \|\iota \circ u\|_{L^2((-T, T), H)})`
 
-holds on the whole graph space, for some `C` and `T`
-(`exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_norm_restrictBaseL`).
-When `ι` is a compact operator, restricting `ι ∘ u` to `(-T, T)` is compact on the graph space by
-the Aubin–Lions lemma `TauCeti.WeakDerivStep.isCompactOperator_restrictBaseL_compLpL`, so Peetre's
-lemma gives that `D_A` has finite-dimensional kernel
-(`TauCeti.WeakDerivStep.finiteDimensional_ker_familyDomainTrajectoryOperator`) and closed range
-(`TauCeti.WeakDerivStep.isClosed_range_familyDomainTrajectoryOperator`). These are the first two
-of the three properties making `D_A` Fredholm; the third, a finite-dimensional cokernel, comes
-from a parametrix in `TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.Fredholm`
-(`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`). Under the stronger
-hypotheses of a global bound `‖(A(s) - B₊) x‖ ≤ c ‖ι x‖` for almost every `s` and `ι`-symmetry of
-`A(s)` for almost every `s`, the cokernel is identified with the kernel of the formal adjoint in
-`TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.Cokernel`.
+holds on the whole graph space, for some $`C` and $`T`
+({forward (full := TauCeti.WeakDerivStep.exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_norm_restrictBaseL)}`exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_norm_restrictBaseL`).
+When $`\iota` is a compact operator, restricting $`\iota \circ u` to $`(-T, T)` is compact on the
+graph space by the Aubin–Lions lemma
+{name}`TauCeti.WeakDerivStep.isCompactOperator_restrictBaseL_compLpL`, so Peetre's lemma gives that
+$`D_A` has finite-dimensional kernel
+({forward}`TauCeti.WeakDerivStep.finiteDimensional_ker_familyDomainTrajectoryOperator`) and closed
+range ({forward}`TauCeti.WeakDerivStep.isClosed_range_familyDomainTrajectoryOperator`). These are
+the first two of the three properties making $`D_A` Fredholm; the third, a finite-dimensional
+cokernel, comes from a parametrix in
+{module -checked}`TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.Fredholm`
+({name (scope := "TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.Fredholm")}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`).
+Under the stronger hypotheses of a global bound $`\|(A(s) - B_+) x\| \le c \|\iota x\|` for almost
+every $`s` and $`\iota`-symmetry of $`A(s)` for almost every $`s`, the cokernel is identified with
+the kernel of the formal adjoint in
+{module -checked}`TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.Cokernel`.
 
-The estimate is spliced from three pieces by smooth cutoffs `χ₋`, `χ₀ = 1 - χ₋ - χ₊` and `χ₊`
-supported in `(-∞, -a]`, `[-a - 1, a + 1]` and `[a, ∞)`
-(`TauCeti.exists_cutoffs_add_add_eq_one`). Multiplying a path by a cutoff `χ`
-(`TauCeti.WeakDerivStep.smulLeftCLM`) changes `D_A` by the commutator term `χ' (ι ∘ u)`
-(`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator_smulLeftCLM_ae`), which lives on the window
-where `χ'` is supported. On the two ends, `A(s)` is close to `B±`, and the estimate without error
-term holds for paths supported there
-(`exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_of_tendsto_atTop` and its `atBot`
-version). In the middle, `D_A` differs from the invertible autonomous operator of
-`B₊` by `A(s) - B₊`, whose action on a path supported in the window is bounded by `c` times the
-`L²` norm of `ι ∘ u` there.
+The estimate is spliced from three pieces by smooth cutoffs $`\chi_-`,
+$`\chi_0 = 1 - \chi_- - \chi_+` and $`\chi_+` supported in $`(-\infty, -a]`, $`[-a - 1, a + 1]` and
+$`[a, \infty)` ({name}`TauCeti.exists_cutoffs_add_add_eq_one`). Multiplying a path by a cutoff
+$`\chi` ({name}`TauCeti.WeakDerivStep.smulLeftCLM`) changes $`D_A` by the commutator term
+$`\chi' (\iota \circ u)`
+({forward}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator_smulLeftCLM_ae`), which lives on the
+window where $`\chi'` is supported. On the two ends, $`A(s)` is close to $`B\pm`, and the estimate
+without error term holds for paths supported there
+({name (full := TauCeti.WeakDerivStep.exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_of_tendsto_atTop)}`exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_of_tendsto_atTop`
+and its {name}`Filter.atBot` version). In the middle, $`D_A` differs from the invertible autonomous
+operator of $`B_+` by $`A(s) - B_+`, whose action on a path supported in the window is bounded by
+$`c` times the $`L^2` norm of $`\iota \circ u` there.
 
 ## Main results
 
-* `TauCeti.WeakDerivStep.familyDomainTrajectoryOperator_smulLeftCLM_ae`: the commutator
-  `D_A (χ u) = χ D_A u + χ' (ι ∘ u)` of `D_A` with a smooth cutoff `χ`.
-* `exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_norm_restrictBaseL`: the
-  semi-Fredholm estimate with the window error term.
-* `TauCeti.WeakDerivStep.finiteDimensional_ker_familyDomainTrajectoryOperator`: for compact `ι`,
-  the kernel of `D_A` is finite dimensional.
-* `TauCeti.WeakDerivStep.isClosed_range_familyDomainTrajectoryOperator`: for compact `ι`, the range
-  of `D_A` is closed.
+* {forward}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator_smulLeftCLM_ae`: the commutator
+  $`D_A(\chi u) = \chi D_A u + \chi' (\iota \circ u)` of $`D_A` with a smooth cutoff $`\chi`.
+* {forward (full := TauCeti.WeakDerivStep.exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_norm_restrictBaseL)}`exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_norm_restrictBaseL`:
+  the semi-Fredholm estimate with the window error term.
+* {forward}`TauCeti.WeakDerivStep.finiteDimensional_ker_familyDomainTrajectoryOperator`: for compact
+  $`\iota`, the kernel of $`D_A` is finite dimensional.
+* {forward}`TauCeti.WeakDerivStep.isClosed_range_familyDomainTrajectoryOperator`: for compact
+  $`\iota`, the range of $`D_A` is closed.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1–33, §3 (the estimate `‖u‖ ≤ C (‖D_A u‖ + ‖u‖_{L²((-T, T), H)})` for a family
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc. *27*
+  (1995), 1–33, §3 (the estimate $`\|u\| \le C (\|D_A u\| + \|u\|_{L^2((-T, T), H)})` for a family
   of self-adjoint operators over a compactly embedded domain).
-* D. Salamon, *Lectures on Floer homology*, IAS/Park City Math. Ser. **7** (1999), Lecture 2
-  (the operators `∂ₛ + J₀ ∂ₜ + S(s, t)` and their Fredholm theory).
+* D. Salamon, _Lectures on Floer homology_, IAS/Park City Math. Ser. *7* (1999), Lecture 2
+  (the operators $`\partial_s + J_0 \partial_t + S(s, t)` and their Fredholm theory).
 -/
 
 public section
@@ -94,8 +105,9 @@ variable {D H : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddComm
   [NormedSpace ℝ H] [CompleteSpace H] {mu : Measure ℝ} [IsFiniteMeasureOnCompacts mu]
   {Omega : Opens ℝ} {p : ℝ≥0∞} [Fact (1 ≤ p)] {χ : ℝ → ℝ}
 
-/-- **The commutator of the trajectory operator with a cutoff.** For `χ` smooth on `Ω` with `χ` and
-`χ'` bounded there, `D_A (χ u) = χ D_A u + χ' (ι ∘ u)` almost everywhere. -/
+/-- *The commutator of the trajectory operator with a cutoff.* For {lean}`χ` smooth on $`\Omega`
+with {lean}`χ` and $`\chi'` bounded there, $`D_A(\chi u) = \chi D_A u + \chi' (\iota \circ u)`
+almost everywhere. -/
 theorem familyDomainTrajectoryOperator_smulLeftCLM_ae (ι : D →L[ℝ] H)
     (A : Lp (D →L[ℝ] H) ∞ (mu.restrict Omega)) (hχ : ContDiffOn ℝ ∞ χ Omega)
     (h₀ : ∃ C, ∀ s ∈ Omega, ‖χ s‖ ≤ C) (h₁ : ∃ C, ∀ s ∈ Omega, ‖fderiv ℝ χ s‖ ≤ C)
@@ -120,14 +132,15 @@ local notation "μ₀" => (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))
 variable {D H : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [CompleteSpace D]
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] {ι : D →L[ℝ] H}
 
-/-- Almost everywhere for `μ₀` is almost everywhere on the line. -/
+/-- Almost everywhere for $`\mu_0` is almost everywhere on the line. -/
 private theorem ae_top_iff {P : ℝ → Prop} : (∀ᵐ s ∂μ₀, P s) ↔ ∀ᵐ s ∂volume, P s := by simp
 
 /-! ### Multiplication by a cutoff -/
 
 omit [CompleteSpace D] in
-/-- **The error of a cutoff.** If `|χ| ≤ C₀`, `|χ'| ≤ C₁` and `χ'` vanishes off the window
-`(-b, b)`, then `‖D_A (χ u)‖ ≤ C₀ ‖D_A u‖ + C₁ ‖ι ∘ u‖_{L²((-b, b), H)}`. -/
+/-- *The error of a cutoff.* If $`|\chi| \le C_0`, $`|\chi'| \le C_1` and $`\chi'` vanishes off the
+window $`(-b, b)`, then
+$`\|D_A (\chi u)\| \le C_0 \|D_A u\| + C_1 \|\iota \circ u\|_{L^2((-b, b), H)}`. -/
 theorem norm_familyDomainTrajectoryOperator_smulLeftCLM_le {χ : ℝ → ℝ}
     (hχ : ContDiffOn ℝ ∞ χ ((⊤ : Opens ℝ) : Set ℝ)) (h₀ : ∃ C, ∀ s ∈ (⊤ : Opens ℝ), ‖χ s‖ ≤ C)
     (h₁ : ∃ C, ∀ s ∈ (⊤ : Opens ℝ), ‖fderiv ℝ χ s‖ ≤ C) {C₀ C₁ b : ℝ} (hχ₀ : ∀ s, |χ s| ≤ C₀)
@@ -163,10 +176,11 @@ theorem norm_familyDomainTrajectoryOperator_smulLeftCLM_le {χ : ℝ → ℝ}
     · filter_upwards [hfm] with s hs hsW
       rw [hs, hχ' s hsW, zero_smul]
 
-/-- **A window estimate in the form of Peetre's lemma.** For compact `ι`, an estimate
-`‖u‖ ≤ C (‖P u‖ + ‖ι ∘ u‖_{L²((-T, T), H)})` on `L²(ℝ, D) ∩ W^{1,2}(ℝ, H)` gives a compact operator
-`K` on the graph space with `‖u‖ ≤ C ‖P u‖ + ‖K u‖`: the restriction of `ι ∘ u` to the window is
-compact (`TauCeti.WeakDerivStep.isCompactOperator_restrictBaseL_compLpL`). -/
+/-- *A window estimate in the form of Peetre's lemma.* For compact {lean}`ι`, an estimate
+$`\|u\| \le C (\|P u\| + \|\iota \circ u\|_{L^2((-T, T), H)})` on
+$`L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)` gives a compact operator $`K` on the graph space
+with $`\|u\| \le C \|P u\| + \|K u\|`: the restriction of $`\iota \circ u` to the window is compact
+({name}`TauCeti.WeakDerivStep.isCompactOperator_restrictBaseL_compLpL`). -/
 theorem exists_isCompactOperator_and_norm_le_of_forall_norm_le (hι : IsCompactOperator ι)
     {G : Type*} [Norm G] {P : WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ₀) → G} {C T : ℝ}
     (hC : ∀ u, ‖u‖ ≤ C * (‖P u‖ +
@@ -184,10 +198,10 @@ theorem exists_isCompactOperator_and_norm_le_of_forall_norm_le (hι : IsCompactO
 
 variable {B Bbot Btop : D →L[ℝ] H} {A : ℝ → D →L[ℝ] H} {AL : Lp (D →L[ℝ] H) ∞ μ₀} {c : ℝ}
 
-/-- **The estimate on a window.** Let `A(s)` differ from an invertible `ι`-symmetric `B` by at most
-`c ‖ι x‖` on the window `(-b, b)`, with `c ≥ 0`. A path `w = φ u`, for a weight `|φ| ≤ 1` vanishing
-off the window, satisfies `‖w‖ ≤ M (‖D_A w‖ + c ‖ι ∘ u‖_{L²((-b, b), H)})` with
-`M = max ‖B⁻¹‖ 1`. -/
+/-- *The estimate on a window.* Let $`A(s)` differ from an invertible {lean}`ι`-symmetric {lean}`B`
+by at most $`c \|\iota x\|` on the window $`(-b, b)`, with $`c \ge 0`. A path $`w = \varphi u`, for
+a weight $`|\varphi| \le 1` vanishing off the window, satisfies
+$`\|w\| \le M (\|D_A w\| + c \|\iota \circ u\|_{L^2((-b, b), H)})` with $`M = \max \|B^{-1}\| 1`. -/
 private theorem norm_le_of_ae_prev_eq_smul (hSymm : ∀ x y : D, ⟪B x, ι y⟫_ℝ = ⟪ι x, B y⟫_ℝ)
     (hB : B.IsInvertible) (hAL : AL =ᵐ[μ₀] A) (hc₀ : 0 ≤ c) {b : ℝ}
     (hc : ∀ᵐ s ∂volume, s ∈ Ioo (-b) b → ∀ x, ‖(A s - B) x‖ ≤ c * ‖ι x‖) {φ : ℝ → ℝ}
@@ -218,8 +232,9 @@ private theorem norm_le_of_ae_prev_eq_smul (hSymm : ∀ x y : D, ⟪B x, ι y⟫
   linarith
 
 omit [CompleteSpace D] in
-/-- **An end piece.** If `‖w‖ ≤ C ‖D_A w‖` for every path `w` vanishing on `S`, then a path
-`w = φ u` with `φ = 0` on `S` and `‖D_A w‖ ≤ X` satisfies `‖w‖ ≤ max C 0 * X`. -/
+/-- *An end piece.* If $`\|w\| \le C \|D_A w\|` for every path {lean}`w` vanishing on {lean}`S`,
+then a path $`w = \varphi u` with $`\varphi = 0` on {lean}`S` and $`\|D_A w\| \le X` satisfies
+{lean}`‖w‖ ≤ max C 0 * X`. -/
 private theorem norm_le_max_mul_of_ae_prev_eq_smul {S : Set ℝ} {C X : ℝ}
     (hC : ∀ w : WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ₀),
       (∀ᵐ s ∂volume, s ∈ S → prev _ w s = 0) → ‖w‖ ≤ C * ‖familyDomainTrajectoryOperator ι AL w‖)
@@ -232,7 +247,8 @@ private theorem norm_le_max_mul_of_ae_prev_eq_smul {S : Set ℝ} {C X : ℝ}
   rw [hs, hφ s hsS, zero_smul]
 
 omit [CompleteSpace D] in
-/-- The middle piece `u - w₁ - w₂` of the paths `w₁ = φ u` and `w₂ = ψ u` is `(1 - φ - ψ) u`. -/
+/-- The middle piece $`u - w_1 - w_2` of the paths $`w_1 = \varphi u` and $`w_2 = \psi u` is
+$`(1 - \varphi - \psi) u`. -/
 private theorem ae_prev_sub_sub_eq_smul {φ ψ : ℝ → ℝ}
     {u w₁ w₂ : WeakDerivStep volume ⊤ 2 (ι.compLpL 2 μ₀)}
     (h₁ : ∀ᵐ s ∂volume, prev _ w₁ s = φ s • prev _ u s)
@@ -245,11 +261,12 @@ private theorem ae_prev_sub_sub_eq_smul {φ ψ : ℝ → ℝ}
 
 /-! ### The estimate -/
 
-/-- **Splicing the three pieces.** Let `D_A` satisfy `‖w‖ ≤ C₊ ‖D_A w‖` for the paths vanishing on
-`(-∞, T₊)` and `‖w‖ ≤ C₋ ‖D_A w‖` for those vanishing on `(T₋, ∞)`, and let `A(s)` differ from an
-invertible `ι`-symmetric `B` by at most `c ‖ι x‖` on `(-(a + 2), a + 2)`. For `a ≥ max T₊ (-T₋)`,
-cutting a path `u` by the cutoffs `βp`, `βm` and `β₀` of `TauCeti.exists_cutoffs_add_add_eq_one`
-bounds it by `‖D_A u‖` and the `L²` norm `R` of `ι ∘ u` on `(-(a + 2), a + 2)`. -/
+/-- *Splicing the three pieces.* Let $`D_A` satisfy $`\|w\| \le C_+ \|D_A w\|` for the paths
+vanishing on $`(-\infty, T_+)` and $`\|w\| \le C_- \|D_A w\|` for those vanishing on
+$`(T_-, \infty)`, and let $`A(s)` differ from an invertible {lean}`ι`-symmetric {lean}`B` by at most
+$`c \|\iota x\|` on $`(-(a + 2), a + 2)`. For $`a \ge \max T_+ (-T_-)`, cutting a path {lean}`u` by
+the cutoffs {lean}`βp`, {lean}`βm` and {lean}`β₀` of {name}`TauCeti.exists_cutoffs_add_add_eq_one`
+bounds it by $`\|D_A u\|` and the $`L^2` norm $`R` of $`\iota \circ u` on $`(-(a + 2), a + 2)`. -/
 private theorem norm_le_of_end_estimates (hSymm : ∀ x y : D, ⟪B x, ι y⟫_ℝ = ⟪ι x, B y⟫_ℝ)
     (hB : B.IsInvertible) (hAL : AL =ᵐ[μ₀] A) (hc₀ : 0 ≤ c) {Ctop Cbot Ttop Tbot a L : ℝ}
     (hc : ∀ᵐ s ∂volume, s ∈ Ioo (-(a + 2)) (a + 2) → ∀ x, ‖(A s - B) x‖ ≤ c * ‖ι x‖)
@@ -319,14 +336,15 @@ private theorem norm_le_of_end_estimates (hSymm : ∀ x y : D, ⟪B x, ι y⟫_�
   have hM := mul_le_mul_of_nonneg_left hD₀ (zero_le_one.trans (le_max_right ‖B.inverse‖ 1))
   linarith [hwtop, hwbot, hw₀, hM, htri]
 
-/-- **The semi-Fredholm estimate for the trajectory operator over a common domain.** Let `A(s)`
-converge to invertible `ι`-symmetric operators `Bbot` and `Btop` at `-∞` and `∞`, and differ from
-`Btop` on every bounded interval by an operator bounded through `ι`: for every `T` there is `c` with
-`‖(A(s) - Btop) x‖ ≤ c ‖ι x‖` for almost every `s ∈ (-T, T)`. Then there are `C` and `T` with
+/-- *The semi-Fredholm estimate for the trajectory operator over a common domain.* Let $`A(s)`
+converge to invertible {lean}`ι`-symmetric operators {lean}`Bbot` and {lean}`Btop` at $`-\infty` and
+$`\infty`, and differ from {lean}`Btop` on every bounded interval by an operator bounded through
+{lean}`ι`: for every $`T` there is $`c` with $`\|(A(s) - \operatorname{Btop}) x\| \le c \|\iota x\|`
+for almost every $`s \in (-T, T)`. Then there are $`C` and $`T` with
 
-`‖u‖ ≤ C (‖(ι ∘ u)' + A u‖ + ‖ι ∘ u‖_{L²((-T, T), H)})`
+$`\|u\| \le C (\|(\iota \circ u)' + A u\| + \|\iota \circ u\|_{L^2((-T, T), H)})`
 
-for every `u ∈ L²(ℝ, D) ∩ W^{1,2}(ℝ, H)`. -/
+for every $`u \in L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)`. -/
 theorem exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_norm_restrictBaseL
     (hSymmbot : ∀ x y : D, ⟪Bbot x, ι y⟫_ℝ = ⟪ι x, Bbot y⟫_ℝ) (hBbot : Bbot.IsInvertible)
     (hSymmtop : ∀ x y : D, ⟪Btop x, ι y⟫_ℝ = ⟪ι x, Btop y⟫_ℝ) (hBtop : Btop.IsInvertible)
@@ -366,11 +384,11 @@ theorem exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_norm_r
     mul_nonneg (mul_nonneg hM hL₀) hN, mul_nonneg (mul_nonneg hM (le_max_right c 0)) hN,
     mul_nonneg hM hR]
 
-/-- **The kernel of the trajectory operator over a compactly embedded domain is finite
-dimensional.** Under the hypotheses of
-`exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_norm_restrictBaseL`, if moreover
-`ι` is a compact operator, the kernel of `u ↦ (ι ∘ u)' + A u` on `L²(ℝ, D) ∩ W^{1,2}(ℝ, H)` is
-finite dimensional. -/
+/-- *The kernel of the trajectory operator over a compactly embedded domain is finite dimensional.*
+Under the hypotheses of
+{name}`exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_norm_restrictBaseL`, if
+moreover {lean}`ι` is a compact operator, the kernel of $`u \mapsto (\iota \circ u)' + A u` on
+$`L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)` is finite dimensional. -/
 theorem finiteDimensional_ker_familyDomainTrajectoryOperator (hι : IsCompactOperator ι)
     (hSymmbot : ∀ x y : D, ⟪Bbot x, ι y⟫_ℝ = ⟪ι x, Bbot y⟫_ℝ) (hBbot : Bbot.IsInvertible)
     (hSymmtop : ∀ x y : D, ⟪Btop x, ι y⟫_ℝ = ⟪ι x, Btop y⟫_ℝ) (hBtop : Btop.IsInvertible)
@@ -383,11 +401,11 @@ theorem finiteDimensional_ker_familyDomainTrajectoryOperator (hι : IsCompactOpe
   obtain ⟨K, hK, hCK⟩ := exists_isCompactOperator_and_norm_le_of_forall_norm_le hι hC
   exact (familyDomainTrajectoryOperator ι AL).finiteDimensional_ker_of_compact_estimate hK hCK
 
-/-- **The range of the trajectory operator over a compactly embedded domain is closed.** Under the
+/-- *The range of the trajectory operator over a compactly embedded domain is closed.* Under the
 hypotheses of
-`exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_norm_restrictBaseL`, if moreover
-`ι` is a compact operator, the range of `u ↦ (ι ∘ u)' + A u` from `L²(ℝ, D) ∩ W^{1,2}(ℝ, H)` to
-`L²(ℝ, H)` is closed. -/
+{name}`exists_forall_norm_le_mul_norm_familyDomainTrajectoryOperator_add_norm_restrictBaseL`, if
+moreover {lean}`ι` is a compact operator, the range of $`u \mapsto (\iota \circ u)' + A u` from
+$`L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)` to $`L^2(\mathbb{R}, H)` is closed. -/
 theorem isClosed_range_familyDomainTrajectoryOperator (hι : IsCompactOperator ι)
     (hSymmbot : ∀ x y : D, ⟪Bbot x, ι y⟫_ℝ = ⟪ι x, Bbot y⟫_ℝ) (hBbot : Bbot.IsInvertible)
     (hSymmtop : ∀ x y : D, ⟪Btop x, ι y⟫_ℝ = ⟪ι x, Btop y⟫_ℝ) (hBtop : Btop.IsInvertible)

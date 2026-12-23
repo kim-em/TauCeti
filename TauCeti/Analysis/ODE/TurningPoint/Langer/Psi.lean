@@ -9,43 +9,48 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import TauCeti.Analysis.ODE.TurningPoint.Langer.Variable
 import TauCeti.Analysis.ODE.Liouville.Transformation
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The coefficient `ψ` of the Langer transformation
+# The coefficient $`\psi` of the Langer transformation
 
-Let `I` be an open interval, `x₀ ∈ I`, and `f(x) = (x - x₀) p(x)` with `p` positive and `C²` on
-`I`, and let `ζ = langerZeta f x₀` be the Langer variable, so that `ζ (dζ/dx)² = f` on `I`. The
-change of variables `x ↦ ζ`, `W = (dζ/dx)^{1/2} w` carries `w'' = (u² f + g) w` to
-`d²W/dζ² = (u² ζ + ψ) W`, with the coefficient
+Let $`I` be an open interval, $`x_0 \in I`, and $`f(x) = (x - x_0) p(x)` with $`p` positive and
+$`C^2` on $`I`, and let {forward_lean (ns := TauCeti)}`ζ = langerZeta f x₀` be the Langer variable,
+so that $`\zeta (d\zeta/dx)^2 = f` on $`I`. The change of variables $`x \mapsto \zeta`,
+$`W = (d\zeta/dx)^{1/2} w` carries $`w'' = (u^2 f + g) w` to
+$`d^2W/d\zeta^2 = (u^2 \zeta + \psi) W`, with the coefficient
 
-  `ψ = 5 / (16 ζ²) + (4 f f'' - 5 f'²) ζ / (16 f³) + ζ g / f`,
+  $`\psi = 5 / (16 \zeta^2) + (4 f f'' - 5 f'^2) \zeta / (16 f^3) + \zeta g / f`,
 
-regarded here as a function of `x` (`TauCeti.langerPsi`). The first two terms are separately
-singular at the turning point `x₀`, where `ζ` and `f` vanish; the value of `langerPsi` at `x₀` is
-the junk value `0`. The density of the variation of Olver's error-control function is
-`|ψ| |ζ|^{-1/2} dζ/dx` (`TauCeti.langerErrorDensity`).
+regarded here as a function of $`x` ({forward}`TauCeti.langerPsi`). The first two terms are
+separately singular at the turning point $`x_0`, where $`\zeta` and $`f` vanish; the value of
+{forward (full := TauCeti.langerPsi)}`langerPsi` at $`x_0` is the junk value $`0`. The density of
+the variation of Olver's error-control function is $`|\psi| |\zeta|^{-1/2} d\zeta/dx`
+({forward}`TauCeti.langerErrorDensity`).
 
 ## Main results
 
-* `TauCeti.langerPsi_eq`: for `x ∈ I`, `x ≠ x₀`, `ψ(x) = -F^{-3/4} d²(F^{-1/4})/dx² + g/F` with
-  `F = (dζ/dx)²`;
-* `TauCeti.continuousOn_update_langerPsi`: for `g` continuous on `I`, `ψ` extends continuously
-  across `x₀`, the value at `x₀` being that of the second formula;
-* `TauCeti.langerPsi_spec`: both statements together.
+* {forward}`TauCeti.langerPsi_eq`: for $`x \in I`, $`x \ne x_0`,
+  $`\psi(x) = -F^{-3/4} d^2(F^{-1/4})/dx^2 + g/F` with $`F = (d\zeta/dx)^2`;
+* {forward}`TauCeti.continuousOn_update_langerPsi`: for $`g` continuous on $`I`, $`\psi` extends
+  continuously across $`x_0`, the value at $`x_0` being that of the second formula;
+* {forward}`TauCeti.langerPsi_spec`: both statements together.
 
-The interval is given as an open, order-connected set `I`, as in
-`TauCeti.contDiffOn_langerZeta`; infinite endpoints are allowed.
+The interval is given as an open, order-connected set $`I`, as in
+{name}`TauCeti.contDiffOn_langerZeta`; infinite endpoints are allowed.
 
 ## Proof
 
-Write `d = dζ/dx`, which is positive and `C²` on `I` because `ζ` is `C³`. Both formulas equal
-`(2 d d'' - 3 d'²) / (4 d⁴) + g / d²` off `x₀`: the second by differentiating
-`F^{-1/4} = d^{-1/2}` twice, the first by differentiating `f = ζ d²` twice and simplifying with
-`ζ ≠ 0`. The common value is continuous on all of `I`.
+Write $`d = d\zeta/dx`, which is positive and $`C^2` on $`I` because $`\zeta` is $`C^3`. Both
+formulas equal $`(2 d d'' - 3 d'^2) / (4 d^4) + g / d^2` off $`x_0`: the second by differentiating
+$`F^{-1/4} = d^{-1/2}` twice, the first by differentiating $`f = \zeta d^2` twice and simplifying
+with $`\zeta \ne 0`. The common value is continuous on all of $`I`.
 
 ## References
 
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974; reprinted
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974; reprinted
   A K Peters, 1997. Chapter 11, §3.1, (3.04)–(3.08), pp. 398–399, and Lemma 3.1, p. 399.
 -/
 
@@ -55,17 +60,19 @@ open Set Filter Topology
 
 namespace TauCeti
 
-/-- The coefficient `ψ` of the transformed equation `d²W/dζ² = (u² ζ + ψ) W`, as a function of
-`x`: `ψ = 5 / (16 ζ²) + (4 f f'' - 5 f'²) ζ / (16 f³) + ζ g / f` with `ζ = langerZeta f x₀`
-(Olver, *Asymptotics and Special Functions*, Ch. 11, (3.06)). Its value at the turning point
-`x₀` is a junk value; `TauCeti.continuousOn_update_langerPsi` extends it continuously. -/
+/-- The coefficient $`\psi` of the transformed equation $`d^2W/d\zeta^2 = (u^2 \zeta + \psi) W`, as
+a function of {lean}`x`:
+$`\psi = 5 / (16 \zeta^2) + (4 f f'' - 5 f'^2) \zeta / (16 f^3) + \zeta g / f` with
+{forward_lean}`ζ = langerZeta f x₀` (Olver, _Asymptotics and Special Functions_, Ch. 11, (3.06)).
+Its value at the turning point {lean}`x₀` is a junk value;
+{forward}`TauCeti.continuousOn_update_langerPsi` extends it continuously. -/
 noncomputable def langerPsi (f : ℝ → ℝ) (g : ℝ → ℂ) (x₀ x : ℝ) : ℂ :=
   ((5 / (16 * langerZeta f x₀ x ^ 2) +
       (4 * f x * iteratedDeriv 2 f x - 5 * deriv f x ^ 2) * langerZeta f x₀ x / (16 * f x ^ 3) :
         ℝ) : ℂ) +
     (langerZeta f x₀ x : ℂ) * g x / (f x : ℂ)
 
-/-- The defining formula of `TauCeti.langerPsi`. -/
+/-- The defining formula of {name}`TauCeti.langerPsi`. -/
 theorem langerPsi_def (f : ℝ → ℝ) (g : ℝ → ℂ) (x₀ x : ℝ) :
     langerPsi f g x₀ x =
       ((5 / (16 * langerZeta f x₀ x ^ 2) +
@@ -73,24 +80,26 @@ theorem langerPsi_def (f : ℝ → ℝ) (g : ℝ → ℂ) (x₀ x : ℝ) :
           (16 * f x ^ 3) : ℝ) : ℂ) +
         (langerZeta f x₀ x : ℂ) * g x / (f x : ℂ) := (rfl)
 
-/-- The density `|ψ| |ζ|^{-1/2} dζ/dx` of the variation of Olver's error-control function, as a
-function of `x` (Olver, *Asymptotics and Special Functions*, Ch. 11, (3.07)–(3.08)). At the
-turning point `x₀` it is `0`, a junk value, since `0 ^ (-1/2) = 0` for the real power. -/
+/-- The density $`|\psi| |\zeta|^{-1/2} d\zeta/dx` of the variation of Olver's error-control
+function, as a function of {lean}`x` (Olver, _Asymptotics and Special Functions_, Ch. 11,
+(3.07)–(3.08)). At the turning point {lean}`x₀` it is $`0`, a junk value, since $`0^{-1/2} = 0` for
+the real power. -/
 noncomputable def langerErrorDensity (f : ℝ → ℝ) (g : ℝ → ℂ) (x₀ x : ℝ) : ℝ :=
   ‖langerPsi f g x₀ x‖ * |langerZeta f x₀ x| ^ (-(1 / 2 : ℝ)) * deriv (langerZeta f x₀) x
 
-/-- The defining formula of `TauCeti.langerErrorDensity`. -/
+/-- The defining formula of {name}`TauCeti.langerErrorDensity`. -/
 theorem langerErrorDensity_def (f : ℝ → ℝ) (g : ℝ → ℂ) (x₀ x : ℝ) :
     langerErrorDensity f g x₀ x =
       ‖langerPsi f g x₀ x‖ * |langerZeta f x₀ x| ^ (-(1 / 2 : ℝ)) *
         deriv (langerZeta f x₀) x := (rfl)
 
-/-- At the turning point `langerPsi` has the junk value `0`, since `ζ(x₀) = 0`. -/
+/-- At the turning point {name}`langerPsi` has the junk value $`0`, since $`\zeta(x_0) = 0`. -/
 @[simp]
 theorem langerPsi_self (f : ℝ → ℝ) (g : ℝ → ℂ) (x₀ : ℝ) : langerPsi f g x₀ x₀ = 0 := by
   simp [langerPsi_def]
 
-/-- At the turning point `langerErrorDensity` has the junk value `0`, since `ζ(x₀) = 0`. -/
+/-- At the turning point {name}`langerErrorDensity` has the junk value $`0`, since
+$`\zeta(x_0) = 0`. -/
 @[simp]
 theorem langerErrorDensity_self (f : ℝ → ℝ) (g : ℝ → ℂ) (x₀ : ℝ) :
     langerErrorDensity f g x₀ x₀ = 0 := by
@@ -98,7 +107,7 @@ theorem langerErrorDensity_self (f : ℝ → ℝ) (g : ℝ → ℂ) (x₀ : ℝ)
 
 variable {I : Set ℝ} {f p : ℝ → ℝ} {x₀ x : ℝ}
 
-/-- The derivatives of the Langer variable up to the third, for `p` of class `C²`. -/
+/-- The derivatives of the Langer variable up to the third, for {lean}`p` of class $`C^2`. -/
 private lemma hasDerivAt_deriv_langerZeta (hI : IsOpen I) (hI' : I.OrdConnected) (hx₀ : x₀ ∈ I)
     (hp : ContDiffOn ℝ 2 p I) (hp0 : ∀ x ∈ I, 0 < p x) (hf : ∀ x ∈ I, f x = (x - x₀) * p x) :
     (∀ y ∈ I, HasDerivAt (langerZeta f x₀) (deriv (langerZeta f x₀) y) y) ∧
@@ -115,10 +124,10 @@ private lemma hasDerivAt_deriv_langerZeta (hI : IsOpen I) (hI' : I.OrdConnected)
   · exact ((h2.differentiableOn (by norm_num)).differentiableAt (hI.mem_nhds hy)).hasDerivAt
   · exact ((h1.differentiableOn one_ne_zero).differentiableAt (hI.mem_nhds hy)).hasDerivAt
 
-/-- The second formula for `ψ` without `g`: with `d = dζ/dx`,
-`-(d²)^{-3/4} d²((d²)^{-1/4})/dx² = (2 d d'' - 3 d'²) / (4 d⁴)` on `I`. This is the
-Liouville potential of the change of variables `ζ` (`TauCeti.liouvillePotential_eq`), divided by
-`-d²`. -/
+/-- The second formula for $`\psi` without $`g`: with $`d = d\zeta/dx`,
+$`-(d^2)^{-3/4} d^2((d^2)^{-1/4})/dx^2 = (2 d d'' - 3 d'^2) / (4 d^4)` on {lean}`I`. This is the
+Liouville potential of the change of variables $`\zeta` ({name}`TauCeti.liouvillePotential_eq`),
+divided by $`-d^2`. -/
 private lemma neg_rpow_mul_iteratedDeriv_two (hI : IsOpen I) (hI' : I.OrdConnected)
     (hx₀ : x₀ ∈ I) (hp : ContDiffOn ℝ 2 p I) (hp0 : ∀ x ∈ I, 0 < p x)
     (hf : ∀ x ∈ I, f x = (x - x₀) * p x) (hx : x ∈ I) :
@@ -158,8 +167,9 @@ private lemma neg_rpow_mul_iteratedDeriv_two (hI : IsOpen I) (hI' : I.OrdConnect
   field_simp
   ring
 
-/-- The real part of the first formula for `ψ`: off the turning point,
-`5 / (16 ζ²) + (4 f f'' - 5 f'²) ζ / (16 f³) = (2 d d'' - 3 d'²) / (4 d⁴)` with `d = dζ/dx`. -/
+/-- The real part of the first formula for $`\psi`: off the turning point,
+$`5 / (16 \zeta^2) + (4 f f'' - 5 f'^2) \zeta / (16 f^3) = (2 d d'' - 3 d'^2) / (4 d^4)` with
+$`d = d\zeta/dx`. -/
 private lemma langerPsi_real_part_eq (hI : IsOpen I) (hI' : I.OrdConnected) (hx₀ : x₀ ∈ I)
     (hp : ContDiffOn ℝ 2 p I) (hp0 : ∀ x ∈ I, 0 < p x) (hf : ∀ x ∈ I, f x = (x - x₀) * p x)
     (hx : x ∈ I) (hz : langerZeta f x₀ x ≠ 0) :
@@ -191,8 +201,9 @@ private lemma langerPsi_real_part_eq (hI : IsOpen I) (hI' : I.OrdConnected) (hx�
   push_cast
   ring
 
-/-- **The second formula for `ψ`.** Off the turning point, `ψ = -F^{-3/4} d²(F^{-1/4})/dx² + g/F`
-with `F = (dζ/dx)²` (Olver, *Asymptotics and Special Functions*, Ch. 11, (3.04)–(3.06)). -/
+/-- *The second formula for $`\psi`.* Off the turning point,
+$`\psi = -F^{-3/4} d^2(F^{-1/4})/dx^2 + g/F` with $`F = (d\zeta/dx)^2` (Olver, _Asymptotics and
+Special Functions_, Ch. 11, (3.04)–(3.06)). -/
 theorem langerPsi_eq (hI : IsOpen I) (hI' : I.OrdConnected) (hx₀ : x₀ ∈ I)
     (hp : ContDiffOn ℝ 2 p I) (hp0 : ∀ x ∈ I, 0 < p x) (hf : ∀ x ∈ I, f x = (x - x₀) * p x)
     (g : ℝ → ℂ) (hx : x ∈ I) (hne : x ≠ x₀) :
@@ -213,10 +224,10 @@ theorem langerPsi_eq (hI : IsOpen I) (hI' : I.OrdConnected) (hx₀ : x₀ ∈ I)
   have he' : ((deriv (langerZeta f x₀) x : ℝ) : ℂ) ≠ 0 := Complex.ofReal_ne_zero.2 he
   field_simp
 
-/-- **Continuity of `ψ` across the turning point.** For `g` continuous on `I`, the coefficient `ψ`,
-redefined at `x₀` as the value there of the second formula
-`-F^{-3/4} d²(F^{-1/4})/dx² + g/F`, `F = (dζ/dx)²`, is continuous on `I` (Olver, *Asymptotics
-and Special Functions*, Ch. 11, §3.1 and Lemma 3.1). -/
+/-- *Continuity of $`\psi` across the turning point.* For {lean}`g` continuous on {lean}`I`, the
+coefficient $`\psi`, redefined at {lean}`x₀` as the value there of the second formula
+$`-F^{-3/4} d^2(F^{-1/4})/dx^2 + g/F`, $`F = (d\zeta/dx)^2`, is continuous on {lean}`I` (Olver,
+*Asymptotics and Special Functions*, Ch. 11, §3.1 and Lemma 3.1). -/
 theorem continuousOn_update_langerPsi (hI : IsOpen I) (hI' : I.OrdConnected) (hx₀ : x₀ ∈ I)
     (hp : ContDiffOn ℝ 2 p I) (hp0 : ∀ x ∈ I, 0 < p x) (hf : ∀ x ∈ I, f x = (x - x₀) * p x)
     {g : ℝ → ℂ} (hg : ContinuousOn g I) :
@@ -248,9 +259,10 @@ theorem continuousOn_update_langerPsi (hI : IsOpen I) (hI' : I.OrdConnected) (hx
   · rw [Function.update_of_ne hne, langerPsi_eq hI hI' hx₀ hp hp0 hf g hy hne,
       neg_rpow_mul_iteratedDeriv_two hI hI' hx₀ hp hp0 hf hy]
 
-/-- **The coefficient `ψ`.** For `g` continuous on `I`, `ψ` extends continuously across the
-turning point, and off it equals `-F^{-3/4} d²(F^{-1/4})/dx² + g/F` with `F = (dζ/dx)²` (Olver,
-*Asymptotics and Special Functions*, Ch. 11, (3.04)–(3.06) and Lemma 3.1). -/
+/-- *The coefficient $`\psi`.* For {lean}`g` continuous on {lean}`I`, $`\psi` extends continuously
+across the turning point, and off it equals $`-F^{-3/4} d^2(F^{-1/4})/dx^2 + g/F` with
+$`F = (d\zeta/dx)^2` (Olver, _Asymptotics and Special Functions_, Ch. 11, (3.04)–(3.06) and Lemma
+3.1). -/
 theorem langerPsi_spec (hI : IsOpen I) (hI' : I.OrdConnected) (hx₀ : x₀ ∈ I)
     (hp : ContDiffOn ℝ 2 p I) (hp0 : ∀ x ∈ I, 0 < p x) (hf : ∀ x ∈ I, f x = (x - x₀) * p x)
     {g : ℝ → ℂ} (hg : ContinuousOn g I) :

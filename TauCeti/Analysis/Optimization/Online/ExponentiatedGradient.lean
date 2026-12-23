@@ -8,51 +8,58 @@ module
 public import TauCeti.Analysis.Optimization.Online.MirrorDescent
 public import TauCeti.GameTheory.Hedge
 import TauCeti.Analysis.MeanInequalities.LogSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponentiated gradient is mirror descent with the negative entropy
 
-On the probability simplex `TauCeti.simplex ι` of a finite type `ι`, run mirror descent with the
-negative entropy `q ↦ ∑ a, q a * log (q a)` as mirror map, a step `η` and continuous linear losses
-`g t` on `ι → ℝ`. Write `g t (Pi.single a 1)` for the loss of the action `a`, so that
-`g t q = ∑ a, q a * g t (Pi.single a 1)`. This file shows that, from a start with positive
-coordinates, the iterates are those of the exponentiated gradient method: each step multiplies
-the weight of every action `a` by `exp (-(η * g t (Pi.single a 1)))` and normalizes,
+On the probability simplex {forward_lean}`TauCeti.simplex ι` of a finite type $`\iota`, run mirror
+descent with the negative entropy $`q \mapsto \sum_{a} q(a) \log(q(a))` as mirror map, a step
+$`\eta` and continuous linear losses $`g(t)` on $`\iota \to \mathbb{R}`. Write
+$`g(t)(\operatorname{Pi.single}(a, 1))` for the loss of the action $`a`, so that
+$`g(t)(q) = \sum_{a} q(a) \cdot g(t)(\operatorname{Pi.single}(a, 1))`. This file shows
+that, from a start with positive coordinates, the iterates are those of the exponentiated gradient
+method: each step multiplies the weight of every action $`a` by
+$`\exp(-(\eta \cdot g(t)(\operatorname{Pi.single}(a, 1))))` and normalizes,
 
-`x (t + 1) = normalizeWeights fun a ↦ x t a * exp (-(η * g t (Pi.single a 1)))`,
+$$`x(t + 1) = \operatorname{normalizeWeights}(a \mapsto x(t)(a) \cdot \exp(-(\eta \cdot g(t)(\operatorname{Pi.single}(a, 1)))))`,
 
-so that `x t` is `x 0` reweighted by the exponential of the cumulative losses. From the uniform
-start these are exactly the strategies of Hedge, `TauCeti.hedge η`, played against the payoffs
-`-g t (Pi.single a 1)`; so on the simplex mirror descent and follow the regularized leader with
-the negative entropy coincide.
+so that $`x(t)` is $`x(0)` reweighted by the exponential of the cumulative losses. From the uniform
+start these are exactly the strategies of Hedge, {name}`TauCeti.hedge` with rate $`\eta`, played
+against the payoffs $`-g(t)(\operatorname{Pi.single}(a, 1))`; so on the simplex mirror descent
+and follow the regularized leader with the negative entropy coincide.
 
 The step rests on the Bregman divergence of the negative entropy,
-`TauCeti.bregmanDiv_sum_mul_log`: at a point `z` with positive coordinates, the objective
-`y ↦ η * φ y + bregmanDiv ψ y z` is, on the simplex, the relative entropy of `y` against the
-weights `z a * exp (-(η * φ (Pi.single a 1)))` up to an additive constant. The Gibbs inequality
-on the simplex, `TauCeti.neg_log_sum_le_sum_mul_log_div`, and its equality case
-`TauCeti.sum_mul_log_div_eq_neg_log_sum_iff` then show that the normalized weights are its only
-minimizer over the simplex.
+{name}`TauCeti.bregmanDiv_sum_mul_log`: at a point $`z` with positive coordinates, the objective
+$`y \mapsto \eta \cdot \varphi(y) + \operatorname{bregmanDiv}(\psi, y, z)` is, on the simplex, the
+relative entropy of $`y` against the weights
+$`z(a) \cdot \exp(-(\eta \cdot \varphi(\operatorname{Pi.single}(a, 1))))` up to an
+additive constant. The Gibbs inequality on the simplex,
+{name}`TauCeti.neg_log_sum_le_sum_mul_log_div`, and its equality case
+{name}`TauCeti.sum_mul_log_div_eq_neg_log_sum_iff` then show that the normalized weights are its
+only minimizer over the simplex.
 
 ## Main results
 
-* `TauCeti.OnlineConvexOptimization.isMinOn_mul_add_bregmanDiv_sum_mul_log_iff`: the step of
-  mirror descent with the negative entropy from a point with positive coordinates has exactly one
+* {forward}`TauCeti.OnlineConvexOptimization.isMinOn_mul_add_bregmanDiv_sum_mul_log_iff`: the step
+  of mirror descent with the negative entropy from a point with positive coordinates has exactly one
   minimizer over the simplex, the multiplicative update.
-* `TauCeti.OnlineConvexOptimization.isMirrorDescent_sum_mul_log_iff`: mirror descent with the
-  negative entropy from a start with positive coordinates in the simplex is the exponentiated
+* {forward}`TauCeti.OnlineConvexOptimization.isMirrorDescent_sum_mul_log_iff`: mirror descent with
+  the negative entropy from a start with positive coordinates in the simplex is the exponentiated
   gradient recursion.
-* `TauCeti.OnlineConvexOptimization.isMirrorDescent_sum_mul_log_iff_eq_normalizeWeights`: its
-  iterates in closed form, the start reweighted by the exponential of the cumulative losses.
-* `TauCeti.OnlineConvexOptimization.isMirrorDescent_sum_mul_log_iff_eq_hedge_play`: from the
-  uniform start they are the strategies of Hedge against the negated losses.
+* {forward}`TauCeti.OnlineConvexOptimization.isMirrorDescent_sum_mul_log_iff_eq_normalizeWeights`:
+  its iterates in closed form, the start reweighted by the exponential of the cumulative losses.
+* {forward}`TauCeti.OnlineConvexOptimization.isMirrorDescent_sum_mul_log_iff_eq_hedge_play`: from
+  the uniform start they are the strategies of Hedge against the negated losses.
 
 ## References
 
-* F. Orabona, *A modern introduction to online learning*, arXiv:1912.13213, Section 6.6 and
+* F. Orabona, _A modern introduction to online learning_, arXiv:1912.13213, Section 6.6 and
   Lemma 6.33, for online mirror descent with the negative entropy on the simplex.
 * J. Kivinen and M. K. Warmuth, *Exponentiated gradient versus gradient descent for linear
-  predictors*, Information and Computation **132** (1997), 1–63.
+  predictors*, Information and Computation *132* (1997), 1–63.
 -/
 
 public section
@@ -64,8 +71,8 @@ namespace TauCeti.OnlineConvexOptimization
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-- On the simplex, the objective of a step of mirror descent with the negative entropy from a
-point `z` with positive coordinates is the relative entropy against the weights
-`w a = z a * exp (-(η * φ (Pi.single a 1)))`, up to the constant `∑ a, z a - 1`. -/
+point {lean}`z` with positive coordinates is the relative entropy against the weights
+{lean}`∀ a, w a = z a * exp (-(η * φ (Pi.single a 1)))`, up to the constant {lean}`∑ a, z a - 1`. -/
 private theorem mul_add_bregmanDiv_sum_mul_log_eq {z : ι → ℝ} (hz : ∀ a, 0 < z a) {η : ℝ}
     {φ : StrongDual ℝ (ι → ℝ)} {w : ι → ℝ} (hw : ∀ a, w a = z a * exp (-(η * φ (Pi.single a 1))))
     {y : ι → ℝ} (hy : y ∈ simplex ι) :
@@ -88,10 +95,11 @@ private theorem mul_add_bregmanDiv_sum_mul_log_eq {z : ι → ℝ} (hz : ∀ a, 
   -- Split the sum and use that the coordinates of `y` sum to `1`.
   simp only [sum_add_distrib, sum_sub_distrib, (mem_simplex_iff.1 hy).2]
 
-/-- **A step of exponentiated gradient.** For a point `z` with positive coordinates, a point `y`
-of the simplex minimizes the objective `y ↦ η * φ y + bregmanDiv ψ y z` of mirror descent with the
-negative entropy `ψ` over the simplex exactly when it is the multiplicative update
-`normalizeWeights fun a ↦ z a * exp (-(η * φ (Pi.single a 1)))`. -/
+/-- *A step of exponentiated gradient.* For a point {lean}`z` with positive coordinates, a point
+{lean}`y` of the simplex minimizes the objective
+$`y \mapsto \eta \cdot \varphi(y) + \operatorname{bregmanDiv}(\psi, y, z)` of mirror descent with
+the negative entropy $`\psi` over the simplex exactly when it is the multiplicative update
+{lean}`normalizeWeights fun a ↦ z a * exp (-(η * φ (Pi.single a 1)))`. -/
 theorem isMinOn_mul_add_bregmanDiv_sum_mul_log_iff {z : ι → ℝ} (hz : ∀ a, 0 < z a) (η : ℝ)
     (φ : StrongDual ℝ (ι → ℝ)) {y : ι → ℝ} (hy : y ∈ simplex ι) :
     IsMinOn (fun y ↦ η * φ y + bregmanDiv (fun q : ι → ℝ ↦ ∑ a, q a * log (q a)) y z)
@@ -119,10 +127,10 @@ theorem isMinOn_mul_add_bregmanDiv_sum_mul_log_iff {z : ι → ℝ} (hz : ∀ a,
 
 variable {η : ℝ} {g : ℕ → StrongDual ℝ (ι → ℝ)} {x : ℕ → ι → ℝ}
 
-/-- **Mirror descent with the negative entropy is exponentiated gradient.** On the simplex, from
-a start `x 0` with positive coordinates, a sequence `x` consists of iterates of mirror descent with
-the negative entropy as mirror map exactly when each step is the multiplicative update
-`x (t + 1) = normalizeWeights fun a ↦ x t a * exp (-(η * g t (Pi.single a 1)))`. -/
+/-- *Mirror descent with the negative entropy is exponentiated gradient.* On the simplex, from a
+start {lean}`x 0` with positive coordinates, a sequence {lean}`x` consists of iterates of mirror
+descent with the negative entropy as mirror map exactly when each step is the multiplicative update
+{lean}`∀ t, x (t + 1) = normalizeWeights fun a ↦ x t a * exp (-(η * g t (Pi.single a 1)))`. -/
 theorem isMirrorDescent_sum_mul_log_iff (hx₀ : x 0 ∈ simplex ι) (hpos : ∀ a, 0 < x 0 a) :
     IsMirrorDescent (simplex ι) (fun q ↦ ∑ a, q a * log (q a)) η g x ↔
       ∀ t, x (t + 1) = normalizeWeights fun a ↦ x t a * exp (-(η * g t (Pi.single a 1))) := by
@@ -154,8 +162,8 @@ theorem isMirrorDescent_sum_mul_log_iff (hx₀ : x 0 ∈ simplex ι) (hpos : ∀
       (isMinOn_mul_add_bregmanDiv_sum_mul_log_iff (hmem t).2 η (g t) (hmem (t + 1)).1).2 (h t)⟩
 
 /-- The multiplicative update applied to the start reweighted by the exponential of the losses
-before round `t` gives the start reweighted by the exponential of the losses before round
-`t + 1`. -/
+before round {lean}`t` gives the start reweighted by the exponential of the losses before round
+$`t + 1`. -/
 private theorem normalizeWeights_mul_exp_sum_range {z : ι → ℝ} (hz : ∀ a, 0 < z a) (t : ℕ) :
     (normalizeWeights fun a ↦
         normalizeWeights (fun b ↦ z b * exp (-(η * ∑ s ∈ range t, g s (Pi.single b 1)))) a *
@@ -176,11 +184,11 @@ private theorem normalizeWeights_mul_exp_sum_range {z : ι → ℝ} (hz : ∀ a,
     field_simp
   rw [h, normalizeWeights_const_mul (inv_ne_zero hS.ne')]
 
-/-- **The iterates of exponentiated gradient in closed form.** On the simplex, from a start `x 0`
-with positive coordinates, a sequence `x` consists of iterates of mirror descent with the negative
-entropy as mirror map exactly when each `x t` is the start reweighted by the exponential of the
-cumulative losses before round `t`,
-`x t = normalizeWeights fun a ↦ x 0 a * exp (-(η * ∑_{s < t} g s (Pi.single a 1)))`. -/
+/-- *The iterates of exponentiated gradient in closed form.* On the simplex, from a start
+{lean}`x 0` with positive coordinates, a sequence {lean}`x` consists of iterates of mirror descent
+with the negative entropy as mirror map exactly when each $`x(t)` is the start reweighted by the
+exponential of the cumulative losses before round $`t`,
+{lean}`∀ t, x t = normalizeWeights fun a ↦ x 0 a * exp (-(η * ∑ s ∈ range t, g s (Pi.single a 1)))`. -/
 theorem isMirrorDescent_sum_mul_log_iff_eq_normalizeWeights (hx₀ : x 0 ∈ simplex ι)
     (hpos : ∀ a, 0 < x 0 a) :
     IsMirrorDescent (simplex ι) (fun q ↦ ∑ a, q a * log (q a)) η g x ↔
@@ -197,11 +205,11 @@ theorem isMirrorDescent_sum_mul_log_iff_eq_normalizeWeights (hx₀ : x 0 ∈ sim
   · intro h t
     rw [h (t + 1), h t, normalizeWeights_mul_exp_sum_range hpos]
 
-/-- **Exponentiated gradient from the uniform start is Hedge.** On the simplex of a nonempty
-finite type, a sequence `x` starting at the uniform distribution consists of iterates of mirror
-descent with the negative entropy as mirror map, step `η` and linear losses `g` exactly when
-`x t` is, for every `t`, the strategy that Hedge with rate `η` plays at round `t` against the
-payoffs `fun a ↦ -g s (Pi.single a 1)`. -/
+/-- *Exponentiated gradient from the uniform start is Hedge.* On the simplex of a nonempty finite
+type, a sequence {lean}`x` starting at the uniform distribution consists of iterates of mirror
+descent with the negative entropy as mirror map, step {lean}`η` and linear losses {lean}`g` exactly
+when $`x(t)` is, for every $`t`, the strategy that Hedge with rate {lean}`η` plays at round $`t`
+against the payoffs {lean}`fun s a ↦ -g s (Pi.single a 1)`. -/
 theorem isMirrorDescent_sum_mul_log_iff_eq_hedge_play [Nonempty ι]
     (hx₀ : x 0 = fun _ ↦ (Fintype.card ι : ℝ)⁻¹) :
     IsMirrorDescent (simplex ι) (fun q ↦ ∑ a, q a * log (q a)) η g x ↔

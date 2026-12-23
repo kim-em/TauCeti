@@ -11,58 +11,62 @@ import Mathlib.Analysis.Calculus.MeanValue
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.Analysis.SpecialFunctions.Complex.Exp.RealParameter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded solutions on the half-line
 
 Freezing the coefficients of an elliptic boundary problem at a boundary point and Fourier
 transforming in the tangential variables turns the operator into an ordinary differential operator
-`p(D_t)`, `D_t = -i d/dt`, in the normal variable `t`, and the Lopatinskii–Shapiro condition asks
-about its solutions that stay bounded as `t → ∞`. This file describes those solutions.
+$`p(D_t)`, $`D_t = -i d/dt`, in the normal variable $`t`, and the Lopatinskii–Shapiro condition asks
+about its solutions that stay bounded as $`t \to \infty`. This file describes those solutions.
 
-When `p` has no real root, `p = c M⁻ M⁺`
-(`Polynomial.eq_C_leadingCoeff_mul_minusFactor_mul_plusFactor`), where
-`M⁺ = Polynomial.plusFactor p` is the monic factor whose roots are the roots of `p` in the upper
-half-plane and `M⁻ = Polynomial.minusFactor p` the one whose roots lie in the lower half-plane.
-A smooth solution of `p(D_t) v = 0` is bounded on `[0, ∞)` exactly when it solves
-`M⁺(D_t) v = 0` (`Polynomial.isBoundedHalfLineSolution_iff`): the exponentials `e^{iτt}` with
-`Im τ > 0` decay, and those with `Im τ < 0` grow. So the bounded solutions form a space of dimension
-`m⁺ = deg M⁺`, the number of roots of `p` in the upper half-plane
-(`Polynomial.exists_linearIndependent_isBoundedHalfLineSolution`).
+When $`p` has no real root, $`p = c M^- M^+`
+({forward}`Polynomial.eq_C_leadingCoeff_mul_minusFactor_mul_plusFactor`), where $`M^+ = `
+{forward}`Polynomial.plusFactor` $`p` is the monic factor whose roots are the roots of $`p` in the
+upper half-plane and $`M^- = ` {forward}`Polynomial.minusFactor` $`p` the one whose roots lie in the
+lower half-plane. A smooth solution of $`p(D_t) v = 0` is bounded on $`[0, \infty)` exactly when it
+solves $`M^+(D_t) v = 0` ({forward}`Polynomial.isBoundedHalfLineSolution_iff`): the exponentials
+$`e^{i\tau t}` with $`\operatorname{Im} \tau > 0` decay, and those with
+$`\operatorname{Im} \tau < 0` grow. So the bounded solutions form a space of dimension
+$`m^+ = \deg M^+`, the number of roots of $`p` in the upper half-plane
+({forward}`Polynomial.exists_linearIndependent_isBoundedHalfLineSolution`).
 
-The proof does not write the solutions as exponential polynomials. Solutions of `M⁺(D_t) v = 0` are
-bounded by induction on the factors `D_t - σ`, using `Im σ > 0` and the fencing form of the mean
-value inequality. Conversely, a bounded solution has bounded derivatives
-(`Polynomial.exists_norm_deriv_le_of_mem_polyDerivOpKer`): the space of solutions is
-finite-dimensional and translation invariant, so `v'(0)` is a fixed linear combination of finitely
-many values `v(s_i)` with `s_i ∈ [0, 1]`, and `v'(t)` the same combination of the `v(t + s_i)`.
-Then `M⁺(D_t) v` is a bounded solution of `M⁻(D_t) w = 0`, and peeling off the factors `D_t - σ`,
-`Im σ < 0`, shows that it vanishes.
+The proof does not write the solutions as exponential polynomials. Solutions of $`M^+(D_t) v = 0`
+are bounded by induction on the factors $`D_t - \sigma`, using $`\operatorname{Im} \sigma > 0` and
+the fencing form of the mean value inequality. Conversely, a bounded solution has bounded
+derivatives ({forward}`Polynomial.exists_norm_deriv_le_of_mem_polyDerivOpKer`): the space of
+solutions is finite-dimensional and translation invariant, so $`v'(0)` is a fixed linear combination
+of finitely many values $`v(s_i)` with $`s_i \in [0, 1]`, and $`v'(t)` the same combination of the
+$`v(t + s_i)`. Then $`M^+(D_t) v` is a bounded solution of $`M^-(D_t) w = 0`, and peeling off the
+factors $`D_t - \sigma`, $`\operatorname{Im} \sigma < 0`, shows that it vanishes.
 
 ## Main definitions
 
-* `Polynomial.plusFactor p`: the monic factor `M⁺` of `p` with the roots of `p` in the upper
-  half-plane.
-* `Polynomial.minusFactor p`: the monic factor `M⁻` of `p` with the roots of `p` in the lower
-  half-plane.
-* `Polynomial.IsBoundedHalfLineSolution p v`: `v` is a smooth solution of `p(D_t) v = 0` that is
-  bounded on `[0, ∞)`.
+* {forward_lean}`Polynomial.plusFactor p`: the monic factor $`M^+` of $`p` with the roots of $`p` in
+  the upper half-plane.
+* {forward_lean}`Polynomial.minusFactor p`: the monic factor $`M^-` of $`p` with the roots of $`p`
+  in the lower half-plane.
+* {forward_lean}`Polynomial.IsBoundedHalfLineSolution p v`: $`v` is a smooth solution of
+  $`p(D_t) v = 0` that is bounded on $`[0, \infty)`.
 
 ## Main results
 
-* `Polynomial.eq_C_leadingCoeff_mul_minusFactor_mul_plusFactor`: without real roots,
-  `p = c M⁻ M⁺` with `c` the leading coefficient.
-* `Polynomial.isBoundedHalfLineSolution_iff`: for `p` without real roots, the bounded solutions are
-  the smooth solutions of `M⁺(D_t) v = 0`.
-* `Polynomial.exists_linearIndependent_isBoundedHalfLineSolution`: they form a space of dimension
-  `deg M⁺`.
+* {forward}`Polynomial.eq_C_leadingCoeff_mul_minusFactor_mul_plusFactor`: without real roots,
+  $`p = c M^- M^+` with $`c` the leading coefficient.
+* {forward}`Polynomial.isBoundedHalfLineSolution_iff`: for $`p` without real roots, the bounded
+  solutions are the smooth solutions of $`M^+(D_t) v = 0`.
+* {forward}`Polynomial.exists_linearIndependent_isBoundedHalfLineSolution`: they form a space of
+  dimension $`\deg M^+`.
 
 ## References
 
 * S. Agmon, A. Douglis, L. Nirenberg, *Estimates near the boundary for solutions of elliptic
   partial differential equations satisfying general boundary conditions II*, Comm. Pure Appl.
   Math. 17 (1964), Section 1.
-* J. T. Wloka, B. Rowley, B. Lawruk, *Boundary value problems for elliptic systems*, Cambridge
+* J. T. Wloka, B. Rowley, B. Lawruk, _Boundary value problems for elliptic systems_, Cambridge
   University Press (1995), Chapter 9.
 -/
 
@@ -77,10 +81,10 @@ namespace Polynomial
 
 variable {p : ℂ[X]} {v : ℝ → ℂ}
 
-/-! ### The factor `M⁺` -/
+/-! ### The factor $`M^+` -/
 
-/-- The monic factor `M⁺` of `p` whose roots are the roots of `p` in the upper half-plane, with
-their multiplicities. -/
+/-- The monic factor $`M^+` of {lean}`p` whose roots are the roots of {lean}`p` in the upper
+half-plane, with their multiplicities. -/
 def plusFactor (p : ℂ[X]) : ℂ[X] :=
   ((p.roots.filter fun z ↦ 0 < z.im).map fun z ↦ X - C z).prod
 
@@ -88,7 +92,8 @@ theorem plusFactor_def (p : ℂ[X]) :
     plusFactor p = ((p.roots.filter fun z ↦ 0 < z.im).map fun z ↦ X - C z).prod :=
   (rfl)
 
-/-- `M⁺` is the factor `Polynomial.rootsFactor` of `p` for the roots in the upper half-plane. -/
+/-- $`M^+` is the factor {name}`Polynomial.rootsFactor` of {lean}`p` for the roots in the upper
+half-plane. -/
 theorem plusFactor_eq_rootsFactor (p : ℂ[X]) : plusFactor p = rootsFactor (0 < ·.im) p := by
   rw [plusFactor_def, rootsFactor_def]
 
@@ -110,10 +115,10 @@ theorem natDegree_plusFactor (p : ℂ[X]) :
 theorem plusFactor_dvd (p : ℂ[X]) : plusFactor p ∣ p :=
   plusFactor_eq_rootsFactor p ▸ rootsFactor_dvd _ p
 
-/-! ### The factor `M⁻` -/
+/-! ### The factor $`M^-` -/
 
-/-- The monic factor `M⁻` of `p` whose roots are the roots of `p` in the lower half-plane, with
-their multiplicities. -/
+/-- The monic factor $`M^-` of {lean}`p` whose roots are the roots of {lean}`p` in the lower
+half-plane, with their multiplicities. -/
 def minusFactor (p : ℂ[X]) : ℂ[X] :=
   ((p.roots.filter fun z ↦ z.im < 0).map fun z ↦ X - C z).prod
 
@@ -121,7 +126,8 @@ theorem minusFactor_def (p : ℂ[X]) :
     minusFactor p = ((p.roots.filter fun z ↦ z.im < 0).map fun z ↦ X - C z).prod :=
   (rfl)
 
-/-- `M⁻` is the factor `Polynomial.rootsFactor` of `p` for the roots in the lower half-plane. -/
+/-- $`M^-` is the factor {name}`Polynomial.rootsFactor` of {lean}`p` for the roots in the lower
+half-plane. -/
 theorem minusFactor_eq_rootsFactor (p : ℂ[X]) : minusFactor p = rootsFactor (·.im < 0) p := by
   rw [minusFactor_def, rootsFactor_def]
 
@@ -143,8 +149,8 @@ theorem natDegree_minusFactor (p : ℂ[X]) :
 theorem minusFactor_dvd (p : ℂ[X]) : minusFactor p ∣ p :=
   minusFactor_eq_rootsFactor p ▸ rootsFactor_dvd _ p
 
-/-- **The factorization `p = c M⁻ M⁺`.** If `p` has no real root, it is its leading coefficient
-times the product of its lower and upper half-plane factors. -/
+/-- *The factorization $`p = c M^- M^+`.* If {lean}`p` has no real root, it is its leading
+coefficient times the product of its lower and upper half-plane factors. -/
 theorem eq_C_leadingCoeff_mul_minusFactor_mul_plusFactor
     (hreal : ∀ τ : ℝ, p.eval (τ : ℂ) ≠ 0) :
     p = C p.leadingCoeff * (minusFactor p * plusFactor p) := by
@@ -163,8 +169,8 @@ theorem eq_C_leadingCoeff_mul_minusFactor_mul_plusFactor
 
 /-! ### Bounded solutions -/
 
-/-- A bounded solution of `p(D_t) v = 0` on `[0, ∞)`: a smooth solution on `ℝ` that is bounded on
-`[0, ∞)`. -/
+/-- A bounded solution of $`p(D_t) v = 0` on $`[0, \infty)`: a smooth solution on $`\mathbb{R}` that
+is bounded on $`[0, \infty)`. -/
 def IsBoundedHalfLineSolution (p : ℂ[X]) (v : ℝ → ℂ) : Prop :=
   ContDiff ℝ ∞ v ∧ (∀ t, polyDerivOp p v t = 0) ∧ ∃ M : ℝ, ∀ t ∈ Ici (0 : ℝ), ‖v t‖ ≤ M
 
@@ -173,7 +179,8 @@ theorem isBoundedHalfLineSolution_def :
       ContDiff ℝ ∞ v ∧ (∀ t, polyDerivOp p v t = 0) ∧ ∃ M : ℝ, ∀ t ∈ Ici (0 : ℝ), ‖v t‖ ≤ M :=
   (Iff.rfl)
 
-/-- If `Im σ > 0` and `(D_t - σ) v` is bounded on `[0, ∞)`, then so is `v`. -/
+/-- If $`\operatorname{Im} \sigma > 0` and $`(D_t - \sigma) v` is bounded on $`[0, \infty)`, then so
+is {lean}`v`. -/
 private theorem exists_bound_of_polyDerivOp_X_sub_C {σ : ℂ} (hσ : 0 < σ.im)
     (hv : Differentiable ℝ v) {M : ℝ} (h : ∀ t ∈ Ici (0 : ℝ), ‖polyDerivOp (X - C σ) v t‖ ≤ M) :
     ∃ M', ∀ t ∈ Ici (0 : ℝ), ‖v t‖ ≤ M' := by
@@ -216,7 +223,8 @@ private theorem exists_bound_of_polyDerivOp_X_sub_C {σ : ℂ} (hσ : 0 < σ.im)
     rw [norm_mul, norm_mul, norm_I, one_mul, norm_exp_mul_ofReal, hre, mul_comm]
     exact mul_le_mul_of_nonneg_right (h x (mem_Ici.mpr hx.1)) (Real.exp_pos _).le
 
-/-- If `Im σ < 0`, a solution of `(D_t - σ) v = 0` that is bounded on `[0, ∞)` vanishes. -/
+/-- If $`\operatorname{Im} \sigma < 0`, a solution of $`(D_t - \sigma) v = 0` that is bounded on
+$`[0, \infty)` vanishes. -/
 private theorem eq_zero_of_polyDerivOp_X_sub_C_of_im_neg {σ : ℂ} (hσ : σ.im < 0)
     (hv : Differentiable ℝ v) (h : ∀ t, polyDerivOp (X - C σ) v t = 0) {M : ℝ}
     (hM : ∀ t ∈ Ici (0 : ℝ), ‖v t‖ ≤ M) : v = 0 := by
@@ -240,11 +248,11 @@ private theorem eq_zero_of_polyDerivOp_X_sub_C_of_im_neg {σ : ℂ} (hσ : σ.im
   ext t
   rw [eq_exp_mul_of_polyDerivOp_X_sub_C_eq_zero hv h 0 t, hv0, mul_zero, Pi.zero_apply]
 
-/-- The product `∏ (X - σ)` over a multiset of complex numbers. -/
+/-- The product $`\prod (X - \sigma)` over a multiset of complex numbers. -/
 private abbrev prodXSubC (s : Multiset ℂ) : ℂ[X] := (s.map fun z ↦ X - C z).prod
 
-/-- The solutions of `∏ (D_t - σ) v = 0` over `σ` in the upper half-plane are bounded on
-`[0, ∞)`. -/
+/-- The solutions of $`\prod (D_t - \sigma) v = 0` over $`\sigma` in the upper half-plane are
+bounded on $`[0, \infty)`. -/
 private theorem exists_bound_of_mem_polyDerivOpKer_prod {s : Multiset ℂ}
     (hs : ∀ z ∈ s, 0 < z.im) :
     ∀ v ∈ polyDerivOpKer (prodXSubC s), ∃ M, ∀ t ∈ Ici (0 : ℝ), ‖v t‖ ≤ M := by
@@ -261,7 +269,7 @@ private theorem exists_bound_of_mem_polyDerivOpKer_prod {s : Multiset ℂ}
     exact exists_bound_of_polyDerivOp_X_sub_C (hs σ (Multiset.mem_cons_self _ _))
       ((mem_polyDerivOpKer.mp hv).1.differentiable (by simp)) hM
 
-/-- A solution of `p(D_t) v = 0` that vanishes on `[0, 1]` vanishes. -/
+/-- A solution of $`p(D_t) v = 0` that vanishes on $`[0, 1]` vanishes. -/
 private theorem eq_zero_of_mem_polyDerivOpKer_of_eqOn (hp : p ≠ 0) (hv : v ∈ polyDerivOpKer p)
     (h : EqOn v 0 (Icc 0 1)) : v = 0 := by
   have hloc : v =ᶠ[nhds (1 / 2 : ℝ)] 0 :=
@@ -271,8 +279,8 @@ private theorem eq_zero_of_mem_polyDerivOpKer_of_eqOn (hp : p ≠ 0) (hv : v ∈
   rw [hloc.iteratedDeriv_eq k]
   simp
 
-/-- **Bounded solutions have bounded derivatives.** If `p ≠ 0` and a solution of `p(D_t) v = 0`
-is bounded on `[0, ∞)`, then so is its derivative. -/
+/-- *Bounded solutions have bounded derivatives.* If $`p \ne 0` and a solution of $`p(D_t) v = 0`
+is bounded on $`[0, \infty)`, then so is its derivative. -/
 theorem exists_norm_deriv_le_of_mem_polyDerivOpKer (hp : p ≠ 0) (hv : v ∈ polyDerivOpKer p)
     {M : ℝ} (hM : ∀ t ∈ Ici (0 : ℝ), ‖v t‖ ≤ M) :
     ∃ C, ∀ t ∈ Ici (0 : ℝ), ‖deriv v t‖ ≤ C := by
@@ -320,8 +328,8 @@ theorem exists_norm_deriv_le_of_mem_polyDerivOpKer (hp : p ≠ 0) (hv : v ∈ po
   exact mul_le_mul_of_nonneg_left (hM _ (mem_Ici.mpr (by
     have := (hs i).1; have := mem_Ici.mp ht; linarith))) (norm_nonneg _)
 
-/-- If `p ≠ 0` and a solution of `p(D_t) v = 0` is bounded on `[0, ∞)`, then so is `q(D_t) v`
-for every polynomial `q`. -/
+/-- If $`p \ne 0` and a solution of $`p(D_t) v = 0` is bounded on $`[0, \infty)`, then so is
+$`q(D_t) v` for every polynomial {lean}`q`. -/
 theorem exists_norm_polyDerivOp_le_of_mem_polyDerivOpKer (hp : p ≠ 0)
     (hv : v ∈ polyDerivOpKer p) {M : ℝ} (hM : ∀ t ∈ Ici (0 : ℝ), ‖v t‖ ≤ M) (q : ℂ[X]) :
     ∃ C, ∀ t ∈ Ici (0 : ℝ), ‖polyDerivOp q v t‖ ≤ C := by
@@ -340,8 +348,8 @@ theorem exists_norm_polyDerivOp_le_of_mem_polyDerivOpKer (hp : p ≠ 0)
   rw [norm_mul, norm_mul, norm_pow, norm_neg, norm_I, one_pow, mul_one]
   exact mul_le_mul_of_nonneg_left (hC k t ht) (norm_nonneg _)
 
-/-- A solution of `∏ (D_t - σ) v = 0` over `σ` in the lower half-plane that is bounded on
-`[0, ∞)` vanishes. -/
+/-- A solution of $`\prod (D_t - \sigma) v = 0` over $`\sigma` in the lower half-plane that is
+bounded on $`[0, \infty)` vanishes. -/
 private theorem eq_zero_of_mem_polyDerivOpKer_prod {s : Multiset ℂ} (hs : ∀ z ∈ s, z.im < 0) :
     ∀ v ∈ polyDerivOpKer (prodXSubC s), ∀ M : ℝ, (∀ t ∈ Ici (0 : ℝ), ‖v t‖ ≤ M) → v = 0 := by
   induction s using Multiset.induction_on with
@@ -361,9 +369,10 @@ private theorem eq_zero_of_mem_polyDerivOpKer_prod {s : Multiset ℂ} (hs : ∀ 
       ((mem_polyDerivOpKer.mp hv).1.differentiable (by simp))
       (fun t ↦ by rw [hy0, Pi.zero_apply]) hM
 
-/-- **The bounded solutions on the half-line.** If `p` has no real root, the smooth solutions of
-`p(D_t) v = 0` that are bounded on `[0, ∞)` are exactly the smooth solutions of `M⁺(D_t) v = 0`,
-`M⁺ = plusFactor p` the factor of `p` with its roots in the upper half-plane. -/
+/-- *The bounded solutions on the half-line.* If {lean}`p` has no real root, the smooth solutions of
+$`p(D_t) v = 0` that are bounded on $`[0, \infty)` are exactly the smooth solutions of
+$`M^+(D_t) v = 0`, $`M^+ = \operatorname{plusFactor}(p)` the factor of {lean}`p` with its roots in
+the upper half-plane. -/
 theorem isBoundedHalfLineSolution_iff (hreal : ∀ τ : ℝ, p.eval (τ : ℂ) ≠ 0) :
     IsBoundedHalfLineSolution p v ↔
       ContDiff ℝ ∞ v ∧ ∀ t, polyDerivOp (plusFactor p) v t = 0 := by
@@ -399,9 +408,10 @@ theorem isBoundedHalfLineSolution_iff (hreal : ∀ τ : ℝ, p.eval (τ : ℂ) �
       exact exists_bound_of_mem_polyDerivOpKer_prod (fun z hz ↦ (Multiset.mem_filter.mp hz).2) v
         (mem_polyDerivOpKer.mpr ⟨hv, hplus⟩)
 
-/-- **Dimension of the bounded solutions.** If `p` has no real root, the smooth solutions of
-`p(D_t) v = 0` that are bounded on `[0, ∞)` form a space of dimension `deg M⁺`, the number of
-roots of `p` in the upper half-plane counted with multiplicity (`Polynomial.natDegree_plusFactor`).
+/-- *Dimension of the bounded solutions.* If {lean}`p` has no real root, the smooth solutions of
+$`p(D_t) v = 0` that are bounded on $`[0, \infty)` form a space of dimension $`\deg M^+`, the number
+of roots of {lean}`p` in the upper half-plane counted with multiplicity
+({name}`Polynomial.natDegree_plusFactor`).
 -/
 theorem exists_linearIndependent_isBoundedHalfLineSolution
     (hreal : ∀ τ : ℝ, p.eval (τ : ℂ) ≠ 0) :

@@ -9,15 +9,20 @@ public import Mathlib.Analysis.Calculus.Deriv.Basic
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Analysis.Calculus.Deriv.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The scalar Riccati equation `u' = κ u²` on the negative half-line
+# The scalar Riccati equation $`u' = \kappa u^2` on the negative half-line
 
-For `κ > 0`, a positive solution of `u' = κ u²` on `(-∞, 0)` has an affine reciprocal:
-`1 / u t = α - κ t` with `α ≥ 0` (`TauCeti.exists_eq_inv_of_deriv_eq_mul_sq`). Integrating once
-more, a `w` with positive derivative, `w'' = κ w'²` on `(-∞, 0)` and limit `0` at `0⁻` is
-`w t = -κ⁻¹ log (1 - t / r)` for some `r > 0` (`TauCeti.exists_eq_neg_mul_log_of_deriv_deriv_eq`).
-The case `α = 0` is excluded because it would make `w` tend to `+∞` at `0⁻`.
+For $`\kappa > 0`, a positive solution of $`u' = \kappa u^2` on $`(-\infty, 0)` has an affine
+reciprocal: $`1 / u t = \alpha - \kappa t` with $`\alpha \ge 0`
+({forward}`TauCeti.exists_eq_inv_of_deriv_eq_mul_sq`). Integrating once more, a $`w` with positive
+derivative, $`w'' = \kappa w'^2` on $`(-\infty, 0)` and limit $`0` at $`0^-` is
+$`w t = -\kappa^{-1} \log (1 - t / r)` for some $`r > 0`
+({forward}`TauCeti.exists_eq_neg_mul_log_of_deriv_deriv_eq`). The case $`\alpha = 0` is excluded
+because it would make $`w` tend to $`+\infty` at $`0^-`.
 
 These are the cumulant-generating functions of gamma laws, which is how the equation arises in
 Lukacs' characterization of the gamma law.
@@ -30,9 +35,10 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- **The Riccati equation `u' = κ u²` on `(-∞, 0)`.** A positive solution `u` with `κ > 0` has an
-affine reciprocal `1 / u t = α - κ t`, and `α ≥ 0`. Differentiability of `u` is not assumed: the
-equation makes `deriv u` nonzero on `(-∞, 0)`. -/
+/-- *The Riccati equation $`u' = \kappa u^2` on $`(-\infty, 0)`.* A positive solution {lean}`u` with
+$`\kappa > 0` has an affine reciprocal $`1 / u t = \alpha - \kappa t`, and $`\alpha \ge 0`.
+Differentiability of {lean}`u` is not assumed: the equation makes {lean}`deriv u` nonzero on
+$`(-\infty, 0)`. -/
 theorem exists_eq_inv_of_deriv_eq_mul_sq {u : ℝ → ℝ} {k : ℝ} (hk : 0 < k)
     (hpos : ∀ t < 0, 0 < u t) (hode : ∀ t < 0, deriv u t = k * u t ^ 2) :
     ∃ α, 0 ≤ α ∧ ∀ t < 0, u t = (α - k * t)⁻¹ := by
@@ -62,10 +68,11 @@ theorem exists_eq_inv_of_deriv_eq_mul_sq {u : ℝ → ℝ} {k : ℝ} (hk : 0 < k
     field_simp
   linarith
 
-/-- **Integration of `w'' = κ w'²` on `(-∞, 0)`.** If `w` has positive derivative, tends to `0` at
-`0⁻`, and solves `w'' = κ w'²` with `κ > 0`, then `w t = -κ⁻¹ log (1 - t / r)` for some `r > 0`:
-`w` is the cumulant-generating function of a gamma law of shape `κ⁻¹` and rate `r`.
-Differentiability of `w` is not assumed: its derivative is positive on `(-∞, 0)`. -/
+/-- *Integration of $`w'' = \kappa w'^2` on $`(-\infty, 0)`.* If {lean}`w` has positive derivative,
+tends to $`0` at $`0^-`, and solves $`w'' = \kappa w'^2` with $`\kappa > 0`, then
+$`w t = -\kappa^{-1} \log (1 - t / r)` for some $`r > 0`: {lean}`w` is the cumulant-generating
+function of a gamma law of shape $`\kappa^{-1}` and rate $`r`. Differentiability of {lean}`w` is not
+assumed: its derivative is positive on $`(-\infty, 0)`. -/
 theorem exists_eq_neg_mul_log_of_deriv_deriv_eq {w : ℝ → ℝ} {k : ℝ} (hk : 0 < k)
     (hpos : ∀ t < 0, 0 < deriv w t) (h0 : Tendsto w (𝓝[<] 0) (𝓝 0))
     (hode : ∀ t < 0, deriv (deriv w) t = k * deriv w t ^ 2) :

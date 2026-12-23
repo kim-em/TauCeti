@@ -11,48 +11,53 @@ public import TauCeti.Analysis.ODE.RungeKutta.Solvability
 import Mathlib.Tactic.Module
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Analysis.Calculus.Taylor.LipschitzDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trapezoidal rule
 
-The trapezoidal rule is the two-stage Runge–Kutta method with tableau `A = (0, 0; 1/2, 1/2)`,
-`b = (1/2, 1/2)`, `c = (0, 1)`. Its first stage is `f t y`, and its increment `Φ` solves
-`Φ = (1/2) • (f t y + f (t + h) (y + h • Φ))`, so its step `z = y + h • Φ` solves
-`z = y + (h/2) • (f t y + f (t + h) z)`.
+The trapezoidal rule is the two-stage Runge–Kutta method with tableau
+$`A = \begin{pmatrix} 0 & 0 \\ 1/2 & 1/2 \end{pmatrix}`, $`b = (1/2, 1/2)`, $`c = (0, 1)`. Its first
+stage is $`f(t, y)`, and its increment $`\Phi` solves
+$`\Phi = (1/2) \cdot (f t y + f (t + h) (y + h \cdot \Phi))`, so its step $`z = y + h \cdot \Phi`
+solves $`z = y + (h/2) \cdot (f t y + f (t + h) z)`.
 
-The absolute row sums of its matrix are `0` and `1`, so the general solvability theorem
-`TauCeti.ButcherTableau.existsUnique_isStage` gives a unique stage vector only for `|h| L < 1`
-when `f` is `L`-Lipschitz in the state. Since the first stage is explicit, the second one is the
-fixed point of a map of the state space with Lipschitz constant `|h| L / 2`, so on a complete
-space the stage vector is unique for `|h| L < 2`, and the increment is then Lipschitz in the
-state with constant `L / (1 - |h| L / 2)`.
+The absolute row sums of its matrix are $`0` and $`1`, so the general solvability theorem
+{name}`TauCeti.ButcherTableau.existsUnique_isStage` gives a unique stage vector only for
+$`|h| L < 1` when $`f` is $`L`-Lipschitz in the state. Since the first stage is explicit, the second
+one is the fixed point of a map of the state space with Lipschitz constant $`|h| L / 2`, so on a
+complete space the stage vector is unique for $`|h| L < 2`, and the increment is then Lipschitz in
+the state with constant $`L / (1 - |h| L / 2)`.
 
-The defect `e` of the method along a solution `y` of `y' = f (t, y)` on `[a, b]` is the
-trapezoidal rule residual, at most `M₃ h³ / 12` when the derivative `y₂` of `y' r = f r (y r)` is
-`M₃`-Lipschitz, plus `(h/2)` times the difference of the field at `y (t + h)` and at the numerical
-value `y (t + h) - e`. Solving for `‖e‖` gives the bound `M₃ h³ / (12 (1 - h L / 2))` for
-`h L < 2`, and the convergence theorem turns it into a global error bound of order `hmax²`.
+The defect $`e` of the method along a solution $`y` of $`y' = f(t, y)` on $`[a, b]` is the
+trapezoidal rule residual, at most $`M_3 h^3 / 12` when the derivative $`y_2` of
+$`y'(r) = f(r, y(r))` is $`M_3`-Lipschitz, plus $`(h/2)` times the difference of the field at
+$`y(t + h)` and at the numerical value $`y(t + h) - e`. Solving for $`\|e\|` gives the bound
+$`M_3 h^3 / (12 (1 - h L / 2))` for $`h L < 2`, and the convergence theorem turns it into a global
+error bound of order $`\mathrm{hmax}^2`.
 
 ## Main declarations
 
-* `TauCeti.trapezoid`: the tableau of the trapezoidal rule.
+* {forward}`TauCeti.trapezoid`: the tableau of the trapezoidal rule.
 
 ## Main results
 
-* `TauCeti.trapezoid_increment_eq` and `TauCeti.trapezoid_step_eq`: the equations solved by the
-  increment and by the step of the method.
-* `TauCeti.trapezoid_existsUnique_isStage`: for `|h| L < 2` the stage equations have exactly one
-  solution.
-* `TauCeti.trapezoid_norm_increment_sub_le`: for `|h| L < 2` the increment is Lipschitz in the
-  state with constant `L / (1 - |h| L / 2)`.
-* `TauCeti.trapezoid_defect_le`: the defect is at most `M₃ h³ / (12 (1 - h L / 2))`.
-* `TauCeti.trapezoid_error_le`: on a mesh with steps in `[0, hmax]`, `hmax L < 2`, the global
-  error is at most
-  `gronwallBound ‖y a - y₀‖ (L / (1 - hmax L / 2)) (M₃ hmax² / (12 (1 - hmax L / 2))) (t_n - a)`.
+* {forward}`TauCeti.trapezoid_increment_eq` and {forward}`TauCeti.trapezoid_step_eq`: the equations
+  solved by the increment and by the step of the method.
+* {forward}`TauCeti.trapezoid_existsUnique_isStage`: for $`|h| L < 2` the stage equations have
+  exactly one solution.
+* {forward}`TauCeti.trapezoid_norm_increment_sub_le`: for $`|h| L < 2` the increment is Lipschitz in
+  the state with constant $`L / (1 - |h| L / 2)`.
+* {forward}`TauCeti.trapezoid_defect_le`: the defect is at most $`M_3 h^3 / (12 (1 - h L / 2))`.
+* {forward}`TauCeti.trapezoid_error_le`: on a mesh with steps in $`[0, \mathrm{hmax}]`,
+  $`\operatorname{hmax}(L) < 2`, the global error is at most
+  $`\operatorname{gronwallBound}(\|y(a) - y_0\|, L / (1 - \mathrm{hmax} L / 2), M_3 \mathrm{hmax}^2 / (12 (1 - \mathrm{hmax} L / 2)), t_n - a)`.
 
 ## References
 
-* E. Süli, *Numerical Solution of Ordinary Differential Equations*, lecture notes, University of
+* E. Süli, _Numerical Solution of Ordinary Differential Equations_, lecture notes, University of
   Oxford, 2022, Section 2.4, for the trapezoidal rule and its truncation error.
 * E. Hairer, S. P. Nørsett and G. Wanner, *Solving Ordinary Differential Equations I: Nonstiff
   Problems*, 2nd ed., Springer, 1993, Section II.7, for the trapezoidal rule as a Runge–Kutta
@@ -66,8 +71,8 @@ open scoped NNReal
 
 namespace TauCeti
 
-/-- The tableau of the **trapezoidal rule**, `A = (0, 0; 1/2, 1/2)`, `b = (1/2, 1/2)`,
-`c = (0, 1)`. -/
+/-- The tableau of the *trapezoidal rule*, $`A = \begin{pmatrix} 0 & 0 \\ 1/2 & 1/2 \end{pmatrix}`,
+$`b = (1/2, 1/2)`, $`c = (0, 1)`. -/
 noncomputable def trapezoid : ButcherTableau 2 := ⟨!![0, 0; 1 / 2, 1 / 2], ![1 / 2, 1 / 2], ![0, 1]⟩
 
 /-- The stage matrix of the trapezoidal tableau. -/
@@ -86,15 +91,15 @@ section Tableau
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] {f : ℝ → E → E} {t h : ℝ} {u : E}
 
-/-- The stage equations of the trapezoidal tableau: the first stage is `f t u` and the second
-solves `k 1 = f (t + h) (u + (h/2) • (k 0 + k 1))`. -/
+/-- The stage equations of the trapezoidal tableau: the first stage is {lean}`f t u` and the second
+solves {lean}`k 1 = f (t + h) (u + (h/2) • (k 0 + k 1))`. -/
 theorem trapezoid_isStage_iff {k : Fin 2 → E} :
     trapezoid.IsStage f t u h k ↔ k 0 = f t u ∧ k 1 = f (t + h) (u + (h / 2) • (k 0 + k 1)) := by
   simp [ButcherTableau.isStage_iff, Fin.forall_fin_two, Fin.sum_univ_two, smul_smul,
     div_eq_mul_inv]
 
 /-- If the stage equations of the trapezoidal tableau have exactly one solution, the increment
-`Φ` solves `Φ = (1/2) • (f t u + f (t + h) (u + h • Φ))`. -/
+$`\Phi` solves $`\Phi = (1/2) \cdot (f t u + f (t + h) (u + h \cdot \Phi))`. -/
 theorem trapezoid_increment_eq (hk : ∃! k, trapezoid.IsStage f t u h k) :
     trapezoid.increment f t u h =
       (1 / 2 : ℝ) • (f t u + f (t + h) (u + h • trapezoid.increment f t u h)) := by
@@ -109,7 +114,8 @@ theorem trapezoid_increment_eq (hk : ∃! k, trapezoid.IsStage f t u h k) :
   rw [hsmul, ← h₁, ← h₀, ← hinc]
 
 /-- If the stage equations of the trapezoidal tableau have exactly one solution, the step
-`z = u + h • Φ` solves the trapezoidal equation `z = u + (h/2) • (f t u + f (t + h) z)`. -/
+$`z = u + h \cdot \Phi` solves the trapezoidal equation
+$`z = u + (h/2) \cdot (f t u + f (t + h) z)`. -/
 theorem trapezoid_step_eq (hk : ∃! k, trapezoid.IsStage f t u h k) :
     u + h • trapezoid.increment f t u h =
       u + (h / 2) • (f t u + f (t + h) (u + h • trapezoid.increment f t u h)) := by
@@ -120,10 +126,10 @@ end Tableau
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E → E} {L : ℝ≥0}
 
-/-- **Unique solvability of the trapezoidal stage equations.** On a complete space, if `f` is
-`L`-Lipschitz in the state and `|h| L < 2`, the stage equations of the trapezoidal tableau have
-exactly one solution: the second stage is the fixed point of the contraction
-`v ↦ f (t + h) (u + (h/2) • (f t u + v))`, with constant `|h| L / 2`. -/
+/-- *Unique solvability of the trapezoidal stage equations.* On a complete space, if {lean}`f` is
+{lean}`L`-Lipschitz in the state and $`|h| L < 2`, the stage equations of the trapezoidal tableau
+have exactly one solution: the second stage is the fixed point of the contraction
+$`v \mapsto f (t + h) (u + (h/2) \cdot (f t u + v))`, with constant $`|h| L / 2`. -/
 theorem trapezoid_existsUnique_isStage [CompleteSpace E] (hf : ∀ r, LipschitzWith L (f r))
     {h : ℝ} (hhL : |h| * L < 2) (t : ℝ) (u : E) : ∃! k, trapezoid.IsStage f t u h k := by
   set g : E → E := fun v ↦ f (t + h) (u + (h / 2) • (f t u + v))
@@ -148,9 +154,9 @@ theorem trapezoid_existsUnique_isStage [CompleteSpace E] (hf : ∀ r, LipschitzW
   · rw [Matrix.cons_val_zero, h₀]
   · rw [Matrix.cons_val_one, Matrix.cons_val_zero, hg.fixedPoint_unique hfix]
 
-/-- **The Lipschitz constant of the trapezoidal rule.** On a complete space, if `f` is
-`L`-Lipschitz in the state and `|h| L < 2`, the increment of the trapezoidal rule satisfies
-`‖Φ t u h - Φ t u' h‖ ≤ L / (1 - |h| L / 2) ‖u - u'‖`. -/
+/-- *The Lipschitz constant of the trapezoidal rule.* On a complete space, if {lean}`f` is
+{lean}`L`-Lipschitz in the state and $`|h| L < 2`, the increment of the trapezoidal rule satisfies
+$`\|\Phi t u h - \Phi t u' h\| \le L / (1 - |h| L / 2) \|u - u'\|`. -/
 theorem trapezoid_norm_increment_sub_le [CompleteSpace E] (hf : ∀ r, LipschitzWith L (f r))
     {h : ℝ} (hhL : |h| * L < 2) (t : ℝ) (u u' : E) :
     ‖trapezoid.increment f t u h - trapezoid.increment f t u' h‖ ≤
@@ -181,10 +187,11 @@ theorem trapezoid_norm_increment_sub_le [CompleteSpace E] (hf : ∀ r, Lipschitz
   rw [div_mul_eq_mul_div]
   exact le_div_of_le_add_mul (by linarith) hle
 
-/-- **The defect of the trapezoidal rule.** On a complete space, let `y` solve `y' = f (t, y)` on
-`[a, b]`, let `f` be `L`-Lipschitz in the state and let `y'` have a derivative `y₂` within
-`[a, b]` which is `M₃`-Lipschitz there. For `a ≤ t`, `0 ≤ h`, `t + h ≤ b` and `h L < 2`, the
-defect of the trapezoidal rule is at most `M₃ h³ / (12 (1 - h L / 2))`. -/
+/-- *The defect of the trapezoidal rule.* On a complete space, let {lean}`y` solve $`y' = f(t, y)`
+on $`[a, b]`, let {lean}`f` be {lean}`L`-Lipschitz in the state and let $`y'` have a derivative
+{lean}`y₂` within $`[a, b]` which is {lean}`M₃`-Lipschitz there. For $`a \le t`, $`0 \le h`,
+$`t + h \le b` and $`h L < 2`, the defect of the trapezoidal rule is at most
+$`M_3 h^3 / (12 (1 - h L / 2))`. -/
 theorem trapezoid_defect_le [CompleteSpace E] {y y₂ : ℝ → E} {a b t h : ℝ} {M₃ : ℝ≥0}
     (hy : IsIntegralCurveOn y f (Icc a b)) (hf : ∀ r, LipschitzWith L (f r))
     (hy₂ : ∀ r ∈ Icc a b, HasDerivWithinAt (fun r ↦ f r (y r)) (y₂ r) (Icc a b) r)
@@ -219,12 +226,13 @@ theorem trapezoid_defect_le [CompleteSpace E] {y y₂ : ℝ → E} {a b t h : �
     (hle.trans_eq (by ring))).trans_eq ?_
   rw [div_div]
 
-/-- **The global error of the trapezoidal rule.** On a complete space, let `y` solve
-`y' = f (t, y)` on `[a, b]`, let `f` be `L`-Lipschitz in the state and let `y'` have an
-`M₃`-Lipschitz derivative `y₂` within `[a, b]`. On every mesh from `a` with steps in `[0, hmax]`,
-`hmax L < 2`, and last node `t_N ≤ b`, the numerical solution from `y₀` satisfies, for `n ≤ N`,
-`‖y (t_n) - Y n‖ ≤ gronwallBound ‖y a - y₀‖ (L / (1 - hmax L / 2))
-(M₃ hmax² / (12 (1 - hmax L / 2))) (t_n - a)`. -/
+/-- *The global error of the trapezoidal rule.* On a complete space, let {lean}`y` solve
+$`y' = f(t, y)` on $`[a, b]`, let {lean}`f` be {lean}`L`-Lipschitz in the state and let $`y'` have
+an {lean}`M₃`-Lipschitz derivative {lean}`y₂` within $`[a, b]`. On every mesh from {lean}`a` with
+steps in {lean}`[0, hmax]`, $`\operatorname{hmax}(L) < 2`, and last node $`t_N \le b`, the numerical
+solution from {lean}`y₀` satisfies, for $`n \le N`, $`\|y(t_n) - Y(n)\| \le` {name}`gronwallBound`
+$`(\|y(a) - y_0\|, L / (1 - \mathrm{hmax} L / 2), M_3 \mathrm{hmax}^2 / (12 (1 - \mathrm{hmax} L / 2)), t_n - a)`.
+-/
 theorem trapezoid_error_le [CompleteSpace E] {y y₂ : ℝ → E} {a b : ℝ} {M₃ : ℝ≥0}
     (hy : IsIntegralCurveOn y f (Icc a b)) (hf : ∀ r, LipschitzWith L (f r))
     (hy₂ : ∀ r ∈ Icc a b, HasDerivWithinAt (fun r ↦ f r (y r)) (y₂ r) (Icc a b) r)

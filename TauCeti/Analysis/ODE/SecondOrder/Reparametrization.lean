@@ -11,31 +11,36 @@ import Mathlib.Analysis.Calculus.Deriv.Inv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import TauCeti.Analysis.Calculus.IntervalIntegral.Inverse
 import TauCeti.Order.Monotone.InvFunOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The reparametrization equation `φ'' + f(φ) φ'² = 0`
+# The reparametrization equation $`\varphi'' + f(\varphi) \varphi'^2 = 0`
 
-Let `f` be continuous on an open interval `s ⊆ ℝ`.  This file solves the autonomous second-order
-equation
+Let $`f` be continuous on an open interval $`s \subseteq \mathbb{R}`. This file solves the
+autonomous second-order equation
 
-`φ'' + f(φ) φ'² = 0`
+$`\varphi'' + f(\varphi) \varphi'^2 = 0`
 
-by an increasing change of parameter `φ` from an open interval `u` onto `s`.
+by an increasing change of parameter $`\varphi` from an open interval $`u` onto $`s`.
 
 This is the equation a change of parameter must satisfy to turn a curve with acceleration
-`D_t γ' = f γ'` into one with zero acceleration: by the chain rule
-`D_t (γ ∘ φ)' = (φ'' + f(φ) φ'²) γ'(φ)`.  So it turns a pregeodesic of a connection into a
-geodesic.
+$`D_t \gamma' = f \gamma'` into one with zero acceleration: by the chain rule
+$`D_t (\gamma \circ \varphi)' = (\varphi'' + f(\varphi) \varphi'^2) \gamma'(\varphi)`. So it turns a
+pregeodesic of a connection into a geodesic.
 
-The solution is explicit.  Writing `w = exp (∫ f)` for a primitive of `f` exponentiated, the
-function `τ = ∫ w` is strictly increasing on `s` with derivative `w > 0`, and `φ` is its inverse on
-`u = τ '' s`.  Then `φ' = 1 / w(φ)` and `φ'' = -f(φ) w(φ) φ' / w(φ)² = -f(φ) φ'²`.  No existence
-theorem for differential equations is used, and `f` need only be continuous.
+The solution is explicit. Writing $`w = \exp(\int f)` for a primitive of $`f` exponentiated, the
+function $`\tau = \int w` is strictly increasing on $`s` with derivative $`w > 0`, and $`\varphi` is
+its inverse on $`u = \tau '' s`. Then $`\varphi' = 1 / w(\varphi)` and
+$`\varphi'' = -f(\varphi) w(\varphi) \varphi' / w(\varphi)^2 = -f(\varphi) \varphi'^2`. No existence
+theorem for differential equations is used, and $`f` need only be continuous.
 
 ## Main results
 
-* `TauCeti.exists_strictMonoOn_deriv_deriv_add_mul_deriv_sq_eq_zero`: an increasing `C²` solution
-  `φ` of `φ'' + f(φ) φ'² = 0` with positive derivative, mapping an open interval onto `s`.
+* {forward}`TauCeti.exists_strictMonoOn_deriv_deriv_add_mul_deriv_sq_eq_zero`: an increasing $`C^2`
+  solution $`\varphi` of $`\varphi'' + f(\varphi) \varphi'^2 = 0` with positive derivative, mapping
+  an open interval onto $`s`.
 -/
 
 public section
@@ -46,9 +51,10 @@ namespace TauCeti
 
 variable {f : ℝ → ℝ} {s : Set ℝ}
 
-/-- The second stage of the solution: if `φ' = 1 / w(φ)` on an open set `u` which `φ` maps into
-`s`, where `w` is positive on `s` with `w' = w f` there and `f` is continuous on `s`, then `φ` is
-`C²` on `u` and solves `φ'' + f(φ) φ'² = 0` there. -/
+/-- The second stage of the solution: if $`\varphi' = 1 / w(\varphi)` on an open set {lean}`u` which
+{lean}`φ` maps into {lean}`s`, where {lean}`w` is positive on {lean}`s` with $`w' = w f` there and
+{lean}`f` is continuous on {lean}`s`, then {lean}`φ` is $`C^2` on {lean}`u` and solves
+$`\varphi'' + f(\varphi) \varphi'^2 = 0` there. -/
 private theorem contDiffOn_two_and_deriv_deriv_add_mul_deriv_sq_eq_zero {φ w : ℝ → ℝ}
     {u : Set ℝ} (hf : ContinuousOn f s) (hw : ∀ t ∈ s, HasDerivAt w (w t * f t) t)
     (hwpos : ∀ t ∈ s, 0 < w t) (hu : IsOpen u) (hmaps : MapsTo φ u s)
@@ -79,9 +85,10 @@ private theorem contDiffOn_two_and_deriv_deriv_add_mul_deriv_sq_eq_zero {φ w : 
   · rw [(hderiv.eventuallyEq_of_mem (hu.mem_nhds hy)).deriv_eq, (hφ' y hy).deriv, hderiv hy]
     ring
 
-/-- **Solving the reparametrization equation.**  For `f` continuous on an open interval `s`,
-there is an open interval `u` and a function `φ`, strictly increasing and `C²` on `u` with positive
-derivative, mapping `u` onto `s` and solving `φ'' + f(φ) φ'² = 0` on `u`. -/
+/-- *Solving the reparametrization equation.* For {lean}`f` continuous on an open interval
+{lean}`s`, there is an open interval $`u` and a function $`\varphi`, strictly increasing and $`C^2`
+on $`u` with positive derivative, mapping $`u` onto {lean}`s` and solving
+$`\varphi'' + f(\varphi) \varphi'^2 = 0` on $`u`. -/
 theorem exists_strictMonoOn_deriv_deriv_add_mul_deriv_sq_eq_zero (hs : IsOpen s)
     (hs' : s.OrdConnected) (hf : ContinuousOn f s) :
     ∃ φ : ℝ → ℝ, ∃ u : Set ℝ, IsOpen u ∧ u.OrdConnected ∧ StrictMonoOn φ u ∧ φ '' u = s ∧

@@ -18,40 +18,45 @@ import TauCeti.Analysis.InnerProductSpace.Laplacian.Basic
 import TauCeti.Analysis.Normed.Operator.ContinuousLinearEquiv
 import TauCeti.Analysis.PDE.Ellipticity.BilinearForm
 import TauCeti.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant-coefficient elliptic operators as the Laplacian in linear coordinates
 
-Let `A` be a constant `n × n` coefficient matrix whose quadratic form satisfies
-`λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` with `0 < λ`. This file shows that the operator
-`u ↦ ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu` is the Laplacian after a linear change of variables whose stretching is
-controlled by `λ` and `Λ`, so that `C²` solutions of `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = 0` become harmonic
-functions in the new coordinates. This reduces questions about constant-coefficient elliptic
-equations, such as decay estimates on balls, to the corresponding questions for harmonic
-functions. The same holds for the gradient of a solution, so that its decay on balls also
-follows from that of harmonic functions.
+Let $`A` be a constant $`n \times n` coefficient matrix whose quadratic form satisfies
+$`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2` with $`0 < \lambda`. This file shows that
+the operator $`u \mapsto \sum_{ij} A_{ij} \partial_i \partial_j u` is the Laplacian after a linear
+change of variables whose stretching is controlled by $`\lambda` and $`\Lambda`, so that $`C^2`
+solutions of $`\sum_{ij} A_{ij} \partial_i \partial_j u = 0` become harmonic functions in the new
+coordinates. This reduces questions about constant-coefficient elliptic equations, such as decay
+estimates on balls, to the corresponding questions for harmonic functions. The same holds for the
+gradient of a solution, so that its decay on balls also follows from that of harmonic functions.
 
 ## The argument
 
-Only the symmetric part `S` of `A` enters the operator, because the second derivative of `u` is
-symmetric. Let `T = √S`, the positive square root of the positive definite matrix `S`. By the
-chain rule `Δ (u ∘ T) = (∑ᵢⱼ (T Tᵀ)ᵢⱼ ∂ᵢ∂ⱼu) ∘ T`
-(`TauCeti.laplacian_comp_toEuclideanCLE_apply`), and `T Tᵀ = S`. Since `‖T y‖² = yᵀ A y`, the
-map `T` stretches lengths by at most `√Λ` and its inverse by at most `1 / √λ`.
+Only the symmetric part $`S` of $`A` enters the operator, because the second derivative of $`u` is
+symmetric. Let $`T = \sqrt{S}`, the positive square root of the positive definite matrix $`S`. By
+the chain rule
+$`\Delta (u \circ T) = \left(\sum_{ij} (T T^T)_{ij} \partial_i \partial_j u\right) \circ T`
+({name}`TauCeti.laplacian_comp_toEuclideanCLE_apply`), and $`T T^T = S`. Since
+$`\|T y\|^2 = y^T A y`, the map $`T` stretches lengths by at most $`\sqrt{\Lambda}` and its inverse
+by at most $`1 / \sqrt{\lambda}`.
 
 ## Main declarations
 
-* `TauCeti.PDE.exists_continuousLinearEquiv_laplacian_comp_eq`: an elliptic constant-coefficient
-  operator is the Laplacian after a linear change of variables with controlled condition number,
-  in which its quadratic form is the squared Euclidean norm.
-* `TauCeti.PDE.harmonicOnNhd_comp_of_sum_smul_fderiv_fderiv_eq_zero`: after such a change of
-  variables, a `C²` solution on an open set becomes a harmonic function.
-* `TauCeti.PDE.harmonicOnNhd_gradient_comp_of_sum_smul_fderiv_fderiv_eq_zero`: so does the
-  gradient of a scalar `C²` solution.
+* {forward}`TauCeti.PDE.exists_continuousLinearEquiv_laplacian_comp_eq`: an elliptic
+  constant-coefficient operator is the Laplacian after a linear change of variables with controlled
+  condition number, in which its quadratic form is the squared Euclidean norm.
+* {forward}`TauCeti.PDE.harmonicOnNhd_comp_of_sum_smul_fderiv_fderiv_eq_zero`: after such a change
+  of variables, a $`C^2` solution on an open set becomes a harmonic function.
+* {forward}`TauCeti.PDE.harmonicOnNhd_gradient_comp_of_sum_smul_fderiv_fderiv_eq_zero`: so does the
+  gradient of a scalar $`C^2` solution.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 6.1 (reduction of a constant-coefficient operator to the Laplacian by a linear change
   of variables).
 -/
@@ -68,17 +73,19 @@ namespace PDE
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {F : Type*} [NormedAddCommGroup F]
   [NormedSpace ℝ F]
 
-/-- **A constant-coefficient operator is the Laplacian in suitable linear coordinates.** Let `A`
-be a square matrix whose quadratic form satisfies `λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` with `0 < λ`. Then
-there is a continuous linear automorphism `e` of `EuclideanSpace ℝ ι`, with `‖e y‖² = yᵀ A y`, so
-that `‖e⁻¹ x‖ ≤ ‖x‖ / √λ` and `‖e y‖ ≤ √Λ ‖y‖`, such that
+/-- *A constant-coefficient operator is the Laplacian in suitable linear coordinates.* Let {lean}`A`
+be a square matrix whose quadratic form satisfies
+$`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2` with $`0 < \lambda`. Then there is a
+continuous linear automorphism $`e` of {lean}`EuclideanSpace ℝ ι`, with $`\|e y\|^2 = y^T A y`, so
+that $`\|e^{-1} x\| \le \|x\| / \sqrt{\lambda}` and $`\|e y\| \le \sqrt{\Lambda} \|y\|`, such that
 
-`Δ (u ∘ e) y = ∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu (e y)`
+$`\Delta (u \circ e)(y) = \sum_{ij} A_{ij} \partial_i \partial_j u(e(y))`
 
-for every `u` twice continuously differentiable near `e y`. So `u` solves `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = 0`
-exactly when `u ∘ e` is harmonic, and on the Fourier side the symbol `ξᵀ A ξ` of the operator
-becomes `‖e ξ‖²`. One can take `e` to be the square root of the symmetric part of `A`; only the
-symmetric part matters, since the second derivative of `u` is symmetric. -/
+for every $`u` twice continuously differentiable near $`e(y)`. So $`u` solves
+$`\sum_{ij} A_{ij} \partial_i \partial_j u = 0` exactly when $`u \circ e` is harmonic, and on the
+Fourier side the symbol $`\xi^T A \xi` of the operator becomes $`\|e \xi\|^2`. One can take $`e` to
+be the square root of the symmetric part of {lean}`A`; only the symmetric part matters, since the
+second derivative of $`u` is symmetric. -/
 theorem exists_continuousLinearEquiv_laplacian_comp_eq {A : Matrix ι ι ℝ} {lam Lam : ℝ}
     (hlam : 0 < lam) (hA : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
     (hA' : ∀ ξ : EuclideanSpace ℝ ι, A.toQuadraticForm' ξ ≤ Lam * ‖ξ‖ ^ 2) :
@@ -134,10 +141,13 @@ theorem exists_continuousLinearEquiv_laplacian_comp_eq {A : Matrix ι ι ℝ} {l
 
 variable {A : Matrix ι ι ℝ}
 
-/-- **Solutions become harmonic after the change of variables.** If `e` is a continuous linear
-automorphism with `Δ (u ∘ e) = (∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu) ∘ e` for every `u` that is `C²` at the relevant
-point, as provided by `exists_continuousLinearEquiv_laplacian_comp_eq`, then a `C²` solution of
-`∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = 0` on an open set `s` becomes harmonic on `e ⁻¹' s`. -/
+/-- *Solutions become harmonic after the change of variables.* If {lean}`e` is a continuous linear
+automorphism with
+$`\Delta (u \circ e) = \left(\sum_{ij} A_{ij} \partial_i \partial_j u\right) \circ e` for every
+{lean}`u` that is $`C^2` at the relevant point, as provided by
+{name}`exists_continuousLinearEquiv_laplacian_comp_eq`, then a $`C^2` solution of
+$`\sum_{ij} A_{ij} \partial_i \partial_j u = 0` on an open set {lean}`s` becomes harmonic on
+{lean}`e ⁻¹' s`. -/
 theorem harmonicOnNhd_comp_of_sum_smul_fderiv_fderiv_eq_zero
     {e : EuclideanSpace ℝ ι ≃L[ℝ] EuclideanSpace ℝ ι}
     (he : ∀ (u : EuclideanSpace ℝ ι → F) (y : EuclideanSpace ℝ ι), ContDiffAt ℝ 2 u (e y) →
@@ -153,12 +163,14 @@ theorem harmonicOnNhd_comp_of_sum_smul_fderiv_fderiv_eq_zero
   filter_upwards [(hs.preimage e.continuous).mem_nhds hy] with z hz
   rw [he u z (hu.contDiffAt (hs.mem_nhds hz)), hLu _ hz, Pi.zero_apply]
 
-/-- **The gradient of a solution becomes harmonic after the change of variables.** If `e` is a
-continuous linear automorphism with `Δ (u ∘ e) = (∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu) ∘ e` for every scalar `u` that is
-`C²` at the relevant point, as provided by `exists_continuousLinearEquiv_laplacian_comp_eq`, and
-`u` is a scalar `C²` solution of `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼu = 0` on an open set `s`, then `∇u ∘ e` is
-harmonic on `e ⁻¹' s`: it is the image of the gradient of the harmonic `u ∘ e` under the
-adjoint of `e⁻¹`. -/
+/-- *The gradient of a solution becomes harmonic after the change of variables.* If {lean}`e` is a
+continuous linear automorphism with
+$`\Delta (u \circ e) = \left(\sum_{ij} A_{ij} \partial_i \partial_j u\right) \circ e` for every
+scalar {lean}`u` that is $`C^2` at the relevant point, as provided by
+{name}`exists_continuousLinearEquiv_laplacian_comp_eq`, and {lean}`u` is a scalar $`C^2` solution of
+$`\sum_{ij} A_{ij} \partial_i \partial_j u = 0` on an open set {lean}`s`, then $`\nabla u \circ e`
+is harmonic on {lean}`e ⁻¹' s`: it is the image of the gradient of the harmonic $`u \circ e` under
+the adjoint of $`e^{-1}`. -/
 theorem harmonicOnNhd_gradient_comp_of_sum_smul_fderiv_fderiv_eq_zero
     {e : EuclideanSpace ℝ ι ≃L[ℝ] EuclideanSpace ℝ ι}
     (he : ∀ (u : EuclideanSpace ℝ ι → ℝ) (y : EuclideanSpace ℝ ι), ContDiffAt ℝ 2 u (e y) →

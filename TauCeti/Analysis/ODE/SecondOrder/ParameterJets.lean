@@ -8,11 +8,13 @@ module
 public import TauCeti.Analysis.ODE.ParameterJets
 import Mathlib.Analysis.Normed.Operator.Prod
 
+set_option doc.verso true
+
 /-!
 # Parameter-jet estimates for second-order linear equations
 
-For `y' = v` and `v' = -R y`, parameter derivatives of the position and velocity
-are controlled by the parameter derivatives of `R` and the initial data. The same
+For $`y' = v` and $`v' = -R y`, parameter derivatives of the position and velocity
+are controlled by the parameter derivatives of $`R` and the initial data. The same
 estimate applies to operator-valued Jacobi solutions using continuous composition.
 The time interval and reference time are explicit; no completeness or dimension
 assumption is needed.
@@ -36,7 +38,7 @@ section Coefficient
 variable {𝕜 P F : Type*} [NontriviallyNormedField 𝕜] [NormedAddCommGroup P] [NormedSpace 𝕜 P]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The first-order coefficient of the Jacobi equation `y'' + R y = 0`. -/
+/-- The first-order coefficient of the Jacobi equation $`y'' + R y = 0`. -/
 def jacobiODECoeff (R : F →L[𝕜] F) : (F × F) →L[𝕜] (F × F) :=
   (ContinuousLinearMap.snd 𝕜 F F).prod (-(R.comp (ContinuousLinearMap.fst 𝕜 F F)))
 

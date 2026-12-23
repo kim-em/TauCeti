@@ -10,37 +10,42 @@ import TauCeti.Analysis.PDE.EnergyForm.Garding
 import TauCeti.Analysis.Sobolev.Poincare.WholeSpace
 import TauCeti.Analysis.Sobolev.W1p.ConnectedComponents
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Energy-form lower bounds on slab- or ball-contained domains
 
-For a uniformly elliptic divergence-form operator with bounded drift and nonnegative potential on
-a domain `Ω ⊆ ℝ^{n+1}`, the Poincaré inequalities of `TauCeti.Analysis.Sobolev.Poincare.W1p0`
-turn the general lower bound
-`TauCeti.PDE.UniformlyEllipticOn.mul_norm_sq_le_energyFormH1_self_of_poincare` into explicit
-lower bounds on `H¹₀(Ω)`.
+For a uniformly elliptic divergence-form operator with bounded drift and nonnegative potential on a
+domain $`\Omega \subseteq \mathbb{R}^{n+1}`, the Poincaré inequalities of
+{module}`TauCeti.Analysis.Sobolev.Poincare.W1p0` turn the general lower bound
+{name}`TauCeti.PDE.UniformlyEllipticOn.mul_norm_sq_le_energyFormH1_self_of_poincare` into explicit
+lower bounds on $`H^1_0(\Omega)`.
 
-Some such geometric restriction is needed: on the whole space `ℝⁿ` no Poincaré inequality holds,
-and the energy form of a bounded principal coefficient without drift and mass is not coercive on
-`H¹₀(ℝⁿ)` (`TauCeti.PDE.not_isCoercive_energyFormH1L0_top`). Without any geometric restriction it
-is still definite on `H¹₀(Ω)`: `λ ‖∇w‖² ≤ a(w, w)`, and an element of `H¹₀(Ω)` with zero gradient
+Some such geometric restriction is needed: on the whole space $`\mathbb{R}^n` no Poincaré inequality
+holds, and the energy form of a bounded principal coefficient without drift and mass is not coercive
+on $`H^1_0(\mathbb{R}^n)` ({forward}`TauCeti.PDE.not_isCoercive_energyFormH1L0_top`). Without any
+geometric restriction it is still definite on $`H^1_0(\Omega)`:
+$`\lambda \|\nabla w\|^2 \le a(w, w)`, and an element of $`H^1_0(\Omega)` with zero gradient
 vanishes.
 
 ## Main results
 
-* `TauCeti.PDE.UniformlyEllipticOn.mul_norm_sq_le_energyFormH1_self_of_subset_slab` and
-  `TauCeti.PDE.UniformlyEllipticOn.mul_norm_sq_le_energyFormH1_self_of_subset_ball`: lower bounds on
-  `H¹₀(Ω)` for a domain trapped in a slab, or in a ball.
-* `TauCeti.PDE.not_isCoercive_energyFormH1L0_top`: no coercivity on the whole space.
-* `TauCeti.PDE.UniformlyEllipticOn.eq_zero_of_energyFormH1_self_eq_zero`: on every open `Ω`, the
-  energy form without drift and with a bounded nonnegative mass is nevertheless definite on
-  `H¹₀(Ω)`; `TauCeti.PDE.UniformlyEllipticOn.memLp_energyIntegrand_of_drift_eq_zero_on` gives the
-  essential boundedness of its energy density when the drift only vanishes on `Ω`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.mul_norm_sq_le_energyFormH1_self_of_subset_slab` and
+  {forward}`TauCeti.PDE.UniformlyEllipticOn.mul_norm_sq_le_energyFormH1_self_of_subset_ball`: lower
+  bounds on $`H^1_0(\Omega)` for a domain trapped in a slab, or in a ball.
+* {forward}`TauCeti.PDE.not_isCoercive_energyFormH1L0_top`: no coercivity on the whole space.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.eq_zero_of_energyFormH1_self_eq_zero`: on every open
+  $`\Omega`, the energy form without drift and with a bounded nonnegative mass is nevertheless
+  definite on $`H^1_0(\Omega)`;
+  {forward}`TauCeti.PDE.UniformlyEllipticOn.memLp_energyIntegrand_of_drift_eq_zero_on` gives the
+  essential boundedness of its energy density when the drift only vanishes on $`\Omega`.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, Section 6.2; D. Gilbarg and N. Trudinger,
-*Elliptic Partial Differential Equations of Second Order*, Chapter 8.
+L. C. Evans, _Partial Differential Equations_, Section 6.2; D. Gilbarg and N. Trudinger,
+_Elliptic Partial Differential Equations of Second Order_, Chapter 8.
 -/
 
 public section
@@ -62,14 +67,15 @@ variable {n : ℕ} {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
 
 namespace UniformlyEllipticOn
 
-/-- **An energy-form lower bound on `H¹₀(Ω)` for a domain trapped in a slab.** If `Ω ⊆ ℝ^{n+1}` lies
-between the hyperplanes `xᵢ = s` and `xᵢ = t`, then every `u ∈ W^{1,2}_0(Ω)` satisfies
+/-- *An energy-form lower bound on $`H^1_0(\Omega)` for a domain trapped in a slab.* If
+$`\Omega \subseteq \mathbb{R}^{n+1}` lies between the hyperplanes $`x_i = s` and $`x_i = t`, then
+every $`u \in W^{1,2}_0(\Omega)` satisfies
 
-`(λ² - β²(t - s)²)/(2λ((t - s)² + 1)) · ‖u‖²_{H¹} ≤ a(u, u)`,
+$`\frac{\lambda^2 - \beta^2 (t - s)^2}{2\lambda((t - s)^2 + 1)} \cdot \|u\|^2_{H^1} \le a(u, u)`,
 
-the Poincaré constant of the slab being its width `t - s`. The domain need not be bounded:
-boundedness in one direction is enough, and no regularity of `∂Ω` is used, the homogeneous
-boundary condition being carried by membership in `W^{1,2}_0(Ω)`. -/
+the Poincaré constant of the slab being its width $`t - s`. The domain need not be bounded:
+boundedness in one direction is enough, and no regularity of $`\partial\Omega` is used, the
+homogeneous boundary condition being carried by membership in $`W^{1,2}_0(\Omega)`. -/
 theorem mul_norm_sq_le_energyFormH1_self_of_subset_slab
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ (Fin (n + 1)))) a lam Lam)
     (ha : AEStronglyMeasurable a (volume.restrict Omega))
@@ -86,12 +92,12 @@ theorem mul_norm_sq_le_energyFormH1_self_of_subset_slab
   mul_norm_sq_le_energyFormH1_self_of_poincare h ha hb hc hb_bound hc_bound hc_nonneg
     (W1p.norm_value_le_mul_norm_gradient_of_subset_slab hslab hu)
 
-/-- **An energy-form lower bound on `H¹₀(Ω)` for a domain inside a ball.** For
-`Ω ⊆ B(z, R) ⊆ ℝ^{n+1}` every `u ∈ W^{1,2}_0(Ω)` satisfies
+/-- *An energy-form lower bound on $`H^1_0(\Omega)` for a domain inside a ball.* For
+$`\Omega \subseteq B(z, R) \subseteq \mathbb{R}^{n+1}` every $`u \in W^{1,2}_0(\Omega)` satisfies
 
-`(λ² - 4β²R²)/(2λ(4R² + 1)) · ‖u‖²_{H¹} ≤ a(u, u)`.
+$`\frac{\lambda^2 - 4\beta^2 R^2}{2\lambda(4R^2 + 1)} \cdot \|u\|^2_{H^1} \le a(u, u)`.
 
-The Poincaré constant `2R` is the diameter bound, not the sharp one, but it is explicit and
+The Poincaré constant $`2R` is the diameter bound, not the sharp one, but it is explicit and
 independent of the centre. Together with positivity of the displayed constant, this is the
 diagonal estimate used to prove coercivity for a Lax--Milgram application. -/
 theorem mul_norm_sq_le_energyFormH1_self_of_subset_ball
@@ -123,14 +129,17 @@ attribute [local instance] W1p0.instNormedAddCommGroup
 variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
   {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
 
-/-- **No coercivity on the whole space.** On `ℝⁿ`, the energy form `∫ ⟨a ∇u, ∇v⟩` of a principal
-coefficient with essentially bounded energy density, without drift and mass, is not coercive on
-`H¹₀(ℝⁿ)`, however elliptic `a` is. Coercivity `C ‖u‖²_{H¹} ≤ ∫ ⟨a ∇u, ∇u⟩ ≤ Λ ‖∇u‖²_{L²}` would
-give the Poincaré inequality `‖u‖_{L²} ≤ √(Λ / C) ‖∇u‖_{L²}` for every test function, and no such
-inequality holds on the whole space (`TauCeti.not_exists_eLpNorm_le_const_mul_eLpNorm_fderiv`):
-the dilates `φ(x / r)` have `‖∇φ(· / r)‖_{L²} / ‖φ(· / r)‖_{L²} = r⁻¹ ‖∇φ‖_{L²} / ‖φ‖_{L²} → 0`. So
-on unbounded domains the lower bound `λ ‖∇u‖²_{L²}` of the ellipticity of `a` does not give
-coercivity, and a Poincaré inequality or a positive mass term is needed. -/
+/-- *No coercivity on the whole space.* On $`\mathbb{R}^n`, the energy form
+$`\int \langle a \nabla u, \nabla v \rangle` of a principal coefficient with essentially bounded
+energy density, without drift and mass, is not coercive on $`H^1_0(\mathbb{R}^n)`, however elliptic
+{lean}`a` is. Coercivity
+$`C \|u\|^2_{H^1} \le \int \langle a \nabla u, \nabla u \rangle \le \Lambda \|\nabla u\|^2_{L^2}`
+would give the Poincaré inequality $`\|u\|_{L^2} \le \sqrt{\Lambda / C} \|\nabla u\|_{L^2}` for
+every test function, and no such inequality holds on the whole space
+({name}`TauCeti.not_exists_eLpNorm_le_const_mul_eLpNorm_fderiv`): the dilates $`\varphi(x / r)` have
+$`\|\nabla\varphi(\cdot / r)\|_{L^2} / \|\varphi(\cdot / r)\|_{L^2} = r^{-1} \|\nabla\varphi\|_{L^2} / \|\varphi\|_{L^2} \to 0`.
+So on unbounded domains the lower bound $`\lambda \|\nabla u\|^2_{L^2}` of the ellipticity of
+{lean}`a` does not give coercivity, and a Poincaré inequality or a positive mass term is needed. -/
 theorem not_isCoercive_energyFormH1L0_top
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x)
       ((0 : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) x) ((0 : EuclideanSpace ℝ ι → ℝ) x)) ⊤
@@ -187,11 +196,11 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpac
 
 namespace UniformlyEllipticOn
 
-/-- **Essential boundedness of the energy density with a drift vanishing on `Ω`.** Let `a` be
-measurable and uniformly elliptic on `Ω`, let the drift vanish on `Ω` and let the mass coefficient
-`c` be measurable and bounded on `Ω`. Then the field of pointwise energy forms is essentially
-bounded on `Ω`: it agrees almost everywhere on `Ω` with the drift-free field of
-`TauCeti.PDE.UniformlyEllipticOn.memLp_energyIntegrand_zero_drift`. -/
+/-- *Essential boundedness of the energy density with a drift vanishing on $`\Omega`.* Let {lean}`a`
+be measurable and uniformly elliptic on $`\Omega`, let the drift vanish on $`\Omega` and let the
+mass coefficient {lean}`c` be measurable and bounded on $`\Omega`. Then the field of pointwise
+energy forms is essentially bounded on $`\Omega`: it agrees almost everywhere on $`\Omega` with the
+drift-free field of {name}`TauCeti.PDE.UniformlyEllipticOn.memLp_energyIntegrand_zero_drift`. -/
 theorem memLp_energyIntegrand_of_drift_eq_zero_on
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -205,11 +214,12 @@ theorem memLp_energyIntegrand_of_drift_eq_zero_on
 
 variable [mu.IsAddHaarMeasure]
 
-/-- **The drift-free energy form is definite on `H¹₀(Ω)`.** Let `a` be measurable and uniformly
-elliptic on `Ω`, let the drift vanish on `Ω` and let the mass coefficient `c` be measurable,
-bounded and nonnegative on `Ω`. If `w ∈ H¹₀(Ω)` has `a(w, w) = 0`, then `w = 0`: from
-`λ ‖∇w‖² ≤ a(w, w) = 0` the gradient of `w` vanishes, and so does `w`. The open set `Ω` is
-arbitrary, and the dimension is at least one. -/
+/-- *The drift-free energy form is definite on $`H^1_0(\Omega)`.* Let {lean}`a` be measurable and
+uniformly elliptic on $`\Omega`, let the drift vanish on $`\Omega` and let the mass coefficient
+{lean}`c` be measurable, bounded and nonnegative on $`\Omega`. If $`w \in H^1_0(\Omega)` has
+$`a(w, w) = 0`, then $`w = 0`: from $`\lambda \|\nabla w\|^2 \le a(w, w) = 0` the gradient of
+{lean}`w` vanishes, and so does {lean}`w`. The open set $`\Omega` is arbitrary, and the dimension is
+at least one. -/
 theorem eq_zero_of_energyFormH1_self_eq_zero [Nonempty ι]
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))

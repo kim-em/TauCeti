@@ -7,61 +7,69 @@ module
 
 public import TauCeti.Analysis.PDE.Caccioppoli.Basic
 public import TauCeti.Analysis.Sobolev.W1p.ChainRule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Caccioppoli inequality for powers of a positive supersolution
 
-Let `a` be measurable and uniformly elliptic on `Ω ⊆ ℝⁿ` with constants `0 < λ ≤ Λ`, and let
-`u ∈ H¹(Ω)` be a weak supersolution of the divergence-form equation
+Let $`a` be measurable and uniformly elliptic on $`\Omega \subseteq \mathbb{R}^n` with constants
+$`0 < \lambda \le \Lambda`, and let $`u \in H^1(\Omega)` be a weak supersolution of the
+divergence-form equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≥ 0` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) \ge 0` in $`\Omega`,
 
-meaning `a(u, v) ≥ 0` for every nonnegative `v ∈ H¹₀(Ω)`, which is bounded below by a constant
-`ε > 0`. For every exponent `p < 1` and every smooth `ψ` compactly supported in `Ω`, this file
-proves
+meaning $`a(u, v) \ge 0` for every nonnegative $`v \in H^1_0(\Omega)`, which is bounded below by a
+constant $`\varepsilon > 0`. For every exponent $`p < 1` and every smooth $`\psi` compactly
+supported in $`\Omega`, this file proves
 
-`∫_Ω ψ² u^{p-2} ‖∇u‖² ≤ (2Λ / ((1 - p) λ))² ∫_Ω ‖∇ψ‖² u^p`.
+$`\int_{\Omega} \psi^2 u^{p-2} \|\nabla u\|^2 \le \left(\frac{2\Lambda}{(1 - p) \lambda}\right)^2 \int_{\Omega} \|\nabla\psi\|^2 u^p`.
 
-For `p ≠ 0` the left side is `(2/p)² ∫_Ω ψ² ‖∇(u^{p/2})‖²`, so this is a Caccioppoli
-inequality for the power `u^{p/2}`; for `p = 0` it bounds `∫_Ω ψ² ‖∇ log u‖²`. These are the
-energy estimates of Moser's iteration: the case `0 < p < 1` feeds the reverse Hölder inequality
-for small positive powers of a supersolution, the case `p < 0` the bound for its negative powers,
-and the case `p = 0` the bounded mean oscillation of `log u`. The constant depends only on `λ`,
-`Λ` and `p`, and blows up as `p → 1`; no regularity of the coefficients beyond measurability is
-used, and the lower bound `ε` serves only to make the powers of `u` Sobolev functions.
+For $`p \ne 0` the left side is $`(2/p)^2 \int_{\Omega} \psi^2 \|\nabla(u^{p/2})\|^2`, so this is a
+Caccioppoli inequality for the power $`u^{p/2}`; for $`p = 0` it bounds
+$`\int_{\Omega} \psi^2 \|\nabla \log u\|^2`. These are the energy estimates of Moser's iteration:
+the case $`0 < p < 1` feeds the reverse Hölder inequality for small positive powers of a
+supersolution, the case $`p < 0` the bound for its negative powers, and the case $`p = 0` the
+bounded mean oscillation of $`\log u`. The constant depends only on $`\lambda`, $`\Lambda` and $`p`,
+and blows up as $`p \to 1`; no regularity of the coefficients beyond measurability is used, and the
+lower bound $`\varepsilon` serves only to make the powers of $`u` Sobolev functions.
 
-The inequality is proved by testing the supersolution inequality against `ψ² u^{p-1}`, which is
-nonnegative and lies in `H¹₀(Ω)`. Its gradient is `(p - 1) ψ² u^{p-2} ∇u + 2 ψ u^{p-1} ∇ψ`, and
-the coefficient `p - 1 < 0` of the first term turns the supersolution inequality into an upper
-bound for `∫ ψ² u^{p-2} ⟨a ∇u, ∇u⟩`; Young's inequality absorbs the cross term.
+The inequality is proved by testing the supersolution inequality against $`\psi^2 u^{p-1}`, which is
+nonnegative and lies in $`H^1_0(\Omega)`. Its gradient is
+$`(p - 1) \psi^2 u^{p-2} \nabla u + 2 \psi u^{p-1} \nabla\psi`, and the coefficient $`p - 1 < 0` of
+the first term turns the supersolution inequality into an upper bound for
+$`\int \psi^2 u^{p-2} \langle a \nabla u, \nabla u\rangle`; Young's inequality absorbs the cross
+term.
 
-The same test function handles the full operator `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u` with measurable
-`‖b‖ ≤ β` and `|c| ≤ γ`, with no sign condition on `c`. The drift term `⟪b, ∇u⟫ ψ² u^{p-1}` is
-absorbed by a second application of Young's inequality and the mass term `c ψ² u^p` is bounded
-directly, which gives
+The same test function handles the full operator
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` with measurable $`\|b\| \le \beta` and
+$`|c| \le \gamma`, with no sign condition on $`c`. The drift term
+$`\langle b, \nabla u\rangle \psi^2 u^{p-1}` is absorbed by a second application of Young's
+inequality and the mass term $`c \psi^2 u^p` is bounded directly, which gives
 
-`∫_Ω ψ² u^{p-2} ‖∇u‖² ≤ (2 / ((1 - p) λ))² (2Λ² ∫_Ω ‖∇ψ‖² u^p + (β² + (1 - p) λ γ) ∫_Ω ψ² u^p)`.
+$`\int_{\Omega} \psi^2 u^{p-2} \|\nabla u\|^2 \le \left(\frac{2}{(1 - p) \lambda}\right)^2 \left(2\Lambda^2 \int_{\Omega} \|\nabla\psi\|^2 u^p + (\beta^2 + (1 - p) \lambda \gamma) \int_{\Omega} \psi^2 u^p\right)`.
 
-The new zeroth-order term in `ψ` is comparable to the cutoff term on a ball of radius `R` when
-`βR/λ` and `γR²/λ` are bounded, which is how Moser's estimates extend to equations with
-lower-order terms.
+The new zeroth-order term in $`\psi` is comparable to the cutoff term on a ball of radius $`R` when
+$`\beta R/\lambda` and $`\gamma R^2/\lambda` are bounded, which is how Moser's estimates extend to
+equations with lower-order terms.
 
 ## Main declarations
 
-* `TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_rpow_mul_norm_gradient_sq_le`: the
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_rpow_mul_norm_gradient_sq_le`: the
   Caccioppoli inequality for powers of a positive supersolution.
-* `TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le_of_ae_eq_rpow`: its
-  form as a Caccioppoli inequality for the power `u^{p/2}`.
-* `TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_rpow_mul_norm_gradient_sq_le_lowerOrder`
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le_of_ae_eq_rpow`:
+  its form as a Caccioppoli inequality for the power $`u^{p/2}`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_rpow_mul_norm_gradient_sq_le_lowerOrder`
   and
-  `TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le_of_ae_eq_rpow_lowerOrder`:
+  {forward}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le_of_ae_eq_rpow_lowerOrder`:
   the same two inequalities for supersolutions of the equation with lower-order terms.
 
 ## References
 
-* J. Moser, *On Harnack's theorem for elliptic differential equations*, Comm. Pure Appl. Math.
-  **14** (1961), 577–591.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* J. Moser, _On Harnack's theorem for elliptic differential equations_, Comm. Pure Appl. Math.
+  *14* (1961), 577–591.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   §8.6, the proofs of Theorems 8.18 and 8.20, where the lower-order terms are included.
 -/
 
@@ -80,9 +88,10 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure] {Omega : Opens (EuclideanSpace ℝ ι)}
   {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
 
-/-- The test function `ψ² u^{p-1}` of the Caccioppoli inequality for powers. If `u ∈ H¹(Ω)` is
-bounded below by a positive constant, `p < 1` and `ψ` is smooth and compactly supported in `Ω`,
-then `ψ² u^{p-1} ∈ H¹₀(Ω)`, with weak gradient `(p - 1) ψ² u^{p-2} ∇u + 2 ψ u^{p-1} ∇ψ`. -/
+/-- The test function $`\psi^2 u^{p-1}` of the Caccioppoli inequality for powers. If
+$`u \in H^1(\Omega)` is bounded below by a positive constant, $`p < 1` and {lean}`ψ` is smooth and
+compactly supported in $`\Omega`, then $`\psi^2 u^{p-1} \in H^1_0(\Omega)`, with weak gradient
+$`(p - 1) \psi^2 u^{p-2} \nabla u + 2 \psi u^{p-1} \nabla\psi`. -/
 private theorem exists_w1p0_value_gradient_ae_eq_sq_mul_rpow {u : W1p mu Omega 2} {ε : ℝ}
     (hε : 0 < ε) (hεu : ∀ᵐ x ∂mu.restrict Omega, ε ≤ W1p.value u x) {p : ℝ} (hp : p < 1)
     {ψ : EuclideanSpace ℝ ι → ℝ} (hψ : ContDiff ℝ ∞ ψ) (hcpt : HasCompactSupport ψ)
@@ -115,9 +124,9 @@ private theorem exists_w1p0_value_gradient_ae_eq_sq_mul_rpow {u : W1p mu Omega 2
     simp only [smul_eq_mul]
     module
 
-/-- The first integrability fact of the Caccioppoli inequality for powers: if `u ∈ H¹(Ω)` is
-bounded below by a positive constant, `p < 1`, and `ψ` is continuous with `|ψ| ≤ M`, then
-`ψ² u^{p-2} ‖∇u‖²` is integrable. -/
+/-- The first integrability fact of the Caccioppoli inequality for powers: if $`u \in H^1(\Omega)`
+is bounded below by a positive constant, $`p < 1`, and {lean}`ψ` is continuous with $`|\psi| \le M`,
+then $`\psi^2 u^{p-2} \|\nabla u\|^2` is integrable. -/
 private theorem integrable_sq_mul_rpow_mul_norm_gradient_sq {u : W1p mu Omega 2} {ε : ℝ}
     (hε : 0 < ε) (hεu : ∀ᵐ x ∂mu.restrict Omega, ε ≤ W1p.value u x) {p : ℝ} (hp : p < 1)
     {ψ : EuclideanSpace ℝ ι → ℝ} (hψ : Continuous ψ) {M : ℝ} (hψM : ∀ x, |ψ x| ≤ M) :
@@ -137,9 +146,10 @@ private theorem integrable_sq_mul_rpow_mul_norm_gradient_sq {u : W1p mu Omega 2}
       (Real.rpow_le_rpow_of_nonpos hε hx (by linarith)) (by positivity) (by positivity))
       (by positivity)
 
-/-- The second integrability fact of the Caccioppoli inequality for powers: if `u ∈ H¹(Ω)` is
-bounded below by a positive constant and `p < 1`, then `g u^p` is integrable for every continuous
-bounded weight `g`, because `u^p = (u^{p/2})²` for the Sobolev function `u^{p/2}`. -/
+/-- The second integrability fact of the Caccioppoli inequality for powers: if $`u \in H^1(\Omega)`
+is bounded below by a positive constant and $`p < 1`, then $`g u^p` is integrable for every
+continuous bounded weight {lean}`g`, because $`u^p = (u^{p/2})^2` for the Sobolev function
+$`u^{p/2}`. -/
 private theorem integrable_mul_rpow {u : W1p mu Omega 2} {ε : ℝ}
     (hε : 0 < ε) (hεu : ∀ᵐ x ∂mu.restrict Omega, ε ≤ W1p.value u x) {p : ℝ} (hp : p < 1)
     {g : EuclideanSpace ℝ ι → ℝ} (hg : Continuous g) {M : ℝ} (hgM : ∀ x, |g x| ≤ M) :
@@ -152,7 +162,8 @@ private theorem integrable_mul_rpow {u : W1p mu Omega 2} {ε : ℝ}
   rw [hx, ← Real.rpow_natCast, ← Real.rpow_mul (hε.le.trans hux)]
   norm_num
 
-/-- The weight `‖∇ψ‖²` of the cutoff term is continuous and bounded by `M²` when `‖∇ψ‖ ≤ M`. -/
+/-- The weight $`\|\nabla\psi\|^2` of the cutoff term is continuous and bounded by $`M^2` when
+$`\|\nabla\psi\| \le M`. -/
 private theorem integrable_norm_gradient_sq_mul_rpow {u : W1p mu Omega 2} {ε : ℝ}
     (hε : 0 < ε) (hεu : ∀ᵐ x ∂mu.restrict Omega, ε ≤ W1p.value u x) {p : ℝ} (hp : p < 1)
     {ψ : EuclideanSpace ℝ ι → ℝ} (hψ : ContDiff ℝ ∞ ψ) {M : ℝ}
@@ -165,11 +176,11 @@ private theorem integrable_norm_gradient_sq_mul_rpow {u : W1p mu Omega 2} {ε : 
 
 variable [DecidableEq ι]
 
-/-- The pointwise form of the Caccioppoli inequality for powers. At a point where `u` has value
-`U > 0` and gradient `G`, and the cutoff has value `z` and gradient `q`, the test function
-`ψ² u^{p-1}` has gradient `(p - 1) z² U^{p-2} G + 2 z U^{p-1} q`. Pairing it with `G` through a
-matrix `A` that is elliptic and bounded with constants `λ, Λ` controls `z² U^{p-2} ‖G‖²` up to the
-error `‖q‖² U^p`. -/
+/-- The pointwise form of the Caccioppoli inequality for powers. At a point where $`u` has value
+$`U > 0` and gradient {lean}`G`, and the cutoff has value {lean}`z` and gradient {lean}`q`, the test
+function $`\psi^2 u^{p-1}` has gradient $`(p - 1) z^2 U^{p-2} G + 2 z U^{p-1} q`. Pairing it with
+{lean}`G` through a matrix {lean}`A` that is elliptic and bounded with constants $`\lambda, \Lambda`
+controls $`z^2 U^{p-2} \|G\|^2` up to the error $`\|q\|^2 U^p`. -/
 private theorem mul_sq_mul_rpow_mul_norm_sq_le_neg_matrixBilinearForm_add {A : Matrix ι ι ℝ}
     (hlam : 0 < lam) (hlower : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
     (hupper : ∀ η ξ : EuclideanSpace ℝ ι, |η ⬝ᵥ (A *ᵥ ξ)| ≤ Lam * ‖η‖ * ‖ξ‖)
@@ -227,10 +238,12 @@ private theorem mul_sq_mul_rpow_mul_norm_sq_le_neg_matrixBilinearForm_add {A : M
     _ = _ := by
         field_simp
 
-/-- The pointwise estimate of the Caccioppoli inequality for powers, almost everywhere on `Ω`:
-if the test function `v` has gradient `(p - 1) ψ² u^{p-2} ∇u + 2 ψ u^{p-1} ∇ψ` almost everywhere,
-then `λ ψ² u^{p-2} ‖∇u‖²` is bounded by the energy integrand of `u` and `v` (times `-(1 - p)⁻¹`),
-half of the left side, and `(2Λ² / λ / (1 - p)²) ‖∇ψ‖² u^p`. -/
+/-- The pointwise estimate of the Caccioppoli inequality for powers, almost everywhere on $`\Omega`:
+if the test function {lean}`v` has gradient
+$`(p - 1) \psi^2 u^{p-2} \nabla u + 2 \psi u^{p-1} \nabla\psi` almost everywhere, then
+$`\lambda \psi^2 u^{p-2} \|\nabla u\|^2` is bounded by the energy integrand of {lean}`u` and
+{lean}`v` (times $`-(1 - p)^{-1}`), half of the left side, and
+$`(2\Lambda^2 / \lambda / (1 - p)^2) \|\nabla\psi\|^2 u^p`. -/
 private theorem UniformlyEllipticOn.ae_mul_sq_mul_rpow_mul_norm_sq_le_energyIntegrand
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     {u v : W1p mu Omega 2} {ε : ℝ} (hε : 0 < ε)
@@ -256,9 +269,10 @@ private theorem UniformlyEllipticOn.ae_mul_sq_mul_rpow_mul_norm_sq_le_energyInte
     (h.upper_bound hx) hp (hε.trans_le hux) (ψ x) (W1p.gradient u x) (∇ ψ x)
 
 omit [DecidableEq ι] in
-/-- The drift term of the Caccioppoli inequality for powers, at a point where `u` has value
-`U > 0` and gradient of norm `g`, and the cutoff has value `z`. By Young's inequality,
-`(1 - p)⁻¹ β g z² U^{p-1}` is at most `(λ/4) z² U^{p-2} g² + β² / (λ (1 - p)²) z² U^p`. -/
+/-- The drift term of the Caccioppoli inequality for powers, at a point where $`u` has value
+$`U > 0` and gradient of norm {lean}`g`, and the cutoff has value {lean}`z`. By Young's inequality,
+$`(1 - p)^{-1} \beta g z^2 U^{p-1}` is at most
+$`(\lambda/4) z^2 U^{p-2} g^2 + \beta^2 / (\lambda (1 - p)^2) z^2 U^p`. -/
 private theorem inv_mul_mul_mul_sq_mul_rpow_le (hlam : 0 < lam) {p : ℝ} (hp : p < 1) {U : ℝ}
     (hU : 0 < U) (z g β : ℝ) :
     (1 - p)⁻¹ * (β * g * (z ^ 2 * U ^ (p - 1))) ≤
@@ -284,10 +298,12 @@ private theorem inv_mul_mul_mul_sq_mul_rpow_le (hlam : 0 < lam) {p : ℝ} (hp : 
   linarith
 
 /-- The pointwise estimate of the Caccioppoli inequality for powers with lower-order terms. If
-`‖b‖ ≤ β` and `|c| ≤ γ` on `Ω`, and the test function `v` has value `ψ² u^{p-1}` and gradient
-`(p - 1) ψ² u^{p-2} ∇u + 2 ψ u^{p-1} ∇ψ` almost everywhere, then `λ ψ² u^{p-2} ‖∇u‖²` is bounded
-by the energy integrand of `u` and `v` (times `-(1 - p)⁻¹`), three quarters of the left side,
-`(2Λ² / λ / (1 - p)²) ‖∇ψ‖² u^p` and `(β² / (λ (1 - p)²) + γ / (1 - p)) ψ² u^p`. -/
+$`\|b\| \le \beta` and $`|c| \le \gamma` on $`\Omega`, and the test function {lean}`v` has value
+$`\psi^2 u^{p-1}` and gradient $`(p - 1) \psi^2 u^{p-2} \nabla u + 2 \psi u^{p-1} \nabla\psi` almost
+everywhere, then $`\lambda \psi^2 u^{p-2} \|\nabla u\|^2` is bounded by the energy integrand of
+{lean}`u` and {lean}`v` (times $`-(1 - p)^{-1}`), three quarters of the left side,
+$`(2\Lambda^2 / \lambda / (1 - p)^2) \|\nabla\psi\|^2 u^p` and
+$`(\beta^2 / (\lambda (1 - p)^2) + \gamma / (1 - p)) \psi^2 u^p`. -/
 private theorem UniformlyEllipticOn.ae_mul_sq_mul_rpow_mul_norm_sq_le_energyIntegrand_lowerOrder
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ} {beta gamma : ℝ}
@@ -350,13 +366,16 @@ private theorem UniformlyEllipticOn.ae_mul_sq_mul_rpow_mul_norm_sq_le_energyInte
   rw [hsplit]
   linarith
 
-/-- The integration and absorption step of the Caccioppoli inequalities for powers. Let `u` be a
-weak supersolution with drift `b` and mass coefficient `c`, bounded below by `ε > 0`, let `p < 1`,
-and let `ψ` be smooth and compactly supported in `Ω`. If for every test function `v` with value
-`ψ² u^{p-1}` and gradient `(p - 1) ψ² u^{p-2} ∇u + 2 ψ u^{p-1} ∇ψ` the quantity
-`F = ψ² u^{p-2} ‖∇u‖²` satisfies, almost everywhere,
-`λ F ≤ -(1 - p)⁻¹ (energy integrand of u and v) + θ F + K ‖∇ψ‖² u^p + K' ψ² u^p`, then
-`(λ - θ) ∫_Ω F ≤ K ∫_Ω ‖∇ψ‖² u^p + K' ∫_Ω ψ² u^p`. -/
+/-- The integration and absorption step of the Caccioppoli inequalities for powers. Let {lean}`u` be
+a weak supersolution with drift {lean}`b` and mass coefficient {lean}`c`, bounded below by
+$`\varepsilon > 0`, let $`p < 1`, and let {lean}`ψ` be smooth and compactly supported in $`\Omega`.
+If for every test function $`v` with value $`\psi^2 u^{p-1}` and gradient
+$`(p - 1) \psi^2 u^{p-2} \nabla u + 2 \psi u^{p-1} \nabla\psi` the quantity
+$`F = \psi^2 u^{p-2} \|\nabla u\|^2` satisfies, almost everywhere,
+$`\lambda F \le -(1 - p)^{-1} (\text{energy integrand of } u \text{ and } v) + \theta F + K \|\nabla\psi\|^2 u^p + K' \psi^2 u^p`,
+then
+$`(\lambda - \theta) \int_{\Omega} F \le K \int_{\Omega} \|\nabla\psi\|^2 u^p + K' \int_{\Omega} \psi^2 u^p`.
+-/
 private theorem UniformlyEllipticOn.sub_mul_setIntegral_sq_mul_rpow_mul_norm_gradient_sq_le
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -423,16 +442,17 @@ private theorem UniformlyEllipticOn.sub_mul_setIntegral_sq_mul_rpow_mul_norm_gra
     mul_nonpos_of_nonpos_of_nonneg (neg_nonpos.2 (inv_nonneg.2 h1p.le)) hpos
   linarith
 
-/-- **The Caccioppoli inequality for powers of a positive supersolution.** Let `a` be measurable
-and uniformly elliptic on `Ω` with constants `0 < λ ≤ Λ`, and let `u ∈ H¹(Ω)` be a weak
-supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≥ 0`, that is `a(u, v) ≥ 0` for every nonnegative
-`v ∈ H¹₀(Ω)`, with `u ≥ ε` almost everywhere for some `ε > 0`. Then for every `p < 1` and every
-smooth `ψ` compactly supported in `Ω`,
+/-- *The Caccioppoli inequality for powers of a positive supersolution.* Let {lean}`a` be measurable
+and uniformly elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda`, and let
+$`u \in H^1(\Omega)` be a weak supersolution of $`-\partial_i(a^{ij} \partial_j u) \ge 0`, that is
+$`a(u, v) \ge 0` for every nonnegative $`v \in H^1_0(\Omega)`, with $`u \ge \varepsilon` almost
+everywhere for some $`\varepsilon > 0`. Then for every $`p < 1` and every smooth {lean}`ψ` compactly
+supported in $`\Omega`,
 
-`∫_Ω ψ² u^{p-2} ‖∇u‖² ≤ (2Λ / ((1 - p) λ))² ∫_Ω ‖∇ψ‖² u^p`.
+$`\int_{\Omega} \psi^2 u^{p-2} \|\nabla u\|^2 \le \left(\frac{2\Lambda}{(1 - p) \lambda}\right)^2 \int_{\Omega} \|\nabla\psi\|^2 u^p`.
 
-For `p ≠ 0` the integrand on the left is `(2/p)² ψ² ‖∇(u^{p/2})‖²`; for `p = 0` it is
-`ψ² ‖∇ log u‖²`. The constant depends on neither `u` nor `ε`. -/
+For $`p \ne 0` the integrand on the left is $`(2/p)^2 \psi^2 \|\nabla(u^{p/2})\|^2`; for $`p = 0` it
+is $`\psi^2 \|\nabla \log u\|^2`. The constant depends on neither {lean}`u` nor {lean}`ε`. -/
 theorem UniformlyEllipticOn.setIntegral_sq_mul_rpow_mul_norm_gradient_sq_le
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) {u : W1p mu Omega 2}
@@ -461,19 +481,21 @@ theorem UniformlyEllipticOn.setIntegral_sq_mul_rpow_mul_norm_gradient_sq_le
     _ ≤ 2 / lam * (2 * Lam ^ 2 / lam / (1 - p) ^ 2 * Y) := by gcongr
     _ = (2 * Lam / ((1 - p) * lam)) ^ 2 * Y := by field_simp
 
-/-- **The Caccioppoli inequality for powers of a positive supersolution, with lower-order
-terms.** Let `a` be measurable and uniformly elliptic on `Ω` with constants `0 < λ ≤ Λ`, and let
-`b` and `c` be measurable with `‖b‖ ≤ β` and `|c| ≤ γ` on `Ω`. Let `u ∈ H¹(Ω)` be a weak
-supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≥ 0`, that is `a(u, v) ≥ 0` for every nonnegative
-`v ∈ H¹₀(Ω)`, where `a(·, ·)` is the energy form with drift `b` and mass coefficient `c`, with
-`u ≥ ε` almost everywhere for some `ε > 0`. Then for every `p < 1` and every smooth `ψ` compactly
-supported in `Ω`,
+/-- *The Caccioppoli inequality for powers of a positive supersolution, with lower-order terms.* Let
+{lean}`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`0 < \lambda \le \Lambda`, and let {lean}`b` and {lean}`c` be measurable with $`\|b\| \le \beta`
+and $`|c| \le \gamma` on $`\Omega`. Let $`u \in H^1(\Omega)` be a weak supersolution of
+$`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \ge 0`, that is $`a(u, v) \ge 0` for
+every nonnegative $`v \in H^1_0(\Omega)`, where $`a(\cdot, \cdot)` is the energy form with drift
+{lean}`b` and mass coefficient {lean}`c`, with $`u \ge \varepsilon` almost everywhere for some
+$`\varepsilon > 0`. Then for every $`p < 1` and every smooth {lean}`ψ` compactly supported in
+$`\Omega`,
 
-`∫_Ω ψ² u^{p-2} ‖∇u‖² ≤ (2 / ((1 - p) λ))² (2Λ² ∫_Ω ‖∇ψ‖² u^p + (β² + (1 - p) λ γ) ∫_Ω ψ² u^p)`.
+$`\int_{\Omega} \psi^2 u^{p-2} \|\nabla u\|^2 \le \left(\frac{2}{(1 - p) \lambda}\right)^2 \left(2\Lambda^2 \int_{\Omega} \|\nabla\psi\|^2 u^p + (\beta^2 + (1 - p) \lambda \gamma) \int_{\Omega} \psi^2 u^p\right)`.
 
-No sign condition on `c` is needed. The lower-order terms contribute a zeroth-order term in `ψ`,
-which on a ball of radius `R` is comparable to the cutoff term when `βR/λ` and `γR²/λ` are
-bounded. The constant depends on neither `u` nor `ε`. -/
+No sign condition on {lean}`c` is needed. The lower-order terms contribute a zeroth-order term in
+{lean}`ψ`, which on a ball of radius $`R` is comparable to the cutoff term when $`\beta R/\lambda`
+and $`\gamma R^2/\lambda` are bounded. The constant depends on neither {lean}`u` nor {lean}`ε`. -/
 theorem UniformlyEllipticOn.setIntegral_sq_mul_rpow_mul_norm_gradient_sq_le_lowerOrder
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -513,9 +535,11 @@ theorem UniformlyEllipticOn.setIntegral_sq_mul_rpow_mul_norm_gradient_sq_le_lowe
         ring
 
 omit [DecidableEq ι] in
-/-- The two sides of a Caccioppoli inequality for `w = u^{p/2}` in terms of `u`. If `w ∈ H¹(Ω)`
-has value `u^{p/2}`, then `‖∇w‖² = (p/2)² u^{p-2} ‖∇u‖²` and `w² = u^p` almost everywhere, so
-`∫_Ω ψ² ‖∇w‖² = (p/2)² ∫_Ω ψ² u^{p-2} ‖∇u‖²` and `∫_Ω g w² = ∫_Ω g u^p` for every weight `g`. -/
+/-- The two sides of a Caccioppoli inequality for $`w = u^{p/2}` in terms of {lean}`u`. If
+$`w \in H^1(\Omega)` has value $`u^{p/2}`, then $`\|\nabla w\|^2 = (p/2)^2 u^{p-2} \|\nabla u\|^2`
+and $`w^2 = u^p` almost everywhere, so
+$`\int_{\Omega} \psi^2 \|\nabla w\|^2 = (p/2)^2 \int_{\Omega} \psi^2 u^{p-2} \|\nabla u\|^2` and
+$`\int_{\Omega} g w^2 = \int_{\Omega} g u^p` for every weight $`g`. -/
 private theorem setIntegral_sq_mul_norm_gradient_sq_eq_and_setIntegral_mul_value_sq_eq
     {u : W1p mu Omega 2} {ε : ℝ} (hε : 0 < ε) (hεu : ∀ᵐ x ∂mu.restrict Omega, ε ≤ W1p.value u x)
     {p : ℝ} (hp : p < 1) {w : W1p mu Omega 2}
@@ -546,16 +570,18 @@ private theorem setIntegral_sq_mul_norm_gradient_sq_eq_and_setIntegral_mul_value
     rw [hx, ← Real.rpow_mul_natCast (hε.le.trans hux)]
     norm_num
 
-/-- **The Caccioppoli inequality for the power `w = u^{p/2}` of a positive supersolution.** Under
-the hypotheses of `TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_rpow_mul_norm_gradient_sq_le`,
-let `w ∈ H¹(Ω)` have value `u^{p/2}`, as provided by
-`TauCeti.W1p.exists_value_gradient_ae_eq_rpow`; its weak gradient is then `(p/2) u^{p/2-1} ∇u`.
-Then for every `p < 1` and every smooth `ψ` compactly supported in `Ω`,
+/-- *The Caccioppoli inequality for the power $`w = u^{p/2}` of a positive supersolution.* Under the
+hypotheses of
+{name}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_rpow_mul_norm_gradient_sq_le`, let
+$`w \in H^1(\Omega)` have value $`u^{p/2}`, as provided by
+{name}`TauCeti.W1p.exists_value_gradient_ae_eq_rpow`; its weak gradient is then
+$`(p/2) u^{p/2-1} \nabla u`. Then for every $`p < 1` and every smooth {lean}`ψ` compactly supported
+in $`\Omega`,
 
-`∫_Ω ψ² ‖∇w‖² ≤ (|p| Λ / ((1 - p) λ))² ∫_Ω ‖∇ψ‖² w²`.
+$`\int_{\Omega} \psi^2 \|\nabla w\|^2 \le \left(\frac{|p| \Lambda}{(1 - p) \lambda}\right)^2 \int_{\Omega} \|\nabla\psi\|^2 w^2`.
 
-This is the energy estimate that Moser's iteration combines with a Sobolev inequality for `ψ w`;
-at `p = 0` both sides vanish, since `w` is then constant. -/
+This is the energy estimate that Moser's iteration combines with a Sobolev inequality for $`\psi w`;
+at $`p = 0` both sides vanish, since {lean}`w` is then constant. -/
 theorem UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le_of_ae_eq_rpow
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) {u : W1p mu Omega 2}
@@ -584,13 +610,14 @@ theorem UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le_of_ae_eq_rpow
         simp only [div_pow, mul_pow, sq_abs]
         field_simp
 
-/-- **The Caccioppoli inequality for the power `w = u^{p/2}` of a positive supersolution, with
-lower-order terms.** Under the hypotheses of
-`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_rpow_mul_norm_gradient_sq_le_lowerOrder`, let
-`w ∈ H¹(Ω)` have value `u^{p/2}`. Then for every `p < 1` and every smooth `ψ` compactly supported
-in `Ω`,
+/-- *The Caccioppoli inequality for the power $`w = u^{p/2}` of a positive supersolution, with
+lower-order terms.* Under the hypotheses of
+{name}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_rpow_mul_norm_gradient_sq_le_lowerOrder`,
+let $`w \in H^1(\Omega)` have value $`u^{p/2}`. Then for every $`p < 1` and every smooth {lean}`ψ`
+compactly supported in $`\Omega`,
 
-`∫_Ω ψ² ‖∇w‖² ≤ (|p| / ((1 - p) λ))² (2Λ² ∫_Ω ‖∇ψ‖² w² + (β² + (1 - p) λ γ) ∫_Ω ψ² w²)`. -/
+$`\int_{\Omega} \psi^2 \|\nabla w\|^2 \le \left(\frac{|p|}{(1 - p) \lambda}\right)^2 \left(2\Lambda^2 \int_{\Omega} \|\nabla\psi\|^2 w^2 + (\beta^2 + (1 - p) \lambda \gamma) \int_{\Omega} \psi^2 w^2\right)`.
+-/
 theorem UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le_of_ae_eq_rpow_lowerOrder
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))

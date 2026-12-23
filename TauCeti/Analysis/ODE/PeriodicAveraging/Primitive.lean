@@ -8,32 +8,43 @@ module
 public import TauCeti.Analysis.ODE.PeriodicAveraging.Mean
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The primitive of a mean-subtracted function
 
-`PeriodicAveraging.primitive` is the zero-based primitive of the mean-subtracted function
-used to solve the homological equation in periodic averaging.
-`PeriodicAveraging.primitive_zero` states that it vanishes at zero, and
-`PeriodicAveraging.hasDerivAt_primitive` gives the derivative `f t - mean P f` for continuous
-`f` with values in a complete real normed space.
+{forward (full := TauCeti.PeriodicAveraging.primitive)}`PeriodicAveraging.primitive` is the
+zero-based primitive of the mean-subtracted function used to solve the homological equation in
+periodic averaging.
+{forward (full := TauCeti.PeriodicAveraging.primitive_zero)}`PeriodicAveraging.primitive_zero`
+states that it vanishes at zero, and
+{forward (full := TauCeti.PeriodicAveraging.hasDerivAt_primitive)}`PeriodicAveraging.hasDerivAt_primitive`
+gives the derivative $`f(t) - \operatorname{mean}(P, f)` for continuous $`f` with values in a
+complete real normed space.
 
-For a `P`-periodic `f` that is integrable over one period, the primitive is `P`-periodic
-(`PeriodicAveraging.primitive_periodic`). When `0 < P` and `‖f‖ ≤ M`, it is bounded by `2 * P * M`
-(`PeriodicAveraging.norm_primitive_le`), and by `P * M` when `f` has mean zero
-(`PeriodicAveraging.norm_primitive_le_of_mean_eq_zero`). A continuous periodic function has a
-periodic primitive if and only if its mean vanishes
-(`PeriodicAveraging.exists_periodic_hasDerivAt_iff_mean_eq_zero`), and primitives of
-`f - mean P f` differ from `PeriodicAveraging.primitive` by a constant
-(`PeriodicAveraging.eq_primitive_add_of_hasDerivAt`).
+For a $`P`-periodic $`f` that is integrable over one period, the primitive is $`P`-periodic
+({forward (full := TauCeti.PeriodicAveraging.primitive_periodic)}`PeriodicAveraging.primitive_periodic`).
+When $`0 < P` and $`\|f\| \le M`, it is bounded by $`2 \cdot P \cdot M`
+({forward (full := TauCeti.PeriodicAveraging.norm_primitive_le)}`PeriodicAveraging.norm_primitive_le`),
+and by $`P \cdot M` when $`f` has mean zero
+({forward (full := TauCeti.PeriodicAveraging.norm_primitive_le_of_mean_eq_zero)}`PeriodicAveraging.norm_primitive_le_of_mean_eq_zero`).
+A continuous periodic function has a periodic primitive if and only if its mean vanishes
+({forward (full := TauCeti.PeriodicAveraging.exists_periodic_hasDerivAt_iff_mean_eq_zero)}`PeriodicAveraging.exists_periodic_hasDerivAt_iff_mean_eq_zero`),
+and primitives of $`f - \operatorname{mean}(P, f)` differ from
+{forward (full := TauCeti.PeriodicAveraging.primitive)}`PeriodicAveraging.primitive` by a constant
+({forward (full := TauCeti.PeriodicAveraging.eq_primitive_add_of_hasDerivAt)}`PeriodicAveraging.eq_primitive_add_of_hasDerivAt`).
 
-`PeriodicAveraging.centeredPrimitive` subtracts from the primitive its own period mean. It has
-the same derivative, is periodic, has mean zero, and is the unique primitive of `f - mean P f`
-with mean zero over a nonzero period (`PeriodicAveraging.eq_centeredPrimitive_of_hasDerivAt`).
+{forward (full := TauCeti.PeriodicAveraging.centeredPrimitive)}`PeriodicAveraging.centeredPrimitive`
+subtracts from the primitive its own period mean. It has the same derivative, is periodic, has mean
+zero, and is the unique primitive of $`f - \operatorname{mean}(P, f)` with mean zero over a nonzero
+period
+({forward (full := TauCeti.PeriodicAveraging.eq_centeredPrimitive_of_hasDerivAt)}`PeriodicAveraging.eq_centeredPrimitive_of_hasDerivAt`).
 
 ## References
 
-* J. A. Sanders, F. Verhulst and J. Murdock, *Averaging Methods in Nonlinear Dynamical Systems*,
+* J. A. Sanders, F. Verhulst and J. Murdock, _Averaging Methods in Nonlinear Dynamical Systems_,
   second edition, Springer, 2007, §2.8.
 -/
 
@@ -45,23 +56,23 @@ namespace TauCeti.PeriodicAveraging
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- The oriented integral from `0` to `t` of `f` with its period mean over `P` subtracted.
-Neither periodicity of `f` nor positivity of `P` is required. -/
+/-- The oriented integral from $`0` to {lean}`t` of {lean}`f` with its period mean over {lean}`P`
+subtracted. Neither periodicity of {lean}`f` nor positivity of {lean}`P` is required. -/
 noncomputable def primitive (P : ℝ) (f : ℝ → E) (t : ℝ) : E :=
   ∫ s in 0..t, f s - mean P f
 
-/-- The mean-subtracted primitive at `t` is the oriented integral from `0` to `t`
-of `f s - mean P f`. -/
+/-- The mean-subtracted primitive at {lean}`t` is the oriented integral from $`0` to {lean}`t`
+of $`f(s) - \operatorname{mean}(P, f)`. -/
 theorem primitive_def (P : ℝ) (f : ℝ → E) (t : ℝ) :
     primitive P f t = ∫ s in 0..t, f s - mean P f := by
   rfl
 
-/-- The mean-subtracted primitive vanishes at `0`. -/
+/-- The mean-subtracted primitive vanishes at $`0`. -/
 @[simp] theorem primitive_zero (P : ℝ) (f : ℝ → E) : primitive P f 0 = 0 := by
   rw [primitive_def, intervalIntegral.integral_same]
 
-/-- For continuous `f` with values in a complete real normed space, the derivative of
-`primitive P f` at `t` is `f t - mean P f`. -/
+/-- For continuous {lean}`f` with values in a complete real normed space, the derivative of
+{lean}`primitive P f` at {lean}`t` is {lean}`f t - mean P f`. -/
 theorem hasDerivAt_primitive [CompleteSpace E] (P : ℝ) {f : ℝ → E}
     (hf : Continuous f) (t : ℝ) : HasDerivAt (primitive P f) (f t - mean P f) t := by
   have hcont : Continuous (fun s => f s - mean P f) := hf.sub continuous_const
@@ -70,8 +81,8 @@ theorem hasDerivAt_primitive [CompleteSpace E] (P : ℝ) {f : ℝ → E}
   funext x
   exact primitive_def P f x
 
-/-- The mean-subtracted primitive vanishes after one period when `f` is integrable over it:
-the integral of `f - mean P f` from `0` to `P` is zero. -/
+/-- The mean-subtracted primitive vanishes after one period when {lean}`f` is integrable over it:
+the integral of $`f - \operatorname{mean}(P, f)` from $`0` to {lean}`P` is zero. -/
 theorem primitive_period {P : ℝ} {f : ℝ → E} (hf : IntervalIntegrable f volume 0 P) :
     primitive P f P = 0 := by
   rcases eq_or_ne P 0 with rfl | hP
@@ -83,7 +94,8 @@ theorem primitive_period {P : ℝ} {f : ℝ → E} (hf : IntervalIntegrable f vo
   rw [primitive_def, intervalIntegral.integral_sub hf intervalIntegrable_const,
     integral_eq_smul_mean hP, intervalIntegral.integral_const, sub_zero, sub_self]
 
-/-- The mean-subtracted primitive of an integrable `P`-periodic function is `P`-periodic. -/
+/-- The mean-subtracted primitive of an integrable {lean}`P`-periodic function is
+{lean}`P`-periodic. -/
 theorem primitive_periodic {P : ℝ} {f : ℝ → E} (hp : Function.Periodic f P)
     (hf : IntervalIntegrable f volume 0 P) : Function.Periodic (primitive P f) P := by
   rcases eq_or_ne P 0 with rfl | hP
@@ -97,8 +109,9 @@ theorem primitive_periodic {P : ℝ} {f : ℝ → E} (hp : Function.Periodic f P
   rw [primitive_def, hg.intervalIntegral_add_eq_add 0 t hint, zero_add, ← primitive_def,
     ← primitive_def, primitive_period hf, add_zero]
 
-/-- If `f` is `P`-periodic and integrable over a positive period, and `f - mean P f` is bounded
-by `C`, then the mean-subtracted primitive is bounded by `P * C`. -/
+/-- If {lean}`f` is {lean}`P`-periodic and integrable over a positive period, and
+$`f - \operatorname{mean}(P, f)` is bounded by {lean}`C`, then the mean-subtracted primitive is
+bounded by $`P \cdot C`. -/
 theorem norm_primitive_le_of_norm_sub_mean_le {P C : ℝ} (hP : 0 < P) {f : ℝ → E}
     (hp : Function.Periodic f P) (hf : IntervalIntegrable f volume 0 P)
     (hC : ∀ s, ‖f s - mean P f‖ ≤ C) (t : ℝ) : ‖primitive P f t‖ ≤ P * C := by
@@ -111,8 +124,8 @@ theorem norm_primitive_le_of_norm_sub_mean_le {P C : ℝ} (hP : 0 < P) {f : ℝ 
       rw [sub_zero, abs_of_nonneg hy.1, mul_comm]
       exact mul_le_mul_of_nonneg_right hy.2.le hC₀
 
-/-- If `f` is `P`-periodic, integrable over a positive period, and bounded by `M`, then the
-mean-subtracted primitive is bounded by `2 * P * M`. -/
+/-- If {lean}`f` is {lean}`P`-periodic, integrable over a positive period, and bounded by {lean}`M`,
+then the mean-subtracted primitive is bounded by $`2 \cdot P \cdot M`. -/
 theorem norm_primitive_le {P M : ℝ} (hP : 0 < P) {f : ℝ → E} (hp : Function.Periodic f P)
     (hf : IntervalIntegrable f volume 0 P) (hM : ∀ s, ‖f s‖ ≤ M) (t : ℝ) :
     ‖primitive P f t‖ ≤ 2 * P * M := by
@@ -122,23 +135,24 @@ theorem norm_primitive_le {P M : ℝ} (hP : 0 < P) {f : ℝ → E} (hp : Functio
   rw [mul_assoc, mul_left_comm]
   exact norm_primitive_le_of_norm_sub_mean_le hP hp hf hC t
 
-/-- If `f` is `P`-periodic, integrable over a positive period, bounded by `M`, and has mean zero,
-then the mean-subtracted primitive is bounded by `P * M`. -/
+/-- If {lean}`f` is {lean}`P`-periodic, integrable over a positive period, bounded by {lean}`M`, and
+has mean zero, then the mean-subtracted primitive is bounded by $`P \cdot M`. -/
 theorem norm_primitive_le_of_mean_eq_zero {P M : ℝ} (hP : 0 < P) {f : ℝ → E}
     (hp : Function.Periodic f P) (hf : IntervalIntegrable f volume 0 P) (h₀ : mean P f = 0)
     (hM : ∀ s, ‖f s‖ ≤ M) (t : ℝ) : ‖primitive P f t‖ ≤ P * M :=
   norm_primitive_le_of_norm_sub_mean_le hP hp hf (fun s => by simpa [h₀] using hM s) t
 
-/-- A function whose derivative is `f t - mean P f` everywhere is, at each `t` such that `f` is
-integrable from `0` to `t`, the mean-subtracted primitive plus its value at `0`. -/
+/-- A function whose derivative is {lean}`f t - mean P f` everywhere is, at each {lean}`t` such that
+{lean}`f` is integrable from $`0` to {lean}`t`, the mean-subtracted primitive plus its value at
+$`0`. -/
 theorem eq_primitive_add_of_hasDerivAt [CompleteSpace E] {P t : ℝ} {f F : ℝ → E}
     (hf : IntervalIntegrable f volume 0 t) (hF : ∀ t, HasDerivAt F (f t - mean P f) t) :
     F t = primitive P f t + F 0 := by
   rw [primitive_def, intervalIntegral.integral_eq_sub_of_hasDerivAt (fun s _ => hF s)
     (hf.sub intervalIntegrable_const), sub_add_cancel]
 
-/-- A continuous `P`-periodic function has a `P`-periodic primitive if and only if its mean
-over `P` vanishes. -/
+/-- A continuous {lean}`P`-periodic function has a {lean}`P`-periodic primitive if and only if its
+mean over {lean}`P` vanishes. -/
 theorem exists_periodic_hasDerivAt_iff_mean_eq_zero [CompleteSpace E] {P : ℝ} {f : ℝ → E}
     (hf : Continuous f) (hp : Function.Periodic f P) :
     (∃ F : ℝ → E, (∀ t, HasDerivAt F (f t) t) ∧ Function.Periodic F P) ↔ mean P f = 0 := by
@@ -159,22 +173,22 @@ theorem intervalIntegrable_primitive {P : ℝ} {f : ℝ → E} (hf : IntervalInt
   exact ContinuousOn.intervalIntegrable (by simpa only [← primitive_def] using h)
 
 /-- The centered primitive: the mean-subtracted primitive with its own period mean subtracted.
-Neither periodicity of `f` nor positivity of `P` is required. -/
+Neither periodicity of {lean}`f` nor positivity of {lean}`P` is required. -/
 noncomputable def centeredPrimitive (P : ℝ) (f : ℝ → E) (t : ℝ) : E :=
   primitive P f t - mean P (primitive P f)
 
-/-- The centered primitive at `t` is `primitive P f t - mean P (primitive P f)`. -/
+/-- The centered primitive at {lean}`t` is {lean}`primitive P f t - mean P (primitive P f)`. -/
 theorem centeredPrimitive_def (P : ℝ) (f : ℝ → E) (t : ℝ) :
     centeredPrimitive P f t = primitive P f t - mean P (primitive P f) := by
   rfl
 
-/-- For continuous `f` with values in a complete real normed space, the derivative of
-`centeredPrimitive P f` at `t` is `f t - mean P f`. -/
+/-- For continuous {lean}`f` with values in a complete real normed space, the derivative of
+{lean}`centeredPrimitive P f` at {lean}`t` is {lean}`f t - mean P f`. -/
 theorem hasDerivAt_centeredPrimitive [CompleteSpace E] (P : ℝ) {f : ℝ → E}
     (hf : Continuous f) (t : ℝ) : HasDerivAt (centeredPrimitive P f) (f t - mean P f) t :=
   (hasDerivAt_primitive P hf t).sub_const _
 
-/-- The centered primitive of an integrable `P`-periodic function is `P`-periodic. -/
+/-- The centered primitive of an integrable {lean}`P`-periodic function is {lean}`P`-periodic. -/
 theorem centeredPrimitive_periodic {P : ℝ} {f : ℝ → E} (hp : Function.Periodic f P)
     (hf : IntervalIntegrable f volume 0 P) : Function.Periodic (centeredPrimitive P f) P :=
   fun t => by rw [centeredPrimitive_def, centeredPrimitive_def, primitive_periodic hp hf t]
@@ -193,8 +207,9 @@ theorem mean_centeredPrimitive {P : ℝ} {f : ℝ → E}
   rw [h, mean_sub (intervalIntegrable_primitive hf) intervalIntegrable_const, mean_const hP,
     sub_self]
 
-/-- Over a nonzero period, for `f` integrable on every bounded interval, the centered primitive
-is the unique function with derivative `f t - mean P f` everywhere and with mean zero. -/
+/-- Over a nonzero period, for {lean}`f` integrable on every bounded interval, the centered
+primitive is the unique function with derivative $`f(t) - \operatorname{mean}(P, f)` everywhere and
+with mean zero. -/
 theorem eq_centeredPrimitive_of_hasDerivAt [CompleteSpace E] {P : ℝ} (hP : P ≠ 0)
     {f F : ℝ → E} (hf : ∀ a b, IntervalIntegrable f volume a b)
     (hF : ∀ t, HasDerivAt F (f t - mean P f) t)

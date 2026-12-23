@@ -107,7 +107,7 @@ set `U ⊆ ℝ × E` of times and states.
 
 * G. Teschl, _Ordinary Differential Equations and Dynamical Systems_, Graduate Studies in
   Mathematics 140, American Mathematical Society (2012), §2.6, Theorem 2.13 and Corollary 2.15.
-* \[michaellee94, mathlib4#26413: _Existence of maximal solutions for ODEs meeting
+* [michaellee94, mathlib4#26413: _Existence of maximal solutions for ODEs meeting
   Picard--Lindelöf conditions_](https://github.com/leanprover-community/mathlib4/pull/26413),
   for the maximal-solution and maximal-domain API direction.
 -/
@@ -654,7 +654,7 @@ end TauCeti
 
 namespace TauCeti
 
-/-! ### Concatenation
+/-! # Concatenation
 
 A solution which follows one field $`V_1` in $`U_1` up to a time $`s` and another field $`V_2` in
 $`U_2` after $`s`, continuously at $`s`, is the concatenation of two maximal solutions: the maximal

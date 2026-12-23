@@ -12,38 +12,43 @@ import Mathlib.Analysis.Calculus.TangentCone.Real
 import Mathlib.Analysis.InnerProductSpace.Calculus
 import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import TauCeti.Analysis.InnerProductSpace.Calculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The plane-symmetric centered rarefaction wave
 
-Fix a polytropic pressure `P = k ρ ^ γ` at a constant entropy `s₀`, a unit direction `ν` of `ℝⁿ`
-and a constant right state of sound speed `c_r` and velocity `v_r ν`. With the Riemann invariant
-`w_r = c_r / (γ - 1) - v_r / 2` of the right state and the similarity variable `ξ = ⟪ν, x⟫ / t`,
-the *plane-symmetric centered rarefaction wave* is the self-similar field
+Fix a polytropic pressure $`P = k \rho^{\gamma}` at a constant entropy $`s_0`, a unit direction
+$`\nu` of $`\mathbb{R}^n` and a constant right state of sound speed $`c_r` and velocity $`v_r \nu`.
+With the Riemann invariant $`w_r = c_r / (\gamma - 1) - v_r / 2` of the right state and the
+similarity variable $`\xi = \langle \nu, x \rangle / t`, the _plane-symmetric centered rarefaction
+wave_ is the self-similar field
 
     c = ((γ - 1) / (γ + 1)) (ξ + 2 w_r),    v = (2 c / (γ - 1) - 2 w_r) ν,    s = s₀,
 
-with density `ρ = (c ^ 2 / (k γ)) ^ (1 / (γ - 1))`, so that `c` is its sound speed. Along every
-ray `ξ = const` the sound speed and velocity are constant, and `⟪v, ν⟫ + c = ξ`, so the rays are
-the sound fronts of the wave: the fan of characteristics issuing from the edge
-`{t = 0, ⟪ν, x⟫ = 0}`.
-On the ray `ξ = v_r + c_r` the wave takes the values of the right state.
+with density $`\rho = (c^2 / (k \gamma))^{1 / (\gamma - 1)}`, so that $`c` is its sound speed. Along
+every ray $`\xi = \text{const}` the sound speed and velocity are constant, and
+$`\langle v, \nu \rangle + c = \xi`, so the rays are the sound fronts of the wave: the fan of
+characteristics issuing from the edge $`\{t = 0, \langle \nu, x \rangle = 0\}`. On the ray
+$`\xi = v_r + c_r` the wave takes the values of the right state.
 
 The main results are:
 
-* `TauCeti.CompressibleEuler.EquationOfState.isSolution_planeRarefaction_of_ne_zero`: the wave is
-  a classical solution of the compressible Euler system on every set of unique differentiability
-  avoiding `t = 0` on which `c` does not vanish (for `t < 0` this is the converging compression
-  fan, and where `c < 0` a fan of the other family);
-* `TauCeti.CompressibleEuler.EquationOfState.isSolution_planeRarefaction`: for `γ > 1` it is a
-  classical solution on the wedge `{0 < t < t*, (v_r + c_r - u*) t ≤ ⟪ν, x⟫ ≤ (v_r + c_r) t}` for
-  every `0 < u* < v_r + c_r + 2 w_r`, the tail `u* = v_r + c_r + 2 w_r` being the vacuum `c = 0`;
-* `TauCeti.CompressibleEuler.EquationOfState.soundSpeed_planeRarefaction`: the sound speed of the
-  state of the wave is `|c|`;
-* `TauCeti.CompressibleEuler.planeRarefaction_snd_fst_eq_sub_smul`: the velocity is
-  `(ξ - c) ν`, so that `ξ` is the characteristic speed `⟪v, ν⟫ + c`;
-* `TauCeti.CompressibleEuler.planeRarefaction_of_inner_eq`: on the ray `ξ = v_r + c_r` the wave is
-  the right state.
+* {forward}`TauCeti.CompressibleEuler.EquationOfState.isSolution_planeRarefaction_of_ne_zero`: the
+  wave is a classical solution of the compressible Euler system on every set of unique
+  differentiability avoiding $`t = 0` on which $`c` does not vanish (for $`t < 0` this is the
+  converging compression fan, and where $`c < 0` a fan of the other family);
+* {forward}`TauCeti.CompressibleEuler.EquationOfState.isSolution_planeRarefaction`: for
+  $`\gamma > 1` it is a classical solution on the wedge
+  $`\{0 < t < t^*, (v_r + c_r - u^*) t \le \langle \nu, x \rangle \le (v_r + c_r) t\}` for every
+  $`0 < u^* < v_r + c_r + 2 w_r`, the tail $`u^* = v_r + c_r + 2 w_r` being the vacuum $`c = 0`;
+* {forward}`TauCeti.CompressibleEuler.EquationOfState.soundSpeed_planeRarefaction`: the sound speed
+  of the state of the wave is $`|c|`;
+* {forward}`TauCeti.CompressibleEuler.planeRarefaction_snd_fst_eq_sub_smul`: the velocity is
+  $`(\xi - c) \nu`, so that $`\xi` is the characteristic speed $`\langle v, \nu \rangle + c`;
+* {forward}`TauCeti.CompressibleEuler.planeRarefaction_of_inner_eq`: on the ray $`\xi = v_r + c_r`
+  the wave is the right state.
 
 These are the plane-symmetric centered rarefaction waves of Tian-Wen Luo and Pin Yu, *On the
 stability of multi-dimensional rarefaction waves I: the energy estimates*, Ann. of Math. 202
@@ -61,24 +66,26 @@ namespace TauCeti.CompressibleEuler
 
 variable {n : ℕ}
 
-/-- The sound speed `c = ((γ - 1) / (γ + 1)) (⟪ν, x⟫ / t + 2 w_r)` of the plane-symmetric centered
-rarefaction wave in the direction `ν` connected to the right state of sound speed `c_r` and velocity
-`v_r ν`, where `w_r = c_r / (γ - 1) - v_r / 2`. -/
+/-- The sound speed $`c = ((\gamma - 1) / (\gamma + 1)) (\langle \nu, x \rangle / t + 2 w_r)` of the
+plane-symmetric centered rarefaction wave in the direction {lean}`ν` connected to the right state of
+sound speed {lean}`c_r` and velocity $`v_r \nu`, where $`w_r = c_r / (\gamma - 1) - v_r / 2`. -/
 noncomputable def planeRarefactionSoundSpeed (γ c_r v_r : ℝ) (ν : EuclideanSpace ℝ (Fin n))
     (q : ℝ × EuclideanSpace ℝ (Fin n)) : ℝ :=
   (γ - 1) / (γ + 1) * (⟪ν, q.2⟫ / q.1 + 2 * (c_r / (γ - 1) - v_r / 2))
 
-/-- The sound speed of the wave as a function of the similarity variable `⟪ν, x⟫ / t`. -/
+/-- The sound speed of the wave as a function of the similarity variable
+$`\langle \nu, x \rangle / t`. -/
 theorem planeRarefactionSoundSpeed_def (γ c_r v_r : ℝ) (ν : EuclideanSpace ℝ (Fin n))
     (q : ℝ × EuclideanSpace ℝ (Fin n)) :
     planeRarefactionSoundSpeed γ c_r v_r ν q =
       (γ - 1) / (γ + 1) * (⟪ν, q.2⟫ / q.1 + 2 * (c_r / (γ - 1) - v_r / 2)) := (rfl)
 
-/-- The plane-symmetric centered rarefaction wave of the polytropic law `P = k ρ ^ γ` at entropy
-`s₀`, in the unit direction `ν`, connected to the right state of sound speed `c_r` and velocity
-`v_r ν`. With `c = planeRarefactionSoundSpeed γ c_r v_r ν` and `w_r = c_r / (γ - 1) - v_r / 2`,
-the density is `(c ^ 2 / (k γ)) ^ (1 / (γ - 1))`, the velocity `(2 c / (γ - 1) - 2 w_r) ν` and the
-entropy `s₀`. -/
+/-- The plane-symmetric centered rarefaction wave of the polytropic law $`P = k \rho^{\gamma}` at
+entropy {lean}`s₀`, in the unit direction {lean}`ν`, connected to the right state of sound speed
+{lean}`c_r` and velocity $`v_r \nu`. With
+$`c = \operatorname{planeRarefactionSoundSpeed}(\gamma, c_r, v_r, \nu)` and
+$`w_r = c_r / (\gamma - 1) - v_r / 2`, the density is $`(c^2 / (k \gamma))^{1 / (\gamma - 1)}`, the
+velocity $`(2 c / (\gamma - 1) - 2 w_r) \nu` and the entropy {lean}`s₀`. -/
 noncomputable def planeRarefaction (k γ c_r v_r s₀ : ℝ) (ν : EuclideanSpace ℝ (Fin n))
     (q : ℝ × EuclideanSpace ℝ (Fin n)) : ℝ × EuclideanSpace ℝ (Fin n) × ℝ :=
   ((planeRarefactionSoundSpeed γ c_r v_r ν q ^ 2 / (k * γ)) ^ (γ - 1)⁻¹,
@@ -89,20 +96,20 @@ section Components
 
 variable (k γ c_r v_r s₀ : ℝ) (ν : EuclideanSpace ℝ (Fin n)) (q : ℝ × EuclideanSpace ℝ (Fin n))
 
-/-- The density of the wave is `(c ^ 2 / (k γ)) ^ (1 / (γ - 1))`. -/
+/-- The density of the wave is $`(c^2 / (k \gamma))^{1 / (\gamma - 1)}`. -/
 @[simp]
 theorem planeRarefaction_fst :
     (planeRarefaction k γ c_r v_r s₀ ν q).1 =
       (planeRarefactionSoundSpeed γ c_r v_r ν q ^ 2 / (k * γ)) ^ (γ - 1)⁻¹ := (rfl)
 
-/-- The velocity of the wave is `(2 c / (γ - 1) - 2 w_r) ν`. -/
+/-- The velocity of the wave is $`(2 c / (\gamma - 1) - 2 w_r) \nu`. -/
 @[simp]
 theorem planeRarefaction_snd_fst :
     (planeRarefaction k γ c_r v_r s₀ ν q).2.1 =
       (2 * planeRarefactionSoundSpeed γ c_r v_r ν q / (γ - 1) -
         2 * (c_r / (γ - 1) - v_r / 2)) • ν := (rfl)
 
-/-- The entropy of the wave is the constant `s₀`. -/
+/-- The entropy of the wave is the constant {lean}`s₀`. -/
 @[simp]
 theorem planeRarefaction_snd_snd : (planeRarefaction k γ c_r v_r s₀ ν q).2.2 = s₀ := (rfl)
 
@@ -110,23 +117,24 @@ end Components
 
 variable {k γ c_r v_r s₀ : ℝ} {ν : EuclideanSpace ℝ (Fin n)} {q : ℝ × EuclideanSpace ℝ (Fin n)}
 
-/-- A nonvanishing sound speed forces `γ ≠ 1` and `γ ≠ -1`: otherwise the factor
-`(γ - 1) / (γ + 1)` vanishes. -/
+/-- A nonvanishing sound speed forces $`\gamma \ne 1` and $`\gamma \ne -1`: otherwise the factor
+$`(\gamma - 1) / (\gamma + 1)` vanishes. -/
 private theorem ne_of_planeRarefactionSoundSpeed_ne_zero
     (hc : planeRarefactionSoundSpeed γ c_r v_r ν q ≠ 0) : γ - 1 ≠ 0 ∧ γ + 1 ≠ 0 := by
   rw [planeRarefactionSoundSpeed_def] at hc
   constructor <;> intro h <;> simp [h] at hc
 
-/-- For `k γ > 0`, the density of the wave is positive at every point where its sound speed does
-not vanish. -/
+/-- For $`k \gamma > 0`, the density of the wave is positive at every point where its sound speed
+does not vanish. -/
 theorem planeRarefaction_fst_pos (hkγ : 0 < k * γ)
     (hc : planeRarefactionSoundSpeed γ c_r v_r ν q ≠ 0) :
     0 < (planeRarefaction k γ c_r v_r s₀ ν q).1 := by
   rw [planeRarefaction_fst]
   positivity
 
-/-- The velocity of the wave is `(ξ - c) ν` for `ξ = ⟪ν, x⟫ / t`: the characteristic speed
-`⟪v, ν⟫ + c` of the wave along `ν` is the similarity variable. -/
+/-- The velocity of the wave is $`(\xi - c) \nu` for $`\xi = \langle \nu, x \rangle / t`: the
+characteristic speed $`\langle v, \nu \rangle + c` of the wave along {lean}`ν` is the similarity
+variable. -/
 theorem planeRarefaction_snd_fst_eq_sub_smul (hγ : γ ≠ 1) (hγ' : γ ≠ -1) :
     (planeRarefaction k γ c_r v_r s₀ ν q).2.1 =
       (⟪ν, q.2⟫ / q.1 - planeRarefactionSoundSpeed γ c_r v_r ν q) • ν := by
@@ -137,7 +145,8 @@ theorem planeRarefaction_snd_fst_eq_sub_smul (hγ : γ ≠ 1) (hγ' : γ ≠ -1)
   field_simp
   ring
 
-/-- On the ray `⟪ν, x⟫ = (v_r + c_r) t` the sound speed of the wave is that of the right state. -/
+/-- On the ray $`\langle \nu, x \rangle = (v_r + c_r) t` the sound speed of the wave is that of the
+right state. -/
 theorem planeRarefactionSoundSpeed_of_inner_eq (hγ : γ ≠ 1) (hγ' : γ ≠ -1) (ht : q.1 ≠ 0)
     (hq : ⟪ν, q.2⟫ = (v_r + c_r) * q.1) : planeRarefactionSoundSpeed γ c_r v_r ν q = c_r := by
   have h1 : γ - 1 ≠ 0 := sub_ne_zero.2 hγ
@@ -146,8 +155,9 @@ theorem planeRarefactionSoundSpeed_of_inner_eq (hγ : γ ≠ 1) (hγ' : γ ≠ -
   field_simp
   ring
 
-/-- For `γ > 1` and `u* < v_r + c_r + 2 w_r`, where `w_r = c_r / (γ - 1) - v_r / 2`, the sound
-speed of the wave is positive at every point with `t > 0` and `(v_r + c_r - u*) t ≤ ⟪ν, x⟫`. -/
+/-- For $`\gamma > 1` and $`u^* < v_r + c_r + 2 w_r`, where $`w_r = c_r / (\gamma - 1) - v_r / 2`,
+the sound speed of the wave is positive at every point with $`t > 0` and
+$`(v_r + c_r - u^*) t \le \langle \nu, x \rangle`. -/
 theorem planeRarefactionSoundSpeed_pos (hγ : 1 < γ) {ustar : ℝ}
     (hustar : ustar < v_r + c_r + 2 * (c_r / (γ - 1) - v_r / 2)) (ht : 0 < q.1)
     (hq : (v_r + c_r - ustar) * q.1 ≤ ⟪ν, q.2⟫) : 0 < planeRarefactionSoundSpeed γ c_r v_r ν q := by
@@ -155,8 +165,8 @@ theorem planeRarefactionSoundSpeed_pos (hγ : 1 < γ) {ustar : ℝ}
   rw [planeRarefactionSoundSpeed_def]
   exact mul_pos (div_pos (by linarith) (by linarith)) (by linarith)
 
-/-- On the ray `⟪ν, x⟫ = (v_r + c_r) t` the wave takes the values of the right state: sound speed
-`c_r`, velocity `v_r ν` and entropy `s₀`. -/
+/-- On the ray $`\langle \nu, x \rangle = (v_r + c_r) t` the wave takes the values of the right
+state: sound speed {lean}`c_r`, velocity $`v_r \nu` and entropy {lean}`s₀`. -/
 theorem planeRarefaction_of_inner_eq (hγ : γ ≠ 1) (hγ' : γ ≠ -1) (ht : q.1 ≠ 0)
     (hq : ⟪ν, q.2⟫ = (v_r + c_r) * q.1) :
     planeRarefaction k γ c_r v_r s₀ ν q = ((c_r ^ 2 / (k * γ)) ^ (γ - 1)⁻¹, v_r • ν, s₀) := by
@@ -170,7 +180,7 @@ theorem planeRarefaction_of_inner_eq (hγ : γ ≠ 1) (hγ' : γ ≠ -1) (ht : q
     ring
   · rfl
 
-/-- The wave is `C¹` near every point off `t = 0` at which its sound speed does not vanish. -/
+/-- The wave is $`C^1` near every point off $`t = 0` at which its sound speed does not vanish. -/
 private theorem contDiffAt_planeRarefaction (hkγ : 0 < k * γ) (ht : q.1 ≠ 0)
     (hc : planeRarefactionSoundSpeed γ c_r v_r ν q ≠ 0) :
     ContDiffAt ℝ 1 (planeRarefaction k γ c_r v_r s₀ ν) q := by
@@ -182,9 +192,10 @@ private theorem contDiffAt_planeRarefaction (hkγ : 0 < k * γ) (ht : q.1 ≠ 0)
     ((((contDiffAt_const.mul hcq).div_const _).sub contDiffAt_const).smul contDiffAt_const
       |>.prodMk contDiffAt_const)
 
-/-- The derivative of the wave at a point off `t = 0` with nonzero sound speed `c` and density
-`ρ`: along a spacetime vector `y` it is `L y • (β ρ / c, β ν, 0)` with `β = 2 / (γ + 1)`, where
-`L y` is the derivative of the similarity variable along `y`. -/
+/-- The derivative of the wave at a point off $`t = 0` with nonzero sound speed $`c` and density
+$`\rho`: along a spacetime vector $`y` it is $`L y \cdot (\beta \rho / c, \beta \nu, 0)` with
+$`\beta = 2 / (\gamma + 1)`, where $`L(y)` is the derivative of the similarity variable along $`y`.
+-/
 private theorem hasFDerivAt_planeRarefaction (hkγ : 0 < k * γ) (ht : q.1 ≠ 0)
     (hc : planeRarefactionSoundSpeed γ c_r v_r ν q ≠ 0) :
     ∃ L : (ℝ × EuclideanSpace ℝ (Fin n)) →L[ℝ] ℝ,
@@ -224,9 +235,10 @@ private theorem hasFDerivAt_planeRarefaction (hkγ : 0 < k * γ) (ht : q.1 ≠ 0
     field_simp
   · simp
 
-/-- The derivative within a set of unique differentiability of the wave at a point off `t = 0`
-with nonzero sound speed `c` and density `ρ`: along `y = (τ, z)` it is
-`((⟪ν, z⟫ - ξ τ) / t) • (β ρ / c, β ν, 0)` with `β = 2 / (γ + 1)` and `ξ = ⟪ν, x⟫ / t`. -/
+/-- The derivative within a set of unique differentiability of the wave at a point off $`t = 0` with
+nonzero sound speed $`c` and density $`\rho`: along $`y = (\tau, z)` it is
+$`((\langle \nu, z \rangle - \xi \tau) / t) \cdot (\beta \rho / c, \beta \nu, 0)` with
+$`\beta = 2 / (\gamma + 1)` and $`\xi = \langle \nu, x \rangle / t`. -/
 private theorem fderivWithin_planeRarefaction (hkγ : 0 < k * γ)
     {D : Set (ℝ × EuclideanSpace ℝ (Fin n))} (hD : UniqueDiffWithinAt ℝ D q) (ht : q.1 ≠ 0)
     (hc : planeRarefactionSoundSpeed γ c_r v_r ν q ≠ 0) (y : ℝ × EuclideanSpace ℝ (Fin n)) :
@@ -241,8 +253,8 @@ namespace EquationOfState
 
 variable {e : EquationOfState}
 
-/-- At a point where the sound speed `c` of the wave does not vanish, the density derivative of
-the pressure at the state of the wave is `c ^ 2`. -/
+/-- At a point where the sound speed $`c` of the wave does not vanish, the density derivative of
+the pressure at the state of the wave is $`c^2`. -/
 private theorem densityDerivative_planeRarefaction (hdom : ∀ ρ, 0 < ρ → (ρ, s₀) ∈ e.domain)
     (hP : ∀ ρ, 0 < ρ → e.pressure (ρ, s₀) = k * ρ ^ γ)
     (hc : planeRarefactionSoundSpeed γ c_r v_r ν q ≠ 0) :
@@ -253,9 +265,9 @@ private theorem densityDerivative_planeRarefaction (hdom : ∀ ρ, 0 < ρ → (�
   rw [e.densityDerivative_of_pressure_eq hP (planeRarefaction_fst_pos hkγ hc),
     planeRarefaction_fst, Real.rpow_inv_rpow (by positivity) h1, mul_div_cancel₀ _ hkγ.ne']
 
-/-- **The sound speed of the plane rarefaction wave.** For a pressure law `k ρ ^ γ` at entropy
-`s₀` with every positive density admissible, at every point where `c` does not vanish the sound
-speed of the state of the wave is `|c|`; it is `c` where `c > 0`. -/
+/-- *The sound speed of the plane rarefaction wave.* For a pressure law $`k \rho^{\gamma}` at
+entropy {lean}`s₀` with every positive density admissible, at every point where $`c` does not vanish
+the sound speed of the state of the wave is $`|c|`; it is $`c` where $`c > 0`. -/
 theorem soundSpeed_planeRarefaction (hdom : ∀ ρ, 0 < ρ → (ρ, s₀) ∈ e.domain)
     (hP : ∀ ρ, 0 < ρ → e.pressure (ρ, s₀) = k * ρ ^ γ)
     (hc : planeRarefactionSoundSpeed γ c_r v_r ν q ≠ 0) :
@@ -265,8 +277,8 @@ theorem soundSpeed_planeRarefaction (hdom : ∀ ρ, 0 < ρ → (ρ, s₀) ∈ e.
   rw [soundSpeed_def, planeRarefaction_snd_snd, densityDerivative_planeRarefaction hdom hP hc,
     Real.sqrt_sq_eq_abs]
 
-/-- Along the wave, at a point off `t = 0` where `c` does not vanish, the differential of the
-pressure is `c ^ 2` times the differential of the density. -/
+/-- Along the wave, at a point off $`t = 0` where $`c` does not vanish, the differential of the
+pressure is $`c^2` times the differential of the density. -/
 private theorem fderivWithin_pressure_planeRarefaction (hdom : ∀ ρ, 0 < ρ → (ρ, s₀) ∈ e.domain)
     (hP : ∀ ρ, 0 < ρ → e.pressure (ρ, s₀) = k * ρ ^ γ) {D : Set (ℝ × EuclideanSpace ℝ (Fin n))}
     (hD : UniqueDiffWithinAt ℝ D q) (ht : q.1 ≠ 0)
@@ -292,11 +304,12 @@ private theorem fderivWithin_pressure_planeRarefaction (hdom : ∀ ρ, 0 < ρ �
   rw [hpair, map_smul, ← e.densityDerivative_eq_fderiv hz,
     densityDerivative_planeRarefaction hdom hP hc, smul_eq_mul]
 
-/-- **The plane rarefaction wave is a classical solution.** For a pressure law `k ρ ^ γ` at
-entropy `s₀` with every positive density admissible and a unit direction `ν`, the plane-symmetric
-centered rarefaction wave is a classical solution of the compressible Euler system on every set of
-unique differentiability avoiding `t = 0` on which `c` does not vanish. Where `c < 0` it is a wave
-of the other family, of sound speed `-c` and characteristic speed `⟪v, ν⟫ - (-c) = ⟪ν, x⟫ / t`. -/
+/-- *The plane rarefaction wave is a classical solution.* For a pressure law $`k \rho^{\gamma}` at
+entropy {lean}`s₀` with every positive density admissible and a unit direction {lean}`ν`, the
+plane-symmetric centered rarefaction wave is a classical solution of the compressible Euler system
+on every set of unique differentiability avoiding $`t = 0` on which $`c` does not vanish. Where
+$`c < 0` it is a wave of the other family, of sound speed $`-c` and characteristic speed
+$`\langle v, \nu \rangle - (-c) = \langle \nu, x \rangle / t`. -/
 theorem isSolution_planeRarefaction_of_ne_zero (hdom : ∀ ρ, 0 < ρ → (ρ, s₀) ∈ e.domain)
     (hP : ∀ ρ, 0 < ρ → e.pressure (ρ, s₀) = k * ρ ^ γ) (hν : ‖ν‖ = 1)
     {D : Set (ℝ × EuclideanSpace ℝ (Fin n))} (hD : UniqueDiffOn ℝ D) (ht : ∀ q ∈ D, q.1 ≠ 0)
@@ -341,13 +354,15 @@ theorem isSolution_planeRarefaction_of_ne_zero (hdom : ∀ ρ, 0 < ρ → (ρ, s
     ring
   · simp [fderivWithin_planeRarefaction hkγ (hD q hq) (ht q hq) (hc q hq)]
 
-/-- **The plane rarefaction wave on its wedge.** For a pressure law `k ρ ^ γ`, `γ > 1`, at
-entropy `s₀` with every positive density admissible, a unit direction `ν`, the right state of
-sound speed `c_r` and velocity `v_r ν`, and `0 < u* < v_r + c_r + 2 w_r` with
-`w_r = c_r / (γ - 1) - v_r / 2`, the plane-symmetric centered rarefaction wave is a classical
-solution on the wedge `{0 < t < t*, (v_r + c_r - u*) t ≤ ⟪ν, x⟫ ≤ (v_r + c_r) t}` between the
-ray `⟪ν, x⟫ = (v_r + c_r) t`, where it meets the right state, and the ray of speed
-`v_r + c_r - u*`. -/
+/-- *The plane rarefaction wave on its wedge.* For a pressure law $`k \rho^{\gamma}`, $`\gamma > 1`,
+at entropy {lean}`s₀` with every positive density admissible, a unit direction {lean}`ν`, the right
+state of sound speed {lean}`c_r` and velocity $`v_r \nu`, and $`0 < u^* < v_r + c_r + 2 w_r` with
+$`w_r = c_r / (\gamma - 1) - v_r / 2`, the plane-symmetric centered rarefaction wave is a classical
+solution on the wedge
+$`\{0 < t < t^*, (v_r + c_r - u^*) t \le \langle \nu, x \rangle \le (v_r + c_r) t\}` between the ray
+$`\langle \nu, x \rangle = (v_r + c_r) t`, where it meets the right state, and the ray of speed
+$`v_r + c_r - u^*`.
+-/
 theorem isSolution_planeRarefaction (hdom : ∀ ρ, 0 < ρ → (ρ, s₀) ∈ e.domain)
     (hP : ∀ ρ, 0 < ρ → e.pressure (ρ, s₀) = k * ρ ^ γ) (hν : ‖ν‖ = 1) (hγ : 1 < γ)
     {tstar ustar : ℝ} (hustar : 0 < ustar)

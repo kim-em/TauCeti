@@ -7,38 +7,42 @@ module
 
 public import TauCeti.Analysis.OperatorIdeal.Family.Schatten.Invariance
 public import TauCeti.Analysis.Normed.Operator.Quasicommutator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schatten estimates for polynomial quasicommutators
 
-Let `q = ∑ₙ cₙ Xⁿ` be a polynomial and let `T` be an operator of finite Schatten `p` gauge between
-Hilbert spaces. Its quasicommutator expansion `∑ₙ cₙ ∑_{k < n} Aᵏ T Bⁿ⁻¹⁻ᵏ`
-(`Polynomial.quasicommutatorExpansion`) depends continuously on `(A, B)` in operator norm, with
-values in the Schatten `p` gauge: by the ideal inequality each term `A'ᵏ T B'ʲ - Aᵏ T Bʲ` has gauge
-at most `‖A'ᵏ - Aᵏ‖ ‖T‖_p ‖B'ʲ‖ + ‖Aᵏ‖ ‖T‖_p ‖B'ʲ - Bʲ‖`
-(`TauCeti.tendsto_schattenGauge_quasicommutatorExpansion_sub`).
+Let $`q = \sum_n c_n X^n` be a polynomial and let $`T` be an operator of finite Schatten $`p` gauge
+between Hilbert spaces. Its quasicommutator expansion $`\sum_n c_n \sum_{k < n} A^k T B^{n-1-k}`
+({name}`Polynomial.quasicommutatorExpansion`) depends continuously on $`(A, B)` in operator norm,
+with values in the Schatten $`p` gauge: by the ideal inequality each term $`A'^k T B'^j - A^k T B^j`
+has gauge at most $`\|A'^k - A^k\| \|T\|_p \|B'^j\| + \|A^k\| \|T\|_p \|B'^j - B^j\|`
+({forward}`TauCeti.tendsto_schattenGauge_quasicommutatorExpansion_sub`).
 
 This is the limiting step in the polynomial case of the operator-Lipschitz estimate. There one
-rounds the spectral resolutions of `A` and `B` to a finite grid and bounds the expansion at the
-rounded operators `Aₘ, Bₘ` by a Schur estimate on finite spectra. By lower semicontinuity of the
-Schatten gauge in operator norm the bound passes to `A` and `B`, where the expansion of `A V - V B`
-is the quasicommutator `q(A) V - V q(B)`
-(`TauCeti.schattenGauge_aeval_comp_sub_comp_aeval_le_of_tendsto`). This needs no finiteness
-assumption on the gauge of `A V - V B`.
+rounds the spectral resolutions of $`A` and $`B` to a finite grid and bounds the expansion at the
+rounded operators $`A_m, B_m` by a Schur estimate on finite spectra. By lower semicontinuity of the
+Schatten gauge in operator norm the bound passes to $`A` and $`B`, where the expansion of
+$`A V - V B` is the quasicommutator $`q(A) V - V q(B)`
+({forward}`TauCeti.schattenGauge_aeval_comp_sub_comp_aeval_le_of_tendsto`). This needs no finiteness
+assumption on the gauge of $`A V - V B`.
 
 ## Main results
 
-* `TauCeti.tendsto_schattenGauge_quasicommutatorExpansion_sub`: termwise convergence of the
+* {forward}`TauCeti.tendsto_schattenGauge_quasicommutatorExpansion_sub`: termwise convergence of the
   quasicommutator expansion in Schatten gauge.
-* `TauCeti.schattenGauge_aeval_comp_sub_comp_aeval_le_of_tendsto`: a bound on the expansions of
-  `A V - V B` at approximants `Aₘ → A`, `Bₘ → B` bounds `‖q(A) V - V q(B)‖_p`.
+* {forward}`TauCeti.schattenGauge_aeval_comp_sub_comp_aeval_le_of_tendsto`: a bound on the
+  expansions of $`A V - V B` at approximants $`A_m \to A`, $`B_m \to B` bounds
+  $`\|q(A) V - V q(B)\|_p`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, *Analysis in Banach Spaces, Volume I*,
+* T. Hytönen, J. van Neerven, M. Veraar, L. Weis, _Analysis in Banach Spaces, Volume I_,
   Springer, 2016, §5.4.
-* D. Potapov, F. Sukochev, *Operator-Lipschitz functions in Schatten–von Neumann classes*,
-  Acta Math. **207** (2011), 375–389.
+* D. Potapov, F. Sukochev, _Operator-Lipschitz functions in Schatten–von Neumann classes_,
+  Acta Math. *207* (2011), 375–389.
 -/
 
 public section
@@ -52,9 +56,9 @@ variable {𝕜 : Type*} [RCLike 𝕜] (p : ℝ≥0∞) [Fact (1 ≤ p)] {E F : T
   [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- **Termwise convergence of the quasicommutator expansion.** If `A' → A` and `B' → B` in operator
-norm and `T` has finite Schatten `p` gauge, the quasicommutator expansions of `q` at `(A', B')`
-converge to the one at `(A, B)` in Schatten gauge. -/
+/-- *Termwise convergence of the quasicommutator expansion.* If $`A' \to A` and $`B' \to B` in
+operator norm and {lean}`T` has finite Schatten {lean}`p` gauge, the quasicommutator expansions of
+{lean}`q` at $`(A', B')` converge to the one at $`(A, B)` in Schatten gauge. -/
 theorem tendsto_schattenGauge_quasicommutatorExpansion_sub {α : Type*} {l : Filter α}
     {A' : α → F →L[𝕜] F} {B' : α → E →L[𝕜] E} {A : F →L[𝕜] F} {B : E →L[𝕜] E}
     (hA : Tendsto A' l (𝓝 A)) (hB : Tendsto B' l (𝓝 B)) (q : 𝕜[X]) {T : E →L[𝕜] F}
@@ -98,9 +102,10 @@ theorem tendsto_schattenGauge_quasicommutatorExpansion_sub {α : Type*} {l : Fil
     gcongr
     exact (schattenGauge_sum_le p _ _).trans (sum_le_sum fun k _ ↦ hterm _ _ _)
 
-/-- **Passage to the limit in a quasicommutator bound.** Suppose `A' → A` and `B' → B` in operator
-norm and eventually the quasicommutator expansion of `q` at `(A', B')` sends `A V - V B` to an
-operator of Schatten `p` gauge at most `C`. Then `‖q(A) V - V q(B)‖_p ≤ C`. -/
+/-- *Passage to the limit in a quasicommutator bound.* Suppose $`A' \to A` and $`B' \to B` in
+operator norm and eventually the quasicommutator expansion of {lean}`q` at $`(A', B')` sends
+$`A V - V B` to an operator of Schatten {lean}`p` gauge at most {name}`C`. Then
+$`\|q(A) V - V q(B)\|_p \le C`. -/
 theorem schattenGauge_aeval_comp_sub_comp_aeval_le_of_tendsto {α : Type*} {l : Filter α}
     [l.NeBot] {A' : α → F →L[𝕜] F} {B' : α → E →L[𝕜] E} {A : F →L[𝕜] F} {B : E →L[𝕜] E}
     (hA : Tendsto A' l (𝓝 A)) (hB : Tendsto B' l (𝓝 B)) (q : 𝕜[X]) (V : E →L[𝕜] F) {C : ℝ≥0∞}

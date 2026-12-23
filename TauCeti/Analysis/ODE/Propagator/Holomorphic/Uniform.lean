@@ -9,36 +9,44 @@ public import TauCeti.Analysis.ODE.Propagator.Holomorphic.Basic
 public import Mathlib.Topology.ContinuousMap.Compact
 import TauCeti.Analysis.Complex.WeaklyHolomorphic
 import TauCeti.Analysis.ODE.Propagator.ParameterContinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Holomorphy of the propagator uniformly in time
 
-Let `E` be a complex Banach space, `U ⊆ ℂ` open, and `P : ℂ → ℝ → E →L[ℂ] E` a family of
-coefficients satisfying the hypotheses of `TauCeti.differentiableOn_propagator`: `P z` is
-integrable on `[a, b]` for `z ∈ U`, `z ↦ P z r` is holomorphic on `U` for almost every
-`r ∈ [a, b]`, and on every compact `K ⊆ U` the coefficients are dominated by one integrable
-function. Then for `s ∈ [a, b]` and every compact `J ⊆ [a, b]`, the map
-`z ↦ N_{P z}(·, s)` is holomorphic on `U` as a map into the Banach space `C(J, E →L[ℂ] E)` of
-continuous functions on `J` with the supremum norm
-(`TauCeti.differentiableOn_continuousMap_propagator`).
+Let $`E` be a complex Banach space, $`U \subseteq \mathbb{C}` open, and
+$`P : \mathbb{C} \to \mathbb{R} \to (E \to_{L[\mathbb{C}]} E)` a family of coefficients
+satisfying the hypotheses of {name}`TauCeti.differentiableOn_propagator`:
+$`P(z)` is integrable on $`[a, b]` for $`z \in U`, $`z \mapsto P z r` is holomorphic on $`U` for
+almost every $`r \in [a, b]`, and on every compact $`K \subseteq U` the coefficients are dominated
+by one integrable function. Then for $`s \in [a, b]` and every compact $`J \subseteq [a, b]`, the
+map $`z \mapsto N_{P z}(\cdot, s)` is holomorphic on $`U` as a map into the Banach space
+$`C(J, \cdot)` with values in the continuous $`\mathbb{C}`-linear maps from $`E` to $`E` of
+continuous functions on $`J` with the supremum norm
+({forward}`TauCeti.differentiableOn_continuousMap_propagator`).
 
-The proof combines two results. Each evaluation `z ↦ N_{P z}(t, s)` is holomorphic
-(`TauCeti.differentiableOn_propagator`), and the evaluations at the points of `J` are continuous
-linear maps on `C(J, E →L[ℂ] E)` whose kernels meet only in `0`. The map is continuous into
-`C(J, E →L[ℂ] E)` because `(t, z) ↦ N_{P z}(t, s)` is jointly continuous
-(`TauCeti.continuousOn_propagator_parameter`) and `J` is compact. A continuous function whose
+The proof combines two results. Each evaluation $`z \mapsto N_{P z}(t, s)` is holomorphic
+({name}`TauCeti.differentiableOn_propagator`), and the evaluations at the points of $`J` are
+continuous linear maps on $`C(J, \cdot)` with values in the continuous $`\mathbb{C}`-linear maps
+from $`E` to $`E` whose kernels meet only in $`0`. The map is continuous into $`C(J, \cdot)` with
+values in the continuous $`\mathbb{C}`-linear maps from $`E` to $`E` because
+$`(t, z) \mapsto N_{P z}(t, s)` is jointly continuous
+({name}`TauCeti.continuousOn_propagator_parameter`) and $`J` is compact. A continuous function whose
 composites with such a family are holomorphic is holomorphic
-(`TauCeti.differentiableOn_of_continuousOn_of_forall_comp`).
+({name}`TauCeti.differentiableOn_of_continuousOn_of_forall_comp`).
 
 ## Main results
 
-* `TauCeti.differentiableOn_continuousMap_propagator`: a map `F : ℂ → C(J, E →L[ℂ] E)` that is
-  `t ↦ N_{P z}(t, s)` for every `z ∈ U` is holomorphic on `U`.
-* `TauCeti.exists_differentiableOn_continuousMap_propagator`: such a map exists.
+* {forward}`TauCeti.differentiableOn_continuousMap_propagator`: a map $`F` from $`\mathbb{C}` to the
+  continuous maps from $`J` to the continuous $`\mathbb{C}`-linear maps from $`E` to $`E` that is
+  $`t \mapsto N_{P z}(t, s)` for every $`z \in U` is holomorphic on $`U`.
+* {forward}`TauCeti.exists_differentiableOn_continuousMap_propagator`: such a map exists.
 
 ## References
 
-* E. A. Coddington, N. Levinson, *Theory of Ordinary Differential Equations*, Chapter 1, §7.
+* E. A. Coddington, N. Levinson, _Theory of Ordinary Differential Equations_, Chapter 1, §7.
 -/
 
 public section
@@ -50,10 +58,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
   {P : ℂ → ℝ → E →L[ℂ] E} {U : Set ℂ} {a b s : ℝ} {J : Set ℝ}
 
-/-- **Holomorphy of the propagator uniformly in time.** Under the hypotheses of
-`TauCeti.differentiableOn_propagator`, let `s ∈ [a, b]` and let `J ⊆ [a, b]` be compact. A map
-`F : ℂ → C(J, E →L[ℂ] E)` with `F z t = N_{P z}(t, s)` for `z ∈ U` and `t ∈ J` is holomorphic on
-`U` for the supremum norm on `C(J, E →L[ℂ] E)`. -/
+/-- *Holomorphy of the propagator uniformly in time.* Under the hypotheses of
+{name}`TauCeti.differentiableOn_propagator`, let $`s \in [a, b]` and let $`J \subseteq [a, b]` be
+compact. A map {lean}`F : ℂ → C(J, E →L[ℂ] E)` with $`F z t = N_{P z}(t, s)` for $`z \in U` and
+$`t \in J` is holomorphic on {lean}`U` for the supremum norm on {lean}`C(J, E →L[ℂ] E)`. -/
 theorem differentiableOn_continuousMap_propagator [CompactSpace J] (hU : IsOpen U)
     (hP : ∀ z ∈ U, IntegrableOn (P z) (Icc a b))
     (hPd : ∀ᵐ r, r ∈ Icc a b → DifferentiableOn ℂ (P · r) U)
@@ -78,9 +86,9 @@ theorem differentiableOn_continuousMap_propagator [CompactSpace J] (hU : IsOpen 
       ((Icc a b ×ˢ Icc a b) ×ˢ U) := fun p hp ↦ ⟨⟨hJ p.2.property, hs⟩, hp.1⟩
   exact (hjoint.comp (by fun_prop) hmaps).congr fun p hp ↦ hF p.1 hp.1 p.2
 
-/-- Under the hypotheses of `TauCeti.differentiableOn_continuousMap_propagator`, there is a map
-`F : ℂ → C(J, E →L[ℂ] E)`, holomorphic on `U`, with `F z t = N_{P z}(t, s)` for `z ∈ U` and
-`t ∈ J`. -/
+/-- Under the hypotheses of {name}`TauCeti.differentiableOn_continuousMap_propagator`, there is a
+map {lean}`fun (F : ℂ → C(J, E →L[ℂ] E)) => F`, holomorphic on {lean}`U`, with
+$`F z t = N_{P z}(t, s)` for $`z \in U` and $`t \in J`. -/
 theorem exists_differentiableOn_continuousMap_propagator [CompactSpace J] (hU : IsOpen U)
     (hP : ∀ z ∈ U, IntegrableOn (P z) (Icc a b))
     (hPd : ∀ᵐ r, r ∈ Icc a b → DifferentiableOn ℂ (P · r) U)

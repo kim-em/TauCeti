@@ -11,29 +11,40 @@ public import TauCeti.Analysis.Sobolev.Wkp.Basic
 import TauCeti.Analysis.Sobolev.W1p.Multiplication
 import TauCeti.Analysis.Sobolev.Wkp.LineDeriv.Basic
 import TauCeti.MeasureTheory.Function.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy form against a flux with weak divergence
 
-Let `a` be a matrix field on an open set `Ω` of Euclidean space with bounded energy density, and
-let `u ∈ H¹(Ω)`. If every component `Fᵢ = ∑ⱼ aⁱʲ ∂ⱼu` of the flux of `u` has a weak derivative
-`dᵢ ∈ L²(Ω)` along the `i`-th coordinate, then `u` is a weak solution of
+Let $`a` be a matrix field on an open set $`\Omega` of Euclidean space with bounded energy density,
+and let $`u \in H^1(\Omega)`. If every component $`F_i = \sum_j a^{ij} \partial_j u` of the flux of
+$`u` has a weak derivative $`d_i \in L^2(\Omega)` along the $`i`-th coordinate, then $`u` is a weak
+solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -∑ᵢ dᵢ` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) = -\sum_i d_i` in $`\Omega`,
 
-that is, `∫_Ω ⟨∇v, a ∇u⟩ = -∫_Ω (∑ᵢ dᵢ) v` for every `v ∈ H¹₀(Ω)`
-(`TauCeti.PDE.energyFormH1_eq_setIntegral_neg_sum_of_hasWeakLineDerivOn`). This is integration
-by parts against `H¹₀(Ω)`, proved on test functions from the definition of the weak derivative and
-extended by density. No boundary condition on `u` is needed. When `u ∈ H¹₀(Ω)` and the energy
-form is coercive on `H¹₀(Ω)`, it places `u` in the domain of `TauCeti.PDE.dirichletOperator`
-via `TauCeti.PDE.mem_domain_dirichletOperator_iff` and computes the operator there.
+that is, $`\int_\Omega \langle \nabla v, a \nabla u \rangle = -\int_\Omega (\sum_i d_i) v` for every
+$`v \in H^1_0(\Omega)`
+({forward}`TauCeti.PDE.energyFormH1_eq_setIntegral_neg_sum_of_hasWeakLineDerivOn`). This is
+integration by parts against $`H^1_0(\Omega)`, proved on test functions from the definition of the
+weak derivative and extended by density. No boundary condition on $`u` is needed. When
+$`u \in H^1_0(\Omega)` and the energy form is coercive on $`H^1_0(\Omega)`, it places $`u` in the
+domain of
+{name (scope := "TauCeti.Analysis.PDE.Spectrum.Operator.Basic")}`TauCeti.PDE.dirichletOperator` via
+{name (scope := "TauCeti.Analysis.PDE.Spectrum.Operator.Basic")}`TauCeti.PDE.mem_domain_dirichletOperator_iff`
+and computes the operator there.
 
-For `u ∈ H²(Ω)` and `a` with `C¹` entries whose values and gradients are bounded on `Ω`, the
-weak derivatives `dᵢ ∈ L²(Ω)` exist by the weak Leibniz rule, and the identity holds with them
-(`TauCeti.PDE.exists_hasWeakLineDerivOn_flux_and_energyFormH1_eq_of_wkp_two`); in particular the
-right-hand side is some `g ∈ L²(Ω)` (`TauCeti.PDE.exists_energyFormH1_eq_setIntegral_of_wkp_two`).
-Under the same coercivity condition, this gives the inclusion `H²(Ω) ∩ H¹₀(Ω) ⊆ dom L`, with
-the formula `L u = -∑ᵢ ∂ᵢ(∑ⱼ aⁱʲ ∂ⱼu)`.
+For $`u \in H^2(\Omega)` and $`a` with $`C^1` entries whose values and gradients are bounded on
+$`\Omega`, the weak derivatives $`d_i \in L^2(\Omega)` exist by the weak Leibniz rule, and the
+identity holds with them
+({forward}`TauCeti.PDE.exists_hasWeakLineDerivOn_flux_and_energyFormH1_eq_of_wkp_two`); in
+particular the right-hand side is some $`g \in L^2(\Omega)`
+({forward}`TauCeti.PDE.exists_energyFormH1_eq_setIntegral_of_wkp_two`). Under the same coercivity
+condition, this gives the inclusion
+$`H^2(\Omega) \cap H^1_0(\Omega) \subseteq \operatorname{dom}(L)`, with the formula
+$`L u = -\sum_i \partial_i(\sum_j a^{ij} \partial_j u)`.
 -/
 
 public noncomputable section
@@ -46,12 +57,12 @@ namespace TauCeti.PDE
 variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
   {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
 
-/-- **Integration by parts against a flux with weak divergence.** Let the energy density of `a`
-be essentially bounded on `Ω`, let `u ∈ H¹(Ω)`, and suppose that for every `i` the flux
-component `Fᵢ = ∑ⱼ aⁱʲ ∂ⱼu` has the weak derivative `dᵢ ∈ L²(Ω)` along the `i`-th coordinate
-vector `eᵢ`. Then for every `v ∈ H¹₀(Ω)`,
+/-- *Integration by parts against a flux with weak divergence.* Let the energy density of {lean}`a`
+be essentially bounded on $`\Omega`, let $`u \in H^1(\Omega)`, and suppose that for every $`i` the
+flux component $`F_i = \sum_j a^{ij} \partial_j u` has the weak derivative $`d_i \in L^2(\Omega)`
+along the $`i`-th coordinate vector $`e_i`. Then for every $`v \in H^1_0(\Omega)`,
 
-`∫_Ω ⟨∇v, a ∇u⟩ = ∫_Ω (-∑ᵢ dᵢ) v`. -/
+$`\int_\Omega \langle \nabla v, a \nabla u \rangle = \int_\Omega (-\sum_i d_i) v`. -/
 theorem energyFormH1_eq_setIntegral_neg_sum_of_hasWeakLineDerivOn
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) 0 0) ⊤ (mu.restrict Omega))
     {u : W1p mu Omega 2} {d : ι → Lp ℝ 2 (mu.restrict Omega)}
@@ -103,17 +114,22 @@ theorem energyFormH1_eq_setIntegral_neg_sum_of_hasWeakLineDerivOn
         filter_upwards [hg] with x hx
         simp only [hx, smul_eq_mul, Finset.sum_neg_distrib, neg_mul, Finset.sum_mul, mul_comm]
 
-/-- **The weak divergence of an `H²` flux.**
-Let the entries of `a` be `C¹` on `Ω`, with values and gradients bounded by `M`, and let
-`u ∈ H²(Ω)`. Then there are `dᵢ ∈ L²(Ω)` such that, for every `i`, the flux component
-`Fᵢ = ∑ⱼ aⁱʲ ∂ⱼu` has the weak derivative `dᵢ` along the `i`-th coordinate vector `eᵢ`, and
+/-- *The weak divergence of an $`H^2` flux.* Let the entries of {lean}`a` be $`C^1` on $`\Omega`,
+with values and gradients bounded by {lean}`M`, and let $`u \in H^2(\Omega)`. Then there are
+$`d_i \in L^2(\Omega)` such that, for every $`i`, the flux component
+$`F_i = \sum_j a^{ij} \partial_j u` has the weak derivative $`d_i` along the $`i`-th coordinate
+vector $`e_i`, and
 
-`∫_Ω ⟨∇v, a ∇u⟩ = ∫_Ω (-∑ᵢ dᵢ) v` for every `v ∈ H¹₀(Ω)`.
+$`\int_\Omega \langle \nabla v, a \nabla u \rangle = \int_\Omega (-\sum_i d_i) v` for every
+$`v \in H^1_0(\Omega)`.
 
-Weak derivatives are unique almost everywhere (`TauCeti.HasWeakLineDerivOn.ae_eq`), so the
-right-hand side is `-∑ᵢ ∂ᵢ(∑ⱼ aⁱʲ ∂ⱼu)`. If the energy form is coercive on `H¹₀(Ω)`, then
-with `u ∈ H¹₀(Ω)` this gives `H² ∩ H¹₀ ⊆ dom L` for `L = TauCeti.PDE.dirichletOperator`, via
-`TauCeti.PDE.mem_domain_dirichletOperator_iff`, with `L u = -∑ᵢ ∂ᵢ(∑ⱼ aⁱʲ ∂ⱼu)`. -/
+Weak derivatives are unique almost everywhere ({name}`TauCeti.HasWeakLineDerivOn.ae_eq`), so the
+right-hand side is $`-\sum_i \partial_i(\sum_j a^{ij} \partial_j u)`. If the energy form is coercive
+on $`H^1_0(\Omega)`, then with $`u \in H^1_0(\Omega)` this gives
+$`H^2 \cap H^1_0 \subseteq \operatorname{dom}(L)` for $`L` the operator
+{name (scope := "TauCeti.Analysis.PDE.Spectrum.Operator.Basic")}`TauCeti.PDE.dirichletOperator`, via
+{name (scope := "TauCeti.Analysis.PDE.Spectrum.Operator.Basic")}`TauCeti.PDE.mem_domain_dirichletOperator_iff`,
+with $`L u = -\sum_i \partial_i(\sum_j a^{ij} \partial_j u)`. -/
 theorem exists_hasWeakLineDerivOn_flux_and_energyFormH1_eq_of_wkp_two
     (ha : ∀ i j, ContDiffOn ℝ 1 (fun x ↦ a x i j) Omega) {M : ℝ}
     (haM : ∀ i j, ∀ x ∈ Omega, |a x i j| ≤ M ∧ ‖∇ (fun y ↦ a y i j) x‖ ≤ M)
@@ -169,16 +185,20 @@ theorem exists_hasWeakLineDerivOn_flux_and_energyFormH1_eq_of_wkp_two
     (memLp_energyIntegrand_of_abs_apply_le (fun i j ↦ (ha i j).continuousOn)
       fun i j x hx ↦ (haM i j x hx).1) hd⟩
 
-/-- **An `L²` representative for the energy pairing of an `H²` function.** Let the entries of
-`a` be `C¹` on `Ω`, with values and gradients bounded by `M`. If `u ∈ H²(Ω)`, then there is
-`g ∈ L²(Ω)` with
+/-- *An $`L^2` representative for the energy pairing of an $`H^2` function.* Let the entries of
+{lean}`a` be $`C^1` on $`\Omega`, with values and gradients bounded by {lean}`M`. If
+$`u \in H^2(\Omega)`, then there is $`g \in L^2(\Omega)` with
 
-`∫_Ω ⟨∇v, a ∇u⟩ = ∫_Ω g v` for every `v ∈ H¹₀(Ω)`.
+$`\int_{\Omega} \langle\nabla v, a \nabla u\rangle = \int_{\Omega} g v` for every
+$`v \in H^1_0(\Omega)`.
 
-This is `TauCeti.PDE.exists_hasWeakLineDerivOn_flux_and_energyFormH1_eq_of_wkp_two` without the
-formula `g = -∑ᵢ ∂ᵢ(∑ⱼ aⁱʲ ∂ⱼu)`. If the energy form is coercive on `H¹₀(Ω)`, then with
-`u ∈ H¹₀(Ω)` it gives `H² ∩ H¹₀ ⊆ dom L` for `L = TauCeti.PDE.dirichletOperator`, via
-`TauCeti.PDE.mem_domain_dirichletOperator_iff`. -/
+This is {name}`TauCeti.PDE.exists_hasWeakLineDerivOn_flux_and_energyFormH1_eq_of_wkp_two` without
+the formula $`g = -\sum_i \partial_i(\sum_j a^{ij} \partial_j u)`. If the energy form is coercive on
+$`H^1_0(\Omega)`, then with $`u \in H^1_0(\Omega)` it gives
+$`H^2 \cap H^1_0 \subseteq \operatorname{dom}(L)` for $`L` the operator
+{name (scope := "TauCeti.Analysis.PDE.Spectrum.Operator.Basic")}`TauCeti.PDE.dirichletOperator`, via
+{name (scope := "TauCeti.Analysis.PDE.Spectrum.Operator.Basic")}`TauCeti.PDE.mem_domain_dirichletOperator_iff`.
+-/
 theorem exists_energyFormH1_eq_setIntegral_of_wkp_two
     (ha : ∀ i j, ContDiffOn ℝ 1 (fun x ↦ a x i j) Omega) {M : ℝ}
     (haM : ∀ i j, ∀ x ∈ Omega, |a x i j| ≤ M ∧ ‖∇ (fun y ↦ a y i j) x‖ ≤ M)

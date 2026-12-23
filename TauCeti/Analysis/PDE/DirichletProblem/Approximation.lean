@@ -8,21 +8,26 @@ module
 public import TauCeti.Analysis.PDE.DirichletProblem.Poincare
 import TauCeti.Analysis.PDE.DirichletProblem.ContinuousDependence
 import TauCeti.Analysis.PDE.EnergyForm.Poincare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximating Dirichlet problems
 
-Let `U` be an open set inside a ball of `ℝ^{n+1}` and let `u ∈ H¹(U)` solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div F` against `H¹₀(U)`, with `a` measurable and uniformly elliptic. If the
-coefficients `aₖ` are uniformly elliptic with the constants of `a` and converge to `a` almost
-everywhere, and `Fₖ → F` in `L²(U)`, then the Dirichlet problems `-∂ᵢ(aₖⁱʲ ∂ⱼuₖ) = -div Fₖ` in `U`,
-`uₖ - u ∈ H¹₀(U)`, have solutions with `uₖ → u` in `H¹(U)`
-(`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_eq_and_tendsto`): by continuous
-dependence on the coefficients and on the data.
+Let $`U` be an open set inside a ball of $`\mathbb{R}^{n+1}` and let $`u \in H^1(U)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} F` against $`H^1_0(U)`, with $`a`
+measurable and uniformly elliptic. If the coefficients $`a_k` are uniformly elliptic with the
+constants of $`a` and converge to $`a` almost everywhere, and $`F_k \to F` in $`L^2(U)`, then the
+Dirichlet problems $`-\partial_i(a_k^{ij} \partial_j u_k) = -\operatorname{div} F_k` in $`U`,
+$`u_k - u \in H^1_0(U)`, have solutions with $`u_k \to u` in $`H^1(U)`
+({forward}`TauCeti.PDE.exists_sub_mem_w1p0Submodule_forall_energyFormH1_eq_and_tendsto`): by
+continuous dependence on the coefficients and on the data.
 
 These approximations, with data mollified by
-`TauCeti.exists_holderOnWith_eLpNorm_le_tendsto_eLpNorm_sub`, reduce the interior `W^{1,p}`
-regularity theorem for divergence-form equations to problems with smooth coefficients and data.
+{name (scope := "TauCeti.MeasureTheory.Function.Lp.ApproximateIdentity.Basic")}`TauCeti.exists_holderOnWith_eLpNorm_le_tendsto_eLpNorm_sub`,
+reduce the interior $`W^{1,p}` regularity theorem for divergence-form equations to problems with
+smooth coefficients and data.
 -/
 
 public section
@@ -44,7 +49,7 @@ attribute [local instance] W1p0.instNormedAddCommGroup W1p0.instInnerProductSpac
 variable {lam Lam : ℝ} {a : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
 
 /-- On an open set inside a ball, the energy forms of all uniformly elliptic fields with the
-constants `λ, Λ` are coercive on `H¹₀` with one constant. -/
+constants $`\lambda, \Lambda` are coercive on $`H^1_0` with one constant. -/
 private theorem exists_pos_forall_mul_norm_sq_le_energyFormH1 (hlam : 0 < lam)
     {U : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {z : EuclideanSpace ℝ (Fin (n + 1))} {ρ : ℝ}
     (hU : (U : Set (EuclideanSpace ℝ (Fin (n + 1)))) ⊆ ball z ρ) :
@@ -61,8 +66,9 @@ private theorem exists_pos_forall_mul_norm_sq_le_energyFormH1 (hlam : 0 < lam)
     (fun _ _ => by simp) (fun _ _ => by simp) (fun _ _ => le_rfl) hU
     ((ClosedSubmodule.mem_toSubmodule_iff _ _).1 w.property)
 
-/-- The Dirichlet problem `-∂ᵢ(bⁱʲ ∂ⱼw) = ℓ` in `U`, `w - g ∈ H¹₀(U)`, for a uniformly elliptic
-field `b` on an open set `U` inside a ball, has exactly one weak solution. -/
+/-- The Dirichlet problem $`-\partial_i(b^{ij} \partial_j w) = \ell` in {lean}`U`,
+$`w - g \in H^1_0(U)`, for a uniformly elliptic field {lean}`b` on an open set {lean}`U` inside a
+ball, has exactly one weak solution. -/
 private theorem existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_subset_ball
     {U : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {z : EuclideanSpace ℝ (Fin (n + 1))} {ρ : ℝ}
     (hU : (U : Set (EuclideanSpace ℝ (Fin (n + 1)))) ⊆ ball z ρ)
@@ -76,9 +82,10 @@ private theorem existsUnique_sub_mem_w1p0Submodule_forall_energyFormH1_eq_of_sub
     aestronglyMeasurable_const (fun _ _ => (by simp : ‖(0 : EuclideanSpace ℝ (Fin (n + 1)))‖ ≤ 0))
     (fun _ _ => (by simp : ‖(0 : ℝ)‖ ≤ 0)) (fun _ _ => le_rfl) hU (by simpa using hell.pos) ℓ g
 
-/-- Two solutions of `-∂ᵢ(bⁱʲ ∂ⱼw) = -div F` with the same coefficients and the same boundary
-values, for data `F` and `F'`, differ in `H¹` by at most `‖F - F'‖_{L²} / C`, where `C` is a
-coercivity constant of the energy form on `H¹₀`. -/
+/-- Two solutions of $`-\partial_i(b^{ij} \partial_j w) = -\operatorname{div} F` with the same
+coefficients and the same boundary values, for data {lean}`F` and {lean}`F'`, differ in $`H^1` by at
+most $`\|F - F'\|_{L^2} / C`, where {lean}`C` is a coercivity constant of the energy form on
+$`H^1_0`. -/
 private theorem norm_sub_le_of_forall_energyFormH1_eq_inner
     {U : Opens (EuclideanSpace ℝ (Fin (n + 1)))}
     {b : EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}
@@ -112,12 +119,13 @@ private theorem norm_sub_le_of_forall_energyFormH1_eq_inner
   rw [norm_zero, zero_add, add_zero, add_zero] at h
   exact h.trans (div_le_div_of_nonneg_right hnorm hC.le)
 
-/-- **Approximation of a weak solution.** On an open set inside a ball, let `u` solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div F` against `H¹₀`, and let `uₖ` solve the equations with coefficients `aₖ`
-and data `Fₖ`, with the boundary values of `u`. If the `aₖ` are uniformly elliptic with the
-constants of `a` and converge to `a` almost everywhere, and `Fₖ → F` in `L²`, then `uₖ → u` in
-`H¹`. The solutions `wₖ` with coefficients `aₖ` and datum `F` converge to `u` by continuous
-dependence on the coefficients, and `uₖ - wₖ` is controlled by `Fₖ - F`. -/
+/-- *Approximation of a weak solution.* On an open set inside a ball, let {lean}`u` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} F` against $`H^1_0`, and let $`u_k` solve
+the equations with coefficients $`a_k` and data $`F_k`, with the boundary values of {lean}`u`. If
+the $`a_k` are uniformly elliptic with the constants of {lean}`a` and converge to {lean}`a` almost
+everywhere, and $`F_k \to F` in $`L^2`, then $`u_k \to u` in $`H^1`. The solutions $`w_k` with
+coefficients $`a_k` and datum {lean}`F` converge to {lean}`u` by continuous dependence on the
+coefficients, and $`u_k - w_k` is controlled by $`F_k - F`. -/
 private theorem tendsto_of_forall_energyFormH1_eq_inner
     {U : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {z : EuclideanSpace ℝ (Fin (n + 1))} {ρ : ℝ}
     (hU : (U : Set (EuclideanSpace ℝ (Fin (n + 1)))) ⊆ ball z ρ)
@@ -167,10 +175,12 @@ private theorem tendsto_of_forall_energyFormH1_eq_inner
     simpa using (tendsto_iff_norm_sub_tendsto_zero.1 hF).div_const C
   simpa using hw_lim.add hsmall
 
-/-- **Approximating problems with the boundary values of a solution.** On an open set `U` inside a
-ball, let `u ∈ H¹(U)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div F` against `H¹₀(U)`, let `aₖ → a` almost everywhere
-be uniformly elliptic with the constants of `a`, and let `Fₖ → F` in `L²(U)`. Then the problems
-`-∂ᵢ(aₖⁱʲ ∂ⱼuₖ) = -div Fₖ` in `U`, `uₖ - u ∈ H¹₀(U)`, have solutions, and `uₖ → u` in `H¹(U)`. -/
+/-- *Approximating problems with the boundary values of a solution.* On an open set {lean}`U` inside
+a ball, let $`u \in H^1(U)` solve $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} F`
+against $`H^1_0(U)`, let $`a_k \to a` almost everywhere be uniformly elliptic with the constants of
+{lean}`a`, and let $`F_k \to F` in $`L^2(U)`. Then the problems
+$`-\partial_i(a_k^{ij} \partial_j u_k) = -\operatorname{div} F_k` in {lean}`U`,
+$`u_k - u \in H^1_0(U)`, have solutions, and $`u_k \to u` in $`H^1(U)`. -/
 theorem exists_sub_mem_w1p0Submodule_forall_energyFormH1_eq_and_tendsto
     (ha : AEStronglyMeasurable a volume) (hell : UniformlyEllipticOn univ a lam Lam)
     {ak : ℕ → EuclideanSpace ℝ (Fin (n + 1)) → Matrix (Fin (n + 1)) (Fin (n + 1)) ℝ}

@@ -8,41 +8,46 @@ module
 public import TauCeti.Analysis.ODE.Propagator
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Triangle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Variation of constants
 
-Let `E` be a Banach space over `𝕜`, and let `P : ℝ → E →L[𝕜] E` and `F : ℝ → E` be integrable on
-`[a, b]`. For `t₀ ∈ [a, b]` and `y₀ : E`, the solution of the inhomogeneous linear equation
+Let $`E` be a Banach space over $`\mathbb{k}`, and let $`P`, a map from $`\mathbb{R}` to continuous
+$`\mathbb{k}`-linear maps from $`E` to $`E`, and $`F : \mathbb{R} \to E` be integrable on $`[a, b]`.
+For $`t_0 \in [a, b]` and $`y_0 : E`, the solution of the inhomogeneous linear equation
 
-`x t = y₀ + ∫ u in t₀..t, (P u (x u) + F u)`
+$`x(t) = y_0 + \int_{t_0}^{t} (P(u)(x(u)) + F(u))\,du`
 
-on `[a, b]` is given by the propagator `N_P` (`TauCeti.propagator`):
+on $`[a, b]` is given by the propagator $`N_P` ({name}`TauCeti.propagator`):
 
-`x t = N_P(t, t₀) y₀ + ∫ s in t₀..t, N_P(t, s) (F s)`.
+$`x(t) = N_P(t, t_0) y_0 + \int_{t_0}^{t} N_P(t, s) (F(s))\,ds`.
 
-The proof expands `N_P(t, s) (F s) = F s + ∫ u in s..t, P u (N_P(u, s) (F s))` and exchanges the
-order of integration over the triangle between `t₀` and `t`
-(`intervalIntegral.integral_integral_swap_triangle`). No continuity of `P` or `F` is needed.
+The proof expands $`N_P(t, s) (F(s)) = F(s) + \int_{s}^{t} P(u) (N_P(u, s) (F(s)))\,du` and
+exchanges the order of integration over the triangle between $`t_0` and $`t`
+({name}`intervalIntegral.integral_integral_swap_triangle`). No continuity of $`P` or $`F` is needed.
 
 ## Main results
 
-* `TauCeti.integral_propagator_apply_eq`: the Duhamel term
-  `w t = ∫ s in t₀..t, N_P(t, s) (F s)` satisfies `w t = ∫ u in t₀..t, (P u (w u) + F u)`.
-* `TauCeti.continuousOn_propagator_apply_add_integral`: the variation of constants formula is
-  continuous on `[a, b]`.
-* `TauCeti.propagator_apply_add_integral_eq`: it solves the inhomogeneous equation.
-* `TauCeti.eq_propagator_apply_add_integral`: every continuous solution is given by it.
-* `TauCeti.eq_exp_smul_apply_add_integral_of_hasDerivWithinAt`: for a constant coefficient `B`,
-  every solution of `z' = B z + f σ` is `z τ = exp ((τ - s) B) z s + ∫ σ in s..τ,
-  exp ((τ - σ) B) (f σ)`.
-* `TauCeti.propagator_sub_propagator_eq_integral`: Duhamel's formula
-  `N_{P'}(t, t₀) - N_P(t, t₀) = ∫ s in t₀..t, N_P(t, s) (P' s - P s) N_{P'}(s, t₀)` comparing the
-  propagators of two coefficients.
+* {forward}`TauCeti.integral_propagator_apply_eq`: the Duhamel term
+  $`w(t) = \int_{t_0}^{t} N_P(t, s) (F(s))\,ds` satisfies
+  $`w(t) = \int_{t_0}^{t} (P(u)(w(u)) + F(u))\,du`.
+* {forward}`TauCeti.continuousOn_propagator_apply_add_integral`: the variation of constants formula
+  is continuous on $`[a, b]`.
+* {forward}`TauCeti.propagator_apply_add_integral_eq`: it solves the inhomogeneous equation.
+* {forward}`TauCeti.eq_propagator_apply_add_integral`: every continuous solution is given by it.
+* {forward}`TauCeti.eq_exp_smul_apply_add_integral_of_hasDerivWithinAt`: for a constant coefficient
+  $`B`, every solution of $`z' = B z + f \sigma` is
+  $`z(\tau) = \exp((\tau - s) B) z(s) + \int_{s}^{\tau} \exp((\tau - \sigma) B) (f(\sigma))\,d\sigma`.
+* {forward}`TauCeti.propagator_sub_propagator_eq_integral`: Duhamel's formula
+  $`N_{P'}(t, t_0) - N_P(t, t_0) = \int_{t_0}^{t} N_P(t, s) (P'(s) - P(s)) N_{P'}(s, t_0)\,ds`
+  comparing the propagators of two coefficients.
 
 ## References
 
-* E. A. Coddington, N. Levinson, *Theory of Ordinary Differential Equations*, Chapter 1, §7.
+* E. A. Coddington, N. Levinson, _Theory of Ordinary Differential Equations_, Chapter 1, §7.
 -/
 
 public section
@@ -57,7 +62,7 @@ variable {𝕜 : Type*} [RCLike 𝕜] {E : Type*}
 
 namespace VariationOfConstants
 
-/-- `(u, s) ↦ P u (N_P(u, s) (F s))` is integrable on `[a, b]²`. -/
+/-- $`(u, s) \mapsto P u (N_P(u, s) (F s))` is integrable on $`[a, b]^2`. -/
 private theorem integrableOn_prod (hP : IntegrableOn P (Icc a b))
     (hF : IntegrableOn F (Icc a b)) :
     IntegrableOn (fun p : ℝ × ℝ ↦ P p.1 (propagator P p.1 p.2 (F p.2))) (Icc a b ×ˢ Icc a b) := by
@@ -90,8 +95,8 @@ private theorem integrableOn_prod (hP : IntegrableOn P (Icc a b))
     _ ≤ ‖P p.1‖ * (C * ‖F p.2‖) := by gcongr; exact hC p hp
     _ = C * (‖P p.1‖ * ‖F p.2‖) := by ring
 
-/-- The iterated integral of `P u (N_P(u, s) (F s))` over the triangle between `t₀` and `t`, in
-either order. -/
+/-- The iterated integral of $`P u (N_P(u, s) (F s))` over the triangle between {lean}`t₀` and
+{lean}`t`, in either order. -/
 private theorem integral_integral_swap (hP : IntegrableOn P (Icc a b))
     (hF : IntegrableOn F (Icc a b)) (h₀ : t₀ ∈ Icc a b) (ht : t ∈ Icc a b) :
     ∫ s in t₀..t, ∫ u in s..t, P u (propagator P u s (F s)) =
@@ -105,8 +110,8 @@ end VariationOfConstants
 
 open VariationOfConstants
 
-/-- On `[a, b]`, the Duhamel term `∫ s in t₀..t, N_P(t, s) (F s)` is
-`N_P(t, a) (∫ s in t₀..t, N_P(a, s) (F s))`. -/
+/-- On $`[a, b]`, the Duhamel term $`\int_{t_0}^{t} N_P(t, s) (F(s))\,ds` is
+$`N_P(t, a) \left(\int_{t_0}^{t} N_P(a, s) (F(s))\,ds\right)`. -/
 private theorem integral_propagator_apply_eq_propagator_apply (hP : IntegrableOn P (Icc a b))
     (hF : IntegrableOn F (Icc a b)) (h₀ : t₀ ∈ Icc a b) (ht : t ∈ Icc a b) :
     ∫ s in t₀..t, propagator P t s (F s) =
@@ -120,7 +125,7 @@ private theorem integral_propagator_apply_eq_propagator_apply (hP : IntegrableOn
   rw [← ContinuousLinearMap.comp_apply,
     propagator_comp_propagator hP ha (uIcc_subset_Icc h₀ ht hs) ht]
 
-/-- The Duhamel term `t ↦ ∫ s in t₀..t, N_P(t, s) (F s)` is continuous on `[a, b]`. -/
+/-- The Duhamel term $`t \mapsto \int_{t_0}^{t} N_P(t, s) (F(s))\,ds` is continuous on $`[a, b]`. -/
 private theorem continuousOn_integral_propagator_apply (hP : IntegrableOn P (Icc a b))
     (hF : IntegrableOn F (Icc a b)) (h₀ : t₀ ∈ Icc a b) :
     ContinuousOn (fun t ↦ ∫ s in t₀..t, propagator P t s (F s)) (Icc a b) := by
@@ -135,9 +140,9 @@ private theorem continuousOn_integral_propagator_apply (hP : IntegrableOn P (Icc
   exact ((continuousOn_propagator_left hP ha).clm_apply hG).congr fun t ht ↦
     integral_propagator_apply_eq_propagator_apply hP hF h₀ ht
 
-/-- **The Duhamel term solves the inhomogeneous equation with zero initial value.** For `t₀, t` in
-`[a, b]`, `w t = ∫ s in t₀..t, N_P(t, s) (F s)` satisfies
-`w t = ∫ u in t₀..t, (P u (w u) + F u)`. -/
+/-- *The Duhamel term solves the inhomogeneous equation with zero initial value.* For $`t_0, t` in
+$`[a, b]`, $`w(t) = \int_{t_0}^{t} N_P(t, s) (F(s))\,ds` satisfies
+$`w(t) = \int_{t_0}^{t} (P(u)(w(u)) + F(u))\,du`. -/
 theorem integral_propagator_apply_eq (hP : IntegrableOn P (Icc a b))
     (hF : IntegrableOn F (Icc a b)) (h₀ : t₀ ∈ Icc a b) (ht : t ∈ Icc a b) :
     ∫ s in t₀..t, propagator P t s (F s) =
@@ -166,8 +171,8 @@ theorem integral_propagator_apply_eq (hP : IntegrableOn P (Icc a b))
   rw [integral_congr hexp, integral_add hFi hinner, integral_integral_swap hP hF h₀ ht,
     integral_congr hpull, integral_add hw hFi, add_comm]
 
-/-- The variation of constants formula `t ↦ N_P(t, t₀) y₀ + ∫ s in t₀..t, N_P(t, s) (F s)` is
-continuous on `[a, b]`. -/
+/-- The variation of constants formula
+$`t \mapsto N_P(t, t_0) y_0 + \int_{t_0}^{t} N_P(t, s) (F(s))\,ds` is continuous on $`[a, b]`. -/
 theorem continuousOn_propagator_apply_add_integral (hP : IntegrableOn P (Icc a b))
     (hF : IntegrableOn F (Icc a b)) (h₀ : t₀ ∈ Icc a b) (y₀ : E) :
     ContinuousOn (fun t ↦ propagator P t t₀ y₀ + ∫ s in t₀..t, propagator P t s (F s))
@@ -175,9 +180,9 @@ theorem continuousOn_propagator_apply_add_integral (hP : IntegrableOn P (Icc a b
   ((continuousOn_propagator_left hP h₀).clm_apply continuousOn_const).add
     (continuousOn_integral_propagator_apply hP hF h₀)
 
-/-- **Variation of constants.** For `P` and `F` integrable on `[a, b]` and `t₀, t ∈ [a, b]`,
-`x t = N_P(t, t₀) y₀ + ∫ s in t₀..t, N_P(t, s) (F s)` satisfies
-`x t = y₀ + ∫ u in t₀..t, (P u (x u) + F u)`. -/
+/-- *Variation of constants.* For {lean}`P` and {lean}`F` integrable on $`[a, b]` and
+$`t_0, t \in [a, b]`, $`x(t) = N_P(t, t_0) y_0 + \int_{t_0}^{t} N_P(t, s) (F(s))\,ds` satisfies
+$`x(t) = y_0 + \int_{t_0}^{t} (P(u)(x(u)) + F(u))\,du`. -/
 theorem propagator_apply_add_integral_eq (hP : IntegrableOn P (Icc a b))
     (hF : IntegrableOn F (Icc a b)) (h₀ : t₀ ∈ Icc a b) (ht : t ∈ Icc a b) (y₀ : E) :
     propagator P t t₀ y₀ + ∫ s in t₀..t, propagator P t s (F s) =
@@ -195,9 +200,9 @@ theorem propagator_apply_add_integral_eq (hP : IntegrableOn P (Icc a b))
   refine integral_congr fun u _ ↦ ?_
   simp only [map_add, add_assoc]
 
-/-- **Solutions of the inhomogeneous equation are given by variation of constants.** A curve `x`
-continuous on `[a, b]` with `x r = x t₀ + ∫ u in t₀..r, (P u (x u) + F u)` for `r ∈ [a, b]`
-satisfies `x t = N_P(t, t₀) (x t₀) + ∫ s in t₀..t, N_P(t, s) (F s)`. -/
+/-- *Solutions of the inhomogeneous equation are given by variation of constants.* A curve {lean}`x`
+continuous on $`[a, b]` with $`x(r) = x(t_0) + \int_{t_0}^{r} (P(u)(x(u)) + F(u))\,du` for
+$`r \in [a, b]` satisfies $`x(t) = N_P(t, t_0) (x(t_0)) + \int_{t_0}^{t} N_P(t, s) (F(s))\,ds`. -/
 theorem eq_propagator_apply_add_integral (hP : IntegrableOn P (Icc a b))
     (hF : IntegrableOn F (Icc a b)) (h₀ : t₀ ∈ Icc a b) (ht : t ∈ Icc a b) {x : ℝ → E}
     (hx : ContinuousOn x (Icc a b))
@@ -213,9 +218,10 @@ theorem eq_propagator_apply_add_integral (hP : IntegrableOn P (Icc a b))
     (fun r hr ↦ (propagator_apply_add_integral_eq hP hF h₀ hr (x t₀)).trans
       (hpicard _ r).symm) ht
 
-/-- **Variation of constants for a constant coefficient.** A solution of `z' = B z + f σ` on
-`[s, τ]`, with `f` integrable, satisfies
-`z τ = exp ((τ - s) B) z s + ∫ σ in s..τ, exp ((τ - σ) B) (f σ)`. -/
+/-- *Variation of constants for a constant coefficient.* A solution of $`z' = B z + f \sigma` on
+$`[s, \tau]`, with {lean}`f` integrable, satisfies
+$`z(\tau) = \exp((\tau - s) B) z(s) + \int_{s}^{\tau} \exp((\tau - \sigma) B) (f(\sigma))\,d\sigma`.
+-/
 theorem eq_exp_smul_apply_add_integral_of_hasDerivWithinAt {B : E →L[𝕜] E} {f z : ℝ → E}
     {s τ : ℝ} (hsτ : s ≤ τ) (hf : IntegrableOn f (Icc s τ))
     (hz : ∀ σ ∈ Icc s τ, HasDerivWithinAt z (B (z σ) + f σ) (Icc s τ) σ) :
@@ -236,9 +242,9 @@ theorem eq_exp_smul_apply_add_integral_of_hasDerivWithinAt {B : E →L[𝕜] E} 
     eq_propagator_apply_add_integral (P := fun _ ↦ B) continuousOn_const.integrableOn_Icc hf
       ⟨le_rfl, hsτ⟩ ⟨hsτ, le_rfl⟩ hzc hint
 
-/-- For `P` and `P'` integrable on `[a, b]` and `s, t ∈ [a, b]`, the integrand
-`r ↦ N_P(t, r) (P' r - P r) N_{P'}(r, s)` of Duhamel's formula
-`TauCeti.propagator_sub_propagator_eq_integral` is integrable on `[a, b]`. -/
+/-- For {lean}`P` and {lean}`P'` integrable on $`[a, b]` and $`s, t \in [a, b]`, the integrand
+$`r \mapsto N_P(t, r) (P' r - P r) N_{P'}(r, s)` of Duhamel's formula
+{forward}`TauCeti.propagator_sub_propagator_eq_integral` is integrable on $`[a, b]`. -/
 theorem integrableOn_propagator_comp_sub_comp {P' : ℝ → E →L[𝕜] E} {s : ℝ}
     (hP : IntegrableOn P (Icc a b)) (hP' : IntegrableOn P' (Icc a b)) (hs : s ∈ Icc a b)
     (ht : t ∈ Icc a b) :
@@ -247,11 +253,11 @@ theorem integrableOn_propagator_comp_sub_comp {P' : ℝ → E →L[𝕜] E} {s :
     isCompact_Icc).continuousOn_mul (continuousOn_propagator_right hP ht) isCompact_Icc
   simpa only [ContinuousLinearMap.mul_def, Pi.sub_apply] using h
 
-/-- **Duhamel's formula for two coefficients.** For `P` and `P'` integrable on `[a, b]` and
-`t₀, t ∈ [a, b]`,
-`N_{P'}(t, t₀) - N_P(t, t₀) = ∫ s in t₀..t, N_P(t, s) (P' s - P s) N_{P'}(s, t₀)`: the difference
-`(N_{P'}(·, t₀) - N_P(·, t₀)) y` solves the equation of `P` with inhomogeneity
-`(P' - P) N_{P'}(·, t₀) y` and vanishes at `t₀`. -/
+/-- *Duhamel's formula for two coefficients.* For {lean}`P` and {lean}`P'` integrable on $`[a, b]`
+and $`t_0, t \in [a, b]`,
+$`N_{P'}(t, t_0) - N_P(t, t_0) = \int_{t_0}^{t} N_P(t, s) (P'(s) - P(s)) N_{P'}(s, t_0)\,ds`: the
+difference $`(N_{P'}(\cdot, t_0) - N_P(\cdot, t_0)) y` solves the equation of {lean}`P` with
+inhomogeneity $`(P' - P) N_{P'}(\cdot, t_0) y` and vanishes at {lean}`t₀`. -/
 theorem propagator_sub_propagator_eq_integral {P' : ℝ → E →L[𝕜] E}
     (hP : IntegrableOn P (Icc a b)) (hP' : IntegrableOn P' (Icc a b)) (h₀ : t₀ ∈ Icc a b)
     (ht : t ∈ Icc a b) :

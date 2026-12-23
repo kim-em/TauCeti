@@ -12,21 +12,23 @@ public import TauCeti.Analysis.ODE.Gronwall.TwoSided
 
 import Mathlib.Analysis.Calculus.Deriv.Prod
 
+set_option doc.verso true
+
 /-!
 # Quantitative parameter derivatives of linear ODEs
 
-The solution and its parameter derivative form a linear system on
-`F × (P →L[ℝ] F)`. Iterating this construction bounds the parameter jets of a linear
-ODE by the corresponding coefficient jets and initial jets. The estimates hold in
-both time directions from any reference time, with finite differentiability and
-without completeness or finite-dimensionality assumptions.
+The solution and its parameter derivative form a linear system on the product of $`F` with the space
+of continuous $`\mathbb{R}`-linear maps from $`P` to $`F`. Iterating this construction bounds the
+parameter jets of a linear ODE by the corresponding coefficient jets and initial jets. The estimates
+hold in both time directions from any reference time, with finite differentiability and without
+completeness or finite-dimensionality assumptions.
 
 These estimates apply to the matrix Jacobi equation in a parallel frame, used in the
 normal-coordinate estimates for pointed smooth compactness.
 
 ## References
 
-* J. Morgan and G. Tian, *Ricci Flow and the Poincaré Conjecture*, Lemma 5.7.
+* J. Morgan and G. Tian, _Ricci Flow and the Poincaré Conjecture_, Lemma 5.7.
 * https://github.com/frenzymath/lean-eval-submissions
 * https://github.com/frenzymath/PoincareConjecture
 -/
@@ -207,7 +209,7 @@ private theorem linearODEJet_contDiffOn_and_timeFDeriv
 universe u v
 
 /-- The induction takes place in a universe containing the parameter space, so that
-`F × (P →L[ℝ] F)` is another admissible target. -/
+{lean}`F × (P →L[ℝ] F)` is another admissible target. -/
 private theorem norm_iteratedFDeriv_le_exp_of_linearODE_aux
     {P : Type u} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {F : Type (max u v)} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -274,8 +276,8 @@ private theorem norm_iteratedFDeriv_le_exp_of_linearODE_aux
     exact (le_max_right _ _).trans (by simpa only [pow_succ, mul_assoc] using h)
 
 /-- Parameter jets of a linear ODE are bounded by coefficient jets and initial jets.
-The coefficient is `C^n` and the solution `C^(n+1)` on an open joint domain containing
-`[a,b] × {p}`. The reference time may lie anywhere in the interval. No sign,
+The coefficient is $`C^n` and the solution $`C^{n+1}` on an open joint domain containing
+$`[a,b] \times \{p\}`. The reference time may lie anywhere in the interval. No sign,
 completeness or dimension hypotheses are needed, and the parameter and target universes
 are independent. -/
 theorem norm_iteratedFDeriv_le_exp_of_linearODE

@@ -11,63 +11,73 @@ import TauCeti.Analysis.Normed.Operator.ClosedRange
 import TauCeti.Analysis.Sobolev.GraphStep.Coordinates
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trajectory operator over a common domain with a degenerate limit is not Fredholm
 
-Let `ι : D →L[ℝ] H` map a Banach space `D` into a Banach space `H`, and let `A` be an essentially
-bounded family of operators `D →L[ℝ] H`, given as a class `AL` in `L∞(ℝ, D →L[ℝ] H)`. The
-operator `D_A u = (ι ∘ u)' + A(s) u(s)` from `L²(ℝ, D) ∩ W^{1,2}(ℝ, H)` to `L²(ℝ, H)` is
-`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator ι AL`. A typical case is the linearized
-Floer operator, where `A(s) = J₀ ∂ₜ + S(s, t)` acts on paths in `t`, with `D = H¹` and `H = L²`.
+Let $`\iota : D \to_L[\mathbb{R}] H` map a Banach space $`D` into a Banach space $`H`, and let $`A`
+be an essentially bounded family of operators from $`D` to $`H` that are continuous and
+$`\mathbb{R}`-linear, given as a class $`AL` in $`L^\infty(\mathbb{R}, D \to_L[\mathbb{R}] H)`. The
+operator $`D_A u = (\iota \circ u)' + A(s) u(s)` from
+$`L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)` to $`L^2(\mathbb{R}, H)` is
+{name}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator` applied to $`\iota` and $`AL`. A
+typical case is the linearized Floer operator, where $`A(s) = J_0 \partial_t + S(s, t)` acts on
+paths in $`t`, with $`D = H^1` and $`H = L^2`.
 
-If `A(s) a → 0` at `+∞` or at `-∞` for some `a ≠ 0`, for instance because `A` converges to an
-operator `B` with `B a = 0`, then `D_A` is not Fredholm
-(`TauCeti.WeakDerivStep.not_isFredholm_familyDomainTrajectoryOperator_of_tendsto_atTop` and
-`..._atBot`). No symmetry of `A`, compactness of `ι` or injectivity of `ι` is needed. In particular,
-if `A(s) x → B x` at an end for every `x` and `D_A` is Fredholm, then `B` is injective
-(`TauCeti.WeakDerivStep.injective_of_isFredholm_familyDomainTrajectoryOperator_of_tendsto_atTop`
-and `..._atBot`).
+If $`A(s) a \to 0` at $`+\infty` or at $`-\infty` for some $`a \ne 0`, for instance because $`A`
+converges to an operator $`B` with $`B a = 0`, then $`D_A` is not Fredholm
+({forward}`TauCeti.WeakDerivStep.not_isFredholm_familyDomainTrajectoryOperator_of_tendsto_atTop` and
+{name}`TauCeti.WeakDerivStep`). No symmetry of $`A`, compactness of $`\iota` or injectivity of
+$`\iota` is needed. In particular, if $`A(s) x \to B x` at an end for every $`x` and $`D_A` is
+Fredholm, then $`B` is injective
+({forward}`TauCeti.WeakDerivStep.injective_of_isFredholm_familyDomainTrajectoryOperator_of_tendsto_atTop`
+and {name}`TauCeti.WeakDerivStep`).
 
 The proof constructs an escaping approximate kernel, as in the case of bounded operators on one
-Banach space (`TauCeti.Analysis.ODE.TrajectoryOperator.Degenerate`). Take smooth compactly supported
-profiles `φₙ` on `ℝ`, with `∫ φₙ² = 1` and `∫ φₙ'² → 0`, pairwise disjoint supports, and supports
-escaping to the end at which `A(s) a` tends to `0`
-(`TauCeti.exists_seq_contDiff_hasCompactSupport_escaping_atTop`). The paths
-`uₙ = φₙ • a` (`TauCeti.WeakDerivStep.smulRightBaseW1pL`) are bounded in the graph norm, and
-`D_A uₙ = φₙ' • ι a + φₙ • A(s) a` tends to `0` in `L²`, while `‖uₙ - uₘ‖_{L²(ℝ, D)} = √2 ‖a‖` for
-`n ≠ m`. A Fredholm operator has closed range and finite-dimensional complemented kernel, so a
-bounded sequence on which it tends to `0` has a convergent subsequence
-(`ContinuousLinearMap.tendsto_subseq_of_cauchySeq_comp`), so its terms cannot stay a fixed distance
-apart (`ContinuousLinearMap.not_cauchySeq_comp_of_le_dist`); the terms of `uₙ` do.
+Banach space ({module -checked}`TauCeti.Analysis.ODE.TrajectoryOperator.Degenerate`). Take smooth
+compactly supported profiles $`\varphi_n` on $`\mathbb{R}`, with $`\int \varphi_n^2 = 1` and
+$`\int \varphi_n'^2 \to 0`, pairwise disjoint supports, and supports escaping to the end at which
+$`A(s) a` tends to $`0` ({name}`TauCeti.exists_seq_contDiff_hasCompactSupport_escaping_atTop`). The
+paths $`u_n = \varphi_n \cdot a` ({name}`TauCeti.WeakDerivStep.smulRightBaseW1pL`) are bounded in
+the graph norm, and $`D_A u_n = \varphi_n' \cdot \iota a + \varphi_n \cdot A(s) a` tends to $`0` in
+$`L^2`, while $`\|u_n - u_m\|_{L^2(\mathbb{R}, D)} = \sqrt{2} \|a\|` for $`n \ne m`. A Fredholm
+operator has closed range and finite-dimensional complemented kernel, so a bounded sequence on which
+it tends to $`0` has a convergent subsequence
+({name}`ContinuousLinearMap.tendsto_subseq_of_cauchySeq_comp`), so its terms cannot stay a fixed
+distance apart ({name}`ContinuousLinearMap.not_cauchySeq_comp_of_le_dist`); the terms of $`u_n` do.
 
 Combined with the Fredholm theorem
-`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`, this characterizes the Fredholm
-property for a compact `ι`: if `A` converges in norm to limits `B±` at `±∞` that are `ι`-symmetric
-and Fredholm of index zero, as for self-adjoint operators with compact resolvent, and `A(s) - B⁺`
-is bounded through `ι` on every bounded interval, then `D_A` is Fredholm exactly when both limits
-are invertible
-(`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator_iff`).
+{name}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`, this characterizes the
+Fredholm property for a compact $`\iota`: if $`A` converges in norm to limits $`B\pm` at
+$`\pm\infty` that are $`\iota`-symmetric and Fredholm of index zero, as for self-adjoint operators
+with compact resolvent, and $`A(s) - B^+` is bounded through $`\iota` on every bounded interval,
+then $`D_A` is Fredholm exactly when both limits are invertible
+({forward}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator_iff`).
 
 ## Main results
 
-* `TauCeti.WeakDerivStep.not_isFredholm_familyDomainTrajectoryOperator_of_tendsto_atTop` and
-  `TauCeti.WeakDerivStep.not_isFredholm_familyDomainTrajectoryOperator_of_tendsto_atBot`:
-  a nonzero `a` with `A(s) a → 0` at an end shows that `D_A` is not Fredholm.
-* `TauCeti.WeakDerivStep.injective_of_isFredholm_familyDomainTrajectoryOperator_of_tendsto_atTop`
+* {forward}`TauCeti.WeakDerivStep.not_isFredholm_familyDomainTrajectoryOperator_of_tendsto_atTop`
   and
-  `TauCeti.WeakDerivStep.injective_of_isFredholm_familyDomainTrajectoryOperator_of_tendsto_atBot`:
-  if `D_A` is Fredholm, then every pointwise limit of `A` at an end is injective.
-* `TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator_iff`: for compact `ι`, `A`
-  converging in norm to `ι`-symmetric Fredholm limits of index zero, and `A(s) - B⁺` bounded
-  through `ι` on bounded intervals, `D_A` is Fredholm iff both limits are invertible.
+  {forward}`TauCeti.WeakDerivStep.not_isFredholm_familyDomainTrajectoryOperator_of_tendsto_atBot`: a
+  nonzero $`a` with $`A(s) a \to 0` at an end shows that $`D_A` is not Fredholm.
+* {forward}`TauCeti.WeakDerivStep.injective_of_isFredholm_familyDomainTrajectoryOperator_of_tendsto_atTop`
+  and
+  {forward}`TauCeti.WeakDerivStep.injective_of_isFredholm_familyDomainTrajectoryOperator_of_tendsto_atBot`:
+  if $`D_A` is Fredholm, then every pointwise limit of $`A` at an end is injective.
+* {forward}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator_iff`: for compact
+  $`\iota`, $`A` converging in norm to $`\iota`-symmetric Fredholm limits of index zero, and
+  $`A(s) - B^+` bounded through $`\iota` on bounded intervals, $`D_A` is Fredholm iff both limits
+  are invertible.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1–33, Theorem A (the operator `d/ds + A(s)` is Fredholm exactly when the limits
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc. *27*
+  (1995), 1–33, Theorem A (the operator $`\frac{d}{ds} + A(s)` is Fredholm exactly when the limits
   are invertible).
-* D. Salamon, *Lectures on Floer homology*, IAS/Park City Math. Ser. **7** (1999), Lecture 2.
+* D. Salamon, _Lectures on Floer homology_, IAS/Park City Math. Ser. *7* (1999), Lecture 2.
 -/
 
 public section
@@ -88,8 +98,10 @@ variable {D H : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [CompleteSpace
   {A : ℝ → D →L[ℝ] H} {AL : Lp (D →L[ℝ] H) ∞ μ₀}
 
 omit [CompleteSpace D] in
-/-- The squared `L²` norm of `D_A` on the mode `φ • a` of a test function `φ` is at most
-`2 ‖ι a‖² ∫ φ'² + 2 ε² ∫ φ²` when `‖A(s) a‖ ≤ ε` on the support of `φ`. -/
+/-- The squared $`L^2` norm of $`D_A` on the mode $`\varphi \cdot a` of a test function {lean}`φ` is
+at most $`2 \|\iota a\|^2 \int \varphi'^2 + 2 \varepsilon^2 \int \varphi^2` when
+$`\|A(s) a\| \le \varepsilon` on the support of {lean}`φ`.
+-/
 private theorem norm_familyDomainTrajectoryOperator_smulRightBaseW1pL_sq_le
     (hAL : AL =ᵐ[μ₀] A) (a : D) (φ : 𝓓((⊤ : Opens ℝ), ℝ)) {ε : ℝ}
     (hA : ∀ s, φ s ≠ 0 → ‖A s a‖ ≤ ε) :
@@ -126,8 +138,8 @@ private theorem norm_familyDomainTrajectoryOperator_smulRightBaseW1pL_sq_le
   rw [integral_add (hintd.const_mul _) (hint.const_mul _), integral_const_mul, integral_const_mul]
 
 omit [CompleteSpace D] in
-/-- The squared graph norm of the mode `φ • a` of a test function `φ` is at most
-`‖φ ↦ φ • a‖² (∫ φ² + ∫ φ'²)`. -/
+/-- The squared graph norm of the mode $`\varphi \cdot a` of a test function {lean}`φ` is at most
+$`\|\varphi \mapsto \varphi \cdot a\|^2 \left(\int \varphi^2 + \int \varphi'^2\right)`. -/
 private theorem norm_smulRightBaseW1pL_ofTestFunctionₗ_sq_le (ι : D →L[ℝ] H) (a : D)
     (φ : 𝓓((⊤ : Opens ℝ), ℝ)) :
     ‖smulRightBaseW1pL ι a (W1p.ofTestFunctionₗ volume ⊤ 2 φ)‖ ^ 2 ≤
@@ -141,8 +153,8 @@ private theorem norm_smulRightBaseW1pL_ofTestFunctionₗ_sq_le (ι : D →L[ℝ]
   exact pow_le_pow_left₀ (norm_nonneg _) (ContinuousLinearMap.le_opNorm _ _) 2
 
 omit [CompleteSpace D] in
-/-- The modes `φ • a` and `ψ • a` of test functions with disjoint supports are at squared `L²`
-distance `(∫ φ² + ∫ ψ²) ‖a‖²`. -/
+/-- The modes $`\varphi \cdot a` and $`\psi \cdot a` of test functions with disjoint supports are at
+squared $`L^2` distance $`\left(\int \varphi^2 + \int \psi^2\right) \|a\|^2`. -/
 private theorem norm_prev_smulRightBaseW1pL_sub_sq (ι : D →L[ℝ] H) (a : D)
     {φ ψ : 𝓓((⊤ : Opens ℝ), ℝ)} (hdisj : ∀ s, φ s * ψ s = 0) :
     ‖prev _ (smulRightBaseW1pL ι a (W1p.ofTestFunctionₗ volume ⊤ 2 φ)) -
@@ -156,10 +168,10 @@ private theorem norm_prev_smulRightBaseW1pL_sub_sq (ι : D →L[ℝ] H) (a : D)
     integral_add (φ.continuous.integrable_sq_of_hasCompactSupport φ.hasCompactSupport)
       (ψ.continuous.integrable_sq_of_hasCompactSupport ψ.hasCompactSupport)]
 
-/-- **The escaping approximate kernel.** Let `φₙ` be smooth compactly supported functions with
-`∫ φₙ² = 1`, `∫ φₙ'² → 0` and pairwise disjoint supports, and suppose that `‖A(s) a‖ ≤ εₙ` on the
-support of `φₙ`, with `εₙ → 0` and `a ≠ 0`. Then the paths `φₙ • a` show that `D_A` is not
-Fredholm. -/
+/-- *The escaping approximate kernel.* Let $`\varphi_n` be smooth compactly supported functions with
+$`\int \varphi_n^2 = 1`, $`\int \varphi_n'^2 \to 0` and pairwise disjoint supports, and suppose that
+$`\|A(s) a\| \le \varepsilon_n` on the support of $`\varphi_n`, with $`\varepsilon_n \to 0` and
+$`a \ne 0`. Then the paths $`\varphi_n \cdot a` show that $`D_A` is not Fredholm. -/
 private theorem not_isFredholm_familyDomainTrajectoryOperator_of_seq (hAL : AL =ᵐ[μ₀] A)
     {a : D} (ha : a ≠ 0) {φ : ℕ → ℝ → ℝ} (hφ : ∀ n, ContDiff ℝ (⊤ : ℕ∞) (φ n))
     (hφc : ∀ n, HasCompactSupport (φ n)) (hφ1 : ∀ n, ∫ s, φ n s ^ 2 = 1)
@@ -207,10 +219,11 @@ private theorem not_isFredholm_familyDomainTrajectoryOperator_of_seq (hAL : AL =
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero).1
     (by linarith [sq_nonneg ‖a‖])
 
-/-- **A degenerate limit at `+∞` destroys the Fredholm property.** If `A(s) a → 0` as `s → ∞` for
-some `a ≠ 0`, for instance because `A` tends to an operator `B` with `B a = 0`, then
-`u ↦ (ι ∘ u)' + A u` from `L²(ℝ, D) ∩ W^{1,2}(ℝ, H)` to `L²(ℝ, H)` is not Fredholm. The
-coefficient of the operator is any `L∞` class `AL` of `A`. -/
+/-- *A degenerate limit at $`+\infty` destroys the Fredholm property.* If $`A(s) a \to 0` as
+$`s \to \infty` for some $`a \ne 0`, for instance because {lean}`A` tends to an operator $`B` with
+$`B a = 0`, then $`u \mapsto (\iota \circ u)' + A u` from
+$`L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)` to $`L^2(\mathbb{R}, H)` is not Fredholm. The
+coefficient of the operator is any $`L^\infty` class {lean}`AL` of {lean}`A`. -/
 theorem not_isFredholm_familyDomainTrajectoryOperator_of_tendsto_atTop (hAL : AL =ᵐ[μ₀] A)
     {a : D} (ha : a ≠ 0) (hAa : Tendsto (fun s ↦ A s a) atTop (𝓝 0)) :
     ¬ (familyDomainTrajectoryOperator (p := 2) ι AL).IsFredholm := by
@@ -223,10 +236,11 @@ theorem not_isFredholm_familyDomainTrajectoryOperator_of_tendsto_atTop (hAL : AL
   exact not_isFredholm_familyDomainTrajectoryOperator_of_seq hAL ha hφ hφc hφ1 hφ' hdisj
     tendsto_one_div_add_atTop_nhds_zero_nat fun n s hs ↦ hS n s (hφS n s hs)
 
-/-- **A degenerate limit at `-∞` destroys the Fredholm property.** If `A(s) a → 0` as `s → -∞` for
-some `a ≠ 0`, for instance because `A` tends to an operator `B` with `B a = 0`, then
-`u ↦ (ι ∘ u)' + A u` from `L²(ℝ, D) ∩ W^{1,2}(ℝ, H)` to `L²(ℝ, H)` is not Fredholm. The
-coefficient of the operator is any `L∞` class `AL` of `A`. -/
+/-- *A degenerate limit at $`-\infty` destroys the Fredholm property.* If $`A(s) a \to 0` as
+$`s \to -\infty` for some $`a \ne 0`, for instance because {lean}`A` tends to an operator $`B` with
+$`B a = 0`, then $`u \mapsto (\iota \circ u)' + A u` from
+$`L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)` to $`L^2(\mathbb{R}, H)` is not Fredholm. The
+coefficient of the operator is any $`L^\infty` class {lean}`AL` of {lean}`A`. -/
 theorem not_isFredholm_familyDomainTrajectoryOperator_of_tendsto_atBot (hAL : AL =ᵐ[μ₀] A)
     {a : D} (ha : a ≠ 0) (hAa : Tendsto (fun s ↦ A s a) atBot (𝓝 0)) :
     ¬ (familyDomainTrajectoryOperator (p := 2) ι AL).IsFredholm := by
@@ -239,8 +253,9 @@ theorem not_isFredholm_familyDomainTrajectoryOperator_of_tendsto_atBot (hAL : AL
   exact not_isFredholm_familyDomainTrajectoryOperator_of_seq hAL ha hφ hφc hφ1 hφ' hdisj
     tendsto_one_div_add_atTop_nhds_zero_nat fun n s hs ↦ hS n s (hφS n s hs)
 
-/-- **A Fredholm trajectory operator has an injective limit at `+∞`.** If `A(s) x → B x` as
-`s → ∞` for every `x` and `u ↦ (ι ∘ u)' + A u` is Fredholm, then `B` is injective. -/
+/-- *A Fredholm trajectory operator has an injective limit at $`+\infty`.* If $`A(s) x \to B x` as
+$`s \to \infty` for every $`x` and $`u \mapsto (\iota \circ u)' + A u` is Fredholm, then {lean}`B`
+is injective. -/
 theorem injective_of_isFredholm_familyDomainTrajectoryOperator_of_tendsto_atTop
     (hAL : AL =ᵐ[μ₀] A) {B : D →L[ℝ] H} (hAB : ∀ x, Tendsto (fun s ↦ A s x) atTop (𝓝 (B x)))
     (hF : (familyDomainTrajectoryOperator (p := 2) ι AL).IsFredholm) : Function.Injective B := by
@@ -250,8 +265,9 @@ theorem injective_of_isFredholm_familyDomainTrajectoryOperator_of_tendsto_atTop
   rw [map_sub, hxy, sub_self] at h
   exact not_isFredholm_familyDomainTrajectoryOperator_of_tendsto_atTop hAL (sub_ne_zero.2 hne) h hF
 
-/-- **A Fredholm trajectory operator has an injective limit at `-∞`.** If `A(s) x → B x` as
-`s → -∞` for every `x` and `u ↦ (ι ∘ u)' + A u` is Fredholm, then `B` is injective. -/
+/-- *A Fredholm trajectory operator has an injective limit at $`-\infty`.* If $`A(s) x \to B x` as
+$`s \to -\infty` for every $`x` and $`u \mapsto (\iota \circ u)' + A u` is Fredholm, then {lean}`B`
+is injective. -/
 theorem injective_of_isFredholm_familyDomainTrajectoryOperator_of_tendsto_atBot
     (hAL : AL =ᵐ[μ₀] A) {B : D →L[ℝ] H} (hAB : ∀ x, Tendsto (fun s ↦ A s x) atBot (𝓝 (B x)))
     (hF : (familyDomainTrajectoryOperator (p := 2) ι AL).IsFredholm) : Function.Injective B := by
@@ -269,11 +285,12 @@ variable {D H : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [CompleteSpace
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H] {ι : D →L[ℝ] H}
   {A : ℝ → D →L[ℝ] H} {AL : Lp (D →L[ℝ] H) ∞ μ₀} {Bbot Btop : D →L[ℝ] H}
 
-/-- **The Fredholm criterion of Robbin and Salamon over a compactly embedded domain.** Let `ι` be
-compact, and let `A(s)` converge to `ι`-symmetric operators `Bbot` at `-∞` and `Btop` at `∞` that
-are Fredholm of index zero, differing from `Btop` on every bounded interval by operators bounded
-through `ι`. Then `u ↦ (ι ∘ u)' + A u` from `L²(ℝ, D) ∩ W^{1,2}(ℝ, H)` to `L²(ℝ, H)` is Fredholm
-if and only if both limits are invertible. -/
+/-- *The Fredholm criterion of Robbin and Salamon over a compactly embedded domain.* Let {lean}`ι`
+be compact, and let $`A(s)` converge to {lean}`ι`-symmetric operators {lean}`Bbot` at $`-\infty` and
+{lean}`Btop` at $`\infty` that are Fredholm of index zero, differing from {lean}`Btop` on every
+bounded interval by operators bounded through {lean}`ι`. Then $`u \mapsto (\iota \circ u)' + A u`
+from $`L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)` to $`L^2(\mathbb{R}, H)` is Fredholm if and
+only if both limits are invertible. -/
 theorem isFredholm_familyDomainTrajectoryOperator_iff (hι : IsCompactOperator ι)
     (hSymmbot : ∀ x y : D, ⟪Bbot x, ι y⟫_ℝ = ⟪ι x, Bbot y⟫_ℝ) (hBbotF : Bbot.IsFredholm)
     (hBbot : Bbot.index = 0)

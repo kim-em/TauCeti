@@ -8,38 +8,43 @@ module
 public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import TauCeti.Analysis.PDE.EllipticBoundary.HalfLineSolution
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lopatinskii–Shapiro condition at one tangential frequency
 
-Let `p` be the polynomial `τ ↦ L°(ξ′ + nτ)` of a scalar elliptic operator with coefficients frozen
-at a boundary point, at a tangential frequency `ξ′ ≠ 0`, and let `q h`, `h ∈ ι`, be the polynomials
-`τ ↦ B°_h(ξ′ + nτ)` of the boundary operators. The pair satisfies the **Lopatinskii–Shapiro
-condition** at `ξ′` (`Polynomial.IsLopatinskiiShapiroAt p q`) when for every boundary datum
-`c : ι → ℂ` there is exactly one bounded solution `v` of `p(D_t) v = 0` on the half-line with
-`(q h)(D_t) v (0) = c h` for every `h`.
+Let $`p` be the polynomial $`\tau \mapsto L^\circ(\xi' + n\tau)` of a scalar elliptic operator with
+coefficients frozen at a boundary point, at a tangential frequency $`\xi' \ne 0`, and let $`q(h)`,
+$`h \in \iota`, be the polynomials $`\tau \mapsto B^\circ_h(\xi' + n\tau)` of the boundary
+operators. The pair satisfies the *Lopatinskii–Shapiro condition* at $`\xi'`
+({forward_lean}`Polynomial.IsLopatinskiiShapiroAt p q`) when for every boundary datum
+$`c : \iota \to \mathbb{C}` there is exactly one bounded solution $`v` of $`p(D_t) v = 0` on the
+half-line with $`(q h)(D_t) v (0) = c h` for every $`h`.
 
-When `p` has no real root the bounded solutions are the solutions of `M⁺(D_t) v = 0`, a space of
-dimension `m⁺ = deg M⁺`, and the condition says that the boundary map
-`v ↦ ((q h)(D_t) v (0))_h` (`Polynomial.lopatinskiiShapiroMap`) is a linear bijection from that
-space onto `ι → ℂ` (`Polynomial.isLopatinskiiShapiroAt_iff_bijective`). In particular it forces
-the number of boundary conditions to be `m⁺`
-(`Polynomial.IsLopatinskiiShapiroAt.natDegree_plusFactor_eq`), and it is unchanged when the
+When $`p` has no real root the bounded solutions are the solutions of $`M^+(D_t) v = 0`, a space of
+dimension $`m^+ = \deg M^+`, and the condition says that the boundary map
+$`v \mapsto ((q h)(D_t) v (0))_h` ({forward}`Polynomial.lopatinskiiShapiroMap`) is a linear
+bijection from that space onto $`\iota \to \mathbb{C}`
+({forward}`Polynomial.isLopatinskiiShapiroAt_iff_bijective`). In particular it forces the number of
+boundary conditions to be $`m^+`
+({forward}`Polynomial.IsLopatinskiiShapiroAt.natDegree_plusFactor_eq`), and it is unchanged when the
 boundary operators are replaced by an invertible linear combination of them
-(`Polynomial.isLopatinskiiShapiroAt_sum_C_mul_iff`). The Dirichlet conditions
-`D_t^k v (0)`, `k < m⁺`, always satisfy it (`Polynomial.isLopatinskiiShapiroAt_X_pow`), by
-uniqueness for the initial value problem.
+({forward}`Polynomial.isLopatinskiiShapiroAt_sum_C_mul_iff`). The Dirichlet conditions
+$`D_t^k v (0)`, $`k < m^+`, always satisfy it ({forward}`Polynomial.isLopatinskiiShapiroAt_X_pow`),
+by uniqueness for the initial value problem.
 
 ## References
 
 * Ya. B. Lopatinskii, *On a method of reducing boundary problems for a system of differential
   equations of elliptic type to regular integral equations*, Ukrain. Mat. Ž. 5 (1953).
-* Z. Ya. Shapiro, *On general boundary problems for equations of elliptic type*, Izv. Akad. Nauk
+* Z. Ya. Shapiro, _On general boundary problems for equations of elliptic type_, Izv. Akad. Nauk
   SSSR Ser. Mat. 17 (1953).
 * S. Agmon, A. Douglis, L. Nirenberg, *Estimates near the boundary for solutions of elliptic
   partial differential equations satisfying general boundary conditions II*, Comm. Pure Appl.
   Math. 17 (1964), Section 1.
-* J. T. Wloka, B. Rowley, B. Lawruk, *Boundary value problems for elliptic systems*, Cambridge
+* J. T. Wloka, B. Rowley, B. Lawruk, _Boundary value problems for elliptic systems_, Cambridge
   University Press (1995), Chapters 9 and 10.
 -/
 
@@ -54,9 +59,9 @@ namespace Polynomial
 
 variable {ι : Type*} {p : ℂ[X]} {q : ι → ℂ[X]}
 
-/-- **The Lopatinskii–Shapiro condition at one tangential frequency**: for every `c : ι → ℂ`
-there is exactly one bounded solution `v` of `p(D_t) v = 0` on the half-line with
-`(q h)(D_t) v (0) = c h` for every `h`. -/
+/-- *The Lopatinskii–Shapiro condition at one tangential frequency*: for every
+$`c : \iota \to \mathbb{C}` there is exactly one bounded solution $`v` of $`p(D_t) v = 0` on the
+half-line with $`(q h)(D_t) v (0) = c h` for every $`h`. -/
 def IsLopatinskiiShapiroAt (p : ℂ[X]) (q : ι → ℂ[X]) : Prop :=
   ∀ c : ι → ℂ, ∃! v : ℝ → ℂ, IsBoundedHalfLineSolution p v ∧ ∀ h, polyDerivOp (q h) v 0 = c h
 
@@ -66,8 +71,8 @@ theorem isLopatinskiiShapiroAt_def :
         ∀ h, polyDerivOp (q h) v 0 = c h :=
   (Iff.rfl)
 
-/-- The boundary map `v ↦ ((q h)(D_t) v (0))_h` on the solutions of `M⁺(D_t) v = 0`, which are
-the bounded solutions of `p(D_t) v = 0` when `p` has no real root. -/
+/-- The boundary map $`v \mapsto ((q h)(D_t) v (0))_h` on the solutions of $`M^+(D_t) v = 0`, which
+are the bounded solutions of $`p(D_t) v = 0` when {lean}`p` has no real root. -/
 def lopatinskiiShapiroMap (p : ℂ[X]) (q : ι → ℂ[X]) :
     polyDerivOpKer (plusFactor p) →ₗ[ℂ] ι → ℂ where
   toFun v h := polyDerivOp (q h) v 0
@@ -86,7 +91,7 @@ theorem lopatinskiiShapiroMap_apply (v : polyDerivOpKer (plusFactor p)) (h : ι)
     lopatinskiiShapiroMap p q v h = polyDerivOp (q h) v 0 :=
   (rfl)
 
-/-- If `p` has no real root, the Lopatinskii–Shapiro condition says that the boundary map is a
+/-- If {lean}`p` has no real root, the Lopatinskii–Shapiro condition says that the boundary map is a
 bijection from the bounded solutions onto the boundary data. -/
 theorem isLopatinskiiShapiroAt_iff_bijective (hreal : ∀ τ : ℝ, p.eval (τ : ℂ) ≠ 0) :
     IsLopatinskiiShapiroAt p q ↔ Function.Bijective (lopatinskiiShapiroMap p q) := by
@@ -108,9 +113,10 @@ theorem isLopatinskiiShapiroAt_iff_bijective (hreal : ∀ τ : ℝ, p.eval (τ :
       (_root_.funext fun k ↦ (hu.2 k).trans (congrFun hv k).symm)
     exact congrArg Subtype.val this
 
-/-- **The count.** If `p` has no real root and the Lopatinskii–Shapiro condition holds with the
-boundary operators indexed by `ι`, then `p` has exactly `card ι` roots in the upper half-plane,
-counted with multiplicity (`Polynomial.natDegree_plusFactor`). -/
+/-- *The count.* If {lean}`p` has no real root and the Lopatinskii–Shapiro condition holds with the
+boundary operators indexed by {lean}`ι`, then {lean}`p` has exactly $`\operatorname{card} \iota`
+roots in the upper half-plane, counted with multiplicity ({name}`Polynomial.natDegree_plusFactor`).
+-/
 theorem IsLopatinskiiShapiroAt.natDegree_plusFactor_eq [Fintype ι]
     (hreal : ∀ τ : ℝ, p.eval (τ : ℂ) ≠ 0) (h : IsLopatinskiiShapiroAt p q) :
     (plusFactor p).natDegree = Fintype.card ι := by
@@ -119,7 +125,7 @@ theorem IsLopatinskiiShapiroAt.natDegree_plusFactor_eq [Fintype ι]
   rw [← finrank_polyDerivOpKer (plusFactor p), (LinearEquiv.ofBijective _ hb).finrank_eq,
     Module.finrank_fintype_fun_eq_card]
 
-/-- **Invariance.** Replacing the boundary operators by an invertible linear combination of them
+/-- *Invariance.* Replacing the boundary operators by an invertible linear combination of them
 does not change the Lopatinskii–Shapiro condition. -/
 theorem isLopatinskiiShapiroAt_sum_C_mul_iff [Fintype ι] [DecidableEq ι] {G : Matrix ι ι ℂ}
     (hG : IsUnit G.det) :
@@ -144,9 +150,9 @@ theorem isLopatinskiiShapiroAt_sum_C_mul_iff [Fintype ι] [DecidableEq ι] {G : 
     simpa [Matrix.mulVec_mulVec, Matrix.nonsing_inv_mul _ hG] using H (G *ᵥ c)
   · exact fun H c ↦ H _
 
-/-- **The Dirichlet conditions.** If `p` has no real root, the conditions `D_t^k v (0) = c_k`,
-`k < m⁺ = deg M⁺`, satisfy the Lopatinskii–Shapiro condition: a solution of `M⁺(D_t) v = 0` is
-determined by its first `m⁺` derivatives at `0`. -/
+/-- *The Dirichlet conditions.* If {lean}`p` has no real root, the conditions $`D_t^k v (0) = c_k`,
+$`k < m^+ = \deg M^+`, satisfy the Lopatinskii–Shapiro condition: a solution of $`M^+(D_t) v = 0` is
+determined by its first $`m^+` derivatives at $`0`. -/
 theorem isLopatinskiiShapiroAt_X_pow (hreal : ∀ τ : ℝ, p.eval (τ : ℂ) ≠ 0) :
     IsLopatinskiiShapiroAt p fun k : Fin (plusFactor p).natDegree ↦ X ^ (k : ℕ) := by
   rw [isLopatinskiiShapiroAt_iff_bijective hreal]

@@ -8,35 +8,37 @@ module
 public import TauCeti.Analysis.InnerProductSpace.Gram.Factor
 public import TauCeti.Analysis.InnerProductSpace.Modulus
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation numbers under pointwise norm domination and of the modulus
 
-Let `T : E →L[𝕜] F` and `A : E →L[𝕜] G` be bounded operators with a common source, where `G` is
-a Hilbert space and `F` is a Banach space. If `‖T x‖ ≤ C * ‖A x‖` for every `x`, then `T` factors
-as `T = V A` through a bounded operator `V` of norm at most `C` (the elementary direction of
-Douglas's factorization lemma, `ContinuousLinearMap.factorThru`). The ideal inequality for
-approximation numbers then gives `aₙ(T) ≤ C aₙ(A)` for every `n`.
+Let $`T` from $`E` to $`F` and $`A` from $`E` to $`G` be bounded operators with a common source,
+where $`G` is a Hilbert space and $`F` is a Banach space. If $`\|T x\| \le C \cdot \|A x\|` for
+every $`x`, then $`T` factors as $`T = V A` through a bounded operator $`V` of norm at most $`C`
+(the elementary direction of Douglas's factorization lemma, {name}`ContinuousLinearMap.factorThru`).
+The ideal inequality for approximation numbers then gives $`a_n(T) \le C a_n(A)` for every $`n`.
 
-Consequently two operators with the same pointwise norms, `‖T x‖ = ‖A x‖` for every `x`, into
-Hilbert spaces have the same approximation numbers. Since `‖|T| x‖ = ‖T x‖`, a bounded operator
-between Hilbert spaces and
-its modulus `|T| = √(T† T)` have the same approximation numbers, `aₙ(|T|) = aₙ(T)`, and hence the
-same Ky Fan gauges. This reduces approximation-number questions about an arbitrary operator to
-questions about a positive one.
+Consequently two operators with the same pointwise norms, $`\|T x\| = \|A x\|` for every $`x`, into
+Hilbert spaces have the same approximation numbers. Since $`\||T| x\| = \|T x\|`, a bounded operator
+between Hilbert spaces and its modulus $`|T| = \sqrt{T^\dagger T}` have the same approximation
+numbers, $`a_n(|T|) = a_n(T)`, and hence the same Ky Fan gauges. This reduces approximation-number
+questions about an arbitrary operator to questions about a positive one.
 
 ## Main declarations
 
-* `ContinuousLinearMap.singularValue_le_mul_of_forall_norm_apply_le`: if `‖T x‖ ≤ C * ‖A x‖` for
-  every `x`, then `aₙ(T) ≤ C aₙ(A)`.
-* `ContinuousLinearMap.singularValue_eq_of_forall_norm_apply_eq`: if `‖T x‖ = ‖A x‖` for every
-  `x`, then `aₙ(T) = aₙ(A)`.
-* `ContinuousLinearMap.singularValue_modulus`: `aₙ(|T|) = aₙ(T)`.
-* `ContinuousLinearMap.kyFanGauge_modulus`: `Kₖ(|T|) = Kₖ(T)`.
+* {forward}`ContinuousLinearMap.singularValue_le_mul_of_forall_norm_apply_le`: if
+  $`\|T x\| \le C \cdot \|A x\|` for every $`x`, then $`a_n(T) \le C a_n(A)`.
+* {forward}`ContinuousLinearMap.singularValue_eq_of_forall_norm_apply_eq`: if $`\|T x\| = \|A x\|`
+  for every $`x`, then $`a_n(T) = a_n(A)`.
+* {forward}`ContinuousLinearMap.singularValue_modulus`: $`a_n(|T|) = a_n(T)`.
+* {forward}`ContinuousLinearMap.kyFanGauge_modulus`: $`K_k(|T|) = K_k(T)`.
 
 ## References
 
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge Studies in Advanced Mathematics 13,
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge Studies in Advanced Mathematics 13,
   Cambridge University Press (1987), Chapter 2.
 * R. G. Douglas, *On majorization, factorization, and range inclusion of operators on Hilbert
   space*, Proc. Amer. Math. Soc. 17 (1966), 413–415.
@@ -56,8 +58,9 @@ variable [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F] [CompleteSpace F]
   [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] [CompleteSpace G]
 
-/-- **Domination bound.** If `‖T x‖ ≤ C * ‖A x‖` for every `x`, where `A` maps into a Hilbert
-space and `T` into a Banach space, then `aₙ(T) ≤ C aₙ(A)` for every `n`. -/
+/-- *Domination bound.* If $`\|T x\| \le C \cdot \|A x\|` for every $`x`, where {lean}`A` maps into
+a Hilbert space and {lean}`T` into a Banach space, then $`a_n(T) \le C a_n(A)` for every {lean}`n`.
+-/
 theorem singularValue_le_mul_of_forall_norm_apply_le {T : E →L[𝕜] F} {A : E →L[𝕜] G} {C : ℝ≥0}
     (h : ∀ x, ‖T x‖ ≤ C * ‖A x‖) (n : ℕ) :
     T.singularValue n ≤ C * A.singularValue n := by
@@ -77,8 +80,8 @@ variable [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
   [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] [CompleteSpace G]
 
-/-- Two operators into Hilbert spaces with the same pointwise norms, `‖T x‖ = ‖A x‖` for every
-`x`, have the same approximation numbers. -/
+/-- Two operators into Hilbert spaces with the same pointwise norms, $`\|T x\| = \|A x\|` for every
+$`x`, have the same approximation numbers. -/
 theorem singularValue_eq_of_forall_norm_apply_eq {T : E →L[𝕜] F} {A : E →L[𝕜] G}
     (h : ∀ x, ‖T x‖ = ‖A x‖) (n : ℕ) : T.singularValue n = A.singularValue n := by
   apply le_antisymm
@@ -98,8 +101,8 @@ section Modulus
 variable [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
-/-- **Modulus invariance.** A bounded operator between Hilbert spaces and its modulus have the
-same approximation numbers: `aₙ(|T|) = aₙ(T)`. -/
+/-- *Modulus invariance.* A bounded operator between Hilbert spaces and its modulus have the
+same approximation numbers: $`a_n(|T|) = a_n(T)`. -/
 @[simp]
 theorem singularValue_modulus (T : E →L[𝕜] F) (n : ℕ) :
     T.modulus.singularValue n = T.singularValue n :=
@@ -110,7 +113,7 @@ sequence. -/
 theorem sameSingularValues_modulus (T : E →L[𝕜] F) : SameSingularValues T.modulus T :=
   sameSingularValues_of_forall_norm_apply_eq T.norm_modulus_apply
 
-/-- **Ky Fan modulus invariance.** `Kₖ(|T|) = Kₖ(T)`. -/
+/-- *Ky Fan modulus invariance.* $`K_k(|T|) = K_k(T)`. -/
 @[simp]
 theorem kyFanGauge_modulus (T : E →L[𝕜] F) (k : ℕ) : T.modulus.kyFanGauge k = T.kyFanGauge k :=
   (sameSingularValues_modulus T).kyFanGauge_eq k

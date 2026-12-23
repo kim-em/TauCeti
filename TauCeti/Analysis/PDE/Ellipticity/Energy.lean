@@ -6,47 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.EnergyLowerBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Energy-integrand estimates from uniform ellipticity
 
-`TauCeti.Analysis.PDE.EnergyForm.Basic` and `TauCeti.Analysis.PDE.EnergyLowerBounds` prove the
-pointwise estimates for divergence-form energy integrands from raw coefficient bounds.
-This file packages the same estimates for callers that hold the principal
-coefficient hypothesis `UniformlyEllipticOn Ω a λ Λ`.
+{module}`TauCeti.Analysis.PDE.EnergyForm.Basic` and {module}`TauCeti.Analysis.PDE.EnergyLowerBounds`
+prove the pointwise estimates for divergence-form energy integrands from raw coefficient bounds.
+This file packages the same estimates for callers that hold the principal coefficient hypothesis
+$`\operatorname{UniformlyEllipticOn}(\Omega, a, \lambda, \Lambda)`.
 
 The statements are still pointwise finite-dimensional estimates on jets
-`ℝ × EuclideanSpace ℝ n`, not integrated Sobolev-space theorems, and they are not the
-hypothesis of Lax--Milgram: that needs coercivity of the *integrated* form on a complete
-inner-product (H¹-type) space.  They are the pointwise boundedness and
-diagonal lower bounds that the integrated inequality of
-`TauCeti.Analysis.PDE.EnergyForm.Integrated.Basic` consumes after integrating over the domain.
+{forward_lean}`ℝ × EuclideanSpace ℝ n`, not integrated Sobolev-space theorems, and they are not the
+hypothesis of Lax--Milgram: that needs coercivity of the _integrated_ form on a complete
+inner-product (H¹-type) space. They are the pointwise boundedness and diagonal lower bounds that the
+integrated inequality of {module -checked}`TauCeti.Analysis.PDE.EnergyForm.Integrated.Basic`
+consumes after integrating over the domain.
 
-This file deliberately leaves symmetry to `TauCeti.Analysis.PDE.SymmetricEnergy`.  For a
-zero-drift uniformly elliptic operator with symmetric principal coefficient, use
-`UniformlyEllipticOn.min_diagonal_lower_bound_mul_norm_sq_le_energyIntegrand_self` for the
-diagonal lower bound and the `energyIntegrand_zero_drift_flip_eq_*` lemmas for symmetry; for
+This file deliberately leaves symmetry to {module -checked}`TauCeti.Analysis.PDE.SymmetricEnergy`.
+For a zero-drift uniformly elliptic operator with symmetric principal coefficient, use
+{forward (full := TauCeti.PDE.UniformlyEllipticOn.min_diagonal_lower_bound_mul_norm_sq_le_energyIntegrand_self)}`UniformlyEllipticOn.min_diagonal_lower_bound_mul_norm_sq_le_energyIntegrand_self`
+for the diagonal lower bound and the symmetry lemmas
+{forward}`TauCeti.PDE.energyIntegrand_zero_drift_flip_eq_of_isSymm` and
+{forward}`TauCeti.PDE.energyIntegrand_coefficientSymmetricPart_zero_drift_flip_eq`; for
 nonsymmetric coefficients, the symmetric-part API in
-`TauCeti.Analysis.PDE.Ellipticity.Basic` preserves the ellipticity constants before applying
+{module}`TauCeti.Analysis.PDE.Ellipticity.Basic` preserves the ellipticity constants before applying
 the same symmetry lemmas.
 
 ## Main declarations
 
-* `TauCeti.PDE.UniformlyEllipticOn.norm_energyIntegrand_apply_le`: pointwise boundedness
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.norm_energyIntegrand_apply_le`: pointwise boundedness
   of the full energy integrand from a uniform ellipticity hypothesis and bounds on the
   lower-order coefficients at that point.
-* `TauCeti.PDE.UniformlyEllipticOn.opNorm_energyIntegrand_le`: operator-norm boundedness
-  of the full energy integrand, with explicit constant `Λ + β + γ`.
-* `TauCeti.PDE.UniformlyEllipticOn.garding_energyIntegrand_self`: the pointwise
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.opNorm_energyIntegrand_le`: operator-norm boundedness
+  of the full energy integrand, with explicit constant $`\Lambda + \beta + \gamma`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.garding_energyIntegrand_self`: the pointwise
   Gårding lower bound obtained from the lower ellipticity projection of
-  `UniformlyEllipticOn`.
-* `TauCeti.PDE.UniformlyEllipticOn.garding_energyIntegrand_self_of_mass_lower_bound`:
+  {name (full := TauCeti.PDE.UniformlyEllipticOn)}`UniformlyEllipticOn`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.garding_energyIntegrand_self_of_mass_lower_bound`:
   the pointwise Gårding lower bound with a mass floor.
-* `TauCeti.PDE.UniformlyEllipticOn.min_diagonal_lower_bound_mul_norm_sq_le_energyIntegrand_self`:
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.min_diagonal_lower_bound_mul_norm_sq_le_energyIntegrand_self`:
   the explicit diagonal estimate for a signed mass floor.
-* `TauCeti.PDE.UniformlyEllipticOn.min_lam_mass_mul_norm_sq_le_energyIntegrand_zero_drift_self`:
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.min_lam_mass_mul_norm_sq_le_energyIntegrand_zero_drift_self`:
   the zero-drift diagonal estimate from uniform ellipticity and arbitrary mass.
-* `TauCeti.PDE.UniformlyEllipticOn.mul_norm_snd_sq_le_energyIntegrand_zero_drift_self`:
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.mul_norm_snd_sq_le_energyIntegrand_zero_drift_self`:
   the zero-drift lower bound for the squared gradient component.
 -/
 
@@ -91,8 +96,8 @@ grind_pattern opNorm_energyIntegrand_le =>
 
 /-- Pointwise Gårding inequality for a uniformly elliptic principal coefficient.
 
-With nonnegative mass coefficient and drift bound `β`, the diagonal energy density is bounded
-below by `(λ/2)‖∇u‖² - (β²/2λ)|u|²`. -/
+With nonnegative mass coefficient and drift bound $`\beta`, the diagonal energy density is bounded
+below by $`(\lambda/2)\|\nabla u\|^2 - (\beta^2/2\lambda)|u|^2`. -/
 lemma garding_energyIntegrand_self (h : UniformlyEllipticOn Ω a lam Lam)
     {x : X} (hx : x ∈ Ω) {b₀ : EuclideanSpace ℝ n} {c₀ : ℝ} (hb : ‖b₀‖ ≤ beta) (hc : 0 ≤ c₀)
     (U : ℝ × EuclideanSpace ℝ n) :
@@ -107,8 +112,9 @@ grind_pattern garding_energyIntegrand_self =>
 /-- Pointwise Gårding lower bound with a mass floor for a uniformly elliptic principal
 coefficient.
 
-For any `ε > 0`, the gradient coefficient is `λ - ε` and the value coefficient is
-`μ - β²/(4ε)`. The estimate also holds when either coefficient is nonpositive. -/
+For any $`\varepsilon > 0`, the gradient coefficient is $`\lambda - \varepsilon` and the value
+coefficient is $`\mu - \beta^2/(4\varepsilon)`. The estimate also holds when either coefficient is
+nonpositive. -/
 lemma garding_energyIntegrand_self_of_mass_lower_bound_with_parameter
     (h : UniformlyEllipticOn Ω a lam Lam) {x : X} (hx : x ∈ Ω)
     {b₀ : EuclideanSpace ℝ n} {c₀ eps : ℝ}
@@ -125,8 +131,8 @@ grind_pattern garding_energyIntegrand_self_of_mass_lower_bound_with_parameter =>
 /-- Pointwise Gårding lower bound with a mass floor for a uniformly elliptic principal
 coefficient.
 
-With drift bound `β` and mass lower bound `μ`, the diagonal energy density is bounded below
-by `(λ / 2)‖∇u‖² + (μ - β² / (2λ))u²`. -/
+With drift bound $`\beta` and mass lower bound $`\mu`, the diagonal energy density is bounded below
+by $`(\lambda / 2)\|\nabla u\|^2 + (\mu - \beta^2 / (2\lambda))u^2`. -/
 lemma garding_energyIntegrand_self_of_mass_lower_bound (h : UniformlyEllipticOn Ω a lam Lam)
     {x : X} (hx : x ∈ Ω) {b₀ : EuclideanSpace ℝ n} {c₀ : ℝ}
     (hb : ‖b₀‖ ≤ beta) (hc : mu ≤ c₀) (U : ℝ × EuclideanSpace ℝ n) :
@@ -139,7 +145,8 @@ grind_pattern garding_energyIntegrand_self_of_mass_lower_bound =>
   energyIntegrand (a x) b₀ c₀ U U
 
 /-- The lower-bound estimate implies the explicit diagonal estimate with constant
-`min (λ / 2) (μ - β² / (2λ))`, allowing the second coefficient to have either sign. -/
+$`\min(\lambda / 2, \mu - \beta^2 / (2\lambda))`, allowing the second coefficient to have either
+sign. -/
 lemma min_diagonal_lower_bound_mul_norm_sq_le_energyIntegrand_self
     (h : UniformlyEllipticOn Ω a lam Lam) {x : X} (hx : x ∈ Ω) {b₀ : EuclideanSpace ℝ n} {c₀ : ℝ}
     (hb : ‖b₀‖ ≤ beta) (hc : mu ≤ c₀)

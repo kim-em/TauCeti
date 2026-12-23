@@ -15,6 +15,9 @@ import Mathlib.Tactic.Ring
 import TauCeti.Topology.Order.IntermediateValue
 import TauCeti.Topology.Order.ProjIcc
 import TauCeti.Order.Filter.AtTopBot.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar differential inequalities on intervals
@@ -24,41 +27,44 @@ function can have either sign or vanish, and its derivative need not extend to t
 The variable coefficient need only be continuous in the interior and interval integrable;
 its values at the endpoints need not agree with its one-sided limits.
 
-The weighted comparison applies to `f' + f / (t - T) + q * f ≥ 0`. It includes `T = a`,
+The weighted comparison applies to $`f' + f / (t - T) + q \cdot f \ge 0`. It includes $`T = a`,
 without requiring the singular coefficient at the initial endpoint. This comparison is used
 in the finite-start and ancient integrated trace Harnack arguments of Morgan–Tian,
-*Ricci Flow and the Poincaré Conjecture* (2007), Theorem 4.40.
+_Ricci Flow and the Poincaré Conjecture_ (2007), Theorem 4.40.
 
 The sign-preservation lemma for a scalar linear equation keeps the eigenvalues ordered in
 the Hamilton–Ivey reaction estimate from Morgan–Tian, Theorem 4.32.
 The zero-energy theorem is a separate consequence requiring no sign condition on its rate.
 
-The quotient comparison works on an open interval whose left endpoint may be singular: it
-bounds `G` by `f ∫ g` from `f G' - f' G ≤ f² g` and `G / f → 0` at the left endpoint. This is
+The quotient comparison works on an open interval whose left endpoint may be singular: it bounds
+$`G` by $`f \int g` from $`f G' - f' G \le f^2 g` and $`G / f \to 0` at the left endpoint. This is
 the differential inequality of Herbst's argument in the entropy method, Boucheron–Lugosi–Massart,
-*Concentration Inequalities* (2013), Lemma 6.25.
+_Concentration Inequalities_ (2013), Lemma 6.25.
 
 ## Main results
 
-* `TauCeti.mul_exp_neg_integral_le_of_deriv_add_mul_nonneg`: lower endpoint comparison.
-* `TauCeti.le_mul_exp_integral_of_deriv_le_mul`: upper endpoint comparison.
-* `TauCeti.abs_sub_mul_exp_le_of_abs_mul_deriv_add_mul_le`: comparison with a barrier `v` for
-  `|ε w' + a w| ≤ ε v' + a v`.
-* `TauCeti.abs_le_add_mul_exp_of_abs_mul_deriv_add_mul_le`: the same comparison solved for the
-  value of `w` at the left endpoint.
-* `TauCeti.exp_neg_integral_div_le`: a bound for the integrating factor from a lower bound on the
-  coefficient.
-* `TauCeti.le_mul_exp_integral_of_deriv_sq_le`: upper comparison for `Y ≥ 0` from
-  `(Y²)' ≤ 2 K Y² + 2 c Y`.
-* `TauCeti.mul_sub_mul_exp_neg_integral_le_of_deriv_add_div_add_mul_nonneg`: time-weighted bound.
-* `TauCeti.le_of_frequently_deriv_add_div_nonneg`: comparison from arbitrarily early origins.
-* `TauCeti.eq_zero_on_interval_of_deriv_le_mul`: uniqueness for a nonnegative scalar energy.
-* `TauCeti.nonneg_of_hasDerivWithinAt_mul`: nonnegativity along a scalar linear equation
+* {forward}`TauCeti.mul_exp_neg_integral_le_of_deriv_add_mul_nonneg`: lower endpoint comparison.
+* {forward}`TauCeti.le_mul_exp_integral_of_deriv_le_mul`: upper endpoint comparison.
+* {forward}`TauCeti.abs_sub_mul_exp_le_of_abs_mul_deriv_add_mul_le`: comparison with a barrier $`v`
+  for $`|\varepsilon w' + a w| \le \varepsilon v' + a v`.
+* {forward}`TauCeti.abs_le_add_mul_exp_of_abs_mul_deriv_add_mul_le`: the same comparison solved for
+  the value of $`w` at the left endpoint.
+* {forward}`TauCeti.exp_neg_integral_div_le`: a bound for the integrating factor from a lower bound
+  on the coefficient.
+* {forward}`TauCeti.le_mul_exp_integral_of_deriv_sq_le`: upper comparison for $`Y \ge 0` from
+  $`(Y^2)' \le 2 K Y^2 + 2 c Y`.
+* {forward}`TauCeti.mul_sub_mul_exp_neg_integral_le_of_deriv_add_div_add_mul_nonneg`: time-weighted
+  bound.
+* {forward}`TauCeti.le_of_frequently_deriv_add_div_nonneg`: comparison from arbitrarily early
+  origins.
+* {forward}`TauCeti.eq_zero_on_interval_of_deriv_le_mul`: uniqueness for a nonnegative scalar
+  energy.
+* {forward}`TauCeti.nonneg_of_hasDerivWithinAt_mul`: nonnegativity along a scalar linear equation
   with continuous coefficient and right derivatives.
-* `TauCeti.le_mul_integral_of_differential_ineq`: comparison for the quotient `G / f` with a
-  singular left endpoint.
-* `TauCeti.nonpos_of_exp_sub_one_mul_deriv_le_exp_mul`: `G ≤ 0` on all of `ℝ` from
-  `G(0) = G'(0) = 0` and `(exp t - 1) G' ≤ exp t G`.
+* {forward}`TauCeti.le_mul_integral_of_differential_ineq`: comparison for the quotient $`G / f` with
+  a singular left endpoint.
+* {forward}`TauCeti.nonpos_of_exp_sub_one_mul_deriv_le_exp_mul`: $`G \le 0` on all of $`\mathbb{R}`
+  from $`G(0) = G'(0) = 0` and $`(\exp t - 1) G' \le \exp t G`.
 
 Formalization references: https://github.com/frenzymath/lean-eval-submissions and
 https://github.com/frenzymath/PoincareConjecture.
@@ -71,7 +77,7 @@ open scoped intervalIntegral Topology
 
 namespace TauCeti
 
-/-- A continuous solution of `d' = c * d` with continuous coefficient and right
+/-- A continuous solution of $`d' = c \cdot d` with continuous coefficient and right
 derivatives preserves nonnegativity from the left endpoint. -/
 theorem nonneg_of_hasDerivWithinAt_mul {d c : ℝ → ℝ} {a b : ℝ}
     (hab : a ≤ b) (hd : ContinuousOn d (Icc a b)) (hc : ContinuousOn c (Icc a b))
@@ -90,7 +96,7 @@ theorem nonneg_of_hasDerivWithinAt_mul {d c : ℝ → ℝ} {a b : ℝ}
     (fun u hu ↦ hderiv u ⟨ht.1.trans hu.1, hu.2⟩) hdt hbound b (right_mem_Icc.2 ht.2)
   exact hneg.ne hdb
 
-/-- An integrating factor gives a lower bound even when `f` vanishes or is negative. -/
+/-- An integrating factor gives a lower bound even when {lean}`f` vanishes or is negative. -/
 theorem mul_exp_neg_integral_le_of_deriv_add_mul_nonneg
     {a b : ℝ} (hab : a ≤ b) {f f' q : ℝ → ℝ}
     (hf : ContinuousOn f (Icc a b)) (hq : ContinuousOn q (Ioo a b))
@@ -141,11 +147,13 @@ theorem le_mul_exp_integral_of_deriv_le_mul
     (fun t ht ↦ by simpa only [neg_mul_neg, neg_add_eq_sub] using sub_nonneg.mpr (hineq t ht))
   simpa only [intervalIntegral.integral_neg, neg_neg, neg_mul, neg_le_neg_iff] using h
 
-/-- **Comparison with a barrier.** Let `ε > 0` and `p ≤ q`, let `a` be continuous on `(p, q)` and
-interval integrable on `[p, q]`, and let `w` and `v` be continuous on `[p, q]` with derivatives `w'`
-and `v'` on `(p, q)`. If `|ε w' + a w| ≤ ε v' + a v` on `(p, q)`, then
-`|w q - w p E| ≤ v q - v p E` with the integrating factor `E = exp (-(∫ₚ^q a) / ε)`. Neither `w`
-nor `v` needs a sign. -/
+/-- *Comparison with a barrier.* Let $`\varepsilon > 0` and $`p \le q`, let {lean}`a` be continuous
+on $`(p, q)` and interval integrable on $`[p, q]`, and let {lean}`w` and {lean}`v` be continuous on
+$`[p, q]` with derivatives {lean}`w'` and {lean}`v'` on $`(p, q)`. If
+$`|\varepsilon w' + a w| \le \varepsilon v' + a v` on $`(p, q)`, then
+$`|w q - w p E| \le v q - v p E` with the integrating factor
+$`E = \exp\left(-\left(\int_p^q a\right) / \varepsilon\right)`. Neither {lean}`w` nor {lean}`v`
+needs a sign. -/
 theorem abs_sub_mul_exp_le_of_abs_mul_deriv_add_mul_le {ε p q : ℝ} (hε : 0 < ε) (hpq : p ≤ q)
     {a w w' v v' : ℝ → ℝ} (hw : ContinuousOn w (Icc p q)) (hv : ContinuousOn v (Icc p q))
     (ha : ContinuousOn a (Ioo p q)) (haInt : IntervalIntegrable a volume p q)
@@ -168,9 +176,10 @@ theorem abs_sub_mul_exp_le_of_abs_mul_deriv_add_mul_le {ε p q : ℝ} (hε : 0 <
   rw [abs_sub_le_iff]
   constructor <;> linarith
 
-/-- **Backward comparison with a barrier.** Under the hypotheses of
-`abs_sub_mul_exp_le_of_abs_mul_deriv_add_mul_le`, and if moreover `v p ≥ 0`, the value of `w` at
-the left endpoint is bounded by `|w p| ≤ (|w q| + v q) exp ((∫ₚ^q a) / ε)`. -/
+/-- *Backward comparison with a barrier.* Under the hypotheses of
+{name}`abs_sub_mul_exp_le_of_abs_mul_deriv_add_mul_le`, and if moreover {lean}`v p ≥ 0`, the value
+of {lean}`w` at the left endpoint is bounded by
+$`|w(p)| \le (|w(q)| + v(q)) \exp\left(\left(\int_p^q a\right) / \varepsilon\right)`. -/
 theorem abs_le_add_mul_exp_of_abs_mul_deriv_add_mul_le {ε p q : ℝ} (hε : 0 < ε) (hpq : p ≤ q)
     {a w w' v v' : ℝ → ℝ} (hw : ContinuousOn w (Icc p q)) (hv : ContinuousOn v (Icc p q))
     (ha : ContinuousOn a (Ioo p q)) (haInt : IntervalIntegrable a volume p q)
@@ -184,8 +193,10 @@ theorem abs_le_add_mul_exp_of_abs_mul_deriv_add_mul_le {ε p q : ℝ} (hε : 0 <
   rw [← div_le_iff₀ hE, div_eq_mul_inv]
   nlinarith [mul_nonneg hvp (inv_pos.2 hE).le]
 
-/-- The integrating factor forward in time: if `ε > 0`, `p ≤ q`, `a` is interval integrable on
-`[p, q]` and `β ≤ a` on `(p, q)`, then `exp (-(∫ₚ^q a) / ε) ≤ exp (-β (q - p) / ε)`. -/
+/-- The integrating factor forward in time: if $`\varepsilon > 0`, $`p \le q`, {lean}`a` is interval
+integrable on $`[p, q]` and $`\beta \le a` on $`(p, q)`, then
+$`\exp\left(-\left(\int_p^q a\right) / \varepsilon\right) \le \exp\left(-\beta (q - p) / \varepsilon\right)`.
+-/
 theorem exp_neg_integral_div_le {ε β p q : ℝ} (hε : 0 < ε) (hpq : p ≤ q) {a : ℝ → ℝ}
     (haInt : IntervalIntegrable a volume p q) (ha : ∀ t ∈ Ioo p q, β ≤ a t) :
     Real.exp (-(∫ t in p..q, a t) / ε) ≤ Real.exp (-β * (q - p) / ε) := by
@@ -194,8 +205,9 @@ theorem exp_neg_integral_div_le {ε β p q : ℝ} (hε : 0 < ε) (hpq : p ≤ q)
   gcongr
   linarith
 
-/-- Freezing the integrating factor: a continuous comparison function `R` with
-`R' = (c + ε) exp (∫ₐ K) + R K` stays above `Y` as long as `(Y²)' ≤ 2 K Y² + 2 c Y`. -/
+/-- Freezing the integrating factor: a continuous comparison function $`R` with
+$`R' = (c + \varepsilon) \exp\left(\int_a K\right) + R K` stays above {lean}`Y` as long as
+$`(Y^2)' \le 2 K Y^2 + 2 c Y`. -/
 private theorem sq_le_of_deriv_sq_le_aux {a t c ε : ℝ} {Y y' K : ℝ → ℝ} (hε : 0 < ε) (hc : 0 ≤ c)
     (hK : Continuous K) (hK₀ : ∀ τ ∈ Icc a t, 0 ≤ K τ) (hY₀ : ∀ τ ∈ Icc a t, 0 ≤ Y τ)
     (hd : ∀ τ ∈ Icc a t, HasDerivWithinAt (fun τ ↦ Y τ ^ 2) (y' τ) (Icc a t) τ)
@@ -231,10 +243,10 @@ private theorem sq_le_of_deriv_sq_le_aux {a t c ε : ℝ} {Y y' K : ℝ → ℝ}
     simp only [Nat.cast_ofNat, Nat.add_one_sub_one, pow_one]
     nlinarith [mul_pos h2 (by nlinarith : 0 < (c + ε) * Real.exp (∫ σ in a..x, K σ) - c)]
 
-/-- **Comparison for the square of a nonnegative function.** If `Y ≥ 0` on `[a, t]`, `K ≥ 0` is
-continuous, `c ≥ 0` and `(Y²)' ≤ 2 K Y² + 2 c Y` within `[a, t]`, then
-`Y t ≤ (Y a + c (t - a)) exp (∫ₐᵗ K)`. This is the bound for `Y = ‖w‖` when only the derivative of
-`‖w‖²` is available. -/
+/-- *Comparison for the square of a nonnegative function.* If $`Y \ge 0` on $`[a, t]`, $`K \ge 0` is
+continuous, $`c \ge 0` and $`(Y^2)' \le 2 K Y^2 + 2 c Y` within $`[a, t]`, then
+$`Y(t) \le (Y(a) + c (t - a)) \exp\left(\int_a^t K\right)`. This is the bound for $`Y = \|w\|` when
+only the derivative of $`\|w\|^2` is available. -/
 theorem le_mul_exp_integral_of_deriv_sq_le {a t c : ℝ} (hat : a ≤ t) {Y y' K : ℝ → ℝ}
     (hY₀ : ∀ τ ∈ Icc a t, 0 ≤ Y τ) (hK : ContinuousOn K (Icc a t))
     (hK₀ : ∀ τ ∈ Icc a t, 0 ≤ K τ) (hc : 0 ≤ c)
@@ -301,9 +313,9 @@ theorem le_of_frequently_deriv_add_div_nonneg {a b : ℝ} (hab : a ≤ b) {f : �
     (fun t ht ↦ (hd t ht).hasDerivAt) (fun t ht ↦ by simpa only [zero_mul, add_zero] using hT t ht)
   simpa only [intervalIntegral.integral_zero, neg_zero, Real.exp_zero, mul_one] using h
 
-/-- A nonnegative continuous energy, initially zero and satisfying `E′ ≤ C E`
+/-- A nonnegative continuous energy, initially zero and satisfying $`E' \le C E`
 at interior times, is zero throughout the closed interval. Degenerate and empty
-intervals are allowed, and `C` may have either sign. -/
+intervals are allowed, and {lean}`C` may have either sign. -/
 theorem eq_zero_on_interval_of_deriv_le_mul
     {a b C : ℝ} {E : ℝ → ℝ}
     (hE : ContinuousOn E (Icc a b))
@@ -319,13 +331,14 @@ theorem eq_zero_on_interval_of_deriv_le_mul
     (fun s hs ↦ (hEd s (hsub hs)).hasDerivAt) (fun s hs ↦ hE' s (hsub hs))
   exact le_antisymm (by simpa only [hE0, zero_mul] using hle) (hEn t ht)
 
-/-- **Comparison lemma for a quotient with a singular left endpoint.** Let `f > 0` and `G` be
-differentiable on `(a, b)`, let `g` be continuous on `[a, b)`, and let `G / f → 0` at `a⁺`. If
-`f G' - f' G ≤ f² g` on `(a, b)`, then `G x ≤ f x * ∫ y in a..x, g y` for every `x ∈ (a, b)`.
-Neither `f` nor `G` needs to be defined at `a`. With `a = 0` and `G` a logarithmic moment
-generating function, this solves the differential inequalities of Herbst's argument.
+/-- *Comparison lemma for a quotient with a singular left endpoint.* Let $`f > 0` and {lean}`G` be
+differentiable on $`(a, b)`, let {lean}`g` be continuous on $`[a, b)`, and let $`G / f \to 0` at
+$`a^+`. If $`f G' - f' G \le f^2 g` on $`(a, b)`, then {lean}`G x ≤ f x * ∫ y in a..x, g y` for
+every $`x \in (a, b)`. Neither {lean}`f` nor {lean}`G` needs to be defined at {lean}`a`. With
+$`a = 0` and {lean}`G` a logarithmic moment generating function, this solves the differential
+inequalities of Herbst's argument.
 
-See Boucheron, Lugosi and Massart, *Concentration Inequalities*, Lemma 6.25 (p. 196), which
+See Boucheron, Lugosi and Massart, _Concentration Inequalities_, Lemma 6.25 (p. 196), which
 asks for more smoothness. -/
 theorem le_mul_integral_of_differential_ineq {a b : ℝ} {f G g : ℝ → ℝ}
     (hf : DifferentiableOn ℝ f (Ioo a b)) (hfpos : ∀ x ∈ Ioo a b, 0 < f x)
@@ -369,10 +382,10 @@ theorem le_mul_integral_of_differential_ineq {a b : ℝ} {f G g : ℝ → ℝ}
   exact hρx
 
 open Real in
-/-- **A two-sided comparison through `0`.** If `G` is differentiable with `G(0) = G'(0) = 0` and
-`(exp t - 1) G'(t) ≤ exp t G(t)` for every real `t`, then `G ≤ 0`. This solves the differential
-inequality of Herbst's argument for self-bounding functions, Boucheron–Lugosi–Massart,
-*Concentration Inequalities* (2013), Theorem 6.12. -/
+/-- *A two-sided comparison through $`0`.* If {lean}`G` is differentiable with $`G(0) = G'(0) = 0`
+and $`(\exp t - 1) G'(t) \le \exp t G(t)` for every real {lean}`t`, then $`G \le 0`. This solves the
+differential inequality of Herbst's argument for self-bounding functions, Boucheron–Lugosi–Massart,
+_Concentration Inequalities_ (2013), Theorem 6.12. -/
 theorem nonpos_of_exp_sub_one_mul_deriv_le_exp_mul {G : ℝ → ℝ} (hG : Differentiable ℝ G)
     (hG0 : G 0 = 0) (hG'0 : deriv G 0 = 0)
     (hineq : ∀ t, (exp t - 1) * deriv G t ≤ exp t * G t) (t : ℝ) : G t ≤ 0 := by

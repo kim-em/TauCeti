@@ -10,10 +10,12 @@ public import Mathlib.Analysis.InnerProductSpace.SingularValues
 public import TauCeti.Analysis.Optimization.LeastSquares
 import TauCeti.Analysis.InnerProductSpace.SingularValues.Range
 
+set_option doc.verso true
+
 /-!
 # Gradient domination for least squares
 
-For the objective `x ↦ ‖A x - b‖ ^ 2 / 2`, the component of `b` perpendicular to the range
+For the objective $`x \mapsto \|A x - b\|^2 / 2`, the component of $`b` perpendicular to the range
 contributes a constant to the loss. The objective gap is half the squared norm of the
 remaining residual, and its gradient is the adjoint applied to that residual. Thus in
 finite dimension the optimal Polyak–Łojasiewicz modulus for a nonzero map is the square

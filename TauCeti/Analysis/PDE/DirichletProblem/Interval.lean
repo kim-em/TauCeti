@@ -15,59 +15,68 @@ import TauCeti.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear Dirichlet problem on an interval
 
-On a bounded interval `(x₀, x₁)` consider the divergence-form equation
+On a bounded interval $`(x_0, x_1)` consider the divergence-form equation
 
-`-(a u' + F)' = f`, `u(x₀) = g₀`, `u(x₁) = g₁`,
+$`-(a u' + F)' = f`, $`u(x_0) = g_0`, $`u(x_1) = g_1`,
 
-with a measurable coefficient `a ≥ λ > 0` and data `f ∈ L¹` and `F ∈ Lᵖ`, `1 ≤ p ≤ ∞`. A solution
-is `u ∈ W^{1,p}(x₀, x₁)` whose endpoint trace is `(g₀, g₁)` and which satisfies
+with a measurable coefficient $`a \ge \lambda > 0` and data $`f \in L^1` and $`F \in L^p`,
+$`1 \le p \le \infty`. A solution is $`u \in W^{1,p}(x_0, x_1)` whose endpoint trace is
+$`(g_0, g_1)` and which satisfies
 
-`∫ a u' φ' = ∫ f φ - ∫ F φ'` for every test function `φ ∈ C_c^∞(x₀, x₁)`.
+$`\int a u' \varphi' = \int f \varphi - \int F \varphi'` for every test function
+$`\varphi \in C_c^{\infty}(x_0, x_1)`.
 
-The problem is solved explicitly: the flux `a u' + F` equals `k - ∫_{x₀}^x f`, so `u' = (k - G) / a`
-with `G = ∫_{x₀}^x f + F`, and the constant `k` is fixed by `∫ (k - G) / a = g₁ - g₀`. The solution
-depends continuously on the coefficient: if `aₙ → a` almost everywhere with a uniform lower bound
-`λ ≤ aₙ`, the derivatives of the solutions converge in `L¹`. Under uniform bounds `λ ≤ a ≤ M` the
-solutions also form a relatively compact subset of `C([x₀, x₁])`. These are the two properties of
-the frozen-coefficient solution map needed to solve quasilinear problems by a fixed-point argument
-(`TauCeti.PDE.exists_intervalTraceL_eq_and_forall_setIntegral_eq`). For a fixed coefficient the
-solution depends Lipschitz continuously on the data `(g₀, g₁, G)` in `L¹`, and when `a ≤ M` every
-solution is the explicit one, so the problem is uniquely solvable. These give the stability of the
-quasilinear problem under perturbation of its data.
+The problem is solved explicitly: the flux $`a u' + F` equals $`k - \int_{x_0}^x f`, so
+$`u' = (k - G) / a` with $`G = \int_{x_0}^x f + F`, and the constant $`k` is fixed by
+$`\int (k - G) / a = g_1 - g_0`. The solution depends continuously on the coefficient: if
+$`a_n \to a` almost everywhere with a uniform lower bound $`\lambda \le a_n`, the derivatives of the
+solutions converge in $`L^1`. Under uniform bounds $`\lambda \le a \le M` the solutions also form a
+relatively compact subset of $`C([x_0, x_1])`. These are the two properties of the
+frozen-coefficient solution map needed to solve quasilinear problems by a fixed-point argument
+({name (scope := "TauCeti.Analysis.PDE.Quasilinear.Interval")}`TauCeti.PDE.exists_intervalTraceL_eq_and_forall_setIntegral_eq`).
+For a fixed coefficient the solution depends Lipschitz continuously on the data $`(g_0, g_1, G)` in
+$`L^1`, and when $`a \le M` every solution is the explicit one, so the problem is uniquely solvable.
+These give the stability of the quasilinear problem under perturbation of its data.
 
 ## Main declarations
 
-* `TauCeti.PDE.intervalDirichletFluxConst`, `TauCeti.PDE.intervalDirichletSlope`: the flux
-  constant `k` and the derivative `(k - G) / a` of the explicit solution.
-* `TauCeti.PDE.intervalDirichletSolution`: the explicit solution `g₀ + ∫_{x₀}^x (k - G) / a`, as a
-  continuous function on `[x₀, x₁]`.
-* `TauCeti.PDE.tendsto_integral_abs_intervalDirichletSlope_sub`: continuous dependence of the
-  derivative on the coefficient, and
-  `TauCeti.PDE.integral_abs_intervalDirichletSlope_sub_le`: Lipschitz dependence on the data.
-* `TauCeti.PDE.dist_intervalDirichletSolution_le`: two explicit solutions are uniformly as close as
-  their left endpoint values and their derivatives in `L¹`.
-* `TauCeti.PDE.continuous_intervalDirichletSolution`,
-  `TauCeti.PDE.isCompact_closure_range_intervalDirichletSolution`: the frozen-solution map
-  `v ↦ TauCeti.PDE.intervalDirichletSolution` is continuous and has compact closure of range.
-* `TauCeti.PDE.exists_w1p_intervalRepresentativeL_eq`: the explicit solution, with its continuous
-  representative.
-* `TauCeti.PDE.intervalRepresentativeL_eq_add_intervalIntegral_intervalDirichletSlope`: uniqueness,
-  every solution is the explicit solution with its own endpoint values.
-* `TauCeti.PDE.exists_intervalTraceL_eq_and_forall_integral_mul_gradient_eq`: the linear problem
-  `-(a u' + F)' = f` with prescribed endpoint values has a solution in `W^{1,p}(x₀, x₁)`.
-* `TauCeti.PDE.abs_intervalDirichletSolution_sub_le_min_mul_div`: with equal endpoint values `g`,
-  the explicit solution stays within `min (y - x₀) (x₁ - y) * N / λ` of `g`, where `N` bounds the
-  oscillation of `∫_{x₀}^t f + F`.
+* {forward}`TauCeti.PDE.intervalDirichletFluxConst`, {forward}`TauCeti.PDE.intervalDirichletSlope`:
+  the flux constant $`k` and the derivative $`(k - G) / a` of the explicit solution.
+* {forward}`TauCeti.PDE.intervalDirichletSolution`: the explicit solution
+  $`g_0 + \int_{x_0}^x (k - G) / a`, as a continuous function on $`[x_0, x_1]`.
+* {forward}`TauCeti.PDE.tendsto_integral_abs_intervalDirichletSlope_sub`: continuous dependence of
+  the derivative on the coefficient, and
+  {forward}`TauCeti.PDE.integral_abs_intervalDirichletSlope_sub_le`: Lipschitz dependence on the
+  data.
+* {forward}`TauCeti.PDE.dist_intervalDirichletSolution_le`: two explicit solutions are uniformly as
+  close as their left endpoint values and their derivatives in $`L^1`.
+* {forward}`TauCeti.PDE.continuous_intervalDirichletSolution`,
+  {forward}`TauCeti.PDE.isCompact_closure_range_intervalDirichletSolution`: the frozen-solution map
+  $`v \mapsto` {forward}`TauCeti.PDE.intervalDirichletSolution` is continuous and has compact
+  closure of range.
+* {forward}`TauCeti.PDE.exists_w1p_intervalRepresentativeL_eq`: the explicit solution, with its
+  continuous representative.
+* {forward}`TauCeti.PDE.intervalRepresentativeL_eq_add_intervalIntegral_intervalDirichletSlope`:
+  uniqueness, every solution is the explicit solution with its own endpoint values.
+* {forward}`TauCeti.PDE.exists_intervalTraceL_eq_and_forall_integral_mul_gradient_eq`: the linear
+  problem $`-(a u' + F)' = f` with prescribed endpoint values has a solution in
+  $`W^{1,p}(x_0, x_1)`.
+* {forward}`TauCeti.PDE.abs_intervalDirichletSolution_sub_le_min_mul_div`: with equal endpoint
+  values $`g`, the explicit solution stays within $`\min(y - x_0, x_1 - y) \cdot N / \lambda` of
+  $`g`, where $`N` bounds the oscillation of $`\int_{x_0}^t f + F`.
 
 ## References
 
-* H. Brezis, *Functional Analysis, Sobolev Spaces and Partial Differential Equations*,
+* H. Brezis, _Functional Analysis, Sobolev Spaces and Partial Differential Equations_,
   Section 8.4 (one-dimensional boundary value problems).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Chapter 11 (quasilinear equations by fixed-point theorems).
 -/
 
@@ -82,31 +91,32 @@ namespace TauCeti.PDE
 
 variable {x₀ x₁ lam M : ℝ} {G a : ℝ → ℝ}
 
-/-- The flux constant `k` of the linear problem `-(a u' + F)' = f` on `(x₀, x₁)` with endpoint
-values `g₀` and `g₁`, written in terms of `G = ∫_{x₀}^x f + F`: the flux `a u' + F` is
-`k - ∫_{x₀}^x f`, and `k` is fixed by `∫ (k - G) / a = g₁ - g₀`. -/
+/-- The flux constant $`k` of the linear problem $`-(a u' + F)' = f` on $`(x_0, x_1)` with endpoint
+values {lean}`g₀` and {lean}`g₁`, written in terms of $`G = \int_{x_0}^x f + F`: the flux
+$`a u' + F` is $`k - \int_{x_0}^x f`, and $`k` is fixed by $`\int (k - G) / a = g_1 - g_0`. -/
 def intervalDirichletFluxConst (x₀ x₁ g₀ g₁ : ℝ) (G a : ℝ → ℝ) : ℝ :=
   (g₁ - g₀ + ∫ t in Ioo x₀ x₁, (a t)⁻¹ * G t) / ∫ t in Ioo x₀ x₁, (a t)⁻¹
 
-/-- The defining formula of `intervalDirichletFluxConst`. -/
+/-- The defining formula of {name}`intervalDirichletFluxConst`. -/
 theorem intervalDirichletFluxConst_def (x₀ x₁ g₀ g₁ : ℝ) (G a : ℝ → ℝ) :
     intervalDirichletFluxConst x₀ x₁ g₀ g₁ G a =
       (g₁ - g₀ + ∫ t in Ioo x₀ x₁, (a t)⁻¹ * G t) / ∫ t in Ioo x₀ x₁, (a t)⁻¹ :=
   (rfl)
 
-/-- The derivative `(k - G) / a` of the solution of the linear problem `-(a u' + F)' = f` on
-`(x₀, x₁)` with endpoint values `g₀` and `g₁`, where `G = ∫_{x₀}^x f + F` and `k` is
-`intervalDirichletFluxConst x₀ x₁ g₀ g₁ G a`. -/
+/-- The derivative $`(k - G) / a` of the solution of the linear problem $`-(a u' + F)' = f` on
+$`(x_0, x_1)` with endpoint values {lean}`g₀` and {lean}`g₁`, where $`G = \int_{x_0}^x f + F` and
+$`k` is {lean}`intervalDirichletFluxConst x₀ x₁ g₀ g₁ G a`. -/
 def intervalDirichletSlope (x₀ x₁ g₀ g₁ : ℝ) (G a : ℝ → ℝ) (t : ℝ) : ℝ :=
   (a t)⁻¹ * (intervalDirichletFluxConst x₀ x₁ g₀ g₁ G a - G t)
 
-/-- The defining formula of `intervalDirichletSlope`. -/
+/-- The defining formula of {name}`intervalDirichletSlope`. -/
 theorem intervalDirichletSlope_def (x₀ x₁ g₀ g₁ : ℝ) (G a : ℝ → ℝ) (t : ℝ) :
     intervalDirichletSlope x₀ x₁ g₀ g₁ G a t =
       (a t)⁻¹ * (intervalDirichletFluxConst x₀ x₁ g₀ g₁ G a - G t) :=
   (rfl)
 
-/-- For `λ ≤ a ≤ M` the flux constant is bounded by `M / (x₁ - x₀) (|g₁ - g₀| + λ⁻¹ ‖G‖₁)`. -/
+/-- For $`\lambda \le a \le M` the flux constant is bounded by
+$`M / (x_1 - x_0) (|g_1 - g_0| + \lambda^{-1} \|G\|_1)`. -/
 theorem abs_intervalDirichletFluxConst_le (hx : x₀ < x₁) (hlam : 0 < lam) (g₀ g₁ : ℝ)
     (ha : AEStronglyMeasurable a (volume.restrict (Ioo x₀ x₁)))
     (haM : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), lam ≤ a t ∧ a t ≤ M)
@@ -115,7 +125,8 @@ theorem abs_intervalDirichletFluxConst_le (hx : x₀ < x₁) (hlam : 0 < lam) (g
       M / (x₁ - x₀) * (|g₁ - g₀| + lam⁻¹ * ∫ t in Ioo x₀ x₁, |G t|) :=
   abs_add_setIntegral_inv_mul_div_le hx hlam ha haM hG (g₁ - g₀)
 
-/-- For `λ ≤ a`, a bound `|k| ≤ K` on the flux constant gives `|(k - G) / a| ≤ λ⁻¹ (K + |G|)`. -/
+/-- For $`\lambda \le a`, a bound $`|k| \le K` on the flux constant gives
+$`|(k - G) / a| \le \lambda^{-1} (K + |G|)`. -/
 theorem ae_abs_intervalDirichletSlope_le (hlam : 0 < lam) {g₀ g₁ K : ℝ}
     (hla : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), lam ≤ a t)
     (hK : |intervalDirichletFluxConst x₀ x₁ g₀ g₁ G a| ≤ K) :
@@ -126,14 +137,14 @@ theorem ae_abs_intervalDirichletSlope_le (hlam : 0 < lam) {g₀ g₁ K : ℝ}
   exact mul_le_mul ht ((abs_sub _ _).trans (by gcongr)) (abs_nonneg _)
     (inv_nonneg.2 hlam.le)
 
-/-- The derivative `(k - G) / a` is almost everywhere strongly measurable. -/
+/-- The derivative $`(k - G) / a` is almost everywhere strongly measurable. -/
 theorem aestronglyMeasurable_intervalDirichletSlope {g₀ g₁ : ℝ}
     (ha : AEStronglyMeasurable a (volume.restrict (Ioo x₀ x₁)))
     (hG : AEStronglyMeasurable G (volume.restrict (Ioo x₀ x₁))) :
     AEStronglyMeasurable (intervalDirichletSlope x₀ x₁ g₀ g₁ G a) (volume.restrict (Ioo x₀ x₁)) :=
   ha.aemeasurable.inv.aestronglyMeasurable.mul (aestronglyMeasurable_const.sub hG)
 
-/-- For `λ ≤ a`, the derivative `(k - G) / a` is integrable on `(x₀, x₁)`. -/
+/-- For $`\lambda \le a`, the derivative $`(k - G) / a` is integrable on $`(x_0, x_1)`. -/
 theorem integrableOn_intervalDirichletSlope (hlam : 0 < lam) (g₀ g₁ : ℝ)
     (ha : AEStronglyMeasurable a (volume.restrict (Ioo x₀ x₁)))
     (hla : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), lam ≤ a t)
@@ -144,10 +155,11 @@ theorem integrableOn_intervalDirichletSlope (hlam : 0 < lam) (g₀ g₁ : ℝ)
     ((ae_abs_intervalDirichletSlope_le hlam hla le_rfl).mono fun _ h => by
       rwa [Real.norm_eq_abs])
 
-/-- The explicit solution `y ↦ g₀ + ∫_{x₀}^y (k - G) / a` of the linear problem
-`-(a u' + F)' = f` on `(x₀, x₁)` with endpoint values `g₀` and `g₁`, as a continuous function on
-`[x₀, x₁]`. Here `hs` is the integrability of its derivative `intervalDirichletSlope`, which
-holds whenever `λ ≤ a` (`integrableOn_intervalDirichletSlope`). -/
+/-- The explicit solution $`y \mapsto g_0 + \int_{x_0}^y (k - G) / a` of the linear problem
+$`-(a u' + F)' = f` on $`(x_0, x_1)` with endpoint values {lean}`g₀` and {lean}`g₁`, as a continuous
+function on $`[x_0, x_1]`. Here {lean}`hs` is the integrability of its derivative
+{name}`intervalDirichletSlope`, which holds whenever $`\lambda \le a`
+({name}`integrableOn_intervalDirichletSlope`). -/
 def intervalDirichletSolution (hx : x₀ ≤ x₁) (g₀ g₁ : ℝ)
     (hs : IntegrableOn (intervalDirichletSlope x₀ x₁ g₀ g₁ G a) (Ioo x₀ x₁)) :
     C(Icc x₀ x₁, ℝ) :=
@@ -155,7 +167,7 @@ def intervalDirichletSolution (hx : x₀ ≤ x₁) (g₀ g₁ : ℝ)
     (continuousOn_const.add (intervalIntegral.continuousOn_primitive_interval_of_integrableOn_Ioo
       hs (left_mem_Icc.2 hx))).domRestrict⟩
 
-/-- The values of `intervalDirichletSolution`. -/
+/-- The values of {name}`intervalDirichletSolution`. -/
 @[simp]
 theorem intervalDirichletSolution_apply (hx : x₀ ≤ x₁) (g₀ g₁ : ℝ)
     (hs : IntegrableOn (intervalDirichletSlope x₀ x₁ g₀ g₁ G a) (Ioo x₀ x₁)) (y : Icc x₀ x₁) :
@@ -163,7 +175,7 @@ theorem intervalDirichletSolution_apply (hx : x₀ ≤ x₁) (g₀ g₁ : ℝ)
       g₀ + ∫ t in x₀..(y : ℝ), intervalDirichletSlope x₀ x₁ g₀ g₁ G a t :=
   (rfl)
 
-/-- The solution of the linear problem has the prescribed increment `g₁ - g₀`. -/
+/-- The solution of the linear problem has the prescribed increment $`g_1 - g_0`. -/
 theorem integral_intervalDirichletSlope (hx : x₀ < x₁) (hlam : 0 < lam) (g₀ g₁ : ℝ)
     (ha : AEStronglyMeasurable a (volume.restrict (Ioo x₀ x₁)))
     (hla : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), lam ≤ a t)
@@ -180,13 +192,13 @@ theorem integral_intervalDirichletSlope (hx : x₀ < x₁) (hlam : 0 < lam) (g�
     mul_div_cancel₀ _ hc0]
   ring
 
-/-- The explicit solution takes the value `g₀` at `x₀`. -/
+/-- The explicit solution takes the value {lean}`g₀` at {lean}`x₀`. -/
 theorem intervalDirichletSolution_left (hx : x₀ ≤ x₁) (g₀ g₁ : ℝ)
     (hs : IntegrableOn (intervalDirichletSlope x₀ x₁ g₀ g₁ G a) (Ioo x₀ x₁)) :
     intervalDirichletSolution hx g₀ g₁ hs ⟨x₀, left_mem_Icc.2 hx⟩ = g₀ := by
   simp
 
-/-- For `λ ≤ a`, the explicit solution takes the value `g₁` at `x₁`. -/
+/-- For $`\lambda \le a`, the explicit solution takes the value {lean}`g₁` at {lean}`x₁`. -/
 theorem intervalDirichletSolution_right (hx : x₀ < x₁) (hlam : 0 < lam) (g₀ g₁ : ℝ)
     (ha : AEStronglyMeasurable a (volume.restrict (Ioo x₀ x₁)))
     (hla : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), lam ≤ a t)
@@ -197,8 +209,8 @@ theorem intervalDirichletSolution_right (hx : x₀ < x₁) (hlam : 0 < lam) (g�
     integral_Ioc_eq_integral_Ioo, integral_intervalDirichletSlope hx hlam g₀ g₁ ha hla hG,
     add_sub_cancel]
 
-/-- Two explicit solutions are at uniform distance at most `|g₀ - g₀'|` plus the `L¹` distance of
-their derivatives, whatever their data and coefficients. -/
+/-- Two explicit solutions are at uniform distance at most $`|g_0 - g_0'|` plus the $`L^1` distance
+of their derivatives, whatever their data and coefficients. -/
 theorem dist_intervalDirichletSolution_le (hx : x₀ ≤ x₁) {g₀ g₁ g₀' g₁' : ℝ} {G' a' : ℝ → ℝ}
     (hs : IntegrableOn (intervalDirichletSlope x₀ x₁ g₀ g₁ G a) (Ioo x₀ x₁))
     (hs' : IntegrableOn (intervalDirichletSlope x₀ x₁ g₀' g₁' G' a') (Ioo x₀ x₁)) :
@@ -217,8 +229,9 @@ theorem dist_intervalDirichletSolution_le (hx : x₀ ≤ x₁) {g₀ g₁ g₀' 
   simpa only [Real.norm_eq_abs, Pi.sub_apply] using
     intervalIntegral.norm_integral_le_setIntegral_norm (hs.sub hs') (left_mem_Icc.2 hx) y.property
 
-/-- **Continuous dependence on the coefficient.** If `aₙ → a` almost everywhere with a uniform
-lower bound `λ ≤ aₙ`, the derivatives of the solutions of the linear problems converge in `L¹`. -/
+/-- *Continuous dependence on the coefficient.* If $`a_n \to a` almost everywhere with a uniform
+lower bound $`\lambda \le a_n`, the derivatives of the solutions of the linear problems converge in
+$`L^1`. -/
 theorem tendsto_integral_abs_intervalDirichletSlope_sub (hx : x₀ < x₁) (hlam : 0 < lam)
     (g₀ g₁ : ℝ) {an : ℕ → ℝ → ℝ}
     (han : ∀ n, AEStronglyMeasurable (an n) (volume.restrict (Ioo x₀ x₁)))
@@ -277,9 +290,9 @@ theorem tendsto_integral_abs_intervalDirichletSlope_sub (hx : x₀ < x₁) (hlam
         (𝓝 (intervalDirichletSlope x₀ x₁ g₀ g₁ G a t)) := ht.mul (hk.sub_const _)
     simpa using (h.sub_const (intervalDirichletSlope x₀ x₁ g₀ g₁ G a t)).abs
 
-/-- **Uniform convergence in the coefficient.** If `aₙ → a` almost everywhere with a uniform lower
-bound `λ ≤ aₙ`, the explicit solutions with coefficients `aₙ` converge to the explicit solution with
-coefficient `a` uniformly on `[x₀, x₁]`. -/
+/-- *Uniform convergence in the coefficient.* If $`a_n \to a` almost everywhere with a uniform lower
+bound $`\lambda \le a_n`, the explicit solutions with coefficients $`a_n` converge to the explicit
+solution with coefficient {lean}`a` uniformly on $`[x_0, x_1]`. -/
 theorem tendsto_intervalDirichletSolution (hx : x₀ < x₁) (hlam : 0 < lam) (g₀ g₁ : ℝ)
     {an : ℕ → ℝ → ℝ} (han : ∀ n, AEStronglyMeasurable (an n) (volume.restrict (Ioo x₀ x₁)))
     (hanl : ∀ n, ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), lam ≤ an n t)
@@ -296,10 +309,10 @@ theorem tendsto_intervalDirichletSolution (hx : x₀ < x₁) (hlam : 0 < lam) (g
   refine (dist_intervalDirichletSolution_le hx.le (hsn n) hs).trans_eq ?_
   rw [sub_self, abs_zero, zero_add]
 
-/-- **Continuity of the frozen-solution map.** Let `a v`, for `v` in a sequential space `X`, be
-coefficients with a uniform lower bound `λ ≤ a v`, such that `a vₙ → a v` almost everywhere whenever
-`vₙ → v`. Then the solution of the linear problem with coefficient `a v` depends continuously on
-`v` in `C([x₀, x₁])`, by dominated convergence. -/
+/-- *Continuity of the frozen-solution map.* Let $`a(v)`, for $`v` in a sequential space {lean}`X`,
+be coefficients with a uniform lower bound $`\lambda \le a(v)`, such that $`a v_n \to a v` almost
+everywhere whenever $`v_n \to v`. Then the solution of the linear problem with coefficient $`a(v)`
+depends continuously on $`v` in $`C([x_0, x_1])`, by dominated convergence. -/
 theorem continuous_intervalDirichletSolution {X : Type*} [TopologicalSpace X] [SequentialSpace X]
     (hx : x₀ < x₁) (hlam : 0 < lam) {g₀ g₁ : ℝ} {a : X → ℝ → ℝ}
     (ha : ∀ v, AEStronglyMeasurable (a v) (volume.restrict (Ioo x₀ x₁)))
@@ -312,10 +325,11 @@ theorem continuous_intervalDirichletSolution {X : Type*} [TopologicalSpace X] [S
   continuous_iff_seqContinuous.2 fun vn v hv => tendsto_intervalDirichletSolution hx hlam g₀ g₁
     (fun n => ha (vn n)) (fun n => hla (vn n)) (ha v) (hla v) hG (hlim vn v hv) (hs <| vn ·) (hs v)
 
-/-- **Lipschitz dependence on the data.** For a fixed coefficient with `λ ≤ a ≤ M`, `λ > 0`, the
-derivatives of the explicit solutions with data `(g₀, g₁, G)` and `(g₀', g₁', G')` are at `L¹`
-distance at most `λ⁻¹ (M (|(g₁ - g₀) - (g₁' - g₀')| + λ⁻¹ ‖G - G'‖₁) + ‖G - G'‖₁)`, the norms
-being over `(x₀, x₁)`. -/
+/-- *Lipschitz dependence on the data.* For a fixed coefficient with $`\lambda \le a \le M`,
+$`\lambda > 0`, the derivatives of the explicit solutions with data $`(g_0, g_1, G)` and
+$`(g_0', g_1', G')` are at $`L^1` distance at most
+$`\lambda^{-1} (M (|(g_1 - g_0) - (g_1' - g_0')| + \lambda^{-1} \|G - G'\|_1) + \|G - G'\|_1)`, the
+norms being over $`(x_0, x_1)`. -/
 theorem integral_abs_intervalDirichletSlope_sub_le (hx : x₀ < x₁) (hlam : 0 < lam)
     (ha : AEStronglyMeasurable a (volume.restrict (Ioo x₀ x₁)))
     (haM : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), lam ≤ a t ∧ a t ≤ M) {G' : ℝ → ℝ}
@@ -358,10 +372,10 @@ theorem integral_abs_intervalDirichletSlope_sub_le (hx : x₀ < x₁) (hlam : 0 
         simp only [K, sub_zero]
         field_simp [(sub_pos.2 hx).ne']
 
-/-- **Compactness of the frozen-solution map.** Let `a i`, for `i ∈ ι`, be coefficients with
-uniform bounds `λ ≤ a i ≤ M`. The solutions of the linear problems with coefficients `a i` form a
-relatively compact subset of `C([x₀, x₁])`: their derivatives are all dominated by one integrable
-function, so they are uniformly bounded and equicontinuous. -/
+/-- *Compactness of the frozen-solution map.* Let $`a(i)`, for $`i \in \iota`, be coefficients with
+uniform bounds $`\lambda \le a(i) \le M`. The solutions of the linear problems with coefficients
+$`a(i)` form a relatively compact subset of $`C([x_0, x_1])`: their derivatives are all dominated by
+one integrable function, so they are uniformly bounded and equicontinuous. -/
 theorem isCompact_closure_range_intervalDirichletSolution {ι : Type*} (hx : x₀ < x₁)
     (hlam : 0 < lam) {g₀ g₁ : ℝ} {a : ι → ℝ → ℝ}
     (ha : ∀ i, AEStronglyMeasurable (a i) (volume.restrict (Ioo x₀ x₁)))
@@ -380,15 +394,15 @@ theorem isCompact_closure_range_intervalDirichletSolution {ι : Type*} (hx : x�
 
 variable {p : ℝ≥0∞} {f F : ℝ → ℝ}
 
-/-- The function `G = ∫_{x₀}^x f + F` of the data of the linear problem is integrable on
-`(x₀, x₁)`. -/
+/-- The function $`G = \int_{x_0}^x f + F` of the data of the linear problem is integrable on
+$`(x_0, x_1)`. -/
 theorem integrableOn_intervalIntegral_add (hx : x₀ < x₁) (hf : IntegrableOn f (Ioo x₀ x₁))
     (hF : IntegrableOn F (Ioo x₀ x₁)) :
     IntegrableOn (fun t => (∫ s in x₀..t, f s) + F t) (Ioo x₀ x₁) :=
   (intervalIntegral.integrableOn_primitive_of_integrableOn_Ioo hf (left_mem_Icc.2 hx.le)).add hF
 
-/-- The `L¹` distance of `G = ∫_{x₀}^x f + F` and `G' = ∫_{x₀}^x f' + F'` on `(x₀, x₁)` is at most
-`(x₁ - x₀) ‖f - f'‖₁ + ‖F - F'‖₁`. -/
+/-- The $`L^1` distance of $`G = \int_{x_0}^x f + F` and $`G' = \int_{x_0}^x f' + F'` on
+$`(x_0, x_1)` is at most $`(x_1 - x_0) \|f - f'\|_1 + \|F - F'\|_1`. -/
 private theorem integral_abs_intervalIntegral_add_sub_le (hx : x₀ < x₁) {f' F' : ℝ → ℝ}
     (hf : IntegrableOn f (Ioo x₀ x₁)) (hf' : IntegrableOn f' (Ioo x₀ x₁))
     (hF : IntegrableOn F (Ioo x₀ x₁)) (hF' : IntegrableOn F' (Ioo x₀ x₁)) :
@@ -413,8 +427,8 @@ private theorem integral_abs_intervalIntegral_add_sub_le (hx : x₀ < x₁) {f' 
         simpa only [Real.norm_eq_abs] using
           intervalIntegral.integral_norm_primitive_le hff' (left_mem_Icc.2 hx.le)
 
-/-- The derivative `(k - G) / a` lies in `Lᵖ` when `G ∈ Lᵖ`, since
-`|(k - G) / a| ≤ λ⁻¹ (|k| + |G|)`. -/
+/-- The derivative $`(k - G) / a` lies in $`L^p` when $`G \in L^p`, since
+$`|(k - G) / a| \le \lambda^{-1} (|k| + |G|)`. -/
 theorem memLp_intervalDirichletSlope (hlam : 0 < lam) (g₀ g₁ : ℝ)
     (ha : AEStronglyMeasurable a (volume.restrict (Ioo x₀ x₁)))
     (hla : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), lam ≤ a t)
@@ -432,8 +446,8 @@ theorem memLp_intervalDirichletSlope (hlam : 0 < lam) (g₀ g₁ : ℝ)
 
 variable [Fact (1 ≤ p)]
 
-/-- The explicit solution of the linear problem: `u = g₀ + ∫_{x₀}^x (k - G) / a` lies in
-`W^{1,p}(x₀, x₁)`, has endpoint trace `(g₀, g₁)` and solves `-(a u' + F)' = f` weakly. -/
+/-- The explicit solution of the linear problem: $`u = g_0 + \int_{x_0}^x (k - G) / a` lies in
+$`W^{1,p}(x_0, x_1)`, has endpoint trace $`(g_0, g_1)` and solves $`-(a u' + F)' = f` weakly. -/
 theorem exists_w1p_intervalRepresentativeL_eq (hx : x₀ < x₁) (hlam : 0 < lam)
     (ha : AEStronglyMeasurable a (volume.restrict (Ioo x₀ x₁)))
     (hla : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), lam ≤ a t)
@@ -467,11 +481,13 @@ theorem exists_w1p_intervalRepresentativeL_eq (hx : x₀ < x₁) (hlam : 0 < lam
     rw [ht, intervalDirichletSlope, mul_inv_cancel_left₀ (hlam.trans_le hat).ne']
     ring
 
-/-- **Uniqueness for the linear problem.** Let `λ ≤ a ≤ M` almost everywhere on `(x₀, x₁)`, with
-`λ > 0` and `a` almost everywhere strongly measurable, and let `f` and `F` be integrable there.
-Every `u ∈ W^{1,p}(x₀, x₁)` solving `-(a u' + F)' = f` in the sense of distributions is the explicit
-solution with its own endpoint values `(g₀, g₁)`: its continuous representative is
-`ū y = g₀ + ∫_{x₀}^y (k - G) / a`, with `G = ∫_{x₀}^x f + F` and `k` the flux constant. -/
+/-- *Uniqueness for the linear problem.* Let $`\lambda \le a \le M` almost everywhere on
+$`(x_0, x_1)`, with $`\lambda > 0` and {lean}`a` almost everywhere strongly measurable, and let
+{lean}`f` and {lean}`F` be integrable there. Every $`u \in W^{1,p}(x_0, x_1)` solving
+$`-(a u' + F)' = f` in the sense of distributions is the explicit solution with its own endpoint
+values $`(g_0, g_1)`: its continuous representative is
+$`\bar u(y) = g_0 + \int_{x_0}^y (k - G) / a`, with $`G = \int_{x_0}^x f + F` and $`k` the flux
+constant. -/
 theorem intervalRepresentativeL_eq_add_intervalIntegral_intervalDirichletSlope (hx : x₀ < x₁)
     (hlam : 0 < lam) (ha : AEStronglyMeasurable a (volume.restrict (Ioo x₀ x₁)))
     (haM : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), lam ≤ a t ∧ a t ≤ M)
@@ -515,11 +531,11 @@ theorem intervalRepresentativeL_eq_add_intervalIntegral_intervalDirichletSlope (
     rw [W1p.intervalTraceL_apply]
   linarith
 
-/-- **Stability of the linear problem under perturbation of the data.** Let `λ ≤ aₙ ≤ M`, with
-`λ > 0`, and let `uₙ ∈ W^{1,p}(x₀, x₁)` solve `-(aₙ uₙ' + Fₙ)' = fₙ` with endpoint values `gₙ`. If
-`fₙ → f` and `Fₙ → F` in `L¹(x₀, x₁)` and `gₙ → g`, then the continuous representative `ūₙ` is
-uniformly asymptotic to the explicit solution with the same coefficient `aₙ` and the limit data
-`(f, F, g)`. -/
+/-- *Stability of the linear problem under perturbation of the data.* Let $`\lambda \le a_n \le M`,
+with $`\lambda > 0`, and let $`u_n \in W^{1,p}(x_0, x_1)` solve $`-(a_n u_n' + F_n)' = f_n` with
+endpoint values $`g_n`. If $`f_n \to f` and $`F_n \to F` in $`L^1(x_0, x_1)` and $`g_n \to g`, then
+the continuous representative {forward_lean}`ūₙ` is uniformly asymptotic to the explicit solution
+with the same coefficient $`a_n` and the limit data $`(f, F, g)`. -/
 theorem tendsto_dist_intervalRepresentativeL_intervalDirichletSolution (hx : x₀ < x₁)
     (hlam : 0 < lam) {an fn Fn : ℕ → ℝ → ℝ} {gn : ℕ → ℝ × ℝ} {g : ℝ × ℝ}
     (han : ∀ n, AEStronglyMeasurable (an n) (volume.restrict (Ioo x₀ x₁)))
@@ -570,11 +586,11 @@ theorem tendsto_dist_intervalRepresentativeL_intervalDirichletSolution (hx : x�
     (integral_abs_intervalDirichletSlope_sub_le hx hlam (han n) (hanM n) (hGn n)
       (integrableOn_intervalIntegral_add hx hf hF) _ _ _ _))
 
-/-- **The linear Dirichlet problem on an interval.** Let `λ ≤ a` almost everywhere on `(x₀, x₁)`,
-with `λ > 0` and `a` almost everywhere strongly measurable, and let `f ∈ L¹(x₀, x₁)` and
-`F ∈ Lᵖ(x₀, x₁)`. For all `g₀, g₁` there is `u ∈ W^{1,p}(x₀, x₁)` with endpoint values `g₀, g₁`
-solving `-(a u' + F)' = f` in the sense of distributions on `(x₀, x₁)`. No upper bound on `a` is
-needed. -/
+/-- *The linear Dirichlet problem on an interval.* Let $`\lambda \le a` almost everywhere on
+$`(x_0, x_1)`, with $`\lambda > 0` and {lean}`a` almost everywhere strongly measurable, and let
+$`f \in L^1(x_0, x_1)` and $`F \in L^p(x_0, x_1)`. For all $`g_0, g_1` there is
+$`u \in W^{1,p}(x_0, x_1)` with endpoint values $`g_0, g_1` solving $`-(a u' + F)' = f` in the sense
+of distributions on $`(x_0, x_1)`. No upper bound on {lean}`a` is needed. -/
 theorem exists_intervalTraceL_eq_and_forall_integral_mul_gradient_eq (hx : x₀ < x₁)
     (hlam : 0 < lam) (ha : AEStronglyMeasurable a (volume.restrict (Ioo x₀ x₁)))
     (hla : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), lam ≤ a t)
@@ -588,13 +604,13 @@ theorem exists_intervalTraceL_eq_and_forall_integral_mul_gradient_eq (hx : x₀ 
   exact ⟨u, hu⟩
 
 
-/-- **Decay of the explicit solution towards equal boundary values.** Let `λ ≤ a ≤ M` almost
-everywhere on `(x₀, x₁)`, with `λ > 0`, let `f` and `F` be integrable there, and let
-`G t = ∫_{x₀}^t f + F t` lie in `[m, m + N]` for almost every `t ∈ (x₀, x₁)`. Then the explicit
-solution of `-(a u' + F)' = f` with the value `g` at both endpoints satisfies
-`|u y - g| ≤ min (y - x₀) (x₁ - y) * N / λ`. In particular the frozen-coefficient solution map
-sends every coefficient between `λ` and `M` into the closed ball of radius `(x₁ - x₀) N / (2 λ)`
-about the constant `g`. -/
+/-- *Decay of the explicit solution towards equal boundary values.* Let $`\lambda \le a \le M`
+almost everywhere on $`(x_0, x_1)`, with $`\lambda > 0`, let {lean}`f` and {lean}`F` be integrable
+there, and let $`G t = \int_{x_0}^t f + F t` lie in $`[m, m + N]` for almost every
+$`t \in (x_0, x_1)`. Then the explicit solution of $`-(a u' + F)' = f` with the value {lean}`g` at
+both endpoints satisfies $`|u(y) - g| \le \min(y - x_0, x_1 - y) \cdot N / \lambda`. In particular
+the frozen-coefficient solution map sends every coefficient between $`\lambda` and {lean}`M` into
+the closed ball of radius $`(x_1 - x_0) N / (2 \lambda)` about the constant {lean}`g`. -/
 theorem abs_intervalDirichletSolution_sub_le_min_mul_div (hx : x₀ < x₁) (hlam : 0 < lam)
     (ha : AEStronglyMeasurable a (volume.restrict (Ioo x₀ x₁)))
     (haM : ∀ᵐ t ∂volume.restrict (Ioo x₀ x₁), lam ≤ a t ∧ a t ≤ M)

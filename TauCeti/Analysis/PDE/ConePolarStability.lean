@@ -9,14 +9,16 @@ public import TauCeti.Analysis.Calculus.Hardy.Radial.Sharp
 public import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.Analysis.Calculus.Deriv.Mul
 
+set_option doc.verso true
+
 /-!
 # Stability of polar quadratic forms
 
 Ray-wise Hardy and the link Rayleigh bound add to give a lower bound for the
 polar energy. Product profiles made from a link minimizer and radial cutoffs
 show that the sum of the two constants is sharp. For a cone of dimension
-`m + 3`, the radial weights are `r ^ (m + 2)` in the radial energy and
-`r ^ m` in the link energy and weighted mass.
+$`m + 3`, the radial weights are $`r^{m + 2}` in the radial energy and
+$`r^m` in the link energy and weighted mass.
 -/
 
 public noncomputable section
@@ -91,8 +93,8 @@ theorem conePolarEnergy_lower_bound (ν : Measure Γ) [SFinite ν] (q : (Γ → 
   simp_rw [integral_const_mul]
   exact add_le_add h_radial_bound' h_link_bound
 
-/-- A radial cutoff times a link mode with positive mass and Rayleigh value `c_link`
-has a polar Rayleigh quotient arbitrarily close to the sum of `c_link` and the
+/-- A radial cutoff times a link mode with positive mass and Rayleigh value {lean}`c_link`
+has a polar Rayleigh quotient arbitrarily close to the sum of {lean}`c_link` and the
 Hardy constant. The cutoff vanishes on a neighborhood of the cone vertex. -/
 theorem exists_conePolarEnergy_lt (ν : Measure Γ) (q : (Γ → ℝ) → ℝ)
     (m : ℕ) (ψ : Γ → ℝ) {c_link c : ℝ}
@@ -166,7 +168,7 @@ theorem conePolarEnergy_pos_bound_iff (ν : Measure Γ) (q : (Γ → ℝ) → �
 
 /-- A positive mass bound for a polar energy gives strict stability relative
 to both Dirichlet energy and weighted mass when the potential energy is at
-most `b` times the mass. The reverse implication uses nonnegativity of the
+most {lean}`b` times the mass. The reverse implication uses nonnegativity of the
 Dirichlet energy. -/
 theorem conePolarEnergy_strict_stability_iff (ν : Measure Γ) (q : (Γ → ℝ) → ℝ)
     (m : ℕ) (tests : Set (ℝ → Γ → ℝ))

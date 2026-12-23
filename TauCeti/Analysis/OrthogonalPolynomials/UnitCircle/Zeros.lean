@@ -8,29 +8,33 @@ module
 public import TauCeti.Analysis.OrthogonalPolynomials.UnitCircle.Basic
 -- Proof-only: multiplication by `z` preserves the inner product of `L²(μ)`.
 import TauCeti.Analysis.OrthogonalPolynomials.UnitCircle.Recursion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zeros of the orthogonal polynomials on the unit circle
 
-For a nontrivial measure `μ` on the unit circle, every zero of the monic orthogonal polynomial
-`Φₙ = monicOP μ n` lies in the open unit disc. If `Φₙ(z₀) = 0`, write `Φₙ = (z - z₀) P` with
-`deg P = n - 1`. Then `Φₙ ⊥ P`, so `‖z P‖² = ‖Φₙ + z₀ P‖² = ‖Φₙ‖² + |z₀|² ‖P‖²` in `L²(μ)`, and
-`‖z P‖ = ‖P‖` on the circle gives `(1 - |z₀|²) ‖P‖² = ‖Φₙ‖² > 0`. For a measure of infinite mass
-`Φₙ = zⁿ`, whose only zero is `0`.
+For a nontrivial measure $`\mu` on the unit circle, every zero of the monic orthogonal polynomial
+$`\Phi_n = \operatorname{monicOP}(\mu, n)` lies in the open unit disc. If $`\Phi_n(z_0) = 0`, write
+$`\Phi_n = (z - z_0) P` with $`\deg P = n - 1`. Then $`\Phi_n \bot P`, so
+$`\|z P\|^2 = \|\Phi_n + z_0 P\|^2 = \|\Phi_n\|^2 + |z_0|^2 \|P\|^2` in $`L^2(\mu)`, and
+$`\|z P\| = \|P\|` on the circle gives $`(1 - |z_0|^2) \|P\|^2 = \|\Phi_n\|^2 > 0`. For a measure of
+infinite mass $`\Phi_n = z^n`, whose only zero is $`0`.
 
 ## Main statements
 
-* `MeasureTheory.Measure.norm_lt_one_of_isRoot_monicOP`: for a nontrivial measure `μ` on the
-  circle, every zero of `monicOP μ n` lies in the open unit disc.
+* {forward}`MeasureTheory.Measure.norm_lt_one_of_isRoot_monicOP`: for a nontrivial measure $`\mu` on
+  the circle, every zero of $`\operatorname{monicOP}(\mu, n)` lies in the open unit disc.
 
 ## References
 
-* B. Simon, *OPUC on one foot*, Bull. Amer. Math. Soc. 42 (2005), Theorem 4.1, §4 of the
+* B. Simon, _OPUC on one foot_, Bull. Amer. Math. Soc. 42 (2005), Theorem 4.1, §4 of the
   preprint arXiv:math/0502485v1.
-* L. Golinskii, *Orthogonal polynomials on the unit circle*, Chapter 9 of M. E. H. Ismail (ed.),
-  with assistance by W. Van Assche, *Encyclopedia of Special Functions: The Askey-Bateman Project*,
+* L. Golinskii, _Orthogonal polynomials on the unit circle_, Chapter 9 of M. E. H. Ismail (ed.),
+  with assistance by W. Van Assche, _Encyclopedia of Special Functions: The Askey-Bateman Project_,
   Vol. 1, Cambridge University Press, 2020, pp. 199-241; p. 200.
-* S. Khrushchev, *Orthogonal Polynomials and Continued Fractions*, Cambridge University Press,
+* S. Khrushchev, _Orthogonal Polynomials and Continued Fractions_, Cambridge University Press,
   2008, Lemma 8.30, p. 342.
 -/
 
@@ -40,9 +44,9 @@ open MeasureTheory Polynomial ComplexConjugate
 
 namespace TauCeti
 
-/-- **Zeros in the disc** (Simon, Theorem 4.1; Golinskii, p. 200): for a nontrivial measure `μ`
-on the unit circle, every zero of the monic orthogonal polynomial `monicOP μ n` lies in the open
-unit disc. -/
+/-- *Zeros in the disc* (Simon, Theorem 4.1; Golinskii, p. 200): for a nontrivial measure {lean}`μ`
+on the unit circle, every zero of the monic orthogonal polynomial {lean}`monicOP μ n` lies in the
+open unit disc. -/
 theorem _root_.MeasureTheory.Measure.norm_lt_one_of_isRoot_monicOP (μ : Measure Circle)
     (hμ : IsNontrivial μ) {n : ℕ} {z : ℂ} (hz : (monicOP μ n).IsRoot z) : ‖z‖ < 1 := by
   by_cases hfin : IsFiniteMeasure μ

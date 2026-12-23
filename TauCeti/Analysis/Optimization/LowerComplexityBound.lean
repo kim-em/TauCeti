@@ -8,48 +8,50 @@ module
 public import TauCeti.Analysis.Optimization.ChainQuadratic
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Analysis.Calculus.Gradient.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lower complexity bound for smooth convex minimization
 
-A first-order *span method* (`TauCeti.IsSpanFirstOrder`) moves only within the span of the
+A first-order _span method_ ({name}`TauCeti.IsSpanFirstOrder`) moves only within the span of the
 gradients it has seen. Nesterov's Theorem 2.1.7 says that no such method can beat the rate
-`L R² / k²` on smooth convex functions in high enough dimension: for every `k` with
-`2k + 1 ≤ n`, every starting point `x₀` and every distance `R ≥ 0`, there is a smooth convex
-function `f` on `ℝⁿ` with `L`-Lipschitz gradient, minimized at a point `x⋆` at distance `R` from
-`x₀`, such that every span method started at `x₀` has
+$`L R^2 / k^2` on smooth convex functions in high enough dimension: for every $`k` with
+$`2k + 1 \le n`, every starting point $`x_0` and every distance $`R \ge 0`, there is a smooth convex
+function $`f` on $`\mathbb{R}^n` with $`L`-Lipschitz gradient, minimized at a point $`x^\star` at
+distance $`R` from $`x_0`, such that every span method started at $`x_0` has
 
-* `f (x k) - f x⋆ ≥ 3 L R² / (32 (k + 1)²)`, and
-* `‖x k - x⋆‖² ≥ R² / 8`.
+* $`f(x(k)) - f(x^\star) \ge 3 L R^2 / (32 (k + 1)^2)`, and
+* $`\|x(k) - x^\star\|^2 \ge R^2 / 8`.
 
-The witness is the chain quadratic `chainQuadratic n (2k + 1) L`, moved to `x₀` and rescaled:
-`f y = s² φ((y - x₀)/s)` for the `s > 0` that puts its minimizer at distance `R` from `x₀`. The
-rescaling turns a span method for `f` from `x₀` into a span method for `φ` from `0`
-(`TauCeti.IsSpanFirstOrder.smul_sub`), whose `k`-th iterate is then supported in the first `k`
-coordinates (`TauCeti.chainCoord_eq_zero_of_isSpanFirstOrder`). On such vectors the chain
-quadratic of level `2k + 1` exceeds its minimum by at least `L / (16 (k + 1))`
-(`TauCeti.div_le_chainQuadratic_sub_chainQuadratic_chainMinimizer`) and is at squared distance
-at least `1/8` of `‖x⋆‖²` from its minimizer
-(`TauCeti.norm_chainMinimizer_sq_le_eight_mul_norm_sub_sq`). The rescaling multiplies the value
-gaps and the squared distances by the same factor `s²`, and keeps convexity and the Lipschitz
-constant of the gradient
-(`LipschitzWith.gradient_sq_mul_comp_inv_smul_sub`).
+The witness is the chain quadratic $`\operatorname{chainQuadratic}(n, 2k + 1, L)`, moved to $`x_0`
+and rescaled: $`f y = s^2 \varphi((y - x_0)/s)` for the $`s > 0` that puts its minimizer at distance
+$`R` from $`x_0`. The rescaling turns a span method for $`f` from $`x_0` into a span method for
+$`\varphi` from $`0` ({name}`TauCeti.IsSpanFirstOrder.smul_sub`), whose $`k`-th iterate is then
+supported in the first $`k` coordinates ({name}`TauCeti.chainCoord_eq_zero_of_isSpanFirstOrder`). On
+such vectors the chain quadratic of level $`2k + 1` exceeds its minimum by at least
+$`L / (16 (k + 1))` ({name}`TauCeti.div_le_chainQuadratic_sub_chainQuadratic_chainMinimizer`) and is
+at squared distance at least $`1/8` of $`\|x^\star\|^2` from its minimizer
+({name}`TauCeti.norm_chainMinimizer_sq_le_eight_mul_norm_sub_sq`). The rescaling multiplies the
+value gaps and the squared distances by the same factor $`s^2`, and keeps convexity and the
+Lipschitz constant of the gradient ({name}`LipschitzWith.gradient_sq_mul_comp_inv_smul_sub`).
 
-The statement quantifies `∀ k, ∃ f`: the witness depends on `k`, and uses `2k + 1` coordinates.
-The prescribed distance `R` keeps the statement from being met by a function minimized at `x₀`;
-at `R = 0` both bounds are `0` and any function minimized at `x₀` is a witness. The hypothesis
-`k ≥ 1` of the source is not needed.
+The statement quantifies $`\forall k, \exists f`: the witness depends on $`k`, and uses $`2k + 1`
+coordinates. The prescribed distance $`R` keeps the statement from being met by a function minimized
+at $`x_0`; at $`R = 0` both bounds are $`0` and any function minimized at $`x_0` is a witness. The
+hypothesis $`k \ge 1` of the source is not needed.
 
 ## Main results
 
-* `TauCeti.lowerBound_chainQuadratic_of_isSpanFirstOrder`: the bound for span methods started at
-  `0` on the chain quadratic itself.
-* `TauCeti.exists_lowerBound_smoothConvex`: Nesterov's lower bound for span methods on smooth
-  convex functions.
+* {forward}`TauCeti.lowerBound_chainQuadratic_of_isSpanFirstOrder`: the bound for span methods
+  started at $`0` on the chain quadratic itself.
+* {forward}`TauCeti.exists_lowerBound_smoothConvex`: Nesterov's lower bound for span methods on
+  smooth convex functions.
 
 ## References
 
-* Yu. Nesterov, *Lectures on Convex Optimization*, 2nd ed., Springer Optimization and Its
+* Yu. Nesterov, _Lectures on Convex Optimization_, 2nd ed., Springer Optimization and Its
   Applications 137, Springer, 2018, Theorem 2.1.7, p. 71.
 -/
 
@@ -64,10 +66,11 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- **The lower bound at the origin** (Nesterov, Theorem 2.1.7, for `x₀ = 0`). For `2k + 1 ≤ n`
-and `0 ≤ L`, every span method started at `0` on the chain quadratic `φ` of level `2k + 1`, with
-minimizer `x⋆ = chainMinimizer n (2k + 1)`, has `φ (x k) - φ x⋆ ≥ 3 L ‖x⋆‖² / (32 (k + 1)²)` and
-`‖x k - x⋆‖² ≥ ‖x⋆‖² / 8`. -/
+/-- *The lower bound at the origin* (Nesterov, Theorem 2.1.7, for $`x_0 = 0`). For $`2k + 1 \le n`
+and $`0 \le L`, every span method started at $`0` on the chain quadratic $`\varphi` of level
+$`2k + 1`, with minimizer $`x^\star` = {lean}`chainMinimizer n (2 * k + 1)`, has
+$`\varphi(x(k)) - \varphi(x^\star) \ge 3 L \|x^\star\|^2 / (32 (k + 1)^2)` and
+$`\|x(k) - x^\star\|^2 \ge \|x^\star\|^2 / 8`. -/
 theorem lowerBound_chainQuadratic_of_isSpanFirstOrder {k : ℕ} (hkn : 2 * k + 1 ≤ n) {L : ℝ}
     (hL : 0 ≤ L) {x : ℕ → EuclideanSpace ℝ (Fin n)} (hx0 : x 0 = 0)
     (hx : IsSpanFirstOrder (chainQuadratic n (2 * k + 1) L) x) :
@@ -87,10 +90,11 @@ theorem lowerBound_chainQuadratic_of_isSpanFirstOrder {k : ℕ} (hkn : 2 * k + 1
   rw [div_le_div_iff₀ (by positivity) (by positivity)]
   nlinarith [mul_le_mul_of_nonneg_left hnorm (by positivity : (0 : ℝ) ≤ 48 * L * (k + 1))]
 
-/-- **The lower complexity bound for smooth convex functions** (Nesterov, Theorem 2.1.7). For
-`2k + 1 ≤ n`, every `x₀` and every `R ≥ 0` there are a smooth convex `f` on `ℝⁿ` with
-`L`-Lipschitz gradient and a minimizer `x⋆` with `‖x₀ - x⋆‖ = R` such that every span method
-started at `x₀` has `f (x k) - f x⋆ ≥ 3 L R² / (32 (k + 1)²)` and `‖x k - x⋆‖² ≥ R² / 8`. -/
+/-- *The lower complexity bound for smooth convex functions* (Nesterov, Theorem 2.1.7). For
+$`2k + 1 \le n`, every {lean}`x₀` and every $`R \ge 0` there are a smooth convex $`f` on
+$`\mathbb{R}^n` with {lean}`L`-Lipschitz gradient and a minimizer $`x^\star` with
+$`\|x_0 - x^\star\| = R` such that every span method started at {lean}`x₀` has
+$`f(x(k)) - f(x^\star) \ge 3 L R^2 / (32 (k + 1)^2)` and $`\|x(k) - x^\star\|^2 \ge R^2 / 8`. -/
 theorem exists_lowerBound_smoothConvex {k : ℕ} (hkn : 2 * k + 1 ≤ n) (L : ℝ≥0)
     (x₀ : EuclideanSpace ℝ (Fin n)) {R : ℝ} (hR : 0 ≤ R) :
     ∃ f : EuclideanSpace ℝ (Fin n) → ℝ, ContDiff ℝ ∞ f ∧ ConvexOn ℝ univ f ∧

@@ -10,21 +10,24 @@ public import Mathlib.Analysis.ODE.Basic
 public import TauCeti.Analysis.Calculus.ContDiff.DifferentialEquation
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of solutions to first-order ODEs
 
 This file contains the basic regularity theorem that a solution of a first-order equation gains one
-derivative over a right-hand side that is already differentiable on its range. The parameter
-set is arbitrary, so the result also applies at closed interval endpoints. It holds over any
-nontrivially normed field and for finite or infinite order of differentiability.
-A solution of a time-dependent equation `x' = X(t, x)` with a jointly `C^n` right-hand side is
-`C^(n + 1)` (`TauCeti.contDiff_succ_of_hasDerivAt`); in particular it is `C¹` when the right-hand
-side is jointly continuous (`TauCeti.contDiff_one_of_hasDerivAt`).
-The same holds for a linear equation `f' = A_t f` whose coefficient `A` is `C^n` in `t`
-(`TauCeti.contDiff_succ_of_hasDerivAt_clm_apply`).
-For a field that is Lipschitz in time and state, a bound on the speed of a solution gives
-a Lipschitz constant for its velocity (`IsIntegralCurveOn.lipschitzOnWith_velocity`).
+derivative over a right-hand side that is already differentiable on its range. The parameter set is
+arbitrary, so the result also applies at closed interval endpoints. It holds over any nontrivially
+normed field and for finite or infinite order of differentiability. A solution of a time-dependent
+equation $`x' = X(t, x)` with a jointly $`C^n` right-hand side is $`C^{n + 1}`
+({forward}`TauCeti.contDiff_succ_of_hasDerivAt`); in particular it is $`C^1` when the right-hand
+side is jointly continuous ({forward}`TauCeti.contDiff_one_of_hasDerivAt`). The same holds for a
+linear equation $`f' = A_t f` whose coefficient $`A` is $`C^n` in $`t`
+({forward}`TauCeti.contDiff_succ_of_hasDerivAt_clm_apply`). For a field that is Lipschitz in time
+and state, a bound on the speed of a solution gives a Lipschitz constant for its velocity
+({forward}`IsIntegralCurveOn.lipschitzOnWith_velocity`).
 -/
 
 public section
@@ -32,9 +35,9 @@ public section
 open Set
 open scoped ContDiff NNReal
 
-/-- On a convex time set, a solution with speed at most `B` has `(K + L * B)`-Lipschitz
-velocity if the field is `K`-Lipschitz in time and `L`-Lipschitz in state along the solution's
-range. -/
+/-- On a convex time set, a solution with speed at most {lean}`B` has $`(K + L \cdot B)`-Lipschitz
+velocity if the field is {lean}`K`-Lipschitz in time and {lean}`L`-Lipschitz in state along the
+solution's range. -/
 theorem IsIntegralCurveOn.lipschitzOnWith_velocity {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {y : ℝ → E} {f : ℝ → E → E} {s : Set ℝ}
     {K L B : ℝ≥0} (hy : IsIntegralCurveOn y f s) (hs : Convex ℝ s)
@@ -57,8 +60,8 @@ theorem IsIntegralCurveOn.lipschitzOnWith_velocity {E : Type*}
 
 namespace TauCeti
 
-/-- A solution of a first-order equation with a `C^n` right-hand side is `C^(n + 1)`
-within any parameter set. The order `n` may be infinite: a solution of an equation with a
+/-- A solution of a first-order equation with a $`C^n` right-hand side is $`C^{n + 1}`
+within any parameter set. The order {lean}`n` may be infinite: a solution of an equation with a
 smooth right-hand side is smooth. -/
 theorem contDiffOn_succ_of_hasDerivWithinAt_comp {𝕜 F : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : ℕ∞} {f : 𝕜 → F} {v : F → F} {s : Set 𝕜}
@@ -72,9 +75,9 @@ theorem contDiffOn_succ_of_hasDerivWithinAt_comp {𝕜 F : Type*} [NontriviallyN
   · exact fun t ht ↦ ⟨mem_univ t, hfu ht⟩
   · exact fun t ht ↦ (hasDerivWithinAt_iff_hasFDerivWithinAt.mp (hf t ht))
 
-/-- A solution of a time-dependent first-order equation `x' = X(t, x)` with a jointly `C^n`
-right-hand side is `C^(n + 1)`: the curve `t ↦ (t, x t)` solves the autonomous equation of the
-vector field `(t, y) ↦ (1, X(t, y))`. The order `n` may be infinite. -/
+/-- A solution of a time-dependent first-order equation $`x' = X(t, x)` with a jointly $`C^n`
+right-hand side is $`C^{n + 1}`: the curve $`t \mapsto (t, x t)` solves the autonomous equation of
+the vector field $`(t, y) \mapsto (1, X(t, y))`. The order {lean}`n` may be infinite. -/
 theorem contDiff_succ_of_hasDerivAt {𝕜 F : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : ℕ∞} {X : 𝕜 → F → F} {x : 𝕜 → F}
     (hX : ContDiff 𝕜 n (Function.uncurry X)) (hx : ∀ t, HasDerivAt x (X t (x t)) t) :
@@ -85,16 +88,16 @@ theorem contDiff_succ_of_hasDerivAt {𝕜 F : Type*} [NontriviallyNormedField �
     fun t _ ↦ (HasDerivAt.prodMk (hasDerivAt_id t) (hx t)).hasDerivWithinAt
   exact contDiff_snd.comp (contDiffOn_univ.1 h)
 
-/-- A solution of a time-dependent first-order equation `x' = X(t, x)` with a jointly continuous
-right-hand side is `C¹`. -/
+/-- A solution of a time-dependent first-order equation $`x' = X(t, x)` with a jointly continuous
+right-hand side is $`C^1`. -/
 theorem contDiff_one_of_hasDerivAt {𝕜 F : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] {X : 𝕜 → F → F} {x : 𝕜 → F}
     (hX : Continuous (Function.uncurry X)) (hx : ∀ t, HasDerivAt x (X t (x t)) t) :
     ContDiff 𝕜 1 x := by
   simpa using contDiff_succ_of_hasDerivAt (n := 0) (contDiff_zero.2 hX) hx
 
-/-- A solution of a linear equation `f' = A_t f` whose coefficient `A` is `C^n` is `C^(n + 1)`.
-The order `n` may be infinite. -/
+/-- A solution of a linear equation $`f' = A_t f` whose coefficient {lean}`A` is $`C^n` is
+$`C^{n + 1}`. The order {lean}`n` may be infinite. -/
 theorem contDiff_succ_of_hasDerivAt_clm_apply {𝕜 F : Type*} [NontriviallyNormedField 𝕜]
     [NormedAddCommGroup F] [NormedSpace 𝕜 F] {n : ℕ∞} {A : 𝕜 → F →L[𝕜] F} {f : 𝕜 → F}
     (hA : ContDiff 𝕜 n A) (hf : ∀ t, HasDerivAt f (A t (f t)) t) :

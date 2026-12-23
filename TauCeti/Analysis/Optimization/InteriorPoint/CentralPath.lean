@@ -10,53 +10,59 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Order.Filter.Extr
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.Topology.Algebra.Order.Field
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic barrier and the central path
 
-A convex program `minimize f₀ x subject to g i x ≤ 0` over a convex set `S` can be approached
-from the inside of its feasible region. The logarithmic barrier `φ x = -∑ i, log (-g i x)` is
-finite at the strictly feasible points, those `x ∈ S` with `g i x < 0` for every `i`, and a
-*central point* for a parameter `t > 0` is a strictly feasible minimizer of `t f₀ + φ` over the
-strictly feasible points.
+A convex program $`\text{minimize } f_0(x) \text{ subject to } g(i, x) \le 0` over a convex set $`S`
+can be approached from the inside of its feasible region. The logarithmic barrier
+$`\varphi(x) = -\sum_i \log(-g(i, x))` is finite at the strictly feasible points, those $`x \in S`
+with $`g(i, x) < 0` for every $`i`, and a _central point_ for a parameter $`t > 0` is a strictly
+feasible minimizer of $`t f_0 + \varphi` over the strictly feasible points.
 
-This file proves, from convexity alone, that central points are near-optimal. If `f₀` and every
-`g i` are convex on `S`, `m` is the number of constraints and `x` is a central point for `t`, then
-`f₀ x - m / t ≤ f₀ z` for every feasible `z`; more precisely `f₀ x - m / t` is at most the
-Lagrangian `f₀ z + ∑ i, λ i * g i z` at the multipliers `λ i = -1 / (t * g i x)`, for every
-`z ∈ S`. No differentiability and no constraint qualification is assumed: the segment from `x`
-towards `z` starts out strictly feasible by convexity, and comparing the barrier along it with
-`1 - u⁻¹ ≤ log u` gives the bound in the limit at `x`.
+This file proves, from convexity alone, that central points are near-optimal. If $`f_0` and every
+$`g(i)` are convex on $`S`, $`m` is the number of constraints and $`x` is a central point for $`t`,
+then $`f_0 x - m / t \le f_0 z` for every feasible $`z`; more precisely $`f_0 x - m / t` is at most
+the Lagrangian $`f_0(z) + \sum_i \lambda(i) \cdot g(i, z)` at the multipliers
+$`\lambda(i) = -1 / (t \cdot g(i, x))`, for every $`z \in S`. No differentiability and no constraint
+qualification is assumed: the segment from $`x` towards $`z` starts out strictly feasible by
+convexity, and comparing the barrier along it with $`1 - u^{-1} \le \log u` gives the bound in the
+limit at $`x`.
 
-Two consequences follow. The centering gap bounds how far a central point for `t` is from
-minimizing `μ t f₀ + φ`, which measures the work needed to recenter for the parameter `μ t`.
-The bound on outer iterations says after how many parameter increases `t ↦ μ t` the central
-points are `ε`-optimal.
+Two consequences follow. The centering gap bounds how far a central point for $`t` is from
+minimizing $`\mu t f_0 + \varphi`, which measures the work needed to recenter for the parameter
+$`\mu t`. The bound on outer iterations says after how many parameter increases $`t \mapsto \mu t`
+the central points are $`\varepsilon`-optimal.
 
 ## Main definitions
 
-* `TauCeti.logBarrier g`: the logarithmic barrier `x ↦ -∑ i, log (-g i x)` of the constraints
-  `g i ≤ 0`.
-* `TauCeti.strictFeasibleSet S g`: the points `x ∈ S` with `g i x < 0` for every `i`.
+* {forward}`TauCeti.logBarrier` applied to $`g`: the logarithmic barrier
+  $`x \mapsto -\sum_i \log(-g(i, x))` of the constraints $`g i \le 0`.
+* {forward_lean}`TauCeti.strictFeasibleSet S g`: the points $`x \in S` with $`g(i, x) < 0` for every
+  $`i`.
 
 ## Main results
 
-* `TauCeti.centralPath_bound`: at a central point `x` for `t > 0`,
-  `f₀ x - m / t ≤ f₀ z + ∑ i, g i z / (-(t * g i x))` for every `z ∈ S`.
-* `TauCeti.centralPath_sub_le`: at a central point `x` for `t > 0`, `f₀ x - m / t ≤ f₀ z` for
-  every feasible `z`.
-* `TauCeti.centering_gap`: at a central point `x` for `t ≥ 0`, for every `μ > 0` and every
-  strictly feasible `y`, `(μ t f₀ x + φ x) - (μ t f₀ y + φ y) ≤ m (μ - 1 - log μ)`.
-* `TauCeti.centralPath_sub_le_of_log_div_log_le`: if `x` is a central point for `μ ^ k * t₀`
-  with `μ > 1`, and `log (m / (ε t₀)) / log μ ≤ k`, then `f₀ x - f₀ z ≤ ε` for every feasible
-  `z`.
+* {forward}`TauCeti.centralPath_bound`: at a central point $`x` for $`t > 0`,
+  $`f_0(x) - m / t \le f_0(z) + \sum_i g(i, z) / (-(t \cdot g(i, x)))` for every $`z \in S`.
+* {forward}`TauCeti.centralPath_sub_le`: at a central point $`x` for $`t > 0`,
+  $`f_0 x - m / t \le f_0 z` for every feasible $`z`.
+* {forward}`TauCeti.centering_gap`: at a central point $`x` for $`t \ge 0`, for every $`\mu > 0` and
+  every strictly feasible $`y`,
+  $`(\mu t f_0(x) + \varphi(x)) - (\mu t f_0(y) + \varphi(y)) \le m(\mu - 1 - \log \mu)`.
+* {forward}`TauCeti.centralPath_sub_le_of_log_div_log_le`: if $`x` is a central point for
+  $`\mu^k \cdot t_0` with $`\mu > 1`, and $`\log (m / (\varepsilon t_0)) / \log \mu \le k`, then
+  $`f_0 x - f_0 z \le \varepsilon` for every feasible $`z`.
 
 ## References
 
-* S. Boyd and L. Vandenberghe, *Convex Optimization*, Cambridge University Press, 2004:
-  §11.2.2 for the central points and their duality gap `m / t` (there for differentiable data),
+* S. Boyd and L. Vandenberghe, _Convex Optimization_, Cambridge University Press, 2004:
+  §11.2.2 for the central points and their duality gap $`m / t` (there for differentiable data),
   §11.3.3, (11.13), for the number of outer iterations, and §11.5.2 for the centering gap (there
-  for `μ > 1` and `y` the next central point).
+  for $`\mu > 1` and $`y` the next central point).
 -/
 
 public section
@@ -68,8 +74,8 @@ namespace TauCeti
 
 variable {E ι : Type*}
 
-/-- The strictly feasible points of `S` for the constraints `g i ≤ 0`: the `x ∈ S` with
-`g i x < 0` for every `i`. -/
+/-- The strictly feasible points of {lean}`S` for the constraints $`g i \le 0`: the $`x \in S` with
+$`g(i, x) < 0` for every $`i`. -/
 def strictFeasibleSet (S : Set E) (g : ι → E → ℝ) : Set E :=
   {x | x ∈ S ∧ ∀ i, g i x < 0}
 
@@ -97,8 +103,8 @@ theorem convex_strictFeasibleSet [AddCommGroup E] [Module ℝ E] {S : Set E} {g 
 
 variable [Fintype ι]
 
-/-- The logarithmic barrier `x ↦ -∑ i, log (-g i x)` of the constraints `g i ≤ 0`. It is meant
-to be used at strictly feasible points, where every `-g i x` is positive. -/
+/-- The logarithmic barrier $`x \mapsto -\sum_i \log(-g(i, x))` of the constraints $`g i \le 0`. It
+is meant to be used at strictly feasible points, where every $`-g(i, x)` is positive. -/
 noncomputable def logBarrier (g : ι → E → ℝ) (x : E) : ℝ :=
   -∑ i, Real.log (-g i x)
 
@@ -118,14 +124,16 @@ theorem logBarrier_sub_logBarrier {g : ι → E → ℝ} {x y : E} (hx : ∀ i, 
   rw [sum_congr rfl fun i _ => Real.log_div (hy i).ne (hx i).ne, sum_sub_distrib]
   ring
 
-/-- A convex combination `(1 - s) a + s b` with `a ≠ 0` is `a` times `1 + s (b / a - 1)`. -/
+/-- A convex combination {lean}`(1 - s) * a + s * b` with $`a \ne 0` is {lean}`a` times
+$`1 + s(b / a - 1)`.
+-/
 private lemma sub_mul_add_mul_eq_mul {a b s : ℝ} (ha : a ≠ 0) :
     (1 - s) * a + s * b = a * (1 + s * (b / a - 1)) := by
   field_simp
   ring
 
-/-- One constraint along a segment: if `a < 0`, `q = 1 + s (b / a - 1) > 0` and
-`u ≤ (1 - s) a + s b`, then `log (-u)` exceeds `log (-a)` by at least `s (b / a - 1) / q`. -/
+/-- One constraint along a segment: if $`a < 0`, $`q = 1 + s(b / a - 1) > 0` and
+$`u \le (1 - s) a + s b`, then $`\log (-u)` exceeds $`\log (-a)` by at least $`s(b / a - 1) / q`. -/
 private lemma mul_div_le_log_neg_sub_log_neg {a b u s : ℝ} (ha : a < 0)
     (hq : 0 < 1 + s * (b / a - 1)) (hu : u ≤ (1 - s) * a + s * b) :
     s * ((b / a - 1) / (1 + s * (b / a - 1))) ≤ Real.log (-u) - Real.log (-a) := by
@@ -146,8 +154,8 @@ private lemma mul_div_le_log_neg_sub_log_neg {a b u s : ℝ} (ha : a < 0)
 variable [AddCommGroup E] [Module ℝ E] {S : Set E} {f₀ : E → ℝ} {g : ι → E → ℝ} {t : ℝ} {x : E}
 
 /-- The central point inequality with the ratios of the constraint values: at a central point
-`x` for `t > 0`, `∑ i, g i z / g i x - m ≤ t (f₀ z - f₀ x)` for every `z ∈ S`, where `m` is the
-number of constraints. -/
+{lean}`x` for $`t > 0`, $`\sum_i g(i, z) / g(i, x) - m \le t (f_0(z) - f_0(x))` for every
+$`z \in S`, where $`m` is the number of constraints. -/
 private lemma sum_div_sub_one_le (hf₀ : ConvexOn ℝ S f₀) (hg : ∀ i, ConvexOn ℝ S (g i))
     (hx : x ∈ strictFeasibleSet S g)
     (hmin : IsMinOn (fun z => t * f₀ z + logBarrier g z) (strictFeasibleSet S g) x)
@@ -192,11 +200,12 @@ private lemma sum_div_sub_one_le (hf₀ : ConvexOn ℝ S f₀) (hg : ∀ i, Conv
   refine le_of_mul_le_mul_left ?_ hs
   linarith
 
-/-- **Central points are `m / t`-optimal**, Lagrangian form. Let `f₀` and the constraints `g i`
-be convex on `S`, `t > 0`, and `x` a strictly feasible minimizer of `t f₀ + φ` over the strictly
-feasible points. Then for every `z ∈ S`, `f₀ x - m / t ≤ f₀ z + ∑ i, g i z / (-(t * g i x))`,
-where `m` is the number of constraints. The right side is the Lagrangian at the multipliers
-`-1 / (t * g i x)`. No differentiability is assumed. -/
+/-- *Central points are $`m / t`-optimal*, Lagrangian form. Let {lean}`f₀` and the constraints
+$`g(i)` be convex on {lean}`S`, $`t > 0`, and {lean}`x` a strictly feasible minimizer of
+$`t f_0 + \varphi` over the strictly feasible points. Then for every $`z \in S`,
+$`f_0(x) - m / t \le f_0(z) + \sum_i g(i, z) / (-(t \cdot g(i, x)))`, where $`m` is the number of
+constraints. The right side is the Lagrangian at the multipliers $`-1 / (t \cdot g(i, x))`. No
+differentiability is assumed. -/
 theorem centralPath_bound (hf₀ : ConvexOn ℝ S f₀) (hg : ∀ i, ConvexOn ℝ S (g i)) (ht : 0 < t)
     (hx : x ∈ strictFeasibleSet S g)
     (hmin : IsMinOn (fun z => t * f₀ z + logBarrier g z) (strictFeasibleSet S g) x)
@@ -213,9 +222,10 @@ theorem centralPath_bound (hf₀ : ConvexOn ℝ S f₀) (hg : ∀ i, ConvexOn �
   rw [sub_div] at hdiv
   linarith
 
-/-- **Central points are `m / t`-optimal.** Let `f₀` and the constraints `g i` be convex on `S`,
-`t > 0`, and `x` a strictly feasible minimizer of `t f₀ + φ` over the strictly feasible points.
-Then `f₀ x - m / t ≤ f₀ z` for every feasible `z`, where `m` is the number of constraints. -/
+/-- *Central points are $`m / t`-optimal.* Let {lean}`f₀` and the constraints $`g(i)` be convex on
+{lean}`S`, $`t > 0`, and {lean}`x` a strictly feasible minimizer of $`t f_0 + \varphi` over the
+strictly feasible points. Then $`f_0 x - m / t \le f_0 z` for every feasible {lean}`z`, where $`m`
+is the number of constraints. -/
 theorem centralPath_sub_le (hf₀ : ConvexOn ℝ S f₀) (hg : ∀ i, ConvexOn ℝ S (g i)) (ht : 0 < t)
     (hx : x ∈ strictFeasibleSet S g)
     (hmin : IsMinOn (fun z => t * f₀ z + logBarrier g z) (strictFeasibleSet S g) x)
@@ -225,10 +235,11 @@ theorem centralPath_sub_le (hf₀ : ConvexOn ℝ S f₀) (hg : ∀ i, ConvexOn �
   exact sum_nonpos fun i _ =>
     div_nonpos_of_nonpos_of_nonneg (hgz i) (neg_nonneg.2 (mul_neg_of_pos_of_neg ht (hx.2 i)).le)
 
-/-- **The centering gap.** Let `f₀` and the constraints `g i` be convex on `S`, `t ≥ 0`, and `x` a
-strictly feasible minimizer of `t f₀ + φ` over the strictly feasible points. For every `μ > 0` and
-every strictly feasible `y`, the value of `μ t f₀ + φ` at `x` exceeds its value at `y` by at most
-`m (μ - 1 - log μ)`, where `m` is the number of constraints. -/
+/-- *The centering gap.* Let {lean}`f₀` and the constraints $`g(i)` be convex on {lean}`S`,
+$`t \ge 0`, and {lean}`x` a strictly feasible minimizer of $`t f_0 + \varphi` over the strictly
+feasible points. For every $`\mu > 0` and every strictly feasible {lean}`y`, the value of
+$`\mu t f_0 + \varphi` at {lean}`x` exceeds its value at {lean}`y` by at most
+$`m(\mu - 1 - \log \mu)`, where $`m` is the number of constraints. -/
 theorem centering_gap {μ : ℝ} {y : E} (hf₀ : ConvexOn ℝ S f₀) (hg : ∀ i, ConvexOn ℝ S (g i))
     (ht : 0 ≤ t) (hμ : 0 < μ) (hx : x ∈ strictFeasibleSet S g)
     (hmin : IsMinOn (fun z => t * f₀ z + logBarrier g z) (strictFeasibleSet S g) x)
@@ -248,11 +259,12 @@ theorem centering_gap {μ : ℝ} {y : E} (hf₀ : ConvexOn ℝ S f₀) (hg : ∀
   have hgap := logBarrier_sub_logBarrier hx.2 hy.2
   linarith [mul_le_mul_of_nonneg_left key hμ.le]
 
-/-- **The outer iterations of the barrier method.** Let `f₀` and the constraints `g i` be convex
-on `S`, `t₀ > 0`, `μ > 1` and `ε > 0`, and let `x` be a strictly feasible minimizer of
-`μ ^ k t₀ f₀ + φ` over the strictly feasible points, the central point reached after `k`
-increases `t ↦ μ t` of the parameter from `t₀`. If `log (m / (ε t₀)) / log μ ≤ k`, where `m` is the
-number of constraints, then `f₀ x - f₀ z ≤ ε` for every feasible `z`. -/
+/-- *The outer iterations of the barrier method.* Let {lean}`f₀` and the constraints $`g(i)` be
+convex on {lean}`S`, $`t_0 > 0`, $`\mu > 1` and $`\varepsilon > 0`, and let {lean}`x` be a strictly
+feasible minimizer of $`\mu^k t_0 f_0 + \varphi` over the strictly feasible points, the central
+point reached after {lean}`k` increases $`t \mapsto \mu t` of the parameter from {lean}`t₀`. If
+$`\log (m / (\varepsilon t_0)) / \log \mu \le k`, where $`m` is the number of constraints, then
+{lean}`f₀ x - f₀ z ≤ ε` for every feasible {lean}`z`. -/
 theorem centralPath_sub_le_of_log_div_log_le {t₀ μ ε : ℝ} {k : ℕ} (hf₀ : ConvexOn ℝ S f₀)
     (hg : ∀ i, ConvexOn ℝ S (g i)) (ht₀ : 0 < t₀) (hμ : 1 < μ) (hε : 0 < ε)
     (hx : x ∈ strictFeasibleSet S g)

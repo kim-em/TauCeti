@@ -8,26 +8,29 @@ module
 public import TauCeti.Analysis.Optimization.NonlinearProgramming.KKTMultiplier
 public import TauCeti.Analysis.Optimization.NonlinearProgramming.FritzJohn
 import TauCeti.Analysis.Normed.Module.Ball
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gauvin's theorem and uniqueness of the multiplier under LICQ
 
-For a nonlinear program with objective `f`, finitely many inequality constraints `g i ≤ 0` and
-equality constraints `h j = 0` in a real normed space, this file relates the
-Karush–Kuhn–Tucker multiplier set `kktMultipliers f g h x` to the Mangasarian–Fromovitz and the
+For a nonlinear program with objective $`f`, finitely many inequality constraints $`g i \le 0` and
+equality constraints $`h j = 0` in a real normed space, this file relates the Karush–Kuhn–Tucker
+multiplier set $`\operatorname{kktMultipliers}(f, g, h, x)` to the Mangasarian–Fromovitz and the
 linear independence constraint qualifications.
 
-*Gauvin's theorem* says that at a local minimizer, with the inactive inequality constraints
+_Gauvin's theorem_ says that at a local minimizer, with the inactive inequality constraints
 continuous and the equality constraints strictly differentiable, the multiplier set is nonempty
 and compact exactly when the Mangasarian–Fromovitz condition holds. Its two directions have
 different natures.
 
 * Under the Mangasarian–Fromovitz condition, the multiplier set is bounded at every point, by
   stationarity along the Mangasarian–Fromovitz direction and the linear independence of the
-  derivatives of the equality constraints; it is nonempty at a local minimizer, because a Fritz
-  John multiplier (`IsLocalMinOn.exists_fritzJohn`) whose coefficient of `fderiv ℝ f x` vanished
-  would be a relation excluded by the dual form of the condition
-  (`TauCeti.NonlinearProgramming.MFCQ.eq_zero_of_sum_smul_fderiv_eq_zero`).
+  derivatives of the equality constraints; it is nonempty at a local minimizer, because a Fritz John
+  multiplier ({name}`IsLocalMinOn.exists_fritzJohn`) whose coefficient of
+  $`\operatorname{fderiv}(\mathbb{R}, f, x)` vanished would be a relation excluded by the dual form
+  of the condition ({name}`TauCeti.NonlinearProgramming.MFCQ.eq_zero_of_sum_smul_fderiv_eq_zero`).
 * Conversely, when the condition fails, its dual form gives a nonzero relation among the
   derivatives of the constraints, nonnegative on the inequality constraints and supported on the
   active ones, and adding any nonnegative multiple of it to a multiplier gives a multiplier. So a
@@ -37,34 +40,34 @@ Under the linear independence constraint qualification, two multipliers vanish o
 constraints and differ by a relation among linearly independent derivatives, so there is at most
 one multiplier; at a local minimizer there is exactly one.
 
-As elsewhere in this directory, the statements use `fderiv`, which is `0` at a point of
-non-differentiability, and no differentiability of `f` or of the inequality constraints is
+As elsewhere in this directory, the statements use {name}`fderiv`, which is $`0` at a point of
+non-differentiability, and no differentiability of $`f` or of the inequality constraints is
 assumed.
 
 ## Main statements
 
-* `TauCeti.NonlinearProgramming.MFCQ.isCompact_kktMultipliers`: under the Mangasarian–Fromovitz
-  condition the multiplier set is compact.
-* `TauCeti.NonlinearProgramming.mfcq_of_kktMultipliers_nonempty_of_isBounded`: a nonempty bounded
-  multiplier set forces the Mangasarian–Fromovitz condition.
-* `IsLocalMinOn.kktMultipliers_nonempty_of_mfcq`: at a local minimizer the Mangasarian–Fromovitz
-  condition gives a multiplier.
-* `IsLocalMinOn.mfcq_iff_kktMultipliers_nonempty_and_isCompact`: Gauvin's theorem.
-* `TauCeti.NonlinearProgramming.LICQ.subsingleton_kktMultipliers`: under LICQ there is at most one
-  multiplier.
-* `IsLocalMinOn.existsUnique_isKKTMultiplier_of_licq`: at a local minimizer satisfying LICQ there
-  is exactly one multiplier.
+* {forward}`TauCeti.NonlinearProgramming.MFCQ.isCompact_kktMultipliers`: under the
+  Mangasarian–Fromovitz condition the multiplier set is compact.
+* {forward}`TauCeti.NonlinearProgramming.mfcq_of_kktMultipliers_nonempty_of_isBounded`: a nonempty
+  bounded multiplier set forces the Mangasarian–Fromovitz condition.
+* {forward}`IsLocalMinOn.kktMultipliers_nonempty_of_mfcq`: at a local minimizer the
+  Mangasarian–Fromovitz condition gives a multiplier.
+* {forward}`IsLocalMinOn.mfcq_iff_kktMultipliers_nonempty_and_isCompact`: Gauvin's theorem.
+* {forward}`TauCeti.NonlinearProgramming.LICQ.subsingleton_kktMultipliers`: under LICQ there is at
+  most one multiplier.
+* {forward}`IsLocalMinOn.existsUnique_isKKTMultiplier_of_licq`: at a local minimizer satisfying LICQ
+  there is exactly one multiplier.
 
 ## References
 
-* F. Pacaud, *Sensitivity analysis for parametric nonlinear programming: a tutorial*,
+* F. Pacaud, _Sensitivity analysis for parametric nonlinear programming: a tutorial_,
   arXiv:2504.15851, Theorem 2.6, p. 6.
 * D. P. Bertsekas and A. E. Ozdaglar, Pseudonormality and a Lagrange multiplier theory for
-  constrained optimization, *J. Optim. Theory Appl.* 114 (2002), 287–343, pp. 317–318.
-* A. Nemirovski, *Optimization II: Numerical Methods for Nonlinear Continuous Optimization*,
+  constrained optimization, _J. Optim. Theory Appl._ 114 (2002), 287–343, pp. 317–318.
+* A. Nemirovski, _Optimization II: Numerical Methods for Nonlinear Continuous Optimization_,
   lecture notes, Technion, 1999, Theorem 8.2.6, p. 166 (uniqueness under LICQ).
 * J. Gauvin, A necessary and sufficient regularity condition to have bounded multipliers in
-  nonconvex programming, *Math. Programming* 12 (1977), 136–138.
+  nonconvex programming, _Math. Programming_ 12 (1977), 136–138.
 -/
 
 public section
@@ -77,9 +80,10 @@ variable {E ι κ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Fintype �
   {f : E → ℝ} {g : ι → E → ℝ} {h : κ → E → ℝ} {x : E}
 
 /-- Under the Mangasarian–Fromovitz condition, every multiplier of an inequality constraint is
-bounded: by stationarity along a Mangasarian–Fromovitz direction `d`, the multiplier of an active
-constraint `g i` is at most `fderiv ℝ f x d / -fderiv ℝ (g i) x d`, and the multiplier of an
-inactive one is `0`. -/
+bounded: by stationarity along a Mangasarian–Fromovitz direction $`d`, the multiplier of an active
+constraint $`g(i)` is at most
+$`\operatorname{fderiv}(\mathbb{R}, f, x, d) / -\operatorname{fderiv}(\mathbb{R}, g(i), x, d)`, and
+the multiplier of an inactive one is $`0`. -/
 private theorem MFCQ.exists_forall_mem_kktMultipliers_fst_mem_Icc (hm : MFCQ g h x) :
     ∃ B : ι → ℝ, ∀ p ∈ kktMultipliers f g h x, p.1 ∈ Icc 0 B := by
   classical
@@ -103,7 +107,7 @@ private theorem MFCQ.exists_forall_mem_kktMultipliers_fst_mem_Icc (hm : MFCQ g h
     linarith
   · simp [hi, hp.eq_zero_of_ne_zero hi]
 
-/-- **Under the Mangasarian–Fromovitz condition the multiplier set is bounded.** -/
+/-- *Under the Mangasarian–Fromovitz condition the multiplier set is bounded.* -/
 theorem MFCQ.isBounded_kktMultipliers (hm : MFCQ g h x) :
     Bornology.IsBounded (kktMultipliers f g h x) := by
   obtain ⟨B, hB⟩ := hm.exists_forall_mem_kktMultipliers_fst_mem_Icc (f := f)
@@ -130,14 +134,14 @@ theorem MFCQ.isBounded_kktMultipliers (hm : MFCQ g h x) :
   simp only [mem_preimage, hΦ, mem_prod, mem_singleton_iff]
   exact ⟨hB p hp, by linear_combination (norm := module) hst⟩
 
-/-- **Under the Mangasarian–Fromovitz condition the multiplier set is compact.** -/
+/-- *Under the Mangasarian–Fromovitz condition the multiplier set is compact.* -/
 theorem MFCQ.isCompact_kktMultipliers (hm : MFCQ g h x) : IsCompact (kktMultipliers f g h x) :=
   Metric.isCompact_of_isClosed_isBounded (isClosed_kktMultipliers f g h x)
     hm.isBounded_kktMultipliers
 
-/-- **A nonempty bounded multiplier set forces the Mangasarian–Fromovitz condition.** If the set
-of Karush–Kuhn–Tucker multipliers at `x` is nonempty and bounded, the Mangasarian–Fromovitz
-condition holds at `x`. No differentiability and no local minimality is assumed. -/
+/-- *A nonempty bounded multiplier set forces the Mangasarian–Fromovitz condition.* If the set
+of Karush–Kuhn–Tucker multipliers at {lean}`x` is nonempty and bounded, the Mangasarian–Fromovitz
+condition holds at {lean}`x`. No differentiability and no local minimality is assumed. -/
 theorem mfcq_of_kktMultipliers_nonempty_of_isBounded (hne : (kktMultipliers f g h x).Nonempty)
     (hb : Bornology.IsBounded (kktMultipliers f g h x)) : MFCQ g h x := by
   obtain ⟨p, hp⟩ := hne
@@ -159,7 +163,7 @@ theorem mfcq_of_kktMultipliers_nonempty_of_isBounded (hne : (kktMultipliers f g 
     (norm_ne_zero_iff.2 fun h0 ↦ hne (Prod.mk_eq_zero.1 h0))
   exact hnot (hmem t ht.le)
 
-/-- **Uniqueness of the multiplier under LICQ.** Under the linear independence constraint
+/-- *Uniqueness of the multiplier under LICQ.* Under the linear independence constraint
 qualification there is at most one Karush–Kuhn–Tucker multiplier. -/
 theorem LICQ.subsingleton_kktMultipliers (hl : LICQ g h x) :
     (kktMultipliers f g h x).Subsingleton := by
@@ -193,10 +197,10 @@ section LocalMin
 
 variable [CompleteSpace E]
 
-/-- **Multipliers under the Mangasarian–Fromovitz condition.** At a local minimizer of `f` on the
-feasible set, with every inactive inequality constraint continuous at `x` and every equality
-constraint strictly differentiable at `x`, the Mangasarian–Fromovitz condition gives a
-Karush–Kuhn–Tucker multiplier. -/
+/-- *Multipliers under the Mangasarian–Fromovitz condition.* At a local minimizer of {lean}`f` on
+the feasible set, with every inactive inequality constraint continuous at {lean}`x` and every
+equality constraint strictly differentiable at {lean}`x`, the Mangasarian–Fromovitz condition gives
+a Karush–Kuhn–Tucker multiplier. -/
 theorem _root_.IsLocalMinOn.kktMultipliers_nonempty_of_mfcq
     (hmin : IsLocalMinOn f (feasibleSet g h) x) (hx : x ∈ feasibleSet g h)
     (hgc : ∀ i, g i x ≠ 0 → ContinuousAt (g i) x)
@@ -215,9 +219,9 @@ theorem _root_.IsLocalMinOn.kktMultipliers_nonempty_of_mfcq
   · simp only [Pi.smul_apply, smul_eq_mul, mul_smul, ← Finset.smul_sum]
     linear_combination (norm := module) μ₀⁻¹ • hsum - inv_mul_cancel₀ hμ₀' • fderiv ℝ f x
 
-/-- **Gauvin's theorem.** At a local minimizer of `f` on the feasible set, with every inactive
-inequality constraint continuous at `x` and every equality constraint strictly differentiable at
-`x`, the Mangasarian–Fromovitz condition holds if and only if the set of Karush–Kuhn–Tucker
+/-- *Gauvin's theorem.* At a local minimizer of {lean}`f` on the feasible set, with every inactive
+inequality constraint continuous at {lean}`x` and every equality constraint strictly differentiable
+at {lean}`x`, the Mangasarian–Fromovitz condition holds if and only if the set of Karush–Kuhn–Tucker
 multipliers is nonempty and compact. -/
 theorem _root_.IsLocalMinOn.mfcq_iff_kktMultipliers_nonempty_and_isCompact
     (hmin : IsLocalMinOn f (feasibleSet g h) x) (hx : x ∈ feasibleSet g h)
@@ -227,10 +231,10 @@ theorem _root_.IsLocalMinOn.mfcq_iff_kktMultipliers_nonempty_and_isCompact
   ⟨fun hm ↦ ⟨hmin.kktMultipliers_nonempty_of_mfcq hx hgc hh hm, hm.isCompact_kktMultipliers⟩,
     fun ⟨hne, hc⟩ ↦ mfcq_of_kktMultipliers_nonempty_of_isBounded hne hc.isBounded⟩
 
-/-- **The multiplier under LICQ.** At a local minimizer of `f` on the feasible set, with every
-inactive inequality constraint continuous at `x`, every equality constraint strictly
-differentiable at `x`, and the linear independence constraint qualification at `x`, there is
-exactly one Karush–Kuhn–Tucker multiplier. -/
+/-- *The multiplier under LICQ.* At a local minimizer of {lean}`f` on the feasible set, with every
+inactive inequality constraint continuous at {lean}`x`, every equality constraint strictly
+differentiable at {lean}`x`, and the linear independence constraint qualification at {lean}`x`,
+there is exactly one Karush–Kuhn–Tucker multiplier. -/
 theorem _root_.IsLocalMinOn.existsUnique_isKKTMultiplier_of_licq
     (hmin : IsLocalMinOn f (feasibleSet g h) x) (hx : x ∈ feasibleSet g h)
     (hgc : ∀ i, g i x ≠ 0 → ContinuousAt (g i) x)

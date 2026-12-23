@@ -18,57 +18,65 @@ import TauCeti.Analysis.Calculus.ContDiff.Differentiable
 import TauCeti.Analysis.Calculus.IteratedFDeriv.Basic
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.Convex.Strong
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Self-concordant functions
 
-A convex `C³` function `f` on an open set `U` of a real normed space is *self-concordant* when its
-third derivative is bounded by the `3 / 2` power of its second derivative along every direction:
+A convex $`C^3` function $`f` on an open set $`U` of a real normed space is _self-concordant_ when
+its third derivative is bounded by the $`3 / 2` power of its second derivative along every
+direction:
 
-`|D³f(x)[v, v, v]| ≤ 2 (D²f(x)[v, v]) ^ (3 / 2)` for every `x ∈ U` and every `v`.
+$`|D^3f(x)[v, v, v]| \le 2 (D^2f(x)[v, v])^{3 / 2}` for every $`x \in U` and every $`v`.
 
-Both sides scale like `|v| ^ 3`, and the inequality is unchanged under affine changes of variables,
-which is what makes Newton's method on such functions behave independently of the coordinates.
-The constant `2` is a normalization: it makes `-log` on `(0, ∞)` satisfy the inequality with
-equality. Self-concordance does not include the barrier property (that `f` tends to infinity at
-the frontier of `U`); results that need it assume it separately.
+Both sides scale like $`|v|^3`, and the inequality is unchanged under affine changes of variables,
+which is what makes Newton's method on such functions behave independently of the coordinates. The
+constant $`2` is a normalization: it makes $`-\log` on $`(0, \infty)` satisfy the inequality with
+equality. Self-concordance does not include the barrier property (that $`f` tends to infinity at the
+frontier of $`U`); results that need it assume it separately.
 
-The second and third derivatives are Mathlib's iterated `fderiv`. Since `Real.rpow` sends a
-negative base to a junk value, convexity is part of the definition: it makes the second derivative
-nonnegative in every direction (`SelfConcordantOn.fderiv_fderiv_self_nonneg`), so the power on the
-right is the genuine one.
+The second and third derivatives are Mathlib's iterated {name}`fderiv`. Since {name}`Real.rpow`
+sends a negative base to a junk value, convexity is part of the definition: it makes the second
+derivative nonnegative in every direction
+({forward (full := TauCeti.SelfConcordantOn.fderiv_fderiv_self_nonneg)}`SelfConcordantOn.fderiv_fderiv_self_nonneg`),
+so the power on the right is the genuine one.
 
-`SelfConcordantOn.abs_fderiv_fderiv_fderiv_le` expresses the defining bound using nested
-Fréchet derivatives. The second derivative is converted by `iteratedFDeriv_two_apply` on the
-constant tuple `fun _ ↦ v`, without smoothness or domain membership assumptions.
+{forward (full := TauCeti.SelfConcordantOn.abs_fderiv_fderiv_fderiv_le)}`SelfConcordantOn.abs_fderiv_fderiv_fderiv_le`
+expresses the defining bound using nested Fréchet derivatives. The second derivative is converted by
+{name}`iteratedFDeriv_two_apply` on the constant tuple {forward_lean}`fun _ ↦ v`, without smoothness
+or domain membership assumptions.
 
-On the real line the condition need only be checked in the direction `1`: a convex `C³` function
-`f` on an open `U ⊆ ℝ` is self-concordant exactly when `|f''' x| ≤ 2 (f'' x) ^ (3 / 2)` on `U`.
+On the real line the condition need only be checked in the direction $`1`: a convex $`C^3` function
+$`f` on an open $`U \subseteq \mathbb{R}` is self-concordant exactly when
+$`|f''' x| \le 2 (f'' x)^{3 / 2}` on $`U`.
 
 ## Main definitions
 
-* `TauCeti.SelfConcordantOn f U`: `f` is self-concordant on `U`.
+* {forward}`TauCeti.SelfConcordantOn` applied to $`f` and $`U`: $`f` is self-concordant on $`U`.
 
 ## Main results
 
-* `TauCeti.SelfConcordantOn.fderiv_fderiv_self_nonneg`: the second derivative of a
+* {forward}`TauCeti.SelfConcordantOn.fderiv_fderiv_self_nonneg`: the second derivative of a
   self-concordant function is nonnegative in every direction;
-  `TauCeti.SelfConcordantOn.iteratedFDeriv_two_self_nonneg` is the `iteratedFDeriv` form.
-* `TauCeti.SelfConcordantOn.mono`: self-concordance restricts to open convex subsets.
-* `TauCeti.selfConcordantOn_iff_abs_deriv_deriv_deriv_le`: on the real line, self-concordance is
-  `|f'''| ≤ 2 f'' ^ (3 / 2)`.
-* `TauCeti.selfConcordantOn_of_fderiv_fderiv_fderiv_eq_zero`: a convex `C³` function with
-  vanishing third derivative is self-concordant; `ContinuousLinearMap.selfConcordantOn_add_const`
-  treats affine functions.
-* `TauCeti.selfConcordantOn_neg_log`: `-log` is self-concordant on `(0, ∞)`.
+  {forward}`TauCeti.SelfConcordantOn.iteratedFDeriv_two_self_nonneg` is the {name}`iteratedFDeriv`
+  form.
+* {forward}`TauCeti.SelfConcordantOn.mono`: self-concordance restricts to open convex subsets.
+* {forward}`TauCeti.selfConcordantOn_iff_abs_deriv_deriv_deriv_le`: on the real line,
+  self-concordance is $`|f'''| \le 2 f''^{3 / 2}`.
+* {forward}`TauCeti.selfConcordantOn_of_fderiv_fderiv_fderiv_eq_zero`: a convex $`C^3` function with
+  vanishing third derivative is self-concordant;
+  {forward}`ContinuousLinearMap.selfConcordantOn_add_const` treats affine functions.
+* {forward}`TauCeti.selfConcordantOn_neg_log`: $`-\log` is self-concordant on $`(0, \infty)`.
 
 ## References
 
-* S. Boyd and L. Vandenberghe, *Convex Optimization*, Cambridge University Press, 2004, §9.6,
+* S. Boyd and L. Vandenberghe, _Convex Optimization_, Cambridge University Press, 2004, §9.6,
   (9.41) and the definition along lines on p. 498.
-* A. Nemirovski, *Interior Point Polynomial Time Methods in Convex Programming*, lecture notes,
+* A. Nemirovski, _Interior Point Polynomial Time Methods in Convex Programming_, lecture notes,
   1996, Definition 2.0.1 and (2.1).
-* Yu. Nesterov and A. Nemirovski, *Interior-Point Polynomial Algorithms in Convex Programming*,
+* Yu. Nesterov and A. Nemirovski, _Interior-Point Polynomial Algorithms in Convex Programming_,
   SIAM, 1994.
 -/
 
@@ -81,11 +89,11 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A function is self-concordant on `U` if `U` is open, the function is convex and three times
-continuously differentiable on `U`, and the absolute third directional derivative is at most twice
-the second directional derivative to the power `3 / 2` at each point of `U` in every direction.
-This is the inequality of Boyd–Vandenberghe, *Convex Optimization*, (9.41), applied along lines.
-No boundary growth condition is imposed. -/
+/-- A function is self-concordant on {lean}`U` if {lean}`U` is open, the function is convex and
+three times continuously differentiable on {lean}`U`, and the absolute third directional derivative
+is at most twice the second directional derivative to the power $`3 / 2` at each point of {lean}`U`
+in every direction. This is the inequality of Boyd–Vandenberghe, _Convex Optimization_, (9.41),
+applied along lines. No boundary growth condition is imposed. -/
 structure SelfConcordantOn (f : E → ℝ) (U : Set E) : Prop where
   isOpen : IsOpen U
   contDiffOn : ContDiffOn ℝ 3 f U
@@ -94,7 +102,7 @@ structure SelfConcordantOn (f : E → ℝ) (U : Set E) : Prop where
     |iteratedFDeriv ℝ 3 f x (fun _ ↦ v)| ≤
       2 * iteratedFDeriv ℝ 2 f x (fun _ ↦ v) ^ ((3 : ℝ) / 2)
 
-/-- The self-concordance inequality at a point of `U`, expressed using nested Fréchet
+/-- The self-concordance inequality at a point of {lean}`U`, expressed using nested Fréchet
 derivatives in a single direction. -/
 theorem SelfConcordantOn.abs_fderiv_fderiv_fderiv_le {f : E → ℝ} {U : Set E}
     (hf : SelfConcordantOn f U) {x : E} (hx : x ∈ U) (v : E) :
@@ -117,9 +125,9 @@ theorem fderiv_fderiv_self_nonneg (hf : SelfConcordantOn f U) {x : E} (hx : x �
     ((hf.contDiffOn.contDiffAt (hf.isOpen.mem_nhds hx)).eventually_differentiableAt (by norm_num)) v
 
 /-- The second iterated derivative of a self-concordant function is nonnegative on the diagonal
-`(v, v)`, for every direction `v`. This is `fderiv_fderiv_self_nonneg` in the `iteratedFDeriv`
-form of the field `abs_third_le`; use it to bound that field, and use `fderiv_fderiv_self_nonneg`
-for nested `fderiv` terms. -/
+$`(v, v)`, for every direction {lean}`v`. This is {name}`fderiv_fderiv_self_nonneg` in the
+{name}`iteratedFDeriv` form of the field {name}`abs_third_le`; use it to bound that field, and use
+{name}`fderiv_fderiv_self_nonneg` for nested {name}`fderiv` terms. -/
 theorem iteratedFDeriv_two_self_nonneg (hf : SelfConcordantOn f U) {x : E} (hx : x ∈ U) (v : E) :
     0 ≤ iteratedFDeriv ℝ 2 f x (fun _ ↦ v) := by
   rw [iteratedFDeriv_two_apply]
@@ -135,9 +143,9 @@ theorem mono {V : Set E} (hf : SelfConcordantOn f U) (hV : IsOpen V) (hVc : Conv
 
 end SelfConcordantOn
 
-/-- **Self-concordance on the real line.** A function `f` on an open set `U ⊆ ℝ` is
-self-concordant exactly when it is `C³` and convex on `U` and `|f''' x| ≤ 2 (f'' x) ^ (3 / 2)` for
-every `x ∈ U`. -/
+/-- *Self-concordance on the real line.* A function {lean}`f` on an open set
+$`U \subseteq \mathbb{R}` is self-concordant exactly when it is $`C^3` and convex on {lean}`U` and
+$`|f''' x| \le 2 (f'' x)^{3 / 2}` for every $`x \in U`. -/
 theorem selfConcordantOn_iff_abs_deriv_deriv_deriv_le {f : ℝ → ℝ} {U : Set ℝ} :
     SelfConcordantOn f U ↔ IsOpen U ∧ ContDiffOn ℝ 3 f U ∧ ConvexOn ℝ U f ∧
       ∀ x ∈ U, |deriv (deriv (deriv f)) x| ≤ 2 * deriv (deriv f) x ^ ((3 : ℝ) / 2) := by
@@ -159,7 +167,7 @@ theorem selfConcordantOn_iff_abs_deriv_deriv_deriv_le {f : ℝ → ℝ} {U : Set
     Real.mul_rpow (mul_self_nonneg v) hb, hv, abs_mul]
   nlinarith [h x hx, pow_nonneg (abs_nonneg v) 3]
 
-/-- A convex `C³` function with vanishing third derivative on an open set is self-concordant
+/-- A convex $`C^3` function with vanishing third derivative on an open set is self-concordant
 there. Affine functions and convex quadratic functions are examples. -/
 theorem selfConcordantOn_of_fderiv_fderiv_fderiv_eq_zero {f : E → ℝ} {U : Set E}
     (hU : IsOpen U) (hf : ContDiffOn ℝ 3 f U) (hconv : ConvexOn ℝ U f)
@@ -173,7 +181,8 @@ theorem selfConcordantOn_of_fderiv_fderiv_fderiv_eq_zero {f : E → ℝ} {U : Se
     simpa [iteratedFDeriv_three_apply, iteratedFDeriv_two_apply, h3 x hx] using
       Real.rpow_nonneg hnonneg ((3 : ℝ) / 2)
 
-/-- An affine function `x ↦ ℓ x + c` is self-concordant on every open convex set. -/
+/-- An affine function $`x \mapsto \mathcal{l} x + c` is self-concordant on every open convex set.
+-/
 theorem _root_.ContinuousLinearMap.selfConcordantOn_add_const (ℓ : E →L[ℝ] ℝ) (c : ℝ)
     {U : Set E} (hU : IsOpen U) (hUc : Convex ℝ U) : SelfConcordantOn (fun x => ℓ x + c) U := by
   refine selfConcordantOn_of_fderiv_fderiv_fderiv_eq_zero hU (by fun_prop)
@@ -183,8 +192,8 @@ theorem _root_.ContinuousLinearMap.selfConcordantOn_add_const (ℓ : E →L[ℝ]
     rw [fderiv_add_const, ℓ.fderiv]
   simp [h1]
 
-/-- **`-log` is self-concordant** on `(0, ∞)`, with equality in the defining inequality: its
-second and third derivatives are `1 / x ^ 2` and `-2 / x ^ 3`. -/
+/-- *$`-\log` is self-concordant* on $`(0, \infty)`, with equality in the defining inequality: its
+second and third derivatives are $`1 / x^2` and $`-2 / x^3`. -/
 theorem selfConcordantOn_neg_log : SelfConcordantOn (fun x : ℝ => -Real.log x) (Ioi 0) := by
   have h1 : deriv (fun x : ℝ => -Real.log x) = fun x => -x⁻¹ := by
     ext1 x

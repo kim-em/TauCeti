@@ -14,48 +14,56 @@ import TauCeti.Algebra.Ring.GeomSum
 import TauCeti.Analysis.ODE.RungeKutta.Solvability
 import TauCeti.LinearAlgebra.Matrix.AbsoluteValue
 import TauCeti.LinearAlgebra.Matrix.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lipschitz constant of explicit Runge–Kutta methods
 
-If the field `f` is `L`-Lipschitz in the state, the increment function of an explicit Runge–Kutta
+If the field $`f` is $`L`-Lipschitz in the state, the increment function of an explicit Runge–Kutta
 method is Lipschitz in the state, with the constant
 
-  `T.explicitLipschitzConst L |h| = L * ∑ i, |b i| * ((∑ m < s, (|h| L)^m • |A|^m) 𝟙) i`,
+  $`\operatorname{explicitLipschitzConst}(T, L, |h|) = L \sum_i |b_i| \left(\left(\sum_{m < s} (|h| L)^m |A|^m\right) 𝟙\right)_i`,
 
-where `|A|` is the entrywise absolute value of the matrix of the tableau and `𝟙` the vector with
-all entries `1`. This is the hypothesis on the increment function of the convergence theorem
-`TauCeti.norm_sub_oneStepSeq_le`, which therefore applies to every explicit Runge–Kutta method.
+where $`|A|` is the entrywise absolute value of the matrix of the tableau and $`𝟙` the vector with
+all entries $`1`. This is the hypothesis on the increment function of the convergence theorem
+{name}`TauCeti.norm_sub_oneStepSeq_le`, which therefore applies to every explicit Runge–Kutta
+method.
 
-The differences `d i = ‖k i - k' i‖` of the stage vectors at two points `y` and `y'` satisfy
-`d ≤ L ‖y - y'‖ 𝟙 + |h| L |A| d` entrywise. Since `A` is strictly lower triangular, `|A|^s = 0`,
-so the vector `w = (∑ m < s, (|h| L |A|)^m) 𝟙 · L ‖y - y'‖` satisfies
-`w = L ‖y - y'‖ 𝟙 + |h| L |A| w`, and `d ≤ w` follows stage by stage.
+The differences $`d i = \|k i - k' i\|` of the stage vectors at two points $`y` and $`y'` satisfy
+$`d \le L \|y - y'\| 𝟙 + |h| L |A| d` entrywise. Since $`A` is strictly lower triangular,
+$`|A|^s = 0`, so the vector $`w = \left(\sum_{m < s} (|h| L |A|)^m\right) 𝟙 \cdot L \|y - y'\|`
+satisfies $`w = L \|y - y'\| 𝟙 + |h| L |A| w`, and $`d \le w` follows stage by stage.
 
 ## Main declarations
 
-* `TauCeti.ButcherTableau.explicitLipschitzConst`: the constant above.
-* `TauCeti.ButcherTableau.norm_stages_sub_le_of_isExplicit`: the bound on the differences of the
-  stage vectors.
-* `TauCeti.ButcherTableau.norm_increment_sub_le_of_isExplicit`: the increment function of an
-  explicit tableau is Lipschitz in the state with constant `T.explicitLipschitzConst L |h|`.
-* `TauCeti.ButcherTableau.monotoneOn_explicitLipschitzConst`: the constant is nondecreasing in
-  the step `h ≥ 0`, so its value at `hmax` serves for all steps in `[0, hmax]`.
-* `TauCeti.ButcherTableau.explicitLipschitzConst_le_of_sum_abs_le`: if every absolute row sum of
-  `A` is at most `α`, the constant is at most `L (∑ i, |b i|) ∑ m < s, (h L α)^m`.
-* `TauCeti.ButcherTableau.norm_sub_oneStepSeq_increment_le_of_isExplicit`: the convergence
+* {forward}`TauCeti.ButcherTableau.explicitLipschitzConst`: the constant above.
+* {forward}`TauCeti.ButcherTableau.norm_stages_sub_le_of_isExplicit`: the bound on the differences
+  of the stage vectors.
+* {forward}`TauCeti.ButcherTableau.norm_increment_sub_le_of_isExplicit`: the increment function of
+  an explicit tableau is Lipschitz in the state with constant
+  {forward_lean (ns := TauCeti.ButcherTableau)}`(T : ButcherTableau s).explicitLipschitzConst L |h|`.
+* {forward}`TauCeti.ButcherTableau.monotoneOn_explicitLipschitzConst`: the constant is nondecreasing
+  in the step $`h \ge 0`, so its value at $`\mathit{hmax}` serves for all steps in
+  $`[0, \mathit{hmax}]`.
+* {forward}`TauCeti.ButcherTableau.explicitLipschitzConst_le_of_sum_abs_le`: if every absolute row
+  sum of $`A` is at most $`\alpha`, the constant is at most
+  $`L \left(\sum_i |b_i|\right) \sum_{m < s} (h L \alpha)^m`.
+* {forward}`TauCeti.ButcherTableau.norm_sub_oneStepSeq_increment_le_of_isExplicit`: the convergence
   theorem for an explicit Runge–Kutta method, with Lipschitz constant
-  `T.explicitLipschitzConst L hmax`.
-* `TauCeti.ButcherTableau.explicitLipschitzConst_eq_of_two_stages`: the constant of a two-stage
-  tableau in terms of the entries of `b` and `A`.
-* `TauCeti.ButcherTableau.explicitLipschitzConst_explicitEuler` and
-  `TauCeti.ButcherTableau.explicitLipschitzConst_heun`: the constant is `L` for the explicit Euler
-  method and `L (1 + h L / 2)` for Heun's method.
+  {forward}`TauCeti.ButcherTableau.explicitLipschitzConst` of $`T` at $`L` and $`\mathit{hmax}`
+  (written T.explicitLipschitzConst L hmax).
+* {forward}`TauCeti.ButcherTableau.explicitLipschitzConst_eq_of_two_stages`: the constant of a
+  two-stage tableau in terms of the entries of $`b` and $`A`.
+* {forward}`TauCeti.ButcherTableau.explicitLipschitzConst_explicitEuler` and
+  {forward}`TauCeti.ButcherTableau.explicitLipschitzConst_heun`: the constant is $`L` for the
+  explicit Euler method and $`L (1 + h L / 2)` for Heun's method.
 
 ## References
 
-* D. Mirzaei, *Lecture notes: numerical solution of ODEs*, arXiv:2412.19959, 2024, Example 2.3,
-  for the constant `L + (h/2) L²` of the explicit midpoint method.
+* D. Mirzaei, _Lecture notes: numerical solution of ODEs_, arXiv:2412.19959, 2024, Example 2.3,
+  for the constant $`L + (h/2) L^2` of the explicit midpoint method.
 -/
 
 public section
@@ -69,10 +77,10 @@ namespace ButcherTableau
 
 variable {s : ℕ} (T : ButcherTableau s)
 
-/-- The **Lipschitz constant of an explicit Runge–Kutta method** with step `h` for a field that is
-`L`-Lipschitz in the state:
-`L * ∑ i, |b i| * ((∑ m < s, (h L)^m • |A|^m) 𝟙) i`, where `|A|` is the entrywise absolute value of
-the matrix of the tableau and `𝟙` the vector with all entries `1`. -/
+/-- The *Lipschitz constant of an explicit Runge–Kutta method* with step {lean}`h` for a field that
+is {lean}`L`-Lipschitz in the state:
+$`L \sum_i |b_i| \left(\left(\sum_{m < s} (h L)^m |A|^m\right) 𝟙\right)_i`, where $`|A|` is the
+entrywise absolute value of the matrix of the tableau and $`𝟙` the vector with all entries $`1`. -/
 noncomputable def explicitLipschitzConst (L h : ℝ) : ℝ :=
   L * ∑ i, |T.b i| * ((∑ m ∈ range s, (h * L) ^ m • T.A.map abs ^ m) *ᵥ 1) i
 
@@ -81,7 +89,7 @@ theorem explicitLipschitzConst_def (L h : ℝ) :
       L * ∑ i, |T.b i| * ((∑ m ∈ range s, (h * L) ^ m • T.A.map abs ^ m) *ᵥ 1) i :=
   (rfl)
 
-/-- The constant `T.explicitLipschitzConst L h`, expanded as a polynomial in `h L`. -/
+/-- The constant {lean}`T.explicitLipschitzConst L h`, expanded as a polynomial in {lean}`h * L`. -/
 theorem explicitLipschitzConst_eq_sum (L h : ℝ) :
     T.explicitLipschitzConst L h =
       L * ∑ i, |T.b i| * ∑ m ∈ range s, (h * L) ^ m * (T.A.map abs ^ m *ᵥ 1) i := by
@@ -89,7 +97,8 @@ theorem explicitLipschitzConst_eq_sum (L h : ℝ) :
 
 variable {T}
 
-/-- The constant `T.explicitLipschitzConst L h` is nonnegative for `L ≥ 0` and `h ≥ 0`. -/
+/-- The constant {lean}`T.explicitLipschitzConst L h` is nonnegative for $`L \ge 0` and $`h \ge 0`.
+-/
 theorem explicitLipschitzConst_nonneg {L h : ℝ} (hL : 0 ≤ L) (hh : 0 ≤ h) :
     0 ≤ T.explicitLipschitzConst L h := by
   rw [explicitLipschitzConst_eq_sum]
@@ -99,7 +108,8 @@ theorem explicitLipschitzConst_nonneg {L h : ℝ} (hL : 0 ≤ L) (hh : 0 ≤ h) 
         fun _ ↦ zero_le_one
 
 variable (T) in
-/-- For `L ≥ 0` the constant `T.explicitLipschitzConst L h` is nondecreasing in the step `h ≥ 0`.
+/-- For $`L \ge 0` the constant {lean}`T.explicitLipschitzConst L` evaluated at $`h` is
+nondecreasing in the step $`h \ge 0`.
 -/
 theorem monotoneOn_explicitLipschitzConst {L : ℝ} (hL : 0 ≤ L) :
     MonotoneOn (T.explicitLipschitzConst L) (Set.Ici 0) := by
@@ -111,8 +121,9 @@ theorem monotoneOn_explicitLipschitzConst {L : ℝ} (hL : 0 ≤ L) :
         fun _ ↦ zero_le_one) (abs_nonneg _)) hL
   exact pow_le_pow_left₀ (mul_nonneg (Set.mem_Ici.mp hh) hL) (mul_le_mul_of_nonneg_right hhh' hL) m
 
-/-- If every absolute row sum `∑ j, |A i j|` is at most `α`, then
-`T.explicitLipschitzConst L h ≤ L (∑ i, |b i|) ∑ m < s, (h L α)^m` for `L ≥ 0` and `h ≥ 0`. -/
+/-- If every absolute row sum {forward_lean}`∑ j, |A i j|` is at most {lean}`α`, then
+{lean}`T.explicitLipschitzConst L h ≤ L * (∑ i, |T.b i|) * ∑ m ∈ range s, (h * L * α) ^ m` for
+$`L \ge 0` and $`h \ge 0`. -/
 theorem explicitLipschitzConst_le_of_sum_abs_le {L h α : ℝ} (hL : 0 ≤ L) (hh : 0 ≤ h)
     (hα : ∀ i, ∑ j, |T.A i j| ≤ α) :
     T.explicitLipschitzConst L h ≤ L * (∑ i, |T.b i|) * ∑ m ∈ range s, (h * L * α) ^ m := by
@@ -123,14 +134,14 @@ theorem explicitLipschitzConst_le_of_sum_abs_le {L h α : ℝ} (hL : 0 ≤ L) (h
   exact mul_le_mul_of_nonneg_left (Matrix.map_abs_pow_mulVec_one_apply_le hα m i)
     (pow_nonneg (mul_nonneg hh hL) m)
 
-/-- The explicit Euler method has Lipschitz constant `L`. -/
+/-- The explicit Euler method has Lipschitz constant {lean}`L`. -/
 @[simp]
 theorem explicitLipschitzConst_explicitEuler (L h : ℝ) :
     explicitEuler.explicitLipschitzConst L h = L := by
   simp [explicitLipschitzConst_eq_sum]
 
-/-- The constant `T.explicitLipschitzConst L h` of a two-stage tableau, written out in the
-entries of `b` and `A`. -/
+/-- The constant {lean}`T.explicitLipschitzConst L h` of a two-stage tableau, written out in the
+entries of {name}`b` and {name}`A`. -/
 theorem explicitLipschitzConst_eq_of_two_stages (T : ButcherTableau 2) (L h : ℝ) :
     T.explicitLipschitzConst L h =
       L * (|T.b 0| * (1 + h * L * (|T.A 0 0| + |T.A 0 1|)) +
@@ -138,7 +149,7 @@ theorem explicitLipschitzConst_eq_of_two_stages (T : ButcherTableau 2) (L h : �
   simp [explicitLipschitzConst_eq_sum, sum_range_succ, Fin.sum_univ_two, Matrix.mulVec,
     dotProduct]
 
-/-- Heun's method has Lipschitz constant `L (1 + h L / 2)`. -/
+/-- Heun's method has Lipschitz constant $`L (1 + h L / 2)`. -/
 theorem explicitLipschitzConst_heun (L h : ℝ) :
     heun.explicitLipschitzConst L h = L * (1 + h * L / 2) := by
   rw [explicitLipschitzConst_eq_of_two_stages]
@@ -150,9 +161,9 @@ theorem explicitLipschitzConst_heun (L h : ℝ) :
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E → E} {L : ℝ≥0}
 
-/-- **Stage differences of an explicit method.** If `f` is `L`-Lipschitz in the state, the stage
-vectors of an explicit tableau at two points `y` and `y'` satisfy
-`‖k i - k' i‖ ≤ L ((∑ m < s, (|h| L)^m • |A|^m) 𝟙) i ‖y - y'‖`. -/
+/-- *Stage differences of an explicit method.* If {lean}`f` is {lean}`L`-Lipschitz in the state, the
+stage vectors of an explicit tableau at two points {lean}`y` and {lean}`y'` satisfy
+$`\|k_i - k'_i\| \le L \left(\left(\sum_{m < s} (|h| L)^m |A|^m\right) 𝟙\right)_i \|y - y'\|`. -/
 theorem norm_stages_sub_le_of_isExplicit (hT : T.IsExplicit) (hf : ∀ t, LipschitzWith L (f t))
     (t : ℝ) (y y' : E) (h : ℝ) (i : Fin s) :
     ‖T.stages f t y h i - T.stages f t y' h i‖ ≤
@@ -200,9 +211,9 @@ theorem norm_stages_sub_le_of_isExplicit (hT : T.IsExplicit) (hf : ∀ t, Lipsch
           rw [hu_eq i, mul_add, add_mul, mul_one, mul_sum, sum_mul]
           exact congrArg _ (sum_congr rfl fun j _ ↦ by ring)
 
-/-- **Lipschitz constant of an explicit method.** If `f` is `L`-Lipschitz in the state, the
-increment function of an explicit tableau satisfies
-`‖T.increment f t y h - T.increment f t y' h‖ ≤ T.explicitLipschitzConst L |h| * ‖y - y'‖`. -/
+/-- *Lipschitz constant of an explicit method.* If {lean}`f` is {lean}`L`-Lipschitz in the state,
+the increment function of an explicit tableau satisfies
+{lean}`‖T.increment f t y h - T.increment f t y' h‖ ≤ T.explicitLipschitzConst L |h| * ‖y - y'‖`. -/
 theorem norm_increment_sub_le_of_isExplicit (hT : T.IsExplicit)
     (hf : ∀ t, LipschitzWith L (f t)) (t : ℝ) (y y' : E) (h : ℝ) :
     ‖T.increment f t y h - T.increment f t y' h‖ ≤
@@ -221,19 +232,20 @@ theorem norm_increment_sub_le_of_isExplicit (hT : T.IsExplicit)
         exact sum_congr rfl fun i _ ↦ by ring
 
 /-- The increment function of an explicit tableau is Lipschitz in the state, with constant
-`T.explicitLipschitzConst L |h|`, when `f` is `L`-Lipschitz in the state. -/
+{lean}`T.explicitLipschitzConst L |h|`, when {lean}`f` is {lean}`L`-Lipschitz in the state. -/
 theorem lipschitzWith_increment_of_isExplicit (hT : T.IsExplicit)
     (hf : ∀ t, LipschitzWith L (f t)) (t h : ℝ) :
     LipschitzWith (T.explicitLipschitzConst L |h|).toNNReal fun y ↦ T.increment f t y h :=
   LipschitzWith.of_dist_le' fun y y' ↦ by
     simpa only [dist_eq_norm] using norm_increment_sub_le_of_isExplicit hT hf t y y' h
 
-/-- **The convergence theorem for explicit Runge–Kutta methods.** Let `f` be `L`-Lipschitz in the
-state, and let the defect of the curve `y` for the method of an explicit tableau be at most
-`C s ^ (p + 1)` for steps `s ∈ [0, hmax]` inside `[t₀, b]`. On every mesh with steps in
-`[0, hmax]` and last node `t_N ≤ b`, the numerical solution `Y` from `y₀` satisfies
-`‖y (t_n) - Y n‖ ≤ gronwallBound ‖y t₀ - y₀‖ (T.explicitLipschitzConst L hmax) (C hmax ^ p)
-(t_n - t₀)` for `n ≤ N`. -/
+/-- *The convergence theorem for explicit Runge–Kutta methods.* Let {lean}`f` be {lean}`L`-Lipschitz
+in the state, and let the defect of the curve {lean}`y` for the method of an explicit tableau be at
+most $`C s^{p + 1}` for steps $`s \in [0, \mathit{hmax}]` inside $`[t_0, b]`. On every mesh with
+steps in {lean}`[0, hmax]` and last node $`t_N \le b`, the numerical solution $`Y` from {lean}`y₀`
+satisfies
+$`\|y(t_n) - Y(n)\| \le \operatorname{gronwallBound}(\|y(t_0) - y_0\|, \operatorname{explicitLipschitzConst}(T, L, \mathit{hmax}), C \, \mathit{hmax}^p, t_n - t_0)`
+for $`n \le N`. -/
 theorem norm_sub_oneStepSeq_increment_le_of_isExplicit (hT : T.IsExplicit)
     (hf : ∀ t, LipschitzWith L (f t)) {y : ℝ → E} {t₀ b hmax C : ℝ} {p N : ℕ} {h : ℕ → ℝ}
     (y₀ : E) (hh : ∀ n < N, 0 ≤ h n ∧ h n ≤ hmax) (hb : meshNode t₀ h N ≤ b)

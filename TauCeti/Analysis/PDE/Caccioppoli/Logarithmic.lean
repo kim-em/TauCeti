@@ -12,55 +12,61 @@ import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Analysis.Sobolev.Poincare.Wirtinger.W1p
 import TauCeti.Analysis.Sobolev.W1p.ChainRule
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The logarithmic Caccioppoli inequality for positive supersolutions
 
-Let `a` be measurable and uniformly elliptic on `Ω ⊆ ℝⁿ` with constants `0 < λ ≤ Λ`, and let
-`u ∈ H¹(Ω)` be a weak supersolution of the divergence-form equation
+Let $`a` be measurable and uniformly elliptic on $`\Omega \subseteq \mathbb{R}^n` with constants
+$`0 < \lambda \le \Lambda`, and let $`u \in H^1(\Omega)` be a weak supersolution of the
+divergence-form equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≥ 0` in `Ω`,
+$`-\partial_i(a^{ij} \partial_j u) \ge 0` in $`\Omega`,
 
-meaning `a(u, v) ≥ 0` for every nonnegative `v ∈ H¹₀(Ω)`. If `u` is bounded below by a positive
-constant on the support of a smooth cutoff `ψ` compactly supported in `Ω`, then
+meaning $`a(u, v) \ge 0` for every nonnegative $`v \in H^1_0(\Omega)`. If $`u` is bounded below by a
+positive constant on the support of a smooth cutoff $`\psi` compactly supported in $`\Omega`, then
 
-`∫_Ω ψ² ‖∇u‖² / u² ≤ (2Λ/λ)² ∫_Ω ‖∇ψ‖²`.
+$`\int_\Omega \psi^2 \|\nabla u\|^2 / u^2 \le (2\Lambda/\lambda)^2 \int_\Omega \|\nabla\psi\|^2`.
 
-This is the **logarithmic Caccioppoli inequality**: `‖∇u‖ / u = ‖∇ log u‖`, so the gradient of
-`log u` is controlled by the cutoff alone, independently of the size of `u`. Combined with the
-Poincaré–Wirtinger inequality on balls it shows that `log u` has bounded mean oscillation: on
-every ball `B(x₀, R)` with `B(x₀, 2R) ⊆ Ω`, if `u ≥ m` almost everywhere on the doubled ball
-`B(x₀, 2R)` for some constant `m > 0`, then
+This is the *logarithmic Caccioppoli inequality*: $`\|\nabla u\| / u = \|\nabla \log u\|`, so the
+gradient of $`\log u` is controlled by the cutoff alone, independently of the size of $`u`. Combined
+with the Poincaré–Wirtinger inequality on balls it shows that $`\log u` has bounded mean
+oscillation: on every ball $`B(x_0, R)` with $`B(x_0, 2R) \subseteq \Omega`, if $`u \ge m` almost
+everywhere on the doubled ball $`B(x_0, 2R)` for some constant $`m > 0`, then
 
-`∫_{B(x₀, R)} (log u - (log u)_{B(x₀, R)})² ≤ C (Λ/λ)² |B(x₀, R)|`,
+$`\int_{B(x_0, R)} (\log u - (\log u)_{B(x_0, R)})^2 \le C (\Lambda/\lambda)^2 |B(x_0, R)|`,
 
-with `C` depending only on the dimension. This estimate is the bridge between the bounds for
+with $`C` depending only on the dimension. This estimate is the bridge between the bounds for
 subsolutions and for supersolutions in Moser's proof of the Harnack inequality: through the
 John–Nirenberg inequality, or the Bombieri–Giusti lemma, it is what allows the averages of a
-small positive power of `u` and of its reciprocal to be compared.
+small positive power of $`u` and of its reciprocal to be compared.
 
-The proof tests the supersolution inequality against `ψ²/u`, which lies in `H¹₀(Ω)`, with weak
-gradient `2ψ ∇ψ / u - ψ² ∇u / u²`. Since `u` is only bounded below on the support of `ψ`, the
-reciprocal is realised as a composition `F ∘ u` with a `C¹` function `F` that has bounded
-derivative, vanishes near `0` and agrees with `t ↦ 1/t` for `t ≥ m/2`; the logarithm is handled
-in the same way for the mean-oscillation bound.
+The proof tests the supersolution inequality against $`\psi^2/u`, which lies in $`H^1_0(\Omega)`,
+with weak gradient $`2\psi \nabla\psi / u - \psi^2 \nabla u / u^2`. Since $`u` is only bounded below
+on the support of $`\psi`, the reciprocal is realised as a composition $`F \circ u` with a $`C^1`
+function $`F` that has bounded derivative, vanishes near $`0` and agrees with $`t \mapsto 1/t` for
+$`t \ge m/2`; the logarithm is handled in the same way for the mean-oscillation bound.
 
 ## Main declarations
 
-* `TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_div_sq_le`: the
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_div_sq_le`: the
   logarithmic Caccioppoli inequality.
-* `TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_div_sq_le`: its form on concentric balls,
-  `∫_{B(x₀, r)} ‖∇u‖² / u² ≤ (2Λ/λ)² (c / (R - r))² |B(x₀, R)|`.
-* `TauCeti.PDE.exists_setIntegral_ball_log_sub_setAverage_sq_le`: the `L²` mean oscillation of
-  `log u` on a ball is bounded by a dimensional constant times `(Λ/λ)²`.
+* {forward}`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_div_sq_le`: its form on concentric
+  balls,
+  $`\int_{B(x_0, r)} \|\nabla u\|^2 / u^2 \le (2\Lambda/\lambda)^2 (c / (R - r))^2 |B(x_0, R)|`.
+* {forward}`TauCeti.PDE.exists_setIntegral_ball_log_sub_setAverage_sq_le`: the $`L^2` mean
+  oscillation of $`\log u` on a ball is bounded by a dimensional constant times
+  $`(\Lambda/\lambda)^2`.
 
 ## References
 
-* J. Moser, *On Harnack's theorem for elliptic differential equations*, Comm. Pure Appl. Math.
+* J. Moser, _On Harnack's theorem for elliptic differential equations_, Comm. Pure Appl. Math.
   14 (1961).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  §8.6 (the estimate for `log u` in the proof of Theorem 8.18).
-* Q. Han, F. Lin, *Elliptic Partial Differential Equations*, Chapter 4.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  §8.6 (the estimate for $`\log u` in the proof of Theorem 8.18).
+* Q. Han, F. Lin, _Elliptic Partial Differential Equations_, Chapter 4.
 -/
 
 public section
@@ -78,8 +84,9 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure] {Omega : Opens (EuclideanSpace ℝ ι)}
   {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
 
-/-- If `|ψ| ≤ M` and `u ≥ m > 0` on the support of `ψ`, then `ψ² ‖∇u‖² / u²` is integrable on
-`Ω`, being dominated by `(M/m)² ‖∇u‖²`. -/
+/-- If $`|\psi| \le M` and $`u \ge m > 0` on the support of {lean}`ψ`, then
+$`\psi^2 \|\nabla u\|^2 / u^2` is integrable on $`\Omega`, being dominated by
+$`(M/m)^2 \|\nabla u\|^2`. -/
 private theorem integrable_sq_mul_norm_gradient_sq_div_sq {u : W1p mu Omega 2}
     {ψ : EuclideanSpace ℝ ι → ℝ} (hψ : Continuous ψ) {M : ℝ} (hψM : ∀ x, |ψ x| ≤ M) {m : ℝ}
     (hm : 0 < m) (hum : ∀ᵐ x ∂mu.restrict Omega, x ∈ tsupport ψ → m ≤ W1p.value u x) :
@@ -113,13 +120,14 @@ private theorem integrable_sq_mul_norm_gradient_sq_div_sq {u : W1p mu Omega 2}
 
 variable [DecidableEq ι]
 
-/-- The pointwise form of the logarithmic Caccioppoli inequality. Let `A` satisfy the ellipticity
-bounds with constants `λ, Λ`. At a point where `u = c > 0`, `∇u = g`, `ψ = z` and `∇ψ = q`, the
-gradient of the test function `ψ²/u` is `z (z (-g/c²) + q/c) + (z/c) q`, and
+/-- The pointwise form of the logarithmic Caccioppoli inequality. Let {lean}`A` satisfy the
+ellipticity bounds with constants $`\lambda, \Lambda`. At a point where $`u = c > 0`,
+$`\nabla u = g`, $`\psi = z` and $`\nabla\psi = q`, the gradient of the test function $`\psi^2/u` is
+$`z (z (-g/c^2) + q/c) + (z/c) q`, and
 
-`λ z² ‖g‖²/c² ≤ -⟨A g, ∇(ψ²/u)⟩ + (λ/2) z² ‖g‖²/c² + (2Λ²/λ) ‖q‖²`.
+$`\lambda z^2 \|g\|^2/c^2 \le -\langle A g, \nabla(\psi^2/u)\rangle + (\lambda/2) z^2 \|g\|^2/c^2 + (2\Lambda^2/\lambda) \|q\|^2`.
 
-This is `TauCeti.PDE.mul_sq_mul_norm_sq_le_matrixBilinearForm_add` at `g/c`, with the sign of
+This is {name}`TauCeti.PDE.mul_sq_mul_norm_sq_le_matrixBilinearForm_add` at $`g/c`, with the sign of
 the cross term reversed. -/
 private theorem mul_sq_mul_norm_sq_div_sq_le_neg_matrixBilinearForm_add {A : Matrix ι ι ℝ}
     (hlam : 0 < lam) (hlower : ∀ ξ : EuclideanSpace ℝ ι, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
@@ -147,8 +155,9 @@ private theorem mul_sq_mul_norm_sq_div_sq_le_neg_matrixBilinearForm_add {A : Mat
   exact hkey
 
 omit [DecidableEq ι] in
-/-- The reciprocal `1 / u`, cut off below `m > 0`, is an element `z = F ∘ u` of `H¹(Ω)` with
-`F = positiveCutoff m (·⁻¹)`, whose value and weak gradient are `F(u)` and `F'(u) ∇u`. -/
+/-- The reciprocal $`1 / u`, cut off below $`m > 0`, is an element $`z = F \circ u` of
+$`H^1(\Omega)` with {forward_lean}`F = positiveCutoff m (·⁻¹)`, whose value and weak gradient are
+$`F(u)` and $`F'(u) \nabla u`. -/
 private theorem exists_value_gradient_positiveCutoff_inv {u : W1p mu Omega 2} {m : ℝ}
     (hm : 0 < m) :
     ∃ z : W1p mu Omega 2,
@@ -170,12 +179,13 @@ private theorem exists_value_gradient_positiveCutoff_inv {u : W1p mu Omega 2} {m
     W1p.value_contDiffComp_ae (by norm_num) hFC hMF hF0 u,
     W1p.gradient_contDiffComp_ae (by norm_num) hFC hMF hF0 u⟩
 
-/-- The test function `v = ψ² / u` of the logarithmic Caccioppoli inequality: it lies in `H¹₀(Ω)`,
-is nonnegative, and its energy density satisfies the pointwise estimate
+/-- The test function $`v = \psi^2 / u` of the logarithmic Caccioppoli inequality: it lies in
+$`H^1_0(\Omega)`, is nonnegative, and its energy density satisfies the pointwise estimate
 
-`λ ψ² ‖∇u‖² / u² ≤ -e(u, v) + (λ/2) ψ² ‖∇u‖² / u² + (2Λ²/λ) ‖∇ψ‖²`,
+$`\lambda \psi^2 \|\nabla u\|^2 / u^2 \le -e(u, v) + (\lambda/2) \psi^2 \|\nabla u\|^2 / u^2 + (2\Lambda^2/\lambda) \|\nabla\psi\|^2`,
 
-obtained from `mul_sq_mul_norm_sq_div_sq_le_neg_matrixBilinearForm_add` where `ψ ≠ 0`. -/
+obtained from {name}`mul_sq_mul_norm_sq_div_sq_le_neg_matrixBilinearForm_add` where $`\psi \ne 0`.
+-/
 private theorem exists_nonneg_mem_w1p0Submodule_energyIntegrand_le
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     {u : W1p mu Omega 2} {ψ : EuclideanSpace ℝ ι → ℝ} (hψ : ContDiff ℝ ∞ ψ)
@@ -222,16 +232,16 @@ private theorem exists_nonneg_mem_w1p0Submodule_energyIntegrand_le
       (h.upper_bound hx) hu0 _ _ _
   · simp [image_eq_zero_of_notMem_tsupport hxs, gradient_of_notMem_tsupport hxs]
 
-/-- **The logarithmic Caccioppoli inequality.** Let `a` be measurable and uniformly elliptic on
-`Ω` with constants `0 < λ ≤ Λ`, and let `u ∈ H¹(Ω)` be a weak supersolution of
-`-∂ᵢ(aⁱʲ ∂ⱼu) ≥ 0`, that is `a(u, v) ≥ 0` for every nonnegative `v ∈ H¹₀(Ω)`. Let `ψ` be smooth
-and compactly supported in `Ω`, and suppose that `u ≥ m` almost everywhere on the support of `ψ`
-for some `m > 0`. Then
+/-- *The logarithmic Caccioppoli inequality.* Let {lean}`a` be measurable and uniformly elliptic on
+$`\Omega` with constants $`0 < \lambda \le \Lambda`, and let $`u \in H^1(\Omega)` be a weak
+supersolution of $`-\partial_i(a^{ij} \partial_j u) \ge 0`, that is $`a(u, v) \ge 0` for every
+nonnegative $`v \in H^1_0(\Omega)`. Let {lean}`ψ` be smooth and compactly supported in $`\Omega`,
+and suppose that $`u \ge m` almost everywhere on the support of {lean}`ψ` for some $`m > 0`. Then
 
-`∫_Ω ψ² ‖∇u‖² / u² ≤ (2Λ/λ)² ∫_Ω ‖∇ψ‖²`.
+$`\int_\Omega \psi^2 \|\nabla u\|^2 / u^2 \le (2\Lambda/\lambda)^2 \int_\Omega \|\nabla\psi\|^2`.
 
-The left side is `∫_Ω ψ² ‖∇ log u‖²`; the bound does not depend on `m`, on the size of `u`, or
-on any regularity of the coefficients beyond measurability. -/
+The left side is $`\int_\Omega \psi^2 \|\nabla \log u\|^2`; the bound does not depend on {lean}`m`,
+on the size of {lean}`u`, or on any regularity of the coefficients beyond measurability. -/
 theorem UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_div_sq_le
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) {u : W1p mu Omega 2}
@@ -288,9 +298,10 @@ theorem UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_div_sq_le
     _ = (2 * Lam / lam) ^ 2 * Y := by field_simp
 
 omit [DecidableEq ι] in
-/-- If `u ≥ m > 0` almost everywhere on the ball `B(x₀, R) ⊆ Ω`, then `log u` is an element `w` of
-`H¹(B(x₀, R))` with value `log u` and `‖∇w‖² = ‖∇u‖² / u²` almost everywhere on the ball: the
-restriction of `W1p.exists_value_gradient_ae_eq_log` to the ball. -/
+/-- If $`u \ge m > 0` almost everywhere on the ball $`B(x_0, R) \subseteq \Omega`, then $`\log u` is
+an element $`w` of $`H^1(B(x_0, R))` with value $`\log u` and
+$`\|\nabla w\|^2 = \|\nabla u\|^2 / u^2` almost everywhere on the ball: the restriction of
+{name}`W1p.exists_value_gradient_ae_eq_log` to the ball. -/
 private theorem exists_w1p_value_log_gradient_sq {u : W1p mu Omega 2} {x₀ : EuclideanSpace ℝ ι}
     {R m : ℝ} (hball : ball x₀ R ⊆ (Omega : Set (EuclideanSpace ℝ ι))) (hm : 0 < m)
     (hum : ∀ᵐ x ∂mu.restrict (ball x₀ R), m ≤ W1p.value u x) :
@@ -312,13 +323,14 @@ private theorem exists_w1p_value_log_gradient_sq {u : W1p mu Omega 2} {x₀ : Eu
     rw [hx, hux, hgx, norm_smul, Real.norm_eq_abs, abs_inv, abs_of_pos (hm.trans_le hmx)]
     ring
 
-/-- **The logarithmic Caccioppoli inequality on concentric balls.** There is a constant `c > 0`,
+/-- *The logarithmic Caccioppoli inequality on concentric balls.* There is a constant $`c > 0`,
 depending only on the dimension, such that the following holds for every additive Haar measure
-`μ`. Let `a` be measurable and uniformly elliptic on `Ω` with constants `0 < λ ≤ Λ`, and let
-`u ∈ H¹(Ω)` be a weak supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≥ 0`. If `B(x₀, r) ⊆ B(x₀, R) ⊆ Ω` with
-`0 < r < R`, and `u ≥ m` almost everywhere on `B(x₀, R)` for some `m > 0`, then
+$`\mu`. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`0 < \lambda \le \Lambda`, and let $`u \in H^1(\Omega)` be a weak supersolution of
+$`-\partial_i(a^{ij} \partial_j u) \ge 0`. If $`B(x_0, r) \subseteq B(x_0, R) \subseteq \Omega` with
+$`0 < r < R`, and $`u \ge m` almost everywhere on $`B(x_0, R)` for some $`m > 0`, then
 
-`∫_{B(x₀, r)} ‖∇u‖² / u² ≤ (2Λ/λ)² (c / (R - r))² |B(x₀, R)|`. -/
+$`\int_{B(x_0, r)} \|\nabla u\|^2 / u^2 \le (2\Lambda/\lambda)^2 (c / (R - r))^2 |B(x_0, R)|`. -/
 theorem exists_setIntegral_ball_norm_gradient_sq_div_sq_le :
     ∃ c : ℝ, 0 < c ∧ ∀ {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
       {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
@@ -383,16 +395,17 @@ theorem exists_setIntegral_ball_norm_gradient_sq_div_sq_le :
     _ ≤ (2 * Lam / lam) ^ 2 * (G ^ 2 * mu.real (ball x₀ R)) := by gcongr
     _ = _ := by ring
 
-/-- **Bounded mean oscillation of the logarithm of a positive supersolution (Moser).** There is
-a constant `C > 0`, depending only on the dimension, such that the following holds for every
-additive Haar measure `μ`. Let `a` be measurable and uniformly elliptic on `Ω` with constants
-`0 < λ ≤ Λ`, and let `u ∈ H¹(Ω)` be a weak supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) ≥ 0`. If
-`B(x₀, 2R) ⊆ Ω` and `u ≥ m` almost everywhere on `B(x₀, 2R)` for some `m > 0`, then
+/-- *Bounded mean oscillation of the logarithm of a positive supersolution (Moser).* There is a
+constant $`C > 0`, depending only on the dimension, such that the following holds for every additive
+Haar measure $`\mu`. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`0 < \lambda \le \Lambda`, and let $`u \in H^1(\Omega)` be a weak supersolution of
+$`-\partial_i(a^{ij} \partial_j u) \ge 0`. If $`B(x_0, 2R) \subseteq \Omega` and $`u \ge m` almost
+everywhere on $`B(x_0, 2R)` for some $`m > 0`, then
 
-`∫_{B(x₀, R)} (log u - (log u)_{B(x₀, R)})² ≤ C (Λ/λ)² |B(x₀, R)|`,
+$`\int_{B(x_0, R)} (\log u - (\log u)_{B(x_0, R)})^2 \le C (\Lambda/\lambda)^2 |B(x_0, R)|`,
 
-where `(log u)_{B(x₀, R)}` is the mean of `log u` over the ball. The bound does not depend on
-`m`, on `R`, or on the size of `u`. -/
+where $`(\log u)_{B(x_0, R)}` is the mean of $`\log u` over the ball. The bound does not depend on
+$`m`, on $`R`, or on the size of $`u`. -/
 theorem exists_setIntegral_ball_log_sub_setAverage_sq_le :
     ∃ C : ℝ, 0 < C ∧ ∀ {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
       {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}

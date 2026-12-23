@@ -10,55 +10,60 @@ public import TauCeti.Analysis.ODE.OneStep.Convergence
 public import TauCeti.Analysis.ODE.RungeKutta.Basic
 import TauCeti.Analysis.Normed.Module.Basic
 import TauCeti.Topology.MetricSpace.Contracting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solvability of the stage equations and the Lipschitz constant of Runge–Kutta methods
 
 For an implicit Butcher tableau the stage equations
 
-  `k i = f (t + c i * h) (y + h • ∑ j, A i j • k j)`, for every stage `i`,
+  $`k_i = f(t + c_i h, y + h \sum_j A_{ij} k_j)`, for every stage $`i`,
 
-are a genuine fixed-point problem. If the field `f` is `L`-Lipschitz in the state and every
-absolute row sum `∑ j, |A i j|` of the matrix of the tableau is at most `α`, the stage map
-`TauCeti.ButcherTableau.stageMap` is Lipschitz with constant `|h| L α` for the supremum norm on
-stage vectors. When `|h| L α < 1` it is a contraction, so on a complete space the stage equations
-have exactly one solution, by the contraction mapping theorem. This applies to every tableau,
-explicit or implicit, and is what the increment function `TauCeti.ButcherTableau.increment` needs
-to be the genuine Runge–Kutta method rather than its junk value.
+are a genuine fixed-point problem. If the field $`f` is $`L`-Lipschitz in the state and every
+absolute row sum {forward_lean (ns := TauCeti.ButcherTableau)}`∑ j, |A i j|` of the matrix of the
+tableau is at most $`\alpha`, the stage map {name}`TauCeti.ButcherTableau.stageMap` is Lipschitz
+with constant $`|h| L \alpha` for the supremum norm on stage vectors. When $`|h| L \alpha < 1` it is
+a contraction, so on a complete space the stage equations have exactly one solution, by the
+contraction mapping theorem. This applies to every tableau, explicit or implicit, and is what the
+increment function {name}`TauCeti.ButcherTableau.increment` needs to be the genuine Runge–Kutta
+method rather than its junk value.
 
-Under the same smallness condition the stage vectors at two points `y` and `y'` differ by at most
-`L / (1 - |h| L α) ‖y - y'‖`, so the increment function is Lipschitz in the state with constant
-`L (∑ i, |b i|) / (1 - |h| L α)`. This is the hypothesis on the increment function of the
-convergence theorem `TauCeti.norm_sub_oneStepSeq_le`, which therefore applies to every Runge–Kutta
-method with small enough steps.
+Under the same smallness condition the stage vectors at two points $`y` and $`y'` differ by at most
+$`L / (1 - |h| L \alpha) \|y - y'\|`, so the increment function is Lipschitz in the state with
+constant $`L (\sum_i |b_i|) / (1 - |h| L \alpha)`. This is the hypothesis on the increment function
+of the convergence theorem {name}`TauCeti.norm_sub_oneStepSeq_le`, which therefore applies to every
+Runge–Kutta method with small enough steps.
 
 ## Main results
 
-* `TauCeti.ButcherTableau.norm_stageMap_apply_sub_stageMap_apply_le`: at every stage `i`,
-  `‖stageMap y k i - stageMap y' k' i‖ ≤ L (‖y - y'‖ + |h| ‖∑ j, A i j • (k j - k' j)‖)`.
-* `TauCeti.ButcherTableau.norm_stageMap_sub_stageMap_le`: the stage map at two points `y`, `y'`
-  and two stage vectors `k`, `k'` satisfies
-  `‖stageMap y k - stageMap y' k'‖ ≤ L ‖y - y'‖ + |h| L α ‖k - k'‖`.
-* `TauCeti.ButcherTableau.contractingWith_stageMap`: for `|h| L α < 1` the stage map is a
-  contraction with constant `|h| L α`.
-* `TauCeti.ButcherTableau.existsUnique_isStage`: on a complete space the stage equations have
-  exactly one solution when `|h| L α < 1`.
-* `TauCeti.ButcherTableau.norm_sub_le_of_isStage`: two stage vectors at `y` and `y'` differ by at
-  most `L / (1 - |h| L α) ‖y - y'‖`, with no completeness assumption.
-* `TauCeti.ButcherTableau.norm_increment_sub_le`: the increment function is Lipschitz in the state
-  with constant `L (∑ i, |b i|) / (1 - |h| L α)`.
-* `TauCeti.ButcherTableau.continuousOn_increment`: for a jointly continuous field the increment
-  function is jointly continuous on the set of `(t, y, h)` with `|h| L α < 1`.
-* `TauCeti.ButcherTableau.norm_sub_oneStepSeq_increment_le`: the convergence theorem for a
-  Runge–Kutta method on meshes with steps in `[0, hmax]`, `hmax L α < 1`, with Lipschitz constant
-  `L (∑ i, |b i|) / (1 - hmax L α)`.
+* {forward}`TauCeti.ButcherTableau.norm_stageMap_apply_sub_stageMap_apply_le`: at every stage $`i`,
+  $`\|\operatorname{stageMap}(y, k, i) - \operatorname{stageMap}(y', k', i)\| \le L (\|y - y'\| + |h| \|\sum_j A_{ij} (k_j - k'_j)\|)`.
+* {forward}`TauCeti.ButcherTableau.norm_stageMap_sub_stageMap_le`: the stage map at two points $`y`,
+  $`y'` and two stage vectors $`k`, $`k'` satisfies
+  $`\|\operatorname{stageMap}(y, k) - \operatorname{stageMap}(y', k')\| \le L \|y - y'\| + |h| L \alpha \|k - k'\|`.
+* {forward}`TauCeti.ButcherTableau.contractingWith_stageMap`: for $`|h| L \alpha < 1` the stage map
+  is a contraction with constant $`|h| L \alpha`.
+* {forward}`TauCeti.ButcherTableau.existsUnique_isStage`: on a complete space the stage equations
+  have exactly one solution when $`|h| L \alpha < 1`.
+* {forward}`TauCeti.ButcherTableau.norm_sub_le_of_isStage`: two stage vectors at $`y` and $`y'`
+  differ by at most $`L / (1 - |h| L \alpha) \|y - y'\|`, with no completeness assumption.
+* {forward}`TauCeti.ButcherTableau.norm_increment_sub_le`: the increment function is Lipschitz in
+  the state with constant $`L (\sum_i |b_i|) / (1 - |h| L \alpha)`.
+* {forward}`TauCeti.ButcherTableau.continuousOn_increment`: for a jointly continuous field the
+  increment function is jointly continuous on the set of $`(t, y, h)` with $`|h| L \alpha < 1`.
+* {forward}`TauCeti.ButcherTableau.norm_sub_oneStepSeq_increment_le`: the convergence theorem for a
+  Runge–Kutta method on meshes with steps in $`[0, \operatorname{hmax}]`,
+  $`\operatorname{hmax}(L, \alpha) < 1`, with Lipschitz constant
+  $`L (\sum_i |b_i|) / (1 - \operatorname{hmax} L \alpha)`.
 
 ## References
 
 * E. Hairer, S. P. Nørsett and G. Wanner, *Solving Ordinary Differential Equations I: Nonstiff
   Problems*, 2nd ed., Springer, 1993, Section II.7, Theorem 7.2, for unique solvability of the
-  stage equations by fixed-point iteration when `h L max_i ∑ j, |A i j| < 1`.
-* J. C. Butcher, *Runge–Kutta methods*, Scholarpedia **2**(9):3147, 2007, section Implicit
+  stage equations by fixed-point iteration when $`h L \max_i \sum_j |A_{ij}| < 1`.
+* J. C. Butcher, _Runge–Kutta methods_, Scholarpedia *2*(9):3147, 2007, section Implicit
   Runge-Kutta methods.
 -/
 
@@ -77,9 +82,9 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E �
 
 /-! ### The stage map is a contraction -/
 
-/-- **The stage map is Lipschitz, stage by stage.** If `f` is `L`-Lipschitz in the state, then at
-every stage `i`
-`‖stageMap f t y h k i - stageMap f t y' h k' i‖ ≤ L (‖y - y'‖ + |h| ‖∑ j, A i j • (k j - k' j)‖)`.
+/-- *The stage map is Lipschitz, stage by stage.* If {lean}`f` is {lean}`L`-Lipschitz in the state,
+then at every stage {lean}`i`
+$`\|\operatorname{stageMap}(f, t, y, h, k, i) - \operatorname{stageMap}(f, t, y', h, k', i)\| \le L (\|y - y'\| + |h| \|\sum_j A_{ij} (k_j - k'_j)\|)`.
 -/
 theorem norm_stageMap_apply_sub_stageMap_apply_le (hf : ∀ t, LipschitzWith L (f t)) (t : ℝ)
     (y y' : E) (h : ℝ) (k k' : Fin s → E) (i : Fin s) :
@@ -95,9 +100,10 @@ theorem norm_stageMap_apply_sub_stageMap_apply_le (hf : ∀ t, LipschitzWith L (
   gcongr
   exact norm_add_le _ _
 
-/-- **The stage map is Lipschitz.** If `f` is `L`-Lipschitz in the state and every absolute row
-sum of `A` is at most `α`, then for the supremum norm on stage vectors
-`‖stageMap f t y h k - stageMap f t y' h k'‖ ≤ L ‖y - y'‖ + |h| L α ‖k - k'‖`. -/
+/-- *The stage map is Lipschitz.* If {lean}`f` is {lean}`L`-Lipschitz in the state and every
+absolute row sum of {name}`A` is at most {lean}`α`, then for the supremum norm on stage vectors
+$`\|\operatorname{stageMap}(f, t, y, h, k) - \operatorname{stageMap}(f, t, y', h, k')\| \le L \|y - y'\| + |h| L \alpha \|k - k'\|`.
+-/
 theorem norm_stageMap_sub_stageMap_le (hα : ∀ i, ∑ j, |T.A i j| ≤ α)
     (hf : ∀ t, LipschitzWith L (f t)) (t : ℝ) (y y' : E) (h : ℝ) (k k' : Fin s → E) :
     ‖T.stageMap f t y h k - T.stageMap f t y' h k'‖ ≤
@@ -117,8 +123,9 @@ theorem norm_stageMap_sub_stageMap_le (hα : ∀ i, ∑ j, |T.A i j| ≤ α)
         exact mul_le_mul_of_nonneg_right (hα i) (norm_nonneg _)
     _ = L * ‖y - y'‖ + |h| * L * α * ‖k - k'‖ := by ring
 
-/-- If `f` is `L`-Lipschitz in the state and every absolute row sum of `A` is at most `α`, the
-stage map is Lipschitz with constant `|h| L α` for the supremum norm on stage vectors. -/
+/-- If {lean}`f` is {lean}`L`-Lipschitz in the state and every absolute row sum of {name}`A` is at
+most {lean}`α`, the stage map is Lipschitz with constant $`|h| L \alpha` for the supremum norm on
+stage vectors. -/
 theorem lipschitzWith_stageMap (hα : ∀ i, ∑ j, |T.A i j| ≤ α) (hf : ∀ t, LipschitzWith L (f t))
     (t : ℝ) (y : E) (h : ℝ) : LipschitzWith (|h| * L * α).toNNReal (T.stageMap f t y h) :=
   LipschitzWith.of_dist_le_mul fun k k' ↦ by
@@ -127,9 +134,9 @@ theorem lipschitzWith_stageMap (hα : ∀ i, ∑ j, |T.A i j| ≤ α) (hf : ∀ 
     rw [dist_eq_norm, dist_eq_norm]
     exact this.trans (mul_le_mul_of_nonneg_right (Real.le_coe_toNNReal _) (norm_nonneg _))
 
-/-- **The stage map is a contraction.** If `f` is `L`-Lipschitz in the state, every absolute row
-sum of `A` is at most `α` and `|h| L α < 1`, the stage map is a contraction with constant
-`|h| L α` for the supremum norm on stage vectors. -/
+/-- *The stage map is a contraction.* If {lean}`f` is {lean}`L`-Lipschitz in the state, every
+absolute row sum of {name}`A` is at most {lean}`α` and $`|h| L \alpha < 1`, the stage map is a
+contraction with constant $`|h| L \alpha` for the supremum norm on stage vectors. -/
 theorem contractingWith_stageMap (hα : ∀ i, ∑ j, |T.A i j| ≤ α)
     (hf : ∀ t, LipschitzWith L (f t)) (hsmall : |h| * L * α < 1) (t : ℝ) (y : E) :
     ContractingWith (|h| * L * α).toNNReal (T.stageMap f t y h) :=
@@ -137,11 +144,11 @@ theorem contractingWith_stageMap (hα : ∀ i, ∑ j, |T.A i j| ≤ α)
 
 /-! ### Solvability of the stage equations -/
 
-/-- **Stage vectors depend Lipschitz-continuously on the point.** If `f` is `L`-Lipschitz in the
-state, every absolute row sum of `A` is at most `α` and `|h| L α < 1`, then a stage vector `k` at
-`y` and a stage vector `k'` at `y'` satisfy `‖k - k'‖ ≤ L / (1 - |h| L α) ‖y - y'‖` for the
-supremum norm. No completeness of `E` is needed; for `y = y'` this is uniqueness of the stage
-vector. -/
+/-- *Stage vectors depend Lipschitz-continuously on the point.* If {lean}`f` is {lean}`L`-Lipschitz
+in the state, every absolute row sum of {name}`A` is at most {lean}`α` and $`|h| L \alpha < 1`, then
+a stage vector {lean}`k` at {lean}`y` and a stage vector {lean}`k'` at {lean}`y'` satisfy
+$`\|k - k'\| \le L / (1 - |h| L \alpha) \|y - y'\|` for the supremum norm. No completeness of
+{lean}`E` is needed; for $`y = y'` this is uniqueness of the stage vector. -/
 theorem norm_sub_le_of_isStage (hα : ∀ i, ∑ j, |T.A i j| ≤ α) (hf : ∀ t, LipschitzWith L (f t))
     (hsmall : |h| * L * α < 1) {y y' : E} {k k' : Fin s → E} (hk : T.IsStage f t y h k)
     (hk' : T.IsStage f t y' h k') :
@@ -151,9 +158,10 @@ theorem norm_sub_le_of_isStage (hα : ∀ i, ∑ j, |T.A i j| ≤ α) (hf : ∀ 
   rw [div_mul_eq_mul_div, le_div_iff₀ (sub_pos.mpr hsmall)]
   linarith
 
-/-- **Unique solvability of the stage equations.** On a complete space, if `f` is `L`-Lipschitz
-in the state, every absolute row sum of `A` is at most `α` and `|h| L α < 1`, the stage equations
-have exactly one solution, for every time `t` and point `y`. -/
+/-- *Unique solvability of the stage equations.* On a complete space, if {lean}`f` is
+{lean}`L`-Lipschitz in the state, every absolute row sum of {name}`A` is at most {lean}`α` and
+$`|h| L \alpha < 1`, the stage equations have exactly one solution, for every time {lean}`t` and
+point {lean}`y`. -/
 theorem existsUnique_isStage [CompleteSpace E] (hα : ∀ i, ∑ j, |T.A i j| ≤ α)
     (hf : ∀ t, LipschitzWith L (f t)) (hsmall : |h| * L * α < 1) (t : ℝ) (y : E) :
     ∃! k, T.IsStage f t y h k := by
@@ -163,19 +171,21 @@ theorem existsUnique_isStage [CompleteSpace E] (hα : ∀ i, ∑ j, |T.A i j| �
 
 /-! ### The Lipschitz constant of the increment function -/
 
-/-- **Lipschitz bound on the stages.** On a complete space, if `f` is `L`-Lipschitz in the state,
-every absolute row sum of `A` is at most `α` and `|h| L α < 1`, then
-`‖stages f t y h - stages f t y' h‖ ≤ L / (1 - |h| L α) ‖y - y'‖` for the supremum norm. -/
+/-- *Lipschitz bound on the stages.* On a complete space, if {lean}`f` is {lean}`L`-Lipschitz in the
+state, every absolute row sum of {name}`A` is at most {lean}`α` and $`|h| L \alpha < 1`, then
+$`\|\operatorname{stages}(f, t, y, h) - \operatorname{stages}(f, t, y', h)\| \le L / (1 - |h| L \alpha) \|y - y'\|`
+for the supremum norm. -/
 theorem norm_stages_sub_le [CompleteSpace E] (hα : ∀ i, ∑ j, |T.A i j| ≤ α)
     (hf : ∀ t, LipschitzWith L (f t)) (hsmall : |h| * L * α < 1) (t : ℝ) (y y' : E) :
     ‖T.stages f t y h - T.stages f t y' h‖ ≤ L / (1 - |h| * L * α) * ‖y - y'‖ :=
   norm_sub_le_of_isStage hα hf hsmall (isStage_stages (existsUnique_isStage hα hf hsmall t y))
     (isStage_stages (existsUnique_isStage hα hf hsmall t y'))
 
-/-- **Lipschitz constant of a Runge–Kutta method.** On a complete space, if `f` is `L`-Lipschitz
-in the state, every absolute row sum of `A` is at most `α` and `|h| L α < 1`, the increment
-function satisfies
-`‖T.increment f t y h - T.increment f t y' h‖ ≤ L (∑ i, |b i|) / (1 - |h| L α) ‖y - y'‖`. -/
+/-- *Lipschitz constant of a Runge–Kutta method.* On a complete space, if {lean}`f` is
+{lean}`L`-Lipschitz in the state, every absolute row sum of {name}`A` is at most {lean}`α` and
+$`|h| L \alpha < 1`, the increment function satisfies
+$`\|\operatorname{increment}(f, t, y, h) - \operatorname{increment}(f, t, y', h)\| \le L (\sum_i |b_i|) / (1 - |h| L \alpha) \|y - y'\|`.
+-/
 theorem norm_increment_sub_le [CompleteSpace E] (hα : ∀ i, ∑ j, |T.A i j| ≤ α)
     (hf : ∀ t, LipschitzWith L (f t)) (hsmall : |h| * L * α < 1) (t : ℝ) (y y' : E) :
     ‖T.increment f t y h - T.increment f t y' h‖ ≤
@@ -191,9 +201,9 @@ theorem norm_increment_sub_le [CompleteSpace E] (hα : ∀ i, ∑ j, |T.A i j| �
         exact norm_stages_sub_le hα hf hsmall t y y'
     _ = L * (∑ i, |T.b i|) / (1 - |h| * L * α) * ‖y - y'‖ := by ring
 
-/-- On a complete space, if `f` is `L`-Lipschitz in the state, every absolute row sum of `A` is at
-most `α` and `|h| L α < 1`, the increment function is Lipschitz in the state with constant
-`L (∑ i, |b i|) / (1 - |h| L α)`. -/
+/-- On a complete space, if {lean}`f` is {lean}`L`-Lipschitz in the state, every absolute row sum of
+{name}`A` is at most {lean}`α` and $`|h| L \alpha < 1`, the increment function is Lipschitz in the
+state with constant $`L (\sum_i |b_i|) / (1 - |h| L \alpha)`. -/
 theorem lipschitzWith_increment [CompleteSpace E] (hα : ∀ i, ∑ j, |T.A i j| ≤ α)
     (hf : ∀ t, LipschitzWith L (f t)) (hsmall : |h| * L * α < 1) (t : ℝ) :
     LipschitzWith (L * (∑ i, |T.b i|) / (1 - |h| * L * α)).toNNReal
@@ -201,10 +211,11 @@ theorem lipschitzWith_increment [CompleteSpace E] (hα : ∀ i, ∑ j, |T.A i j|
   LipschitzWith.of_dist_le' fun y y' ↦ by
     simpa only [dist_eq_norm] using norm_increment_sub_le hα hf hsmall t y y'
 
-/-- **A Lipschitz constant for all small steps.** On a complete space, if `f` is `L`-Lipschitz in
-the state, every absolute row sum of `A` is at most `α` and `hmax L α < 1`, then for every step
-`h` with `|h| ≤ hmax` the increment function is Lipschitz in the state with constant
-`L (∑ i, |b i|) / (1 - hmax L α)`. -/
+/-- *A Lipschitz constant for all small steps.* On a complete space, if {lean}`f` is
+{lean}`L`-Lipschitz in the state, every absolute row sum of {name}`A` is at most {lean}`α` and
+$`\operatorname{hmax}(L, \alpha) < 1`, then for every step {lean}`h` with {lean}`|h| ≤ hmax` the
+increment function is Lipschitz in the state with constant
+$`L (\sum_i |b_i|) / (1 - \operatorname{hmax} L \alpha)`. -/
 theorem lipschitzWith_increment_of_abs_le [CompleteSpace E] (hα : ∀ i, ∑ j, |T.A i j| ≤ α)
     (hf : ∀ t, LipschitzWith L (f t)) {hmax : ℝ} (hsmall : hmax * L * α < 1) (hle : |h| ≤ hmax)
     (t : ℝ) :
@@ -222,13 +233,14 @@ theorem lipschitzWith_increment_of_abs_le [CompleteSpace E] (hα : ∀ i, ∑ j,
     (Real.toNNReal_le_toNNReal ?_)
   exact div_le_div_of_nonneg_left (by positivity) (sub_pos.mpr hsmall) (by linarith)
 
-/-- **The convergence theorem for Runge–Kutta methods.** On a complete space, let `f` be
-`L`-Lipschitz in the state, let every absolute row sum of `A` be at most `α`, let `hmax L α < 1`,
-and let the defect of the curve `y` for the method of the tableau be at most `C s ^ (p + 1)` for
-steps `s ∈ [0, hmax]` inside `[t₀, b]`. On every mesh with steps in `[0, hmax]` and last node
-`t_N ≤ b`, the numerical solution `Y` from `y₀` satisfies
-`‖y (t_n) - Y n‖ ≤ gronwallBound ‖y t₀ - y₀‖ (L (∑ i, |b i|) / (1 - hmax L α)) (C hmax ^ p)
-(t_n - t₀)` for `n ≤ N`. -/
+/-- *The convergence theorem for Runge–Kutta methods.* On a complete space, let {lean}`f` be
+{lean}`L`-Lipschitz in the state, let every absolute row sum of {name}`A` be at most {lean}`α`, let
+$`\operatorname{hmax}(L, \alpha) < 1`, and let the defect of the curve {lean}`y` for the method of
+the tableau be at most $`C s^{p + 1}` for steps $`s \in [0, \operatorname{hmax}]` inside
+$`[t_0, b]`. On every mesh with steps in {lean}`[0, hmax]` and last node $`t_N \le b`, the numerical
+solution $`Y` from {lean}`y₀` satisfies
+$`\|y(t_n) - Y(n)\| \le \operatorname{gronwallBound}(\|y(t_0) - y_0\|, L (\sum_i |b_i|) / (1 - \operatorname{hmax} L \alpha), C \operatorname{hmax}^p, t_n - t_0)`
+for $`n \le N`. -/
 theorem norm_sub_oneStepSeq_increment_le [CompleteSpace E] (hα : ∀ i, ∑ j, |T.A i j| ≤ α)
     (hf : ∀ t, LipschitzWith L (f t)) {y : ℝ → E} {t₀ b hmax C : ℝ} {p N : ℕ} {h : ℕ → ℝ}
     (hsmall : hmax * L * α < 1) (y₀ : E) (hh : ∀ n < N, 0 ≤ h n ∧ h n ≤ hmax)
@@ -248,9 +260,10 @@ theorem norm_sub_oneStepSeq_increment_le [CompleteSpace E] (hα : ∀ i, ∑ j, 
 
 /-! ### Continuity -/
 
-/-- **Continuity of the stages.** On a complete space, if `f` is jointly continuous and
-`L`-Lipschitz in the state, and every absolute row sum of `A` is at most `α`, the stage vector is
-jointly continuous in time, point and step on the open set of `(t, y, h)` with `|h| L α < 1`. -/
+/-- *Continuity of the stages.* On a complete space, if {lean}`f` is jointly continuous and
+{lean}`L`-Lipschitz in the state, and every absolute row sum of {name}`A` is at most {lean}`α`, the
+stage vector is jointly continuous in time, point and step on the open set of $`(t, y, h)` with
+$`|h| L \alpha < 1`. -/
 theorem continuousOn_stages [CompleteSpace E] (hα : ∀ i, ∑ j, |T.A i j| ≤ α)
     (hf : ∀ t, LipschitzWith L (f t)) (hfc : Continuous (uncurry f)) :
     ContinuousOn (fun q : ℝ × E × ℝ ↦ T.stages f q.1 q.2.1 q.2.2)
@@ -275,10 +288,10 @@ theorem continuousOn_stages [CompleteSpace E] (hα : ∀ i, ∑ j, |T.A i j| ≤
       fun k _ ↦ (T.continuous_stageMap hfc (K := fun _ ↦ k) continuous_const).continuousOn)
     (hS.mem_nhds hq₀κ))
 
-/-- **Continuity of the increment function.** On a complete space, if `f` is jointly continuous
-and `L`-Lipschitz in the state, and every absolute row sum of `A` is at most `α`, the increment
-function is jointly continuous in time, point and step on the open set of `(t, y, h)` with
-`|h| L α < 1`. -/
+/-- *Continuity of the increment function.* On a complete space, if {lean}`f` is jointly continuous
+and {lean}`L`-Lipschitz in the state, and every absolute row sum of {name}`A` is at most {lean}`α`,
+the increment function is jointly continuous in time, point and step on the open set of $`(t, y, h)`
+with $`|h| L \alpha < 1`. -/
 theorem continuousOn_increment [CompleteSpace E] (hα : ∀ i, ∑ j, |T.A i j| ≤ α)
     (hf : ∀ t, LipschitzWith L (f t)) (hfc : Continuous (uncurry f)) :
     ContinuousOn (fun q : ℝ × E × ℝ ↦ T.increment f q.1 q.2.1 q.2.2)

@@ -17,45 +17,50 @@ import Mathlib.Analysis.InnerProductSpace.EuclideanDist
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.Calculus.FDeriv.NormComparison
 import TauCeti.Analysis.Fourier.Wirtinger
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Yorke's lower bound for the periods of Lipschitz flows
 
-Let `f` be a vector field on a finite-dimensional real inner product space `V` which is
-`K`-Lipschitz along a solution `x` of `x' = f(x)`. **Yorke's theorem** says that if `x` returns to
-its initial point after time `T > 0` without being constant, then `T ≥ 2π / K`
-(`TauCeti.two_pi_le_mul_of_hasDerivAt_of_lipschitzOnWith`). Equivalently, a solution which
-closes up after a time `T` with `K T < 2π` is constant
-(`TauCeti.eqOn_const_of_hasDerivAt_of_lipschitzOnWith`). The constant `2π` is sharp: the linear
-field `f(x) = K J x`, with `J` a rotation by a right angle in a plane, is `K`-Lipschitz and its
-nonconstant orbits are circles of period exactly `2π / K`.
+Let $`f` be a vector field on a finite-dimensional real inner product space $`V` which is
+$`K`-Lipschitz along a solution $`x` of $`x' = f(x)`. *Yorke's theorem* says that if $`x` returns to
+its initial point after time $`T > 0` without being constant, then $`T \ge 2\pi / K`
+({forward}`TauCeti.two_pi_le_mul_of_hasDerivAt_of_lipschitzOnWith`). Equivalently, a solution which
+closes up after a time $`T` with $`K T < 2\pi` is constant
+({forward}`TauCeti.eqOn_const_of_hasDerivAt_of_lipschitzOnWith`). The constant $`2\pi` is sharp: the
+linear field $`f(x) = K J x`, with $`J` a rotation by a right angle in a plane, is $`K`-Lipschitz
+and its nonconstant orbits are circles of period exactly $`2\pi / K`.
 
-The proof applies Wirtinger's inequality to the velocity `y = f ∘ x`. It is Lipschitz, hence
-absolutely continuous; it is periodic since `x` is; its mean vanishes, since its integral is the
-displacement `x(b) - x(a) = 0`; and where it is differentiable its derivative satisfies
-`‖y'‖ ≤ K ‖x'‖ = K ‖y‖`. Wirtinger's inequality
-(`TauCeti.integral_norm_sub_average_sq_le`) then gives
-`∫ ‖y‖² ≤ (T / 2π)² ∫ ‖y'‖² ≤ (K T / 2π)² ∫ ‖y‖²`, which forces `y = 0` when `K T < 2π`.
+The proof applies Wirtinger's inequality to the velocity $`y = f \circ x`. It is Lipschitz, hence
+absolutely continuous; it is periodic since $`x` is; its mean vanishes, since its integral is the
+displacement $`x(b) - x(a) = 0`; and where it is differentiable its derivative satisfies
+$`\|y'\| \le K \|x'\| = K \|y\|`. Wirtinger's inequality
+({name}`TauCeti.integral_norm_sub_average_sq_le`) then gives
+$`\int \|y\|^2 \le (T / 2\pi)^2 \int \|y'\|^2 \le (K T / 2\pi)^2 \int \|y\|^2`, which forces
+$`y = 0` when $`K T < 2\pi`.
 
-The Lipschitz condition is only needed on the orbit itself, which is what makes the theorem
-usable in a chart of a manifold, where a vector field is Lipschitz only near a given point. A
-Hamiltonian `εH` with `ε` small has a vector field with a small Lipschitz constant, so this is the
-mechanism by which a `C²`-small autonomous Hamiltonian has no nonconstant `1`-periodic orbits.
+The Lipschitz condition is only needed on the orbit itself, which is what makes the theorem usable
+in a chart of a manifold, where a vector field is Lipschitz only near a given point. A Hamiltonian
+$`\varepsilon H` with $`\varepsilon` small has a vector field with a small Lipschitz constant, so
+this is the mechanism by which a $`C^2`-small autonomous Hamiltonian has no nonconstant
+$`1`-periodic orbits.
 
 ## Main results
 
-* `TauCeti.two_pi_le_mul_of_hasDerivAt_of_lipschitzOnWith`: a nonconstant solution on `[a, b]`
-  with `x a = x b` has `2π ≤ K (b - a)`.
-* `TauCeti.eqOn_const_of_hasDerivAt_of_lipschitzOnWith`: a solution on `[a, b]` with
-  `x a = x b` and `K (b - a) < 2π` is constant on `[a, b]`.
-* `Function.Periodic.eq_const_of_hasDerivAt_of_lipschitzOnWith`: a `T`-periodic solution on the
-  whole line with `K T < 2π` is constant.
-* `TauCeti.exists_pos_forall_periodic_eq_const_of_lipschitzOnWith`: in a finite-dimensional
-  normed space, the same holds with `2π` replaced by a positive constant depending on the norm.
+* {forward}`TauCeti.two_pi_le_mul_of_hasDerivAt_of_lipschitzOnWith`: a nonconstant solution on
+  $`[a, b]` with $`x(a) = x(b)` has $`2\pi \le K (b - a)`.
+* {forward}`TauCeti.eqOn_const_of_hasDerivAt_of_lipschitzOnWith`: a solution on $`[a, b]` with
+  $`x(a) = x(b)` and $`K (b - a) < 2\pi` is constant on $`[a, b]`.
+* {forward}`Function.Periodic.eq_const_of_hasDerivAt_of_lipschitzOnWith`: a $`T`-periodic solution
+  on the whole line with $`K T < 2\pi` is constant.
+* {forward}`TauCeti.exists_pos_forall_periodic_eq_const_of_lipschitzOnWith`: in a finite-dimensional
+  normed space, the same holds with $`2\pi` replaced by a positive constant depending on the norm.
 
 ## References
 
-* J. A. Yorke, *Periods of periodic solutions and the Lipschitz constant*, Proc. Amer. Math. Soc.
+* J. A. Yorke, _Periods of periodic solutions and the Lipschitz constant_, Proc. Amer. Math. Soc.
   22 (1969), 509–512.
 -/
 
@@ -72,8 +77,8 @@ variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDim
   {f : V → V} {x : ℝ → V} {K : ℝ≥0} {a b : ℝ}
 
 omit [FiniteDimensional ℝ V] in
-/-- The velocity `t ↦ f (x t)` of a solution of `x' = f(x)` on `[a, b]`, with `f` Lipschitz along
-the solution, is Lipschitz on `[a, b]`. -/
+/-- The velocity {lean}`fun t ↦ f (x t)` of a solution of $`x' = f(x)` on $`[a, b]`, with {lean}`f`
+Lipschitz along the solution, is Lipschitz on $`[a, b]`. -/
 private theorem exists_lipschitzOnWith_comp (hx : ∀ t ∈ Icc a b, HasDerivAt x (f (x t)) t)
     (hf : LipschitzOnWith K f (x '' Icc a b)) :
     ∃ M : ℝ≥0, (∀ t ∈ Icc a b, ‖f (x t)‖ ≤ M) ∧
@@ -91,9 +96,9 @@ private theorem exists_lipschitzOnWith_comp (hx : ∀ t ∈ Icc a b, HasDerivAt 
   exact ⟨M.toNNReal, hM', hf.comp hxlip (mapsTo_image _ _)⟩
 
 omit [FiniteDimensional ℝ V] in
-/-- Where the velocity `t ↦ f (x t)` of a solution of `x' = f(x)` is differentiable, its
-derivative is at most `K` times its size, `f` being `K`-Lipschitz along the solution. Elsewhere
-`deriv` is `0`, so the bound holds on all of `(a, b)`. -/
+/-- Where the velocity {lean}`fun t ↦ f (x t)` of a solution of $`x' = f(x)` is differentiable, its
+derivative is at most {lean}`K` times its size, {lean}`f` being {lean}`K`-Lipschitz along the
+solution. Elsewhere {name}`deriv` is $`0`, so the bound holds on all of $`(a, b)`. -/
 private theorem norm_deriv_comp_le (hx : ∀ t ∈ Icc a b, HasDerivAt x (f (x t)) t)
     (hf : LipschitzOnWith K f (x '' Icc a b)) {t : ℝ} (ht : t ∈ Ioo a b) :
     ‖deriv (fun t ↦ f (x t)) t‖ ≤ K * ‖f (x t)‖ := by
@@ -102,9 +107,9 @@ private theorem norm_deriv_comp_le (hx : ∀ t ∈ Icc a b, HasDerivAt x (f (x t
     hf.norm_fderiv_comp_le (f := x) hxt.differentiableAt
       (Filter.mem_of_superset (Icc_mem_nhds ht.1 ht.2) fun _ hu ↦ mem_image_of_mem x hu)
 
-/-- **Wirtinger's inequality for the velocity.** The velocity `y = f ∘ x` of a closed solution of
-`x' = f(x)` on `[a, b]`, with `f` `K`-Lipschitz along it, satisfies
-`∫ ‖y‖² ≤ (K (b - a) / 2π)² ∫ ‖y‖²`. -/
+/-- *Wirtinger's inequality for the velocity.* The velocity $`y = f \circ x` of a closed solution of
+$`x' = f(x)` on $`[a, b]`, with {lean}`f` {lean}`K`-Lipschitz along it, satisfies
+$`\int \|y\|^2 \le (K (b - a) / 2\pi)^2 \int \|y\|^2`. -/
 private theorem integral_norm_sq_le (hab : a < b) (hx : ∀ t ∈ Icc a b, HasDerivAt x (f (x t)) t)
     (hf : LipschitzOnWith K f (x '' Icc a b)) (hxab : x a = x b) :
     ∫ t in a..b, ‖f (x t)‖ ^ 2 ≤
@@ -150,9 +155,9 @@ private theorem integral_norm_sq_le (hab : a < b) (hx : ∀ t ∈ Icc a b, HasDe
     _ ≤ ((b - a) / (2 * Real.pi)) ^ 2 * (K ^ 2 * ∫ t in a..b, ‖y t‖ ^ 2) := by gcongr
     _ = (K * (b - a) / (2 * Real.pi)) ^ 2 * ∫ t in a..b, ‖y t‖ ^ 2 := by ring
 
-/-- **Yorke's theorem.** Let `x` solve `x' = f(x)` on `[a, b]`, with `f` `K`-Lipschitz along the
-solution, and return to its initial point, `x a = x b`. If `K (b - a) < 2π`, then `x` is constant
-on `[a, b]`. -/
+/-- *Yorke's theorem.* Let {lean}`x` solve $`x' = f(x)` on $`[a, b]`, with {lean}`f`
+{lean}`K`-Lipschitz along the solution, and return to its initial point, $`x(a) = x(b)`. If
+$`K (b - a) < 2\pi`, then {lean}`x` is constant on $`[a, b]`. -/
 theorem eqOn_const_of_hasDerivAt_of_lipschitzOnWith
     (hx : ∀ t ∈ Icc a b, HasDerivAt x (f (x t)) t) (hf : LipschitzOnWith K f (x '' Icc a b))
     (hxab : x a = x b) (hK : K * (b - a) < 2 * Real.pi) : EqOn x (fun _ ↦ x a) (Icc a b) := by
@@ -189,9 +194,9 @@ theorem eqOn_const_of_hasDerivAt_of_lipschitzOnWith
       ((hx t (Ico_subset_Icc_self ht)).congr_deriv
         (hyzero (Ico_subset_Icc_self ht))).hasDerivWithinAt
 
-/-- **Yorke's theorem**, lower bound form. A solution of `x' = f(x)` on `[a, b]`, with `f`
-`K`-Lipschitz along the solution, which returns to its initial point, `x a = x b`, without being
-constant on `[a, b]`, takes time at least `2π / K`: `2π ≤ K (b - a)`. -/
+/-- *Yorke's theorem*, lower bound form. A solution of $`x' = f(x)` on $`[a, b]`, with {lean}`f`
+{lean}`K`-Lipschitz along the solution, which returns to its initial point, {lean}`x a = x b`,
+without being constant on $`[a, b]`, takes time at least $`2\pi / K`: $`2\pi \le K (b - a)`. -/
 theorem two_pi_le_mul_of_hasDerivAt_of_lipschitzOnWith
     (hx : ∀ t ∈ Icc a b, HasDerivAt x (f (x t)) t) (hf : LipschitzOnWith K f (x '' Icc a b))
     (hxab : x a = x b) {t : ℝ} (ht : t ∈ Icc a b) (hxt : x t ≠ x a) :
@@ -206,8 +211,9 @@ namespace Function.Periodic
 variable {V : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   {f : V → V} {x : ℝ → V} {K : ℝ≥0} {T : ℝ}
 
-/-- **Yorke's theorem** for periodic solutions. A `T`-periodic solution of `x' = f(x)` on the whole
-line, `T > 0`, with `f` `K`-Lipschitz along the solution and `K T < 2π`, is constant. -/
+/-- *Yorke's theorem* for periodic solutions. A {lean}`T`-periodic solution of $`x' = f(x)` on the
+whole line, $`T > 0`, with {lean}`f` {lean}`K`-Lipschitz along the solution and $`K T < 2\pi`, is
+constant. -/
 theorem eq_const_of_hasDerivAt_of_lipschitzOnWith (hper : Periodic x T) (hT : 0 < T)
     (hx : ∀ t, HasDerivAt x (f (x t)) t) (hf : LipschitzOnWith K f (range x))
     (hK : K * T < 2 * Real.pi) : x = fun _ ↦ x 0 := by
@@ -227,11 +233,12 @@ open Function
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Yorke's theorem in a finite-dimensional normed space.** There is a constant `c > 0`,
-depending only on the norm, such that every `T`-periodic solution of `x' = f(x)` on the whole
-line, `T > 0`, with `f` `K`-Lipschitz along the solution and `K T < c`, is constant. For an inner
-product norm one can take `c = 2π` (`Function.Periodic.eq_const_of_hasDerivAt_of_lipschitzOnWith`);
-in general the norm is compared with a Euclidean one. -/
+/-- *Yorke's theorem in a finite-dimensional normed space.* There is a constant $`c > 0`, depending
+only on the norm, such that every $`T`-periodic solution of $`x' = f(x)` on the whole line,
+$`T > 0`, with $`f` $`K`-Lipschitz along the solution and $`K T < c`, is constant. For an inner
+product norm one can take $`c = 2\pi`
+({name}`Function.Periodic.eq_const_of_hasDerivAt_of_lipschitzOnWith`); in general the norm is
+compared with a Euclidean one. -/
 theorem exists_pos_forall_periodic_eq_const_of_lipschitzOnWith :
     ∃ c > (0 : ℝ), ∀ (f : E → E) (x : ℝ → E) (K : ℝ≥0) (T : ℝ), Periodic x T → 0 < T →
       (∀ t, HasDerivAt x (f (x t)) t) → LipschitzOnWith K f (range x) → K * T < c →

@@ -13,64 +13,74 @@ import TauCeti.Analysis.Calculus.ContinuousLinearMapInverse
 import TauCeti.Analysis.Sobolev.WeakDeriv.OperatorFactor
 import TauCeti.MeasureTheory.Function.LpSeminorm.FDeriv
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Changes of trivialization along `s` of the trajectory operator over a common domain
+# Changes of trivialization along $`s` of the trajectory operator over a common domain
 
-Let `ι : D →L[ℝ] H` embed a Banach space `D` into a Banach space `H`, and let `A` be an
-essentially bounded family of operators `D →L[ℝ] H`. The operator `D_A u = (ι ∘ u)' + A(s) u(s)`
-from `Lᵖ(Ω, D) ∩ W^{1,p}(Ω, H)` to `Lᵖ(Ω, H)` is
-`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator ι A`.
+Let a continuous $`\mathbb{R}`-linear map $`\iota` from $`D` to $`H` embed a Banach space $`D` into
+a Banach space $`H`, and let $`A` be an essentially bounded family of operators from $`D` to $`H`,
+continuous and $`\mathbb{R}`-linear. The operator $`D_A u = (\iota \circ u)' + A(s) u(s)` from
+$`L^p(\Omega, D) \cap W^{1,p}(\Omega, H)` to $`L^p(\Omega, H)` is
+{name}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator` applied to $`\iota` and $`A`.
 
-A change of trivialization along `s` consists of a path `U : ℝ → H →L[ℝ] K`, `C¹` on `Ω` with
-`U` and `U'` essentially bounded, and an essentially bounded path `V` of operators `D →L[ℝ] D'`
-which intertwine the embeddings, `ι' ∘ V(s) = U(s) ∘ ι`. Multiplication by `V` sends
-`Lᵖ(Ω, D) ∩ W^{1,p}(Ω, H)` to `Lᵖ(Ω, D') ∩ W^{1,p}(Ω, K)`: the weak derivative of
-`ι' ∘ V u = U (ι ∘ u)` is `U' (ι ∘ u) + U (ι ∘ u)'` by the Leibniz rule with an operator-valued
-factor on the line (`TauCeti.HasWeakLineDerivOn.contDiffOn_clm_apply_deriv`), which holds for
-infinite-dimensional `H` and `K`. This is `TauCeti.WeakDerivStep.domainGaugeL`. The product rule
-gives
+A change of trivialization along $`s` consists of a path $`U` from $`\mathbb{R}` to the continuous
+$`\mathbb{R}`-linear maps from $`H` to $`K`, $`C^1` on $`\Omega` with $`U` and $`U'` essentially
+bounded, and an essentially bounded path $`V` of operators from $`D` to $`D'`, continuous and
+$`\mathbb{R}`-linear, which intertwine the embeddings, $`\iota' \circ V(s) = U(s) \circ \iota`.
+Multiplication by $`V` sends $`L^p(\Omega, D) \cap W^{1,p}(\Omega, H)` to
+$`L^p(\Omega, D') \cap W^{1,p}(\Omega, K)`: the weak derivative of
+$`\iota' \circ V u = U (\iota \circ u)` is $`U' (\iota \circ u) + U (\iota \circ u)'` by the Leibniz
+rule with an operator-valued factor on the line
+({name}`TauCeti.HasWeakLineDerivOn.contDiffOn_clm_apply_deriv`), which holds for
+infinite-dimensional $`H` and $`K`. This is {forward}`TauCeti.WeakDerivStep.domainGaugeL`. The
+product rule gives
 
-`D_B (V u) = U (D_A u)` whenever `B V + U' ι = U A`,
+$`D_B (V u) = U (D_A u)` whenever $`B V + U' \iota = U A`,
 
-that is `B = (U A - U' ι) V⁻¹` when `V` is invertible
-(`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator_domainGaugeL`). When `U` and `V` have
-pointwise two-sided inverses `Ψ` and `W`, essentially bounded, the inverse `Ψ` is again `C¹`, with
-the essentially bounded derivative `-Ψ U' Ψ` (`TauCeti.contDiffOn_of_comp_eq_id`,
-`TauCeti.memLp_top_deriv_of_comp_eq_id`), so multiplication by `V` is an isomorphism of the
-graph spaces (`TauCeti.WeakDerivStep.domainGaugeEquiv`), and `D_B = U ∘ D_A ∘ V⁻¹`. Hence `D_A`
-and `D_B` have kernels corresponding under multiplication by `V`, one is Fredholm exactly when the
-other is, and their indices agree.
+that is $`B = (U A - U' \iota) V^{-1}` when $`V` is invertible
+({forward}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator_domainGaugeL`). When $`U` and $`V`
+have pointwise two-sided inverses $`\Psi` and $`W`, essentially bounded, the inverse $`\Psi` is
+again $`C^1`, with the essentially bounded derivative $`-\Psi U' \Psi`
+({name}`TauCeti.contDiffOn_of_comp_eq_id`, {name}`TauCeti.memLp_top_deriv_of_comp_eq_id`), so
+multiplication by $`V` is an isomorphism of the graph spaces
+({forward}`TauCeti.WeakDerivStep.domainGaugeEquiv`), and $`D_B = U \circ D_A \circ V^{-1}`. Hence
+$`D_A` and $`D_B` have kernels corresponding under multiplication by $`V`, one is Fredholm exactly
+when the other is, and their indices agree.
 
-This is the transport of the operator `∂ₛ + A(s)` over a common domain along changes of
-trivialization that depend on `s` with `C¹` dependence in operator norm, with `U` and `U'`
-essentially bounded. It extends `TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.Conjugation`,
-where the change of trivialization is constant, and `TauCeti.Analysis.ODE.TrajectoryOperator.Gauge`,
-where the spaces are finite-dimensional and `ι` is the identity. The identity `B V + U' ι = U A` is
-required only almost everywhere, and the graph spaces use an additive Haar measure on the line.
+This is the transport of the operator $`\partial_s + A(s)` over a common domain along changes of
+trivialization that depend on $`s` with $`C^1` dependence in operator norm, with $`U` and $`U'`
+essentially bounded. It extends
+{module -checked}`TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.Conjugation`, where the
+change of trivialization is constant, and
+{module -checked}`TauCeti.Analysis.ODE.TrajectoryOperator.Gauge`, where the spaces are
+finite-dimensional and $`\iota` is the identity. The identity $`B V + U' \iota = U A` is required
+only almost everywhere, and the graph spaces use an additive Haar measure on the line.
 
 ## Main declarations
 
-* `TauCeti.WeakDerivStep.domainGaugeL`: multiplication `u ↦ V u` from the graph space over `ι`
-  to that over `ι'`.
-* `TauCeti.WeakDerivStep.familyDomainTrajectoryOperator_domainGaugeL`: `D_B (V u) = U (D_A u)`
-  when `B V + U' ι = U A`.
-* `TauCeti.WeakDerivStep.ae_comp_add_deriv_comp_eq_of_ae_eq_sub_smul`: if `(U, V)` relates `A`
-  to `B`, it relates the shifted coefficients `A - c ι` and `B - c ι'`.
-* `TauCeti.WeakDerivStep.domainGaugeEquiv`: for pointwise invertible `U` and `V`, multiplication
-  by `V` as an isomorphism of the graph spaces.
-* `TauCeti.WeakDerivStep.familyDomainTrajectoryOperator_eq_holderL_comp_domainGaugeEquiv_symm`:
-  `D_B = U ∘ D_A ∘ V⁻¹`.
-* `TauCeti.WeakDerivStep.ker_familyDomainTrajectoryOperator_eq_map_domainGaugeL`,
-  `TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator_iff_of_domainGauge` and
-  `TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_of_domainGauge`: the kernels
-  correspond, and the Fredholm property and the index do not depend on the trivialization.
+* {forward}`TauCeti.WeakDerivStep.domainGaugeL`: multiplication $`u \mapsto V u` from the graph
+  space over $`\iota` to that over $`\iota'`.
+* {forward}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator_domainGaugeL`:
+  $`D_B (V u) = U (D_A u)` when $`B V + U' \iota = U A`.
+* {forward}`TauCeti.WeakDerivStep.ae_comp_add_deriv_comp_eq_of_ae_eq_sub_smul`: if $`(U, V)` relates
+  $`A` to $`B`, it relates the shifted coefficients $`A - c \iota` and $`B - c \iota'`.
+* {forward}`TauCeti.WeakDerivStep.domainGaugeEquiv`: for pointwise invertible $`U` and $`V`,
+  multiplication by $`V` as an isomorphism of the graph spaces.
+* {forward}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator_eq_holderL_comp_domainGaugeEquiv_symm`:
+  $`D_B = U \circ D_A \circ V^{-1}`.
+* {forward}`TauCeti.WeakDerivStep.ker_familyDomainTrajectoryOperator_eq_map_domainGaugeL`,
+  {forward}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator_iff_of_domainGauge` and
+  {forward}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_of_domainGauge`: the
+  kernels correspond, and the Fredholm property and the index do not depend on the trivialization.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1--33, §4 (changes of trivialization of `∂ₛ + A(s)`).
-* D. Salamon, *Lectures on Floer homology*, IAS/Park City Math. Ser. **7** (1999), Lecture 2.
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1--33, §4 (changes of trivialization of $`\partial_s + A(s)`).
+* D. Salamon, _Lectures on Floer homology_, IAS/Park City Math. Ser. *7* (1999), Lecture 2.
 -/
 
 public section
@@ -89,8 +99,9 @@ variable {D D' H K : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAd
   {ι : D →L[ℝ] H} {ι' : D' →L[ℝ] K} {U : ℝ → H →L[ℝ] K}
   {VL : Lp (D →L[ℝ] D') ∞ (mu.restrict Omega)} {UL U'L : Lp (H →L[ℝ] K) ∞ (mu.restrict Omega)}
 
-/-- The two components `(V u, U' (ι ∘ u) + U (ι ∘ u)')` of the image of `u` under a change of
-trivialization `(U, V)`, with `L∞` classes `VL`, `UL` and `U'L` of `V`, `U` and `U'`. -/
+/-- The two components $`(V u, U' (\iota \circ u) + U (\iota \circ u)')` of the image of $`u` under
+a change of trivialization $`(U, V)`, with $`L^\infty` classes {lean}`VL`, {lean}`UL` and
+{lean}`U'L` of $`V`, $`U` and $`U'`. -/
 private def domainGaugeJetL (ι : D →L[ℝ] H) (VL : Lp (D →L[ℝ] D') ∞ (mu.restrict Omega))
     (UL U'L : Lp (H →L[ℝ] K) ∞ (mu.restrict Omega)) :
     WeakDerivStep mu Omega p (ι.compLpL p (mu.restrict Omega)) →L[ℝ]
@@ -107,7 +118,7 @@ private def domainGaugeJetL (ι : D →L[ℝ] H) (VL : Lp (D →L[ℝ] D') ∞ (
               (weakFDerivL _)))))
 
 omit [CompleteSpace K] in
-/-- The value component of `domainGaugeJetL` is the product `V u`. -/
+/-- The value component of {name}`domainGaugeJetL` is the product $`V u`. -/
 private theorem fst_domainGaugeJetL
     (u : WeakDerivStep mu Omega p (ι.compLpL p (mu.restrict Omega))) :
     WithLp.fst (domainGaugeJetL ι VL UL U'L u) =
@@ -115,7 +126,8 @@ private theorem fst_domainGaugeJetL
   simp [domainGaugeJetL, WithLp.prodContinuousLinearEquiv_symm_apply]
 
 omit [CompleteSpace K] in
-/-- The derivative component of `domainGaugeJetL` is `U' (ι ∘ u) + U (ι ∘ u)'`. -/
+/-- The derivative component of {name}`domainGaugeJetL` is
+$`U' (\iota \circ u) + U (\iota \circ u)'`. -/
 private theorem snd_domainGaugeJetL
     (u : WeakDerivStep mu Omega p (ι.compLpL p (mu.restrict Omega))) :
     WithLp.snd (domainGaugeJetL ι VL UL U'L u) =
@@ -130,8 +142,8 @@ private theorem snd_domainGaugeJetL
     ContinuousLinearMap.holderL_apply_apply, WithLp.toLp_snd, ContinuousLinearMap.compLpL_apply]
 
 omit [CompleteSpace K] in
-/-- Before it is lifted to `ℝ →L[ℝ] K`, the derivative component of `domainGaugeJetL` is almost
-everywhere the pointwise product-rule sum `U (ι ∘ u)' + U' (ι ∘ u)`. -/
+/-- Before it is lifted to {lean}`ℝ →L[ℝ] K`, the derivative component of {name}`domainGaugeJetL` is
+almost everywhere the pointwise product-rule sum $`U (\iota \circ u)' + U' (\iota \circ u)`. -/
 private theorem holder_add_holder_ae_eq (hUL : UL =ᵐ[mu.restrict Omega] U)
     (hU'L : U'L =ᵐ[mu.restrict Omega] deriv U)
     (u : WeakDerivStep mu Omega p (ι.compLpL p (mu.restrict Omega))) :
@@ -179,11 +191,13 @@ private theorem domainGaugeJetL_mem (hU : ContDiffOn ℝ 1 U Omega)
   rw [fst_domainGaugeJetL, snd_domainGaugeJetL]
   exact hD.hasWeakFDerivOn_toSpanSingletonLIE_compLp
 
-/-- **Multiplication by a change of trivialization** from the graph space
-`Lᵖ(Ω, D) ∩ W^{1,p}(Ω, H)` over `ι` to the graph space `Lᵖ(Ω, D') ∩ W^{1,p}(Ω, K)` over `ι'`:
-the path `u` goes to `V u`, where `ι' ∘ V = U ∘ ι` almost everywhere, and the weak derivative of
-`ι' ∘ V u = U (ι ∘ u)` is `U' (ι ∘ u) + U (ι ∘ u)'`. The factor `U` is `C¹` on `Omega`, and `UL`
-and `U'L` are `L∞` classes of `U` and of its derivative; only the `L∞` class `VL` of `V` is used. -/
+/-- *Multiplication by a change of trivialization* from the graph space
+$`L^p(\Omega, D) \cap W^{1,p}(\Omega, H)` over {lean}`ι` to the graph space
+$`L^p(\Omega, D') \cap W^{1,p}(\Omega, K)` over {lean}`ι'`: the path $`u` goes to $`V u`, where
+$`\iota' \circ V = U \circ \iota` almost everywhere, and the weak derivative of
+$`\iota' \circ V u = U (\iota \circ u)` is $`U' (\iota \circ u) + U (\iota \circ u)'`. The factor
+{lean}`U` is $`C^1` on {lean}`Omega`, and {lean}`UL` and {lean}`U'L` are $`L^\infty` classes of
+{lean}`U` and of its derivative; only the $`L^\infty` class {lean}`VL` of $`V` is used. -/
 def domainGaugeL (hU : ContDiffOn ℝ 1 U Omega) (hUL : UL =ᵐ[mu.restrict Omega] U)
     (hU'L : U'L =ᵐ[mu.restrict Omega] deriv U)
     (hUV : ∀ᵐ s ∂mu.restrict Omega, ι' ∘L VL s = U s ∘L ι) :
@@ -191,7 +205,7 @@ def domainGaugeL (hU : ContDiffOn ℝ 1 U Omega) (hUL : UL =ᵐ[mu.restrict Omeg
       WeakDerivStep mu Omega p (ι'.compLpL p (mu.restrict Omega)) :=
   (domainGaugeJetL ι VL UL U'L).codRestrict _ (domainGaugeJetL_mem hU hUL hU'L hUV)
 
-/-- The value of `V u` is the product of `V` with the value of `u`. -/
+/-- The value of $`V u` is the product of $`V` with the value of {lean}`u`. -/
 @[simp]
 theorem prev_domainGaugeL (hU : ContDiffOn ℝ 1 U Omega) (hUL : UL =ᵐ[mu.restrict Omega] U)
     (hU'L : U'L =ᵐ[mu.restrict Omega] deriv U)
@@ -202,7 +216,7 @@ theorem prev_domainGaugeL (hU : ContDiffOn ℝ 1 U Omega) (hUL : UL =ᵐ[mu.rest
   rw [prev_coe]
   exact fst_domainGaugeJetL u
 
-/-- The weak derivative of `ι' ∘ V u` is `U' (ι ∘ u) + U (ι ∘ u)'`. -/
+/-- The weak derivative of $`\iota' \circ V u` is $`U' (\iota \circ u) + U (\iota \circ u)'`. -/
 @[simp]
 theorem weakFDeriv_domainGaugeL (hU : ContDiffOn ℝ 1 U Omega)
     (hUL : UL =ᵐ[mu.restrict Omega] U) (hU'L : U'L =ᵐ[mu.restrict Omega] deriv U)
@@ -217,9 +231,9 @@ theorem weakFDeriv_domainGaugeL (hU : ContDiffOn ℝ 1 U Omega)
   rw [weakFDeriv_coe]
   exact snd_domainGaugeJetL u
 
-/-- **Change of trivialization of the trajectory operator over a common domain.** If
-`B V + U' ι = U A` almost everywhere on `Omega`, then `D_B (V u) = U (D_A u)`. For invertible `V`
-this is the coefficient `B = (U A - U' ι) V⁻¹`. -/
+/-- *Change of trivialization of the trajectory operator over a common domain.* If
+$`B V + U' \iota = U A` almost everywhere on {lean}`Omega`, then $`D_B (V u) = U (D_A u)`. For
+invertible $`V` this is the coefficient $`B = (U A - U' \iota) V^{-1}`. -/
 theorem familyDomainTrajectoryOperator_domainGaugeL (hU : ContDiffOn ℝ 1 U Omega)
     (hUL : UL =ᵐ[mu.restrict Omega] U) (hU'L : U'L =ᵐ[mu.restrict Omega] deriv U)
     (hUV : ∀ᵐ s ∂mu.restrict Omega, ι' ∘L VL s = U s ∘L ι)
@@ -255,8 +269,9 @@ theorem familyDomainTrajectoryOperator_domainGaugeL (hU : ContDiffOn ℝ 1 U Ome
 
 omit [mu.IsAddHaarMeasure] [CompleteSpace H] [CompleteSpace K] in
 /-- Shifting the coefficients by a scalar multiple of the embeddings is compatible with a change of
-trivialization: if `(U, V)` relates `A` to `B`, then it relates `A - c ι` to `B - c ι'`, because
-`ι' ∘ V = U ∘ ι` and multiplication by the scalar `c` commutes with `U` and `V`. -/
+trivialization: if $`(U, V)` relates {lean}`A` to {lean}`B`, then it relates $`A - c \iota` to
+$`B - c \iota'`, because $`\iota' \circ V = U \circ \iota` and multiplication by the scalar
+{lean}`c` commutes with {lean}`U` and $`V`. -/
 theorem ae_comp_add_deriv_comp_eq_of_ae_eq_sub_smul {c : ℝ → ℝ} {A : ℝ → D →L[ℝ] H}
     {B : ℝ → D' →L[ℝ] K} {AL : Lp (D →L[ℝ] H) ∞ (mu.restrict Omega)}
     {BL : Lp (D' →L[ℝ] K) ∞ (mu.restrict Omega)}
@@ -277,8 +292,8 @@ variable {Ψ : ℝ → K →L[ℝ] H} {ΨL : Lp (K →L[ℝ] H) ∞ (mu.restrict
   {WL : Lp (D' →L[ℝ] D) ∞ (mu.restrict Omega)}
 
 omit [mu.IsAddHaarMeasure] [CompleteSpace H] [CompleteSpace K] in
-/-- The pointwise inverses `Ψ` of `U` and `W` of `V` again intertwine the embeddings,
-`ι ∘ W = Ψ ∘ ι'`. -/
+/-- The pointwise inverses {lean}`Ψ` of {lean}`U` and $`W` of $`V` again intertwine the embeddings,
+$`\iota \circ W = \Psi \circ \iota'`. -/
 private theorem ae_comp_inv_eq (hUV : ∀ᵐ s ∂mu.restrict Omega, ι' ∘L VL s = U s ∘L ι)
     (hΨU : ∀ s ∈ (Omega : Set ℝ), Ψ s ∘L U s = ContinuousLinearMap.id ℝ H)
     (hVW : ∀ᵐ s ∂mu.restrict Omega, VL s ∘L WL s = ContinuousLinearMap.id ℝ D') :
@@ -291,7 +306,7 @@ private theorem ae_comp_inv_eq (hUV : ∀ᵐ s ∂mu.restrict Omega, ι' ∘L VL
     _ = Ψ s ∘L ι' := by rw [ContinuousLinearMap.comp_assoc, hVWs, ContinuousLinearMap.comp_id]
 
 omit [CompleteSpace K] [mu.IsAddHaarMeasure] in
-/-- The derivative of the pointwise inverse `Ψ` of `U` is essentially bounded. -/
+/-- The derivative of the pointwise inverse {lean}`Ψ` of {lean}`U` is essentially bounded. -/
 private theorem memLp_deriv_of_comp_eq_id (hU : ContDiffOn ℝ 1 U Omega)
     (hU'L : U'L =ᵐ[mu.restrict Omega] deriv U) (hΨL : ΨL =ᵐ[mu.restrict Omega] Ψ)
     (hΨU : ∀ s ∈ (Omega : Set ℝ), Ψ s ∘L U s = ContinuousLinearMap.id ℝ H)
@@ -300,7 +315,7 @@ private theorem memLp_deriv_of_comp_eq_id (hU : ContDiffOn ℝ 1 U Omega)
   memLp_top_deriv_of_comp_eq_id Omega.isOpen (hU.differentiableOn one_ne_zero)
     ((Lp.memLp U'L).ae_eq hU'L) ((Lp.memLp ΨL).ae_eq hΨL) hΨU hUΨ
 
-/-- Multiplication by `W` undoes multiplication by `V` on the graph spaces where `W V = 1`. -/
+/-- Multiplication by $`W` undoes multiplication by $`V` on the graph spaces where $`W V = 1`. -/
 theorem domainGaugeL_domainGaugeL_of_comp_eq_id {U₂ : ℝ → K →L[ℝ] H}
     {U₂L U₂'L : Lp (K →L[ℝ] H) ∞ (mu.restrict Omega)} (hU : ContDiffOn ℝ 1 U Omega)
     (hUL : UL =ᵐ[mu.restrict Omega] U) (hU'L : U'L =ᵐ[mu.restrict Omega] deriv U)
@@ -322,8 +337,9 @@ variable (hU : ContDiffOn ℝ 1 U Omega) (hUL : UL =ᵐ[mu.restrict Omega] U)
   (hWV : ∀ᵐ s ∂mu.restrict Omega, WL s ∘L VL s = ContinuousLinearMap.id ℝ D)
   (hVW : ∀ᵐ s ∂mu.restrict Omega, VL s ∘L WL s = ContinuousLinearMap.id ℝ D')
 
-/-- Multiplication by the pointwise inverse `W` of `V`, with `ι ∘ W = Ψ ∘ ι'` for the pointwise
-inverse `Ψ` of `U`, which is `C¹` with an essentially bounded derivative. -/
+/-- Multiplication by the pointwise inverse $`W` of $`V`, with $`\iota \circ W = \Psi \circ \iota'`
+for the pointwise inverse {lean}`Ψ` of {lean}`U`, which is $`C^1` with an essentially bounded
+derivative. -/
 private def domainGaugeInvL :
     WeakDerivStep mu Omega p (ι'.compLpL p (mu.restrict Omega)) →L[ℝ]
       WeakDerivStep mu Omega p (ι.compLpL p (mu.restrict Omega)) :=
@@ -331,26 +347,27 @@ private def domainGaugeInvL :
     (memLp_deriv_of_comp_eq_id hU hU'L hΨL hΨU hUΨ).coeFn_toLp (ae_comp_inv_eq hUV hΨU hVW)
 
 include hWV in
-/-- Multiplication by `W` undoes multiplication by `V`. -/
+/-- Multiplication by $`W` undoes multiplication by $`V`. -/
 private theorem domainGaugeInvL_domainGaugeL
     (u : WeakDerivStep mu Omega p (ι.compLpL p (mu.restrict Omega))) :
     domainGaugeInvL hU hU'L hUV hΨL hΨU hUΨ hVW (domainGaugeL hU hUL hU'L hUV u) = u := by
   unfold domainGaugeInvL
   exact domainGaugeL_domainGaugeL_of_comp_eq_id hU hUL hU'L hUV _ hΨL _ _ hWV u
 
-/-- Multiplication by `V` undoes multiplication by `W`. -/
+/-- Multiplication by $`V` undoes multiplication by $`W`. -/
 private theorem domainGaugeL_domainGaugeInvL
     (w : WeakDerivStep mu Omega p (ι'.compLpL p (mu.restrict Omega))) :
     domainGaugeL hU hUL hU'L hUV (domainGaugeInvL hU hU'L hUV hΨL hΨU hUΨ hVW w) = w := by
   unfold domainGaugeInvL
   exact domainGaugeL_domainGaugeL_of_comp_eq_id _ hΨL _ _ hU hUL hU'L hUV hVW w
 
-/-- **Multiplication by an invertible change of trivialization** as an isomorphism from the graph
-space over `ι` to the graph space over `ι'`, with inverse the multiplication by the pointwise
-inverse `W` of `V`. Here `U` has the pointwise two-sided inverse `Ψ` on `Omega`, with `L∞` class
-`ΨL`, and `V` has the almost everywhere two-sided inverse `W`, given by its `L∞` class `WL`. No
-`L∞` class of the derivative of `Ψ` needs to be supplied, as `Ψ` is `C¹` with the essentially
-bounded derivative `-Ψ U' Ψ`. -/
+/-- *Multiplication by an invertible change of trivialization* as an isomorphism from the graph
+space over {lean}`ι` to the graph space over {lean}`ι'`, with inverse the multiplication by the
+pointwise inverse $`W` of $`V`. Here {lean}`U` has the pointwise two-sided inverse {lean}`Ψ` on
+{lean}`Omega`, with $`L^\infty` class {lean}`ΨL`, and $`V` has the almost everywhere two-sided
+inverse $`W`, given by its $`L^\infty` class {lean}`WL`. No $`L^\infty` class of the derivative of
+{lean}`Ψ` needs to be supplied, as {lean}`Ψ` is $`C^1` with the essentially bounded derivative
+$`-\Psi U' \Psi`. -/
 def domainGaugeEquiv :
     WeakDerivStep mu Omega p (ι.compLpL p (mu.restrict Omega)) ≃L[ℝ]
       WeakDerivStep mu Omega p (ι'.compLpL p (mu.restrict Omega)) :=
@@ -359,7 +376,7 @@ def domainGaugeEquiv :
     (ContinuousLinearMap.ext (domainGaugeL_domainGaugeInvL hU hUL hU'L hUV hΨL hΨU hUΨ hVW))
     (ContinuousLinearMap.ext (domainGaugeInvL_domainGaugeL hU hUL hU'L hUV hΨL hΨU hUΨ hWV hVW))
 
-/-- The isomorphism `domainGaugeEquiv` is multiplication by `V`. -/
+/-- The isomorphism {name}`domainGaugeEquiv` is multiplication by $`V`. -/
 @[simp]
 theorem domainGaugeEquiv_apply
     (u : WeakDerivStep mu Omega p (ι.compLpL p (mu.restrict Omega))) :
@@ -367,8 +384,8 @@ theorem domainGaugeEquiv_apply
       domainGaugeL hU hUL hU'L hUV u :=
   congrFun (ContinuousLinearEquiv.coe_ofContinuousLinearMap _ _ _ _) u
 
-/-- The inverse of `domainGaugeEquiv` is multiplication by `W`: its value is the product of `W`
-with the value of `w`. -/
+/-- The inverse of {name}`domainGaugeEquiv` is multiplication by $`W`: its value is the product of
+$`W` with the value of {lean}`w`. -/
 @[simp]
 theorem prev_domainGaugeEquiv_symm_apply
     (w : WeakDerivStep mu Omega p (ι'.compLpL p (mu.restrict Omega))) :
@@ -382,9 +399,9 @@ variable {A : Lp (D →L[ℝ] H) ∞ (mu.restrict Omega)} {B : Lp (D' →L[ℝ] 
   (hAB : ∀ᵐ s ∂mu.restrict Omega, B s ∘L VL s + deriv U s ∘L ι = U s ∘L A s)
 include hU hUL hU'L hUV hΨL hΨU hUΨ hWV hVW hAB
 
-/-- **`D_B = U ∘ D_A ∘ V⁻¹`** as maps from the graph space over `ι'` to `Lᵖ(Ω, K)`: the
-trajectory operator `D_B` is conjugate to `D_A` by multiplication by `V` on the graph spaces and
-by `U` on `Lᵖ`. -/
+/-- *$`D_B = U \circ D_A \circ V^{-1}`* as maps from the graph space over {lean}`ι'` to
+$`L^p(\Omega, K)`: the trajectory operator $`D_B` is conjugate to $`D_A` by multiplication by $`V`
+on the graph spaces and by {lean}`U` on $`L^p`. -/
 theorem familyDomainTrajectoryOperator_eq_holderL_comp_domainGaugeEquiv_symm :
     familyDomainTrajectoryOperator (p := p) ι' B =
       (ContinuousLinearMap.id ℝ (H →L[ℝ] K)).holderL (mu.restrict Omega) ∞ p p UL ∘L
@@ -399,8 +416,8 @@ theorem familyDomainTrajectoryOperator_eq_holderL_comp_domainGaugeEquiv_symm :
   simp only [ContinuousLinearMap.comp_apply, ContinuousLinearMap.holderL_apply_apply,
     ContinuousLinearEquiv.coe_coe]
 
-/-- `D_B = U ∘ D_A ∘ V⁻¹`, with multiplication by `U` on `Lᵖ` written as the isomorphism
-`MeasureTheory.Lp.pointwiseApplyEquiv`. -/
+/-- $`D_B = U \circ D_A \circ V^{-1}`, with multiplication by {lean}`U` on $`L^p` written as the
+isomorphism {name}`MeasureTheory.Lp.pointwiseApplyEquiv`. -/
 private theorem familyDomainTrajectoryOperator_eq_pointwiseApplyEquiv_comp :
     familyDomainTrajectoryOperator (p := p) ι' B =
       (Lp.pointwiseApplyEquiv p
@@ -417,8 +434,8 @@ private theorem familyDomainTrajectoryOperator_eq_pointwiseApplyEquiv_comp :
   exact familyDomainTrajectoryOperator_eq_holderL_comp_domainGaugeEquiv_symm hU hUL hU'L hUV hΨL
     hΨU hUΨ hWV hVW hAB
 
-/-- **The kernel under a change of trivialization**: the kernel of `D_B` is the image of the
-kernel of `D_A` under multiplication by `V`. -/
+/-- *The kernel under a change of trivialization*: the kernel of $`D_B` is the image of the
+kernel of $`D_A` under multiplication by $`V`. -/
 theorem ker_familyDomainTrajectoryOperator_eq_map_domainGaugeL :
     LinearMap.ker (familyDomainTrajectoryOperator (p := p) ι' B).toLinearMap =
       (LinearMap.ker (familyDomainTrajectoryOperator (p := p) ι A).toLinearMap).map
@@ -428,8 +445,8 @@ theorem ker_familyDomainTrajectoryOperator_eq_map_domainGaugeL :
   exact congrArg (Submodule.map · _)
     (LinearMap.ext (domainGaugeEquiv_apply hU hUL hU'L hUV hΨL hΨU hUΨ hWV hVW))
 
-/-- **The Fredholm property does not depend on the trivialization**: `D_B` is Fredholm exactly
-when `D_A` is. -/
+/-- *The Fredholm property does not depend on the trivialization*: $`D_B` is Fredholm exactly
+when $`D_A` is. -/
 theorem isFredholm_familyDomainTrajectoryOperator_iff_of_domainGauge :
     (familyDomainTrajectoryOperator (p := p) ι' B).IsFredholm ↔
       (familyDomainTrajectoryOperator (p := p) ι A).IsFredholm := by
@@ -437,7 +454,7 @@ theorem isFredholm_familyDomainTrajectoryOperator_iff_of_domainGauge :
       hVW hAB,
     ContinuousLinearMap.isFredholm_equiv_comp, ContinuousLinearMap.isFredholm_comp_equiv]
 
-/-- **The index does not depend on the trivialization**: `D_B` and `D_A` have the same index. -/
+/-- *The index does not depend on the trivialization*: $`D_B` and $`D_A` have the same index. -/
 theorem index_familyDomainTrajectoryOperator_eq_of_domainGauge :
     (familyDomainTrajectoryOperator (p := p) ι' B).index =
       (familyDomainTrajectoryOperator (p := p) ι A).index := by

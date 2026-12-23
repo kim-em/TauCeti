@@ -15,113 +15,128 @@ import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The divergence-form energy form on `H¹(Ω)`
+# The divergence-form energy form on $`H^1(\Omega)`
 
 This file defines the weak energy form
 
-`a(u, v) = ∫_Ω aⁱʲ ∂ⱼu ∂ᵢv + bⁱ ∂ᵢu v + c u v`
+$`a(u, v) = \int_{\Omega} a^{ij} \partial_j u \, \partial_i v + b^i \partial_i u \, v + c u v`
 
-of a divergence-form operator `L u = -∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u` on the Sobolev space
-`H¹(Ω) = W^{1,2}(Ω)`, establishes its integrability, algebraic properties, symmetry, and
-boundedness, and bundles it as a continuous bilinear map on `H¹(Ω)` and `H¹₀(Ω)`.
-`TauCeti.PDE.energyIntegrand` is the pointwise jet form and `TauCeti.PDE.energyFormIntegral` its
-integral against a measure, stated for raw jet fields `X → ℝ × EuclideanSpace ℝ ι`; this file
-joins them with the Sobolev space `TauCeti.W1p`. Gårding's inequality and the coercivity lower
-bounds live in `TauCeti/Analysis/PDE/EnergyForm/Garding.lean`.
+of a divergence-form operator $`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` on
+the Sobolev space $`H^1(\Omega) = W^{1,2}(\Omega)`, establishes its integrability, algebraic
+properties, symmetry, and boundedness, and bundles it as a continuous bilinear map on $`H^1(\Omega)`
+and $`H^1_0(\Omega)`. {name}`TauCeti.PDE.energyIntegrand` is the pointwise jet form and
+{name}`TauCeti.PDE.energyFormIntegral` its integral against a measure, stated for raw jet fields
+{forward_lean}`X → ℝ × EuclideanSpace ℝ ι`; this file joins them with the Sobolev space
+{name}`TauCeti.W1p`. Gårding's inequality and the coercivity lower bounds live in
+{module -checked}`TauCeti.Analysis.PDE.EnergyForm.Garding`.
 
 ## The energy form on Sobolev functions
 
-`TauCeti.PDE.jetField u` is the raw value-gradient jet field `x ↦ (u x, ∇u x)` of a Sobolev
-function, and `TauCeti.PDE.energyFormH1 a b c u v` integrates the pointwise energy density
-against it. Both components of the jet are `L²` on `Ω`, so the energy density of two Sobolev
-functions is integrable as soon as their pointwise bilinear form is essentially bounded
-(`TauCeti.PDE.integrable_energyIntegrand_jetField`). The bounds-based wrapper
-`TauCeti.PDE.UniformlyEllipticOn.integrable_energyIntegrand_jetField` constructs that hypothesis
-from measurable bounded coefficients.
+{forward}`TauCeti.PDE.jetField` of $`u` is the raw value-gradient jet field
+$`x \mapsto (u x, \nabla u x)` of a Sobolev function, and {forward}`TauCeti.PDE.energyFormH1`
+applied to $`a, b, c, u, v` integrates the pointwise energy density against it. Both components of
+the jet are $`L^2` on $`\Omega`, so the energy density of two Sobolev functions is integrable as
+soon as their pointwise bilinear form is essentially bounded
+({forward}`TauCeti.PDE.integrable_energyIntegrand_jetField`). The bounds-based wrapper
+{forward}`TauCeti.PDE.UniformlyEllipticOn.integrable_energyIntegrand_jetField` constructs that
+hypothesis from measurable bounded coefficients.
 
-Boundedness comes from the pointwise operator-norm bound `Λ + β + γ` on the energy integrand
-together with Cauchy--Schwarz (`TauCeti.PDE.UniformlyEllipticOn.norm_energyFormH1_le`).
-Bilinearity and that bound package the form as a bundled continuous bilinear map on `H¹(Ω)`
-(`TauCeti.PDE.energyFormH1L`), by restricting the existing `TauCeti.PDE.energyFormLpVariable`
-along the Sobolev jet inclusion. Restricting further along the closed-subspace inclusion gives
-`TauCeti.PDE.energyFormH1L0` on `H¹₀(Ω)`. These forms have the shape required by Lax--Milgram;
-coercivity lower bounds are proved in `TauCeti/Analysis/PDE/EnergyForm/Garding.lean` and packaged
-into `IsCoercive` by `TauCeti.PDE.isCoercive_energyFormH1L0` in
-`TauCeti/Analysis/PDE/DirichletProblem.lean`.
+Boundedness comes from the pointwise operator-norm bound $`\Lambda + \beta + \gamma` on the energy
+integrand together with Cauchy--Schwarz
+({forward}`TauCeti.PDE.UniformlyEllipticOn.norm_energyFormH1_le`). Bilinearity and that bound
+package the form as a bundled continuous bilinear map on $`H^1(\Omega)`
+({forward}`TauCeti.PDE.energyFormH1L`), by restricting the existing
+{name}`TauCeti.PDE.energyFormLpVariable` along the Sobolev jet inclusion. Restricting further along
+the closed-subspace inclusion gives {forward}`TauCeti.PDE.energyFormH1L0` on $`H^1_0(\Omega)`. These
+forms have the shape required by Lax--Milgram; coercivity lower bounds are proved in
+{module -checked}`TauCeti.Analysis.PDE.EnergyForm.Garding` and packaged into {name}`IsCoercive` by
+{name (scope := "TauCeti.Analysis.PDE.DirichletProblem")}`TauCeti.PDE.isCoercive_energyFormH1L0` in
+{module -checked}`TauCeti.Analysis.PDE.DirichletProblem`.
 
-Everything is stated with explicit constants `λ, Λ, β, γ`, and coefficient bounds are inline
-hypotheses `∀ x ∈ Ω, ‖b x‖ ≤ β` rather than a bespoke predicate. No boundary regularity of `Ω`
-is used anywhere.
+Everything is stated with explicit constants $`\lambda, \Lambda, \beta, \gamma`, and coefficient
+bounds are inline hypotheses $`\forall x \in \Omega, \|b(x)\| \le \beta` rather than a bespoke
+predicate. No boundary regularity of $`\Omega` is used anywhere.
 
 ## Main declarations
 
-* `TauCeti.PDE.jetField`: the value-gradient jet field of a Sobolev function.
-* `TauCeti.PDE.energyFormH1`: the divergence-form energy form on `H¹(Ω) = W^{1,2}(Ω)`.
-* `TauCeti.PDE.energyFormH1_eq_of_eqOn_of_ae_gradient_eq_zero`: the energy form only sees the
-  principal coefficients where `∇u` does not vanish.
-* `TauCeti.PDE.energyFormH1_eq_of_ae_jetField_eq`: the energy form only sees its second argument
-  through its jet where the coefficients do not all vanish.
-* `TauCeti.PDE.energyFormH1_smul_coefficients_eq_of_eq`: multiplying the coefficients `a, b, c`
-  and the data `f, G` of the weak equation for `energyFormH1 a b c` with right-hand side
-  `f - div G` by a scalar preserves its weak solutions.
-* `TauCeti.PDE.energyFormH1_smul_coefficients_eq_of_eq_add`: the same for the right-hand side
-  `f + h - div G` with two scalar data.
-* `TauCeti.PDE.energyFormH1_smul_coefficients_eq_integral_inner_of_eq`: the same for a weak
-  equation `energyFormH1 a b c u v = ∫ ⟪G, F⟫ dν` with no `f` term, for a single `v ∈ H¹(Ω)`.
-* `TauCeti.PDE.energyFormH1_smul_coefficients_eq_sub_of_eq`: the same scaling for the weak
-  equation `a(u, v) = ∫ f v - ∫ ⟪F, ∇v⟫` tested against a fixed `v ∈ H¹(Ω)`.
-* `TauCeti.PDE.energyFormIntegral_smul_coefficients_eq_of_eq`,
-  `TauCeti.PDE.integral_matrixBilinearForm_smul_eq_of_eq`: the same for the weak equation with
-  right-hand side `div F`, written with the integrated energy form or with its principal part.
-* `TauCeti.PDE.aestronglyMeasurable_energyFormH1`: for coefficients jointly measurable in a
+* {forward}`TauCeti.PDE.jetField`: the value-gradient jet field of a Sobolev function.
+* {forward}`TauCeti.PDE.energyFormH1`: the divergence-form energy form on
+  $`H^1(\Omega) = W^{1,2}(\Omega)`.
+* {forward}`TauCeti.PDE.energyFormH1_eq_of_eqOn_of_ae_gradient_eq_zero`: the energy form only sees
+  the principal coefficients where $`\nabla u` does not vanish.
+* {forward}`TauCeti.PDE.energyFormH1_eq_of_ae_jetField_eq`: the energy form only sees its second
+  argument through its jet where the coefficients do not all vanish.
+* {forward}`TauCeti.PDE.energyFormH1_smul_coefficients_eq_of_eq`: multiplying the coefficients
+  $`a, b, c` and the data $`f, G` of the weak equation for $`\operatorname{energyFormH1}(a, b, c)`
+  with right-hand side $`f - \operatorname{div}(G)` by a scalar preserves its weak solutions.
+* {forward}`TauCeti.PDE.energyFormH1_smul_coefficients_eq_of_eq_add`: the same for the right-hand
+  side $`f + h - \operatorname{div}(G)` with two scalar data.
+* {forward}`TauCeti.PDE.energyFormH1_smul_coefficients_eq_integral_inner_of_eq`: the same for a weak
+  equation $`\operatorname{energyFormH1}(a, b, c, u, v) = \int \langle G, F\rangle \, d\nu` with no
+  $`f` term, for a single $`v \in H^1(\Omega)`.
+* {forward}`TauCeti.PDE.energyFormH1_smul_coefficients_eq_sub_of_eq`: the same scaling for the weak
+  equation $`a(u, v) = \int f v - \int \langle F, \nabla v\rangle` tested against a fixed
+  $`v \in H^1(\Omega)`.
+* {forward}`TauCeti.PDE.energyFormIntegral_smul_coefficients_eq_of_eq`,
+  {forward}`TauCeti.PDE.integral_matrixBilinearForm_smul_eq_of_eq`: the same for the weak equation
+  with right-hand side $`\operatorname{div}(F)`, written with the integrated energy form or with its
+  principal part.
+* {forward}`TauCeti.PDE.aestronglyMeasurable_energyFormH1`: for coefficients jointly measurable in a
   parameter and in space, the energy form is a.e. strongly measurable in the parameter.
-* `TauCeti.PDE.energyFormH1_zero_zero_eq_setIntegral`,
-  `TauCeti.PDE.energyFormH1_zero_zero_eq_setIntegral_inner`: the energy form with no lower-order
-  terms is the integral of `⟨a ∇u, ∇v⟩`.
-* `TauCeti.PDE.energyFormH1_eq_zero_of_gradient_eq_zero`: with no mass term, a left argument
-  with vanishing gradient has zero energy against everything.
-* `TauCeti.PDE.energyFormH1_add_const_left`: with no mass term, shifting the left argument by a
-  constant does not change the form.
-* `TauCeti.PDE.energyFormH1_const_right`: with no drift and no mass term, the form vanishes on a
-  constant right argument.
-* `TauCeti.PDE.energyFormH1_comm_of_isSymm_ae`: symmetry of the drift-free energy form under an
-  almost everywhere symmetric principal coefficient, and
-  `TauCeti.PDE.energyFormH1_zero_drift_transpose_apply`: with no drift, `aᵀ(u, v) = a(v, u)`.
-* `TauCeti.PDE.energyFormH1L` and `TauCeti.PDE.energyFormH1L0`: the energy form bundled as a
-  continuous bilinear map on `H¹(Ω)` and on `H¹₀(Ω)`, built from
-  `TauCeti.PDE.energyFormLpVariable`, and
-  `TauCeti.PDE.abs_energyFormH1_le_norm_energyFormH1L_mul`: `|B(u, v)| ≤ ‖B‖ ‖u‖ ‖v‖`.
-* `TauCeti.PDE.energyFormH1L0_comm`: symmetry of the bundled `H¹₀` energy form, from symmetry of
-  the energy form at the functions of `H¹₀(Ω)`.
-* `TauCeti.PDE.UniformlyEllipticOn.integrable_energyIntegrand_jetField`: the energy density of
-  two Sobolev functions is integrable.
-* `TauCeti.PDE.UniformlyEllipticOn.memLp_energyIntegrand_zero_drift`: without drift, the energy
-  density of uniformly elliptic coefficients with a bounded mass coefficient is bounded.
-* `TauCeti.PDE.UniformlyEllipticOn.memLp_energyIntegrand_zero_zero`: the energy density of a
-  uniformly elliptic principal part is essentially bounded.
-* `TauCeti.PDE.integrable_value_mul_inner_gradient`: the density `u ⟪e, ∇w⟫` of a bounded
-  lower-order term in divergence form is integrable, and
-  `TauCeti.PDE.integral_value_sub_mul_inner_gradient`: its integral is linear in `u`.
-* `TauCeti.PDE.energyFormH1_le_energyFormH1_of_mass_nonneg_ae`: an almost everywhere
+* {forward}`TauCeti.PDE.energyFormH1_zero_zero_eq_setIntegral`,
+  {forward}`TauCeti.PDE.energyFormH1_zero_zero_eq_setIntegral_inner`: the energy form with no
+  lower-order terms is the integral of $`\langle a \nabla u, \nabla v\rangle`.
+* {forward}`TauCeti.PDE.energyFormH1_eq_zero_of_gradient_eq_zero`: with no mass term, a left
+  argument with vanishing gradient has zero energy against everything.
+* {forward}`TauCeti.PDE.energyFormH1_add_const_left`: with no mass term, shifting the left argument
+  by a constant does not change the form.
+* {forward}`TauCeti.PDE.energyFormH1_const_right`: with no drift and no mass term, the form vanishes
+  on a constant right argument.
+* {forward}`TauCeti.PDE.energyFormH1_comm_of_isSymm_ae`: symmetry of the drift-free energy form
+  under an almost everywhere symmetric principal coefficient, and
+  {forward}`TauCeti.PDE.energyFormH1_zero_drift_transpose_apply`: with no drift,
+  $`a^T(u, v) = a(v, u)`.
+* {forward}`TauCeti.PDE.energyFormH1L` and {forward}`TauCeti.PDE.energyFormH1L0`: the energy form
+  bundled as a continuous bilinear map on $`H^1(\Omega)` and on $`H^1_0(\Omega)`, built from
+  {name}`TauCeti.PDE.energyFormLpVariable`, and
+  {forward}`TauCeti.PDE.abs_energyFormH1_le_norm_energyFormH1L_mul`:
+  $`|B(u, v)| \le \|B\| \|u\| \|v\|`.
+* {forward}`TauCeti.PDE.energyFormH1L0_comm`: symmetry of the bundled $`H^1_0` energy form, from
+  symmetry of the energy form at the functions of $`H^1_0(\Omega)`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.integrable_energyIntegrand_jetField`: the energy density
+  of two Sobolev functions is integrable.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.memLp_energyIntegrand_zero_drift`: without drift, the
+  energy density of uniformly elliptic coefficients with a bounded mass coefficient is bounded.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.memLp_energyIntegrand_zero_zero`: the energy density of
+  a uniformly elliptic principal part is essentially bounded.
+* {forward}`TauCeti.PDE.integrable_value_mul_inner_gradient`: the density
+  $`u \langle e, \nabla w\rangle` of a bounded lower-order term in divergence form is integrable,
+  and {forward}`TauCeti.PDE.integral_value_sub_mul_inner_gradient`: its integral is linear in $`u`.
+* {forward}`TauCeti.PDE.energyFormH1_le_energyFormH1_of_mass_nonneg_ae`: an almost everywhere
   nonnegative mass coefficient increases the energy on the diagonal.
-* `TauCeti.PDE.UniformlyEllipticOn.integrable_matrixBilinearForm_gradient`: the principal
-  density `⟨a ∇u, ∇w⟩` of `u ∈ W^{1,p}(Ω)`, `w ∈ W^{1,q}(Ω)`, `p`, `q` Hölder conjugate, is
-  integrable.
-* `TauCeti.PDE.UniformlyEllipticOn.continuous_energyFormIntegral_jetField_left`: for
-  `v ∈ W^{1,q}(Ω)` the drift- and mass-free form `u ↦ a(u, v)` is continuous on `W^{1,p}(Ω)`.
-* `TauCeti.PDE.UniformlyEllipticOn.norm_energyFormH1_le`: boundedness of the energy form, with
-  explicit constant `Λ + β + γ`.
-* `TauCeti.PDE.abs_energyFormH1_sub_energyFormH1_le`: `|B(u, v) - B'(u, v)| ≤ (Λ + β + γ) ‖u‖ ‖v‖`
-  when the coefficient differences are bounded by `Λ, β, γ`.
-* `TauCeti.PDE.norm_energyFormH1L_le_of_bounds`: the bundled form's operator-norm bound, stated
-  from almost-everywhere upper coefficient bounds without requiring lower ellipticity.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.integrable_matrixBilinearForm_gradient`: the principal
+  density $`\langle a \nabla u, \nabla w\rangle` of $`u \in W^{1,p}(\Omega)`,
+  $`w \in W^{1,q}(\Omega)`, $`p`, $`q` Hölder conjugate, is integrable.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.continuous_energyFormIntegral_jetField_left`: for
+  $`v \in W^{1,q}(\Omega)` the drift- and mass-free form $`u \mapsto a(u, v)` is continuous on
+  $`W^{1,p}(\Omega)`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.norm_energyFormH1_le`: boundedness of the energy form,
+  with explicit constant $`\Lambda + \beta + \gamma`.
+* {forward}`TauCeti.PDE.abs_energyFormH1_sub_energyFormH1_le`:
+  $`|B(u, v) - B'(u, v)| \le (\Lambda + \beta + \gamma) \|u\| \|v\|` when the coefficient
+  differences are bounded by $`\Lambda, \beta, \gamma`.
+* {forward}`TauCeti.PDE.norm_energyFormH1L_le_of_bounds`: the bundled form's operator-norm bound,
+  stated from almost-everywhere upper coefficient bounds without requiring lower ellipticity.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, Section 6.2 (energy estimates); D. Gilbarg and
-N. Trudinger, *Elliptic Partial Differential Equations of Second Order*, Chapter 8.
+L. C. Evans, _Partial Differential Equations_, Section 6.2 (energy estimates); D. Gilbarg and
+N. Trudinger, _Elliptic Partial Differential Equations of Second Order_, Chapter 8.
 -/
 
 public section
@@ -143,11 +158,11 @@ variable {E : Type*} [MeasurableSpace E] [NormedAddCommGroup E] [InnerProductSpa
   [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure]
   {Omega : Opens E} {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- The **value-gradient jet field** `x ↦ (u x, ∇u x)` of a first-order Sobolev function.
+/-- The *value-gradient jet field* $`x \mapsto (u x, \nabla u x)` of a first-order Sobolev function.
 
-This is the raw jet field that `TauCeti.PDE.energyFormIntegral` expects; the two components
-are the `Lᵖ` classes `TauCeti.W1p.value` and `TauCeti.W1p.gradient`, so the jet field is only
-determined almost everywhere on `Ω`, which is all an integrated energy form sees.
+This is the raw jet field that {name}`TauCeti.PDE.energyFormIntegral` expects; the two components
+are the $`L^p` classes {name}`TauCeti.W1p.value` and {name}`TauCeti.W1p.gradient`, so the jet field
+is only determined almost everywhere on $`\Omega`, which is all an integrated energy form sees.
 
 Its application theorem exposes the componentwise fact needed downstream. -/
 def jetField (u : W1p mu Omega p) : E → ℝ × E := fun x => (W1p.value u x, W1p.gradient u x)
@@ -161,7 +176,7 @@ theorem jetField_apply (u : W1p mu Omega p) (x : E) :
     rfl
 
 open scoped Gradient in
-/-- The jet of a test function, as an element of `W^{1,p}(Ω)`, is its value and gradient. -/
+/-- The jet of a test function, as an element of $`W^{1,p}(\Omega)`, is its value and gradient. -/
 theorem jetField_ofTestFunctionₗ_ae [FiniteDimensional ℝ E] (φ : 𝓓(Omega, ℝ)) :
     ∀ᵐ x ∂mu.restrict Omega,
       jetField (W1p.ofTestFunctionₗ mu Omega p φ) x = (φ x, ∇ (φ : E → ℝ) x) := by
@@ -185,8 +200,8 @@ private theorem jetField_smul_ae (r : ℝ) (u : W1p mu Omega p) :
   simp only [jetField_apply]
   exact Prod.ext hx hy
 
-/-- The jet field of a Sobolev function belongs to `Lᵖ(Ω)`: both of its components do, by the
-construction of `W^{1,p}(Ω)`. -/
+/-- The jet field of a Sobolev function belongs to $`L^p(\Omega)`: both of its components do, by the
+construction of $`W^{1,p}(\Omega)`. -/
 theorem memLp_jetField (u : W1p mu Omega p) : MemLp (jetField u) p (mu.restrict Omega) :=
   MemLp.of_fst_snd ⟨Lp.memLp (W1p.value u), Lp.memLp (W1p.gradient u)⟩
 
@@ -204,8 +219,8 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)}
   {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ}
   {lam Lam beta gamma : ℝ}
 
-/-- Measurable coefficients bounded almost everywhere on `Ω` define an essentially bounded field
-of pointwise energy forms. Only the displayed upper bound on the principal part is needed;
+/-- Measurable coefficients bounded almost everywhere on $`\Omega` define an essentially bounded
+field of pointwise energy forms. Only the displayed upper bound on the principal part is needed;
 ellipticity is not. -/
 theorem memLp_energyIntegrand_of_ae_bounds
     (hLam : 0 ≤ Lam) (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -238,8 +253,8 @@ theorem memLp_energyIntegrand_of_bounds
     (ae_mem_restrict.mono hb_bound) (ae_mem_restrict.mono hc_bound)
 
 /-- An essentially bounded field of pointwise energy forms has an essentially bounded principal
-part: almost everywhere on `Ω`, `|ηᵀ a(x) ξ| ≤ K ‖η‖ ‖ξ‖` for some `K ≥ 0`, whatever the drift
-and the mass coefficient. -/
+part: almost everywhere on $`\Omega`, $`|\eta^T a(x) \xi| \le K \|\eta\| \|\xi\|` for some
+$`K \ge 0`, whatever the drift and the mass coefficient. -/
 theorem exists_ae_abs_dotProduct_mulVec_le_of_memLp_energyIntegrand
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega)) :
     ∃ K : ℝ, 0 ≤ K ∧ ∀ᵐ x ∂mu.restrict Omega, ∀ eta xi : EuclideanSpace ℝ ι,
@@ -255,8 +270,8 @@ theorem exists_ae_abs_dotProduct_mulVec_le_of_memLp_energyIntegrand
 
 /-- Bounded measurable principal coefficients and essentially bounded lower-order coefficients
 define an essentially bounded field of pointwise energy forms. This is
-`memLp_energyIntegrand_of_bounds` with the pointwise bounds on `b` and `c` replaced by
-membership in `L^∞(Ω)`. -/
+{name}`memLp_energyIntegrand_of_bounds` with the pointwise bounds on {lean}`b` and {lean}`c`
+replaced by membership in $`L^{\infty}(\Omega)`. -/
 theorem memLp_energyIntegrand_of_memLp_top
     (hLam : 0 ≤ Lam) (ha : AEStronglyMeasurable a (mu.restrict Omega))
     (ha_bound : ∀ x ∈ (Omega : Set (EuclideanSpace ℝ ι)),
@@ -300,8 +315,9 @@ theorem memLp_energyIntegrand_mass_sub_const
   simpa only [sub_zero] using (energyIntegrand_sub (a x) 0 (b x) 0 (c x) kappa).symm
 
 /-- A measurable principal coefficient satisfying the upper bound
-`|ηᵀ a(x) ξ| ≤ Λ ‖η‖ ‖ξ‖` on `Ω` gives an essentially bounded energy integrand
-with zero drift and mass. No sign of `Λ` is needed: the bound also holds with `max Λ 0`. -/
+$`|\eta^T a(x) \xi| \le \Lambda \|\eta\| \|\xi\|` on $`\Omega` gives an essentially bounded energy
+integrand with zero drift and mass. No sign of $`\Lambda` is needed: the bound also holds with
+$`\max \Lambda 0`. -/
 theorem memLp_energyIntegrand_zero_zero_of_abs_le
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
     (ha_bound : ∀ x ∈ (Omega : Set (EuclideanSpace ℝ ι)), ∀ eta xi : EuclideanSpace ℝ ι,
@@ -315,8 +331,8 @@ theorem memLp_energyIntegrand_zero_zero_of_abs_le
       (mul_le_mul_of_nonneg_right (le_max_left Lam 0) (norm_nonneg eta)) (norm_nonneg xi)))
     (fun _ _ => by simp) (fun _ _ => by simp)
 
-/-- Measurable coefficients whose matrix bilinear forms have norm at most `Λ` on `Ω` define an
-essentially bounded field of drift- and mass-free energy integrands on `Ω`. -/
+/-- Measurable coefficients whose matrix bilinear forms have norm at most $`\Lambda` on $`\Omega`
+define an essentially bounded field of drift- and mass-free energy integrands on $`\Omega`. -/
 theorem memLp_energyIntegrand_zero_zero_of_norm_le (hLam : 0 ≤ Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
     (hbd : ∀ x ∈ (Omega : Set (EuclideanSpace ℝ ι)), ‖matrixBilinearForm (a x)‖ ≤ Lam) :
@@ -341,9 +357,9 @@ theorem memLp_energyIntegrand_of_continuous (hLam : ∀ x, ‖matrixBilinearForm
     ((norm_nonneg (matrixBilinearForm (a 0))).trans (hLam 0))
     (continuous_of_continuous_matrixBilinearForm ha).aestronglyMeasurable fun x _ => hLam x
 
-/-- Coefficient fields continuous on the compact closure of `Ω` define an essentially bounded field
-of pointwise energy forms on `Ω`. No bound on the coefficients is assumed: compactness supplies
-one. -/
+/-- Coefficient fields continuous on the compact closure of $`\Omega` define an essentially bounded
+field of pointwise energy forms on $`\Omega`. No bound on the coefficients is assumed: compactness
+supplies one. -/
 theorem memLp_energyIntegrand_of_continuousOn
     (hΩ : IsCompact (closure (Omega : Set (EuclideanSpace ℝ ι))))
     (ha : ContinuousOn a (closure Omega)) (hb : ContinuousOn b (closure Omega))
@@ -354,10 +370,10 @@ theorem memLp_energyIntegrand_of_continuousOn
     (E := (ℝ × EuclideanSpace ℝ ι) →L[ℝ] (ℝ × EuclideanSpace ℝ ι) →L[ℝ] ℝ)
     (ContinuousOn.energyIntegrand ha hb hc) hΩ Omega.isOpen.measurableSet subset_closure
 
-/-- Coefficient fields continuous on `Ω` and bounded there, `‖a‖ ≤ Λ`, `‖b‖ ≤ β` and `‖c‖ ≤ γ`,
-define an essentially bounded field of pointwise energy forms on `Ω`. Unlike
-`memLp_energyIntegrand_of_continuousOn`, nothing is asked of the coefficients near the boundary
-of `Ω`. -/
+/-- Coefficient fields continuous on $`\Omega` and bounded there, $`\|a\| \le \Lambda`,
+$`\|b\| \le \beta` and $`\|c\| \le \gamma`, define an essentially bounded field of pointwise energy
+forms on $`\Omega`. Unlike {name}`memLp_energyIntegrand_of_continuousOn`, nothing is asked of the
+coefficients near the boundary of $`\Omega`. -/
 theorem memLp_energyIntegrand_of_continuousOn_of_norm_le
     (ha : ContinuousOn a Omega) (hb : ContinuousOn b Omega) (hc : ContinuousOn c Omega)
     (hLam : ∀ x ∈ Omega, ‖matrixBilinearForm (a x)‖ ≤ Lam)
@@ -373,8 +389,8 @@ theorem memLp_energyIntegrand_of_continuousOn_of_norm_le
         ((hLam x hx).trans (le_max_left _ _)) le_rfl le_rfl)
     hbeta hgamma
 
-/-- A matrix field with continuous entries bounded by `M` on `Ω`, as a principal coefficient
-alone, has an essentially bounded field of pointwise energy forms on `Ω`. -/
+/-- A matrix field with continuous entries bounded by {lean}`M` on $`\Omega`, as a principal
+coefficient alone, has an essentially bounded field of pointwise energy forms on $`\Omega`. -/
 theorem memLp_energyIntegrand_of_abs_apply_le
     (ha : ∀ i j, ContinuousOn (fun x ↦ a x i j) Omega) {M : ℝ}
     (haM : ∀ i j, ∀ x ∈ Omega, |a x i j| ≤ M) :
@@ -388,14 +404,14 @@ theorem memLp_energyIntegrand_of_abs_apply_le
 
 variable [mu.IsAddHaarMeasure]
 
-/-- The continuous linear inclusion that forgets the `W^{1,2}` weak-derivative constraint and
+/-- The continuous linear inclusion that forgets the $`W^{1,2}` weak-derivative constraint and
 views a Sobolev function as its square-integrable value-gradient jet. -/
 def jetLpL : W1p mu Omega 2 →L[ℝ] Lp (ℝ × EuclideanSpace ℝ ι) 2 (mu.restrict Omega) :=
   ((WithLp.prodContinuousLinearEquiv 2 ℝ ℝ (EuclideanSpace ℝ ι)).toContinuousLinearMap.compLpL
       2 (mu.restrict Omega)).comp
     (w1pSubmodule mu Omega 2).toSubmodule.subtypeL
 
-/-- The `L²` jet inclusion agrees almost everywhere with `jetField`. -/
+/-- The $`L^2` jet inclusion agrees almost everywhere with {name}`jetField`. -/
 theorem jetLpL_apply_ae (u : W1p mu Omega 2) : jetLpL u =ᵐ[mu.restrict Omega] jetField u := by
   filter_upwards [
     (WithLp.prodContinuousLinearEquiv 2 ℝ ℝ
@@ -421,20 +437,21 @@ theorem integrable_jetField_fst_sq (u : W1p mu Omega 2) :
     Integrable (fun x => (jetField u x).1 ^ 2) (mu.restrict Omega) := by
   simpa only [jetField_apply] using (Lp.memLp (W1p.value u)).integrable_sq
 
-/-- The integral of the squared gradient component of a Sobolev jet is the squared `L²`
+/-- The integral of the squared gradient component of a Sobolev jet is the squared $`L^2`
 gradient norm. -/
 theorem integral_norm_jetField_snd_sq_eq_norm_gradient_sq (u : W1p mu Omega 2) :
     ∫ x in Omega, ‖(jetField u x).2‖ ^ 2 ∂mu = ‖W1p.gradient u‖ ^ 2 := by
   simpa only [jetField_apply] using W1p.integral_norm_gradient_sq_eq_norm_gradient_sq u
 
-/-- The integral of the squared value component of a Sobolev jet is the squared `L²` value norm. -/
+/-- The integral of the squared value component of a Sobolev jet is the squared $`L^2` value norm.
+-/
 theorem integral_jetField_fst_sq_eq_norm_value_sq (u : W1p mu Omega 2) :
     ∫ x in Omega, (jetField u x).1 ^ 2 ∂mu = ‖W1p.value u‖ ^ 2 := by
   simpa only [jetField_apply] using W1p.integral_value_sq_eq_norm_value_sq u
 
-/-- The `L²` norm of the jet field of a Sobolev function is at most its `W^{1,2}` norm: the jet
-fibre `ℝ × EuclideanSpace ℝ ι` of the energy integrand carries the product sup norm, which is
-dominated by the Hilbert graph norm of `W^{1,2}(Ω)`. -/
+/-- The $`L^2` norm of the jet field of a Sobolev function is at most its $`W^{1,2}` norm: the jet
+fibre {lean}`ℝ × EuclideanSpace ℝ ι` of the energy integrand carries the product sup norm, which is
+dominated by the Hilbert graph norm of $`W^{1,2}(\Omega)`. -/
 theorem integral_norm_jetField_sq_le (u : W1p mu Omega 2) :
     ∫ x in Omega, ‖jetField u x‖ ^ 2 ∂mu ≤ ‖u‖ ^ 2 := by
   have hgrad := integrable_norm_jetField_snd_sq u
@@ -458,8 +475,8 @@ theorem integral_norm_jetField_sq_le (u : W1p mu Omega 2) :
           integral_norm_jetField_snd_sq_eq_norm_gradient_sq]
     _ = ‖u‖ ^ 2 := (W1p.norm_sq_eq_norm_value_sq_add_norm_gradient_sq u).symm
 
-/-- **Cauchy--Schwarz for jet fields.** The integral of the product of the jet norms of two Sobolev
-functions is at most the product of their `W^{1,2}` norms. This is the estimate that turns the
+/-- *Cauchy--Schwarz for jet fields.* The integral of the product of the jet norms of two Sobolev
+functions is at most the product of their $`W^{1,2}` norms. This is the estimate that turns the
 pointwise operator-norm bound on the energy integrand into boundedness of the energy form. -/
 theorem integral_norm_jetField_mul_le (u v : W1p mu Omega 2) :
     ∫ x in Omega, ‖jetField u x‖ * ‖jetField v x‖ ∂mu ≤ ‖u‖ * ‖v‖ := by
@@ -476,21 +493,23 @@ theorem integral_norm_jetField_mul_le (u v : W1p mu Omega 2) :
   · exact Real.sqrt_le_iff.mpr ⟨norm_nonneg u, integral_norm_jetField_sq_le u⟩
   · exact Real.sqrt_le_iff.mpr ⟨norm_nonneg v, integral_norm_jetField_sq_le v⟩
 
-/-! ### The energy form on `H¹(Ω)` -/
+/-! ### The energy form on $`H^1(\Omega)` -/
 
-/-- The **divergence-form energy form on `H¹(Ω) = W^{1,2}(Ω)`**,
+/-- The *divergence-form energy form on $`H^1(\Omega) = W^{1,2}(\Omega)`*,
 
-`a(u, v) = ∫_Ω aⁱʲ ∂ⱼu ∂ᵢv + bⁱ ∂ᵢu v + c u v`,
+$`a(u, v) = \int_{\Omega} a^{ij} \partial_j u \, \partial_i v + b^i \partial_i u \, v + c u v`,
 
-obtained by integrating the pointwise jet form `TauCeti.PDE.energyIntegrand` against the jet fields
-of two Sobolev functions. The coefficients stay separate, explicit data: no boundedness, ellipticity
-or measurability is assumed here, and each estimate below names the hypotheses it needs. -/
+obtained by integrating the pointwise jet form {name}`TauCeti.PDE.energyIntegrand` against the jet
+fields of two Sobolev functions. The coefficients stay separate, explicit data: no boundedness,
+ellipticity or measurability is assumed here, and each estimate below names the hypotheses it needs.
+-/
 def energyFormH1 (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
     (b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) (c : EuclideanSpace ℝ ι → ℝ)
     (u v : W1p mu Omega 2) : ℝ :=
   energyFormIntegral (mu.restrict Omega) a b c (jetField u) (jetField v)
 
-/-- The energy form on `H¹(Ω)` is the integral of the pointwise energy density over `Ω`. -/
+/-- The energy form on $`H^1(\Omega)` is the integral of the pointwise energy density over
+$`\Omega`. -/
 theorem energyFormH1_def (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
     (b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) (c : EuclideanSpace ℝ ι → ℝ)
     (u v : W1p mu Omega 2) :
@@ -498,7 +517,7 @@ theorem energyFormH1_def (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
       ∫ x in Omega, energyIntegrand (a x) (b x) (c x) (jetField u x) (jetField v x) ∂mu :=
   energyFormIntegral_def _ _ _ _ _ _
 
-/-- The energy form on `H¹(Ω)` only sees the coefficients almost everywhere on `Ω`. -/
+/-- The energy form on $`H^1(\Omega)` only sees the coefficients almost everywhere on $`\Omega`. -/
 theorem energyFormH1_congr_ae {a a' : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b b' : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c c' : EuclideanSpace ℝ ι → ℝ}
     (ha : a =ᵐ[mu.restrict Omega] a') (hb : b =ᵐ[mu.restrict Omega] b')
@@ -506,9 +525,10 @@ theorem energyFormH1_congr_ae {a a' : EuclideanSpace ℝ ι → Matrix ι ι ℝ
     energyFormH1 a b c u v = energyFormH1 a' b' c' u v :=
   energyFormIntegral_congr_ae _ _ _ _ _ _ ha hb hc .rfl .rfl
 
-/-- The energy form `a(u, v)` only sees the principal coefficients where `∇u` does not vanish: it
-is unchanged when `a` is replaced by a field agreeing with it on a set `s` outside of which `∇u = 0`
-almost everywhere on `Ω`, keeping the lower-order coefficients `b, c`. -/
+/-- The energy form $`a(u, v)` only sees the principal coefficients where $`\nabla u` does not
+vanish: it is unchanged when {lean}`a` is replaced by a field agreeing with it on a set {lean}`s`
+outside of which $`\nabla u = 0` almost everywhere on $`\Omega`, keeping the lower-order
+coefficients $`b, c`. -/
 theorem energyFormH1_eq_of_eqOn_of_ae_gradient_eq_zero {a a' : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {s : Set (EuclideanSpace ℝ ι)} (ha : Set.EqOn a a' s)
     (b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) (c : EuclideanSpace ℝ ι → ℝ) {u : W1p mu Omega 2}
@@ -521,9 +541,9 @@ theorem energyFormH1_eq_of_eqOn_of_ae_gradient_eq_zero {a a' : EuclideanSpace �
   · rw [ha hxs]
   · simp [hx hxs]
 
-/-- The energy form `a(u, v)` only sees its second argument through its jet where the coefficients
-do not all vanish: if `a, b, c` all vanish on `Ω \ s`, it is unchanged when `v` is replaced by a
-function `w` with the same jet almost everywhere on `s ∩ Ω`. -/
+/-- The energy form $`a(u, v)` only sees its second argument through its jet where the coefficients
+do not all vanish: if $`a, b, c` all vanish on $`\Omega \setminus s`, it is unchanged when {lean}`v`
+is replaced by a function {lean}`w` with the same jet almost everywhere on $`s \cap \Omega`. -/
 theorem energyFormH1_eq_of_ae_jetField_eq {s : Set (EuclideanSpace ℝ ι)}
     (hs : ∀ x ∈ Omega, x ∉ s → a x = 0 ∧ b x = 0 ∧ c x = 0) {u v w : W1p mu Omega 2}
     (h : ∀ᵐ x ∂mu.restrict Omega, x ∈ s → jetField v x = jetField w x) :
@@ -536,7 +556,7 @@ theorem energyFormH1_eq_of_ae_jetField_eq {s : Set (EuclideanSpace ℝ ι)}
   · obtain ⟨ha, hb, hc⟩ := hs x hxΩ hxs
     simp [ha, hb, hc]
 
-/-- The energy form on `H¹(Ω)` is homogeneous in the coefficient triple `(a, b, c)`. -/
+/-- The energy form on $`H^1(\Omega)` is homogeneous in the coefficient triple $`(a, b, c)`. -/
 theorem energyFormH1_smul_coefficients (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
     (b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) (c : EuclideanSpace ℝ ι → ℝ) (r : ℝ)
     (u v : W1p mu Omega 2) :
@@ -544,9 +564,10 @@ theorem energyFormH1_smul_coefficients (a : EuclideanSpace ℝ ι → Matrix ι 
   energyFormIntegral_smul _ _ _ _ _ _ r
 
 open scoped Gradient in
-/-- Multiplying the coefficients `a`, `b`, `c` and the data `f`, `h`, `G` of the weak equation for
-the energy form `energyFormH1 a b c` with right-hand side `f + h - div G` by the same scalar `t`
-preserves its weak solutions. -/
+/-- Multiplying the coefficients {lean}`a`, {lean}`b`, {lean}`c` and the data {lean}`f`, {lean}`h`,
+{lean}`G` of the weak equation for the energy form $`\operatorname{energyFormH1}(a, b, c)` with
+right-hand side $`f + h - \operatorname{div}(G)` by the same scalar {lean}`t` preserves its weak
+solutions. -/
 theorem energyFormH1_smul_coefficients_eq_of_eq_add {u : W1p mu Omega 2}
     {b G : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c f h : EuclideanSpace ℝ ι → ℝ}
     {φ : 𝓓(Omega, ℝ)} (t : ℝ)
@@ -561,9 +582,9 @@ theorem energyFormH1_smul_coefficients_eq_of_eq_add {u : W1p mu Omega 2}
     mul_add]
 
 open scoped Gradient in
-/-- Multiplying the coefficients `a`, `b`, `c` and the data `f`, `G` of the weak equation for the
-energy form `energyFormH1 a b c` with right-hand side `f - div G` by the same scalar `t` preserves
-its weak solutions. -/
+/-- Multiplying the coefficients {lean}`a`, {lean}`b`, {lean}`c` and the data {lean}`f`, {lean}`G`
+of the weak equation for the energy form $`\operatorname{energyFormH1}(a, b, c)` with right-hand
+side $`f - \operatorname{div}(G)` by the same scalar {lean}`t` preserves its weak solutions. -/
 theorem energyFormH1_smul_coefficients_eq_of_eq {u : W1p mu Omega 2}
     {b G : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c f : EuclideanSpace ℝ ι → ℝ}
     {φ : 𝓓(Omega, ℝ)} (t : ℝ)
@@ -577,9 +598,9 @@ theorem energyFormH1_smul_coefficients_eq_of_eq {u : W1p mu Omega 2}
     energyFormH1_smul_coefficients_eq_of_eq_add (h := 0) t (by simpa only [Pi.zero_apply,
       zero_mul, integral_zero, add_zero] using hu)
 
-/-- Multiplying the coefficients `a`, `b`, `c` and the datum `F` of the weak equation for the
-integrated energy form with right-hand side `div F`, tested against `v`, by the same scalar `t`
-preserves it. -/
+/-- Multiplying the coefficients {lean}`a`, {lean}`b`, {lean}`c` and the datum {lean}`F` of the weak
+equation for the integrated energy form with right-hand side $`\operatorname{div}(F)`, tested
+against {lean}`v`, by the same scalar {lean}`t` preserves it. -/
 theorem energyFormIntegral_smul_coefficients_eq_of_eq {p q : ENNReal} [Fact (1 ≤ p)]
     [Fact (1 ≤ q)] {u : W1p mu Omega p} {v : W1p mu Omega q}
     {F : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} (t : ℝ)
@@ -590,8 +611,9 @@ theorem energyFormIntegral_smul_coefficients_eq_of_eq {p q : ENNReal} [Fact (1 �
   refine (energyFormIntegral_smul (mu.restrict Omega) a b c (jetField u) (jetField v) t).trans ?_
   simp only [hu, Pi.smul_apply, real_inner_smul_left, integral_const_mul, mul_neg]
 
-/-- Multiplying the principal coefficients `a` and the datum `F` of the weak equation
-`∫_Ω ⟪∇v, a ∇u⟫ = -∫_Ω ⟪F, ∇v⟫` by the same scalar `t` preserves it. -/
+/-- Multiplying the principal coefficients {lean}`a` and the datum {lean}`F` of the weak equation
+$`\int_{\Omega} \langle \nabla v, a \nabla u\rangle = -\int_{\Omega} \langle F, \nabla v\rangle` by
+the same scalar {lean}`t` preserves it. -/
 theorem integral_matrixBilinearForm_smul_eq_of_eq {p q : ENNReal} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
     {u : W1p mu Omega p} {v : W1p mu Omega q} {F : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     (t : ℝ)
@@ -602,9 +624,10 @@ theorem integral_matrixBilinearForm_smul_eq_of_eq {p q : ENNReal} [Fact (1 ≤ p
   simp only [Pi.smul_apply, matrixBilinearForm_smul_apply, real_inner_smul_left,
     integral_const_mul, hu, mul_neg]
 
-/-- Multiplying the coefficients `a`, `b`, `c` and the datum `G` of the weak equation
-`energyFormH1 a b c u v = ∫ ⟪G, F⟫ dν` by the same scalar `t` preserves it, for any field `F` and
-measure `ν` in the pairing on the right. -/
+/-- Multiplying the coefficients {lean}`a`, {lean}`b`, {lean}`c` and the datum {lean}`G` of the weak
+equation $`\operatorname{energyFormH1}(a, b, c, u, v) = \int \langle G, F\rangle \, d\nu` by the
+same scalar {lean}`t` preserves it, for any field {lean}`F` and measure {lean}`ν` in the pairing on
+the right. -/
 theorem energyFormH1_smul_coefficients_eq_integral_inner_of_eq {u v : W1p mu Omega 2}
     {G F : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {ν : Measure (EuclideanSpace ℝ ι)} (t : ℝ)
     (h : energyFormH1 a b c u v = ∫ x, ⟪G x, F x⟫_ℝ ∂ν) :
@@ -612,9 +635,10 @@ theorem energyFormH1_smul_coefficients_eq_integral_inner_of_eq {u v : W1p mu Ome
   rw [energyFormH1_smul_coefficients, h]
   simp only [Pi.smul_apply, real_inner_smul_left, integral_const_mul]
 
-/-- Multiplying the coefficients `a`, `b`, `c` and the data `f`, `F` of the weak equation
-`a(u, v) = ∫ f v - ∫ ⟪F, ∇v⟫` for the energy form `energyFormH1 a b c`, tested against a fixed
-`v ∈ H¹(Ω)`, by the same scalar `t` preserves it. -/
+/-- Multiplying the coefficients {lean}`a`, {lean}`b`, {lean}`c` and the data {lean}`f`, {lean}`F`
+of the weak equation $`a(u, v) = \int f v - \int \langle F, \nabla v\rangle` for the energy form
+$`\operatorname{energyFormH1}(a, b, c)`, tested against a fixed $`v \in H^1(\Omega)`, by the same
+scalar {lean}`t` preserves it. -/
 theorem energyFormH1_smul_coefficients_eq_sub_of_eq {u v : W1p mu Omega 2}
     {b F : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c f : EuclideanSpace ℝ ι → ℝ} (t : ℝ)
     (hu : energyFormH1 a b c u v =
@@ -627,10 +651,11 @@ theorem energyFormH1_smul_coefficients_eq_sub_of_eq {u v : W1p mu Omega 2}
   simp only [Pi.smul_apply, smul_eq_mul, real_inner_smul_left, mul_assoc, integral_const_mul,
     mul_sub]
 
-/-- Multiplying the coefficients `a`, `b`, `c` and the datum `g` of the weak equation
-`a(u, v) = ∫ g v` for the energy form `energyFormH1 a b c`, tested against a fixed `v ∈ H¹(Ω)`, by
-the same scalar `t` preserves it. The rescaled datum is any `g'` equal to `t • g` almost
-everywhere on `Ω`, such as the coercion of `t • f` for `f` in `L²(Ω)`. -/
+/-- Multiplying the coefficients {lean}`a`, {lean}`b`, {lean}`c` and the datum {lean}`g` of the weak
+equation $`a(u, v) = \int g v` for the energy form $`\operatorname{energyFormH1}(a, b, c)`, tested
+against a fixed $`v \in H^1(\Omega)`, by the same scalar {lean}`t` preserves it. The rescaled datum
+is any {lean}`g'` equal to $`t \cdot g` almost everywhere on $`\Omega`, such as the coercion of
+$`t \cdot f` for $`f` in $`L^2(\Omega)`. -/
 theorem energyFormH1_smul_coefficients_eq_integral_mul_of_eq {u v : W1p mu Omega 2}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c g g' : EuclideanSpace ℝ ι → ℝ} (t : ℝ)
     (hg : g' =ᵐ[mu.restrict Omega] t • g)
@@ -641,9 +666,10 @@ theorem energyFormH1_smul_coefficients_eq_integral_mul_of_eq {u v : W1p mu Omega
   filter_upwards [hg] with x hx
   rw [hx, Pi.smul_apply, smul_eq_mul, mul_assoc]
 
-/-- **Measurability of the energy form in a parameter.** If the coefficients of a divergence-form
-operator depend on a parameter `t` and are jointly a.e. strongly measurable in `(t, x)`, then for
-fixed `u, v ∈ H¹(Ω)` the energy form `t ↦ a_t(u, v)` is a.e. strongly measurable in `t`. -/
+/-- *Measurability of the energy form in a parameter.* If the coefficients of a divergence-form
+operator depend on a parameter $`t` and are jointly a.e. strongly measurable in $`(t, x)`, then for
+fixed $`u, v \in H^1(\Omega)` the energy form $`t \mapsto a_t(u, v)` is a.e. strongly measurable in
+$`t`. -/
 theorem aestronglyMeasurable_energyFormH1 {α : Type*} [MeasurableSpace α] {ν : Measure α}
     {a : α → EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : α → EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {c : α → EuclideanSpace ℝ ι → ℝ}
@@ -670,9 +696,9 @@ theorem memLp_energyIntegrand_comp_add_right {a : EuclideanSpace ℝ ι → Matr
       (measurePreserving_add_right mu h).restrict_preimage Omega.isOpen.measurableSet
   exact hcoeff.comp_measurePreserving hres
 
-/-- **The drift- and mass-free energy form.** With no drift or mass term, the energy form on
-`H¹(Ω)` is the integral of `⟨a ∇u, ∇v⟩` over `Ω`. This is the shape the difference-quotient
-arguments of elliptic regularity work with. -/
+/-- *The drift- and mass-free energy form.* With no drift or mass term, the energy form on
+$`H^1(\Omega)` is the integral of $`\langle a \nabla u, \nabla v\rangle` over $`\Omega`. This is the
+shape the difference-quotient arguments of elliptic regularity work with. -/
 theorem energyFormH1_zero_zero_eq_setIntegral (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
     (u v : W1p mu Omega 2) :
     energyFormH1 a 0 0 u v
@@ -680,7 +706,8 @@ theorem energyFormH1_zero_zero_eq_setIntegral (a : EuclideanSpace ℝ ι → Mat
   rw [energyFormH1_def]
   simp
 
-/-- The drift- and mass-free energy form on `H¹(Ω)` as the integral of `⟪a ∇u, ∇v⟫` over `Ω`. -/
+/-- The drift- and mass-free energy form on $`H^1(\Omega)` as the integral of
+$`\langle a \nabla u, \nabla v\rangle` over $`\Omega`. -/
 theorem energyFormH1_zero_zero_eq_setIntegral_inner [DecidableEq ι]
     (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ) (u v : W1p mu Omega 2) :
     energyFormH1 a 0 0 u v = ∫ x in Omega,
@@ -690,8 +717,9 @@ theorem energyFormH1_zero_zero_eq_setIntegral_inner [DecidableEq ι]
   dsimp only
   rw [real_inner_comm, Matrix.inner_toEuclideanCLM, matrixBilinearForm_apply]
 
-/-- The constant-coefficient energy form of `w ∈ H¹(Ω)` against a test function `ψ` is
-`∑ⱼ ∫ (∂_{cⱼ} ψ) ∂ⱼw`, where `cⱼ = Aᵀ j` is the `j`-th column of `A`. -/
+/-- The constant-coefficient energy form of $`w \in H^1(\Omega)` against a test function {lean}`ψ`
+is $`\sum_j \int (\partial_{c_j} \psi) \, \partial_j w`, where $`c_j = A^T j` is the $`j`-th column
+of {lean}`A`. -/
 theorem energyFormH1_ofTestFunctionₗ_eq_sum {A : Matrix ι ι ℝ} (w : W1p mu Omega 2)
     (ψ : 𝓓(Omega, ℝ)) :
     energyFormH1 (fun _ => A) 0 0 w (W1p.ofTestFunctionₗ mu Omega 2 ψ) =
@@ -721,10 +749,13 @@ theorem energyFormH1_ofTestFunctionₗ_eq_sum {A : Matrix ι ι ℝ} (w : W1p mu
         setIntegral_lineDeriv_smul_eq_integral_lineDeriv_smul ψ (WithLp.toLp 2 (Aᵀ j))
 
 open scoped Gradient in
-/-- An equation tested against `H¹₀(Ω)`, `B(u, φ) = ∫_Ω f φ - ∫_Ω ⟨F, ∇φ⟩`, holds in particular
-for test functions, where it reads `B(u, φ) = ∫_Ω ⟨-F, ∇φ⟩ + ∫_Ω f φ`. This converts the
-`f + div F` convention of weak solutions tested against `H¹₀(Ω)` to the `f - div G` convention,
-with `G = -F`, of equations tested against test functions. -/
+/-- An equation tested against $`H^1_0(\Omega)`,
+$`B(u, \varphi) = \int_{\Omega} f \varphi - \int_{\Omega} \langle F, \nabla\varphi\rangle`, holds in
+particular for test functions, where it reads
+$`B(u, \varphi) = \int_{\Omega} \langle-F, \nabla\varphi\rangle + \int_{\Omega} f \varphi`. This
+converts the $`f + \operatorname{div}(F)` convention of weak solutions tested against
+$`H^1_0(\Omega)` to the $`f - \operatorname{div}(G)` convention, with $`G = -F`, of equations tested
+against test functions. -/
 theorem energyFormH1_ofTestFunctionₗ_eq_of_forall_w1p0 {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c f : EuclideanSpace ℝ ι → ℝ}
     {F : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {u : W1p mu Omega 2}
@@ -745,9 +776,10 @@ theorem energyFormH1_ofTestFunctionₗ_eq_of_forall_w1p0 {a : EuclideanSpace ℝ
   ring
 
 open scoped Gradient in
-/-- The case `f = 0` of `TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_of_forall_w1p0`: an equation
-`B(u, φ) = -∫_Ω ⟨F, ∇φ⟩` tested against `H¹₀(Ω)` holds for test functions in the form
-`B(u, φ) = ∫_Ω ⟨-F, ∇φ⟩`. -/
+/-- The case $`f = 0` of {name}`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_of_forall_w1p0`: an
+equation $`B(u, \varphi) = -\int_{\Omega} \langle F, \nabla\varphi\rangle` tested against
+$`H^1_0(\Omega)` holds for test functions in the form
+$`B(u, \varphi) = \int_{\Omega} \langle-F, \nabla\varphi\rangle`. -/
 theorem energyFormH1_ofTestFunctionₗ_eq_of_forall_w1p0_eq_neg_integral
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {c : EuclideanSpace ℝ ι → ℝ} {F : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -803,9 +835,10 @@ theorem energyFormH1_neg_left (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
     (u v : W1p mu Omega 2) : energyFormH1 a b c (-u) v = -energyFormH1 a b c u v := by
   rw [← neg_one_smul ℝ u, energyFormH1_smul_left, neg_one_mul]
 
-/-- **Functions with vanishing gradient have no energy.** With no mass term, the left argument
-enters the energy form only through its gradient, so `a(u, v) = 0` for every `v` once `∇u = 0`:
-for instance when `u` is constant on each connected component of `Ω`. -/
+/-- *Functions with vanishing gradient have no energy.* With no mass term, the left argument enters
+the energy form only through its gradient, so $`a(u, v) = 0` for every {lean}`v` once
+$`\nabla u = 0`: for instance when {lean}`u` is constant on each connected component of $`\Omega`.
+-/
 theorem energyFormH1_eq_zero_of_gradient_eq_zero (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
     (b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) {u : W1p mu Omega 2}
     (hu : W1p.gradient u = 0) (v : W1p mu Omega 2) : energyFormH1 a b 0 u v = 0 := by
@@ -817,10 +850,10 @@ theorem energyFormH1_eq_zero_of_gradient_eq_zero (a : EuclideanSpace ℝ ι → 
   filter_upwards [hu'] with x hx
   simp [hx]
 
-/-- **Shifting by a constant.** On a domain of finite measure, an energy form with no mass term
-does not see constants: `a(u + δ, v) = a(u, v)` for every constant `δ`, since adding a constant
-does not change the gradient, and the gradient is the only part of the left argument that the
-principal and drift terms involve. -/
+/-- *Shifting by a constant.* On a domain of finite measure, an energy form with no mass term does
+not see constants: $`a(u + \delta, v) = a(u, v)` for every constant {lean}`δ`, since adding a
+constant does not change the gradient, and the gradient is the only part of the left argument that
+the principal and drift terms involve. -/
 @[simp]
 theorem energyFormH1_add_const_left [IsFiniteMeasure (mu.restrict Omega)]
     (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ) (b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι)
@@ -828,10 +861,12 @@ theorem energyFormH1_add_const_left [IsFiniteMeasure (mu.restrict Omega)]
     energyFormH1 a b 0 (u + W1p.const δ) v = energyFormH1 a b 0 u v := by
   simp [energyFormH1_def, driftForm_apply, massForm_apply]
 
-/-- **Constants are invisible to the form `∫_Ω ⟨a ∇u, ∇v⟩`.** On a domain of finite measure, the
-energy form with no drift and no mass vanishes when its right argument is a constant, since that
-argument enters only through its gradient. This is what makes the Neumann problem for
-`-∂ᵢ(aⁱʲ ∂ⱼu)` require the compatibility condition that the datum vanishes on constants. -/
+/-- *Constants are invisible to the form $`\int_{\Omega} \langle a \nabla u, \nabla v\rangle`.* On a
+domain of finite measure, the energy form with no drift and no mass vanishes when its right argument
+is a constant, since that argument enters only through its gradient. This is what makes the Neumann
+problem for $`-\partial_i(a^{ij} \partial_j u)` require the compatibility condition that the datum
+vanishes on constants.
+-/
 @[simp]
 theorem energyFormH1_const_right [IsFiniteMeasure (mu.restrict Omega)]
     (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ) (u : W1p mu Omega 2) (δ : ℝ) :
@@ -854,28 +889,29 @@ theorem energyFormH1_smul_right (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
         .rfl .rfl .rfl .rfl (jetField_smul_ae r v)
     _ = r * energyFormH1 a b c u v := energyFormIntegral_smul_right _ _ _ _ _ _ r
 
-/-- **Symmetry of the energy form on `H¹(Ω)`.** With no drift and an almost everywhere symmetric
-principal coefficient the divergence-form energy form is symmetric, which is what makes the
-associated eigenvalue problem a self-adjoint one. The mass coefficient is unrestricted: it
-enters the form through the symmetric term `c u v`. -/
+/-- *Symmetry of the energy form on $`H^1(\Omega)`.* With no drift and an almost everywhere
+symmetric principal coefficient the divergence-form energy form is symmetric, which is what makes
+the associated eigenvalue problem a self-adjoint one. The mass coefficient is unrestricted: it
+enters the form through the symmetric term $`c u v`. -/
 theorem energyFormH1_comm_of_isSymm_ae
     (ha : ∀ᵐ x ∂mu.restrict (Omega : Set (EuclideanSpace ℝ ι)), (a x).IsSymm)
     (u v : W1p mu Omega 2) :
     energyFormH1 a 0 c u v = energyFormH1 a 0 c v u :=
   energyFormIntegral_zero_drift_comm_of_isSymm_ae ha
 
-/-- **The energy form of the transposed field.** With no drift, `aᵀ(u, v) = a(v, u)` on `H¹(Ω)`
-for any `c`: `z` solves `-∂ⱼ(aⁱʲ ∂ᵢz) + c z = g` weakly iff `a(v, z) = ∫_Ω g v` for all `v`. -/
+/-- *The energy form of the transposed field.* With no drift, $`a^T(u, v) = a(v, u)` on
+$`H^1(\Omega)` for any {lean}`c`: $`z` solves $`-\partial_j(a^{ij} \partial_i z) + c z = g` weakly
+iff $`a(v, z) = \int_{\Omega} g v` for all {lean}`v`. -/
 theorem energyFormH1_zero_drift_transpose_apply (u v : W1p mu Omega 2) :
     energyFormH1 (fun x => (a x)ᵀ) 0 c u v = energyFormH1 a 0 c v u :=
   energyFormIntegral_zero_drift_transpose_apply
 
-/-- Shortcut seminormed group instance on `W^{1,2}(Ω)` to aid instance search for continuous
+/-- Shortcut seminormed group instance on $`W^{1,2}(\Omega)` to aid instance search for continuous
 bilinear forms. -/
 noncomputable local instance instSeminormedAddCommGroupW1p :
     SeminormedAddCommGroup (W1p mu Omega 2) := inferInstance
 
-/-- Shortcut normed space instance on `W^{1,2}(Ω)` to aid instance search for continuous
+/-- Shortcut normed space instance on $`W^{1,2}(\Omega)` to aid instance search for continuous
 bilinear forms. -/
 noncomputable local instance instNormedSpaceW1p :
     NormedSpace ℝ (W1p mu Omega 2) := inferInstance
@@ -891,8 +927,9 @@ theorem integrable_energyIntegrand_jetField
   filter_upwards [jetLpL_apply_ae u, jetLpL_apply_ae v] with x hu hv
   rw [hu, hv]
 
-/-- Adding an essentially bounded function `c'` to the mass coefficient adds the weighted `L²`
-pairing `∫_Ω c' u v` to the Sobolev energy form. No boundary or coercivity assumption is needed. -/
+/-- Adding an essentially bounded function {lean}`c'` to the mass coefficient adds the weighted
+$`L^2` pairing $`\int_{\Omega} c' u v` to the Sobolev energy form. No boundary or coercivity
+assumption is needed. -/
 theorem energyFormH1_mass_add
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     {c' : EuclideanSpace ℝ ι → ℝ} (hc' : MemLp c' ⊤ (mu.restrict Omega)) (u v : W1p mu Omega 2) :
@@ -908,8 +945,9 @@ theorem energyFormH1_mass_add
   simp only [energyIntegrand_apply, massForm_apply, jetField_apply]
   ring
 
-/-- For a bounded measurable vector field `e`, the density `u ⟪e, ∇w⟫` of the lower-order
-divergence-form term `∫ u ⟪e, ∇w⟫` is integrable for `u, w ∈ H¹(Ω)`. -/
+/-- For a bounded measurable vector field {lean}`e`, the density $`u \langle e, \nabla w\rangle` of
+the lower-order divergence-form term $`\int u \langle e, \nabla w\rangle` is integrable for
+$`u, w \in H^1(\Omega)`. -/
 theorem integrable_value_mul_inner_gradient {e : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {sigma : ℝ} (he : AEStronglyMeasurable e (mu.restrict Omega))
     (he_bound : ∀ x ∈ Omega, ‖e x‖ ≤ sigma) (u w : W1p mu Omega 2) :
@@ -925,8 +963,10 @@ theorem integrable_value_mul_inner_gradient {e : EuclideanSpace ℝ ι → Eucli
           (mul_le_mul_of_nonneg_right (he_bound x hx) (norm_nonneg _))) (abs_nonneg _)
     _ = sigma * (‖W1p.gradient w x‖ * ‖W1p.value u x‖) := by rw [Real.norm_eq_abs]; ring
 
-/-- For a bounded measurable vector field `e`, the divergence-form lower-order term is linear in
-the function: `∫ (u - v) ⟪e, ∇w⟫ = ∫ u ⟪e, ∇w⟫ - ∫ v ⟪e, ∇w⟫` for `u, v, w ∈ H¹(Ω)`. -/
+/-- For a bounded measurable vector field {lean}`e`, the divergence-form lower-order term is linear
+in the function:
+$`\int (u - v) \langle e, \nabla w\rangle = \int u \langle e, \nabla w\rangle - \int v \langle e, \nabla w\rangle`
+for $`u, v, w \in H^1(\Omega)`. -/
 theorem integral_value_sub_mul_inner_gradient {e : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {sigma : ℝ} (he : AEStronglyMeasurable e (mu.restrict Omega))
     (he_bound : ∀ x ∈ Omega, ‖e x‖ ≤ sigma) (u v w : W1p mu Omega 2) :
@@ -939,7 +979,7 @@ theorem integral_value_sub_mul_inner_gradient {e : EuclideanSpace ℝ ι → Euc
   filter_upwards [W1p.value_sub_ae u v] with x hx
   rw [hx, Pi.sub_apply, sub_mul]
 
-/-- Subtracting a constant from the mass coefficient subtracts the corresponding `L²` mass pairing
+/-- Subtracting a constant from the mass coefficient subtracts the corresponding $`L^2` mass pairing
 from the Sobolev energy form. No boundary or coercivity assumption is needed. -/
 theorem energyFormH1_mass_sub_const
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
@@ -951,9 +991,9 @@ theorem energyFormH1_mass_sub_const
     W1p.inner_value_eq_setIntegral, ← integral_const_mul]
   simp only [neg_mul, integral_neg, mul_assoc]
 
-/-- **A nonnegative mass coefficient increases the energy on the diagonal**: if `c ≥ 0` almost
-everywhere on `Ω`, then `B_{a,b,0}(u, u) ≤ B_{a,b,c}(u, u)` for every `u ∈ H¹(Ω)`, the difference
-being the weighted mass `∫_Ω c u²`. -/
+/-- *A nonnegative mass coefficient increases the energy on the diagonal*: if $`c \ge 0` almost
+everywhere on $`\Omega`, then $`B_{a,b,0}(u, u) \le B_{a,b,c}(u, u)` for every $`u \in H^1(\Omega)`,
+the difference being the weighted mass $`\int_{\Omega} c u^2`. -/
 theorem energyFormH1_le_energyFormH1_of_mass_nonneg_ae
     (hcoeff : MemLp (fun x ↦ energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hc : MemLp c ⊤ (mu.restrict Omega)) (hc_nonneg : ∀ᵐ x ∂mu.restrict Omega, 0 ≤ c x)
@@ -967,14 +1007,14 @@ theorem energyFormH1_le_energyFormH1_of_mass_nonneg_ae
   simp only [Pi.neg_apply, neg_mul, integral_neg] at hmass
   linarith
 
-/-- The energy form on `H¹(Ω)` as a continuous bilinear form, obtained by restricting the
-existing variable-coefficient `L²` energy form along the continuous Sobolev jet inclusion. -/
+/-- The energy form on $`H^1(\Omega)` as a continuous bilinear form, obtained by restricting the
+existing variable-coefficient $`L^2` energy form along the continuous Sobolev jet inclusion. -/
 def energyFormH1L
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega)) :
     W1p mu Omega 2 →L[ℝ] W1p mu Omega 2 →L[ℝ] ℝ :=
   (energyFormLpVariable (mu.restrict Omega) a b c hcoeff).bilinearComp jetLpL jetLpL
 
-/-- The bundled Sobolev energy form evaluates to `energyFormH1`. -/
+/-- The bundled Sobolev energy form evaluates to {name}`energyFormH1`. -/
 @[simp]
 theorem energyFormH1L_apply
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
@@ -987,7 +1027,7 @@ theorem energyFormH1L_apply
   rw [hu, hv]
 
 /-- The Sobolev energy form is bounded by the norm of its bundled continuous bilinear form:
-`|B(u, v)| ≤ ‖B‖ ‖u‖ ‖v‖` on `H¹(Ω)`. -/
+$`|B(u, v)| \le \|B\| \|u\| \|v\|` on $`H^1(\Omega)`. -/
 theorem abs_energyFormH1_le_norm_energyFormH1L_mul
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (u v : W1p mu Omega 2) :
@@ -1027,10 +1067,11 @@ theorem energyFormH1_sub_right
   rw [← energyFormH1L_apply hcoeff, map_sub]
   simp only [energyFormH1L_apply]
 
-/-- **Subtractivity of the Sobolev energy form in its coefficients.** For two essentially bounded
+/-- *Subtractivity of the Sobolev energy form in its coefficients.* For two essentially bounded
 coefficient fields, the energy form of the difference of the coefficient triples is the difference
-of the energy forms; this is the `H¹` form of `energyFormIntegral_sub`. It turns an `L^∞` bound on
-the difference of two sets of coefficients into a bound on the difference of their energy forms. -/
+of the energy forms; this is the $`H^1` form of {name}`energyFormIntegral_sub`. It turns an
+$`L^{\infty}` bound on the difference of two sets of coefficients into a bound on the difference of
+their energy forms. -/
 theorem energyFormH1_sub {a' : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b' : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c' : EuclideanSpace ℝ ι → ℝ}
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
@@ -1041,9 +1082,9 @@ theorem energyFormH1_sub {a' : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
   energyFormIntegral_sub (h := integrable_energyIntegrand_jetField hcoeff u v)
     (h' := integrable_energyIntegrand_jetField hcoeff' u v)
 
-/-- **Additivity of the Sobolev energy form in its coefficients.** For two essentially bounded
+/-- *Additivity of the Sobolev energy form in its coefficients.* For two essentially bounded
 coefficient fields, the energy form of the sum of the coefficient triples is the sum of the energy
-forms; this is the `H¹` form of `energyFormIntegral_add`. -/
+forms; this is the $`H^1` form of {name}`energyFormIntegral_add`. -/
 theorem energyFormH1_add {a' : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b' : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c' : EuclideanSpace ℝ ι → ℝ}
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
@@ -1054,8 +1095,8 @@ theorem energyFormH1_add {a' : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
   energyFormIntegral_add (h := integrable_energyIntegrand_jetField hcoeff u v)
     (h' := integrable_energyIntegrand_jetField hcoeff' u v)
 
-/-- Boundedness of the Sobolev energy form from almost-everywhere upper bounds on `Ω` alone. No
-lower ellipticity hypothesis is needed. -/
+/-- Boundedness of the Sobolev energy form from almost-everywhere upper bounds on $`\Omega` alone.
+No lower ellipticity hypothesis is needed. -/
 theorem norm_energyFormH1_le_of_bounds (hLam : 0 ≤ Lam)
     (ha_bound : ∀ᵐ x ∂mu.restrict Omega,
       ∀ eta xi : EuclideanSpace ℝ ι,
@@ -1084,10 +1125,12 @@ theorem norm_energyFormH1_le_of_bounds (hLam : 0 ≤ Lam)
   rw [integral_const_mul]
   exact mul_le_mul_of_nonneg_left (integral_norm_jetField_mul_le u v) hconst
 
-/-- **The principal part of the energy form is bounded by the gradients.** If almost everywhere on
-`Ω` the principal coefficient satisfies `|ηᵀ a(x) ξ| ≤ Λ ‖η‖ ‖ξ‖`, then the energy form without
-drift and mass satisfies `|∫_Ω ⟨a ∇u, ∇v⟩| ≤ Λ ‖∇u‖_{L²} ‖∇v‖_{L²}` on `H¹(Ω)`. Unlike
-`TauCeti.PDE.norm_energyFormH1_le_of_bounds`, the right side involves no `L²` norm of the values. -/
+/-- *The principal part of the energy form is bounded by the gradients.* If almost everywhere on
+$`\Omega` the principal coefficient satisfies $`|\eta^T a(x) \xi| \le \Lambda \|\eta\| \|\xi\|`,
+then the energy form without drift and mass satisfies
+$`|\int_{\Omega} \langle a \nabla u, \nabla v\rangle| \le \Lambda \|\nabla u\|_{L^2} \|\nabla v\|_{L^2}`
+on $`H^1(\Omega)`. Unlike {name}`TauCeti.PDE.norm_energyFormH1_le_of_bounds`, the right side
+involves no $`L^2` norm of the values. -/
 theorem abs_energyFormH1_zero_zero_le_of_bounds (hLam : 0 ≤ Lam)
     (ha_bound : ∀ᵐ x ∂mu.restrict Omega,
       ∀ eta xi : EuclideanSpace ℝ ι,
@@ -1105,11 +1148,11 @@ theorem abs_energyFormH1_zero_zero_le_of_bounds (hLam : 0 ≤ Lam)
   · rw [integral_const_mul]
     exact mul_le_mul_of_nonneg_left (Lp.integral_norm_mul_norm_le _ _) hLam
 
-/-- **The difference of two energy forms.** If both coefficient fields are essentially bounded
-and almost everywhere on `Ω` we have `|ηᵀ (a - a') ξ| ≤ Λ ‖η‖ ‖ξ‖`, `‖b - b'‖ ≤ β` and
-`|c - c'| ≤ γ`, then the energy forms `B` of `(a, b, c)` and `B'` of `(a', b', c')` satisfy
-`|B(u, v) - B'(u, v)| ≤ (Λ + β + γ) ‖u‖ ‖v‖` on `H¹(Ω)`: their difference is the energy form of
-the difference of the coefficients. -/
+/-- *The difference of two energy forms.* If both coefficient fields are essentially bounded and
+almost everywhere on $`\Omega` we have $`|\eta^T (a - a') \xi| \le \Lambda \|\eta\| \|\xi\|`,
+$`\|b - b'\| \le \beta` and $`|c - c'| \le \gamma`, then the energy forms $`B` of $`(a, b, c)` and
+$`B'` of $`(a', b', c')` satisfy $`|B(u, v) - B'(u, v)| \le (\Lambda + \beta + \gamma) \|u\| \|v\|`
+on $`H^1(\Omega)`: their difference is the energy form of the difference of the coefficients. -/
 theorem abs_energyFormH1_sub_energyFormH1_le {a' : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b' : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c' : EuclideanSpace ℝ ι → ℝ}
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
@@ -1124,7 +1167,7 @@ theorem abs_energyFormH1_sub_energyFormH1_le {a' : EuclideanSpace ℝ ι → Mat
   exact norm_energyFormH1_le_of_bounds (a := a - a') (b := b - b') (c := c - c') hLam ha hb hc u v
 
 /-- The operator norm of the bundled Sobolev energy form is controlled by almost-everywhere
-coefficient upper bounds on `Ω`. -/
+coefficient upper bounds on $`\Omega`. -/
 theorem norm_energyFormH1L_le_of_bounds
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hLam : 0 ≤ Lam)
@@ -1140,15 +1183,15 @@ theorem norm_energyFormH1L_le_of_bounds
   rw [energyFormH1L_apply, mul_assoc]
   exact norm_energyFormH1_le_of_bounds hLam ha_bound hb_bound hc_bound u v
 
-/-- The energy form on `H¹₀(Ω)` as a continuous bilinear form, obtained by restricting
-`energyFormH1L` along the closed-subspace inclusion. -/
+/-- The energy form on $`H^1_0(\Omega)` as a continuous bilinear form, obtained by restricting
+{name}`energyFormH1L` along the closed-subspace inclusion. -/
 def energyFormH1L0
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega)) :
     W1p0 mu Omega 2 →L[ℝ] W1p0 mu Omega 2 →L[ℝ] ℝ :=
   (energyFormH1L hcoeff).bilinearComp (w1p0Submodule mu Omega 2).toSubmodule.subtypeL
     (w1p0Submodule mu Omega 2).toSubmodule.subtypeL
 
-/-- The bundled `H¹₀` energy form evaluates to `energyFormH1` on the underlying Sobolev
+/-- The bundled $`H^1_0` energy form evaluates to {name}`energyFormH1` on the underlying Sobolev
 functions. -/
 @[simp]
 theorem energyFormH1L0_apply
@@ -1160,9 +1203,9 @@ theorem energyFormH1L0_apply
   rw [ContinuousLinearMap.bilinearComp_apply, energyFormH1L_apply]
   simp only [Submodule.subtypeL_apply]
 
-/-- **Symmetry of the bundled `H¹₀` energy form.**  Only symmetry of `energyFormH1` at the
-Sobolev functions underlying `H¹₀(Ω)` is needed; with no drift and an almost everywhere symmetric
-principal coefficient `TauCeti.PDE.energyFormH1_comm_of_isSymm_ae` supplies it. -/
+/-- *Symmetry of the bundled $`H^1_0` energy form.* Only symmetry of {name}`energyFormH1` at the
+Sobolev functions underlying $`H^1_0(\Omega)` is needed; with no drift and an almost everywhere
+symmetric principal coefficient {name}`TauCeti.PDE.energyFormH1_comm_of_isSymm_ae` supplies it. -/
 theorem energyFormH1L0_comm
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hsymm : ∀ u v : W1p0 mu Omega 2,
@@ -1177,8 +1220,8 @@ namespace UniformlyEllipticOn
 
 variable [DecidableEq ι]
 
-/-- The energy density of two Sobolev functions is integrable on `Ω`, for uniformly elliptic
-principal coefficients with bounded measurable lower-order terms. Both jets are `L²`, so the
+/-- The energy density of two Sobolev functions is integrable on $`\Omega`, for uniformly elliptic
+principal coefficients with bounded measurable lower-order terms. Both jets are $`L^2`, so the
 product of their norms, which dominates the density, is integrable by Cauchy--Schwarz. -/
 theorem integrable_energyIntegrand_jetField
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -1195,8 +1238,8 @@ theorem integrable_energyIntegrand_jetField
 
 omit [mu.IsAddHaarMeasure] in
 /-- Uniformly elliptic measurable principal coefficients, no drift and a bounded measurable mass
-coefficient define an essentially bounded field of pointwise energy forms: the case `b = 0` of
-`TauCeti.PDE.memLp_energyIntegrand_of_bounds`. -/
+coefficient define an essentially bounded field of pointwise energy forms: the case $`b = 0` of
+{name}`TauCeti.PDE.memLp_energyIntegrand_of_bounds`. -/
 theorem memLp_energyIntegrand_zero_drift
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -1208,7 +1251,7 @@ theorem memLp_energyIntegrand_zero_drift
     (fun _x hx eta xi => h.upper_bound hx eta xi) (beta := 0) (fun _ _ => by simp) hc_bound
 
 omit [mu.IsAddHaarMeasure] in
-/-- A measurable principal coefficient, uniformly elliptic on `Ω`, has an essentially bounded
+/-- A measurable principal coefficient, uniformly elliptic on $`\Omega`, has an essentially bounded
 energy density when there is no drift and no mass. -/
 theorem memLp_energyIntegrand_zero_zero
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
@@ -1218,8 +1261,9 @@ theorem memLp_energyIntegrand_zero_zero
     h.upper_nonneg ha aestronglyMeasurable_const aestronglyMeasurable_const
     (fun _x hx eta xi => h.upper_bound hx eta xi) (fun _ _ => by simp) (fun _ _ => by simp)
 
-/-- The density `⟨a ∇u, ∇w⟩` of the principal energy form is integrable on `Ω` for a measurable
-uniformly elliptic `a`, `u ∈ W^{1,p}(Ω)` and `w ∈ W^{1,q}(Ω)`, by Hölder's inequality. -/
+/-- The density $`\langle a \nabla u, \nabla w\rangle` of the principal energy form is integrable on
+$`\Omega` for a measurable uniformly elliptic {lean}`a`, $`u \in W^{1,p}(\Omega)` and
+$`w \in W^{1,q}(\Omega)`, by Hölder's inequality. -/
 theorem integrable_matrixBilinearForm_gradient {p q : ENNReal} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
     [p.HolderConjugate q] (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) (u : W1p mu Omega p) (w : W1p mu Omega q) :
@@ -1229,7 +1273,8 @@ theorem integrable_matrixBilinearForm_gradient {p q : ENNReal} [Fact (1 ≤ p)] 
     fun _ hx => h.opNorm_matrixBilinearForm_le hx)).integrable_bilinear_apply
       (Lp.memLp (W1p.gradient w)) (Lp.memLp (W1p.gradient u))
 
-/-- For uniformly elliptic `a` and `v ∈ W^{1,q}(Ω)`, the field `x ↦ ⟨a(x) ·, ∇v(x)⟩` is `L^q`. -/
+/-- For uniformly elliptic {lean}`a` and $`v \in W^{1,q}(\Omega)`, the field
+$`x \mapsto \langle a(x) \cdot, \nabla v(x)\rangle` is $`L^q`. -/
 theorem memLp_matrixBilinearForm_gradient {q : ENNReal} [Fact (1 ≤ q)]
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) (v : W1p mu Omega q) :
@@ -1243,10 +1288,10 @@ theorem memLp_matrixBilinearForm_gradient {q : ENNReal} [Fact (1 ≤ q)]
     (mul_le_mul_of_nonneg_right (h.opNorm_matrixBilinearForm_le hx) (norm_nonneg _))
 
 open scoped ENNReal in
-/-- **Continuity of the energy form across Hölder conjugate exponents.** For a measurable
-uniformly elliptic `a` and `v ∈ W^{1,q}(Ω)`, the energy form `u ↦ a(u, v)` with no drift and no
-mass is continuous on `W^{1,p}(Ω)` for Hölder conjugate `p` and `q`: it is integration of `∇u`
-against the field `aᵀ ∇v ∈ L^q(Ω)`. -/
+/-- *Continuity of the energy form across Hölder conjugate exponents.* For a measurable uniformly
+elliptic {lean}`a` and $`v \in W^{1,q}(\Omega)`, the energy form $`u \mapsto a(u, v)` with no drift
+and no mass is continuous on $`W^{1,p}(\Omega)` for Hölder conjugate {lean}`p` and {lean}`q`: it is
+integration of $`\nabla u` against the field $`a^T \nabla v \in L^q(\Omega)`. -/
 theorem continuous_energyFormIntegral_jetField_left {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
     [q.HolderConjugate p] (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) (v : W1p mu Omega q) :
@@ -1268,16 +1313,18 @@ theorem continuous_energyFormIntegral_jetField_left {p q : ℝ≥0∞} [Fact (1 
   rw [hL]
   exact L.continuous.comp W1p.gradient.continuous
 
-/-- **Boundedness of the energy form on `H¹(Ω)`.** For a uniformly elliptic principal coefficient
-with upper constant `Λ`, a drift bounded by `β` and a mass coefficient bounded by `γ`,
+/-- *Boundedness of the energy form on $`H^1(\Omega)`.* For a uniformly elliptic principal
+coefficient with upper constant $`\Lambda`, a drift bounded by $`\beta` and a mass coefficient
+bounded by $`\gamma`,
 
-`|a(u, v)| ≤ (Λ + β + γ) ‖u‖_{H¹} ‖v‖_{H¹}`.
+$`|a(u, v)| \le (\Lambda + \beta + \gamma) \|u\|_{H^1} \|v\|_{H^1}`.
 
-The constant is the sum of the three coefficient bounds, an explicit pointwise operator-norm
-bound for the energy integrand; the passage from the pointwise bound to the integrated one is
-Cauchy--Schwarz. Together with `TauCeti.PDE.UniformlyEllipticOn.garding_energyFormH1_self` (in
-`TauCeti/Analysis/PDE/EnergyForm/Garding.lean`) this is the pair of estimates the energy method
-needs. -/
+The constant is the sum of the three coefficient bounds, an explicit pointwise operator-norm bound
+for the energy integrand; the passage from the pointwise bound to the integrated one is
+Cauchy--Schwarz. Together with
+{name (scope := "TauCeti.Analysis.PDE.EnergyForm.Garding")}`TauCeti.PDE.UniformlyEllipticOn.garding_energyFormH1_self`
+(in {module -checked}`TauCeti.Analysis.PDE.EnergyForm.Garding`) this is the pair of estimates the
+energy method needs. -/
 theorem norm_energyFormH1_le (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (hb_bound : ∀ x ∈ (Omega : Set (EuclideanSpace ℝ ι)), ‖b x‖ ≤ beta)
     (hc_bound : ∀ x ∈ (Omega : Set (EuclideanSpace ℝ ι)), ‖c x‖ ≤ gamma)

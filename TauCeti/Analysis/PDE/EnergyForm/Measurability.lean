@@ -9,15 +9,18 @@ public import TauCeti.Analysis.PDE.EnergyForm.Continuity
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Basic
 public import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lemmas
 import Mathlib.MeasureTheory.Function.LpSeminorm.LpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability of pointwise PDE energy integrands
 
-The weak formulation of a divergence-form equation is stated for bounded measurable
-coefficients.  Before the pointwise jet integrand
-`x ↦ energyIntegrand (a x) (b x) (c x)` can be integrated over a domain, it must be available as a
-strongly measurable field of continuous bilinear forms, and its scalar evaluations on measurable
-jet fields must be a.e. strongly measurable.
+The weak formulation of a divergence-form equation is stated for bounded measurable coefficients.
+Before the pointwise jet integrand $`x \mapsto \operatorname{energyIntegrand}(a(x), b(x), c(x))` can
+be integrated over a domain, it must be available as a strongly measurable field of continuous
+bilinear forms, and its scalar evaluations on measurable jet fields must be a.e. strongly
+measurable.
 
 This file supplies that finite-dimensional bookkeeping.  It does not introduce a bundled
 bounded-measurable-coefficient predicate; coefficient regularity remains stated inline,
@@ -25,18 +28,24 @@ following Mathlib style.
 
 ## Main declarations
 
-* `stronglyMeasurable_energyIntegrand` and `aestronglyMeasurable_energyIntegrand`: measurable
-  coefficient fields give a measurable field of pointwise energy integrands.
-* `stronglyMeasurable_energyIntegrand_apply`, `stronglyMeasurable_energyIntegrand_apply₂`,
-  `aestronglyMeasurable_energyIntegrand_apply`, and
-  `aestronglyMeasurable_energyIntegrand_apply₂`: scalar evaluations on fixed or measurable jet
-  fields are measurable.
-* `aestronglyMeasurable_matrixBilinearForm_apply`: the principal part `a(x)(η(x), ξ(x))` on
-  measurable vector fields is measurable.
-* `memLp_top_matrixBilinearForm`: a measurable coefficient field bounded by `Λ` gives an
-  essentially bounded field of bilinear forms.
-* `memLp_energyIntegrand_of_forall_memLp_top`: measurable coefficients with essentially bounded
-  entries, drift and mass give an essentially bounded field of pointwise energy integrands.
+* {forward (full := TauCeti.PDE.stronglyMeasurable_energyIntegrand)}`stronglyMeasurable_energyIntegrand`
+  and
+  {forward (full := TauCeti.PDE.aestronglyMeasurable_energyIntegrand)}`aestronglyMeasurable_energyIntegrand`:
+  measurable coefficient fields give a measurable field of pointwise energy integrands.
+* {forward (full := TauCeti.PDE.stronglyMeasurable_energyIntegrand_apply)}`stronglyMeasurable_energyIntegrand_apply`,
+  {forward (full := TauCeti.PDE.stronglyMeasurable_energyIntegrand_apply₂)}`stronglyMeasurable_energyIntegrand_apply₂`,
+  {forward (full := TauCeti.PDE.aestronglyMeasurable_energyIntegrand_apply)}`aestronglyMeasurable_energyIntegrand_apply`,
+  and
+  {forward (full := TauCeti.PDE.aestronglyMeasurable_energyIntegrand_apply₂)}`aestronglyMeasurable_energyIntegrand_apply₂`:
+  scalar evaluations on fixed or measurable jet fields are measurable.
+* {forward (full := TauCeti.PDE.aestronglyMeasurable_matrixBilinearForm_apply)}`aestronglyMeasurable_matrixBilinearForm_apply`:
+  the principal part $`a(x)(\eta(x), \xi(x))` on measurable vector fields is measurable.
+* {forward (full := TauCeti.PDE.memLp_top_matrixBilinearForm)}`memLp_top_matrixBilinearForm`: a
+  measurable coefficient field bounded by $`\Lambda` gives an essentially bounded field of bilinear
+  forms.
+* {forward (full := TauCeti.PDE.memLp_energyIntegrand_of_forall_memLp_top)}`memLp_energyIntegrand_of_forall_memLp_top`:
+  measurable coefficients with essentially bounded entries, drift and mass give an essentially
+  bounded field of pointwise energy integrands.
 -/
 
 public section
@@ -123,7 +132,8 @@ lemma aestronglyMeasurable_energyIntegrand_apply₂ {a : α → Matrix n n ℝ}
   exact hcont.comp_aestronglyMeasurable (hform.prodMk (hU.prodMk hV))
 
 /-- An a.e. strongly measurable field of matrix bilinear forms gives an a.e. strongly measurable
-scalar field `x ↦ a(x)(η(x), ξ(x))` on a.e. strongly measurable vector fields `η`, `ξ`. -/
+scalar field $`x \mapsto a(x)(\eta(x), \xi(x))` on a.e. strongly measurable vector fields {lean}`η`,
+{lean}`ξ`. -/
 lemma aestronglyMeasurable_matrixBilinearForm_apply {a : α → Matrix n n ℝ}
     {η ξ : α → EuclideanSpace ℝ n}
     (ha : AEStronglyMeasurable (fun x => matrixBilinearForm (a x)) μ)
@@ -133,15 +143,15 @@ lemma aestronglyMeasurable_matrixBilinearForm_apply {a : α → Matrix n n ℝ}
       EuclideanSpace ℝ n × EuclideanSpace ℝ n => q.1 q.2.1 q.2.2 := by fun_prop
   exact hc.comp_aestronglyMeasurable (ha.prodMk (hη.prodMk hξ))
 
-/-- An a.e. strongly measurable coefficient field whose bilinear forms are a.e. bounded by `Λ` gives
-an essentially bounded field of bilinear forms. -/
+/-- An a.e. strongly measurable coefficient field whose bilinear forms are a.e. bounded by
+$`\Lambda` gives an essentially bounded field of bilinear forms. -/
 lemma memLp_top_matrixBilinearForm {a : α → Matrix n n ℝ} {Lam : ℝ}
     (ha : AEStronglyMeasurable a μ) (hbd : ∀ᵐ x ∂μ, ‖matrixBilinearForm (a x)‖ ≤ Lam) :
     MemLp (fun x => matrixBilinearForm (a x)) ⊤ μ :=
   memLp_top_of_bound (f := fun x => matrixBilinearForm (a x))
     (continuous_matrixBilinearForm.comp_aestronglyMeasurable ha) Lam hbd
 
-/-- An a.e. strongly measurable coefficient field whose entries `aⁱʲ` are essentially bounded,
+/-- An a.e. strongly measurable coefficient field whose entries $`a^{ij}` are essentially bounded,
 together with an essentially bounded drift and mass, gives an essentially bounded field of
 pointwise energy integrands. -/
 lemma memLp_energyIntegrand_of_forall_memLp_top {a : α → Matrix n n ℝ}

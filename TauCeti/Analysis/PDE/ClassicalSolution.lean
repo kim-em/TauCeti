@@ -15,47 +15,56 @@ import TauCeti.Analysis.Sobolev.W1p.VanishingBoundary
 import TauCeti.Analysis.Sobolev.WeakDeriv.Laplacian
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Classical solutions of the Dirichlet problem are weak solutions
 
-Let `Ω` be a bounded open subset of `ℝⁿ` and let `w` be of class `C²` on `Ω`, continuous on
-`closure Ω` and zero on `frontier Ω`, with `Δw ∈ L²(Ω)`. Then `w` is the weak solution of the
-Dirichlet problem for its own Laplacian: it lies in `H¹₀(Ω)` and `∫_Ω ∇v · ∇w = -∫_Ω Δw v` for
-every `v ∈ H¹₀(Ω)`. So the weak solution of `-Δu = f` in `Ω`, `u = 0` on `∂Ω`, given by
-Lax--Milgram agrees with every classical solution. No regularity of `∂Ω` is assumed, and of `w`
-up to the boundary only continuity.
+Let $`\Omega` be a bounded open subset of $`\mathbb{R}^n` and let $`w` be of class $`C^2` on
+$`\Omega`, continuous on $`\operatorname{closure}(\Omega)` and zero on
+$`\operatorname{frontier}(\Omega)`, with $`\Delta w \in L^2(\Omega)`. Then $`w` is the weak solution
+of the Dirichlet problem for its own Laplacian: it lies in $`H^1_0(\Omega)` and
+$`\int_{\Omega} \nabla v \cdot \nabla w = -\int_{\Omega} \Delta w \, v` for every
+$`v \in H^1_0(\Omega)`. So the weak solution of $`-\Delta u = f` in $`\Omega`, $`u = 0` on
+$`\partial\Omega`, given by Lax--Milgram agrees with every classical solution. No regularity of
+$`\partial\Omega` is assumed, and of $`w` up to the boundary only continuity.
 
-The content is the energy bound. Nothing is assumed about `∇w` near `∂Ω`, so `w ∈ H¹(Ω)` has to
-be proved. For `ε > 0` the truncation `(w - ε)⁺` has compact support in `Ω`, because `w` is
-continuous up to the boundary and vanishes there, and Green's identity gives
+The content is the energy bound. Nothing is assumed about $`\nabla w` near $`\partial\Omega`, so
+$`w \in H^1(\Omega)` has to be proved. For $`\varepsilon > 0` the truncation $`(w - \varepsilon)^+`
+has compact support in $`\Omega`, because $`w` is continuous up to the boundary and vanishes there,
+and Green's identity gives
 
-`∫_{w > ε} ‖∇w‖² = -∫_Ω Δw (w - ε)⁺ ≤ sup_Ω |w| ∫_Ω |Δw|`.
+$`\int_{w > \varepsilon} \|\nabla w\|^2 = -\int_{\Omega} \Delta w \, (w - \varepsilon)^+ \le \sup_{\Omega} |w| \int_{\Omega} |\Delta w|`.
 
-The same bound for `-w`, the limit `ε → 0`, and the vanishing of `∇w` almost everywhere on
-`{w = 0}` give `∫_Ω ‖∇w‖² < ∞`. Then `w ∈ H¹₀(Ω)` by
-`TauCeti.W1p.mem_w1p0Submodule_of_continuousOn_closure`. The boundary condition is used in the
-energy bound and not only in the conclusion: Hadamard's example is a harmonic function on the
-disc, continuous up to the boundary, with infinite Dirichlet energy.
+The same bound for $`-w`, the limit $`\varepsilon \to 0`, and the vanishing of $`\nabla w` almost
+everywhere on $`\{w = 0\}` give $`\int_{\Omega} \|\nabla w\|^2 < \infty`. Then
+$`w \in H^1_0(\Omega)` by {name}`TauCeti.W1p.mem_w1p0Submodule_of_continuousOn_closure`. The
+boundary condition is used in the energy bound and not only in the conclusion: Hadamard's example is
+a harmonic function on the disc, continuous up to the boundary, with infinite Dirichlet energy.
 
 ## Main declarations
 
-* `TauCeti.PDE.energyFormH1_one_zero_zero_eq_setIntegral_neg_laplacian_mul`: Green's first
-  identity `∫_Ω ∇v · ∇u = -∫_Ω Δw v` for `v ∈ H¹₀(Ω)` and `u ∈ H¹(Ω)` represented by a `C²`
-  function `w` with `Δw ∈ L²(Ω)`.
-* `TauCeti.PDE.exists_isWeakSolutionDirichlet_laplacian_of_contDiffOn`: a `C²` function
-  continuous up to the boundary and vanishing there is a weak solution in `H¹₀(Ω)` of the
+* {forward}`TauCeti.PDE.energyFormH1_one_zero_zero_eq_setIntegral_neg_laplacian_mul`: Green's first
+  identity $`\int_{\Omega} \nabla v \cdot \nabla u = -\int_{\Omega} \Delta w \, v` for
+  $`v \in H^1_0(\Omega)` and $`u \in H^1(\Omega)` represented by a $`C^2` function $`w` with
+  $`\Delta w \in L^2(\Omega)`.
+* {forward}`TauCeti.PDE.exists_isWeakSolutionDirichlet_laplacian_of_contDiffOn`: a $`C^2` function
+  continuous up to the boundary and vanishing there is a weak solution in $`H^1_0(\Omega)` of the
   Dirichlet problem for its own Laplacian.
-* `TauCeti.PDE.exists_value_ae_eq_and_energyFormH1_eq_of_laplacian_eq`: a classical Dirichlet
-  eigenfunction of `-Δ`, `-Δw = κ w` in `Ω` with `w = 0` on `∂Ω`, is a weak one.
-* `TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_of_contDiffOn`: on a domain inside a ball, the
-  weak solution of `-Δu = f`, `u = 0` on `∂Ω`, equals any such classical solution.
+* {forward}`TauCeti.PDE.exists_value_ae_eq_and_energyFormH1_eq_of_laplacian_eq`: a classical
+  Dirichlet eigenfunction of $`-\Delta`, $`-\Delta w = \kappa w` in $`\Omega` with $`w = 0` on
+  $`\partial\Omega`, is a weak one.
+* {forward}`TauCeti.PDE.IsWeakSolutionDirichlet.value_ae_eq_of_contDiffOn`: on a domain inside a
+  ball, the weak solution of $`-\Delta u = f`, $`u = 0` on $`\partial\Omega`, equals any such
+  classical solution.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 6.1.2 (classical solutions
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 6.1.2 (classical solutions
   satisfy the weak formulation).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Section 7.4 (truncations of Sobolev functions) and Theorem 8.3.
 -/
 
@@ -73,10 +82,11 @@ open scoped Distributions Gradient InnerProductSpace ENNReal Topology
 variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure] {Omega : Opens (EuclideanSpace ℝ ι)} {w : EuclideanSpace ℝ ι → ℝ}
 
-/-- **Green's first identity against `H¹₀(Ω)`.** Let `u ∈ H¹(Ω)` agree almost everywhere on `Ω`
-with a function `w` of class `C²` on `Ω` whose Laplacian lies in `L²(Ω)`. Then
-`∫_Ω ∇v · ∇u = -∫_Ω Δw v` for every `v ∈ H¹₀(Ω)`: `u` solves `-Δu = -Δw` weakly. No boundary
-condition is imposed on `u`. -/
+/-- *Green's first identity against $`H^1_0(\Omega)`.* Let $`u \in H^1(\Omega)` agree almost
+everywhere on $`\Omega` with a function {lean}`w` of class $`C^2` on $`\Omega` whose Laplacian lies
+in $`L^2(\Omega)`. Then $`\int_{\Omega} \nabla v \cdot \nabla u = -\int_{\Omega} \Delta w \, v` for
+every $`v \in H^1_0(\Omega)`: {lean}`u` solves $`-\Delta u = -\Delta w` weakly. No boundary
+condition is imposed on {lean}`u`. -/
 theorem energyFormH1_one_zero_zero_eq_setIntegral_neg_laplacian_mul [DecidableEq ι]
     {u : W1p mu Omega 2} (hw : ContDiffOn ℝ 2 w Omega)
     (hu : W1p.value u =ᵐ[mu.restrict Omega] w)
@@ -88,10 +98,11 @@ theorem energyFormH1_one_zero_zero_eq_setIntegral_neg_laplacian_mul [DecidableEq
       rw [hw.integral_laplacian_smul_eq_integral_smul_laplacian φ, ← integral_neg]
       simp only [Pi.neg_apply, smul_neg, neg_neg]) v
 
-/-- **The energy of a classical solution above a positive level.** Let `w` be of class `C²` on a
-bounded open set `Ω`, continuous on its closure, zero on its frontier, with `|w| ≤ S` on `Ω` and
-`Δw` integrable on `Ω`. Then for `ε > 0`, testing `-Δw` against the truncation `(w - ε)⁺`, which
-has compact support in `Ω`, gives `∫_{w > ε} ‖∇w‖² ≤ S ∫_Ω |Δw|`. -/
+/-- *The energy of a classical solution above a positive level.* Let {lean}`w` be of class $`C^2` on
+a bounded open set $`\Omega`, continuous on its closure, zero on its frontier, with $`|w| \le S` on
+$`\Omega` and $`\Delta w` integrable on $`\Omega`. Then for $`\varepsilon > 0`, testing $`-\Delta w`
+against the truncation $`(w - \varepsilon)^+`, which has compact support in $`\Omega`, gives
+$`\int_{w > \varepsilon} \|\nabla w\|^2 \le S \int_{\Omega} |\Delta w|`. -/
 private theorem setLIntegral_enorm_gradient_sq_le
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ ι))) (hw : ContDiffOn ℝ 2 w Omega)
     (hwc : ContinuousOn w (closure (Omega : Set (EuclideanSpace ℝ ι))))
@@ -157,8 +168,9 @@ private theorem setLIntegral_enorm_gradient_sq_le
     rw [hx]
   exact MeasureTheory.setLIntegral_enorm_sq_le_ofReal hintA (hleft ▸ hgreen ▸ hright)
 
-/-- **The energy of a classical solution above a positive level of `|w|`.** Under the hypotheses of
-`setLIntegral_enorm_gradient_sq_le`, for `ε > 0`, `∫_{Ω ∩ {ε < |w|}} ‖∇w‖² ≤ 2 S ∫_Ω |Δw|`. -/
+/-- *The energy of a classical solution above a positive level of $`|w|`.* Under the hypotheses of
+{name}`setLIntegral_enorm_gradient_sq_le`, for $`\varepsilon > 0`,
+$`\int_{\Omega \cap \{\varepsilon < |w|\}} \|\nabla w\|^2 \le 2 S \int_{\Omega} |\Delta w|`. -/
 private theorem setLIntegral_enorm_gradient_sq_le_level
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ ι))) (hw : ContDiffOn ℝ 2 w Omega)
     (hwc : ContinuousOn w (closure (Omega : Set (EuclideanSpace ℝ ι))))
@@ -187,10 +199,11 @@ private theorem setLIntegral_enorm_gradient_sq_le_level
   exact (lintegral_union_le _ _ _).trans (add_le_add
     (setLIntegral_enorm_gradient_sq_le hb hw hwc hw0 hΔ1 hS hS0 hε) hneg)
 
-/-- **The Dirichlet energy of a classical solution is finite.** Under the hypotheses of
-`setLIntegral_enorm_gradient_sq_le`, `∫_Ω ‖∇w‖² ≤ 2 S ∫_Ω |Δw|`: the bound above each level `ε > 0`
-of `w` and of `-w`, in the limit `ε → 0`, controls the energy on `{w ≠ 0}`, and `∇w = 0` almost
-everywhere on `{w = 0}`. -/
+/-- *The Dirichlet energy of a classical solution is finite.* Under the hypotheses of
+{name}`setLIntegral_enorm_gradient_sq_le`,
+$`\int_{\Omega} \|\nabla w\|^2 \le 2 S \int_{\Omega} |\Delta w|`: the bound above each level
+$`\varepsilon > 0` of {lean}`w` and of $`-w`, in the limit $`\varepsilon \to 0`, controls the energy
+on $`\{w \ne 0\}`, and $`\nabla w = 0` almost everywhere on $`\{w = 0\}`. -/
 private theorem setLIntegral_enorm_gradient_sq_le_add
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ ι))) (hw : ContDiffOn ℝ 2 w Omega)
     (hwc : ContinuousOn w (closure (Omega : Set (EuclideanSpace ℝ ι))))
@@ -240,11 +253,13 @@ private theorem setLIntegral_enorm_gradient_sq_le_add
 
 variable [DecidableEq ι]
 
-/-- **A classical solution of the Dirichlet problem is the weak solution.** Let `Ω` be a bounded
-open set and let `w` be of class `C²` on `Ω`, continuous on `closure Ω` and zero on
-`frontier Ω`, with `Δw ∈ L²(Ω)`. Then `w` has finite Dirichlet energy and represents an element
-`u ∈ H¹₀(Ω)` that solves `-Δu = -Δw` weakly, in `Ω` with `u = 0` on `∂Ω`. No regularity of `∂Ω`
-is assumed, and of `w` up to the boundary only continuity. -/
+/-- *A classical solution of the Dirichlet problem is the weak solution.* Let $`\Omega` be a bounded
+open set and let {lean}`w` be of class $`C^2` on $`\Omega`, continuous on
+$`\operatorname{closure}(\Omega)` and zero on $`\operatorname{frontier}(\Omega)`, with
+$`\Delta w \in L^2(\Omega)`. Then {lean}`w` has finite Dirichlet energy and represents an element
+$`u \in H^1_0(\Omega)` that solves $`-\Delta u = -\Delta w` weakly, in $`\Omega` with $`u = 0` on
+$`\partial\Omega`. No regularity of $`\partial\Omega` is assumed, and of {lean}`w` up to the
+boundary only continuity. -/
 theorem exists_isWeakSolutionDirichlet_laplacian_of_contDiffOn
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ ι))) (hw : ContDiffOn ℝ 2 w Omega)
     (hwc : ContinuousOn w (closure (Omega : Set (EuclideanSpace ℝ ι))))
@@ -280,10 +295,12 @@ theorem exists_isWeakSolutionDirichlet_laplacian_of_contDiffOn
   filter_upwards [hΔ.neg.coeFn_toLp] with x hx
   rw [hx, Pi.neg_apply]
 
-/-- **A classical Dirichlet eigenfunction of `-Δ` is a weak one.** Let `Ω` be a bounded open set
-and let `w` be of class `C²` on `Ω`, continuous on `closure Ω` and zero on `frontier Ω`, with
-`-Δw = κ w` on `Ω`. Then `w` represents some `u ∈ H¹₀(Ω)` with `∫_Ω ∇v · ∇u = κ ∫_Ω u v` for
-every `v ∈ H¹₀(Ω)`. No regularity of `∂Ω` is assumed. -/
+/-- *A classical Dirichlet eigenfunction of $`-\Delta` is a weak one.* Let $`\Omega` be a bounded
+open set and let {lean}`w` be of class $`C^2` on $`\Omega`, continuous on
+$`\operatorname{closure}(\Omega)` and zero on $`\operatorname{frontier}(\Omega)`, with
+$`-\Delta w = \kappa w` on $`\Omega`. Then {lean}`w` represents some $`u \in H^1_0(\Omega)` with
+$`\int_{\Omega} \nabla v \cdot \nabla u = \kappa \int_{\Omega} u v` for every
+$`v \in H^1_0(\Omega)`. No regularity of $`\partial\Omega` is assumed. -/
 theorem exists_value_ae_eq_and_energyFormH1_eq_of_laplacian_eq
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ ι))) (hw : ContDiffOn ℝ 2 w Omega)
     (hwc : ContinuousOn w (closure (Omega : Set (EuclideanSpace ℝ ι))))
@@ -314,9 +331,9 @@ theorem exists_value_ae_eq_and_energyFormH1_eq_of_laplacian_eq
   ring
 
 omit [DecidableEq ι] in
-/-- **A `C²` function vanishing on the frontier lies in `H¹₀`.** Let `Ω` be a bounded open set
-and let `w` be of class `C²` on the whole space and zero on `frontier Ω`. Then `w` represents an
-element of `H¹₀(Ω)`. -/
+/-- *A $`C^2` function vanishing on the frontier lies in $`H^1_0`.* Let $`\Omega` be a bounded open
+set and let {lean}`w` be of class $`C^2` on the whole space and zero on
+$`\operatorname{frontier}(\Omega)`. Then {lean}`w` represents an element of $`H^1_0(\Omega)`. -/
 theorem exists_w1p0_value_ae_eq_of_contDiff
     (hb : Bornology.IsBounded (Omega : Set (EuclideanSpace ℝ ι))) (hw : ContDiff ℝ 2 w)
     (hw0 : ∀ x ∈ frontier (Omega : Set (EuclideanSpace ℝ ι)), w x = 0) :
@@ -332,11 +349,12 @@ theorem exists_w1p0_value_ae_eq_of_contDiff
       (ae_restrict_of_forall_mem Omega.isOpen.measurableSet fun x hx => hS x (subset_closure hx)))
   exact ⟨u, hu⟩
 
-/-- **The weak solution of the Dirichlet problem is the classical one.** Let `Ω ⊆ ℝ^{n+1}` be an
-open set contained in a ball, and let `w` be of class `C²` on `Ω`, continuous on `closure Ω` and
-zero on `frontier Ω`. If `u ∈ H¹₀(Ω)` is the weak solution of `-Δu = f` in `Ω`, `u = 0` on `∂Ω`,
-for some `f ∈ L²(Ω)` with `f = -Δw` almost everywhere on `Ω`, then `u = w` almost everywhere on
-`Ω`. -/
+/-- *The weak solution of the Dirichlet problem is the classical one.* Let
+$`\Omega \subseteq \mathbb{R}^{n+1}` be an open set contained in a ball, and let {lean}`w` be of
+class $`C^2` on $`\Omega`, continuous on $`\operatorname{closure}(\Omega)` and zero on
+$`\operatorname{frontier}(\Omega)`. If $`u \in H^1_0(\Omega)` is the weak solution of
+$`-\Delta u = f` in $`\Omega`, $`u = 0` on $`\partial\Omega`, for some $`f \in L^2(\Omega)` with
+$`f = -\Delta w` almost everywhere on $`\Omega`, then $`u = w` almost everywhere on $`\Omega`. -/
 theorem IsWeakSolutionDirichlet.value_ae_eq_of_contDiffOn {n : ℕ}
     {Omega : Opens (EuclideanSpace ℝ (Fin (n + 1)))} {w : EuclideanSpace ℝ (Fin (n + 1)) → ℝ}
     {z : EuclideanSpace ℝ (Fin (n + 1))} {R : ℝ}

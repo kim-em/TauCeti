@@ -10,15 +10,19 @@ public import Mathlib.Analysis.Calculus.IteratedDeriv.Defs
 public import Mathlib.Analysis.SpecialFunctions.Exp
 import TauCeti.Analysis.Calculus.IteratedDeriv.Leibniz
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The second-order boundary value operator
 
-The real scalar operator `TauCeti.bvpOperator ε a b u` is `ε u'' + a u' + b u`.
-This file gives its linearity, constant and exponential evaluation rules, its invariance under
-local equality of the solution (`Filter.EventuallyEq.bvpOperator_eq`), exponential
-change of variable, and the derivative of `u''` for a solution of `ε u'' + a u' + b u = f`
-(`TauCeti.hasDerivAt_iteratedDeriv_two_of_bvpOperator_eventuallyEq`), used in comparison
+The real scalar operator {forward_lean}`TauCeti.bvpOperator ε a b u` is
+$`\varepsilon u'' + a u' + b u`. This file gives its linearity, constant and exponential evaluation
+rules, its invariance under local equality of the solution
+({forward}`Filter.EventuallyEq.bvpOperator_eq`), exponential change of variable, and the derivative
+of $`u''` for a solution of $`\varepsilon u'' + a u' + b u = f`
+({forward}`TauCeti.hasDerivAt_iteratedDeriv_two_of_bvpOperator_eventuallyEq`), used in comparison
 principles and boundary-layer estimates.
 -/
 
@@ -29,32 +33,34 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- The second-order differential operator `ε u'' + a u' + b u`, evaluated at `x`. -/
+/-- The second-order differential operator $`\varepsilon u'' + a u' + b u`, evaluated at {lean}`x`.
+-/
 noncomputable def bvpOperator (ε : ℝ) (a b : ℝ → ℝ) (u : ℝ → ℝ) (x : ℝ) : ℝ :=
   ε * iteratedDeriv 2 u x + a x * deriv u x + b x * u x
 
 variable {ε : ℝ} {a b u v : ℝ → ℝ} {x : ℝ}
 
-/-- The defining formula of `bvpOperator`. -/
+/-- The defining formula of {name}`bvpOperator`. -/
 theorem bvpOperator_def (ε : ℝ) (a b u : ℝ → ℝ) (x : ℝ) :
     bvpOperator ε a b u x = ε * iteratedDeriv 2 u x + a x * deriv u x + b x * u x := (rfl)
 
-/-- The value of `bvpOperator` on a function with derivative `u'` near `x`, where `u'` has
-derivative `u''` at `x`. -/
+/-- The value of {name}`bvpOperator` on a function with derivative {lean}`u'` near {lean}`x`, where
+{lean}`u'` has derivative {lean}`u''` at {lean}`x`. -/
 theorem bvpOperator_eq_of_hasDerivAt {u' : ℝ → ℝ} {u'' : ℝ}
     (hu : ∀ᶠ y in 𝓝 x, HasDerivAt u (u' y) y) (hu' : HasDerivAt u' u'' x) :
     bvpOperator ε a b u x = ε * u'' + a x * u' x + b x * u x := by
   have h : deriv u =ᶠ[𝓝 x] u' := hu.mono fun y hy ↦ hy.deriv
   rw [bvpOperator_def, iteratedDeriv_succ, iteratedDeriv_one, h.deriv_eq, hu'.deriv, h.self_of_nhds]
 
-/-- `bvpOperator` at `x` only depends on the solution near `x`. -/
+/-- {name}`bvpOperator` at {lean}`x` only depends on the solution near {lean}`x`. -/
 theorem _root_.Filter.EventuallyEq.bvpOperator_eq (h : u =ᶠ[𝓝 x] v) :
     bvpOperator ε a b u x = bvpOperator ε a b v x := by
   rw [bvpOperator_def, bvpOperator_def, h.iteratedDeriv_eq, h.deriv_eq, h.eq_of_nhds]
 
-/-- **The differentiated equation.** If `ε u'' + a u' + b u = f` near `x` with `ε ≠ 0`, and `a`,
-`b`, `f`, `u` and `u'` are differentiable at `x`, then so is `u''`, and its derivative is
-`(f' - a' u' - a u'' - b' u - b u') / ε`. -/
+/-- *The differentiated equation.* If $`\varepsilon u'' + a u' + b u = f` near {lean}`x` with
+$`\varepsilon \ne 0`, and {lean}`a`, {lean}`b`, {lean}`f`, {lean}`u` and $`u'` are differentiable at
+{lean}`x`, then so is $`u''`, and its derivative is
+$`(f' - a' u' - a u'' - b' u - b u') / \varepsilon`. -/
 theorem hasDerivAt_iteratedDeriv_two_of_bvpOperator_eventuallyEq {f : ℝ → ℝ} (hε : ε ≠ 0)
     (h : bvpOperator ε a b u =ᶠ[𝓝 x] f) (ha : DifferentiableAt ℝ a x)
     (hb : DifferentiableAt ℝ b x) (hf : DifferentiableAt ℝ f x) (hu : DifferentiableAt ℝ u x)
@@ -72,7 +78,7 @@ theorem hasDerivAt_iteratedDeriv_two_of_bvpOperator_eventuallyEq {f : ℝ → �
   field_simp
   ring
 
-/-- `bvpOperator` is additive on functions that are `C²` at `x`. -/
+/-- {name}`bvpOperator` is additive on functions that are $`C^2` at {lean}`x`. -/
 theorem bvpOperator_add (hu : ContDiffAt ℝ 2 u x) (hv : ContDiffAt ℝ 2 v x) :
     bvpOperator ε a b (u + v) x = bvpOperator ε a b u x + bvpOperator ε a b v x := by
   rw [bvpOperator_def, bvpOperator_def, bvpOperator_def, iteratedDeriv_add hu hv,
@@ -80,7 +86,7 @@ theorem bvpOperator_add (hu : ContDiffAt ℝ 2 u x) (hv : ContDiffAt ℝ 2 v x) 
     Pi.add_apply]
   ring
 
-/-- `bvpOperator` commutes with multiplication by a constant. -/
+/-- {name}`bvpOperator` commutes with multiplication by a constant. -/
 @[simp]
 theorem bvpOperator_const_smul (c : ℝ) (u : ℝ → ℝ) :
     bvpOperator ε a b (c • u) x = c * bvpOperator ε a b u x := by
@@ -88,13 +94,13 @@ theorem bvpOperator_const_smul (c : ℝ) (u : ℝ → ℝ) :
     Pi.smul_apply, smul_eq_mul, smul_eq_mul, smul_eq_mul]
   ring
 
-/-- `bvpOperator` commutes with negation. -/
+/-- {name}`bvpOperator` commutes with negation. -/
 @[simp]
 theorem bvpOperator_neg (u : ℝ → ℝ) :
     bvpOperator ε a b (-u) x = -bvpOperator ε a b u x := by
   rw [← neg_one_smul ℝ u, bvpOperator_const_smul, neg_one_mul]
 
-/-- `bvpOperator` of a difference of functions that are `C²` at `x`. -/
+/-- {name}`bvpOperator` of a difference of functions that are $`C^2` at {lean}`x`. -/
 theorem bvpOperator_sub (hu : ContDiffAt ℝ 2 u x) (hv : ContDiffAt ℝ 2 v x) :
     bvpOperator ε a b (u - v) x = bvpOperator ε a b u x - bvpOperator ε a b v x := by
   rw [sub_eq_add_neg, bvpOperator_add (v := -v) hu hv.neg,
@@ -126,8 +132,9 @@ theorem bvpOperator_exp (k d : ℝ) :
   rw [bvpOperator_eq_of_hasDerivAt (.of_forall hd) ((hd x).mul_const k)]
   ring
 
-/-- **The exponential change of variable.** For `v = e^{k x + d} w`,
-`ε v'' + (a - 2 ε k) v' + (ε k² - a k + b) v = e^{k x + d} (ε w'' + a w' + b w)`. -/
+/-- *The exponential change of variable.* For $`v = e^{k x + d} w`,
+$`\varepsilon v'' + (a - 2 \varepsilon k) v' + (\varepsilon k^2 - a k + b) v = e^{k x + d} (\varepsilon w'' + a w' + b w)`.
+-/
 theorem bvpOperator_exp_mul (k d : ℝ) {w : ℝ → ℝ} (x : ℝ) (hw : ContDiffAt ℝ 2 w x) :
     bvpOperator ε (fun y ↦ a y - 2 * ε * k) (fun y ↦ ε * k ^ 2 - a y * k + b y)
         (fun y ↦ Real.exp (k * y + d) * w y) x = Real.exp (k * x + d) * bvpOperator ε a b w x := by

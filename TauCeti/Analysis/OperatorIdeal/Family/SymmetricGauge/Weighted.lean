@@ -8,30 +8,34 @@ module
 public import TauCeti.Analysis.OperatorIdeal.Family.Carrier
 public import TauCeti.Analysis.OperatorIdeal.Family.SymmetricGauge
 public import TauCeti.Analysis.OperatorIdeal.SymmetricGauge.Weighted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operator ideals of weighted symmetric gauges
 
-For an antitone weight `ω : ℕ → ℝ≥0` with `ω 0 = 1`, the weighted symmetric gauge
-`TauCeti.SymmetricGauge.weightedGauge` induces an operator-ideal family, Gohberg and Krein's ideal
-`S_Π` for the nonincreasing sequence `Π = (ω j)`. Its gauge on a bounded map `T` is the series
-`∑ⱼ ω j aⱼ(T)` of weighted approximation numbers, with value `∞` when the series diverges, so
-membership in the ideal is summability of the weighted approximation numbers. The gauge is lower
-semicontinuous in operator norm, so the normed carriers are complete. A larger weight gives a
-larger gauge and hence a smaller ideal.
+For an antitone weight $`\omega : \mathbb{N} \to \mathbb{R}\ge0` with $`\omega 0 = 1`, the weighted
+symmetric gauge {name}`TauCeti.SymmetricGauge.weightedGauge` induces an operator-ideal family,
+Gohberg and Krein's ideal $`S_{\Pi}` for the nonincreasing sequence $`\Pi = (\omega j)`. Its gauge
+on a bounded map $`T` is the series $`\sum_j \omega(j)\, a_j(T)` of weighted approximation numbers,
+with value $`\infty` when the series diverges, so membership in the ideal is summability of the
+weighted approximation numbers. The gauge is lower semicontinuous in operator norm, so the normed
+carriers are complete. A larger weight gives a larger gauge and hence a smaller ideal.
 
 ## Main results
 
-* `TauCeti.SymmetricGauge.opGauge_weightedGauge`: the operator gauge is `∑ⱼ ω j aⱼ(T)`.
-* `TauCeti.SymmetricGauge.lowerSemicontinuous_opGauge_weightedGauge`: the operator gauge is lower
-  semicontinuous in operator norm.
-* `TauCeti.SymmetricGauge.mem_finiteSubmodule_weightedGauge_iff`: membership in the ideal is
-  summability of the weighted approximation numbers.
-* `TauCeti.SymmetricGauge.operatorIdealFamily_weightedGauge_isComplete`: the normed carriers are
-  complete.
-* `TauCeti.SymmetricGauge.opGauge_weightedGauge_mono`,
-  `TauCeti.SymmetricGauge.finiteSubmodule_weightedGauge_anti`: the operator gauge increases and the
-  ideal decreases as the weight grows.
+* {forward}`TauCeti.SymmetricGauge.opGauge_weightedGauge`: the operator gauge is
+  $`\sum_j \omega(j)\, a_j(T)`.
+* {forward}`TauCeti.SymmetricGauge.lowerSemicontinuous_opGauge_weightedGauge`: the operator gauge is
+  lower semicontinuous in operator norm.
+* {forward}`TauCeti.SymmetricGauge.mem_finiteSubmodule_weightedGauge_iff`: membership in the ideal
+  is summability of the weighted approximation numbers.
+* {forward}`TauCeti.SymmetricGauge.operatorIdealFamily_weightedGauge_isComplete`: the normed
+  carriers are complete.
+* {forward}`TauCeti.SymmetricGauge.opGauge_weightedGauge_mono`,
+  {forward}`TauCeti.SymmetricGauge.finiteSubmodule_weightedGauge_anti`: the operator gauge increases
+  and the ideal decreases as the weight grows.
 
 ## References
 
@@ -55,8 +59,8 @@ section General
 variable {𝕜 E F : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E] [NormedSpace 𝕜 E] [SeminormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-/-- The operator gauge of a weighted symmetric gauge is the series `∑ⱼ ω j aⱼ(T)` of weighted
-approximation numbers, with value `∞` when it diverges. -/
+/-- The operator gauge of a weighted symmetric gauge is the series $`\sum_j \omega(j)\, a_j(T)` of
+weighted approximation numbers, with value $`\infty` when it diverges. -/
 @[simp]
 theorem opGauge_weightedGauge (hω : Antitone ω) (hω0 : ω 0 = 1) (T : E →L[𝕜] F) :
     (weightedGauge ω hω hω0).opGauge T = ∑' j, (ω j : ℝ≥0∞) * T.singularValue j := by
@@ -73,8 +77,9 @@ theorem lowerSemicontinuous_opGauge_weightedGauge (hω : Antitone ω) (hω0 : ω
       (ENNReal.continuous_coe.comp
         (ContinuousLinearMap.continuous_singularValue j))).lowerSemicontinuous
 
-/-- **The operator gauge of a weighted symmetric gauge is monotone in the weight.** If `ω ≤ ω'`
-termwise, then the `ω` operator gauge of every operator is at most its `ω'` operator gauge. -/
+/-- *The operator gauge of a weighted symmetric gauge is monotone in the weight.* If
+$`\omega \le \omega'` termwise, then the {lean}`ω` operator gauge of every operator is at most its
+{lean}`ω'` operator gauge. -/
 theorem opGauge_weightedGauge_mono {ω' : ℕ → ℝ≥0} (hω : Antitone ω) (hω0 : ω 0 = 1)
     (hω' : Antitone ω') (hω0' : ω' 0 = 1) (h : ∀ j, ω j ≤ ω' j) (T : E →L[𝕜] F) :
     (weightedGauge ω hω hω0).opGauge T ≤ (weightedGauge ω' hω' hω0').opGauge T := by
@@ -88,7 +93,7 @@ variable {𝕜 : Type u} [RCLike 𝕜] {E : Type v} {F : Type w}
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F] [CompleteSpace F]
 
 /-- An operator belongs to the ideal of a weighted symmetric gauge exactly when its weighted
-approximation numbers `ω j aⱼ(T)` are summable. -/
+approximation numbers $`\omega j a_j(T)` are summable. -/
 theorem mem_finiteSubmodule_weightedGauge_iff (hω : Antitone ω) (hω0 : ω 0 = 1)
     (T : E →L[𝕜] F) :
     T ∈ (((weightedGauge ω hω hω0).operatorIdealFamily 𝕜).operatorGauge E F).finiteSubmodule ↔
@@ -105,8 +110,8 @@ instance operatorIdealFamily_weightedGauge_isComplete (hω : Antitone ω) (hω0 
     simpa only [operatorIdealFamily_gauge] using lowerSemicontinuous_opGauge_weightedGauge hω hω0
 
 variable (E F) in
-/-- **Inclusion of weighted ideals.** If `ω ≤ ω'` termwise, then every operator in the ideal of
-the weighted gauge of `ω'` lies in the ideal of the weighted gauge of `ω`. -/
+/-- *Inclusion of weighted ideals.* If $`\omega \le \omega'` termwise, then every operator in the
+ideal of the weighted gauge of {lean}`ω'` lies in the ideal of the weighted gauge of {lean}`ω`. -/
 theorem finiteSubmodule_weightedGauge_anti {ω' : ℕ → ℝ≥0} (hω : Antitone ω) (hω0 : ω 0 = 1)
     (hω' : Antitone ω') (hω0' : ω' 0 = 1) (h : ∀ j, ω j ≤ ω' j) :
     (((weightedGauge ω' hω' hω0').operatorIdealFamily 𝕜).operatorGauge E F).finiteSubmodule ≤

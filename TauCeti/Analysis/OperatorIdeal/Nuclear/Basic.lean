@@ -13,10 +13,12 @@ import TauCeti.Analysis.InnerProductSpace.RankOne
 import TauCeti.Analysis.Normed.Operator.Basic
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.MinMax
 
+set_option doc.verso true
+
 /-!
 # The nuclear gauge of a bounded operator
 
-The nuclear gauge is the sum of the approximation numbers, with values in `ℝ≥0∞`.
+The nuclear gauge is the sum of the approximation numbers, with values in $`\mathbb{R}\ge0\infty`.
 Its finite values select the trace-class operators on Hilbert spaces. The supremum of the
 Ky Fan prefixes gives the gauge, so Ky Fan dominance and the triangle inequality pass to
 this sum. Homogeneity, adjoint invariance and the two-sided ideal estimate supply the
@@ -30,8 +32,8 @@ Finite-rank operators have finite gauge, computed by any prefix beyond their ran
 
 ## References
 
-* B. Simon, *Trace Ideals and Their Applications*, second edition, AMS, 2005, Chapter 2.
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge University Press, 1987, Chapter 2.
+* B. Simon, _Trace Ideals and Their Applications_, second edition, AMS, 2005, Chapter 2.
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge University Press, 1987, Chapter 2.
 -/
 
 public section
@@ -191,7 +193,8 @@ variable {𝕜 E F : Type*} [RCLike 𝕜]
   [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [SeminormedAddCommGroup F] [InnerProductSpace 𝕜 F]
 
-/-- The nuclear gauge of the rank-one operator `z ↦ ⟪y, z⟫ x` is `‖x‖ ‖y‖`. -/
+/-- The nuclear gauge of the rank-one operator {lean}`fun z => inner 𝕜 y z • x` is $`\|x\| \|y\|`.
+-/
 @[simp]
 theorem nuclearENorm_rankOne (x : E) (y : F) :
     (InnerProductSpace.rankOne 𝕜 x y).nuclearENorm = ‖x‖ₑ * ‖y‖ₑ := by
@@ -222,7 +225,7 @@ theorem nuclearENorm_sum_le {ι : Type*} (s : Finset ι) (T : ι → E →L[𝕜
     (∑ i ∈ s, T i).nuclearENorm ≤ ∑ i ∈ s, (T i).nuclearENorm := by
   exact Finset.le_sum_of_subadditive nuclearENorm nuclearENorm_zero.le nuclearENorm_add_le s T
 
-/-- **Fatou inequality for the trace-class gauge.** For a series converging in operator norm,
+/-- *Fatou inequality for the trace-class gauge.* For a series converging in operator norm,
 the gauge of its sum is at most the sum of the gauges, even when that sum is infinite. -/
 theorem nuclearENorm_le_tsum_of_hasSum {ι : Type*} {T : ι → E →L[𝕜] F} {S : E →L[𝕜] F}
     (hT : HasSum T S) : S.nuclearENorm ≤ ∑' i, (T i).nuclearENorm := by

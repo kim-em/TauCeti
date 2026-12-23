@@ -8,35 +8,42 @@ module
 public import TauCeti.Analysis.OrthogonalPolynomials.UnitCircle.Recursion
 -- Proof-only: the determinant of a triangular matrix.
 import Mathlib.LinearAlgebra.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Toeplitz determinants of the moments of a measure on the circle
 
-For a measure `μ` on the unit circle, the transpose of the Toeplitz section
-`toeplitzSection μ.circleMoment n` is the Gram matrix of the monomials `1, z, …, zⁿ⁻¹` in `L²(μ)`.
-The change of basis from these monomials to the monic orthogonal polynomials `Φ₀, …, Φₙ₋₁` is
+For a measure $`\mu` on the unit circle, the transpose of the Toeplitz section
+{forward_lean (ns := TauCeti)}`toeplitzSection (MeasureTheory.Measure.circleMoment (μ : MeasureTheory.Measure Circle)) n`
+is the Gram matrix of the monomials $`1, z, \ldots, z^{n-1}` in $`L^2(\mu)`. The change of basis
+from these monomials to the monic orthogonal polynomials $`\Phi_0, \ldots, \Phi_{n-1}` is
 unitriangular, so the Toeplitz determinant is the determinant of the diagonal Gram matrix of the
-`Φⱼ`, which is `∏_{j<n} ‖Φⱼ‖²`. This holds for every measure, with the conventions of
-`TauCeti.monicOP`. For a nontrivial probability measure, `‖Φⱼ‖² = ∏_{i<j} (1 - |αᵢ|²)`, so the
-determinant is `∏_{j<n} ∏_{i<j} (1 - |αᵢ|²)` in terms of the Verblunsky coefficients `αᵢ`.
+$`\Phi_j`, which is $`\prod_{j<n} \|\Phi_j\|^2`. This holds for every measure, with the conventions
+of {name}`TauCeti.monicOP`. For a nontrivial probability measure,
+$`\|\Phi_j\|^2 = \prod_{i<j} (1 - |\alpha_i|^2)`, so the determinant is
+$`\prod_{j<n} \prod_{i<j} (1 - |\alpha_i|^2)` in terms of the Verblunsky coefficients $`\alpha_i`.
 
 ## Main statements
 
-* `TauCeti.conjTranspose_mul_transpose_toeplitzSection_circleMoment_mul`: the Gram matrix of
-  `Φ₀, …, Φₙ₋₁` is `Wᴴ (Tₙ)ᵀ W` with `W` the unitriangular coefficient matrix, and it is diagonal.
-* `TauCeti.det_toeplitzSection_circleMoment_eq_prod_polyInner`: for every measure `μ` on the
-  circle, `det (toeplitzSection μ.circleMoment n) = ∏_{j<n} ‖Φⱼ‖²`.
-* `TauCeti.det_toeplitzSection_circleMoment`: for a nontrivial probability measure,
-  `det (toeplitzSection μ.circleMoment n) = ∏_{j<n} verblunskyProd μ j`.
+* {forward}`TauCeti.conjTranspose_mul_transpose_toeplitzSection_circleMoment_mul`: the Gram matrix
+  of $`\Phi_0, \ldots, \Phi_{n-1}` is $`W^{\mathsf{H}} (T_n)^{\mathsf{T}} W` with $`W` the
+  unitriangular coefficient matrix, and it is diagonal.
+* {forward}`TauCeti.det_toeplitzSection_circleMoment_eq_prod_polyInner`: for every measure $`\mu` on
+  the circle,
+  $`\det(\operatorname{toeplitzSection}(\operatorname{circleMoment}(\mu), n)) = \prod_{j<n} \|\Phi_j\|^2`.
+* {forward}`TauCeti.det_toeplitzSection_circleMoment`: for a nontrivial probability measure,
+  $`\det(\operatorname{toeplitzSection}(\operatorname{circleMoment}(\mu), n)) = \prod_{j<n} \operatorname{verblunskyProd}(\mu, j)`.
 
 ## References
 
-* B. Simon, *OPUC on one foot*, Bull. Amer. Math. Soc. 42 (2005), (8.1), §8 of the preprint
+* B. Simon, _OPUC on one foot_, Bull. Amer. Math. Soc. 42 (2005), (8.1), §8 of the preprint
   arXiv:math/0502485v1.
-* L. Golinskii, *Orthogonal polynomials on the unit circle*, Chapter 9 of M. E. H. Ismail (ed.),
-  with assistance by W. Van Assche, *Encyclopedia of Special Functions: The Askey-Bateman Project*,
+* L. Golinskii, _Orthogonal polynomials on the unit circle_, Chapter 9 of M. E. H. Ismail (ed.),
+  with assistance by W. Van Assche, _Encyclopedia of Special Functions: The Askey-Bateman Project_,
   Vol. 1, Cambridge University Press, 2020, pp. 199-241; §9.3, p. 207.
-* S. Khrushchev, *Orthogonal Polynomials and Continued Fractions*, Cambridge University Press,
+* S. Khrushchev, _Orthogonal Polynomials and Continued Fractions_, Cambridge University Press,
   2008; (8.61), p. 339, and (8.71), p. 341.
 -/
 
@@ -49,9 +56,10 @@ open scoped Matrix
 
 namespace TauCeti
 
-/-- The Gram matrix `(⟨Φₐ, Φ_b⟩)` of the first `n` monic orthogonal polynomials of a measure on the
-circle is `Wᴴ (Tₙ)ᵀ W`, with `Tₙ` the Toeplitz section of the moments and `W` the matrix whose
-column `b` holds the coefficients of `Φ_b`; by orthogonality it is diagonal. -/
+/-- The Gram matrix $`(\langle\Phi_a, \Phi_b\rangle)` of the first {lean}`n` monic orthogonal
+polynomials of a measure on the circle is $`W^{\mathsf{H}} (T_n)^{\mathsf{T}} W`, with $`T_n` the
+Toeplitz section of the moments and $`W` the matrix whose column $`b` holds the coefficients of
+$`\Phi_b`; by orthogonality it is diagonal. -/
 theorem conjTranspose_mul_transpose_toeplitzSection_circleMoment_mul (μ : Measure Circle)
     (n : ℕ) :
     (Matrix.of fun (k b : Fin n) ↦ (monicOP μ b).coeff k)ᴴ *
@@ -86,9 +94,10 @@ theorem conjTranspose_mul_transpose_toeplitzSection_circleMoment_mul (μ : Measu
   · exact polyInner_monicOP_monicOP_eq_zero h
   · rw [← polyInner_conj_symm, polyInner_monicOP_monicOP_eq_zero h, map_zero]
 
-/-- **Toeplitz determinants and orthogonal polynomials.** For every measure `μ` on the unit
-circle, the determinant of the `n × n` Toeplitz section of the moments is `∏_{j<n} ‖Φⱼ‖²`, the
-product of the squared `L²(μ)` norms of the monic orthogonal polynomials `Φⱼ = monicOP μ j`. -/
+/-- *Toeplitz determinants and orthogonal polynomials.* For every measure {lean}`μ` on the unit
+circle, the determinant of the $`n \times n` Toeplitz section of the moments is
+$`\prod_{j<n} \|\Phi_j\|^2`, the product of the squared $`L^2(\mu)` norms of the monic orthogonal
+polynomials {forward_lean}`Φⱼ = monicOP μ j`. -/
 theorem det_toeplitzSection_circleMoment_eq_prod_polyInner (μ : Measure Circle) (n : ℕ) :
     (toeplitzSection μ.circleMoment n).det =
       ∏ j ∈ Finset.range n, polyInner μ (monicOP μ j) (monicOP μ j) := by
@@ -102,9 +111,10 @@ theorem det_toeplitzSection_circleMoment_eq_prod_polyInner (μ : Measure Circle)
     star_one, one_mul, mul_one, Matrix.det_diagonal,
     Fin.prod_univ_eq_prod_range (fun j ↦ polyInner μ (monicOP μ j) (monicOP μ j))] at h
 
-/-- **Toeplitz determinants.** For a nontrivial probability measure on the unit circle, the
-determinant of the `n × n` Toeplitz section of the moments is `∏_{j<n} ∏_{i<j} (1 - |αᵢ|²)`, in
-terms of the Verblunsky coefficients `αᵢ = verblunsky μ i`. -/
+/-- *Toeplitz determinants.* For a nontrivial probability measure on the unit circle, the
+determinant of the $`n \times n` Toeplitz section of the moments is
+$`\prod_{j<n} \prod_{i<j} (1 - |\alpha_i|^2)`, in terms of the Verblunsky coefficients
+{forward_lean}`αᵢ = verblunsky μ i`. -/
 theorem det_toeplitzSection_circleMoment (μ : Measure Circle) [IsProbabilityMeasure μ]
     (hμ : IsNontrivial μ) (n : ℕ) :
     (toeplitzSection μ.circleMoment n).det =

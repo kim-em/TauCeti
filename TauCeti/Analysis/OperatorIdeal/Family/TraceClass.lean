@@ -8,42 +8,46 @@ module
 public import TauCeti.Analysis.OperatorIdeal.Family.Schatten
 public import TauCeti.Analysis.OperatorIdeal.Family.Schatten.Scale
 public import TauCeti.Analysis.OperatorIdeal.Nuclear.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace-class operator-ideal family
 
-The trace-class family assigns to a bounded operator `T` between real or complex Hilbert spaces
-its nuclear gauge `ν(T) = ∑' n, aₙ(T)`, the extended sum of its zero-based approximation numbers
-(`ContinuousLinearMap.nuclearENorm`). The four operator-ideal laws are the subadditivity,
+The trace-class family assigns to a bounded operator $`T` between real or complex Hilbert spaces its
+nuclear gauge $`\nu(T) = \sum_{n} a_n(T)`, the extended sum of its zero-based approximation numbers
+({name}`ContinuousLinearMap.nuclearENorm`). The four operator-ideal laws are the subadditivity,
 homogeneity, operator-norm domination and two-sided ideal inequality of the nuclear gauge, and
 adjoint invariance of the approximation numbers makes the diagonal family symmetric.
 
 An operator lies in the trace-class ideal exactly when its approximation numbers are summable.
 Finite nuclear gauge forces compactness
-(`ContinuousLinearMap.isCompactOperator_of_nuclearENorm_ne_top`), while the identity of an
+({name}`ContinuousLinearMap.isCompactOperator_of_nuclearENorm_ne_top`), while the identity of an
 infinite-dimensional Hilbert space has infinite nuclear gauge
-(`ContinuousLinearMap.nuclearENorm_id_eq_top`) and so is a bounded operator outside the ideal.
+({name}`ContinuousLinearMap.nuclearENorm_id_eq_top`) and so is a bounded operator outside the ideal.
 The nuclear gauge is lower semicontinuous in operator norm, so the normed carriers are complete.
-The trace-class family is the `p = 1` member of the Schatten scale.
+The trace-class family is the $`p = 1` member of the Schatten scale.
 
 ## Main declarations
 
-* `TauCeti.OperatorIdealFamily.traceClass`: the trace-class operator-ideal family.
-* `TauCeti.OperatorIdealFamily.gauge_traceClass`: its gauge is the nuclear gauge.
-* `TauCeti.OperatorIdealFamily.mem_finiteSubmodule_traceClass_iff_nuclearENorm_ne_top`:
+* {forward}`TauCeti.OperatorIdealFamily.traceClass`: the trace-class operator-ideal family.
+* {forward}`TauCeti.OperatorIdealFamily.gauge_traceClass`: its gauge is the nuclear gauge.
+* {forward}`TauCeti.OperatorIdealFamily.mem_finiteSubmodule_traceClass_iff_nuclearENorm_ne_top`:
   membership in the ideal is finiteness of the nuclear gauge.
-* `TauCeti.OperatorIdealFamily.mem_finiteSubmodule_traceClass_iff`: membership in the ideal is
-  summability of the approximation numbers.
-* `TauCeti.OperatorIdealFamily.traceClass_isComplete`: its normed carriers are complete.
-* `TauCeti.OperatorIdealFamily.schatten_one`: the Schatten family at `p = 1` is the trace-class
-  family.
-* `TauCeti.schattenGauge_one`: the extended Schatten gauge at `p = 1` is the nuclear gauge.
-* `TauCeti.SymmetricOperatorIdealFamily.traceClass`: the adjoint-invariant diagonal family.
+* {forward}`TauCeti.OperatorIdealFamily.mem_finiteSubmodule_traceClass_iff`: membership in the ideal
+  is summability of the approximation numbers.
+* {forward}`TauCeti.OperatorIdealFamily.traceClass_isComplete`: its normed carriers are complete.
+* {forward}`TauCeti.OperatorIdealFamily.schatten_one`: the Schatten family at $`p = 1` is the
+  trace-class family.
+* {forward}`TauCeti.schattenGauge_one`: the extended Schatten gauge at $`p = 1` is the nuclear
+  gauge.
+* {forward}`TauCeti.SymmetricOperatorIdealFamily.traceClass`: the adjoint-invariant diagonal family.
 
 ## References
 
-* B. Simon, *Trace Ideals and Their Applications*, second edition, AMS, 2005, Chapters 1–2.
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge University Press, 1987, Chapter 2.
+* B. Simon, _Trace Ideals and Their Applications_, second edition, AMS, 2005, Chapters 1–2.
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge University Press, 1987, Chapter 2.
 -/
 
 public section
@@ -58,8 +62,8 @@ namespace OperatorIdealFamily
 
 variable (𝕜 : Type u) [RCLike 𝕜]
 
-/-- The **trace-class operator-ideal family**, whose gauge is the nuclear gauge
-`ν(T) = ∑' n, aₙ(T)`: the extended sum of the approximation numbers. -/
+/-- The *trace-class operator-ideal family*, whose gauge is the nuclear gauge
+$`\nu(T) = \sum_{n} a_n(T)`: the extended sum of the approximation numbers. -/
 noncomputable def traceClass : OperatorIdealFamily.{u, v, w} 𝕜 where
   gauge T := T.nuclearENorm
   gauge_add_le S T := S.nuclearENorm_add_le T
@@ -93,7 +97,7 @@ instance traceClass_isComplete : (traceClass.{u, v, w} 𝕜).IsComplete :=
   isComplete_of_lowerSemicontinuous fun _ _ _ _ _ _ _ _ ↦
     ContinuousLinearMap.lowerSemicontinuous_nuclearENorm
 
-/-- **The trace-class endpoint of the Schatten scale.** The Schatten family at `p = 1` is the
+/-- *The trace-class endpoint of the Schatten scale.* The Schatten family at $`p = 1` is the
 trace-class family. -/
 theorem schatten_one : schatten.{u, v, w} 𝕜 1 le_rfl = traceClass 𝕜 := by
   ext
@@ -101,7 +105,7 @@ theorem schatten_one : schatten.{u, v, w} 𝕜 1 le_rfl = traceClass 𝕜 := by
 
 end OperatorIdealFamily
 
-/-- The extended Schatten gauge at `p = 1` is the nuclear gauge `Σ aₙ`. -/
+/-- The extended Schatten gauge at $`p = 1` is the nuclear gauge $`\Sigma a_n`. -/
 @[simp]
 theorem schattenGauge_one {𝕜 E F : Type*} [RCLike 𝕜]
     [NormedAddCommGroup E] [InnerProductSpace 𝕜 E] [CompleteSpace E]
@@ -124,7 +128,7 @@ theorem traceClass_toOperatorIdealFamily (𝕜 : Type u) [RCLike 𝕜] :
     (traceClass.{u, v} 𝕜).toOperatorIdealFamily = OperatorIdealFamily.traceClass.{u, v, v} 𝕜 :=
   (rfl)
 
-/-- The symmetric Schatten family at `p = 1` is the symmetric trace-class family. -/
+/-- The symmetric Schatten family at $`p = 1` is the symmetric trace-class family. -/
 theorem schatten_one (𝕜 : Type u) [RCLike 𝕜] :
     schatten.{u, v} 𝕜 1 le_rfl = traceClass 𝕜 := by
   ext E F _ _ _ _ _ _ T

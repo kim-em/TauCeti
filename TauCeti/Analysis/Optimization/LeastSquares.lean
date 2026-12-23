@@ -9,6 +9,8 @@ public import Mathlib.Analysis.Calculus.Gradient.Basic
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
 import Mathlib.Analysis.InnerProductSpace.Calculus
 
+set_option doc.verso true
+
 /-!
 # The least-squares objective
 

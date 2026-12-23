@@ -10,38 +10,41 @@ public import TauCeti.Analysis.OperatorIdeal.Family.TraceClass.Diagonal
 public import TauCeti.Analysis.OperatorIdeal.Family.TraceClass.Trace
 
 import Mathlib.Analysis.PSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal operators and finite-rank projections in the trace class
 
 Two basic examples of the trace-class and Hilbert–Schmidt ideals.
 
-**Diagonal operators.** On `ℓ²(ℕ, 𝕜)`, the diagonal operator with decreasing nonnegative
-coefficients `cₙ` is trace class exactly when `∑ cₙ < ∞`
-(`lp.diagonalCLM_ofAntitone_mem_traceClass_iff`), and Hilbert–Schmidt exactly when
-`∑ cₙ² < ∞` (`lp.diagonalCLM_mem_hilbertSchmidt_iff`).
-For `cₙ = 1 / (n + 1)` the second series converges and the first does not, so this diagonal
-operator is Hilbert–Schmidt but not trace class: the Hilbert–Schmidt ideal is not contained in
-the trace-class ideal.
+*Diagonal operators.* On $`\mathcal{l}^2(\mathbb{N}, \mathbb{k})`, the diagonal operator with
+decreasing nonnegative coefficients $`c_n` is trace class exactly when $`\sum c_n < \infty`
+({name}`lp.diagonalCLM_ofAntitone_mem_traceClass_iff`), and Hilbert–Schmidt exactly when
+$`\sum c_n^2 < \infty` ({name}`lp.diagonalCLM_mem_hilbertSchmidt_iff`). For $`c_n = 1 / (n + 1)` the
+second series converges and the first does not, so this diagonal operator is Hilbert–Schmidt but not
+trace class: the Hilbert–Schmidt ideal is not contained in the trace-class ideal.
 
-**Orthogonal projections.** The orthogonal projection onto a subspace of finite dimension `r` has
-approximation numbers `1` below `r` and `0` from `r` on, so its trace norm is `r`. It is the sum
-`∑ₖ ⟪eₖ, ·⟫ eₖ` over an orthonormal basis `(eₖ)` of the subspace, so its trace is
-`∑ₖ ⟪eₖ, eₖ⟫ = r`.
+*Orthogonal projections.* The orthogonal projection onto a subspace of finite dimension $`r` has
+approximation numbers $`1` below $`r` and $`0` from $`r` on, so its trace norm is $`r`. It is the
+sum $`\sum_k \langle e_k, \cdot \rangle e_k` over an orthonormal basis $`(e_k)` of the subspace, so
+its trace is $`\sum_k \langle e_k, e_k \rangle = r`.
 
 ## Main results
 
-* `lp.diagonalCLM_one_div_add_one_mem_hilbertSchmidt` and
-  `lp.diagonalCLM_one_div_add_one_notMem_traceClass`: the diagonal operator with coefficients
-  `1 / (n + 1)` is Hilbert–Schmidt and not trace class.
-* `Submodule.nuclearENorm_starProjection` and `ContinuousLinearMap.trace_starProjection`: the
-  orthogonal projection onto a subspace of dimension `r` has trace norm `r` and trace `r`.
+* {forward}`lp.diagonalCLM_one_div_add_one_mem_hilbertSchmidt` and
+  {forward}`lp.diagonalCLM_one_div_add_one_notMem_traceClass`: the diagonal operator with
+  coefficients $`1 / (n + 1)` is Hilbert–Schmidt and not trace class.
+* {forward}`Submodule.nuclearENorm_starProjection` and
+  {forward}`ContinuousLinearMap.trace_starProjection`: the orthogonal projection onto a subspace of
+  dimension $`r` has trace norm $`r` and trace $`r`.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, revised
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, revised
   edition, Academic Press, 1980, Section VI.6.
-* G. Teschl, *Mathematical Methods in Quantum Mechanics*, Graduate Studies in Mathematics 99, AMS,
+* G. Teschl, _Mathematical Methods in Quantum Mechanics_, Graduate Studies in Mathematics 99, AMS,
   2009, Section 6.3.
 -/
 
@@ -56,7 +59,8 @@ namespace lp
 
 variable {𝕜 : Type u} [RCLike 𝕜]
 
-/-- **The diagonal operator `diag(1 / (n + 1))` is Hilbert–Schmidt**, since `∑ 1 / (n + 1)² < ∞`. -/
+/-- *The diagonal operator $`\operatorname{diag}(1 / (n + 1))` is Hilbert–Schmidt*, since
+$`\sum 1 / (n + 1)^2 < \infty`. -/
 theorem diagonalCLM_one_div_add_one_mem_hilbertSchmidt :
     diagonalCLM (p := 2) (ofAntitone 𝕜 antitone_one_div_add_one) ∈
       ((hilbertSchmidt.{u, u, u} 𝕜).operatorGauge ℓ²(ℕ, 𝕜) ℓ²(ℕ, 𝕜)).finiteSubmodule := by
@@ -65,8 +69,8 @@ theorem diagonalCLM_one_div_add_one_mem_hilbertSchmidt :
   push_cast
   simpa [inv_pow] using (summable_nat_add_iff 1).2 (Real.summable_nat_pow_inv.2 one_lt_two)
 
-/-- **The diagonal operator `diag(1 / (n + 1))` is not trace class**, since
-`∑ 1 / (n + 1) = ∞`. -/
+/-- *The diagonal operator $`\operatorname{diag}(1 / (n + 1))` is not trace class*, since
+$`\sum 1 / (n + 1) = \infty`. -/
 theorem diagonalCLM_one_div_add_one_notMem_traceClass :
     diagonalCLM (p := 2) (ofAntitone 𝕜 antitone_one_div_add_one) ∉
       ((traceClass.{u, u, u} 𝕜).operatorGauge ℓ²(ℕ, 𝕜) ℓ²(ℕ, 𝕜)).finiteSubmodule := by
@@ -81,8 +85,8 @@ namespace Submodule
 variable {𝕜 : Type*} {E : Type u} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   (U : Submodule 𝕜 E) [FiniteDimensional 𝕜 U]
 
-/-- **Trace norm of a finite-rank projection.** The orthogonal projection onto a subspace of
-finite dimension `r` has nuclear gauge `r`. -/
+/-- *Trace norm of a finite-rank projection.* The orthogonal projection onto a subspace of
+finite dimension $`r` has nuclear gauge $`r`. -/
 @[simp]
 theorem nuclearENorm_starProjection : U.starProjection.nuclearENorm = Module.finrank 𝕜 U := by
   have h (n : ℕ) : (U.starProjection.singularValue n : ℝ≥0∞) =
@@ -109,8 +113,8 @@ namespace ContinuousLinearMap
 variable {𝕜 : Type*} {E : Type u} [RCLike 𝕜] [NormedAddCommGroup E] [InnerProductSpace 𝕜 E]
   [CompleteSpace E] (U : Submodule 𝕜 E) [FiniteDimensional 𝕜 U]
 
-/-- **Trace of a finite-rank projection.** The orthogonal projection onto a subspace of finite
-dimension `r` has trace `r`. -/
+/-- *Trace of a finite-rank projection.* The orthogonal projection onto a subspace of finite
+dimension $`r` has trace $`r`. -/
 @[simp]
 theorem trace_starProjection : U.starProjection.trace = Module.finrank 𝕜 U := by
   set e := stdOrthonormalBasis 𝕜 U

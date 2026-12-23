@@ -8,29 +8,32 @@ module
 public import TauCeti.Analysis.ODE.OneStep.EulerPolygon
 public import TauCeti.Analysis.ODE.RungeKutta.Basic
 import TauCeti.Analysis.Calculus.Taylor.LipschitzDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The explicit Euler method
 
 The explicit Euler tableau evaluates the field at the start of the step. Its increment is
-`f t u`, independent of the step size. If the exact velocity is `M`-Lipschitz, the step
-defect is bounded by `M h² / 2` by `TauCeti.norm_sub_sub_smul_le_of_lipschitzOnWith`.
+$`f(t, u)`, independent of the step size. If the exact velocity is $`M`-Lipschitz, the step
+defect is bounded by $`M h^2 / 2` by {name}`TauCeti.norm_sub_sub_smul_le_of_lipschitzOnWith`.
 
 The discrete one-step stability estimate propagates the defect on a variable mesh. The same
 bound applies between nodes by shortening the final step to reach the evaluation time.
 
 ## Main results
 
-* `TauCeti.explicitEuler_increment` identifies the increment with the initial field value.
-* `TauCeti.explicitEuler_defect_le` gives the quadratic defect bound.
-* `TauCeti.explicitEuler_error_le` and `TauCeti.explicitEuler_polygon_error_le` bound the
-  nodal and piecewise affine errors, including an initial error.
-* `TauCeti.exists_forall_explicitEuler_error_le` gives convergence for continuous exact velocity
-  with the field still Lipschitz in state.
+* {forward}`TauCeti.explicitEuler_increment` identifies the increment with the initial field value.
+* {forward}`TauCeti.explicitEuler_defect_le` gives the quadratic defect bound.
+* {forward}`TauCeti.explicitEuler_error_le` and {forward}`TauCeti.explicitEuler_polygon_error_le`
+  bound the nodal and piecewise affine errors, including an initial error.
+* {forward}`TauCeti.exists_forall_explicitEuler_error_le` gives convergence for continuous exact
+  velocity with the field still Lipschitz in state.
 
 ## References
 
-* E. Süli, *Numerical Solution of Ordinary Differential Equations*, lecture notes, University of
+* E. Süli, _Numerical Solution of Ordinary Differential Equations_, lecture notes, University of
   Oxford, 2022, Section 2.2, equations (19) and (20) for the scalar defect and global error.
 -/
 
@@ -87,7 +90,7 @@ end Algebra
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 /-- The sequence for the explicit Euler tableau is the Euler sequence used by
-`eulerPolygon`. -/
+{name}`eulerPolygon`. -/
 theorem oneStepSeq_explicitEuler_increment (f : ℝ → E → E) (t₀ : ℝ) (h : ℕ → ℝ) (y₀ : E) :
     oneStepSeq (explicitEuler.increment f) t₀ h y₀ = oneStepSeq (fun r u _ ↦ f r u) t₀ h y₀ := by
   exact congrArg (fun Φ ↦ oneStepSeq Φ t₀ h y₀)
@@ -95,8 +98,8 @@ theorem oneStepSeq_explicitEuler_increment (f : ℝ → E → E) (t₀ : ℝ) (h
 
 variable {f : ℝ → E → E} {y : ℝ → E} {a b : ℝ} {L M : ℝ≥0}
 
-/-- With an `M`-Lipschitz exact velocity, the Euler defect for a step inside `[a, b]` is at most
-`M h² / 2`. The two endpoints may lie in either order. -/
+/-- With an {lean}`M`-Lipschitz exact velocity, the Euler defect for a step inside $`[a, b]` is at
+most $`M h^2 / 2`. The two endpoints may lie in either order. -/
 theorem explicitEuler_defect_le (hy : IsIntegralCurveOn y f (Icc a b))
     (hM : LipschitzOnWith M (fun r ↦ f r (y r)) (Icc a b)) {t h : ℝ}
     (ht : t ∈ Icc a b) (hth : t + h ∈ Icc a b) :
@@ -105,7 +108,7 @@ theorem explicitEuler_defect_le (hy : IsIntegralCurveOn y f (Icc a b))
     (norm_sub_sub_smul_le_of_lipschitzOnWith (fun r hr ↦ hy r hr) hM ht hth)
 
 /-- The explicit Euler nodal error on a variable mesh is bounded by the Grönwall envelope
-with rate `M hmax / 2` and the actual initial error. -/
+with rate {lean}`M * hmax / 2` and the actual initial error. -/
 theorem explicitEuler_error_le (hy : IsIntegralCurveOn y f (Icc a b))
     (hM : LipschitzOnWith M (fun r ↦ f r (y r)) (Icc a b))
     (hL : ∀ t ∈ Icc a b, LipschitzWith L (f t)) (y₀ : E)

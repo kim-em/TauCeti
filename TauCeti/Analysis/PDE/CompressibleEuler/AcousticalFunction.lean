@@ -19,55 +19,63 @@ import TauCeti.Analysis.ODE.BoundedSlab
 import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.Analysis.Calculus.Deriv.Prod
 import Mathlib.Analysis.Calculus.TangentCone.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Acoustical functions: the propagation equation for `κ` and uniqueness on slabs
+# Acoustical functions: the propagation equation for $`\kappa` and uniqueness on slabs
 
-A sound-cone field on the Galilean spacetime `ℝ × E` is a pair `(c, v)` of a sound speed and a
-velocity at each point. Its acoustical metric has inverse `g⁻¹ = −c⁻² B ⊗ B + Σᵢ ∂ᵢ ⊗ ∂ᵢ`, with
-`B = ∂ₜ + v · ∇` the material derivative. An acoustical function of the field is a `C¹` function
-`u` with nonzero spatial gradient whose differential is future null for this metric:
+A sound-cone field on the Galilean spacetime $`\mathbb{R} \times E` is a pair $`(c, v)` of a sound
+speed and a velocity at each point. Its acoustical metric has inverse
+$`g^{-1} = -c^{-2} B \otimes B + \sum_i \partial_i \otimes \partial_i`, with
+$`B = \partial_t + v \cdot \nabla` the material derivative. An acoustical function of the field is a
+$`C^1` function $`u` with nonzero spatial gradient whose differential is future null for this
+metric:
 
     ∂ₜ u + v · ∇u = c |∇u|.
 
-Its level sets are sound fronts. With `κ = 1 / |∇u|`, `T̂ = κ ∇u`, `T = κ T̂` and `L = B − c T̂`,
-one has `L u = 0` and `T u = 1`: `L` is the generator of the level sets normalised by `L t = 1`,
-and `κ` measures the spacing of the fronts. The main result is the propagation equation
+Its level sets are sound fronts. With $`\kappa = 1 / |\nabla u|`, $`\hat{T} = \kappa \nabla u`,
+$`T = \kappa \hat{T}` and $`L = B - c \hat{T}`, one has $`L u = 0` and $`T u = 1`: $`L` is the
+generator of the level sets normalised by $`L t = 1`, and $`\kappa` measures the spacing of the
+fronts. The main result is the propagation equation
 
     L κ = T̂ʲ T(vʲ) − T(c)
 
-for a `C²` acoustical function of a differentiable field, obtained by differentiating the eikonal
-equation along `T̂` and using the symmetry of the second derivative of `u`.
+for a $`C^2` acoustical function of a differentiable field, obtained by differentiating the eikonal
+equation along $`\hat{T}` and using the symmetry of the second derivative of $`u`.
 
-An acoustical function is nondecreasing along every curve whose velocity lies in the sound cone,
-and constant along the integral curves of `L`. Let `E` be finite-dimensional and let `(c, v)` be
-a `C¹` field with `c ≥ 0` on a slab `[t₀, t₁) × E`, with `c` and `‖v‖` bounded on each closed
-subslab `[t₀, t₂] × E`, `t₂ < t₁`. Then every point of the slab is the endpoint of a null curve
-from the initial slice along which a given `C²` acoustical function is constant; comparing a
-second acoustical function along it shows that a `C²` acoustical function on the slab is
-determined among `C²` ones by its values on `{t₀} × E`.
+An acoustical function is nondecreasing along every curve whose velocity lies in the sound cone, and
+constant along the integral curves of $`L`. Let $`E` be finite-dimensional and let $`(c, v)` be a
+$`C^1` field with $`c \ge 0` on a slab $`[t_0, t_1) \times E`, with $`c` and $`\|v\|` bounded on
+each closed subslab $`[t_0, t_2] \times E`, $`t_2 < t_1`. Then every point of the slab is the
+endpoint of a null curve from the initial slice along which a given $`C^2` acoustical function is
+constant; comparing a second acoustical function along it shows that a $`C^2` acoustical function on
+the slab is determined among $`C^2` ones by its values on $`\{t_0\} \times E`.
 
 The main declarations are:
 
-* `TauCeti.CompressibleEuler.IsAcousticalFunction`: acoustical functions of a sound-cone field
-  on a set of spacetime;
-* `TauCeti.CompressibleEuler.IsAcousticalFunction.fderivWithin_apply_generator_eq_zero`: `L u = 0`;
-* `TauCeti.CompressibleEuler.IsAcousticalFunction.transport_kappa`: the propagation equation
-  for `κ`;
-* `TauCeti.CompressibleEuler.IsAcousticalFunction.transport_kappa_polytropic`: its form
-  `L κ = m′ + e′ κ` for a polytropic gas, with `m′ = −((γ + 1) / (γ − 1)) T(c)` and
-  `e′ = −c⁻¹ T̂ʲ L(vʲ)`;
-* `TauCeti.CompressibleEuler.IsAcousticalFunction.monotoneOn_of_norm_sub_le`: acoustical
+* {forward}`TauCeti.CompressibleEuler.IsAcousticalFunction`: acoustical functions of a sound-cone
+  field on a set of spacetime;
+* {forward}`TauCeti.CompressibleEuler.IsAcousticalFunction.fderivWithin_apply_generator_eq_zero`:
+  $`L u = 0`;
+* {forward}`TauCeti.CompressibleEuler.IsAcousticalFunction.transport_kappa`: the propagation
+  equation for $`\kappa`;
+* {forward}`TauCeti.CompressibleEuler.IsAcousticalFunction.transport_kappa_polytropic`: its form
+  $`L \kappa = m' + e' \kappa` for a polytropic gas, with
+  $`m' = -((\gamma + 1) / (\gamma - 1)) T(c)` and $`e' = -c^{-1} \hat{T}^j L(v^j)`;
+* {forward}`TauCeti.CompressibleEuler.IsAcousticalFunction.monotoneOn_of_norm_sub_le`: acoustical
   functions are nondecreasing along future causal curves;
-* `TauCeti.CompressibleEuler.IsAcousticalFunction.exists_null_curve_of_mem_slab`: on a slab,
-  every point is the endpoint of a null curve from the initial slice along which `u` is constant;
-* `TauCeti.CompressibleEuler.IsAcousticalFunction.le_of_mem_slab` and
-  `TauCeti.CompressibleEuler.IsAcousticalFunction.eqOn_slab`: comparison and uniqueness of
+* {forward}`TauCeti.CompressibleEuler.IsAcousticalFunction.exists_null_curve_of_mem_slab`: on a
+  slab, every point is the endpoint of a null curve from the initial slice along which $`u` is
+  constant;
+* {forward}`TauCeti.CompressibleEuler.IsAcousticalFunction.le_of_mem_slab` and
+  {forward}`TauCeti.CompressibleEuler.IsAcousticalFunction.eqOn_slab`: comparison and uniqueness of
   acoustical functions on a slab with given values on the initial slice;
-* `TauCeti.CompressibleEuler.isAcousticalFunction_const`: the plane sound fronts of a constant
-  field.
+* {forward}`TauCeti.CompressibleEuler.isAcousticalFunction_const`: the plane sound fronts of a
+  constant field.
 
-See Demetrios Christodoulou and Shuang Miao, *Compressible Flow and Euler's Equations*, §2.1,
+See Demetrios Christodoulou and Shuang Miao, _Compressible Flow and Euler's Equations_, §2.1,
 and Tian-Wen Luo and Pin Yu, *On the stability of multi-dimensional rarefaction waves I: the
 energy estimates*, §§2.1–2.2.
 -/
@@ -81,36 +89,42 @@ namespace TauCeti.CompressibleEuler
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
-/-- An acoustical function on `W ⊆ ℝ × E` for the sound-cone field `(c, v)`, given as a map
-`κ : ℝ × E → ℝ × E` with `κ p = (c p, v p)`: `u` is `C¹` on `W`, its spatial differential is
-nonzero, and `∂ₜ u + v · ∇u = c |∇u|`, so that `du` is future null for the acoustical metric of
-`(c, v)`. Derivatives are taken within `W`; the derivative of
-`u` applied to `(1, v)` is `∂ₜ u + v · ∇u`, and the norm of its restriction to `E` is `|∇u|`. -/
+/-- An acoustical function on $`W \subseteq \mathbb{R} \times E` for the sound-cone field $`(c, v)`,
+given as a map $`\kappa : \mathbb{R} \times E \to \mathbb{R} \times E` with
+$`\kappa p = (c p, v p)`: {lean}`u` is $`C^1` on {lean}`W`, its spatial differential is nonzero, and
+$`\partial_t u + v \cdot \nabla u = c |\nabla u|`, so that $`du` is future null for the acoustical
+metric of $`(c, v)`. Derivatives are taken within {lean}`W`; the derivative of {lean}`u` applied to
+$`(1, v)` is $`\partial_t u + v \cdot \nabla u`, and the norm of its restriction to {lean}`E` is
+$`|\nabla u|`. -/
 structure IsAcousticalFunction (κ : ℝ × E → ℝ × E) (W : Set (ℝ × E)) (u : ℝ × E → ℝ) :
     Prop where
-  /-- The function is continuously differentiable on `W`. -/
+  /-- The function is continuously differentiable on {lean}`W`. -/
   contDiffOn : ContDiffOn ℝ 1 u W
-  /-- The spatial differential `∇u` vanishes nowhere on `W`. -/
+  /-- The spatial differential $`\nabla u` vanishes nowhere on {lean}`W`. -/
   fderivWithin_comp_inr_ne_zero :
     ∀ p ∈ W, (fderivWithin ℝ u W p).comp (ContinuousLinearMap.inr ℝ ℝ E) ≠ 0
-  /-- The eikonal equation with the future sign, `∂ₜ u + v · ∇u = c |∇u|`. -/
+  /-- The eikonal equation with the future sign, $`\partial_t u + v \cdot \nabla u = c |\nabla u|`.
+-/
   fderivWithin_apply_eq : ∀ p ∈ W, fderivWithin ℝ u W p (1, (κ p).2) =
     (κ p).1 * ‖(fderivWithin ℝ u W p).comp (ContinuousLinearMap.inr ℝ ℝ E)‖
 
 variable {κ : ℝ × E → ℝ × E} {W : Set (ℝ × E)} {u : ℝ × E → ℝ}
 
-/-- The spatial gradient `(toDual ℝ E).symm (du ∘ ι)` of an acoustical function is nonzero. -/
+/-- The spatial gradient $`(\operatorname{toDual}_{\mathbb{R}, E})^{-1}(du \circ \iota)` of an
+acoustical function is nonzero. -/
 private theorem IsAcousticalFunction.toDual_symm_ne_zero [CompleteSpace E]
     (hu : IsAcousticalFunction κ W u) {p : ℝ × E} (hp : p ∈ W) :
     (toDual ℝ E).symm ((fderivWithin ℝ u W p).comp (ContinuousLinearMap.inr ℝ ℝ E)) ≠ 0 := by
   rw [← norm_ne_zero_iff, LinearIsometryEquiv.norm_map, norm_ne_zero_iff]
   exact hu.fderivWithin_comp_inr_ne_zero p hp
 
-/-- The generator `L = B − c T̂ = (1, v − c |∇u|⁻¹ ∇u)` of the level sets of an acoustical function
-is tangent to them: `L u = 0`. Here `∇u` is the gradient of the spatial differential `du ∘ ι`
-of `u`, written as `(toDual ℝ E).symm (du ∘ ι)`. At an interior point where `u` is
-differentiable, `fderivWithin_of_mem_nhds` and `TauCeti.gradient_slice_right` identify it with the
-gradient of `x ↦ u (t, x)` used in `IsAcousticalFunction.transport_kappa`. -/
+/-- The generator $`L = B - c \hat{T} = (1, v - c |\nabla u|^{-1} \nabla u)` of the level sets of an
+acoustical function is tangent to them: $`L u = 0`. Here $`\nabla u` is the gradient of the spatial
+differential $`du \circ \iota` of {lean}`u`, written as
+$`(\operatorname{toDual}_{\mathbb{R}, E})^{-1}(du \circ \iota)`. At an interior point where
+{lean}`u` is differentiable, {name}`fderivWithin_of_mem_nhds` and
+{name}`TauCeti.gradient_slice_right` identify it with the gradient of $`x \mapsto u (t, x)` used in
+{forward}`IsAcousticalFunction.transport_kappa`. -/
 theorem IsAcousticalFunction.fderivWithin_apply_generator_eq_zero [CompleteSpace E]
     (hu : IsAcousticalFunction κ W u) {p : ℝ × E} (hp : p ∈ W) :
     let du := fderivWithin ℝ u W p
@@ -131,9 +145,9 @@ section Transport
 
 variable [CompleteSpace E]
 
-/-- Differentiating the eikonal equation `du(1, v) = c |∇u|` at an interior point `p` in the
-direction `X`, where `N` is the derivative of `|∇u|` at `p`:
-`d²u(X)(1, v) + du(0, dv(X)) = dc(X) |∇u| + c N(X)`. -/
+/-- Differentiating the eikonal equation $`du(1, v) = c |\nabla u|` at an interior point {lean}`p`
+in the direction {lean}`X`, where {lean}`N` is the derivative of $`|\nabla u|` at {lean}`p`:
+$`d^2u(X)(1, v) + du(0, dv(X)) = dc(X) |\nabla u| + c N(X)`. -/
 private theorem fderiv_eikonal {c : ℝ × E → ℝ} {v : ℝ × E → E}
     (hu : IsAcousticalFunction (fun q ↦ (c q, v q)) W u) {p : ℝ × E} (hW : W ∈ 𝓝 p)
     (hc : DifferentiableAt ℝ c p) (hv : DifferentiableAt ℝ v p) (hu₂ : ContDiffAt ℝ 2 u p)
@@ -155,9 +169,11 @@ private theorem fderiv_eikonal {c : ℝ × E → ℝ} {v : ℝ × E → E}
     zero_apply, ContinuousLinearMap.flip_apply, smul_apply, smul_eq_mul] at key
   linear_combination key
 
-/-- **The propagation equation for `κ`.** Let `u` be an acoustical function on `W` for the field
-`(c, v)`, `C²` at a point `p` of the interior of `W` where `c` and `v` are differentiable. With
-`∇u` the spatial gradient, `κ = 1/|∇u|`, `T̂ = κ ∇u`, `T = κ T̂` and `L = ∂ₜ + v − c T̂`, at `p`
+/-- *The propagation equation for $`\kappa`.* Let {lean}`u` be an acoustical function on {lean}`W`
+for the field $`(c, v)`, $`C^2` at a point {lean}`p` of the interior of {lean}`W` where {lean}`c`
+and {lean}`v` are differentiable. With $`\nabla u` the spatial gradient, $`\kappa = 1/|\nabla u|`,
+$`\hat{T} = \kappa \nabla u`, $`T = \kappa \hat{T}` and $`L = \partial_t + v - c \hat{T}`, at
+{lean}`p`
 
     L κ = T̂ʲ T(vʲ) − T(c). -/
 theorem IsAcousticalFunction.transport_kappa {c : ℝ × E → ℝ} {v : ℝ × E → E}
@@ -205,15 +221,16 @@ theorem IsAcousticalFunction.transport_kappa {c : ℝ × E → ℝ} {v : ℝ × 
 
 end Transport
 
-/-- **The propagation equation for `κ` in a polytropic gas.** Let `U = (ρ, v, s)` be a classical
-solution on `W` for the polytropic law `P = k ρ ^ γ`, `γ ≠ 1`, with sound speed `c`, and `u` an
-acoustical function on `W` of its acoustical field `(c, v)`, `C²` at an interior point `p` of `W`.
-With `κ`, `T̂`, `T` and `L` as in `IsAcousticalFunction.transport_kappa`, at `p`
+/-- *The propagation equation for $`\kappa` in a polytropic gas.* Let $`U = (\rho, v, s)` be a
+classical solution on {lean}`W` for the polytropic law $`P = k \rho^{\gamma}`, $`\gamma \ne 1`, with
+sound speed $`c`, and {lean}`u` an acoustical function on {lean}`W` of its acoustical field
+$`(c, v)`, $`C^2` at an interior point {lean}`p` of {lean}`W`. With $`\kappa`, $`\hat{T}`, $`T` and
+$`L` as in {name}`IsAcousticalFunction.transport_kappa`, at {lean}`p`
 
     L κ = m′ + e′ κ,   m′ = −((γ + 1) / (γ − 1)) T(c),   e′ = −c⁻¹ T̂ʲ L(vʲ).
 
-This is the general propagation equation rewritten with the momentum equation `Bv = −∇h`, where
-`h = c² / (γ − 1)` is the enthalpy. -/
+This is the general propagation equation rewritten with the momentum equation $`Bv = -\nabla h`,
+where $`h = c^2 / (\gamma - 1)` is the enthalpy. -/
 theorem IsAcousticalFunction.transport_kappa_polytropic {n : ℕ} {k γ : ℝ} (hk : 0 < k)
     (hγ : 0 < γ) (hγ1 : γ ≠ 1)
     {U : ℝ × EuclideanSpace ℝ (Fin n) → ℝ × EuclideanSpace ℝ (Fin n) × ℝ}
@@ -267,10 +284,10 @@ theorem IsAcousticalFunction.transport_kappa_polytropic {n : ℕ} {k γ : ℝ} (
 
 section Slab
 
-/-- **Acoustical functions are nondecreasing along future causal curves.** Let `u` be an
-acoustical function on `W` of the field `(c, v)`, and `t ↦ (t, x t)` a curve in `W` over a convex
-set `D ⊆ ℝ` whose velocity lies in the sound cone, `‖x′ − v‖ ≤ c`. Then `t ↦ u (t, x t)` is
-monotone on `D`. -/
+/-- *Acoustical functions are nondecreasing along future causal curves.* Let {lean}`u` be an
+acoustical function on {lean}`W` of the field $`(c, v)`, and $`t \mapsto (t, x t)` a curve in
+{lean}`W` over a convex set $`D \subseteq \mathbb{R}` whose velocity lies in the sound cone,
+$`\|x' - v\| \le c`. Then {lean}`fun t ↦ u (t, x t)` is monotone on {lean}`D`. -/
 theorem IsAcousticalFunction.monotoneOn_of_norm_sub_le {c : ℝ × E → ℝ} {v : ℝ × E → E}
     (hu : IsAcousticalFunction (fun q ↦ (c q, v q)) W u) {D : Set ℝ} (hD : Convex ℝ D)
     {x x' : ℝ → E} (hxW : ∀ t ∈ D, (t, x t) ∈ W) (hx : ∀ t ∈ D, HasDerivWithinAt x (x' t) D t)
@@ -297,11 +314,12 @@ theorem IsAcousticalFunction.monotoneOn_of_norm_sub_le {c : ℝ × E → ℝ} {v
 
 variable [FiniteDimensional ℝ E]
 
-/-- **Null curves of constant `u` on a slab reach the initial slice.** Let `u` be a `C²`
-acoustical function on the slab `[t₀, t₁) × E` of a `C¹` field `(c, v)` with `c ≥ 0`, such that
-`c` and `‖v‖` are bounded on `[t₀, t₂] × E` for every `t₂ < t₁`. Through every point `p` of the
-slab runs a curve `t ↦ (t, x t)`, `t₀ ≤ t ≤ p.1`, ending at `p`, which is null for the acoustical
-metric (`‖x′ − v‖ = c`) and along which `u` is constant. -/
+/-- *Null curves of constant {lean}`u` on a slab reach the initial slice.* Let {lean}`u` be a $`C^2`
+acoustical function on the slab $`[t_0, t_1) \times E` of a $`C^1` field $`(c, v)` with $`c \ge 0`,
+such that {lean}`c` and $`\|v\|` are bounded on $`[t_0, t_2] \times E` for every $`t_2 < t_1`.
+Through every point {lean}`p` of the slab runs a curve $`t \mapsto (t, x t)`, $`t_0 \le t \le p_1`,
+ending at {lean}`p`, which is null for the acoustical metric ($`\|x' - v\| = c`) and along which
+{lean}`u` is constant. -/
 theorem IsAcousticalFunction.exists_null_curve_of_mem_slab {c : ℝ × E → ℝ} {v : ℝ × E → E}
     {t₀ t₁ : ℝ} (hu : IsAcousticalFunction (fun q ↦ (c q, v q)) (Ico t₀ t₁ ×ˢ univ) u)
     (hu₂ : ContDiffOn ℝ 2 u (Ico t₀ t₁ ×ˢ univ)) (hc : ContDiffOn ℝ 1 c (Ico t₀ t₁ ×ˢ univ))
@@ -360,10 +378,11 @@ theorem IsAcousticalFunction.exists_null_curve_of_mem_slab {c : ℝ × E → ℝ
   have h := (hconst t ht).trans (hconst p.1 ⟨hp₀, le_rfl⟩).symm
   simpa only [Function.comp_apply, hx₀] using h
 
-/-- **Comparison of acoustical functions on a slab.** Let `(c, v)` be a `C¹` field with `c ≥ 0`
-on the slab `[t₀, t₁) × E`, with `c` and `‖v‖` bounded on `[t₀, t₂] × E` for every `t₂ < t₁`. If
-`u` is a `C²` acoustical function and `u′` an acoustical function of this field on the slab, and
-`u ≤ u′` on the initial slice `{t₀} × E`, then `u ≤ u′` on the slab. -/
+/-- *Comparison of acoustical functions on a slab.* Let $`(c, v)` be a $`C^1` field with $`c \ge 0`
+on the slab $`[t_0, t_1) \times E`, with {lean}`c` and $`\|v\|` bounded on $`[t_0, t_2] \times E`
+for every $`t_2 < t_1`. If {lean}`u` is a $`C^2` acoustical function and $`u'` an acoustical
+function of this field on the slab, and $`u \le u'` on the initial slice $`\{t_0\} \times E`, then
+$`u \le u'` on the slab. -/
 theorem IsAcousticalFunction.le_of_mem_slab {c : ℝ × E → ℝ} {v : ℝ × E → E} {t₀ t₁ : ℝ}
     {u' : ℝ × E → ℝ} (hu : IsAcousticalFunction (fun q ↦ (c q, v q)) (Ico t₀ t₁ ×ˢ univ) u)
     (hu₂ : ContDiffOn ℝ 2 u (Ico t₀ t₁ ×ˢ univ))
@@ -385,10 +404,10 @@ theorem IsAcousticalFunction.le_of_mem_slab {c : ℝ × E → ℝ} {v : ℝ × E
     _ ≤ u' (p.1, x p.1) := hmono hstart hend hp.1.1
     _ = u' p := by rw [hx₀]
 
-/-- **Uniqueness of acoustical functions on a slab.** Let `(c, v)` be a `C¹` field with `c ≥ 0`
-on the slab `[t₀, t₁) × E`, with `c` and `‖v‖` bounded on `[t₀, t₂] × E` for every `t₂ < t₁`. Two
-`C²` acoustical functions of this field on the slab with the same values on the initial slice
-`{t₀} × E` agree on the slab. -/
+/-- *Uniqueness of acoustical functions on a slab.* Let $`(c, v)` be a $`C^1` field with $`c \ge 0`
+on the slab $`[t_0, t_1) \times E`, with {lean}`c` and $`\|v\|` bounded on $`[t_0, t_2] \times E`
+for every $`t_2 < t_1`. Two $`C^2` acoustical functions of this field on the slab with the same
+values on the initial slice $`\{t_0\} \times E` agree on the slab. -/
 theorem IsAcousticalFunction.eqOn_slab {c : ℝ × E → ℝ} {v : ℝ × E → E} {t₀ t₁ : ℝ}
     {u' : ℝ × E → ℝ} (hu : IsAcousticalFunction (fun q ↦ (c q, v q)) (Ico t₀ t₁ ×ˢ univ) u)
     (hu₂ : ContDiffOn ℝ 2 u (Ico t₀ t₁ ×ˢ univ))
@@ -403,10 +422,11 @@ theorem IsAcousticalFunction.eqOn_slab {c : ℝ × E → ℝ} {v : ℝ × E → 
 
 end Slab
 
-/-- **Plane sound fronts.** For the constant field `(c₀, v₀)` and a unit vector `e`, the function
-`u(t, x) = (⟪v₀, e⟫ + c₀) (t − t₀) − ⟪e, x⟫` is an acoustical function on every set of unique
-differentiability. Its level sets are the hyperplanes `⟪e, x⟫ = (⟪v₀, e⟫ + c₀) (t − t₀) + const`,
-moving in the direction `e` with speed `⟪v₀, e⟫ + c₀`. -/
+/-- *Plane sound fronts.* For the constant field $`(c_0, v_0)` and a unit vector {lean}`e`, the
+function $`u(t, x) = (\langle v_0, e \rangle + c_0) (t - t_0) - \langle e, x \rangle` is an
+acoustical function on every set of unique differentiability. Its level sets are the hyperplanes
+$`\langle e, x \rangle = (\langle v_0, e \rangle + c_0) (t - t_0) + \mathrm{const}`, moving in the
+direction {lean}`e` with speed {lean}`⟪v₀, e⟫ + c₀`. -/
 theorem isAcousticalFunction_const (hW : UniqueDiffOn ℝ W) (c₀ : ℝ) (v₀ : E) {e : E}
     (he : ‖e‖ = 1) (t₀ : ℝ) :
     IsAcousticalFunction (fun _ ↦ (c₀, v₀)) W

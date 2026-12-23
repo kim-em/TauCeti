@@ -9,22 +9,28 @@ public import TauCeti.Analysis.PDE.EnergyForm.LowerOrder
 import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Analysis.PDE.EnergyForm.Garding
 import Mathlib.Algebra.Order.Chebyshev
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Energy estimates for weakly coupled elliptic systems
 
-For a finite family of `H¹(Ω)` functions coupled through bounded first- and zeroth-order
-coefficients, `TauCeti.PDE.exists_forcing_energyFormH1_principal_eq_of_system` puts the coupling
-of each component in `L²(Ω)` and reduces its weak equation to a scalar principal-part equation.
-`TauCeti.PDE.sum_norm_lowerOrderL_mul_le` bounds the coupling uniformly over the components.
+For a finite family of $`H^1(\Omega)` functions coupled through bounded first- and zeroth-order
+coefficients, {forward}`TauCeti.PDE.exists_forcing_energyFormH1_principal_eq_of_system` puts the
+coupling of each component in $`L^2(\Omega)` and reduces its weak equation to a scalar
+principal-part equation. {forward}`TauCeti.PDE.sum_norm_lowerOrderL_mul_le` bounds the coupling
+uniformly over the components.
 
-`TauCeti.PDE.UniformlyEllipticOn.exists_sum_norm_le_of_system` gives the Dirichlet energy estimate
-`∑_β ‖u_β‖_{H¹(Ω)} ≤ C (∑_β ‖u_β‖_{L²(Ω)} + ∑_β ‖f_β‖_{L²(Ω)})` on any open domain. These results
-supply the forcing and first-order estimates used in boundary regularity for systems.
+{forward}`TauCeti.PDE.UniformlyEllipticOn.exists_sum_norm_le_of_system` gives the Dirichlet energy
+estimate
+$`\sum_{\beta} \|u_{\beta}\|_{H^1(\Omega)} \le C (\sum_{\beta} \|u_{\beta}\|_{L^2(\Omega)} + \sum_{\beta} \|f_{\beta}\|_{L^2(\Omega)})`
+on any open domain. These results supply the forcing and first-order estimates used in boundary
+regularity for systems.
 
 ## References
 
-L. C. Evans, *Partial Differential Equations*, Section 6.2.
+L. C. Evans, _Partial Differential Equations_, Section 6.2.
 -/
 
 public section
@@ -42,11 +48,15 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.Is
   {b : κ → κ → EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : κ → κ → EuclideanSpace ℝ ι → ℝ}
   {f : κ → Lp ℝ 2 (mu.restrict Omega)} {u : κ → W1p mu Omega 2}
 
-/-- **The forcing of one component of a weakly coupled system.** If `u_β ∈ H¹(Ω)` solve the
-system `-∂ᵢ(aⁱʲ ∂ⱼu_β) = f_β + ∑_α (⟪b_{αβ}, ∇u_α⟫ + c_{αβ} u_α)` weakly, with `f_β ∈ L²(Ω)` and
-essentially bounded `b_{αβ}, c_{αβ}`, then `u_β` solves the scalar equation `-∂ᵢ(aⁱʲ ∂ⱼu_β) = g`
-for some `g ∈ L²(Ω)` with `‖g‖ ≤ ‖f_β‖ + ∑_α ‖Λ_{αβ}‖ ‖u_α‖_{H¹(Ω)}`, where
-`Λ_{αβ} : H¹(Ω) → L²(Ω)` is the lower-order operator `w ↦ ⟪b_{αβ}, ∇w⟫ + c_{αβ} w`. -/
+/-- *The forcing of one component of a weakly coupled system.* If $`u_{\beta} \in H^1(\Omega)` solve
+the system
+$`-\partial_i(a^{ij} \partial_j u_{\beta}) = f_{\beta} + \sum_{\alpha} (\langle b_{\alpha\beta}, \nabla u_{\alpha}\rangle + c_{\alpha\beta} u_{\alpha})`
+weakly, with $`f_{\beta} \in L^2(\Omega)` and essentially bounded
+$`b_{\alpha\beta}, c_{\alpha\beta}`, then $`u_{\beta}` solves the scalar equation
+$`-\partial_i(a^{ij} \partial_j u_{\beta}) = g` for some $`g \in L^2(\Omega)` with
+$`\|g\| \le \|f_{\beta}\| + \sum_{\alpha} \|\Lambda_{\alpha\beta}\| \|u_{\alpha}\|_{H^1(\Omega)}`,
+where $`\Lambda_{\alpha\beta} : H^1(\Omega) \to L^2(\Omega)` is the lower-order operator
+$`w \mapsto \langle b_{\alpha\beta}, \nabla w\rangle + c_{\alpha\beta} w`. -/
 theorem exists_forcing_energyFormH1_principal_eq_of_system
     (hb : ∀ α β, MemLp (b α β) ⊤ (mu.restrict Omega))
     (hc : ∀ α β, MemLp (c α β) ⊤ (mu.restrict Omega))
@@ -70,7 +80,7 @@ theorem exists_forcing_energyFormH1_principal_eq_of_system
     exact Finset.sum_le_sum fun α _ ↦ (lowerOrderL (hb α β) (hc α β)).le_opNorm (u α)
 
 /-- The coupling of a weakly coupled system is bounded by a constant, depending only on the
-coefficients, times the sum of the `H¹` norms of the components. -/
+coefficients, times the sum of the $`H^1` norms of the components. -/
 theorem sum_norm_lowerOrderL_mul_le (hb : ∀ α β, MemLp (b α β) ⊤ (mu.restrict Omega))
     (hc : ∀ α β, MemLp (c α β) ⊤ (mu.restrict Omega)) (u : κ → W1p mu Omega 2) (β : κ) :
     ∑ α, ‖lowerOrderL (hb α β) (hc α β)‖ * ‖u α‖ ≤
@@ -83,14 +93,17 @@ theorem sum_norm_lowerOrderL_mul_le (hb : ∀ α β, MemLp (b α β) ⊤ (mu.res
         Finset.sum_nonneg fun β' _ ↦ norm_nonneg (lowerOrderL (hb α' β') (hc α' β')))
     (Finset.mem_univ α))
 
-/-- **The energy estimate for weakly coupled systems.** Let `a` be uniformly elliptic on `Ω` and
-let `b_{αβ}, c_{αβ} ∈ L∞(Ω)`. There is a constant `C`, depending only on these data, such that
-every weak solution `u_β ∈ H¹₀(Ω)` of the Dirichlet problem
+/-- *The energy estimate for weakly coupled systems.* Let {lean}`a` be uniformly elliptic on
+$`\Omega` and let $`b_{\alpha\beta}, c_{\alpha\beta} \in L^\infty(\Omega)`. There is a constant
+$`C`, depending only on these data, such that every weak solution $`u_{\beta} \in H^1_0(\Omega)` of
+the Dirichlet problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu_β) = f_β + ∑_α (⟪b_{αβ}, ∇u_α⟫ + c_{αβ} u_α)` in `Ω`, `u_β = 0` on `∂Ω`,
+$`-\partial_i(a^{ij} \partial_j u_{\beta}) = f_{\beta} + \sum_{\alpha} (\langle b_{\alpha\beta}, \nabla u_{\alpha}\rangle + c_{\alpha\beta} u_{\alpha})`
+in $`\Omega`, $`u_{\beta} = 0` on $`\partial\Omega`,
 
-with `f_β ∈ L²(Ω)`, satisfies `∑_β ‖u_β‖_{H¹(Ω)} ≤ C (∑_β ‖u_β‖_{L²(Ω)} + ∑_β ‖f_β‖_{L²(Ω)})`.
-No boundedness or regularity of `Ω` is assumed. -/
+with $`f_{\beta} \in L^2(\Omega)`, satisfies
+$`\sum_{\beta} \|u_{\beta}\|_{H^1(\Omega)} \le C (\sum_{\beta} \|u_{\beta}\|_{L^2(\Omega)} + \sum_{\beta} \|f_{\beta}\|_{L^2(\Omega)})`.
+No boundedness or regularity of $`\Omega` is assumed. -/
 theorem UniformlyEllipticOn.exists_sum_norm_le_of_system [DecidableEq ι]
     (ha : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ham : AEStronglyMeasurable a (mu.restrict Omega))

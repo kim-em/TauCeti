@@ -9,40 +9,48 @@ public import TauCeti.Analysis.Matrix.Contraction
 public import TauCeti.Analysis.PDE.Ellipticity.Basic
 import Mathlib.Algebra.Order.Chebyshev
 import TauCeti.Analysis.InnerProductSpace.Orthonormal.TangentialPart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recovering an endomorphism from its tangential values and one contraction
 
-Let `w` be a unit vector of `ℝᵐ`, write `τⱼ = eⱼ - ⟪eⱼ, w⟫ w` for the parts of the coordinate
-vectors orthogonal to `w`, and let `A` be a matrix with `λ ≤ ⟪A w, w⟫`, `λ > 0`. An endomorphism
-`S` which is symmetric between `w` and each `τⱼ` is controlled by its values `S τⱼ` up to its
-component `⟪S w, w⟫` (`ContinuousLinearMap.norm_sub_smul_smulRight_le`), and that component is
-recovered from the contraction `∑ᵢⱼ Aᵢⱼ ⟪S eᵢ, eⱼ⟫` with `A`:
+Let $`w` be a unit vector of $`\mathbb{R}^m`, write $`\tau_j = e_j - \langle e_j, w \rangle w` for
+the parts of the coordinate vectors orthogonal to $`w`, and let $`A` be a matrix with
+$`\lambda \le \langle A w, w \rangle`, $`\lambda > 0`. An endomorphism $`S` which is symmetric
+between $`w` and each $`\tau_j` is controlled by its values $`S \tau_j` up to its component
+$`\langle S w, w \rangle` ({name}`ContinuousLinearMap.norm_sub_smul_smulRight_le`), and that
+component is recovered from the contraction $`\sum_{ij} A_{ij} \langle S e_i, e_j \rangle` with
+$`A`:
 
-* `TauCeti.PDE.UniformlyEllipticOn.le_matrixBilinearForm_of_norm_eq_one`: a uniformly elliptic
-  coefficient field satisfies `λ ≤ ⟪a(x) w, w⟫` on unit vectors `w`, so `A = a(x)` qualifies;
-* `TauCeti.PDE.UniformlyEllipticOn.norm_matrixBilinearForm_sub_le_two_mul`: a matrix whose form
-  has norm at most `Λ` is within `2Λ` of the coefficient field;
-* `Matrix.abs_contraction_le_mul_norm_matrixBilinearForm_mul_norm` and
-  `Matrix.abs_contraction_sub_contraction_le_mul_norm_matrixBilinearForm_sub_mul_norm`: the
-  contraction `∑ᵢⱼ Mᵢⱼ ⟪H eᵢ, eⱼ⟫` is bounded by `m ‖M‖ ‖H‖`, and freezing `M` at `A` changes it
-  by at most `m ‖M - A‖ ‖H‖`;
-* `TauCeti.PDE.norm_le_sum_norm_apply_add_abs_contraction`:
-  `‖S‖ ≤ (2 + 2 m ‖A‖ / λ) ∑ⱼ ‖S τⱼ‖ + |∑ᵢⱼ Aᵢⱼ ⟪S eᵢ, eⱼ⟫| / λ`;
-* `TauCeti.PDE.norm_sq_le_sum_norm_apply_sq_add_contraction_sq`: its squared form, for
-  `‖A‖ ≤ Λ`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.le_matrixBilinearForm_of_norm_eq_one`: a uniformly
+  elliptic coefficient field satisfies $`\lambda \le \langle a(x) w, w \rangle` on unit vectors
+  $`w`, so $`A = a(x)` qualifies;
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.norm_matrixBilinearForm_sub_le_two_mul`: a matrix whose
+  form has norm at most $`\Lambda` is within $`2\Lambda` of the coefficient field;
+* {forward}`Matrix.abs_contraction_le_mul_norm_matrixBilinearForm_mul_norm` and
+  {forward}`Matrix.abs_contraction_sub_contraction_le_mul_norm_matrixBilinearForm_sub_mul_norm`: the
+  contraction $`\sum_{ij} M_{ij} \langle H e_i, e_j \rangle` is bounded by $`m \|M\| \|H\|`, and
+  freezing $`M` at $`A` changes it by at most $`m \|M - A\| \|H\|`;
+* {forward}`TauCeti.PDE.norm_le_sum_norm_apply_add_abs_contraction`:
+  $`\|S\| \le (2 + 2 m \|A\| / \lambda) \sum_j \|S \tau_j\| + |\sum_{ij} A_{ij} \langle S e_i, e_j \rangle| / \lambda`;
+* {forward}`TauCeti.PDE.norm_sq_le_sum_norm_apply_sq_add_contraction_sq`: its squared form, for
+  $`\|A\| \le \Lambda`.
 
-For `S` a Hessian at a flat boundary with unit normal `w`, the `S τⱼ` are the tangential columns and
-the contraction is the non-divergence-form operator with coefficients `A`, so the equation recovers
-the normal-normal second derivative.
+For $`S` a Hessian at a flat boundary with unit normal $`w`, the $`S \tau_j` are the tangential
+columns and the contraction is the non-divergence-form operator with coefficients $`A`, so the
+equation recovers the normal-normal second derivative.
 
-Two identities describe the contraction `∑ᵢⱼ Aᵢⱼ ⟪N eᵢ, eⱼ⟫` over any index type:
+Two identities describe the contraction $`\sum_{ij} A_{ij} \langle N e_i, e_j \rangle` over any
+index type:
 
-* `TauCeti.PDE.sum_coefficientSymmetricPart_mul_inner_apply_single`: for a self-adjoint `N`, such as
-  a weak Hessian, only the symmetric part `(A + Aᵀ) / 2` of `A` enters;
-* `TauCeti.PDE.sum_mul_inner_adjoint_comp_comp_apply_single`: contracting a conjugate `T† N T` with
-  `A` is contracting `N` with the matrix of the form `(ξ, η) ↦ ⟪T† ξ, A T† η⟫`, which is how the
-  operator `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ` transforms under a linear change of variables.
+* {forward}`TauCeti.PDE.sum_coefficientSymmetricPart_mul_inner_apply_single`: for a self-adjoint
+  $`N`, such as a weak Hessian, only the symmetric part $`(A + A^T) / 2` of $`A` enters;
+* {forward}`TauCeti.PDE.sum_mul_inner_adjoint_comp_comp_apply_single`: contracting a conjugate
+  $`T^\dagger N T` with $`A` is contracting $`N` with the matrix of the form
+  $`(\xi, \eta) \mapsto \langle T^\dagger \xi, A T^\dagger \eta \rangle`, which is how the operator
+  $`\sum_{ij} A_{ij} \partial_i \partial_j` transforms under a linear change of variables.
 -/
 
 public section
@@ -55,17 +63,18 @@ namespace PDE
 
 variable {m : ℕ}
 
-/-- **The lower ellipticity bound on a unit vector.** If `a` is uniformly elliptic on `Ω`, then
-`λ ≤ a(x)(w, w)` at every `x ∈ Ω` and every unit vector `w`: the hypothesis `λ ≤ ⟪A w, w⟫` of the
-estimates below for `A = a(x)`. -/
+/-- *The lower ellipticity bound on a unit vector.* If {lean}`a` is uniformly elliptic on {lean}`Ω`,
+then $`\lambda \le a(x)(w, w)` at every $`x \in \Omega` and every unit vector {lean}`w`: the
+hypothesis $`\lambda \le \langle A w, w \rangle` of the estimates below for $`A = a(x)`. -/
 theorem UniformlyEllipticOn.le_matrixBilinearForm_of_norm_eq_one {X : Type*} {Ω : Set X}
     {a : X → Matrix (Fin m) (Fin m) ℝ} {lam Lam : ℝ} (h : UniformlyEllipticOn Ω a lam Lam) {x : X}
     (hx : x ∈ Ω) {w : EuclideanSpace ℝ (Fin m)} (hw : ‖w‖ = 1) :
     lam ≤ matrixBilinearForm (a x) w w := by
   simpa only [hw, one_pow, mul_one, matrixBilinearForm_self] using h.lower_bound hx w
 
-/-- A matrix whose form has norm at most `Λ` is within `2Λ` of a uniformly elliptic one: the
-deviation `‖a - A‖` from a frozen matrix is at most `2Λ` wherever both forms are bounded by `Λ`. -/
+/-- A matrix whose form has norm at most $`\Lambda` is within $`2\Lambda` of a uniformly elliptic
+one: the deviation $`\|a - A\|` from a frozen matrix is at most $`2\Lambda` wherever both forms are
+bounded by $`\Lambda`. -/
 lemma UniformlyEllipticOn.norm_matrixBilinearForm_sub_le_two_mul {X n : Type*} [Fintype n]
     [DecidableEq n] {Ω : Set X} {a : X → Matrix n n ℝ} {lam Lam : ℝ}
     (h : UniformlyEllipticOn Ω a lam Lam) {x : X} (hx : x ∈ Ω) {M : Matrix n n ℝ}
@@ -74,9 +83,10 @@ lemma UniformlyEllipticOn.norm_matrixBilinearForm_sub_le_two_mul {X n : Type*} [
   (norm_sub_le (matrixBilinearForm M) (matrixBilinearForm (a x))).trans (by
     linarith [h.opNorm_matrixBilinearForm_le hx])
 
-/-- The contraction `∑ᵢⱼ Mᵢⱼ ⟪H eᵢ, eⱼ⟫` of an endomorphism `H` of `ℝᵐ` with a matrix `M` is at
-most `m ‖M‖ ‖H‖` in absolute value, where `‖M‖` is the operator norm of the bilinear form
-`(η, ξ) ↦ ηᵀ M ξ` and `‖H‖` that of `H`. -/
+/-- The contraction $`\sum_{ij} M_{ij} \langle H e_i, e_j \rangle` of an endomorphism {lean}`H` of
+$`\mathbb{R}^m` with a matrix {lean}`M` is at most $`m \|M\| \|H\|` in absolute value, where
+$`\|M\|` is the operator norm of the bilinear form $`(\eta, \xi) \mapsto \eta^T M \xi` and $`\|H\|`
+that of {lean}`H`. -/
 theorem _root_.Matrix.abs_contraction_le_mul_norm_matrixBilinearForm_mul_norm
     (M : Matrix (Fin m) (Fin m) ℝ)
     (H : EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin m)) :
@@ -97,9 +107,9 @@ theorem _root_.Matrix.abs_contraction_le_mul_norm_matrixBilinearForm_mul_norm
         simp only [Finset.sum_const, Finset.card_univ, Fintype.card_fin, nsmul_eq_mul]
         ring
 
-/-- **Freezing the coefficients of a contraction.** Replacing `M` by `A` changes the contraction
-`∑ᵢⱼ Mᵢⱼ ⟪H eᵢ, eⱼ⟫` by at most `m ‖M - A‖ ‖H‖`, where `‖M - A‖` is the operator norm of the
-difference of the bilinear forms. -/
+/-- *Freezing the coefficients of a contraction.* Replacing {lean}`M` by {lean}`A` changes the
+contraction $`\sum_{ij} M_{ij} \langle H e_i, e_j \rangle` by at most $`m \|M - A\| \|H\|`, where
+$`\|M - A\|` is the operator norm of the difference of the bilinear forms. -/
 theorem _root_.Matrix.abs_contraction_sub_contraction_le_mul_norm_matrixBilinearForm_sub_mul_norm
     (A M : Matrix (Fin m) (Fin m) ℝ)
     (H : EuclideanSpace ℝ (Fin m) →L[ℝ] EuclideanSpace ℝ (Fin m)) :
@@ -111,12 +121,13 @@ theorem _root_.Matrix.abs_contraction_sub_contraction_le_mul_norm_matrixBilinear
     norm_sub_rev (matrixBilinearForm M) (matrixBilinearForm A)
   rwa [Matrix.contraction_sub, sub_apply, matrixBilinearForm_sub, ← hn] at h
 
-/-- **An endomorphism is controlled by its tangential values and one contraction.** Let `w` be a
-unit vector of `ℝᵐ`, write `τⱼ = eⱼ - ⟪eⱼ, w⟫ w` for the parts of the coordinate vectors
-orthogonal to `w`, and let `A` be a matrix with `λ ≤ ⟪A w, w⟫`. If `S` is symmetric between `w` and
-each `τⱼ`, then `S` is bounded by its values `S τⱼ` and by its contraction `∑ᵢⱼ Aᵢⱼ ⟪S eᵢ, eⱼ⟫`
-with `A`: the component `⟪S w, w⟫`, which the `S τⱼ` do not see, is recovered from the
-contraction. -/
+/-- *An endomorphism is controlled by its tangential values and one contraction.* Let {lean}`w` be a
+unit vector of $`\mathbb{R}^m`, write $`\tau_j = e_j - \langle e_j, w \rangle w` for the parts of
+the coordinate vectors orthogonal to {lean}`w`, and let {lean}`A` be a matrix with
+$`\lambda \le \langle A w, w \rangle`. If {lean}`S` is symmetric between {lean}`w` and each
+$`\tau_j`, then {lean}`S` is bounded by its values $`S \tau_j` and by its contraction
+$`\sum_{ij} A_{ij} \langle S e_i, e_j \rangle` with {lean}`A`: the component
+$`\langle S w, w \rangle`, which the $`S \tau_j` do not see, is recovered from the contraction. -/
 theorem norm_le_sum_norm_apply_add_abs_contraction
     {A : Matrix (Fin m) (Fin m) ℝ} {lam : ℝ} (hlam : 0 < lam)
     {w : EuclideanSpace ℝ (Fin m)} (hw : ‖w‖ = 1) (hAw : lam ≤ matrixBilinearForm A w w)
@@ -170,8 +181,10 @@ theorem norm_le_sum_norm_apply_add_abs_contraction
         m * ‖matrixBilinearForm A‖ * (2 * Q)) / lam := hSle.trans (by gcongr)
     _ = _ := by field_simp; ring
 
-/-- The squared form of `TauCeti.PDE.norm_le_sum_norm_apply_add_abs_contraction`, with
-`‖A‖ ≤ Λ`: `‖S‖² ≤ 2 m (2 + 2 m Λ / λ)² ∑ⱼ ‖S τⱼ‖² + 2 / λ² (∑ᵢⱼ Aᵢⱼ ⟪S eᵢ, eⱼ⟫)²`. -/
+/-- The squared form of {name}`TauCeti.PDE.norm_le_sum_norm_apply_add_abs_contraction`, with
+$`\|A\| \le \Lambda`:
+$`\|S\|^2 \le 2 m (2 + 2 m \Lambda / \lambda)^2 \sum_j \|S \tau_j\|^2 + 2 / \lambda^2 (\sum_{ij} A_{ij} \langle S e_i, e_j \rangle)^2`.
+-/
 theorem norm_sq_le_sum_norm_apply_sq_add_contraction_sq
     {A : Matrix (Fin m) (Fin m) ℝ} {lam Lam : ℝ} (hlam : 0 < lam)
     (hΛ : ‖matrixBilinearForm A‖ ≤ Lam)
@@ -199,14 +212,16 @@ theorem norm_sq_le_sum_norm_apply_sq_add_contraction_sq
           2 / lam ^ 2 * Matrix.contraction A S ^ 2 := by gcongr
     _ = _ := by ring
 
-/-! ### Contractions over a general index type -/
+/-! ## Contractions over a general index type -/
 
 section General
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Only the symmetric part of the matrix enters a contraction with a self-adjoint
-endomorphism.** For `N = N†`, `∑ᵢⱼ Sᵢⱼ ⟪N eᵢ, eⱼ⟫ = ∑ᵢⱼ Aᵢⱼ ⟪N eᵢ, eⱼ⟫` with `S = (A + Aᵀ) / 2`. -/
+/-- *Only the symmetric part of the matrix enters a contraction with a self-adjoint endomorphism.*
+For {lean}`N.adjoint = N`,
+$`\sum_{ij} S_{ij} \langle N e_i, e_j \rangle = \sum_{ij} A_{ij} \langle N e_i, e_j \rangle` with
+$`S = (A + A^T) / 2`. -/
 theorem sum_coefficientSymmetricPart_mul_inner_apply_single (A : Matrix ι ι ℝ)
     {N : EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι} (hN : N.adjoint = N) :
     ∑ i, ∑ j, coefficientSymmetricPart A i j *
@@ -222,11 +237,13 @@ theorem sum_coefficientSymmetricPart_mul_inner_apply_single (A : Matrix ι ι �
     div_mul_eq_mul_div, ← Finset.sum_div]
   rw [hswap, add_halves]
 
-/-- **A contraction under conjugation.** For endomorphisms `T` and `N` of `ℝⁿ`, contracting the
-conjugate `T† N T` with `A` is contracting `N` with the matrix of the form
-`(ξ, η) ↦ ⟪T† ξ, A T† η⟫`:
-`∑ᵢⱼ Aᵢⱼ ⟪T† N T eᵢ, eⱼ⟫ = ∑ₖₗ ⟪T† eₖ, A T† eₗ⟫ ⟪N eₖ, eₗ⟫`. This is how the non-divergence-form
-operator `∑ᵢⱼ Aᵢⱼ ∂ᵢ∂ⱼ` transforms under a linear change of variables. -/
+/-- *A contraction under conjugation.* For endomorphisms {lean}`T` and {lean}`N` of $`\mathbb{R}^n`,
+contracting the conjugate $`T^\dagger N T` with {lean}`A` is contracting {lean}`N` with the matrix
+of the form $`(\xi, \eta) \mapsto \langle T^\dagger \xi, A T^\dagger \eta \rangle`:
+$`\sum_{ij} A_{ij} \langle T^\dagger N T e_i, e_j \rangle = \sum_{kl} \langle T^\dagger e_k, A T^\dagger e_l \rangle \langle N e_k, e_l \rangle`.
+This is how the non-divergence-form operator $`\sum_{ij} A_{ij} \partial_i \partial_j` transforms
+under a linear change of variables.
+-/
 theorem sum_mul_inner_adjoint_comp_comp_apply_single (A : Matrix ι ι ℝ)
     (T N : EuclideanSpace ℝ ι →L[ℝ] EuclideanSpace ℝ ι) :
     ∑ i, ∑ j, A i j *

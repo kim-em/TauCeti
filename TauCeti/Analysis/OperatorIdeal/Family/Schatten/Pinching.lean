@@ -11,54 +11,60 @@ import TauCeti.Algebra.Ring.Idempotent.Basic
 import TauCeti.Analysis.InnerProductSpace.Operator.OrthogonalSum
 import TauCeti.Analysis.Normed.Module.RademacherSum.Signs
 import TauCeti.Analysis.OperatorIdeal.Family.Schatten.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pinching by orthogonal projections on Schatten classes
 
-Let `Pᵢ` be pairwise orthogonal projections on a Hilbert space `H` and `Qⱼ` pairwise orthogonal
-projections on a Hilbert space `K`. An operator `A : K → H` has blocks `Pᵢ A Qⱼ`. This file bounds
-the extended Schatten gauge `‖·‖_p` (`TauCeti.schattenGauge`), `1 ≤ p ≤ ∞`, of operators
-assembled from these blocks.
+Let $`P_i` be pairwise orthogonal projections on a Hilbert space $`H` and $`Q_j` pairwise orthogonal
+projections on a Hilbert space $`K`. An operator $`A : K \to H` has blocks $`P_i A Q_j`. This file
+bounds the extended Schatten gauge $`\|\cdot\|_p` ({name}`TauCeti.schattenGauge`),
+$`1 \le p \le \infty`, of operators assembled from these blocks.
 
-* **Phase contraction.** Multiplying the blocks of `∑ᵢ ∑ⱼ wᵢⱼ Pᵢ A Qⱼ` by `cᵢ dⱼ` with
-  `‖cᵢ‖ ≤ M` and `‖dⱼ‖ ≤ N` multiplies the gauge by at most `M N`
-  (`TauCeti.schattenGauge_sum_sum_mul_smul_comp_comp_le`): the new operator is
-  `(∑ᵢ cᵢ Pᵢ) (∑ᵢ ∑ⱼ wᵢⱼ Pᵢ A Qⱼ) (∑ⱼ dⱼ Qⱼ)`, and the outer factors have norms at most `M` and
-  `N` (`ContinuousLinearMap.norm_sum_smul_le_of_isStarProjection`). With unimodular phases the
-  outer factors are partial isometries.
-* **Pinching.** Keeping only the blocks whose labels agree is a contraction:
-  `‖∑_{a i = b j} Pᵢ A Qⱼ‖_p ≤ ‖A‖_p` for arbitrary labels `a : ι → γ` and `b : κ → γ`
-  (`TauCeti.schattenGauge_sum_sum_ite_eq_comp_comp_le`). The kept part is the average, over all
-  sign functions `σ` on the finitely many labels, of `(∑ᵢ σ(aᵢ) Pᵢ) A (∑ⱼ σ(bⱼ) Qⱼ)`, since the
-  signs average to `σ(v) σ(w) ↦ [v = w]`.
-* **Weighted pinching.** Weighting the kept blocks by `cᵢ` with `‖cᵢ‖ ≤ M` costs at most the
-  factor `M` (`TauCeti.schattenGauge_sum_sum_ite_eq_smul_comp_comp_le`). For a common index set
-  this reads `‖∑ᵢ cᵢ Pᵢ A Qᵢ‖_p ≤ M ‖A‖_p` (`TauCeti.schattenGauge_sum_smul_comp_comp_le`); with
-  `cᵢ = 1` it is the classical pinching inequality `‖∑ᵢ Pᵢ A Qᵢ‖_p ≤ ‖A‖_p`.
-* **Compression.** `‖(∑ᵢ Pᵢ) A (∑ⱼ Qⱼ)‖_p ≤ ‖A‖_p`
-  (`TauCeti.schattenGauge_sum_sum_comp_comp_le`).
-* **Deleting the matching blocks.** The complementary part `∑_{a i ≠ b j} Pᵢ A Qⱼ` is the
-  compression minus the pinching, so its gauge is at most `2 ‖A‖_p`
-  (`TauCeti.schattenGauge_sum_sum_ite_ne_comp_comp_le`).
-* **Infinite families.** For arbitrary (not necessarily finite or countable) families of
-  pairwise orthogonal projections and `‖A‖_p < ∞`, the weighted pinchings `∑_{i ∈ s} cᵢ Pᵢ A Qᵢ`
-  over finite sets `s` converge in `‖·‖_p`, to an operator of gauge at most `M ‖A‖_p`
-  (`TauCeti.exists_schattenGauge_le_and_tendsto_schattenGauge_sum_smul_comp_comp_sub`). The
-  partial sums of `∑ᵢ Pᵢ` converge strongly and `A` is compact, so the compressions
-  `(∑_{i ∈ u} Pᵢ) A` form a Cauchy net in `‖·‖_p`
-  (`TauCeti.tendsto_schattenGauge_sum_sub_sum_comp`); the finite weighted pinching bounds each
-  block of the series by such a compression.
+* *Phase contraction.* Multiplying the blocks of $`\sum_i \sum_j w_{ij} P_i A Q_j` by $`c_i d_j`
+  with $`\|c_i\| \le M` and $`\|d_j\| \le N` multiplies the gauge by at most $`M N`
+  ({forward}`TauCeti.schattenGauge_sum_sum_mul_smul_comp_comp_le`): the new operator is
+  $`(\sum_i c_i P_i) (\sum_i \sum_j w_{ij} P_i A Q_j) (\sum_j d_j Q_j)`, and the outer factors have
+  norms at most $`M` and $`N` ({name}`ContinuousLinearMap.norm_sum_smul_le_of_isStarProjection`).
+  With unimodular phases the outer factors are partial isometries.
+* *Pinching.* Keeping only the blocks whose labels agree is a contraction:
+  $`\|\sum_{a i = b j} P_i A Q_j\|_p \le \|A\|_p` for arbitrary labels $`a : \iota \to \gamma` and
+  $`b : \kappa \to \gamma` ({forward}`TauCeti.schattenGauge_sum_sum_ite_eq_comp_comp_le`). The kept
+  part is the average, over all sign functions $`\sigma` on the finitely many labels, of
+  $`(\sum_i \sigma(a_i) P_i) A (\sum_j \sigma(b_j) Q_j)`, since the signs average to
+  $`\sigma(v) \sigma(w) \mapsto [v = w]`.
+* *Weighted pinching.* Weighting the kept blocks by $`c_i` with $`\|c_i\| \le M` costs at most the
+  factor $`M` ({forward}`TauCeti.schattenGauge_sum_sum_ite_eq_smul_comp_comp_le`). For a common
+  index set this reads $`\|\sum_i c_i P_i A Q_i\|_p \le M \|A\|_p`
+  ({forward}`TauCeti.schattenGauge_sum_smul_comp_comp_le`); with $`c_i = 1` it is the classical
+  pinching inequality $`\|\sum_i P_i A Q_i\|_p \le \|A\|_p`.
+* *Compression.* $`\|(\sum_i P_i) A (\sum_j Q_j)\|_p \le \|A\|_p`
+  ({forward}`TauCeti.schattenGauge_sum_sum_comp_comp_le`).
+* *Deleting the matching blocks.* The complementary part $`\sum_{a i \ne b j} P_i A Q_j` is the
+  compression minus the pinching, so its gauge is at most $`2 \|A\|_p`
+  ({forward}`TauCeti.schattenGauge_sum_sum_ite_ne_comp_comp_le`).
+* *Infinite families.* For arbitrary (not necessarily finite or countable) families of pairwise
+  orthogonal projections and $`\|A\|_p < \infty`, the weighted pinchings
+  $`\sum_{i \in s} c_i P_i A Q_i` over finite sets $`s` converge in $`\|\cdot\|_p`, to an operator
+  of gauge at most $`M \|A\|_p`
+  ({forward}`TauCeti.exists_schattenGauge_le_and_tendsto_schattenGauge_sum_smul_comp_comp_sub`). The
+  partial sums of $`\sum_i P_i` converge strongly and $`A` is compact, so the compressions
+  $`(\sum_{i \in u} P_i) A` form a Cauchy net in $`\|\cdot\|_p`
+  ({forward}`TauCeti.tendsto_schattenGauge_sum_sub_sum_comp`); the finite weighted pinching bounds
+  each block of the series by such a compression.
 
-These estimates control the diagonal of a spectral Schur multiplier `A ↦ ∑ m(aᵢ - bⱼ) Pᵢ A Qⱼ`:
-transferring a Fourier multiplier uses the phase contraction, and deleting or reweighting the
-blocks with matching spectral values uses the pinching.
+These estimates control the diagonal of a spectral Schur multiplier
+$`A \mapsto \sum m(a_i - b_j) P_i A Q_j`: transferring a Fourier multiplier uses the phase
+contraction, and deleting or reweighting the blocks with matching spectral values uses the pinching.
 
 ## References
 
-* I. C. Gohberg, M. G. Krein, *Introduction to the Theory of Linear Nonselfadjoint Operators*,
+* I. C. Gohberg, M. G. Krein, _Introduction to the Theory of Linear Nonselfadjoint Operators_,
   Translations of Mathematical Monographs 18, AMS, 1969, Chapter III (pinching in symmetrically
   normed ideals).
-* B. Simon, *Trace Ideals and Their Applications*, second edition, AMS, 2005, Chapter 2.
+* B. Simon, _Trace Ideals and Their Applications_, second edition, AMS, 2005, Chapter 2.
 -/
 
 public section
@@ -82,8 +88,8 @@ variable (hP : ∀ i ∈ s, IsStarProjection (P i)) (hPo : (s : Set ι).Pairwise
   (hQ : ∀ j ∈ t, IsStarProjection (Q j)) (hQo : (t : Set κ).Pairwise ((· ⋆⟂ ·) on Q))
 include hP hPo hQ hQo
 
-/-- **Phase contraction.** Multiplying the blocks `wᵢⱼ Pᵢ A Qⱼ` by `cᵢ dⱼ`, with `‖cᵢ‖ ≤ M` and
-`‖dⱼ‖ ≤ N`, multiplies the extended Schatten gauge by at most `M N`. -/
+/-- *Phase contraction.* Multiplying the blocks $`w_{ij} P_i A Q_j` by $`c_i d_j`, with
+$`\|c_i\| \le M` and $`\|d_j\| \le N`, multiplies the extended Schatten gauge by at most $`M N`. -/
 theorem schattenGauge_sum_sum_mul_smul_comp_comp_le {c : ι → 𝕜} {d : κ → 𝕜} {M N : ℝ≥0}
     (hc : ∀ i ∈ s, ‖c i‖ ≤ M) (hd : ∀ j ∈ t, ‖d j‖ ≤ N) (w : ι → κ → 𝕜) (A : K →L[𝕜] H) :
     schattenGauge p (∑ i ∈ s, ∑ j ∈ t, (c i * d j * w i j) • P i ∘L A ∘L Q j) ≤
@@ -115,8 +121,9 @@ theorem schattenGauge_sum_sum_mul_smul_comp_comp_le {c : ι → 𝕜} {d : κ �
     _ ≤ M * _ * N := by gcongr
     _ = _ := by ring
 
-/-- Compressing `A` by combinations of the projections with coefficients of norm at most `M` and
-`N` multiplies its gauge by at most `M N`: `‖∑ᵢ ∑ⱼ cᵢ dⱼ Pᵢ A Qⱼ‖_p ≤ M N ‖A‖_p`. -/
+/-- Compressing {lean}`A` by combinations of the projections with coefficients of norm at most
+{lean}`M` and {lean}`N` multiplies its gauge by at most $`M N`:
+$`\|\sum_i \sum_j c_i d_j P_i A Q_j\|_p \le M N \|A\|_p`. -/
 private theorem schattenGauge_sum_sum_mul_smul_comp_comp_le_self {c : ι → 𝕜} {d : κ → 𝕜}
     {M N : ℝ≥0} (hc : ∀ i ∈ s, ‖c i‖ ≤ M) (hd : ∀ j ∈ t, ‖d j‖ ≤ N) (A : K →L[𝕜] H) :
     schattenGauge p (∑ i ∈ s, ∑ j ∈ t, (c i * d j) • P i ∘L A ∘L Q j) ≤
@@ -135,16 +142,17 @@ private theorem schattenGauge_sum_sum_mul_smul_comp_comp_le_self {c : ι → �
         eNorm_sum_smul_le_of_isStarProjection hQ hQo hd]
     _ = _ := by ring
 
-/-- **Compression is a contraction.** Compressing `A` by the sums of the projections does not
-increase its gauge: `‖∑ᵢ ∑ⱼ Pᵢ A Qⱼ‖_p = ‖(∑ᵢ Pᵢ) A (∑ⱼ Qⱼ)‖_p ≤ ‖A‖_p`. -/
+/-- *Compression is a contraction.* Compressing {lean}`A` by the sums of the projections does not
+increase its gauge:
+$`\|\sum_i \sum_j P_i A Q_j\|_p = \|(\sum_i P_i) A (\sum_j Q_j)\|_p \le \|A\|_p`. -/
 theorem schattenGauge_sum_sum_comp_comp_le (A : K →L[𝕜] H) :
     schattenGauge p (∑ i ∈ s, ∑ j ∈ t, P i ∘L A ∘L Q j) ≤ schattenGauge p A := by
   simpa using schattenGauge_sum_sum_mul_smul_comp_comp_le_self p hP hPo hQ hQo (c := 1) (d := 1)
     (M := 1) (N := 1) (fun _ _ ↦ by simp) (fun _ _ ↦ by simp) A
 
-/-- **Pinching.** For arbitrary labels `a : ι → γ` and `b : κ → γ`, keeping only the blocks
-`Pᵢ A Qⱼ` whose labels agree does not increase the extended Schatten gauge:
-`‖∑_{a i = b j} Pᵢ A Qⱼ‖_p ≤ ‖A‖_p`. -/
+/-- *Pinching.* For arbitrary labels $`a : \iota \to \gamma` and $`b : \kappa \to \gamma`, keeping
+only the blocks $`P_i A Q_j` whose labels agree does not increase the extended Schatten gauge:
+$`\|\sum_{a i = b j} P_i A Q_j\|_p \le \|A\|_p`. -/
 theorem schattenGauge_sum_sum_ite_eq_comp_comp_le {γ : Type*} [DecidableEq γ] (a : ι → γ)
     (b : κ → γ) (A : K →L[𝕜] H) :
     schattenGauge p (∑ i ∈ s, ∑ j ∈ t, if a i = b j then P i ∘L A ∘L Q j else 0) ≤
@@ -192,9 +200,10 @@ theorem schattenGauge_sum_sum_ite_eq_comp_comp_le {γ : Type*} [DecidableEq γ] 
           (fun i _ ↦ hsg σ (a i)) (fun j _ ↦ hsg σ (b j)) A
     _ = N * schattenGauge p A := by simp [hN]
 
-/-- **Weighted pinching.** For arbitrary labels `a : ι → γ` and `b : κ → γ` and weights with
-`‖cᵢ‖ ≤ M`, keeping only the blocks `Pᵢ A Qⱼ` whose labels agree, weighted by `cᵢ`, multiplies the
-extended Schatten gauge by at most `M`: `‖∑_{a i = b j} cᵢ Pᵢ A Qⱼ‖_p ≤ M ‖A‖_p`. -/
+/-- *Weighted pinching.* For arbitrary labels $`a : \iota \to \gamma` and $`b : \kappa \to \gamma`
+and weights with $`\|c_i\| \le M`, keeping only the blocks $`P_i A Q_j` whose labels agree, weighted
+by $`c_i`, multiplies the extended Schatten gauge by at most {lean}`M`:
+$`\|\sum_{a i = b j} c_i P_i A Q_j\|_p \le M \|A\|_p`. -/
 theorem schattenGauge_sum_sum_ite_eq_smul_comp_comp_le {γ : Type*} [DecidableEq γ] (a : ι → γ)
     (b : κ → γ) {c : ι → 𝕜} {M : ℝ≥0} (hc : ∀ i ∈ s, ‖c i‖ ≤ M) (A : K →L[𝕜] H) :
     schattenGauge p (∑ i ∈ s, ∑ j ∈ t, if a i = b j then c i • P i ∘L A ∘L Q j else 0) ≤
@@ -211,8 +220,8 @@ theorem schattenGauge_sum_sum_ite_eq_smul_comp_comp_le {γ : Type*} [DecidableEq
   rw [hw, hcw, ENNReal.coe_one, mul_one] at h
   exact h.trans (by gcongr; exact schattenGauge_sum_sum_ite_eq_comp_comp_le p hP hPo hQ hQo a b A)
 
-/-- **Deleting the matching blocks.** Removing from `A` the blocks `Pᵢ A Qⱼ` whose labels agree
-costs at most a factor two: `‖∑_{a i ≠ b j} Pᵢ A Qⱼ‖_p ≤ 2 ‖A‖_p`. -/
+/-- *Deleting the matching blocks.* Removing from {lean}`A` the blocks $`P_i A Q_j` whose labels
+agree costs at most a factor two: $`\|\sum_{a i \ne b j} P_i A Q_j\|_p \le 2 \|A\|_p`. -/
 theorem schattenGauge_sum_sum_ite_ne_comp_comp_le {γ : Type*} [DecidableEq γ] (a : ι → γ)
     (b : κ → γ) (A : K →L[𝕜] H) :
     schattenGauge p (∑ i ∈ s, ∑ j ∈ t, if a i ≠ b j then P i ∘L A ∘L Q j else 0) ≤
@@ -233,8 +242,8 @@ end Finite
 
 variable {P : ι → H →L[𝕜] H} {Q : ι → K →L[𝕜] K}
 
-/-- **Weighted diagonal pinching.** If the `Pᵢ` and the `Qᵢ`, `i ∈ s`, are pairwise orthogonal
-projections and `‖cᵢ‖ ≤ M`, then `‖∑_{i ∈ s} cᵢ Pᵢ A Qᵢ‖_p ≤ M ‖A‖_p`. -/
+/-- *Weighted diagonal pinching.* If the $`P_i` and the $`Q_i`, $`i \in s`, are pairwise orthogonal
+projections and $`\|c_i\| \le M`, then $`\|\sum_{i \in s} c_i P_i A Q_i\|_p \le M \|A\|_p`. -/
 theorem schattenGauge_sum_smul_comp_comp_le {s : Finset ι}
     (hP : ∀ i ∈ s, IsStarProjection (P i)) (hPo : (s : Set ι).Pairwise ((· ⋆⟂ ·) on P))
     (hQ : ∀ i ∈ s, IsStarProjection (Q i)) (hQo : (s : Set ι).Pairwise ((· ⋆⟂ ·) on Q))
@@ -247,8 +256,8 @@ theorem schattenGauge_sum_smul_comp_comp_le {s : Finset ι}
     Finset.sum_congr rfl fun i hi ↦ by simp [Finset.sum_ite_eq, hi]
   rwa [hdiag] at h
 
-/-- The weighted diagonal pinching over `s` only sees the compression of `A` by `∑_{i ∈ s} Pᵢ`:
-`‖∑_{i ∈ s} cᵢ Pᵢ A Qᵢ‖_p ≤ M ‖(∑_{i ∈ s} Pᵢ) A‖_p`. -/
+/-- The weighted diagonal pinching over {lean}`s` only sees the compression of {lean}`A` by
+$`\sum_{i \in s} P_i`: $`\|\sum_{i \in s} c_i P_i A Q_i\|_p \le M \|(\sum_{i \in s} P_i) A\|_p`. -/
 private theorem schattenGauge_sum_smul_comp_comp_le_sum_comp {s : Finset ι}
     (hP : ∀ i ∈ s, IsStarProjection (P i)) (hPo : (s : Set ι).Pairwise ((· ⋆⟂ ·) on P))
     (hQ : ∀ i ∈ s, IsStarProjection (Q i)) (hQo : (s : Set ι).Pairwise ((· ⋆⟂ ·) on Q))
@@ -267,10 +276,10 @@ private theorem schattenGauge_sum_smul_comp_comp_le_sum_comp {s : Finset ι}
   rw [hblock]
   exact schattenGauge_sum_smul_comp_comp_le p hP hPo hQ hQo hc _
 
-/-- **Compressions by partial sums of orthogonal projections are Cauchy in `S_p`.** If the `Pᵢ`
-are pairwise orthogonal projections, indexed by an arbitrary type, and `‖A‖_p < ∞`, then
-`‖(∑_{i ∈ u} Pᵢ - ∑_{i ∈ v} Pᵢ) A‖_p → 0` as the finite sets `u` and `v` increase: the partial
-sums of `∑ᵢ Pᵢ` converge strongly and have norm at most one. -/
+/-- *Compressions by partial sums of orthogonal projections are Cauchy in $`S_p`.* If the $`P_i` are
+pairwise orthogonal projections, indexed by an arbitrary type, and $`\|A\|_p < \infty`, then
+$`\|(\sum_{i \in u} P_i - \sum_{i \in v} P_i) A\|_p \to 0` as the finite sets $`u` and $`v`
+increase: the partial sums of $`\sum_i P_i` converge strongly and have norm at most one. -/
 theorem tendsto_schattenGauge_sum_sub_sum_comp (hP : ∀ i, IsStarProjection (P i))
     (hPo : Pairwise ((· ⋆⟂ ·) on P)) {A : K →L[𝕜] H} (hA : schattenGauge p A < ∞) :
     Tendsto (fun uv : Finset ι × Finset ι ↦
@@ -284,10 +293,10 @@ theorem tendsto_schattenGauge_sum_sub_sum_comp (hP : ∀ i, IsStarProjection (P 
     rw [HasSum, SummationFilter.unconditional_filter] at hsum
     simpa [sum_apply] using (hsum.comp tendsto_fst).sub (hsum.comp tendsto_snd)
 
-/-- **Weighted diagonal pinching for infinite families.** Let the `Pᵢ` and the `Qᵢ` be pairwise
-orthogonal projections indexed by an arbitrary type, let `‖cᵢ‖ ≤ M`, and let `‖A‖_p < ∞`. Then the
-finite partial sums of `∑ᵢ cᵢ Pᵢ A Qᵢ` converge in `‖·‖_p`, as the finite sets increase, to an
-operator `B` with `‖B‖_p ≤ M ‖A‖_p`. -/
+/-- *Weighted diagonal pinching for infinite families.* Let the $`P_i` and the $`Q_i` be pairwise
+orthogonal projections indexed by an arbitrary type, let $`\|c_i\| \le M`, and let
+$`\|A\|_p < \infty`. Then the finite partial sums of $`\sum_i c_i P_i A Q_i` converge in
+$`\|\cdot\|_p`, as the finite sets increase, to an operator $`B` with $`\|B\|_p \le M \|A\|_p`. -/
 theorem exists_schattenGauge_le_and_tendsto_schattenGauge_sum_smul_comp_comp_sub
     (hP : ∀ i, IsStarProjection (P i)) (hPo : Pairwise ((· ⋆⟂ ·) on P))
     (hQ : ∀ i, IsStarProjection (Q i)) (hQo : Pairwise ((· ⋆⟂ ·) on Q))

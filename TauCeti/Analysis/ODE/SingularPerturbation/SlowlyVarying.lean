@@ -11,51 +11,62 @@ public import Mathlib.Analysis.SpecialFunctions.Exp
 import TauCeti.Analysis.LaplaceTransform.GammaKernel
 import TauCeti.Analysis.ODE.VariationOfConstants
 import TauCeti.Analysis.SpecialFunctions.Integrals.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slowly varying fast systems
 
-Let `A t` be a family of bounded operators on a Banach space `F`, defined for `t ∈ [a, b]`, each
-of which is exponentially stable with the same constants, `‖exp (s A t)‖ ≤ C e^{-2 γ s}` for
-`s ≥ 0`, and which varies slowly in `t`: `‖A t - A t'‖ ≤ q |t - t'|`. For a small parameter
-`ε > 0`, solutions of the fast system
+Let $`A(t)` be a family of bounded operators on a Banach space $`F`, defined for $`t \in [a, b]`,
+each of which is exponentially stable with the same constants,
+$`\|\exp (s A t)\| \le C e^{-2 \gamma s}` for $`s \ge 0`, and which varies slowly in $`t`:
+$`\|A t - A t'\| \le q |t - t'|`. For a small parameter $`\varepsilon > 0`, solutions of the fast
+system
 
-`ε z' = A t z + r t`
+$`\varepsilon z' = A t z + r t`
 
-with a forcing `‖r t‖ ≤ ρ` decay on the fast time scale `t / ε`, at rate `γ / ε`, up to a term
-of the size of the forcing, as soon as `ε C q ≤ γ² / 2`:
+with a forcing $`\|r t\| \le \rho` decay on the fast time scale $`t / \varepsilon`, at rate
+$`\gamma / \varepsilon`, up to a term of the size of the forcing, as soon as
+$`\varepsilon C q \le \gamma^2 / 2`:
 
-* `TauCeti.norm_le_of_slowlyVarying`: for `a ≤ s ≤ t ≤ b`,
-  `‖z t‖ ≤ 2 C e^{-γ (t - s) / ε} ‖z s‖ + 2 C ρ / γ`.
+* {forward}`TauCeti.norm_le_of_slowlyVarying`: for $`a \le s \le t \le b`,
+  $`\|z t\| \le 2 C e^{-\gamma (t - s) / \varepsilon} \|z s\| + 2 C \rho / \gamma`.
 
 This is the linear estimate behind the theory of singularly perturbed systems
-`x' = f (x, y, ε)`, `ε y' = g (x, y, ε)`: along a slow trajectory `x t` the linearisation of the
-fast equation at the critical manifold is such a slowly varying system, with `A t` the fast
-Jacobian at `x t`. The pointwise exponential stability of each `A t` does not suffice by itself
-(the Markus–Yamabe family is stable at every time but has growing solutions); it is the
-smallness of `ε` relative to the variation `q` that makes the frozen-time decay persist.
+$`x' = f (x, y, \varepsilon)`, $`\varepsilon y' = g (x, y, \varepsilon)`: along a slow trajectory
+$`x(t)` the linearisation of the fast equation at the critical manifold is such a slowly varying
+system, with $`A(t)` the fast Jacobian at $`x(t)`. The pointwise exponential stability of each
+$`A(t)` does not suffice by itself (the Markus–Yamabe family is stable at every time but has growing
+solutions); it is the smallness of $`\varepsilon` relative to the variation $`q` that makes the
+frozen-time decay persist.
 
 ## Proof
 
-Freeze the coefficient at the final time `τ`. By variation of constants
-(`TauCeti.eq_exp_smul_apply_add_integral_of_hasDerivWithinAt`) for the constant operator
-`ε⁻¹ A τ`, with forcing `ε⁻¹ ((A σ - A τ) z σ + r σ)`,
+Freeze the coefficient at the final time $`\tau`. By variation of constants
+({name}`TauCeti.eq_exp_smul_apply_add_integral_of_hasDerivWithinAt`) for the constant operator
+$`\varepsilon^{-1} A \tau`, with forcing
+$`\varepsilon^{-1} ((A \sigma - A \tau) z \sigma + r \sigma)`,
 
-`z τ = exp (((τ - s) / ε) A τ) z s + ∫ₛ^τ exp (((τ - σ) / ε) A τ) ε⁻¹ ((A σ - A τ) z σ + r σ) dσ`.
+$`z(\tau) = \exp\left(\frac{\tau - s}{\varepsilon} A(\tau)\right) z(s) + \int_s^\tau \exp\left(\frac{\tau - \sigma}{\varepsilon} A(\tau)\right) \varepsilon^{-1} \left((A(\sigma) - A(\tau)) z(\sigma) + r(\sigma)\right) d\sigma`.
 
-If `‖z σ‖ ≤ M e^{-γ (σ - s) / ε} + 2 C ρ / γ` on `[s, τ]`, the kernel bounds
-`C e^{-2 γ (τ - σ) / ε} q (τ - σ)` and `C e^{-2 γ (τ - σ) / ε}`, together with
-`∫₀^∞ u e^{-γ u / ε} du = ε² / γ²` and `∫₀^∞ e^{-γ u / ε} du = ε / γ`, give
-`‖z τ‖ ≤ (C ‖z s‖ + M / 2) e^{-γ (τ - s) / ε} + 2 C ρ / γ`. Taking for `M` the maximum over
-`[s, t]` of `max (‖z σ‖ - 2 C ρ / γ) 0 · e^{γ (σ - s) / ε}` and applying this at a point where
-the maximum is attained gives `M ≤ C ‖z s‖ + M / 2`, that is `M ≤ 2 C ‖z s‖`.
+If $`\|z \sigma\| \le M e^{-\gamma (\sigma - s) / \varepsilon} + 2 C \rho / \gamma` on $`[s, \tau]`,
+the kernel bounds $`C e^{-2 \gamma (\tau - \sigma) / \varepsilon} q (\tau - \sigma)` and
+$`C e^{-2 \gamma (\tau - \sigma) / \varepsilon}`, together with
+$`\int_0^\infty u e^{-\gamma u / \varepsilon} du = \varepsilon^2 / \gamma^2` and
+$`\int_0^\infty e^{-\gamma u / \varepsilon} du = \varepsilon / \gamma`, give
+$`\|z \tau\| \le (C \|z s\| + M / 2) e^{-\gamma (\tau - s) / \varepsilon} + 2 C \rho / \gamma`.
+Taking for $`M` the maximum over $`[s, t]` of
+$`\max (\|z \sigma\| - 2 C \rho / \gamma) 0 \cdot e^{\gamma(\sigma - s) / \varepsilon}` and applying
+this at a point where the maximum is attained gives $`M \le C \|z s\| + M / 2`, that is
+$`M \le 2 C \|z s\|`.
 
 ## References
 
-* E. Shchepakina, V. Sobolev, M. P. Mortell, *Singular Perturbations: Introduction to System
-  Order Reduction Methods with Applications*, Lecture Notes in Mathematics 2114, Springer, 2014,
-  §9.2, Lemma 2 (a propagator bound `K e^{-γ (t - s) / ε}` for small `ε`, here with explicit
-  constants and a forcing term).
+* E. Shchepakina, V. Sobolev, M. P. Mortell, *Singular Perturbations: Introduction to System Order
+  Reduction Methods with Applications*, Lecture Notes in Mathematics 2114, Springer, 2014, §9.2,
+  Lemma 2 (a propagator bound $`K e^{-\gamma (t - s) / \varepsilon}` for small $`\varepsilon`, here
+  with explicit constants and a forcing term).
 -/
 
 public section
@@ -67,10 +78,12 @@ namespace TauCeti
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F]
 
 omit [CompleteSpace F] in
-/-- The integrand of the frozen variation of constants formula. Write `κ = γ / ε`. If
-`‖z σ‖ ≤ M e^{-κ (σ - s)} + Q`, then the kernel `exp (((τ - σ) / ε) A τ)` applied to
-`ε⁻¹ ((A σ - A τ) z σ + r σ)` is at most
-`ε⁻¹ C ((q M e^{-κ (τ - s)} + q Q) (τ - σ) e^{-κ (τ - σ)} + ρ e^{-κ (τ - σ)})`. -/
+/-- The integrand of the frozen variation of constants formula. Write
+$`\kappa = \gamma / \varepsilon`. If $`\|z \sigma\| \le M e^{-\kappa (\sigma - s)} + Q`, then the
+kernel $`\exp (((\tau - \sigma) / \varepsilon) A \tau)` applied to
+$`\varepsilon^{-1} ((A \sigma - A \tau) z \sigma + r \sigma)` is at most
+$`\varepsilon^{-1} C ((q M e^{-\kappa (\tau - s)} + q Q) (\tau - \sigma) e^{-\kappa (\tau - \sigma)} + \rho e^{-\kappa (\tau - \sigma)})`.
+-/
 private theorem norm_exp_smul_apply_le {A : ℝ → F →L[ℝ] F} {r z : ℝ → F}
     {C γ q ρ ε s τ σ M Q : ℝ} (hγ : 0 ≤ γ) (hε : 0 < ε) (hσ : σ ∈ Icc s τ)
     (hA : ‖NormedSpace.exp (((τ - σ) / ε) • A τ)‖ ≤ C * exp (-2 * γ * ((τ - σ) / ε)))
@@ -112,9 +125,12 @@ private theorem norm_exp_smul_apply_le {A : ℝ → F →L[ℝ] F} {r z : ℝ �
     _ = _ := by ring
 
 omit [CompleteSpace F] in
-/-- The integral term of the frozen variation of constants formula. Write `κ = γ / ε` and
-`Q = 2 C ρ / γ`. If `‖z σ‖ ≤ M e^{-κ (σ - s)} + Q` on `[s, τ]` and `ε C q ≤ γ² / 2`, then
-`‖∫ₛ^τ exp (((τ - σ) / ε) A τ) ε⁻¹ ((A σ - A τ) z σ + r σ) dσ‖ ≤ (M / 2) e^{-κ (τ - s)} + Q`. -/
+/-- The integral term of the frozen variation of constants formula. Write
+$`\kappa = \gamma / \varepsilon` and $`Q = 2 C \rho / \gamma`. If
+$`\|z \sigma\| \le M e^{-\kappa (\sigma - s)} + Q` on $`[s, \tau]` and
+$`\varepsilon C q \le \gamma^2 / 2`, then
+$`\left\|\int_s^\tau \exp\left(\frac{\tau - \sigma}{\varepsilon} A(\tau)\right) \varepsilon^{-1} \left((A(\sigma) - A(\tau)) z(\sigma) + r(\sigma)\right) d\sigma\right\| \le (M / 2) e^{-\kappa (\tau - s)} + Q`.
+-/
 private theorem norm_integral_exp_smul_apply_le {A : ℝ → F →L[ℝ] F} {r z : ℝ → F}
     {C γ q ρ ε s τ M : ℝ} (hγ : 0 < γ) (hε : 0 < ε) (hsτ : s ≤ τ)
     (hA : ∀ u : ℝ, 0 ≤ u → ‖NormedSpace.exp (u • A τ)‖ ≤ C * exp (-2 * γ * u))
@@ -171,9 +187,10 @@ private theorem norm_integral_exp_smul_apply_le {A : ℝ → F →L[ℝ] F} {r z
     _ ≤ 1 / 2 * (M * E₀ + Q) + Q / 2 := by gcongr
     _ = M / 2 * E₀ + Q := by ring
 
-/-- One step of the bootstrap. Write `κ = γ / ε`. If `‖z σ‖ ≤ M e^{-κ (σ - s)} + 2 C ρ / γ` on
-`[s, τ]`, then at the final time the bound improves to
-`(C ‖z s‖ + M / 2) e^{-κ (τ - s)} + 2 C ρ / γ`. -/
+/-- One step of the bootstrap. Write $`\kappa = \gamma / \varepsilon`. If
+$`\|z \sigma\| \le M e^{-\kappa (\sigma - s)} + 2 C \rho / \gamma` on $`[s, \tau]`, then at the
+final time the bound improves to $`(C \|z s\| + M / 2) e^{-\kappa (\tau - s)} + 2 C \rho / \gamma`.
+-/
 private theorem norm_le_of_slowlyVarying_of_le {A : ℝ → F →L[ℝ] F} {r z : ℝ → F}
     {C γ q ρ ε s τ M : ℝ} (hγ : 0 < γ) (hε : 0 < ε) (hsτ : s ≤ τ)
     (hA : ∀ u : ℝ, 0 ≤ u → ‖NormedSpace.exp (u • A τ)‖ ≤ C * exp (-2 * γ * u))
@@ -208,10 +225,11 @@ private theorem norm_le_of_slowlyVarying_of_le {A : ℝ → F →L[ℝ] F} {r z 
         (add_le_add h₀ (norm_integral_exp_smul_apply_le hγ hε hsτ hA hq0 hq hsmall hρ hM hzM))
     _ = _ := by ring
 
-/-- The bootstrap closing `TauCeti.norm_le_of_slowlyVarying`. Let `φ` be continuous on `[s, t]`
-and `P ≥ 0`. Suppose that whenever `φ σ ≤ M e^{-c (σ - s)} + Q` on `[s, τ]`, with `M ≥ 0` and
-`τ ∈ [s, t]`, the bound improves at `τ` to `φ τ ≤ (P + M / 2) e^{-c (τ - s)} + Q`. Then
-`φ t ≤ 2 P e^{-c (t - s)} + Q`. -/
+/-- The bootstrap closing {forward}`TauCeti.norm_le_of_slowlyVarying`. Let {lean}`φ` be continuous
+on $`[s, t]` and $`P \ge 0`. Suppose that whenever $`\varphi \sigma \le M e^{-c (\sigma - s)} + Q`
+on $`[s, \tau]`, with $`M \ge 0` and $`\tau \in [s, t]`, the bound improves at $`\tau` to
+$`\varphi \tau \le (P + M / 2) e^{-c (\tau - s)} + Q`. Then $`\varphi t \le 2 P e^{-c (t - s)} + Q`.
+-/
 private theorem le_two_mul_exp_add_of_forall_le {φ : ℝ → ℝ} {c P Q s t : ℝ} (hst : s ≤ t)
     (hφ : ContinuousOn φ (Icc s t)) (hP : 0 ≤ P)
     (h : ∀ τ ∈ Icc s t, ∀ M, 0 ≤ M → (∀ σ ∈ Icc s τ, φ σ ≤ M * exp (-c * (σ - s)) + Q) →
@@ -247,11 +265,12 @@ private theorem le_two_mul_exp_add_of_forall_le {φ : ℝ → ℝ} {c P Q s t : 
   calc φ t ≤ w τ * exp (-c * (t - s)) + Q := hφM t ⟨hst, le_rfl⟩
     _ ≤ 2 * P * exp (-c * (t - s)) + Q := by gcongr; linarith
 
-/-- **Decay for slowly varying fast systems.** Let `A t` be exponentially stable with the uniform
-bound `‖exp (σ A t)‖ ≤ C e^{-2 γ σ}` for `σ ≥ 0` and `t ∈ [a, b]`, let `A` be `q`-Lipschitz on
-`[a, b]`, and let `ε > 0` be small, `ε C q ≤ γ² / 2`. If `r` is continuous with `‖r t‖ ≤ ρ`,
-every solution of `ε z' = A t z + r t` on `[a, b]` satisfies, for `a ≤ s ≤ t ≤ b`,
-`‖z t‖ ≤ 2 C e^{-γ (t - s) / ε} ‖z s‖ + 2 C ρ / γ`. -/
+/-- *Decay for slowly varying fast systems.* Let {lean}`A t` be exponentially stable with the
+uniform bound $`\|\exp (\sigma A t)\| \le C e^{-2 \gamma \sigma}` for $`\sigma \ge 0` and
+$`t \in [a, b]`, let {lean}`A` be {lean}`q`-Lipschitz on $`[a, b]`, and let $`\varepsilon > 0` be
+small, $`\varepsilon C q \le \gamma^2 / 2`. If {lean}`r` is continuous with {lean}`‖r t‖ ≤ ρ`, every
+solution of $`\varepsilon z' = A t z + r t` on $`[a, b]` satisfies, for $`a \le s \le t \le b`,
+$`\|z t\| \le 2 C e^{-\gamma (t - s) / \varepsilon} \|z s\| + 2 C \rho / \gamma`. -/
 theorem norm_le_of_slowlyVarying {A : ℝ → F →L[ℝ] F} {r z : ℝ → F} {C γ q ρ ε a b : ℝ}
     (hγ : 0 < γ) (hε : 0 < ε)
     (hA : ∀ t ∈ Icc a b, ∀ s : ℝ, 0 ≤ s →

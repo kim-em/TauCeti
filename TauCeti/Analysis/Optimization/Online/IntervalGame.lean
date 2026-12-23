@@ -6,55 +6,65 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Optimization.Online.LowerBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The minimax regret of online linear optimization on `[-1, 1]`
+# The minimax regret of online linear optimization on $`[-1, 1]`
 
-In the game of `T` rounds on `[-1, 1]`, the learner plays `x t ∈ [-1, 1]` at round `t`; then the
-adversary reveals a gradient `g t ∈ [-1, 1]` and the learner pays `g t * x t`. The regret against
-`u ∈ [-1, 1]` is `∑_{t < T} g t * (x t - u)`, and its largest value over `u` is
-`∑_{t < T} g t * x t + |∑_{t < T} g t|`. This file proves that the least worst-case regret of a
-deterministic strategy is the average `𝔼 |ε₀ + ⋯ + ε_{T-1}|` over the `2 ^ T` sign vectors, the
-mean absolute value of a simple random walk after `T` steps. The adversary attains it with
-gradients `±1`, so this is also the minimax regret of the game with gradients `±1`.
+In the game of $`T` rounds on $`[-1, 1]`, the learner plays $`x t \in [-1, 1]` at round $`t`; then
+the adversary reveals a gradient $`g t \in [-1, 1]` and the learner pays $`g(t) \cdot x(t)`. The
+regret against $`u \in [-1, 1]` is $`\sum_{t < T} g(t) \cdot (x(t) - u)`, and its largest value over
+$`u` is $`\sum_{t < T} g(t) \cdot x(t) + \left|\sum_{t < T} g(t)\right|`. This file proves that the
+least worst-case regret of a deterministic strategy is the average
+$`\mathbb{E} |\varepsilon_0 + \cdots + \varepsilon_{T-1}|` over the $`2^T` sign vectors, the mean
+absolute value of a simple random walk after $`T` steps. The adversary attains it with gradients
+$`\pm1`, so this is also the minimax regret of the game with gradients $`\pm1`.
 
 The lower bound is the averaging argument of
-`TauCeti.OnlineConvexOptimization.exists_regret_ge_abs_inner_mul_expect` with `a = 1`, `v = 1` and
-`w = -1`. For the upper bound, write `V k s = 𝔼 |s + ε₀ + ⋯ + ε_{k-1}|` for the value of the game
-with `k` rounds left when the gradients so far sum to `s`. It satisfies
-`V (k + 1) s = (V k (s + 1) + V k (s - 1)) / 2`, and the minimax strategy plays
-`x = (V k (s - 1) - V k (s + 1)) / 2` with `k + 1` rounds left, which equalizes the two extreme
-gradients. Since `V k` is convex, every gradient `c ∈ [-1, 1]` then gives
-`c * x + V k (s + c) ≤ V (k + 1) s`, so `∑_{s < t} g s * x s + V (T - t) (∑_{s < t} g s)` does not
-increase with `t`; it starts at `V T 0` and ends at `∑_{t < T} g t * x t + |∑_{t < T} g t|`.
+{name}`TauCeti.OnlineConvexOptimization.exists_regret_ge_abs_inner_mul_expect` with $`a = 1`,
+$`v = 1` and $`w = -1`. For the upper bound, write
+$`V k s = \mathbb{E} |s + \varepsilon_0 + \cdots + \varepsilon_{k-1}|` for the value of the game
+with $`k` rounds left when the gradients so far sum to $`s`. It satisfies
+$`V(k + 1, s) = (V(k, s + 1) + V(k, s - 1)) / 2`, and the minimax strategy plays
+$`x = (V(k, s - 1) - V(k, s + 1)) / 2` with $`k + 1` rounds left, which equalizes the two extreme
+gradients. Since $`V(k, \cdot)` is convex, every gradient $`c \in [-1, 1]` then gives
+$`c \cdot x + V(k, s + c) \le V(k + 1, s)`, so
+$`\sum_{s < t} g(s) \cdot x(s) + V\left(T - t, \sum_{s < t} g(s)\right)` does not increase with
+$`t`; it starts at $`V(T, 0)` and ends at
+$`\sum_{t < T} g(t) \cdot x(t) + \left|\sum_{t < T} g(t)\right|`.
 
-By `TauCeti.expect_abs_sum_units_of_card_eq_two_mul` and
-`TauCeti.expect_abs_sum_units_of_card_eq_two_mul_add_one` the value is `2m C(2m, m) / 4 ^ m` for
-`T = 2m` and `(2m + 1) C(2m, m) / 4 ^ m` for `T = 2m + 1`. Hence the lower bound
-`L ‖v - w‖ √(T / 8)` of `TauCeti.OnlineConvexOptimization.exists_regret_ge` is attained in this game
-at `T = 2`, with `L = 1` and `‖v - w‖ = 2`.
+By {name}`TauCeti.expect_abs_sum_units_of_card_eq_two_mul` and
+{name}`TauCeti.expect_abs_sum_units_of_card_eq_two_mul_add_one` the value is $`2m C(2m, m) / 4^m`
+for $`T = 2m` and $`(2m + 1) C(2m, m) / 4^m` for $`T = 2m + 1`. Hence the lower bound
+$`L \|v - w\| \sqrt{T / 8}` of {name}`TauCeti.OnlineConvexOptimization.exists_regret_ge` is attained
+in this game at $`T = 2`, with $`L = 1` and $`\|v - w\| = 2`.
 
 ## Main results
 
-* `TauCeti.OnlineConvexOptimization.minimaxStrategy`: the minimax strategy of the game of `T`
-  rounds, with `TauCeti.OnlineConvexOptimization.minimaxStrategy_mem_Icc`.
-* `TauCeti.OnlineConvexOptimization.regret_minimaxStrategy_le`: its regret is at most
-  `𝔼 |∑ i, εᵢ|` against every comparator in `[-1, 1]` and all gradients in `[-1, 1]`.
-* `TauCeti.OnlineConvexOptimization.exists_regret_ge_expect_abs_sum_units`: every strategy has
-  regret at least `𝔼 |∑ i, εᵢ|` against `1` or `-1` for some gradients `±1`.
-* `TauCeti.OnlineConvexOptimization.isLeast_setOf_exists_regret_le`: `𝔼 |∑ i, εᵢ|` is the least
-  worst-case regret of a strategy playing in `[-1, 1]` against gradients in `[-1, 1]`.
-* `TauCeti.OnlineConvexOptimization.isLeast_setOf_exists_regret_le_of_eq_one_or_eq_neg_one`: the
-  same least worst-case regret against gradients `±1`.
+* {forward}`TauCeti.OnlineConvexOptimization.minimaxStrategy`: the minimax strategy of the game of
+  $`T` rounds, with {forward}`TauCeti.OnlineConvexOptimization.minimaxStrategy_mem_Icc`.
+* {forward}`TauCeti.OnlineConvexOptimization.regret_minimaxStrategy_le`: its regret is at most
+  $`\mathbb{E} \left|\sum_i \varepsilon_i\right|` against every comparator in $`[-1, 1]` and all
+  gradients in $`[-1, 1]`.
+* {forward}`TauCeti.OnlineConvexOptimization.exists_regret_ge_expect_abs_sum_units`: every strategy
+  has regret at least $`\mathbb{E} \left|\sum_i \varepsilon_i\right|` against $`1` or $`-1` for some
+  gradients $`\pm1`.
+* {forward}`TauCeti.OnlineConvexOptimization.isLeast_setOf_exists_regret_le`:
+  $`\mathbb{E} \left|\sum_i \varepsilon_i\right|` is the least worst-case regret of a strategy
+  playing in $`[-1, 1]` against gradients in $`[-1, 1]`.
+* {forward}`TauCeti.OnlineConvexOptimization.isLeast_setOf_exists_regret_le_of_eq_one_or_eq_neg_one`:
+  the same least worst-case regret against gradients $`\pm1`.
 
 ## References
 
-* T. M. Cover, *Behavior of sequential predictors of binary sequences*, Transactions of the Fourth
+* T. M. Cover, _Behavior of sequential predictors of binary sequences_, Transactions of the Fourth
   Prague Conference on Information Theory, Statistical Decision Functions, Random Processes
   (1965), 1967, for the corresponding minimax computation for predicting binary sequences.
-* N. Cesa-Bianchi and G. Lugosi, *Prediction, Learning, and Games*, Cambridge University Press,
+* N. Cesa-Bianchi and G. Lugosi, _Prediction, Learning, and Games_, Cambridge University Press,
   2006, Chapter 8 (absolute loss).
-* F. Orabona, *Online Learning: A Modern Introduction Using Convex Optimization*,
+* F. Orabona, _Online Learning: A Modern Introduction Using Convex Optimization_,
   arXiv:1912.13213, Theorem 5.1, for the lower bound.
 -/
 
@@ -65,10 +75,11 @@ open scoped BigOperators
 
 namespace TauCeti.OnlineConvexOptimization
 
-/-- The minimax strategy of `T` rounds of online linear optimization on `[-1, 1]` with gradients
-in `[-1, 1]`. After gradients `h 0, …, h (t - 1)` with sum `s`, at round `t` it plays
-`(V (s - 1) - V (s + 1)) / 2`, where `V r = 𝔼 |r + ε₀ + ⋯ + ε_{k-1}|` is the average over the
-sign vectors of the `k = T - (t + 1)` rounds that remain after this one. -/
+/-- The minimax strategy of {lean}`T` rounds of online linear optimization on $`[-1, 1]` with
+gradients in $`[-1, 1]`. After gradients $`h 0, \ldots, h (t - 1)` with sum $`s`, at round {lean}`t`
+it plays $`(V(s - 1) - V(s + 1)) / 2`, where
+$`V r = \mathbb{E} |r + \varepsilon_0 + \cdots + \varepsilon_{k-1}|` is the average over the sign
+vectors of the $`k = T - (t + 1)` rounds that remain after this one. -/
 noncomputable def minimaxStrategy (T : ℕ) (t : ℕ) (h : Fin t → ℝ) : ℝ :=
   𝔼 ε : Fin (T - (t + 1)) → ℤˣ,
     (|∑ i, h i - 1 + ∑ j, ((ε j : ℤ) : ℝ)| - |∑ i, h i + 1 + ∑ j, ((ε j : ℤ) : ℝ)|) / 2
@@ -80,7 +91,7 @@ theorem minimaxStrategy_apply (T t : ℕ) (h : Fin t → ℝ) :
       (|∑ i, h i - 1 + ∑ j, ((ε j : ℤ) : ℝ)| - |∑ i, h i + 1 + ∑ j, ((ε j : ℤ) : ℝ)|) / 2 :=
   (rfl)
 
-/-- The minimax strategy plays in `[-1, 1]`. -/
+/-- The minimax strategy plays in $`[-1, 1]`. -/
 theorem minimaxStrategy_mem_Icc (T t : ℕ) (h : Fin t → ℝ) :
     minimaxStrategy T t h ∈ Set.Icc (-1) 1 := by
   rw [minimaxStrategy_apply, Set.mem_Icc, ← abs_le]
@@ -90,30 +101,30 @@ theorem minimaxStrategy_mem_Icc (T t : ℕ) (h : Fin t → ℝ) :
   rw [abs_div, abs_two, div_le_one two_pos]
   exact this.trans_eq (by ring_nf; norm_num)
 
-/-- The average of `|s + ε₀ + ⋯ + ε_{k-1}|` over the sign vectors: the value of the game with `k`
-rounds left when the gradients so far sum to `s`. -/
+/-- The average of $`|s + \varepsilon_0 + \cdots + \varepsilon_{k-1}|` over the sign vectors: the
+value of the game with {lean}`k` rounds left when the gradients so far sum to {lean}`s`. -/
 private noncomputable def walkValue (k : ℕ) (s : ℝ) : ℝ :=
   𝔼 ε : Fin k → ℤˣ, |s + ∑ j, ((ε j : ℤ) : ℝ)|
 
 private theorem walkValue_zero (s : ℝ) : walkValue 0 s = |s| := by
   simp [walkValue]
 
-/-- The first of the `k + 1` remaining signs moves the sum to `s + 1` or to `s - 1`. -/
+/-- The first of the $`k + 1` remaining signs moves the sum to $`s + 1` or to $`s - 1`. -/
 private theorem walkValue_succ (k : ℕ) (s : ℝ) :
     walkValue (k + 1) s = (walkValue k (s + 1) + walkValue k (s - 1)) / 2 := by
   rw [walkValue, expect_fin_succ_units_comp_sum k fun S ↦ |s + S|, walkValue, walkValue]
   congr 2 <;> exact expect_congr rfl fun ε _ ↦ by ring_nf
 
-/-- At round `t`, after gradients with sum `s`, the minimax strategy plays
-`(V k (s - 1) - V k (s + 1)) / 2`, where `k = T - (t + 1)` rounds remain after this one. -/
+/-- At round {lean}`t`, after gradients with sum $`s`, the minimax strategy plays
+$`(V(k, s - 1) - V(k, s + 1)) / 2`, where $`k = T - (t + 1)` rounds remain after this one. -/
 private theorem minimaxStrategy_eq_walkValue (T t : ℕ) (h : Fin t → ℝ) :
     minimaxStrategy T t h = (walkValue (T - (t + 1)) (∑ i, h i - 1) -
       walkValue (T - (t + 1)) (∑ i, h i + 1)) / 2 := by
   rw [minimaxStrategy_apply, walkValue, walkValue, ← expect_sub_distrib, expect_div]
 
-/-- A gradient `c ∈ [-1, 1]` against the minimax play: pointwise in the remaining sum `S`, the
-convex combination `s + c + S = (1 + c) / 2 * (s + 1 + S) + (1 - c) / 2 * (s - 1 + S)` bounds
-`|s + c + S|`. -/
+/-- A gradient $`c \in [-1, 1]` against the minimax play: pointwise in the remaining sum {lean}`S`,
+the convex combination $`s + c + S = (1 + c) / 2 \cdot (s + 1 + S) + (1 - c) / 2 \cdot (s - 1 + S)`
+bounds $`|s + c + S|`. -/
 private theorem mul_abs_sub_abs_add_abs_le {s c S : ℝ} (hc : |c| ≤ 1) :
     c * ((|s - 1 + S| - |s + 1 + S|) / 2) + |s + c + S| ≤ (|s + 1 + S| + |s - 1 + S|) / 2 := by
   obtain ⟨hc₁, hc₂⟩ := abs_le.1 hc
@@ -125,7 +136,7 @@ private theorem mul_abs_sub_abs_add_abs_le {s c S : ℝ} (hc : |c| ≤ 1) :
           abs_of_nonneg (by linarith : 0 ≤ (1 - c) / 2)]
   linarith
 
-/-- Against the minimax play with `k + 1` rounds left, a gradient `c ∈ [-1, 1]` does not raise
+/-- Against the minimax play with $`k + 1` rounds left, a gradient $`c \in [-1, 1]` does not raise
 the loss so far plus the value of the rest of the game. -/
 private theorem mul_add_walkValue_le (k : ℕ) (s : ℝ) {c : ℝ} (hc : |c| ≤ 1) :
     c * ((walkValue k (s - 1) - walkValue k (s + 1)) / 2) + walkValue k (s + c) ≤
@@ -134,8 +145,8 @@ private theorem mul_add_walkValue_le (k : ℕ) (s : ℝ) {c : ℝ} (hc : |c| ≤
   simp only [walkValue, ← expect_sub_distrib, ← expect_add_distrib, mul_expect, expect_div]
   exact expect_le_expect fun ε _ ↦ mul_abs_sub_abs_add_abs_le hc
 
-/-- Along the play of the minimax strategy, the loss of the first `t` rounds plus the value of the
-remaining `T - t` rounds is at most the value `V T 0` of the whole game. -/
+/-- Along the play of the minimax strategy, the loss of the first {lean}`t` rounds plus the value of
+the remaining $`T - t` rounds is at most the value $`V(T, 0)` of the whole game. -/
 private theorem sum_mul_minimaxStrategy_add_walkValue_le (T : ℕ) {g : ℕ → ℝ}
     (hg : ∀ t < T, |g t| ≤ 1) {t : ℕ} (ht : t ≤ T) :
     ∑ s ∈ range t, g s * minimaxStrategy T s (fun i ↦ g i) +
@@ -149,9 +160,10 @@ private theorem sum_mul_minimaxStrategy_add_walkValue_le (T : ℕ) {g : ℕ → 
       Fin.sum_univ_eq_sum_range (fun i ↦ g i)]
     linarith [ih (by omega)]
 
-/-- **The minimax strategy on `[-1, 1]`.** Against gradients `g t ∈ [-1, 1]`, the regret of
-`minimaxStrategy T` on the linear losses `g t * ·` after `T` rounds against any `u ∈ [-1, 1]` is
-at most the average of `|ε₀ + ⋯ + ε_{T-1}|` over the `2 ^ T` sign vectors. -/
+/-- *The minimax strategy on $`[-1, 1]`.* Against gradients $`g t \in [-1, 1]`, the regret of
+{lean}`minimaxStrategy T` on the linear losses $`g(t) \cdot \cdot` after {lean}`T` rounds against
+any $`u \in [-1, 1]` is at most the average of $`|\varepsilon_0 + \cdots + \varepsilon_{T-1}|` over
+the $`2^T` sign vectors. -/
 theorem regret_minimaxStrategy_le (T : ℕ) {g : ℕ → ℝ} (hg : ∀ t < T, |g t| ≤ 1) {u : ℝ}
     (hu : u ∈ Set.Icc (-1) 1) :
     regret (fun t y ↦ g t * y) (fun t ↦ minimaxStrategy T t fun s ↦ g s) T u ≤
@@ -167,10 +179,11 @@ theorem regret_minimaxStrategy_le (T : ℕ) {g : ℕ → ℝ} (hg : ∀ t < T, |
   rw [regret_def, sum_sub_distrib, ← sum_mul]
   linarith
 
-/-- **The lower bound on `[-1, 1]`.** For every deterministic strategy `A`, which plays
-`A t (g 0, …, g (t - 1))` at round `t`, and every `T`, some gradients `g t ∈ [-1, 1]`, equal to
-`1` or `-1` in the rounds `t < T`, force regret at least the average of `|ε₀ + ⋯ + ε_{T-1}|` over
-the `2 ^ T` sign vectors on the linear losses `g t * ·` against `1` or against `-1`. -/
+/-- *The lower bound on $`[-1, 1]`.* For every deterministic strategy {lean}`A`, which plays
+$`A t (g 0, \ldots, g (t - 1))` at round $`t`, and every {lean}`T`, some gradients
+$`g t \in [-1, 1]`, equal to $`1` or $`-1` in the rounds $`t < T`, force regret at least the average
+of $`|\varepsilon_0 + \cdots + \varepsilon_{T-1}|` over the $`2^T` sign vectors on the linear losses
+$`g(t) \cdot \cdot` against $`1` or against $`-1`. -/
 theorem exists_regret_ge_expect_abs_sum_units (A : (t : ℕ) → (Fin t → ℝ) → ℝ) (T : ℕ) :
     ∃ g : ℕ → ℝ, (∀ t, |g t| ≤ 1) ∧ (∀ t < T, g t = 1 ∨ g t = -1) ∧ ∃ u ∈ ({1, -1} : Set ℝ),
       𝔼 ε : Fin T → ℤˣ, |∑ i, ((ε i : ℤ) : ℝ)| ≤
@@ -181,10 +194,10 @@ theorem exists_regret_ge_expect_abs_sum_units (A : (t : ℕ) → (Fin t → ℝ)
   · norm_num
   · simp [regret_def, mul_comm]
 
-/-- **The minimax regret on `[-1, 1]`.** Among the deterministic strategies that play in
-`[-1, 1]`, the least bound on the regret after `T` rounds against every comparator in `[-1, 1]`
-and all gradients in `[-1, 1]` is the average of `|ε₀ + ⋯ + ε_{T-1}|` over the `2 ^ T` sign
-vectors. -/
+/-- *The minimax regret on $`[-1, 1]`.* Among the deterministic strategies that play in $`[-1, 1]`,
+the least bound on the regret after {lean}`T` rounds against every comparator in $`[-1, 1]` and all
+gradients in $`[-1, 1]` is the average of $`|\varepsilon_0 + \cdots + \varepsilon_{T-1}|` over the
+$`2^T` sign vectors. -/
 theorem isLeast_setOf_exists_regret_le (T : ℕ) :
     IsLeast {r : ℝ | ∃ A : (t : ℕ) → (Fin t → ℝ) → ℝ, (∀ t h, A t h ∈ Set.Icc (-1) 1) ∧
         ∀ g : ℕ → ℝ, (∀ t, |g t| ≤ 1) → ∀ u ∈ Set.Icc (-1 : ℝ) 1,
@@ -197,10 +210,11 @@ theorem isLeast_setOf_exists_regret_le (T : ℕ) :
   refine h.trans (hA g hg u ?_)
   rcases hu with rfl | rfl <;> norm_num
 
-/-- **The minimax regret of the game with gradients `±1`.** Among the deterministic strategies that
-play in `[-1, 1]`, the least bound on the regret after `T` rounds against every comparator in
-`[-1, 1]` and all gradients `g t ∈ {1, -1}` is the average of `|ε₀ + ⋯ + ε_{T-1}|` over the
-`2 ^ T` sign vectors, the same as for gradients in `[-1, 1]`. -/
+/-- *The minimax regret of the game with gradients $`\pm1`.* Among the deterministic strategies that
+play in $`[-1, 1]`, the least bound on the regret after {lean}`T` rounds against every comparator in
+$`[-1, 1]` and all gradients $`g(t) \in \{1, -1\}` is the average of
+$`|\varepsilon_0 + \cdots + \varepsilon_{T-1}|` over the $`2^T` sign vectors, the same as for
+gradients in $`[-1, 1]`. -/
 theorem isLeast_setOf_exists_regret_le_of_eq_one_or_eq_neg_one (T : ℕ) :
     IsLeast {r : ℝ | ∃ A : (t : ℕ) → (Fin t → ℝ) → ℝ, (∀ t h, A t h ∈ Set.Icc (-1) 1) ∧
         ∀ g : ℕ → ℝ, (∀ t < T, g t = 1 ∨ g t = -1) → ∀ u ∈ Set.Icc (-1 : ℝ) 1,

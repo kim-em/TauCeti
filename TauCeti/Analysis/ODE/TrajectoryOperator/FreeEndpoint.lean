@@ -15,110 +15,127 @@ import TauCeti.Analysis.ODE.Caratheodory
 import TauCeti.Analysis.ODE.TrajectoryOperator.Kernel
 import TauCeti.Analysis.ODE.TrajectoryOperator.Tanh
 import TauCeti.MeasureTheory.Integral.Exp.Decay
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trajectory operators with free endpoint variables
 
-Let `A : ℝ → End(F)` be a continuous family of operators whose limits `A±` at `±∞` may have a
-kernel, as for the linearized negative gradient flow of a Morse–Bott function along a trajectory
-between critical manifolds `C` and `D`, where `ker A⁻ = T C` and `ker A⁺ = T D`. On exponentially
-weighted spaces `{u | exp w • u ∈ Lᵖ}`, with a weight `w` growing at the ends, the trajectory
-operator `D_A u = u' + A u` is Fredholm for suitable weights (for finite-dimensional `F`, when
-the slopes of `w` at `±∞` are not real parts of eigenvalues of `A±`; the general index formula below
-takes this as a hypothesis), but it only sees solutions decaying to `0`. The solutions
-converging to a nonzero vector `v ∈ ker A±` are recovered by adjoining `v` as a free variable,
-extended into the line by a cutoff `χ` that is `1` near the corresponding end and `0` near the
-other:
+Let $`A : \mathbb{R} \to \operatorname{End}(F)` be a continuous family of operators whose limits
+$`A\pm` at $`\pm\infty` may have a kernel, as for the linearized negative gradient flow of a
+Morse–Bott function along a trajectory between critical manifolds $`C` and $`D`, where
+$`\ker A^- = T C` and $`\ker A^+ = T D`. On exponentially weighted spaces
+$`\{u \mid \exp w \cdot u \in L^p\}`, with a weight $`w` growing at the ends, the trajectory
+operator $`D_A u = u' + A u` is Fredholm for suitable weights (for finite-dimensional $`F`, when the
+slopes of $`w` at $`\pm\infty` are not real parts of eigenvalues of $`A\pm`; the general index
+formula below takes this as a hypothesis), but it only sees solutions decaying to $`0`. The
+solutions converging to a nonzero vector $`v \in \ker A\pm` are recovered by adjoining $`v` as a
+free variable, extended into the line by a cutoff $`\chi` that is $`1` near the corresponding end
+and $`0` near the other:
 
-`D_extended (u, v) = D_A u + D_A (χ • v)`.
+$`D_{\mathrm{extended}}(u, v) = D_A u + D_A(\chi \cdot v)`.
 
-For `v ∈ ker A⁺` the extension `D_A (χ • v) = χ' • v + χ • (A - A⁺) v` lies in the weighted space
-when `A` converges to `A⁺` faster than the weight grows: this is the *weighted-tail condition*.
+For $`v \in \ker A^+` the extension $`D_A (\chi \cdot v) = \chi' \cdot v + \chi \cdot (A - A^+) v`
+lies in the weighted space when $`A` converges to $`A^+` faster than the weight grows: this is the
+_weighted-tail condition_.
 
-As in `TauCeti.Analysis.ODE.EnergyEstimate.Weighted`, multiplication by `exp w` identifies the
-weighted spaces with the unweighted ones and conjugates `D_A` to `D_{A - w'}`. In these
-coordinates a free variable `v` at an end with cutoff `χ` contributes the *end tail*
+As in {module -checked}`TauCeti.Analysis.ODE.EnergyEstimate.Weighted`, multiplication by $`\exp w`
+identifies the weighted spaces with the unweighted ones and conjugates $`D_A` to $`D_{A - w'}`. In
+these coordinates a free variable $`v` at an end with cutoff $`\chi` contributes the _end tail_
 
-`TauCeti.endTail w χ (.id ℝ F) A v = exp w • (χ' • v + χ • A v)`,
+$`\operatorname{endTail}(w, \chi, \operatorname{id}, A, v) = \exp w \cdot (\chi' \cdot v + \chi \cdot A v)`,
 
-the weighted image of `χ • v` under `D_A`. For a finite family of ends `i` with cutoffs `χ i` and
-spaces of free variables `K i`, `TauCeti.WeakDerivStep.endTailL` sends `(v i)ᵢ` to the class of
-`∑ i, endTail w (χ i) (.id ℝ F) A (v i)` in `Lᵖ`, and the extended operator is
+the weighted image of $`\chi \cdot v` under $`D_A`. For a finite family of ends $`i` with cutoffs
+$`\chi i` and spaces of free variables $`K i`, {forward}`TauCeti.WeakDerivStep.endTailL` sends
+$`(v i)_i` to the class of $`\sum_i \operatorname{endTail}(w, \chi i, \operatorname{id}, A, v i)` in
+$`L^p`, and the extended operator is
 
-`(trajectoryOperator AL).coprod (endTailL w χ (.id ℝ F) A hmem)`,
+$`\operatorname{coprod}(\operatorname{trajectoryOperator}(AL), \operatorname{endTailL}(w, \chi, \operatorname{id}, A, hmem))`,
 
-with `AL` the class of `A - w' • id`. The results are:
+with $`AL` the class of $`A - w' \cdot id`. The results are:
 
-* **the weighted-tail condition** (`TauCeti.memLp_endTail`): if `A v₀ = 0` for the limit `A₀` at
-  the end, and `exp w * |χ| * ‖A - A₀‖` is bounded by a two-sided exponential `C exp (-ε |s|)`,
-  then the end tail of `v ∈ ker A₀` lies in every `Lᵖ`. The bound holds when `‖A - A₀‖` decays at
-  a rate `κ` larger than the growth rate `δ` of the weight on the support of the cutoff
-  (`TauCeti.exp_mul_abs_mul_norm_sub_le`). Pointwise, where `exp w * |χ| * ‖A - A₀‖ ≤ b`, the end
-  tail of `v` is at most `(exp w * |χ'| * ‖ι‖ + b) * ‖v‖` (`TauCeti.norm_endTail_le`). For a
-  constant coefficient `A = A₀` the condition holds for every continuous weight
-  (`TauCeti.memLp_endTail_const`);
-* **the kernel of the extended operator** (`TauCeti.WeakDerivStep.coprod_endTailL_eq_zero_iff`):
-  `(ξ, v)` lies in it exactly when `u = exp (-w) • ξ + ∑ i, χ i • v i` solves `u' + A u = 0`. So
-  the kernel corresponds to the solutions of this form. For a weight bounded below, `u` tends at
-  each end to the free variable attached there
-  (`TauCeti.WeakDerivStep.tendsto_exp_neg_smul_toZeroAtInfty_add_sum`). Conversely, every
-  solution `u` whose weighted difference `exp w • (u - ∑ i, χ i • v i)` lies in `Lᵖ` comes from
-  the kernel (`TauCeti.WeakDerivStep.exists_coprod_endTailL_eq_zero_of_hasDerivAt`). For `p = 2`,
-  reading off the initial value of `u` and the free variables identifies the kernel with the space
-  `TauCeti.weightedAsymptoticSolutions` of such solutions
-  (`TauCeti.WeakDerivStep.kerCoprodEndTailLEquiv`,
-  `TauCeti.WeakDerivStep.finrank_ker_coprod_endTailL`), and the inverse recovers the path as the
-  weighted difference of any such solution
-  (`TauCeti.WeakDerivStep.coe_toZeroAtInfty_kerCoprodEndTailLEquiv_symm_apply`). For a constant
-  coefficient and cutoffs adding up to `1`, the same free variable `v ∈ ker A` at every end has
-  end tails adding up to `0` (`TauCeti.WeakDerivStep.endTailL_eq_zero_of_sum_eq_one`): the constant
-  solution `v` is the pair of the zero path and these free variables;
-* **the index** (`TauCeti.WeakDerivStep.index_coprod_endTailL`): when the weighted operator is
-  Fredholm, so is the extended operator
-  (`ContinuousLinearMap.IsFredholm.coprod_of_finiteDimensional`), and its index is
-  `index D_{A - w'} + ∑ i, dim K i`. For a continuous family on a finite-dimensional inner product
-  space, the extended operator is Fredholm whenever the shifted limits `A± - δ± • id` have Lyapunov
-  forms (`TauCeti.WeakDerivStep.isFredholm_coprod_endTailL_of_hasLyapunovForm`).
+* *the weighted-tail condition* ({forward}`TauCeti.memLp_endTail`): if $`A v_0 = 0` for the limit
+  $`A_0` at the end, and $`\exp w \cdot |\chi| \cdot \|A - A_0\|` is bounded by a two-sided
+  exponential $`C \exp (-\varepsilon |s|)`, then the end tail of $`v \in \ker A_0` lies in every
+  $`L^p`. The bound holds when $`\|A - A_0\|` decays at a rate $`\kappa` larger than the growth rate
+  $`\delta` of the weight on the support of the cutoff
+  ({forward}`TauCeti.exp_mul_abs_mul_norm_sub_le`). Pointwise, where
+  $`\exp w \cdot |\chi| \cdot \|A - A_0\| \le b`, the end tail of $`v` is at most
+  $`(\exp w \cdot |\chi'| \cdot \|\iota\| + b) \cdot \|v\|` ({forward}`TauCeti.norm_endTail_le`).
+  For a constant coefficient $`A = A_0` the condition holds for every continuous weight
+  ({forward}`TauCeti.memLp_endTail_const`);
+* *the kernel of the extended operator*
+  ({forward}`TauCeti.WeakDerivStep.coprod_endTailL_eq_zero_iff`): $`(\xi, v)` lies in it exactly
+  when $`u = \exp(-w) \cdot \xi + \sum_i \chi i \cdot v i` solves $`u' + A u = 0`. So the kernel
+  corresponds to the solutions of this form. For a weight bounded below, $`u` tends at each end to
+  the free variable attached there
+  ({forward}`TauCeti.WeakDerivStep.tendsto_exp_neg_smul_toZeroAtInfty_add_sum`). Conversely, every
+  solution $`u` whose weighted difference $`\exp w \cdot (u - \sum_i \chi i \cdot v i)` lies in
+  $`L^p` comes from the kernel
+  ({forward}`TauCeti.WeakDerivStep.exists_coprod_endTailL_eq_zero_of_hasDerivAt`). For $`p = 2`,
+  reading off the initial value of $`u` and the free variables identifies the kernel with the space
+  {forward}`TauCeti.weightedAsymptoticSolutions` of such solutions
+  ({forward}`TauCeti.WeakDerivStep.kerCoprodEndTailLEquiv`,
+  {forward}`TauCeti.WeakDerivStep.finrank_ker_coprod_endTailL`), and the inverse recovers the path
+  as the weighted difference of any such solution
+  ({forward}`TauCeti.WeakDerivStep.coe_toZeroAtInfty_kerCoprodEndTailLEquiv_symm_apply`). For a
+  constant coefficient and cutoffs adding up to $`1`, the same free variable $`v \in \ker A` at
+  every end has end tails adding up to $`0`
+  ({forward}`TauCeti.WeakDerivStep.endTailL_eq_zero_of_sum_eq_one`): the constant solution $`v` is
+  the pair of the zero path and these free variables;
+* *the index* ({forward}`TauCeti.WeakDerivStep.index_coprod_endTailL`): when the weighted operator
+  is Fredholm, so is the extended operator
+  ({name}`ContinuousLinearMap.IsFredholm.coprod_of_finiteDimensional`), and its index is
+  $`\operatorname{index} D_{A - w'} + \sum_i \dim K i`. For a continuous family on a
+  finite-dimensional inner product space, the extended operator is Fredholm whenever the shifted
+  limits $`A\pm - \delta\pm \cdot id` have Lyapunov forms
+  ({forward}`TauCeti.WeakDerivStep.isFredholm_coprod_endTailL_of_hasLyapunovForm`).
 
-**Symmetric limits and the Morse–Bott count.** For finite-dimensional `E` and symmetric limits
-`A±`, the weighted operator is Fredholm as soon as the limits `δ±` of the slope `w'` are not
-eigenvalues of `A±` (`TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_sub_smul_id`), and its
-index is `n_{< δ⁻}(A⁻) - n_{< δ⁺}(A⁺)`, where `n_{< δ}(B)` counts the eigenvalues of `B` below
-`δ` with multiplicity. So the extended operator has index
-`n_{< δ⁻}(A⁻) - n_{< δ⁺}(A⁺) + ∑ i, dim K i`
-(`TauCeti.WeakDerivStep.index_coprod_endTailL_eq_finrank_pointSpectralSubspace_sub_finrank_add`).
-Along a trajectory between critical manifolds `C` and `D` of a Morse–Bott function, the limits are
-the Hessians at the ends, with `n_{< 0}(A⁻) = λ_C`, `ker A⁻ = T C`, `n_{< 0}(A⁺) = λ_D` and
-`ker A⁺ = T D`. A decay weight at both ends below the spectral gaps, `δ⁻ < 0 < δ⁺` with no
-eigenvalue of `A⁻` in `[δ⁻, 0)` and none of `A⁺` in `(0, δ⁺]`, counts the eigenvalue `0` of `A⁺`,
-which lies below `δ⁺`, but not that of `A⁻`, which lies above `δ⁻`: the weighted operator has
-index `λ_C - λ_D - dim D`. Adjoining the free variables `ker A⁻` at `-∞` and `ker A⁺` at `+∞`
-adds `dim C + dim D`, and the extended operator has index `λ_C - λ_D + dim C`
-(`index_coprod_endTailL_ker_eq_finrank_pointSpectralSubspace_sub_finrank_add`, in the namespace
-`TauCeti.WeakDerivStep`). This is the dimension of the space of trajectories from `C` to `D`
-before dividing by the translations of time. When `C` and `D` are critical points, the free
-variables are zero and it is the Morse count `λ_C - λ_D`.
+*Symmetric limits and the Morse–Bott count.* For finite-dimensional $`E` and symmetric limits
+$`A\pm`, the weighted operator is Fredholm as soon as the limits $`\delta\pm` of the slope $`w'` are
+not eigenvalues of $`A\pm`
+({name}`TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_sub_smul_id`), and its index is
+$`n_{< \delta^-}(A^-) - n_{< \delta^+}(A^+)`, where $`n_{< \delta}(B)` counts the eigenvalues of
+$`B` below $`\delta` with multiplicity. So the extended operator has index
+$`n_{< \delta^-}(A^-) - n_{< \delta^+}(A^+) + \sum_i \dim K i`
+({forward}`TauCeti.WeakDerivStep.index_coprod_endTailL_eq_finrank_pointSpectralSubspace_sub_finrank_add`).
+Along a trajectory between critical manifolds $`C` and $`D` of a Morse–Bott function, the limits are
+the Hessians at the ends, with $`n_{< 0}(A^-) = \lambda_C`, $`\ker A^- = T C`,
+$`n_{< 0}(A^+) = \lambda_D` and $`\ker A^+ = T D`. A decay weight at both ends below the spectral
+gaps, $`\delta^- < 0 < \delta^+` with no eigenvalue of $`A^-` in $`[\delta^-, 0)` and none of $`A^+`
+in $`(0, \delta^+]`, counts the eigenvalue $`0` of $`A^+`, which lies below $`\delta^+`, but not
+that of $`A^-`, which lies above $`\delta^-`: the weighted operator has index
+$`\lambda_C - \lambda_D - \dim D`. Adjoining the free variables $`\ker A^-` at $`-\infty` and
+$`\ker A^+` at $`+\infty` adds $`\dim C + \dim D`, and the extended operator has index
+$`\lambda_C - \lambda_D + \dim C`
+({forward (full := TauCeti.WeakDerivStep.index_coprod_endTailL_ker_eq_finrank_pointSpectralSubspace_sub_finrank_add)}`index_coprod_endTailL_ker_eq_finrank_pointSpectralSubspace_sub_finrank_add`,
+in the namespace {name}`TauCeti.WeakDerivStep`). This is the dimension of the space of trajectories
+from $`C` to $`D` before dividing by the translations of time. When $`C` and $`D` are critical
+points, the free variables are zero and it is the Morse count $`\lambda_C - \lambda_D`.
 
-**Common domains.** The end tail, the free-variable map and its index are defined more generally
-for a family `A(s) : D →L[ℝ] H` of operators on a Banach space `D` embedded into `H` by
-`ι : D →L[ℝ] H`, as `TauCeti.endTail w χ ι A v = exp w • (χ' • ι v + χ • A v)`, the weighted image
-of `χ • v` under `u ↦ (ι ∘ u)' + A u`; the case above is `ι = id`. The weighted-tail condition and
-`TauCeti.WeakDerivStep.index_coprod_endTailL` hold in that generality. The extended operator over a
-common domain is developed in
-`TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.FreeEndpoint.Basic`.
+*Common domains.* The end tail, the free-variable map and its index are defined more generally for a
+family $`A(s)`, continuous $`\mathbb{R}`-linear from $`D` to $`H`, of operators on a Banach space
+$`D` embedded into $`H` by $`\iota`, a continuous $`\mathbb{R}`-linear map from $`D` to $`H`, as
+$`\operatorname{endTail}(w, \chi, \iota, A, v) = \exp w \cdot (\chi' \cdot \iota v + \chi \cdot A v)`,
+the weighted image of $`\chi \cdot v` under $`u \mapsto (\iota \circ u)' + A u`; the case above is
+$`\iota = id`. The weighted-tail condition and
+{forward}`TauCeti.WeakDerivStep.index_coprod_endTailL` hold in that generality. The extended
+operator over a common domain is developed in
+{module -checked}`TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.FreeEndpoint.Basic`.
 
-For the constant trajectory at a critical manifold filling `E`, the coefficient is `A = 0`. With
-the weight `log cosh` the weighted operator is `d/ds - tanh s`, of index `-dim E`, and the two end
-variables raise the index to `dim E`, the dimension of the critical manifold
-(`TauCeti.WeakDerivStep.index_coprod_endTailL_neg_tanh_smul_id`, stated for any finite family of
-free variables in `E`).
+For the constant trajectory at a critical manifold filling $`E`, the coefficient is $`A = 0`. With
+the weight $`\log \cosh` the weighted operator is $`\frac{d}{ds} - \tanh s`, of index $`-\dim E`,
+and the two end variables raise the index to $`\dim E`, the dimension of the critical manifold
+({forward}`TauCeti.WeakDerivStep.index_coprod_endTailL_neg_tanh_smul_id`, stated for any finite
+family of free variables in $`E`).
 
 ## References
 
-* R. B. Lockhart and R. C. McOwen, *Elliptic differential operators on noncompact manifolds*,
-  Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) **12** (1985), 409–447 (weighted spaces with asymptotic
+* R. B. Lockhart and R. C. McOwen, _Elliptic differential operators on noncompact manifolds_,
+  Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) *12* (1985), 409–447 (weighted spaces with asymptotic
   kernel elements adjoined).
-* F. Bourgeois, *A Morse–Bott approach to contact homology*, PhD thesis, Stanford, 2002,
+* F. Bourgeois, _A Morse–Bott approach to contact homology_, PhD thesis, Stanford, 2002,
   Chapter 4 (Fredholm theory for Morse–Bott asymptotics, with free asymptotic variables).
 -/
 
@@ -136,10 +153,12 @@ section EndTail
 variable {D H : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddCommGroup H]
   [NormedSpace ℝ H] {w χ : ℝ → ℝ} {ι : D →L[ℝ] H} {A : ℝ → D →L[ℝ] H}
 
-/-- The **end tail** of a free endpoint variable `v ∈ D`, for a family `A(s) : D →L[ℝ] H` over a
-common domain `D` embedded by `ι`: the image `χ' • ι v + χ • A v` of its cutoff extension `χ • v`
-under the trajectory operator `u ↦ (ι ∘ u)' + A u`, multiplied by the weight `exp w`. For
-`D = H = F` and `ι = id` it is the image `χ' • v + χ • A v` under `u ↦ u' + A u`. -/
+/-- The *end tail* of a free endpoint variable $`v \in D`, for a family $`A(s)`, continuous
+$`\mathbb{R}`-linear from $`D` to $`H`, over a common domain {lean}`D` embedded by {lean}`ι`: the
+image $`\chi' \cdot \iota v + \chi \cdot A v` of its cutoff extension $`\chi \cdot v` under the
+trajectory operator $`u \mapsto (\iota \circ u)' + A u`, multiplied by the weight $`\exp w`. For
+$`D = H = F` and $`\iota = id` it is the image $`\chi' \cdot v + \chi \cdot A v` under
+$`u \mapsto u' + A u`. -/
 def endTail (w χ : ℝ → ℝ) (ι : D →L[ℝ] H) (A : ℝ → D →L[ℝ] H) (v : D) (s : ℝ) : H :=
   Real.exp (w s) • (deriv χ s • ι v + χ s • A s v)
 
@@ -167,11 +186,11 @@ theorem continuous_endTail (hw : Continuous w) (hχ : ContDiff ℝ 1 χ) (hA : C
   hw.rexp.smul (((hχ.continuous_deriv le_rfl).smul continuous_const).add
     (hχ.continuous.smul (hA.clm_apply continuous_const)))
 
-/-- **The pointwise bound on an end tail.** Let `A₀` be the limit of `A` at an end and
-`v ∈ ker A₀`. If `exp (w s) * |χ s| * ‖A s - A₀‖ ≤ b` at a point `s`, as the weighted-tail condition
-gives with `b = C exp (-ε |s|)`, the end tail of `v` at `s` is at most
-`(exp (w s) * |χ' s| * ‖ι‖ + b) * ‖v‖`: the derivative of the cutoff contributes the first term and
-the difference `A - A₀` the second. -/
+/-- *The pointwise bound on an end tail.* Let {lean}`A₀` be the limit of {lean}`A` at an end and
+$`v \in \ker A_0`. If {lean}`Real.exp (w s) * |χ s| * ‖A s - A₀‖ ≤ b` at a point {lean}`s`, as the
+weighted-tail condition gives with $`b = C \exp (-\varepsilon |s|)`, the end tail of {lean}`v` at
+{lean}`s` is at most $`(\exp(w(s)) \cdot |\chi'(s)| \cdot \|\iota\| + b) \cdot \|v\|`: the
+derivative of the cutoff contributes the first term and the difference $`A - A_0` the second. -/
 theorem norm_endTail_le {A₀ : D →L[ℝ] H} {v : D} (hv : A₀ v = 0) {s b : ℝ}
     (htail : Real.exp (w s) * |χ s| * ‖A s - A₀‖ ≤ b) :
     ‖endTail w χ ι A v s‖ ≤ (Real.exp (w s) * |deriv χ s| * ‖ι‖ + b) * ‖v‖ := by
@@ -189,7 +208,7 @@ theorem norm_endTail_le {A₀ : D →L[ℝ] H} {v : D} (hv : A₀ v = 0) {s b : 
         (add_le_add_iff_left _).2 (mul_le_mul_of_nonneg_right htail (norm_nonneg v))
     _ = _ := by ring
 
-/-- The bound of `TauCeti.norm_endTail_le` lies in every `Lᵖ` with `p ≠ 0`. -/
+/-- The bound of {name}`TauCeti.norm_endTail_le` lies in every $`L^p` with $`p \ne 0`. -/
 theorem memLp_endTail_bound (hw : Continuous w) (hχ : ContDiff ℝ 1 χ)
     (hχ' : HasCompactSupport (deriv χ)) {C ε : ℝ} (hε : 0 < ε) (p : ℝ≥0∞) (hp : p ≠ 0) :
     MemLp (fun s ↦ Real.exp (w s) * |deriv χ s| * ‖ι‖ + C * Real.exp (-(ε * |s|))) p :=
@@ -197,9 +216,10 @@ theorem memLp_endTail_bound (hw : Continuous w) (hχ : ContDiff ℝ 1 χ)
     |>.memLp_of_hasCompactSupport (hχ'.comp_left abs_zero).mul_left.mul_right).add
     ((memLp_exp_neg_mul_abs hε p hp).const_mul C)
 
-/-- **The weighted-tail condition.** Let `A₀` be the limit of `A` at an end and `v ∈ ker A₀`. If
-the cutoff `χ` has compactly supported derivative and `exp w * |χ| * ‖A - A₀‖` is bounded by a
-two-sided exponential, then the end tail of `v` lies in `Lᵖ`. -/
+/-- *The weighted-tail condition.* Let {lean}`A₀` be the limit of {lean}`A` at an end and
+$`v \in \ker A_0`. If the cutoff {lean}`χ` has compactly supported derivative and
+$`\exp w \cdot |\chi| \cdot \|A - A_0\|` is bounded by a two-sided exponential, then the end tail of
+{lean}`v` lies in $`L^p`. -/
 theorem memLp_endTail {p : ℝ≥0∞} (hp : p ≠ 0) (hw : Continuous w) (hχ : ContDiff ℝ 1 χ)
     (hχ' : HasCompactSupport (deriv χ)) (hA : Continuous A) {A₀ : D →L[ℝ] H} {v : D}
     (hv : A₀ v = 0) {C ε : ℝ} (hε : 0 < ε)
@@ -210,11 +230,13 @@ theorem memLp_endTail {p : ℝ≥0∞} (hp : p ≠ 0) (hw : Continuous w) (hχ :
       (norm_endTail_le hv ((htail s).trans (by gcongr; exact le_abs_self C))).trans
         (Real.le_norm_self _))
 
-/-- **Decay faster than the weight gives the weighted-tail bound.** If, on the support of a cutoff
-`χ` with `|χ| ≤ 1`, the weight grows at most like `δ |s| + c` and `‖A - A₀‖` decays like
-`C exp (-κ |s|)`, then `exp w * |χ| * ‖A - A₀‖` is bounded by the two-sided exponential
-`C exp c exp (-(κ - δ) |s|)`, which decays when `δ < κ`. Only the norm of `A - A₀` enters, so
-`A` may take values in any seminormed group, such as operators `D →L[ℝ] H` between two spaces. -/
+/-- *Decay faster than the weight gives the weighted-tail bound.* If, on the support of a cutoff
+{lean}`χ` with $`|\chi| \le 1`, the weight grows at most like $`\delta |s| + c` and $`\|A - A_0\|`
+decays like $`C \exp (-\kappa |s|)`, then $`\exp w \cdot |\chi| \cdot \|A - A_0\|` is bounded by the
+two-sided exponential $`C \exp c \exp (-(\kappa - \delta) |s|)`, which decays when
+$`\delta < \kappa`. Only the norm of $`A - A_0` enters, so {lean}`A` may take values in any
+seminormed group, such as operators continuous $`\mathbb{R}`-linear maps from $`D` to $`H` between
+two spaces. -/
 theorem exp_mul_abs_mul_norm_sub_le {G : Type*} [SeminormedAddCommGroup G] {A : ℝ → G}
     (hχ : ∀ s, |χ s| ≤ 1) {A₀ : G} {C c δ κ : ℝ}
     (hC : 0 ≤ C) (hw : ∀ s ∈ Function.support χ, w s ≤ δ * |s| + c)
@@ -237,11 +259,11 @@ theorem exp_mul_abs_mul_norm_sub_le {G : Type*} [SeminormedAddCommGroup G] {A : 
           ring
         linear_combination C * this
 
-/-- **The weighted-tail condition for a constant coefficient.** For a constant coefficient `B` and
-a free variable `v ∈ ker B`, the end tail `exp w • χ' • ι v` lies in `Lᵖ` for any continuous weight
-`w`, whatever the cutoff, as long as its derivative has compact support. The zero coefficient,
-along a constant trajectory at a critical manifold, and the asymptotic operator of a stationary
-Floer strip are the cases of interest. -/
+/-- *The weighted-tail condition for a constant coefficient.* For a constant coefficient {lean}`B`
+and a free variable $`v \in \ker B`, the end tail $`\exp w \cdot \chi' \cdot \iota v` lies in $`L^p`
+for any continuous weight {lean}`w`, whatever the cutoff, as long as its derivative has compact
+support. The zero coefficient, along a constant trajectory at a critical manifold, and the
+asymptotic operator of a stationary Floer strip are the cases of interest. -/
 theorem memLp_endTail_const {p : ℝ≥0∞} (hw : Continuous w) (hχ : ContDiff ℝ 1 χ)
     (hχ' : HasCompactSupport (deriv χ)) {B : D →L[ℝ] H} {v : D} (hv : B v = 0) :
     MemLp (endTail w χ ι (fun _ ↦ B) v) p := by
@@ -258,12 +280,12 @@ section WeightedAsymptoticSolutions
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {ι : Type*} [Fintype ι]
 
-/-- The **solutions with weighted asymptotics**: the pairs `(x, v)` of an initial value `x` and a
-family `v` of free endpoint variables in the spaces `K i` for which some solution `u` of
-`u' + A u = 0` with `u 0 = x` has square-integrable weighted difference
-`exp w • (u - ∑ i, χ i • v i)`. This is a model of the kernel of the extended operator
-(`TauCeti.WeakDerivStep.kerCoprodEndTailLEquiv`), as `TauCeti.squareIntegrableSolutions` is of the
-kernel of the trajectory operator. -/
+/-- The *solutions with weighted asymptotics*: the pairs $`(x, v)` of an initial value $`x` and a
+family $`v` of free endpoint variables in the spaces $`K i` for which some solution $`u` of
+$`u' + A u = 0` with $`u(0) = x` has square-integrable weighted difference
+$`\exp w \cdot (u - \sum_i \chi i \cdot v i)`. This is a model of the kernel of the extended
+operator ({forward}`TauCeti.WeakDerivStep.kerCoprodEndTailLEquiv`), as
+{name}`TauCeti.squareIntegrableSolutions` is of the kernel of the trajectory operator. -/
 def weightedAsymptoticSolutions (A : ℝ → F →L[ℝ] F) (w : ℝ → ℝ) (K : ι → Submodule ℝ F)
     (χ : ι → ℝ → ℝ) : Submodule ℝ (F × Π i, K i) where
   carrier := {q | ∃ u : ℝ → F, u 0 = q.1 ∧ (∀ s, HasDerivAt u (-A s (u s)) s) ∧
@@ -284,8 +306,8 @@ def weightedAsymptoticSolutions (A : ℝ → F →L[ℝ] F) (w : ℝ → ℝ) (K
     simp only [Prod.smul_snd, Pi.smul_apply, SetLike.val_smul, Finset.smul_sum, smul_sub,
       smul_comm c]
 
-/-- A pair lies in `TauCeti.weightedAsymptoticSolutions A w K χ` when its first component is the
-initial value of a solution of `u' + A u = 0` whose weighted difference from its free endpoint
+/-- A pair lies in {lean}`TauCeti.weightedAsymptoticSolutions A w K χ` when its first component is
+the initial value of a solution of $`u' + A u = 0` whose weighted difference from its free endpoint
 variables is square integrable. -/
 theorem mem_weightedAsymptoticSolutions {A : ℝ → F →L[ℝ] F} {w : ℝ → ℝ} {K : ι → Submodule ℝ F}
     {χ : ι → ℝ → ℝ} {q : F × Π i, K i} :
@@ -308,18 +330,20 @@ variable {D H : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddComm
 local notation "μ⊤" => volume.restrict ((⊤ : Opens ℝ) : Set ℝ)
 
 omit [Fact (1 ≤ p)] [∀ i, FiniteDimensional ℝ (K i)] in
-/-- The sum of the end tails of a family of free variables lies in `Lᵖ`. -/
+/-- The sum of the end tails of a family of free variables lies in $`L^p`. -/
 private theorem memLp_sum_endTail
     (hmem : ∀ i, ∀ v ∈ K i, MemLp (endTail w (χ i) ι A v) p) (v : Π i, K i) :
     MemLp (fun s ↦ ∑ i, endTail w (χ i) ι A (v i) s) p μ⊤ :=
   (memLp_finsetSum _ fun i _ ↦ hmem i (v i) (v i).property).restrict _
 
-/-- The **free endpoint variables** of a finite family of ends: the map sending `(v i)ᵢ`, with
-`v i` in the space `K i ⊆ D` of free variables at the end `i` with cutoff `χ i`, to the class in
-`Lᵖ(ℝ, H)` of the sum of their end tails. Adjoining it to the weighted trajectory operator gives
-the extended operator, `(trajectoryOperator AL).coprod (endTailL w χ (.id ℝ F) A hmem)` for
-`D = H = F`, and `(familyDomainTrajectoryOperator ι AL).coprod (endTailL w χ ι A hmem)` over a
-common domain. -/
+/-- The *free endpoint variables* of a finite family of ends: the map sending $`(v i)_i`, with
+$`v i` in the space $`K i \subseteq D` of free variables at the end $`i` with cutoff $`\chi i`, to
+the class in $`L^p(\mathbb{R}, H)` of the sum of their end tails. Adjoining it to the weighted
+trajectory operator gives the extended operator,
+$`\operatorname{coprod}(\operatorname{trajectoryOperator}(AL), \operatorname{endTailL}(w, \chi, \operatorname{id}, A, hmem))`
+for $`D = H = F`, and
+$`\operatorname{coprod}(\operatorname{familyDomainTrajectoryOperator}(\iota, AL), \operatorname{endTailL}(w, \chi, \iota, A, hmem))`
+over a common domain. -/
 def endTailL (w : ℝ → ℝ) (χ : κ → ℝ → ℝ) (ι : D →L[ℝ] H) (A : ℝ → D →L[ℝ] H)
     (hmem : ∀ i, ∀ v ∈ K i, MemLp (endTail w (χ i) ι A v) p) :
     (Π i, K i) →L[ℝ] Lp H p μ⊤ :=
@@ -341,18 +365,18 @@ theorem endTailL_apply_ae (hmem : ∀ i, ∀ v ∈ K i, MemLp (endTail w (χ i) 
 
 omit [Fact (1 ≤ p)] [∀ i, FiniteDimensional ℝ (K i)] in
 /-- The end tails of a family of free variables add up to the weighted image
-`exp w • (S' + A S)` of `S = ∑ i, χ i • v i` under `u ↦ (ι ∘ u)' + A u`, where
-`S' = ∑ i, χ i' • ι v i`. -/
+$`\exp w \cdot (S' + A S)` of $`S = \sum_i \chi i \cdot v i` under
+$`u \mapsto (\iota \circ u)' + A u`, where $`S' = \sum_i \chi i' \cdot \iota(v i)`. -/
 theorem sum_endTail_apply (v : Π i, K i) (s : ℝ) :
     ∑ i, endTail w (χ i) ι A (v i) s = Real.exp (w s) •
       (∑ i, deriv (χ i) s • ι (v i) + A s (∑ i, χ i s • (v i : D))) := by
   simp [endTail_apply, Finset.smul_sum, Finset.sum_add_distrib, map_sum]
 
-/-- **Constant solutions come from the free variables alone.** For a constant coefficient `B`,
-differentiable cutoffs adding up to `1`, and the same free variable `v₀ ∈ ker B` at every end, the
-end tails add up to `0`: the cutoff extension `∑ i, χ i • v₀ = v₀` is the constant solution of
-`(ι ∘ u)' + B u = 0`. So the pair of the zero path and these free variables lies in the kernel of
-the extended operator. -/
+/-- *Constant solutions come from the free variables alone.* For a constant coefficient {lean}`B`,
+differentiable cutoffs adding up to $`1`, and the same free variable $`v_0 \in \ker B` at every end,
+the end tails add up to $`0`: the cutoff extension $`\sum_i \chi i \cdot v_0 = v_0` is the constant
+solution of $`(\iota \circ u)' + B u = 0`. So the pair of the zero path and these free variables
+lies in the kernel of the extended operator. -/
 theorem endTailL_eq_zero_of_sum_eq_one {B : D →L[ℝ] H}
     (hmem : ∀ i, ∀ v ∈ K i, MemLp (endTail w (χ i) ι (fun _ ↦ B) v) p)
     (hχ : ∀ i, Differentiable ℝ (χ i)) (hsum : ∀ s, ∑ i, χ i s = 1) {v₀ : D} (hv₀ : B v₀ = 0)
@@ -367,9 +391,9 @@ theorem endTailL_eq_zero_of_sum_eq_one {B : D →L[ℝ] H}
   rw [hs, sum_endTail_apply, Pi.zero_apply]
   simp [hv, hv₀, ← Finset.sum_smul, hderiv]
 
-/-- **The index of the extended operator.** If an operator `T` into `Lᵖ(ℝ, H)`, such as the
-weighted trajectory operator, is Fredholm, adjoining the free endpoint variables raises its index
-by their number of dimensions. -/
+/-- *The index of the extended operator.* If an operator {lean}`T` into $`L^p(\mathbb{R}, H)`, such
+as the weighted trajectory operator, is Fredholm, adjoining the free endpoint variables raises its
+index by their number of dimensions. -/
 theorem index_coprod_endTailL {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {T : E →L[ℝ] Lp H p μ⊤} (hT : T.IsFredholm)
     (hmem : ∀ i, ∀ v ∈ K i, MemLp (endTail w (χ i) ι A v) p) :
@@ -384,9 +408,9 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {w : ℝ → ℝ
   {A : ℝ → F →L[ℝ] F} {p : ℝ≥0∞} [Fact (1 ≤ p)] {ι : Type*} [Fintype ι] {χ : ι → ℝ → ℝ}
   {K : ι → Submodule ℝ F} [∀ i, FiniteDimensional ℝ (K i)]
 
-/-- The extended operator vanishes at `(ξ, v)` exactly when the weak derivative of `ξ` is,
-almost everywhere, the right-hand side `w' ξ - A ξ - exp w • (S' + A S)` of the weighted
-equation, with `S = ∑ i, χ i • v i`. -/
+/-- The extended operator vanishes at $`(\xi, v)` exactly when the weak derivative of {lean}`ξ` is,
+almost everywhere, the right-hand side $`w' \xi - A \xi - \exp w \cdot (S' + A S)` of the weighted
+equation, with $`S = \sum_i \chi i \cdot v i`. -/
 private theorem coprod_endTailL_eq_zero_iff_ae [CompleteSpace F] (hp : p ≠ ∞) {w' : ℝ → ℝ}
     {AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
@@ -419,11 +443,11 @@ private theorem coprod_endTailL_eq_zero_iff_ae [CompleteSpace F] (hp : p ≠ ∞
     simp only [Pi.zero_apply, sub_apply, smul_apply, ContinuousLinearMap.id_apply] at hs ⊢
     linear_combination (norm := module) hs
 
-/-- **The kernel of the extended operator.** Let `AL` be the class of `A - w' • id`, the
-trajectory operator on the weighted space conjugated by `exp w`. A pair `(ξ, v)` of a path
-`ξ ∈ W^{1,p}` and free endpoint variables `v` lies in the kernel of the extended operator exactly
-when `u = exp (-w) • ξ + ∑ i, χ i • v i`, with `ξ` read through its continuous representative,
-solves `u' + A u = 0`. -/
+/-- *The kernel of the extended operator.* Let {lean}`AL` be the class of $`A - w' \cdot id`, the
+trajectory operator on the weighted space conjugated by $`\exp w`. A pair $`(\xi, v)` of a path
+$`\xi \in W^{1,p}` and free endpoint variables {lean}`v` lies in the kernel of the extended operator
+exactly when $`u = \exp(-w) \cdot \xi + \sum_i \chi i \cdot v i`, with {lean}`ξ` read through its
+continuous representative, solves $`u' + A u = 0`. -/
 theorem coprod_endTailL_eq_zero_iff [CompleteSpace F] (hp : p ≠ ∞) {w' : ℝ → ℝ}
     (hw : ∀ s, HasDerivAt w (w' s) s) (hw' : Continuous w') (hχ : ∀ i, ContDiff ℝ 1 (χ i))
     (hA : Continuous A) {AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
@@ -455,15 +479,16 @@ theorem coprod_endTailL_eq_zero_iff [CompleteSpace F] (hp : p ≠ ∞) {w' : ℝ
   exact TauCeti.forall_hasDerivAt_iff_forall_hasDerivAt_exp_neg_smul_add hw hS
 
 omit [∀ i, FiniteDimensional ℝ (K i)] in
-/-- **The free endpoint variables are the limits of the solution.** If the weight `w` is
-eventually bounded below along a filter `l` at infinity and each cutoff `χ i` tends to `a i` along
-`l`, the path
-`u = exp (-w) • ξ + ∑ i, χ i • v i` of a pair `(ξ, v)`, with `ξ` read through its continuous
-representative, tends to `∑ i, a i • v i` along `l`. For two ends with cutoffs `χ 0` equal to `1`
-near `-∞` and `0` near `+∞`, and `χ 1` the other way round, `u` tends to `v 0` at `-∞` and to
-`v 1` at `+∞`. Together with `TauCeti.WeakDerivStep.coprod_endTailL_eq_zero_iff`, the kernel of the
-extended operator consists of solutions of `u' + A u = 0` whose limits at the ends are the free
-variables, and the projections to the free variables are the endpoint evaluations. -/
+/-- *The free endpoint variables are the limits of the solution.* If the weight {lean}`w` is
+eventually bounded below along a filter {lean}`l` at infinity and each cutoff $`\chi i` tends to
+$`a i` along {lean}`l`, the path $`u = \exp(-w) \cdot \xi + \sum_i \chi i \cdot v i` of a pair
+$`(\xi, v)`, with {lean}`ξ` read through its continuous representative, tends to
+$`\sum_i a i \cdot v i` along {lean}`l`. For two ends with cutoffs $`\chi 0` equal to $`1` near
+$`-\infty` and $`0` near $`+\infty`, and $`\chi 1` the other way round, $`u` tends to $`v 0` at
+$`-\infty` and to $`v 1` at $`+\infty`. Together with
+{name}`TauCeti.WeakDerivStep.coprod_endTailL_eq_zero_iff`, the kernel of the extended operator
+consists of solutions of $`u' + A u = 0` whose limits at the ends are the free variables, and the
+projections to the free variables are the endpoint evaluations. -/
 theorem tendsto_exp_neg_smul_toZeroAtInfty_add_sum [CompleteSpace F] (hp : p ≠ ∞) {l : Filter ℝ}
     (hl : l ≤ cocompact ℝ) {C : ℝ} (hw : ∀ᶠ s in l, C ≤ w s) {a : ι → ℝ}
     (hχ : ∀ i, Tendsto (χ i) l (𝓝 (a i)))
@@ -480,11 +505,12 @@ theorem tendsto_exp_neg_smul_toZeroAtInfty_add_sum [CompleteSpace F] (hp : p ≠
   simpa using (hbdd.smul_tendsto_zero ((zero_at_infty (toZeroAtInfty hp ξ)).mono_left hl)).add
     (tendsto_finsetSum _ fun i _ ↦ (hχ i).smul_const (v i : F))
 
-/-- **Solutions with weighted asymptotics come from the kernel.** Let `AL` be the class of
-`A - w' • id`. If `u` solves `u' + A u = 0` and its weighted difference
-`exp w • (u - ∑ i, χ i • v i)` from the free endpoint variables `v` lies in `Lᵖ`, then that
-difference is the value of a path `ξ` with `(ξ, v)` in the kernel of the extended operator. This
-is the converse of `TauCeti.WeakDerivStep.coprod_endTailL_eq_zero_iff`. -/
+/-- *Solutions with weighted asymptotics come from the kernel.* Let {lean}`AL` be the class of
+$`A - w' \cdot id`. If {lean}`u` solves $`u' + A u = 0` and its weighted difference
+$`\exp w \cdot (u - \sum_i \chi i \cdot v i)` from the free endpoint variables {lean}`v` lies in
+$`L^p`, then that difference is the value of a path $`\xi` with $`(\xi, v)` in the kernel of the
+extended operator. This is the converse of
+{name}`TauCeti.WeakDerivStep.coprod_endTailL_eq_zero_iff`. -/
 theorem exists_coprod_endTailL_eq_zero_of_hasDerivAt [CompleteSpace F] {w' : ℝ → ℝ}
     (hw : ∀ s, HasDerivAt w (w' s) s) (hχ : ∀ i, Differentiable ℝ (χ i))
     {AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
@@ -529,9 +555,10 @@ variable [CompleteSpace F] {w' : ℝ → ℝ}
 
 omit [∀ i, FiniteDimensional ℝ (K i)] in
 variable (w χ) in
-/-- Evaluation `(ξ, v) ↦ (exp (-w 0) • ξ 0 + ∑ i, χ i 0 • v i, v)` at time `0`, through the
-continuous representative of `ξ`: on the kernel of the extended operator, the initial value of
-the solution `u = exp (-w) • ξ + ∑ i, χ i • v i` together with the free endpoint variables. -/
+/-- Evaluation $`(\xi, v) \mapsto (\exp(-w(0)) \cdot \xi(0) + \sum_i \chi i(0) \cdot v i, v)` at
+time $`0`, through the continuous representative of $`\xi`: on the kernel of the extended operator,
+the initial value of the solution $`u = \exp(-w) \cdot \xi + \sum_i \chi i \cdot v i` together with
+the free endpoint variables. -/
 private def freeEndpointEval :
     (WeakDerivStep volume ⊤ 2
         (ContinuousLinearMap.id ℝ (Lp F 2 (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))) ×
@@ -659,12 +686,12 @@ private theorem bijective_kerFreeEndpointEval (hA : Continuous A)
     simp only [hc, Real.exp_neg, inv_smul_smul₀ (Real.exp_pos _).ne', sub_add_cancel]
     exact Prod.ext hu0 rfl
 
-/-- **The kernel of the extended operator is the space of solutions with weighted asymptotics.**
-Let `A` be continuous, `w` differentiable with continuous derivative `w'`, the cutoffs `χ i` of
-class `C¹`, and `AL` the class of `A - w' • id`. Sending a kernel element `(ξ, v)` to the initial
-value of the solution `u = exp (-w) • ξ + ∑ i, χ i • v i` of `u' + A u = 0`
-(`TauCeti.WeakDerivStep.coprod_endTailL_eq_zero_iff`), together with `v`, is a linear equivalence
-onto `TauCeti.weightedAsymptoticSolutions A w K χ`. -/
+/-- *The kernel of the extended operator is the space of solutions with weighted asymptotics.* Let
+{lean}`A` be continuous, {lean}`w` differentiable with continuous derivative {lean}`w'`, the cutoffs
+$`\chi i` of class $`C^1`, and {lean}`AL` the class of $`A - w' \cdot id`. Sending a kernel element
+$`(\xi, v)` to the initial value of the solution $`u = \exp(-w) \cdot \xi + \sum_i \chi i \cdot v i`
+of $`u' + A u = 0` ({name}`TauCeti.WeakDerivStep.coprod_endTailL_eq_zero_iff`), together with $`v`,
+is a linear equivalence onto {lean}`TauCeti.weightedAsymptoticSolutions A w K χ`. -/
 def kerCoprodEndTailLEquiv (hA : Continuous A) (hw : ∀ s, HasDerivAt w (w' s) s)
     (hw' : Continuous w') (hχ : ∀ i, ContDiff ℝ 1 (χ i))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
@@ -673,9 +700,9 @@ def kerCoprodEndTailLEquiv (hA : Continuous A) (hw : ∀ s, HasDerivAt w (w' s) 
       weightedAsymptoticSolutions A w K χ :=
   LinearEquiv.ofBijective _ (bijective_kerFreeEndpointEval hA hw hw' hχ hAL)
 
-/-- The equivalence `TauCeti.WeakDerivStep.kerCoprodEndTailLEquiv` sends a kernel element `(ξ, v)`
-to `(u 0, v)`, for the solution `u = exp (-w) • ξ + ∑ i, χ i • v i`, with `ξ` read through its
-continuous representative. -/
+/-- The equivalence {name}`TauCeti.WeakDerivStep.kerCoprodEndTailLEquiv` sends a kernel element
+$`(\xi, v)` to $`(u(0), v)`, for the solution $`u = \exp(-w) \cdot \xi + \sum_i \chi i \cdot v i`,
+with $`\xi` read through its continuous representative. -/
 theorem kerCoprodEndTailLEquiv_apply (hA : Continuous A) (hw : ∀ s, HasDerivAt w (w' s) s)
     (hw' : Continuous w') (hχ : ∀ i, ContDiff ℝ 1 (χ i))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
@@ -687,7 +714,7 @@ theorem kerCoprodEndTailLEquiv_apply (hA : Continuous A) (hw : ∀ s, HasDerivAt
   rw [kerCoprodEndTailLEquiv, LinearEquiv.ofBijective_apply, kerFreeEndpointEval_apply,
     freeEndpointEval_apply]
 
-/-- The equivalence `TauCeti.WeakDerivStep.kerCoprodEndTailLEquiv` keeps the free endpoint
+/-- The equivalence {name}`TauCeti.WeakDerivStep.kerCoprodEndTailLEquiv` keeps the free endpoint
 variables. -/
 theorem kerCoprodEndTailLEquiv_apply_snd (hA : Continuous A) (hw : ∀ s, HasDerivAt w (w' s) s)
     (hw' : Continuous w') (hχ : ∀ i, ContDiff ℝ 1 (χ i))
@@ -697,7 +724,7 @@ theorem kerCoprodEndTailLEquiv_apply_snd (hA : Continuous A) (hw : ∀ s, HasDer
     (kerCoprodEndTailLEquiv hA hw hw' hχ hAL q : F × Π i, K i).2 = q.val.2 := by
   rw [kerCoprodEndTailLEquiv_apply]
 
-/-- The inverse of `TauCeti.WeakDerivStep.kerCoprodEndTailLEquiv` keeps the free endpoint
+/-- The inverse of {name}`TauCeti.WeakDerivStep.kerCoprodEndTailLEquiv` keeps the free endpoint
 variables. -/
 theorem kerCoprodEndTailLEquiv_symm_apply_snd (hA : Continuous A)
     (hw : ∀ s, HasDerivAt w (w' s) s) (hw' : Continuous w') (hχ : ∀ i, ContDiff ℝ 1 (χ i))
@@ -707,9 +734,10 @@ theorem kerCoprodEndTailLEquiv_symm_apply_snd (hA : Continuous A)
     ((kerCoprodEndTailLEquiv (hmem := hmem) hA hw hw' hχ hAL).symm y).val.2 = y.val.2 := by
   rw [← kerCoprodEndTailLEquiv_apply_snd hA hw hw' hχ hAL, LinearEquiv.apply_symm_apply]
 
-/-- The inverse of `TauCeti.WeakDerivStep.kerCoprodEndTailLEquiv` sends `(x, v)` to the pair whose
-path, read through its continuous representative, is the weighted difference
-`exp w • (u - ∑ i, χ i • v i)` of any solution `u` of `u' + A u = 0` with `u 0 = x`. -/
+/-- The inverse of {name}`TauCeti.WeakDerivStep.kerCoprodEndTailLEquiv` sends $`(x, v)` to the pair
+whose path, read through its continuous representative, is the weighted difference
+$`\exp w \cdot (u - \sum_i \chi i \cdot v i)` of any solution {lean}`u` of $`u' + A u = 0` with
+$`u(0) = x`. -/
 theorem coe_toZeroAtInfty_kerCoprodEndTailLEquiv_symm_apply (hA : Continuous A)
     (hw : ∀ s, HasDerivAt w (w' s) s) (hw' : Continuous w') (hχ : ∀ i, ContDiff ℝ 1 (χ i))
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)]
@@ -741,12 +769,13 @@ theorem finrank_ker_coprod_endTailL (hA : Continuous A) (hw : ∀ s, HasDerivAt 
 
 end Kernel
 
-/-- **The extended operator with hyperbolic shifted limits is Fredholm.** Let `A` be a continuous
-family of operators on a finite-dimensional real inner product space with limits `A±` at `±∞`, and
-`w'` a continuous weight slope with limits `δ±`. If the shifted limits `A± - δ± • id` have Lyapunov
-forms, that is, have no purely imaginary eigenvalue, then for the class `AL` of `A - w' • id` the
-extended operator is Fredholm. Unlike
-`TauCeti.WeakDerivStep.index_coprod_endTailL_eq_finrank_pointSpectralSubspace_sub_finrank_add`,
+/-- *The extended operator with hyperbolic shifted limits is Fredholm.* Let {lean}`A` be a
+continuous family of operators on a finite-dimensional real inner product space with limits $`A\pm`
+at $`\pm\infty`, and {lean}`w'` a continuous weight slope with limits $`\delta\pm`. If the shifted
+limits $`A\pm - \delta\pm \cdot id` have Lyapunov forms, that is, have no purely imaginary
+eigenvalue, then for the class {lean}`AL` of $`A - w' \cdot id` the extended operator is Fredholm.
+Unlike
+{forward}`TauCeti.WeakDerivStep.index_coprod_endTailL_eq_finrank_pointSpectralSubspace_sub_finrank_add`,
 the limits need not be symmetric. -/
 theorem isFredholm_coprod_endTailL_of_hasLyapunovForm {E : Type*} [NormedAddCommGroup E]
     [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] {A : ℝ → E →L[ℝ] E} {K : ι → Submodule ℝ E}
@@ -770,17 +799,18 @@ section SymmetricLimits
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **The index of the extended operator with symmetric limits.** Let `A` be a continuous family
-of operators on a finite-dimensional real inner product space with symmetric limits `A±` at `±∞`,
-and let `c` be a continuous slope tending to `δ±` at `±∞`, where `δ±` is not an eigenvalue of
-`A±`. Adjoining free endpoint variables in subspaces `K i` to the trajectory operator
-`u ↦ u' + (A - c) u` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` gives an operator of index
-`n_{< δ⁻}(A⁻) - n_{< δ⁺}(A⁺) + ∑ i, dim K i`, where `n_{< δ}(B)` is the number of eigenvalues of
-`B` below `δ`, counted with multiplicity. For `c = w'` the trajectory operator is the conjugate of
-`D_A` on the spaces weighted by `exp w`, and the extended operator is the weighted operator with
-free endpoint variables. Both operators are Fredholm, by
-`TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_sub_smul_id` and
-`ContinuousLinearMap.IsFredholm.coprod_of_finiteDimensional`. -/
+/-- *The index of the extended operator with symmetric limits.* Let {lean}`A` be a continuous family
+of operators on a finite-dimensional real inner product space with symmetric limits $`A\pm` at
+$`\pm\infty`, and let {lean}`c` be a continuous slope tending to $`\delta\pm` at $`\pm\infty`, where
+$`\delta\pm` is not an eigenvalue of $`A\pm`. Adjoining free endpoint variables in subspaces $`K i`
+to the trajectory operator $`u \mapsto u' + (A - c) u` from $`W^{1,2}(\mathbb{R}, E)` to
+$`L^2(\mathbb{R}, E)` gives an operator of index
+$`n_{< \delta^-}(A^-) - n_{< \delta^+}(A^+) + \sum_i \dim K i`, where $`n_{< \delta}(B)` is the
+number of eigenvalues of $`B` below $`\delta`, counted with multiplicity. For $`c = w'` the
+trajectory operator is the conjugate of $`D_A` on the spaces weighted by $`\exp w`, and the extended
+operator is the weighted operator with free endpoint variables. Both operators are Fredholm, by
+{name}`TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_sub_smul_id` and
+{name}`ContinuousLinearMap.IsFredholm.coprod_of_finiteDimensional`. -/
 theorem index_coprod_endTailL_eq_finrank_pointSpectralSubspace_sub_finrank_add
     {A : ℝ → E →L[ℝ] E} (hA : Continuous A) {Aminus Aplus : E →L[ℝ] E}
     (hsymminus : (Aminus : E →ₗ[ℝ] E).IsSymmetric) (hsymplus : (Aplus : E →ₗ[ℝ] E).IsSymmetric)
@@ -803,21 +833,23 @@ theorem index_coprod_endTailL_eq_finrank_pointSpectralSubspace_sub_finrank_add
     index_trajectoryOperator_sub_smul_id_eq_finrank_pointSpectralSubspace_sub_finrank hA hsymminus
       hsymplus hbot htop hc hcbot hctop hδminus hδplus AL hAL]
 
-/-- **The Morse–Bott index of a linearized trajectory.** Let `A` be a continuous family of
-operators on a finite-dimensional real inner product space with symmetric limits `A±` at `±∞`,
-and let `c` be a continuous slope tending to `δ⁻ < 0` at `-∞` and to `δ⁺ > 0` at `+∞`, below the
-spectral gaps at zero: `A⁻` has no eigenvalue in `[δ⁻, 0)` and `A⁺` has none in `(0, δ⁺]`. Adjoin
-to the trajectory operator `u ↦ u' + (A - c) u` from `W^{1,2}(ℝ, E)` to `L²(ℝ, E)` the free
-endpoint variables `ker A⁻` and `ker A⁺`, through any cutoffs `χ 0` and `χ 1`. The resulting
-operator, which is Fredholm, has index `n_{< 0}(A⁻) - n_{< 0}(A⁺) + dim ker A⁻`, where
-`n_{< 0}(B)` is the number of negative eigenvalues of `B`, counted with multiplicity.
+/-- *The Morse–Bott index of a linearized trajectory.* Let {lean}`A` be a continuous family of
+operators on a finite-dimensional real inner product space with symmetric limits $`A\pm` at
+$`\pm\infty`, and let {lean}`c` be a continuous slope tending to $`\delta^- < 0` at $`-\infty` and
+to $`\delta^+ > 0` at $`+\infty`, below the spectral gaps at zero: $`A^-` has no eigenvalue in
+$`[\delta^-, 0)` and $`A^+` has none in $`(0, \delta^+]`. Adjoin to the trajectory operator
+$`u \mapsto u' + (A - c) u` from $`W^{1,2}(\mathbb{R}, E)` to $`L^2(\mathbb{R}, E)` the free
+endpoint variables $`\ker A^-` and $`\ker A^+`, through any cutoffs {lean}`χ 0` and {lean}`χ 1`. The
+resulting operator, which is Fredholm, has index $`n_{< 0}(A^-) - n_{< 0}(A^+) + \dim \ker A^-`,
+where $`n_{< 0}(B)` is the number of negative eigenvalues of $`B`, counted with multiplicity.
 
-For the linearization of the negative gradient flow of a Morse–Bott function along a trajectory
-from a critical manifold `C` to a critical manifold `D`, with `ker A⁻ = T C` and `ker A⁺ = T D`
-and the cutoffs attached to `-∞` and `+∞`, this is the count `λ_C - λ_D + dim C` of the dimension
-of the trajectories from `C` to `D` before dividing by the translations of time. The weight counts
-the eigenvalue `0` of `A⁺`, which lies below `δ⁺`, but not that of `A⁻`, which lies above `δ⁻`;
-the free variables `ker A⁺` cancel the first, and `ker A⁻` contributes `dim C`. -/
+For the linearization of the negative gradient flow of a Morse–Bott function along a trajectory from
+a critical manifold $`C` to a critical manifold $`D`, with $`\ker A^- = T C` and $`\ker A^+ = T D`
+and the cutoffs attached to $`-\infty` and $`+\infty`, this is the count
+$`\lambda_C - \lambda_D + \dim C` of the dimension of the trajectories from $`C` to $`D` before
+dividing by the translations of time. The weight counts the eigenvalue $`0` of $`A^+`, which lies
+below $`\delta^+`, but not that of $`A^-`, which lies above $`\delta^-`; the free variables
+$`\ker A^+` cancel the first, and $`\ker A^-` contributes $`\dim C`. -/
 theorem index_coprod_endTailL_ker_eq_finrank_pointSpectralSubspace_sub_finrank_add
     {A : ℝ → E →L[ℝ] E} (hA : Continuous A) {Aminus Aplus : E →L[ℝ] E}
     (hsymminus : (Aminus : E →ₗ[ℝ] E).IsSymmetric) (hsymplus : (Aplus : E →ₗ[ℝ] E).IsSymmetric)
@@ -854,14 +886,16 @@ section ConstantTrajectory
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **The constant trajectory at a critical manifold.** Along a constant trajectory at a critical
-manifold filling `E`, the linearized coefficient is `A = 0`, whose limits have kernel `E`. With the
-weight `log cosh`, of slope `tanh`, the weighted operator is `d/ds - tanh s`, of index `-dim E`.
-Adjoining an arbitrary finite family `ι` of free variables in `E`, with arbitrary cutoffs `χ i`,
-gives index `(card ι - 1) dim E`; this is index arithmetic and does not use the cutoffs. In the
-Morse–Bott situation, which the theorem does not assume, `card ι = 2` with the cutoffs attached
-to `-∞` and `+∞`, and the index is `dim E`, the dimension of the critical manifold, as the
-Morse–Bott count `ind C - ind C + dim C` predicts for a trajectory from `C` to itself. -/
+/-- *The constant trajectory at a critical manifold.* Along a constant trajectory at a critical
+manifold filling {lean}`E`, the linearized coefficient is $`A = 0`, whose limits have kernel
+{lean}`E`. With the weight $`\log \cosh`, of slope {name}`Real.tanh`, the weighted operator is
+$`\frac{d}{ds} - \tanh s`, of index $`-\dim E`. Adjoining an arbitrary finite family {lean}`ι` of
+free variables in {lean}`E`, with arbitrary cutoffs $`\chi i`, gives index
+$`(\operatorname{card} \iota - 1) \dim E`; this is index arithmetic and does not use the cutoffs. In
+the Morse–Bott situation, which the theorem does not assume, $`\operatorname{card} \iota = 2` with
+the cutoffs attached to $`-\infty` and $`+\infty`, and the index is $`\dim E`, the dimension of the
+critical manifold, as the Morse–Bott count $`\operatorname{ind}(C) - \operatorname{ind}(C) + \dim C`
+predicts for a trajectory from $`C` to itself. -/
 theorem index_coprod_endTailL_neg_tanh_smul_id {χ : ι → ℝ → ℝ} (hχ : ∀ i, ContDiff ℝ 1 (χ i))
     (hχ' : ∀ i, HasCompactSupport (deriv (χ i)))
     {AL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}

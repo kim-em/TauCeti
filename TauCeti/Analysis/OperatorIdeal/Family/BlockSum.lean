@@ -10,50 +10,62 @@ public import Mathlib.Analysis.InnerProductSpace.l2Space
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.BlockSum
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Diagonal
 public import TauCeti.Analysis.OperatorIdeal.Family.SymmetricGauge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric-gauge ideals of orthogonal block sums
 
-For a symmetric gauge `Φ` and bounded maps `T₁ : E₁ →L[𝕜] F₁` and `T₂ : E₂ →L[𝕜] F₂`, this file
-computes the induced gauge `Φ(T₁ ⊕ T₂) = Φ∞(n ↦ aₙ(T₁ ⊕ T₂))` of the block sum
-`T₁ ⊕ T₂ = T₁.withLpProdMap p T₂`, and bounds it by the gauges of the blocks:
+For a symmetric gauge $`\Phi` and bounded maps $`T_1`, a continuous $`\Bbbk`-linear map from $`E_1`
+to $`F_1`, and $`T_2`, a continuous $`\Bbbk`-linear map from $`E_2` to $`F_2`,, this file computes
+the induced gauge $`\Phi(T_1 \oplus T_2) = \Phi_\infty(n \mapsto a_n(T_1 \oplus T_2))` of the block
+sum $`T_1 \oplus T_2 = \operatorname{withLpProdMap}(T_1, p, T_2)`, and bounds it by the gauges of
+the blocks:
 
-`max Φ(T₁) Φ(T₂) ≤ Φ(T₁ ⊕ T₂) ≤ Φ(T₁) + Φ(T₂)`.
+$`\max \Phi(T_1) \Phi(T_2) \le \Phi(T_1 \oplus T_2) \le \Phi(T_1) + \Phi(T_2)`.
 
-In particular, `T₁ ⊕ T₂` has finite gauge, that is, lies in the operator ideal attached to `Φ`,
-exactly when both blocks do.
+In particular, $`T_1 \oplus T_2` has finite gauge, that is, lies in the operator ideal attached to
+$`\Phi`, exactly when both blocks do.
 
-* **Block formula.** On Hilbert blocks, the approximation numbers of `T₁ ⊕ T₂` are the generalized
-  decreasing merge `a(T₁) ⊔↓ a(T₂)` of those of the blocks
-  (`ContinuousLinearMap.singularValue_withLpProdMap`), so `Φ(T₁ ⊕ T₂)` is the extended gauge of
-  that merge. As this does not depend on the exponent `p`, neither does `Φ(T₁ ⊕ T₂)`.
-* **Lower bound.** Each block is the compression of `T₁ ⊕ T₂` by the contractive inclusion of a
-  factor and the contractive projection onto a factor, so its gauge is at most `Φ(T₁ ⊕ T₂)` by the
-  ideal inequality. This holds for bounded maps between arbitrary seminormed spaces, as does the
-  identity `Φ(T₁ ⊕ 0) = Φ(T₁)`.
-* **Upper bound.** For decreasing sequences, `Φ∞(a ⊔↓ b) ≤ Φ∞(a) + Φ∞(b)`: realising `a` and `b`
-  as the approximation numbers of diagonal operators on `ℓ²`, the orthogonal block sum of these
-  is the sum `(D₁ ⊕ 0) + (0 ⊕ D₂)` of maps between Hilbert spaces, so subadditivity of the induced
-  gauge applies. As the approximation numbers of `T₁ ⊕ T₂` are always at most the merge of those
-  of the blocks, the bound `Φ(T₁ ⊕ T₂) ≤ Φ(T₁) + Φ(T₂)` holds for bounded maps between arbitrary
+* *Block formula.* On Hilbert blocks, the approximation numbers of $`T_1 \oplus T_2` are the
+  generalized decreasing merge $`a(T_1) \mathbin{\sqcup\!\downarrow} a(T_2)` of those of the blocks
+  ({name}`ContinuousLinearMap.singularValue_withLpProdMap`), so $`\Phi(T_1 \oplus T_2)` is the
+  extended gauge of that merge. As this does not depend on the exponent $`p`, neither does
+  $`\Phi(T_1 \oplus T_2)`.
+* *Lower bound.* Each block is the compression of $`T_1 \oplus T_2` by the contractive inclusion of
+  a factor and the contractive projection onto a factor, so its gauge is at most
+  $`\Phi(T_1 \oplus T_2)` by the ideal inequality. This holds for bounded maps between arbitrary
+  seminormed spaces, as does the identity $`\Phi(T_1 \oplus 0) = \Phi(T_1)`.
+* *Upper bound.* For decreasing sequences,
+  $`\Phi_\infty(a \mathbin{\sqcup\!\downarrow} b) \le \Phi_\infty(a) + \Phi_\infty(b)`: realising
+  $`a` and $`b` as the approximation numbers of diagonal operators on $`\mathcal{l}^2`, the
+  orthogonal block sum of these is the sum $`(D_1 \oplus 0) + (0 \oplus D_2)` of maps between
+  Hilbert spaces, so subadditivity of the induced gauge applies. As the approximation numbers of
+  $`T_1 \oplus T_2` are always at most the merge of those of the blocks, the bound
+  $`\Phi(T_1 \oplus T_2) \le \Phi(T_1) + \Phi(T_2)` holds for bounded maps between arbitrary
   seminormed spaces.
 
 ## Main results
 
-* `TauCeti.SymmetricGauge.opGauge_withLpProdMap`: `Φ(T₁ ⊕ T₂) = Φ∞(a(T₁) ⊔↓ a(T₂))`.
-* `TauCeti.SymmetricGauge.opGauge_le_opGauge_withLpProdMap_left`,
-  `TauCeti.SymmetricGauge.opGauge_le_opGauge_withLpProdMap_right`: `Φ(Tᵢ) ≤ Φ(T₁ ⊕ T₂)`.
-* `TauCeti.SymmetricGauge.opGauge_withLpProdMap_zero_right`,
-  `TauCeti.SymmetricGauge.opGauge_withLpProdMap_zero_left`: `Φ(T₁ ⊕ 0) = Φ(T₁)` and
-  `Φ(0 ⊕ T₂) = Φ(T₂)`.
-* `TauCeti.SymmetricGauge.extend_decreasingMerge_le`: `Φ∞(a ⊔↓ b) ≤ Φ∞(a) + Φ∞(b)`.
-* `TauCeti.SymmetricGauge.opGauge_withLpProdMap_le_add`: `Φ(T₁ ⊕ T₂) ≤ Φ(T₁) + Φ(T₂)`.
+* {forward}`TauCeti.SymmetricGauge.opGauge_withLpProdMap`:
+  $`\Phi(T_1 \oplus T_2) = \Phi_\infty(a(T_1) \mathbin{\sqcup\!\downarrow} a(T_2))`.
+* {forward}`TauCeti.SymmetricGauge.opGauge_le_opGauge_withLpProdMap_left`,
+  {forward}`TauCeti.SymmetricGauge.opGauge_le_opGauge_withLpProdMap_right`:
+  $`\Phi(T_i) \le \Phi(T_1 \oplus T_2)`.
+* {forward}`TauCeti.SymmetricGauge.opGauge_withLpProdMap_zero_right`,
+  {forward}`TauCeti.SymmetricGauge.opGauge_withLpProdMap_zero_left`:
+  $`\Phi(T_1 \oplus 0) = \Phi(T_1)` and $`\Phi(0 \oplus T_2) = \Phi(T_2)`.
+* {forward}`TauCeti.SymmetricGauge.extend_decreasingMerge_le`:
+  $`\Phi_\infty(a \mathbin{\sqcup\!\downarrow} b) \le \Phi_\infty(a) + \Phi_\infty(b)`.
+* {forward}`TauCeti.SymmetricGauge.opGauge_withLpProdMap_le_add`:
+  $`\Phi(T_1 \oplus T_2) \le \Phi(T_1) + \Phi(T_2)`.
 
 ## References
 
 * I. C. Gohberg, M. G. Krein, *Introduction to the Theory of Linear Nonselfadjoint Operators in
   Hilbert Space*, Translations of Mathematical Monographs 18, AMS (1969), Chapter III.
-* B. Simon, *Trace Ideals and Their Applications*, 2nd ed., Mathematical Surveys and Monographs
+* B. Simon, _Trace Ideals and Their Applications_, 2nd ed., Mathematical Surveys and Monographs
   120, AMS (2005), Chapter 1.
 -/
 
@@ -74,8 +86,8 @@ variable {𝕜 E₁ E₂ F₁ F₂ : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E₁] [NormedSpace 𝕜 E₁] [SeminormedAddCommGroup E₂] [NormedSpace 𝕜 E₂]
   [SeminormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] [SeminormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
 
-/-- **Lower bound by the first block.** The gauge of the first block is at most that of the block
-sum: `Φ(T₁) ≤ Φ(T₁ ⊕ T₂)`. -/
+/-- *Lower bound by the first block.* The gauge of the first block is at most that of the block
+sum: $`\Phi(T_1) \le \Phi(T_1 \oplus T_2)`. -/
 theorem opGauge_le_opGauge_withLpProdMap_left (T₁ : E₁ →L[𝕜] F₁) (T₂ : E₂ →L[𝕜] F₂) :
     Φ.opGauge T₁ ≤ Φ.opGauge (T₁.withLpProdMap p T₂) := by
   -- `T₁` is the compression of `T₁ ⊕ T₂` to the first factors.
@@ -88,8 +100,8 @@ theorem opGauge_le_opGauge_withLpProdMap_left (T₁ : E₁ →L[𝕜] F₁) (T�
   exact Φ.opGauge_comp_comp_le_self (WithLp.norm_fstL_le_one ..) _
     (WithLp.norm_prodContinuousLinearEquiv_symm_comp_inl_le_one ..)
 
-/-- **Lower bound by the second block.** The gauge of the second block is at most that of the block
-sum: `Φ(T₂) ≤ Φ(T₁ ⊕ T₂)`. -/
+/-- *Lower bound by the second block.* The gauge of the second block is at most that of the block
+sum: $`\Phi(T_2) \le \Phi(T_1 \oplus T_2)`. -/
 theorem opGauge_le_opGauge_withLpProdMap_right (T₁ : E₁ →L[𝕜] F₁) (T₂ : E₂ →L[𝕜] F₂) :
     Φ.opGauge T₂ ≤ Φ.opGauge (T₁.withLpProdMap p T₂) := by
   -- `T₂` is the compression of `T₁ ⊕ T₂` to the second factors.
@@ -103,7 +115,7 @@ theorem opGauge_le_opGauge_withLpProdMap_right (T₁ : E₁ →L[𝕜] F₁) (T�
     (WithLp.norm_prodContinuousLinearEquiv_symm_comp_inr_le_one ..)
 
 /-- A block sum with a zero second block has the gauge of its first block:
-`Φ(T₁ ⊕ 0) = Φ(T₁)`. -/
+$`\Phi(T_1 \oplus 0) = \Phi(T_1)`. -/
 @[simp]
 theorem opGauge_withLpProdMap_zero_right (T₁ : E₁ →L[𝕜] F₁) :
     Φ.opGauge (T₁.withLpProdMap p (0 : E₂ →L[𝕜] F₂)) = Φ.opGauge T₁ := by
@@ -119,7 +131,7 @@ theorem opGauge_withLpProdMap_zero_right (T₁ : E₁ →L[𝕜] F₁) :
     (WithLp.norm_prodContinuousLinearEquiv_symm_comp_inl_le_one ..) _ (WithLp.norm_fstL_le_one ..)
 
 /-- A block sum with a zero first block has the gauge of its second block:
-`Φ(0 ⊕ T₂) = Φ(T₂)`. -/
+$`\Phi(0 \oplus T_2) = \Phi(T_2)`. -/
 @[simp]
 theorem opGauge_withLpProdMap_zero_left (T₂ : E₂ →L[𝕜] F₂) :
     Φ.opGauge ((0 : E₁ →L[𝕜] F₁).withLpProdMap p T₂) = Φ.opGauge T₂ := by
@@ -142,9 +154,10 @@ variable {𝕜 E₁ E₂ : Type*} [RCLike 𝕜]
   [NormedAddCommGroup E₁] [InnerProductSpace 𝕜 E₁] [CompleteSpace E₁]
   [NormedAddCommGroup E₂] [InnerProductSpace 𝕜 E₂] [CompleteSpace E₂]
 
-/-- **Symmetric-gauge block formula.** For bounded maps from Hilbert spaces into inner product
-spaces, the gauge of the block sum is the extended gauge of the generalized decreasing merge of the
-approximation numbers of the blocks: `Φ(T₁ ⊕ T₂) = Φ∞(a(T₁) ⊔↓ a(T₂))`. -/
+/-- *Symmetric-gauge block formula.* For bounded maps from Hilbert spaces into inner product spaces,
+the gauge of the block sum is the extended gauge of the generalized decreasing merge of the
+approximation numbers of the blocks:
+$`\Phi(T_1 \oplus T_2) = \Phi_\infty(a(T_1) \mathbin{\sqcup\!\downarrow} a(T_2))`. -/
 theorem opGauge_withLpProdMap {F₁ F₂ : Type*}
     [SeminormedAddCommGroup F₁] [InnerProductSpace 𝕜 F₁]
     [SeminormedAddCommGroup F₂] [InnerProductSpace 𝕜 F₂]
@@ -153,9 +166,9 @@ theorem opGauge_withLpProdMap {F₁ F₂ : Type*}
       Φ.extend fun n ↦ (↑(decreasingMerge T₁.singularValue T₂.singularValue n) : ℝ≥0∞) := by
   simp only [opGauge_def, singularValue_withLpProdMap]
 
-/-- **Extended gauge of a decreasing merge.** For decreasing sequences `a` and `b`, the extended
-gauge of their generalized decreasing merge is at most the sum of their extended gauges:
-`Φ∞(a ⊔↓ b) ≤ Φ∞(a) + Φ∞(b)`. -/
+/-- *Extended gauge of a decreasing merge.* For decreasing sequences {lean}`a` and {lean}`b`, the
+extended gauge of their generalized decreasing merge is at most the sum of their extended gauges:
+$`\Phi_\infty(a \mathbin{\sqcup\!\downarrow} b) \le \Phi_\infty(a) + \Phi_\infty(b)`. -/
 theorem extend_decreasingMerge_le {a b : ℕ → ℝ≥0} (ha : Antitone a) (hb : Antitone b) :
     Φ.extend (fun n ↦ (↑(decreasingMerge a b n) : ℝ≥0∞)) ≤
       Φ.extend (fun n ↦ (a n : ℝ≥0∞)) + Φ.extend (fun n ↦ (b n : ℝ≥0∞)) := by
@@ -184,8 +197,8 @@ variable {𝕜 E₁ E₂ F₁ F₂ : Type*} [NontriviallyNormedField 𝕜]
   [SeminormedAddCommGroup E₁] [NormedSpace 𝕜 E₁] [SeminormedAddCommGroup E₂] [NormedSpace 𝕜 E₂]
   [SeminormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] [SeminormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
 
-/-- **Upper bound for block sums.** The gauge of the block sum is at most the sum of the gauges of
-the blocks: `Φ(T₁ ⊕ T₂) ≤ Φ(T₁) + Φ(T₂)`. -/
+/-- *Upper bound for block sums.* The gauge of the block sum is at most the sum of the gauges of
+the blocks: $`\Phi(T_1 \oplus T_2) \le \Phi(T_1) + \Phi(T_2)`. -/
 theorem opGauge_withLpProdMap_le_add (T₁ : E₁ →L[𝕜] F₁) (T₂ : E₂ →L[𝕜] F₂) :
     Φ.opGauge (T₁.withLpProdMap p T₂) ≤ Φ.opGauge T₁ + Φ.opGauge T₂ := by
   simp only [opGauge_def]

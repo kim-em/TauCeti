@@ -8,33 +8,37 @@ module
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import TauCeti.Analysis.Sobolev.GraphStep.Basic
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bounded first-order trajectory operator
 
-The operator `D_A = d/ds + A(s)` acts from the first-order weak-derivative graph to `Lᵖ`
-for any essentially bounded, strongly measurable family of bounded operators on a real Banach
-space. We use the existing `WeakDerivStep` over the identity map on `Lᵖ`, so its norm controls
-both the value and its weak derivative. No new Sobolev carrier is introduced.
+The operator $`D_A = d/ds + A(s)` acts from the first-order weak-derivative graph to $`L^p` for any
+essentially bounded, strongly measurable family of bounded operators on a real Banach space. We use
+the existing {name (full := TauCeti.WeakDerivStep)}`WeakDerivStep` over the identity map on $`L^p`,
+so its norm controls both the value and its weak derivative. No new Sobolev carrier is introduced.
 
-`WeakDerivStep.trajectoryOperator` is a continuous linear map. Its operator norm is at most
-`1 + ‖A‖`, and changing the coefficient changes the operator by at most the `L∞` distance
-between coefficients; as a function of the coefficient it is smooth
-(`TauCeti.WeakDerivStep.contDiff_trajectoryOperator`). Conversely, an estimate
-`‖u‖_{Lᵖ} ≤ C ‖D_A u‖` on the value of a path controls its graph norm by
-`(1 + (1 + ‖A‖) C) ‖D_A u‖`
-(`TauCeti.WeakDerivStep.norm_le_mul_norm_trajectoryOperator_of_norm_prev_le`). Solving
-`D_A u = f` is equivalent to the weak ordinary differential equation `u' = f - A u`. For
+{forward (full := TauCeti.WeakDerivStep.trajectoryOperator)}`WeakDerivStep.trajectoryOperator` is a
+continuous linear map. Its operator norm is at most $`1 + \|A\|`, and changing the coefficient
+changes the operator by at most the $`L^\infty` distance between coefficients; as a function of the
+coefficient it is smooth ({forward}`TauCeti.WeakDerivStep.contDiff_trajectoryOperator`). Conversely,
+an estimate $`\|u\|_{L^p} \le C \|D_A u\|` on the value of a path controls its graph norm by
+$`(1 + (1 + \|A\|) C) \|D_A u\|`
+({forward}`TauCeti.WeakDerivStep.norm_le_mul_norm_trajectoryOperator_of_norm_prev_le`). Solving
+$`D_A u = f` is equivalent to the weak ordinary differential equation $`u' = f - A u`. For
 differentiable representatives with locally integrable derivative, the operator agrees almost
-everywhere with the classical expression `u' + A u`. In particular, for a path in
-`W^{1,2}(ℝ, F)` with a `C¹` representative `φ`, the squared norms of the path, of its weak
-derivative and of its image under `D_A` are `∫ ‖φ‖²`, `∫ ‖φ'‖²` and `∫ ‖φ' + A φ‖²`
-(`TauCeti.WeakDerivStep.norm_prev_sq_eq_integral`,
-`TauCeti.WeakDerivStep.norm_weakFDeriv_sq_eq_integral` and
-`TauCeti.WeakDerivStep.norm_trajectoryOperator_sq_eq_integral`).
+everywhere with the classical expression $`u' + A u`. In particular, for a path in
+$`W^{1,2}(\mathbb{R}, F)` with a $`C^1` representative $`\varphi`, the squared norms of the path, of
+its weak derivative and of its image under $`D_A` are $`\int \|\varphi\|^2`, $`\int \|\varphi'\|^2`
+and $`\int \|\varphi' + A \varphi\|^2` ({name}`TauCeti.WeakDerivStep.norm_prev_sq_eq_integral`,
+{name}`TauCeti.WeakDerivStep.norm_weakFDeriv_sq_eq_integral` and
+{forward}`TauCeti.WeakDerivStep.norm_trajectoryOperator_sq_eq_integral`).
 
-On the line, for a path with a `C¹` representative `φ`, the squared norm of `D_A u` is the
-integral of `‖φ' + A φ‖²` (`TauCeti.WeakDerivStep.norm_trajectoryOperator_sq_eq_integral`).
+On the line, for a path with a $`C^1` representative $`\varphi`, the squared norm of $`D_A u` is the
+integral of $`\|\varphi' + A \varphi\|^2`
+({forward}`TauCeti.WeakDerivStep.norm_trajectoryOperator_sq_eq_integral`).
 
 These statements supply the bounded realization to which coercive estimates and compact-error
 criteria can be applied. They do not assert Fredholmness, asymptotic invertibility, or density
@@ -42,12 +46,12 @@ of smooth paths. Neither symmetry nor finite dimensionality of the target is req
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed.,
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed.,
   Appendix A.1 (first-order Fredholm operators).
-* M. Schwarz, *Morse Homology*, Chapter 2 (linearized trajectory operators).
+* M. Schwarz, _Morse Homology_, Chapter 2 (linearized trajectory operators).
 
-The coefficient action is Mathlib's `ContinuousLinearMap.holderL`, applied to evaluation;
-the domain is the closed weak-derivative graph of `TauCeti.Analysis.Sobolev.GraphStep.Basic`.
+The coefficient action is Mathlib's {name}`ContinuousLinearMap.holderL`, applied to evaluation; the
+domain is the closed weak-derivative graph of {module}`TauCeti.Analysis.Sobolev.GraphStep.Basic`.
 -/
 
 public section
@@ -63,8 +67,8 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F
   {mu : Measure ℝ} [IsFiniteMeasureOnCompacts mu] {Omega : Opens ℝ}
   {p : ENNReal} [Fact (1 ≤ p)]
 
-/-- The first-order operator `u ↦ u' + A u` on the weak-derivative graph over `Lᵖ`.
-The coefficient is an `L∞` operator field, so the definition depends only on its almost
+/-- The first-order operator $`u \mapsto u' + A u` on the weak-derivative graph over $`L^p`.
+The coefficient is an $`L^\infty` operator field, so the definition depends only on its almost
 everywhere equivalence class. -/
 def trajectoryOperator (A : Lp (F →L[ℝ] F) ∞ (mu.restrict Omega)) :
     WeakDerivStep mu Omega p (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict Omega)))
@@ -74,7 +78,7 @@ def trajectoryOperator (A : Lp (F →L[ℝ] F) ∞ (mu.restrict Omega)) :
     ((ContinuousLinearMap.id ℝ (F →L[ℝ] F)).holderL (mu.restrict Omega) ∞ p p A).comp
       (prevL (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict Omega))))
 
-/-- The operator is the sum of the weak derivative in direction `1` and the coefficient action. -/
+/-- The operator is the sum of the weak derivative in direction $`1` and the coefficient action. -/
 @[simp]
 lemma trajectoryOperator_apply (A : Lp (F →L[ℝ] F) ∞ (mu.restrict Omega))
     (u : WeakDerivStep mu Omega p (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict Omega)))) :
@@ -105,7 +109,7 @@ theorem trajectoryOperator_apply_ae (A : Lp (F →L[ℝ] F) ∞ (mu.restrict Ome
   exact hs.trans (by simp only [Pi.add_apply, hd, hA,
     ContinuousLinearMap.apply_apply, ContinuousLinearMap.id_apply])
 
-/-- The operator norm of the first-order trajectory operator is at most `1 + ‖A‖`. -/
+/-- The operator norm of the first-order trajectory operator is at most $`1 + \|A\|`. -/
 theorem norm_trajectoryOperator_le (A : Lp (F →L[ℝ] F) ∞ (mu.restrict Omega)) :
     ‖trajectoryOperator (p := p) A‖ ≤ 1 + ‖A‖ := by
   apply ContinuousLinearMap.opNorm_le_bound _ (by positivity)
@@ -135,7 +139,7 @@ theorem norm_trajectoryOperator_le (A : Lp (F →L[ℝ] F) ∞ (mu.restrict Omeg
     _ = (1 + ‖A‖) * ‖u‖ := by ring
 
 /-- The weak derivative of a path is controlled by its image under the trajectory operator and
-its `Lᵖ` norm: `‖u'‖ ≤ ‖u' + A u‖ + ‖A‖ ‖u‖`. -/
+its $`L^p` norm: $`\|u'\| \le \|u' + A u\| + \|A\| \|u\|`. -/
 theorem norm_weakFDeriv_le_norm_trajectoryOperator_add (A : Lp (F →L[ℝ] F) ∞ (mu.restrict Omega))
     (u : WeakDerivStep mu Omega p (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict Omega)))) :
     ‖weakFDeriv (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict Omega))) u‖ ≤
@@ -153,9 +157,9 @@ theorem norm_weakFDeriv_le_norm_trajectoryOperator_add (A : Lp (F →L[ℝ] F) �
       (ContinuousLinearMap.id ℝ (F →L[ℝ] F)).holder p A (prev base u) from eq_sub_of_add_eq hT.symm]
   exact (norm_sub_le _ _).trans (by gcongr)
 
-/-- **An estimate on the value controls the graph norm.** If `u` satisfies
-`‖u‖_{Lᵖ} ≤ C ‖D_A u‖_{Lᵖ}`, then its graph norm satisfies
-`‖u‖ ≤ (1 + (1 + ‖A‖) C) ‖D_A u‖_{Lᵖ}`, since its weak derivative is `D_A u - A u`. -/
+/-- *An estimate on the value controls the graph norm.* If {lean}`u` satisfies
+$`\|u\|_{L^p} \le C \|D_A u\|_{L^p}`, then its graph norm satisfies
+$`\|u\| \le (1 + (1 + \|A\|) C) \|D_A u\|_{L^p}`, since its weak derivative is $`D_A u - A u`. -/
 theorem norm_le_mul_norm_trajectoryOperator_of_norm_prev_le
     {A : Lp (F →L[ℝ] F) ∞ (mu.restrict Omega)} {C : ℝ}
     (u : WeakDerivStep mu Omega p (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict Omega))))
@@ -176,8 +180,8 @@ lemma trajectoryOperator_sub (A B : Lp (F →L[ℝ] F) ∞ (mu.restrict Omega)) 
   simp only [trajectoryOperator, map_sub, ContinuousLinearMap.sub_comp]
   abel
 
-/-- An `L∞` perturbation of the coefficient changes the trajectory operator by at most the same
-amount in operator norm. -/
+/-- An $`L^\infty` perturbation of the coefficient changes the trajectory operator by at most the
+same amount in operator norm. -/
 theorem norm_trajectoryOperator_sub_le (A B : Lp (F →L[ℝ] F) ∞ (mu.restrict Omega)) :
     ‖trajectoryOperator (p := p) A - trajectoryOperator B‖ ≤ ‖A - B‖ := by
   rw [trajectoryOperator_sub]
@@ -198,15 +202,15 @@ theorem norm_trajectoryOperator_sub_le (A B : Lp (F →L[ℝ] F) ∞ (mu.restric
           exact (ContinuousLinearMap.norm_holderL_le _).trans ContinuousLinearMap.norm_id_le)
     _ = ‖A - B‖ := by ring
 
-/-- The trajectory operator depends `1`-Lipschitz continuously on its `L∞` coefficient, for the
-operator norm. -/
+/-- The trajectory operator depends $`1`-Lipschitz continuously on its $`L^\infty` coefficient, for
+the operator norm. -/
 theorem lipschitzWith_trajectoryOperator :
     LipschitzWith 1 (trajectoryOperator (F := F) (mu := mu) (Omega := Omega) (p := p)) :=
   LipschitzWith.of_dist_le_mul fun A B ↦ by
     simpa only [dist_eq_norm, NNReal.coe_one, one_mul] using norm_trajectoryOperator_sub_le A B
 
-/-- The trajectory operator depends smoothly on its `L∞` coefficient: it is the operator with
-coefficient `0` plus a continuous linear function of the coefficient. -/
+/-- The trajectory operator depends smoothly on its $`L^\infty` coefficient: it is the operator with
+coefficient $`0` plus a continuous linear function of the coefficient. -/
 theorem contDiff_trajectoryOperator {n : WithTop ℕ∞} :
     ContDiff ℝ n (trajectoryOperator (F := F) (mu := mu) (Omega := Omega) (p := p)) := by
   have h : trajectoryOperator (F := F) (mu := mu) (Omega := Omega) (p := p) = fun A ↦
@@ -219,7 +223,7 @@ theorem contDiff_trajectoryOperator {n : WithTop ℕ∞} :
   exact contDiff_const.add ((ContinuousLinearMap.contDiff _).clm_comp contDiff_const)
 
 /-- Solving the bounded trajectory equation is equivalent to solving the weak ordinary
-differential equation `u' = f - A u`. -/
+differential equation $`u' = f - A u`. -/
 theorem trajectoryOperator_eq_iff_hasWeakLineDerivOn
     (A : Lp (F →L[ℝ] F) ∞ (mu.restrict Omega))
     (u : WeakDerivStep mu Omega p (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict Omega))))
@@ -246,10 +250,10 @@ theorem trajectoryOperator_eq_iff_hasWeakLineDerivOn
     rw [hs, hd']
     exact sub_add_cancel _ _
 
-/-- **Weak solutions are values of graph elements.** If an `Lᵖ` path `x` has weak derivative
-`f - A x`, then `x` is the value of an element `u` of the weak-derivative graph with
-`D_A u = f`. This is the converse of `trajectoryOperator_eq_iff_hasWeakLineDerivOn`: there the
-element `u` is given, here it is constructed from `x`. -/
+/-- *Weak solutions are values of graph elements.* If an $`L^p` path {lean}`x` has weak derivative
+$`f - A x`, then {lean}`x` is the value of an element $`u` of the weak-derivative graph with
+$`D_A u = f`. This is the converse of {name}`trajectoryOperator_eq_iff_hasWeakLineDerivOn`: there
+the element $`u` is given, here it is constructed from {lean}`x`. -/
 theorem exists_prev_eq_and_trajectoryOperator_eq_of_hasWeakLineDerivOn
     (A : Lp (F →L[ℝ] F) ∞ (mu.restrict Omega)) {x f : Lp F p (mu.restrict Omega)}
     (h : HasWeakLineDerivOn mu Omega (x : ℝ → F) (fun s ↦ f s - A s (x s)) 1) :
@@ -276,7 +280,7 @@ variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F
   {p : ENNReal} [Fact (1 ≤ p)]
 
 /-- For a differentiable representative whose derivative is locally integrable, the Sobolev
-trajectory operator agrees almost everywhere with the classical expression `v' + A v`. -/
+trajectory operator agrees almost everywhere with the classical expression $`v' + A v`. -/
 theorem trajectoryOperator_apply_ae_eq_deriv_add
     (A : Lp (F →L[ℝ] F) ∞ (mu.restrict Omega))
     (u : WeakDerivStep mu Omega p (ContinuousLinearMap.id ℝ (Lp F p (mu.restrict Omega))))
@@ -294,7 +298,7 @@ theorem trajectoryOperator_apply_ae_eq_deriv_add
     with s hs hd hs'
   rw [hs, hd, hs', fderiv_apply_one_eq_deriv]
 
-/-! ### Norms of a path with a `C¹` representative -/
+/-! ### Norms of a path with a $`C^1` representative -/
 
 section Smooth
 
@@ -302,8 +306,8 @@ variable {u : WeakDerivStep volume ⊤ 2
   (ContinuousLinearMap.id ℝ (Lp F 2 (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))} {φ : ℝ → F}
   {A : ℝ → F →L[ℝ] F}
 
-/-- On a path with a `C¹` representative `φ`, the squared norm of `D_A` is
-`∫ ‖φ' + A φ‖²`. -/
+/-- On a path with a $`C^1` representative {lean}`φ`, the squared norm of $`D_A` is
+$`\int \|\varphi' + A \varphi\|^2`. -/
 theorem norm_trajectoryOperator_sq_eq_integral (hφ : ContDiff ℝ 1 φ)
     (hu : ⇑(prev _ u) =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] φ)
     (AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))

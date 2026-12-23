@@ -7,54 +7,61 @@ module
 
 public import Mathlib.Analysis.Calculus.LocalExtr.Basic
 public import TauCeti.Analysis.Convex.Polyhedron.SignCell.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The feasible set and the linearized cone of a nonlinear program
 
-A nonlinear program in a real normed space `E` minimizes an objective over the *feasible set*
-`{x | (∀ i, g i x ≤ 0) ∧ ∀ j, h j x = 0}` of a family `g : ι → E → ℝ` of inequality constraints
-and a family `h : κ → E → ℝ` of equality constraints. The inequality constraint `i` is *active*
-at `x` when `g i x = 0`.
+A nonlinear program in a real normed space $`E` minimizes an objective over the _feasible set_
+$`\{x \mid (\forall i, g(i, x) \le 0) \land \forall j, h(j, x) = 0\}` of a family
+$`g : \iota \to E \to \mathbb{R}` of inequality constraints and a family
+$`h : \kappa \to E \to \mathbb{R}` of equality constraints. The inequality constraint $`i` is
+_active_ at $`x` when $`g(i, x) = 0`.
 
-First-order optimality conditions compare two cones at a feasible point `x`: the geometric
-tangent cone `posTangentConeAt (feasibleSet g h) x` of the feasible set, and the *linearized
-cone*, the directions `d` with `fderiv ℝ (g i) x d ≤ 0` for every active `i` and
-`fderiv ℝ (h j) x d = 0` for every `j`. The linearized cone is computed from the derivatives of
-the constraints alone. This file defines the feasible set and the linearized cone, and proves that
-the tangent cone is always contained in the linearized cone. Constraint qualifications are
-conditions under which the two cones, or their polars, agree; the inclusion can be strict (on
-`{x : ℝ | x ^ 2 ≤ 0} = {0}` at `0`, the tangent cone is `{0}` and the linearized cone is `ℝ`).
+First-order optimality conditions compare two cones at a feasible point $`x`: the geometric tangent
+cone $`\operatorname{posTangentConeAt}(\operatorname{feasibleSet}(g, h), x)` of the feasible set,
+and the *linearized cone*, the directions $`d` with
+$`\operatorname{fderiv}(\mathbb{R}, g(i), x, d) \le 0` for every active $`i` and
+$`\operatorname{fderiv}(\mathbb{R}, h(j), x, d) = 0` for every $`j`. The linearized cone is computed
+from the derivatives of the constraints alone. This file defines the feasible set and the linearized
+cone, and proves that the tangent cone is always contained in the linearized cone. Constraint
+qualifications are conditions under which the two cones, or their polars, agree; the inclusion can
+be strict (on {lean}`{x : ℝ | x ^ 2 ≤ 0} = {0}` at $`0`, the tangent cone is $`\{0\}` and the
+linearized cone is $`\mathbb{R}`).
 
-The linearized cone is defined with `fderiv`, which is `0` at a point of non-differentiability, so
-an active `g i` or an `h j` that is not differentiable at `x` imposes no condition. The inclusion
-therefore needs no differentiability hypothesis, nor that `x` be feasible. The inactive
-inequality constraints do not enter the linearized cone.
+The linearized cone is defined with {name}`fderiv`, which is $`0` at a point of
+non-differentiability, so an active $`g(i)` or an $`h(j)` that is not differentiable at $`x` imposes
+no condition. The inclusion therefore needs no differentiability hypothesis, nor that $`x` be
+feasible. The inactive inequality constraints do not enter the linearized cone.
 
-Second-order optimality conditions restrict the linearized cone further to the *critical cone* of
-an objective `f`, the directions of the linearized cone along which `f` does not increase to first
+Second-order optimality conditions restrict the linearized cone further to the _critical cone_ of
+an objective $`f`, the directions of the linearized cone along which $`f` does not increase to first
 order. A tangent direction of the feasible set with this property is critical.
 
 ## Main definitions
 
-* `TauCeti.NonlinearProgramming.feasibleSet g h`: the feasible set of the constraints `g`, `h`.
-* `TauCeti.NonlinearProgramming.linearizedCone g h x`: the linearized cone at `x`, a
-  `PointedCone ℝ E`, the weak sign cell cone of the derivatives of the active inequality
-  constraints (sign `≤ 0`) and the equality constraints (sign `= 0`).
-* `TauCeti.NonlinearProgramming.criticalCone f g h x`: the critical cone of `f` at `x`, the
-  `PointedCone ℝ E` of the directions of the linearized cone along which `f` does not increase to
-  first order.
+* {forward_lean}`TauCeti.NonlinearProgramming.feasibleSet g h`: the feasible set of the constraints
+  $`g`, $`h`.
+* {forward}`TauCeti.NonlinearProgramming.linearizedCone` of $`g`, $`h` at $`x`: the linearized cone
+  at $`x`, a real {name}`PointedCone` in $`E`, the weak sign cell cone of the derivatives of the
+  active inequality constraints (sign $`\le 0`) and the equality constraints (sign $`= 0`).
+* {forward}`TauCeti.NonlinearProgramming.criticalCone` of $`f`, $`g`, $`h` at $`x`: the critical
+  cone of $`f` at $`x`, the real {name}`PointedCone` in $`E` of the directions of the linearized
+  cone along which $`f` does not increase to first order.
 
 ## Main statements
 
-* `TauCeti.NonlinearProgramming.posTangentConeAt_feasibleSet_subset_linearizedCone`: the tangent
-  cone of the feasible set is contained in the linearized cone.
-* `TauCeti.NonlinearProgramming.isClosed_linearizedCone`: the linearized cone is closed. Its
-  convexity is `PointedCone.convex`.
-* `TauCeti.NonlinearProgramming.linearizedCone_eq_top_iff`: the linearized cone is the whole
-  space exactly when the relevant derivatives vanish.
-* `TauCeti.NonlinearProgramming.isClosed_criticalCone`: the critical cone is closed.
-* `TauCeti.NonlinearProgramming.mem_criticalCone_of_mem_posTangentConeAt`: a tangent direction
-  along which `f` does not increase to first order is critical.
+* {forward}`TauCeti.NonlinearProgramming.posTangentConeAt_feasibleSet_subset_linearizedCone`: the
+  tangent cone of the feasible set is contained in the linearized cone.
+* {forward}`TauCeti.NonlinearProgramming.isClosed_linearizedCone`: the linearized cone is closed.
+  Its convexity is {name}`PointedCone.convex`.
+* {forward}`TauCeti.NonlinearProgramming.linearizedCone_eq_top_iff`: the linearized cone is the
+  whole space exactly when the relevant derivatives vanish.
+* {forward}`TauCeti.NonlinearProgramming.isClosed_criticalCone`: the critical cone is closed.
+* {forward}`TauCeti.NonlinearProgramming.mem_criticalCone_of_mem_posTangentConeAt`: a tangent
+  direction along which $`f` does not increase to first order is critical.
 
 ## References
 
@@ -62,7 +69,7 @@ order. A tangent direction of the feasible set with this property is critical.
   and Fundamental Algorithms*, Chalmers University of Technology, 2005, chapter 5: Lemma 5.10,
   p. 124 (inequality constraints), and the proof of Proposition 5.36, p. 134 (equality
   constraints written as two inequalities).
-* F. Pacaud, *Sensitivity analysis for parametric nonlinear programming: a tutorial*,
+* F. Pacaud, _Sensitivity analysis for parametric nonlinear programming: a tutorial_,
   arXiv:2504.15851, Definition 2.1, (2.10) (the critical cone).
 -/
 
@@ -76,8 +83,8 @@ variable {E ι κ : Type*}
 
 section FeasibleSet
 
-/-- The feasible set of the inequality constraints `g i ≤ 0` and the equality constraints
-`h j = 0`. -/
+/-- The feasible set of the inequality constraints $`g i \le 0` and the equality constraints
+$`h j = 0`. -/
 def feasibleSet (g : ι → E → ℝ) (h : κ → E → ℝ) : Set E :=
   {x | (∀ i, g i x ≤ 0) ∧ ∀ j, h j x = 0}
 
@@ -87,8 +94,8 @@ variable {g : ι → E → ℝ} {h : κ → E → ℝ} {x : E}
 theorem mem_feasibleSet : x ∈ feasibleSet g h ↔ (∀ i, g i x ≤ 0) ∧ ∀ j, h j x = 0 :=
   Iff.rfl
 
-/-- The feasible set is the intersection of the sublevel sets `{g i ≤ 0}` and the zero sets
-`{h j = 0}`. -/
+/-- The feasible set is the intersection of the sublevel sets $`\{g i \le 0\}` and the zero sets
+$`\{h j = 0\}`. -/
 theorem feasibleSet_eq_iInter_inter_iInter (g : ι → E → ℝ) (h : κ → E → ℝ) :
     feasibleSet g h = (⋂ i, {x | g i x ≤ 0}) ∩ ⋂ j, {x | h j x = 0} := by
   ext; simp
@@ -105,9 +112,10 @@ variable [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 section LinearizedCone
 
-/-- The linearized cone at `x` of the constraints `g i ≤ 0` and `h j = 0`: the cone of
-directions `d` with `fderiv ℝ (g i) x d ≤ 0` for every inequality constraint active at `x` (that
-is, `g i x = 0`) and `fderiv ℝ (h j) x d = 0` for every equality constraint. -/
+/-- The linearized cone at {lean}`x` of the constraints $`g i \le 0` and $`h j = 0`: the cone of
+directions $`d` with $`\operatorname{fderiv}(\mathbb{R}, g(i), x, d) \le 0` for every inequality
+constraint active at {lean}`x` (that is, $`g(i, x) = 0`) and
+$`\operatorname{fderiv}(\mathbb{R}, h(j), x, d) = 0` for every equality constraint. -/
 noncomputable def linearizedCone (g : ι → E → ℝ) (h : κ → E → ℝ) (x : E) : PointedCone ℝ E :=
   Convex.weakSignCellCone
     (Sum.elim (fun i : {i // g i x = 0} ↦ fderiv ℝ (g i) x) fun j ↦ fderiv ℝ (h j) x)
@@ -123,8 +131,9 @@ theorem mem_linearizedCone :
     Sum.forall]
   simp
 
-/-- The linearized cone is closed, since the derivatives `fderiv ℝ (g i) x` and
-`fderiv ℝ (h j) x` are continuous linear maps. -/
+/-- The linearized cone is closed, since the derivatives
+$`\operatorname{fderiv}(\mathbb{R}, g(i), x)` and $`\operatorname{fderiv}(\mathbb{R}, h(j), x)` are
+continuous linear maps. -/
 theorem isClosed_linearizedCone (g : ι → E → ℝ) (h : κ → E → ℝ) (x : E) :
     IsClosed (linearizedCone g h x : Set E) := by
   rw [linearizedCone, Convex.coe_weakSignCellCone]
@@ -151,10 +160,10 @@ theorem linearizedCone_of_isEmpty [IsEmpty ι] [IsEmpty κ] (g : ι → E → �
     (x : E) : linearizedCone g h x = ⊤ :=
   linearizedCone_eq_top_iff.2 ⟨isEmptyElim, isEmptyElim⟩
 
-/-- **The tangent cone lies in the linearized cone.** Every tangent direction of the feasible set
-at `x` makes every active inequality constraint nonincreasing and every equality constraint
-stationary to first order. No differentiability of the constraints and no feasibility of `x` is
-assumed. -/
+/-- *The tangent cone lies in the linearized cone.* Every tangent direction of the feasible set at
+{lean}`x` makes every active inequality constraint nonincreasing and every equality constraint
+stationary to first order. No differentiability of the constraints and no feasibility of {lean}`x`
+is assumed. -/
 theorem posTangentConeAt_feasibleSet_subset_linearizedCone (g : ι → E → ℝ) (h : κ → E → ℝ)
     (x : E) : posTangentConeAt (feasibleSet g h) x ⊆ linearizedCone g h x := by
   intro d hd
@@ -183,10 +192,10 @@ end LinearizedCone
 
 section CriticalCone
 
-/-- The critical cone at `x` of the objective `f` and the constraints `g i ≤ 0` and `h j = 0`: the
-cone of directions `d` of the linearized cone along which `f` does not increase to first order,
-`fderiv ℝ f x d ≤ 0`. Second-order optimality conditions test the Hessian of the Lagrangian on
-these directions. -/
+/-- The critical cone at {lean}`x` of the objective {lean}`f` and the constraints $`g i \le 0` and
+$`h j = 0`: the cone of directions $`d` of the linearized cone along which {lean}`f` does not
+increase to first order, $`\operatorname{fderiv}(\mathbb{R}, f, x, d) \le 0`. Second-order
+optimality conditions test the Hessian of the Lagrangian on these directions. -/
 noncomputable def criticalCone (f : E → ℝ) (g : ι → E → ℝ) (h : κ → E → ℝ) (x : E) :
     PointedCone ℝ E where
   carrier := {d | d ∈ linearizedCone g h x ∧ fderiv ℝ f x d ≤ 0}
@@ -209,14 +218,14 @@ theorem criticalCone_le_linearizedCone (f : E → ℝ) (g : ι → E → ℝ) (h
     criticalCone f g h x ≤ linearizedCone g h x :=
   fun _ hd ↦ hd.1
 
-/-- The critical cone is closed. Its convexity is `PointedCone.convex`. -/
+/-- The critical cone is closed. Its convexity is {name}`PointedCone.convex`. -/
 theorem isClosed_criticalCone (f : E → ℝ) (g : ι → E → ℝ) (h : κ → E → ℝ) (x : E) :
     IsClosed (criticalCone f g h x : Set E) :=
   (isClosed_linearizedCone g h x).inter
     (isClosed_le (fderiv ℝ f x).continuous continuous_const)
 
-/-- A tangent direction of the feasible set along which `f` does not increase to first order is
-critical. -/
+/-- A tangent direction of the feasible set along which {lean}`f` does not increase to first order
+is critical. -/
 theorem mem_criticalCone_of_mem_posTangentConeAt (hd : d ∈ posTangentConeAt (feasibleSet g h) x)
     (hfd : fderiv ℝ f x d ≤ 0) : d ∈ criticalCone f g h x :=
   ⟨posTangentConeAt_feasibleSet_subset_linearizedCone g h x hd, hfd⟩

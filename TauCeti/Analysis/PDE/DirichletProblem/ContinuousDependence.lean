@@ -8,61 +8,70 @@ module
 public import TauCeti.Analysis.PDE.DirichletProblem
 import TauCeti.Topology.Algebra.Module.ClosedSubmodule
 import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous dependence of the Dirichlet problem on its coefficients and data
 
-For a divergence-form operator `L u = -∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u` on an open set `Ω ⊆ ℝⁿ`, the
-weak solution `u ∈ H¹(Ω)` of `L u = ℓ` with boundary values `u - g ∈ H¹₀(Ω)` depends Lipschitz
-continuously on the coefficients `a, b, c` in `L^∞(Ω)`, on the forcing `ℓ ∈ H⁻¹(Ω) = (H¹₀(Ω))*`
-and on the boundary data `g ∈ H¹(Ω)`, with constants governed by the coercivity constant of the
-energy form. Let `u` solve the problem for `(a, b, c, ℓ, g)`, whose energy form `B` satisfies
-`C ‖w‖² ≤ B(w, w)` on `H¹₀(Ω)`, and let `u'` solve it for `(a', b', c', ℓ', g')`. With
-`h = g - g'`, the function `w = u - u' - h` lies in `H¹₀(Ω)`, and testing both equations against
-it gives
+For a divergence-form operator $`L u = -\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u` on
+an open set $`\Omega \subseteq \mathbb{R}^n`, the weak solution $`u \in H^1(\Omega)` of
+$`L u = \mathcal{l}` with boundary values $`u - g \in H^1_0(\Omega)` depends Lipschitz continuously
+on the coefficients $`a, b, c` in $`L^{\infty}(\Omega)`, on the forcing
+$`\mathcal{l} \in H^{-1}(\Omega) = (H^1_0(\Omega))^*` and on the boundary data $`g \in H^1(\Omega)`,
+with constants governed by the coercivity constant of the energy form. Let $`u` solve the problem
+for $`(a, b, c, \mathcal{l}, g)`, whose energy form $`B` satisfies $`C \|w\|^2 \le B(w, w)` on
+$`H^1_0(\Omega)`, and let $`u'` solve it for $`(a', b', c', \mathcal{l}', g')`. With $`h = g - g'`,
+the function $`w = u - u' - h` lies in $`H^1_0(\Omega)`, and testing both equations against it gives
 
-`C ‖w‖² ≤ B(w, w) = (ℓ - ℓ')(w) - (B - B')(u', w) - B(h, w)`.
+$`C \|w\|^2 \le B(w, w) = (\mathcal{l} - \mathcal{l}')(w) - (B - B')(u', w) - B(h, w)`.
 
-The difference of the energy forms is the energy form of the difference of the coefficients,
-bounded by the `L^∞` bounds `Λ, β, γ` of `a - a'`, `b - b'` and `c - c'`. Hence
+The difference of the energy forms is the energy form of the difference of the coefficients, bounded
+by the $`L^{\infty}` bounds $`\Lambda, \beta, \gamma` of $`a - a'`, $`b - b'` and $`c - c'`. Hence
 
-`‖u - u'‖ ≤ ‖h‖ + (‖ℓ - ℓ'‖ + ‖B‖ ‖h‖ + (Λ + β + γ) ‖u'‖) / C`,
+$`\|u - u'\| \le \|h\| + (\|\mathcal{l} - \mathcal{l}'\| + \|B\| \|h\| + (\Lambda + \beta + \gamma) \|u'\|) / C`,
 
-where `‖B‖` is the norm of `B` as a bounded bilinear form on `H¹(Ω)`. Only the first energy form
-needs to be coercive. In particular, solutions for coefficients, forcings and boundary
-data converging to a coercive limit problem converge in `H¹(Ω)` to its solution. This is the
-continuity of the solution map that makes the coefficient-to-solution map of a quasilinear
-equation `-∂ᵢ(Aⁱʲ(x, u) ∂ⱼu) = ℓ` continuous, as needed for a Schauder fixed-point argument.
+where $`\|B\|` is the norm of $`B` as a bounded bilinear form on $`H^1(\Omega)`. Only the first
+energy form needs to be coercive. In particular, solutions for coefficients, forcings and boundary
+data converging to a coercive limit problem converge in $`H^1(\Omega)` to its solution. This is the
+continuity of the solution map that makes the coefficient-to-solution map of a quasilinear equation
+$`-\partial_i(A^{ij}(x, u) \partial_j u) = \mathcal{l}` continuous, as needed for a Schauder
+fixed-point argument.
 
-Uniform convergence of the coefficients is not necessary: if the principal coefficients `a' i`
-converge to `a` almost everywhere on `Ω`, with `a - a' i` bounded by one constant and the energy
-forms of `(a' i, b, c)` uniformly coercive, then the solutions with the same forcing and the same
-boundary values converge in `H¹(Ω)`. Testing with `w = u' i - u` gives
-`C ‖w‖² ≤ ∫ ⟨(a - a' i) ∇u, ∇w⟩`, Young's inequality turns this into
-`C² ‖w‖² ≤ ∫ ‖a - a' i‖² ‖∇u‖²`, and the right-hand side tends to `0` by dominated convergence.
+Uniform convergence of the coefficients is not necessary: if the principal coefficients $`a' i`
+converge to $`a` almost everywhere on $`\Omega`, with $`a - a' i` bounded by one constant and the
+energy forms of $`(a' i, b, c)` uniformly coercive, then the solutions with the same forcing and the
+same boundary values converge in $`H^1(\Omega)`. Testing with $`w = u' i - u` gives
+$`C \|w\|^2 \le \int \langle (a - a' i) \nabla u, \nabla w \rangle`, Young's inequality turns this
+into $`C^2 \|w\|^2 \le \int \|a - a' i\|^2 \|\nabla u\|^2`, and the right-hand side tends to $`0` by
+dominated convergence.
 
 ## Main declarations
 
-* `TauCeti.PDE.norm_sub_le_of_sub_sub_mem_w1p0Submodule_of_forall_energyFormH1_eq`: the stability
-  estimate for data in `H⁻¹(Ω)` and boundary values in `H¹(Ω)`, from the two-problem energy
-  estimate `TauCeti.PDE.norm_sub_sub_le_of_sub_sub_mem_w1p0Submodule_of_forall_energyFormH1_eq`.
-* `TauCeti.PDE.norm_sub_le_of_forall_energyFormH1_eq`: its case of zero boundary values, for
-  solutions in `H¹₀(Ω)`.
-* `TauCeti.PDE.norm_sub_le_of_isWeakSolutionDirichlet`: for a common right-hand side
-  `f ∈ L²(Ω)` and coercivity constants `C, C'`, `‖u - u'‖ ≤ (Λ + β + γ) ‖f‖ / (C C')`.
-* `TauCeti.PDE.tendsto_of_sub_mem_w1p0Submodule_of_forall_energyFormH1_eq`: weak solutions for
-  coefficients converging in `L^∞(Ω)`, forcings converging in `H⁻¹(Ω)` and boundary data
-  converging in `H¹(Ω)` converge in `H¹(Ω)`, provided the limit energy form is coercive.
-* `TauCeti.PDE.tendsto_of_isWeakSolutionDirichlet`: for zero boundary values and a common
-  right-hand side `f ∈ L²(Ω)` the same conclusion holds in `H¹₀(Ω)`.
+* {forward}`TauCeti.PDE.norm_sub_le_of_sub_sub_mem_w1p0Submodule_of_forall_energyFormH1_eq`: the
+  stability estimate for data in $`H^{-1}(\Omega)` and boundary values in $`H^1(\Omega)`, from the
+  two-problem energy estimate
+  {name}`TauCeti.PDE.norm_sub_sub_le_of_sub_sub_mem_w1p0Submodule_of_forall_energyFormH1_eq`.
+* {forward}`TauCeti.PDE.norm_sub_le_of_forall_energyFormH1_eq`: its case of zero boundary values,
+  for solutions in $`H^1_0(\Omega)`.
+* {forward}`TauCeti.PDE.norm_sub_le_of_isWeakSolutionDirichlet`: for a common right-hand side
+  $`f \in L^2(\Omega)` and coercivity constants $`C, C'`,
+  $`\|u - u'\| \le (\Lambda + \beta + \gamma) \|f\| / (C C')`.
+* {forward}`TauCeti.PDE.tendsto_of_sub_mem_w1p0Submodule_of_forall_energyFormH1_eq`: weak solutions
+  for coefficients converging in $`L^{\infty}(\Omega)`, forcings converging in $`H^{-1}(\Omega)` and
+  boundary data converging in $`H^1(\Omega)` converge in $`H^1(\Omega)`, provided the limit energy
+  form is coercive.
+* {forward}`TauCeti.PDE.tendsto_of_isWeakSolutionDirichlet`: for zero boundary values and a common
+  right-hand side $`f \in L^2(\Omega)` the same conclusion holds in $`H^1_0(\Omega)`.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 6.2.2.
-* P. G. Ciarlet, *The Finite Element Method for Elliptic Problems*, Theorem 4.1.1 (the first
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 6.2.2.
+* P. G. Ciarlet, _The Finite Element Method for Elliptic Problems_, Theorem 4.1.1 (the first
   Strang lemma, the same perturbation argument for approximate forms).
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  Section 8.2 (the Dirichlet problem `u - g ∈ W^{1,2}_0(Ω)` for weak solutions).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  Section 8.2 (the Dirichlet problem $`u - g \in W^{1,2}_0(\Omega)` for weak solutions).
 -/
 
 public section
@@ -86,21 +95,22 @@ attribute [local instance] W1p0.instNormedAddCommGroup W1p0.instInnerProductSpac
 -- energy form `TauCeti.PDE.energyFormH1L` is found by instance search.
 attribute [local instance] instSeminormedAddCommGroupW1p instNormedSpaceW1p
 
-/-- **Stability of the Dirichlet problem under perturbation of the energy form, the data and
-the boundary values.** Let `u ∈ H¹(Ω)` satisfy `B(u, v) = ℓ(v)` for every `v ∈ H¹₀(Ω)`, where `B`
-is the energy form of the coefficients `(a, b, c)` and satisfies `C ‖w‖² ≤ B(w, w)` on `H¹₀(Ω)`
-with `0 < C`, and let `u' ∈ H¹(Ω)` satisfy `B'(u', v) = ℓ'(v)` for the energy form `B'` of
-`(a', b', c')`. Let `u - u'` differ from `h ∈ H¹(Ω)` by an element of `H¹₀(Ω)`, for instance
-`h = g - g'` when `u - g` and `u' - g'` lie in `H¹₀(Ω)`. If `N ≥ 0` bounds the functional `B(h, ·)`
-and `D ≥ 0` bounds the functional `B(u', ·) - B'(u', ·)` on `H¹₀(Ω)`, then
+/-- *Stability of the Dirichlet problem under perturbation of the energy form, the data and the
+boundary values.* Let $`u \in H^1(\Omega)` satisfy $`B(u, v) = \mathcal{l}(v)` for every
+$`v \in H^1_0(\Omega)`, where $`B` is the energy form of the coefficients $`(a, b, c)` and satisfies
+$`C \|w\|^2 \le B(w, w)` on $`H^1_0(\Omega)` with $`0 < C`, and let $`u' \in H^1(\Omega)` satisfy
+$`B'(u', v) = \mathcal{l}'(v)` for the energy form $`B'` of $`(a', b', c')`. Let $`u - u'` differ
+from $`h \in H^1(\Omega)` by an element of $`H^1_0(\Omega)`, for instance $`h = g - g'` when
+$`u - g` and $`u' - g'` lie in $`H^1_0(\Omega)`. If $`N \ge 0` bounds the functional $`B(h, \cdot)`
+and $`D \ge 0` bounds the functional $`B(u', \cdot) - B'(u', \cdot)` on $`H^1_0(\Omega)`, then
 
-`‖u - u'‖ ≤ ‖h‖ + (‖ℓ - ℓ'‖ + N + D) / C`.
+$`\|u - u'\| \le \|h\| + (\|\mathcal{l} - \mathcal{l}'\| + N + D) / C`.
 
-One may take `N = ‖B‖ ‖h‖` with `‖B‖ = ‖energyFormH1L hcoeff‖`
-(`TauCeti.PDE.abs_energyFormH1_le_norm_energyFormH1L_mul`), and when the coefficient
-differences are bounded by `Λ`, `β` and `γ` almost everywhere one may take `D = (Λ + β + γ) ‖u'‖`
-(`TauCeti.PDE.abs_energyFormH1_sub_energyFormH1_le`). The second energy form need not be
-coercive. -/
+One may take $`N = \|B\| \|h\|` with $`\|B\| = `{lean}`‖energyFormH1L hcoeff‖`
+({name}`TauCeti.PDE.abs_energyFormH1_le_norm_energyFormH1L_mul`), and when the coefficient
+differences are bounded by $`\Lambda`, $`\beta` and $`\gamma` almost everywhere one may take
+$`D = (\Lambda + \beta + \gamma) \|u'\|` ({name}`TauCeti.PDE.abs_energyFormH1_sub_energyFormH1_le`).
+The second energy form need not be coercive. -/
 theorem norm_sub_le_of_sub_sub_mem_w1p0Submodule_of_forall_energyFormH1_eq
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hC : 0 < C)
@@ -122,14 +132,17 @@ theorem norm_sub_le_of_sub_sub_mem_w1p0Submodule_of_forall_energyFormH1_eq
       linarith only [norm_sub_sub_le_of_sub_sub_mem_w1p0Submodule_of_forall_energyFormH1_eq hcoeff
         hC hlower hN0 hN hD0 hD huh hu hu']
 
-/-- **Stability of the Dirichlet problem under perturbation of the coefficients and the data.**
-Let `u ∈ H¹₀(Ω)` satisfy `B(u, v) = ℓ(v)` for every `v ∈ H¹₀(Ω)`, where `B` is the energy form of
-the coefficients `(a, b, c)` and satisfies `C ‖w‖² ≤ B(w, w)` on `H¹₀(Ω)` with `0 < C`, and let
-`u' ∈ H¹₀(Ω)` satisfy `B'(u', v) = ℓ'(v)` for the energy form `B'` of `(a', b', c')`. Suppose both
-coefficient fields are essentially bounded and that almost everywhere on `Ω`
-`|ηᵀ (a - a') ξ| ≤ Λ ‖η‖ ‖ξ‖`, `‖b - b'‖ ≤ β` and `|c - c'| ≤ γ`. Then
-`‖u - u'‖ ≤ (‖ℓ - ℓ'‖ + (Λ + β + γ) ‖u'‖) / C`. This is the case of zero boundary values of
-`norm_sub_le_of_sub_sub_mem_w1p0Submodule_of_forall_energyFormH1_eq`.
+/-- *Stability of the Dirichlet problem under perturbation of the coefficients and the data.* Let
+$`u \in H^1_0(\Omega)` satisfy $`B(u, v) = \mathcal{l}(v)` for every $`v \in H^1_0(\Omega)`, where
+$`B` is the energy form of the coefficients $`(a, b, c)` and satisfies $`C \|w\|^2 \le B(w, w)` on
+$`H^1_0(\Omega)` with $`0 < C`, and let $`u' \in H^1_0(\Omega)` satisfy
+$`B'(u', v) = \mathcal{l}'(v)` for the energy form $`B'` of $`(a', b', c')`. Suppose both
+coefficient fields are essentially bounded and that almost everywhere on $`\Omega`
+$`|\eta^T (a - a') \xi| \le \Lambda \|\eta\| \|\xi\|`, $`\|b - b'\| \le \beta` and
+$`|c - c'| \le \gamma`. Then
+$`\|u - u'\| \le (\|\mathcal{l} - \mathcal{l}'\| + (\Lambda + \beta + \gamma) \|u'\|) / C`. This is
+the case of zero boundary values of
+{name}`norm_sub_le_of_sub_sub_mem_w1p0Submodule_of_forall_energyFormH1_eq`.
 
 The second energy form need not be coercive. -/
 theorem norm_sub_le_of_forall_energyFormH1_eq
@@ -163,12 +176,13 @@ theorem norm_sub_le_of_forall_energyFormH1_eq
   rw [norm_zero, zero_add, add_zero, ← Submodule.coe_sub, Submodule.norm_coe] at h
   exact h
 
-/-- **Dependence of the weak solution on the coefficients.** Let `u` and `u'` be weak solutions
-in `H¹₀(Ω)` of the Dirichlet problems for the two coefficient triples `(a, b, c)` and
-`(a', b', c')` with the same right-hand side `f ∈ L²(Ω)`, whose energy forms are coercive on
-`H¹₀(Ω)` with constants `C` and `C'`. If almost everywhere on `Ω` the differences of the
-coefficients are bounded by `Λ`, `β` and `γ`, in the sense of the hypotheses of
-`norm_sub_le_of_forall_energyFormH1_eq`, then `‖u - u'‖ ≤ (Λ + β + γ) ‖f‖ / (C C')`. -/
+/-- *Dependence of the weak solution on the coefficients.* Let {lean}`u` and {lean}`u'` be weak
+solutions in $`H^1_0(\Omega)` of the Dirichlet problems for the two coefficient triples $`(a, b, c)`
+and $`(a', b', c')` with the same right-hand side $`f \in L^2(\Omega)`, whose energy forms are
+coercive on $`H^1_0(\Omega)` with constants {lean}`C` and {lean}`C'`. If almost everywhere on
+$`\Omega` the differences of the coefficients are bounded by $`\Lambda`, $`\beta` and $`\gamma`, in
+the sense of the hypotheses of {name}`norm_sub_le_of_forall_energyFormH1_eq`, then
+$`\|u - u'\| \le (\Lambda + \beta + \gamma) \|f\| / (C C')`. -/
 theorem norm_sub_le_of_isWeakSolutionDirichlet
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
     (hcoeff' : MemLp (fun x => energyIntegrand (a' x) (b' x) (c' x)) ⊤ (mu.restrict Omega))
@@ -194,15 +208,17 @@ theorem norm_sub_le_of_isWeakSolutionDirichlet
     _ ≤ (Lam + beta + gamma) * (‖f‖ / C') / C := by gcongr
     _ = _ := by ring
 
-/-- **Continuous dependence of the weak solution on the coefficients, the data and the boundary
-values.** Let `u ∈ H¹(Ω)` solve `B(u, v) = ℓ(v)` for every `v ∈ H¹₀(Ω)` with `u - g ∈ H¹₀(Ω)`,
-where the energy form `B` of the essentially bounded coefficients `(a, b, c)` is coercive on
-`H¹₀(Ω)` with constant `C`, and let `u' i ∈ H¹(Ω)` solve the problems for a family
-`(a' i, b' i, c' i, ℓ' i)` with `u' i - g' i ∈ H¹₀(Ω)`. Suppose that the bounds `Λ i`, `β i` and
-`γ i` on the differences `a - a' i`, `b - b' i` and `c - c' i` almost everywhere on `Ω`, in the
-sense of the hypotheses of `norm_sub_le_of_forall_energyFormH1_eq`, tend to `0` along a filter,
-that `ℓ' i → ℓ` in the norm of `H⁻¹(Ω)` and that `g' i → g` in `H¹(Ω)`. Then `u' i → u` in
-`H¹(Ω)`. The perturbed energy forms need not be coercive. -/
+/-- *Continuous dependence of the weak solution on the coefficients, the data and the boundary
+values.* Let $`u \in H^1(\Omega)` solve $`B(u, v) = \mathcal{l}(v)` for every $`v \in H^1_0(\Omega)`
+with $`u - g \in H^1_0(\Omega)`, where the energy form $`B` of the essentially bounded coefficients
+$`(a, b, c)` is coercive on $`H^1_0(\Omega)` with constant {lean}`C`, and let
+$`u' i \in H^1(\Omega)` solve the problems for a family $`(a' i, b' i, c' i, \mathcal{l}' i)` with
+$`u' i - g' i \in H^1_0(\Omega)`. Suppose that the bounds $`\Lambda i`, $`\beta i` and $`\gamma i`
+on the differences $`a - a' i`, $`b - b' i` and $`c - c' i` almost everywhere on $`\Omega`, in the
+sense of the hypotheses of {name}`norm_sub_le_of_forall_energyFormH1_eq`, tend to $`0` along a
+filter, that $`\mathcal{l}' i \to \mathcal{l}` in the norm of $`H^{-1}(\Omega)` and that
+$`g' i \to g` in $`H^1(\Omega)`. Then $`u' i \to u` in $`H^1(\Omega)`. The perturbed energy forms
+need not be coercive. -/
 theorem tendsto_of_sub_mem_w1p0Submodule_of_forall_energyFormH1_eq {α : Type*} {l : Filter α}
     {a' : α → EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b' : α → EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {c' : α → EuclideanSpace ℝ ι → ℝ} {Lam beta gamma : α → ℝ}
@@ -264,13 +280,14 @@ theorem tendsto_of_sub_mem_w1p0Submodule_of_forall_energyFormH1_eq {α : Type*} 
   rw [norm_sub_rev, le_div_iff₀ hC]
   linarith only [h, h₁, h₂]
 
-/-- **Continuous dependence of the weak solution on the coefficients.** Let `u` be a weak
-solution in `H¹₀(Ω)` of the Dirichlet problem for `(a, b, c)` with right-hand side `f ∈ L²(Ω)`,
-whose energy form is coercive on `H¹₀(Ω)` with constant `C`, and let `u' i` be weak solutions for
-a family of coefficient triples `(a' i, b' i, c' i)` with the same `f`. If the bounds `Λ i`, `β i`
-and `γ i` on the differences `a - a' i`, `b - b' i` and `c - c' i` almost everywhere on `Ω`, in
-the sense of the hypotheses of `norm_sub_le_of_forall_energyFormH1_eq`, tend to `0` along a
-filter, then `u' i` tends to `u` in `H¹₀(Ω)`. The perturbed energy forms need not be coercive. -/
+/-- *Continuous dependence of the weak solution on the coefficients.* Let {lean}`u` be a weak
+solution in $`H^1_0(\Omega)` of the Dirichlet problem for $`(a, b, c)` with right-hand side
+$`f \in L^2(\Omega)`, whose energy form is coercive on $`H^1_0(\Omega)` with constant {lean}`C`, and
+let $`u' i` be weak solutions for a family of coefficient triples $`(a' i, b' i, c' i)` with the
+same {lean}`f`. If the bounds $`\Lambda i`, $`\beta i` and $`\gamma i` on the differences
+$`a - a' i`, $`b - b' i` and $`c - c' i` almost everywhere on $`\Omega`, in the sense of the
+hypotheses of {name}`norm_sub_le_of_forall_energyFormH1_eq`, tend to $`0` along a filter, then
+$`u' i` tends to {lean}`u` in $`H^1_0(\Omega)`. The perturbed energy forms need not be coercive. -/
 theorem tendsto_of_isWeakSolutionDirichlet {α : Type*} {l : Filter α}
     {a' : α → EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b' : α → EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {c' : α → EuclideanSpace ℝ ι → ℝ} {Lam beta gamma : α → ℝ}
@@ -306,10 +323,11 @@ theorem tendsto_of_isWeakSolutionDirichlet {α : Type*} {l : Filter α}
   simpa only [← Submodule.coe_sub, Submodule.norm_coe] using h
 
 /-- The perturbation estimate behind
-`TauCeti.PDE.tendsto_of_forall_energyFormH1_eq_of_tendsto_ae`. If `u` solves the problem for
-`(a, b, c)` and `u'` solves it for `(a', b, c)` with the same forcing, `u' - u ∈ H¹₀(Ω)`, and the
-energy form of `(a', b, c)` satisfies `C ‖w‖² ≤ B'(w, w)` on `H¹₀(Ω)`, then
-`C² ‖u' - u‖² ≤ ∫_Ω ‖a - a'‖² ‖∇u‖²`. -/
+{forward}`TauCeti.PDE.tendsto_of_forall_energyFormH1_eq_of_tendsto_ae`. If {lean}`u` solves the
+problem for $`(a, b, c)` and {lean}`u'` solves it for $`(a', b, c)` with the same forcing,
+$`u' - u \in H^1_0(\Omega)`, and the energy form of $`(a', b, c)` satisfies
+$`C \|w\|^2 \le B'(w, w)` on $`H^1_0(\Omega)`, then
+$`C^2 \|u' - u\|^2 \le \int_\Omega \|a - a'\|^2 \|\nabla u\|^2`. -/
 private theorem norm_sub_sq_le_integral_of_forall_energyFormH1_eq
     {a' : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))
@@ -366,9 +384,9 @@ private theorem norm_sub_sq_le_integral_of_forall_energyFormH1_eq
   linarith
 
 /-- The dominated-convergence step behind
-`TauCeti.PDE.tendsto_of_forall_energyFormH1_eq_of_tendsto_ae`: if `a' i → a` almost everywhere on
-`Ω` with `a - a' i` bounded by `Λ`, then `∫_Ω ‖a - a' i‖² ‖∇u‖² → 0`, and each of these integrands
-is integrable. -/
+{forward}`TauCeti.PDE.tendsto_of_forall_energyFormH1_eq_of_tendsto_ae`: if $`a' i \to a` almost
+everywhere on $`\Omega` with $`a - a' i` bounded by $`\Lambda`, then
+$`\int_\Omega \|a - a' i\|^2 \|\nabla u\|^2 \to 0`, and each of these integrands is integrable. -/
 private theorem tendsto_integral_norm_matrixBilinearForm_sub_sq_mul {α : Type*}
     {l : Filter α} [l.IsCountablyGenerated] {a' : α → EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -413,19 +431,21 @@ private theorem tendsto_integral_norm_matrixBilinearForm_sub_sq_mul {α : Type*}
   simpa only [ne_eq, OfNat.ofNat_ne_zero, not_false_eq_true, zero_pow, zero_mul] using
     (h0.pow 2).mul_const (‖W1p.gradient u x‖ ^ 2)
 
-/-- **Continuous dependence of the weak solution on almost everywhere convergent principal
-coefficients.** Let `u ∈ H¹(Ω)` satisfy `B(u, v) = ℓ v` for every `v ∈ H¹₀(Ω)`, where `B` is the
-energy form of the coefficients `(a, b, c)`, and let `u' i ∈ H¹(Ω)`, with `u' i - u ∈ H¹₀(Ω)`,
-satisfy the same equation for the coefficients `(a' i, b, c)`, whose energy forms satisfy
-`C ‖w‖² ≤ Bᵢ(w, w)` on `H¹₀(Ω)` with one constant `C > 0`. If `a' i → a` almost everywhere on `Ω`
-along a countably generated filter and the differences `a - a' i` are bounded by one constant
-`Λ` almost everywhere, then `u' i → u` in `H¹(Ω)`.
+/-- *Continuous dependence of the weak solution on almost everywhere convergent principal
+coefficients.* Let $`u \in H^1(\Omega)` satisfy $`B(u, v) = \mathcal{l} v` for every
+$`v \in H^1_0(\Omega)`, where $`B` is the energy form of the coefficients $`(a, b, c)`, and let
+$`u' i \in H^1(\Omega)`, with $`u' i - u \in H^1_0(\Omega)`, satisfy the same equation for the
+coefficients $`(a' i, b, c)`, whose energy forms satisfy $`C \|w\|^2 \le B_i(w, w)` on
+$`H^1_0(\Omega)` with one constant $`C > 0`. If $`a' i \to a` almost everywhere on $`\Omega` along a
+countably generated filter and the differences $`a - a' i` are bounded by one constant $`\Lambda`
+almost everywhere, then $`u' i \to u` in $`H^1(\Omega)`.
 
-Compared with `TauCeti.PDE.tendsto_of_isWeakSolutionDirichlet`, the coefficients need not
-converge uniformly; this is what continuity of the frozen-coefficient map of a quasilinear
-equation `-div (A(x, u) ∇u) = ℓ` needs, since a convergent sequence of functions `u` converges
-almost everywhere only along a subsequence, and not uniformly in general. The argument is the
-continuity step of M. Chipot, *Elliptic Equations: An Introductory Course*, Section 11.2. -/
+Compared with {name}`TauCeti.PDE.tendsto_of_isWeakSolutionDirichlet`, the coefficients need not
+converge uniformly; this is what continuity of the frozen-coefficient map of a quasilinear equation
+$`-\operatorname{div}(A(x, u) \nabla u) = \mathcal{l}` needs, since a convergent sequence of
+functions {lean}`u` converges almost everywhere only along a subsequence, and not uniformly in
+general. The argument is the continuity step of M. Chipot, _Elliptic Equations: An Introductory
+Course_, Section 11.2. -/
 theorem tendsto_of_forall_energyFormH1_eq_of_tendsto_ae {α : Type*} {l : Filter α}
     [l.IsCountablyGenerated] {a' : α → EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     (hcoeff : MemLp (fun x => energyIntegrand (a x) (b x) (c x)) ⊤ (mu.restrict Omega))

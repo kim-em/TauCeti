@@ -16,32 +16,35 @@ public import Mathlib.Topology.Algebra.InfiniteSum.Real
 public import Mathlib.Analysis.Real.Sqrt
 -- Private: the derivative of a function along a line is used only inside a proof.
 import TauCeti.Analysis.Calculus.LineDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wolfe conditions for line searches
 
-`TauCeti.IsWolfeStep` and `TauCeti.IsStrongWolfeStep` use Mathlib’s `gradient` to
-express sufficient decrease and curvature along a search direction.
-`TauCeti.IsStrongWolfeStep.isWolfeStep` compares the two curvature conditions.
+{forward}`TauCeti.IsWolfeStep` and {forward}`TauCeti.IsStrongWolfeStep` use Mathlib’s
+{name}`gradient` to express sufficient decrease and curvature along a search direction.
+{forward}`TauCeti.IsStrongWolfeStep.isWolfeStep` compares the two curvature conditions.
 
 These conditions give global convergence of line searches whose directions stay bounded away
 from orthogonality to the gradient:
 
-* `TauCeti.exists_Ioo_isStrongWolfeStep`: along a descent direction on which a `C¹` function is
-  bounded below, a whole open interval of steps satisfies the strong Wolfe conditions, so a line
-  search can always find one.
-* `TauCeti.IsWolfeStep.mul_neg_inner_le_inner_smul_sub`: a lower bound for the pairing of a Wolfe
-  step with the change of the gradient along it.
-* `TauCeti.IsWolfeStep.mul_sq_inner_div_sq_norm_le`: the decrease achieved by a single Wolfe step
-  when the gradient is Lipschitz.
-* `TauCeti.summable_zoutendijk`: Zoutendijk's theorem, the summability of
-  `⟪∇ f (x k), p k⟫² / ‖p k‖²` along a run of Wolfe steps.
-* `TauCeti.tendsto_gradient_of_angle`: if the directions stay bounded away from orthogonality
-  to the gradient, the gradients tend to zero.
-* `TauCeti.div_opNorm_mul_le_neg_inner`: the angle bound for quasi-Newton directions
-  `p = -B⁻¹ g`, which feeds the previous result.
+* {forward}`TauCeti.exists_Ioo_isStrongWolfeStep`: along a descent direction on which a $`C^1`
+  function is bounded below, a whole open interval of steps satisfies the strong Wolfe conditions,
+  so a line search can always find one.
+* {forward}`TauCeti.IsWolfeStep.mul_neg_inner_le_inner_smul_sub`: a lower bound for the pairing of a
+  Wolfe step with the change of the gradient along it.
+* {forward}`TauCeti.IsWolfeStep.mul_sq_inner_div_sq_norm_le`: the decrease achieved by a single
+  Wolfe step when the gradient is Lipschitz.
+* {forward}`TauCeti.summable_zoutendijk`: Zoutendijk's theorem, the summability of
+  $`\langle \nabla f(x(k)), p(k) \rangle^2 / \|p(k)\|^2` along a run of Wolfe steps.
+* {forward}`TauCeti.tendsto_gradient_of_angle`: if the directions stay bounded away from
+  orthogonality to the gradient, the gradients tend to zero.
+* {forward}`TauCeti.div_opNorm_mul_le_neg_inner`: the angle bound for quasi-Newton directions
+  $`p = -B^{-1} g`, which feeds the previous result.
 
-See Nocedal and Wright, *Numerical Optimization*, 2nd ed., §§3.1–3.2.
+See Nocedal and Wright, _Numerical Optimization_, 2nd ed., §§3.1–3.2.
 -/
 
 public section
@@ -53,37 +56,37 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-/-- The Wolfe conditions for the step `α` from `x` along `p`: positivity,
-sufficient decrease with constant `c₁`, and the lower curvature bound with constant `c₂`
+/-- The Wolfe conditions for the step {lean}`α` from {lean}`x` along {lean}`p`: positivity,
+sufficient decrease with constant {lean}`c₁`, and the lower curvature bound with constant {lean}`c₂`
 (Nocedal–Wright, (3.6)). -/
 def IsWolfeStep (f : E → ℝ) (c₁ c₂ : ℝ) (x p : E) (α : ℝ) : Prop :=
   0 < α ∧ f (x + α • p) ≤ f x + c₁ * α * ⟪∇ f x, p⟫_ℝ ∧
     c₂ * ⟪∇ f x, p⟫_ℝ ≤ ⟪∇ f (x + α • p), p⟫_ℝ
 
-/-- The strong Wolfe conditions for the step `α` from `x` along `p`: positivity,
-sufficient decrease with constant `c₁`, and the absolute curvature bound with constant `c₂`
-(Nocedal–Wright, (3.7)). -/
+/-- The strong Wolfe conditions for the step {lean}`α` from {lean}`x` along {lean}`p`: positivity,
+sufficient decrease with constant {lean}`c₁`, and the absolute curvature bound with constant
+{lean}`c₂` (Nocedal–Wright, (3.7)). -/
 def IsStrongWolfeStep (f : E → ℝ) (c₁ c₂ : ℝ) (x p : E) (α : ℝ) : Prop :=
   0 < α ∧ f (x + α • p) ≤ f x + c₁ * α * ⟪∇ f x, p⟫_ℝ ∧
     |⟪∇ f (x + α • p), p⟫_ℝ| ≤ c₂ * |⟪∇ f x, p⟫_ℝ|
 
 /-- The Wolfe predicate is equivalent to step positivity, sufficient decrease and
-the lower curvature bound. This characterization is not a simp lemma so that `simp`
-keeps `IsWolfeStep` intact in downstream statements. -/
+the lower curvature bound. This characterization is not a simp lemma so that {tactic}`simp`
+keeps {name}`IsWolfeStep` intact in downstream statements. -/
 theorem isWolfeStep_iff {f : E → ℝ} {c₁ c₂ : ℝ} {x p : E} {α : ℝ} :
     IsWolfeStep f c₁ c₂ x p α ↔
       0 < α ∧ f (x + α • p) ≤ f x + c₁ * α * ⟪∇ f x, p⟫_ℝ ∧
         c₂ * ⟪∇ f x, p⟫_ℝ ≤ ⟪∇ f (x + α • p), p⟫_ℝ := Iff.rfl
 
 /-- The strong Wolfe predicate is equivalent to step positivity, sufficient decrease and
-the absolute curvature bound. This characterization is not a simp lemma so that `simp`
-keeps `IsStrongWolfeStep` intact in downstream statements. -/
+the absolute curvature bound. This characterization is not a simp lemma so that {tactic}`simp`
+keeps {name}`IsStrongWolfeStep` intact in downstream statements. -/
 theorem isStrongWolfeStep_iff {f : E → ℝ} {c₁ c₂ : ℝ} {x p : E} {α : ℝ} :
     IsStrongWolfeStep f c₁ c₂ x p α ↔
       0 < α ∧ f (x + α • p) ≤ f x + c₁ * α * ⟪∇ f x, p⟫_ℝ ∧
         |⟪∇ f (x + α • p), p⟫_ℝ| ≤ c₂ * |⟪∇ f x, p⟫_ℝ| := Iff.rfl
 
-/-- A strong Wolfe step is a Wolfe step when the pairing of the gradient at `x` with `p`
+/-- A strong Wolfe step is a Wolfe step when the pairing of the gradient at {lean}`x` with {lean}`p`
 is nonpositive. -/
 theorem IsStrongWolfeStep.isWolfeStep {f : E → ℝ} {c₁ c₂ : ℝ} {x p : E} {α : ℝ}
     (h : IsStrongWolfeStep f c₁ c₂ x p α) (hp : ⟪∇ f x, p⟫_ℝ ≤ 0) :
@@ -93,11 +96,11 @@ theorem IsStrongWolfeStep.isWolfeStep {f : E → ℝ} {c₁ c₂ : ℝ} {x p : E
     simpa only [abs_of_nonpos hp, mul_neg, neg_neg] using (abs_le.mp hCurvature).1
   exact isWolfeStep_iff.mpr ⟨hα, hDecrease, hLower⟩
 
-/-! ### Existence of strong Wolfe steps -/
+/-! ## Existence of strong Wolfe steps -/
 
-/-- Along a descent direction `p` on which a differentiable `f` is bounded below, with
-`0 < c₁ < 1`, some step `α > 0` satisfies sufficient decrease strictly and has
-`⟪∇ f (x + α • p), p⟫ = c₁ ⟪∇ f x, p⟫`. -/
+/-- Along a descent direction {lean}`p` on which a differentiable {lean}`f` is bounded below, with
+$`0 < c_1 < 1`, some step $`\alpha > 0` satisfies sufficient decrease strictly and has
+$`\langle \nabla f(x + \alpha \cdot p), p \rangle = c_1 \langle \nabla f(x), p \rangle`. -/
 private theorem exists_lt_and_inner_gradient_eq {f : E → ℝ} {c₁ : ℝ} {x p : E}
     (hf : Differentiable ℝ f) (hp : ⟪∇ f x, p⟫_ℝ < 0)
     (hbdd : BddBelow ((fun α : ℝ ↦ f (x + α • p)) '' Set.Ioi 0)) (hc₁ : 0 < c₁)
@@ -147,11 +150,11 @@ private theorem exists_lt_and_inner_gradient_eq {f : E → ℝ} {c₁ : ℝ} {x 
   refine ⟨α, hα0, sub_neg.mp hgα, sub_eq_zero.mp ?_⟩
   exact (hmin.isLocalMin (Icc_mem_nhds hα0 hαT)).hasDerivAt_eq_zero (hg α)
 
-/-- **Existence of strong Wolfe steps.** For a `C¹` function `f`, a descent direction `p` at `x`
-along which `f` is bounded below, and constants `0 < c₁ < c₂` with `c₁ < 1`, the strong Wolfe
-conditions hold on a whole open interval of steps.
-See Nocedal and Wright, *Numerical Optimization*, 2nd ed., Lemma 3.1; its hypothesis `c₂ < 1` is
-used there only through `c₁ < 1`. -/
+/-- *Existence of strong Wolfe steps.* For a $`C^1` function {lean}`f`, a descent direction
+{lean}`p` at {lean}`x` along which {lean}`f` is bounded below, and constants $`0 < c_1 < c_2` with
+$`c_1 < 1`, the strong Wolfe conditions hold on a whole open interval of steps. See Nocedal and
+Wright, _Numerical Optimization_, 2nd ed., Lemma 3.1; its hypothesis $`c_2 < 1` is used there only
+through $`c_1 < 1`. -/
 theorem exists_Ioo_isStrongWolfeStep {f : E → ℝ} {c₁ c₂ : ℝ} {x p : E}
     (hf : ContDiff ℝ 1 f) (hp : ⟪∇ f x, p⟫_ℝ < 0)
     (hbdd : BddBelow ((fun α : ℝ ↦ f (x + α • p)) '' Set.Ioi 0))
@@ -183,9 +186,10 @@ theorem exists_Ioo_isStrongWolfeStep {f : E → ℝ} {c₁ c₂ : ℝ} {x p : E}
 
 /-! ### The curvature along a Wolfe step -/
 
-/-- Along a Wolfe step from `x` to `x + α • p`, the pairing of the step with the change of the
-gradient is at least `(1 - c₂) α (-⟪∇ f x, p⟫)`. In particular it is positive when `c₂ < 1` and `p`
-is a descent direction. See Nocedal and Wright, *Numerical Optimization*, 2nd ed., (6.8). -/
+/-- Along a Wolfe step from {lean}`x` to $`x + \alpha \cdot p`, the pairing of the step with the
+change of the gradient is at least {lean}`(1 - c₂) * α * -⟪∇ f x, p⟫_ℝ`. In particular it is
+positive when $`c_2 < 1` and {lean}`p` is a descent direction. See Nocedal and Wright, _Numerical
+Optimization_, 2nd ed., (6.8). -/
 theorem IsWolfeStep.mul_neg_inner_le_inner_smul_sub {f : E → ℝ} {c₁ c₂ : ℝ} {x p : E} {α : ℝ}
     (h : IsWolfeStep f c₁ c₂ x p α) :
     (1 - c₂) * α * -⟪∇ f x, p⟫_ℝ ≤ ⟪α • p, ∇ f (x + α • p) - ∇ f x⟫_ℝ := by
@@ -196,10 +200,11 @@ theorem IsWolfeStep.mul_neg_inner_le_inner_smul_sub {f : E → ℝ} {c₁ c₂ :
 
 /-! ### Zoutendijk's theorem -/
 
-/-- **One-step decrease of a Wolfe step.** If `∇ f` is `L`-Lipschitz on a set containing `x`
-and `x + α • p`, then along a Wolfe step with `0 ≤ c₁` and `⟪∇ f x, p⟫ ≤ 0` the quantity
-`c₁ (1 - c₂) ⟪∇ f x, p⟫² / ‖p‖²` is at most `L` times the decrease `f x - f (x + α • p)`.
-See the proof of Nocedal and Wright, *Numerical Optimization*, 2nd ed., Theorem 3.2. -/
+/-- *One-step decrease of a Wolfe step.* If $`\nabla f` is {lean}`L`-Lipschitz on a set containing
+{lean}`x` and $`x + \alpha \cdot p`, then along a Wolfe step with $`0 \le c_1` and
+{lean}`⟪∇ f x, p⟫_ℝ ≤ 0` the quantity $`c_1 (1 - c_2) \langle \nabla f(x), p \rangle^2 / \|p\|^2` is
+at most {lean}`L` times the decrease {lean}`f x - f (x + α • p)`. See the proof of Nocedal and
+Wright, _Numerical Optimization_, 2nd ed., Theorem 3.2. -/
 theorem IsWolfeStep.mul_sq_inner_div_sq_norm_le {f : E → ℝ} {c₁ c₂ : ℝ} {x p : E} {α : ℝ}
     {s : Set E} {L : ℝ≥0} (h : IsWolfeStep f c₁ c₂ x p α) (hc₁ : 0 ≤ c₁)
     (hd : ⟪∇ f x, p⟫_ℝ ≤ 0) (hlip : LipschitzOnWith L (∇ f) s) (hx : x ∈ s)
@@ -228,14 +233,14 @@ theorem IsWolfeStep.mul_sq_inner_div_sq_norm_le {f : E → ℝ} {c₁ c₂ : ℝ
         mul_le_mul_of_nonneg_left (by linarith) (by positivity)
     _ = L * (f x - f (x + α • p)) * ‖p‖ ^ 2 := by ring
 
-/-- **Zoutendijk's theorem.** Let `x (k + 1) = x k + α k • p k` be a run of Wolfe steps with
-constants `0 < c₁` and `c₂ < 1` along directions with `⟪∇ f (x k), p k⟫ ≤ 0`. If `f` is bounded
-below on the initial sublevel set `{y | f y ≤ f (x 0)}` and `∇ f` is Lipschitz there, then
-`∑ ⟪∇ f (x k), p k⟫² / ‖p k‖² < ∞`.
+/-- *Zoutendijk's theorem.* Let $`x (k + 1) = x k + \alpha k \cdot p k` be a run of Wolfe steps with
+constants $`0 < c_1` and $`c_2 < 1` along directions with {lean}`∀ k, ⟪∇ f (x k), p k⟫_ℝ ≤ 0`. If
+{lean}`f` is bounded below on the initial sublevel set {lean}`{y | f y ≤ f (x 0)}` and $`\nabla f`
+is Lipschitz there, then $`\sum_k \langle \nabla f(x(k)), p(k) \rangle^2 / \|p(k)\|^2 < \infty`.
 
-See Nocedal and Wright, *Numerical Optimization*, 2nd ed., Theorem 3.2. The source asks for `∇ f`
-to be Lipschitz on an open neighbourhood of the sublevel set, for `f` to be differentiable there
-and for `c₁ < c₂`; none of these is needed here. -/
+See Nocedal and Wright, _Numerical Optimization_, 2nd ed., Theorem 3.2. The source asks for
+$`\nabla f` to be Lipschitz on an open neighbourhood of the sublevel set, for {lean}`f` to be
+differentiable there and for $`c_1 < c_2`; none of these is needed here. -/
 theorem summable_zoutendijk {f : E → ℝ} {c₁ c₂ : ℝ} {x p : ℕ → E} {α : ℕ → ℝ} {L : ℝ≥0}
     (hc₁ : 0 < c₁) (hc₂ : c₂ < 1) (hbdd : BddBelow (f '' {y | f y ≤ f (x 0)}))
     (hlip : LipschitzOnWith L (∇ f) {y | f y ≤ f (x 0)})
@@ -270,10 +275,11 @@ theorem summable_zoutendijk {f : E → ℝ} {c₁ c₂ : ℝ} {x p : ℕ → E} 
     _ ≤ L / (c₁ * (1 - c₂)) * (f (x 0) - m) :=
         mul_le_mul_of_nonneg_left (by linarith [hm ⟨x n, hmem n, rfl⟩]) (by positivity)
 
-/-- **Directions bounded away from orthogonality.** Under the hypotheses of Zoutendijk's theorem
-`TauCeti.summable_zoutendijk`, if the nonzero directions satisfy the angle condition
-`δ ‖∇ f (x k)‖ ‖p k‖ ≤ -⟪∇ f (x k), p k⟫` for some `δ > 0`, then `∇ f (x k) → 0`.
-See Nocedal and Wright, *Numerical Optimization*, 2nd ed., (3.17)–(3.18). -/
+/-- *Directions bounded away from orthogonality.* Under the hypotheses of Zoutendijk's theorem
+{name}`TauCeti.summable_zoutendijk`, if the nonzero directions satisfy the angle condition
+{lean}`∀ k, δ * ‖∇ f (x k)‖ * ‖p k‖ ≤ -⟪∇ f (x k), p k⟫_ℝ` for some $`\delta > 0`, then
+{lean}`Tendsto (fun k ↦ ∇ f (x k)) atTop (𝓝 0)`. See Nocedal and Wright, _Numerical Optimization_,
+2nd ed., (3.17)–(3.18). -/
 theorem tendsto_gradient_of_angle {f : E → ℝ} {c₁ c₂ δ : ℝ} {x p : ℕ → E} {α : ℕ → ℝ}
     {L : ℝ≥0} (hc₁ : 0 < c₁) (hc₂ : c₂ < 1) (hbdd : BddBelow (f '' {y | f y ≤ f (x 0)}))
     (hlip : LipschitzOnWith L (∇ f) {y | f y ≤ f (x 0)}) (hp : ∀ k, p k ≠ 0)
@@ -298,11 +304,12 @@ section QuasiNewton
 
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- **The angle of a quasi-Newton direction.** If `B p = -g` and `m ‖p‖² ≤ ⟪B p, p⟫` with
-`m ≥ 0`, then `(m / ‖B‖) ‖g‖ ‖p‖ ≤ -⟪g, p⟫`. For `B` symmetric positive definite with a
-bounded inverse, `m = ‖B⁻¹‖⁻¹` is admissible, and for `p ≠ 0` this bounds the cosine of the
-angle between `p` and `-g` below by `1 / (‖B‖ ‖B⁻¹‖)`.
-See Nocedal and Wright, *Numerical Optimization*, 2nd ed., (3.19). -/
+/-- *The angle of a quasi-Newton direction.* If {lean}`B p = -g` and
+$`m \|p\|^2 \le \langle B(p), p \rangle` with $`m \ge 0`, then
+{lean}`m / ‖B‖ * ‖g‖ * ‖p‖ ≤ -⟪g, p⟫_ℝ`. For {lean}`B` symmetric positive definite with a bounded
+inverse, $`m = \|B^{-1}\|^{-1}` is admissible, and for $`p \ne 0` this bounds the cosine of the
+angle between {lean}`p` and $`-g` below by $`1 / (\|B\| \|B^{-1}\|)`. See Nocedal and Wright,
+_Numerical Optimization_, 2nd ed., (3.19). -/
 theorem div_opNorm_mul_le_neg_inner {B : F →L[ℝ] F} {g p : F} {m : ℝ} (hm : 0 ≤ m)
     (hBm : m * ‖p‖ ^ 2 ≤ ⟪B p, p⟫_ℝ) (hBp : B p = -g) :
     m / ‖B‖ * ‖g‖ * ‖p‖ ≤ -⟪g, p⟫_ℝ := by

@@ -14,53 +14,56 @@ import TauCeti.Algebra.Order.Field.Basic
 import TauCeti.Analysis.Calculus.Taylor.LipschitzDeriv
 import TauCeti.Analysis.ODE.Gronwall.Discrete
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The implicit Euler method
 
-The implicit Euler method for `y' = f (t, y)` advances from `Y n` at the node `t_n` to the
-solution `Y (n + 1)` of `Y (n + 1) = Y n + h n • f (t_(n+1)) (Y (n + 1))`. This file first bounds
-its global error on a real inner product space when the field `f` satisfies a *one-sided Lipschitz
-condition* `⟪f r u - f r v, u - v⟫ ≤ μ ‖u - v‖²`. The bound involves `μ`, which may be negative,
-and the Lipschitz constant of the exact velocity, but no Lipschitz constant of `f` in the state.
-For stiff problems every such Lipschitz constant is huge, while `μ` stays moderate, so this is the
-error bound that applies to them (B-convergence). The iterates `Y n` are a hypothesis: neither
-their existence nor their uniqueness is asserted.
+The implicit Euler method for $`y' = f(t, y)` advances from $`Y(n)` at the node $`t_n` to the
+solution $`Y(n + 1)` of $`Y (n + 1) = Y n + h n \cdot f (t_{n+1}) (Y (n + 1))`. This file first
+bounds its global error on a real inner product space when the field $`f` satisfies a *one-sided
+Lipschitz condition* $`\langle f(r, u) - f(r, v), u - v \rangle \le \mu \|u - v\|^2`. The bound
+involves $`\mu`, which may be negative, and the Lipschitz constant of the exact velocity, but no
+Lipschitz constant of $`f` in the state. For stiff problems every such Lipschitz constant is huge,
+while $`\mu` stays moderate, so this is the error bound that applies to them (B-convergence). The
+iterates $`Y(n)` are a hypothesis: neither their existence nor their uniqueness is asserted.
 
-* `TauCeti.one_sub_mul_mul_norm_sub_le_of_eq_add_smul`: two solutions `u'`, `v'` of
-  implicit Euler equations `u' = u + h • g u'`, `v' = v + h • g v'` with `h ≥ 0` and a one-sided
-  Lipschitz `g` satisfy `(1 - h μ) ‖u' - v'‖ ≤ ‖u - v‖`. For a dissipative `g` (`μ = 0`) the
-  implicit Euler step is nonexpansive.
-* `TauCeti.implicitEuler_error_succ_le`: one step of the error recursion. The exact solution
-  satisfies the implicit Euler equation up to a defect of norm at most `M h² / 2` when its
-  velocity is `M`-Lipschitz, so `(1 - h μ) ‖y (t + h) - Y'‖ ≤ ‖y t - Y‖ + M h² / 2`.
-* `TauCeti.implicitEuler_error_le_of_oneSidedLipschitz`: the global error bound
-  `‖y (t_n) - Y n‖ ≤ (∏ k < n, (1 - h k μ)⁻¹) ‖y a - Y 0‖ +
-    ∑ k < n, (M h_k² / 2) ∏ k ≤ j < n, (1 - h j μ)⁻¹`
-  for steps with `0 ≤ h k` and `h k μ < 1`.
-* `TauCeti.implicitEuler_error_le_of_dissipative`: for a dissipative field (which covers every
-  one-sided Lipschitz constant `μ ≤ 0`) and steps at most `hmax`, the error is at most
-  `‖y a - Y 0‖ + M hmax (t_n - a) / 2`.
+* {forward}`TauCeti.one_sub_mul_mul_norm_sub_le_of_eq_add_smul`: two solutions $`u'`, $`v'` of
+  implicit Euler equations $`u' = u + h \cdot g u'`, $`v' = v + h \cdot g v'` with $`h \ge 0` and a
+  one-sided Lipschitz $`g` satisfy $`(1 - h \mu) \|u' - v'\| \le \|u - v\|`. For a dissipative $`g`
+  ($`\mu = 0`) the implicit Euler step is nonexpansive.
+* {forward}`TauCeti.implicitEuler_error_succ_le`: one step of the error recursion. The exact
+  solution satisfies the implicit Euler equation up to a defect of norm at most $`M h^2 / 2` when
+  its velocity is $`M`-Lipschitz, so $`(1 - h \mu) \|y (t + h) - Y'\| \le \|y t - Y\| + M h^2 / 2`.
+* {forward}`TauCeti.implicitEuler_error_le_of_oneSidedLipschitz`: the global error bound
+  $`\|y(t_n) - Y(n)\| \le \left(\prod_{k < n} (1 - h_k \mu)^{-1}\right) \|y(a) - Y(0)\| + \sum_{k < n} \frac{M h_k^2}{2} \prod_{k \le j < n} (1 - h_j \mu)^{-1}`
+  for steps with $`0 \le h k` and $`h k \mu < 1`.
+* {forward}`TauCeti.implicitEuler_error_le_of_dissipative`: for a dissipative field (which covers
+  every one-sided Lipschitz constant $`\mu \le 0`) and steps at most $`\mathit{hmax}`, the error is
+  at most $`\|y(a) - Y(0)\| + M \, \mathit{hmax} \, (t_n - a) / 2`.
 
 As a Runge–Kutta method, the implicit Euler method has the one-stage tableau
-`TauCeti.implicitEuler`, `A = (1)`, `b = (1)`, `c = (1)`. Its increment `Φ` solves
-`Φ = f (t + h) (y + h • Φ)`, so its step `z = y + h • Φ` solves `z = y + h • f (t + h) z`. On a
-complete space, for a field that is `L`-Lipschitz in the state, the stage equation has exactly
-one solution when `|h| L < 1`, by `TauCeti.ButcherTableau.existsUnique_isStage`. The defect `e`
-along a solution `y` is then the backward Taylor residual of `y` at `t + h` plus `h` times the
-difference of the field at `y (t + h)` and at `y (t + h) - e`, which gives the nonstiff bounds:
+{forward}`TauCeti.implicitEuler`, $`A = (1)`, $`b = (1)`, $`c = (1)`. Its increment $`\Phi` solves
+$`\Phi = f (t + h) (y + h \cdot \Phi)`, so its step $`z = y + h \cdot \Phi` solves
+$`z = y + h \cdot f (t + h) z`. On a complete space, for a field that is $`L`-Lipschitz in the
+state, the stage equation has exactly one solution when $`|h| L < 1`, by
+{name}`TauCeti.ButcherTableau.existsUnique_isStage`. The defect $`e` along a solution $`y` is then
+the backward Taylor residual of $`y` at $`t + h` plus $`h` times the difference of the field at
+$`y(t + h)` and at $`y(t + h) - e`, which gives the nonstiff bounds:
 
-* `TauCeti.implicitEuler_increment_eq` and `TauCeti.implicitEuler_step_eq`: the equations solved
-  by the increment and by the step of the method.
-* `TauCeti.implicitEuler_defect_le`: for `0 ≤ h` and `h L < 1`, the defect is at most
-  `M h² / (2 (1 - h L))` when the velocity of the solution is `M`-Lipschitz.
-* `TauCeti.implicitEuler_error_le`: on a mesh with steps in `[0, hmax]`, `hmax L < 1`, the global
-  error is at most
-  `gronwallBound ‖y a - y₀‖ (L / (1 - hmax L)) (M hmax / (2 (1 - hmax L))) (t_n - a)`.
+* {forward}`TauCeti.implicitEuler_increment_eq` and {forward}`TauCeti.implicitEuler_step_eq`: the
+  equations solved by the increment and by the step of the method.
+* {forward}`TauCeti.implicitEuler_defect_le`: for $`0 \le h` and $`h L < 1`, the defect is at most
+  $`M h^2 / (2 (1 - h L))` when the velocity of the solution is $`M`-Lipschitz.
+* {forward}`TauCeti.implicitEuler_error_le`: on a mesh with steps in $`[0, \mathit{hmax}]`,
+  $`\operatorname{hmax}(L) < 1`, the global error is at most
+  $`\operatorname{gronwallBound}(\|y(a) - y_0\|, L / (1 - \mathit{hmax} \, L), M \, \mathit{hmax} / (2 (1 - \mathit{hmax} \, L)), t_n - a)`.
 
 ## References
 
-* E. Süli, *Numerical Solution of Ordinary Differential Equations*, lecture notes, University of
+* E. Süli, _Numerical Solution of Ordinary Differential Equations_, lecture notes, University of
   Oxford, 2022, Section 5, Definitions 15 and 16 (dissipative and one-sided Lipschitz fields).
 * E. Hairer and G. Wanner, *Solving Ordinary Differential Equations II: Stiff and
   Differential-Algebraic Problems*, 2nd ed., Springer, 1996, Section IV.15 (B-convergence).
@@ -80,10 +83,10 @@ section Step
 
 variable {F : Type*} [SeminormedAddCommGroup F] [InnerProductSpace ℝ F]
 
-/-- **Stability of one implicit Euler step.** If `u' = u + h • g u'` and `v' = v + h • g v'` with
-`h ≥ 0`, and `g` satisfies the one-sided Lipschitz bound `⟪g u' - g v', u' - v'⟫ ≤ μ ‖u' - v'‖²`
-at the pair `(u', v')`, then `(1 - h μ) ‖u' - v'‖ ≤ ‖u - v‖`. No sign of `μ` or of `1 - h μ` is
-assumed. -/
+/-- *Stability of one implicit Euler step.* If {lean}`u' = u + h • g u'` and
+{lean}`v' = v + h • g v'` with $`h \ge 0`, and {lean}`g` satisfies the one-sided Lipschitz bound
+$`\langle g(u') - g(v'), u' - v' \rangle \le \mu \|u' - v'\|^2` at the pair $`(u', v')`, then
+$`(1 - h \mu) \|u' - v'\| \le \|u - v\|`. No sign of {lean}`μ` or of $`1 - h \mu` is assumed. -/
 theorem one_sub_mul_mul_norm_sub_le_of_eq_add_smul {g : F → F} {h μ : ℝ} {u v u' v' : F}
     (hh : 0 ≤ h) (hg : ⟪g u' - g v', u' - v'⟫_ℝ ≤ μ * ‖u' - v'‖ ^ 2)
     (hu : u' = u + h • g u') (hv : v' = v + h • g v') :
@@ -110,11 +113,12 @@ end Step
 variable {F : Type*} [NormedAddCommGroup F] [InnerProductSpace ℝ F]
   {f : ℝ → F → F} {y : ℝ → F} {a b μ : ℝ} {M : ℝ≥0}
 
-/-- **One step of the error recursion of the implicit Euler method.** Let `y` solve
-`y' = f (t, y)` on `[a, b]` with `M`-Lipschitz velocity `r ↦ f r (y r)`, let `t` and `t + h` lie
-in `[a, b]` with `h ≥ 0`, and let `f (t + h)` satisfy the one-sided Lipschitz bound with constant
-`μ` at the pair `(y (t + h), Y')`. If `Y' = Y + h • f (t + h) Y'`, then
-`(1 - h μ) ‖y (t + h) - Y'‖ ≤ ‖y t - Y‖ + M h² / 2`. -/
+/-- *One step of the error recursion of the implicit Euler method.* Let {lean}`y` solve
+$`y' = f(t, y)` on $`[a, b]` with {lean}`M`-Lipschitz velocity {lean}`fun r ↦ f r (y r)`, let
+{lean}`t` and $`t + h` lie in $`[a, b]` with $`h \ge 0`, and let {lean}`f (t + h)` satisfy the
+one-sided Lipschitz bound with constant {lean}`μ` at the pair {lean}`(y (t + h), Y')`. If
+{lean}`Y' = Y + h • f (t + h) Y'`, then
+$`(1 - h \mu) \|y (t + h) - Y'\| \le \|y t - Y\| + M h^2 / 2`. -/
 theorem implicitEuler_error_succ_le (hy : IsIntegralCurveOn y f (Icc a b))
     (hM : LipschitzOnWith M (fun r ↦ f r (y r)) (Icc a b)) {t h : ℝ} (ht : t ∈ Icc a b)
     (hth : t + h ∈ Icc a b) (hh : 0 ≤ h) {Y Y' : F}
@@ -137,15 +141,15 @@ theorem implicitEuler_error_succ_le (hy : IsIntegralCurveOn y f (Icc a b))
     exact norm_add_le _ _
   linarith
 
-/-- **B-convergence of the implicit Euler method.** Let `y` solve `y' = f (t, y)` on `[a, b]`
-with `M`-Lipschitz velocity `r ↦ f r (y r)`, and let `f r` satisfy the one-sided Lipschitz
-condition `⟪f r u - f r v, u - v⟫ ≤ μ ‖u - v‖²` for `r ∈ [a, b]`. Let the first `N` steps satisfy
-`0 ≤ h k` and `h k μ < 1`, with `t_N ≤ b` for the nodes `t_k = meshNode a h k`, and let `Y`
-satisfy the implicit Euler equations `Y (k + 1) = Y k + h k • f (t_(k+1)) (Y (k + 1))` for
-`k < N`. Then for `n ≤ N`
-`‖y (t_n) - Y n‖ ≤ (∏ k < n, (1 - h k μ)⁻¹) ‖y a - Y 0‖ +
-  ∑ k < n, (M h_k² / 2) ∏ k ≤ j < n, (1 - h j μ)⁻¹`.
-No Lipschitz constant of `f` in the state enters the bound. -/
+/-- *B-convergence of the implicit Euler method.* Let {lean}`y` solve $`y' = f(t, y)` on $`[a, b]`
+with {lean}`M`-Lipschitz velocity {lean}`fun r ↦ f r (y r)`, and let $`f(r)` satisfy the one-sided
+Lipschitz condition $`\langle f(r, u) - f(r, v), u - v \rangle \le \mu \|u - v\|^2` for
+$`r \in [a, b]`. Let the first {lean}`N` steps satisfy $`0 \le h k` and $`h k \mu < 1`, with
+$`t_N \le b` for the nodes $`t_k = \operatorname{meshNode}(a, h, k)`, and let {lean}`Y` satisfy the
+implicit Euler equations $`Y (k + 1) = Y k + h k \cdot f (t_{k+1}) (Y (k + 1))` for $`k < N`. Then
+for $`n \le N`
+$`\|y(t_n) - Y(n)\| \le \left(\prod_{k < n} (1 - h_k \mu)^{-1}\right) \|y(a) - Y(0)\| + \sum_{k < n} \frac{M h_k^2}{2} \prod_{k \le j < n} (1 - h_j \mu)^{-1}`.
+No Lipschitz constant of {lean}`f` in the state enters the bound. -/
 theorem implicitEuler_error_le_of_oneSidedLipschitz (hy : IsIntegralCurveOn y f (Icc a b))
     (hM : LipschitzOnWith M (fun r ↦ f r (y r)) (Icc a b))
     (hf : ∀ r ∈ Icc a b, ∀ u v, ⟪f r u - f r v, u - v⟫_ℝ ≤ μ * ‖u - v‖ ^ 2)
@@ -182,12 +186,13 @@ theorem implicitEuler_error_le_of_oneSidedLipschitz (hy : IsIntegralCurveOn y f 
   rw [prod_eq_prod_Ico_succ_bot (Finset.mem_range.1 hk)]
   ring
 
-/-- **The implicit Euler method on dissipative fields.** Let `y` solve `y' = f (t, y)` on
-`[a, b]` with `M`-Lipschitz velocity, and let `f r` be dissipative,
-`⟪f r u - f r v, u - v⟫ ≤ 0`, for `r ∈ [a, b]`; this holds for every field with a one-sided
-Lipschitz constant `μ ≤ 0`. Let the first `N` steps lie in `[0, hmax]`, with `t_N ≤ b`, and let
-`Y` satisfy the implicit Euler equations for `k < N`. Then for `n ≤ N` the error is at most
-`‖y a - Y 0‖ + M hmax (t_n - a) / 2`, whatever the stiffness of `f`. -/
+/-- *The implicit Euler method on dissipative fields.* Let {lean}`y` solve $`y' = f(t, y)` on
+$`[a, b]` with {lean}`M`-Lipschitz velocity, and let $`f(r)` be dissipative,
+$`\langle f(r, u) - f(r, v), u - v \rangle \le 0`, for $`r \in [a, b]`; this holds for every field
+with a one-sided Lipschitz constant $`\mu \le 0`. Let the first {lean}`N` steps lie in
+{lean}`[0, hmax]`, with $`t_N \le b`, and let {lean}`Y` satisfy the implicit Euler equations for
+$`k < N`. Then for $`n \le N` the error is at most
+$`\|y(a) - Y(0)\| + M \, \mathit{hmax} \, (t_n - a) / 2`, whatever the stiffness of {lean}`f`. -/
 theorem implicitEuler_error_le_of_dissipative (hy : IsIntegralCurveOn y f (Icc a b))
     (hM : LipschitzOnWith M (fun r ↦ f r (y r)) (Icc a b))
     (hf : ∀ r ∈ Icc a b, ∀ u v, ⟪f r u - f r v, u - v⟫_ℝ ≤ 0)
@@ -210,7 +215,7 @@ theorem implicitEuler_error_le_of_dissipative (hy : IsIntegralCurveOn y f (Icc a
 
 /-! ### The implicit Euler tableau -/
 
-/-- The **implicit Euler** tableau `A = (1)`, `b = (1)`, `c = (1)`. -/
+/-- The *implicit Euler* tableau $`A = (1)`, $`b = (1)`, $`c = (1)`. -/
 noncomputable def implicitEuler : ButcherTableau 1 := ⟨!![1], ![1], ![1]⟩
 
 /-- The stage matrix of the implicit Euler tableau. -/
@@ -229,20 +234,20 @@ section Tableau
 
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] {f : ℝ → E → E} {t h : ℝ} {u : E}
 
-/-- The stage equation of the implicit Euler tableau is `k = f (t + h) (u + h • k)`. -/
+/-- The stage equation of the implicit Euler tableau is $`k = f (t + h) (u + h \cdot k)`. -/
 theorem implicitEuler_isStage_iff {k : Fin 1 → E} :
     implicitEuler.IsStage f t u h k ↔ k 0 = f (t + h) (u + h • k 0) := by
   simp [ButcherTableau.isStage_iff, Fin.forall_fin_one]
 
 /-- If the stage equation of the implicit Euler tableau has exactly one solution, the increment
-`Φ` solves `Φ = f (t + h) (u + h • Φ)`. -/
+$`\Phi` solves $`\Phi = f (t + h) (u + h \cdot \Phi)`. -/
 theorem implicitEuler_increment_eq (hk : ∃! k, implicitEuler.IsStage f t u h k) :
     implicitEuler.increment f t u h = f (t + h) (u + h • implicitEuler.increment f t u h) := by
   have hs := implicitEuler_isStage_iff.mp (ButcherTableau.isStage_stages hk)
   simpa [ButcherTableau.increment_def] using hs
 
 /-- If the stage equation of the implicit Euler tableau has exactly one solution, the step
-`z = u + h • Φ` solves the implicit Euler equation `z = u + h • f (t + h) z`. -/
+$`z = u + h \cdot \Phi` solves the implicit Euler equation $`z = u + h \cdot f (t + h) z`. -/
 theorem implicitEuler_step_eq (hk : ∃! k, implicitEuler.IsStage f t u h k) :
     u + h • implicitEuler.increment f t u h =
       u + h • f (t + h) (u + h • implicitEuler.increment f t u h) := by
@@ -252,20 +257,20 @@ end Tableau
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {f : ℝ → E → E} {L : ℝ≥0}
 
-/-- The absolute row sum of the matrix of the implicit Euler tableau is `1`. -/
+/-- The absolute row sum of the matrix of the implicit Euler tableau is $`1`. -/
 theorem implicitEuler_sum_abs_A_le (i : Fin 1) : ∑ j, |implicitEuler.A i j| ≤ 1 := by
   simp [Fin.fin_one_eq_zero i]
 
-/-- On a complete space, if `f` is `L`-Lipschitz in the state and `|h| L < 1`, the stage equation
-of the implicit Euler tableau has exactly one solution. -/
+/-- On a complete space, if {lean}`f` is {lean}`L`-Lipschitz in the state and $`|h| L < 1`, the
+stage equation of the implicit Euler tableau has exactly one solution. -/
 theorem implicitEuler_existsUnique_isStage [CompleteSpace E] (hf : ∀ r, LipschitzWith L (f r))
     {h : ℝ} (hhL : |h| * L < 1) (t : ℝ) (u : E) : ∃! k, implicitEuler.IsStage f t u h k :=
   ButcherTableau.existsUnique_isStage implicitEuler_sum_abs_A_le hf (by rwa [mul_one]) t u
 
-/-- **The defect of the implicit Euler method.** On a complete space, let `y` solve
-`y' = f (t, y)` on `[a, b]`, let `f` be `L`-Lipschitz in the state and let `y'` be `M₂`-Lipschitz
-on `[a, b]`. For `a ≤ t`, `0 ≤ h`, `t + h ≤ b` and `h L < 1`, the defect of the implicit Euler
-method is at most `M₂ h² / (2 (1 - h L))`. -/
+/-- *The defect of the implicit Euler method.* On a complete space, let {lean}`y` solve
+$`y' = f(t, y)` on $`[a, b]`, let {lean}`f` be {lean}`L`-Lipschitz in the state and let $`y'` be
+{lean}`M₂`-Lipschitz on $`[a, b]`. For $`a \le t`, $`0 \le h`, $`t + h \le b` and $`h L < 1`, the
+defect of the implicit Euler method is at most $`M_2 h^2 / (2 (1 - h L))`. -/
 theorem implicitEuler_defect_le [CompleteSpace E] {y : ℝ → E} {a b t h : ℝ} {M₂ : ℝ≥0}
     (hy : IsIntegralCurveOn y f (Icc a b)) (hf : ∀ r, LipschitzWith L (f r))
     (hM₂ : LipschitzOnWith M₂ (fun r ↦ f r (y r)) (Icc a b)) (ht : a ≤ t) (hh : 0 ≤ h)
@@ -298,12 +303,13 @@ theorem implicitEuler_defect_le [CompleteSpace E] {y : ℝ → E} {a b t h : ℝ
   refine (le_div_of_le_add_mul hL hle).trans_eq ?_
   rw [div_div]
 
-/-- **The global error of the implicit Euler method.** On a complete space, let `y` solve
-`y' = f (t, y)` on `[a, b]`, let `f` be `L`-Lipschitz in the state and let `y'` be `M₂`-Lipschitz
-on `[a, b]`. On every mesh from `a` with steps in `[0, hmax]`, `hmax L < 1`, and last node
-`t_N ≤ b`, the numerical solution from `y₀` satisfies, for `n ≤ N`,
-`‖y (t_n) - Y n‖ ≤ gronwallBound ‖y a - y₀‖ (L / (1 - hmax L)) (M₂ hmax / (2 (1 - hmax L)))
-(t_n - a)`. -/
+/-- *The global error of the implicit Euler method.* On a complete space, let {lean}`y` solve
+$`y' = f(t, y)` on $`[a, b]`, let {lean}`f` be {lean}`L`-Lipschitz in the state and let $`y'` be
+{lean}`M₂`-Lipschitz on $`[a, b]`. On every mesh from {lean}`a` with steps in {lean}`[0, hmax]`,
+$`\operatorname{hmax}(L) < 1`, and last node $`t_N \le b`, the numerical solution from {lean}`y₀`
+satisfies, for $`n \le N`, $`\|y(t_n) - Y(n)\| \le` {name}`gronwallBound`
+$`(\|y(a) - y_0\|, L / (1 - \mathit{hmax} \, L), M_2 \, \mathit{hmax} / (2 (1 - \mathit{hmax} \, L)), t_n - a)`.
+-/
 theorem implicitEuler_error_le [CompleteSpace E] {y : ℝ → E} {a b : ℝ} {M₂ : ℝ≥0}
     (hy : IsIntegralCurveOn y f (Icc a b)) (hf : ∀ r, LipschitzWith L (f r))
     (hM₂ : LipschitzOnWith M₂ (fun r ↦ f r (y r)) (Icc a b)) (y₀ : E) {h : ℕ → ℝ} {hmax : ℝ}

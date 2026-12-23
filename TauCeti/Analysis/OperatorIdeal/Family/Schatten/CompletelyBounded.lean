@@ -9,61 +9,74 @@ public import TauCeti.Analysis.InnerProductSpace.Amplification
 public import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 public import TauCeti.Analysis.OperatorIdeal.Family.Schatten.MapNorm
 import TauCeti.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Amplifications and completely bounded maps on Schatten classes
 
-For a finite index type `ι` and a Hilbert space `E`, write `E^ι` for the Hilbert sum
-`PiLp 2 (fun _ : ι ↦ E)`. An operator `A : E^ι → F^ι` is an `ι × ι` block matrix with blocks
-`A_{ij} = proj_i ∘ A ∘ single_j : E → F` (`TauCeti.SchattenClass.block`), the matrix entries
-`ContinuousLinearMap.piLpEntry` of its underlying operator
-(`TauCeti.SchattenClass.toContinuousLinearMap_block`), and it is determined by its blocks
-(`TauCeti.SchattenClass.ext_block`). The **amplification** of a linear map
-`T : S_p(E, F) → S_q(E', F')` is the map `T^{(ι)} : S_p(E^ι, F^ι) → S_q(E'^ι, F'^ι)` applying `T`
-block by block, `[A_{ij}] ↦ [T A_{ij}]` (`TauCeti.SchattenClass.amplify`,
-`TauCeti.SchattenClass.block_amplify`). Amplification is linear in `T` and functorial
-(`TauCeti.SchattenClass.amplify_comp`, `TauCeti.SchattenClass.amplify_id`), and it sends the
-two-sided multiplication `A ↦ V A W` to the two-sided multiplication by the block-diagonal
-operators `V ⊕ ⋯ ⊕ V` and `W ⊕ ⋯ ⊕ W` (`TauCeti.SchattenClass.amplify_compCompₗ`).
+For a finite index type $`\iota` and a Hilbert space $`E`, write $`E^{\iota}` for the Hilbert sum
+{forward_lean}`PiLp 2 (fun _ : ι ↦ E)`. An operator $`A : E^{\iota} \to F^{\iota}` is an
+$`\iota \times \iota` block matrix with blocks
+$`A_{ij} = \operatorname{proj}_i \circ A \circ \operatorname{single}_j : E \to F`
+({forward}`TauCeti.SchattenClass.block`), the matrix entries {name}`ContinuousLinearMap.piLpEntry`
+of its underlying operator ({forward}`TauCeti.SchattenClass.toContinuousLinearMap_block`), and it is
+determined by its blocks ({forward}`TauCeti.SchattenClass.ext_block`). The *amplification* of a
+linear map $`T : S_p(E, F) \to S_q(E', F')` is the map
+$`T^{(\iota)} : S_p(E^{\iota}, F^{\iota}) \to S_q(E'^{\iota}, F'^{\iota})` applying $`T` block by
+block, $`[A_{ij}] \mapsto [T A_{ij}]` ({forward}`TauCeti.SchattenClass.amplify`,
+{forward}`TauCeti.SchattenClass.block_amplify`). Amplification is linear in $`T` and functorial
+({forward}`TauCeti.SchattenClass.amplify_comp`, {forward}`TauCeti.SchattenClass.amplify_id`), and it
+sends the two-sided multiplication $`A \mapsto V A W` to the two-sided multiplication by the
+block-diagonal operators $`V \oplus \cdots \oplus V` and $`W \oplus \cdots \oplus W`
+({forward}`TauCeti.SchattenClass.amplify_compCompₗ`).
 
-For a linear map `T : S₂(E, F) → S₂(E', F')` and `1 ≤ p ≤ ∞`, the **completely bounded `S_p`
-norm** is
+For a linear map $`T : S_2(E, F) \to S_2(E', F')` and $`1 \le p \le \infty`, the *completely bounded
+$`S_p` norm* is
 
-`‖T‖_{cb,p} = sup_m ‖T^{(m)}‖_p ∈ [0, ∞]`
+$`\|T\|_{cb,p} = \sup_m \|T^{(m)}\|_p \in [0, \infty]`
 
-(`TauCeti.schattenMapCbNorm`), the supremum over the amplifications indexed by `Fin m` of the
-`S_p` norms `TauCeti.schattenMapNorm`.
+({forward}`TauCeti.schattenMapCbNorm`), the supremum over the amplifications indexed by
+{forward_lean}`Fin m` of the $`S_p` norms {name}`TauCeti.schattenMapNorm`.
 
-* The amplification to a one-point index type has the norm of `T`
-  (`TauCeti.schattenMapNorm_amplify_of_unique`), and `‖T^{(ι)}‖_p ≤ ‖T^{(κ)}‖_p` whenever `ι`
-  embeds in `κ`, by compressing to a corner (`TauCeti.schattenMapNorm_amplify_le_of_embedding`).
-  Hence `m ↦ ‖T^{(m)}‖_p` is nondecreasing (`TauCeti.monotone_schattenMapNorm_amplify`),
-  `‖T‖_p ≤ ‖T‖_{cb,p}` (`TauCeti.schattenMapNorm_le_schattenMapCbNorm`), and every finite index
-  type gives `‖T^{(ι)}‖_p ≤ ‖T‖_{cb,p}`
-  (`TauCeti.schattenMapNorm_amplify_le_schattenMapCbNorm`).
-* `‖·‖_{cb,p}` is a seminorm with values in `[0, ∞]` (`TauCeti.schattenMapCbNorm_zero`,
-  `TauCeti.schattenMapCbNorm_add_le`, `TauCeti.schattenMapCbNorm_smul`).
-* Composition: `‖S ∘ T‖_{cb,p} ≤ ‖S‖_{cb,p} ‖T‖_{cb,p}`, read in `[0, ∞]` with `0 · ∞ = 0`,
-  unless `‖S‖_{cb,p} = 0` and `‖T‖_{cb,p} = ∞` (`TauCeti.schattenMapCbNorm_comp_le`), and with
-  no exception when `S` is bounded on `S₂` (`TauCeti.schattenMapCbNorm_coe_comp_le`).
-* For bounded `V` and `W`, the two-sided multiplication `A ↦ V A W` has
-  `‖·‖_{cb,p} ≤ ‖V‖ ‖W‖` (`TauCeti.schattenMapCbNorm_compCompₗ_le`). For isometries `U` and
-  `U'`, the map `A ↦ U A U'†` is a complete isometry: every amplification of it preserves every
-  Schatten gauge (`TauCeti.schattenGauge_amplify_compCompₗ_adjoint`).
-* The identity of a nonzero `S₂(E, F)` has `‖id‖_{cb,p} = 1` (`TauCeti.schattenMapCbNorm_id`).
+* The amplification to a one-point index type has the norm of $`T`
+  ({forward}`TauCeti.schattenMapNorm_amplify_of_unique`), and
+  $`\|T^{(\iota)}\|_p \le \|T^{(\kappa)}\|_p` whenever $`\iota` embeds in $`\kappa`, by compressing
+  to a corner ({forward}`TauCeti.schattenMapNorm_amplify_le_of_embedding`). Hence
+  $`m \mapsto \|T^{(m)}\|_p` is nondecreasing ({forward}`TauCeti.monotone_schattenMapNorm_amplify`),
+  $`\|T\|_p \le \|T\|_{cb,p}` ({forward}`TauCeti.schattenMapNorm_le_schattenMapCbNorm`), and every
+  finite index type gives $`\|T^{(\iota)}\|_p \le \|T\|_{cb,p}`
+  ({forward}`TauCeti.schattenMapNorm_amplify_le_schattenMapCbNorm`).
+* $`\|\cdot\|_{cb,p}` is a seminorm with values in $`[0, \infty]`
+  ({forward}`TauCeti.schattenMapCbNorm_zero`, {forward}`TauCeti.schattenMapCbNorm_add_le`,
+  {forward}`TauCeti.schattenMapCbNorm_smul`).
+* Composition: $`\|S \circ T\|_{cb,p} \le \|S\|_{cb,p} \|T\|_{cb,p}`, read in $`[0, \infty]` with
+  $`0 \cdot \infty = 0`, unless $`\|S\|_{cb,p} = 0` and $`\|T\|_{cb,p} = \infty`
+  ({forward}`TauCeti.schattenMapCbNorm_comp_le`), and with no exception when $`S` is bounded on
+  $`S_2` ({forward}`TauCeti.schattenMapCbNorm_coe_comp_le`).
+* For bounded $`V` and $`W`, the two-sided multiplication $`A \mapsto V A W` has
+  $`\|\cdot\|_{cb,p} \le \|V\| \|W\|` ({forward}`TauCeti.schattenMapCbNorm_compCompₗ_le`). For
+  isometries $`U` and $`U'`, the map $`A \mapsto U A U'^{\dagger}` is a complete isometry: every
+  amplification of it preserves every Schatten gauge
+  ({forward}`TauCeti.schattenGauge_amplify_compCompₗ_adjoint`).
+* The identity of a nonzero $`S_2(E, F)` has $`\|id\|_{cb,p} = 1`
+  ({forward}`TauCeti.schattenMapCbNorm_id`).
 
 ## Implementation notes
 
 The norms here are Schatten gauges of operators between Hilbert sums, as in the theory of Schur
-multipliers on `S_p`. They are not the C⋆-norms of `CStarMatrix` used by `LinearMap.cbNorm` for
-maps between C⋆-algebras; the two agree only at `p = ∞`, after extending to the compact operators.
+multipliers on $`S_p`. They are not the C⋆-norms of
+{name (scope := "Mathlib.Analysis.CStarAlgebra.CStarMatrix")}`CStarMatrix` used by
+{name (scope := "TauCeti.Analysis.CStarAlgebra.CompletelyBounded.Basic")}`LinearMap.cbNorm` for maps
+between C⋆-algebras; the two agree only at $`p = \infty`, after extending to the compact operators.
 
 ## References
 
 * V. Lafforgue, M. de la Salle, *Non commutative Lp spaces without the completely bounded
   approximation property*, Duke Math. J. 160 (2011); arXiv 1004.2327v3, Section 1.1 and
   equation (2).
-* G. Pisier, *Introduction to Operator Space Theory*, Cambridge University Press (2003), §1.1.
+* G. Pisier, _Introduction to Operator Space Theory_, Cambridge University Press (2003), §1.1.
 -/
 
 public section
@@ -89,14 +102,15 @@ namespace SchattenClass
 
 /-! ### Blocks and amplification -/
 
-/-- The `(i, j)` block `proj_i ∘ A ∘ single_j : E → F` of an operator `A : E^ι → F^ι` between
-Hilbert sums, as a linear map between Schatten classes. -/
+/-- The $`(i, j)` block $`\operatorname{proj}_i \circ A \circ \operatorname{single}_j : E \to F` of
+an operator $`A : E^{\iota} \to F^{\iota}` between Hilbert sums, as a linear map between Schatten
+classes. -/
 def block (i j : ι) :
     SchattenClass 𝕜 p (PiLp 2 fun _ : ι ↦ E) (PiLp 2 fun _ : ι ↦ F) →ₗ[𝕜]
       SchattenClass 𝕜 p E F :=
   compCompₗ (PiLp.proj 2 (fun _ : ι ↦ F) i) (PiLp.singleCLM 2 𝕜 (fun _ : ι ↦ E) j)
 
-/-- The blocks of `A` are the matrix entries of its underlying operator. -/
+/-- The blocks of {lean}`A` are the matrix entries of its underlying operator. -/
 @[simp]
 theorem toContinuousLinearMap_block (i j : ι)
     (A : SchattenClass 𝕜 p (PiLp 2 fun _ : ι ↦ E) (PiLp 2 fun _ : ι ↦ F)) :
@@ -110,7 +124,7 @@ theorem ext_block {A B : SchattenClass 𝕜 p (PiLp 2 fun _ : ι ↦ E) (PiLp 2 
   OperatorGauge.Carrier.ext <| ContinuousLinearMap.ext_piLpEntry fun i j ↦ by
     simpa using congrArg OperatorGauge.Carrier.toContinuousLinearMap (h i j)
 
-/-- The block `(k, l)` of the operator with the single block `X` at position `(i, j)`. -/
+/-- The block $`(k, l)` of the operator with the single block {lean}`X` at position $`(i, j)`. -/
 @[simp]
 theorem block_compCompₗ_singleCLM_proj (i j k l : ι) (X : SchattenClass 𝕜 p E F) :
     block k l (compCompₗ (PiLp.singleCLM 2 𝕜 (fun _ : ι ↦ F) i)
@@ -121,16 +135,17 @@ theorem block_compCompₗ_singleCLM_proj (i j k l : ι) (X : SchattenClass 𝕜 
   split_ifs <;> simp [OperatorGauge.Carrier.toContinuousLinearMap_zero]
 
 variable (ι) in
-/-- The **amplification** `T^{(ι)} : S_p(E^ι, F^ι) → S_q(E'^ι, F'^ι)` of a linear map
-`T : S_p(E, F) → S_q(E', F')`, applying `T` to every block: `[A_{ij}] ↦ [T A_{ij}]`. -/
+/-- The *amplification* $`T^{(\iota)} : S_p(E^{\iota}, F^{\iota}) \to S_q(E'^{\iota}, F'^{\iota})`
+of a linear map $`T : S_p(E, F) \to S_q(E', F')`, applying {lean}`T` to every block:
+$`[A_{ij}] \mapsto [T A_{ij}]`. -/
 def amplify (T : SchattenClass 𝕜 p E F →ₗ[𝕜] SchattenClass 𝕜 q E' F') :
     SchattenClass 𝕜 p (PiLp 2 fun _ : ι ↦ E) (PiLp 2 fun _ : ι ↦ F) →ₗ[𝕜]
       SchattenClass 𝕜 q (PiLp 2 fun _ : ι ↦ E') (PiLp 2 fun _ : ι ↦ F') :=
   ∑ i, ∑ j, compCompₗ (PiLp.singleCLM 2 𝕜 (fun _ : ι ↦ F') i)
     (PiLp.proj 2 (fun _ : ι ↦ E') j) ∘ₗ T ∘ₗ block i j
 
-/-- **The defining property of the amplification.** The `(i, j)` block of `T^{(ι)} A` is
-`T A_{ij}`. -/
+/-- *The defining property of the amplification.* The $`(i, j)` block of $`T^{(\iota)} A` is
+$`T A_{ij}`. -/
 @[simp]
 theorem block_amplify (T : SchattenClass 𝕜 p E F →ₗ[𝕜] SchattenClass 𝕜 q E' F')
     (A : SchattenClass 𝕜 p (PiLp 2 fun _ : ι ↦ E) (PiLp 2 fun _ : ι ↦ F)) (k l : ι) :
@@ -160,15 +175,16 @@ theorem amplify_id :
       LinearMap.id :=
   LinearMap.ext fun A ↦ ext_block fun i j ↦ by simp
 
-/-- **Functoriality.** `(S ∘ T)^{(ι)} = S^{(ι)} ∘ T^{(ι)}`. -/
+/-- *Functoriality.* $`(S \circ T)^{(\iota)} = S^{(\iota)} \circ T^{(\iota)}`. -/
 theorem amplify_comp {r : ℝ≥0∞} [Fact (1 ≤ r)]
     (S : SchattenClass 𝕜 q E' F' →ₗ[𝕜] SchattenClass 𝕜 r E'' F'')
     (T : SchattenClass 𝕜 p E F →ₗ[𝕜] SchattenClass 𝕜 q E' F') :
     amplify ι (S ∘ₗ T) = amplify ι S ∘ₗ amplify ι T :=
   LinearMap.ext fun A ↦ ext_block fun i j ↦ by simp
 
-/-- The amplification of the two-sided multiplication `A ↦ V A W` is the two-sided
-multiplication by the block-diagonal operators `V ⊕ ⋯ ⊕ V` and `W ⊕ ⋯ ⊕ W`. -/
+/-- The amplification of the two-sided multiplication $`A \mapsto V A W` is the two-sided
+multiplication by the block-diagonal operators $`V \oplus \cdots \oplus V` and
+$`W \oplus \cdots \oplus W`. -/
 theorem amplify_compCompₗ (V : F →L[𝕜] F') (W : E' →L[𝕜] E) :
     amplify ι (compCompₗ V W : SchattenClass 𝕜 p E F →ₗ[𝕜] SchattenClass 𝕜 p E' F') =
       compCompₗ (PiLp.piMap 2 fun _ : ι ↦ V) (PiLp.piMap 2 fun _ : ι ↦ W) :=
@@ -179,8 +195,8 @@ theorem amplify_compCompₗ (V : F →L[𝕜] F') (W : E' →L[𝕜] E) :
 
 /-! ### Compressing an amplification to a corner -/
 
-/-- Conjugating by the zero extension along an embedding `f : ι ↪ κ` places the blocks of an
-operator at the positions `(f i, f j)`. -/
+/-- Conjugating by the zero extension along an embedding $`f : \iota \hookrightarrow \kappa` places
+the blocks of an operator at the positions {lean}`(f i, f j)`. -/
 theorem block_compCompₗ_piLpExtendByZero (f : ι ↪ κ)
     (A : SchattenClass 𝕜 p (PiLp 2 fun _ : ι ↦ E) (PiLp 2 fun _ : ι ↦ F)) (i j : ι) :
     block (f i) (f j) (compCompₗ (LinearIsometry.piLpExtendByZero 2 𝕜 F f).toContinuousLinearMap
@@ -197,8 +213,8 @@ theorem block_compCompₗ_piLpExtendByZero (f : ι ↪ κ)
     comp_apply, PiLp.singleCLM_apply, PiLp.proj_apply, LinearIsometry.coe_toContinuousLinearMap,
     hx, LinearIsometry.piLpExtendByZero_apply_apply]
 
-/-- Compressing by the zero extension along an embedding `f : ι ↪ κ` reads off the blocks at the
-positions `(f i, f j)`. -/
+/-- Compressing by the zero extension along an embedding $`f : \iota \hookrightarrow \kappa` reads
+off the blocks at the positions {lean}`(f i, f j)`. -/
 theorem block_compCompₗ_adjoint_piLpExtendByZero (f : ι ↪ κ)
     (B : SchattenClass 𝕜 p (PiLp 2 fun _ : κ ↦ E) (PiLp 2 fun _ : κ ↦ F)) (i j : ι) :
     block i j (compCompₗ ((LinearIsometry.piLpExtendByZero 2 𝕜 F f).toContinuousLinearMap†)
@@ -207,9 +223,9 @@ theorem block_compCompₗ_adjoint_piLpExtendByZero (f : ι ↪ κ)
   refine OperatorGauge.Carrier.ext <| ContinuousLinearMap.ext fun x ↦ ?_
   simp
 
-/-- **Corner compression.** For an embedding `f : ι ↪ κ` with zero extensions `U`, the
-amplification of `T` over `ι` is the compression `U† T^{(κ)}(U A U†) U` of the amplification
-over `κ`. -/
+/-- *Corner compression.* For an embedding $`f : \iota \hookrightarrow \kappa` with zero extensions
+$`U`, the amplification of {lean}`T` over {lean}`ι` is the compression
+$`U^{\dagger} T^{(\kappa)}(U A U^{\dagger}) U` of the amplification over {lean}`κ`. -/
 theorem amplify_apply_eq_compCompₗ_amplify (f : ι ↪ κ)
     (T : SchattenClass 𝕜 p E F →ₗ[𝕜] SchattenClass 𝕜 q E' F')
     (A : SchattenClass 𝕜 p (PiLp 2 fun _ : ι ↦ E) (PiLp 2 fun _ : ι ↦ F)) :
@@ -241,13 +257,13 @@ end SchattenClass
 
 open SchattenClass
 
-/-! ### The `S_p` norms of amplifications -/
+/-! ### The $`S_p` norms of amplifications -/
 
 variable (p) in
-/-- The **completely bounded `S_p` norm** `‖T‖_{cb,p} ∈ [0, ∞]` of a linear map
-`T : S₂(E, F) → S₂(E', F')`: the supremum over `m` of the `S_p` norms of the amplifications
-`T^{(m)} : S₂(E^m, F^m) → S₂(E'^m, F'^m)`. The level `m = 0` is the zero space and contributes
-`0`. -/
+/-- The *completely bounded $`S_p` norm* $`\|T\|_{cb,p} \in [0, \infty]` of a linear map
+$`T : S_2(E, F) \to S_2(E', F')`: the supremum over $`m` of the $`S_p` norms of the amplifications
+$`T^{(m)} : S_2(E^m, F^m) \to S_2(E'^m, F'^m)`. The level $`m = 0` is the zero space and contributes
+$`0`. -/
 def schattenMapCbNorm (T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F') : ℝ≥0∞ :=
   ⨆ m : ℕ, schattenMapNorm p (amplify (Fin m) T)
 
@@ -259,7 +275,7 @@ theorem schattenGauge_block_default_of_unique [Unique ι]
   conv_rhs => rw [eq_compCompₗ_block_of_unique A]
   rw [toContinuousLinearMap_compCompₗ, schattenGauge_linearIsometry_comp_comp_adjoint]
 
-/-- **Amplification to a one-point index type** does not change the `S_p` norm. -/
+/-- *Amplification to a one-point index type* does not change the $`S_p` norm. -/
 theorem schattenMapNorm_amplify_of_unique [Unique ι]
     (T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F') :
     schattenMapNorm p (amplify ι T) = schattenMapNorm p T := by
@@ -277,8 +293,8 @@ theorem schattenMapNorm_amplify_of_unique [Unique ι]
     have h := schattenGauge_apply_le_schattenMapNorm (amplify ι T) hA
     rwa [← schattenGauge_block_default_of_unique, block_amplify, hblock] at h
 
-/-- **Monotonicity in the index type.** If `ι` embeds in `κ`, then
-`‖T^{(ι)}‖_p ≤ ‖T^{(κ)}‖_p`: compress to a corner. -/
+/-- *Monotonicity in the index type.* If {lean}`ι` embeds in {lean}`κ`, then
+$`\|T^{(\iota)}\|_p \le \|T^{(\kappa)}\|_p`: compress to a corner. -/
 theorem schattenMapNorm_amplify_le_of_embedding (f : ι ↪ κ)
     (T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F') :
     schattenMapNorm p (amplify ι T) ≤ schattenMapNorm p (amplify κ T) := by
@@ -290,7 +306,7 @@ theorem schattenMapNorm_amplify_le_of_embedding (f : ι ↪ κ)
   refine schattenGauge_apply_le_schattenMapNorm _ ?_
   rwa [toContinuousLinearMap_compCompₗ, schattenGauge_linearIsometry_comp_comp_adjoint]
 
-/-- The `S_p` norms `‖T^{(m)}‖_p` of the amplifications are nondecreasing in `m`. -/
+/-- The $`S_p` norms $`\|T^{(m)}\|_p` of the amplifications are nondecreasing in $`m`. -/
 theorem monotone_schattenMapNorm_amplify
     (T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F') :
     Monotone fun m : ℕ ↦ schattenMapNorm p (amplify (Fin m) T) :=
@@ -298,21 +314,21 @@ theorem monotone_schattenMapNorm_amplify
 
 /-! ### The completely bounded norm -/
 
-/-- Every amplification over a finite index type has `‖T^{(ι)}‖_p ≤ ‖T‖_{cb,p}`. -/
+/-- Every amplification over a finite index type has $`\|T^{(\iota)}\|_p \le \|T\|_{cb,p}`. -/
 theorem schattenMapNorm_amplify_le_schattenMapCbNorm
     (T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F') :
     schattenMapNorm p (amplify ι T) ≤ schattenMapCbNorm p T :=
   (schattenMapNorm_amplify_le_of_embedding (Fintype.equivFin ι).toEmbedding T).trans <|
     le_iSup (fun m : ℕ ↦ schattenMapNorm p (amplify (Fin m) T)) (Fintype.card ι)
 
-/-- `‖T‖_{cb,p} ≤ c` exactly when every amplification `T^{(m)}` has `‖T^{(m)}‖_p ≤ c`. -/
+/-- $`\|T\|_{cb,p} \le c` exactly when every amplification $`T^{(m)}` has $`\|T^{(m)}\|_p \le c`. -/
 theorem schattenMapCbNorm_le_iff {T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F'}
     {c : ℝ≥0∞} :
     schattenMapCbNorm p T ≤ c ↔ ∀ m : ℕ, schattenMapNorm p (amplify (Fin m) T) ≤ c :=
   iSup_le_iff
 
-/-- **The defining bound.** `‖T^{(ι)} A‖_p ≤ ‖T‖_{cb,p} ‖A‖_p` for every finite index type `ι`
-and every `A` of finite `p`-gauge. -/
+/-- *The defining bound.* $`\|T^{(\iota)} A\|_p \le \|T\|_{cb,p} \|A\|_p` for every finite index
+type {lean}`ι` and every {lean}`A` of finite {lean}`p`-gauge. -/
 theorem schattenGauge_amplify_apply_le_schattenMapCbNorm_mul
     (T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F')
     {A : SchattenClass 𝕜 2 (PiLp 2 fun _ : ι ↦ E) (PiLp 2 fun _ : ι ↦ F)}
@@ -323,7 +339,7 @@ theorem schattenGauge_amplify_apply_le_schattenMapCbNorm_mul
     gcongr
     exact schattenMapNorm_amplify_le_schattenMapCbNorm T
 
-/-- `‖T‖_p ≤ ‖T‖_{cb,p}`. -/
+/-- $`\|T\|_p \le \|T\|_{cb,p}`. -/
 theorem schattenMapNorm_le_schattenMapCbNorm
     (T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F') :
     schattenMapNorm p T ≤ schattenMapCbNorm p T :=
@@ -335,7 +351,7 @@ theorem schattenMapCbNorm_zero :
     schattenMapCbNorm p (0 : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F') = 0 := by
   simp [schattenMapCbNorm]
 
-/-- `‖S + T‖_{cb,p} ≤ ‖S‖_{cb,p} + ‖T‖_{cb,p}`. -/
+/-- $`\|S + T\|_{cb,p} \le \|S\|_{cb,p} + \|T\|_{cb,p}`. -/
 theorem schattenMapCbNorm_add_le (S T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F') :
     schattenMapCbNorm p (S + T) ≤ schattenMapCbNorm p S + schattenMapCbNorm p T :=
   schattenMapCbNorm_le_iff.2 fun m ↦ by
@@ -344,14 +360,14 @@ theorem schattenMapCbNorm_add_le (S T : SchattenClass 𝕜 2 E F →ₗ[𝕜] Sc
       (schattenMapNorm_amplify_le_schattenMapCbNorm S)
       (schattenMapNorm_amplify_le_schattenMapCbNorm T))
 
-/-- `‖c T‖_{cb,p} = |c| ‖T‖_{cb,p}`. -/
+/-- $`\|c T\|_{cb,p} = |c| \|T\|_{cb,p}`. -/
 theorem schattenMapCbNorm_smul (c : 𝕜)
     (T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F') :
     schattenMapCbNorm p (c • T) = ‖c‖ₑ * schattenMapCbNorm p T := by
   simp only [schattenMapCbNorm, amplify_smul, schattenMapNorm_smul, ENNReal.mul_iSup]
 
-/-- **Composition.** `‖S ∘ T‖_{cb,p} ≤ ‖S‖_{cb,p} ‖T‖_{cb,p}` in `[0, ∞]`, unless
-`‖S‖_{cb,p} = 0` and `‖T‖_{cb,p} = ∞`. -/
+/-- *Composition.* $`\|S \circ T\|_{cb,p} \le \|S\|_{cb,p} \|T\|_{cb,p}` in $`[0, \infty]`, unless
+$`\|S\|_{cb,p} = 0` and $`\|T\|_{cb,p} = \infty`. -/
 theorem schattenMapCbNorm_comp_le
     (S : SchattenClass 𝕜 2 E' F' →ₗ[𝕜] SchattenClass 𝕜 2 E'' F'')
     (T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F')
@@ -366,8 +382,8 @@ theorem schattenMapCbNorm_comp_le
   exact (schattenMapNorm_comp_le _ _ (.inr (ne_top_of_le_ne_top hT hTm))).trans
     (mul_le_mul' (schattenMapNorm_amplify_le_schattenMapCbNorm S) hTm)
 
-/-- **Composition with a bounded map.** If `S` is bounded on `S₂`, then
-`‖S ∘ T‖_{cb,p} ≤ ‖S‖_{cb,p} ‖T‖_{cb,p}` in `[0, ∞]` with no exception. -/
+/-- *Composition with a bounded map.* If {lean}`S` is bounded on $`S_2`, then
+$`\|S \circ T\|_{cb,p} \le \|S\|_{cb,p} \|T\|_{cb,p}` in $`[0, \infty]` with no exception. -/
 theorem schattenMapCbNorm_coe_comp_le
     (S : SchattenClass 𝕜 2 E' F' →L[𝕜] SchattenClass 𝕜 2 E'' F'')
     (T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F') :
@@ -382,7 +398,7 @@ theorem schattenMapCbNorm_coe_comp_le
     exact zero_le
   · exact schattenMapCbNorm_comp_le _ _ (.inl hS)
 
-/-- On the zero space every map has `‖T‖_{cb,p} = 0`. -/
+/-- On the zero space every map has $`\|T\|_{cb,p} = 0`. -/
 theorem schattenMapCbNorm_of_subsingleton [Subsingleton (SchattenClass 𝕜 2 E F)]
     (T : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E' F') :
     schattenMapCbNorm p T = 0 := by
@@ -390,8 +406,8 @@ theorem schattenMapCbNorm_of_subsingleton [Subsingleton (SchattenClass 𝕜 2 E 
 
 /-! ### Two-sided multiplications -/
 
-/-- Every amplification of the two-sided multiplication `A ↦ V A W` satisfies
-`‖(V · W)^{(ι)} A‖_p ≤ ‖V‖ ‖A‖_p ‖W‖`. -/
+/-- Every amplification of the two-sided multiplication $`A \mapsto V A W` satisfies
+$`\|(V \cdot W)^{(\iota)} A\|_p \le \|V\| \|A\|_p \|W\|`. -/
 theorem schattenGauge_amplify_compCompₗ_le (V : F →L[𝕜] F') (W : E' →L[𝕜] E)
     (A : SchattenClass 𝕜 2 (PiLp 2 fun _ : ι ↦ E) (PiLp 2 fun _ : ι ↦ F)) :
     schattenGauge p (amplify ι (compCompₗ V W) A).toContinuousLinearMap ≤
@@ -402,7 +418,7 @@ theorem schattenGauge_amplify_compCompₗ_le (V : F →L[𝕜] F') (W : E' →L[
   · exact eNorm_le_iff_norm_le.2 (PiLp.norm_piMap_le (norm_nonneg V) fun _ ↦ le_rfl)
   · exact eNorm_le_iff_norm_le.2 (PiLp.norm_piMap_le (norm_nonneg W) fun _ ↦ le_rfl)
 
-/-- Every amplification of a two-sided multiplication `A ↦ V A W` by contractions does not
+/-- Every amplification of a two-sided multiplication $`A \mapsto V A W` by contractions does not
 increase the Schatten gauges. -/
 theorem schattenGauge_amplify_compCompₗ_le_of_norm_le_one {V : F →L[𝕜] F'} {W : E' →L[𝕜] E}
     (hV : ‖V‖ ≤ 1) (hW : ‖W‖ ≤ 1)
@@ -414,7 +430,7 @@ theorem schattenGauge_amplify_compCompₗ_le_of_norm_le_one {V : F →L[𝕜] F'
   · exact PiLp.norm_piMap_le zero_le_one fun _ ↦ hV
   · exact PiLp.norm_piMap_le zero_le_one fun _ ↦ hW
 
-/-- **Two-sided multiplication.** `A ↦ V A W` has `‖·‖_{cb,p} ≤ ‖V‖ ‖W‖`. -/
+/-- *Two-sided multiplication.* $`A \mapsto V A W` has $`\|\cdot\|_{cb,p} \le \|V\| \|W\|`. -/
 theorem schattenMapCbNorm_compCompₗ_le (V : F →L[𝕜] F') (W : E' →L[𝕜] E) :
     schattenMapCbNorm p (compCompₗ V W) ≤ ‖V‖ₑ * ‖W‖ₑ :=
   schattenMapCbNorm_le_iff.2 fun _ ↦ schattenMapNorm_le fun A hA ↦
@@ -422,8 +438,9 @@ theorem schattenMapCbNorm_compCompₗ_le (V : F →L[𝕜] F') (W : E' →L[𝕜
       calc ‖V‖ₑ * schattenGauge p A.toContinuousLinearMap * ‖W‖ₑ ≤ ‖V‖ₑ * 1 * ‖W‖ₑ := by gcongr
         _ = _ := by rw [mul_one]
 
-/-- **Isometric conjugations are complete isometries.** For isometries `U : F → F'` and
-`U' : E → E'`, every amplification of `A ↦ U A U'†` preserves every Schatten gauge. -/
+/-- *Isometric conjugations are complete isometries.* For isometries $`U : F \to F'` and
+$`U' : E \to E'`, every amplification of $`A \mapsto U A U'^{\dagger}` preserves every Schatten
+gauge. -/
 theorem schattenGauge_amplify_compCompₗ_adjoint (U : F →ₗᵢ[𝕜] F') (U' : E →ₗᵢ[𝕜] E')
     (A : SchattenClass 𝕜 2 (PiLp 2 fun _ : ι ↦ E) (PiLp 2 fun _ : ι ↦ F)) :
     schattenGauge p (amplify ι (compCompₗ U.toContinuousLinearMap
@@ -443,14 +460,14 @@ theorem schattenGauge_amplify_compCompₗ_adjoint (U : F →ₗᵢ[𝕜] F') (U'
     _ ≤ _ := schattenGauge_amplify_compCompₗ_le_of_norm_le_one
         U.norm_adjoint_toContinuousLinearMap_le U'.norm_toContinuousLinearMap_le _
 
-/-- The identity has `‖id‖_{cb,p} ≤ 1`. -/
+/-- The identity has $`\|id\|_{cb,p} \le 1`. -/
 theorem schattenMapCbNorm_id_le :
     schattenMapCbNorm p (LinearMap.id : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E F) ≤ 1 :=
   schattenMapCbNorm_le_iff.2 fun _ ↦ by
     rw [amplify_id]
     exact schattenMapNorm_id_le
 
-/-- **The identity of a nonzero `S₂`** has `‖id‖_{cb,p} = 1`. -/
+/-- *The identity of a nonzero $`S_2`* has $`\|id\|_{cb,p} = 1`. -/
 @[simp]
 theorem schattenMapCbNorm_id [Nontrivial E] [Nontrivial F] :
     schattenMapCbNorm p (LinearMap.id : SchattenClass 𝕜 2 E F →ₗ[𝕜] SchattenClass 𝕜 2 E F) =

@@ -8,16 +8,21 @@ module
 public import TauCeti.Analysis.ODE.Propagator
 import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant coefficients squaring to a complex scalar
 
-For a constant coefficient `A` on a complex Banach space with `A² = κ²` for a nonzero complex
-number `κ`, the propagator is `N(t, s) = cosh((t - s) κ) + (sinh((t - s) κ) / κ) A`
-(`TauCeti.propagator_const_eq_ccosh_add_csinh`). This is the complex form of
-`TauCeti.propagator_const_eq_cosh_add_sinh`, which takes `κ` real; for imaginary `κ = iλ` it is
-the trigonometric form `cos((t - s) λ) + (sin((t - s) λ) / λ) A`. Both are instances of
-`TauCeti.propagator_const_eq_smul_one_add_smul`.
+For a constant coefficient $`A` on a complex Banach space with $`A^2 = \kappa^2` for a nonzero
+complex number $`\kappa`, the propagator is
+$`N(t, s) = \operatorname{cosh}((t - s)(\kappa)) + (\operatorname{sinh}((t - s)(\kappa)) / \kappa)(A)`
+({forward}`TauCeti.propagator_const_eq_ccosh_add_csinh`). This is the complex form of
+{name}`TauCeti.propagator_const_eq_cosh_add_sinh`, which takes $`\kappa` real; for imaginary
+$`\kappa = i\lambda` it is the trigonometric form
+$`\operatorname{cos}((t - s)\lambda) + (\operatorname{sin}((t - s)\lambda) / \lambda)(A)`. Both are
+instances of {name}`TauCeti.propagator_const_eq_smul_one_add_smul`.
 -/
 
 public section
@@ -29,8 +34,10 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [NormedSpace ℝ E]
   [IsScalarTower ℝ ℂ E] [CompleteSpace E]
 
-/-- **Constant coefficients squaring to a complex scalar.** If `A² = κ²` with `κ ≠ 0` complex,
-then `N(t, s) = cosh((t - s) κ) + (sinh((t - s) κ) / κ) A` for the constant coefficient `A`. -/
+/-- *Constant coefficients squaring to a complex scalar.* If $`A^2 = \kappa^2` with $`\kappa \ne 0`
+complex, then
+$`N(t, s) = \operatorname{cosh}((t - s)(\kappa)) + (\operatorname{sinh}((t - s)(\kappa)) / \kappa)(A)`
+for the constant coefficient {lean}`A`. -/
 theorem propagator_const_eq_ccosh_add_csinh {A : E →L[ℂ] E} {κ : ℂ} (hκ : κ ≠ 0)
     (hA : A * A = κ ^ 2 • 1) (t s : ℝ) :
     propagator (fun _ ↦ A) t s =

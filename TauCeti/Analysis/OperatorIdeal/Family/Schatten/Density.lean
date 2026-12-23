@@ -9,44 +9,49 @@ public import TauCeti.Analysis.OperatorIdeal.Family.Schatten.Invariance
 import TauCeti.Analysis.InnerProductSpace.Projection.Approximation
 import TauCeti.Analysis.Normed.Group.Tannery
 import TauCeti.Analysis.Normed.Operator.Compact.StrongConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Density of finite-rank operators in the Schatten classes
 
-For `1 ≤ p ≤ ∞` and an operator `X` of finite extended Schatten gauge `‖X‖_p`, compressions
-`Q_i X P_i` converge to `X` in `‖·‖_p` whenever the `Q_i` and the adjoints `P_i†` are uniformly
-bounded and converge strongly to the identity
-(`TauCeti.tendsto_schattenGauge_sub_comp_comp`). In particular finite-rank orthogonal
+For $`1 \le p \le \infty` and an operator $`X` of finite extended Schatten gauge $`\|X\|_p`,
+compressions $`Q_i X P_i` converge to $`X` in $`\|\cdot\|_p` whenever the $`Q_i` and the adjoints
+$`P_i^\dagger` are uniformly bounded and converge strongly to the identity
+({forward}`TauCeti.tendsto_schattenGauge_sub_comp_comp`). In particular finite-rank orthogonal
 projections increasing strongly to the identities give finite-rank approximations
-(`TauCeti.tendsto_schattenGauge_sub_starProjection_comp_comp`), and the finite-rank operators
-are dense in every Schatten class (`TauCeti.exists_rank_le_schattenGauge_sub_lt`,
-`TauCeti.SchattenClass.dense_setOf_rank_le`).
+({forward}`TauCeti.tendsto_schattenGauge_sub_starProjection_comp_comp`), and the finite-rank
+operators are dense in every Schatten class ({forward}`TauCeti.exists_rank_le_schattenGauge_sub_lt`,
+{forward}`TauCeti.SchattenClass.dense_setOf_rank_le`).
 
-The proof goes through compactness of operators of finite gauge. An operator `X` with
-`‖X‖_p < ∞` is compact (`TauCeti.isCompactOperator_of_schattenGauge_lt_top`), so for uniformly
-bounded `A_i` converging strongly to `0` the products `A_i X` converge to `0` in operator norm
-(`ContinuousLinearMap.tendsto_comp_zero_of_isCompactOperator`). For `p < ∞` the
-approximation numbers satisfy `aₙ(A_i X) ≤ min(‖A_i‖ aₙ(X), ‖A_i X‖)`, so the sums
-`Σ aₙ(A_i X)^p` are dominated by the summable `Σ (C aₙ(X))^p` with terms tending to `0`, and
-tend to `0` by dominated convergence (`TauCeti.tendsto_schattenGauge_comp_of_tendsto`); at
-`p = ∞` the gauge of the compact operator `A_i X` is its operator norm. Writing
-`X − Q X P = (1 − Q) X + Q X (1 − P)` and `X (1 − P) = ((1 − P†) X†)†` concludes.
+The proof goes through compactness of operators of finite gauge. An operator $`X` with
+$`\|X\|_p < \infty` is compact ({name}`TauCeti.isCompactOperator_of_schattenGauge_lt_top`), so for
+uniformly bounded $`A_i` converging strongly to $`0` the products $`A_i X` converge to $`0` in
+operator norm ({name}`ContinuousLinearMap.tendsto_comp_zero_of_isCompactOperator`). For
+$`p < \infty` the approximation numbers satisfy $`a_n(A_i X) \le \min(\|A_i\| a_n(X), \|A_i X\|)`,
+so the sums $`\Sigma a_n(A_i X)^p` are dominated by the summable $`\Sigma (C a_n(X))^p` with terms
+tending to $`0`, and tend to $`0` by dominated convergence
+({forward}`TauCeti.tendsto_schattenGauge_comp_of_tendsto`); at $`p = \infty` the gauge of the
+compact operator $`A_i X` is its operator norm. Writing $`X - Q X P = (1 - Q) X + Q X (1 - P)` and
+$`X (1 - P) = ((1 - P^\dagger) X^\dagger)^\dagger` concludes.
 
 ## Main results
 
-* `TauCeti.tendsto_schattenGauge_comp_of_tendsto`: uniformly bounded `A_i` with
-  `‖A_i X‖ → 0` give `‖A_i X‖_p → 0`.
-* `TauCeti.tendsto_schattenGauge_comp_of_tendsto_apply`,
-  `TauCeti.tendsto_schattenGauge_comp_right_of_tendsto_adjoint_apply`: the same for strongly null
-  `A_i` on the left, and for `B_i` with strongly null adjoints on the right.
-* `TauCeti.tendsto_schattenGauge_sub_comp_comp`,
-  `TauCeti.tendsto_schattenGauge_sub_starProjection_comp_comp`: `‖X − Q_i X P_i‖_p → 0`.
-* `TauCeti.exists_rank_le_schattenGauge_sub_lt`, `TauCeti.SchattenClass.dense_setOf_rank_le`:
-  finite-rank operators are dense in `S_p`.
+* {forward}`TauCeti.tendsto_schattenGauge_comp_of_tendsto`: uniformly bounded $`A_i` with
+  $`\|A_i X\| \to 0` give $`\|A_i X\|_p \to 0`.
+* {forward}`TauCeti.tendsto_schattenGauge_comp_of_tendsto_apply`,
+  {forward}`TauCeti.tendsto_schattenGauge_comp_right_of_tendsto_adjoint_apply`: the same for
+  strongly null $`A_i` on the left, and for $`B_i` with strongly null adjoints on the right.
+* {forward}`TauCeti.tendsto_schattenGauge_sub_comp_comp`,
+  {forward}`TauCeti.tendsto_schattenGauge_sub_starProjection_comp_comp`:
+  $`\|X - Q_i X P_i\|_p \to 0`.
+* {forward}`TauCeti.exists_rank_le_schattenGauge_sub_lt`,
+  {forward}`TauCeti.SchattenClass.dense_setOf_rank_le`: finite-rank operators are dense in $`S_p`.
 
 ## References
 
-* B. Simon, *Trace Ideals and Their Applications*, second edition, AMS, 2005, Chapter 2.
+* B. Simon, _Trace Ideals and Their Applications_, second edition, AMS, 2005, Chapter 2.
 -/
 
 public section
@@ -66,8 +71,8 @@ variable {𝕜 : Type*} [RCLike 𝕜] (p : ℝ≥0∞) [Fact (1 ≤ p)]
   [NormedAddCommGroup F'] [InnerProductSpace 𝕜 F'] [CompleteSpace F']
   {ι : Type*} {l : Filter ι}
 
-/-- **Norm convergence upgrades to gauge convergence.** If `‖X‖_p < ∞` and the operators `A_i`
-are uniformly bounded with `‖A_i X‖ → 0`, then `‖A_i X‖_p → 0`. -/
+/-- *Norm convergence upgrades to gauge convergence.* If $`\|X\|_p < \infty` and the operators
+$`A_i` are uniformly bounded with $`\|A_i X\| \to 0`, then $`\|A_i X\|_p \to 0`. -/
 theorem tendsto_schattenGauge_comp_of_tendsto {X : E →L[𝕜] F} (hX : schattenGauge p X < ∞)
     {A : ι → F →L[𝕜] F'} {C : ℝ≥0} (hA : ∀ i, ‖A i‖₊ ≤ C)
     (hlim : Tendsto (fun i ↦ A i ∘L X) l (𝓝 0)) :
@@ -97,8 +102,8 @@ theorem tendsto_schattenGauge_comp_of_tendsto {X : E →L[𝕜] F} (hX : schatte
   rw [schattenGauge_eq_ofReal_tsum p hp' (ha.of_nonneg_of_le (fun n ↦ by positivity)
     fun n ↦ Real.rpow_le_rpow (by positivity) (hba i n) hr0.le)]
 
-/-- If `‖X‖_p < ∞` and the operators `A_i` are uniformly bounded and converge strongly to `0`,
-then `‖A_i X‖_p → 0`. -/
+/-- If $`\|X\|_p < \infty` and the operators $`A_i` are uniformly bounded and converge strongly to
+$`0`, then $`\|A_i X\|_p \to 0`. -/
 theorem tendsto_schattenGauge_comp_of_tendsto_apply {X : E →L[𝕜] F}
     (hX : schattenGauge p X < ∞) {A : ι → F →L[𝕜] F'} {C : ℝ≥0} (hA : ∀ i, ‖A i‖₊ ≤ C)
     (hlim : ∀ y, Tendsto (fun i ↦ A i y) l (𝓝 0)) :
@@ -107,8 +112,8 @@ theorem tendsto_schattenGauge_comp_of_tendsto_apply {X : E →L[𝕜] F}
     tendsto_comp_zero_of_isCompactOperator (C := C) (fun i ↦ hA i) hlim X
       (isCompactOperator_of_schattenGauge_lt_top p hX)
 
-/-- If `‖X‖_p < ∞` and the operators `B_i` are uniformly bounded with adjoints converging
-strongly to `0`, then `‖X B_i‖_p → 0`. -/
+/-- If $`\|X\|_p < \infty` and the operators $`B_i` are uniformly bounded with adjoints converging
+strongly to $`0`, then $`\|X B_i\|_p \to 0`. -/
 theorem tendsto_schattenGauge_comp_right_of_tendsto_adjoint_apply {X : E →L[𝕜] F}
     (hX : schattenGauge p X < ∞) {B : ι → E' →L[𝕜] E} {C : ℝ≥0} (hB : ∀ i, ‖B i‖₊ ≤ C)
     (hlim : ∀ x, Tendsto (fun i ↦ adjoint (B i) x) l (𝓝 0)) :
@@ -121,8 +126,10 @@ theorem tendsto_schattenGauge_comp_right_of_tendsto_adjoint_apply {X : E →L[�
   refine this.congr fun i ↦ ?_
   rw [← adjoint_comp, schattenGauge_adjoint]
 
-/-- **Approximation by compressions.** Let `‖X‖_p < ∞`, and let `P_i`, `Q_i` be uniformly
-bounded operators such that `Q_i → 1` and `P_i† → 1` strongly. Then `‖X − Q_i X P_i‖_p → 0`. -/
+/-- *Approximation by compressions.* Let $`\|X\|_p < \infty`, and let $`P_i`, $`Q_i` be uniformly
+bounded operators such that $`Q_i \to 1` and $`P_i^\dagger \to 1` strongly. Then
+$`\|X - Q_i X P_i\|_p \to 0`.
+-/
 theorem tendsto_schattenGauge_sub_comp_comp {X : E →L[𝕜] F} (hX : schattenGauge p X < ∞)
     {P : ι → E →L[𝕜] E} {Q : ι → F →L[𝕜] F} {C D : ℝ≥0} (hP : ∀ i, ‖P i‖₊ ≤ C)
     (hQ : ∀ i, ‖Q i‖₊ ≤ D) (hPlim : ∀ x, Tendsto (fun i ↦ adjoint (P i) x) l (𝓝 x))
@@ -154,10 +161,10 @@ theorem tendsto_schattenGauge_sub_comp_comp {X : E →L[𝕜] F} (hX : schattenG
   rw [eNorm_eq_nnNorm]
   exact_mod_cast hQ i
 
-/-- **Approximation by compressions to subspaces.** If `‖X‖_p < ∞` and the orthogonal
-projections onto the closed subspaces `U_i` of `E` and `V_i` of `F` converge strongly to the
-identities, then `‖X − P_{V_i} X P_{U_i}‖_p → 0`. For finite-dimensional `U_i` and `V_i` the
-compressions have finite rank. -/
+/-- *Approximation by compressions to subspaces.* If $`\|X\|_p < \infty` and the orthogonal
+projections onto the closed subspaces $`U_i` of {lean}`E` and $`V_i` of {lean}`F` converge strongly
+to the identities, then $`\|X - P_{V_i} X P_{U_i}\|_p \to 0`. For finite-dimensional $`U_i` and
+$`V_i` the compressions have finite rank. -/
 theorem tendsto_schattenGauge_sub_starProjection_comp_comp {X : E →L[𝕜] F}
     (hX : schattenGauge p X < ∞) {U : ι → Submodule 𝕜 E} {V : ι → Submodule 𝕜 F}
     [∀ i, (U i).HasOrthogonalProjection] [∀ i, (V i).HasOrthogonalProjection]
@@ -173,9 +180,9 @@ theorem tendsto_schattenGauge_sub_starProjection_comp_comp {X : E →L[𝕜] F}
     exact Submodule.starProjection_norm_le _
   · simpa [(isSelfAdjoint_starProjection _).adjoint_eq] using hU x
 
-/-- **Finite-rank operators are dense in `S_p`.** Every operator of finite extended Schatten
-gauge is approximated in `‖·‖_p` by finite-rank operators, none of whose Schatten gauges exceeds
-that of the operator. -/
+/-- *Finite-rank operators are dense in $`S_p`.* Every operator of finite extended Schatten gauge is
+approximated in $`\|\cdot\|_p` by finite-rank operators, none of whose Schatten gauges exceeds that
+of the operator. -/
 theorem exists_rank_le_schattenGauge_sub_lt {X : E →L[𝕜] F} (hX : schattenGauge p X < ∞)
     {ε : ℝ≥0∞} (hε : 0 < ε) :
     ∃ (Y : E →L[𝕜] F) (k : ℕ), Y.rank ≤ k ∧ schattenGauge p (X - Y) < ε ∧
@@ -199,7 +206,8 @@ theorem exists_rank_le_schattenGauge_sub_lt {X : E →L[𝕜] F} (hX : schattenG
   rw [← comp_assoc]
   exact rank_comp_starProjection_le _ (Module.finrank_eq_rank 𝕜 (U s)).ge
 
-/-- **Finite-rank operators are dense in every Schatten class** `S_p(E, F)`, `1 ≤ p ≤ ∞`. -/
+/-- *Finite-rank operators are dense in every Schatten class* $`S_p(E, F)`, $`1 \le p \le \infty`.
+-/
 theorem SchattenClass.dense_setOf_rank_le :
     Dense {Y : SchattenClass 𝕜 p E F | ∃ k : ℕ, Y.toContinuousLinearMap.rank ≤ k} := by
   refine Metric.dense_iff.2 fun X ε hε ↦ ?_
@@ -212,7 +220,7 @@ theorem SchattenClass.dense_setOf_rank_le :
     SchattenClass.enorm_eq_schattenGauge]
   simpa using hY
 
-/-- Finite-rank operators have dense image in the Schatten norm for `1 ≤ p ≤ ∞`. -/
+/-- Finite-rank operators have dense image in the Schatten norm for $`1 \le p \le \infty`. -/
 theorem denseRange_finiteRankToSchatten :
     DenseRange (finiteRankToSchatten (𝕜 := 𝕜) (E := E) (F := F) p) := by
   apply (SchattenClass.dense_setOf_rank_le p).mono
@@ -220,7 +228,7 @@ theorem denseRange_finiteRankToSchatten :
   refine ⟨⟨A.toContinuousLinearMap, (mem_finiteRange_iff_exists_rank_le ..).mpr hA⟩, ?_⟩
   exact OperatorGauge.Carrier.ext (toContinuousLinearMap_finiteRankToSchatten p _)
 
-/-- For `1 ≤ p ≤ q ≤ ∞`, the image of `S_p(E, F)` is dense in `S_q(E, F)` since it
+/-- For $`1 \le p \le q \le \infty`, the image of $`S_p(E, F)` is dense in $`S_q(E, F)` since it
 contains all finite-rank operators. -/
 theorem SchattenClass.denseRange_inclusion {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact (1 ≤ q)]
     (hpq : p ≤ q) : DenseRange (inclusion (𝕜 := 𝕜) (E := E) (F := F) hpq) := by

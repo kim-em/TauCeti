@@ -10,33 +10,37 @@ import Mathlib.Topology.Algebra.Polynomial
 import Mathlib.Topology.Order.IntermediateValue
 import TauCeti.Analysis.OrthogonalPolynomials.ChristoffelDarboux
 import TauCeti.Analysis.OrthogonalPolynomials.System
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interlacing of the zeros of consecutive orthogonal polynomials
 
-For an orthogonality measure `μ`, the zeros `y₀ < ⋯ < yₙ` of the monic orthogonal polynomial
-`p_{n+1} = monic μ (n + 1)` and the zeros `x₀ < ⋯ < x_{n-1}` of `p_n = monic μ n` interlace
-strictly: `yᵢ < xᵢ < yᵢ₊₁` (DLMF §18.2(vi)).
+For an orthogonality measure $`\mu`, the zeros $`y_0 < \cdots < y_n` of the monic orthogonal
+polynomial $`p_{n+1} = \operatorname{monic}(\mu, n + 1)` and the zeros $`x_0 < \cdots < x_{n-1}` of
+$`p_n = \operatorname{monic}(\mu, n)` interlace strictly: $`y_i < x_i < y_{i+1}` (DLMF §18.2(vi)).
 
-The proof follows Andrews–Askey–Roy, Theorem 5.4.2. Since the zeros of `p_{n+1}` are simple and
-`p_{n+1}` is monic, `(-1)^{n-j} p'_{n+1}(yⱼ) > 0`. The Christoffel–Darboux inequality
-`p'_{n+1} p_n - p'_n p_{n+1} > 0` evaluated at `yⱼ` then gives `(-1)^{n-j} p_n(yⱼ) > 0`, so `p_n`
-changes sign on each of the `n` intervals `(yᵢ, yᵢ₊₁)` and has a zero in each. These are `n`
-distinct zeros of `p_n`, in increasing order, so they are its zeros `xᵢ`.
+The proof follows Andrews–Askey–Roy, Theorem 5.4.2. Since the zeros of $`p_{n+1}` are simple and
+$`p_{n+1}` is monic, $`(-1)^{n-j} p'_{n+1}(y_j) > 0`. The Christoffel–Darboux inequality
+$`p'_{n+1} p_n - p'_n p_{n+1} > 0` evaluated at $`y_j` then gives $`(-1)^{n-j} p_n(y_j) > 0`, so
+$`p_n` changes sign on each of the $`n` intervals $`(y_i, y_{i+1})` and has a zero in each. These
+are $`n` distinct zeros of $`p_n`, in increasing order, so they are its zeros $`x_i`.
 
 ## Main results
 
-* `IsOrthogonalityMeasure.neg_one_pow_mul_eval_monic_zeros_succ_pos`: `p_n` alternates in sign
-  at the zeros of `p_{n+1}`, `(-1)^{n-j} p_n(y_j) > 0`.
-* `IsOrthogonalityMeasure.zeros_interlace`: `yᵢ < xᵢ < yᵢ₊₁`.
+* {forward (full := TauCeti.OrthogonalPolynomials.IsOrthogonalityMeasure.neg_one_pow_mul_eval_monic_zeros_succ_pos)}`IsOrthogonalityMeasure.neg_one_pow_mul_eval_monic_zeros_succ_pos`:
+  $`p_n` alternates in sign at the zeros of $`p_{n+1}`, $`(-1)^{n-j} p_n(y_j) > 0`.
+* {forward (full := TauCeti.OrthogonalPolynomials.IsOrthogonalityMeasure.zeros_interlace)}`IsOrthogonalityMeasure.zeros_interlace`:
+  $`y_i < x_i < y_{i+1}`.
 
 ## References
 
-* G. E. Andrews, R. Askey, R. Roy, *Special Functions*, Cambridge University Press, 1999,
+* G. E. Andrews, R. Askey, R. Roy, _Special Functions_, Cambridge University Press, 1999,
   Theorem 5.4.2, p. 254.
-* G. Szegő, *Orthogonal Polynomials*, 4th ed., AMS Colloquium Publications 23, 1975,
+* G. Szegő, _Orthogonal Polynomials_, 4th ed., AMS Colloquium Publications 23, 1975,
   Theorem 3.3.2, p. 46.
-* NIST Digital Library of Mathematical Functions, §18.2(vi), <https://dlmf.nist.gov/18.2.vi>.
+* NIST Digital Library of Mathematical Functions, §18.2(vi), {url}`https://dlmf.nist.gov/18.2.vi`.
 -/
 
 public section
@@ -50,8 +54,8 @@ namespace IsOrthogonalityMeasure
 variable {μ : Measure ℝ} (hμ : IsOrthogonalityMeasure μ)
 include hμ
 
-/-- **`p_n` alternates in sign at the zeros of `p_{n+1}`.** For an orthogonality measure `μ`,
-`monic μ n` at the `j`-th zero of `monic μ (n + 1)` has the sign `(-1)^{n-j}`. -/
+/-- *$`p_n` alternates in sign at the zeros of $`p_{n+1}`.* For an orthogonality measure {lean}`μ`,
+{lean}`monic μ n` at the {lean}`j`-th zero of {lean}`monic μ (n + 1)` has the sign $`(-1)^{n-j}`. -/
 theorem neg_one_pow_mul_eval_monic_zeros_succ_pos (n : ℕ) (j : Fin (n + 1)) :
     0 < (-1 : ℝ) ^ (n - j : ℕ) * (monic μ n).eval (zeros μ (n + 1) j) := by
   have hbr := (isOrthogonal_monic hμ.integrable_pow).eval_derivative_mul_eval_sub_pos hμ
@@ -67,9 +71,9 @@ theorem neg_one_pow_mul_eval_monic_zeros_succ_pos (n : ℕ) (j : Fin (n + 1)) :
     (sq_nonneg ((derivative (monic μ (n + 1))).eval (zeros μ (n + 1) j)))
   nlinarith [mul_pos hd hbr]
 
-/-- **The zeros of consecutive orthogonal polynomials interlace** (DLMF §18.2(vi)). For an
-orthogonality measure `μ`, the `i`-th zero of `monic μ n` lies strictly between the `i`-th and
-the `(i + 1)`-st zeros of `monic μ (n + 1)`. -/
+/-- *The zeros of consecutive orthogonal polynomials interlace* (DLMF §18.2(vi)). For an
+orthogonality measure {lean}`μ`, the {lean}`i`-th zero of {lean}`monic μ n` lies strictly between
+the {lean}`i`-th and the $`(i + 1)`-st zeros of {lean}`monic μ (n + 1)`. -/
 theorem zeros_interlace (n : ℕ) (i : Fin n) :
     zeros μ (n + 1) i.castSucc < zeros μ n i ∧ zeros μ n i < zeros μ (n + 1) i.succ := by
   set y := zeros μ (n + 1)

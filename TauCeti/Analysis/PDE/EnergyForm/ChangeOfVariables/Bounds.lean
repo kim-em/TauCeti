@@ -9,45 +9,50 @@ public import TauCeti.Analysis.PDE.EnergyForm.ChangeOfVariables
 
 import TauCeti.Analysis.Calculus.ContDiff.Bounds
 import TauCeti.Analysis.Sobolev.Wkp.ChangeOfVariables.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derivative bounds for the transformed principal coefficient
 
-Let `Φ` and `Ψ` be mutually inverse changes of variables with Jacobian determinants of absolute
-value one, such as the shear that flattens the region above the graph of a function. Under the
-change of variables `Φ`, a divergence-form operator with principal coefficient `a` becomes one
-with the transformed coefficient `a' = TauCeti.PDE.pullbackPrincipal Φ a`, whose entries are
+Let $`\Phi` and $`\Psi` be mutually inverse changes of variables with Jacobian determinants of
+absolute value one, such as the shear that flattens the region above the graph of a function. Under
+the change of variables $`\Phi`, a divergence-form operator with principal coefficient $`a` becomes
+one with the transformed coefficient $`a'` =
+{forward_lean (ns := TauCeti.PDE)}`TauCeti.PDE.pullbackPrincipal Φ a`, whose entries are
 
-`a'ᵢⱼ(x) = ∑ₖₗ (DΨ(Φ x) eₖ)ᵢ aₖₗ(Φ x) (DΨ(Φ x) eₗ)ⱼ`.
+$`a'_{ij}(x) = \sum_{k,l} (D\Psi(\Phi(x)) e_k)_i \, a_{kl}(\Phi(x)) \, (D\Psi(\Phi(x)) e_l)_j`.
 
-If `Φ` is `C^{m+1}`, `Ψ` is `C^{m+2}` and the entries of `a` are `C^{m+1}`, the entries of `a'` are
-`C^{m+1}` (`TauCeti.PDE.contDiffOn_pullbackPrincipal_apply`). This file proves the quantitative
-form: if the derivatives of the entries of `a` of order at most `m + 1` are bounded by `M`, those
-of the entries of `a'` are bounded by `C M`, where `C` depends only on `m`, the dimension and the
-bounds on the derivatives of `Φ` and `Ψ`, and not on `a`
-(`TauCeti.PDE.exists_forall_norm_iteratedFDeriv_pullbackPrincipal_apply_le`).
+If $`\Phi` is $`C^{m+1}`, $`\Psi` is $`C^{m+2}` and the entries of $`a` are $`C^{m+1}`, the entries
+of $`a'` are $`C^{m+1}` ({name}`TauCeti.PDE.contDiffOn_pullbackPrincipal_apply`). This file proves
+the quantitative form: if the derivatives of the entries of $`a` of order at most $`m + 1` are
+bounded by $`M`, those of the entries of $`a'` are bounded by $`C M`, where $`C` depends only on
+$`m`, the dimension and the bounds on the derivatives of $`\Phi` and $`\Psi`, and not on $`a`
+({forward}`TauCeti.PDE.exists_forall_norm_iteratedFDeriv_pullbackPrincipal_apply_le`).
 
-These bounds are what an `H^{m+2}` estimate up to a curved boundary needs in order to be uniform in
-the coefficients. A `C^{m+2}` boundary portion is flattened by such a `Φ`, and the transformed
-equation is again uniformly elliptic with constants determined by those of `a` and the chart
-(`TauCeti.PDE.exists_uniformlyEllipticOn_pullbackPrincipal`). With the bounds below, an estimate
-near the flat boundary whose constant depends on the coefficient only through its ellipticity
-constants and bounds on its derivatives of order at most `m + 1` applies to the transformed
-equation with a constant that depends on `a` only through `λ`, `Λ` and `M`.
+These bounds are what an $`H^{m+2}` estimate up to a curved boundary needs in order to be uniform in
+the coefficients. A $`C^{m+2}` boundary portion is flattened by such a $`\Phi`, and the transformed
+equation is again uniformly elliptic with constants determined by those of $`a` and the chart
+({name}`TauCeti.PDE.exists_uniformlyEllipticOn_pullbackPrincipal`). With the bounds below, an
+estimate near the flat boundary whose constant depends on the coefficient only through its
+ellipticity constants and bounds on its derivatives of order at most $`m + 1` applies to the
+transformed equation with a constant that depends on $`a` only through $`\lambda`, $`\Lambda` and
+$`M`.
 
 ## The argument
 
-Every factor in the formula for `a'ᵢⱼ` is a composite with `Φ`. The derivatives of
-`y ↦ (DΨ(y) eₖ)ᵢ` of order `j` are bounded by those of `Ψ` of order `j + 1`, and the derivatives of
-a composite with `Φ` are bounded by Faà di Bruno's formula
-(`TauCeti.Wkp.IsChangeOfVariables.norm_iteratedFDeriv_comp_le`). The Leibniz rule
-(`TauCeti.norm_iteratedFDeriv_smul_le_of_uniform_bounds`) bounds the products, and the triangle
-inequality the sums.
+Every factor in the formula for $`a'_{ij}` is a composite with $`\Phi`. The derivatives of
+$`y \mapsto (D\Psi(y) e_k)_i` of order $`j` are bounded by those of $`\Psi` of order $`j + 1`, and
+the derivatives of a composite with $`\Phi` are bounded by Faà di Bruno's formula
+({name}`TauCeti.Wkp.IsChangeOfVariables.norm_iteratedFDeriv_comp_le`). The Leibniz rule
+({name}`TauCeti.norm_iteratedFDeriv_smul_le_of_uniform_bounds`) bounds the products, and the
+triangle inequality the sums.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., §6.3.2, proof of Theorem 5 (flattening a
-  `C^{m+2}` boundary preserves `C^{m+1}` coefficients).
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., §6.3.2, proof of Theorem 5 (flattening a
+  $`C^{m+2}` boundary preserves $`C^{m+1}` coefficients).
 -/
 
 public section
@@ -65,9 +70,9 @@ variable {ι : Type*} [Fintype ι] {U U' : Opens (EuclideanSpace ℝ ι)}
 
 variable [DecidableEq ι]
 
-/-- The coordinate `(DΨ(Φ ·) eₖ)ₚ` of the derivative of the inverse change of variables along `Φ` is
-`Cᴺ` on the domain of `Φ`, and its derivatives of order at most `N` are bounded there by
-`N! max(1, L)ᴺ L'`. -/
+/-- The coordinate $`(D\Psi(\Phi(\cdot)) e_k)_p` of the derivative of the inverse change of
+variables along {lean}`Φ` is $`C^N` on the domain of {lean}`Φ`, and its derivatives of order at most
+{lean}`N` are bounded there by $`N! \max(1, L)^N L'`. -/
 private theorem contDiffOn_and_norm_iteratedFDeriv_fderiv_comp_apply_le {N : ℕ}
     (hΦ : Wkp.IsChangeOfVariables N U' U Φ L 1)
     (hΨ : Wkp.IsChangeOfVariables (N + 1) U U' Ψ L' 1) (p k : ι) :
@@ -98,14 +103,15 @@ private theorem contDiffOn_and_norm_iteratedFDeriv_fderiv_comp_apply_le {N : ℕ
     (hΨ.norm_iteratedFDeriv_le _ (by omega) (by omega) _ (hΦ.mapsTo hx))
 
 variable (ι L L') in
-/-- **Uniform derivative bounds for the transformed principal coefficient.** There is a constant
-`C`, depending only on `m`, the dimension and bounds `L`, `L'`, with the following property. Let `Φ`
-and `Ψ` be mutually inverse changes of variables of orders `m + 1` and `m + 2`, with derivatives
-bounded by `L` and `L'` and Jacobian determinants at least one in absolute value, and let `t` be
-open. If the entries of `a` are `C^{m+1}` on `t` and their derivatives of order at most `m + 1` are
-bounded by `M` there, then at every point `x` of the domain of `Φ` with `Φ x ∈ t`, the derivatives
-of order at most `m + 1` of the entries of the pulled-back principal coefficient
-`TauCeti.PDE.pullbackPrincipal Φ a` are bounded by `C M`. -/
+/-- *Uniform derivative bounds for the transformed principal coefficient.* There is a constant $`C`,
+depending only on {lean}`m`, the dimension and bounds {lean}`L`, {lean}`L'`, with the following
+property. Let $`\Phi` and $`\Psi` be mutually inverse changes of variables of orders $`m + 1` and
+$`m + 2`, with derivatives bounded by {lean}`L` and {lean}`L'` and Jacobian determinants at least
+one in absolute value, and let $`t` be open. If the entries of $`a` are $`C^{m+1}` on $`t` and their
+derivatives of order at most $`m + 1` are bounded by $`M` there, then at every point $`x` of the
+domain of $`\Phi` with $`\Phi x \in t`, the derivatives of order at most $`m + 1` of the entries of
+the pulled-back principal coefficient {name}`TauCeti.PDE.pullbackPrincipal` of $`\Phi` and $`a` are
+bounded by $`C M`. -/
 theorem exists_forall_norm_iteratedFDeriv_pullbackPrincipal_apply_le (m : ℕ) :
     ∃ C : ℝ, ∀ {U U' : Opens (EuclideanSpace ℝ ι)} {Φ Ψ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι},
       Wkp.IsChangeOfVariables (m + 1) U' U Φ L 1 → Wkp.IsChangeOfVariables (m + 2) U U' Ψ L' 1 →

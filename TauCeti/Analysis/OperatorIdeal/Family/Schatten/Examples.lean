@@ -8,19 +8,25 @@ module
 public import TauCeti.Analysis.OperatorIdeal.Family.Schatten.Diagonal
 import TauCeti.Analysis.PSeries
 import TauCeti.Analysis.PSeries.Shifted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The diagonal operator `diag(1 / (n + 1))` in the Schatten scale
+# The diagonal operator $`\operatorname{diag}(1 / (n + 1))` in the Schatten scale
 
-On `ℓ²(ℕ, 𝕜)` the diagonal operator with coefficients `1 / (n + 1)`, that is
-`lp.diagonalCLM (lp.ofAntitone 𝕜 TauCeti.antitone_one_div_add_one)`, has finite extended
-Schatten `p`-gauge exactly when `1 < p`
-(`TauCeti.schattenGauge_diagonalCLM_one_div_add_one_lt_top_iff`), by the `p`-series test.
+On $`\mathcal{l}^2(\mathbb{N}, \mathbb{k})` the diagonal operator with coefficients $`1 / (n + 1)`,
+that is {name}`lp.diagonalCLM` applied to {name}`lp.ofAntitone` over $`𝕜` with
+{forward}`TauCeti.antitone_one_div_add_one`, has finite extended Schatten $`p`-gauge exactly when
+$`1 < p` ({forward}`TauCeti.schattenGauge_diagonalCLM_one_div_add_one_lt_top_iff`), by the
+$`p`-series test.
 
-It is therefore an operator in `S₂ ∩ S_∞` but not in `S₁`: its `2`-gauge has square
-`Σ (n + 1)^(−2) = π² / 6` (`TauCeti.sq_schattenGauge_two_diagonalCLM_one_div_add_one`), it is
-compact with `‖·‖_∞ = 1` (`TauCeti.schattenGauge_top_diagonalCLM_one_div_add_one`), and
-`‖·‖₁ = Σ 1 / (n + 1) = ∞` (`TauCeti.schattenGauge_one_diagonalCLM_one_div_add_one`).
+It is therefore an operator in $`S_2 \cap S_{\infty}` but not in $`S_1`: its $`2`-gauge has square
+$`\Sigma (n + 1)^{-2} = \pi^2 / 6`
+({forward}`TauCeti.sq_schattenGauge_two_diagonalCLM_one_div_add_one`), it is compact with
+$`\|\cdot\|_{\infty} = 1` ({forward}`TauCeti.schattenGauge_top_diagonalCLM_one_div_add_one`), and
+$`\|\cdot\|_1 = \sum 1 / (n + 1) = \infty`
+({forward}`TauCeti.schattenGauge_one_diagonalCLM_one_div_add_one`).
 -/
 
 public section
@@ -31,15 +37,16 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [RCLike 𝕜]
 
-/-- `diag(1 / (n + 1))` has extended Schatten `∞`-gauge `1`: it is compact with operator norm
-`1`. -/
+/-- $`\operatorname{diag}(1 / (n + 1))` has extended Schatten $`\infty`-gauge $`1`: it is compact
+with operator norm $`1`. -/
 theorem schattenGauge_top_diagonalCLM_one_div_add_one :
     schattenGauge ∞ (lp.diagonalCLM (p := 2) (lp.ofAntitone 𝕜 antitone_one_div_add_one)) = 1 := by
   rw [schattenGauge_top_diagonalCLM_ofAntitone_of_tendsto _
     tendsto_one_div_add_atTop_nhds_zero_nat]
   simp
 
-/-- `diag(1 / (n + 1))` has finite extended Schatten `p`-gauge exactly when `1 < p`. -/
+/-- $`\operatorname{diag}(1 / (n + 1))` has finite extended Schatten {lean}`p`-gauge exactly when
+$`1 < p`. -/
 theorem schattenGauge_diagonalCLM_one_div_add_one_lt_top_iff (p : ℝ≥0∞) [Fact (1 ≤ p)] :
     schattenGauge p (lp.diagonalCLM (p := 2) (lp.ofAntitone 𝕜 antitone_one_div_add_one)) < ∞ ↔
       1 < p := by
@@ -52,8 +59,8 @@ theorem schattenGauge_diagonalCLM_one_div_add_one_lt_top_iff (p : ℝ≥0∞) [F
   rw [ENNReal.tsum_coe_ne_top_iff_summable, NNReal.summable_one_div_nat_add_one_rpow_iff,
     ← ENNReal.toReal_lt_toReal ENNReal.one_ne_top hp', ENNReal.toReal_one]
 
-/-- `diag(1 / (n + 1))` has extended Schatten `2`-gauge with square
-`Σ (n + 1)^(−2) = π² / 6`. -/
+/-- $`\operatorname{diag}(1 / (n + 1))` has extended Schatten $`2`-gauge with square
+$`\Sigma (n + 1)^{-2} = \pi^2 / 6`. -/
 theorem sq_schattenGauge_two_diagonalCLM_one_div_add_one :
     schattenGauge 2 (lp.diagonalCLM (p := 2) (lp.ofAntitone 𝕜 antitone_one_div_add_one)) ^ 2 =
       ENNReal.ofReal (π ^ 2 / 6) := by
@@ -66,8 +73,8 @@ theorem sq_schattenGauge_two_diagonalCLM_one_div_add_one :
   rw [← ENNReal.ofReal_coe_nnreal, ← ENNReal.ofReal_pow NNReal.zero_le_coe]
   simp
 
-/-- `diag(1 / (n + 1))` has infinite extended Schatten `1`-gauge: the harmonic series
-diverges. -/
+/-- $`\operatorname{diag}(1 / (n + 1))` has infinite extended Schatten $`1`-gauge: the harmonic
+series diverges. -/
 theorem schattenGauge_one_diagonalCLM_one_div_add_one :
     schattenGauge 1 (lp.diagonalCLM (p := 2) (lp.ofAntitone 𝕜 antitone_one_div_add_one)) = ∞ :=
   not_lt_top_iff.1 fun h ↦

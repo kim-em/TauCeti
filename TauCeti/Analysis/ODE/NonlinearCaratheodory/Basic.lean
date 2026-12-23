@@ -22,15 +22,16 @@ set_option doc.verso true
 
 Let $`E` be a Banach space and $`F : \mathbb{R} \to E \to E` a time-dependent vector field on
 $`[a, b]` such that $`t \mapsto F t x` is integrable on $`[a, b]` for every $`x` and, for almost
-every $`t \in [a, b]`, `F t` is Lipschitz with constant `L t`, where
+every $`t \in [a, b]`, $`F(t)` is Lipschitz with constant $`L(t)`, where
 $`L : \mathbb{R} \to \mathbb{R}\ge0` is integrable on $`[a, b]`. Neither $`F` nor $`L` need be
 continuous or bounded in $`t`, so Mathlib's Picard–Lindelöf theorem does not apply. For
 $`t_0 \in [a, b]` the initial value problem $`x' = F(t, x)`, $`x(t_0) = x_0` is understood in
 Carathéodory's sense, as the integral equation
 
-`x t = x₀ + ∫ s in t₀..t, F s (x s)`,
+$`x(t) = x_0 + \int_{t_0}^{t} F(s, x(s))\,ds`,
 
-that is `x = ODE.picard F t₀ x₀ x` on $`[a, b]`, for $`x` continuous on $`[a, b]`.
+that is $`x` equals {name}`ODE.picard` applied to $`F`, $`t_0`, $`x_0` and $`x` on $`[a, b]`, for
+$`x` continuous on $`[a, b]`.
 
 ## Main results
 
@@ -40,30 +41,31 @@ that is `x = ODE.picard F t₀ x₀ x` on $`[a, b]`, for $`x` continuous on $`[a
   $`[a, b]`.
 * {forward}`TauCeti.absolutelyContinuousOnInterval_of_forall_mem_Icc_eq_picard_of_lipschitzWith` and
   {forward}`TauCeti.ae_hasDerivAt_of_forall_mem_Icc_eq_picard_of_lipschitzWith`: every solution is
-  absolutely continuous on $`[a, b]`, with derivative `F t (x t)` at almost every $`t \in (a, b)`.
+  absolutely continuous on $`[a, b]`, with derivative $`F(t, x(t))` at almost every $`t \in (a, b)`.
 * {forward}`TauCeti.norm_sub_le_mul_exp_of_forall_mem_Icc_eq_picard_of_lipschitzWith`: if
   $`\|F t x_0\| \le m t` almost everywhere, every solution satisfies
-  `‖x t - x₀‖ ≤ |∫ s in t₀..t, m s| exp |∫ s in t₀..t, L s|`. The bound only uses the Lipschitz
-  estimate at $`x_0`
+  $`\|x(t) - x_0\| \le \left|\int_{t_0}^{t} m(s)\,ds\right| \exp\left|\int_{t_0}^{t} L(s)\,ds\right|`.
+  The bound only uses the Lipschitz estimate at $`x_0`
   ({forward}`TauCeti.norm_sub_le_mul_exp_of_forall_mem_Icc_eq_picard_of_dist_le`).
 * {forward}`TauCeti.dist_le_mul_exp_of_forall_mem_Icc_eq_picard_of_lipschitzWith`: solutions from
-  two initial values stay within `‖x₀ - y₀‖ exp |∫ s in t₀..t, L s|` of each other.
+  two initial values stay within $`\|x_0 - y_0\| \exp\left|\int_{t_0}^{t} L(s)\,ds\right|` of each
+  other.
 
-The linear case `F t x = M t x + G t`, with $`L = \|M\|`, is
-`TauCeti.exists_continuousOn_forall_mem_Icc_eq_picard` in
-{module -checked}`TauCeti.Analysis.ODE.Caratheodory`, which is derived from the results here.
+The linear case $`F(t, x) = M(t)x + G(t)`, with $`L = \|M\|`, is
+{name (scope := "TauCeti.Analysis.ODE.Caratheodory")}`TauCeti.exists_continuousOn_forall_mem_Icc_eq_picard`
+in {module -checked}`TauCeti.Analysis.ODE.Caratheodory`, which is derived from the results here.
 
 ## Implementation notes
 
-Along every curve continuous on $`[a, b]` the composite `s ↦ F s (x s)` is integrable on $`[a, b]`
-({name}`TauCeti.integrableOn_apply_of_lipschitzWith`, in
+Along every curve continuous on $`[a, b]` the composite $`s \mapsto F(s, x(s))` is integrable on
+$`[a, b]` ({name}`TauCeti.integrableOn_apply_of_lipschitzWith`, in
 {module}`TauCeti.MeasureTheory.Function.L1Space.Caratheodory`, which also shows that integrability
 of one section $`t \mapsto F t x_0` gives integrability of every section).
 
 Some iterate of the Picard map on $`C([a, b], E)` is a contraction: its $`n`-th iterate moves two
-curves at time $`t` at most `|∫ s in t₀..t, L s| ^ n / n!` times their distance apart. The factorial
-comes from {name}`IntervalIntegrable.abs_integral_mul_abs_pow_integral`. The bounds follow from
-Grönwall's inequality with an integrable kernel on either side of $`t_0`
+curves at time $`t` at most $`\left|\int_{t_0}^{t} L(s)\,ds\right|^n / n!` times their distance
+apart. The factorial comes from {name}`IntervalIntegrable.abs_integral_mul_abs_pow_integral`. The
+bounds follow from Grönwall's inequality with an integrable kernel on either side of $`t_0`
 ({name}`TauCeti.le_mul_exp_abs_integral_of_le_add_abs_integral_mul`).
 
 ## References
@@ -90,7 +92,7 @@ variable (ht₀ : t₀ ∈ Icc a b) (hF : ∀ x, IntegrableOn (fun t ↦ F t x) 
   (hL : IntegrableOn (fun t ↦ (L t : ℝ)) (Icc a b))
   (hLip : ∀ᵐ t ∂volume.restrict (Icc a b), LipschitzWith (L t) (F t))
 
-/-- The Picard map `y ↦ x₀ + ∫_{t₀}^t F s (y s) ds` on $`C([a, b], E)`. -/
+/-- The Picard map $`y \mapsto x_0 + \int_{t_0}^t F(s, y(s))\,ds` on $`C([a, b], E)`. -/
 private noncomputable def next (x₀ : E) (y : C(Icc a b, E)) : C(Icc a b, E) where
   toFun t := ODE.picard F t₀ x₀ (IccExtend (ht₀.1.trans ht₀.2) y) t
   continuous_toFun := by
@@ -106,7 +108,7 @@ private theorem next_apply (y : C(Icc a b, E)) (t : Icc a b) :
   rfl
 
 /-- The {lean}`n`-th iterate of the Picard map moves two curves at time {lean}`t` at most
-`|∫ s in t₀..t, L s| ^ n / n!` times their distance apart. -/
+$`\left|\int_{t_0}^{t} L(s)\,ds\right|^n / n!` times their distance apart. -/
 private theorem dist_iterate_next_apply_le (n : ℕ) (y z : C(Icc a b, E)) (t : Icc a b) :
     dist ((next ht₀ hF hL hLip x₀)^[n] y t) ((next ht₀ hF hL hLip x₀)^[n] z t) ≤
       |∫ s in t₀..t, (L s : ℝ)| ^ n / n ! * dist y z := by
@@ -193,10 +195,10 @@ variable (hF : ∀ x, IntegrableOn (fun t ↦ F t x) (Icc a b))
 include hF hL hLip
 
 /-- *The nonlinear Carathéodory theorem: existence.* Let $`F : \mathbb{R} \to E \to E` have every
-section $`t \mapsto F t x` integrable on $`[a, b]`, and let `F t` be Lipschitz with constant `L t`
-for almost every $`t \in [a, b]`, where {lean}`L` is integrable on $`[a, b]`. For $`t_0 \in [a, b]`
-and $`x_0 : E` there is a curve $`x` continuous on $`[a, b]` with
-`x t = x₀ + ∫ s in t₀..t, F s (x s)` for every $`t \in [a, b]`. -/
+section $`t \mapsto F t x` integrable on $`[a, b]`, and let $`F(t)` be Lipschitz with constant
+$`L(t)` for almost every $`t \in [a, b]`, where {lean}`L` is integrable on $`[a, b]`. For
+$`t_0 \in [a, b]` and $`x_0 : E` there is a curve $`x` continuous on $`[a, b]` with
+$`x(t) = x_0 + \int_{t_0}^{t} F(s, x(s))\,ds` for every $`t \in [a, b]`. -/
 theorem exists_continuousOn_forall_mem_Icc_eq_picard_of_lipschitzWith [CompleteSpace E]
     (ht₀ : t₀ ∈ Icc a b) (x₀ : E) :
     ∃ x : ℝ → E, ContinuousOn x (Icc a b) ∧ ∀ t ∈ Icc a b, x t = ODE.picard F t₀ x₀ x t := by
@@ -209,7 +211,8 @@ theorem exists_continuousOn_forall_mem_Icc_eq_picard_of_lipschitzWith [CompleteS
 
 /-- *The nonlinear Carathéodory theorem: uniqueness.* Under the hypotheses of
 {name}`TauCeti.exists_continuousOn_forall_mem_Icc_eq_picard_of_lipschitzWith`, two curves continuous
-on $`[a, b]` that solve `x t = x₀ + ∫ s in t₀..t, F s (x s)` on $`[a, b]` agree on $`[a, b]`. -/
+on $`[a, b]` that solve $`x(t) = x_0 + \int_{t_0}^{t} F(s, x(s))\,ds` on $`[a, b]` agree on
+$`[a, b]`. -/
 theorem eqOn_of_forall_mem_Icc_eq_picard_of_lipschitzWith (ht₀ : t₀ ∈ Icc a b)
     {x₁ x₂ : ℝ → E} (hx₁ : ContinuousOn x₁ (Icc a b)) (hx₂ : ContinuousOn x₂ (Icc a b))
     (h₁ : ∀ t ∈ Icc a b, x₁ t = ODE.picard F t₀ x₀ x₁ t)
@@ -220,8 +223,8 @@ theorem eqOn_of_forall_mem_Icc_eq_picard_of_lipschitzWith (ht₀ : t₀ ∈ Icc 
     ((isFixedPt_next ht₀ hF hL hLip hx₂ h₂).iterate n)
   exact fun t ht ↦ congr($this ⟨t, ht⟩)
 
-/-- A solution of the nonlinear integral equation `x t = x₀ + ∫ s in t₀..t, F s (x s)` on $`[a, b]`,
-under the hypotheses of
+/-- A solution of the nonlinear integral equation $`x(t) = x_0 + \int_{t_0}^{t} F(s, x(s))\,ds` on
+$`[a, b]`, under the hypotheses of
 {name}`TauCeti.exists_continuousOn_forall_mem_Icc_eq_picard_of_lipschitzWith`, is absolutely
 continuous on $`[a, b]`. -/
 theorem absolutelyContinuousOnInterval_of_forall_mem_Icc_eq_picard_of_lipschitzWith
@@ -236,10 +239,10 @@ theorem absolutelyContinuousOnInterval_of_forall_mem_Icc_eq_picard_of_lipschitzW
   rw [uIcc_of_le hab] at ht
   rw [Pi.add_apply, h t ht, ODE.picard_apply]
 
-/-- A solution of the nonlinear integral equation `x t = x₀ + ∫ s in t₀..t, F s (x s)` on
+/-- A solution of the nonlinear integral equation $`x(t) = x_0 + \int_{t_0}^{t} F(s, x(s))\,ds` on
 $`[a, b]`, under the hypotheses of
 {name}`TauCeti.exists_continuousOn_forall_mem_Icc_eq_picard_of_lipschitzWith`, has derivative
-`F t (x t)` at almost every $`t \in (a, b)`. -/
+$`F(t, x(t))` at almost every $`t \in (a, b)`. -/
 theorem ae_hasDerivAt_of_forall_mem_Icc_eq_picard_of_lipschitzWith [CompleteSpace E]
     (ht₀ : t₀ ∈ Icc a b) {x : ℝ → E} (hx : ContinuousOn x (Icc a b))
     (h : ∀ t ∈ Icc a b, x t = ODE.picard F t₀ x₀ x t) :
@@ -258,9 +261,9 @@ $`\|F t y - F t x_0\| \le L t \|y - x_0\|` for every $`y` and almost every $`t \
 {lean}`L` is integrable on $`[a, b]`, and let {lean}`‖F t x₀‖ ≤ m t` for almost every
 $`t \in [a, b]`, where {lean}`m` is integrable on $`[a, b]`. A curve continuous on $`[a, b]` with
 {lean}`x t = x₀ + ∫ s in t₀..t, F s (x s)` there satisfies
-`‖x t - x₀‖ ≤ |∫ s in t₀..t, m s| exp |∫ s in t₀..t, L s|` for every $`t \in [a, b]`. Only the
-Lipschitz bound at {lean}`x₀` is used; the composite `s ↦ F s (x s)` need not be known to be
-integrable. -/
+$`\|x(t) - x_0\| \le \left|\int_{t_0}^{t} m(s)\,ds\right| \exp\left|\int_{t_0}^{t} L(s)\,ds\right|`
+for every $`t \in [a, b]`. Only the Lipschitz bound at {lean}`x₀` is used; the composite
+$`s \mapsto F(s, x(s))` need not be known to be integrable. -/
 theorem norm_sub_le_mul_exp_of_forall_mem_Icc_eq_picard_of_dist_le (ht₀ : t₀ ∈ Icc a b)
     {m : ℝ → ℝ}
     (hm : IntegrableOn m (Icc a b)) (hFm : ∀ᵐ t ∂volume.restrict (Icc a b), ‖F t x₀‖ ≤ m t)
@@ -305,7 +308,8 @@ omit hF in
 constant {lean}`L t` for almost every $`t \in [a, b]`, where {lean}`L` is integrable on $`[a, b]`,
 and let {lean}`‖F t x₀‖ ≤ m t` for almost every $`t \in [a, b]`, where {lean}`m` is integrable on
 $`[a, b]`. A solution of {lean}`x t = x₀ + ∫ s in t₀..t, F s (x s)` on $`[a, b]` satisfies
-`‖x t - x₀‖ ≤ |∫ s in t₀..t, m s| exp |∫ s in t₀..t, L s|` for every $`t \in [a, b]`. -/
+$`\|x(t) - x_0\| \le \left|\int_{t_0}^{t} m(s)\,ds\right| \exp\left|\int_{t_0}^{t} L(s)\,ds\right|`
+for every $`t \in [a, b]`. -/
 theorem norm_sub_le_mul_exp_of_forall_mem_Icc_eq_picard_of_lipschitzWith (ht₀ : t₀ ∈ Icc a b)
     {m : ℝ → ℝ}
     (hm : IntegrableOn m (Icc a b)) (hFm : ∀ᵐ t ∂volume.restrict (Icc a b), ‖F t x₀‖ ≤ m t)
@@ -349,7 +353,8 @@ theorem dist_le_mul_exp_of_forall_mem_Icc_eq_picard_of_integrableOn (ht₀ : t�
 /-- *Continuous dependence on the initial value.* Under the hypotheses of
 {name}`TauCeti.exists_continuousOn_forall_mem_Icc_eq_picard_of_lipschitzWith`, solutions {lean}`x`
 and {lean}`y` on $`[a, b]` of the integral equation with initial values {lean}`x₀` and {lean}`y₀` at
-{lean}`t₀` satisfy `‖x t - y t‖ ≤ ‖x₀ - y₀‖ exp |∫ s in t₀..t, L s|` for every $`t \in [a, b]`. -/
+{lean}`t₀` satisfy $`\|x(t) - y(t)\| \le \|x_0 - y_0\| \exp\left|\int_{t_0}^{t} L(s)\,ds\right|` for
+every $`t \in [a, b]`. -/
 theorem dist_le_mul_exp_of_forall_mem_Icc_eq_picard_of_lipschitzWith (ht₀ : t₀ ∈ Icc a b)
     {y₀ : E}
     {x y : ℝ → E} (hx : ContinuousOn x (Icc a b)) (hy : ContinuousOn y (Icc a b))

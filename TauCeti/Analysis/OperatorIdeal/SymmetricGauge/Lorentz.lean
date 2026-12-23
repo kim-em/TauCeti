@@ -9,43 +9,52 @@ public import TauCeti.Analysis.OperatorIdeal.SymmetricGauge.Lp
 public import TauCeti.Analysis.OperatorIdeal.SymmetricGauge.Weighted
 import Mathlib.Analysis.PSeries
 import TauCeti.Analysis.Asymptotics.Sum.Rpow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Lorentz gauges
 
-For a real exponent `p ≥ 1` the weights `(j + 1) ^ (1 / p - 1)` are antitone with first term `1`.
-Their weighted symmetric gauge (`TauCeti.SymmetricGauge.weightedGauge`) is the **Lorentz gauge**
-`TauCeti.SymmetricGauge.lorentzGauge p`, whose operator ideal is the Lorentz ideal `L^(p,1)`. The
-Lorentz gauges decrease as `p` grows, and at `p = 1` every weight is `1`, so the Lorentz gauge is
-the `ℓ¹` gauge (`lorentzGauge_one`).
+For a real exponent $`p \ge 1` the weights $`(j + 1)^{1 / p - 1}` are antitone with first term $`1`.
+Their weighted symmetric gauge ({name}`TauCeti.SymmetricGauge.weightedGauge`) is the *Lorentz gauge*
+{forward_lean}`TauCeti.SymmetricGauge.lorentzGauge p`, whose operator ideal is the Lorentz ideal
+$`L^{p,1}`. The Lorentz gauges decrease as $`p` grows, and at $`p = 1` every weight is $`1`, so the
+Lorentz gauge is the $`\mathcal{l}^1` gauge
+({forward (full := TauCeti.SymmetricGauge.lorentzGauge_one)}`lorentzGauge_one`).
 
-On an antitone sequence the Lorentz gauge interpolates between the `ℓ¹` sum and the first term:
-cutting the series after `N = ⌊(∑ⱼ a j) / a 0⌋` terms, the head is at most `p N^(1/p) a 0` and the
-tail at most `(N + 1)^(1/p - 1) ∑ⱼ a j`, which are at most `p` times and once
-`(∑ⱼ a j)^(1/p) (a 0)^(1 - 1/p)` respectively.
+On an antitone sequence the Lorentz gauge interpolates between the $`\mathcal{l}^1` sum and the
+first term: cutting the series after $`N = \lfloor (\sum_j a_j) / a_0 \rfloor` terms, the head is at
+most $`p N^{1/p} a 0` and the tail at most $`(N + 1)^{1/p - 1} \sum_j a(j)`, which are at most $`p`
+times and once $`(\sum_j a(j))^{1/p} (a(0))^{1 - 1/p}` respectively.
 
 ## Main definitions
 
-* `TauCeti.SymmetricGauge.lorentzGauge`: the Lorentz gauge `∑ⱼ (j + 1) ^ (1 / p - 1) * a*ⱼ`.
+* {forward}`TauCeti.SymmetricGauge.lorentzGauge`: the Lorentz gauge
+  $`\sum_j (j + 1)^{1/p - 1} a^*_j`.
 
 ## Main results
 
-* `TauCeti.SymmetricGauge.sum_range_lorentzWeight_le`: the first `N` Lorentz weights sum to at most
-  `p N^(1/p)`.
-* `TauCeti.SymmetricGauge.not_summable_lorentzWeight`: the Lorentz weights are not summable.
-* `TauCeti.SymmetricGauge.extend_lorentzGauge`: on antitone sequences the extended Lorentz gauge
-  is the weighted series.
-* `TauCeti.SymmetricGauge.lorentzGauge_le_of_le`,
-  `TauCeti.SymmetricGauge.extend_lorentzGauge_le_of_le`: the Lorentz gauges decrease in `p`.
-* `TauCeti.SymmetricGauge.lorentzGauge_one`: the Lorentz gauge at `p = 1` is the `ℓ¹` gauge.
-* `TauCeti.SymmetricGauge.extend_lorentzGauge_le_tsum_rpow_mul_rpow`: on an antitone sequence `a`
-  the extended Lorentz gauge is at most `(p + 1) (∑ⱼ a j)^(1/p) (a 0)^(1 - 1/p)`, the trace-class
-  interpolation estimate for `L^(p,1)`.
+* {forward}`TauCeti.SymmetricGauge.sum_range_lorentzWeight_le`: the first $`N` Lorentz weights sum
+  to at most $`p N^{1/p}`.
+* {forward}`TauCeti.SymmetricGauge.not_summable_lorentzWeight`: the Lorentz weights are not
+  summable.
+* {forward}`TauCeti.SymmetricGauge.extend_lorentzGauge`: on antitone sequences the extended Lorentz
+  gauge is the weighted series.
+* {forward}`TauCeti.SymmetricGauge.lorentzGauge_le_of_le`,
+  {forward}`TauCeti.SymmetricGauge.extend_lorentzGauge_le_of_le`: the Lorentz gauges decrease in
+  $`p`.
+* {forward}`TauCeti.SymmetricGauge.lorentzGauge_one`: the Lorentz gauge at $`p = 1` is the
+  $`\mathcal{l}^1` gauge.
+* {forward}`TauCeti.SymmetricGauge.extend_lorentzGauge_le_tsum_rpow_mul_rpow`: on an antitone
+  sequence $`a` the extended Lorentz gauge is at most
+  $`(p + 1) (\sum_j a(j))^{1/p} (a(0))^{1 - 1/p}`, the trace-class interpolation estimate for
+  $`L^{p,1}`.
 
 ## References
 
-* D. Voiculescu, *Some results on norm-ideal perturbations of Hilbert space operators*,
-  J. Operator Theory 2 (1979), §1, for the ideals `L^(p,1)`.
+* D. Voiculescu, _Some results on norm-ideal perturbations of Hilbert space operators_,
+  J. Operator Theory 2 (1979), §1, for the ideals $`L^{p,1}`.
 -/
 
 public section
@@ -56,22 +65,22 @@ namespace TauCeti.SymmetricGauge
 
 /-! ### The Lorentz gauges -/
 
-/-- The Lorentz weights `(j + 1) ^ (1 / p - 1)` are antitone for `p ≥ 1`. -/
+/-- The Lorentz weights $`(j + 1)^{1 / p - 1}` are antitone for $`p \ge 1`. -/
 theorem antitone_lorentzWeight {p : ℝ} (hp : 1 ≤ p) :
     Antitone fun j : ℕ ↦ ((j : ℝ≥0) + 1) ^ (1 / p - 1) := fun i j hij ↦
   NNReal.rpow_le_rpow_of_nonpos (by positivity) (by gcongr)
     (sub_nonpos.2 (div_le_one_of_le₀ hp (zero_le_one.trans hp)))
 
-/-- A Lorentz weight `(j + 1) ^ (1 / p - 1)`, coerced to `ℝ≥0∞`, is `ENNReal.ofReal` of the same
-real power. -/
+/-- A Lorentz weight $`(j + 1)^{1 / p - 1}`, coerced to $`\mathbb{R}\ge0\infty`, is
+{name}`ENNReal.ofReal` of the same real power. -/
 theorem coe_lorentzWeight_eq_ofReal (p : ℝ) (j : ℕ) :
     ((((j : ℝ≥0) + 1) ^ (1 / p - 1) : ℝ≥0) : ℝ≥0∞) =
       ENNReal.ofReal (((j : ℝ) + 1) ^ (1 / p - 1)) := by
   rw [← ENNReal.ofReal_coe_nnreal, NNReal.coe_rpow]
   norm_cast
 
-/-- **The first `N` Lorentz weights** sum to at most `p N^(1/p)`:
-`∑_{j<N} (j + 1) ^ (1 / p - 1) ≤ p N^(1/p)`. -/
+/-- *The first {lean}`N` Lorentz weights* sum to at most $`p N^{1/p}`:
+$`\sum_{j<N} (j + 1)^{1 / p - 1} \le p N^{1/p}`. -/
 theorem sum_range_lorentzWeight_le {p : ℝ} (hp : 1 ≤ p) (N : ℕ) :
     ∑ j ∈ Finset.range N, ((((j : ℝ≥0) + 1) ^ (1 / p - 1) : ℝ≥0) : ℝ≥0∞) ≤
       ENNReal.ofReal (p * (N : ℝ) ^ (1 / p)) := by
@@ -82,8 +91,8 @@ theorem sum_range_lorentzWeight_le {p : ℝ} (hp : 1 ≤ p) (N : ℕ) :
   rw [← ENNReal.ofReal_sum_of_nonneg fun j _ ↦ by positivity]
   exact ENNReal.ofReal_le_ofReal (by simpa [div_div_eq_mul_div, mul_comm] using h)
 
-/-- The Lorentz weights `(j + 1) ^ (1 / p - 1)` are not summable for `p ≥ 1`: the exponent
-`1 / p - 1` is greater than `-1`. -/
+/-- The Lorentz weights $`(j + 1)^{1 / p - 1}` are not summable for $`p \ge 1`: the exponent
+$`1 / p - 1` is greater than $`-1`. -/
 theorem not_summable_lorentzWeight {p : ℝ} (hp : 1 ≤ p) :
     ¬Summable fun j : ℕ ↦ ((j : ℝ≥0) + 1) ^ (1 / p - 1) := by
   rw [← NNReal.summable_coe]
@@ -92,50 +101,52 @@ theorem not_summable_lorentzWeight {p : ℝ} (hp : 1 ≤ p) :
   exact_mod_cast (summable_nat_add_iff 1 (f := fun n : ℕ ↦ (n : ℝ) ^ (1 / p - 1))).not.2
     (Real.summable_nat_rpow.not.2 hp'.not_gt)
 
-/-- The Lorentz weights decrease in the exponent: for `1 ≤ p ≤ q`,
-`(j + 1) ^ (1 / q - 1) ≤ (j + 1) ^ (1 / p - 1)`. -/
+/-- The Lorentz weights decrease in the exponent: for $`1 \le p \le q`,
+$`(j + 1)^{1 / q - 1} \le (j + 1)^{1 / p - 1}`. -/
 theorem lorentzWeight_le_of_le {p q : ℝ} (hp : 1 ≤ p) (hpq : p ≤ q) (j : ℕ) :
     ((j : ℝ≥0) + 1) ^ (1 / q - 1) ≤ ((j : ℝ≥0) + 1) ^ (1 / p - 1) :=
   -- The base `j + 1` is at least `1` and the exponent `1 / q - 1` is at most `1 / p - 1`.
   NNReal.rpow_le_rpow_of_exponent_le (by simp) (by gcongr)
 
-/-- The **Lorentz gauge** of a real exponent `p ≥ 1`: the weighted symmetric gauge of the weights
-`(j + 1) ^ (1 / p - 1)`, so that `a ↦ ∑ⱼ (j + 1) ^ (1 / p - 1) * a*ⱼ`. Applied to approximation
-numbers it gives the norm of the Lorentz ideal `L^(p,1)`. -/
+/-- The *Lorentz gauge* of a real exponent $`p \ge 1`: the weighted symmetric gauge of the weights
+$`(j + 1)^{1 / p - 1}`, so that $`a \mapsto \sum_j (j + 1)^{1/p - 1} a^*_j`. Applied to
+approximation numbers it gives the norm of the Lorentz ideal $`L^{p,1}`. -/
 noncomputable def lorentzGauge (p : ℝ) (hp : 1 ≤ p) : SymmetricGauge :=
   weightedGauge (fun j : ℕ ↦ ((j : ℝ≥0) + 1) ^ (1 / p - 1)) (antitone_lorentzWeight hp) (by simp)
 
-/-- The Lorentz gauge is the weighted gauge of the Lorentz weights `(j + 1) ^ (1 / p - 1)`. -/
+/-- The Lorentz gauge is the weighted gauge of the Lorentz weights $`(j + 1)^{1 / p - 1}`. -/
 theorem lorentzGauge_def (p : ℝ) (hp : 1 ≤ p) :
     lorentzGauge p hp = weightedGauge (fun j : ℕ ↦ ((j : ℝ≥0) + 1) ^ (1 / p - 1))
       (antitone_lorentzWeight hp) (by simp) := (rfl)
 
-/-- The Lorentz gauge is the supremum over permutations `σ` of `ℕ` of the weighted sums
-`∑ₙ (σ n + 1) ^ (1 / p - 1) * a n`. -/
+/-- The Lorentz gauge is the supremum over permutations $`\sigma` of $`\mathbb{N}` of the weighted
+sums $`\sum_n (\sigma(n) + 1)^{1/p - 1} a(n)`. -/
 theorem lorentzGauge_apply (p : ℝ) (hp : 1 ≤ p) (a : ℕ →₀ ℝ≥0) :
     lorentzGauge p hp a =
       ⨆ σ : Equiv.Perm ℕ, a.sum fun n x ↦ (((σ n : ℕ) : ℝ≥0) + 1) ^ (1 / p - 1) * x :=
   weightedGauge_apply _ _ a
 
-/-- **The Lorentz gauge of an antitone sequence** is the series
-`∑' j, (j + 1) ^ (1 / p - 1) * a j`, including when it is infinite. -/
+/-- *The Lorentz gauge of an antitone sequence* is the series
+{lean}`∑' j, (j + 1) ^ (1 / p - 1) * a j`, including when it is infinite. -/
 theorem extend_lorentzGauge (p : ℝ) (hp : 1 ≤ p) {a : ℕ → ℝ≥0∞} (ha : Antitone a) :
     (lorentzGauge p hp).extend a = ∑' j : ℕ, ((((j : ℝ≥0) + 1) ^ (1 / p - 1) : ℝ≥0) : ℝ≥0∞) * a j :=
   extend_weightedGauge _ _ ha
 
-/-- **The Lorentz gauges decrease in the exponent.** For `1 ≤ p ≤ q`, the Lorentz `q` gauge of a
-finitely supported sequence is at most its Lorentz `p` gauge. -/
+/-- *The Lorentz gauges decrease in the exponent.* For $`1 \le p \le q`, the Lorentz {lean}`q` gauge
+of a finitely supported sequence is at most its Lorentz {lean}`p` gauge. -/
 theorem lorentzGauge_le_of_le {p q : ℝ} (hp : 1 ≤ p) (hq : 1 ≤ q) (hpq : p ≤ q)
     (a : ℕ →₀ ℝ≥0) : lorentzGauge q hq a ≤ lorentzGauge p hp a :=
   weightedGauge_mono _ _ _ _ (lorentzWeight_le_of_le hp hpq) a
 
-/-- **The extended Lorentz gauges decrease in the exponent.** For `1 ≤ p ≤ q` and every sequence
-`a`, the extended Lorentz `q` gauge of `a` is at most its extended Lorentz `p` gauge. -/
+/-- *The extended Lorentz gauges decrease in the exponent.* For $`1 \le p \le q` and every sequence
+{lean}`a`, the extended Lorentz {lean}`q` gauge of {lean}`a` is at most its extended Lorentz
+{lean}`p` gauge. -/
 theorem extend_lorentzGauge_le_of_le {p q : ℝ} (hp : 1 ≤ p) (hq : 1 ≤ q) (hpq : p ≤ q)
     (a : ℕ → ℝ≥0∞) : (lorentzGauge q hq).extend a ≤ (lorentzGauge p hp).extend a :=
   extend_weightedGauge_mono _ _ _ _ (lorentzWeight_le_of_le hp hpq) a
 
-/-- **The Lorentz gauge at `p = 1` is the `ℓ¹` gauge**: every Lorentz weight equals `1`. -/
+/-- *The Lorentz gauge at $`p = 1` is the $`\mathcal{l}^1` gauge*: every Lorentz weight equals $`1`.
+-/
 theorem lorentzGauge_one : lorentzGauge 1 le_rfl = lpGauge 1 le_rfl := by
   ext a
   rw [lorentzGauge_apply, lpGauge_apply]
@@ -143,10 +154,11 @@ theorem lorentzGauge_one : lorentzGauge 1 le_rfl = lpGauge 1 le_rfl := by
 
 /-! ### The trace-class interpolation estimate -/
 
-/-- **Splitting the Lorentz series.** For an antitone sequence `a` and any cut `N`, the Lorentz
-series `∑ⱼ (j + 1) ^ (1 / p - 1) * a j` is at most `p N^(1/p) a 0 + (N + 1)^(1/p - 1) ∑ⱼ a j`:
-the first `N` weights sum to at most `p N^(1/p)` against terms at most `a 0`, and every later
-weight is at most `(N + 1)^(1/p - 1)`. -/
+/-- *Splitting the Lorentz series.* For an antitone sequence {lean}`a` and any cut {lean}`N`, the
+Lorentz series $`\sum_j (j + 1)^{1/p - 1} a(j)` is at most
+$`p N^{1/p} a(0) + (N + 1)^{1/p - 1} \sum_j a(j)`: the first {lean}`N` weights sum to at most
+$`p N^{1/p}` against terms at most {lean}`a 0`, and every later weight is at most
+$`(N + 1)^{1/p - 1}`. -/
 private theorem tsum_lorentzWeight_mul_le_add {p : ℝ} (hp : 1 ≤ p) {a : ℕ → ℝ≥0∞}
     (ha : Antitone a) (N : ℕ) :
     ∑' j : ℕ, ((((j : ℝ≥0) + 1) ^ (1 / p - 1) : ℝ≥0) : ℝ≥0∞) * a j ≤
@@ -176,8 +188,8 @@ private theorem tsum_lorentzWeight_mul_le_add {p : ℝ} (hp : 1 ≤ p) {a : ℕ 
       _ = ENNReal.ofReal (((N : ℝ) + 1) ^ (1 / p - 1)) * ∑' j, a j := by
           rw [coe_lorentzWeight_eq_ofReal]
 
-/-- **Choice of the cut.** For `0 < m ≤ s` and the cut `N = ⌊s / m⌋₊`, the split bound
-`p N^(1/p) m + (N + 1)^(1/p - 1) s` is at most `(p + 1) s^(1/p) m^(1 - 1/p)`. -/
+/-- *Choice of the cut.* For $`0 < m \le s` and the cut $`N = \lfloor s / m\rfloor_+`, the split
+bound $`p N^{1/p} m + (N + 1)^{1/p - 1} s` is at most $`(p + 1) s^{1/p} m^{1 - 1/p}`. -/
 private theorem mul_floor_rpow_add_le {p m s : ℝ} (hp : 1 ≤ p) (hm : 0 < m) (hms : m ≤ s) :
     p * (⌊s / m⌋₊ : ℝ) ^ (1 / p) * m + ((⌊s / m⌋₊ : ℝ) + 1) ^ (1 / p - 1) * s ≤
       (p + 1) * s ^ (1 / p) * m ^ (1 - 1 / p) := by
@@ -200,9 +212,11 @@ private theorem mul_floor_rpow_add_le {p m s : ℝ} (hp : 1 ≤ p) (hm : 0 < m) 
       ≤ p * (s / m) ^ (1 / p) * m + (s / m) ^ (1 / p - 1) * s := by gcongr
     _ = (p + 1) * s ^ (1 / p) * m ^ (1 - 1 / p) := by rw [h₃, mul_assoc (p + 1), ← hkey]; ring
 
-/-- **The trace-class interpolation estimate for the Lorentz gauge.** For `p ≥ 1` and an antitone
-sequence `a`, the extended Lorentz gauge is at most `(p + 1) (∑ⱼ a j)^(1/p) (a 0)^(1 - 1/p)`.
-Applied to approximation numbers this bounds `‖T‖_(p,1)` by `(p + 1) ‖T‖₁^(1/p) ‖T‖^(1 - 1/p)`. -/
+/-- *The trace-class interpolation estimate for the Lorentz gauge.* For $`p \ge 1` and an antitone
+sequence {lean}`a`, the extended Lorentz gauge is at most
+$`(p + 1) (\sum_j a(j))^{1/p} (a(0))^{1 - 1/p}`. Applied to approximation numbers this bounds
+$`\|T\|_{p,1}` by $`(p + 1) \|T\|_1^{1/p} \|T\|^{1 - 1/p}`.
+-/
 theorem extend_lorentzGauge_le_tsum_rpow_mul_rpow (p : ℝ) (hp : 1 ≤ p) {a : ℕ → ℝ≥0∞}
     (ha : Antitone a) :
     (lorentzGauge p hp).extend a ≤

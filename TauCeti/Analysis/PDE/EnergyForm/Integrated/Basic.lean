@@ -8,43 +8,49 @@ module
 public import TauCeti.Analysis.PDE.EnergyForm.Linearity
 public import TauCeti.Analysis.PDE.Ellipticity.Energy
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrated divergence-form energy forms
 
 The weak energy form of a divergence-form operator is
 
-`a(u, v) = ∫ aⁱʲ ∂ⱼu ∂ᵢv + bⁱ ∂ᵢu v + c u v`.
+$`a(u, v) = \int a^{ij} \partial_j u \, \partial_i v + b^i \partial_i u \, v + c \, u \, v`.
 
 The preceding PDE files build the pointwise jet integrand
-`energyIntegrand (a x) (b x) (c x)` and prove the measurability and integrability estimates
-needed to integrate it.  This file performs that integration for raw jet fields
-`U V : X → ℝ × EuclideanSpace ℝ n`.  It deliberately does not define a Sobolev space or weak
-derivative: the value-gradient jets of Sobolev functions can feed this definition.
+$`\operatorname{energyIntegrand}(a(x), b(x), c(x))` and prove the measurability and integrability
+estimates needed to integrate it. This file performs that integration for raw jet fields
+$`U, V : X \to \mathbb{R} \times \operatorname{EuclideanSpace}(\mathbb{R}, n)`. It deliberately does
+not define a Sobolev space or weak derivative: the value-gradient jets of Sobolev functions can feed
+this definition.
 
 ## Main declarations
 
-* `TauCeti.PDE.energyFormIntegral`: the integrated scalar energy form on two jet fields.
-* `TauCeti.PDE.energyFormIntegral_one_zero_zero` and
-  `TauCeti.PDE.energyFormIntegral_one_zero_mass`: the `−Δ` and shifted-`−Δ + c` model forms.
-* `TauCeti.PDE.energyFormIntegral_zero_zero_eq_integral`: with no drift and no mass the form is
-  `∫ ⟨a U₂, V₂⟩`.
-* `TauCeti.PDE.integral_matrixBilinearForm_smul_eq_neg_iff` and
-  `TauCeti.PDE.energyFormIntegral_smul_zero_zero_eq_neg_iff`: multiplying the coefficient matrix
-  and the datum `F` of the weak equation with right-hand side `div F` by a nonzero scalar
-  preserves its weak solutions.
-* `TauCeti.PDE.energyFormIntegral_add_left`, `TauCeti.PDE.energyFormIntegral_add_right`,
-  `TauCeti.PDE.energyFormIntegral_smul_left`, and
-  `TauCeti.PDE.energyFormIntegral_smul_right`: bilinearity identities under the usual
+* {forward}`TauCeti.PDE.energyFormIntegral`: the integrated scalar energy form on two jet fields.
+* {forward}`TauCeti.PDE.energyFormIntegral_one_zero_zero` and
+  {forward}`TauCeti.PDE.energyFormIntegral_one_zero_mass`: the $`-\Delta` and shifted-$`-\Delta + c`
+  model forms.
+* {forward}`TauCeti.PDE.energyFormIntegral_zero_zero_eq_integral`: with no drift and no mass the
+  form is $`\int \langle a U_2, V_2 \rangle`.
+* {forward}`TauCeti.PDE.integral_matrixBilinearForm_smul_eq_neg_iff` and
+  {forward}`TauCeti.PDE.energyFormIntegral_smul_zero_zero_eq_neg_iff`: multiplying the coefficient
+  matrix and the datum $`F` of the weak equation with right-hand side $`\operatorname{div}(F)` by a
+  nonzero scalar preserves its weak solutions.
+* {forward}`TauCeti.PDE.energyFormIntegral_add_left`,
+  {forward}`TauCeti.PDE.energyFormIntegral_add_right`,
+  {forward}`TauCeti.PDE.energyFormIntegral_smul_left`, and
+  {forward}`TauCeti.PDE.energyFormIntegral_smul_right`: bilinearity identities under the usual
   Bochner-integrability hypotheses.
-* `TauCeti.PDE.norm_energyFormIntegral_le_of_bounds`: the integrated boundedness estimate
+* {forward}`TauCeti.PDE.norm_energyFormIntegral_le_of_bounds`: the integrated boundedness estimate
   obtained from the pointwise coefficient bounds.
-* `TauCeti.PDE.integral_min_lam_mass_mul_norm_sq_le_energyFormIntegral_zero_drift_self`:
+* {forward}`TauCeti.PDE.integral_min_lam_mass_mul_norm_sq_le_energyFormIntegral_zero_drift_self`:
   the zero-drift integrated diagonal lower bound from a nonnegative principal quadratic lower
   bound and arbitrary mass.
-* `TauCeti.PDE.integral_mul_norm_snd_sq_le_energyFormIntegral_zero_drift_self`: the integrated
-  zero-drift lower bound for the squared gradient component.
-* `TauCeti.PDE.UniformlyEllipticOn.norm_energyFormIntegral_le_on`: the corresponding
+* {forward}`TauCeti.PDE.integral_mul_norm_snd_sq_le_energyFormIntegral_zero_drift_self`: the
+  integrated zero-drift lower bound for the squared gradient component.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.norm_energyFormIntegral_le_on`: the corresponding
   boundedness estimate from uniform ellipticity on an a.e. domain.
 -/
 
@@ -65,8 +71,9 @@ noncomputable local instance integratedEnergyFormDecidableEq : DecidableEq n := 
 /-- The scalar energy form obtained by integrating the divergence-form pointwise jet
 integrand against a measure.
 
-For a Sobolev function `u`, the intended jet field is `x ↦ (u x, ∇u x)`.  This definition stays
-at the raw-jet level because weak-derivative Sobolev spaces are a separate prerequisite. -/
+For a Sobolev function $`u`, the intended jet field is $`x \mapsto (u x, \nabla u x)`. This
+definition stays at the raw-jet level because weak-derivative Sobolev spaces are a separate
+prerequisite. -/
 public noncomputable def energyFormIntegral (μ : Measure X) (a : X → Matrix n n ℝ)
     (b : X → EuclideanSpace ℝ n) (c : X → ℝ) (U V : X → ℝ × EuclideanSpace ℝ n) : ℝ :=
   ∫ x, (energyIntegrand (a x) (b x) (c x) (U x) (V x)) ∂μ
@@ -328,7 +335,7 @@ lemma energyFormIntegral_eq_one_zero_mass_add_perturbation (hmodel : Integrable
     energyFormIntegral_eq_one_zero_baseMass_add_perturbation μ a b c U V c hmodel
       (by simpa using hpert)
 
-/-- The integrated `−Δ` model form is the integral of the dot product of the two gradient
+/-- The integrated $`-\Delta` model form is the integral of the dot product of the two gradient
 components of the jet fields. -/
 lemma energyFormIntegral_one_zero_zero :
     energyFormIntegral μ (fun _ ↦ (1 : Matrix n n ℝ)) (fun _ ↦ 0) (fun _ ↦ 0) U V =
@@ -338,7 +345,7 @@ lemma energyFormIntegral_one_zero_zero :
   exact Filter.Eventually.of_forall fun x ↦
     by simp
 
-/-- The integrated shifted Laplacian model form `−Δ + c` is the sum of the Dirichlet density
+/-- The integrated shifted Laplacian model form $`-\Delta + c` is the sum of the Dirichlet density
 and the mass density. -/
 lemma energyFormIntegral_one_zero_mass (m : X → ℝ) :
     energyFormIntegral μ (fun _ ↦ (1 : Matrix n n ℝ)) (fun _ ↦ 0) m U V =
@@ -348,16 +355,18 @@ lemma energyFormIntegral_one_zero_mass (m : X → ℝ) :
   exact Filter.Eventually.of_forall fun x ↦
     by simp
 
-/-- With no drift and no mass, the integrated energy form is `∫ ⟨a U₂, V₂⟩`, read through the
-matrix bilinear form. -/
+/-- With no drift and no mass, the integrated energy form is $`\int \langle a U_2, V_2 \rangle`,
+read through the matrix bilinear form. -/
 lemma energyFormIntegral_zero_zero_eq_integral :
     energyFormIntegral μ a 0 0 U V = ∫ x, matrixBilinearForm (a x) (V x).2 (U x).2 ∂μ := by
   rw [energyFormIntegral_def]
   refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x ↦ ?_)
   simp [energyIntegrand_apply, driftForm_apply, massForm_apply]
 
-/-- Multiplying the coefficient matrix and the datum by the same scalar `t ≠ 0` does not change
-the weak solutions tested in the form `∫ ⟪η, a ξ⟫ = -∫ ⟪F, g⟫`. -/
+/-- Multiplying the coefficient matrix and the datum by the same scalar $`t \ne 0` does not change
+the weak solutions tested in the form
+$`\int \langle\!\langle \eta, a \xi \rangle\!\rangle = -\int \langle\!\langle F, g \rangle\!\rangle`.
+-/
 theorem integral_matrixBilinearForm_smul_eq_neg_iff {t : ℝ} (ht : t ≠ 0)
     (F η ξ g : X → EuclideanSpace ℝ n) :
     (∫ x, matrixBilinearForm ((t • a) x) (η x) (ξ x) ∂μ = -∫ x, ⟪(t • F) x, g x⟫_ℝ ∂μ) ↔
@@ -366,8 +375,9 @@ theorem integral_matrixBilinearForm_smul_eq_neg_iff {t : ℝ} (ht : t ≠ 0)
     integral_const_mul, ← mul_neg]
   exact mul_right_inj' ht
 
-/-- Multiplying the coefficient matrix and the datum by the same scalar `t ≠ 0` does not change
-the weak solutions tested in the form `a(U, V) = -∫ ⟪F, g⟫`, with no drift and no mass. -/
+/-- Multiplying the coefficient matrix and the datum by the same scalar $`t \ne 0` does not change
+the weak solutions tested in the form $`a(U, V) = -\int \langle\!\langle F, g \rangle\!\rangle`,
+with no drift and no mass. -/
 theorem energyFormIntegral_smul_zero_zero_eq_neg_iff {t : ℝ} (ht : t ≠ 0)
     (F g : X → EuclideanSpace ℝ n) :
     energyFormIntegral μ (t • a) 0 0 U V = -∫ x, ⟪(t • F) x, g x⟫_ℝ ∂μ ↔
@@ -376,7 +386,7 @@ theorem energyFormIntegral_smul_zero_zero_eq_neg_iff {t : ℝ} (ht : t ≠ 0)
   exact integral_matrixBilinearForm_smul_eq_neg_iff μ a ht F _ _ g
 
 /-- The diagonal of the integrated shifted Laplacian model is the integral of
-`‖∇u‖² + c u²` at the jet level. -/
+$`\|\nabla u\|^2 + c u^2` at the jet level. -/
 lemma energyFormIntegral_one_zero_mass_self (m : X → ℝ) :
     energyFormIntegral μ (fun _ ↦ (1 : Matrix n n ℝ)) (fun _ ↦ 0) m U U =
       ∫ x, (‖(U x).2‖ ^ 2 + m x * (U x).1 ^ 2) ∂μ := by
@@ -389,9 +399,9 @@ variable {Lam beta gamma : ℝ}
 
 /-- Integrated boundedness of the raw-jet energy form from a.e. coefficient bounds.
 
-This is the scalar integral version of `norm_energyIntegrand_apply_le_of_bounds`: if the
-pointwise jet product `‖U x‖ * ‖V x‖` is integrable, the absolute value of the integrated form
-is bounded by `(Λ + β + γ)` times its integral. -/
+This is the scalar integral version of {name}`norm_energyIntegrand_apply_le_of_bounds`: if the
+pointwise jet product {lean}`fun x ↦ ‖U x‖ * ‖V x‖` is integrable, the absolute value of the
+integrated form is bounded by $`(\Lambda + \beta + \gamma)` times its integral. -/
 lemma norm_energyFormIntegral_le_of_bounds (hLam : 0 ≤ Lam)
     (ha : ∀ᵐ x ∂μ, ∀ η ξ : EuclideanSpace ℝ n,
       |η ⬝ᵥ (a x *ᵥ ξ)| ≤ Lam * ‖η‖ * ‖ξ‖)

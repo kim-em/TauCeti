@@ -15,41 +15,45 @@ import TauCeti.Analysis.Calculus.FDeriv.Det.Basic
 import TauCeti.LinearAlgebra.Trace.Basic
 import TauCeti.MeasureTheory.Function.AbsolutelyContinuous.Comp
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Liouville's formula for the propagator
 
-For a finite-dimensional space `E` over `𝕜` and a coefficient `P : ℝ → E →L[𝕜] E` integrable on
-`[a, b]`, the determinant of the propagator `N_P(t, s)` is
-`det N_P(t, s) = exp (∫ u in s..t, trace (P u))` for `s, t ∈ [a, b]`
-(`TauCeti.det_propagator`). For `E = Fin n → 𝕜` this is the matrix statement
-`det N = exp (∫ tr P)` for the matrices in the standard basis (`TauCeti.det_toMatrix'_propagator`);
-the formula is basis-free, so it holds equally on `EuclideanSpace 𝕜 (Fin n)`. No finiteness is
-assumed: over an infinite-dimensional space Mathlib's conventions `det = 1` and `trace = 0` make
-both sides `1`.
+For a finite-dimensional space $`E` over $`\mathbb{k}` and a coefficient $`P` from $`\mathbb{R}` to
+the continuous $`\mathbb{k}`-linear maps from $`E` to $`E` integrable on $`[a, b]`, the determinant
+of the propagator $`N_P(t, s)` is
+$`\det N_P(t, s) = \exp\left(\int_s^t \operatorname{trace}(P(u))\,du\right)` for $`s, t \in [a, b]`
+({forward}`TauCeti.det_propagator`). For {forward_lean}`E = Fin n → 𝕜` this is the matrix statement
+$`\det N = \exp\left(\int \operatorname{tr} P\right)` for the matrices in the standard basis
+({forward}`TauCeti.det_toMatrix'_propagator`); the formula is basis-free, so it holds equally on
+{forward_lean}`EuclideanSpace 𝕜 (Fin n)`. No finiteness is assumed: over an infinite-dimensional
+space Mathlib's conventions $`\det = 1` and $`\operatorname{trace} = 0` make both sides $`1`.
 
-The proof differentiates `t ↦ det N_P(t, s)`. At an invertible `A` with inverse `B`, the
-derivative of the determinant is `H ↦ det A * trace (B H)`
-(`ContinuousLinearMap.hasFDerivAt_det_of_comp_eq_one`, Jacobi's formula). Along the propagator,
-at almost every `t`, `H = P(t) N` with `N = N_P(t, s)` and `B = N⁻¹`, so the derivative is
-`det N * trace P(t)`. The determinant of the absolutely continuous curve `N_P(·, s)` is absolutely
-continuous, so it is the absolutely continuous solution of the scalar equation
-`y' = trace P(t) y`, `y(s) = 1`, which is `exp (∫ trace P)` by uniqueness in the linear
-Carathéodory theorem.
+The proof differentiates $`t \mapsto \det N_P(t, s)`. At an invertible $`A` with inverse $`B`, the
+derivative of the determinant is $`H \mapsto \det A \cdot \operatorname{trace}(B H)`
+({name}`ContinuousLinearMap.hasFDerivAt_det_of_comp_eq_one`, Jacobi's formula). Along the
+propagator, at almost every $`t`, $`H = P(t) N` with $`N = N_P(t, s)` and $`B = N^{-1}`, so the
+derivative is $`\det N \cdot \operatorname{trace} P(t)`. The determinant of the absolutely
+continuous curve $`N_P(\cdot, s)` is absolutely continuous, so it is the absolutely continuous
+solution of the scalar equation $`y' = \operatorname{trace} P(t)\, y`, $`y(s) = 1`, which is
+$`\exp\left(\int \operatorname{trace} P\right)` by uniqueness in the linear Carathéodory theorem.
 
 ## Main results
 
-* `TauCeti.ae_hasDerivAt_det_propagator_left`: `t ↦ det N_P(t, s)` has derivative
-  `trace P(t) * det N_P(t, s)` at almost every `t`.
-* `TauCeti.det_propagator`, `TauCeti.det_toMatrix'_propagator`: Liouville's formula, basis-free
-  and for matrices.
-* `TauCeti.propagator_smul_one_apply_one`: the scalar equation `y' = h y`, `y(s) = 1`, is solved
-  by `y(t) = exp (∫ u in s..t, h u)`; Liouville's formula on `E = 𝕜`, where the determinant is the
-  value at `1`.
+* {forward}`TauCeti.ae_hasDerivAt_det_propagator_left`: $`t \mapsto \det N_P(t, s)` has derivative
+  $`\operatorname{trace} P(t) \cdot \det N_P(t, s)` at almost every $`t`.
+* {forward}`TauCeti.det_propagator`, {forward}`TauCeti.det_toMatrix'_propagator`: Liouville's
+  formula, basis-free and for matrices.
+* {forward}`TauCeti.propagator_smul_one_apply_one`: the scalar equation $`y' = h y`, $`y(s) = 1`, is
+  solved by $`y(t) = \exp\left(\int_s^t h(u)\,du\right)`; Liouville's formula on $`E = \mathbb{k}`,
+  where the determinant is the value at $`1`.
 
 ## References
 
-* E. A. Coddington, N. Levinson, *Theory of Ordinary Differential Equations*, Chapter 1, §7.
+* E. A. Coddington, N. Levinson, _Theory of Ordinary Differential Equations_, Chapter 1, §7.
 -/
 
 public section
@@ -61,8 +65,8 @@ namespace TauCeti
 variable {𝕜 : Type*} [RCLike 𝕜] {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E] {P : ℝ → E →L[𝕜] E} {a b s t : ℝ}
 
-/-- **The derivative of the determinant of the propagator.** `t ↦ det N_P(t, s)` has derivative
-`trace P(t) * det N_P(t, s)` at almost every `t ∈ (a, b)`. -/
+/-- *The derivative of the determinant of the propagator.* $`t \mapsto \det N_P(t, s)` has
+derivative $`\operatorname{trace} P(t) \cdot \det N_P(t, s)` at almost every $`t \in (a, b)`. -/
 theorem ae_hasDerivAt_det_propagator_left (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b) :
     ∀ᵐ t, t ∈ Ioo a b → HasDerivAt (fun r ↦ LinearMap.det (propagator P r s : E →ₗ[𝕜] E))
       (LinearMap.trace 𝕜 E (P t) * LinearMap.det (propagator P t s : E →ₗ[𝕜] E)) t := by
@@ -87,8 +91,8 @@ theorem ae_hasDerivAt_det_propagator_left (hP : IntegrableOn P (Icc a b)) (hs : 
     ((propagator_comp_propagator_swap hP ht' hs).trans ContinuousLinearMap.one_def),
     traceCLM_apply]
 
-/-- **Liouville's formula.** For a coefficient `P` integrable on `[a, b]` and `s, t ∈ [a, b]`,
-`det N_P(t, s) = exp (∫ u in s..t, trace (P u))`. -/
+/-- *Liouville's formula.* For a coefficient {lean}`P` integrable on $`[a, b]` and
+$`s, t \in [a, b]`, $`\det N_P(t, s) = \exp\left(\int_s^t \operatorname{trace}(P(u))\,du\right)`. -/
 theorem det_propagator (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
     LinearMap.det (propagator P t s : E →ₗ[𝕜] E) =
       NormedSpace.exp (∫ u in s..t, LinearMap.trace 𝕜 E (P u)) := by
@@ -134,8 +138,9 @@ theorem det_propagator (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b) (ht 
   have hwc : ContinuousOn w (Icc a b) := by simpa [uIcc_of_le hab] using hwac.continuousOn
   exact eqOn_of_forall_mem_Icc_eq_picard hs hM integrableOn_zero hyc hwc hy hw ht
 
-/-- **Liouville's formula for matrices.** For `E = Fin n → 𝕜`, the matrix of `N_P(t, s)` in the
-standard basis has determinant `exp (∫ u in s..t, trace (matrix of P u))`. -/
+/-- *Liouville's formula for matrices.* For {forward_lean}`E = Fin n → 𝕜`, the matrix of
+$`N_P(t, s)` in the standard basis has determinant
+$`\exp\left(\int_s^t \operatorname{trace}(\text{matrix of } P(u))\,du\right)`. -/
 theorem det_toMatrix'_propagator {n : ℕ} {P : ℝ → (Fin n → 𝕜) →L[𝕜] (Fin n → 𝕜)}
     (hP : IntegrableOn P (Icc a b)) (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
     (LinearMap.toMatrix' (propagator P t s : (Fin n → 𝕜) →ₗ[𝕜] Fin n → 𝕜)).det =
@@ -145,8 +150,9 @@ theorem det_toMatrix'_propagator {n : ℕ} {P : ℝ → (Fin n → 𝕜) →L[�
   simp only [LinearMap.trace_eq_matrix_trace 𝕜 (Pi.basisFun 𝕜 (Fin n)),
     LinearMap.toMatrix_eq_toMatrix']
 
-/-- **The scalar linear equation.** For `h : ℝ → 𝕜` integrable on `[a, b]` and `s, t ∈ [a, b]`, the
-propagator of the scalar coefficient `h • 1` on `𝕜` maps `1` to `exp (∫ u in s..t, h u)`. -/
+/-- *The scalar linear equation.* For $`h : \mathbb{R} \to \mathbb{k}` integrable on $`[a, b]` and
+$`s, t \in [a, b]`, the propagator of the scalar coefficient $`h \cdot 1` on {lean}`𝕜` maps $`1` to
+{lean}`NormedSpace.exp (∫ u in s..t, h u)`. -/
 theorem propagator_smul_one_apply_one {h : ℝ → 𝕜} (hh : IntegrableOn h (Icc a b))
     (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
     propagator (fun u ↦ h u • (1 : 𝕜 →L[𝕜] 𝕜)) t s 1 = NormedSpace.exp (∫ u in s..t, h u) := by

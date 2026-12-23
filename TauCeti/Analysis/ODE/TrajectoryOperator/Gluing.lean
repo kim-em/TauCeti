@@ -12,38 +12,44 @@ public import TauCeti.Analysis.Sobolev.GraphStep.Translation
 public import TauCeti.Analysis.SpecialFunctions.SmoothTransition
 import TauCeti.Analysis.Normed.Operator.Surjective
 import TauCeti.MeasureTheory.Function.Lp.Operator.LpMultiplication
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gluing trajectory operators along a long neck
 
-Let `A₁, A₂ : ℝ → End(F)` be essentially bounded coefficients of trajectory operators
-`D_{Aᵢ} u = u' + Aᵢ u` from `W^{1,p}(ℝ, F)` to `Lᵖ(ℝ, F)`, on a real Banach space `F`, whose ends
-match: `A₁(s) → A` as `s → +∞` and `A₂(s) → A` as `s → -∞`. Gluing the positive end of `A₁` to the
-negative end of `A₂` along a neck of length `2 R` gives the coefficient
+Let $`A_1, A_2 : \mathbb{R} \to \operatorname{End}(F)` be essentially bounded coefficients of
+trajectory operators $`D_{A_i} u = u' + A_i u` from $`W^{1,p}(\mathbb{R}, F)` to
+$`L^p(\mathbb{R}, F)`, on a real Banach space $`F`, whose ends match: $`A_1(s) \to A` as
+$`s \to +\infty` and $`A_2(s) \to A` as $`s \to -\infty`. Gluing the positive end of $`A_1` to the
+negative end of $`A_2` along a neck of length $`2R` gives the coefficient
 
-`A_R(s) = A₁(s + R)` for `s < 0`, and `A_R(s) = A₂(s - R)` for `s ≥ 0`
+$`A_R(s) = A_1(s + R)` for $`s < 0`, and $`A_R(s) = A_2(s - R)` for $`s \ge 0`
 
-(`TauCeti.gluedCoeff`). Near `-R` the glued operator `D_{A_R}` is `D_{A₁}` recentred at `-R`, its
-coefficient being `A₁(· + R)`, and near `R` it is `D_{A₂}` recentred at `R`.
+({name}`TauCeti.gluedCoeff`). Near $`-R` the glued operator $`D_{A_R}` is $`D_{A_1}` recentred at
+$`-R`, its coefficient being $`A_1(\cdot + R)`, and near $`R` it is $`D_{A_2}` recentred at $`R`.
 
 The main theorem
-(`TauCeti.WeakDerivStep.exists_forall_ge_exists_rightInverse_trajectoryOperator_gluedCoeff`) is
-the linear gluing estimate for surjective pieces: if `D_{A₁}` and `D_{A₂}` have bounded linear right
-inverses, then for every sufficiently long neck the glued operator `D_{A_R}` has a bounded linear
-right inverse, with a norm bound independent of `R`. Nothing is assumed about the common limit `A`
-beyond its existence; it is the surjectivity of the pieces that is glued. The coefficient of each
-operator is any `L∞` class of the given function.
+({forward}`TauCeti.WeakDerivStep.exists_forall_ge_exists_rightInverse_trajectoryOperator_gluedCoeff`)
+is the linear gluing estimate for surjective pieces: if $`D_{A_1}` and $`D_{A_2}` have bounded
+linear right inverses, then for every sufficiently long neck the glued operator $`D_{A_R}` has a
+bounded linear right inverse, with a norm bound independent of $`R`. Nothing is assumed about the
+common limit $`A` beyond its existence; it is the surjectivity of the pieces that is glued. The
+coefficient of each operator is any $`L^\infty` class of the given function.
 
-The right inverse is spliced from those of the pieces. Cut `f ∈ Lᵖ` into its parts `f₁` and `f₂` on
-`(-∞, 0)` and `[0, ∞)`, solve `D_{A₁} w₁ = f₁(· - R)` and `D_{A₂} w₂ = f₂(· + R)`, translate the
-solutions back to the two ends of the neck and multiply them by smooth cutoffs `β₁`, `β₂` equal to
-`1` on the two half-lines and supported in `(-∞, R/2]` and `[-R/2, ∞)`. For
-`Q_R f = β₁ w₁(· + R) + β₂ w₂(· - R)` the error `D_{A_R} Q_R f - f` is the sum, over the two pieces,
-of `βᵢ' wᵢ` and `βᵢ (A_R - Aᵢ) wᵢ` (translated). The first is small because `|βᵢ'| ≤ C / R`, the
-second because on the support of `βᵢ` the coefficients `A_R` and the translated `Aᵢ` differ only
-where both are close to `A`. So `D_{A_R} Q_R` is within `1 / 2` of the identity for large `R`, and
-inverting it by its Neumann series corrects `Q_R` to an exact right inverse
-(`ContinuousLinearMap.exists_rightInverse_of_norm_comp_sub_id_lt`).
+The right inverse is spliced from those of the pieces. Cut $`f \in L^p` into its parts $`f_1` and
+$`f_2` on $`(-\infty, 0)` and $`[0, \infty)`, solve $`D_{A_1} w_1 = f_1(\cdot - R)` and
+$`D_{A_2} w_2 = f_2(\cdot + R)`, translate the solutions back to the two ends of the neck and
+multiply them by smooth cutoffs $`\beta_1`, $`\beta_2` equal to $`1` on the two half-lines and
+supported in $`(-\infty, R/2]` and $`[-R/2, \infty)`. For
+$`Q_R f = \beta_1 w_1(\cdot + R) + \beta_2 w_2(\cdot - R)` the error $`D_{A_R} Q_R f - f` is the
+sum, over the two pieces, of $`\beta_i' w_i` and $`\beta_i (A_R - A_i) w_i` (translated). The first
+is small because $`|\beta_i'| \le C / R`, the second because on the support of $`\beta_i` the
+coefficients $`A_R` and the translated $`A_i` differ only where both are close to $`A`. So
+$`D_{A_R} Q_R` is within $`1 / 2` of the identity for large $`R`, and inverting it by its Neumann
+series corrects $`Q_R` to an exact right inverse
+({name}`ContinuousLinearMap.exists_rightInverse_of_norm_comp_sub_id_lt`).
 
 In Morse theory the pieces are the linearized operators along the two components of a broken
 trajectory, which are onto by transversality, and the uniformly bounded right inverse of the glued
@@ -51,14 +57,14 @@ operator is the linear input of the Newton iteration that glues broken trajector
 
 ## Main declarations
 
-* `TauCeti.WeakDerivStep.exists_forall_ge_exists_rightInverse_trajectoryOperator_gluedCoeff`: the
-  glued operator has right inverses bounded uniformly in the neck length.
+* {forward}`TauCeti.WeakDerivStep.exists_forall_ge_exists_rightInverse_trajectoryOperator_gluedCoeff`:
+  the glued operator has right inverses bounded uniformly in the neck length.
 
 ## References
 
-* M. Schwarz, *Morse Homology*, Progress in Mathematics 111, Birkhäuser, 1993, Chapter 2 (the
+* M. Schwarz, _Morse Homology_, Progress in Mathematics 111, Birkhäuser, 1993, Chapter 2 (the
   gluing of trajectories and the uniform right inverses of the glued linearized operators).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., Chapter 10
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., Chapter 10
   (gluing: pregluing, uniformly bounded right inverses and Newton iteration).
 -/
 
@@ -83,20 +89,20 @@ local instance gluing_isAddHaarMeasure :
 /- Instance search through the closed-graph structure of the Sobolev space is expensive, and these
 instances are needed in every statement below; naming them once keeps elaboration within budget. -/
 
-/-- The normed group structure of `W^{1,p}(ℝ, F)`, named once for the statements below. -/
+/-- The normed group structure of $`W^{1,p}(\mathbb{R}, F)`, named once for the statements below. -/
 local instance gluingNormedAddCommGroup [CompleteSpace F] :
     NormedAddCommGroup (WeakDerivStep volume ⊤ p
       (ContinuousLinearMap.id ℝ (Lp F p (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))) :=
   inferInstance
 
-/-- The normed space structure of `W^{1,p}(ℝ, F)`, named once for the statements below. -/
+/-- The normed space structure of $`W^{1,p}(\mathbb{R}, F)`, named once for the statements below. -/
 local instance gluingNormedSpace [CompleteSpace F] :
     NormedSpace ℝ (WeakDerivStep volume ⊤ p
       (ContinuousLinearMap.id ℝ (Lp F p (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))) :=
   inferInstance
 
-/-- The normed group of bounded operators `Lᵖ(ℝ, F) → W^{1,p}(ℝ, F)`, named once for the
-statements below. -/
+/-- The normed group of bounded operators $`L^p(\mathbb{R}, F) \to W^{1,p}(\mathbb{R}, F)`, named
+once for the statements below. -/
 local instance gluingNormedAddCommGroupCLM [CompleteSpace F] :
     NormedAddCommGroup (Lp F p (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)) →L[ℝ]
       WeakDerivStep volume ⊤ p
@@ -122,14 +128,15 @@ private theorem exists_norm_fderiv_neckCutoff_le (a : ℝ) :
 
 /-! ### The error on the neck -/
 
-/-- Two operators within `ε` of `A` are within `2 ε` of each other. -/
+/-- Two operators within {lean}`ε` of {lean}`A` are within $`2 \varepsilon` of each other. -/
 private theorem norm_sub_le_of_dist_lt {A X Y : F →L[ℝ] F} {ε : ℝ} (hX : dist X A < ε)
     (hY : dist Y A < ε) : ‖X - Y‖ ≤ 2 * ε := by
   rw [← dist_eq_norm]
   linarith [dist_triangle_right X Y A]
 
-/-- The pointwise error of one piece: if the cutoff vanishes at `s` or the coefficients there are
-within `2 ε`, the error weight is at most `d + 2 ε`, for a bound `d` on the derivative. -/
+/-- The pointwise error of one piece: if the cutoff vanishes at {lean}`s` or the coefficients there
+are within $`2 \varepsilon`, the error weight is at most $`d + 2 \varepsilon`, for a bound {lean}`d`
+on the derivative. -/
 private theorem abs_deriv_add_abs_mul_le {a s d ε : ℝ} {X : F →L[ℝ] F} (hε : 0 ≤ ε)
     (hd : |deriv (neckCutoff a) s| ≤ d) (h : neckCutoff a s = 0 ∨ ‖X‖ ≤ 2 * ε) :
     |deriv (neckCutoff a) s| + |neckCutoff a s| * ‖X‖ ≤ d + 2 * ε := by
@@ -139,8 +146,9 @@ private theorem abs_deriv_add_abs_mul_le {a s d ε : ℝ} {X : F →L[ℝ] F} (h
   · have := mul_le_mul (abs_neckCutoff_le_one a s) h (norm_nonneg X) zero_le_one
     linarith
 
-/-- The error weight of the left piece is small: on `(-∞, 0)` the glued coefficient is `A₁(· + R)`
-exactly, on `[0, R/2)` both coefficients are close to `A`, and beyond `R/2` the cutoff vanishes. -/
+/-- The error weight of the left piece is small: on $`(-\infty, 0)` the glued coefficient is
+$`A_1(\cdot + R)` exactly, on $`[0, R/2)` both coefficients are close to {lean}`A`, and beyond
+$`R/2` the cutoff vanishes. -/
 private theorem ae_neck_bound_left {A : F →L[ℝ] F} {A₁ A₂ : ℝ → F →L[ℝ] F} {ε T₁ T₂ R L : ℝ}
     (hε : 0 ≤ ε) (hT₁ : ∀ s ≥ T₁, dist (A₁ s) A < ε) (hT₂ : ∀ s ≤ T₂, dist (A₂ s) A < ε)
     (hR : 0 < R) (hRT₁ : 2 * T₁ ≤ R) (hRT₂ : -2 * T₂ ≤ R)
@@ -166,9 +174,9 @@ private theorem ae_neck_bound_left {A : F →L[ℝ] F} {A₁ A₂ : ℝ → F �
   · left
     exact neckCutoff_neg_two_div_eq_zero hR hR2
 
-/-- The error weight of the right piece is small: on `[0, ∞)` the glued coefficient is `A₂(· - R)`
-exactly, on `(-R/2, 0)` both coefficients are close to `A`, and below `-R/2` the cutoff
-vanishes. -/
+/-- The error weight of the right piece is small: on $`[0, \infty)` the glued coefficient is
+$`A_2(\cdot - R)` exactly, on $`(-R/2, 0)` both coefficients are close to {lean}`A`, and below
+$`-R/2` the cutoff vanishes. -/
 private theorem ae_neck_bound_right {A : F →L[ℝ] F} {A₁ A₂ : ℝ → F →L[ℝ] F} {ε T₁ T₂ R L : ℝ}
     (hε : 0 ≤ ε) (hT₁ : ∀ s ≥ T₁, dist (A₁ s) A < ε) (hT₂ : ∀ s ≤ T₂, dist (A₂ s) A < ε)
     (hR : 0 < R) (hRT₁ : 2 * T₁ ≤ R) (hRT₂ : -2 * T₂ ≤ R)
@@ -199,9 +207,11 @@ variable [CompleteSpace F]
 /-! ### The trajectory operator on a cut-off translate -/
 
 omit [CompleteSpace F] in
-/-- The pointwise algebra of the trajectory operator on a cut-off field: with `b = β s`, `φ = Dβ s`,
-the weak derivative `W` and value `y` of the field, the coefficient `M` of the operator and `N` of
-the piece, the error is `(φ 1) y + b (M - N) y`. -/
+/-- The pointwise algebra of the trajectory operator on a cut-off field: with $`b = \beta s`,
+$`\varphi = D\beta(s)`, the weak derivative {lean}`W` and value {lean}`y` of the field, the
+coefficient {lean}`M` of the operator and {lean}`N` of the piece, the error is
+$`(\varphi 1) y + b (M - N) y`.
+-/
 private theorem norm_smul_add_smulRight_sub_le (b : ℝ) (φ : ℝ →L[ℝ] ℝ) (W : ℝ →L[ℝ] F) (y : F)
     (M N : F →L[ℝ] F) :
     ‖(b • W + φ.smulRight y) 1 + M (b • y) - b • (W 1 + N y)‖ ≤
@@ -219,9 +229,11 @@ private theorem norm_smul_add_smulRight_sub_le (b : ℝ) (φ : ℝ →L[ℝ] ℝ
         exact (M - N).le_opNorm y
     _ = (|φ 1| + |b| * ‖M - N‖) * ‖y‖ := by ring
 
-/-- On a cut-off translate `β w(· + c)`, the trajectory operator with coefficient `AL` differs from
-`β (D_B w)(· + c)` by `β' w(· + c) + β (AL - B(· + c)) w(· + c)`. So if
-`|β'| + |β| ‖AL - B(· + c)‖ ≤ δ` almost everywhere, the difference is at most `δ ‖w‖`. -/
+/-- On a cut-off translate $`\beta w(\cdot + c)`, the trajectory operator with coefficient
+{lean}`AL` differs from $`\beta (D_B w)(\cdot + c)` by
+$`\beta' w(\cdot + c) + \beta (AL - B(\cdot + c)) w(\cdot + c)`. So if
+$`|\beta'| + |\beta| \|AL - B(\cdot + c)\| \le \delta` almost everywhere, the difference is at most
+$`\delta \|w\|`. -/
 private theorem norm_trajectoryOperator_smulLeftCLM_translateLIE_sub_le {β : ℝ → ℝ}
     (hβ : ContDiffOn ℝ ∞ β ((⊤ : Opens ℝ) : Set ℝ)) (h₀ : ∃ C, ∀ x ∈ (⊤ : Opens ℝ), ‖β x‖ ≤ C)
     (h₁ : ∃ C, ∀ x ∈ (⊤ : Opens ℝ), ‖fderiv ℝ β x‖ ≤ C) (c : ℝ) {B : ℝ → F →L[ℝ] F}
@@ -257,8 +269,8 @@ private theorem norm_trajectoryOperator_smulLeftCLM_translateLIE_sub_le {β : �
   · gcongr
     exact (norm_prev_le _ _).trans_eq (LinearIsometryEquiv.norm_map _ _)
 
-/-- One piece of the spliced right inverse: cut along `S`, translate by `-c`, apply `Q`,
-translate back by `c` and multiply by the cutoff `β`. -/
+/-- One piece of the spliced right inverse: cut along {lean}`S`, translate by $`-c`, apply
+{lean}`Q`, translate back by {lean}`c` and multiply by the cutoff {lean}`β`. -/
 private def splicedPiece {β : ℝ → ℝ} (hβ : ContDiffOn ℝ ∞ β ((⊤ : Opens ℝ) : Set ℝ))
     (h₀ : ∃ C, ∀ x ∈ (⊤ : Opens ℝ), ‖β x‖ ≤ C)
     (h₁ : ∃ C, ∀ x ∈ (⊤ : Opens ℝ), ‖fderiv ℝ β x‖ ≤ C) (c : ℝ) (S : Set ℝ)
@@ -309,7 +321,7 @@ private theorem norm_splicedPiece_apply_le {β : ℝ → ℝ}
         gcongr
         exact Lp.norm_indicatorMultiplication_apply_le hS f
 
-/-- The spliced approximate right inverse of the operator glued along a neck of length `2 R`. -/
+/-- The spliced approximate right inverse of the operator glued along a neck of length $`2R`. -/
 private def splicedInverse (R : ℝ)
     (Q₁ Q₂ : Lp F p (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)) →L[ℝ] WeakDerivStep volume ⊤ p
       (ContinuousLinearMap.id ℝ (Lp F p (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))) :
@@ -367,10 +379,11 @@ private theorem norm_splicedInverse_apply_le {R L : ℝ} (hR : 0 < R)
   refine (norm_add_le _ _).trans ((add_le_add h₁ h₂).trans (le_of_eq ?_))
   ring
 
-/-- **One piece of the spliced right inverse.** Solve `D_B w = (𝟙_S f)(· - c)` by a right inverse
-`Q` of `D_B`, translate back by `c` and cut off by `β`, equal to `1` on `S`. Under the bound of
-`norm_trajectoryOperator_smulLeftCLM_translateLIE_sub_le`, the trajectory operator with coefficient
-`AL` sends the result to `𝟙_S f` up to an error at most `δ ‖Q‖ ‖f‖`. -/
+/-- *One piece of the spliced right inverse.* Solve $`D_B w = (𝟙_S f)(\cdot - c)` by a right inverse
+{lean}`Q` of $`D_B`, translate back by {lean}`c` and cut off by {lean}`β`, equal to $`1` on
+{lean}`S`. Under the bound of {name}`norm_trajectoryOperator_smulLeftCLM_translateLIE_sub_le`, the
+trajectory operator with coefficient {lean}`AL` sends the result to $`𝟙_S f` up to an error at most
+$`\delta \|Q\| \|f\|`. -/
 private theorem norm_trajectoryOperator_piece_sub_le {β : ℝ → ℝ}
     (hβ : ContDiffOn ℝ ∞ β ((⊤ : Opens ℝ) : Set ℝ)) (h₀ : ∃ C, ∀ x ∈ (⊤ : Opens ℝ), ‖β x‖ ≤ C)
     (h₁ : ∃ C, ∀ x ∈ (⊤ : Opens ℝ), ‖fderiv ℝ β x‖ ≤ C) (c : ℝ) {S : Set ℝ}
@@ -415,10 +428,10 @@ private theorem norm_trajectoryOperator_piece_sub_le {β : ℝ → ℝ}
   exact mul_le_mul_of_nonneg_left
     (Lp.norm_indicatorMultiplication_apply_le hS f) (norm_nonneg Q)
 
-/-- **The spliced right inverse is approximate.** For a neck long enough that the coefficients are
-within `ε` of their common limit beyond `R / 2`, the spliced inverse `Q_R` satisfies
-`‖D_{A_R} Q_R f - f‖ ≤ (2 L / R + 2 ε) (‖Q₁‖ + ‖Q₂‖) ‖f‖`, where `L` bounds the derivative of the
-smooth transition. -/
+/-- *The spliced right inverse is approximate.* For a neck long enough that the coefficients are
+within {lean}`ε` of their common limit beyond $`R / 2`, the spliced inverse $`Q_R` satisfies
+$`\|D_{A_R} Q_R f - f\| \le (2 L / R + 2 \varepsilon) (\|Q_1\| + \|Q_2\|) \|f\|`, where {lean}`L`
+bounds the derivative of the smooth transition. -/
 private theorem norm_trajectoryOperator_splicedInverse_sub_le {A : F →L[ℝ] F}
     {A₁ A₂ : ℝ → F →L[ℝ] F} {ε T₁ T₂ R L : ℝ} (hε : 0 ≤ ε)
     (hT₁ : ∀ s ≥ T₁, dist (A₁ s) A < ε) (hT₂ : ∀ s ≤ T₂, dist (A₂ s) A < ε) (hR : 0 < R)
@@ -456,9 +469,9 @@ private theorem norm_trajectoryOperator_splicedInverse_sub_le {A : F →L[ℝ] F
   refine (norm_add_le _ _).trans ((add_le_add e₁ e₂).trans (le_of_eq ?_))
   rw [← add_mul, ← mul_add]
 
-/-- **Correcting the spliced right inverse.** If the spliced inverse is within `1 / 2` of a right
-inverse of `D_{A_R}`, then `D_{A_R}` has a right inverse of norm at most
-`2 (√2 + 1) (‖Q₁‖ + ‖Q₂‖)`. -/
+/-- *Correcting the spliced right inverse.* If the spliced inverse is within $`1 / 2` of a right
+inverse of $`D_{A_R}`, then $`D_{A_R}` has a right inverse of norm at most
+$`2 (\sqrt{2} + 1) (\|Q_1\| + \|Q_2\|)`. -/
 private theorem exists_rightInverse_of_splicedInverse {R L : ℝ} (hR : 0 < R)
     (hL : ∀ t, ‖deriv Real.smoothTransition t‖ ≤ L) (hRL : 2 / R * L ≤ 1)
     (AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
@@ -483,12 +496,13 @@ private theorem exists_rightInverse_of_splicedInverse {R L : ℝ} (hR : 0 < R)
 
 /-! ### The glued operator -/
 
-/-- **Gluing trajectory operators with surjective pieces.** Let `A₁` and `A₂` be coefficients with
-`A₁(s) → A` as `s → +∞` and `A₂(s) → A` as `s → -∞`, and suppose that the trajectory operators
-`D_{A₁}` and `D_{A₂}` from `W^{1,p}(ℝ, F)` to `Lᵖ(ℝ, F)` have bounded linear right inverses
-`Q₁` and `Q₂`. Then there are `C` and `R₀` such that for every `R ≥ R₀` the trajectory operator of
-the glued coefficient `TauCeti.gluedCoeff A₁ A₂ R` (neck length `2 R`) has a bounded linear right
-inverse of norm at most `C`. The coefficients of the operators are any `L∞` classes of the given
+/-- *Gluing trajectory operators with surjective pieces.* Let {lean}`A₁` and {lean}`A₂` be
+coefficients with $`A_1(s) \to A` as $`s \to +\infty` and $`A_2(s) \to A` as $`s \to -\infty`, and
+suppose that the trajectory operators $`D_{A_1}` and $`D_{A_2}` from $`W^{1,p}(\mathbb{R}, F)` to
+$`L^p(\mathbb{R}, F)` have bounded linear right inverses {lean}`Q₁` and {lean}`Q₂`. Then there are
+$`C` and $`R_0` such that for every $`R \ge R_0` the trajectory operator of the glued coefficient
+{forward_lean}`TauCeti.gluedCoeff A₁ A₂ R` (neck length $`2R`) has a bounded linear right inverse of
+norm at most $`C`. The coefficients of the operators are any $`L^\infty` classes of the given
 functions. -/
 theorem exists_forall_ge_exists_rightInverse_trajectoryOperator_gluedCoeff {A : F →L[ℝ] F}
     {A₁ A₂ : ℝ → F →L[ℝ] F} (h₁ : Tendsto A₁ atTop (𝓝 A)) (h₂ : Tendsto A₂ atBot (𝓝 A))

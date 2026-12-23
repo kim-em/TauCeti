@@ -8,23 +8,25 @@ module
 public import TauCeti.Analysis.ODE.Gronwall.TwoSided
 public import Mathlib.Analysis.Calculus.Deriv.Pow
 
+set_option doc.verso true
+
 /-!
 # Quantitative bounds for second-order trajectories
 
-For `y' = v` and `‖v'‖ ≤ C * ‖y‖` on a closed real interval, Grönwall's inequality
+For $`y' = v` and $`\|v'\| \le C \cdot \|y\|` on a closed real interval, Grönwall's inequality
 bounds the pair in the maximum norm. If the initial position is zero, successive
 polynomial majorants give linear position growth, a quadratic velocity remainder and a
-cubic position remainder with coefficient `1 / 6`. Only derivatives within the interval
+cubic position remainder with coefficient $`1 / 6`. Only derivatives within the interval
 are used; no completeness or continuity of the acceleration is required.
 
-These estimates apply to ordinary Jacobi equations `v' = -R y` with bounded operator
+These estimates apply to ordinary Jacobi equations $`v' = -R y` with bounded operator
 coefficient. The half-norm bound supplies the quantitative nonvanishing input for
 small-radius exponential-map comparison. Identifying an intrinsic Jacobi field with
 such a trajectory requires a parallel trivialization and is a separate geometric step.
 
 ## References
 
-* Morgan–Tian, *Ricci Flow and the Poincaré Conjecture*, Theorem 5.6 and Lemma 5.7,
+* Morgan–Tian, _Ricci Flow and the Poincaré Conjecture_, Theorem 5.6 and Lemma 5.7,
   for the geometric compactness application.
 * [lean-eval-submissions](https://github.com/frenzymath/lean-eval-submissions).
 * [PoincareConjecture](https://github.com/frenzymath/PoincareConjecture).
@@ -114,7 +116,7 @@ theorem norm_velocity_sub_le_sq_of_second_order
           (Ico_subset_Icc_self hs)) hC))
 
 /-- The position differs from its initial affine trajectory by a cubic remainder with exact
-coefficient `1 / 6`, without completeness or continuity of the acceleration. -/
+coefficient $`1 / 6`, without completeness or continuity of the acceleration. -/
 theorem norm_position_sub_le_cube_of_second_order
     (hy : ∀ s ∈ Icc a b, HasDerivWithinAt y (v s) (Icc a b) s)
     (hv : ∀ s ∈ Icc a b, HasDerivWithinAt v (v' s) (Icc a b) s)

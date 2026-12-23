@@ -10,49 +10,57 @@ import Mathlib.Topology.ContinuousMap.Compact
 import Mathlib.Topology.Order.ProjIcc
 import TauCeti.Analysis.Normed.Operator.QuadraticCorrection.BilinearFixedPoint
 import TauCeti.Analysis.SpecialFunctions.Beta.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic Duhamel equations with a scale-invariant time weight
 
-Let `X` be a Banach space and `Y` a normed space, let `B : X →L[ℝ] X →L[ℝ] Y` be bilinear with
-`‖B x y‖ ≤ K ‖x‖ ‖y‖`, and let `S t : Y →L[ℝ] X`, `t > 0`, be strongly continuous with
-`‖S t‖ ≤ C t ^ (-(1 - κ))`, where `0 < κ < 1 / 2`. This file solves the integral equation
+Let $`X` be a Banach space and $`Y` a normed space, let $`B`, a continuous $`\mathbb{R}`-linear map
+from $`X` to the continuous $`\mathbb{R}`-linear maps from $`X` to $`Y`, be bilinear with
+$`\|B x y\| \le K \|x\| \|y\|`, and let $`S(t)`, continuous $`\mathbb{R}`-linear maps from $`Y` to
+$`X`,, $`t > 0`, be strongly continuous with $`\|S t\| \le C t^{-(1 - \kappa)}`, where
+$`0 < \kappa < 1 / 2`. This file solves the integral equation
 
-`u t = U t + ∫ s in 0..t, S (t - s) (B (u s) (u s))`, `0 < t ≤ T`,
+$`u(t) = U(t) + \int_0^t S(t - s)(B(u(s), u(s)))\,ds`, $`0 < t \le T`,
 
-in the class of functions `u` for which `t ↦ t ^ κ • u t` is continuous on `[0, T]`. Since
-`0 ^ κ = 0`, this says that `u` is continuous on `(0, T]` and that `t ^ κ ‖u t‖ → 0` as `t → 0⁺`.
-The weight is scale invariant: if `u` and `v` are in the class, then `B (u s) (v s)` is
-`s ^ (-2κ)` times a bounded function, and the Duhamel integral is again in the class, with
+in the class of functions $`u` for which $`t \mapsto t^{\kappa} \cdot u t` is continuous on
+$`[0, T]`. Since $`0^{\kappa} = 0`, this says that $`u` is continuous on $`(0, T]` and that
+$`t^{\kappa} \|u t\| \to 0` as $`t \to 0^+`. The weight is scale invariant: if $`u` and $`v` are in
+the class, then $`B(u(s), v(s))` is $`s^{-2\kappa}` times a bounded function, and the Duhamel
+integral is again in the class, with
 
-`‖t ^ κ • ∫ s in 0..t, S (t - s) (B (u s) (v s))‖ ≤ C Β(1 - 2κ, κ) K M N`
+$`\left\|t^{\kappa} \cdot \int_0^t S(t - s)(B(u(s), v(s)))\,ds\right\| \le C \operatorname{B}(1 - 2\kappa, \kappa) K M N`
 
-for `M` and `N` bounds on `‖s ^ κ • u s‖` and `‖s ^ κ • v s‖`. The constant does not depend on `T`,
-so the bilinear fixed-point lemma gives a solution on `[0, T]` for every `T` when the free term
-`U` is small. For every `U` in the class it gives a solution on a short interval, because
-`t ^ κ • U t` vanishes at `t = 0`. Solutions in the class are unique, with no smallness assumption.
+for $`M` and $`N` bounds on $`\|s^{\kappa} \cdot u s\|` and $`\|s^{\kappa} \cdot v s\|`. The
+constant does not depend on $`T`, so the bilinear fixed-point lemma gives a solution on $`[0, T]`
+for every $`T` when the free term $`U` is small. For every $`U` in the class it gives a solution on
+a short interval, because $`t^{\kappa} \cdot U t` vanishes at $`t = 0`. Solutions in the class are
+unique, with no smallness assumption.
 
 This is the abstract form of the Fujita–Kato method for parabolic equations with a quadratic
-nonlinearity and data in a scale-invariant space, such as the Navier–Stokes equations in `L^d`.
+nonlinearity and data in a scale-invariant space, such as the Navier–Stokes equations in $`L^d`.
 
 ## Main results
 
-* `TauCeti.rpow_two_mul_smul_bilin`, `TauCeti.continuousOn_rpow_two_mul_smul_bilin`: the weight of
-  a bilinear expression.
-* `TauCeti.norm_rpow_smul_integral_clm_apply_bilin_le`: the bilinear estimate above, and
-  `TauCeti.continuousOn_rpow_smul_integral_clm_apply_bilin`: the Duhamel integral is in the class.
-* `TauCeti.exists_eq_add_integral_clm_apply_bilin`: existence for a small free term.
-* `TauCeti.exists_pos_eq_add_integral_clm_apply_bilin`: existence on a short time interval.
-* `TauCeti.eqOn_of_eq_add_integral_clm_apply_bilin`: uniqueness.
+* {forward}`TauCeti.rpow_two_mul_smul_bilin`,
+  {forward}`TauCeti.continuousOn_rpow_two_mul_smul_bilin`: the weight of a bilinear expression.
+* {forward}`TauCeti.norm_rpow_smul_integral_clm_apply_bilin_le`: the bilinear estimate above, and
+  {forward}`TauCeti.continuousOn_rpow_smul_integral_clm_apply_bilin`: the Duhamel integral is in the
+  class.
+* {forward}`TauCeti.exists_eq_add_integral_clm_apply_bilin`: existence for a small free term.
+* {forward}`TauCeti.exists_pos_eq_add_integral_clm_apply_bilin`: existence on a short time interval.
+* {forward}`TauCeti.eqOn_of_eq_add_integral_clm_apply_bilin`: uniqueness.
 
-* `TauCeti.norm_rpow_smul_sub_le_of_eq_add_integral_clm_apply_bilin`: comparison of two
+* {forward}`TauCeti.norm_rpow_smul_sub_le_of_eq_add_integral_clm_apply_bilin`: comparison of two
   solutions in a common small weighted ball in terms of the difference of their free terms.
 
 ## References
 
-* T. Kato, *Strong `Lᵖ`-solutions of the Navier–Stokes equation in `ℝᵐ`*, Math. Z. 187 (1984),
-  471–480.
-* F. B. Weissler, *The Navier–Stokes initial value problem in `Lᵖ`*, Arch. Rational Mech. Anal. 74
+* T. Kato, _Strong $`L^p`-solutions of the Navier–Stokes equation in $`\mathbb{R}^m`_, Math. Z. 187
+  (1984), 471–480.
+* F. B. Weissler, _The Navier–Stokes initial value problem in $`L^p`_, Arch. Rational Mech. Anal. 74
   (1980), 219–230.
 -/
 
@@ -72,8 +80,8 @@ theorem rpow_two_mul_smul_bilin (B : X →L[ℝ] X →L[ℝ] Y) {s : ℝ} (hs : 
     s ^ (2 * κ) • B x y = B (s ^ κ • x) (s ^ κ • y) := by
   rw [map_smul, map_smul, smul_apply, smul_smul, mul_comm 2 κ, Real.rpow_mul hs, Real.rpow_two, sq]
 
-/-- If `s ^ κ • u s` and `s ^ κ • v s` are continuous on `[0, T]`, so is
-`s ^ (2 κ) • B (u s) (v s)`. -/
+/-- If $`s^{\kappa} \cdot u s` and $`s^{\kappa} \cdot v s` are continuous on $`[0, T]`, so is
+$`s^{2\kappa} \cdot B(u(s), v(s))`. -/
 theorem continuousOn_rpow_two_mul_smul_bilin (B : X →L[ℝ] X →L[ℝ] Y)
     (hu : ContinuousOn (fun s ↦ s ^ κ • u s) (Icc 0 T))
     (hv : ContinuousOn (fun s ↦ s ^ κ • v s) (Icc 0 T)) :
@@ -81,10 +89,12 @@ theorem continuousOn_rpow_two_mul_smul_bilin (B : X →L[ℝ] X →L[ℝ] Y)
   ((B.continuous.comp_continuousOn hu).clm_apply hv).congr fun _ hs ↦
     rpow_two_mul_smul_bilin B hs.1 κ _ _
 
-/-- **The bilinear estimate in weighted spaces.** Let `‖S t‖ ≤ C t ^ (-(1 - κ))` for `t > 0`, with
-`0 < κ < 1 / 2`, let `‖B x y‖ ≤ K ‖x‖ ‖y‖`, and let `‖s ^ κ • u s‖ ≤ M` and
-`‖s ^ κ • v s‖ ≤ N` for `s ∈ [0, t]`, where `t ≥ 0`. Then
-`‖t ^ κ • ∫ s in 0..t, S (t - s) (B (u s) (v s))‖ ≤ C Β(1 - 2κ, κ) K M N`. -/
+/-- *The bilinear estimate in weighted spaces.* Let $`\|S t\| \le C t^{-(1 - \kappa)}` for $`t > 0`,
+with $`0 < \kappa < 1 / 2`, let $`\|B x y\| \le K \|x\| \|y\|`, and let
+$`\|s^{\kappa} \cdot u s\| \le M` and $`\|s^{\kappa} \cdot v s\| \le N` for $`s \in [0, t]`, where
+$`t \ge 0`. Then
+$`\left\|t^{\kappa} \cdot \int_0^t S(t - s)(B(u(s), v(s)))\,ds\right\| \le C \operatorname{B}(1 - 2\kappa, \kappa) K M N`.
+-/
 theorem norm_rpow_smul_integral_clm_apply_bilin_le (hκ : 0 < κ) (hκ' : κ < 1 / 2)
     (hSC : ∀ t, 0 < t → ‖S t‖ ≤ C * t ^ (-(1 - κ))) (hK : 0 ≤ K)
     (hB : ∀ x y, ‖B x y‖ ≤ K * ‖x‖ * ‖y‖) (ht : 0 ≤ t) {M N : ℝ}
@@ -122,9 +132,10 @@ theorem continuousOn_rpow_smul_integral_clm_apply_bilin
     (continuousOn_rpow_two_mul_smul_bilin B hu hv) (by linarith) (by linarith) (by linarith)
   rwa [show 1 - κ + 2 * κ - 1 = κ by ring] at h
 
-/-- **Uniqueness for quadratic Duhamel equations in the weighted class.** Two solutions `u`, `v`
-of `u t = U t + ∫ s in 0..t, S (t - s) (B (u s) (u s))` on `(0, T]` for which `t ^ κ • u t` and
-`t ^ κ • v t` are continuous on `[0, T]` agree on `(0, T]`. -/
+/-- *Uniqueness for quadratic Duhamel equations in the weighted class.* Two solutions {lean}`u`,
+{lean}`v` of $`u(t) = U(t) + \int_0^t S(t - s)(B(u(s), u(s)))\,ds` on $`(0, T]` for which
+$`t^{\kappa} \cdot u t` and $`t^{\kappa} \cdot v t` are continuous on $`[0, T]` agree on $`(0, T]`.
+-/
 theorem eqOn_of_eq_add_integral_clm_apply_bilin
     (hv : ContinuousOn (fun s ↦ s ^ κ • v s) (Icc 0 T))
     (hu_eq : ∀ t ∈ Ioc 0 T, u t = U t + ∫ s in 0..t, S (t - s) (B (u s) (u s)))
@@ -172,18 +183,19 @@ end StronglyContinuous
 
 /-! ### Existence
 
-A function `u` in the weighted class is represented by `w t = t ^ κ • u t`, a continuous function
-on `[0, T]` with `w 0 = 0`. These functions form a closed subspace of `C([0, T], X)`. -/
+A function $`u` in the weighted class is represented by $`w t = t^{\kappa} \cdot u t`, a continuous
+function on $`[0, T]` with $`w(0) = 0`. These functions form a closed subspace of $`C([0, T], X)`.
+-/
 
 section Existence
 
-/-- The continuous functions on `[0, T]` that vanish at `0`, as a closed subspace. -/
+/-- The continuous functions on $`[0, T]` that vanish at $`0`, as a closed subspace. -/
 private noncomputable def vanishingAtZero (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X]
     {T : ℝ} (hT : 0 ≤ T) : Submodule ℝ C(Icc 0 T, X) :=
   (ContinuousMap.evalCLM ℝ (⟨0, left_mem_Icc.2 hT⟩ : Icc 0 T) :
     C(Icc 0 T, X) →L[ℝ] X).toLinearMap.ker
 
-/-- The Banach space of continuous functions on `[0, T]` that vanish at `0`. It is a separate
+/-- The Banach space of continuous functions on $`[0, T]` that vanish at $`0`. It is a separate
 type, so that instance search does not unfold the subspace inside spaces of bilinear maps. -/
 private def VanishingAtZero (X : Type*) [NormedAddCommGroup X] [NormedSpace ℝ X] {T : ℝ}
     (hT : 0 ≤ T) : Type _ :=
@@ -201,7 +213,7 @@ private instance [CompleteSpace X] : CompleteSpace (VanishingAtZero X hT) :=
   (ContinuousLinearMap.isClosed_ker (ContinuousMap.evalCLM ℝ
     (⟨0, left_mem_Icc.2 hT⟩ : Icc 0 T) : C(Icc 0 T, X) →L[ℝ] X)).completeSpace_coe
 
-/-- The inclusion of the functions vanishing at `0` into all continuous functions. -/
+/-- The inclusion of the functions vanishing at $`0` into all continuous functions. -/
 private noncomputable def inclₗᵢ : VanishingAtZero X hT →ₗᵢ[ℝ] C(Icc 0 T, X) :=
   (vanishingAtZero X hT).subtypeₗᵢ
 
@@ -209,7 +221,7 @@ private theorem inclₗᵢ_zero (w : VanishingAtZero X hT) :
     inclₗᵢ w ⟨0, left_mem_Icc.2 hT⟩ = 0 :=
   LinearMap.mem_ker.1 w.property
 
-/-- The function `t ↦ t ^ (-κ) • w t` represented by `w`. -/
+/-- The function $`t \mapsto t^{-\kappa} \cdot w t` represented by {lean}`w`. -/
 private noncomputable def unweight (κ : ℝ) (w : VanishingAtZero X hT) (t : ℝ) : X :=
   t ^ (-κ) • inclₗᵢ w (projIcc 0 T hT t)
 
@@ -330,11 +342,11 @@ variable [CompleteSpace X] (hK : 0 ≤ K) (hB : ∀ x y, ‖B x y‖ ≤ K * ‖
 
 include hK hB
 
-/-- **Existence for quadratic Duhamel equations with a small free term.** Let `t ^ κ • U t` be
-continuous on `[0, T]` and bounded by `M`, where `‖B x y‖ ≤ K ‖x‖ ‖y‖` and
-`4 C Β(1 - 2κ, κ) K M < 1`. Then
-`u t = U t + ∫ s in 0..t, S (t - s) (B (u s) (u s))` has a solution on `(0, T]` for which
-`t ^ κ • u t` is continuous on `[0, T]` and bounded by `2 M`. -/
+/-- *Existence for quadratic Duhamel equations with a small free term.* Let $`t^{\kappa} \cdot U t`
+be continuous on $`[0, T]` and bounded by {lean}`M`, where $`\|B x y\| \le K \|x\| \|y\|` and
+$`4 C \operatorname{B}(1 - 2\kappa, \kappa) K M < 1`. Then
+$`u(t) = U(t) + \int_0^t S(t - s)(B(u(s), u(s)))\,ds` has a solution on $`(0, T]` for which
+$`t^{\kappa} \cdot u t` is continuous on $`[0, T]` and bounded by {lean}`2 * M`. -/
 theorem exists_eq_add_integral_clm_apply_bilin
     (hU : ContinuousOn (fun t ↦ t ^ κ • U t) (Icc 0 T)) {M : ℝ}
     (hM : ∀ t ∈ Icc 0 T, ‖t ^ κ • U t‖ ≤ M)
@@ -361,10 +373,10 @@ theorem exists_eq_add_integral_clm_apply_bilin
     ← rpow_smul_unweight κ w] at h
   exact (smul_right_injective X (Real.rpow_pos_of_pos ht.1 κ).ne' h).symm
 
-/-- **Local existence for quadratic Duhamel equations.** Let `T > 0` and let `t ^ κ • U t` be
-continuous on `[0, T]`. Then, for some `T' ∈ (0, T]`,
-`u t = U t + ∫ s in 0..t, S (t - s) (B (u s) (u s))` has a solution on `(0, T']` for which
-`t ^ κ • u t` is continuous on `[0, T']`. -/
+/-- *Local existence for quadratic Duhamel equations.* Let $`T > 0` and let $`t^{\kappa} \cdot U t`
+be continuous on $`[0, T]`. Then, for some $`T' \in (0, T]`,
+$`u(t) = U(t) + \int_0^t S(t - s)(B(u(s), u(s)))\,ds` has a solution on $`(0, T']` for which
+$`t^{\kappa} \cdot u t` is continuous on $`[0, T']`. -/
 theorem exists_pos_eq_add_integral_clm_apply_bilin (hT : 0 < T)
     (hU : ContinuousOn (fun t ↦ t ^ κ • U t) (Icc 0 T)) :
     ∃ T' ∈ Ioc 0 T, ∃ u : ℝ → X, ContinuousOn (fun t ↦ t ^ κ • u t) (Icc 0 T') ∧
@@ -389,9 +401,10 @@ end Existence
 
 variable {V : ℝ → X} {M δ : ℝ}
 
-/-- If two weighted solutions have norms at most `M` and `2 C Β(1 - 2κ, κ) K M ≤ 1/2`,
-a bound `δ` on the weighted difference of the free terms gives the bound `2δ` on the
-weighted difference of the solutions throughout the common interval. -/
+/-- If two weighted solutions have norms at most {lean}`M` and
+$`2 C \operatorname{B}(1 - 2\kappa, \kappa) K M \le 1/2`, a bound {lean}`δ` on the weighted
+difference of the free terms gives the bound $`2\delta` on the weighted difference of the solutions
+throughout the common interval. -/
 theorem norm_rpow_smul_sub_le_of_eq_add_integral_clm_apply_bilin
     (hκ : 0 < κ) (hκ' : κ < 1 / 2) (hS : ∀ y, ContinuousOn (S · y) (Ioi 0))
     (hSC : ∀ t, 0 < t → ‖S t‖ ≤ C * t ^ (-(1 - κ))) (hK : 0 ≤ K)

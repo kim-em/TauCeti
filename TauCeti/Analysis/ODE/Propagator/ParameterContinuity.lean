@@ -7,32 +7,37 @@ module
 
 public import TauCeti.Analysis.ODE.Propagator
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint continuity of the propagator in the times and a parameter
 
-Let `P : ℝ → Z → E →L[𝕜] E` be a family of coefficients on `[a, b]` depending on a parameter
-`z` in a subset `U` of a first-countable topological space `Z`, for instance an open subset of
-`ℂ`. Suppose that `P(·, z)` is almost everywhere strongly measurable on `[a, b]` for `z ∈ U`, that
-`z ↦ P(t, z)` is continuous on `U` for almost every `t ∈ [a, b]`, and that for every compact
-`K ⊆ U` the norms `‖P(t, z)‖`, `z ∈ K`, are bounded by one integrable function `m_K(t)`. Then the
-propagator `(t, s, z) ↦ N_{P(·, z)}(t, s)` is continuous on `[a, b]² × U` in the operator norm.
-This covers holomorphic families on an open subset of `ℂ`, which are in particular continuous in
-`z`.
+Let $`P`, a function sending each $`t \in \mathbb{R}` and $`z \in Z` to a continuous $`\Bbbk`-linear
+map $`P(t, z)` from $`E` to $`E`, be a family of coefficients on $`[a, b]` depending on a parameter
+$`z` in a subset $`U` of a first-countable topological space $`Z`, for instance an open subset of
+$`\mathbb{C}`. Suppose that $`P(\cdot, z)` is almost everywhere strongly measurable on $`[a, b]` for
+$`z \in U`, that $`z \mapsto P(t, z)` is continuous on $`U` for almost every $`t \in [a, b]`, and
+that for every compact $`K \subseteq U` the norms $`\|P(t, z)\|`, $`z \in K`, are bounded by one
+integrable function $`m_K(t)`. Then the propagator $`(t, s, z) \mapsto N_{P(\cdot, z)}(t, s)` is
+continuous on $`[a, b]^2 \times U` in the operator norm. This covers holomorphic families on an open
+subset of $`\mathbb{C}`, which are in particular continuous in $`z`.
 
-The coefficients `P(·, z)` converge to `P(·, z₀)` in `L¹([a, b])` as `z → z₀` by dominated
-convergence along sequences (`TauCeti.tendsto_intervalIntegral_norm_sub_of_dominated`), so the
-propagators converge uniformly on `[a, b]²` (`TauCeti.tendstoUniformlyOn_propagator`), and the
-limit is continuous on `[a, b]²` (`TauCeti.continuousOn_propagator`).
+The coefficients $`P(\cdot, z)` converge to $`P(\cdot, z_0)` in $`L^1([a, b])` as $`z \to z_0` by
+dominated convergence along sequences
+({name}`TauCeti.tendsto_intervalIntegral_norm_sub_of_dominated`), so the propagators converge
+uniformly on $`[a, b]^2` ({name}`TauCeti.tendstoUniformlyOn_propagator`), and the limit is
+continuous on $`[a, b]^2` ({name}`TauCeti.continuousOn_propagator`).
 
 ## Main results
 
-* `TauCeti.continuousOn_propagator_parameter`: joint continuity of `(t, s, z) ↦ N_{P(·, z)}(t, s)`
-  on `[a, b]² × U`.
+* {forward}`TauCeti.continuousOn_propagator_parameter`: joint continuity of
+  $`(t, s, z) \mapsto N_{P(\cdot, z)}(t, s)` on $`[a, b]^2 \times U`.
 
 ## References
 
-* E. A. Coddington, N. Levinson, *Theory of Ordinary Differential Equations*, Chapter 1, §7.
+* E. A. Coddington, N. Levinson, _Theory of Ordinary Differential Equations_, Chapter 1, §7.
 -/
 
 public section
@@ -46,11 +51,12 @@ variable {𝕜 : Type*} [RCLike 𝕜] {E : Type*}
   [CompleteSpace E] {Z : Type*} [TopologicalSpace Z] [FirstCountableTopology Z]
   {P : ℝ → Z → E →L[𝕜] E} {U : Set Z} {a b : ℝ}
 
-/-- **Joint continuity of the propagator in the times and a parameter.** Let `P(·, z)` be almost
-everywhere strongly measurable on `[a, b]` for `z ∈ U`, with `z ↦ P(t, z)` continuous on `U` for
-almost every `t ∈ [a, b]`, and suppose that for every compact `K ⊆ U` there is an integrable `m_K`
-with `‖P(t, z)‖ ≤ m_K(t)` for `z ∈ K` and almost every `t ∈ [a, b]`. Then
-`(t, s, z) ↦ N_{P(·, z)}(t, s)` is continuous on `[a, b]² × U` in the operator norm. -/
+/-- *Joint continuity of the propagator in the times and a parameter.* Let $`P(\cdot, z)` be almost
+everywhere strongly measurable on $`[a, b]` for $`z \in U`, with $`z \mapsto P(t, z)` continuous on
+{lean}`U` for almost every $`t \in [a, b]`, and suppose that for every compact $`K \subseteq U`
+there is an integrable $`m_K` with $`\|P(t, z)\| \le m_K(t)` for $`z \in K` and almost every
+$`t \in [a, b]`. Then $`(t, s, z) \mapsto N_{P(\cdot, z)}(t, s)` is continuous on
+$`[a, b]^2 \times U` in the operator norm. -/
 theorem continuousOn_propagator_parameter
     (hmeas : ∀ z ∈ U, AEStronglyMeasurable (fun t ↦ P t z) (volume.restrict (Icc a b)))
     (hcont : ∀ᵐ t, t ∈ Icc a b → ContinuousOn (P t) U)

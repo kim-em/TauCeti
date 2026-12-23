@@ -7,37 +7,43 @@ module
 
 public import TauCeti.Analysis.ODE.OneStep.Stability
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The convergence theorem for one-step methods
 
-A one-step method with increment function `Φ` has *order `p`* along a curve `y` if its defect
-`TauCeti.oneStepDefect Φ y t s` is at most `C s ^ (p + 1)` for small steps `s ≥ 0`. If moreover
-`Φ` is `L`-Lipschitz in the state, the discrete stability theorem
-`TauCeti.norm_sub_le_gronwallBound_of_oneStep`, applied with `τ = C hmax ^ p`, bounds the global
-error on every mesh with steps in `[0, hmax]`:
+A one-step method with increment function $`\Phi` has _order $`p`_ along a curve $`y` if its defect
+$`\operatorname{oneStepDefect}(\Phi, y, t, s)` is at most $`C s^{p + 1}` for small steps $`s \ge 0`.
+If moreover $`\Phi` is $`L`-Lipschitz in the state, the discrete stability theorem
+{name}`TauCeti.norm_sub_le_gronwallBound_of_oneStep`, applied with $`\tau = C\, \mathrm{hmax}^p`,
+bounds the global error on every mesh with steps in $`[0, \mathrm{hmax}]`:
 
-  `‖y (t_n) - Y n‖ ≤ gronwallBound ‖y t₀ - y₀‖ L (C hmax ^ p) (t_n - t₀)`.
+  $`\|y(t_n) - Y(n)\| \le \operatorname{gronwallBound}(\|y(t_0) - y_0\|, L, C\, \mathrm{hmax}^p, t_n - t_0)`.
 
-The curve `y` need not solve a differential equation: the theorem compares `y` with the method
-through the defect alone. For `p ≥ 1` and `y₀ = y t₀` the bound therefore tends to `0` with
-`hmax`; on uniform meshes this is `TauCeti.exists_forall_norm_sub_oneStepSeq_uniform_le`.
+The curve $`y` need not solve a differential equation: the theorem compares $`y` with the method
+through the defect alone. For $`p \ge 1` and $`y_0 = y t_0` the bound therefore tends to $`0` with
+$`\mathrm{hmax}`; on uniform meshes this is
+{forward}`TauCeti.exists_forall_norm_sub_oneStepSeq_uniform_le`.
 
 ## Main results
 
-* `TauCeti.norm_sub_oneStepSeq_le`: the convergence theorem on meshes with variable steps.
-* `TauCeti.norm_sub_le_gronwallBound_of_perturbed_oneStep_of_defect_le`: the same bound for a
-  numerical solution perturbed by at most `ε` in each step, with `n ε` added to the initial
-  error.
-* `TauCeti.norm_sub_oneStepSeq_uniform_le`: on the uniform mesh of `N` steps of `[t₀, b]`, the
-  error at every node is at most `gronwallBound 0 L (C ((b - t₀) / N) ^ p) (b - t₀)`.
-* `TauCeti.exists_forall_norm_sub_oneStepSeq_uniform_le`: for `p ≥ 1` this bound tends to `0`,
-  so the method converges on uniform meshes.
+* {forward}`TauCeti.norm_sub_oneStepSeq_le`: the convergence theorem on meshes with variable steps.
+* {forward}`TauCeti.norm_sub_le_gronwallBound_of_perturbed_oneStep_of_defect_le`: the same bound for
+  a numerical solution perturbed by at most $`\varepsilon` in each step, with $`n \varepsilon` added
+  to the initial error.
+* {forward}`TauCeti.norm_sub_oneStepSeq_uniform_le`: on the uniform mesh of $`N` steps of
+  $`[t_0, b]`, the error at every node is at most
+  $`\operatorname{gronwallBound}(0, L, C((b - t_0) / N)^p, b - t_0)`.
+* {forward}`TauCeti.exists_forall_norm_sub_oneStepSeq_uniform_le`: for $`p \ge 1` this bound tends
+  to $`0`, so the method converges on uniform meshes.
 
 ## References
 
-* E. Süli, *Numerical Solution of Ordinary Differential Equations*, lecture notes, University of
-  Oxford, 2022, Theorem 4 with Definition 3. There the space is `ℝ` and the mesh is uniform.
+* E. Süli, _Numerical Solution of Ordinary Differential Equations_, lecture notes, University of
+  Oxford, 2022, Theorem 4 with Definition 3. There the space is $`\mathbb{R}` and the mesh is
+  uniform.
 -/
 
 public section
@@ -49,9 +55,9 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- A defect bound `C s ^ (p + 1)` for steps `s ∈ [0, hmax]` inside `[t₀, b]` gives the defect
-bound `h n * (C hmax ^ p)` at the nodes of a mesh with steps in `[0, hmax]` and `t_N ≤ b`. If
-`C < 0` the hypothesis forces every step to vanish. -/
+/-- A defect bound $`C s^{p + 1}` for steps $`s \in [0, \mathrm{hmax}]` inside $`[t_0, b]` gives the
+defect bound {lean}`h n * (C * hmax ^ p)` at the nodes of a mesh with steps in {lean}`[0, hmax]` and
+$`t_N \le b`. If $`C < 0` the hypothesis forces every step to vanish. -/
 private theorem norm_oneStepDefect_meshNode_le {Φ : ℝ → E → ℝ → E} {y : ℝ → E}
     {t₀ b hmax C : ℝ} {p N : ℕ} {h : ℕ → ℝ} (hh : ∀ n < N, 0 ≤ h n ∧ h n ≤ hmax)
     (hb : meshNode t₀ h N ≤ b)
@@ -73,11 +79,12 @@ private theorem norm_oneStepDefect_meshNode_le {Φ : ℝ → E → ℝ → E} {y
           gcongr
           exact (hh n hn).2
 
-/-- **Perturbed steps with a defect of order `p`.** If the defect of `y` is at most `C s ^ (p + 1)`
-for steps `s ∈ [0, hmax]` inside `[t₀, b]`, the increment function is `L`-Lipschitz at the nodes,
-and each step of `Y` is the step of the method perturbed by `r n` with `‖r n‖ ≤ ε`, then on a mesh
-with steps in `[0, hmax]` and `t_N ≤ b`,
-`‖y (t_n) - Y n‖ ≤ gronwallBound (‖y t₀ - Y 0‖ + n ε) L (C hmax ^ p) (t_n - t₀)` for `n ≤ N`. -/
+/-- *Perturbed steps with a defect of order {lean}`p`.* If the defect of {lean}`y` is at most
+$`C s^{p + 1}` for steps $`s \in [0, \mathrm{hmax}]` inside $`[t_0, b]`, the increment function is
+{lean}`L`-Lipschitz at the nodes, and each step of {lean}`Y` is the step of the method perturbed by
+{lean}`r n` with {lean}`‖r n‖ ≤ ε`, then on a mesh with steps in {lean}`[0, hmax]` and $`t_N \le b`,
+$`\|y(t_n) - Y(n)\| \le \operatorname{gronwallBound}(\|y(t_0) - Y(0)\| + n \varepsilon, L, C\, \mathrm{hmax}^p, t_n - t_0)`
+for $`n \le N`. -/
 theorem norm_sub_le_gronwallBound_of_perturbed_oneStep_of_defect_le {Φ : ℝ → E → ℝ → E}
     {y : ℝ → E} {t₀ b hmax C ε : ℝ} {L : ℝ≥0} {p N : ℕ} {h : ℕ → ℝ} {Y r : ℕ → E}
     (hh : ∀ n < N, 0 ≤ h n ∧ h n ≤ hmax) (hb : meshNode t₀ h N ≤ b)
@@ -91,11 +98,12 @@ theorem norm_sub_le_gronwallBound_of_perturbed_oneStep_of_defect_le {Φ : ℝ �
   norm_sub_le_gronwallBound_of_perturbed_oneStep (fun n hn ↦ (hh n hn).1) hΦ
     (fun _ hn ↦ norm_oneStepDefect_meshNode_le hh hb hdef hn) hY hr hn
 
-/-- **The convergence theorem.** If the defect of `y` is at most `C s ^ (p + 1)` for steps
-`s ∈ [0, hmax]` inside `[t₀, b]` and the increment function is `L`-Lipschitz at the nodes, then
-on every mesh with steps in `[0, hmax]` and `t_N ≤ b` the numerical solution started at `y₀`
-satisfies `‖y (t_n) - Y n‖ ≤ gronwallBound ‖y t₀ - y₀‖ L (C hmax ^ p) (t_n - t₀)` for `n ≤ N`.
-No sign condition on `C` is needed. -/
+/-- *The convergence theorem.* If the defect of {lean}`y` is at most $`C s^{p + 1}` for steps
+$`s \in [0, \mathrm{hmax}]` inside $`[t_0, b]` and the increment function is {lean}`L`-Lipschitz at
+the nodes, then on every mesh with steps in {lean}`[0, hmax]` and $`t_N \le b` the numerical
+solution started at {lean}`y₀` satisfies
+$`\|y(t_n) - Y(n)\| \le \operatorname{gronwallBound}(\|y(t_0) - y_0\|, L, C\, \mathrm{hmax}^p, t_n - t_0)`
+for $`n \le N`. No sign condition on {lean}`C` is needed. -/
 theorem norm_sub_oneStepSeq_le {Φ : ℝ → E → ℝ → E} {y : ℝ → E} {t₀ b hmax C : ℝ} {L : ℝ≥0}
     {p N : ℕ} {h : ℕ → ℝ} (y₀ : E) (hh : ∀ n < N, 0 ≤ h n ∧ h n ≤ hmax)
     (hb : meshNode t₀ h N ≤ b)
@@ -108,11 +116,13 @@ theorem norm_sub_oneStepSeq_le {Φ : ℝ → E → ℝ → E} {y : ℝ → E} {t
   simpa using norm_sub_le_gronwallBound_of_perturbed_oneStep_of_defect_le (ε := 0)
     (Y := oneStepSeq Φ t₀ h y₀) (r := 0) hh hb hΦ hdef (fun n _ ↦ by simp) (fun n _ ↦ by simp) hn
 
-/-- **The convergence theorem on uniform meshes.** Let `t₀ ≤ b`, `N ≥ 1` and
-`η = (b - t₀) / N`. If `u ↦ Φ (t₀ + k η) u η` is `L`-Lipschitz for `k < N` and the defect of `y`
-is at most `C s ^ (p + 1)` for steps `s ∈ [0, η]` inside `[t₀, b]`, then on the uniform mesh of
-`N` steps of length `η` the error at every node of the numerical solution started at `y t₀` is at
-most `gronwallBound 0 L (C η ^ p) (b - t₀)`. No sign condition on `C` is needed. -/
+/-- *The convergence theorem on uniform meshes.* Let $`t_0 \le b`, $`N \ge 1` and
+$`\eta = (b - t_0) / N`. If $`u \mapsto \Phi(t_0 + k \eta, u, \eta)` is {lean}`L`-Lipschitz for
+$`k < N` and the defect of {lean}`y` is at most $`C s^{p + 1}` for steps $`s \in [0, \eta]` inside
+$`[t_0, b]`, then on the uniform mesh of {lean}`N` steps of length $`\eta` the error at every node
+of the numerical solution started at {lean}`y t₀` is at most
+$`\operatorname{gronwallBound}(0, L, C(\eta)^p, b - t_0)`. No sign condition on {lean}`C` is needed.
+-/
 theorem norm_sub_oneStepSeq_uniform_le {Φ : ℝ → E → ℝ → E} {y : ℝ → E} {t₀ b C : ℝ}
     {L : ℝ≥0} {p N : ℕ} (hN : 0 < N) (htb : t₀ ≤ b)
     (hΦ : ∀ n < N, LipschitzWith L fun u ↦ Φ (t₀ + n * ((b - t₀) / N)) u ((b - t₀) / N))
@@ -147,11 +157,11 @@ theorem norm_sub_oneStepSeq_uniform_le {Φ : ℝ → E → ℝ → E} {y : ℝ �
       ((norm_nonneg _).trans (hdef t₀ η le_rfl hη0 le_rfl hηb)) (by positivity)
     exact gronwallBound_mono le_rfl (by positivity) L.coe_nonneg hnη
 
-/-- **Convergence on uniform meshes.** If, for every time `t ≥ t₀` and step `s ≥ 0` with
-`t + s ≤ b`, the increment function is `L`-Lipschitz in the state and the defect of `y` is at most
-`C s ^ (p + 1)` with `p ≥ 1`, then for every `ε > 0` the numerical solution started at `y t₀` on
-the uniform mesh with `N` steps of `[t₀, b]` is within `ε` of `y` at every node, for all large
-`N`. -/
+/-- *Convergence on uniform meshes.* If, for every time $`t \ge t_0` and step $`s \ge 0` with
+$`t + s \le b`, the increment function is {lean}`L`-Lipschitz in the state and the defect of
+{lean}`y` is at most $`C s^{p + 1}` with $`p \ge 1`, then for every $`\varepsilon > 0` the numerical
+solution started at {lean}`y t₀` on the uniform mesh with $`N` steps of $`[t_0, b]` is within
+{lean}`ε` of {lean}`y` at every node, for all large $`N`. -/
 theorem exists_forall_norm_sub_oneStepSeq_uniform_le {Φ : ℝ → E → ℝ → E} {y : ℝ → E}
     {t₀ b C : ℝ} {L : ℝ≥0} {p : ℕ} (hp : p ≠ 0) (htb : t₀ ≤ b)
     (hΦ : ∀ t s, t₀ ≤ t → 0 ≤ s → t + s ≤ b → LipschitzWith L fun u ↦ Φ t u s)

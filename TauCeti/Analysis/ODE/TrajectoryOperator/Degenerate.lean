@@ -12,55 +12,59 @@ import TauCeti.Analysis.Normed.Operator.ClosedRange
 import TauCeti.Analysis.ODE.TrajectoryOperator.Kernel
 import TauCeti.MeasureTheory.Function.LocallyIntegrable
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trajectory operator with a degenerate limit is not Fredholm
 
-Let `A : ℝ → End(F)` be an essentially bounded family of operators on a real Banach space `F`.
-Suppose that some `C¹` path `e : ℝ → F`, bounded with bounded derivative and bounded away from
-`0`, solves `e' + A e = 0` approximately at `+∞` (or at `-∞`): `e'(s) + A(s) e(s) → 0`. Then the
-trajectory operator
+Let $`A : \mathbb{R} \to \operatorname{End}(F)` be an essentially bounded family of operators on a
+real Banach space $`F`. Suppose that some $`C^1` path $`e : \mathbb{R} \to F`, bounded with bounded
+derivative and bounded away from $`0`, solves $`e' + A e = 0` approximately at $`+\infty` (or at
+$`-\infty`): $`e'(s) + A(s) e(s) \to 0`. Then the trajectory operator
 
-`D_A u = u' + A u : W^{1,2}(ℝ, F) → L²(ℝ, F)`
+$`D_A u = u' + A u : W^{1,2}(\mathbb{R}, F) \to L^2(\mathbb{R}, F)`
 
-is not Fredholm. Two cases matter. A constant `e = v` with `A(s) v → 0`, for instance because `A`
-has a limit `A⁺` with `A⁺ v = 0`, shows that a limit with a nonzero kernel destroys the Fredholm
-property. A rotating `e(s) = cos (ω s) • v + sin (ω s) • w`, where `A⁺ v = -ω • w` and
-`A⁺ w = ω • v`, does the same for a limit with a purely imaginary eigenvalue
-(`TauCeti.Analysis.ODE.TrajectoryOperator.DegenerateLimit`). Together with
-`TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_of_hasLyapunovForm`, this shows that for a
-continuous family of operators on a finite-dimensional inner product space with limits `A±`,
-`D_A` is Fredholm exactly when both limits are hyperbolic
-(`TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_iff_forall_eq_zero`, in
-`TauCeti.Analysis.ODE.EnergyEstimate.Lyapunov`).
+is not Fredholm. Two cases matter. A constant $`e = v` with $`A(s) v \to 0`, for instance because
+$`A` has a limit $`A^+` with $`A^+ v = 0`, shows that a limit with a nonzero kernel destroys the
+Fredholm property. A rotating $`e(s) = \cos(\omega(s)) \cdot v + \sin(\omega(s)) \cdot w`, where
+$`A^+ v = -\omega \cdot w` and $`A^+ w = \omega \cdot v`, does the same for a limit with a purely
+imaginary eigenvalue ({module -checked}`TauCeti.Analysis.ODE.TrajectoryOperator.DegenerateLimit`).
+Together with
+{name (scope := "TauCeti.Analysis.ODE.EnergyEstimate.Lyapunov")}`TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_of_hasLyapunovForm`,
+this shows that for a continuous family of operators on a finite-dimensional inner product space
+with limits $`A\pm`, $`D_A` is Fredholm exactly when both limits are hyperbolic
+({name (scope := "TauCeti.Analysis.ODE.EnergyEstimate.Lyapunov")}`TauCeti.WeakDerivStep.isFredholm_trajectoryOperator_iff_forall_eq_zero`,
+in {module -checked}`TauCeti.Analysis.ODE.EnergyEstimate.Lyapunov`).
 
 The proof constructs an escaping approximate kernel. Take smooth compactly supported profiles
-`φₙ` on `ℝ` with `∫ φₙ² = 1`, `∫ φₙ'² → 0` and pairwise disjoint supports, escaping so far out
-that `‖e'(s) + A(s) e(s)‖ ≤ 1 / (n + 1)` on the support of `φₙ`
-(`TauCeti.exists_seq_contDiff_hasCompactSupport_escaping_atTop`), and put `uₙ = φₙ • e`. Then
-`‖uₙ‖_{W^{1,2}}` is bounded, `‖D_A uₙ‖_{L²} → 0`, and `‖uₙ - uₘ‖²_{L²} ≥ 2 m²` for `n ≠ m`, where
-`m > 0` bounds `‖e‖` below.
-A Fredholm operator has closed range and a finite-dimensional complemented kernel, so a bounded
-sequence on which it tends to zero has a convergent subsequence
-(`ContinuousLinearMap.tendsto_subseq_of_cauchySeq_comp`), so its terms cannot stay a fixed distance
-apart (`ContinuousLinearMap.not_cauchySeq_comp_of_le_dist`). The terms of `uₙ` do.
+$`\varphi_n` on $`\mathbb{R}` with $`\int \varphi_n^2 = 1`, $`\int \varphi_n'^2 \to 0` and pairwise
+disjoint supports, escaping so far out that $`\|e'(s) + A(s) e(s)\| \le 1 / (n + 1)` on the support
+of $`\varphi_n` ({name}`TauCeti.exists_seq_contDiff_hasCompactSupport_escaping_atTop`), and put
+$`u_n = \varphi_n \cdot e`. Then $`\|u_n\|_{W^{1,2}}` is bounded, $`\|D_A u_n\|_{L^2} \to 0`, and
+$`\|u_n - u_m\|^2_{L^2} \ge 2 m^2` for $`n \ne m`, where $`m > 0` bounds $`\|e\|` below. A Fredholm
+operator has closed range and a finite-dimensional complemented kernel, so a bounded sequence on
+which it tends to zero has a convergent subsequence
+({name}`ContinuousLinearMap.tendsto_subseq_of_cauchySeq_comp`), so its terms cannot stay a fixed
+distance apart ({name}`ContinuousLinearMap.not_cauchySeq_comp_of_le_dist`). The terms of $`u_n` do.
 
 ## Main declarations
 
-* `TauCeti.WeakDerivStep.not_isFredholm_trajectoryOperator_of_tendsto_deriv_add_atTop` and
-  `TauCeti.WeakDerivStep.not_isFredholm_trajectoryOperator_of_tendsto_deriv_add_atBot`: an
-  approximate solution `e` of `e' + A e = 0` at `+∞` or at `-∞`, bounded and bounded away from
-  `0`, shows that `D_A` is not Fredholm.
-* `TauCeti.WeakDerivStep.not_isFredholm_trajectoryOperator_of_tendsto_atTop` and
-  `TauCeti.WeakDerivStep.not_isFredholm_trajectoryOperator_of_tendsto_atBot`: the constant case,
-  `A(s) v → 0` at `+∞` or at `-∞` for some `v ≠ 0`.
+* {forward}`TauCeti.WeakDerivStep.not_isFredholm_trajectoryOperator_of_tendsto_deriv_add_atTop` and
+  {forward}`TauCeti.WeakDerivStep.not_isFredholm_trajectoryOperator_of_tendsto_deriv_add_atBot`: an
+  approximate solution $`e` of $`e' + A e = 0` at $`+\infty` or at $`-\infty`, bounded and bounded
+  away from $`0`, shows that $`D_A` is not Fredholm.
+* {forward}`TauCeti.WeakDerivStep.not_isFredholm_trajectoryOperator_of_tendsto_atTop` and
+  {forward}`TauCeti.WeakDerivStep.not_isFredholm_trajectoryOperator_of_tendsto_atBot`: the constant
+  case, $`A(s) v \to 0` at $`+\infty` or at $`-\infty` for some $`v \ne 0`.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1--33, Theorem A (the operator `d/ds + A(s)` is Fredholm exactly when the limits
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1--33, Theorem A (the operator $`d/ds + A(s)` is Fredholm exactly when the limits
   are invertible).
-* M. Schwarz, *Morse Homology*, Chapter 2 (linearized trajectory operators).
+* M. Schwarz, _Morse Homology_, Chapter 2 (linearized trajectory operators).
 -/
 
 public section
@@ -89,8 +93,9 @@ variable [CompleteSpace F] {A : ℝ → F →L[ℝ] F}
 variable {u u' : WeakDerivStep volume ⊤ 2
   (ContinuousLinearMap.id ℝ (Lp F 2 (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))))}
 
-/-- Paths `φ • e` and `ψ • e` along `e` for profiles with unit `L²` norm and disjoint supports are
-at distance at least `√2 m` in `L²`, where `m` bounds `‖e‖` below. -/
+/-- Paths $`\varphi \cdot e` and $`\psi \cdot e` along {lean}`e` for profiles with unit $`L^2` norm
+and disjoint supports are at distance at least $`\sqrt{2} m` in $`L^2`, where {lean}`m` bounds
+$`\|e\|` below. -/
 private theorem two_mul_sq_le_norm_prev_sub_sq (he : Continuous e) {m : ℝ} (hm : 0 ≤ m)
     (hlow : ∀ s, m ≤ ‖e s‖) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hφc : HasCompactSupport φ)
     (hφ1 : ∫ s, φ s ^ 2 = 1) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (hψc : HasCompactSupport ψ)
@@ -125,8 +130,9 @@ private theorem two_mul_sq_le_norm_prev_sub_sq (he : Continuous e) {m : ℝ} (hm
           simp only [Pi.add_apply]
           gcongr)
 
-/-- The squared `W^{1,2}` norm of a path `φ • e` along `e`, for a profile `φ` with unit `L²` norm,
-is bounded in terms of a common bound `M` on `‖e‖` and `‖e'‖`. -/
+/-- The squared $`W^{1,2}` norm of a path $`\varphi \cdot e` along {lean}`e`, for a profile
+{lean}`φ` with unit $`L^2` norm, is bounded in terms of a common bound {lean}`M` on $`\|e\|` and
+$`\|e'\|`. -/
 private theorem norm_sq_le_of_prev_ae_eq (he : ContDiff ℝ 1 e) {M : ℝ} (hup : ∀ s, ‖e s‖ ≤ M)
     (hdup : ∀ s, ‖deriv e s‖ ≤ M) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hφc : HasCompactSupport φ)
     (hφ1 : ∫ s, φ s ^ 2 = 1)
@@ -162,8 +168,8 @@ private theorem norm_sq_le_of_prev_ae_eq (he : ContDiff ℝ 1 e) {M : ℝ} (hup 
             integral_const_mul, hφ1, mul_one]
   linarith
 
-/-- `D_A` is small on a path `φ • e` along `e`, for a profile `φ` with unit `L²` norm, where
-`‖e' + A e‖ ≤ ε` on the support of `φ`. -/
+/-- $`D_A` is small on a path $`\varphi \cdot e` along {lean}`e`, for a profile {lean}`φ` with unit
+$`L^2` norm, where $`\|e' + A e\| \le \varepsilon` on the support of {lean}`φ`. -/
 private theorem norm_trajectoryOperator_sq_le_of_prev_ae_eq (he : ContDiff ℝ 1 e) {M : ℝ}
     (hup : ∀ s, ‖e s‖ ≤ M) (hφ : ContDiff ℝ (⊤ : ℕ∞) φ) (hφc : HasCompactSupport φ)
     (hφ1 : ∫ s, φ s ^ 2 = 1) {ε : ℝ} (hA : ∀ s, φ s ≠ 0 → ‖deriv e s + A s (e s)‖ ≤ ε)
@@ -198,11 +204,12 @@ private theorem norm_trajectoryOperator_sq_le_of_prev_ae_eq (he : ContDiff ℝ 1
   have := pow_le_pow_left₀ (norm_nonneg _) (hup s) 2
   nlinarith [sq_nonneg (deriv φ s)]
 
-/-- **The escaping approximate kernel.** Let `e` be `C¹` with `m ≤ ‖e‖ ≤ M` and `‖e'‖ ≤ M`, where
-`m > 0`. Let `φₙ` be smooth compactly supported functions with `∫ φₙ² = 1`, `∫ φₙ'² → 0` and
-pairwise disjoint supports, with `‖e'(s) + A(s) e(s)‖ ≤ εₙ` on the support of `φₙ` and `εₙ → 0`.
-The paths `uₙ = φₙ • e` are bounded in `W^{1,2}`, satisfy `D_A uₙ → 0` and stay `√2 m` apart in
-`L²`, so `D_A` is not Fredholm. -/
+/-- *The escaping approximate kernel.* Let {lean}`e` be $`C^1` with $`m \le \|e\| \le M` and
+$`\|e'\| \le M`, where $`m > 0`. Let $`\varphi_n` be smooth compactly supported functions with
+$`\int \varphi_n^2 = 1`, $`\int \varphi_n'^2 \to 0` and pairwise disjoint supports, with
+$`\|e'(s) + A(s) e(s)\| \le \varepsilon_n` on the support of $`\varphi_n` and
+$`\varepsilon_n \to 0`. The paths $`u_n = \varphi_n \cdot e` are bounded in $`W^{1,2}`, satisfy
+$`D_A u_n \to 0` and stay $`\sqrt{2} m` apart in $`L^2`, so $`D_A` is not Fredholm. -/
 private theorem not_isFredholm_trajectoryOperator_of_seq (he : ContDiff ℝ 1 e)
     {m M : ℝ} (hm : 0 < m) (hlow : ∀ s, m ≤ ‖e s‖) (hup : ∀ s, ‖e s‖ ≤ M)
     (hdup : ∀ s, ‖deriv e s‖ ≤ M) {φ : ℕ → ℝ → ℝ} (hφ : ∀ n, ContDiff ℝ (⊤ : ℕ∞) (φ n))
@@ -245,11 +252,12 @@ private theorem not_isFredholm_trajectoryOperator_of_seq (he : ContDiff ℝ 1 e)
   rw [prevL_apply, prevL_apply, dist_eq_norm]
   exact (pow_le_pow_iff_left₀ hm.le (norm_nonneg _) two_ne_zero).1 (by linarith [sq_nonneg m])
 
-/-- **An approximate solution escaping to `+∞` destroys the Fredholm property.** Let `e` be a
-`C¹` path with `m ≤ ‖e s‖ ≤ M` and `‖e' s‖ ≤ M` for all `s`, where `m > 0`, which solves
-`e' + A e = 0` asymptotically at `+∞`: `e'(s) + A(s) e(s) → 0` as `s → ∞`. Then
-`u ↦ u' + A u` from `W^{1,2}(ℝ, F)` to `L²(ℝ, F)` is not Fredholm. The coefficient of the
-operator is any `L∞` class `AL` of `A`. -/
+/-- *An approximate solution escaping to $`+\infty` destroys the Fredholm property.* Let {lean}`e`
+be a $`C^1` path with $`m \le \|e s\| \le M` and $`\|e' s\| \le M` for all $`s`, where $`m > 0`,
+which solves $`e' + A e = 0` asymptotically at $`+\infty`: $`e'(s) + A(s) e(s) \to 0` as
+$`s \to \infty`. Then $`u \mapsto u' + A u` from $`W^{1,2}(\mathbb{R}, F)` to $`L^2(\mathbb{R}, F)`
+is not Fredholm. The coefficient of the operator is any $`L^\infty` class {lean}`AL` of {lean}`A`.
+-/
 theorem not_isFredholm_trajectoryOperator_of_tendsto_deriv_add_atTop (he : ContDiff ℝ 1 e)
     {m M : ℝ} (hm : 0 < m) (hlow : ∀ s, m ≤ ‖e s‖) (hup : ∀ s, ‖e s‖ ≤ M)
     (hdup : ∀ s, ‖deriv e s‖ ≤ M)
@@ -266,11 +274,12 @@ theorem not_isFredholm_trajectoryOperator_of_tendsto_deriv_add_atTop (he : ContD
   exact not_isFredholm_trajectoryOperator_of_seq he hm hlow hup hdup hφ hφc hφ1 hφ' hdisj
     tendsto_one_div_add_atTop_nhds_zero_nat (fun n s hs ↦ hS n s (hφS n s hs)) AL hAL
 
-/-- **An approximate solution escaping to `-∞` destroys the Fredholm property.** Let `e` be a
-`C¹` path with `m ≤ ‖e s‖ ≤ M` and `‖e' s‖ ≤ M` for all `s`, where `m > 0`, which solves
-`e' + A e = 0` asymptotically at `-∞`: `e'(s) + A(s) e(s) → 0` as `s → -∞`. Then
-`u ↦ u' + A u` from `W^{1,2}(ℝ, F)` to `L²(ℝ, F)` is not Fredholm. The coefficient of the
-operator is any `L∞` class `AL` of `A`. -/
+/-- *An approximate solution escaping to $`-\infty` destroys the Fredholm property.* Let {lean}`e`
+be a $`C^1` path with $`m \le \|e s\| \le M` and $`\|e' s\| \le M` for all $`s`, where $`m > 0`,
+which solves $`e' + A e = 0` asymptotically at $`-\infty`: $`e'(s) + A(s) e(s) \to 0` as
+$`s \to -\infty`. Then $`u \mapsto u' + A u` from $`W^{1,2}(\mathbb{R}, F)` to $`L^2(\mathbb{R}, F)`
+is not Fredholm. The coefficient of the operator is any $`L^\infty` class {lean}`AL` of {lean}`A`.
+-/
 theorem not_isFredholm_trajectoryOperator_of_tendsto_deriv_add_atBot (he : ContDiff ℝ 1 e)
     {m M : ℝ} (hm : 0 < m) (hlow : ∀ s, m ≤ ‖e s‖) (hup : ∀ s, ‖e s‖ ≤ M)
     (hdup : ∀ s, ‖deriv e s‖ ≤ M)
@@ -287,10 +296,11 @@ theorem not_isFredholm_trajectoryOperator_of_tendsto_deriv_add_atBot (he : ContD
   exact not_isFredholm_trajectoryOperator_of_seq he hm hlow hup hdup hφ hφc hφ1 hφ' hdisj
     tendsto_one_div_add_atTop_nhds_zero_nat (fun n s hs ↦ hS n s (hφS n s hs)) AL hAL
 
-/-- **The trajectory operator with a degenerate limit at `+∞` is not Fredholm.** If `A(s) v → 0`
-as `s → ∞` for some `v ≠ 0`, for instance because `A` tends to an operator `A⁺` with `A⁺ v = 0`,
-then `u ↦ u' + A u` from `W^{1,2}(ℝ, F)` to `L²(ℝ, F)` is not Fredholm. The coefficient of the
-operator is any `L∞` class `AL` of `A`. -/
+/-- *The trajectory operator with a degenerate limit at $`+\infty` is not Fredholm.* If
+$`A(s) v \to 0` as $`s \to \infty` for some $`v \ne 0`, for instance because {lean}`A` tends to an
+operator $`A^+` with $`A^+ v = 0`, then $`u \mapsto u' + A u` from $`W^{1,2}(\mathbb{R}, F)` to
+$`L^2(\mathbb{R}, F)` is not Fredholm. The coefficient of the operator is any $`L^\infty` class
+{lean}`AL` of {lean}`A`. -/
 theorem not_isFredholm_trajectoryOperator_of_tendsto_atTop {v : F} (hv : v ≠ 0)
     (hAv : Tendsto (fun s ↦ A s v) atTop (𝓝 0))
     (AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))
@@ -300,10 +310,11 @@ theorem not_isFredholm_trajectoryOperator_of_tendsto_atTop {v : F} (hv : v ≠ 0
     (norm_pos_iff.2 hv) (fun _ ↦ le_rfl) (fun _ ↦ le_rfl) (fun _ ↦ by simp)
     (by simpa using hAv) AL hAL
 
-/-- **The trajectory operator with a degenerate limit at `-∞` is not Fredholm.** If `A(s) v → 0`
-as `s → -∞` for some `v ≠ 0`, for instance because `A` tends to an operator `A⁻` with `A⁻ v = 0`,
-then `u ↦ u' + A u` from `W^{1,2}(ℝ, F)` to `L²(ℝ, F)` is not Fredholm. The coefficient of the
-operator is any `L∞` class `AL` of `A`. -/
+/-- *The trajectory operator with a degenerate limit at $`-\infty` is not Fredholm.* If
+$`A(s) v \to 0` as $`s \to -\infty` for some $`v \ne 0`, for instance because {lean}`A` tends to an
+operator $`A^-` with $`A^- v = 0`, then $`u \mapsto u' + A u` from $`W^{1,2}(\mathbb{R}, F)` to
+$`L^2(\mathbb{R}, F)` is not Fredholm. The coefficient of the operator is any $`L^\infty` class
+{lean}`AL` of {lean}`A`. -/
 theorem not_isFredholm_trajectoryOperator_of_tendsto_atBot {v : F} (hv : v ≠ 0)
     (hAv : Tendsto (fun s ↦ A s v) atBot (𝓝 0))
     (AL : Lp (F →L[ℝ] F) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ)))

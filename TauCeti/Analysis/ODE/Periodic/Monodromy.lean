@@ -15,89 +15,102 @@ import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.Analysis.ODE.Regularity
 import TauCeti.Data.SignType.Basic
 import TauCeti.Topology.Instances.Real.TwistedExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear equations on sections of a flat bundle over the circle
 
-Let `Q : X →L[ℝ] X` be a bounded operator on a Banach space `X` and `d` a period. The sections of
-the flat bundle over the circle `ℝ / dℤ` with fibre `X` and monodromy `Q`, read on the universal
-cover, are the maps `w : ℝ → X` with `w (t + d) = Q (w t)`. Let `M : ℝ → (X →L[ℝ] X)` be a
-continuous path of bounded operators compatible with the monodromy,
-`M (t + d) ∘ Q = Q ∘ M t`, so that `M` is an endomorphism of the flat bundle, and let
-`Ψ = TauCeti.dysonSeriesLeft M` be the propagator of `w' = M w`. On sections the first-order
-operator
+Let $`Q`, a continuous $`\mathbb{R}`-linear map from $`X` to $`X`, be a bounded operator on a Banach
+space $`X` and $`d` a period. The sections of the flat bundle over the circle
+$`\mathbb{R} / d\mathbb{Z}` with fibre $`X` and monodromy $`Q`, read on the universal cover, are the
+maps $`w : \mathbb{R} \to X` with $`w(t + d) = Q(w(t))`. Let $`M`, a map from $`\mathbb{R}` to the
+continuous $`\mathbb{R}`-linear maps from $`X` to $`X`, be a continuous path of bounded operators
+compatible with the monodromy, $`M (t + d) \circ Q = Q \circ M t`, so that $`M` is an endomorphism
+of the flat bundle, and let $`\Psi = ` {name}`TauCeti.dysonSeriesLeft` $`M` be the propagator of
+$`w' = M w`. On sections the first-order operator
 
-`L w = w' - M w`
+$`L w = w' - M w`
 
-(`TauCeti.monodromyLinearOperator`) maps the `C¹` sections (`TauCeti.monodromyContDiff`) to the
-continuous sections (`TauCeti.monodromyContinuous`). This file computes its kernel and cokernel in
-terms of the finite complex `Q - Ψ(d) : X → X`.
+({forward}`TauCeti.monodromyLinearOperator`) maps the $`C^1` sections
+({forward}`TauCeti.monodromyContDiff`) to the continuous sections
+({forward}`TauCeti.monodromyContinuous`). This file computes its kernel and cokernel in terms of the
+finite complex $`Q - \Psi(d) : X \to X`.
 
-By variation of constants, a solution of `w' = M w + f` satisfies `w d = Ψ(d) (w 0) + E f`, where
+By variation of constants, a solution of $`w' = M w + f` satisfies $`w d = \Psi(d) (w 0) + E f`,
+where
 
-`E f = Ψ(d) (∫₀ᵈ Ψ(s)⁻¹ (f s) ds)`
+$`E f = \Psi(d) \left(\int_0^d \Psi(s)^{-1} (f(s))\, ds\right)`
 
-(`TauCeti.monodromyEndpoint`) is the value at time `d` of the solution with zero initial value.
-Such a solution is a section exactly when `w d = Q (w 0)`
-(`TauCeti.forall_add_eq_apply_iff_apply_eq_apply`): the difference `w (t + d) - Q (w t)` solves
-`v' = M (t + d) v` by the compatibility of `M` with `Q`, and vanishes at `0`. So a solution is a
-section exactly when `(Q - Ψ(d)) (w 0) = E f`. Hence:
+({forward}`TauCeti.monodromyEndpoint`) is the value at time $`d` of the solution with zero initial
+value. Such a solution is a section exactly when $`w(d) = Q(w(0))`
+({forward}`TauCeti.forall_add_eq_apply_iff_apply_eq_apply`): the difference $`w(t + d) - Q(w(t))`
+solves $`v' = M(t + d) v` by the compatibility of $`M` with $`Q`, and vanishes at $`0`. So a
+solution is a section exactly when $`(Q - \Psi(d)) (w 0) = E f`. Hence:
 
-* evaluation at `0` is a linear equivalence from the kernel of `L` onto the kernel of `Q - Ψ(d)`
-  (`TauCeti.kerMonodromyLinearOperatorEquiv`), with inverse `x ↦ (t ↦ Ψ t x)`;
-* `f` lies in the range of `L` exactly when `E f` lies in the range of `Q - Ψ(d)`
-  (`TauCeti.mem_range_monodromyLinearOperator_iff`);
-* for `d > 0` and `Q` bijective the endpoint map `E` is surjective
-  (`TauCeti.monodromyEndpoint_surjective`), since a forcing on `[0, d]` vanishing at both ends
-  extends to a section (`TauCeti.exists_continuous_add_eq_apply_eqOn`), so it induces a linear
-  equivalence from the cokernel of `L` onto the cokernel of `Q - Ψ(d)`
-  (`TauCeti.quotientRangeMonodromyLinearOperatorEquiv`).
+* evaluation at $`0` is a linear equivalence from the kernel of $`L` onto the kernel of
+  $`Q - \Psi(d)` ({forward}`TauCeti.kerMonodromyLinearOperatorEquiv`), with inverse
+  $`x \mapsto (t \mapsto \Psi t x)`;
+* $`f` lies in the range of $`L` exactly when $`E f` lies in the range of $`Q - \Psi(d)`
+  ({forward}`TauCeti.mem_range_monodromyLinearOperator_iff`);
+* for $`d > 0` and $`Q` bijective the endpoint map $`E` is surjective
+  ({forward}`TauCeti.monodromyEndpoint_surjective`), since a forcing on $`[0, d]` vanishing at both
+  ends extends to a section ({name}`TauCeti.exists_continuous_add_eq_apply_eqOn`), so it induces a
+  linear equivalence from the cokernel of $`L` onto the cokernel of $`Q - \Psi(d)`
+  ({forward}`TauCeti.quotientRangeMonodromyLinearOperatorEquiv`).
 
-In finite dimension the kernel and cokernel of `L` therefore have the same dimension
-(`TauCeti.finrank_ker_monodromyLinearOperator_eq_finrank_quotient_range`), and `L` is bijective
-exactly when `det (Q - Ψ(d)) ≠ 0` (`TauCeti.bijective_monodromyLinearOperator_iff_det_ne_zero`).
-The two identifications identify the determinant line `det L = det (ker L) ⊗ (det (coker L))^*`
-with that of `Q - Ψ(d)` (`TauCeti.detLineMonodromyLinearOperatorEquiv`), with no assumption on the
-kernel: when `Q - Ψ(d)` is not invertible, the whole determinant line of its kernel and cokernel is
-kept, with no choice of complement. When `L` is bijective, the canonical trivialization of
-the determinant line of the endomorphism `Q - Ψ(d)` and the trivialization of `det L` given by
-bijectivity differ by `det (Q - Ψ(d))`
-(`TauCeti.detLineEndEquiv_detLineMonodromyLinearOperatorEquiv`), so the two orientations differ by
-its sign (`TauCeti.sign_detLineEndEquiv_detLineMonodromyLinearOperatorEquiv`).
+In finite dimension the kernel and cokernel of $`L` therefore have the same dimension
+({forward}`TauCeti.finrank_ker_monodromyLinearOperator_eq_finrank_quotient_range`), and $`L` is
+bijective exactly when $`\det (Q - \Psi(d)) \ne 0`
+({forward}`TauCeti.bijective_monodromyLinearOperator_iff_det_ne_zero`). The two identifications
+identify the determinant line $`\det L = \det(\ker L) \otimes (\det(\operatorname{coker} L))^*` with
+that of $`Q - \Psi(d)` ({forward}`TauCeti.detLineMonodromyLinearOperatorEquiv`), with no assumption
+on the kernel: when $`Q - \Psi(d)` is not invertible, the whole determinant line of its kernel and
+cokernel is kept, with no choice of complement. When $`L` is bijective, the canonical trivialization
+of the determinant line of the endomorphism $`Q - \Psi(d)` and the trivialization of $`\det L` given
+by bijectivity differ by $`\det (Q - \Psi(d))`
+({forward}`TauCeti.detLineEndEquiv_detLineMonodromyLinearOperatorEquiv`), so the two orientations
+differ by its sign ({forward}`TauCeti.sign_detLineEndEquiv_detLineMonodromyLinearOperatorEquiv`).
 
-**The trivial connection (`M = 0`).** For `M = 0` the propagator is the identity, so `L = d/dt` on
+*The trivial connection ($`M = 0`).* For $`M = 0` the propagator is the identity, so $`L = d/dt` on
 sections of the flat bundle, and its kernel, the flat sections, is the space of fixed vectors of
-`Q`. For `d > 0` and `Q` bijective its cokernel is the cokernel of `Q - 1`, through the integral
-`f ↦ ∫₀ᵈ f` (`TauCeti.monodromyEndpoint_const_zero_apply`). For the
-monodromy `Q = φ^*` of the mapping torus of a surface diffeomorphism `φ` acting on `H¹(F; ℝ)`,
-this is the Wang complex `1 - φ^*` up to sign.
+$`Q`. For $`d > 0` and $`Q` bijective its cokernel is the cokernel of $`Q - 1`, through the integral
+$`f \mapsto \int_0^d f` ({forward}`TauCeti.monodromyEndpoint_const_zero_apply`). For the monodromy
+$`Q = \varphi^*` of the mapping torus of a surface diffeomorphism $`\varphi` acting on
+$`H^1(F; \mathbb{R})`, this is the Wang complex $`1 - \varphi^*` up to sign.
 
-**Scalar twists.** For `Q = ε • 1` and a `d`-periodic `M`, these are the maps twisted by `ε` of
-`TauCeti.Analysis.ODE.Periodic`, and the complex is `ε - Ψ(d)`.
+*Scalar twists.* For $`Q = \varepsilon \cdot 1` and a $`d`-periodic $`M`, these are the maps twisted
+by $`\varepsilon` of {module -checked}`TauCeti.Analysis.ODE.Periodic`, and the complex is
+$`\varepsilon - \Psi(d)`.
 
 ## Main definitions
 
-* `TauCeti.monodromyContinuous X d Q`, `TauCeti.monodromyContDiff X d Q`: the continuous and the
-  `C¹` maps `w : ℝ → X` with `w (t + d) = Q (w t)`.
-* `TauCeti.monodromyLinearOperator hM hMQ`: the operator `w ↦ w' - M w` between them.
-* `TauCeti.monodromyEndpoint hM d Q`: the endpoint map `f ↦ Ψ(d) (∫₀ᵈ Ψ(s)⁻¹ (f s) ds)`.
-* `TauCeti.kerMonodromyLinearOperatorEquiv`: `ker L ≃ ker (Q - Ψ(d))`.
-* `TauCeti.quotientRangeMonodromyLinearOperatorEquiv`: `coker L ≃ coker (Q - Ψ(d))`.
-* `TauCeti.detLineMonodromyLinearOperatorEquiv`: `det L ≃ det (Q - Ψ(d))`.
+* {forward}`TauCeti.monodromyContinuous` applied to $`X`, $`d` and $`Q`,
+  {forward}`TauCeti.monodromyContDiff` applied to $`X`, $`d` and $`Q`: the continuous and the $`C^1`
+  maps $`w : \mathbb{R} \to X` with $`w(t + d) = Q(w(t))`.
+* {forward}`TauCeti.monodromyLinearOperator`, given that $`M` is continuous and
+  $`M(t + d) \circ Q = Q \circ M(t)`: the operator $`w \mapsto w' - M w` between them.
+* {forward}`TauCeti.monodromyEndpoint` applied to the continuity of $`M`, $`d` and $`Q`: the
+  endpoint map $`f \mapsto \Psi(d) \left(\int_0^d \Psi(s)^{-1} (f(s))\, ds\right)`.
+* {forward}`TauCeti.kerMonodromyLinearOperatorEquiv`: $`\ker L \simeq \ker (Q - \Psi(d))`.
+* {forward}`TauCeti.quotientRangeMonodromyLinearOperatorEquiv`:
+  $`\operatorname{coker}(L) \simeq \operatorname{coker}(Q - \Psi(d))`.
+* {forward}`TauCeti.detLineMonodromyLinearOperatorEquiv`: $`\det L \simeq \det (Q - \Psi(d))`.
 
 ## Main results
 
-* `TauCeti.exists_monodromy_solution_iff`: the equation `w' = M w + f` has a solution which is a
-  section exactly when `E f` lies in the range of `Q - Ψ(d)`.
-* `TauCeti.range_monodromyLinearOperator_eq_top_iff_det_ne_zero`,
-  `TauCeti.ker_monodromyLinearOperator_eq_bot_iff_det_ne_zero`,
-  `TauCeti.bijective_monodromyLinearOperator_iff_det_ne_zero`: the Fredholm alternative.
-* `TauCeti.sign_detLineEndEquiv_detLineMonodromyLinearOperatorEquiv`: for bijective `L`, the two
-  orientations of `det L` differ by the sign of `det (Q - Ψ(d))`.
+* {forward}`TauCeti.exists_monodromy_solution_iff`: the equation $`w' = M w + f` has a solution
+  which is a section exactly when $`E f` lies in the range of $`Q - \Psi(d)`.
+* {forward}`TauCeti.range_monodromyLinearOperator_eq_top_iff_det_ne_zero`,
+  {forward}`TauCeti.ker_monodromyLinearOperator_eq_bot_iff_det_ne_zero`,
+  {forward}`TauCeti.bijective_monodromyLinearOperator_iff_det_ne_zero`: the Fredholm alternative.
+* {forward}`TauCeti.sign_detLineEndEquiv_detLineMonodromyLinearOperatorEquiv`: for bijective $`L`,
+  the two orientations of $`\det L` differ by the sign of $`\det (Q - \Psi(d))`.
 
 ## References
 
-* E. A. Coddington and N. Levinson, *Theory of Ordinary Differential Equations*, McGraw–Hill
+* E. A. Coddington and N. Levinson, _Theory of Ordinary Differential Equations_, McGraw–Hill
   (1955), Chapter 3, for linear systems with periodic coefficients and their monodromy.
 -/
 
@@ -114,8 +127,9 @@ variable {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
 section Spaces
 
 variable (X) in
-/-- The continuous maps `f : ℝ → X` with `f (t + d) = Q (f t)`: the continuous sections of the
-flat bundle over `ℝ / dℤ` with fibre `X` and monodromy `Q`, read on the universal cover. -/
+/-- The continuous maps $`f : \mathbb{R} \to X` with $`f(t + d) = Q(f(t))`: the continuous sections
+of the flat bundle over $`\mathbb{R} / d\mathbb{Z}` with fibre {lean}`X` and monodromy {lean}`Q`,
+read on the universal cover. -/
 def monodromyContinuous (d : ℝ) (Q : X →L[ℝ] X) : Submodule ℝ (ℝ → X) where
   carrier := {f | Continuous f ∧ ∀ t, f (t + d) = Q (f t)}
   add_mem' {f g} hf hg := ⟨hf.1.add hg.1, fun t => by
@@ -125,8 +139,10 @@ def monodromyContinuous (d : ℝ) (Q : X →L[ℝ] X) : Submodule ℝ (ℝ → X
     rw [Pi.smul_apply, Pi.smul_apply, hf.2 t, map_smul]⟩
 
 variable (X) in
-/-- The `C¹` maps `w : ℝ → X` with `w (t + d) = Q (w t)`: the `C¹` sections of the flat bundle
-over `ℝ / dℤ` with fibre `X` and monodromy `Q`, read on the universal cover. -/
+/-- The $`C^1` maps $`w : \mathbb{R} \to X` with $`w(t + d) = Q(w(t))`: the $`C^1` sections of the
+flat bundle over $`\mathbb{R} / d\mathbb{Z}` with fibre {lean}`X` and monodromy {lean}`Q`, read on
+the universal cover.
+-/
 def monodromyContDiff (d : ℝ) (Q : X →L[ℝ] X) : Submodule ℝ (ℝ → X) where
   carrier := {w | ContDiff ℝ 1 w ∧ ∀ t, w (t + d) = Q (w t)}
   add_mem' {w v} hw hv := ⟨hw.1.add hv.1, fun t => by
@@ -147,12 +163,12 @@ theorem mem_monodromyContDiff {w : ℝ → X} :
     w ∈ monodromyContDiff X d Q ↔ ContDiff ℝ 1 w ∧ ∀ t, w (t + d) = Q (w t) :=
   Iff.rfl
 
-/-- The `C¹` sections are continuous sections. -/
+/-- The $`C^1` sections are continuous sections. -/
 theorem monodromyContDiff_le_monodromyContinuous :
     monodromyContDiff X d Q ≤ monodromyContinuous X d Q :=
   fun _ hw => ⟨hw.1.continuous, hw.2⟩
 
-/-- The derivative of a `C¹` section is a continuous section. -/
+/-- The derivative of a $`C^1` section is a continuous section. -/
 theorem deriv_mem_monodromyContinuous (w : monodromyContDiff X d Q) :
     deriv (w : ℝ → X) ∈ monodromyContinuous X d Q := by
   have hw : Differentiable ℝ (w : ℝ → X) := w.property.1.differentiable one_ne_zero
@@ -171,9 +187,9 @@ variable {M : ℝ → X →L[ℝ] X} {d : ℝ} {Q : X →L[ℝ] X}
 
 section Operator
 
-/-- The operator `L w = w' - M w` from the `C¹` sections to the continuous sections of the flat
-bundle with monodromy `Q`, for a continuous path `M` compatible with the monodromy,
-`M (t + d) ∘ Q = Q ∘ M t`. -/
+/-- The operator $`L w = w' - M w` from the $`C^1` sections to the continuous sections of the flat
+bundle with monodromy {lean}`Q`, for a continuous path {lean}`M` compatible with the monodromy,
+$`M (t + d) \circ Q = Q \circ M t`. -/
 def monodromyLinearOperator (hM : Continuous M) (hMQ : ∀ t x, M (t + d) (Q x) = Q (M t x)) :
     monodromyContDiff X d Q →ₗ[ℝ] monodromyContinuous X d Q where
   toFun w := ⟨fun t => deriv (w : ℝ → X) t - M t ((w : ℝ → X) t),
@@ -195,7 +211,7 @@ theorem monodromyLinearOperator_apply (hM : Continuous M)
       deriv (w : ℝ → X) t - M t ((w : ℝ → X) t) :=
   (rfl)
 
-/-- A `C¹` section `w` solves `w' = M w + f` exactly when `L w = f`. -/
+/-- A $`C^1` section {lean}`w` solves $`w' = M w + f` exactly when $`L w = f`. -/
 theorem monodromyLinearOperator_eq_iff (hM : Continuous M)
     (hMQ : ∀ t x, M (t + d) (Q x) = Q (M t x)) (w : monodromyContDiff X d Q)
     (f : monodromyContinuous X d Q) :
@@ -209,7 +225,7 @@ theorem monodromyLinearOperator_eq_iff (hM : Continuous M)
     ext t
     rw [monodromyLinearOperator_apply, (h t).deriv, add_sub_cancel_left]
 
-/-- A `C¹` section lies in the kernel of `L` exactly when it solves `w' = M w`. -/
+/-- A $`C^1` section lies in the kernel of $`L` exactly when it solves $`w' = M w`. -/
 theorem mem_ker_monodromyLinearOperator_iff (hM : Continuous M)
     (hMQ : ∀ t x, M (t + d) (Q x) = Q (M t x)) (w : monodromyContDiff X d Q) :
     w ∈ LinearMap.ker (monodromyLinearOperator hM hMQ) ↔
@@ -221,8 +237,8 @@ end Operator
 
 section Criterion
 
-/-- A solution of `w' = M w + f`, with `M` compatible with the monodromy `Q` and `f` a section,
-is a section exactly when `w d = Q (w 0)`. -/
+/-- A solution of $`w' = M w + f`, with {lean}`M` compatible with the monodromy {lean}`Q` and
+{lean}`f` a section, is a section exactly when {lean}`w d = Q (w 0)`. -/
 theorem forall_add_eq_apply_iff_apply_eq_apply (hM : Continuous M)
     (hMQ : ∀ t x, M (t + d) (Q x) = Q (M t x)) {f : ℝ → X} (hf : ∀ t, f (t + d) = Q (f t))
     {w : ℝ → X} (hw : ∀ t, HasDerivAt w (M t (w t) + f t) t) :
@@ -244,8 +260,9 @@ variable [CompleteSpace X]
 
 section Solutions
 
-/-- A solution of `w' = M w + f`, with `M` compatible with the monodromy `Q` and `f` a continuous
-section, is a section exactly when `(Q - Ψ(d)) (w 0) = Ψ(d) (∫₀ᵈ Ψ(s)⁻¹ (f s) ds)`. -/
+/-- A solution of $`w' = M w + f`, with {lean}`M` compatible with the monodromy {lean}`Q` and
+{lean}`f` a continuous section, is a section exactly when
+$`(Q - \Psi(d)) (w(0)) = \Psi(d) \left(\int_0^d \Psi(s)^{-1} (f(s))\, ds\right)`. -/
 theorem forall_add_eq_apply_iff_sub_apply_eq (hM : Continuous M)
     (hMQ : ∀ t x, M (t + d) (Q x) = Q (M t x)) {f : ℝ → X} (hfc : Continuous f)
     (hf : ∀ t, f (t + d) = Q (f t)) {w : ℝ → X} (hw : ∀ t, HasDerivAt w (M t (w t) + f t) t) :
@@ -256,9 +273,9 @@ theorem forall_add_eq_apply_iff_sub_apply_eq (hM : Continuous M)
     apply_eq_dysonSeriesLeft_apply_add hM hfc hw d, sub_apply,
     sub_eq_iff_eq_add', eq_comm]
 
-/-- **Solvability on sections.** For `M` compatible with the monodromy `Q` and `f` a continuous
-section, the equation `w' = M w + f` has a solution which is a section exactly when
-`Ψ(d) (∫₀ᵈ Ψ(s)⁻¹ (f s) ds)` lies in the range of `Q - Ψ(d)`. -/
+/-- *Solvability on sections.* For {lean}`M` compatible with the monodromy {lean}`Q` and {lean}`f` a
+continuous section, the equation $`w' = M w + f` has a solution which is a section exactly when
+$`\Psi(d) \left(\int_0^d \Psi(s)^{-1} (f(s))\, ds\right)` lies in the range of $`Q - \Psi(d)`. -/
 theorem exists_monodromy_solution_iff (hM : Continuous M)
     (hMQ : ∀ t x, M (t + d) (Q x) = Q (M t x)) {f : ℝ → X} (hfc : Continuous f)
     (hf : ∀ t, f (t + d) = Q (f t)) :
@@ -277,9 +294,10 @@ end Solutions
 
 section Endpoint
 
-/-- The endpoint map `E f = Ψ(d) (∫₀ᵈ Ψ(s)⁻¹ (f s) ds)` on continuous sections, where
-`Ψ = dysonSeriesLeft M` and `Ψ(s)⁻¹ = dysonSeries (-M) s`: the value at time `d` of the solution
-of `w' = M w + f` with `w 0 = 0` (`TauCeti.apply_eq_dysonSeriesLeft_apply_add`). -/
+/-- The endpoint map $`E f = \Psi(d) \left(\int_0^d \Psi(s)^{-1} (f(s))\, ds\right)` on continuous
+sections, where $`\Psi = \operatorname{dysonSeriesLeft}(M)` and
+$`\Psi(s)^{-1} = \operatorname{dysonSeries}(-M, s)`: the value at time {lean}`d` of the solution of
+$`w' = M w + f` with $`w(0) = 0` ({name}`TauCeti.apply_eq_dysonSeriesLeft_apply_add`). -/
 def monodromyEndpoint (hM : Continuous M) (d : ℝ) (Q : X →L[ℝ] X) :
     monodromyContinuous X d Q →ₗ[ℝ] X where
   toFun f := dysonSeriesLeft M d (∫ s in 0..d, dysonSeries (-M) s ((f : ℝ → X) s))
@@ -298,8 +316,8 @@ theorem monodromyEndpoint_apply (hM : Continuous M) (f : monodromyContinuous X d
       dysonSeriesLeft M d (∫ s in 0..d, dysonSeries (-M) s ((f : ℝ → X) s)) :=
   (rfl)
 
-/-- The range of `L = d/dt - M` on sections: `f = L w` for a `C¹` section `w` exactly when the
-endpoint value `E f` lies in the range of `Q - Ψ(d)`. -/
+/-- The range of $`L = d/dt - M` on sections: $`f = L w` for a $`C^1` section $`w` exactly when the
+endpoint value $`E f` lies in the range of $`Q - \Psi(d)`. -/
 theorem mem_range_monodromyLinearOperator_iff (hM : Continuous M)
     (hMQ : ∀ t x, M (t + d) (Q x) = Q (M t x)) (f : monodromyContinuous X d Q) :
     f ∈ LinearMap.range (monodromyLinearOperator hM hMQ) ↔
@@ -315,8 +333,8 @@ theorem mem_range_monodromyLinearOperator_iff (hM : Continuous M)
           hw
     exact ⟨⟨w, hc, hsec⟩, (monodromyLinearOperator_eq_iff hM hMQ ⟨w, hc, hsec⟩ f).2 hw⟩
 
-/-- For `d > 0` and a bijective monodromy `Q`, every vector `y` is `∫₀ᵈ Ψ(s)⁻¹ (f s) ds` for some
-continuous section `f`. -/
+/-- For $`d > 0` and a bijective monodromy {lean}`Q`, every vector {lean}`y` is
+$`\int_0^d \Psi(s)^{-1} (f(s))\, ds` for some continuous section $`f`. -/
 theorem exists_mem_monodromyContinuous_integral_eq (hM : Continuous M) (hd : 0 < d)
     (hQ : Function.Bijective Q) (y : X) :
     ∃ f ∈ monodromyContinuous X d Q, ∫ s in 0..d, dysonSeries (-M) s (f s) = y := by
@@ -344,7 +362,7 @@ theorem exists_mem_monodromyContinuous_integral_eq (hM : Continuous M) (hd : 0 <
   rw [hint, intervalIntegral.integral_smul_const, intervalIntegral.integral_const_mul,
     inv_mul_cancel₀ hc.ne', one_smul]
 
-/-- For `d > 0` and a bijective monodromy `Q`, the endpoint map is surjective. -/
+/-- For $`d > 0` and a bijective monodromy {lean}`Q`, the endpoint map is surjective. -/
 theorem monodromyEndpoint_surjective (hM : Continuous M) (hd : 0 < d)
     (hQ : Function.Bijective Q) :
     Function.Surjective (monodromyEndpoint hM d Q) := by
@@ -355,8 +373,8 @@ theorem monodromyEndpoint_surjective (hM : Continuous M) (hd : 0 < d)
   rw [monodromyEndpoint_apply, hfy, ← mul_apply_eq_comp, dysonSeriesLeft_mul_dysonSeries_neg hM,
     one_apply_eq_self]
 
-/-- **The endpoint map for `M = 0`.** For `M = 0` the endpoint map on sections of the flat bundle
-is the integral over one period, `E f = ∫₀ᵈ f`. -/
+/-- *The endpoint map for $`M = 0`.* For $`M = 0` the endpoint map on sections of the flat bundle
+is the integral over one period, $`E f = \int_0^d f`. -/
 theorem monodromyEndpoint_const_zero_apply (f : monodromyContinuous X d Q) :
     monodromyEndpoint (continuous_const (y := (0 : X →L[ℝ] X))) d Q f =
       ∫ s in 0..d, (f : ℝ → X) s := by
@@ -370,7 +388,7 @@ end Endpoint
 
 section KernelCokernel
 
-/-- `t ↦ Ψ t x` is a section when `Ψ(d) x = Q x`. -/
+/-- $`t \mapsto \Psi t x` is a section when $`\Psi(d) x = Q x`. -/
 private theorem dysonSeriesLeft_apply_mem_monodromyContDiff (hM : Continuous M)
     (hMQ : ∀ t x, M (t + d) (Q x) = Q (M t x)) {x : X}
     (hx : x ∈ LinearMap.ker ((Q : X →ₗ[ℝ] X) - (↑(dysonSeriesLeft M d) : X →ₗ[ℝ] X))) :
@@ -385,9 +403,9 @@ private theorem dysonSeriesLeft_apply_mem_monodromyContDiff (hM : Continuous M)
   exact (forall_add_eq_apply_iff_apply_eq_apply hM hMQ (f := 0) (fun t => by simp)
     (fun t => by simpa using hΨ t)).2 (by simpa [dysonSeriesLeft_zero] using hPx)
 
-/-- **The kernel of `L` is the kernel of `Q - Ψ(d)`.** Evaluation at `0` is a linear equivalence
-from the solutions of `w' = M w` which are sections onto the vectors `x` with `Ψ(d) x = Q x`; the
-inverse sends `x` to `t ↦ Ψ t x`. -/
+/-- *The kernel of $`L` is the kernel of $`Q - \Psi(d)`.* Evaluation at $`0` is a linear equivalence
+from the solutions of $`w' = M w` which are sections onto the vectors $`x` with $`\Psi(d) x = Q x`;
+the inverse sends $`x` to $`t \mapsto \Psi t x`. -/
 def kerMonodromyLinearOperatorEquiv (hM : Continuous M)
     (hMQ : ∀ t x, M (t + d) (Q x) = Q (M t x)) :
     LinearMap.ker (monodromyLinearOperator hM hMQ) ≃ₗ[ℝ]
@@ -423,8 +441,8 @@ theorem kerMonodromyLinearOperatorEquiv_symm_apply (hM : Continuous M)
     (((kerMonodromyLinearOperatorEquiv hM hMQ).symm x).val : ℝ → X) t = dysonSeriesLeft M t x :=
   (rfl)
 
-/-- The range of `L` is the kernel of the endpoint map followed by the projection onto the
-cokernel of `Q - Ψ(d)`. -/
+/-- The range of $`L` is the kernel of the endpoint map followed by the projection onto the
+cokernel of $`Q - \Psi(d)`. -/
 private theorem range_monodromyLinearOperator_eq_ker (hM : Continuous M)
     (hMQ : ∀ t x, M (t + d) (Q x) = Q (M t x)) :
     LinearMap.range (monodromyLinearOperator hM hMQ) =
@@ -435,9 +453,9 @@ private theorem range_monodromyLinearOperator_eq_ker (hM : Continuous M)
   rw [mem_range_monodromyLinearOperator_iff, LinearMap.mem_ker, LinearMap.comp_apply,
     Submodule.mkQ_apply, Submodule.Quotient.mk_eq_zero]
 
-/-- **The cokernel of `L` is the cokernel of `Q - Ψ(d)`.** For `d > 0` and a bijective monodromy
-`Q`, the endpoint map induces a linear equivalence from the cokernel of `L = d/dt - M` on sections
-onto the cokernel of `Q - Ψ(d)`. -/
+/-- *The cokernel of $`L` is the cokernel of $`Q - \Psi(d)`.* For $`d > 0` and a bijective monodromy
+{lean}`Q`, the endpoint map induces a linear equivalence from the cokernel of $`L = d/dt - M` on
+sections onto the cokernel of $`Q - \Psi(d)`. -/
 def quotientRangeMonodromyLinearOperatorEquiv (hM : Continuous M)
     (hMQ : ∀ t x, M (t + d) (Q x) = Q (M t x)) (hd : 0 < d) (hQ : Function.Bijective Q) :
     (monodromyContinuous X d Q ⧸ LinearMap.range (monodromyLinearOperator hM hMQ)) ≃ₗ[ℝ]
@@ -456,7 +474,7 @@ theorem quotientRangeMonodromyLinearOperatorEquiv_mk (hM : Continuous M)
       Submodule.Quotient.mk (monodromyEndpoint hM d Q f) :=
   (rfl)
 
-/-- `L` is injective exactly when `Q - Ψ(d)` is. -/
+/-- $`L` is injective exactly when $`Q - \Psi(d)` is. -/
 theorem ker_monodromyLinearOperator_eq_bot_iff (hM : Continuous M)
     (hMQ : ∀ t x, M (t + d) (Q x) = Q (M t x)) :
     LinearMap.ker (monodromyLinearOperator hM hMQ) = ⊥ ↔
@@ -464,7 +482,8 @@ theorem ker_monodromyLinearOperator_eq_bot_iff (hM : Continuous M)
   rw [← Submodule.subsingleton_iff_eq_bot, ← Submodule.subsingleton_iff_eq_bot,
     (kerMonodromyLinearOperatorEquiv hM hMQ).subsingleton_congr]
 
-/-- For `d > 0` and a bijective monodromy `Q`, `L` is surjective exactly when `Q - Ψ(d)` is. -/
+/-- For $`d > 0` and a bijective monodromy {lean}`Q`, $`L` is surjective exactly when $`Q - \Psi(d)`
+is. -/
 theorem range_monodromyLinearOperator_eq_top_iff (hM : Continuous M)
     (hMQ : ∀ t x, M (t + d) (Q x) = Q (M t x)) (hd : 0 < d) (hQ : Function.Bijective Q) :
     LinearMap.range (monodromyLinearOperator hM hMQ) = ⊤ ↔
@@ -472,7 +491,8 @@ theorem range_monodromyLinearOperator_eq_top_iff (hM : Continuous M)
   rw [← Submodule.Quotient.subsingleton_iff, ← Submodule.Quotient.subsingleton_iff,
     (quotientRangeMonodromyLinearOperatorEquiv hM hMQ hd hQ).subsingleton_congr]
 
-/-- For `d > 0` and a bijective monodromy `Q`, `L` is bijective exactly when `Q - Ψ(d)` is. -/
+/-- For $`d > 0` and a bijective monodromy {lean}`Q`, $`L` is bijective exactly when $`Q - \Psi(d)`
+is. -/
 theorem bijective_monodromyLinearOperator_iff (hM : Continuous M)
     (hMQ : ∀ t x, M (t + d) (Q x) = Q (M t x)) (hd : 0 < d) (hQ : Function.Bijective Q) :
     Function.Bijective (monodromyLinearOperator hM hMQ) ↔
@@ -489,22 +509,22 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℝ X]
 
-/-- In finite dimension, the kernel of `L = d/dt - M` on sections is finite-dimensional. -/
+/-- In finite dimension, the kernel of $`L = d/dt - M` on sections is finite-dimensional. -/
 instance finiteDimensional_ker_monodromyLinearOperator (hM : Continuous M)
     (hMQ : ∀ t x, M (t + d) (Q x) = Q (M t x)) :
     FiniteDimensional ℝ (LinearMap.ker (monodromyLinearOperator hM hMQ)) :=
   (kerMonodromyLinearOperatorEquiv hM hMQ).symm.finiteDimensional
 
-/-- In finite dimension, for `d > 0` and a bijective monodromy `Q`, the cokernel of `L = d/dt - M`
-on sections is finite-dimensional. -/
+/-- In finite dimension, for $`d > 0` and a bijective monodromy {lean}`Q`, the cokernel of
+$`L = d/dt - M` on sections is finite-dimensional. -/
 theorem finiteDimensional_quotient_range_monodromyLinearOperator (hM : Continuous M)
     (hMQ : ∀ t x, M (t + d) (Q x) = Q (M t x)) (hd : 0 < d) (hQ : Function.Bijective Q) :
     FiniteDimensional ℝ
       (monodromyContinuous X d Q ⧸ LinearMap.range (monodromyLinearOperator hM hMQ)) :=
   (quotientRangeMonodromyLinearOperatorEquiv hM hMQ hd hQ).symm.finiteDimensional
 
-/-- **Index zero.** In finite dimension, for `d > 0` and a bijective monodromy `Q`, the kernel
-and the cokernel of `L = d/dt - M` on sections have the same dimension. -/
+/-- *Index zero.* In finite dimension, for $`d > 0` and a bijective monodromy {lean}`Q`, the kernel
+and the cokernel of $`L = d/dt - M` on sections have the same dimension. -/
 theorem finrank_ker_monodromyLinearOperator_eq_finrank_quotient_range (hM : Continuous M)
     (hMQ : ∀ t x, M (t + d) (Q x) = Q (M t x)) (hd : 0 < d) (hQ : Function.Bijective Q) :
     Module.finrank ℝ (LinearMap.ker (monodromyLinearOperator hM hMQ)) =
@@ -518,17 +538,17 @@ theorem finrank_ker_monodromyLinearOperator_eq_finrank_quotient_range (hM : Cont
     ((Q : X →ₗ[ℝ] X) - (↑(dysonSeriesLeft M d) : X →ₗ[ℝ] X))).finrank_quotient_add_finrank
   omega
 
-/-- **Fredholm alternative, injectivity.** In finite dimension, `L` is injective exactly when
-`det (Q - Ψ(d)) ≠ 0`. -/
+/-- *Fredholm alternative, injectivity.* In finite dimension, $`L` is injective exactly when
+$`\det (Q - \Psi(d)) \ne 0`. -/
 theorem ker_monodromyLinearOperator_eq_bot_iff_det_ne_zero (hM : Continuous M)
     (hMQ : ∀ t x, M (t + d) (Q x) = Q (M t x)) :
     LinearMap.ker (monodromyLinearOperator hM hMQ) = ⊥ ↔
       LinearMap.det ((Q : X →ₗ[ℝ] X) - (↑(dysonSeriesLeft M d) : X →ₗ[ℝ] X)) ≠ 0 := by
   rw [ker_monodromyLinearOperator_eq_bot_iff, Ne, LinearMap.det_eq_zero_iff_ker_ne_bot, not_not]
 
-/-- **Fredholm alternative.** In finite dimension, for `d > 0` and a bijective monodromy `Q`, the
-equation `w' = M w + f` has a solution which is a section for every continuous section `f`
-exactly when `det (Q - Ψ(d)) ≠ 0`, that is, exactly when `w' = M w` has no nonzero solution
+/-- *Fredholm alternative.* In finite dimension, for $`d > 0` and a bijective monodromy {lean}`Q`,
+the equation $`w' = M w + f` has a solution which is a section for every continuous section $`f`
+exactly when $`\det (Q - \Psi(d)) \ne 0`, that is, exactly when $`w' = M w` has no nonzero solution
 which is a section. -/
 theorem range_monodromyLinearOperator_eq_top_iff_det_ne_zero (hM : Continuous M)
     (hMQ : ∀ t x, M (t + d) (Q x) = Q (M t x)) (hd : 0 < d) (hQ : Function.Bijective Q) :
@@ -538,8 +558,8 @@ theorem range_monodromyLinearOperator_eq_top_iff_det_ne_zero (hM : Continuous M)
     LinearMap.det_eq_zero_iff_ker_ne_bot, not_not, LinearMap.range_eq_top, LinearMap.ker_eq_bot,
     LinearMap.injective_iff_surjective]
 
-/-- **Fredholm alternative, bijectivity.** In finite dimension, for `d > 0` and a bijective
-monodromy `Q`, `L` is bijective exactly when `det (Q - Ψ(d)) ≠ 0`. -/
+/-- *Fredholm alternative, bijectivity.* In finite dimension, for $`d > 0` and a bijective
+monodromy {lean}`Q`, $`L` is bijective exactly when $`\det (Q - \Psi(d)) \ne 0`. -/
 theorem bijective_monodromyLinearOperator_iff_det_ne_zero (hM : Continuous M)
     (hMQ : ∀ t x, M (t + d) (Q x) = Q (M t x)) (hd : 0 < d) (hQ : Function.Bijective Q) :
     Function.Bijective (monodromyLinearOperator hM hMQ) ↔
@@ -551,11 +571,12 @@ end FiniteDimensional
 
 section DeterminantLine
 
-/-- **The determinant line of `L` is that of `Q - Ψ(d)`.** For `d > 0` and a bijective monodromy
-`Q`, evaluation at `0` on the kernel (`TauCeti.kerMonodromyLinearOperatorEquiv`) and the endpoint
-map on the cokernel (`TauCeti.quotientRangeMonodromyLinearOperatorEquiv`) identify the
-determinant line `det (ker L) ⊗ (det (coker L))^*` of `L = d/dt - M` on sections with the
-determinant line of the operator `Q - Ψ(d)` on `X`. -/
+/-- *The determinant line of $`L` is that of $`Q - \Psi(d)`.* For $`d > 0` and a bijective monodromy
+{lean}`Q`, evaluation at $`0` on the kernel ({name}`TauCeti.kerMonodromyLinearOperatorEquiv`) and
+the endpoint map on the cokernel ({name}`TauCeti.quotientRangeMonodromyLinearOperatorEquiv`)
+identify the determinant line $`\det(\ker L) \otimes (\det(\operatorname{coker} L))^*` of
+$`L = d/dt - M` on sections with the determinant line of the operator $`Q - \Psi(d)` on {lean}`X`.
+-/
 def detLineMonodromyLinearOperatorEquiv (hM : Continuous M)
     (hMQ : ∀ t x, M (t + d) (Q x) = Q (M t x)) (hd : 0 < d) (hQ : Function.Bijective Q) :
     (monodromyLinearOperator hM hMQ).detLine ≃ₗ[ℝ]
@@ -564,8 +585,9 @@ def detLineMonodromyLinearOperatorEquiv (hM : Continuous M)
     (quotientRangeMonodromyLinearOperatorEquiv hM hMQ hd hQ)
 
 open TensorProduct in
-/-- On pure tensors, `TauCeti.detLineMonodromyLinearOperatorEquiv` transports the kernel factor
-along evaluation at `0` and the cokernel functional along the inverse of the endpoint map. -/
+/-- On pure tensors, {name}`TauCeti.detLineMonodromyLinearOperatorEquiv` transports the kernel
+factor along evaluation at $`0` and the cokernel functional along the inverse of the endpoint map.
+-/
 @[simp]
 theorem detLineMonodromyLinearOperatorEquiv_tmul (hM : Continuous M)
     (hMQ : ∀ t x, M (t + d) (Q x) = Q (M t x)) (hd : 0 < d) (hQ : Function.Bijective Q)
@@ -580,12 +602,12 @@ theorem detLineMonodromyLinearOperatorEquiv_tmul (hM : Continuous M)
 
 variable [FiniteDimensional ℝ X]
 
-/-- **The determinant line of a nondegenerate problem on sections.** In finite dimension, for
-`d > 0` and a bijective monodromy `Q`, let `L = d/dt - M` on sections be bijective, equivalently
-`det (Q - Ψ(d)) ≠ 0`. Transporting the determinant line of `L` to that of `Q - Ψ(d)` and applying
-the canonical trivialization of the determinant line of an endomorphism
-(`LinearMap.detLineEndEquiv`) gives `(det (Q - Ψ(d)))⁻¹` times the trivialization of the
-determinant line of the bijective operator `L` (`LinearMap.detLineEquivOfBijective`). -/
+/-- *The determinant line of a nondegenerate problem on sections.* In finite dimension, for $`d > 0`
+and a bijective monodromy {lean}`Q`, let $`L = d/dt - M` on sections be bijective, equivalently
+$`\det (Q - \Psi(d)) \ne 0`. Transporting the determinant line of $`L` to that of $`Q - \Psi(d)` and
+applying the canonical trivialization of the determinant line of an endomorphism
+({name}`LinearMap.detLineEndEquiv`) gives $`(\det (Q - \Psi(d)))^{-1}` times the trivialization of
+the determinant line of the bijective operator $`L` ({name}`LinearMap.detLineEquivOfBijective`). -/
 theorem detLineEndEquiv_detLineMonodromyLinearOperatorEquiv (hM : Continuous M)
     (hMQ : ∀ t x, M (t + d) (Q x) = Q (M t x)) (hd : 0 < d) (hQ : Function.Bijective Q)
     (hL : Function.Bijective (monodromyLinearOperator hM hMQ))
@@ -598,10 +620,10 @@ theorem detLineEndEquiv_detLineMonodromyLinearOperatorEquiv (hM : Continuous M)
   rw [LinearMap.detLineEndEquiv_eq_inv_det_mul _ hP, detLineMonodromyLinearOperatorEquiv,
     LinearMap.detLineEquivOfBijective_detLineCongrKerCoker hL hP]
 
-/-- **The orientation sign of a nondegenerate problem on sections.** In the situation of
-`TauCeti.detLineEndEquiv_detLineMonodromyLinearOperatorEquiv`, the orientation of the determinant
-line of `L` induced by the canonical trivialization for `Q - Ψ(d)` and the orientation given by
-bijectivity of `L` differ by the sign of `det (Q - Ψ(d))`. -/
+/-- *The orientation sign of a nondegenerate problem on sections.* In the situation of
+{name}`TauCeti.detLineEndEquiv_detLineMonodromyLinearOperatorEquiv`, the orientation of the
+determinant line of $`L` induced by the canonical trivialization for $`Q - \Psi(d)` and the
+orientation given by bijectivity of $`L` differ by the sign of $`\det (Q - \Psi(d))`. -/
 theorem sign_detLineEndEquiv_detLineMonodromyLinearOperatorEquiv (hM : Continuous M)
     (hMQ : ∀ t x, M (t + d) (Q x) = Q (M t x)) (hd : 0 < d) (hQ : Function.Bijective Q)
     (hL : Function.Bijective (monodromyLinearOperator hM hMQ))

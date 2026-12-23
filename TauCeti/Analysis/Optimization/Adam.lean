@@ -9,41 +9,49 @@ public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 import Mathlib.Algebra.Ring.GeomSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The moments of Adam and its step bound
 
-Adam keeps exponential moving averages of the gradients `g t`, `t ≥ 1`, and of their
-coordinatewise squares. With decay rates `β₁` and `β₂`, its first moment is `m 0 = 0`,
-`m (t + 1) = β₁ • m t + (1 - β₁) • g (t + 1)`, and for gradients with coordinates,
-`g : ℕ → ι → ℝ`, its second moment is `v 0 = 0`,
-`v (t + 1) i = β₂ * v t i + (1 - β₂) * g (t + 1) i ^ 2`. The bias-corrected moments are
-`m t / (1 - β₁ ^ t)` and `v t / (1 - β₂ ^ t)`. Gradients in `EuclideanSpace ℝ ι` are covered by
-their coordinate functions `fun t ↦ ⇑(g t)`.
+Adam keeps exponential moving averages of the gradients $`g(t)`, $`t \ge 1`, and of their
+coordinatewise squares. With decay rates $`\beta_1` and $`\beta_2`, its first moment is $`m(0) = 0`,
+$`m (t + 1) = \beta_1 \cdot m t + (1 - \beta_1) \cdot g (t + 1)`, and for gradients with
+coordinates, $`g : \mathbb{N} \to \iota \to \mathbb{R}`, its second moment is $`v(0) = 0`,
+$`v(t + 1, i) = \beta_2 \cdot v(t, i) + (1 - \beta_2) \cdot g(t + 1, i)^2`. The bias-corrected
+moments are $`m t / (1 - \beta_1^t)` and $`v t / (1 - \beta_2^t)`. Gradients in
+$`\operatorname{EuclideanSpace}(\mathbb{R}, \iota)` are covered by their coordinate functions
+$`t \mapsto g(t)`, with $`g(t)` coerced to a function on $`\iota`.
 
 ## Main definitions
 
-* `TauCeti.adamFirstMoment β₁ g`: the first moment of Adam, in any real vector space.
-* `TauCeti.adamSecondMoment β₂ g`: the second moment of Adam, the first moment of the
-  coordinatewise squares `fun t i ↦ g t i ^ 2` of the gradients.
+* {forward_lean}`TauCeti.adamFirstMoment β₁ g`: the first moment of Adam, in any real vector space.
+* {forward_lean}`TauCeti.adamSecondMoment β₂ g`: the second moment of Adam, the first moment of the
+  coordinatewise squares $`(t, i) \mapsto g(t, i)^2` of the gradients.
 
 ## Main results
 
-* `TauCeti.adamFirstMoment_eq_sum`: `m t = ∑_{j < t} ((1 - β₁) * β₁ ^ j) • g (t - j)`, and
-  `TauCeti.adamSecondMoment_eq_sum`, its analogue for `v`.
-* `TauCeti.inv_one_sub_pow_smul_adamFirstMoment_mem_convexHull`: for `0 ≤ β₁` with `β₁ ≠ 1`
-  and `t ≠ 0`, the bias-corrected first moment lies in the convex hull of `g 1, …, g t`;
-  `TauCeti.inv_one_sub_pow_smul_adamSecondMoment_mem_convexHull`: the bias-corrected second
-  moment lies in the convex hull of the coordinatewise squares of `g 1, …, g t`.
-* `TauCeti.adam_step_le`: the step bound of Adam. If `β₁ ^ 2 < β₂ < 1` and `r = β₁ ^ 2 / β₂`, then
-  `|m t i / (1 - β₁ ^ t)|` is at most `C * √(v t i / (1 - β₂ ^ t))` with
-  `C = (1 - β₁) / (1 - β₁ ^ t) * √((1 - β₂ ^ t) / (1 - β₂)) * √((1 - r ^ t) / (1 - r))`. Hence
-  the `i`-th coordinate `α * m̂ t i / (√(v̂ t i) + ε)` of Adam's update, with step size `α ≥ 0`,
-  `ε > 0` and the bias-corrected moments `m̂` and `v̂`, has absolute value at most `α * C`.
+* {forward}`TauCeti.adamFirstMoment_eq_sum`:
+  $`m(t) = \sum_{j < t} ((1 - \beta_1) \beta_1^j) \cdot g(t - j)`, and
+  {forward}`TauCeti.adamSecondMoment_eq_sum`, its analogue for $`v`.
+* {forward}`TauCeti.inv_one_sub_pow_smul_adamFirstMoment_mem_convexHull`: for $`0 \le \beta_1` with
+  $`\beta_1 \ne 1` and $`t \ne 0`, the bias-corrected first moment lies in the convex hull of
+  $`g 1, \ldots, g t`; {forward}`TauCeti.inv_one_sub_pow_smul_adamSecondMoment_mem_convexHull`: the
+  bias-corrected second moment lies in the convex hull of the coordinatewise squares of
+  $`g 1, \ldots, g t`.
+* {forward}`TauCeti.adam_step_le`: the step bound of Adam. If $`\beta_1^2 < \beta_2 < 1` and
+  $`r = \beta_1^2 / \beta_2`, then $`|m t i / (1 - \beta_1^t)|` is at most
+  $`C \cdot \sqrt{v(t, i) / (1 - \beta_2^t)}` with
+  {forward_lean}`C = (1 - β₁) / (1 - β₁ ^ t) * √((1 - β₂ ^ t) / (1 - β₂)) * √((1 - r ^ t) / (1 - r))`.
+  Hence the $`i`-th coordinate $`\alpha \cdot \hat{m}(t, i) / (\sqrt{\hat{v}(t, i)} + \varepsilon)`
+  of Adam's update, with step size $`\alpha \ge 0`, $`\varepsilon > 0` and the bias-corrected
+  moments $`\hat{m}` and $`\hat{v}`, has absolute value at most $`\alpha \cdot C`.
 
 ## References
 
-* D. P. Kingma and J. Ba, *Adam: a method for stochastic optimization*, ICLR 2015,
+* D. P. Kingma and J. Ba, _Adam: a method for stochastic optimization_, ICLR 2015,
   arXiv:1412.6980, Algorithm 1 and Section 2.1.
 -/
 
@@ -57,8 +65,8 @@ section FirstMoment
 
 variable {M : Type*} [AddCommMonoid M] [Module ℝ M]
 
-/-- The first moment of Adam with decay rate `β₁` for the gradients `g t`, `t ≥ 1`:
-`m 0 = 0` and `m (t + 1) = β₁ • m t + (1 - β₁) • g (t + 1)`. -/
+/-- The first moment of Adam with decay rate {lean}`β₁` for the gradients $`g(t)`, $`t \ge 1`:
+$`m(0) = 0` and $`m (t + 1) = \beta_1 \cdot m t + (1 - \beta_1) \cdot g (t + 1)`. -/
 def adamFirstMoment (β₁ : ℝ) (g : ℕ → M) : ℕ → M
   | 0 => 0
   | t + 1 => β₁ • adamFirstMoment β₁ g t + (1 - β₁) • g (t + 1)
@@ -71,7 +79,7 @@ theorem adamFirstMoment_succ (β₁ : ℝ) (g : ℕ → M) (t : ℕ) :
     adamFirstMoment β₁ g (t + 1) = β₁ • adamFirstMoment β₁ g t + (1 - β₁) • g (t + 1) :=
   (rfl)
 
-/-- The first moment of Adam is `m t = ∑_{j < t} ((1 - β₁) * β₁ ^ j) • g (t - j)`. -/
+/-- The first moment of Adam is $`m(t) = \sum_{j < t} ((1 - \beta_1) \beta_1^j) \cdot g(t - j)`. -/
 theorem adamFirstMoment_eq_sum (β₁ : ℝ) (g : ℕ → M) (t : ℕ) :
     adamFirstMoment β₁ g t = ∑ j ∈ range t, ((1 - β₁) * β₁ ^ j) • g (t - j) := by
   induction t with
@@ -91,9 +99,9 @@ section ConvexHull
 
 variable {M : Type*} [AddCommGroup M] [Module ℝ M]
 
-/-- **The bias-corrected first moment of Adam is a convex combination of the gradients.** For
-`0 ≤ β₁` with `β₁ ≠ 1` and `t ≠ 0`, `(1 - β₁ ^ t)⁻¹ • m t` lies in the convex hull of
-`g 1, …, g t`. -/
+/-- *The bias-corrected first moment of Adam is a convex combination of the gradients.* For
+$`0 \le \beta_1` with $`\beta_1 \ne 1` and $`t \ne 0`, $`(1 - \beta_1^t)^{-1} \cdot m t` lies in the
+convex hull of $`g 1, \ldots, g t`. -/
 theorem inv_one_sub_pow_smul_adamFirstMoment_mem_convexHull {β₁ : ℝ} (h₀ : 0 ≤ β₁) (h₁ : β₁ ≠ 1)
     (g : ℕ → M) {t : ℕ} (ht : t ≠ 0) :
     (1 - β₁ ^ t)⁻¹ • adamFirstMoment β₁ g t ∈ convexHull ℝ (g '' Set.Icc 1 t) := by
@@ -119,9 +127,9 @@ section SecondMoment
 
 variable {ι : Type*}
 
-/-- The second moment of Adam with decay rate `β₂` for the gradients `g t`, `t ≥ 1`: the first
-moment of the coordinatewise squares, so `v 0 = 0` and
-`v (t + 1) i = β₂ * v t i + (1 - β₂) * g (t + 1) i ^ 2`. -/
+/-- The second moment of Adam with decay rate {lean}`β₂` for the gradients $`g(t)`, $`t \ge 1`: the
+first moment of the coordinatewise squares, so $`v(0) = 0` and
+$`v(t + 1, i) = \beta_2 \cdot v(t, i) + (1 - \beta_2) \cdot g(t + 1, i)^2`. -/
 def adamSecondMoment (β₂ : ℝ) (g : ℕ → ι → ℝ) : ℕ → ι → ℝ :=
   adamFirstMoment β₂ fun t i ↦ g t i ^ 2
 
@@ -139,14 +147,15 @@ theorem adamSecondMoment_succ (β₂ : ℝ) (g : ℕ → ι → ℝ) (t : ℕ) (
       β₂ * adamSecondMoment β₂ g t i + (1 - β₂) * g (t + 1) i ^ 2 := by
   simp [adamSecondMoment_def]
 
-/-- The second moment of Adam is `v t i = ∑_{j < t} (1 - β₂) * β₂ ^ j * g (t - j) i ^ 2`. -/
+/-- The second moment of Adam is
+$`v(t, i) = \sum_{j < t} (1 - \beta_2) \beta_2^j \cdot g(t - j, i)^2`. -/
 theorem adamSecondMoment_eq_sum (β₂ : ℝ) (g : ℕ → ι → ℝ) (t : ℕ) (i : ι) :
     adamSecondMoment β₂ g t i = ∑ j ∈ range t, (1 - β₂) * β₂ ^ j * g (t - j) i ^ 2 := by
   simp [adamSecondMoment_def, adamFirstMoment_eq_sum]
 
-/-- **The bias-corrected second moment of Adam is a convex combination of the squared
-gradients.** For `0 ≤ β₂` with `β₂ ≠ 1` and `t ≠ 0`, `(1 - β₂ ^ t)⁻¹ • v t` lies in the convex
-hull of the coordinatewise squares of `g 1, …, g t`. -/
+/-- *The bias-corrected second moment of Adam is a convex combination of the squared gradients.* For
+$`0 \le \beta_2` with $`\beta_2 \ne 1` and $`t \ne 0`, $`(1 - \beta_2^t)^{-1} \cdot v t` lies in the
+convex hull of the coordinatewise squares of $`g 1, \ldots, g t`. -/
 theorem inv_one_sub_pow_smul_adamSecondMoment_mem_convexHull {β₂ : ℝ} (h₀ : 0 ≤ β₂)
     (h₁ : β₂ ≠ 1) (g : ℕ → ι → ℝ) {t : ℕ} (ht : t ≠ 0) :
     (1 - β₂ ^ t)⁻¹ • adamSecondMoment β₂ g t ∈
@@ -154,12 +163,14 @@ theorem inv_one_sub_pow_smul_adamSecondMoment_mem_convexHull {β₂ : ℝ} (h₀
   rw [adamSecondMoment_def]
   exact inv_one_sub_pow_smul_adamFirstMoment_mem_convexHull h₀ h₁ _ ht
 
-/-- **The step bound of Adam.** If `β₁ ^ 2 < β₂ < 1`, then with `r = β₁ ^ 2 / β₂` each
-coordinate of the bias-corrected first moment of Adam satisfies
-`|m t i / (1 - β₁ ^ t)| ≤ C * √(v t i / (1 - β₂ ^ t))`, where
-`C = (1 - β₁) / (1 - β₁ ^ t) * √((1 - β₂ ^ t) / (1 - β₂)) * √((1 - r ^ t) / (1 - r))`. Hence the
-`i`-th coordinate `α * m̂ t i / (√(v̂ t i) + ε)` of Adam's update, with step size `α ≥ 0`,
-`ε > 0` and the bias-corrected moments `m̂` and `v̂`, has absolute value at most `α * C`. -/
+/-- *The step bound of Adam.* If $`\beta_1^2 < \beta_2 < 1`, then with $`r = \beta_1^2 / \beta_2`
+each coordinate of the bias-corrected first moment of Adam satisfies
+$`|m(t, i) / (1 - \beta_1^t)| \le C \cdot \sqrt{v(t, i) / (1 - \beta_2^t)}`, where
+{forward_lean}`C = (1 - β₁) / (1 - β₁ ^ t) * √((1 - β₂ ^ t) / (1 - β₂)) * √((1 - r ^ t) / (1 - r))`.
+Hence the {lean}`i`-th coordinate
+$`\alpha \cdot \hat{m}(t, i) / (\sqrt{\hat{v}(t, i)} + \varepsilon)` of Adam's update, with step
+size $`\alpha \ge 0`, $`\varepsilon > 0` and the bias-corrected moments $`\hat{m}` and $`\hat{v}`,
+has absolute value at most $`\alpha \cdot C`. -/
 theorem adam_step_le {β₁ β₂ : ℝ} (hβ₂ : β₂ < 1) (hβ : β₁ ^ 2 < β₂)
     (g : ℕ → ι → ℝ) (t : ℕ) (i : ι) :
     |adamFirstMoment β₁ g t i / (1 - β₁ ^ t)| ≤

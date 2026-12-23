@@ -8,35 +8,38 @@ module
 public import TauCeti.Analysis.OperatorIdeal.Family.HilbertSchmidt
 public import TauCeti.Analysis.OperatorIdeal.Family.KyFan.Basic
 public import TauCeti.Analysis.OperatorIdeal.Family.TraceClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ky Fan dominance of operator-ideal families
 
-An operator-ideal family `Φ` is *Ky Fan dominant* when domination of every Ky Fan prefix
-`Kₖ(A) = a₀(A) + ⋯ + aₖ₋₁(A)` by the corresponding prefix `Kₖ(B)` implies `Φ(A) ≤ Φ(B)`. The
-operators `A` and `B` may act between different Hilbert-space pairs. This is Ky Fan's dominance
-principle for symmetrically normed ideals: a Ky Fan dominant gauge depends only on the
-approximation numbers, and is monotone for their weak majorization.
+An operator-ideal family $`\Phi` is _Ky Fan dominant_ when domination of every Ky Fan prefix
+$`K_k(A) = a_0(A) + \cdots + a_{k-1}(A)` by the corresponding prefix $`K_k(B)` implies
+$`\Phi(A) \le \Phi(B)`. The operators $`A` and $`B` may act between different Hilbert-space pairs.
+This is Ky Fan's dominance principle for symmetrically normed ideals: a Ky Fan dominant gauge
+depends only on the approximation numbers, and is monotone for their weak majorization.
 
 The four ideal-family laws do not force this property, so it is a separate class. It holds for
-the operator-norm family, where `‖A‖ = K₁(A)`, for the Ky Fan families, and for the trace-class
+the operator-norm family, where $`\|A\| = K_1(A)`, for the Ky Fan families, and for the trace-class
 family, whose gauge is the supremum of all Ky Fan prefixes. It also holds for every family
 induced by a symmetric gauge, since symmetric gauges are monotone for weak majorization of
 antitone sequences; in particular for the Schatten and Hilbert–Schmidt families.
 
-Dominance gives a comparison principle for ideal membership: if `B` lies in the ideal of a Ky Fan
-dominant family and every Ky Fan prefix of `A` is at most that of `B`, then `A` lies in the ideal
+Dominance gives a comparison principle for ideal membership: if $`B` lies in the ideal of a Ky Fan
+dominant family and every Ky Fan prefix of $`A` is at most that of $`B`, then $`A` lies in the ideal
 too. It also shows that operators with the same approximation numbers have the same gauge, even
 between different Hilbert-space pairs.
 
 ## Main declarations
 
-* `TauCeti.OperatorIdealFamily.IsKyFanDominant`: Ky Fan prefix domination implies gauge
+* {forward}`TauCeti.OperatorIdealFamily.IsKyFanDominant`: Ky Fan prefix domination implies gauge
   domination.
-* `TauCeti.OperatorIdealFamily.mem_finiteSubmodule_of_forall_kyFanGauge_le`: membership in the
-  ideal of a Ky Fan dominant family transfers along Ky Fan prefix domination.
-* `TauCeti.OperatorIdealFamily.gauge_eq_of_sameSingularValues`: a Ky Fan dominant gauge depends
-  only on the approximation numbers.
+* {forward}`TauCeti.OperatorIdealFamily.mem_finiteSubmodule_of_forall_kyFanGauge_le`: membership in
+  the ideal of a Ky Fan dominant family transfers along Ky Fan prefix domination.
+* {forward}`TauCeti.OperatorIdealFamily.gauge_eq_of_sameSingularValues`: a Ky Fan dominant gauge
+  depends only on the approximation numbers.
 * Instances for the operator-norm, Ky Fan, trace-class, Schatten and Hilbert–Schmidt families,
   and for every family induced by a symmetric gauge.
 
@@ -44,7 +47,7 @@ between different Hilbert-space pairs.
 
 * I. C. Gohberg, M. G. Krein, *Introduction to the Theory of Linear Nonselfadjoint Operators in
   Hilbert Space*, Translations of Mathematical Monographs 18, AMS (1969), Chapter III, §4.
-* B. Simon, *Trace Ideals and Their Applications*, 2nd ed., Mathematical Surveys and Monographs
+* B. Simon, _Trace Ideals and Their Applications_, 2nd ed., Mathematical Surveys and Monographs
   120, AMS (2005), Chapter 1.
 -/
 
@@ -61,9 +64,9 @@ namespace OperatorIdealFamily
 
 variable {𝕜 : Type u} [RCLike 𝕜]
 
-/-- An operator-ideal family is **Ky Fan dominant** when domination of every Ky Fan prefix
-`Kₖ(A) ≤ Kₖ(B)` implies domination of the gauges `Φ(A) ≤ Φ(B)`. The operators may act between
-different Hilbert-space pairs. -/
+/-- An operator-ideal family is *Ky Fan dominant* when domination of every Ky Fan prefix
+$`K_k(A) \le K_k(B)` implies domination of the gauges $`\Phi(A) \le \Phi(B)`. The operators may act
+between different Hilbert-space pairs. -/
 class IsKyFanDominant (Φ : OperatorIdealFamily.{u, v, w} 𝕜) : Prop where
   /-- Ky Fan prefix domination implies gauge domination. -/
   gauge_le_of_forall_kyFanGauge_le : ∀ {E G : Type v} {F H : Type w}
@@ -85,9 +88,9 @@ variable {E G : Type v} {F H : Type w}
   [NormedAddCommGroup G] [InnerProductSpace 𝕜 G] [CompleteSpace G]
   [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
 
-/-- **Membership transport under Ky Fan dominance.** If `B` lies in the ideal of a Ky Fan
-dominant family and every Ky Fan prefix of `A` is at most that of `B`, then `A` lies in the
-ideal. -/
+/-- *Membership transport under Ky Fan dominance.* If {lean}`B` lies in the ideal of a Ky Fan
+dominant family and every Ky Fan prefix of {lean}`A` is at most that of {lean}`B`, then {lean}`A`
+lies in the ideal. -/
 theorem mem_finiteSubmodule_of_forall_kyFanGauge_le {A : E →L[𝕜] F} {B : G →L[𝕜] H}
     (hB : B ∈ (Φ.operatorGauge G H).finiteSubmodule)
     (h : ∀ k, A.kyFanGauge k ≤ B.kyFanGauge k) :
@@ -110,7 +113,7 @@ instance isKyFanDominant_kyFan (k : ℕ) (hk : 0 < k) :
   gauge_le_of_forall_kyFanGauge_le h := by
     simpa using h k
 
-/-- The operator-norm family is Ky Fan dominant, since `‖A‖ = K₁(A)`. -/
+/-- The operator-norm family is Ky Fan dominant, since $`\|A\| = K_1(A)`. -/
 instance isKyFanDominant_opNorm : (opNorm.{u, v, w} 𝕜).IsKyFanDominant := by
   rw [← kyFan_one]
   infer_instance
@@ -121,7 +124,7 @@ instance isKyFanDominant_traceClass : (traceClass.{u, v, w} 𝕜).IsKyFanDominan
   gauge_le_of_forall_kyFanGauge_le h := by
     simpa using nuclearENorm_le_of_forall_kyFanGauge_le h
 
-/-- **Ky Fan dominance of induced families.** The operator-ideal family induced by a symmetric
+/-- *Ky Fan dominance of induced families.* The operator-ideal family induced by a symmetric
 gauge is Ky Fan dominant. -/
 instance _root_.TauCeti.SymmetricGauge.isKyFanDominant_operatorIdealFamily
     (Φ : SymmetricGauge) : (Φ.operatorIdealFamily.{u, v, w} 𝕜).IsKyFanDominant where

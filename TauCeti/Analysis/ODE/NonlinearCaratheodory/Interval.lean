@@ -18,9 +18,9 @@ set_option doc.verso true
 Let $`I \subseteq \mathbb{R}` be an interval (bounded or not, open, closed or half-open) containing
 $`t_0`, and let $`F : \mathbb{R} \to E \to E` be a time-dependent vector field on a Banach space
 $`E` such that every section $`t \mapsto F t x` is integrable on compact subsets of $`I` and, for
-almost every $`t \in I`, `F t` is Lipschitz with constant `L t`, where $`L` is integrable on compact
-subsets of $`I`. Then the integral equation `x t = x₀ + ∫ s in t₀..t, F s (x s)` has exactly one
-solution continuous on $`I`.
+almost every $`t \in I`, $`F(t)` is Lipschitz with constant $`L(t)`, where $`L` is integrable on
+compact subsets of $`I`. Then the integral equation $`x(t) = x_0 + \int_{t_0}^{t} F(s, x(s))\,ds`
+has exactly one solution continuous on $`I`.
 
 On each compact subinterval of $`I` containing $`t_0` this is the nonlinear Carathéodory theorem of
 {module}`TauCeti.Analysis.ODE.NonlinearCaratheodory.Basic`. The solution on $`I` takes at $`t` the
@@ -39,7 +39,8 @@ curve is the solution there, hence continuous.
   solution is absolutely continuous on every compact subinterval of $`I`.
 * {forward}`TauCeti.norm_sub_le_mul_exp_of_forall_mem_eq_picard_of_lipschitzWith` and
   {forward}`TauCeti.dist_le_mul_exp_of_forall_mem_eq_picard_of_lipschitzWith`: the a priori bound
-  `‖x t - x₀‖ ≤ |∫ m| exp |∫ L|` and the dependence `dist x₀ y₀ exp |∫ L|` on the initial value.
+  $`\|x(t) - x_0\| \le \left|\int m\right| \exp \left|\int L\right|` and the dependence
+  $`\operatorname{dist}(x_0, y_0) \exp \left|\int L\right|` on the initial value.
 
 ## References
 
@@ -90,9 +91,9 @@ private theorem eqOn_inter_of_Icc_subset {a b a' b' : ℝ} (hab : Icc a b ⊆ I)
 
 /-- *The nonlinear Carathéodory theorem on an interval: existence.* Let {lean}`I` be an interval
 containing {lean}`t₀`, let every section $`t \mapsto F t x` be integrable on compact subsets of
-{lean}`I`, and let `F t` be Lipschitz with constant `L t` for almost every $`t \in I`, where
+{lean}`I`, and let $`F(t)` be Lipschitz with constant $`L(t)` for almost every $`t \in I`, where
 {lean}`L` is integrable on compact subsets of {lean}`I`. Then there is a curve $`x` continuous on
-{lean}`I` with `x t = x₀ + ∫ s in t₀..t, F s (x s)` for every $`t \in I`. -/
+{lean}`I` with $`x(t) = x_0 + \int_{t_0}^{t} F(s, x(s))\,ds` for every $`t \in I`. -/
 theorem exists_continuousOn_forall_mem_eq_picard_of_lipschitzWith [CompleteSpace E]
     (hI : I.OrdConnected) (ht₀ : t₀ ∈ I) (x₀ : E) :
     ∃ x : ℝ → E, ContinuousOn x I ∧ ∀ t ∈ I, x t = ODE.picard F t₀ x₀ x t := by
@@ -123,7 +124,8 @@ theorem exists_continuousOn_forall_mem_eq_picard_of_lipschitzWith [CompleteSpace
 
 /-- *The nonlinear Carathéodory theorem on an interval: uniqueness.* Under the hypotheses of
 {name}`TauCeti.exists_continuousOn_forall_mem_eq_picard_of_lipschitzWith`, two curves continuous on
-{lean}`I` that solve `x t = x₀ + ∫ s in t₀..t, F s (x s)` on {lean}`I` agree on {lean}`I`. -/
+{lean}`I` that solve $`x(t) = x_0 + \int_{t_0}^{t} F(s, x(s))\,ds` on {lean}`I` agree on {lean}`I`.
+-/
 theorem eqOn_of_forall_mem_eq_picard_of_lipschitzWith (hI : I.OrdConnected) (ht₀ : t₀ ∈ I)
     {x₁ x₂ : ℝ → E} (hx₁ : ContinuousOn x₁ I) (hx₂ : ContinuousOn x₂ I)
     (h₁ : ∀ t ∈ I, x₁ t = ODE.picard F t₀ x₀ x₁ t)
@@ -136,8 +138,8 @@ theorem eqOn_of_forall_mem_eq_picard_of_lipschitzWith (hI : I.OrdConnected) (ht�
 
 /-- *Absolute continuity on an interval.* Under the hypotheses of
 {name}`TauCeti.exists_continuousOn_forall_mem_eq_picard_of_lipschitzWith`, a curve continuous on
-{lean}`I` that solves `x t = x₀ + ∫ s in t₀..t, F s (x s)` on {lean}`I` is absolutely continuous on
-every compact subinterval $`[a, b] \subseteq I`. -/
+{lean}`I` that solves $`x(t) = x_0 + \int_{t_0}^{t} F(s, x(s))\,ds` on {lean}`I` is absolutely
+continuous on every compact subinterval $`[a, b] \subseteq I`. -/
 theorem absolutelyContinuousOnInterval_of_forall_mem_eq_picard_of_lipschitzWith
     (hI : I.OrdConnected) (ht₀ : t₀ ∈ I) {x : ℝ → E} (hx : ContinuousOn x I)
     (h : ∀ t ∈ I, x t = ODE.picard F t₀ x₀ x t) {a b : ℝ} (ha : a ∈ I) (hb : b ∈ I) :
@@ -166,7 +168,8 @@ omit hF in
 {lean}`F t` be Lipschitz with constant {lean}`L t` for almost every $`t \in I`, where {lean}`L` is
 integrable on compact subsets of {lean}`I`, and let {lean}`‖F t x₀‖ ≤ m t` for almost every
 $`t \in I`, where {lean}`m` is integrable on compact subsets of {lean}`I`. A solution on {lean}`I`
-satisfies `‖x t - x₀‖ ≤ |∫ s in t₀..t, m s| exp |∫ s in t₀..t, L s|` for $`t \in I`. -/
+satisfies {lean}`‖x t - x₀‖ ≤ |∫ s in t₀..t, m s| * Real.exp |∫ s in t₀..t, (L s : ℝ)|` for
+$`t \in I`. -/
 theorem norm_sub_le_mul_exp_of_forall_mem_eq_picard_of_lipschitzWith (hI : I.OrdConnected)
     (ht₀ : t₀ ∈ I) {m : ℝ → ℝ} (hm : LocallyIntegrableOn m I)
     (hFm : ∀ᵐ t ∂volume.restrict I, ‖F t x₀‖ ≤ m t) {x : ℝ → E} (hx : ContinuousOn x I)
@@ -182,7 +185,7 @@ theorem norm_sub_le_mul_exp_of_forall_mem_eq_picard_of_lipschitzWith (hI : I.Ord
 /-- *Dependence on the initial value on an interval.* Under the hypotheses of
 {name}`TauCeti.exists_continuousOn_forall_mem_eq_picard_of_lipschitzWith`, solutions on {lean}`I`
 from initial values {lean}`x₀` and {lean}`y₀` satisfy
-`dist (x t) (y t) ≤ dist x₀ y₀ exp |∫ s in t₀..t, L s|` for $`t \in I`. -/
+{lean}`dist (x t) (y t) ≤ dist x₀ y₀ * Real.exp |∫ s in t₀..t, (L s : ℝ)|` for $`t \in I`. -/
 theorem dist_le_mul_exp_of_forall_mem_eq_picard_of_lipschitzWith (hI : I.OrdConnected)
     (ht₀ : t₀ ∈ I) {y₀ : E} {x y : ℝ → E} (hx : ContinuousOn x I) (hy : ContinuousOn y I)
     (hxe : ∀ t ∈ I, x t = ODE.picard F t₀ x₀ x t) (hye : ∀ t ∈ I, y t = ODE.picard F t₀ y₀ y t)

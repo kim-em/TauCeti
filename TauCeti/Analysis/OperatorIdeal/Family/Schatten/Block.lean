@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Analysis.InnerProductSpace.ProdL2
 public import TauCeti.Analysis.OperatorIdeal.Family.Schatten.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schatten classes of block operators
 
-An operator on the Hilbert direct sum `E ⊕ F` is a `2 × 2` block matrix
-`[[a, b], [c, d]]` (`WithLp.blockL2`) of operators between the summands. For `1 ≤ p ≤ ∞` it lies
-in the Schatten class `S_p` exactly when its four blocks do
-(`WithLp.blockL2_mem_finiteSubmodule_schattenOperatorGauge_iff`): each block is the compression
-of the operator by an inclusion and a projection, and the operator is the sum of its blocks
-composed with these, so both directions are the two-sided ideal property of `S_p`. In particular
-a block sum `S ⊕ T` lies in `S_p` exactly when `S` and `T` do
-(`ContinuousLinearMap.withLpProdMap_mem_finiteSubmodule_schattenOperatorGauge_iff`).
+An operator on the Hilbert direct sum $`E \oplus F` is a $`2 \times 2` block matrix
+$`[[a, b], [c, d]]` ({name}`WithLp.blockL2`) of operators between the summands. For
+$`1 \le p \le \infty` it lies in the Schatten class $`S_p` exactly when its four blocks do
+({forward}`WithLp.blockL2_mem_finiteSubmodule_schattenOperatorGauge_iff`): each block is the
+compression of the operator by an inclusion and a projection, and the operator is the sum of its
+blocks composed with these, so both directions are the two-sided ideal property of $`S_p`. In
+particular a block sum $`S \oplus T` lies in $`S_p` exactly when $`S` and $`T` do
+({forward}`ContinuousLinearMap.withLpProdMap_mem_finiteSubmodule_schattenOperatorGauge_iff`).
 
 These are the membership statements used to compute the Schatten classes of commutators with a
-doubled operator, such as the symmetry `[[F, √(1 - F²)], [√(1 - F²), -F]]` dilating a
-self-adjoint contraction `F`.
+doubled operator, such as the symmetry $`[[F, \sqrt{1 - F^2}], [\sqrt{1 - F^2}, -F]]` dilating a
+self-adjoint contraction $`F`.
 -/
 
 public section
@@ -37,8 +40,8 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
 open TauCeti
 
-/-- **Schatten classes of block operators.** A block operator `[[a, b], [c, d]]` on `E ⊕ F` lies
-in `S_p` exactly when each of its four blocks does. -/
+/-- *Schatten classes of block operators.* A block operator $`[[a, b], [c, d]]` on $`E \oplus F`
+lies in $`S_p` exactly when each of its four blocks does. -/
 theorem blockL2_mem_finiteSubmodule_schattenOperatorGauge_iff {a : E →L[𝕜] E} {b : F →L[𝕜] E}
     {c : E →L[𝕜] F} {d : F →L[𝕜] F} :
     blockL2 a b c d ∈
@@ -79,7 +82,8 @@ variable {𝕜 E F : Type*} [RCLike 𝕜] (p : ℝ≥0∞) [Fact (1 ≤ p)]
 
 open TauCeti
 
-/-- **Schatten classes of block sums.** `S ⊕ T` lies in `S_p` exactly when `S` and `T` do. -/
+/-- *Schatten classes of block sums.* $`S \oplus T` lies in $`S_p` exactly when {lean}`S` and
+{lean}`T` do. -/
 theorem withLpProdMap_mem_finiteSubmodule_schattenOperatorGauge_iff {S : E →L[𝕜] E}
     {T : F →L[𝕜] F} :
     S.withLpProdMap 2 T ∈

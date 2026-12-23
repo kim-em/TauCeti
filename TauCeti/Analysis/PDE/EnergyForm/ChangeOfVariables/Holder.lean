@@ -11,47 +11,51 @@ import TauCeti.Analysis.Holder.CompLinear
 import TauCeti.Analysis.Holder.FaaDiBruno
 import TauCeti.Analysis.Holder.Jet.Bounds
 import TauCeti.Analysis.Holder.Leibniz
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hölder derivatives of the transformed principal coefficient
 
-Let `Φ` and `Ψ` be mutually inverse changes of variables of order one with Jacobian determinants
-of absolute value one, such as the shear that flattens the region above the graph of a function.
-Under the change of variables `Φ`, a divergence-form operator with principal coefficient `a`
-becomes one with the transformed coefficient `a' = TauCeti.PDE.pullbackPrincipal Φ a`, whose
-entries are
+Let $`\Phi` and $`\Psi` be mutually inverse changes of variables of order one with Jacobian
+determinants of absolute value one, such as the shear that flattens the region above the graph of a
+function. Under the change of variables $`\Phi`, a divergence-form operator with principal
+coefficient $`a` becomes one with the transformed coefficient
+$`a'`, given by {name}`TauCeti.PDE.pullbackPrincipal` applied to $`\Phi` and $`a`, whose entries are
 
-`a'ᵢⱼ(x) = ∑ₖₗ (DΨ(Φ x) eₖ)ᵢ aₖₗ(Φ x) (DΨ(Φ x) eₗ)ⱼ`.
+$`a'_{ij}(x) = \sum_{k,l} (D\Psi(\Phi(x))\, e_k)_i \, a_{kl}(\Phi(x)) \, (D\Psi(\Phi(x))\, e_l)_j`.
 
-The entries of `a'` are `C¹` where `Φ` is `C¹`, `Ψ` is `C²` and the entries of `a` are `C¹`
-(`TauCeti.PDE.contDiffOn_pullbackPrincipal_apply`). This file proves the Hölder half of the
-`C^{1,α}` statement: if moreover `Φ` is `C²`, and the second derivative of `Ψ` and the first
-derivatives of the entries of `a` are `α`-Hölder near `Φ x`, `α ≤ 1`, then the first derivatives
-of the entries of `a'` are `α`-Hölder near `x`, with a common constant for all entries on a ball
-around `x`
-(`TauCeti.PDE.exists_holderOnWith_fderiv_pullbackPrincipal_apply`).
+The entries of $`a'` are $`C^1` where $`\Phi` is $`C^1`, $`\Psi` is $`C^2` and the entries of $`a`
+are $`C^1` ({name}`TauCeti.PDE.contDiffOn_pullbackPrincipal_apply`). This file proves the Hölder
+half of the $`C^{1,\alpha}` statement: if moreover $`\Phi` is $`C^2`, and the second derivative of
+$`\Psi` and the first derivatives of the entries of $`a` are $`\alpha`-Hölder near $`\Phi x`,
+$`\alpha \le 1`, then the first derivatives of the entries of $`a'` are $`\alpha`-Hölder near $`x`,
+with a common constant for all entries on a ball around $`x`
+({forward}`TauCeti.PDE.exists_holderOnWith_fderiv_pullbackPrincipal_apply`).
 
 This is the coefficient regularity that the Schauder theory up to a curved boundary needs. A
-`C^{2,α}` boundary is flattened by a shear `Φ` whose inverse `Ψ` has `α`-Hölder second
-derivative, and the Laplacian becomes the divergence-form operator with coefficient
-`pullbackPrincipal Φ 1`, whose entries are then `C^{1,α}`: this is the hypothesis of the
-`C^{2,α}` regularity of divergence-form equations near a flat boundary portion, from which
-Kellogg's theorem, the base case of the method of continuity for the Dirichlet problem on
-`C^{2,α}` domains, is assembled.
+$`C^{2,\alpha}` boundary is flattened by a shear $`\Phi` whose inverse $`\Psi` has $`\alpha`-Hölder
+second derivative, and the Laplacian becomes the divergence-form operator with coefficient
+$`\operatorname{pullbackPrincipal}(\Phi, 1)`, whose entries are then $`C^{1,\alpha}`: this is the
+hypothesis of the $`C^{2,\alpha}` regularity of divergence-form equations near a flat boundary
+portion, from which Kellogg's theorem, the base case of the method of continuity for the Dirichlet
+problem on $`C^{2,\alpha}` domains, is assembled.
 
 ## The argument
 
-Every factor in the formula for `a'ᵢⱼ` is a composite with `Φ`: `(DΨ(·) eₖ)ᵢ` and `aₖₗ` are `C¹`
-with locally `α`-Hölder derivative, and the Hölder chain rule
-`TauCeti.exists_holderOnWith_iteratedFDerivWithin_comp` makes their composites with the `C²` map
-`Φ` so. The Leibniz rule `ContinuousLinearMap.exists_holderOnWith_iteratedFDeriv_comp₂` handles
-the products and `HolderOnWith.sum` the sums. Each step shrinks the ball; finitely many steps
-leave a ball of positive radius.
+Every factor in the formula for $`a'_{ij}` is a composite with $`\Phi`: $`(D\Psi(\cdot)\, e_k)_i`
+and $`a_{kl}` are $`C^1` with locally $`\alpha`-Hölder derivative, and the Hölder chain rule
+{name}`TauCeti.exists_holderOnWith_iteratedFDerivWithin_comp` makes their composites with the $`C^2`
+map $`\Phi` so. The Leibniz rule
+{name}`ContinuousLinearMap.exists_holderOnWith_iteratedFDeriv_comp₂` handles the products and
+{name}`HolderOnWith.sum` the sums. Each step shrinks the ball; finitely many steps leave a ball of
+positive radius.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
-  §6.2 (flattening a boundary portion by a `C^{2,α}` change of variables).
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
+  §6.2 (flattening a boundary portion by a $`C^{2,\alpha}` change of variables).
 -/
 
 public section
@@ -67,7 +71,8 @@ namespace PDE
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {α : ℝ≥0} {x : E}
 
-/-- `f` is `C¹` with `α`-Hölder first derivative on every small enough ball `B(x, ρ)`. -/
+/-- {lean}`f` is $`C^1` with {lean}`α`-Hölder first derivative on every small enough ball
+$`B(x, \rho)`. -/
 private def IsC1HolderNear (α : ℝ≥0) (x : E) (f : E → ℝ) : Prop :=
   ∀ᶠ ρ in 𝓝[>] (0 : ℝ), ContDiffOn ℝ 1 f (ball x ρ) ∧
     ∃ K : ℝ≥0, HolderOnWith K α (iteratedFDeriv ℝ 1 f) (ball x ρ)
@@ -79,7 +84,8 @@ private theorem IsC1HolderNear.of_ball {f : E → ℝ} {ρ : ℝ} (hρ : 0 < ρ)
   filter_upwards [Ioc_mem_nhdsGT hρ] with ρ' hρ'
   exact ⟨hf.mono (ball_subset_ball hρ'.2), K, hK.mono (ball_subset_ball hρ'.2)⟩
 
-/-- A function agreeing near `x` with one that is `C^{1,α}` near `x` is `C^{1,α}` near `x`. -/
+/-- A function agreeing near {lean}`x` with one that is $`C^{1,\alpha}` near {lean}`x` is
+$`C^{1,\alpha}` near {lean}`x`. -/
 private theorem IsC1HolderNear.congr {f g : E → ℝ} (hf : IsC1HolderNear α x f)
     (hfg : f =ᶠ[𝓝 x] g) : IsC1HolderNear α x g := by
   obtain ⟨ε, hε, hεfg⟩ := Metric.eventually_nhds_iff_ball.1 hfg
@@ -89,8 +95,8 @@ private theorem IsC1HolderNear.congr {f g : E → ℝ} (hf : IsC1HolderNear α x
   have hev : f =ᶠ[𝓝 y] g := eventually_of_mem (isOpen_ball.mem_nhds hy) fun z hz => heq hz
   exact (hev.iteratedFDeriv ℝ 1).eq_of_nhds
 
-/-- The product of two functions that are `C^{1,α}` near `x` is `C^{1,α}` near `x`, for
-`α ≤ 1`. -/
+/-- The product of two functions that are $`C^{1,\alpha}` near {lean}`x` is $`C^{1,\alpha}` near
+{lean}`x`, for $`\alpha \le 1`. -/
 private theorem IsC1HolderNear.mul (hα : α ≤ 1) {f g : E → ℝ} (hf : IsC1HolderNear α x f)
     (hg : IsC1HolderNear α x g) : IsC1HolderNear α x (fun y => f y * g y) := by
   obtain ⟨ρ, ⟨⟨hfc, C, hC⟩, ⟨hgc, D, hD⟩⟩, hρ⟩ := ((hf.and hg).and self_mem_nhdsWithin).exists
@@ -99,7 +105,8 @@ private theorem IsC1HolderNear.mul (hα : α ≤ 1) {f g : E → ℝ} (hf : IsC1
       (ball_mem_nhds x hρ) hα hfc hgc hC hD
   exact .of_ball hr hc hK
 
-/-- A finite sum of functions that are `C^{1,α}` near `x` is `C^{1,α}` near `x`. -/
+/-- A finite sum of functions that are $`C^{1,\alpha}` near {lean}`x` is $`C^{1,\alpha}` near
+{lean}`x`. -/
 private theorem IsC1HolderNear.sum {β : Type*} [Fintype β] {f : β → E → ℝ}
     (hf : ∀ b, IsC1HolderNear α x (f b)) : IsC1HolderNear α x (fun y => ∑ b, f b y) := by
   filter_upwards [eventually_all.2 hf] with ρ hρ
@@ -109,9 +116,10 @@ private theorem IsC1HolderNear.sum {β : Type*} [Fintype β] {f : β → E → �
   have hat (b : β) : ContDiffAt ℝ 1 (f b) y := (hc b).contDiffAt (isOpen_ball.mem_nhds hy)
   exact (iteratedFDeriv_fun_sum_apply fun b _ => hat b).symm
 
-/-- **The Hölder chain rule near a point.** Let `Φ` be `C²` on an open set `s` and map it into an
-open set `t`, on which `g` is `C¹`. If the derivative of `g` is `α`-Hölder on `t ∩ B(Φ x, ρ)`,
-`α ≤ 1`, then `g ∘ Φ` is `C^{1,α}` near `x ∈ s`. -/
+/-- *The Hölder chain rule near a point.* Let {lean}`Φ` be $`C^2` on an open set {lean}`s` and map
+it into an open set {lean}`t`, on which {lean}`g` is $`C^1`. If the derivative of {lean}`g` is
+{lean}`α`-Hölder on $`t \cap B(\Phi x, \rho)`, $`\alpha \le 1`, then $`g \circ \Phi` is
+$`C^{1,\alpha}` near $`x \in s`. -/
 private theorem isC1HolderNear_comp {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {Φ : E → F} {g : F → ℝ} {s : Set E} {t : Set F} (hα : α ≤ 1) (hs : IsOpen s) (ht : IsOpen t)
     (hΦ : ContDiffOn ℝ 2 Φ s) (hmaps : MapsTo Φ s t) (hg : ContDiffOn ℝ 1 g t) (hx : x ∈ s)
@@ -133,14 +141,15 @@ private theorem isC1HolderNear_comp {F : Type*} [NormedAddCommGroup F] [NormedSp
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {U U' : Opens (EuclideanSpace ℝ ι)}
   {Φ Ψ : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {L L' : ℝ}
 
-/-- **Hölder derivatives of the transformed principal coefficient.** Let `Φ` and `Ψ` be mutually
-inverse changes of variables of order one, with Jacobian determinants at least one in absolute
-value, let `s ⊆ U'` be open and let `Φ` map `s` into an open set `t`. Suppose that `Φ` is `C²` on
-`s`, that `Ψ` is `C²` on its domain and that the entries of `a` are `C¹` on `t`. Let `x ∈ s`, and
-suppose that the second derivative of `Ψ` and the first derivatives of the entries of `a` are
-`α`-Hölder, `α ≤ 1`, on a ball around `Φ x`, the latter with a common constant. Then the first
-derivatives of the entries of the pulled-back principal coefficient are `α`-Hölder, with a common
-constant, on a ball around `x`. -/
+/-- *Hölder derivatives of the transformed principal coefficient.* Let {lean}`Φ` and {lean}`Ψ` be
+mutually inverse changes of variables of order one, with Jacobian determinants at least one in
+absolute value, let $`s \subseteq U'` be open and let {lean}`Φ` map {lean}`s` into an open set
+{lean}`t`. Suppose that {lean}`Φ` is $`C^2` on {lean}`s`, that {lean}`Ψ` is $`C^2` on its domain and
+that the entries of {lean}`a` are $`C^1` on {lean}`t`. Let $`x \in s`, and suppose that the second
+derivative of {lean}`Ψ` and the first derivatives of the entries of {lean}`a` are {lean}`α`-Hölder,
+$`\alpha \le 1`, on a ball around {lean}`Φ x`, the latter with a common constant. Then the first
+derivatives of the entries of the pulled-back principal coefficient are {lean}`α`-Hölder, with a
+common constant, on a ball around {lean}`x`. -/
 theorem exists_holderOnWith_fderiv_pullbackPrincipal_apply
     (hΦ : Wkp.IsChangeOfVariables 1 U' U Φ L 1) (hΨ : Wkp.IsChangeOfVariables 1 U U' Ψ L' 1)
     (hΨΦ : LeftInvOn Ψ Φ U') (hΦΨ : RightInvOn Ψ Φ U) (hα : α ≤ 1)

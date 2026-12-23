@@ -8,37 +8,41 @@ module
 public import TauCeti.Analysis.OrthogonalPolynomials.System
 public import TauCeti.Analysis.OrthogonalPolynomials.Zeros
 import TauCeti.Analysis.OrthogonalPolynomials.GaussQuadrature
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Zeros of orthogonal polynomials of different degrees
 
-For an orthogonality measure `μ` and `m < n`, every open interval between two zeros of the
-orthogonal polynomial `p_m` contains a zero of `p_n` (DLMF §18.2(vi)). For `n = m + 1` this also
+For an orthogonality measure $`\mu` and $`m < n`, every open interval between two zeros of the
+orthogonal polynomial $`p_m` contains a zero of $`p_n` (DLMF §18.2(vi)). For $`n = m + 1` this also
 follows from the interlacing of the zeros.
 
-For zeros `a < b` of `p_m`, let `r` be the product of the factors of `p_m` at its other zeros.
-Then `p_m r = (x - a) (x - b) r²` is nonnegative off `(a, b)`, its integral is `0` since
-`deg r < m`, and its degree is less than `2 n`, so that the `n`-point Gauss quadrature rule
-integrates it exactly. If no node were in `(a, b)`, every term of the rule would be nonnegative,
-hence zero, and `p_m` would vanish at the `n > m` nodes.
+For zeros $`a < b` of $`p_m`, let $`r` be the product of the factors of $`p_m` at its other zeros.
+Then $`p_m r = (x - a) (x - b) r^2` is nonnegative off $`(a, b)`, its integral is $`0` since
+$`\deg r < m`, and its degree is less than $`2 n`, so that the $`n`-point Gauss quadrature rule
+integrates it exactly. If no node were in $`(a, b)`, every term of the rule would be nonnegative,
+hence zero, and $`p_m` would vanish at the $`n > m` nodes.
 
 ## Main results
 
-* `IsOrthogonalityMeasure.exists_zero_between`: the statement for the indexed zeros of the monic
-  orthogonal polynomials.
-* `IsOrthogonal.exists_mem_Ioo_eval_eq_zero`: the statement for the roots of the members of an
-  orthogonal system.
+* {forward (full := TauCeti.OrthogonalPolynomials.IsOrthogonalityMeasure.exists_zero_between)}`IsOrthogonalityMeasure.exists_zero_between`:
+  the statement for the indexed zeros of the monic orthogonal polynomials.
+* {forward (full := TauCeti.OrthogonalPolynomials.IsOrthogonal.exists_mem_Ioo_eval_eq_zero)}`IsOrthogonal.exists_mem_Ioo_eval_eq_zero`:
+  the statement for the roots of the members of an orthogonal system.
 
 ## References
 
-* G. E. Andrews, R. Askey, R. Roy, *Special Functions*, Cambridge University Press, 1999,
+* G. E. Andrews, R. Askey, R. Roy, _Special Functions_, Cambridge University Press, 1999,
   Theorem 5.4.3, p. 253.
-* T. S. Chihara, *An Introduction to Orthogonal Polynomials*, Gordon and Breach, 1978, Ch. I,
+* T. S. Chihara, _An Introduction to Orthogonal Polynomials_, Gordon and Breach, 1978, Ch. I,
   Theorem 6.2, p. 34.
-* NIST Digital Library of Mathematical Functions, §18.2(vi), <https://dlmf.nist.gov/18.2.vi>.
+* NIST Digital Library of Mathematical Functions, §18.2(vi), {url}`https://dlmf.nist.gov/18.2.vi`.
 
-Adapted from B. Braams, `lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/OrthogonalPolynomials/ZeroSeparation.lean`.
+Adapted from B. Braams, [lean-DLMF](https://github.com/bjbraams/lean-DLMF)
+({url}`https://github.com/bjbraams/lean-DLMF`), file
+[DLMF/OrthogonalPolynomials/ZeroSeparation.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/OrthogonalPolynomials/ZeroSeparation.lean).
 -/
 
 public section
@@ -49,9 +53,9 @@ namespace TauCeti.OrthogonalPolynomials
 
 variable {μ : Measure ℝ}
 
-/-- **Separation of zeros** (DLMF §18.2(vi); Andrews–Askey–Roy, Theorem 5.4.3). For an
-orthogonality measure `μ` and `m < n`, between any two zeros of `monic μ m` there is a zero of
-`monic μ n`. -/
+/-- *Separation of zeros* (DLMF §18.2(vi); Andrews–Askey–Roy, Theorem 5.4.3). For an orthogonality
+measure {lean}`μ` and $`m < n`, between any two zeros of {lean}`monic μ m` there is a zero of
+{lean}`monic μ n`. -/
 theorem IsOrthogonalityMeasure.exists_zero_between (hμ : IsOrthogonalityMeasure μ) {m n : ℕ}
     (hmn : m < n) {i j : Fin m} (hij : i < j) :
     ∃ k : Fin n, zeros μ m i < zeros μ n k ∧ zeros μ n k < zeros μ m j := by
@@ -90,8 +94,8 @@ theorem IsOrthogonalityMeasure.exists_zero_between (hμ : IsOrthogonalityMeasure
   rw [eval_mul] at hk'
   exact (mul_eq_zero.1 hk').elim id fun h => by rw [hfac, eval_mul, eval_mul, h, mul_zero, mul_zero]
 
-/-- **Separation of zeros** for an orthogonal system `p` of an orthogonality measure: for `m < n`,
-every open interval between two roots of `p m` contains a root of `p n`. -/
+/-- *Separation of zeros* for an orthogonal system {lean}`p` of an orthogonality measure: for
+$`m < n`, every open interval between two roots of {lean}`p m` contains a root of {lean}`p n`. -/
 theorem IsOrthogonal.exists_mem_Ioo_eval_eq_zero {p : ℕ → ℝ[X]} (hp : IsOrthogonal μ p)
     (hμ : IsOrthogonalityMeasure μ) {m n : ℕ} (hmn : m < n) {a b : ℝ} (hab : a < b)
     (ha : (p m).eval a = 0) (hb : (p m).eval b = 0) : ∃ x ∈ Set.Ioo a b, (p n).eval x = 0 := by

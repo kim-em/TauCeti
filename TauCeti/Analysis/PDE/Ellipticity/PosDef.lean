@@ -8,31 +8,34 @@ module
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import TauCeti.Analysis.PDE.Ellipticity.Basic
 import TauCeti.Topology.Algebra.Module.BilinearForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform ellipticity of continuous positive-definite matrix fields on compact sets
 
-A continuous matrix field `a : X → Matrix ι ι ℝ` on a compact set `K` whose quadratic form is
-pointwise strictly positive on nonzero vectors is uniformly elliptic on `K`: there is a constant
-`λ > 0` with `λ ‖ξ‖² ≤ ξᵀ a(x) ξ` for all `x ∈ K`, and the operator norms of
-`matrixBilinearForm (a x)` are bounded on `K`. When `K` is nonempty these come from the positive
-minimum of the quadratic form on the compact product `K × Sⁿ⁻¹` and boundedness of the
-continuous bilinear-form field on `K`. No symmetry of `a` is required
-(`TauCeti.PDE.exists_uniformlyEllipticOn_of_isCompact`); the lower bound is the matrix case of
-`IsCompact.exists_pos_forall_mul_norm_sq_le`. In particular, every continuous field of
-positive-definite matrices on a compact set is uniformly elliptic
-(`TauCeti.PDE.exists_uniformlyEllipticOn_of_isCompact_of_posDef`).
+A continuous matrix field $`a : X \to \operatorname{Matrix}(\iota, \iota, \mathbb{R})` on a compact
+set $`K` whose quadratic form is pointwise strictly positive on nonzero vectors is uniformly
+elliptic on $`K`: there is a constant $`\lambda > 0` with $`\lambda \|\xi\|^2 \le \xi^T a(x) \xi`
+for all $`x \in K`, and the operator norms of $`\operatorname{matrixBilinearForm}(a(x))` are bounded
+on $`K`. When $`K` is nonempty these come from the positive minimum of the quadratic form on the
+compact product $`K \times S^{n-1}` and boundedness of the continuous bilinear-form field on $`K`.
+No symmetry of $`a` is required ({forward}`TauCeti.PDE.exists_uniformlyEllipticOn_of_isCompact`);
+the lower bound is the matrix case of {name}`IsCompact.exists_pos_forall_mul_norm_sq_le`. In
+particular, every continuous field of positive-definite matrices on a compact set is uniformly
+elliptic ({forward}`TauCeti.PDE.exists_uniformlyEllipticOn_of_isCompact_of_posDef`).
 
 ## Main results
 
-* `TauCeti.PDE.exists_uniformlyEllipticOn_of_isCompact`: a continuous matrix field on a compact set
-  whose quadratic form is strictly positive away from zero is uniformly elliptic there.
-* `TauCeti.PDE.exists_uniformlyEllipticOn_of_isCompact_of_posDef`: the symmetric specialization to
-  positive-definite matrices (`Matrix.PosDef`).
+* {forward}`TauCeti.PDE.exists_uniformlyEllipticOn_of_isCompact`: a continuous matrix field on a
+  compact set whose quadratic form is strictly positive away from zero is uniformly elliptic there.
+* {forward}`TauCeti.PDE.exists_uniformlyEllipticOn_of_isCompact_of_posDef`: the symmetric
+  specialization to positive-definite matrices ({name}`Matrix.PosDef`).
 
 ## References
 
-* D. Gilbarg and N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg and N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Springer (2001), Chapter 3.
 
 ## Attribution
@@ -49,9 +52,10 @@ namespace TauCeti.PDE
 
 variable {X : Type*} [TopologicalSpace X] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Uniform ellipticity on a compact set.** Let `a : X → Matrix ι ι ℝ` be continuous on a compact
-set `K`, and suppose `ξᵀ a(x) ξ > 0` for every `x ∈ K` and every nonzero `ξ`. Then there exist
-constants `0 < λ ≤ Λ` such that `a` is uniformly elliptic on `K`. No symmetry of `a` is assumed. -/
+/-- *Uniform ellipticity on a compact set.* Let {lean}`a : X → Matrix ι ι ℝ` be continuous on a
+compact set {lean}`K`, and suppose $`\xi^T a(x) \xi > 0` for every $`x \in K` and every nonzero
+$`\xi`. Then there exist constants $`0 < \lambda \le \Lambda` such that {lean}`a` is uniformly
+elliptic on {lean}`K`. No symmetry of {lean}`a` is assumed. -/
 theorem exists_uniformlyEllipticOn_of_isCompact {K : Set X} (hK : IsCompact K)
     {a : X → Matrix ι ι ℝ} (ha : ContinuousOn a K)
     (hpos : ∀ x ∈ K, ∀ ξ : EuclideanSpace ℝ ι, ξ ≠ 0 → 0 < (a x).toQuadraticForm' ξ) :
@@ -68,7 +72,7 @@ theorem exists_uniformlyEllipticOn_of_isCompact {K : Set X} (hK : IsCompact K)
     (matrixBilinearForm (a x)).le_of_opNorm₂_le_of_le
       ((hM x hx).trans (le_max_right lam M)) (le_refl ‖η‖) (le_refl ‖ξ‖)
 
-/-- **Continuous positive-definite matrix fields on compact sets are uniformly elliptic.** -/
+/-- *Continuous positive-definite matrix fields on compact sets are uniformly elliptic.* -/
 theorem exists_uniformlyEllipticOn_of_isCompact_of_posDef {K : Set X} (hK : IsCompact K)
     {a : X → Matrix ι ι ℝ} (ha : ContinuousOn a K) (hpos : ∀ x ∈ K, (a x).PosDef) :
     ∃ lam Lam : ℝ, UniformlyEllipticOn K a lam Lam := by
@@ -77,8 +81,8 @@ theorem exists_uniformlyEllipticOn_of_isCompact_of_posDef {K : Set X} (hK : IsCo
   simpa only [Matrix.toQuadraticForm'_apply, star_trivial] using
     (hpos x hx).dotProduct_mulVec_pos hξ'
 
-/-- A continuous matrix field with a positive lower bound on `S ∩ K`, where `K` is compact,
-is uniformly elliptic there; compactness supplies the upper bound. -/
+/-- A continuous matrix field with a positive lower bound on $`S \cap K`, where {lean}`K` is
+compact, is uniformly elliptic there; compactness supplies the upper bound. -/
 theorem exists_uniformlyEllipticOn_inter_of_isCompact {S K : Set X} (hK : IsCompact K)
     {lam : ℝ} {a : X → Matrix ι ι ℝ} (hlam : 0 < lam)
     (ha : ∀ x ∈ S ∩ K, ∀ v : EuclideanSpace ℝ ι,

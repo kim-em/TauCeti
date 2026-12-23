@@ -12,37 +12,43 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Order.MonotoneConvergence
 import TauCeti.Algebra.Order.Group.MinMax
 import TauCeti.Analysis.Calculus.MeanValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Global convergence of trust-region methods
 
-The basic trust-region method (Nocedal and Wright, *Numerical Optimization*, 2nd ed.,
-Algorithm 4.1) minimizes a smooth `f` on a real Hilbert space as follows. At the iterate `x k`
-with radius `Δ k` it chooses a step `p k` that decreases the quadratic model
-`TauCeti.trModel (∇ f (x k)) (B k)`, compares the actual reduction `f (x k) - f (x k + p k)` with
-the predicted reduction `-trModel (∇ f (x k)) (B k) (p k)`, accepts the step if their ratio
-exceeds a threshold `η`, and shrinks, keeps or expands the radius according to that ratio.
+The basic trust-region method (Nocedal and Wright, _Numerical Optimization_, 2nd ed., Algorithm 4.1)
+minimizes a smooth $`f` on a real Hilbert space as follows. At the iterate $`x(k)` with radius
+$`\Delta k` it chooses a step $`p(k)` that decreases the quadratic model {name}`TauCeti.trModel`
+applied to $`\nabla f(x(k))` and $`B(k)`, compares the actual reduction $`f(x(k)) - f(x(k) + p(k))`
+with the predicted reduction $`-\operatorname{trModel}(\nabla f(x(k)), B(k), p(k))`, accepts the
+step if their ratio exceeds a threshold $`\eta`, and shrinks, keeps or expands the radius according
+to that ratio.
 
 This file defines
 
-* `TauCeti.trRatio`: the ratio of actual to predicted reduction (Nocedal–Wright (4.4));
-* `TauCeti.IsTrustRegionRun`: the predicate that sequences of iterates, steps and radii form a
-  run of Algorithm 4.1 whose steps have length at most `γ` times the radius and decrease the
-  model by at least `c₁` times the Cauchy decrease `TauCeti.cauchyBound` (Nocedal–Wright (4.20)).
+* {forward}`TauCeti.trRatio`: the ratio of actual to predicted reduction (Nocedal–Wright (4.4));
+* {forward}`TauCeti.IsTrustRegionRun`: the predicate that sequences of iterates, steps and radii
+  form a run of Algorithm 4.1 whose steps have length at most $`\gamma` times the radius and
+  decrease the model by at least $`c_1` times the Cauchy decrease {name}`TauCeti.cauchyBound`
+  (Nocedal–Wright (4.20)).
 
 The main results are
 
-* `TauCeti.abs_trRatio_sub_one_le`: a second-order Taylor bound on `f` makes the ratio close to
-  `1` for short steps;
-* `TauCeti.IsTrustRegionRun.frequently_norm_gradient_lt`: for `0 ≤ η < 1/4`, if `f` is bounded
-  below on the initial sublevel set, differentiable with Lipschitz gradient on a neighbourhood of
-  it, and the model Hessians are bounded, then `liminf ‖∇ f (x k)‖ = 0`
-  (Nocedal–Wright, Theorem 4.5, there for `η = 0`);
-* `TauCeti.IsTrustRegionRun.tendsto_norm_gradient`: under the same hypotheses with `0 < η`,
-  `∇ f (x k) → 0` (Nocedal–Wright, Theorem 4.6).
+* {forward}`TauCeti.abs_trRatio_sub_one_le`: a second-order Taylor bound on $`f` makes the ratio
+  close to $`1` for short steps;
+* {forward}`TauCeti.IsTrustRegionRun.frequently_norm_gradient_lt`: for $`0 \le \eta < 1/4`, if $`f`
+  is bounded below on the initial sublevel set, differentiable with Lipschitz gradient on a
+  neighbourhood of it, and the model Hessians are bounded, then $`\liminf \|\nabla f (x k)\| = 0`
+  (Nocedal–Wright, Theorem 4.5, there for $`\eta = 0`);
+* {forward}`TauCeti.IsTrustRegionRun.tendsto_norm_gradient`: under the same hypotheses with
+  $`0 < \eta`, $`\nabla f(x(k)) \to 0` (Nocedal–Wright, Theorem 4.6).
 
-Unlike the source, no hypothesis that the gradient never vanishes along the run is needed, and
-the constants `γ` and `c₁` of the step-length and decrease conditions are arbitrary with `0 < c₁`.
+Unlike the source, no hypothesis that the gradient never vanishes along the run is needed, and the
+constants $`\gamma` and $`c_1` of the step-length and decrease conditions are arbitrary with
+$`0 < c_1`.
 -/
 
 public section
@@ -54,11 +60,11 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
 
-/-! ### The ratio of actual to predicted reduction -/
+/-! ## The ratio of actual to predicted reduction -/
 
-/-- The ratio `(f x - f (x + p)) / -trModel (∇ f x) B p` of the actual reduction of `f` at the step
-`p` from `x` to the reduction predicted by the trust-region model with Hessian `B`
-(Nocedal–Wright (4.4)). It is `0` when the predicted reduction vanishes. -/
+/-- The ratio {lean}`(f x - f (x + p)) / -trModel (∇ f x) B p` of the actual reduction of {lean}`f`
+at the step {lean}`p` from {lean}`x` to the reduction predicted by the trust-region model with
+Hessian {lean}`B` (Nocedal–Wright (4.4)). It is $`0` when the predicted reduction vanishes. -/
 noncomputable def trRatio (f : E → ℝ) (B : E →L[ℝ] E) (x p : E) : ℝ :=
   (f x - f (x + p)) / -trModel (∇ f x) B p
 
@@ -67,16 +73,16 @@ theorem trRatio_def (f : E → ℝ) (B : E →L[ℝ] E) (x p : E) :
     trRatio f B x p = (f x - f (x + p)) / -trModel (∇ f x) B p := by
   rw [trRatio]
 
-/-- The ratio is `0` when the predicted reduction vanishes. -/
+/-- The ratio is $`0` when the predicted reduction vanishes. -/
 @[simp]
 theorem trRatio_of_trModel_eq_zero {f : E → ℝ} {B : E →L[ℝ] E} {x p : E}
     (h : trModel (∇ f x) B p = 0) : trRatio f B x p = 0 := by
   rw [trRatio_def, h, neg_zero, div_zero]
 
-/-- **The ratio of a short step.** If the predicted reduction is positive and `f` agrees with its
-first-order Taylor polynomial at `x` up to `K / 2 * ‖p‖ ^ 2` at `x + p`, then the ratio differs
-from `1` by at most `(K + ‖B‖) / 2 * ‖p‖ ^ 2` divided by the predicted reduction.
-See Nocedal and Wright, *Numerical Optimization*, 2nd ed., (4.22)–(4.23). -/
+/-- *The ratio of a short step.* If the predicted reduction is positive and {lean}`f` agrees with
+its first-order Taylor polynomial at {lean}`x` up to $`K / 2 \cdot \|p\|^2` at $`x + p`, then the
+ratio differs from $`1` by at most $`(K + \|B\|) / 2 \cdot \|p\|^2` divided by the predicted
+reduction. See Nocedal and Wright, _Numerical Optimization_, 2nd ed., (4.22)–(4.23). -/
 theorem abs_trRatio_sub_one_le {f : E → ℝ} {B : E →L[ℝ] E} {x p : E} {K : ℝ}
     (hpred : 0 < -trModel (∇ f x) B p)
     (htaylor : |f (x + p) - f x - ⟪∇ f x, p⟫_ℝ| ≤ K / 2 * ‖p‖ ^ 2) :
@@ -101,30 +107,31 @@ theorem abs_trRatio_sub_one_le {f : E → ℝ} {B : E →L[ℝ] E} {x p : E} {K 
 
 /-! ### Trust-region runs -/
 
-/-- A run of the basic trust-region method (Nocedal–Wright, Algorithm 4.1) with iterates `x`,
-steps `p`, radii `Δ` and model Hessians `B`: the initial radius lies in `(0, Δmax]`, each step has
-length at most `γ * Δ k` and decreases the model by at least `c₁` times the Cauchy decrease
-(Nocedal–Wright (4.20)), the step is accepted exactly when the ratio `trRatio` exceeds `η`, and
-the radius is divided by `4` when the ratio is below `1/4`, doubled (up to `Δmax`) when the ratio
-exceeds `3/4` and the step reaches the boundary, and kept otherwise. -/
+/-- A run of the basic trust-region method (Nocedal–Wright, Algorithm 4.1) with iterates {lean}`x`,
+steps {lean}`p`, radii {lean}`Δ` and model Hessians {lean}`B`: the initial radius lies in
+$`(0, \Delta_{\max}]`, each step has length at most $`\gamma \cdot \Delta(k)` and decreases the
+model by at least {lean}`c₁` times the Cauchy decrease (Nocedal–Wright (4.20)), the step is accepted
+exactly when the ratio {name}`trRatio` exceeds {lean}`η`, and the radius is divided by $`4` when the
+ratio is below $`1/4`, doubled (up to {lean}`Δmax`) when the ratio exceeds $`3/4` and the step
+reaches the boundary, and kept otherwise. -/
 structure IsTrustRegionRun (f : E → ℝ) (B : ℕ → E →L[ℝ] E) (Δmax η c₁ γ : ℝ)
     (x p : ℕ → E) (Δ : ℕ → ℝ) : Prop where
   /-- The initial radius is positive. -/
   radius_pos : 0 < Δ 0
-  /-- The initial radius is at most the radius bound `Δmax`. -/
+  /-- The initial radius is at most the radius bound {lean}`Δmax`. -/
   radius_le : Δ 0 ≤ Δmax
-  /-- Each step has length at most `γ` times the current radius. -/
+  /-- Each step has length at most {lean}`γ` times the current radius. -/
   norm_step_le : ∀ k, ‖p k‖ ≤ γ * Δ k
-  /-- Each step decreases the model by at least `c₁` times the Cauchy decrease. -/
+  /-- Each step decreases the model by at least {lean}`c₁` times the Cauchy decrease. -/
   model_decrease : ∀ k,
     trModel (∇ f (x k)) (B k) (p k) ≤ -(c₁ * cauchyBound (∇ f (x k)) (B k) (Δ k))
-  /-- A step whose ratio exceeds `η` is accepted. -/
+  /-- A step whose ratio exceeds {lean}`η` is accepted. -/
   accept : ∀ k, η < trRatio f (B k) (x k) (p k) → x (k + 1) = x k + p k
-  /-- A step whose ratio is at most `η` is rejected. -/
+  /-- A step whose ratio is at most {lean}`η` is rejected. -/
   reject : ∀ k, trRatio f (B k) (x k) (p k) ≤ η → x (k + 1) = x k
-  /-- A ratio below `1/4` divides the radius by `4`. -/
+  /-- A ratio below $`1/4` divides the radius by $`4`. -/
   shrink : ∀ k, trRatio f (B k) (x k) (p k) < 1 / 4 → Δ (k + 1) = Δ k / 4
-  /-- A ratio above `3/4` for a step on the boundary doubles the radius, up to `Δmax`. -/
+  /-- A ratio above $`3/4` for a step on the boundary doubles the radius, up to {lean}`Δmax`. -/
   expand : ∀ k, 3 / 4 < trRatio f (B k) (x k) (p k) → ‖p k‖ = Δ k →
     Δ (k + 1) = min (2 * Δ k) Δmax
   /-- In every other case the radius is kept. -/
@@ -135,8 +142,8 @@ namespace IsTrustRegionRun
 
 variable {f : E → ℝ} {B : ℕ → E →L[ℝ] E} {Δmax η c₁ γ : ℝ} {x p : ℕ → E} {Δ : ℕ → ℝ}
 
-/-- **The radius update.** At each step of a trust-region run the radius is divided by `4`, which
-happens only for a ratio below `1/4`, doubled up to `Δmax`, or kept. -/
+/-- *The radius update.* At each step of a trust-region run the radius is divided by $`4`, which
+happens only for a ratio below $`1/4`, doubled up to {lean}`Δmax`, or kept. -/
 theorem radius_succ_eq_or (hrun : IsTrustRegionRun f B Δmax η c₁ γ x p Δ) (k : ℕ) :
     (trRatio f (B k) (x k) (p k) < 1 / 4 ∧ Δ (k + 1) = Δ k / 4) ∨
       Δ (k + 1) = min (2 * Δ k) Δmax ∨ Δ (k + 1) = Δ k := by
@@ -146,7 +153,7 @@ theorem radius_succ_eq_or (hrun : IsTrustRegionRun f B Δmax η c₁ γ x p Δ) 
   · exact .inr (.inl (hrun.expand k he.1 he.2))
   · exact .inr (.inr (hrun.keep k (not_lt.1 hs) he))
 
-/-- Every radius of a trust-region run is positive and at most `Δmax`. -/
+/-- Every radius of a trust-region run is positive and at most {lean}`Δmax`. -/
 theorem radius_mem_Ioc (hrun : IsTrustRegionRun f B Δmax η c₁ γ x p Δ) (k : ℕ) :
     Δ k ∈ Ioc 0 Δmax := by
   induction k with
@@ -158,7 +165,7 @@ theorem radius_mem_Ioc (hrun : IsTrustRegionRun f B Δmax η c₁ γ x p Δ) (k 
     · exact ⟨lt_min (by linarith) (h0.trans_le h1), min_le_right _ _⟩
     · exact ⟨h0, h1⟩
 
-/-- The radius of a trust-region run shrinks by at most a factor of `4` at each step. -/
+/-- The radius of a trust-region run shrinks by at most a factor of $`4` at each step. -/
 theorem div_four_le_radius_succ (hrun : IsTrustRegionRun f B Δmax η c₁ γ x p Δ) (k : ℕ) :
     Δ k / 4 ≤ Δ (k + 1) := by
   obtain ⟨h0, h1⟩ := hrun.radius_mem_Ioc k
@@ -166,7 +173,7 @@ theorem div_four_le_radius_succ (hrun : IsTrustRegionRun f B Δmax η c₁ γ x 
   · exact le_min (by linarith) (by linarith)
   · linarith
 
-/-- A step whose ratio is at least `1/4` does not shrink the radius. -/
+/-- A step whose ratio is at least $`1/4` does not shrink the radius. -/
 theorem radius_le_radius_succ (hrun : IsTrustRegionRun f B Δmax η c₁ γ x p Δ) {k : ℕ}
     (hρ : 1 / 4 ≤ trRatio f (B k) (x k) (p k)) : Δ k ≤ Δ (k + 1) := by
   obtain ⟨h0, h1⟩ := hrun.radius_mem_Ioc k
@@ -176,8 +183,9 @@ theorem radius_le_radius_succ (hrun : IsTrustRegionRun f B Δmax η c₁ γ x p 
     exact le_min (by linarith) h1
   · rw [h]
 
-/-- **The decrease of an accepted step.** For `0 ≤ η` and `0 ≤ c₁`, an accepted step whose ratio
-is at least `t ≥ 0` decreases `f` by at least `t` times `c₁` times the Cauchy decrease. -/
+/-- *The decrease of an accepted step.* For $`0 \le \eta` and $`0 \le c_1`, an accepted step whose
+ratio is at least $`t \ge 0` decreases {lean}`f` by at least {lean}`t` times {lean}`c₁` times the
+Cauchy decrease. -/
 theorem mul_le_sub_apply_succ (hrun : IsTrustRegionRun f B Δmax η c₁ γ x p Δ) (hη : 0 ≤ η)
     (hc₁ : 0 ≤ c₁) {k : ℕ} {t : ℝ} (ht : 0 ≤ t) (htρ : t ≤ trRatio f (B k) (x k) (p k))
     (hηρ : η < trRatio f (B k) (x k) (p k)) :
@@ -195,7 +203,7 @@ theorem mul_le_sub_apply_succ (hrun : IsTrustRegionRun f B Δmax η c₁ γ x p 
       ≤ t * -trModel (∇ f (x k)) (B k) (p k) := mul_le_mul_of_nonneg_left hcb ht
     _ ≤ _ := mul_le_mul_of_nonneg_right htρ hm0.le
 
-/-- For `0 ≤ η` and `0 ≤ c₁`, the objective never increases along a trust-region run. -/
+/-- For $`0 \le \eta` and $`0 \le c_1`, the objective never increases along a trust-region run. -/
 theorem antitone_apply (hrun : IsTrustRegionRun f B Δmax η c₁ γ x p Δ) (hη : 0 ≤ η)
     (hc₁ : 0 ≤ c₁) : Antitone fun k ↦ f (x k) :=
   antitone_nat_of_succ_le fun k ↦ by
@@ -208,8 +216,9 @@ theorem antitone_apply (hrun : IsTrustRegionRun f B Δmax η c₁ γ x p Δ) (h�
 /-! ### Global convergence -/
 
 omit [CompleteSpace E] in
-/-- A lower bound `ε ≤ ‖g‖` on the gradient and a bound `‖B‖ ≤ β` on the model Hessian bound the
-Cauchy decrease below by `ε / 2 * min a (ε / (|β| + 1))` for every `0 ≤ a ≤ Δ`. -/
+/-- A lower bound $`\varepsilon \le \|g\|` on the gradient and a bound $`\|B\| \le \beta` on the
+model Hessian bound the Cauchy decrease below by {lean}`ε / 2 * min a (ε / (|β| + 1))` for every
+$`0 \le a \le \Delta`. -/
 private theorem mul_min_le_cauchyBound {g : E} {B : E →L[ℝ] E} {β ε a Δ : ℝ} (hB : ‖B‖ ≤ β)
     (hε : 0 ≤ ε) (hg : ε ≤ ‖g‖) (ha : 0 ≤ a) (haΔ : a ≤ Δ) :
     ε / 2 * min a (ε / (|β| + 1)) ≤ cauchyBound g B Δ := by
@@ -221,8 +230,8 @@ private theorem mul_min_le_cauchyBound {g : E} {B : E →L[ℝ] E} {β ε a Δ :
 
 variable {β R₀ : ℝ} {K : ℝ≥0}
 
-/-- While the gradient has norm at least `ε`, a small enough radius forces the ratio to be at
-least `1/2`: the Taylor bound makes the actual reduction close to the predicted one. -/
+/-- While the gradient has norm at least {lean}`ε`, a small enough radius forces the ratio to be at
+least $`1/2`: the Taylor bound makes the actual reduction close to the predicted one. -/
 private theorem exists_half_le_trRatio (hrun : IsTrustRegionRun f B Δmax η c₁ γ x p Δ)
     (hη : 0 ≤ η) (hc₁ : 0 < c₁) (hB : ∀ k, ‖B k‖ ≤ β) (hR₀ : 0 < R₀)
     (hdiff : DifferentiableOn ℝ f (thickening R₀ {y | f y ≤ f (x 0)}))
@@ -274,8 +283,9 @@ private theorem exists_half_le_trRatio (hrun : IsTrustRegionRun f B Δmax η c�
     ((div_le_iff₀ hpred).2 (by linarith : _ ≤ 1 / 2 * -trModel (∇ f (x k)) (B k) (p k)))
   linarith [(abs_le.1 habs).1]
 
-/-- While the gradient has norm at least `ε` from the index `N` on, the radii stay bounded away
-from `0`: a small radius is never shrunk, and no radius shrinks by more than a factor of `4`. -/
+/-- While the gradient has norm at least {lean}`ε` from the index {lean}`N` on, the radii stay
+bounded away from $`0`: a small radius is never shrunk, and no radius shrinks by more than a factor
+of $`4`. -/
 private theorem exists_le_radius (hrun : IsTrustRegionRun f B Δmax η c₁ γ x p Δ) (hη : 0 ≤ η)
     (hc₁ : 0 < c₁) (hB : ∀ k, ‖B k‖ ≤ β) (hR₀ : 0 < R₀)
     (hdiff : DifferentiableOn ℝ f (thickening R₀ {y | f y ≤ f (x 0)}))
@@ -290,8 +300,8 @@ private theorem exists_le_radius (hrun : IsTrustRegionRun f B Δmax η c₁ γ x
     · exact ih.trans (hrun.radius_le_radius_succ (by linarith [h k (hg k hk) hΔ]))
     · exact (min_le_right _ _).trans (by linarith [hrun.div_four_le_radius_succ k])
 
-/-- Along a trust-region run with `0 ≤ η` and `0 ≤ c₁`, if `f` is bounded below on the initial
-sublevel set then `f (x k)` converges, to a limit below every `f (x k)`. -/
+/-- Along a trust-region run with $`0 \le \eta` and $`0 \le c_1`, if {lean}`f` is bounded below on
+the initial sublevel set then $`f(x(k))` converges, to a limit below every $`f(x(k))`. -/
 private theorem exists_tendsto_apply (hrun : IsTrustRegionRun f B Δmax η c₁ γ x p Δ)
     (hη : 0 ≤ η) (hc₁ : 0 ≤ c₁) (hbdd : BddBelow (f '' {y | f y ≤ f (x 0)})) :
     ∃ L, Tendsto (fun k ↦ f (x k)) atTop (𝓝 L) ∧ ∀ k, L ≤ f (x k) := by
@@ -300,14 +310,16 @@ private theorem exists_tendsto_apply (hrun : IsTrustRegionRun f B Δmax η c₁ 
     (hbdd.mono (by rintro _ ⟨k, rfl⟩; exact ⟨x k, hanti (Nat.zero_le k), rfl⟩))
   exact ⟨_, h, hanti.le_of_tendsto h⟩
 
-/-- **Global convergence of trust-region methods, `liminf` form.** Let `0 ≤ η < 1/4` and
-`0 < c₁`, let the model Hessians be bounded, `‖B k‖ ≤ β`, and let `f` be bounded below on the
-initial sublevel set `S = {y | f y ≤ f (x 0)}` and differentiable with `K`-Lipschitz gradient on
-its `R₀`-thickening. Then along every trust-region run, `‖∇ f (x k)‖ < ε` for infinitely many `k`,
-for every `ε > 0`; that is, `liminf ‖∇ f (x k)‖ = 0`.
+/-- *Global convergence of trust-region methods, {name}`liminf` form.* Let $`0 \le \eta < 1/4` and
+$`0 < c_1`, let the model Hessians be bounded, $`\|B k\| \le \beta`, and let {lean}`f` be bounded
+below on the initial sublevel set $`S =` {lean}`{y | f y ≤ f (x 0)}` and differentiable with
+{lean}`K`-Lipschitz gradient on its {lean}`R₀`-thickening. Then along every trust-region run,
+$`\|\nabla f (x k)\| < \varepsilon` for infinitely many $`k`, for every $`\varepsilon > 0`; that is,
+$`\liminf \|\nabla f (x k)\| = 0`.
 
-See Nocedal and Wright, *Numerical Optimization*, 2nd ed., Theorem 4.5, stated there for `η = 0`,
-`γ ≥ 1` and `c₁ ≤ 1`, and for runs along which the gradient never vanishes. -/
+See Nocedal and Wright, _Numerical Optimization_, 2nd ed., Theorem 4.5, stated there for
+$`\eta = 0`, $`\gamma \ge 1` and $`c_1 \le 1`, and for runs along which the gradient never vanishes.
+-/
 theorem frequently_norm_gradient_lt (hrun : IsTrustRegionRun f B Δmax η c₁ γ x p Δ)
     (hη : 0 ≤ η) (hη' : η < 1 / 4) (hc₁ : 0 < c₁) (hB : ∀ k, ‖B k‖ ≤ β)
     (hbdd : BddBelow (f '' {y | f y ≤ f (x 0)})) (hR₀ : 0 < R₀)
@@ -348,10 +360,11 @@ theorem frequently_norm_gradient_lt (hrun : IsTrustRegionRun f B Δmax η c₁ �
   rw [lt_div_iff₀' (hrun.radius_mem_Ioc (max M N)).1] at hj
   linarith
 
-/-- While the gradient has norm at least `ε` from `x m` to `x (m + j - 1)`, `f` decreases from
-`x m` to `x (m + j)` by at least a fixed multiple of `min (‖x (m + j) - x m‖ / (|γ| + 1)) b`:
-each accepted step decreases `f` by at least `η c₁ ε / 2` times the minimum of its length over
-`|γ| + 1` and `b = ε / (|β| + 1)`, and these minima add up along the run. -/
+/-- While the gradient has norm at least {lean}`ε` from {lean}`x m` to {lean}`x (m + j - 1)`,
+{lean}`f` decreases from {lean}`x m` to {lean}`x (m + j)` by at least a fixed multiple of
+$`\min (\|x (m + j) - x m\| / (|\gamma| + 1)) b`: each accepted step decreases {lean}`f` by at least
+$`\eta c_1 \varepsilon / 2` times the minimum of its length over $`|\gamma| + 1` and
+$`b = \varepsilon / (|\beta| + 1)`, and these minima add up along the run. -/
 private theorem mul_min_le_sub (hrun : IsTrustRegionRun f B Δmax η c₁ γ x p Δ) (hη : 0 ≤ η)
     (hc₁ : 0 ≤ c₁) (hB : ∀ k, ‖B k‖ ≤ β) {ε : ℝ} (hε : 0 < ε) (m j : ℕ)
     (hg : ∀ i < j, ε ≤ ‖∇ f (x (m + i))‖) :
@@ -387,12 +400,12 @@ private theorem mul_min_le_sub (hrun : IsTrustRegionRun f B Δmax η c₁ γ x p
     rw [← add_assoc] at hmin ⊢
     nlinarith [mul_le_mul_of_nonneg_left hmin hc]
 
-/-- **Global convergence of trust-region methods.** Under the hypotheses of
-`TauCeti.IsTrustRegionRun.frequently_norm_gradient_lt` with `0 < η < 1/4`, the gradients tend to
-zero along every trust-region run: `∇ f (x k) → 0`.
+/-- *Global convergence of trust-region methods.* Under the hypotheses of
+{name}`TauCeti.IsTrustRegionRun.frequently_norm_gradient_lt` with $`0 < \eta < 1/4`, the gradients
+tend to zero along every trust-region run: $`\nabla f(x(k)) \to 0`.
 
-See Nocedal and Wright, *Numerical Optimization*, 2nd ed., Theorem 4.6, stated there for `γ ≥ 1`
-and `c₁ ≤ 1`, and for runs along which the gradient never vanishes. -/
+See Nocedal and Wright, _Numerical Optimization_, 2nd ed., Theorem 4.6, stated there for
+$`\gamma \ge 1` and $`c_1 \le 1`, and for runs along which the gradient never vanishes. -/
 theorem tendsto_norm_gradient (hrun : IsTrustRegionRun f B Δmax η c₁ γ x p Δ) (hη : 0 < η)
     (hη' : η < 1 / 4) (hc₁ : 0 < c₁) (hB : ∀ k, ‖B k‖ ≤ β)
     (hbdd : BddBelow (f '' {y | f y ≤ f (x 0)})) (hR₀ : 0 < R₀)

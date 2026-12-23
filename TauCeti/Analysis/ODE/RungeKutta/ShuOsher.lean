@@ -12,38 +12,45 @@ import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Analysis.Convex.Jensen
 import Mathlib.Tactic.Module
 import TauCeti.Analysis.Convex.Function.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strong stability preservation of explicit Runge–Kutta methods
 
-An explicit `s`-stage Runge–Kutta method in Shu–Osher form, `TauCeti.ShuOsherForm s`, computes
-one step of size `h` from `u` for the equation `u' = F u` through the stages
-`Y 0 = u` and `Y (i + 1) = ∑ j ≤ i, (α i j • Y j + (h * β i j) • F (Y j))` for `i < s`
-(`TauCeti.ShuOsherForm.IsStages`); the step is `Y s`, and the stages `Y i` with `i ≤ s` are
-determined by `F`, `h` and `u` (`TauCeti.ShuOsherForm.IsStages.eq`): they are the canonical stages
-`TauCeti.ShuOsherForm.stages` (`TauCeti.ShuOsherForm.IsStages.eq_stages`). The form has
-coefficient `r` (`TauCeti.ShuOsherForm.IsSSPWith`) when every row of `α` sums to `1` and
-`0 ≤ β i j`, `r * β i j ≤ α i j`.
+An explicit $`s`-stage Runge–Kutta method in Shu–Osher form, {forward_lean}`TauCeti.ShuOsherForm s`,
+computes one step of size $`h` from $`u` for the equation $`u' = F(u)` through the stages
+$`Y(0) = u` and
+$`Y(i + 1) = \sum_{j \le i} (\alpha(i, j) \cdot Y(j) + (h \cdot \beta(i, j)) \cdot F(Y(j)))` for
+$`i < s` ({forward}`TauCeti.ShuOsherForm.IsStages`); the step is $`Y(s)`, and the stages $`Y(i)`
+with $`i \le s` are determined by $`F`, $`h` and $`u` ({forward}`TauCeti.ShuOsherForm.IsStages.eq`):
+they are the canonical stages {forward}`TauCeti.ShuOsherForm.stages`
+({forward}`TauCeti.ShuOsherForm.IsStages.eq_stages`). The form has coefficient $`r`
+({forward}`TauCeti.ShuOsherForm.IsSSPWith`) when every row of
+{forward (full := TauCeti.ShuOsherForm.α)}`α` sums to $`1` and $`0 \le \beta i j`,
+$`r \cdot \beta(i, j) \le \alpha(i, j)`.
 
-* `TauCeti.ShuOsherForm.convex_le_of_isSSPWith`, the Shu–Osher theorem: if a forward Euler step
-  of size `τ` does not increase a convex function `φ`, then neither does any stage of a method
-  with coefficient `r ≥ 0` and step `0 ≤ h ≤ r τ`. Every stage is a convex combination of the
-  earlier stages and of forward Euler steps of size `h / r` from them.
-* `TauCeti.ShuOsherForm.le_of_coeff_eq_inv_factorial`, the barrier on the coefficient: if the
-  stability polynomial `Y s`, the last stage for `F q = X * q`, `h = 1` and `u = 1` in `ℝ[X]`,
-  agrees with the exponential series up to order `p ≥ 1`, then `r ≤ s + 1 - p`. It rests on
-  `TauCeti.ShuOsherForm.IsStages.coeff_nonneg` and
-  `TauCeti.ShuOsherForm.IsStages.mul_coeff_succ_le`: for `r ≥ 0` the coefficients `c n` of the
-  stage `Y i` are nonnegative and satisfy `r (n + 1) c (n + 1) ≤ (i - n) c n`; and on
-  `TauCeti.ShuOsherForm.IsStages.natDegree_le`, the bound `i` on the degree of the stage `Y i`.
+* {forward}`TauCeti.ShuOsherForm.convex_le_of_isSSPWith`, the Shu–Osher theorem: if a forward Euler
+  step of size $`\tau` does not increase a convex function $`\varphi`, then neither does any stage
+  of a method with coefficient $`r \ge 0` and step $`0 \le h \le r \tau`. Every stage is a convex
+  combination of the earlier stages and of forward Euler steps of size $`h / r` from them.
+* {forward}`TauCeti.ShuOsherForm.le_of_coeff_eq_inv_factorial`, the barrier on the coefficient: if
+  the stability polynomial $`Y(s)`, the last stage for $`F(q) = X \cdot q`, $`h = 1` and $`u = 1` in
+  $`\mathbb{R}[X]`, agrees with the exponential series up to order $`p \ge 1`, then
+  $`r \le s + 1 - p`. It rests on {forward}`TauCeti.ShuOsherForm.IsStages.coeff_nonneg` and
+  {forward}`TauCeti.ShuOsherForm.IsStages.mul_coeff_succ_le`: for $`r \ge 0` the coefficients
+  $`c(n)` of the stage $`Y(i)` are nonnegative and satisfy $`r (n + 1) c (n + 1) \le (i - n) c n`;
+  and on {forward}`TauCeti.ShuOsherForm.IsStages.natDegree_le`, the bound $`i` on the degree of the
+  stage $`Y(i)`.
 
 ## References
 
 * S. Gottlieb, C.-W. Shu and E. Tadmor, *Strong stability-preserving high-order time
-  discretization methods*, SIAM Rev. **43** (2001), 89–112, Section 2.2, (2.9) and Lemma 2.1,
+  discretization methods*, SIAM Rev. *43* (2001), 89–112, Section 2.2, (2.9) and Lemma 2.1,
   and Proposition 3.1.
 * S. Gottlieb, *On high order strong stability preserving Runge–Kutta and multi step time
-  discretizations*, J. Sci. Comput. **25** (2005), 105–128, Theorem 2.1 and Section 2.3.
+  discretizations*, J. Sci. Comput. *25* (2005), 105–128, Theorem 2.1 and Section 2.3.
 -/
 
 public section
@@ -52,21 +59,22 @@ open Polynomial Set
 
 namespace TauCeti
 
-/-- An explicit `s`-stage Runge–Kutta method in Shu–Osher form: the coefficients `α i j` of the
-earlier stages and `β i j` of the field at the earlier stages, for `j ≤ i < s`. -/
+/-- An explicit {lean}`s`-stage Runge–Kutta method in Shu–Osher form: the coefficients $`\alpha i j`
+of the earlier stages and $`\beta i j` of the field at the earlier stages, for $`j \le i < s`. -/
 @[ext] structure ShuOsherForm (s : ℕ) where
-  /-- The coefficient of the stage `Y j` in the stage `Y (i + 1)`. -/
+  /-- The coefficient of the stage $`Y(j)` in the stage $`Y(i + 1)`. -/
   α : (i : Fin s) → Fin (i + 1) → ℝ
-  /-- The coefficient of `h • F (Y j)` in the stage `Y (i + 1)`. -/
+  /-- The coefficient of $`h \cdot F(Y(j))` in the stage $`Y(i + 1)`. -/
   β : (i : Fin s) → Fin (i + 1) → ℝ
 
 namespace ShuOsherForm
 
 variable {s : ℕ} (m : ShuOsherForm s)
 
-/-- `Y` is the sequence of stages of one step of size `h` from `u` for the equation `u' = F u`:
-`Y 0 = u` and `Y (i + 1) = ∑ j ≤ i, (α i j • Y j + (h * β i j) • F (Y j))` for `i < s`. The step
-is `Y s`; the values `Y i` for `i > s` are unconstrained. -/
+/-- {lean}`Y` is the sequence of stages of one step of size {lean}`h` from {lean}`u` for the
+equation $`u' = F(u)`: {lean}`Y 0 = u` and
+$`Y(i + 1) = \sum_{j \le i} (\alpha(i, j) \cdot Y(j) + (h \cdot \beta(i, j)) \cdot F(Y(j)))` for
+$`i < s`. The step is {lean}`Y s`; the values $`Y(i)` for $`i > s` are unconstrained. -/
 structure IsStages {V : Type*} [AddCommGroup V] [Module ℝ V] (F : V → V) (h : ℝ) (u : V)
     (Y : ℕ → V) : Prop where
   /-- The first stage is the starting value. -/
@@ -74,10 +82,10 @@ structure IsStages {V : Type*} [AddCommGroup V] [Module ℝ V] (F : V → V) (h 
   /-- The stage equations. -/
   succ : ∀ i : Fin s, Y (i + 1) = ∑ j : Fin (i + 1), (m.α i j • Y j + (h * m.β i j) • F (Y j))
 
-/-- The stages of one step of size `h` from `u` for the equation `u' = F u`, defined by the stage
-equations (`TauCeti.ShuOsherForm.isStages_stages`); the values past `s` are `0`
-(`TauCeti.ShuOsherForm.stages_eq_zero_of_lt`). Any stage
-sequence agrees with it at every `i ≤ s` (`TauCeti.ShuOsherForm.IsStages.eq_stages`). -/
+/-- The stages of one step of size {lean}`h` from {lean}`u` for the equation $`u' = F(u)`, defined
+by the stage equations ({forward}`TauCeti.ShuOsherForm.isStages_stages`); the values past {lean}`s`
+are $`0` ({forward}`TauCeti.ShuOsherForm.stages_eq_zero_of_lt`). Any stage sequence agrees with it
+at every $`i \le s` ({forward}`TauCeti.ShuOsherForm.IsStages.eq_stages`). -/
 noncomputable def stages {V : Type*} [AddCommGroup V] [Module ℝ V] (F : V → V) (h : ℝ) (u : V) :
     ℕ → V
   | 0 => u
@@ -87,10 +95,11 @@ noncomputable def stages {V : Type*} [AddCommGroup V] [Module ℝ V] (F : V → 
     else 0
 decreasing_by exact j.isLt
 
-/-- The Shu–Osher form has coefficient `r`: each row of `α` sums to `1`, and `0 ≤ β i j` and
-`r * β i j ≤ α i j`. For `r ≥ 0` every coefficient is then nonnegative. -/
+/-- The Shu–Osher form has coefficient {lean}`r`: each row of {name}`α` sums to $`1`, and
+$`0 \le \beta i j` and $`r \cdot \beta(i, j) \le \alpha(i, j)`. For $`r \ge 0` every coefficient is
+then nonnegative. -/
 structure IsSSPWith (r : ℝ) : Prop where
-  /-- Each row of `α` sums to `1`. -/
+  /-- Each row of {name}`α` sums to $`1`. -/
   sum_α_eq_one : ∀ i, ∑ j, m.α i j = 1
   /-- The coefficients of the field are nonnegative. -/
   β_nonneg : ∀ i j, 0 ≤ m.β i j
@@ -99,7 +108,7 @@ structure IsSSPWith (r : ℝ) : Prop where
 
 variable {m}
 
-/-- For a coefficient `r ≥ 0`, the coefficients of the stages are nonnegative. -/
+/-- For a coefficient $`r \ge 0`, the coefficients of the stages are nonnegative. -/
 theorem IsSSPWith.α_nonneg {r : ℝ} (hm : m.IsSSPWith r) (hr : 0 ≤ r) (i : Fin s)
     (j : Fin (i + 1)) : 0 ≤ m.α i j :=
   (mul_nonneg hr (hm.β_nonneg i j)).trans (hm.mul_β_le_α i j)
@@ -108,9 +117,9 @@ section Stages
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V] {F : V → V} {h : ℝ} {u : V} {Y : ℕ → V}
 
-/-- Induction along the stages. A property `P i` of the stage `Y i` that holds for `Y 0 = u`,
-and holds for the right side of the `i`-th stage equation whenever it holds for the stages
-`Y j` with `j ≤ i`, holds for every stage `Y i` with `i ≤ s`. -/
+/-- Induction along the stages. A property {lean}`P i` of the stage {lean}`Y i` that holds for
+{lean}`Y 0 = u`, and holds for the right side of the {lean}`i`-th stage equation whenever it holds
+for the stages $`Y(j)` with $`j \le i`, holds for every stage {lean}`Y i` with $`i \le s`. -/
 theorem IsStages.induction (hY : m.IsStages F h u Y) {P : ℕ → V → Prop} (zero : P 0 u)
     (succ : ∀ i : Fin s, (∀ j : Fin (i + 1), P j (Y j)) →
       P (i + 1) (∑ j : Fin (i + 1), (m.α i j • Y j + (h * m.β i j) • F (Y j))))
@@ -125,14 +134,15 @@ theorem IsStages.induction (hY : m.IsStages F h u Y) {P : ℕ → V → Prop} (z
       have hj : (j : ℕ) < k + 1 := j.isLt
       exact ih j (by omega) (by omega)
 
-/-- The stages are determined by `F`, `h` and `u`: two stage sequences agree at every `i ≤ s`. -/
+/-- The stages are determined by {lean}`F`, {lean}`h` and {lean}`u`: two stage sequences agree at
+every $`i \le s`. -/
 theorem IsStages.eq {Y' : ℕ → V} (hY : m.IsStages F h u Y) (hY' : m.IsStages F h u Y') {i : ℕ}
     (hi : i ≤ s) : Y i = Y' i :=
   hY.induction (P := fun i v ↦ v = Y' i) hY'.zero.symm
     (fun i ih ↦ (hY'.succ i).symm ▸ Finset.sum_congr rfl fun j _ ↦ by rw [ih j]) hi
 
 variable (m F h u) in
-/-- The canonical stages `TauCeti.ShuOsherForm.stages` satisfy the stage equations. -/
+/-- The canonical stages {name}`TauCeti.ShuOsherForm.stages` satisfy the stage equations. -/
 theorem isStages_stages : m.IsStages F h u (m.stages F h u) where
   zero := by rw [stages]
   succ i := by rw [stages, dite_eq_left i.isLt]
@@ -149,18 +159,18 @@ theorem stages_succ (i : Fin s) : m.stages F h u (i + 1) =
   (m.isStages_stages F h u).succ i
 
 variable (m F h u) in
-/-- The canonical stages vanish past `s`. -/
+/-- The canonical stages vanish past {lean}`s`. -/
 theorem stages_eq_zero_of_lt {i : ℕ} (hi : s < i) : m.stages F h u i = 0 := by
   obtain ⟨k, rfl⟩ : ∃ k, i = k + 1 := ⟨i - 1, by omega⟩
   rw [stages, dite_eq_right (by omega)]
 
-/-- Every stage sequence agrees with the canonical stages at every `i ≤ s`. -/
+/-- Every stage sequence agrees with the canonical stages at every $`i \le s`. -/
 theorem IsStages.eq_stages (hY : m.IsStages F h u Y) {i : ℕ} (hi : i ≤ s) :
     Y i = m.stages F h u i :=
   hY.eq (m.isStages_stages F h u) hi
 
 /-- A sequence is a stage sequence exactly when it agrees with the canonical stages at every
-`i ≤ s`. -/
+$`i \le s`. -/
 theorem isStages_iff : m.IsStages F h u Y ↔ ∀ i ≤ s, Y i = m.stages F h u i := by
   refine ⟨fun hY _ hi ↦ hY.eq_stages hi, fun hY ↦ ⟨?_, fun i ↦ ?_⟩⟩
   · rw [hY 0 (Nat.zero_le s), stages_zero]
@@ -168,10 +178,11 @@ theorem isStages_iff : m.IsStages F h u Y ↔ ∀ i ≤ s, Y i = m.stages F h u 
     refine Finset.sum_congr rfl fun j _ ↦ ?_
     rw [hY j (by have := j.isLt; omega)]
 
-/-- One stage of the Shu–Osher theorem: if a forward Euler step of size `σ` with `r * σ = h` does
-not increase the convex function `φ`, and `φ ≤ c` at the stages `Y j` with `j ≤ i`, then `φ ≤ c`
-at the right side of the `i`-th stage equation, a convex combination of the stages `Y j` and of
-the Euler steps `Y j + σ • F (Y j)`. -/
+/-- One stage of the Shu–Osher theorem: if a forward Euler step of size {lean}`σ` with
+$`r \cdot \sigma = h` does not increase the convex function {lean}`φ`, and $`\varphi \le c` at the
+stages $`Y(j)` with $`j \le i`, then $`\varphi \le c` at the right side of the {lean}`i`-th stage
+equation, a convex combination of the stages $`Y(j)` and of the Euler steps
+$`Y(j) + \sigma \cdot F(Y(j))`. -/
 private theorem convex_stage_le {φ : V → ℝ} {r σ c : ℝ} (hφ : ConvexOn ℝ univ φ)
     (hσ : ∀ v, φ (v + σ • F v) ≤ φ v) (hm : m.IsSSPWith r) (hr : 0 ≤ r) (hrσ : r * σ = h)
     (i : Fin s) (ih : ∀ j : Fin (i + 1), φ (Y j) ≤ c) :
@@ -205,10 +216,10 @@ private theorem convex_stage_le {φ : V → ℝ} {r σ c : ℝ} (hφ : ConvexOn 
         linarith
     _ = c := by rw [← Finset.sum_mul, hm.sum_α_eq_one i, one_mul]
 
-/-- The Shu–Osher theorem. If a forward Euler step of size `τ` does not increase a convex
-function `φ`, then no stage of a method with coefficient `r ≥ 0` and step `0 ≤ h ≤ r τ`
-exceeds the value of `φ` at the starting value (Gottlieb, Shu and Tadmor 2001, Section 2.2;
-Gottlieb 2005, Theorem 2.1). -/
+/-- The Shu–Osher theorem. If a forward Euler step of size {lean}`τ` does not increase a convex
+function {lean}`φ`, then no stage of a method with coefficient $`r \ge 0` and step
+$`0 \le h \le r \tau` exceeds the value of {lean}`φ` at the starting value (Gottlieb, Shu and Tadmor
+2001, Section 2.2; Gottlieb 2005, Theorem 2.1). -/
 theorem convex_le_of_isSSPWith {φ : V → ℝ} {r τ : ℝ} (hφ : ConvexOn ℝ univ φ)
     (hFE : ∀ v, φ (v + τ • F v) ≤ φ v) (hm : m.IsSSPWith r) (hr : 0 ≤ r) (hh : 0 ≤ h)
     (hhr : h ≤ r * τ) (hY : m.IsStages F h u Y) {i : ℕ} (hi : i ≤ s) :
@@ -233,9 +244,9 @@ section Barrier
 
 variable {Y : ℕ → ℝ[X]}
 
-/-- The stage `Y i` of a method for `F q = X * q` from `u = 1`, the polynomial by which the
-stage multiplies the starting value for the linear equation `u' = λ u` at `h λ = X`, has degree
-at most `i`. -/
+/-- The stage {lean}`Y i` of a method for $`F(q) = X \cdot q` from $`u = 1`, the polynomial by which
+the stage multiplies the starting value for the linear equation $`u' = \lambda u` at
+$`h \lambda = X`, has degree at most {lean}`i`. -/
 theorem IsStages.natDegree_le {h : ℝ} (hY : m.IsStages (fun q ↦ X * q) h 1 Y) {i : ℕ}
     (hi : i ≤ s) : (Y i).natDegree ≤ i := by
   refine hY.induction (P := fun i q ↦ q.natDegree ≤ i) (by simp) (fun i ih ↦ ?_) hi
@@ -247,8 +258,9 @@ theorem IsStages.natDegree_le {h : ℝ} (hY : m.IsStages (fun q ↦ X * q) h 1 Y
     have := j.isLt
     omega
 
-/-- One term `a • P + b • (X * P)` of a stage equation, with `0 ≤ b` and `r * b ≤ a`, carries
-the coefficient bounds of `P` at index `i` to index `i + 1`. -/
+/-- One term $`a \cdot P + b \cdot (X \cdot P)` of a stage equation, with $`0 \le b` and
+$`r \cdot b \le a`, carries the coefficient bounds of {lean}`P` at index {lean}`i` to index
+$`i + 1`. -/
 private theorem coeff_bounds_smul_add_smul_X_mul {r a b : ℝ} {i : ℕ} {P : ℝ[X]} (hr : 0 ≤ r)
     (hb : 0 ≤ b) (hab : r * b ≤ a) (hP₀ : ∀ n, 0 ≤ P.coeff n)
     (hP : ∀ n : ℕ, r * (n + 1) * P.coeff (n + 1) ≤ (i - n) * P.coeff n) :
@@ -276,8 +288,8 @@ private theorem coeff_bounds_smul_add_smul_X_mul {r a b : ℝ} {i : ℕ} {P : �
       push_cast at h1 h2 h3 ⊢
       nlinarith
 
-/-- The coefficient bounds of `IsStages.coeff_nonneg` and `IsStages.mul_coeff_succ_le`,
-proved together by induction along the stages. -/
+/-- The coefficient bounds of {forward}`IsStages.coeff_nonneg` and
+{forward}`IsStages.mul_coeff_succ_le`, proved together by induction along the stages. -/
 private theorem IsStages.coeff_bounds {r : ℝ} (hm : m.IsSSPWith r) (hr : 0 ≤ r)
     (hY : m.IsStages (fun q ↦ X * q) 1 1 Y) {i : ℕ} (hi : i ≤ s) :
     (∀ n, 0 ≤ (Y i).coeff n) ∧
@@ -300,25 +312,25 @@ private theorem IsStages.coeff_bounds {r : ℝ} (hm : m.IsSSPWith r) (hr : 0 ≤
   · simp only [finsetSum_coeff, Finset.mul_sum]
     exact Finset.sum_le_sum fun j _ ↦ (hterm j).2 n
 
-/-- For a coefficient `r ≥ 0`, the stages of a method for `F q = X * q`, `h = 1` and `u = 1`
-have nonnegative coefficients. -/
+/-- For a coefficient $`r \ge 0`, the stages of a method for $`F(q) = X \cdot q`, $`h = 1` and
+$`u = 1` have nonnegative coefficients. -/
 theorem IsStages.coeff_nonneg {r : ℝ} (hm : m.IsSSPWith r) (hr : 0 ≤ r)
     (hY : m.IsStages (fun q ↦ X * q) 1 1 Y) {i : ℕ} (hi : i ≤ s) (n : ℕ) :
     0 ≤ (Y i).coeff n :=
   (hY.coeff_bounds hm hr hi).1 n
 
-/-- For a coefficient `r ≥ 0`, the coefficients `c n` of the stage `Y i` of a method for
-`F q = X * q`, `h = 1` and `u = 1` satisfy `r (n + 1) c (n + 1) ≤ (i - n) c n`. For `r > 0`
-the polynomial `(1 + X / r) ^ i` attains the bound for every `n`. -/
+/-- For a coefficient $`r \ge 0`, the coefficients $`c(n)` of the stage {lean}`Y i` of a method for
+$`F(q) = X \cdot q`, $`h = 1` and $`u = 1` satisfy $`r (n + 1) c (n + 1) \le (i - n) c n`. For
+$`r > 0` the polynomial $`(1 + X / r)^i` attains the bound for every {lean}`n`. -/
 theorem IsStages.mul_coeff_succ_le {r : ℝ} (hm : m.IsSSPWith r) (hr : 0 ≤ r)
     (hY : m.IsStages (fun q ↦ X * q) 1 1 Y) {i : ℕ} (hi : i ≤ s) (n : ℕ) :
     r * (n + 1) * (Y i).coeff (n + 1) ≤ (i - n) * (Y i).coeff n :=
   (hY.coeff_bounds hm hr hi).2 n
 
-/-- The barrier on the coefficient. If the stability polynomial `Y s`, the last stage of a method
-with coefficient `r` for `F q = X * q`, `h = 1` and `u = 1`, agrees with the exponential series
-up to order `p ≥ 1`, then `r ≤ s + 1 - p` (Gottlieb 2005, Section 2.3; Gottlieb, Shu and Tadmor
-2001, Proposition 3.1, for `p = s`). No sign of `r` is assumed. -/
+/-- The barrier on the coefficient. If the stability polynomial {lean}`Y s`, the last stage of a
+method with coefficient {lean}`r` for $`F(q) = X \cdot q`, $`h = 1` and $`u = 1`, agrees with the
+exponential series up to order $`p \ge 1`, then $`r \le s + 1 - p` (Gottlieb 2005, Section 2.3;
+Gottlieb, Shu and Tadmor 2001, Proposition 3.1, for $`p = s`). No sign of {lean}`r` is assumed. -/
 theorem le_of_coeff_eq_inv_factorial {r : ℝ} (hm : m.IsSSPWith r)
     (hY : m.IsStages (fun q ↦ X * q) 1 1 Y) {p : ℕ} (hp : 1 ≤ p)
     (hcoeff : ∀ q ≤ p, (Y s).coeff q = 1 / (q.factorial : ℝ)) :

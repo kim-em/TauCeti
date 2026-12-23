@@ -12,67 +12,74 @@ public import TauCeti.Analysis.ODE.RungeKutta.TreeConditions
 import Mathlib.LinearAlgebra.Complex.Module
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import TauCeti.LinearAlgebra.Matrix.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stability function of a Runge–Kutta method
 
-The **stability function** of a Butcher tableau `(A, b, c)` with `s` stages is
+The *stability function* of a Butcher tableau $`(A, b, c)` with $`s` stages is
 
-  `R z = 1 + z bᵀ (1 - z A)⁻¹ 𝟙`,
+  $`R z = 1 + z b^T (1 - z A)^{-1} 𝟙`,
 
-with `A` and `b` mapped to `ℂ` and `𝟙` the vector with all entries `1`. Where `det (1 - z A)` is
-not a unit the matrix inverse is Mathlib's junk value `0`, and `R z = 1`.
+with $`A` and $`b` mapped to $`\mathbb{C}` and $`𝟙` the vector with all entries $`1`. Where
+$`\det(1 - z(A))` is not a unit the matrix inverse is Mathlib's junk value $`0`, and $`R(z) = 1`.
 
-On the linear test equation `y' = λ y`, in any complex vector space, one step of size `h` of the
-Runge–Kutta method multiplies the initial value by `R (h λ)`: when `det (1 - h λ A) ≠ 0` the stage
-equations have exactly one solution, and every stage vector `k` gives
-`y + h • ∑ i, b i • k i = R (h λ) • y`. Linear stability of a method is therefore read off from
-`R`, which is what stability regions, A-stability and L-stability are built from.
+On the linear test equation $`y' = \lambda y`, in any complex vector space, one step of size $`h` of
+the Runge–Kutta method multiplies the initial value by $`R(h \lambda)`: when
+$`\det(1 - h \lambda A) \ne 0` the stage equations have exactly one solution, and every stage vector
+$`k` gives $`y + h \cdot \sum_i b_i \cdot k_i = R(h \lambda) \cdot y`. Linear stability of a method
+is therefore read off from $`R`, which is what stability regions, A-stability and L-stability are
+built from.
 
-Where `det (1 - z A) ≠ 0`, the stability function is the quotient of two determinants,
-`R z = det (1 - z A + z 𝟙 bᵀ) / det (1 - z A)`, a rational function of `z` with numerator and
-denominator of degree at most `s`. For an explicit tableau `A` is strictly lower triangular, so
-`det (1 - z A) = 1`, the inverse is the finite geometric series `∑ m < s, (z A) ^ m`, and `R` is the
-polynomial `1 + ∑ m < s, (bᵀ A ^ m 𝟙) z ^ (m + 1)`. If the tableau satisfies the tree conditions
-through `s`, the coefficients are `bᵀ A ^ m 𝟙 = 1 / (m + 1)!` and `R` is the Taylor polynomial of
-degree `s` of the exponential.
+Where $`\det(1 - z(A)) \ne 0`, the stability function is the quotient of two determinants,
+$`R(z) = \det(1 - z A + z 𝟙 b^T) / \det(1 - z A)`, a rational function of $`z` with numerator and
+denominator of degree at most $`s`. For an explicit tableau $`A` is strictly lower triangular, so
+$`\det(1 - z(A)) = 1`, the inverse is the finite geometric series $`\sum_{m < s} (z A)^m`, and $`R`
+is the polynomial $`1 + \sum_{m < s} (b^T A^m 𝟙) z^{m + 1}`. If the tableau satisfies the tree
+conditions through $`s`, the coefficients are $`b^T A^m 𝟙 = 1 / (m + 1)!` and $`R` is the Taylor
+polynomial of degree $`s` of the exponential.
 
-The stability function is the AN-stability function `TauCeti.ButcherTableau.anStabilityFunction`
-at the constant vector `(z, …, z)`, that is, for an autonomous test equation.
+The stability function is the AN-stability function
+{name}`TauCeti.ButcherTableau.anStabilityFunction` at the constant vector $`(z, \ldots, z)`, that
+is, for an autonomous test equation.
 
 ## Main declarations
 
-* `TauCeti.ButcherTableau.stabilityFunction`: the stability function `R`.
+* {forward}`TauCeti.ButcherTableau.stabilityFunction`: the stability function $`R`.
 
 ## Main results
 
-* `TauCeti.ButcherTableau.anStabilityFunction_const`: `R` is the AN-stability function at a
-  constant vector.
-* `TauCeti.ButcherTableau.stabilityFunction_eq_of_forall_eq`: `R z = 1 + z ∑ i, b i u i` for every
-  solution `u` of `u = 𝟙 + z A u`, when `det (1 - z A) ≠ 0`.
-* `TauCeti.ButcherTableau.existsUnique_isStage_smul`: the stage equations of the test equation
-  have exactly one solution when `det (1 - h λ A) ≠ 0`.
-* `TauCeti.ButcherTableau.add_smul_sum_eq_stabilityFunction_smul`,
-  `TauCeti.ButcherTableau.add_smul_increment_eq_stabilityFunction_smul`: one step of the method on
-  the test equation multiplies by `R (h λ)`;
-  `TauCeti.ButcherTableau.add_smul_sum_eq_stabilityFunction_mul` is the form on `ℂ`.
-* `TauCeti.ButcherTableau.stabilityFunction_eq_det_div`: the determinant quotient.
-* `TauCeti.ButcherTableau.det_one_sub_smul_eq_one_of_isExplicit`,
-  `TauCeti.ButcherTableau.stabilityFunction_eq_of_isExplicit`: for an explicit tableau,
-  `det (1 - z A) = 1` and `R` is the polynomial above.
-* `TauCeti.ButcherTableau.stabilityFunction_eq_sum_of_treeConditions`: an explicit tableau that
-  satisfies the tree conditions through its number of stages `s` has
-  `R z = ∑ k ≤ s, z ^ k / k!`.
-* `TauCeti.ButcherTableau.stabilityFunction_explicitEuler`,
-  `TauCeti.ButcherTableau.stabilityFunction_heun`: the explicit Euler method has `R z = 1 + z`, and
-  Heun's method `R z = 1 + z + z ^ 2 / 2`.
+* {forward}`TauCeti.ButcherTableau.anStabilityFunction_const`: $`R` is the AN-stability function at
+  a constant vector.
+* {forward}`TauCeti.ButcherTableau.stabilityFunction_eq_of_forall_eq`:
+  $`R(z) = 1 + z \sum_i b_i u_i` for every solution $`u` of $`u = 𝟙 + z A u`, when
+  $`\det(1 - z(A)) \ne 0`.
+* {forward}`TauCeti.ButcherTableau.existsUnique_isStage_smul`: the stage equations of the test
+  equation have exactly one solution when $`\det(1 - h \lambda A) \ne 0`.
+* {forward}`TauCeti.ButcherTableau.add_smul_sum_eq_stabilityFunction_smul`,
+  {forward}`TauCeti.ButcherTableau.add_smul_increment_eq_stabilityFunction_smul`: one step of the
+  method on the test equation multiplies by $`R(h \lambda)`;
+  {forward}`TauCeti.ButcherTableau.add_smul_sum_eq_stabilityFunction_mul` is the form on
+  $`\mathbb{C}`.
+* {forward}`TauCeti.ButcherTableau.stabilityFunction_eq_det_div`: the determinant quotient.
+* {forward}`TauCeti.ButcherTableau.det_one_sub_smul_eq_one_of_isExplicit`,
+  {forward}`TauCeti.ButcherTableau.stabilityFunction_eq_of_isExplicit`: for an explicit tableau,
+  $`\det(1 - z(A)) = 1` and $`R` is the polynomial above.
+* {forward}`TauCeti.ButcherTableau.stabilityFunction_eq_sum_of_treeConditions`: an explicit tableau
+  that satisfies the tree conditions through its number of stages $`s` has
+  $`R(z) = \sum_{k \le s} z^k / k!`.
+* {forward}`TauCeti.ButcherTableau.stabilityFunction_explicitEuler`,
+  {forward}`TauCeti.ButcherTableau.stabilityFunction_heun`: the explicit Euler method has
+  $`R(z) = 1 + z`, and Heun's method $`R z = 1 + z + z^2 / 2`.
 
 ## References
 
-* J. C. Butcher, *Runge–Kutta methods*, Scholarpedia **2**(9):3147, 2007, section Stability.
-* E. Süli, *Numerical solution of ordinary differential equations*, lecture notes, University of
+* J. C. Butcher, _Runge–Kutta methods_, Scholarpedia *2*(9):3147, 2007, section Stability.
+* E. Süli, _Numerical solution of ordinary differential equations_, lecture notes, University of
   Oxford, 2022, Section 2.5.
-* E. Hairer and G. Wanner, *Solving Ordinary Differential Equations II*, 2nd ed., Springer, 1996,
+* E. Hairer and G. Wanner, _Solving Ordinary Differential Equations II_, 2nd ed., Springer, 1996,
   Section IV.3.
 -/
 
@@ -84,36 +91,36 @@ namespace TauCeti.ButcherTableau
 
 variable {s : ℕ} (T : ButcherTableau s)
 
-/-- The **stability function** `R z = 1 + z bᵀ (1 - z A)⁻¹ 𝟙` of a tableau, with `A` and `b`
-mapped to `ℂ`. Where `det (1 - z A)` is not a unit the matrix inverse is the junk value `0`, and
-`R z = 1`. -/
+/-- The *stability function* $`R z = 1 + z b^T (1 - z A)^{-1} 𝟙` of a tableau, with {name}`A` and
+{name}`b` mapped to $`\mathbb{C}`. Where $`\det(1 - z(A))` is not a unit the matrix inverse is the
+junk value $`0`, and $`R(z) = 1`. -/
 noncomputable def stabilityFunction (z : ℂ) : ℂ :=
   1 + z * ∑ i, (T.b i : ℂ) * ((1 - z • T.A.map ((↑) : ℝ → ℂ))⁻¹ *ᵥ fun _ ↦ (1 : ℂ)) i
 
-/-- Unfolding `stabilityFunction`, with no condition on `det (1 - z A)`. -/
+/-- Unfolding {name}`stabilityFunction`, with no condition on $`\det(1 - z(A))`. -/
 theorem stabilityFunction_def (z : ℂ) :
     T.stabilityFunction z =
       1 + z * ∑ i, (T.b i : ℂ) * ((1 - z • T.A.map ((↑) : ℝ → ℂ))⁻¹ *ᵥ fun _ ↦ (1 : ℂ)) i :=
   (rfl)
 
-/-- The stability function at `z = 0` is `1`. -/
+/-- The stability function at $`z = 0` is $`1`. -/
 @[simp]
 theorem stabilityFunction_zero : T.stabilityFunction 0 = 1 := by
   simp [stabilityFunction_def]
 
-/-- Where `det (1 - z A) = 0` the stability function takes the junk value `1`. -/
+/-- Where $`\det(1 - z(A)) = 0` the stability function takes the junk value $`1`. -/
 theorem stabilityFunction_of_det_eq_zero {z : ℂ} (hz : (1 - z • T.A.map ((↑) : ℝ → ℂ)).det = 0) :
     T.stabilityFunction z = 1 := by
   rw [stabilityFunction_def, nonsing_inv_apply_not_isUnit _ (by simp [hz])]
   simp
 
-/-- For a constant vector `(z, …, z)`, the matrix `1 - A Z` of the AN-stability function is
-`1 - z A`. -/
+/-- For a constant vector $`(z, \ldots, z)`, the matrix {forward_lean}`1 - A Z` of the AN-stability
+function is $`1 - z A`. -/
 private theorem one_sub_mul_diagonal_const (z : ℂ) :
     1 - T.A.map ((↑) : ℝ → ℂ) * diagonal (fun _ ↦ z) = 1 - z • T.A.map ((↑) : ℝ → ℂ) := by
   rw [← smul_one_eq_diagonal, Matrix.mul_smul, Matrix.mul_one]
 
-/-- The stability function is the AN-stability function at the constant vector `(z, …, z)`. -/
+/-- The stability function is the AN-stability function at the constant vector $`(z, \ldots, z)`. -/
 @[simp]
 theorem anStabilityFunction_const (z : ℂ) :
     T.anStabilityFunction (fun _ ↦ z) = T.stabilityFunction z := by
@@ -122,7 +129,7 @@ theorem anStabilityFunction_const (z : ℂ) :
 
 variable {T}
 
-/-- The vector `u = (1 - z A)⁻¹ 𝟙` solves `u = 𝟙 + z A u` when `det (1 - z A) ≠ 0`. -/
+/-- The vector $`u = (1 - z A)^{-1} 𝟙` solves $`u = 𝟙 + z A u` when $`\det(1 - z(A)) \ne 0`. -/
 theorem one_sub_smul_inv_mulVec_apply {z : ℂ}
     (hz : (1 - z • T.A.map ((↑) : ℝ → ℂ)).det ≠ 0) (i : Fin s) :
     ((1 - z • T.A.map ((↑) : ℝ → ℂ))⁻¹ *ᵥ fun _ ↦ (1 : ℂ)) i =
@@ -133,8 +140,8 @@ theorem one_sub_smul_inv_mulVec_apply {z : ℂ}
   rw [h, mul_sum]
   exact congrArg _ (sum_congr rfl fun _ _ ↦ by ring)
 
-/-- `R z` computed from any solution `u` of `u = 𝟙 + z A u`, when `det (1 - z A) ≠ 0`:
-`R z = 1 + z ∑ i, b i u i`. -/
+/-- $`R(z)` computed from any solution {lean}`u` of $`u = 𝟙 + z A u`, when $`\det(1 - z(A)) \ne 0`:
+$`R(z) = 1 + z \sum_i b_i u_i`. -/
 theorem stabilityFunction_eq_of_forall_eq {z : ℂ} {u : Fin s → ℂ}
     (hz : (1 - z • T.A.map ((↑) : ℝ → ℂ)).det ≠ 0)
     (hu : ∀ i, u i = 1 + z * ∑ j, (T.A i j : ℂ) * u j) :
@@ -151,8 +158,9 @@ section TestEquation
 
 variable {E : Type*} [AddCommGroup E] [Module ℂ E] {lam : ℂ} {t h : ℝ} {y : E} {k : Fin s → E}
 
-/-- The scaled stages of the test equation: if `k` is a stage vector of `y' = λ y` and
-`det (1 - h λ A) ≠ 0`, then `h • k i = (h λ u i) • y`, where `u = (1 - h λ A)⁻¹ 𝟙`. -/
+/-- The scaled stages of the test equation: if {lean}`k` is a stage vector of $`y' = \lambda y` and
+$`\det(1 - h \lambda A) \ne 0`, then $`h \cdot k_i = (h \lambda u_i) \cdot y`, where
+$`u = (1 - h \lambda A)^{-1} 𝟙`. -/
 theorem smul_eq_of_isStage_smul
     (hdet : (1 - ((h : ℂ) * lam) • T.A.map ((↑) : ℝ → ℂ)).det ≠ 0)
     (hk : T.IsStage (fun _ u ↦ lam • u) t y h k) (i : Fin s) :
@@ -183,8 +191,8 @@ theorem smul_eq_of_isStage_smul
         rw [← sum_mul]
         ring
 
-/-- **The stage equations of the test equation.** If `det (1 - h λ A) ≠ 0`, the stage equations of
-`y' = λ y` have exactly one solution, in every complex vector space. -/
+/-- *The stage equations of the test equation.* If $`\det(1 - h \lambda A) \ne 0`, the stage
+equations of $`y' = \lambda y` have exactly one solution, in every complex vector space. -/
 theorem existsUnique_isStage_smul
     (hdet : (1 - ((h : ℂ) * lam) • T.A.map ((↑) : ℝ → ℂ)).det ≠ 0) :
     ∃! k, T.IsStage (fun _ u ↦ lam • u) t y h k := by
@@ -207,9 +215,9 @@ theorem existsUnique_isStage_smul
     rw [isStage_iff.mp hk' i]
     simp only [hsum', hsum, smul_smul]
 
-/-- **One step on the test equation.** If `k` is a stage vector of `y' = λ y` and
-`det (1 - h λ A) ≠ 0`, one step of the method multiplies the initial value by the stability
-function: `y + h • ∑ i, b i • k i = R (h λ) • y`. -/
+/-- *One step on the test equation.* If {lean}`k` is a stage vector of $`y' = \lambda y` and
+$`\det(1 - h \lambda A) \ne 0`, one step of the method multiplies the initial value by the stability
+function: $`y + h \cdot \sum_i b_i \cdot k_i = R(h \lambda) \cdot y`. -/
 theorem add_smul_sum_eq_stabilityFunction_smul
     (hdet : (1 - ((h : ℂ) * lam) • T.A.map ((↑) : ℝ → ℂ)).det ≠ 0)
     (hk : T.IsStage (fun _ u ↦ lam • u) t y h k) :
@@ -221,8 +229,10 @@ theorem add_smul_sum_eq_stabilityFunction_smul
     rw [← Complex.coe_smul, smul_smul]
     exact congrArg (· • y) (by ring)
 
-/-- **One step on the test equation**, in terms of the increment function: if
-`det (1 - h λ A) ≠ 0`, then `y + h • T.increment (fun _ u ↦ λ • u) t y h = R (h λ) • y`. -/
+/-- *One step on the test equation*, in terms of the increment function: if
+$`\det(1 - h \lambda A) \ne 0`, then
+$`y + h \cdot \operatorname{increment}_T(u \mapsto \lambda \cdot u, t, y, h) = R(h \lambda) \cdot y`.
+-/
 theorem add_smul_increment_eq_stabilityFunction_smul
     (hdet : (1 - ((h : ℂ) * lam) • T.A.map ((↑) : ℝ → ℂ)).det ≠ 0) :
     y + h • T.increment (fun _ u ↦ lam • u) t y h = T.stabilityFunction (h * lam) • y := by
@@ -230,8 +240,9 @@ theorem add_smul_increment_eq_stabilityFunction_smul
   exact add_smul_sum_eq_stabilityFunction_smul hdet
     (isStage_stages (existsUnique_isStage_smul hdet))
 
-/-- **One step on the test equation on `ℂ`**: if `k` is a stage vector of `y' = λ y` on `ℂ` and
-`det (1 - h λ A) ≠ 0`, then `y + h • ∑ i, b i • k i = R (h λ) * y`. -/
+/-- *One step on the test equation on $`\mathbb{C}`*: if {lean}`k` is a stage vector of
+$`y' = \lambda y` on $`\mathbb{C}` and $`\det(1 - h \lambda A) \ne 0`, then
+$`y + h \cdot \sum_i b_i \cdot k_i = R(h \lambda) y`. -/
 theorem add_smul_sum_eq_stabilityFunction_mul {lam y : ℂ} {k : Fin s → ℂ}
     (hdet : (1 - ((h : ℂ) * lam) • T.A.map ((↑) : ℝ → ℂ)).det ≠ 0)
     (hk : T.IsStage (fun _ u ↦ lam * u) t y h k) :
@@ -242,8 +253,8 @@ end TestEquation
 
 /-! ### The determinant quotient -/
 
-/-- **The stability function as a quotient of determinants.** Where `det (1 - z A) ≠ 0`,
-`R z = det (1 - z A + z 𝟙 bᵀ) / det (1 - z A)`. -/
+/-- *The stability function as a quotient of determinants.* Where $`\det(1 - z(A)) \ne 0`,
+$`R(z) = \det(1 - z A + z 𝟙 b^T) / \det(1 - z A)`. -/
 theorem stabilityFunction_eq_det_div {z : ℂ} (hz : (1 - z • T.A.map ((↑) : ℝ → ℂ)).det ≠ 0) :
     T.stabilityFunction z =
       (1 - z • T.A.map ((↑) : ℝ → ℂ) +
@@ -260,15 +271,15 @@ theorem stabilityFunction_eq_det_div {z : ℂ} (hz : (1 - z • T.A.map ((↑) :
 
 /-! ### Explicit tableaux -/
 
-/-- For an explicit tableau `det (1 - z A) = 1` for every `z`: the matrix `1 - z A` is lower
-triangular with ones on its diagonal. -/
+/-- For an explicit tableau $`\det(1 - z(A)) = 1` for every {lean}`z`: the matrix $`1 - z A` is
+lower triangular with ones on its diagonal. -/
 theorem det_one_sub_smul_eq_one_of_isExplicit (hT : T.IsExplicit) (z : ℂ) :
     (1 - z • T.A.map ((↑) : ℝ → ℂ)).det = 1 :=
   det_eq_one_of_apply_eq_ite_of_le id fun i j hij ↦ by
     simp [Matrix.one_apply, isExplicit_iff.mp hT i j hij]
 
-/-- **The stability function of an explicit tableau** is the polynomial
-`R z = 1 + ∑ m < s, (bᵀ A ^ m 𝟙) z ^ (m + 1)`. -/
+/-- *The stability function of an explicit tableau* is the polynomial
+$`R(z) = 1 + \sum_{m < s} (b^T A^m 𝟙) z^{m + 1}`. -/
 theorem stabilityFunction_eq_of_isExplicit (hT : T.IsExplicit) (z : ℂ) :
     T.stabilityFunction z =
       1 + ∑ m ∈ range s, ((T.b ⬝ᵥ (T.A ^ m *ᵥ fun _ ↦ 1) : ℝ) : ℂ) * z ^ (m + 1) := by
@@ -296,8 +307,8 @@ theorem stabilityFunction_eq_of_isExplicit (hT : T.IsExplicit) (z : ℂ) :
   refine sum_congr rfl fun m _ ↦ sum_congr rfl fun i _ ↦ ?_
   ring
 
-/-- The stability function of an explicit tableau with `bᵀ A ^ m 𝟙 = 1 / (m + 1)!` for `m < s` is
-the Taylor polynomial of degree `s` of the exponential, `R z = ∑ k ≤ s, z ^ k / k!`. -/
+/-- The stability function of an explicit tableau with $`b^T A^m 𝟙 = 1 / (m + 1)!` for $`m < s` is
+the Taylor polynomial of degree {lean}`s` of the exponential, $`R(z) = \sum_{k \le s} z^k / k!`. -/
 theorem stabilityFunction_eq_sum_of_forall_dotProduct_pow_mulVec_one (hT : T.IsExplicit)
     (hb : ∀ m < s, T.b ⬝ᵥ (T.A ^ m *ᵥ fun _ ↦ 1) = 1 / (m + 1).factorial) (z : ℂ) :
     T.stabilityFunction z = ∑ k ∈ range (s + 1), z ^ k / (k.factorial : ℂ) := by
@@ -309,20 +320,20 @@ theorem stabilityFunction_eq_sum_of_forall_dotProduct_pow_mulVec_one (hT : T.IsE
   push_cast
   ring
 
-/-- **The stability function and the tree conditions.** An explicit tableau with `s` stages that
-satisfies the tree conditions through `s` has `R z = ∑ k ≤ s, z ^ k / k!`: the tall trees give
-`bᵀ A ^ m 𝟙 = 1 / (m + 1)!` for `m < s`. -/
+/-- *The stability function and the tree conditions.* An explicit tableau with {lean}`s` stages that
+satisfies the tree conditions through {lean}`s` has $`R(z) = \sum_{k \le s} z^k / k!`: the tall
+trees give $`b^T A^m 𝟙 = 1 / (m + 1)!` for $`m < s`. -/
 theorem stabilityFunction_eq_sum_of_treeConditions (hT : T.IsExplicit) (hTC : T.TreeConditions s)
     (z : ℂ) : T.stabilityFunction z = ∑ k ∈ range (s + 1), z ^ k / (k.factorial : ℂ) :=
   stabilityFunction_eq_sum_of_forall_dotProduct_pow_mulVec_one hT
     (fun _ hm ↦ hTC.dotProduct_pow_mulVec_one hm) z
 
-/-- The stability function of the explicit Euler method is `R z = 1 + z`. -/
+/-- The stability function of the explicit Euler method is $`R(z) = 1 + z`. -/
 @[simp]
 theorem stabilityFunction_explicitEuler (z : ℂ) : explicitEuler.stabilityFunction z = 1 + z := by
   simp [stabilityFunction_eq_of_isExplicit explicitEuler_isExplicit, dotProduct]
 
-/-- The stability function of Heun's method is `R z = 1 + z + z ^ 2 / 2`. -/
+/-- The stability function of Heun's method is $`R z = 1 + z + z^2 / 2`. -/
 @[simp]
 theorem stabilityFunction_heun (z : ℂ) : heun.stabilityFunction z = 1 + z + z ^ 2 / 2 := by
   have hTC : heun.TreeConditions 2 := treeConditions_two_iff.mpr

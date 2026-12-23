@@ -14,24 +14,28 @@ import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Tactic.Module
 import TauCeti.Analysis.ODE.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scalar-coefficient linear equation with a prescribed value
 
-Let `p : ℝ → ℝ` and `g : ℝ → V` be continuous on an interval `J` containing `c`. The function
+Let $`p : \mathbb{R} \to \mathbb{R}` and $`g : \mathbb{R} \to V` be continuous on an interval $`J`
+containing $`c`. The function
 
-`u x = exp (∫ s in x..c, p s) • β - ∫ r in x..c, exp (∫ s in x..r, p s) • g r`
+$`u(x) = \exp\left(\int_x^c p(s)\,ds\right) \cdot \beta - \int_x^c \exp\left(\int_x^r p(s)\,ds\right) \cdot g(r)\,dr`
 
-solves `u' + p • u = g` in the interior of `J`, with `u c = β`. The integrals run from `x` to the
-point `c` at which the value is prescribed, which is the convenient form when `c` is the right
-endpoint. On an open interval `u` has one more derivative than `p` and `g`.
+solves $`u' + p \cdot u = g` in the interior of $`J`, with $`u c = \beta`. The integrals run from
+$`x` to the point $`c` at which the value is prescribed, which is the convenient form when $`c` is
+the right endpoint. On an open interval $`u` has one more derivative than $`p` and $`g`.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_exp_integral_smul_sub_integral`: the variation of constants formula solves
-  the equation.
-* `TauCeti.contDiffOn_exp_integral_smul_sub_integral`: for `p`, `g` of class `C^n` on an open
-  interval, the solution is of class `C^(n + 1)` there; `n` may be infinite.
+* {forward}`TauCeti.hasDerivAt_exp_integral_smul_sub_integral`: the variation of constants formula
+  solves the equation.
+* {forward}`TauCeti.contDiffOn_exp_integral_smul_sub_integral`: for $`p`, $`g` of class $`C^n` on an
+  open interval, the solution is of class $`C^{n + 1}` there; $`n` may be infinite.
 -/
 
 public section
@@ -44,10 +48,11 @@ namespace TauCeti
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [CompleteSpace V] {J : Set ℝ}
   {p : ℝ → ℝ} {g : ℝ → V} {c : ℝ}
 
-/-- **Variation of constants with a variable scalar coefficient.** Let `p` and `g` be continuous on
-an order-connected set `J` with `c ∈ J`. At every interior point `x` of `J`, the function
-`u x = exp (∫ s in x..c, p s) • β - ∫ r in x..c, exp (∫ s in x..r, p s) • g r` has the derivative
-`g x - p x • u x`. -/
+/-- *Variation of constants with a variable scalar coefficient.* Let {lean}`p` and {lean}`g` be
+continuous on an order-connected set {lean}`J` with $`c \in J`. At every interior point {lean}`x` of
+{lean}`J`, the function
+$`u(x) = \exp\left(\int_x^c p(s)\,ds\right) \cdot \beta - \int_x^c \exp\left(\int_x^r p(s)\,ds\right) \cdot g(r)\,dr`
+has the derivative $`g x - p x \cdot u x`. -/
 theorem hasDerivAt_exp_integral_smul_sub_integral (hJc : J.OrdConnected)
     (hp : ContinuousOn p J) (hg : ContinuousOn g J) (hc : c ∈ J) (β : V) {x : ℝ} (hx : J ∈ 𝓝 x) :
     HasDerivAt (fun x ↦ Real.exp (∫ s in x..c, p s) • β -
@@ -88,9 +93,11 @@ theorem hasDerivAt_exp_integral_smul_sub_integral (hJc : J.OrdConnected)
   · rw [smul_neg, smul_smul, ← Real.exp_add, add_neg_cancel, Real.exp_zero]
     module
 
-/-- The solution `u x = exp (∫ s in x..c, p s) • β - ∫ r in x..c, exp (∫ s in x..r, p s) • g r` of
-`u' + p • u = g` is of class `C^(n + 1)` on an open order-connected set containing `c` on which `p`
-and `g` are of class `C^n`. The order `n` may be infinite. -/
+/-- The solution
+$`u(x) = \exp\left(\int_x^c p(s)\,ds\right) \cdot \beta - \int_x^c \exp\left(\int_x^r p(s)\,ds\right) \cdot g(r)\,dr`
+of $`u' + p \cdot u = g` is of class $`C^{n + 1}` on an open order-connected set containing
+{lean}`c` on which {lean}`p` and {lean}`g` are of class $`C^n`. The order {lean}`n` may be infinite.
+-/
 theorem contDiffOn_exp_integral_smul_sub_integral {n : ℕ∞} (hJo : IsOpen J) (hJc : J.OrdConnected)
     (hp : ContDiffOn ℝ n p J) (hg : ContDiffOn ℝ n g J) (hc : c ∈ J) (β : V) :
     ContDiffOn ℝ (n + 1) (fun x ↦ Real.exp (∫ s in x..c, p s) • β -

@@ -10,37 +10,42 @@ import Mathlib.Analysis.Complex.Schwarz
 import TauCeti.Analysis.ODE.Propagator.Holomorphic.Basic
 import TauCeti.Analysis.ODE.VariationOfConstants
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The derivative of the propagator in a holomorphic parameter
 
-Let `E` be a complex Banach space, `U ⊆ ℂ` open, and `P : ℂ → ℝ → E →L[ℂ] E` a family of
-coefficients such that `P z` is integrable on `[a, b]` for `z ∈ U`, `z ↦ P z r` is holomorphic
-on `U` for almost every `r ∈ [a, b]`, and on every compact `K ⊆ U` the coefficients are
-dominated by one integrable function. For `s, t ∈ [a, b]` and `z ∈ U`, the propagator has the
-derivative
+Let $`E` be a complex Banach space, $`U \subseteq \mathbb{C}` open, and
+$`P : \mathbb{C} \to \mathbb{R} \to (E \to_{L[\mathbb{C}]} E)` a family of coefficients
+such that $`P(z)` is integrable on $`[a, b]` for $`z \in U`,
+$`z \mapsto P z r` is holomorphic on $`U` for almost every $`r \in [a, b]`, and on every compact
+$`K \subseteq U` the coefficients are dominated by one integrable function. For $`s, t \in [a, b]`
+and $`z \in U`, the propagator has the derivative
 
-`∂_z N_{P z}(t, s) = ∫ r in s..t, N_{P z}(t, r) ∂_z P(z, r) N_{P z}(r, s)`
+$`\partial_z N_{P z}(t, s) = \int_s^t N_{P z}(t, r) \, \partial_z P(z, r) \, N_{P z}(r, s) \, dr`
 
-(`TauCeti.hasDerivAt_propagator`).
+({forward}`TauCeti.hasDerivAt_propagator`).
 
-By Duhamel's formula (`TauCeti.propagator_sub_propagator_eq_integral`), the difference quotient
-of `w ↦ N_{P w}(t, s)` at `z` is
-`∫ r in s..t, N_{P z}(t, r) ((P w r - P z r) / (w - z)) N_{P w}(r, s)`. As `w → z` the middle
-factor tends to `∂_z P(z, r)` for almost every `r`, and `N_{P w}(r, s) → N_{P z}(r, s)` since
-the propagator is holomorphic in the parameter (`TauCeti.differentiableOn_propagator`). If
-`‖P w r‖ ≤ m r` on a disc of radius `ε` about `z`, the Schwarz lemma
-(`Complex.norm_dslope_le_div_of_mapsTo_ball`) bounds the middle factor by `2 m r / ε`, and the
-propagators are bounded by `exp (∫ ‖m‖)`, so dominated convergence gives the limit.
+By Duhamel's formula ({name}`TauCeti.propagator_sub_propagator_eq_integral`), the difference
+quotient of $`w \mapsto N_{P w}(t, s)` at $`z` is
+$`\int_s^t N_{P z}(t, r) \, \frac{P w r - P z r}{w - z} \, N_{P w}(r, s) \, dr`. As $`w \to z` the
+middle factor tends to $`\partial_z P(z, r)` for almost every $`r`, and
+$`N_{P w}(r, s) \to N_{P z}(r, s)` since the propagator is holomorphic in the parameter
+({name}`TauCeti.differentiableOn_propagator`). If $`\|P w r\| \le m r` on a disc of radius
+$`\varepsilon` about $`z`, the Schwarz lemma ({name}`Complex.norm_dslope_le_div_of_mapsTo_ball`)
+bounds the middle factor by $`2 m r / \varepsilon`, and the propagators are bounded by
+$`\exp\left(\int \|m\|\right)`, so dominated convergence gives the limit.
 
 ## Main results
 
-* `TauCeti.hasDerivAt_propagator`: the derivative formula.
-* `TauCeti.deriv_propagator`: the same formula for `deriv`.
+* {forward}`TauCeti.hasDerivAt_propagator`: the derivative formula.
+* {forward}`TauCeti.deriv_propagator`: the same formula for {name}`deriv`.
 
 ## References
 
-* E. A. Coddington, N. Levinson, *Theory of Ordinary Differential Equations*, Chapter 1, §7.
+* E. A. Coddington, N. Levinson, _Theory of Ordinary Differential Equations_, Chapter 1, §7.
 -/
 
 public section
@@ -53,8 +58,8 @@ namespace TauCeti
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E] [CompleteSpace E]
   {P : ℂ → ℝ → E →L[ℂ] E} {U : Set ℂ} {a b s t : ℝ} {z : ℂ}
 
-/-- Propagators of coefficients dominated by `m` on `[a, b]` are bounded by
-`exp (∫ u in a..b, ‖m u‖)` between any two points of `[a, b]`. -/
+/-- Propagators of coefficients dominated by {lean}`m` on $`[a, b]` are bounded by
+{lean}`Real.exp (∫ u in a..b, ‖m u‖)` between any two points of $`[a, b]`. -/
 private theorem norm_propagator_le_exp_of_forall_norm_le {K : Set ℂ} {m : ℝ → ℝ}
     (hP : ∀ z ∈ K, IntegrableOn (P z) (Icc a b)) (hmi : IntegrableOn m (Icc a b))
     (hPm : ∀ᵐ r, r ∈ Icc a b → ∀ z ∈ K, ‖P z r‖ ≤ m r) {w : ℂ} (hw : w ∈ K) {x y : ℝ}
@@ -67,12 +72,13 @@ private theorem norm_propagator_le_exp_of_forall_norm_le {K : Set ℂ} {m : ℝ 
       (Real.le_norm_self _))).trans
     (Real.exp_le_exp.2 (intervalIntegral.abs_integral_norm_le hmi hy hx))
 
-/-- **The derivative of the propagator in a holomorphic parameter.** Let `U ⊆ ℂ` be open and
-`P : ℂ → ℝ → E →L[ℂ] E` such that `P z` is integrable on `[a, b]` for `z ∈ U`, `z ↦ P z r` is
-holomorphic on `U` for almost every `r ∈ [a, b]`, and for every compact `K ⊆ U` there is an
-integrable `m` on `[a, b]` such that, for almost every `r ∈ [a, b]`, `‖P z r‖ ≤ m r` for all
-`z ∈ K`. Then for `s, t ∈ [a, b]` and `z ∈ U`, `w ↦ N_{P w}(t, s)` has derivative
-`∫ r in s..t, N_{P z}(t, r) ∂_z P(z, r) N_{P z}(r, s)` at `z`. -/
+/-- *The derivative of the propagator in a holomorphic parameter.* Let $`U \subseteq \mathbb{C}` be
+open and {lean}`P : ℂ → ℝ → E →L[ℂ] E` such that {lean}`P z` is integrable on $`[a, b]` for
+$`z \in U`, $`z \mapsto P z r` is holomorphic on {lean}`U` for almost every $`r \in [a, b]`, and for
+every compact $`K \subseteq U` there is an integrable $`m` on $`[a, b]` such that, for almost every
+$`r \in [a, b]`, $`\|P z r\| \le m r` for all $`z \in K`. Then for $`s, t \in [a, b]` and
+$`z \in U`, $`w \mapsto N_{P w}(t, s)` has derivative
+$`\int_s^t N_{P z}(t, r) \, \partial_z P(z, r) \, N_{P z}(r, s) \, dr` at {lean}`z`. -/
 theorem hasDerivAt_propagator (hU : IsOpen U)
     (hP : ∀ z ∈ U, IntegrableOn (P z) (Icc a b))
     (hPd : ∀ᵐ r, r ∈ Icc a b → DifferentiableOn ℂ (P · r) U)
@@ -132,9 +138,10 @@ theorem hasDerivAt_propagator (hU : IsOpen U)
       ← intervalIntegral.integral_smul]
     exact intervalIntegral.integral_congr fun r _ ↦ by simp [F, ContinuousLinearMap.smul_comp]
 
-/-- **The derivative of the propagator in a holomorphic parameter**, for `deriv`: under the
-hypotheses of `TauCeti.hasDerivAt_propagator`,
-`∂_z N_{P z}(t, s) = ∫ r in s..t, N_{P z}(t, r) ∂_z P(z, r) N_{P z}(r, s)`. -/
+/-- *The derivative of the propagator in a holomorphic parameter*, for {name}`deriv`: under the
+hypotheses of {name}`TauCeti.hasDerivAt_propagator`,
+$`\partial_z N_{P z}(t, s) = \int_s^t N_{P z}(t, r) \, \partial_z P(z, r) \, N_{P z}(r, s) \, dr`.
+-/
 theorem deriv_propagator (hU : IsOpen U)
     (hP : ∀ z ∈ U, IntegrableOn (P z) (Icc a b))
     (hPd : ∀ᵐ r, r ∈ Icc a b → DifferentiableOn ℂ (P · r) U)

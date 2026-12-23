@@ -7,61 +7,77 @@ module
 
 public import TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.FreeEndpoint.Basic
 public import TauCeti.Analysis.ODE.TrajectoryOperator.CutoffChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the cutoffs of free endpoint variables over a common domain
 
-Let `ι : D →L[ℝ] H` embed a Banach space `D` into a Banach space `H`, and let `A(s) : D →L[ℝ] H`.
-Over the common domain `Lᵖ(ℝ, D) ∩ W^{1,p}(ℝ, H)` of
-`TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.FreeEndpoint.Basic`, the extended operator
+Let $`\iota`, a continuous $`\mathbb{R}`-linear map from $`D` to $`H`, embed a Banach space $`D`
+into a Banach space $`H`, and let $`A(s)` be a continuous $`\mathbb{R}`-linear map from $`D` to
+$`H`. Over the common domain $`L^p(\mathbb{R}, D) \cap W^{1,p}(\mathbb{R}, H)` of
+{module}`TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.FreeEndpoint.Basic`, the extended
+operator
 
-`D_extended (ξ, v) = D_{A - w' ι} ξ + ∑ i, exp w • D_A (χ i • v i)`,
+$`D_{\text{extended}}(\xi, v) = D_{A - w' \iota} \xi + \sum_i \exp(w) \cdot D_A(\chi_i \cdot v_i)`,
 
-`(familyDomainTrajectoryOperator ι AL).coprod (endTailL w χ ι A hmem)`, adjoins free endpoint
-variables `v i ∈ K i ⊆ D`, extended into the line by cutoffs `χ i`. This file shows that it does
-not depend on the cutoffs, up to an explicit bounded isomorphism of its domain: only the behaviour
-of the cutoffs near the ends matters. This is the counterpart, for an operator `A` unbounded on
-`H` such as the asymptotic operator `-J ∂ₜ - S` of a Floer cylinder at a degenerate end, of
-`TauCeti.Analysis.ODE.TrajectoryOperator.CutoffChange`, which treats `D = H` and `ι = id`.
+the coproduct ({name}`ContinuousLinearMap.coprod`) of
+{name}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator` for $`\iota` and $`AL` with
+{name}`TauCeti.WeakDerivStep.endTailL` for $`w`, $`\chi`, $`\iota`, $`A` and the membership proof
+hmem, adjoins free endpoint variables $`v i \in K i \subseteq D`, extended into the line by cutoffs
+$`\chi i`. This file shows that it does not depend on the cutoffs, up to an explicit bounded
+isomorphism of its domain: only the behaviour of the cutoffs near the ends matters. This is the
+counterpart, for an operator $`A` unbounded on $`H` such as the asymptotic operator
+$`-J \partial_t - S` of a Floer cylinder at a degenerate end, of
+{module}`TauCeti.Analysis.ODE.TrajectoryOperator.CutoffChange`, which treats $`D = H` and
+$`\iota = id`.
 
-Let `χ' i` be other `C¹` cutoffs with `χ i - χ' i` compactly supported, and `w` a `C¹` weight.
-The **change-of-cutoff path** `g = exp w • ∑ i, (χ i - χ' i) • v i` (`TauCeti.cutoffChangePath`)
-is a compactly supported `C¹` path in `D`, so it lies in `Lᵖ(ℝ, D) ∩ W^{1,p}(ℝ, H)`, linearly in
-`v` (`TauCeti.WeakDerivStep.domainCutoffChangeL`). Its image under the weighted trajectory
-operator is the difference of the end tails of `v` for the two families of cutoffs
-(`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator_domainCutoffChangeL`), so the shear
-`(ξ, v) ↦ (ξ + g, v)` (`ContinuousLinearMap.shearEquiv` of
-`TauCeti.WeakDerivStep.domainCutoffChangeL`) carries the extended operator for the cutoffs `χ'` to
-the one for `χ` (`TauCeti.WeakDerivStep.coprod_endTailL_comp_domainCutoffChangeL_shearEquiv`).
-Consequently the two extended operators have the same range, isomorphic kernels and the same
-index, and one is Fredholm exactly when the other is. Since the changes of cutoffs vanish from a
-family to itself, add up and change sign when reversed, the shears are coherent
-(`ContinuousLinearMap.shearEquiv_zero`, `ContinuousLinearMap.shearEquiv_trans_shearEquiv` and
-`ContinuousLinearMap.shearEquiv_symm`).
+Let $`\chi' i` be other $`C^1` cutoffs with $`\chi i - \chi' i` compactly supported, and $`w` a
+$`C^1` weight. The *change-of-cutoff path* $`g = \exp(w) \cdot \sum_i (\chi_i - \chi'_i) \cdot v_i`
+({name}`TauCeti.cutoffChangePath`) is a compactly supported $`C^1` path in $`D`, so it lies in
+$`L^p(\mathbb{R}, D) \cap W^{1,p}(\mathbb{R}, H)`, linearly in $`v`
+({forward}`TauCeti.WeakDerivStep.domainCutoffChangeL`). Its image under the weighted trajectory
+operator is the difference of the end tails of $`v` for the two families of cutoffs
+({forward}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator_domainCutoffChangeL`), so the shear
+$`(\xi, v) \mapsto (\xi + g, v)` ({name}`ContinuousLinearMap.shearEquiv` of
+{forward}`TauCeti.WeakDerivStep.domainCutoffChangeL`) carries the extended operator for the cutoffs
+$`\chi'` to the one for $`\chi`
+({forward}`TauCeti.WeakDerivStep.coprod_endTailL_comp_domainCutoffChangeL_shearEquiv`). Consequently
+the two extended operators have the same range, isomorphic kernels and the same index, and one is
+Fredholm exactly when the other is. Since the changes of cutoffs vanish from a family to itself, add
+up and change sign when reversed, the shears are coherent
+({name}`ContinuousLinearMap.shearEquiv_zero`,
+{name}`ContinuousLinearMap.shearEquiv_trans_shearEquiv` and
+{name}`ContinuousLinearMap.shearEquiv_symm`).
 
 ## Main declarations
 
-* `TauCeti.WeakDerivStep.domainCutoffChangeL`: the change-of-cutoff path as a continuous linear
-  map from the free variables to `Lᵖ(ℝ, D) ∩ W^{1,p}(ℝ, H)`, characterized by
-  `TauCeti.WeakDerivStep.prev_domainCutoffChangeL_ae_eq`, with `domainCutoffChangeL_self`,
-  `domainCutoffChangeL_add_domainCutoffChangeL` and `neg_domainCutoffChangeL`.
-* `TauCeti.WeakDerivStep.familyDomainTrajectoryOperator_domainCutoffChangeL`: its image under the
-  weighted trajectory operator is the difference of the end tails.
-* `TauCeti.WeakDerivStep.coprod_endTailL_comp_domainCutoffChangeL_shearEquiv`: the shear
-  `(ξ, v) ↦ (ξ + g, v)` intertwines the extended operators of the two families of cutoffs.
-* In the namespace `TauCeti.WeakDerivStep`,
-  `range_familyDomainTrajectoryOperator_coprod_endTailL_eq_of_hasCompactSupport_sub`,
-  `map_ker_coprod_endTailL_domainCutoffChangeL_shearEquiv`,
-  `index_familyDomainTrajectoryOperator_coprod_endTailL_eq_of_hasCompactSupport_sub` and
-  `isFredholm_familyDomainTrajectoryOperator_coprod_endTailL_iff_of_hasCompactSupport_sub`: the
-  range, the kernel, the index and Fredholmness do not depend on the cutoffs.
+* {forward}`TauCeti.WeakDerivStep.domainCutoffChangeL`: the change-of-cutoff path as a continuous
+  linear map from the free variables to $`L^p(\mathbb{R}, D) \cap W^{1,p}(\mathbb{R}, H)`,
+  characterized by {forward}`TauCeti.WeakDerivStep.prev_domainCutoffChangeL_ae_eq`, with
+  {forward (full := TauCeti.WeakDerivStep.domainCutoffChangeL_self)}`domainCutoffChangeL_self`,
+  {forward (full := TauCeti.WeakDerivStep.domainCutoffChangeL_add_domainCutoffChangeL)}`domainCutoffChangeL_add_domainCutoffChangeL`
+  and {forward (full := TauCeti.WeakDerivStep.neg_domainCutoffChangeL)}`neg_domainCutoffChangeL`.
+* {forward}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator_domainCutoffChangeL`: its image
+  under the weighted trajectory operator is the difference of the end tails.
+* {forward}`TauCeti.WeakDerivStep.coprod_endTailL_comp_domainCutoffChangeL_shearEquiv`: the shear
+  $`(\xi, v) \mapsto (\xi + g, v)` intertwines the extended operators of the two families of
+  cutoffs.
+* In the namespace {name}`TauCeti.WeakDerivStep`,
+  {forward (full := TauCeti.WeakDerivStep.range_familyDomainTrajectoryOperator_coprod_endTailL_eq_of_hasCompactSupport_sub)}`range_familyDomainTrajectoryOperator_coprod_endTailL_eq_of_hasCompactSupport_sub`,
+  {forward (full := TauCeti.WeakDerivStep.map_ker_coprod_endTailL_domainCutoffChangeL_shearEquiv)}`map_ker_coprod_endTailL_domainCutoffChangeL_shearEquiv`,
+  {forward (full := TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_coprod_endTailL_eq_of_hasCompactSupport_sub)}`index_familyDomainTrajectoryOperator_coprod_endTailL_eq_of_hasCompactSupport_sub`
+  and
+  {forward (full := TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator_coprod_endTailL_iff_of_hasCompactSupport_sub)}`isFredholm_familyDomainTrajectoryOperator_coprod_endTailL_iff_of_hasCompactSupport_sub`:
+  the range, the kernel, the index and Fredholmness do not depend on the cutoffs.
 
 ## References
 
-* R. B. Lockhart and R. C. McOwen, *Elliptic differential operators on noncompact manifolds*,
-  Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) **12** (1985), 409–447 (weighted spaces with asymptotic
+* R. B. Lockhart and R. C. McOwen, _Elliptic differential operators on noncompact manifolds_,
+  Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) *12* (1985), 409–447 (weighted spaces with asymptotic
   kernel elements adjoined).
-* F. Bourgeois, *A Morse–Bott approach to contact homology*, PhD thesis, Stanford, 2002,
+* F. Bourgeois, _A Morse–Bott approach to contact homology_, PhD thesis, Stanford, 2002,
   Chapter 4 (Fredholm theory for Morse–Bott asymptotics, with free asymptotic variables).
 -/
 
@@ -86,7 +102,7 @@ section Path
 omit [CompleteSpace H] [Fact (1 ≤ p)] [∀ i, FiniteDimensional ℝ (K i)]
 
 variable (p) in
-/-- The change-of-cutoff path lies in `Lᵖ(ℝ, D)`. -/
+/-- The change-of-cutoff path lies in $`L^p(\mathbb{R}, D)`. -/
 private theorem memLp_cutoffChangePath (hw : ContDiff ℝ 1 w) (hχ : ∀ i, ContDiff ℝ 1 (χ i))
     (hχ' : ∀ i, ContDiff ℝ 1 (χ' i)) (hsupp : ∀ i, HasCompactSupport (χ i - χ' i))
     (v : Π i, K i) : MemLp (cutoffChangePath w χ χ' v) p μ⊤ :=
@@ -94,7 +110,7 @@ private theorem memLp_cutoffChangePath (hw : ContDiff ℝ 1 w) (hχ : ∀ i, Con
     (hasCompactSupport_cutoffChangePath hsupp v)).restrict _
 
 variable (ι p) in
-/-- The embedded derivative of the change-of-cutoff path lies in `Lᵖ(ℝ, H)`. -/
+/-- The embedded derivative of the change-of-cutoff path lies in $`L^p(\mathbb{R}, H)`. -/
 private theorem memLp_deriv_cutoffChangePath (hw : ContDiff ℝ 1 w)
     (hχ : ∀ i, ContDiff ℝ 1 (χ i)) (hχ' : ∀ i, ContDiff ℝ 1 (χ' i))
     (hsupp : ∀ i, HasCompactSupport (χ i - χ' i)) (v : Π i, K i) :
@@ -129,16 +145,19 @@ private theorem hasWeakLineDerivOn_compLpL_cutoffChangePath (hw : ContDiff ℝ 1
     (memLp_cutoffChangePath p hw hχ hχ' hsupp v).coeFn_toLp] with s hs hs'
   rw [hs, hs']
 
-/-- The change-of-cutoff path of `v` as an element of `Lᵖ(ℝ, D) ∩ W^{1,p}(ℝ, H)`. -/
+/-- The change-of-cutoff path of {lean}`v` as an element of
+$`L^p(\mathbb{R}, D) \cap W^{1,p}(\mathbb{R}, H)`. -/
 private def cutoffChangeStep (hw : ContDiff ℝ 1 w) (hχ : ∀ i, ContDiff ℝ 1 (χ i))
     (hχ' : ∀ i, ContDiff ℝ 1 (χ' i)) (hsupp : ∀ i, HasCompactSupport (χ i - χ' i))
     (v : Π i, K i) : WeakDerivStep volume ⊤ p (ι.compLpL p μ⊤) :=
   mkLine _ _ _ (hasWeakLineDerivOn_compLpL_cutoffChangePath hw hχ hχ' hsupp v)
 
 variable (ι) in
-/-- The **change of cutoffs** on the free endpoint variables over a common domain: the continuous
-linear map sending `v` to the change-of-cutoff path `exp w • ∑ i, (χ i - χ' i) • v i`, as an
-element of `Lᵖ(ℝ, D) ∩ W^{1,p}(ℝ, H)` (`TauCeti.WeakDerivStep.prev_domainCutoffChangeL_ae_eq`). -/
+/-- The *change of cutoffs* on the free endpoint variables over a common domain: the continuous
+linear map sending $`v` to the change-of-cutoff path
+$`\exp(w) \cdot \sum_i (\chi_i - \chi'_i) \cdot v_i`, as an element of
+$`L^p(\mathbb{R}, D) \cap W^{1,p}(\mathbb{R}, H)`
+({forward}`TauCeti.WeakDerivStep.prev_domainCutoffChangeL_ae_eq`). -/
 def domainCutoffChangeL (hw : ContDiff ℝ 1 w) (hχ : ∀ i, ContDiff ℝ 1 (χ i))
     (hχ' : ∀ i, ContDiff ℝ 1 (χ' i)) (hsupp : ∀ i, HasCompactSupport (χ i - χ' i)) :
     (Π i, K i) →L[ℝ] WeakDerivStep volume ⊤ p (ι.compLpL p μ⊤) :=
@@ -157,8 +176,8 @@ def domainCutoffChangeL (hw : ContDiff ℝ 1 w) (hχ : ∀ i, ContDiff ℝ 1 (χ
 variable {hw : ContDiff ℝ 1 w} {hχ : ∀ i, ContDiff ℝ 1 (χ i)} {hχ' : ∀ i, ContDiff ℝ 1 (χ' i)}
   {hχ'' : ∀ i, ContDiff ℝ 1 (χ'' i)} {hsupp : ∀ i, HasCompactSupport (χ i - χ' i)}
 
-/-- The `Lᵖ(ℝ, D)` component of the change of cutoffs is the class of the change-of-cutoff
-path. -/
+/-- The $`L^p(\mathbb{R}, D)` component of the change of cutoffs is the class of the
+change-of-cutoff path. -/
 private theorem prev_domainCutoffChangeL (v : Π i, K i) :
     prev (ι.compLpL p μ⊤) (domainCutoffChangeL ι hw hχ hχ' hsupp v) =
       (memLp_cutoffChangePath p hw hχ hχ' hsupp v).toLp _ := by
@@ -171,8 +190,8 @@ theorem prev_domainCutoffChangeL_ae_eq (v : Π i, K i) :
   rw [prev_domainCutoffChangeL]
   exact (memLp_cutoffChangePath p hw hχ hχ' hsupp v).coeFn_toLp
 
-/-- An element of `Lᵖ(ℝ, D) ∩ W^{1,p}(ℝ, H)` is the change of cutoffs of `v` as soon as it is
-represented by the change-of-cutoff path. -/
+/-- An element of $`L^p(\mathbb{R}, D) \cap W^{1,p}(\mathbb{R}, H)` is the change of cutoffs of
+{lean}`v` as soon as it is represented by the change-of-cutoff path. -/
 theorem domainCutoffChangeL_eq_of_prev_ae_eq {v : Π i, K i}
     {u : WeakDerivStep volume ⊤ p (ι.compLpL p μ⊤)}
     (hu : ⇑(prev (ι.compLpL p μ⊤) u) =ᵐ[μ⊤] cutoffChangePath w χ χ' v) :
@@ -208,9 +227,9 @@ theorem neg_domainCutoffChangeL {hsupp' : ∀ i, HasCompactSupport (χ' i - χ i
   rw [neg_apply, ← prevL_apply, map_neg, prevL_apply, cutoffChangePath_symm]
   exact (Lp.coeFn_neg _).trans (prev_domainCutoffChangeL_ae_eq v).neg
 
-/-- **The weighted trajectory operator of the change of cutoffs.** For `AL` the class of
-`A - deriv w • ι`, the change of cutoffs of `v` is sent to the difference of the end tails of
-`v` for the cutoffs `χ` and `χ'`. -/
+/-- *The weighted trajectory operator of the change of cutoffs.* For {lean}`AL` the class of
+$`A - \operatorname{deriv}(w) \cdot \iota`, the change of cutoffs of {lean}`v` is sent to the
+difference of the end tails of {lean}`v` for the cutoffs {lean}`χ` and {lean}`χ'`. -/
 theorem familyDomainTrajectoryOperator_domainCutoffChangeL {AL : Lp (D →L[ℝ] H) ∞ μ⊤}
     (hAL : AL =ᵐ[μ⊤] fun s ↦ A s - deriv w s • ι)
     (hmem : ∀ i, ∀ v ∈ K i, MemLp (endTail w (χ i) ι A v) p)
@@ -234,10 +253,11 @@ theorem familyDomainTrajectoryOperator_domainCutoffChangeL {AL : Lp (D →L[ℝ]
     (memLp_cutoffChangePath p hw hχ hχ' hsupp v).coeFn_toLp] with s hd h₁ h₂ h₃ hA hg'
   rw [hd, hderiv, h₁, Pi.sub_apply, h₂, h₃, hA, hg']
 
-/-- **The extended operator does not depend on the cutoffs.** Let `AL` be the class of
-`A - deriv w • ι`, and `χ`, `χ'` two families of `C¹` cutoffs with `χ i - χ' i` compactly
-supported. The extended operator for the cutoffs `χ'`, composed with the shear
-`(ξ, v) ↦ (ξ + g, v)` by the change of cutoffs, is the extended operator for the cutoffs `χ`. -/
+/-- *The extended operator does not depend on the cutoffs.* Let {lean}`AL` be the class of
+$`A - \operatorname{deriv}(w) \cdot \iota`, and {lean}`χ`, {lean}`χ'` two families of $`C^1` cutoffs
+with $`\chi i - \chi' i` compactly supported. The extended operator for the cutoffs {lean}`χ'`,
+composed with the shear $`(\xi, v) \mapsto (\xi + g, v)` by the change of cutoffs, is the extended
+operator for the cutoffs {lean}`χ`. -/
 theorem coprod_endTailL_comp_domainCutoffChangeL_shearEquiv {AL : Lp (D →L[ℝ] H) ∞ μ⊤}
     (hAL : AL =ᵐ[μ⊤] fun s ↦ A s - deriv w s • ι)
     (hmem : ∀ i, ∀ v ∈ K i, MemLp (endTail w (χ i) ι A v) p)
@@ -260,7 +280,7 @@ variable {AL : Lp (D →L[ℝ] H) ∞ μ⊤} (hAL : AL =ᵐ[μ⊤] fun s ↦ A s
 
 include hAL
 
-/-- **The range of the extended operator does not depend on the cutoffs**, as long as they differ
+/-- *The range of the extended operator does not depend on the cutoffs*, as long as they differ
 on a compact set. -/
 theorem range_familyDomainTrajectoryOperator_coprod_endTailL_eq_of_hasCompactSupport_sub
     (hw : ContDiff ℝ 1 w) (hχ : ∀ i, ContDiff ℝ 1 (χ i)) (hχ' : ∀ i, ContDiff ℝ 1 (χ' i))
@@ -272,8 +292,9 @@ theorem range_familyDomainTrajectoryOperator_coprod_endTailL_eq_of_hasCompactSup
   exact LinearEquiv.range_comp
     (domainCutoffChangeL (p := p) (K := K) ι hw hχ hχ' hsupp).shearEquiv.toLinearEquiv _
 
-/-- **The kernels of the extended operators correspond under the change of cutoffs**: the shear
-`(ξ, v) ↦ (ξ + g, v)` maps the kernel for the cutoffs `χ` onto the kernel for the cutoffs `χ'`. -/
+/-- *The kernels of the extended operators correspond under the change of cutoffs*: the shear
+$`(\xi, v) \mapsto (\xi + g, v)` maps the kernel for the cutoffs {lean}`χ` onto the kernel for the
+cutoffs {lean}`χ'`. -/
 theorem map_ker_coprod_endTailL_domainCutoffChangeL_shearEquiv :
     ((familyDomainTrajectoryOperator ι AL).coprod (endTailL w χ ι A hmem)).ker.map
         (domainCutoffChangeL (p := p) (K := K) ι hw hχ hχ' hsupp
@@ -284,7 +305,7 @@ theorem map_ker_coprod_endTailL_domainCutoffChangeL_shearEquiv :
   exact Submodule.map_comap_eq_of_surjective
     (domainCutoffChangeL (p := p) (K := K) ι hw hχ hχ' hsupp).shearEquiv.surjective _
 
-/-- **The index of the extended operator does not depend on the cutoffs**, as long as they differ
+/-- *The index of the extended operator does not depend on the cutoffs*, as long as they differ
 on a compact set. -/
 theorem index_familyDomainTrajectoryOperator_coprod_endTailL_eq_of_hasCompactSupport_sub
     (hw : ContDiff ℝ 1 w) (hχ : ∀ i, ContDiff ℝ 1 (χ i)) (hχ' : ∀ i, ContDiff ℝ 1 (χ' i))
@@ -294,7 +315,7 @@ theorem index_familyDomainTrajectoryOperator_coprod_endTailL_eq_of_hasCompactSup
   rw [← coprod_endTailL_comp_domainCutoffChangeL_shearEquiv (hw := hw) (hχ := hχ) (hχ' := hχ')
     (hsupp := hsupp) hAL hmem hmem', ContinuousLinearMap.index_comp_equiv]
 
-/-- **Fredholmness of the extended operator does not depend on the cutoffs**, as long as they
+/-- *Fredholmness of the extended operator does not depend on the cutoffs*, as long as they
 differ on a compact set. -/
 theorem isFredholm_familyDomainTrajectoryOperator_coprod_endTailL_iff_of_hasCompactSupport_sub
     (hw : ContDiff ℝ 1 w) (hχ : ∀ i, ContDiff ℝ 1 (χ i)) (hχ' : ∀ i, ContDiff ℝ 1 (χ' i))

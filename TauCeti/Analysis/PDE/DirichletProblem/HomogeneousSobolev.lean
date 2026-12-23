@@ -14,65 +14,76 @@ import TauCeti.Analysis.PDE.EnergyForm.Measurability
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Function.Lp.BilinearMap
 import TauCeti.MeasureTheory.Function.Lp.Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Weak solutions of finite energy in `D^{1,2}_0(Ω)`
+# Weak solutions of finite energy in $`D^{1,2}_0(\Omega)`
 
-Let `Ω ⊆ ℝⁿ` be open, let `a` be a measurable coefficient matrix on `Ω`, uniformly elliptic with
-constants `0 < λ ≤ Λ` and not necessarily symmetric, and let `G ∈ L²(Ω; ℝⁿ)`. This file solves the
-divergence-form problem
+Let $`\Omega \subseteq \mathbb{R}^n` be open, let $`a` be a measurable coefficient matrix on
+$`\Omega`, uniformly elliptic with constants $`0 < \lambda \le \Lambda` and not necessarily
+symmetric, and let $`G \in L^2(\Omega; \mathbb{R}^n)`. This file solves the divergence-form problem
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` in `Ω`, `u = 0` on `∂Ω`,
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` in $`\Omega`, $`u = 0` on
+$`\partial\Omega`,
 
-in the homogeneous Sobolev space `D^{1,2}_0(Ω)` (`TauCeti.D1p0`), the closure of the gradients of
-test functions in `L²(Ω; ℝⁿ)`: there is exactly one `u ∈ D^{1,2}_0(Ω)`, recorded by its gradient
-field, with `∫_Ω ⟨a ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩` for every test function `φ`
-(`TauCeti.PDE.existsUnique_forall_integral_matrixBilinearForm_eq_integral_inner`), and its energy
-is bounded by `λ ‖∇u‖_{L²} ≤ ‖G‖_{L²}`
-(`TauCeti.PDE.mul_norm_le_of_forall_integral_matrixBilinearForm_eq_integral_inner`).
+in the homogeneous Sobolev space $`D^{1,2}_0(\Omega)` ({name}`TauCeti.D1p0`), the closure of the
+gradients of test functions in $`L^2(\Omega; \mathbb{R}^n)`: there is exactly one
+$`u \in D^{1,2}_0(\Omega)`, recorded by its gradient field, with
+$`\int_{\Omega} \langle a \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle`
+for every test function $`\varphi`
+({forward}`TauCeti.PDE.existsUnique_forall_integral_matrixBilinearForm_eq_integral_inner`), and its
+energy is bounded by $`\lambda \|\nabla u\|_{L^2} \le \|G\|_{L^2}`
+({forward}`TauCeti.PDE.mul_norm_le_of_forall_integral_matrixBilinearForm_eq_integral_inner`).
 
-No boundedness of `Ω` is assumed, and no Poincaré inequality is needed, because the norm of
-`D^{1,2}_0(Ω)` is the `L²` norm of the gradient alone and ellipticity makes the energy form
+No boundedness of $`\Omega` is assumed, and no Poincaré inequality is needed, because the norm of
+$`D^{1,2}_0(\Omega)` is the $`L^2` norm of the gradient alone and ellipticity makes the energy form
 coercive for it. On the whole space this is the solution concept of the problem: for
-`Ω = ℝⁿ` the solution need not be square integrable, so it does not lie in `H¹(ℝⁿ)` in general,
-while its gradient does lie in `L²`. For `Ω = ℝⁿ`, the a priori `W^{1,p}` estimate for
-coefficients of small mean oscillation holds for those solutions whose gradient lies in `Lᵖ`
-(`TauCeti.PDE.exists_eLpNorm_le_of_forall_integral_matrixBilinearForm_eq_of_setAverage_le`).
+$`\Omega = \mathbb{R}^n` the solution need not be square integrable, so it does not lie in
+$`H^1(\mathbb{R}^n)` in general, while its gradient does lie in $`L^2`. For
+$`\Omega = \mathbb{R}^n`, the a priori $`W^{1,p}` estimate for coefficients of small mean
+oscillation holds for those solutions whose gradient lies in $`L^p`
+({name (scope := "TauCeti.Analysis.PDE.Regularity.SmallMeanOscillation")}`TauCeti.PDE.exists_eLpNorm_le_of_forall_integral_matrixBilinearForm_eq_of_setAverage_le`).
 
 The weak equation, stated against test functions, extends by density to every element of
-`D^{1,2}_0(Ω)` in the place of `∇φ`
-(`TauCeti.PDE.integral_matrixBilinearForm_eq_integral_inner_of_forall`): both sides are continuous
-in the test field, the left one because the coefficients are essentially bounded. Let
-`Φ ∈ L²(Ω; ℝⁿ)` and let `v ∈ D^{1,2}_0(Ω)` solve the adjoint equation
-`-∂ᵢ((aᵀ)ⁱʲ ∂ⱼv) = -div Φ` weakly in `Ω`. As for `u`, the homogeneous Dirichlet condition on `v`
-is not a pointwise or trace condition on `∂Ω`: it is encoded by the membership of `∇v` in
-`D^{1,2}_0(Ω)`, the closure of the gradients of test functions. Testing the equation of `u` with
-`v`, and that of `v` with `u`, gives the reciprocity `∫_Ω ⟨∇u, Φ⟩ = ∫_Ω ⟨G, ∇v⟩`
-(`TauCeti.PDE.integral_inner_eq_integral_inner_of_forall_transpose`), the basis of duality
-arguments for `Lᵖ` estimates of `∇u`.
+$`D^{1,2}_0(\Omega)` in the place of $`\nabla\varphi`
+({forward}`TauCeti.PDE.integral_matrixBilinearForm_eq_integral_inner_of_forall`): both sides are
+continuous in the test field, the left one because the coefficients are essentially bounded. Let
+$`\Phi \in L^2(\Omega; \mathbb{R}^n)` and let $`v \in D^{1,2}_0(\Omega)` solve the adjoint equation
+$`-\partial_i((a^T)^{ij} \partial_j v) = -\operatorname{div} \Phi` weakly in $`\Omega`. As for $`u`,
+the homogeneous Dirichlet condition on $`v` is not a pointwise or trace condition on
+$`\partial\Omega`: it is encoded by the membership of $`\nabla v` in $`D^{1,2}_0(\Omega)`, the
+closure of the gradients of test functions. Testing the equation of $`u` with $`v`, and that of $`v`
+with $`u`, gives the reciprocity
+$`\int_{\Omega} \langle\nabla u, \Phi\rangle = \int_{\Omega} \langle G, \nabla v\rangle`
+({forward}`TauCeti.PDE.integral_inner_eq_integral_inner_of_forall_transpose`), the basis of duality
+arguments for $`L^p` estimates of $`\nabla u`.
 
-On an open set `U ⊆ Ω`, a function in `H¹(U)` whose gradient agrees there with a solution
-`u ∈ D^{1,2}_0(Ω)` solves the same equation weakly on `U`
-(`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_integral_inner_of_gradient_ae_eq`).
+On an open set $`U \subseteq \Omega`, a function in $`H^1(U)` whose gradient agrees there with a
+solution $`u \in D^{1,2}_0(\Omega)` solves the same equation weakly on $`U`
+({forward}`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_integral_inner_of_gradient_ae_eq`).
 
-For `f ∈ L²(Ω; ℝⁿ)`, the orthogonal projection of `f` onto `D^{1,2}_0(Ω)` is the gradient of the
-solution `v ∈ H¹₀(Ω)` of `-Δv = -div f`
-(`TauCeti.PDE.starProjection_d1p0Submodule_eq_of_forall_energyFormH1_eq`).
+For $`f \in L^2(\Omega; \mathbb{R}^n)`, the orthogonal projection of $`f` onto $`D^{1,2}_0(\Omega)`
+is the gradient of the solution $`v \in H^1_0(\Omega)` of $`-\Delta v = -\operatorname{div} f`
+({forward}`TauCeti.PDE.starProjection_d1p0Submodule_eq_of_forall_energyFormH1_eq`).
 
 ## The argument
 
-Integrating the bounded field of bilinear forms `a(x)` against two `L²` fields gives a continuous
-bilinear form on `D^{1,2}_0(Ω)`, `B(u, w) = ∫_Ω ⟨a u, w⟩`, coercive with constant `λ` by
-ellipticity. The datum defines the continuous functional `w ↦ ∫_Ω ⟨G, w⟩`. The Lax–Milgram theorem
-(`IsCoercive.existsUnique_forall_eq`) gives the unique `u` with `B(u, ·) = ⟨G, ·⟩` on all of
-`D^{1,2}_0(Ω)`, and by density this is the weak equation against test functions.
+Integrating the bounded field of bilinear forms $`a(x)` against two $`L^2` fields gives a continuous
+bilinear form on $`D^{1,2}_0(\Omega)`, $`B(u, w) = \int_{\Omega} \langle a u, w\rangle`, coercive
+with constant $`\lambda` by ellipticity. The datum defines the continuous functional
+$`w \mapsto \int_{\Omega} \langle G, w\rangle`. The Lax–Milgram theorem
+({name}`IsCoercive.existsUnique_forall_eq`) gives the unique $`u` with
+$`B(u, \cdot) = \langle G, \cdot\rangle` on all of $`D^{1,2}_0(\Omega)`, and by density this is the
+weak equation against test functions.
 
 ## References
 
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 5.8 (the Lax–Milgram theorem) and Section 8.2.
-* M. Struwe, *Variational Methods*, 4th ed., Springer (2008), for `D^{1,2}_0(Ω)` as the completion
-  of the test functions in the Dirichlet norm.
+* M. Struwe, _Variational Methods_, 4th ed., Springer (2008), for $`D^{1,2}_0(\Omega)` as the
+  completion of the test functions in the Dirichlet norm.
 -/
 
 public section
@@ -89,8 +100,8 @@ namespace PDE
 variable {ι : Type*} [Fintype ι] {Omega : Opens (EuclideanSpace ℝ ι)}
   {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {Lam : ℝ}
 
-/-- The energy form `(u, w) ↦ ∫_Ω ⟨a u, w⟩` on `D^{1,2}_0(Ω)`, for an essentially bounded field of
-bilinear forms. -/
+/-- The energy form $`(u, w) \mapsto \int_{\Omega} \langle a u, w\rangle` on $`D^{1,2}_0(\Omega)`,
+for an essentially bounded field of bilinear forms. -/
 private def energyFormD1p0
     (ha : AEStronglyMeasurable a (volume.restrict (Omega : Set (EuclideanSpace ℝ ι))))
     (hbd : ∀ᵐ x ∂(volume.restrict (Omega : Set (EuclideanSpace ℝ ι))),
@@ -119,8 +130,8 @@ private theorem energyFormD1p0_apply
   filter_upwards [hcoe] with x hx
   simp only [Submodule.subtypeL_apply, hx]
 
-/-- The pairing `w ↦ ∫_Ω ⟨G, w⟩` of `D^{1,2}_0(Ω)` with a datum `G ∈ L²(Ω; ℝⁿ)`, as a continuous
-linear functional. -/
+/-- The pairing $`w \mapsto \int_{\Omega} \langle G, w\rangle` of $`D^{1,2}_0(\Omega)` with a datum
+$`G \in L^2(\Omega; \mathbb{R}^n)`, as a continuous linear functional. -/
 private def datumD1p0 {G : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     (hG : MemLp G 2 (volume.restrict (Omega : Set (EuclideanSpace ℝ ι)))) :
     StrongDual ℝ (D1p0 volume Omega 2) :=
@@ -135,8 +146,8 @@ private theorem datumD1p0_apply {G : EuclideanSpace ℝ ι → EuclideanSpace �
     Submodule.subtypeL_apply]
   exact L2.toLp_inner_of_ae_eq hG Filter.EventuallyEq.rfl
 
-/-- An integral over `Ω` against the test field of `φ` in `D^{1,2}_0(Ω)` is the integral against
-the gradient of `φ`. -/
+/-- An integral over $`\Omega` against the test field of {lean}`φ` in $`D^{1,2}_0(\Omega)` is the
+integral against the gradient of {lean}`φ`. -/
 private theorem integral_coe_ofTestFunctionₗ
     (F : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι → ℝ) (φ : 𝓓(Omega, ℝ)) :
     ∫ x in Omega, F x ((D1p0.ofTestFunctionₗ volume Omega 2 φ : Lp (EuclideanSpace ℝ ι) 2
@@ -147,10 +158,13 @@ private theorem integral_coe_ofTestFunctionₗ
   filter_upwards [gradientTestFunctionLp_apply_ae (mu := volume) 2 φ] with x hx
   rw [hx]
 
-/-- **The weak equation against every finite-energy test field.** Let `a` be a.e. strongly
-measurable and a.e. bounded by `Λ` on `Ω`, let `G ∈ L²(Ω; ℝⁿ)`, and let `u ∈ D^{1,2}_0(Ω)` satisfy
-`∫_Ω ⟨a ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩` for every test function `φ`. Then
-`∫_Ω ⟨a ∇u, w⟩ = ∫_Ω ⟨G, w⟩` for every `w ∈ D^{1,2}_0(Ω)`. -/
+/-- *The weak equation against every finite-energy test field.* Let {lean}`a` be a.e. strongly
+measurable and a.e. bounded by $`\Lambda` on $`\Omega`, let $`G \in L^2(\Omega; \mathbb{R}^n)`, and
+let $`u \in D^{1,2}_0(\Omega)` satisfy
+$`\int_{\Omega} \langle a \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle`
+for every test function $`\varphi`. Then
+$`\int_{\Omega} \langle a \nabla u, w\rangle = \int_{\Omega} \langle G, w\rangle` for every
+$`w \in D^{1,2}_0(\Omega)`. -/
 theorem integral_matrixBilinearForm_eq_integral_inner_of_forall
     (ha : AEStronglyMeasurable a (volume.restrict (Omega : Set (EuclideanSpace ℝ ι))))
     (hbd : ∀ᵐ x ∂(volume.restrict (Omega : Set (EuclideanSpace ℝ ι))),
@@ -178,15 +192,17 @@ theorem integral_matrixBilinearForm_eq_integral_inner_of_forall
       ((hu φ).trans (integral_coe_ofTestFunctionₗ (fun x v => ⟪G x, v⟫_ℝ) φ).symm)
 
 open Matrix in
-/-- **Reciprocity between a finite-energy solution and an adjoint one.** Let `a` be a.e. strongly
-measurable and a.e. bounded by `Λ` on `Ω`, and let `G, Φ ∈ L²(Ω; ℝⁿ)`. Let `u ∈ D^{1,2}_0(Ω)` solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly and let `v ∈ D^{1,2}_0(Ω)` solve the adjoint equation
-`-∂ᵢ((aᵀ)ⁱʲ ∂ⱼv) = -div Φ` weakly. Then
+/-- *Reciprocity between a finite-energy solution and an adjoint one.* Let {lean}`a` be a.e.
+strongly measurable and a.e. bounded by $`\Lambda` on $`\Omega`, and let
+$`G, \Phi \in L^2(\Omega; \mathbb{R}^n)`. Let $`u \in D^{1,2}_0(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly and let
+$`v \in D^{1,2}_0(\Omega)` solve the adjoint equation
+$`-\partial_i((a^T)^{ij} \partial_j v) = -\operatorname{div} \Phi` weakly. Then
 
-`∫_Ω ⟨∇u, Φ⟩ = ∫_Ω ⟨G, ∇v⟩`,
+$`\int_{\Omega} \langle\nabla u, \Phi\rangle = \int_{\Omega} \langle G, \nabla v\rangle`,
 
-both sides being `∫_Ω ⟨a ∇u, ∇v⟩`. Bounds on the adjoint solution in terms of `Φ` thus bound the
-pairings of `∇u` by duality. -/
+both sides being $`\int_{\Omega} \langle a \nabla u, \nabla v\rangle`. Bounds on the adjoint
+solution in terms of {lean}`Φ` thus bound the pairings of $`\nabla u` by duality. -/
 theorem integral_inner_eq_integral_inner_of_forall_transpose
     (ha : AEStronglyMeasurable a (volume.restrict (Omega : Set (EuclideanSpace ℝ ι))))
     (hbd : ∀ᵐ x ∂(volume.restrict (Omega : Set (EuclideanSpace ℝ ι))),
@@ -215,11 +231,13 @@ theorem integral_inner_eq_integral_inner_of_forall_transpose
   exact (integral_congr_ae (ae_of_all _ fun x => real_inner_comm _ _)).trans (h1.symm.trans
     ((integral_congr_ae (ae_of_all _ fun x => matrixBilinearForm_transpose_apply _ _ _)).trans h2))
 
-/-- **A local potential of a finite-energy solution solves the equation.** Let
-`u ∈ D^{1,2}_0(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly on `Ω`, that is
-`∫_Ω ⟨a ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩` for every test function `φ` on `Ω`, and let `v ∈ H¹(U)` on an open
-set `U ⊆ Ω` have gradient `u` almost everywhere on `U`. Then `v` solves the same equation weakly
-on `U`. -/
+/-- *A local potential of a finite-energy solution solves the equation.* Let
+$`u \in D^{1,2}_0(\Omega)` solve $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly
+on $`\Omega`, that is
+$`\int_{\Omega} \langle a \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle`
+for every test function {lean}`φ` on $`\Omega`, and let $`v \in H^1(U)` on an open set
+$`U \subseteq \Omega` have gradient {lean}`u` almost everywhere on {lean}`U`. Then {lean}`v` solves
+the same equation weakly on {lean}`U`. -/
 theorem energyFormH1_ofTestFunctionₗ_eq_integral_inner_of_gradient_ae_eq
     {U : Opens (EuclideanSpace ℝ ι)} (hU : U ≤ Omega) {G : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {u : D1p0 volume Omega 2}
@@ -259,8 +277,8 @@ theorem energyFormH1_ofTestFunctionₗ_eq_integral_inner_of_gradient_ae_eq
 
 variable [DecidableEq ι] {lam : ℝ}
 
-/-- The energy form on `D^{1,2}_0(Ω)` of a uniformly elliptic coefficient is coercive with the
-ellipticity constant `λ`. -/
+/-- The energy form on $`D^{1,2}_0(\Omega)` of a uniformly elliptic coefficient is coercive with the
+ellipticity constant $`\lambda`. -/
 private theorem mul_norm_mul_norm_le_energyFormD1p0 (hell : UniformlyEllipticOn Omega a lam Lam)
     (ha : AEStronglyMeasurable a (volume.restrict (Omega : Set (EuclideanSpace ℝ ι))))
     (u : D1p0 volume Omega 2) :
@@ -290,11 +308,13 @@ private theorem isCoercive_energyFormD1p0 (hell : UniformlyEllipticOn Omega a la
       fun _ hx => hell.opNorm_matrixBilinearForm_le hx)) :=
   ⟨lam, hell.pos, mul_norm_mul_norm_le_energyFormD1p0 hell ha⟩
 
-/-- **Existence and uniqueness of finite-energy weak solutions.** Let `a` be a.e. strongly
-measurable on an open set `Ω ⊆ ℝⁿ` and uniformly elliptic there with constants `0 < λ ≤ Λ`, not
-necessarily symmetric, and let `G ∈ L²(Ω; ℝⁿ)`. Then exactly one `u ∈ D^{1,2}_0(Ω)` solves
-`-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly, that is `∫_Ω ⟨a ∇u, ∇φ⟩ = ∫_Ω ⟨G, ∇φ⟩` for every test function
-`φ`. The set `Ω` need not be bounded. -/
+/-- *Existence and uniqueness of finite-energy weak solutions.* Let {lean}`a` be a.e. strongly
+measurable on an open set $`\Omega \subseteq \mathbb{R}^n` and uniformly elliptic there with
+constants $`0 < \lambda \le \Lambda`, not necessarily symmetric, and let
+$`G \in L^2(\Omega; \mathbb{R}^n)`. Then exactly one $`u \in D^{1,2}_0(\Omega)` solves
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly, that is
+$`\int_{\Omega} \langle a \nabla u, \nabla\varphi\rangle = \int_{\Omega} \langle G, \nabla\varphi\rangle`
+for every test function $`\varphi`. The set $`\Omega` need not be bounded. -/
 theorem existsUnique_forall_integral_matrixBilinearForm_eq_integral_inner
     (hell : UniformlyEllipticOn Omega a lam Lam)
     (ha : AEStronglyMeasurable a (volume.restrict (Omega : Set (EuclideanSpace ℝ ι))))
@@ -330,9 +350,11 @@ theorem existsUnique_forall_integral_matrixBilinearForm_eq_integral_inner
     (isCoercive_energyFormD1p0 hell ha).existsUnique_forall_eq (datumD1p0 hG)
   exact ⟨u, (hiff u).1 hu, fun v hv => huniq v ((hiff v).2 hv)⟩
 
-/-- **The energy estimate for finite-energy weak solutions.** Let `a` be uniformly elliptic on `Ω`
-with constants `0 < λ ≤ Λ` and a.e. strongly measurable there, let `G ∈ L²(Ω; ℝⁿ)`, and let
-`u ∈ D^{1,2}_0(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` weakly. Then `λ ‖∇u‖_{L²(Ω)} ≤ ‖G‖_{L²(Ω)}`. -/
+/-- *The energy estimate for finite-energy weak solutions.* Let {lean}`a` be uniformly elliptic on
+$`\Omega` with constants $`0 < \lambda \le \Lambda` and a.e. strongly measurable there, let
+$`G \in L^2(\Omega; \mathbb{R}^n)`, and let $`u \in D^{1,2}_0(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` weakly. Then
+$`\lambda \|\nabla u\|_{L^2(\Omega)} \le \|G\|_{L^2(\Omega)}`. -/
 theorem mul_norm_le_of_forall_integral_matrixBilinearForm_eq_integral_inner
     (hell : UniformlyEllipticOn Omega a lam Lam)
     (ha : AEStronglyMeasurable a (volume.restrict (Omega : Set (EuclideanSpace ℝ ι))))
@@ -366,9 +388,10 @@ section Projection
 
 variable {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
 
-/-- **The projection onto gradients solves the Laplace equation.** If `v ∈ H¹₀(Ω)` solves
-`-Δv = -div f` against test functions, with `f ∈ L²(Ω; ℝⁿ)`, then the orthogonal projection of `f`
-onto `D^{1,2}_0(Ω)` is `∇v`. -/
+/-- *The projection onto gradients solves the Laplace equation.* If $`v \in H^1_0(\Omega)` solves
+$`-\Delta v = -\operatorname{div} f` against test functions, with
+$`f \in L^2(\Omega; \mathbb{R}^n)`, then the orthogonal projection of {lean}`f` onto
+$`D^{1,2}_0(\Omega)` is $`\nabla v`. -/
 theorem starProjection_d1p0Submodule_eq_of_forall_energyFormH1_eq
     {f : Lp (EuclideanSpace ℝ ι) 2 (mu.restrict Omega)} {v : W1p mu Omega 2}
     (hv : v ∈ w1p0Submodule mu Omega 2)

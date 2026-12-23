@@ -8,63 +8,71 @@ module
 public import TauCeti.Analysis.PDE.EnergyForm.Drift
 public import TauCeti.Analysis.PDE.FredholmAlternative.Interval
 import TauCeti.Analysis.InnerProductSpace.Laplacian.DriftMaximumPrinciple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Constant drifts, exponential weights and the adjoint kernel
 
-Let `Ω ⊆ ℝⁿ` be a bounded open set, `A` a constant matrix, `w ∈ ℝⁿ` and `c ∈ ℝ`, and consider the
-constant-coefficient operator
+Let $`\Omega \subseteq \mathbb{R}^n` be a bounded open set, $`A` a constant matrix,
+$`w \in \mathbb{R}^n` and $`c \in \mathbb{R}`, and consider the constant-coefficient operator
 
-`L u = -div (A ∇u) + ⟪(A + Aᵀ) w, ∇u⟫ + c u`
+$`L u = -\operatorname{div}(A \nabla u) + \langle (A + A^T) w, \nabla u \rangle + c u`
 
-with energy form `B` (`TauCeti.PDE.energyFormH1`). Every constant drift has this form when the
-symmetric part of `A` is invertible, for instance when `A` is uniformly elliptic. Multiplication
-by the weight `ρ(x) = e^{⟪w, x⟫}` removes the drift: for `v, ψ ∈ H¹₀(Ω)`,
+with energy form $`B` ({name}`TauCeti.PDE.energyFormH1`). Every constant drift has this form when
+the symmetric part of $`A` is invertible, for instance when $`A` is uniformly elliptic.
+Multiplication by the weight $`\rho(x) = e^{\langle w, x \rangle}` removes the drift: for
+$`v, \psi \in H^1_0(\Omega)`,
 
-`B(ρ v, ρ⁻¹ ψ) = B₀(v, ψ)`,
+$`B(\rho v, \rho^{-1} \psi) = B_0(v, \psi)`,
 
-where `B₀` is the energy form of `L₀ v = -div (A ∇v) + (c + ⟪A w, w⟫) v`
-(`TauCeti.PDE.energyFormH1_toEuclideanLin_add_transpose_eq_of_ae_eq_exp_inner`). Pointwise the two
-integrands differ by `⟪A w, ∇(v ψ)⟫`, whose integral vanishes since the constant drift `A w` is
-divergence free and `v` vanishes on the boundary
-(`TauCeti.PDE.energyFormH1_zero_const_eq_neg_of_mem_w1p0Submodule`).
+where $`B_0` is the energy form of
+$`L_0 v = -\operatorname{div}(A \nabla v) + (c + \langle A w, w \rangle) v`
+({forward}`TauCeti.PDE.energyFormH1_toEuclideanLin_add_transpose_eq_of_ae_eq_exp_inner`). Pointwise
+the two integrands differ by $`\langle A w, \nabla(v \psi) \rangle`, whose integral vanishes since
+the constant drift $`A w` is divergence free and $`v` vanishes on the boundary
+({name}`TauCeti.PDE.energyFormH1_zero_const_eq_neg_of_mem_w1p0Submodule`).
 
-Since multiplication by `ρ` and by `ρ⁻¹` are mutually inverse automorphisms of `H¹₀(Ω)`, this
-identifies the kernels of the two problems, `ker B = ρ · ker B₀`
-(`TauCeti.PDE.forall_energyFormH1_toEuclideanLin_add_transpose_eq_zero_iff`), and their adjoint
-kernels, `{z | ∀ v, B(v, z) = 0} = ρ⁻¹ · {ψ | ∀ v, B₀(v, ψ) = 0}`
-(`TauCeti.PDE.forall_energyFormH1_toEuclideanLin_add_transpose_flip_eq_zero_iff`). With the Fredholm
-alternative this gives the solvability of the Dirichlet problem `L u = f`, `u ∈ H¹₀(Ω)`, for
-uniformly elliptic `A`: it is solvable exactly when `∫_Ω f ρ⁻¹ ψ = 0` for every `ψ` in the adjoint
-kernel of `B₀` (`TauCeti.PDE.exists_isWeakSolutionDirichlet_toEuclideanLin_add_transpose_iff`).
+Since multiplication by $`\rho` and by $`\rho^{-1}` are mutually inverse automorphisms of
+$`H^1_0(\Omega)`, this identifies the kernels of the two problems, $`\ker B = \rho \cdot \ker B_0`
+({forward}`TauCeti.PDE.forall_energyFormH1_toEuclideanLin_add_transpose_eq_zero_iff`), and their
+adjoint kernels,
+$`\{z \mid \forall v,\ B(v, z) = 0\} = \rho^{-1} \cdot \{\psi \mid \forall v,\ B_0(v, \psi) = 0\}`
+({forward}`TauCeti.PDE.forall_energyFormH1_toEuclideanLin_add_transpose_flip_eq_zero_iff`). With the
+Fredholm alternative this gives the solvability of the Dirichlet problem $`L u = f`,
+$`u \in H^1_0(\Omega)`, for uniformly elliptic $`A`: it is solvable exactly when
+$`\int_{\Omega} f \rho^{-1} \psi = 0` for every $`\psi` in the adjoint kernel of $`B_0`
+({forward}`TauCeti.PDE.exists_isWeakSolutionDirichlet_toEuclideanLin_add_transpose_iff`).
 
 ## The kernel and the adjoint kernel differ
 
-The Fredholm compatibility condition is a condition against the **adjoint** kernel, which for a
-non-symmetric form need not be the kernel. On `(a, b)` with `A = 1`, `w = β` and
-`κ = (k π / (b - a))²` a Dirichlet eigenvalue, the operator
+The Fredholm compatibility condition is a condition against the *adjoint* kernel, which for a
+non-symmetric form need not be the kernel. On $`(a, b)` with $`A = 1`, $`w = \beta` and
+$`\kappa = (k \pi / (b - a))^2` a Dirichlet eigenvalue, the operator
 
-`L u = -u'' + 2 β u' - (κ + β²) u`
+$`L u = -u'' + 2 \beta u' - (\kappa + \beta^2) u`
 
-has `L₀ = -d²/dx² - κ`, whose Dirichlet kernel is spanned by `s(x) = sin (k π (x - a) / (b - a))`.
-So the kernel of `L` is spanned by `e^{β x} s(x)`
-(`forall_energyFormH1_drift_eq_zero_iff_exists_value_ae_eq_intervalDomain`),
-its adjoint kernel by `e^{-β x} s(x)`
-(`forall_energyFormH1_drift_flip_eq_zero_iff_exists_value_ae_eq_intervalDomain`),
-and `L u = f` is solvable exactly when `∫_a^b f(x) e^{-β x} s(x) dx = 0`
-(`exists_isWeakSolutionDirichlet_drift_iff_setIntegral_eq_zero_intervalDomain`).
-On `(0, π)` with `k = 1`, where `s(x) = sin x`, and `β ≠ 0`, the functions `e^{β x} sin x` and
-`e^{-β x} sin x` are not proportional, so by the equality case of the Cauchy–Schwarz
-inequality there is an `f ∈ L²(0, π)` orthogonal to the kernel for which the problem has no solution
-(`exists_forall_inner_eq_zero_and_not_exists_isWeakSolutionDirichlet_intervalDomain_zero_pi`),
-and an `f` for which it is solvable although `f` is not orthogonal to the kernel
-(`exists_isWeakSolutionDirichlet_and_exists_inner_ne_zero_intervalDomain_zero_pi`).
+has $`L_0 = -d^2/dx^2 - \kappa`, whose Dirichlet kernel is spanned by
+$`s(x) = \sin (k \pi (x - a) / (b - a))`. So the kernel of $`L` is spanned by $`e^{\beta x} s(x)`
+({forward (full := TauCeti.PDE.forall_energyFormH1_drift_eq_zero_iff_exists_value_ae_eq_intervalDomain)}`forall_energyFormH1_drift_eq_zero_iff_exists_value_ae_eq_intervalDomain`),
+its adjoint kernel by $`e^{-\beta x} s(x)`
+({forward (full := TauCeti.PDE.forall_energyFormH1_drift_flip_eq_zero_iff_exists_value_ae_eq_intervalDomain)}`forall_energyFormH1_drift_flip_eq_zero_iff_exists_value_ae_eq_intervalDomain`),
+and $`L u = f` is solvable exactly when $`\int_a^b f(x) e^{-\beta x} s(x) dx = 0`
+({forward (full := TauCeti.PDE.exists_isWeakSolutionDirichlet_drift_iff_setIntegral_eq_zero_intervalDomain)}`exists_isWeakSolutionDirichlet_drift_iff_setIntegral_eq_zero_intervalDomain`).
+On $`(0, \pi)` with $`k = 1`, where $`s(x) = \sin x`, and $`\beta \ne 0`, the functions
+$`e^{\beta x} \sin x` and $`e^{-\beta x} \sin x` are not proportional, so by the equality case of
+the Cauchy–Schwarz inequality there is an $`f \in L^2(0, \pi)` orthogonal to the kernel for which
+the problem has no solution
+({forward (full := TauCeti.PDE.exists_forall_inner_eq_zero_and_not_exists_isWeakSolutionDirichlet_intervalDomain_zero_pi)}`exists_forall_inner_eq_zero_and_not_exists_isWeakSolutionDirichlet_intervalDomain_zero_pi`),
+and an $`f` for which it is solvable although $`f` is not orthogonal to the kernel
+({forward (full := TauCeti.PDE.exists_isWeakSolutionDirichlet_and_exists_inner_ne_zero_intervalDomain_zero_pi)}`exists_isWeakSolutionDirichlet_and_exists_inner_ne_zero_intervalDomain_zero_pi`).
 A compatibility condition stated against the kernel is neither necessary nor sufficient.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, 2nd ed., Section 6.2.3, Theorem 4.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* L. C. Evans, _Partial Differential Equations_, 2nd ed., Section 6.2.3, Theorem 4.
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.6.
 -/
 
@@ -82,8 +90,9 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.Is
 
 /-! ### Multiplication by the weight -/
 
-/-- On a bounded open set, `e^{⟪w, x⟫} u ∈ H¹(Ω)` for `u ∈ H¹(Ω)`, with weak gradient
-`e^{⟪w, x⟫} (∇u + u w)`, and it lies in `H¹₀(Ω)` when `u` does. -/
+/-- On a bounded open set, $`e^{\langle w, x \rangle} u \in H^1(\Omega)` for $`u \in H^1(\Omega)`,
+with weak gradient $`e^{\langle w, x \rangle} (\nabla u + u w)`, and it lies in $`H^1_0(\Omega)`
+when {lean}`u` does. -/
 private theorem exists_value_ae_eq_exp_inner_mul (hΩ : IsBounded (Omega : Set (EuclideanSpace ℝ ι)))
     (w : EuclideanSpace ℝ ι) (u : W1p mu Omega 2) :
     ∃ U : W1p mu Omega 2, (u ∈ w1p0Submodule mu Omega 2 → U ∈ w1p0Submodule mu Omega 2) ∧
@@ -112,13 +121,13 @@ private theorem exists_value_ae_eq_exp_inner_mul (hΩ : IsBounded (Omega : Set (
   filter_upwards [W1p.gradient_contDiffSMul_ae hρ hM hρM hgradM u] with x hx
   rw [hx, hgrad, smul_add, smul_comm (W1p.value u x)]
 
-/-- The weights `e^{-⟪w, x⟫}` and `e^{⟪w, x⟫}` are reciprocal. -/
+/-- The weights $`e^{-\langle w, x \rangle}` and $`e^{\langle w, x \rangle}` are reciprocal. -/
 private theorem exp_inner_neg_mul_exp_inner (w x : EuclideanSpace ℝ ι) :
     Real.exp ⟪-w, x⟫_ℝ * Real.exp ⟪w, x⟫_ℝ = 1 := by
   rw [← Real.exp_add, inner_neg_left, neg_add_cancel, Real.exp_zero]
 
-/-- If `V = e^{⟪w, x⟫} U` in `H¹(Ω)`, then `U = e^{-⟪w, x⟫} V`, with the corresponding weak
-gradients. -/
+/-- If $`V = e^{\langle w, x \rangle} U` in $`H^1(\Omega)`, then $`U = e^{-\langle w, x \rangle} V`,
+with the corresponding weak gradients. -/
 private theorem ae_eq_exp_inner_neg_mul {U V : W1p mu Omega 2} {w : EuclideanSpace ℝ ι}
     (hv : W1p.value V =ᵐ[mu.restrict Omega] (fun x ↦ Real.exp ⟪w, x⟫_ℝ * W1p.value U x))
     (hg : W1p.gradient V =ᵐ[mu.restrict Omega]
@@ -135,10 +144,12 @@ private theorem ae_eq_exp_inner_neg_mul {U V : W1p mu Omega 2} {w : EuclideanSpa
       smul_neg]
     abel
 
-/-- Transport of a kernel along the weight `e^{⟪w, x⟫}`: if `F(U, Φ) = G(v, ψ)` whenever
-`U = e^{⟪w, x⟫} v` and `Φ = e^{-⟪w, x⟫} ψ` for `v, ψ ∈ H¹₀(Ω)`, then `u ∈ H¹₀(Ω)` satisfies
-`F(u, φ) = 0` for every `φ ∈ H¹₀(Ω)` exactly when `u = e^{⟪w, x⟫} v` for a `v ∈ H¹₀(Ω)` with
-`G(v, ψ) = 0` for every `ψ ∈ H¹₀(Ω)`. -/
+/-- Transport of a kernel along the weight $`e^{\langle w, x \rangle}`: if
+$`F(U, \Phi) = G(v, \psi)` whenever $`U = e^{\langle w, x \rangle} v` and
+$`\Phi = e^{-\langle w, x \rangle} \psi` for $`v, \psi \in H^1_0(\Omega)`, then
+$`u \in H^1_0(\Omega)` satisfies $`F(u, \varphi) = 0` for every $`\varphi \in H^1_0(\Omega)` exactly
+when $`u = e^{\langle w, x \rangle} v` for a $`v \in H^1_0(\Omega)` with $`G(v, \psi) = 0` for every
+$`\psi \in H^1_0(\Omega)`. -/
 private theorem forall_eq_zero_iff_exists_ae_eq_exp_inner_mul
     (hΩ : IsBounded (Omega : Set (EuclideanSpace ℝ ι))) (w : EuclideanSpace ℝ ι)
     {F G : W1p mu Omega 2 → W1p mu Omega 2 → ℝ}
@@ -178,8 +189,9 @@ private theorem forall_eq_zero_iff_exists_ae_eq_exp_inner_mul
     rw [← hUu, hFG v.property (hΨ0 φ.property) hUv hUg hφv hφg]
     exact hv ⟨Ψ, hΨ0 φ.property⟩
 
-/-- If the elements `v ∈ H¹₀(Ω)` satisfying `K` are the multiples of `S`, then the functions
-`e^{⟪w, x⟫} v` for such `v` are the multiples of `e^{⟪w, x⟫} S`. -/
+/-- If the elements $`v \in H^1_0(\Omega)` satisfying {lean}`K` are the multiples of {lean}`S`, then
+the functions $`e^{\langle w, x \rangle} v` for such $`v` are the multiples of
+$`e^{\langle w, x \rangle} S`. -/
 private theorem exists_and_ae_eq_exp_inner_mul_iff
     (hΩ : IsBounded (Omega : Set (EuclideanSpace ℝ ι))) (w : EuclideanSpace ℝ ι)
     {K : W1p0 mu Omega 2 → Prop} {S : EuclideanSpace ℝ ι → ℝ}
@@ -210,7 +222,8 @@ private theorem exists_and_ae_eq_exp_inner_mul_iff
 
 variable [DecidableEq ι]
 
-/-- The integrands of `B(ρ v, ρ⁻¹ ψ)` and `B₀(v, ψ)` differ by `⟪A w, ∇(v ψ)⟫`. -/
+/-- The integrands of $`B(\rho v, \rho^{-1} \psi)` and $`B_0(v, \psi)` differ by
+$`\langle A w, \nabla(v \psi) \rangle`. -/
 private theorem energyFormH1_toEuclideanLin_add_transpose_eq {U Φ v ψ : W1p mu Omega 2}
     {A : Matrix ι ι ℝ} {w : EuclideanSpace ℝ ι} (c : ℝ)
     (hUv : W1p.value U =ᵐ[mu.restrict Omega] (fun x ↦ Real.exp ⟪w, x⟫_ℝ * W1p.value v x))
@@ -255,11 +268,13 @@ private theorem energyFormH1_toEuclideanLin_add_transpose_eq {U Φ v ψ : W1p mu
   field_simp
   ring
 
-/-- **A constant drift is removed by an exponential weight.** On a bounded open set, let
-`B` be the energy form of `-div (A ∇u) + ⟪(A + Aᵀ) w, ∇u⟫ + c u` and `B₀` that of
-`-div (A ∇v) + (c + ⟪A w, w⟫) v`, for a constant matrix `A`, `w ∈ ℝⁿ` and `c ∈ ℝ`. If
-`U = e^{⟪w, x⟫} v` and `Φ = e^{-⟪w, x⟫} ψ` in `H¹(Ω)`, with the corresponding weak gradients, and
-one of `v` and `ψ` lies in `H¹₀(Ω)`, then `B(U, Φ) = B₀(v, ψ)`. -/
+/-- *A constant drift is removed by an exponential weight.* On a bounded open set, let $`B` be the
+energy form of $`-\operatorname{div}(A \nabla u) + \langle (A + A^T) w, \nabla u \rangle + c u` and
+$`B_0` that of $`-\operatorname{div}(A \nabla v) + (c + \langle A w, w \rangle) v`, for a constant
+matrix {lean}`A`, $`w \in \mathbb{R}^n` and $`c \in \mathbb{R}`. If
+$`U = e^{\langle w, x \rangle} v` and $`\Phi = e^{-\langle w, x \rangle} \psi` in $`H^1(\Omega)`,
+with the corresponding weak gradients, and one of {lean}`v` and {lean}`ψ` lies in $`H^1_0(\Omega)`,
+then $`B(U, \Phi) = B_0(v, \psi)`. -/
 theorem energyFormH1_toEuclideanLin_add_transpose_eq_of_ae_eq_exp_inner
     {U Φ v ψ : W1p mu Omega 2} {A : Matrix ι ι ℝ} {w : EuclideanSpace ℝ ι} (c : ℝ)
     (hvψ : v ∈ w1p0Submodule mu Omega 2 ∨ ψ ∈ w1p0Submodule mu Omega 2)
@@ -276,9 +291,11 @@ theorem energyFormH1_toEuclideanLin_add_transpose_eq_of_ae_eq_exp_inner
   · rw [energyFormH1_zero_const_eq_neg_of_mem_w1p0Submodule _ h, neg_add_cancel]
   · rw [energyFormH1_zero_const_eq_neg_of_mem_w1p0Submodule _ h, add_neg_cancel]
 
-/-- **The kernel of an operator with a constant drift.** On a bounded open set, `u ∈ H¹₀(Ω)` is a
-weak solution of `-div (A ∇u) + ⟪(A + Aᵀ) w, ∇u⟫ + c u = 0` exactly when `u = e^{⟪w, x⟫} v` for a
-weak solution `v ∈ H¹₀(Ω)` of `-div (A ∇v) + (c + ⟪A w, w⟫) v = 0`. -/
+/-- *The kernel of an operator with a constant drift.* On a bounded open set, $`u \in H^1_0(\Omega)`
+is a weak solution of
+$`-\operatorname{div}(A \nabla u) + \langle (A + A^T) w, \nabla u \rangle + c u = 0` exactly when
+$`u = e^{\langle w, x \rangle} v` for a weak solution $`v \in H^1_0(\Omega)` of
+$`-\operatorname{div}(A \nabla v) + (c + \langle A w, w \rangle) v = 0`. -/
 theorem forall_energyFormH1_toEuclideanLin_add_transpose_eq_zero_iff
     (hΩ : IsBounded (Omega : Set (EuclideanSpace ℝ ι))) (A : Matrix ι ι ℝ)
     (w : EuclideanSpace ℝ ι) (c : ℝ) (u : W1p0 mu Omega 2) :
@@ -292,12 +309,13 @@ theorem forall_energyFormH1_toEuclideanLin_add_transpose_eq_zero_iff
   forall_eq_zero_iff_exists_ae_eq_exp_inner_mul hΩ w (fun hv _ hUv hUg hΦv hΦg ↦
     energyFormH1_toEuclideanLin_add_transpose_eq_of_ae_eq_exp_inner c (.inl hv) hUv hUg hΦv hΦg) u
 
-/-- **The adjoint kernel of an operator with a constant drift.** On a bounded open set,
-`u ∈ H¹₀(Ω)` is a weak solution of the homogeneous adjoint problem, `B(φ, u) = 0` for every
-`φ ∈ H¹₀(Ω)`, where `B` is the energy form of `-div (A ∇u) + ⟪(A + Aᵀ) w, ∇u⟫ + c u`, exactly when
-`u = e^{-⟪w, x⟫} v` for a weak solution `v ∈ H¹₀(Ω)` of the homogeneous adjoint problem of
-`-div (A ∇v) + (c + ⟪A w, w⟫) v`. The weights of the kernel and of the adjoint kernel are
-reciprocal. -/
+/-- *The adjoint kernel of an operator with a constant drift.* On a bounded open set,
+$`u \in H^1_0(\Omega)` is a weak solution of the homogeneous adjoint problem, $`B(\varphi, u) = 0`
+for every $`\varphi \in H^1_0(\Omega)`, where $`B` is the energy form of
+$`-\operatorname{div}(A \nabla u) + \langle (A + A^T) w, \nabla u \rangle + c u`, exactly when
+$`u = e^{-\langle w, x \rangle} v` for a weak solution $`v \in H^1_0(\Omega)` of the homogeneous
+adjoint problem of $`-\operatorname{div}(A \nabla v) + (c + \langle A w, w \rangle) v`. The weights
+of the kernel and of the adjoint kernel are reciprocal. -/
 theorem forall_energyFormH1_toEuclideanLin_add_transpose_flip_eq_zero_iff
     (hΩ : IsBounded (Omega : Set (EuclideanSpace ℝ ι))) (A : Matrix ι ι ℝ)
     (w : EuclideanSpace ℝ ι) (c : ℝ) (u : W1p0 mu Omega 2) :
@@ -316,11 +334,13 @@ theorem forall_energyFormH1_toEuclideanLin_add_transpose_flip_eq_zero_iff
   rw [neg_neg] at hΦv hΦg
   exact energyFormH1_toEuclideanLin_add_transpose_eq_of_ae_eq_exp_inner c (.inl hψ) hΦv hΦg hUv hUg
 
-/-- **The compatibility condition for an operator with a constant drift.** On a bounded open set,
-let `A` be a uniformly elliptic constant matrix. The Dirichlet problem
-`-div (A ∇u) + ⟪(A + Aᵀ) w, ∇u⟫ + c u = f` in `Ω`, `u = 0` on `∂Ω`, with `f ∈ L²(Ω)`, has a weak
-solution exactly when `∫_Ω f e^{-⟪w, x⟫} v = 0` for every weak solution `v ∈ H¹₀(Ω)` of the
-homogeneous adjoint problem of the drift-free operator `-div (A ∇v) + (c + ⟪A w, w⟫) v`. -/
+/-- *The compatibility condition for an operator with a constant drift.* On a bounded open set, let
+{lean}`A` be a uniformly elliptic constant matrix. The Dirichlet problem
+$`-\operatorname{div}(A \nabla u) + \langle (A + A^T) w, \nabla u \rangle + c u = f` in $`\Omega`,
+$`u = 0` on $`\partial\Omega`, with $`f \in L^2(\Omega)`, has a weak solution exactly when
+$`\int_{\Omega} f e^{-\langle w, x \rangle} v = 0` for every weak solution $`v \in H^1_0(\Omega)` of
+the homogeneous adjoint problem of the drift-free operator
+$`-\operatorname{div}(A \nabla v) + (c + \langle A w, w \rangle) v`. -/
 theorem exists_isWeakSolutionDirichlet_toEuclideanLin_add_transpose_iff
     (hΩ : IsBounded (Omega : Set (EuclideanSpace ℝ ι))) {A : Matrix ι ι ℝ} {lam Lam : ℝ}
     (hA : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) (fun _ ↦ A) lam Lam)
@@ -358,7 +378,7 @@ section Interval
 
 variable {a b : ℝ}
 
-/-- For `A = 1` and `w = β`, the drift `(A + Aᵀ) w` is `2 β`. -/
+/-- For $`A = 1` and $`w = \beta`, the drift $`(A + A^T) w` is $`2 \beta`. -/
 private theorem toEuclideanLin_one_add_transpose_single (β : ℝ) :
     Matrix.toEuclideanLin ((1 : Matrix (Fin 1) (Fin 1) ℝ) + 1ᵀ) (EuclideanSpace.single 0 β) =
       EuclideanSpace.single 0 (2 * β) := by
@@ -366,7 +386,8 @@ private theorem toEuclideanLin_one_add_transpose_single (β : ℝ) :
   fin_cases i
   simp [two_mul]
 
-/-- For `A = 1` and `w = β`, the shifted mass is `-(κ + β²) + β² = -κ`. -/
+/-- For $`A = 1` and $`w = \beta`, the shifted mass is $`-(\kappa + \beta^2) + \beta^2 = -\kappa`.
+-/
 private theorem neg_add_sq_add_inner_toEuclideanLin_one_single (κ β : ℝ) :
     -(κ + β ^ 2) + ⟪Matrix.toEuclideanLin (1 : Matrix (Fin 1) (Fin 1) ℝ)
       (EuclideanSpace.single 0 β), EuclideanSpace.single 0 β⟫_ℝ = -κ := by
@@ -374,9 +395,9 @@ private theorem neg_add_sq_add_inner_toEuclideanLin_one_single (κ β : ℝ) :
   simp
   ring
 
-/-- The kernel of `-u'' - (k π / (b - a))² u` on `H¹₀(a, b)`, tested on the left: the form
+/-- The kernel of $`-u'' - (k \pi / (b - a))^2 u` on $`H^1_0(a, b)`, tested on the left: the form
 is symmetric, so this is
-`TauCeti.PDE.forall_energyFormH1_eq_zero_iff_exists_value_ae_eq_intervalDomain`. -/
+{name}`TauCeti.PDE.forall_energyFormH1_eq_zero_iff_exists_value_ae_eq_intervalDomain`. -/
 private theorem forall_energyFormH1_flip_eq_zero_iff_exists_value_ae_eq_intervalDomain
     (hab : a < b) (k : ℕ) (v : W1p0 volume (intervalDomain a b) 2) :
     (∀ ψ : W1p0 volume (intervalDomain a b) 2,
@@ -389,9 +410,9 @@ private theorem forall_energyFormH1_flip_eq_zero_iff_exists_value_ae_eq_interval
     (_ : W1p volume (intervalDomain a b) 2)]
   exact forall_energyFormH1_eq_zero_iff_exists_value_ae_eq_intervalDomain hab k v
 
-/-- **The kernel of `-u'' + 2βu' - ((k π / (b - a))² + β²) u` on `(a, b)`.** The weak solutions
-`u ∈ H¹₀(a, b)` of the homogeneous Dirichlet problem are exactly the multiples of
-`e^{β x} sin (k π (x - a) / (b - a))`. -/
+/-- *The kernel of $`-u'' + 2\beta u' - ((k \pi / (b - a))^2 + \beta^2) u` on $`(a, b)`.* The weak
+solutions $`u \in H^1_0(a, b)` of the homogeneous Dirichlet problem are exactly the multiples of
+$`e^{\beta x} \sin (k \pi (x - a) / (b - a))`. -/
 theorem forall_energyFormH1_drift_eq_zero_iff_exists_value_ae_eq_intervalDomain (hab : a < b)
     (k : ℕ) (β : ℝ) (u : W1p0 volume (intervalDomain a b) 2) :
     (∀ φ : W1p0 volume (intervalDomain a b) 2, energyFormH1 (fun _ ↦ 1)
@@ -407,9 +428,10 @@ theorem forall_energyFormH1_drift_eq_zero_iff_exists_value_ae_eq_intervalDomain 
       (forall_energyFormH1_eq_zero_iff_exists_value_ae_eq_intervalDomain hab k)]
   simp only [EuclideanSpace.inner_single_left, conj_trivial]
 
-/-- **The adjoint kernel of `-u'' + 2βu' - ((k π / (b - a))² + β²) u` on `(a, b)`.** The weak
-solutions `u ∈ H¹₀(a, b)` of the homogeneous adjoint problem, `B(φ, u) = 0` for every
-`φ ∈ H¹₀(a, b)`, are exactly the multiples of `e^{-β x} sin (k π (x - a) / (b - a))`. -/
+/-- *The adjoint kernel of $`-u'' + 2\beta u' - ((k \pi / (b - a))^2 + \beta^2) u` on $`(a, b)`.*
+The weak solutions $`u \in H^1_0(a, b)` of the homogeneous adjoint problem, $`B(\varphi, u) = 0` for
+every $`\varphi \in H^1_0(a, b)`, are exactly the multiples of
+$`e^{-\beta x} \sin (k \pi (x - a) / (b - a))`. -/
 theorem forall_energyFormH1_drift_flip_eq_zero_iff_exists_value_ae_eq_intervalDomain
     (hab : a < b) (k : ℕ) (β : ℝ) (u : W1p0 volume (intervalDomain a b) 2) :
     (∀ φ : W1p0 volume (intervalDomain a b) 2, energyFormH1 (fun _ ↦ 1)
@@ -426,10 +448,10 @@ theorem forall_energyFormH1_drift_flip_eq_zero_iff_exists_value_ae_eq_intervalDo
     (forall_energyFormH1_flip_eq_zero_iff_exists_value_ae_eq_intervalDomain hab k)]
   simp only [inner_neg_left, EuclideanSpace.inner_single_left, conj_trivial, ← neg_mul]
 
-/-- **Solvability of `-u'' + 2βu' - ((k π / (b - a))² + β²) u = f` on `(a, b)`.** The Dirichlet
-problem with `f ∈ L²(a, b)` has a weak solution exactly when
-`∫_a^b f(x) e^{-β x} sin (k π (x - a) / (b - a)) dx = 0`: the condition is orthogonality to the
-adjoint kernel. -/
+/-- *Solvability of $`-u'' + 2\beta u' - ((k \pi / (b - a))^2 + \beta^2) u = f` on $`(a, b)`.* The
+Dirichlet problem with $`f \in L^2(a, b)` has a weak solution exactly when
+$`\int_a^b f(x) e^{-\beta x} \sin (k \pi (x - a) / (b - a)) dx = 0`: the condition is orthogonality
+to the adjoint kernel. -/
 theorem exists_isWeakSolutionDirichlet_drift_iff_setIntegral_eq_zero_intervalDomain (hab : a < b)
     (k : ℕ) (β : ℝ)
     (f : Lp ℝ 2 (volume.restrict (intervalDomain a b : Set (EuclideanSpace ℝ (Fin 1))))) :
@@ -463,9 +485,9 @@ theorem exists_isWeakSolutionDirichlet_drift_iff_setIntegral_eq_zero_intervalDom
       ring
     rw [integral_congr_ae hft, integral_const_mul, H, mul_zero]
 
-/-! ### The kernel condition is neither necessary nor sufficient on `(0, π)` -/
+/-! ### The kernel condition is neither necessary nor sufficient on $`(0, \pi)` -/
 
-/-- A property that holds at most at one point of `(0, π)` does not hold almost everywhere
+/-- A property that holds at most at one point of $`(0, \pi)` does not hold almost everywhere
 there. -/
 private theorem not_ae_of_subsingleton {p : EuclideanSpace ℝ (Fin 1) → Prop}
     (hp : {x | x ∈ intervalDomain 0 π ∧ p x}.Subsingleton) :
@@ -481,7 +503,7 @@ private theorem not_ae_of_subsingleton {p : EuclideanSpace ℝ (Fin 1) → Prop}
   rw [volume_intervalDomain, ENNReal.ofReal_eq_zero, sub_zero] at h0
   exact Real.pi_pos.not_ge h0
 
-/-- An element of `H¹₀(0, π)` with value `e^{β x} sin x`. -/
+/-- An element of $`H^1_0(0, \pi)` with value $`e^{\beta x} \sin x`. -/
 private theorem exists_value_ae_eq_exp_mul_sin (β : ℝ) :
     ∃ p : W1p0 volume (intervalDomain 0 π) 2, W1p.value (p : W1p volume (intervalDomain 0 π) 2)
       =ᵐ[volume.restrict (intervalDomain 0 π : Set (EuclideanSpace ℝ (Fin 1)))]
@@ -494,8 +516,8 @@ private theorem exists_value_ae_eq_exp_mul_sin (β : ℝ) :
   filter_upwards [hPv, hs] with x h1 h2
   rw [h1, h2, EuclideanSpace.inner_single_left, conj_trivial]
 
-/-- For `β ≠ 0`, `e^{β x} sin x` and `e^{-β x} sin x` are not proportional in `L²(0, π)`, so the
-Cauchy–Schwarz inequality between them is strict. -/
+/-- For $`\beta \ne 0`, $`e^{\beta x} \sin x` and $`e^{-\beta x} \sin x` are not proportional in
+$`L^2(0, \pi)`, so the Cauchy–Schwarz inequality between them is strict. -/
 private theorem sq_inner_ne_of_ae_eq_exp_mul_sin {β : ℝ} (hβ : β ≠ 0)
     {p q : W1p0 volume (intervalDomain 0 π) 2}
     (hp : W1p.value (p : W1p volume (intervalDomain 0 π) 2)
@@ -543,10 +565,10 @@ private theorem sq_inner_ne_of_ae_eq_exp_mul_sin {β : ℝ} (hβ : β ≠ 0)
     have := h2.symm.trans (h3.trans (by rw [Pi.smul_apply, h1, smul_eq_mul]))
     exact mul_right_cancel₀ (hsin x hx).ne' (this.trans (mul_assoc _ _ _).symm)
 
-/-- **Orthogonality to the kernel is not sufficient.** For `β ≠ 0` there is an `f ∈ L²(0, π)`
-orthogonal in `L²(0, π)` to every weak solution of the homogeneous problem for
-`-u'' + 2βu' - (1 + β²) u` on `H¹₀(0, π)`, for which the Dirichlet problem with forcing `f` has no
-weak solution. -/
+/-- *Orthogonality to the kernel is not sufficient.* For $`\beta \ne 0` there is an
+$`f \in L^2(0, \pi)` orthogonal in $`L^2(0, \pi)` to every weak solution of the homogeneous problem
+for $`-u'' + 2\beta u' - (1 + \beta^2) u` on $`H^1_0(0, \pi)`, for which the Dirichlet problem with
+forcing $`f` has no weak solution. -/
 theorem exists_forall_inner_eq_zero_and_not_exists_isWeakSolutionDirichlet_intervalDomain_zero_pi
     {β : ℝ} (hβ : β ≠ 0) :
     ∃ f : Lp ℝ 2 (volume.restrict (intervalDomain 0 π : Set (EuclideanSpace ℝ (Fin 1)))),
@@ -584,10 +606,10 @@ theorem exists_forall_inner_eq_zero_and_not_exists_isWeakSolutionDirichlet_inter
       real_inner_smul_left, real_inner_self_eq_norm_sq, sub_eq_zero, ← sq]
     exact fun h ↦ sq_inner_ne_of_ae_eq_exp_mul_sin hβ hp hq h.symm
 
-/-- **Orthogonality to the kernel is not necessary.** For `β ≠ 0` there is an `f ∈ L²(0, π)` for
-which the Dirichlet problem for `-u'' + 2βu' - (1 + β²) u = f` on `(0, π)` has a weak solution,
-although `f` is not orthogonal in `L²(0, π)` to the weak solution `e^{β x} sin x` of the
-homogeneous problem. -/
+/-- *Orthogonality to the kernel is not necessary.* For $`\beta \ne 0` there is an
+$`f \in L^2(0, \pi)` for which the Dirichlet problem for $`-u'' + 2\beta u' - (1 + \beta^2) u = f`
+on $`(0, \pi)` has a weak solution, although $`f` is not orthogonal in $`L^2(0, \pi)` to the weak
+solution $`e^{\beta x} \sin x` of the homogeneous problem. -/
 theorem exists_isWeakSolutionDirichlet_and_exists_inner_ne_zero_intervalDomain_zero_pi
     {β : ℝ} (hβ : β ≠ 0) :
     ∃ f : Lp ℝ 2 (volume.restrict (intervalDomain 0 π : Set (EuclideanSpace ℝ (Fin 1)))),

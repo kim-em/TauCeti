@@ -14,22 +14,26 @@ import TauCeti.Analysis.PDE.EnergyForm.Antisymmetric
 import TauCeti.Analysis.Sobolev.W1p.Convex
 import TauCeti.Analysis.Sobolev.W1p.Lipschitz.Basic
 import TauCeti.MeasureTheory.Measure.OpenPos
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Null Lagrangians for elliptic systems
 
 Antisymmetry in the two spatial indices kills the symbol of a coefficient tensor
-(`Matrix.systemSymbol_eq_zero_of_antisymm`). This file describes the effect on the weak
+({name}`Matrix.systemSymbol_eq_zero_of_antisymm`). This file describes the effect on the weak
 operator. Only the test map needs zero boundary values.
 
-* A constant tensor with this antisymmetry contributes zero to the form on `H¹ × H¹₀`.
-  In particular, the isotropic elasticity tensor gives the same weak form as the tensor
-  with energy `μ |∇u|² + (λ + μ) (div u)²` (`TauCeti.PDE.systemEnergyForm_isotropicTensor`).
-* For a tensor `T` with entries in `W^{1,∞}` the contribution is the first-order term
-  with coefficients `-∑_α ∂_α T^{αβ}_{ij}`.
+* A constant tensor with this antisymmetry contributes zero to the form on $`H^1 \times H^1_0`. In
+  particular, the isotropic elasticity tensor gives the same weak form as the tensor with energy
+  $`\mu |\nabla u|^2 + (\lambda + \mu) (\operatorname{div} u)^2`
+  ({forward}`TauCeti.PDE.systemEnergyForm_isotropicTensor`).
+* For a tensor $`T` with entries in $`W^{1,\infty}` the contribution is the first-order term
+  with coefficients $`-\sum_\alpha \partial_\alpha T^{\alpha\beta}_{ij}`.
 
 Each pair of components gives a scalar divergence-form operator. The scalar identity
-`TauCeti.PDE.energyFormH1_eq_of_transpose_eq_neg` uses the row divergence of a locally
+{name}`TauCeti.PDE.energyFormH1_eq_of_transpose_eq_neg` uses the row divergence of a locally
 Lipschitz representative. Antisymmetry converts that divergence to the negative column
 divergence of the weak coefficient field.
 -/
@@ -119,7 +123,7 @@ theorem systemEnergyForm_add_const_eq_of_antisymm
   simpa only [zero_add, ← Pi.zero_def] using h
 
 /-- A constant tensor antisymmetric in the spatial indices is a null Lagrangian
-on `H¹ × H¹₀`. -/
+on $`H^1 \times H^1_0`. -/
 theorem systemEnergyForm_const_eq_zero_of_antisymm
     (hT : ∀ i j α β, T (i, α) (j, β) = -T (i, β) (j, α))
     (u : κ → W1p μ Ω 2) (v : κ → W1p0 μ Ω 2) :
@@ -150,7 +154,7 @@ private theorem transpose_block_preciseRepresentative
     rw [hT i j β α]
     exact (W1p.value_neg_ae _).trans (W1p.ae_eq_preciseRepresentative _).neg)
 
-/-- The symbol of a spatially antisymmetric `W^{1,∞}` tensor vanishes at every point of
+/-- The symbol of a spatially antisymmetric $`W^{1,\infty}` tensor vanishes at every point of
 the domain when the entries are evaluated using their precise representatives. -/
 theorem systemSymbol_preciseRepresentative_eq_zero_of_antisymm
     (hT : ∀ i j α β, T (i, α) (j, β) = -T (i, β) (j, α))
@@ -159,7 +163,7 @@ theorem systemSymbol_preciseRepresentative_eq_zero_of_antisymm
   refine systemSymbol_eq_zero_of_antisymm (fun i j α β ↦ ?_) η
   exact congrArg (fun M ↦ M β α) (transpose_block_preciseRepresentative hT i j x hx)
 
-/-- The negative column divergence of each `W^{1,p}` coefficient block belongs to `Lᵖ`
+/-- The negative column divergence of each $`W^{1,p}` coefficient block belongs to $`L^p`
 entrywise. -/
 theorem _root_.Matrix.memLp_neg_sum_gradient_block {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (T : Matrix (κ × ι) (κ × ι) (W1p μ Ω p))
@@ -213,8 +217,9 @@ private theorem energyFormH1_block_eq_drift
     (energyFormH1_eq_of_transpose_eq_neg hK (transpose_block_preciseRepresentative hT i j)
       (neg_sum_gradient_eq_rowDivergence hT i j) hb (ae_le_lpNorm_exponent_top hg) u v)
 
-/-- Adding a spatially antisymmetric `W^{1,∞}` tensor to the principal coefficient adds
-its negative column divergence to the drift. No bounds on `A`, `b` or `c` are needed. -/
+/-- Adding a spatially antisymmetric $`W^{1,\infty}` tensor to the principal coefficient adds its
+negative column divergence to the drift. No bounds on {lean}`A`, {lean}`b` or {lean}`c` are needed.
+-/
 theorem systemEnergyForm_add_eq_add_drift_of_antisymm [Fintype κ]
     (A : EuclideanSpace ℝ ι → Matrix (κ × ι) (κ × ι) ℝ)
     (b : EuclideanSpace ℝ ι → Matrix κ (κ × ι) ℝ) (c : EuclideanSpace ℝ ι → Matrix κ κ ℝ)
@@ -236,8 +241,9 @@ theorem systemEnergyForm_add_eq_add_drift_of_antisymm [Fintype κ]
   simp only [hsub, Matrix.of_apply]
   exact energyFormH1_block_eq_drift hT i j (u j) (v i)
 
-/-- A spatially antisymmetric `W^{1,∞}` tensor acts on `H¹ × H¹₀` as a pure drift.
-Its coefficient at `∂_β uʲ vⁱ` is `-∑_α ∂_α T^{αβ}_{ij}`. -/
+/-- A spatially antisymmetric $`W^{1,\infty}` tensor acts on $`H^1 \times H^1_0` as a pure drift.
+Its coefficient at $`\partial_\beta u^j v^i` is
+$`-\sum_\alpha \partial_\alpha T^{\alpha\beta}_{ij}`. -/
 theorem systemEnergyForm_eq_drift_of_antisymm [Fintype κ]
     (hT : ∀ i j α β, T (i, α) (j, β) = -T (i, β) (j, α))
     (u : κ → W1p μ Ω 2) (v : κ → W1p0 μ Ω 2) :
@@ -252,8 +258,9 @@ end Variable
 /-! ## The isotropic tensor
 
 The isotropic tensor and the coefficient of the Dirichlet energy
-`μ |∇u|² + (λ + μ) (div u)²` differ by a null Lagrangian. The second coefficient
-is written using the pure trace term `isotropicTensor (lam + mu) 0`.
+$`\mu |\nabla u|^2 + (\lambda + \mu) (\operatorname{div} u)^2` differ by a null Lagrangian. The
+second coefficient is written using the pure trace term
+{lean}`fun lam mu : ℝ ↦ (isotropicTensor (lam + mu) 0 : Matrix (Fin 3 × Fin 3) (Fin 3 × Fin 3) ℝ)`.
 -/
 
 section Isotropic
@@ -261,7 +268,7 @@ section Isotropic
 variable [DecidableEq ι]
 
 /-- The weak form of the isotropic tensor against a zero-boundary test map agrees with
-that of `ξ ↦ μ ξ + (λ + μ) tr(ξ) I` on gradient matrices. -/
+that of $`\xi \mapsto \mu \xi + (\lambda + \mu) \operatorname{tr}(\xi) I` on gradient matrices. -/
 theorem systemEnergyForm_isotropicTensor (lam mu : ℝ) (u : ι → W1p μ Ω 2)
     (v : ι → W1p0 μ Ω 2) :
     systemEnergyForm (fun _ ↦ isotropicTensor lam mu) 0 0 u (fun i ↦ v i) =

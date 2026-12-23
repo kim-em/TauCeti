@@ -9,98 +9,108 @@ public import TauCeti.Analysis.ODE.TrajectoryOperator.CommonDomain.ShiftPath
 import TauCeti.Analysis.Fredholm.Spectral.CommonDomain.Shift
 import TauCeti.Analysis.Normed.Operator.LinearPMap.CommonDomain.Spectrum
 import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of the trajectory operator as a weight crosses an eigenvalue, on a common domain
 
-Let `ι : D →L[ℝ] H` be a compact operator from a Banach space into a real Hilbert space and
-`B : D →L[ℝ] H` an operator symmetric through `ι`, such as the asymptotic operator `J₀ ∂ₜ + S` of
-the Floer equation with `D = H¹` and `H = L²`. Multiplying by `exp w` conjugates the trajectory
-operator `u ↦ (ι ∘ u)' + B u` on the weighted spaces `{u | exp w • u ∈ W^{1,2}}` to the
-unweighted trajectory operator of the path of shifts `s ↦ B - w'(s) ι`, the operator studied
-here; the conjugation itself is carried out in finite dimensions in
-`TauCeti.Analysis.ODE.EnergyEstimate.Weighted`. When the slope `w'` tends to `c₋` at `-∞` and to
-`c₊` at `∞`, with `B - c₋ ι` and `B - c₊ ι` invertible, the trajectory operator of the path of
-shifts is Fredholm (`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator_sub_smul`),
-and this file computes its index:
+Let $`\iota : D \to H`, a continuous $`\mathbb{R}`-linear map, be a compact operator from a Banach
+space into a real Hilbert space and $`B : D \to H`, a continuous $`\mathbb{R}`-linear map, an
+operator symmetric through $`\iota`, such as the asymptotic operator $`J_0 \partial_t + S` of the
+Floer equation with $`D = H^1` and $`H = L^2`. Multiplying by $`\exp w` conjugates the trajectory
+operator $`u \mapsto (\iota \circ u)' + B u` on the weighted spaces
+$`\{u \mid \exp w \cdot u \in W^{1,2}\}` to the unweighted trajectory operator of the path of shifts
+$`s \mapsto B - w'(s) \iota`, the operator studied here; the conjugation itself is carried out in
+finite dimensions in {module -checked}`TauCeti.Analysis.ODE.EnergyEstimate.Weighted`. When the slope
+$`w'` tends to $`c_-` at $`-\infty` and to $`c_+` at $`\infty`, with $`B - c_- \iota` and
+$`B - c_+ \iota` invertible, the trajectory operator of the path of shifts is Fredholm
+({forward}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator_sub_smul`), and this file
+computes its index:
 
-`ind = N(c₊, c₋) - N(c₋, c₊)`,
+$`\operatorname{ind} = N(c_+, c_-) - N(c_-, c_+)`,
 
-where `N(x, y)` is the number of eigenvalues of the pencil `B x = c ι x` in the open interval
-`(x, y)`, counted with multiplicity
-(`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_sub_smul_eq_finsum_sub_finsum`).
+where $`N(x, y)` is the number of eigenvalues of the pencil $`B x = c \iota x` in the open interval
+$`(x, y)`, counted with multiplicity
+({forward}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_sub_smul_eq_finsum_sub_finsum`).
 At most one of the two terms is nonzero. The index of a path of shifts is its spectral flow
-(`eventually_index_familyDomainTrajectoryOperator_sub_smul_eq_domainSpectralFlow` in the namespace
-`TauCeti.WeakDerivStep`), which counts the eigenvalues crossed by the slope
-(`TauCeti.domainSpectralFlow_sub_smul_comp_eq_finsum_sub_finsum`); the slope approaches its limits
-through intervals without eigenvalues, since the eigenvalues are isolated.
+({name (full := TauCeti.WeakDerivStep.eventually_index_familyDomainTrajectoryOperator_sub_smul_eq_domainSpectralFlow)}`eventually_index_familyDomainTrajectoryOperator_sub_smul_eq_domainSpectralFlow`
+in the namespace {name}`TauCeti.WeakDerivStep`), which counts the eigenvalues crossed by the slope
+({name}`TauCeti.domainSpectralFlow_sub_smul_comp_eq_finsum_sub_finsum`); the slope approaches its
+limits through intervals without eigenvalues, since the eigenvalues are isolated.
 
-So the index only depends on the weight through the position of the limits of its slope relative
-to the eigenvalues, and it changes only when one of them crosses an eigenvalue. A decay weight
-`exp (δ |s|)` has slopes `c₊ = δ` and `c₋ = -δ`. Making it stronger moves `c₊` up and `c₋` down,
-which decreases the index by the number of eigenvalues crossed by `c₊` and by `c₋`, counted with
-multiplicity; this is proved below for families of operators, of which the path of shifts of `B` is
-the constant case. In particular, as the weight increases through one eigenvalue at either end, the
-index decreases by its multiplicity. When the limits `c₋ < c₊` of the slope enclose a
-single eigenvalue `c`, the index is minus its multiplicity
-(`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_sub_smul_eq_neg_finrank`); for
-`c = 0` this is the index of a decay weight `e^(δ |s|)` at an end where `B` has a kernel, with `δ`
-inside the gap between `0` and the other eigenvalues. This extends to a compactly embedded common
-domain the finite-dimensional statement
-`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_add_finrank_pointSpectralSubspace_Ico`, where the
-eigenvalues below a slope can be counted outright. For the Floer asymptotic operator, whose
-eigenvalues accumulate at both `±∞`, the eigenvalues below a slope cannot be counted, and only
-those between two slopes are.
+So the index only depends on the weight through the position of the limits of its slope relative to
+the eigenvalues, and it changes only when one of them crosses an eigenvalue. A decay weight
+$`\exp (\delta |s|)` has slopes $`c_+ = \delta` and $`c_- = -\delta`. Making it stronger moves
+$`c_+` up and $`c_-` down, which decreases the index by the number of eigenvalues crossed by $`c_+`
+and by $`c_-`, counted with multiplicity; this is proved below for families of operators, of which
+the path of shifts of $`B` is the constant case. In particular, as the weight increases through one
+eigenvalue at either end, the index decreases by its multiplicity. When the limits $`c_- < c_+` of
+the slope enclose a single eigenvalue $`c`, the index is minus its multiplicity
+({forward}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_sub_smul_eq_neg_finrank`); for
+$`c = 0` this is the index of a decay weight $`e^{\delta |s|}` at an end where $`B` has a kernel,
+with $`\delta` inside the gap between $`0` and the other eigenvalues. This extends to a compactly
+embedded common domain the finite-dimensional statement
+{name (scope := "TauCeti.Analysis.ODE.EnergyEstimate.WeightCrossing")}`TauCeti.WeakDerivStep.index_trajectoryOperator_eq_add_finrank_pointSpectralSubspace_Ico`,
+where the eigenvalues below a slope can be counted outright. For the Floer asymptotic operator,
+whose eigenvalues accumulate at both $`\pm\infty`, the eigenvalues below a slope cannot be counted,
+and only those between two slopes are.
 
-**Families of operators.** The same jumps hold for the trajectory operator of `A(s) - λ(s) ι`, for
-a family `A(s)` converging to `ι`-symmetric operators `B₋` and `B₊` at `-∞` and `∞` as in
-`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`, such as the linearized Floer
-operator along a trajectory between two orbits. If `λ'` has the same limit as `λ` at `-∞`, the
-operators for `λ` and `λ'` differ, up to catenation
-(`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_add`), by the path of shifts of `B₊`
-from `c₊` to `c₊'`, whose index is computed above. So, in the namespace `TauCeti.WeakDerivStep`,
-moving the limit of the slope at `∞` changes the index by the signed number of eigenvalues of `B₊`
-crossed (`index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum_atTop`), and
-likewise at `-∞` with the eigenvalues of `B₋`, provided `B₋ - B₊` is bounded through `ι`
-(`index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum_atBot`). Passing
-through an intermediate slope, which moves the limit at `∞` only, gives both ends at once
-(`index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum`). In particular, as a
-decay weight increases through one eigenvalue at either end, the index decreases by its
-multiplicity (`index_familyDomainTrajectoryOperator_sub_smul_eq_sub_finrank_atTop`,
-`index_familyDomainTrajectoryOperator_sub_smul_eq_sub_finrank_atBot`).
+*Families of operators.* The same jumps hold for the trajectory operator of
+$`A(s) - \lambda(s) \iota`, for a family $`A(s)` converging to $`\iota`-symmetric operators $`B_-`
+and $`B_+` at $`-\infty` and $`\infty` as in
+{name}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`, such as the linearized
+Floer operator along a trajectory between two orbits. If $`\lambda'` has the same limit as
+$`\lambda` at $`-\infty`, the operators for $`\lambda` and $`\lambda'` differ, up to catenation
+({name}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_add`), by the path of shifts
+of $`B_+` from $`c_+` to $`c_+'`, whose index is computed above. So, in the namespace
+{name}`TauCeti.WeakDerivStep`, moving the limit of the slope at $`\infty` changes the index by the
+signed number of eigenvalues of $`B_+` crossed
+({forward (full := TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum_atTop)}`index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum_atTop`),
+and likewise at $`-\infty` with the eigenvalues of $`B_-`, provided $`B_- - B_+` is bounded through
+$`\iota`
+({forward (full := TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum_atBot)}`index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum_atBot`).
+Passing through an intermediate slope, which moves the limit at $`\infty` only, gives both ends at
+once
+({forward (full := TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum)}`index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum`).
+In particular, as a decay weight increases through one eigenvalue at either end, the index decreases
+by its multiplicity
+({forward (full := TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_sub_smul_eq_sub_finrank_atTop)}`index_familyDomainTrajectoryOperator_sub_smul_eq_sub_finrank_atTop`,
+{forward (full := TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_sub_smul_eq_sub_finrank_atBot)}`index_familyDomainTrajectoryOperator_sub_smul_eq_sub_finrank_atBot`).
 
 ## Main results
 
-In the namespace `TauCeti.WeakDerivStep`:
+In the namespace {name}`TauCeti.WeakDerivStep`:
 
-* `isFredholm_familyDomainTrajectoryOperator_sub_smul`: the trajectory operator of the path of
-  shifts `B - λ(s) ι` is Fredholm.
-* `index_familyDomainTrajectoryOperator_sub_smul_eq_finsum_sub_finsum`: the index of the
-  trajectory operator of the path of shifts `B - λ(s) ι` is the signed number of eigenvalues
-  between the limits of `λ`.
-* `index_familyDomainTrajectoryOperator_sub_smul_eq_neg_finrank`: limits of the slope enclosing a
-  single eigenvalue give the index minus its multiplicity.
-* `index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum_atTop`,
-  `index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum_atBot`: for a family
-  `A(s) - λ(s) ι`, moving the limit of the slope at one end changes the index by the signed number
-  of eigenvalues of the limit of `A` at that end crossed.
-* `index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum`: the same with both
-  limits of the slope moved.
-* `index_familyDomainTrajectoryOperator_sub_smul_eq_sub_finrank_atTop`,
-  `index_familyDomainTrajectoryOperator_sub_smul_eq_sub_finrank_atBot`: as a weight increases
-  through a single eigenvalue at either end, the index of the family decreases by its
-  multiplicity.
+* {forward (full := TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator_sub_smul)}`isFredholm_familyDomainTrajectoryOperator_sub_smul`:
+  the trajectory operator of the path of shifts $`B - \lambda(s) \iota` is Fredholm.
+* {forward (full := TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_sub_smul_eq_finsum_sub_finsum)}`index_familyDomainTrajectoryOperator_sub_smul_eq_finsum_sub_finsum`:
+  the index of the trajectory operator of the path of shifts $`B - \lambda(s) \iota` is the signed
+  number of eigenvalues between the limits of $`\lambda`.
+* {forward (full := TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_sub_smul_eq_neg_finrank)}`index_familyDomainTrajectoryOperator_sub_smul_eq_neg_finrank`:
+  limits of the slope enclosing a single eigenvalue give the index minus its multiplicity.
+* {forward (full := TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum_atTop)}`index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum_atTop`,
+  {forward (full := TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum_atBot)}`index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum_atBot`:
+  for a family $`A(s) - \lambda(s) \iota`, moving the limit of the slope at one end changes the
+  index by the signed number of eigenvalues of the limit of $`A` at that end crossed.
+* {forward (full := TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum)}`index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum`:
+  the same with both limits of the slope moved.
+* {forward (full := TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_sub_smul_eq_sub_finrank_atTop)}`index_familyDomainTrajectoryOperator_sub_smul_eq_sub_finrank_atTop`,
+  {forward (full := TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_sub_smul_eq_sub_finrank_atBot)}`index_familyDomainTrajectoryOperator_sub_smul_eq_sub_finrank_atBot`:
+  as a weight increases through a single eigenvalue at either end, the index of the family decreases
+  by its multiplicity.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1--33, §4.
-* R. B. Lockhart and R. C. McOwen, *Elliptic differential operators on noncompact manifolds*,
-  Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) **12** (1985), 409–447 (the index on weighted spaces
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1--33, §4.
+* R. B. Lockhart and R. C. McOwen, _Elliptic differential operators on noncompact manifolds_,
+  Ann. Scuola Norm. Sup. Pisa Cl. Sci. (4) *12* (1985), 409–447 (the index on weighted spaces
   changes only at the exceptional weights, by the dimension of the crossed asymptotic
   eigenspace).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
-  Math. Ser. **7** (1999), 143--229, §2 (exponential weights at the ends of Floer trajectories).
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
+  Math. Ser. *7* (1999), 143--229, §2 (exponential weights at the ends of Floer trajectories).
 -/
 
 public section
@@ -116,13 +126,14 @@ variable {D H : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [CompleteSpace
   [NormedAddCommGroup H] [InnerProductSpace ℝ H] {ι B : D →L[ℝ] H}
 
 omit [CompleteSpace D] in
-/-- An invertible shift `B - c ι` has trivial kernel: `c` is not an eigenvalue of the pencil. -/
+/-- An invertible shift $`B - c \iota` has trivial kernel: {lean}`c` is not an eigenvalue of the
+pencil. -/
 private theorem ker_sub_smul_eq_bot {c : ℝ} (h : (B - c • ι).IsInvertible) :
     (B - c • ι).ker = ⊥ :=
   LinearMap.ker_eq_bot.2 h.injective
 
-/-- If `λ` tends to `c` and `B - c ι` is invertible, then eventually every shift `B - c' ι` with
-`c'` between `λ(s)` and `c` is invertible. -/
+/-- If $`\lambda` tends to {lean}`c` and $`B - c \iota` is invertible, then eventually every shift
+$`B - c' \iota` with $`c'` between $`\lambda(s)` and {lean}`c` is invertible. -/
 private theorem eventually_forall_mem_uIcc_isInvertible_sub_smul {l : Filter ℝ} {lam : ℝ → ℝ}
     {c : ℝ} (hlam : Tendsto lam l (𝓝 c)) (hc : (B - c • ι).IsInvertible) :
     ∀ᶠ s in l, ∀ c' ∈ uIcc (lam s) c, (B - c' • ι).IsInvertible := by
@@ -135,8 +146,8 @@ private theorem eventually_forall_mem_uIcc_isInvertible_sub_smul {l : Filter ℝ
   exact abs_sub_left_of_mem_uIcc (uIcc_comm (lam s) c ▸ hc')
 
 omit [CompleteSpace D] in
-/-- If `X - Y` is bounded through `ι` with constant `C`, then so is the difference of shifts
-`(X - a • ι) - (Y - b • ι)`, with constant `C + |b - a|`. -/
+/-- If $`X - Y` is bounded through {lean}`ι` with constant {lean}`C`, then so is the difference of
+shifts $`(X - a \cdot \iota) - (Y - b \cdot \iota)`, with constant $`C + |b - a|`. -/
 private theorem norm_sub_smul_sub_sub_smul_apply_le {X Y : D →L[ℝ] H} {C : ℝ}
     (h : ∀ x, ‖(X - Y) x‖ ≤ C * ‖ι x‖) (a b : ℝ) (x : D) :
     ‖((X - a • ι) - (Y - b • ι)) x‖ ≤ (C + |b - a|) * ‖ι x‖ := by
@@ -146,14 +157,16 @@ private theorem norm_sub_smul_sub_sub_smul_apply_le {X Y : D →L[ℝ] H} {C : �
   rw [norm_smul, Real.norm_eq_abs]
 
 omit [CompleteSpace D] in
-/-- The difference of two shifts `B - c • ι` and `B - c' • ι` is bounded through `ι`. -/
+/-- The difference of two shifts $`B - c \cdot \iota` and $`B - c' \cdot \iota` is bounded through
+{lean}`ι`. -/
 private theorem exists_norm_sub_smul_sub_sub_smul_apply_le (c c' : ℝ) :
     ∃ C, ∀ x, ‖((B - c • ι) - (B - c' • ι)) x‖ ≤ C * ‖ι x‖ :=
   ⟨_, norm_sub_smul_sub_sub_smul_apply_le (C := 0) (fun _ ↦ by simp) c c'⟩
 
 omit [CompleteSpace D] in
-/-- If `A(s)` differs from `B₊` on every bounded interval by an operator bounded through `ι`, then
-for a continuous slope `λ` so does `A(s) - λ(s) • ι` from any shift `B₊ - c • ι`. -/
+/-- If $`A(s)` differs from $`B_+` on every bounded interval by an operator bounded through
+{lean}`ι`, then for a continuous slope $`\lambda` so does $`A(s) - \lambda(s) \cdot \iota` from any
+shift $`B_+ - c \cdot \iota`. -/
 private theorem exists_forall_ae_norm_sub_smul_sub_sub_smul_apply_le {A : ℝ → D →L[ℝ] H}
     {Btop : D →L[ℝ] H}
     (hc : ∀ T, ∃ C, ∀ᵐ s ∂volume, s ∈ Ioo (-T) T → ∀ x, ‖(A s - Btop) x‖ ≤ C * ‖ι x‖)
@@ -171,8 +184,8 @@ private theorem exists_forall_ae_norm_sub_smul_sub_sub_smul_apply_le {A : ℝ �
   gcongr
 
 omit [CompleteSpace D] in
-/-- A path of shifts `B - λ(s) • ι` with `λ` continuous differs from any shift `B - c • ι` on every
-bounded interval by an operator bounded through `ι`. -/
+/-- A path of shifts $`B - \lambda(s) \cdot \iota` with $`\lambda` continuous differs from any shift
+$`B - c \cdot \iota` on every bounded interval by an operator bounded through {lean}`ι`. -/
 private theorem exists_forall_ae_norm_const_sub_smul_sub_sub_smul_apply_le {lam : ℝ → ℝ}
     (hlam : Continuous lam) (c T : ℝ) :
     ∃ C, ∀ᵐ s ∂volume, s ∈ Ioo (-T) T →
@@ -181,8 +194,8 @@ private theorem exists_forall_ae_norm_const_sub_smul_sub_sub_smul_apply_le {lam 
     (fun _ ↦ ⟨0, .of_forall fun _ _ _ ↦ by simp⟩) hlam c T
 
 omit [CompleteSpace D] in
-/-- If `A(s) - λ(s) • ι` has an `L∞` class and `μ - λ` is continuous with limits at `±∞`, then
-`A(s) - μ(s) • ι` has an `L∞` class. -/
+/-- If $`A(s) - \lambda(s) \cdot \iota` has an $`L^\infty` class and $`\mu - \lambda` is continuous
+with limits at $`\pm\infty`, then $`A(s) - \mu(s) \cdot \iota` has an $`L^\infty` class. -/
 private theorem exists_ae_eq_sub_smul {A : ℝ → D →L[ℝ] H} {lam mu : ℝ → ℝ}
     {AL : Lp (D →L[ℝ] H) ∞ μ₀} (hAL : AL =ᵐ[μ₀] fun s ↦ A s - lam s • ι)
     (hcont : Continuous fun s ↦ mu s - lam s)
@@ -197,8 +210,8 @@ private theorem exists_ae_eq_sub_smul {A : ℝ → D →L[ℝ] H} {lam mu : ℝ 
   abel
 
 omit [CompleteSpace D] in
-/-- A path of shifts `B - μ(s) • ι` of a fixed operator, with `μ` continuous with limits at `±∞`,
-has an `L∞` class. -/
+/-- A path of shifts $`B - \mu(s) \cdot \iota` of a fixed operator, with $`\mu` continuous with
+limits at $`\pm\infty`, has an $`L^\infty` class. -/
 private theorem exists_ae_eq_const_sub_smul (B : D →L[ℝ] H) {mu : ℝ → ℝ} (hmu : Continuous mu)
     {a b : ℝ} (hbot : Tendsto mu atBot (𝓝 a)) (htop : Tendsto mu atTop (𝓝 b)) :
     ∃ AL : Lp (D →L[ℝ] H) ∞ μ₀, AL =ᵐ[μ₀] fun s ↦ B - mu s • ι :=
@@ -209,11 +222,12 @@ private theorem exists_ae_eq_const_sub_smul (B : D →L[ℝ] H) {mu : ℝ → �
 
 variable [CompleteSpace H]
 
-/-- **The path of shifts of a symmetric operator is Fredholm.** Let `ι : D → H` be a compact
-operator from a Banach space into a real Hilbert space and `B : D → H` an operator symmetric
-through `ι`. Let `λ` be a continuous real function with limits `c₋` at `-∞` and `c₊` at `∞`, at
-which the shifts `B - c₋ • ι` and `B - c₊ • ι` are invertible. Then
-`u ↦ (ι ∘ u)' + (B - λ(s) • ι) u` from `L²(ℝ, D) ∩ W^{1,2}(ℝ, H)` to `L²(ℝ, H)` is Fredholm. -/
+/-- *The path of shifts of a symmetric operator is Fredholm.* Let $`\iota : D \to H` be a compact
+operator from a Banach space into a real Hilbert space and $`B : D \to H` an operator symmetric
+through {lean}`ι`. Let $`\lambda` be a continuous real function with limits $`c_-` at $`-\infty` and
+$`c_+` at $`\infty`, at which the shifts $`B - c_- \cdot \iota` and $`B - c_+ \cdot \iota` are
+invertible. Then $`u \mapsto (\iota \circ u)' + (B - \lambda(s) \cdot \iota) u` from
+$`L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)` to $`L^2(\mathbb{R}, H)` is Fredholm. -/
 theorem isFredholm_familyDomainTrajectoryOperator_sub_smul (hι : IsCompactOperator ι)
     (hSymm : ∀ x y, ⟪B x, ι y⟫_ℝ = ⟪ι x, B y⟫_ℝ) {lam : ℝ → ℝ} (hlam : Continuous lam)
     {cbot ctop : ℝ} (hbot : Tendsto lam atBot (𝓝 cbot)) (htop : Tendsto lam atTop (𝓝 ctop))
@@ -225,13 +239,14 @@ theorem isFredholm_familyDomainTrajectoryOperator_sub_smul (hι : IsCompactOpera
     (tendsto_const_nhds.sub (hbot.smul_const ι)) (tendsto_const_nhds.sub (htop.smul_const ι))
     (exists_forall_ae_norm_const_sub_smul_sub_sub_smul_apply_le hlam ctop)
 
-/-- **The index of the trajectory operator of a path of shifts.** Let `ι : D → H` be a compact
-operator from a Banach space into a real Hilbert space and `B : D → H` an operator symmetric
-through `ι`. Let `λ` be a continuous real function with limits `c₋` at `-∞` and `c₊` at `∞`, at
-which the shifts `B - c₋ • ι` and `B - c₊ • ι` are invertible. Then the index of
-`u ↦ (ι ∘ u)' + (B - λ(s) • ι) u` from `L²(ℝ, D) ∩ W^{1,2}(ℝ, H)` to `L²(ℝ, H)` is the number of
-eigenvalues of the pencil `B x = c • ι x` in `(c₊, c₋)` minus the number in `(c₋, c₊)`, counted
-with multiplicity. -/
+/-- *The index of the trajectory operator of a path of shifts.* Let $`\iota : D \to H` be a compact
+operator from a Banach space into a real Hilbert space and $`B : D \to H` an operator symmetric
+through {lean}`ι`. Let $`\lambda` be a continuous real function with limits $`c_-` at $`-\infty` and
+$`c_+` at $`\infty`, at which the shifts $`B - c_- \cdot \iota` and $`B - c_+ \cdot \iota` are
+invertible. Then the index of $`u \mapsto (\iota \circ u)' + (B - \lambda(s) \cdot \iota) u` from
+$`L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)` to $`L^2(\mathbb{R}, H)` is the number of
+eigenvalues of the pencil $`B x = c \cdot \iota x` in $`(c_+, c_-)` minus the number in
+$`(c_-, c_+)`, counted with multiplicity. -/
 theorem index_familyDomainTrajectoryOperator_sub_smul_eq_finsum_sub_finsum
     (hι : IsCompactOperator ι) (hSymm : ∀ x y, ⟪B x, ι y⟫_ℝ = ⟪ι x, B y⟫_ℝ) {lam : ℝ → ℝ}
     (hlam : Continuous lam) {cbot ctop : ℝ} (hbot : Tendsto lam atBot (𝓝 cbot))
@@ -266,12 +281,13 @@ theorem index_familyDomainTrajectoryOperator_sub_smul_eq_finsum_sub_finsum
     (finsum_mem_Ioo_finrank_ker_sub_smul_eq_zero_and_eq_zero hb).2] at h₂
   linarith
 
-/-- **Crossing a single eigenvalue.** Let `λ` be a continuous slope with limits `c₋` at `-∞` and
-`c₊` at `∞`, and let `c ∈ (c₋, c₊)` be the only possible eigenvalue of the pencil `B x = c' • ι x`
-in `[c₋, c₊]`: every other shift `B - c' • ι` with `c'` there is invertible. Then the trajectory
-operator of `B - λ ι` has index `-dim ker (B - c • ι)`. For `c = 0` and `B` not invertible, these
-are the slopes `∓δ` of a decay weight `e^(δ |s|)` with `δ` smaller than the gap between `0` and
-the other eigenvalues. -/
+/-- *Crossing a single eigenvalue.* Let $`\lambda` be a continuous slope with limits $`c_-` at
+$`-\infty` and $`c_+` at $`\infty`, and let $`c \in (c_-, c_+)` be the only possible eigenvalue of
+the pencil $`B x = c' \cdot \iota x` in $`[c_-, c_+]`: every other shift $`B - c' \cdot \iota` with
+$`c'` there is invertible. Then the trajectory operator of $`B - \lambda \iota` has index
+$`-\dim \ker (B - c \cdot \iota)`. For $`c = 0` and {lean}`B` not invertible, these are the slopes
+$`\mp\delta` of a decay weight $`e^{\delta |s|}` with $`\delta` smaller than the gap between $`0`
+and the other eigenvalues. -/
 theorem index_familyDomainTrajectoryOperator_sub_smul_eq_neg_finrank
     (hι : IsCompactOperator ι) (hSymm : ∀ x y, ⟪B x, ι y⟫_ℝ = ⟪ι x, B y⟫_ℝ) {lam : ℝ → ℝ}
     (hlam : Continuous lam) {cbot c ctop : ℝ} (hbot : Tendsto lam atBot (𝓝 cbot))
@@ -292,16 +308,19 @@ section Family
 
 variable {Bbot Btop : D →L[ℝ] H} {A : ℝ → D →L[ℝ] H}
 
-/-- **Moving the weight at `∞` for a family of operators.** Let `ι : D → H` be a compact operator
-from a Banach space into a real Hilbert space, and let `A(s)` converge to operators `B₋` at `-∞`
-and `B₊` at `∞` which are symmetric through `ι`, differing from `B₊` on every bounded interval by
-an operator bounded through `ι`. Let `λ` and `λ'` be continuous slopes with the same limit `c₋` at
-`-∞`, and limits `c₊` and `c₊'` at `∞`, such that `B₋ - c₋ • ι`, `B₊ - c₊ • ι` and `B₊ - c₊' • ι`
-are invertible. Then the index of `u ↦ (ι ∘ u)' + (A(s) - λ'(s) • ι) u` is that of
-`u ↦ (ι ∘ u)' + (A(s) - λ(s) • ι) u` plus the number of eigenvalues of the pencil `B₊ x = c • ι x`
-in `(c₊', c₊)` minus the number in `(c₊, c₊')`, counted with multiplicity: the index of the path
-of shifts of `B₊` from `c₊` to `c₊'`
-(`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_sub_smul_eq_finsum_sub_finsum`). -/
+/-- *Moving the weight at $`\infty` for a family of operators.* Let $`\iota : D \to H` be a compact
+operator from a Banach space into a real Hilbert space, and let $`A(s)` converge to operators $`B_-`
+at $`-\infty` and $`B_+` at $`\infty` which are symmetric through {lean}`ι`, differing from $`B_+`
+on every bounded interval by an operator bounded through {lean}`ι`. Let $`\lambda` and $`\lambda'`
+be continuous slopes with the same limit $`c_-` at $`-\infty`, and limits $`c_+` and $`c_+'` at
+$`\infty`, such that $`B_- - c_- \cdot \iota`, $`B_+ - c_+ \cdot \iota` and
+$`B_+ - c_+' \cdot \iota` are invertible. Then the index of
+$`u \mapsto (\iota \circ u)' + (A(s) - \lambda'(s) \cdot \iota) u` is that of
+$`u \mapsto (\iota \circ u)' + (A(s) - \lambda(s) \cdot \iota) u` plus the number of eigenvalues of
+the pencil $`B_+ x = c \cdot \iota x` in $`(c_+', c_+)` minus the number in $`(c_+, c_+')`, counted
+with multiplicity: the index of the path of shifts of $`B_+` from $`c_+` to $`c_+'`
+({name}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_sub_smul_eq_finsum_sub_finsum`).
+-/
 theorem index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum_atTop
     (hι : IsCompactOperator ι) (hSymmbot : ∀ x y, ⟪Bbot x, ι y⟫_ℝ = ⟪ι x, Bbot y⟫_ℝ)
     (hSymmtop : ∀ x y, ⟪Btop x, ι y⟫_ℝ = ⟪ι x, Btop y⟫_ℝ) (hbot : Tendsto A atBot (𝓝 Bbot))
@@ -339,16 +358,17 @@ theorem index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum_a
     index_familyDomainTrajectoryOperator_sub_smul_eq_finsum_sub_finsum hι hSymmtop hmu hmubot
       hmutop hBtop hBtop' PL hPL]
 
-/-- **Moving the weight at `-∞` for a family of operators.** Let `ι : D → H` be a compact operator
-from a Banach space into a real Hilbert space, and let `A(s)` converge to operators `B₋` at `-∞`
-and `B₊` at `∞` which are symmetric through `ι`, differing from `B₊` on every bounded interval by
-an operator bounded through `ι`, and with `B₋ - B₊` bounded through `ι`. Let `λ` and `λ'` be
-continuous slopes with limits `c₋` and `c₋'` at `-∞` and the same limit `c₊` at `∞`, such that
-`B₋ - c₋ • ι`, `B₋ - c₋' • ι` and `B₊ - c₊ • ι` are invertible. Then the index of
-`u ↦ (ι ∘ u)' + (A(s) - λ'(s) • ι) u` is that of `u ↦ (ι ∘ u)' + (A(s) - λ(s) • ι) u` plus the
-number of eigenvalues of the pencil `B₋ x = c • ι x` in `(c₋, c₋')` minus the number in
-`(c₋', c₋)`, counted with multiplicity: the index of the path of shifts of `B₋` from `c₋'` to
-`c₋`. -/
+/-- *Moving the weight at $`-\infty` for a family of operators.* Let $`\iota : D \to H` be a compact
+operator from a Banach space into a real Hilbert space, and let $`A(s)` converge to operators $`B_-`
+at $`-\infty` and $`B_+` at $`\infty` which are symmetric through {lean}`ι`, differing from $`B_+`
+on every bounded interval by an operator bounded through {lean}`ι`, and with $`B_- - B_+` bounded
+through {lean}`ι`. Let $`\lambda` and $`\lambda'` be continuous slopes with limits $`c_-` and
+$`c_-'` at $`-\infty` and the same limit $`c_+` at $`\infty`, such that $`B_- - c_- \cdot \iota`,
+$`B_- - c_-' \cdot \iota` and $`B_+ - c_+ \cdot \iota` are invertible. Then the index of
+$`u \mapsto (\iota \circ u)' + (A(s) - \lambda'(s) \cdot \iota) u` is that of
+$`u \mapsto (\iota \circ u)' + (A(s) - \lambda(s) \cdot \iota) u` plus the number of eigenvalues of
+the pencil $`B_- x = c \cdot \iota x` in $`(c_-, c_-')` minus the number in $`(c_-', c_-)`, counted
+with multiplicity: the index of the path of shifts of $`B_-` from $`c_-'` to $`c_-`. -/
 theorem index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum_atBot
     (hι : IsCompactOperator ι) (hSymmbot : ∀ x y, ⟪Bbot x, ι y⟫_ℝ = ⟪ι x, Bbot y⟫_ℝ)
     (hSymmtop : ∀ x y, ⟪Btop x, ι y⟫_ℝ = ⟪ι x, Btop y⟫_ℝ)
@@ -391,16 +411,17 @@ theorem index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum_a
       hmutop hBbot' hBbot PL hPL]
   ring
 
-/-- **Moving the weights at both ends for a family of operators.** Let `ι : D → H` be a compact
-operator from a Banach space into a real Hilbert space, and let `A(s)` converge to operators `B₋`
-at `-∞` and `B₊` at `∞` which are symmetric through `ι`, differing from `B₊` on every bounded
-interval by an operator bounded through `ι`, and with `B₋ - B₊` bounded through `ι`. Let `λ` and
-`λ'` be continuous slopes with limits `c₋`, `c₋'` at `-∞` and `c₊`, `c₊'` at `∞`, at which the
-shifts of `B₋` and of `B₊` are invertible. Then the index of
-`u ↦ (ι ∘ u)' + (A(s) - λ'(s) • ι) u` is that of `u ↦ (ι ∘ u)' + (A(s) - λ(s) • ι) u` plus the
-signed number of eigenvalues of `B₋` between `c₋` and `c₋'` and of `B₊` between `c₊'` and `c₊`,
-counted with multiplicity. So the index depends on the slope only through the positions of its
-limits relative to the eigenvalues of the limits of `A`. -/
+/-- *Moving the weights at both ends for a family of operators.* Let $`\iota : D \to H` be a compact
+operator from a Banach space into a real Hilbert space, and let $`A(s)` converge to operators $`B_-`
+at $`-\infty` and $`B_+` at $`\infty` which are symmetric through {lean}`ι`, differing from $`B_+`
+on every bounded interval by an operator bounded through {lean}`ι`, and with $`B_- - B_+` bounded
+through {lean}`ι`. Let $`\lambda` and $`\lambda'` be continuous slopes with limits $`c_-`, $`c_-'`
+at $`-\infty` and $`c_+`, $`c_+'` at $`\infty`, at which the shifts of $`B_-` and of $`B_+` are
+invertible. Then the index of $`u \mapsto (\iota \circ u)' + (A(s) - \lambda'(s) \cdot \iota) u` is
+that of $`u \mapsto (\iota \circ u)' + (A(s) - \lambda(s) \cdot \iota) u` plus the signed number of
+eigenvalues of $`B_-` between $`c_-` and $`c_-'` and of $`B_+` between $`c_+'` and $`c_+`, counted
+with multiplicity. So the index depends on the slope only through the positions of its limits
+relative to the eigenvalues of the limits of {lean}`A`. -/
 theorem index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum
     (hι : IsCompactOperator ι) (hSymmbot : ∀ x y, ⟪Bbot x, ι y⟫_ℝ = ⟪ι x, Bbot y⟫_ℝ)
     (hSymmtop : ∀ x y, ⟪Btop x, ι y⟫_ℝ = ⟪ι x, Btop y⟫_ℝ)
@@ -445,12 +466,13 @@ theorem index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum
       hSymmtop hbot htop hc hlam hmu hlbot hmubot hltop hmutop hBbot hBtop hBtop' hAL hML]
   ring
 
-/-- **Crossing a single eigenvalue at `∞` for a family of operators.** In the setting of
-`index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum_atTop`,
-let the limit of the slope at `∞` increase from `c₊` to `c₊'` through a single eigenvalue `c` of
-the pencil `B₊ x = c • ι x`: every other shift `B₊ - c' • ι` with `c' ∈ [c₊, c₊']` is invertible.
-Then the index decreases by the multiplicity of `c`. For a decay weight `e^(δ |s|)`, whose slope
-tends to `δ` at `∞`, this is the index jump as `δ` increases through an eigenvalue of `B₊`. -/
+/-- *Crossing a single eigenvalue at $`\infty` for a family of operators.* In the setting of
+{name}`index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum_atTop`, let the limit
+of the slope at $`\infty` increase from $`c_+` to $`c_+'` through a single eigenvalue {lean}`c` of
+the pencil $`B_+ x = c \cdot \iota x`: every other shift $`B_+ - c' \cdot \iota` with
+$`c' \in [c_+, c_+']` is invertible. Then the index decreases by the multiplicity of {lean}`c`. For
+a decay weight $`e^{\delta |s|}`, whose slope tends to $`\delta` at $`\infty`, this is the index
+jump as $`\delta` increases through an eigenvalue of $`B_+`. -/
 theorem index_familyDomainTrajectoryOperator_sub_smul_eq_sub_finrank_atTop
     (hι : IsCompactOperator ι) (hSymmbot : ∀ x y, ⟪Bbot x, ι y⟫_ℝ = ⟪ι x, Bbot y⟫_ℝ)
     (hSymmtop : ∀ x y, ⟪Btop x, ι y⟫_ℝ = ⟪ι x, Btop y⟫_ℝ) (hbot : Tendsto A atBot (𝓝 Bbot))
@@ -476,12 +498,13 @@ theorem index_familyDomainTrajectoryOperator_sub_smul_eq_sub_finrank_atTop
       ker_sub_smul_eq_bot (hgap c' (Ioo_subset_Icc_self hc') hne)]
   ring
 
-/-- **Crossing a single eigenvalue at `-∞` for a family of operators.** In the setting of
-`index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum_atBot`,
-let the limit of the slope at `-∞` decrease from `c₋` to `c₋'` through a single eigenvalue `c` of
-the pencil `B₋ x = c • ι x`: every other shift `B₋ - c' • ι` with `c' ∈ [c₋', c₋]` is invertible.
-Then the index decreases by the multiplicity of `c`. For a decay weight `e^(δ |s|)`, whose slope
-tends to `-δ` at `-∞`, this is the index jump as `δ` increases through `-c`. -/
+/-- *Crossing a single eigenvalue at $`-\infty` for a family of operators.* In the setting of
+{name}`index_familyDomainTrajectoryOperator_sub_smul_eq_add_finsum_sub_finsum_atBot`, let the limit
+of the slope at $`-\infty` decrease from $`c_-` to $`c_-'` through a single eigenvalue {lean}`c` of
+the pencil $`B_- x = c \cdot \iota x`: every other shift $`B_- - c' \cdot \iota` with
+$`c' \in [c_-', c_-]` is invertible. Then the index decreases by the multiplicity of {lean}`c`. For
+a decay weight $`e^{\delta |s|}`, whose slope tends to $`-\delta` at $`-\infty`, this is the index
+jump as $`\delta` increases through $`-c`. -/
 theorem index_familyDomainTrajectoryOperator_sub_smul_eq_sub_finrank_atBot
     (hι : IsCompactOperator ι) (hSymmbot : ∀ x y, ⟪Bbot x, ι y⟫_ℝ = ⟪ι x, Bbot y⟫_ℝ)
     (hSymmtop : ∀ x y, ⟪Btop x, ι y⟫_ℝ = ⟪ι x, Btop y⟫_ℝ)

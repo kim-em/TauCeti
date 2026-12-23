@@ -8,35 +8,40 @@ module
 public import Mathlib.Analysis.Normed.Lp.SmoothApprox
 public import TauCeti.Analysis.ODE.TrajectoryOperator
 public import TauCeti.Analysis.Sobolev.GraphStep.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A priori estimates and surjectivity of the trajectory operator from smooth paths
 
-Let `D_A u = u' + A u` be the trajectory operator from `W^{1,p}(ℝ, E)` to `Lᵖ(ℝ, E)`
-(`TauCeti.WeakDerivStep.trajectoryOperator`), for an essentially bounded coefficient `A` and
-`1 ≤ p < ∞`. Its basic estimates and its surjectivity reduce to statements about smooth compactly
-supported paths, where `D_A` acts classically:
+Let $`D_A u = u' + A u` be the trajectory operator from $`W^{1,p}(\mathbb{R}, E)` to
+$`L^p(\mathbb{R}, E)` ({name}`TauCeti.WeakDerivStep.trajectoryOperator`), for an essentially bounded
+coefficient $`A` and $`1 \le p < \infty`. Its basic estimates and its surjectivity reduce to
+statements about smooth compactly supported paths, where $`D_A` acts classically:
 
-* an estimate `‖φ‖_{Lᵖ} ≤ C ‖φ' + A φ‖_{Lᵖ}` for every smooth compactly supported `φ` extends to
-  all of `W^{1,p}(ℝ, E)` for a Banach space `E`, since such paths are dense there and both sides
-  are continuous
-  (`TauCeti.WeakDerivStep.norm_prev_le_mul_norm_trajectoryOperator_of_forall_contDiff`);
-* such an estimate on the value of `u` controls its whole graph norm, because `u' = D_A u - A u`
-  (`TauCeti.WeakDerivStep.norm_le_mul_norm_trajectoryOperator_of_norm_prev_le`, in
-  `TauCeti.Analysis.ODE.TrajectoryOperator`);
-* a graph-norm estimate makes the range of `D_A` closed, so `D_A` is onto as soon as its range
-  contains every smooth compactly supported path, these being dense in `Lᵖ`
-  (`TauCeti.WeakDerivStep.surjective_trajectoryOperator_of_forall_norm_le`).
+* an estimate $`\|\varphi\|_{L^p} \le C \|\varphi' + A \varphi\|_{L^p}` for every smooth compactly
+  supported $`\varphi` extends to all of $`W^{1,p}(\mathbb{R}, E)` for a Banach space $`E`, since
+  such paths are dense there and both sides are continuous
+  ({forward}`TauCeti.WeakDerivStep.norm_prev_le_mul_norm_trajectoryOperator_of_forall_contDiff`);
+* such an estimate on the value of $`u` controls its whole graph norm, because $`u' = D_A u - A u`
+  ({name}`TauCeti.WeakDerivStep.norm_le_mul_norm_trajectoryOperator_of_norm_prev_le`, in
+  {module}`TauCeti.Analysis.ODE.TrajectoryOperator`);
+* a graph-norm estimate makes the range of $`D_A` closed, so $`D_A` is onto as soon as its range
+  contains every smooth compactly supported path, these being dense in $`L^p`
+  ({forward}`TauCeti.WeakDerivStep.surjective_trajectoryOperator_of_forall_norm_le`).
 
-These are the steps by which an explicit solution formula for `u' + A u = f`, valid for smooth
-compactly supported `f`, shows that `D_A` is invertible; they are used for constant hyperbolic
-coefficients (`TauCeti.Analysis.ODE.TrajectoryOperator.Hyperbolic`) and for expanding scalar
-coefficients (`TauCeti.Analysis.ODE.TrajectoryOperator.ScalarGreen`).
+These are the steps by which an explicit solution formula for $`u' + A u = f`, valid for smooth
+compactly supported $`f`, shows that $`D_A` is invertible; they are used for constant hyperbolic
+coefficients ({module -checked}`TauCeti.Analysis.ODE.TrajectoryOperator.Hyperbolic`) and for
+expanding scalar coefficients
+({module -checked}`TauCeti.Analysis.ODE.TrajectoryOperator.ScalarGreen`).
 
 ## References
 
-* K. J. Palmer, *Exponential dichotomies and transversal homoclinic points*, J. Differential
-  Equations **55** (1984), 225--256 (the operator `u ↦ u' - A(t) u` and its a priori estimates).
+* K. J. Palmer, _Exponential dichotomies and transversal homoclinic points_, J. Differential
+  Equations *55* (1984), 225--256 (the operator $`u \mapsto u' - A(t) u` and its a priori
+  estimates).
 -/
 
 public section
@@ -52,10 +57,11 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
   {AL : Lp (E →L[ℝ] E) ∞ (volume.restrict ((⊤ : Opens ℝ) : Set ℝ))}
 
-/-- **A priori estimates extend from smooth compactly supported paths.** Let `E` be a real
-Banach space, `1 ≤ p < ∞`, `C ≥ 0`, and `AL` the `L∞` class of a coefficient `A`. If
-`‖φ‖_{Lᵖ} ≤ C ‖φ' + A φ‖_{Lᵖ}` for every smooth compactly supported `φ`, then
-`‖u‖_{Lᵖ} ≤ C ‖D_A u‖_{Lᵖ}` for every `u ∈ W^{1,p}(ℝ, E)`. -/
+/-- *A priori estimates extend from smooth compactly supported paths.* Let {lean}`E` be a real
+Banach space, $`1 \le p < \infty`, $`C \ge 0`, and {lean}`AL` the $`L^\infty` class of a coefficient
+{lean}`A`. If $`\|\varphi\|_{L^p} \le C \|\varphi' + A \varphi\|_{L^p}` for every smooth compactly
+supported $`\varphi`, then $`\|u\|_{L^p} \le C \|D_A u\|_{L^p}` for every
+$`u \in W^{1,p}(\mathbb{R}, E)`. -/
 theorem norm_prev_le_mul_norm_trajectoryOperator_of_forall_contDiff (hp : p ≠ ∞) {A : ℝ → E →L[ℝ] E}
     (hAL : AL =ᵐ[volume.restrict ((⊤ : Opens ℝ) : Set ℝ)] A) {C : ℝ} (hC : 0 ≤ C)
     (h : ∀ φ : ℝ → E, ContDiff ℝ (⊤ : ℕ∞) φ → HasCompactSupport φ →
@@ -94,10 +100,10 @@ theorem norm_prev_le_mul_norm_trajectoryOperator_of_forall_contDiff (hp : p ≠ 
     _ = C * (eLpNorm (fun s ↦ deriv φ s + A s (φ s)) p volume).toReal := by
       rw [ENNReal.toReal_mul, ENNReal.toReal_ofReal hC]
 
-/-- **Surjectivity from an a priori estimate and smooth solutions.** For `1 ≤ p < ∞`, if
-`‖u‖ ≤ C ‖D_A u‖_{Lᵖ}` on `W^{1,p}(ℝ, E)` and every smooth compactly supported `f` is `D_A u`
-for some `u`, then `D_A` maps `W^{1,p}(ℝ, E)` onto `Lᵖ(ℝ, E)`: the estimate makes its range
-closed, and the range is dense. -/
+/-- *Surjectivity from an a priori estimate and smooth solutions.* For $`1 \le p < \infty`, if
+$`\|u\| \le C \|D_A u\|_{L^p}` on $`W^{1,p}(\mathbb{R}, E)` and every smooth compactly supported
+$`f` is $`D_A u` for some $`u`, then $`D_A` maps $`W^{1,p}(\mathbb{R}, E)` onto
+$`L^p(\mathbb{R}, E)`: the estimate makes its range closed, and the range is dense. -/
 theorem surjective_trajectoryOperator_of_forall_norm_le (hp : p ≠ ∞) {C : ℝ}
     (hC : ∀ u, ‖u‖ ≤ C * ‖trajectoryOperator (p := p) AL u‖)
     (h : ∀ f : ℝ → E, ContDiff ℝ (⊤ : ℕ∞) f → HasCompactSupport f →

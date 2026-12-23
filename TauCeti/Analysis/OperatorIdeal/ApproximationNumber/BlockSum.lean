@@ -8,54 +8,61 @@ module
 public import TauCeti.Analysis.Normed.Lp.ProdLp
 public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.MinMax
 public import TauCeti.Order.DecreasingMerge
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation numbers of orthogonal block sums
 
-The orthogonal block sum of bounded maps `T₁ : E₁ →L[𝕜] F₁` and `T₂ : E₂ →L[𝕜] F₂` is the map
-`T₁ ⊕ T₂ = T₁.withLpProdMap 2 T₂` acting componentwise on the `L²` products
-`WithLp 2 (E₁ × E₂) → WithLp 2 (F₁ × F₂)`. Its approximation numbers are the generalized decreasing
-merge of those of the blocks:
+The orthogonal block sum of bounded maps $`T_1`, a continuous $`\Bbbk`-linear map from $`E_1` to
+$`F_1`, and $`T_2`, a continuous $`\Bbbk`-linear map from $`E_2` to $`F_2`, is the map
+$`T_1 \oplus T_2`, that is {name}`ContinuousLinearMap.withLpProdMap` applied with exponent $`2` to
+$`T_1` and $`T_2`, acting componentwise on the $`L^2` products
+{forward_lean}`WithLp 2 (E₁ × E₂) → WithLp 2 (F₁ × F₂)`. Its approximation numbers are the
+generalized decreasing merge of those of the blocks:
 
-`aₙ(T₁ ⊕ T₂) = (a(T₁) ⊔↓ a(T₂))ₙ`.
+$`a_n(T_1 \oplus T_2) = (a(T_1) \mathbin{\sqcup\downarrow} a(T_2))_n`.
 
-The same holds for the block sum `T₁.withLpProdMap p T₂` on the `ℓ^p` products, for every
-`1 ≤ p ≤ ∞`, and the results below are stated in that generality.
+The same holds for the block sum of $`T_1` and $`T_2` with exponent $`p` on the $`\mathcal{l}^p`
+products, for every $`1 \le p \le \infty`, and the results below are stated in that generality.
 
-For compact blocks this says that the approximation numbers of `T₁ ⊕ T₂` list the positive
-approximation numbers of `T₁` and `T₂` together in decreasing order with multiplicity, followed by
-zeros only when there are finitely many positive ones. In general the merge is the generalized
-order statistic `TauCeti.decreasingMerge`, which need not enumerate every approximation number of
-the blocks: infinitely many approximation numbers of one block that all exceed some value hide
-every approximation number of the other block below that value. For instance, an infinite plateau
-of a noncompact block hides everything below it, and an infinite-rank compact block hides the
-zeros of a finite-rank one.
+For compact blocks this says that the approximation numbers of $`T_1 \oplus T_2` list the positive
+approximation numbers of $`T_1` and $`T_2` together in decreasing order with multiplicity, followed
+by zeros only when there are finitely many positive ones. In general the merge is the generalized
+order statistic {name}`TauCeti.decreasingMerge`, which need not enumerate every approximation number
+of the blocks: infinitely many approximation numbers of one block that all exceed some value hide
+every approximation number of the other block below that value. For instance, an infinite plateau of
+a noncompact block hides everything below it, and an infinite-rank compact block hides the zeros of
+a finite-rank one.
 
 The two inequalities hold separately at greater generality.
 
-* **Upper bound.** For `aᵢ(T₁) < s` and `aⱼ(T₂) < s` with `i + j ≤ n`, the block sum of near-best
-  approximants of ranks `i` and `j` has rank at most `n` and lies within `s` of `T₁ ⊕ T₂`, because
-  the operator norm of an `ℓ^p` block sum is the larger of the two block norms. This needs neither
-  an inner product nor completeness.
-* **Lower bound.** Splitting `n + 1 = i + j` so that the first `i` approximation numbers of `T₁`
-  and the first `j` of `T₂` exceed `t`, coercive subspaces of ranks `i` and `j` for the blocks
-  combine into a subspace of rank `n + 1` on which `T₁ ⊕ T₂` is `t`-coercive. This needs the
-  converse min–max localization `TauCeti.HasMinMaxLowerBound` for each block, which holds for
-  maps from complete inner product spaces into inner product spaces.
+* *Upper bound.* For $`a_i(T_1) < s` and $`a_j(T_2) < s` with $`i + j \le n`, the block sum of
+  near-best approximants of ranks $`i` and $`j` has rank at most $`n` and lies within $`s` of
+  $`T_1 \oplus T_2`, because the operator norm of an $`\mathcal{l}^p` block sum is the larger of the
+  two block norms. This needs neither an inner product nor completeness.
+* *Lower bound.* Splitting $`n + 1 = i + j` so that the first $`i` approximation numbers of $`T_1`
+  and the first $`j` of $`T_2` exceed $`t`, coercive subspaces of ranks $`i` and $`j` for the blocks
+  combine into a subspace of rank $`n + 1` on which $`T_1 \oplus T_2` is $`t`-coercive. This needs
+  the converse min–max localization {name}`TauCeti.HasMinMaxLowerBound` for each block, which holds
+  for maps from complete inner product spaces into inner product spaces.
 
 ## Main results
 
-* `ContinuousLinearMap.singularValue_withLpProdMap_le`: `aₙ(T₁ ⊕ T₂) ≤ (a(T₁) ⊔↓ a(T₂))ₙ`.
-* `ContinuousLinearMap.decreasingMerge_le_singularValue_withLpProdMap`: the reverse inequality,
-  for blocks with the converse min–max localization property.
-* `ContinuousLinearMap.singularValue_withLpProdMap`: `aₙ(T₁ ⊕ T₂) = (a(T₁) ⊔↓ a(T₂))ₙ` for blocks
-  from complete inner product spaces into inner product spaces.
+* {forward}`ContinuousLinearMap.singularValue_withLpProdMap_le`:
+  $`a_n(T_1 \oplus T_2) \le (a(T_1) \mathbin{\sqcup\downarrow} a(T_2))_n`.
+* {forward}`ContinuousLinearMap.decreasingMerge_le_singularValue_withLpProdMap`: the reverse
+  inequality, for blocks with the converse min–max localization property.
+* {forward}`ContinuousLinearMap.singularValue_withLpProdMap`:
+  $`a_n(T_1 \oplus T_2) = (a(T_1) \mathbin{\sqcup\downarrow} a(T_2))_n` for blocks from complete
+  inner product spaces into inner product spaces.
 
 ## References
 
-* A. Pietsch, *Eigenvalues and s-Numbers*, Cambridge Studies in Advanced Mathematics 13,
+* A. Pietsch, _Eigenvalues and s-Numbers_, Cambridge Studies in Advanced Mathematics 13,
   Cambridge University Press (1987), Chapter 2.
-* I. C. Gohberg, M. G. Krein, *Introduction to the Theory of Linear Nonselfadjoint Operators*,
+* I. C. Gohberg, M. G. Krein, _Introduction to the Theory of Linear Nonselfadjoint Operators_,
   Translations of Mathematical Monographs 18, AMS (1969), Chapter II.
 -/
 
@@ -73,8 +80,8 @@ variable {p : ℝ≥0∞} [Fact (1 ≤ p)] {𝕜 E₁ E₂ F₁ F₂ : Type*} [N
   [SeminormedAddCommGroup E₁] [NormedSpace 𝕜 E₁] [SeminormedAddCommGroup E₂] [NormedSpace 𝕜 E₂]
   [SeminormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] [SeminormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
 
-/-- **Upper bound for block sums.** The approximation numbers of an `ℓ^p` block sum are at most the
-generalized decreasing merge of those of the blocks. -/
+/-- *Upper bound for block sums.* The approximation numbers of an $`\mathcal{l}^p` block sum are at
+most the generalized decreasing merge of those of the blocks. -/
 theorem singularValue_withLpProdMap_le (T₁ : E₁ →L[𝕜] F₁) (T₂ : E₂ →L[𝕜] F₂) (n : ℕ) :
     (T₁.withLpProdMap p T₂).singularValue n ≤
       decreasingMerge T₁.singularValue T₂.singularValue n := by
@@ -102,9 +109,9 @@ variable {p : ℝ≥0∞} [Fact (1 ≤ p)] {𝕜 E₁ E₂ F₁ F₂ : Type*} [N
   [NormedAddCommGroup E₁] [NormedSpace 𝕜 E₁] [NormedAddCommGroup E₂] [NormedSpace 𝕜 E₂]
   [SeminormedAddCommGroup F₁] [NormedSpace 𝕜 F₁] [SeminormedAddCommGroup F₂] [NormedSpace 𝕜 F₂]
 
-/-- **Lower bound for block sums.** If both blocks have the converse min–max localization
-property, the approximation numbers of their `ℓ^p` block sum are at least the generalized decreasing
-merge of those of the blocks. -/
+/-- *Lower bound for block sums.* If both blocks have the converse min–max localization property,
+the approximation numbers of their $`\mathcal{l}^p` block sum are at least the generalized
+decreasing merge of those of the blocks. -/
 theorem decreasingMerge_le_singularValue_withLpProdMap (h₁ : HasMinMaxLowerBound 𝕜 E₁ F₁)
     (h₂ : HasMinMaxLowerBound 𝕜 E₂ F₂) (T₁ : E₁ →L[𝕜] F₁) (T₂ : E₂ →L[𝕜] F₂) (n : ℕ) :
     decreasingMerge T₁.singularValue T₂.singularValue n ≤
@@ -142,11 +149,11 @@ variable {p : ℝ≥0∞} [Fact (1 ≤ p)] {𝕜 E₁ E₂ F₁ F₂ : Type*} [R
   [SeminormedAddCommGroup F₁] [InnerProductSpace 𝕜 F₁]
   [SeminormedAddCommGroup F₂] [InnerProductSpace 𝕜 F₂]
 
-/-- **Approximation numbers of an orthogonal block sum.** For bounded maps from complete inner
-product spaces into inner product spaces, the approximation numbers of the orthogonal block sum
-`T₁ ⊕ T₂` are the generalized decreasing merge of those of the blocks:
-`aₙ(T₁ ⊕ T₂) = (a(T₁) ⊔↓ a(T₂))ₙ`. The same holds for the block sum on the `ℓ^p` products, for
-every `1 ≤ p ≤ ∞`. -/
+/-- *Approximation numbers of an orthogonal block sum.* For bounded maps from complete inner product
+spaces into inner product spaces, the approximation numbers of the orthogonal block sum
+$`T_1 \oplus T_2` are the generalized decreasing merge of those of the blocks:
+$`a_n(T_1 \oplus T_2) = (a(T_1) \mathbin{\sqcup\downarrow} a(T_2))_n`. The same holds for the block
+sum on the $`\mathcal{l}^p` products, for every $`1 \le p \le \infty`. -/
 theorem singularValue_withLpProdMap (T₁ : E₁ →L[𝕜] F₁) (T₂ : E₂ →L[𝕜] F₂) (n : ℕ) :
     (T₁.withLpProdMap p T₂).singularValue n =
       decreasingMerge T₁.singularValue T₂.singularValue n :=

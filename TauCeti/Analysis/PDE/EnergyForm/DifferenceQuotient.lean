@@ -9,6 +9,8 @@ public import TauCeti.Analysis.PDE.EnergyForm.Sobolev
 public import TauCeti.Analysis.Sobolev.W1p.DifferenceQuotient
 import TauCeti.MeasureTheory.Function.Lp.Norm
 
+set_option doc.verso true
+
 /-!
 # Difference quotients in either argument of the Sobolev energy form
 
@@ -24,9 +26,9 @@ but require neither ellipticity nor a weak equation.
 
 ## References
 
-* L. C. Evans, *Partial Differential Equations*, §6.3.1, Theorem 1, for the
+* L. C. Evans, _Partial Differential Equations_, §6.3.1, Theorem 1, for the
   difference-quotient argument with variable coefficients.
-* D. Gilbarg, N. S. Trudinger, *Elliptic Partial Differential Equations of Second Order*,
+* D. Gilbarg, N. S. Trudinger, _Elliptic Partial Differential Equations of Second Order_,
   Theorem 8.8 and Lemma 7.23, for the difference-quotient coefficient estimates.
 -/
 
@@ -72,14 +74,15 @@ theorem energyFormH1_differenceQuotient_right
     ← energyFormH1L_apply (b := b) (c := c) hcoeff]
   simp only [map_smul, map_sub, energyFormH1L_apply, smul_eq_mul]
 
-/-- **Translation moves across the energy form.** For opposite vectors `h` and `k`, translating
-the first argument of the energy form of `a` by `h` is the same as translating the second
-argument and the coefficient field by `k`:
+/-- *Translation moves across the energy form.* For opposite vectors {lean}`h` and {lean}`k`,
+translating the first argument of the energy form of {lean}`a` by {lean}`h` is the same as
+translating the second argument and the coefficient field by {lean}`k`:
 
-`∫ ⟨a(x) ∇u(x + h), ∇v(x)⟩ dx = ∫ ⟨a(x + k) ∇u(x), ∇v(x + k)⟩ dx`.
+$`\int \langle a(x) \nabla u(x + h), \nabla v(x) \rangle \, dx = \int \langle a(x + k) \nabla u(x), \nabla v(x + k) \rangle \, dx`.
 
-This is the integrated form of the substitution `x ↦ x + k`, and needs no hypothesis on `a`. For
-a constant coefficient matrix the translated coefficient field is the original one. -/
+This is the integrated form of the substitution $`x \mapsto x + k`, and needs no hypothesis on
+{lean}`a`. For a constant coefficient matrix the translated coefficient field is the original one.
+-/
 theorem energyFormH1_translate (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
     {h k : EuclideanSpace ℝ ι} (hk : h + k = 0)
     (hOmega : (Omega : Set _) = (· + h) ⁻¹' Omega)
@@ -118,10 +121,10 @@ theorem energyFormH1_translate (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
         filter_upwards [htr k hkOmega v] with x hx
         rw [hx]
 
-/-- **Translating a Lipschitz coefficient field moves the energy form by little.** If
-`x ↦ a(x)` has essentially bounded energy densities and is `K`-Lipschitz in the operator norm
-of its bilinear forms, then
-translating it by `s` changes the energy form by at most `K ‖s‖ ‖∇y‖_{L²} ‖∇z‖_{L²}`. -/
+/-- *Translating a Lipschitz coefficient field moves the energy form by little.* If
+$`x \mapsto a(x)` has essentially bounded energy densities and is {lean}`K`-Lipschitz in the
+operator norm of its bilinear forms, then translating it by {lean}`s` changes the energy form by at
+most $`K \|s\| \|\nabla y\|_{L^2} \|\nabla z\|_{L^2}`. -/
 theorem norm_energyFormH1_comp_add_sub_le
     (hcoeff : MemLp (fun x => energyIntegrand (a x) 0 0) ⊤
       (mu.restrict Omega))
@@ -169,15 +172,17 @@ theorem norm_energyFormH1_comp_add_sub_le
     _ ≤ K * ‖s‖ * (‖W1p.gradient z‖ * ‖W1p.gradient y‖) := by gcongr
     _ = K * ‖s‖ * ‖W1p.gradient y‖ * ‖W1p.gradient z‖ := by ring
 
-/-- **Discrete integration by parts for the energy form.** Testing the difference quotient of
-`u` against `v` with the translated coefficients `aₜ = a(· + t w)` is, up to sign, testing `u`
-against the difference quotient of `v` with the opposite step, plus a commutator term:
+/-- *Discrete integration by parts for the energy form.* Testing the difference quotient of
+{lean}`u` against {lean}`v` with the translated coefficients $`a_t = a(\cdot + t w)` is, up to sign,
+testing {lean}`u` against the difference quotient of {lean}`v` with the opposite step, plus a
+commutator term:
 
-`aₜ(Dᵗ u, v) = -a(u, D⁻ᵗ v) - t⁻¹ (aₜ(u, v) - a(u, v))`.
+$`a_t(D^t u, v) = -a(u, D^{-t} v) - t^{-1} (a_t(u, v) - a(u, v))`.
 
-This is the integrated form of the discrete product rule `Dᵗ(a ∇u) = aₜ Dᵗ∇u + (Dᵗ a) ∇u`. For
-constant coefficients the commutator vanishes and the identity reads `a(Dᵗ u, v) = -a(u, D⁻ᵗ v)`.
-The hypothesis on the coefficients makes the energy form bilinear and continuous on `H¹(ℝⁿ)`. -/
+This is the integrated form of the discrete product rule
+$`D^t(a \nabla u) = a_t D^t\nabla u + (D^t a) \nabla u`. For constant coefficients the commutator
+vanishes and the identity reads $`a(D^t u, v) = -a(u, D^{-t} v)`. The hypothesis on the coefficients
+makes the energy form bilinear and continuous on $`H^1(\mathbb{R}^n)`. -/
 theorem energyFormH1_differenceQuotient_eq_neg_sub
     (hcoeff : MemLp (fun x => energyIntegrand (a x) 0 0) ⊤
       (mu.restrict ((⊤ : Opens (EuclideanSpace ℝ ι)) : Set (EuclideanSpace ℝ ι))))
@@ -197,14 +202,16 @@ theorem energyFormH1_differenceQuotient_eq_neg_sub
     energyFormH1_differenceQuotient_right (b := 0) (c := 0) hcoeff, htranslate, inv_neg]
   ring
 
-/-- **The commutator of the energy form with a translation.** If the bilinear forms of the
-coefficient field are `K`-Lipschitz in operator norm, then translating the coefficients by `t w`
-changes the energy form by at most `K |t| ‖w‖ ‖∇u‖_{L²} ‖∇v‖_{L²}`:
+/-- *The commutator of the energy form with a translation.* If the bilinear forms of the coefficient
+field are {lean}`K`-Lipschitz in operator norm, then translating the coefficients by {lean}`t • w`
+changes the energy form by at most $`K |t| \|w\| \|\nabla u\|_{L^2} \|\nabla v\|_{L^2}`:
 
-`|t⁻¹ (aₜ(u, v) - a(u, v))| ≤ K ‖w‖ ‖∇v‖_{L²} ‖∇u‖_{L²}`, where `aₜ = a(· + t w)`.
+$`|t^{-1} (a_t(u, v) - a(u, v))| \le K \|w\| \|\nabla v\|_{L^2} \|\nabla u\|_{L^2}`, where
+$`a_t = a(\cdot + t w)`.
 
-This bounds the commutator term of `TauCeti.PDE.energyFormH1_differenceQuotient_eq_neg_sub`
-uniformly in `t`. The hypothesis on the coefficients makes both energy densities integrable. -/
+This bounds the commutator term of {name}`TauCeti.PDE.energyFormH1_differenceQuotient_eq_neg_sub`
+uniformly in {lean}`t`. The hypothesis on the coefficients makes both energy densities integrable.
+-/
 theorem norm_inv_mul_energyFormH1_comp_add_sub_le
     (hcoeff : MemLp (fun x => energyIntegrand (a x) 0 0) ⊤
       (mu.restrict ((⊤ : Opens (EuclideanSpace ℝ ι)) : Set (EuclideanSpace ℝ ι))))

@@ -12,21 +12,30 @@ import Mathlib.Algebra.Module.Torsion.Field
 import Mathlib.Tactic.NormNum
 import Mathlib.Tactic.Ring
 import TauCeti.LinearAlgebra.Matrix.Trace.TransposeMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric part of a coefficient matrix
 
-This file defines the symmetric part `S = (A + Aᵀ) / 2` of a real coefficient matrix `A`, used
+This file defines the symmetric part $`S = (A + A^T) / 2` of a real coefficient matrix $`A`, used
 to reduce divergence-form operators to symmetric coefficients.
 
 ## Main declarations
 
-* `TauCeti.PDE.coefficientSymmetricPart`: the symmetric part `S = (A + Aᵀ) / 2` of `A`, linear
-  (`_zero`, `_add`, `_smul`, `_neg`, `_sum`), transpose-invariant (`_transpose`) and commuting
-  with congruences `A ↦ O A Oᵀ` (`_mul_mul_transpose`). `S` and `tr (Sᵀ S)` vanish iff `Aᵀ = -A`
-  (`_eq_zero_iff`, `TauCeti.PDE.trace_transpose_coefficientSymmetricPart_mul_self_eq_zero_iff`).
-* `TauCeti.PDE.dotProduct_coefficientSymmetricPart_mulVec`: `S` has the same quadratic form
-  `ξ ⬝ᵥ (A *ᵥ ξ)` as `A`.
+* {forward}`TauCeti.PDE.coefficientSymmetricPart`: the symmetric part $`S = (A + A^T) / 2` of $`A`,
+  linear ({forward}`TauCeti.PDE.coefficientSymmetricPart_zero`,
+  {forward}`TauCeti.PDE.coefficientSymmetricPart_add`,
+  {forward}`TauCeti.PDE.coefficientSymmetricPart_smul`,
+  {forward}`TauCeti.PDE.coefficientSymmetricPart_neg`,
+  {forward}`TauCeti.PDE.coefficientSymmetricPart_sum`), transpose-invariant
+  ({forward}`TauCeti.PDE.coefficientSymmetricPart_transpose`) and commuting with congruences
+  $`A \mapsto O A O^T` ({forward}`TauCeti.PDE.coefficientSymmetricPart_mul_mul_transpose`). $`S` and
+  $`tr(S^T(S))` vanish iff $`A^T = -A` ({forward}`TauCeti.PDE.coefficientSymmetricPart_eq_zero_iff`,
+  {forward}`TauCeti.PDE.trace_transpose_coefficientSymmetricPart_mul_self_eq_zero_iff`).
+* {forward}`TauCeti.PDE.dotProduct_coefficientSymmetricPart_mulVec`: $`S` has the same quadratic
+  form $`\xi \cdot (A \xi)` as $`A`.
 -/
 
 public section
@@ -41,10 +50,10 @@ section SymmetricPart
 
 variable {n : Type*}
 
-/-- The symmetric part `(A + Aᵀ) / 2` of a coefficient matrix.
+/-- The symmetric part $`(A + A^T) / 2` of a coefficient matrix.
 
-For energy estimates the diagonal quadratic form of `A` agrees with that of
-`coefficientSymmetricPart A`, while the resulting matrix is symmetric. This is the
+For energy estimates the diagonal quadratic form of {lean}`A` agrees with that of
+{lean}`coefficientSymmetricPart A`, while the resulting matrix is symmetric. This is the
 finite-dimensional bookkeeping needed before the integrated energy form is specialized to
 self-adjoint elliptic operators. -/
 noncomputable def coefficientSymmetricPart (A : Matrix n n ℝ) : Matrix n n ℝ :=
@@ -71,7 +80,7 @@ lemma coefficientSymmetricPart_eq_self_of_isSymm {A : Matrix n n ℝ} (hA : A.Is
   rw [coefficientSymmetricPart_apply, hA.apply i j]
   ring
 
-/-- The symmetric part has the same quadratic form `ξ ⬝ᵥ (A *ᵥ ξ)` as the original coefficient
+/-- The symmetric part has the same quadratic form {lean}`ξ ⬝ᵥ (A *ᵥ ξ)` as the original coefficient
 matrix. -/
 @[simp]
 lemma dotProduct_coefficientSymmetricPart_mulVec [Fintype n] (A : Matrix n n ℝ) (ξ : n → ℝ) :
@@ -123,12 +132,12 @@ lemma coefficientSymmetricPart_eq_zero_iff {A : Matrix n n ℝ} :
   rw [coefficientSymmetricPart_def, smul_eq_zero, or_iff_right (by norm_num),
     add_eq_zero_iff_eq_neg']
 
-/-- The squared symmetric part `e(A) : e(A)` vanishes exactly on skew-symmetric matrices. -/
+/-- The squared symmetric part $`e(A) : e(A)` vanishes exactly on skew-symmetric matrices. -/
 lemma trace_transpose_coefficientSymmetricPart_mul_self_eq_zero_iff [Fintype n] {A : Matrix n n ℝ} :
     ((coefficientSymmetricPart A)ᵀ * coefficientSymmetricPart A).trace = 0 ↔ Aᵀ = -A := by
   rw [trace_transpose_mul_self_eq_zero_iff, coefficientSymmetricPart_eq_zero_iff]
 
-/-- Taking the symmetric part commutes with every congruence `A ↦ O A Oᵀ`. -/
+/-- Taking the symmetric part commutes with every congruence $`A \mapsto O A O^T`. -/
 lemma coefficientSymmetricPart_mul_mul_transpose {m : Type*} [Fintype n] (O : Matrix m n ℝ)
     (A : Matrix n n ℝ) :
     coefficientSymmetricPart (O * A * Oᵀ) = O * coefficientSymmetricPart A * Oᵀ := by

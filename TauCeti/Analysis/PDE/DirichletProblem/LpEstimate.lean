@@ -9,60 +9,70 @@ public import TauCeti.Analysis.PDE.DirichletProblem
 import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 import TauCeti.Analysis.Sobolev.W1p.Truncation
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `Lᵖ` bound for divergence-form equations with a positive zero-order term
+# The $`L^p` bound for divergence-form equations with a positive zero-order term
 
-Let `a` be measurable and uniformly elliptic on an open set `Ω ⊆ ℝⁿ`, with lower constant `λ` and
-not necessarily symmetric, and let `c` be measurable and bounded with `c ≥ κ > 0` almost
-everywhere. This file proves that every weak solution `u ∈ H¹₀(Ω)` of
+Let $`a` be measurable and uniformly elliptic on an open set $`\Omega \subseteq \mathbb{R}^n`, with
+lower constant $`\lambda` and not necessarily symmetric, and let $`c` be measurable and bounded with
+$`c \ge \kappa > 0` almost everywhere. This file proves that every weak solution
+$`u \in H^1_0(\Omega)` of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + c u = f + div F` in `Ω`, `u = 0` on `∂Ω`,
+$`-\partial_i(a^{ij} \partial_j u) + c u = f + \operatorname{div} F` in $`\Omega`, $`u = 0` on
+$`\partial\Omega`,
 
-with `f ∈ L²(Ω)` and `F ∈ L²(Ω; ℝⁿ)`, satisfies for every `2 ≤ p < ∞`
+with $`f \in L^2(\Omega)` and $`F \in L^2(\Omega; \mathbb{R}^n)`, satisfies for every
+$`2 \le p < \infty`
 
-`‖u‖_{Lᵖ(Ω)} ≤ κ⁻¹ ‖f‖_{Lᵖ(Ω)} + √((p - 1) / (4λκ)) ‖F‖_{Lᵖ(Ω)}`
+$`\|u\|_{L^p(\Omega)} \le \kappa^{-1} \|f\|_{L^p(\Omega)} + \sqrt{(p - 1) / (4\lambda\kappa)} \|F\|_{L^p(\Omega)}`
 
-(`TauCeti.PDE.UniformlyEllipticOn.eLpNorm_value_le_of_forall_energyFormH1_eq`). No integrability
-of `u` beyond `L²` is assumed and nothing about `Ω` or the regularity of `a`. For the constant
-shift `c = κ` the estimate reads `√κ ‖u‖_p ≤ κ^{-1/2} ‖f‖_p + √((p - 1) / (4λ)) ‖F‖_p`. This is
-the zero-order part of Krylov's whole-space `W^{1,p}` estimate for `-div(a∇u) + κu = f + div F`
-with coefficients of vanishing mean oscillation: the gradient estimate carries a lower-order term
-`r₀⁻¹ ‖u‖_p`, which this bound controls by the data with the factor `r₀⁻¹ κ^{-1/2}`. With `F = 0`
-it is the contraction bound `‖u‖_p ≤ κ⁻¹ ‖f‖_p`
-(`TauCeti.PDE.UniformlyEllipticOn.eLpNorm_value_le_of_isWeakSolutionDirichlet`).
+({forward}`TauCeti.PDE.UniformlyEllipticOn.eLpNorm_value_le_of_forall_energyFormH1_eq`). No
+integrability of $`u` beyond $`L^2` is assumed and nothing about $`\Omega` or the regularity of
+$`a`. For the constant shift $`c = \kappa` the estimate reads
+$`\sqrt{\kappa} \|u\|_p \le \kappa^{-1/2} \|f\|_p + \sqrt{(p - 1) / (4\lambda)} \|F\|_p`. This is
+the zero-order part of Krylov's whole-space $`W^{1,p}` estimate for
+$`-\operatorname{div}(a\nabla u) + \kappa u = f + \operatorname{div} F` with coefficients of
+vanishing mean oscillation: the gradient estimate carries a lower-order term $`r_0^{-1} \|u\|_p`,
+which this bound controls by the data with the factor $`r_0^{-1} \kappa^{-1/2}`. With $`F = 0` it is
+the contraction bound $`\|u\|_p \le \kappa^{-1} \|f\|_p`
+({forward}`TauCeti.PDE.UniformlyEllipticOn.eLpNorm_value_le_of_isWeakSolutionDirichlet`).
 
 ## The argument
 
-Formally one tests the equation against `|u|^{p-2} u`. Since
-`∇(|u|^{p-2} u) = (p - 1) |u|^{p-2} ∇u`, the principal part contributes
-`(p - 1) ∫ |u|^{p-2} ⟨a ∇u, ∇u⟩ ≥ 0`, the zero-order part at least `κ ‖u‖_p^p`, and the divergence
-datum `(p - 1) ∫ |u|^{p-2} ⟨F, ∇u⟩`, which the principal part absorbs up to
-`(p - 1) / (4λ) ∫ |u|^{p-2} ‖F‖²`. Hölder's inequality with the exponents `(p, p / (p - 1))` and
-`(p / 2, p / (p - 2))` gives
+Formally one tests the equation against $`|u|^{p-2} u`. Since
+$`\nabla(|u|^{p-2} u) = (p - 1) |u|^{p-2} \nabla u`, the principal part contributes
+$`(p - 1) \int |u|^{p-2} \langle a \nabla u, \nabla u\rangle \ge 0`, the zero-order part at least
+$`\kappa \|u\|_p^p`, and the divergence datum $`(p - 1) \int |u|^{p-2} \langle F, \nabla u\rangle`,
+which the principal part absorbs up to $`(p - 1) / (4\lambda) \int |u|^{p-2} \|F\|^2`. Hölder's
+inequality with the exponents $`(p, p / (p - 1))` and $`(p / 2, p / (p - 2))` gives
 
-`κ X^p ≤ ‖f‖_p X^{p-1} + (p - 1) / (4λ) ‖F‖_p² X^{p-2}`, `X = ‖u‖_p`,
+$`\kappa X^p \le \|f\|_p X^{p-1} + (p - 1) / (4\lambda) \|F\|_p^2 X^{p-2}`, $`X = \|u\|_p`,
 
-and the quadratic inequality `κ X² ≤ ‖f‖_p X + (p - 1) / (4λ) ‖F‖_p²` gives the bound.
+and the quadratic inequality $`\kappa X^2 \le \|f\|_p X + (p - 1) / (4\lambda) \|F\|_p^2` gives the
+bound.
 
-The power `|u|^{p-2} u` need not lie in `H¹₀(Ω)`, so it is replaced by the truncated power
-`φ_k(t) = ∫₀ᵗ (p - 1) min(|s|, k)^{p-2} ds`, which equals `|t|^{p-2} t` for `|t| ≤ k` and continues
-linearly beyond. It is `C¹` with bounded derivative and odd, so `φ_k(u) ∈ H¹₀(Ω)` with gradient
-`φ_k'(u) ∇u`. The computation above goes through with `Z = ∫ u φ_k(u)` in place of `‖u‖_p^p`, since
-`min(|t|, k)^p ≤ t φ_k(t)`, `|φ_k(t)|^{p/(p-1)} ≤ t φ_k(t)` and
-`φ_k'(t)^{p/(p-2)} ≤ (p - 1)^{p/(p-2)} t φ_k(t)`. This bounds `‖min(|u|, k)‖_p` uniformly in `k`,
-and the bound passes to `u` as `k → ∞`.
+The power $`|u|^{p-2} u` need not lie in $`H^1_0(\Omega)`, so it is replaced by the truncated power
+$`\varphi_k(t) = \int_0^t (p - 1) \min(|s|, k)^{p-2} \, ds`, which equals $`|t|^{p-2} t` for
+$`|t| \le k` and continues linearly beyond. It is $`C^1` with bounded derivative and odd, so
+$`\varphi_k(u) \in H^1_0(\Omega)` with gradient $`\varphi_k'(u) \nabla u`. The computation above
+goes through with $`Z = \int u \varphi_k(u)` in place of $`\|u\|_p^p`, since
+$`\min(|t|, k)^p \le t \varphi_k(t)`, $`|\varphi_k(t)|^{p/(p-1)} \le t \varphi_k(t)` and
+$`\varphi_k'(t)^{p/(p-2)} \le (p - 1)^{p/(p-2)} t \varphi_k(t)`. This bounds $`\|\min(|u|, k)\|_p`
+uniformly in $`k`, and the bound passes to $`u` as $`k \to \infty`.
 
 ## Main declarations
 
-* `TauCeti.PDE.UniformlyEllipticOn.eLpNorm_value_le_of_forall_energyFormH1_eq`: the `Lᵖ` bound for
-  `-∂ᵢ(aⁱʲ ∂ⱼu) + c u = f + div F`.
-* `TauCeti.PDE.UniformlyEllipticOn.eLpNorm_value_le_of_isWeakSolutionDirichlet`: its case `F = 0`,
-  `‖u‖_p ≤ κ⁻¹ ‖f‖_p`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.eLpNorm_value_le_of_forall_energyFormH1_eq`: the $`L^p`
+  bound for $`-\partial_i(a^{ij} \partial_j u) + c u = f + \operatorname{div} F`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.eLpNorm_value_le_of_isWeakSolutionDirichlet`: its case
+  $`F = 0`, $`\|u\|_p \le \kappa^{-1} \|f\|_p`.
 
 ## References
 
-* N. V. Krylov, *Parabolic and elliptic equations with VMO coefficients*, Comm. Partial
+* N. V. Krylov, _Parabolic and elliptic equations with VMO coefficients_, Comm. Partial
   Differential Equations 32 (2007), Theorem 2.8 (the whole-space estimate this bound feeds).
 -/
 
@@ -79,11 +89,11 @@ namespace PDE
 
 /-! ### The truncated power profile -/
 
-/-- The derivative `(p - 1) min(|s|, k)^{p-2}` of the truncated power profile. -/
+/-- The derivative $`(p - 1) \min(|s|, k)^{p-2}` of the truncated power profile. -/
 private def lpProfileDeriv (p k s : ℝ) : ℝ := (p - 1) * min |s| k ^ (p - 2)
 
-/-- The truncated power profile `φ(t) = ∫₀ᵗ (p - 1) min(|s|, k)^{p-2} ds`: it equals
-`|t|^{p-2} t` for `|t| ≤ k` and continues linearly beyond. -/
+/-- The truncated power profile $`\varphi(t) = \int_0^t (p - 1) \min(|s|, k)^{p-2} \, ds`: it equals
+$`|t|^{p-2} t` for $`|t| \le k` and continues linearly beyond. -/
 private def lpProfile (p k t : ℝ) : ℝ := ∫ s in (0 : ℝ)..t, lpProfileDeriv p k s
 
 variable {p k : ℝ}
@@ -139,7 +149,7 @@ private theorem integral_mul_rpow_sub_two (hp : 2 ≤ p) (t : ℝ) :
   field_simp
   ring
 
-/-- Below the truncation level the profile is the power `t^{p-1}`. -/
+/-- Below the truncation level the profile is the power $`t^{p-1}`. -/
 private theorem lpProfile_eq_rpow (hp : 2 ≤ p) {t : ℝ} (ht : 0 ≤ t) (htk : t ≤ k) :
     lpProfile p k t = t ^ (p - 1) := by
   have h : ∫ s in (0 : ℝ)..t, lpProfileDeriv p k s = ∫ s in (0 : ℝ)..t, (p - 1) * s ^ (p - 2) := by
@@ -148,7 +158,7 @@ private theorem lpProfile_eq_rpow (hp : 2 ≤ p) {t : ℝ} (ht : 0 ≤ t) (htk :
     simp only [lpProfileDeriv, abs_of_nonneg hs.1, min_eq_left (hs.2.trans htk)]
   rw [lpProfile, h, integral_mul_rpow_sub_two hp]
 
-/-- The profile lies below the power `t^{p-1}`. -/
+/-- The profile lies below the power $`t^{p-1}`. -/
 private theorem lpProfile_le_rpow (hp : 2 ≤ p) (hk : 0 ≤ k) {t : ℝ} (ht : 0 ≤ t) :
     lpProfile p k t ≤ t ^ (p - 1) := by
   rw [← integral_mul_rpow_sub_two hp, lpProfile]
@@ -175,7 +185,8 @@ private theorem mul_lpProfile_abs (t : ℝ) : t * lpProfile p k t = |t| * lpProf
   · rw [abs_of_nonpos ht, lpProfile_neg]
     ring
 
-/-- `min(|t|, k)^p ≤ t φ(t)`: the tested quantity controls the truncated `p`-th power. -/
+/-- $`\min(|t|, k)^p \le t \varphi(t)`: the tested quantity controls the truncated {lean}`p`-th
+power. -/
 private theorem min_rpow_le_mul_lpProfile (hp : 2 ≤ p) (hk : 0 ≤ k) (t : ℝ) :
     min |t| k ^ p ≤ t * lpProfile p k t := by
   rw [mul_lpProfile_abs]
@@ -196,7 +207,8 @@ private theorem mul_lpProfile_nonneg (hp : 2 ≤ p) (hk : 0 ≤ k) (t : ℝ) :
     0 ≤ t * lpProfile p k t :=
   (min_rpow_le_mul_lpProfile hp hk t).trans' (Real.rpow_nonneg (le_min (abs_nonneg t) hk) _)
 
-/-- `|φ(t)|^{p/(p-1)} ≤ t φ(t)`, the bound used for the Hölder pairing with the datum. -/
+/-- $`|\varphi(t)|^{p/(p-1)} \le t \varphi(t)`, the bound used for the Hölder pairing with the
+datum. -/
 private theorem abs_lpProfile_rpow_le (hp : 2 ≤ p) (hk : 0 ≤ k) (t : ℝ) :
     |lpProfile p k t| ^ (p / (p - 1)) ≤ t * lpProfile p k t := by
   rw [mul_lpProfile_abs, ← lpProfile_abs hp hk]
@@ -214,8 +226,8 @@ private theorem abs_lpProfile_rpow_le (hp : 2 ≤ p) (hk : 0 ≤ k) (t : ℝ) :
         Real.rpow_le_rpow hφ0 (lpProfile_le_rpow hp hk hs) (inv_nonneg.2 (by linarith))
     _ = s := Real.rpow_rpow_inv hs hp1
 
-/-- `φ'(t)^{p/(p-2)} ≤ (p - 1)^{p/(p-2)} t φ(t)` for `p > 2`, the bound used for the Hölder
-pairing with the divergence datum. -/
+/-- $`\varphi'(t)^{p/(p-2)} \le (p - 1)^{p/(p-2)} t \varphi(t)` for $`p > 2`, the bound used for the
+Hölder pairing with the divergence datum. -/
 private theorem lpProfileDeriv_rpow_le (hp : 2 < p) (hk : 0 ≤ k) (t : ℝ) :
     lpProfileDeriv p k t ^ (p / (p - 2)) ≤ (p - 1) ^ (p / (p - 2)) * (t * lpProfile p k t) := by
   have hm : 0 ≤ min |t| k := le_min (abs_nonneg t) hk
@@ -224,9 +236,9 @@ private theorem lpProfileDeriv_rpow_le (hp : 2 < p) (hk : 0 ≤ k) (t : ℝ) :
   exact mul_le_mul_of_nonneg_left (min_rpow_le_mul_lpProfile hp.le hk t)
     (Real.rpow_nonneg (by linarith) _)
 
-/-- The scalar step of the estimate: `κ Z ≤ A Z^{(p-1)/p} + B Z^{(p-2)/p}` forces
-`Z^{1/p} ≤ A / κ + √(B / κ)`. With `X = Z^{1/p}` it reads `κ X² ≤ A X + B` after division by
-`X^{p-2}`. -/
+/-- The scalar step of the estimate: $`\kappa Z \le A Z^{(p-1)/p} + B Z^{(p-2)/p}` forces
+$`Z^{1/p} \le A / \kappa + \sqrt{B / \kappa}`. With $`X = Z^{1/p}` it reads
+$`\kappa X^2 \le A X + B` after division by $`X^{p-2}`. -/
 private theorem rpow_inv_le_of_mul_le (hp : 2 ≤ p) {κ A B Z : ℝ} (hκ : 0 < κ) (hA : 0 ≤ A)
     (hB : 0 ≤ B) (hZ : 0 ≤ Z) (h : κ * Z ≤ A * Z ^ ((p - 1) / p) + B * Z ^ ((p - 2) / p)) :
     Z ^ p⁻¹ ≤ A / κ + √(B / κ) := by
@@ -272,8 +284,9 @@ section Holder
 
 variable {α : Type*} [MeasurableSpace α] {μ : Measure α} {U : α → ℝ}
 
-/-- Hölder's inequality with the exponents `p` and `p / (p - 1)`, followed by
-`|φ(t)|^{p/(p-1)} ≤ t φ(t)`: `∫ |g| |φ(U)| ≤ ‖g‖_p (∫ U φ(U))^{(p-1)/p}`. -/
+/-- Hölder's inequality with the exponents {lean}`p` and $`p / (p - 1)`, followed by
+$`|\varphi(t)|^{p/(p-1)} \le t \varphi(t)`:
+$`\int |g| |\varphi(U)| \le \|g\|_p \left(\int U \varphi(U)\right)^{(p-1)/p}`. -/
 private theorem integral_abs_mul_abs_lpProfile_le (hp : 2 ≤ p) (hk : 0 ≤ k)
     (hU : AEStronglyMeasurable U μ) (hUφ : Integrable (fun x => U x * lpProfile p k (U x)) μ)
     {g : α → ℝ} (hg : MemLp g (ENNReal.ofReal p) μ) :
@@ -304,7 +317,7 @@ private theorem integral_abs_mul_abs_lpProfile_le (hp : 2 ≤ p) (hk : 0 ≤ k)
         (integral_mono hint hUφ fun x => abs_lpProfile_rpow_le hp hk _) (by positivity))
         (Real.rpow_nonneg (integral_nonneg fun x => Real.rpow_nonneg (abs_nonneg _) _) _)
 
-/-- `φ'(U)^{p/(p-2)}` is integrable when `U φ(U)` is, for `p > 2`. -/
+/-- $`\varphi'(U)^{p/(p-2)}` is integrable when $`U \varphi(U)` is, for $`p > 2`. -/
 private theorem integrable_lpProfileDeriv_rpow (hp : 2 < p) (hk : 0 ≤ k)
     (hU : AEStronglyMeasurable U μ) (hUφ : Integrable (fun x => U x * lpProfile p k (U x)) μ) :
     Integrable (fun x => lpProfileDeriv p k (U x) ^ (p / (p - 2))) μ := by
@@ -314,7 +327,8 @@ private theorem integrable_lpProfileDeriv_rpow (hp : 2 < p) (hk : 0 ≤ k)
   rw [Real.norm_of_nonneg (Real.rpow_nonneg (lpProfileDeriv_nonneg hp.le hk _) _)]
   exact lpProfileDeriv_rpow_le hp hk _
 
-/-- `(∫ φ'(U)^{p/(p-2)})^{(p-2)/p} ≤ (p - 1) (∫ U φ(U))^{(p-2)/p}` for `p > 2`. -/
+/-- For $`p > 2`,
+$`\left(\int \varphi'(U)^{p/(p-2)}\right)^{(p-2)/p} \le (p - 1) \left(\int U \varphi(U)\right)^{(p-2)/p}`. -/
 private theorem integral_lpProfileDeriv_rpow_rpow_le (hp : 2 < p) (hk : 0 ≤ k)
     (hU : AEStronglyMeasurable U μ) (hUφ : Integrable (fun x => U x * lpProfile p k (U x)) μ) :
     (∫ x, lpProfileDeriv p k (U x) ^ (p / (p - 2)) ∂μ) ^ (1 / (p / (p - 2))) ≤
@@ -333,7 +347,7 @@ private theorem integral_lpProfileDeriv_rpow_rpow_le (hp : 2 < p) (hk : 0 ≤ k)
         rw [Real.mul_rpow (Real.rpow_nonneg hp1.le _) hZ, ← Real.rpow_mul hp1.le, one_div_div,
           show p / (p - 2) * ((p - 2) / p) = 1 by field_simp, Real.rpow_one]
 
-/-- `(∫ (‖G‖²)^{p/2})^{2/p} = ‖G‖_p²`, the `L^{p/2}` norm of `‖G‖²`. -/
+/-- $`\left(\int (\|G\|^2)^{p/2}\right)^{2/p} = \|G\|_p^2`, the $`L^{p/2}` norm of $`\|G\|^2`. -/
 private theorem integral_norm_sq_rpow_rpow_eq {F : Type*} [NormedAddCommGroup F] (G : α → F) :
     (∫ x, (‖G x‖ ^ 2) ^ (p / 2) ∂μ) ^ (1 / (p / 2)) = ((∫ x, ‖G x‖ ^ p ∂μ) ^ p⁻¹) ^ 2 := by
   have hint : ∫ x, (‖G x‖ ^ 2) ^ (p / 2) ∂μ = ∫ x, ‖G x‖ ^ p ∂μ :=
@@ -344,9 +358,10 @@ private theorem integral_norm_sq_rpow_rpow_eq {F : Type*} [NormedAddCommGroup F]
   rw [hint, ← Real.rpow_natCast, ← Real.rpow_mul (integral_nonneg fun x => Real.rpow_nonneg
     (norm_nonneg _) _), Nat.cast_ofNat, one_div_div, inv_mul_eq_div]
 
-/-- Hölder's inequality with the exponents `p / 2` and `p / (p - 2)`, followed by
-`φ'(t)^{p/(p-2)} ≤ (p - 1)^{p/(p-2)} t φ(t)`:
-`∫ φ'(U) ‖G‖² ≤ (p - 1) ‖G‖_p² (∫ U φ(U))^{(p-2)/p}`. For `p = 2` it is the identity `φ' = 1`. -/
+/-- Hölder's inequality with the exponents $`p / 2` and $`p / (p - 2)`, followed by
+$`\varphi'(t)^{p/(p-2)} \le (p - 1)^{p/(p-2)} t \varphi(t)`:
+$`\int \varphi'(U) \|G\|^2 \le (p - 1) \|G\|_p^2 \left(\int U \varphi(U)\right)^{(p-2)/p}`. For
+$`p = 2` it is the identity $`\varphi' = 1`. -/
 private theorem integral_lpProfileDeriv_mul_sq_le (hp : 2 ≤ p) (hk : 0 ≤ k)
     (hU : AEStronglyMeasurable U μ) (hUφ : Integrable (fun x => U x * lpProfile p k (U x)) μ)
     {F : Type*} [NormedAddCommGroup F] {G : α → F} (hG : MemLp G (ENNReal.ofReal p) μ) :
@@ -384,7 +399,7 @@ private theorem integral_lpProfileDeriv_mul_sq_le (hp : 2 ≤ p) (hk : 0 ≤ k)
         (sq_nonneg _)
     _ = _ := by ring
 
-/-- `φ'(U) ‖G‖²` is integrable for `G ∈ L²`, since `φ'` is bounded. -/
+/-- $`\varphi'(U) \|G\|^2` is integrable for $`G \in L^2`, since $`\varphi'` is bounded. -/
 private theorem integrable_lpProfileDeriv_mul_sq (hp : 2 ≤ p) (hk : 0 ≤ k)
     (hU : AEStronglyMeasurable U μ) {F : Type*} [NormedAddCommGroup F] {G : α → F}
     (hG : MemLp G 2 μ) :
@@ -395,7 +410,8 @@ private theorem integrable_lpProfileDeriv_mul_sq (hp : 2 ≤ p) (hk : 0 ≤ k)
   rw [Real.norm_of_nonneg (lpProfileDeriv_nonneg hp hk _)]
   exact lpProfileDeriv_le hp hk _
 
-/-- A bound on `(∫ U φ(U))^{1/p}` bounds `‖min(|U|, k)‖_p`, since `min(|t|, k)^p ≤ t φ(t)`. -/
+/-- A bound on $`\left(\int U \varphi(U)\right)^{1/p}` bounds $`\|\min(|U|, k)\|_p`, since
+$`\min(|t|, k)^p \le t \varphi(t)`. -/
 private theorem eLpNorm_min_abs_le (hp : 2 ≤ p) (hk : 0 ≤ k) (hU : AEStronglyMeasurable U μ)
     (hUφ : Integrable (fun x => U x * lpProfile p k (U x)) μ) {R : ℝ}
     (hR : (∫ x, U x * lpProfile p k (U x) ∂μ) ^ p⁻¹ ≤ R) :
@@ -428,7 +444,8 @@ section Sobolev
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   [MeasurableSpace E] [BorelSpace E] {mu : Measure E} [mu.IsAddHaarMeasure] {Omega : Opens E}
 
-/-- The truncated power `φ(u)` of `u ∈ H¹(Ω)`, with value `φ ∘ u` and gradient `φ'(u) ∇u`. -/
+/-- The truncated power $`\varphi(u)` of $`u \in H^1(\Omega)`, with value $`\varphi \circ u` and
+gradient $`\varphi'(u) \nabla u`. -/
 private def lpProfileComp (hp : 2 ≤ p) (hk : 0 ≤ k) (u : W1p mu Omega 2) : W1p mu Omega 2 :=
   W1p.contDiffComp ENNReal.ofNat_ne_top (contDiff_lpProfile hp) (nnnorm_deriv_lpProfile_le hp hk)
     lpProfile_zero u
@@ -446,7 +463,7 @@ private theorem gradient_lpProfileComp_ae (hp : 2 ≤ p) (hk : 0 ≤ k) (u : W1p
   rw [deriv_lpProfile hp] at h
   exact h
 
-/-- `u φ(u)` is integrable for `u ∈ H¹(Ω)`: both factors lie in `L²(Ω)`. -/
+/-- $`u \varphi(u)` is integrable for $`u \in H^1(\Omega)`: both factors lie in $`L^2(\Omega)`. -/
 private theorem integrable_mul_lpProfile (hp : 2 ≤ p) (hk : 0 ≤ k) (u : W1p mu Omega 2) :
     Integrable (fun x => W1p.value u x * lpProfile p k (W1p.value u x)) (mu.restrict Omega) := by
   refine ((Lp.memLp (W1p.value u)).integrable_mul
@@ -465,10 +482,11 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpac
   {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {c : EuclideanSpace ℝ ι → ℝ} {lam Lam gamma kappa : ℝ}
 
 omit [DecidableEq ι] in
-/-- The pointwise form of the tested equation. At a point where `u = t`, `∇u = g`, `f = s` and
-`F = G`, with `φ = φ(t)` and `d = φ'(t) ≥ 0`, the energy density of `(u, φ(u))` minus the forcing
-density dominates `κ t φ - |s| |φ| - d ‖G‖² / (4λ)`: the principal part gives `d λ ‖g‖²`, which
-absorbs `d ⟪G, g⟫` up to `d ‖G‖² / (4λ)`. -/
+/-- The pointwise form of the tested equation. At a point where $`u = t`, $`\nabla u = g`, $`f = s`
+and $`F = G`, with $`\varphi = \varphi(t)` and $`d = \varphi'(t) \ge 0`, the energy density of
+$`(u, \varphi(u))` minus the forcing density dominates
+$`\kappa t \varphi - |s| |\varphi| - d \|G\|^2 / (4\lambda)`: the principal part gives
+$`d \lambda \|g\|^2`, which absorbs $`d \langle G, g\rangle` up to $`d \|G\|^2 / (4\lambda)`. -/
 private theorem mul_mul_lpProfile_le (hp : 2 ≤ p) (hk : 0 ≤ k) {A : Matrix ι ι ℝ} (hlam : 0 < lam)
     (hA : ∀ ξ, lam * ‖ξ‖ ^ 2 ≤ matrixBilinearForm A ξ ξ) {γ : ℝ} (hγ : kappa ≤ γ) (t s : ℝ)
     (g G : EuclideanSpace ℝ ι) :
@@ -496,10 +514,12 @@ private theorem mul_mul_lpProfile_le (hp : 2 ≤ p) (hk : 0 ≤ k) {A : Matrix �
     rw [mul_assoc]; exact mul_le_mul_of_nonneg_right hγ htφ
   linarith [mul_le_mul_of_nonneg_left hQ hd, mul_le_mul_of_nonneg_left hGg hd]
 
-/-- **The tested equation.** For a weak solution `u ∈ H¹₀(Ω)` of `-∂ᵢ(aⁱʲ ∂ⱼu) + c u = f + div F`
-with `c ≥ κ`, testing against `φ(u) ∈ H¹₀(Ω)` gives
+/-- *The tested equation.* For a weak solution $`u \in H^1_0(\Omega)` of
+$`-\partial_i(a^{ij} \partial_j u) + c u = f + \operatorname{div} F` with $`c \ge \kappa`, testing
+against $`\varphi(u) \in H^1_0(\Omega)` gives
 
-`κ ∫_Ω u φ(u) ≤ ∫_Ω |f| |φ(u)| + (4λ)⁻¹ ∫_Ω φ'(u) ‖F‖²`. -/
+$`\kappa \int_\Omega u \varphi(u) \le \int_\Omega |f| |\varphi(u)| + (4\lambda)^{-1} \int_\Omega \varphi'(u) \|F\|^2`.
+-/
 private theorem mul_integral_mul_lpProfile_le
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -564,9 +584,10 @@ private theorem mul_integral_mul_lpProfile_le
     integral_sub hRf hRF, integral_const_mul] at hmono
   linarith
 
-/-- **The estimate at a fixed truncation level.** For data in `Lᵖ`, the truncation
-`min(|u|, k)` of a weak solution satisfies
-`‖min(|u|, k)‖_p ≤ κ⁻¹ ‖f‖_p + √((p - 1) / (4λκ)) ‖F‖_p`, a bound independent of `k`. -/
+/-- *The estimate at a fixed truncation level.* For data in $`L^p`, the truncation $`\min(|u|, k)`
+of a weak solution satisfies
+$`\|\min(|u|, k)\|_p \le \kappa^{-1} \|f\|_p + \sqrt{(p - 1) / (4\lambda\kappa)} \|F\|_p`, a bound
+independent of {lean}`k`. -/
 private theorem eLpNorm_min_abs_value_le
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -616,21 +637,23 @@ private theorem eLpNorm_min_abs_value_le
   rw [hsqrt, div_eq_inv_mul] at hroot
   exact eLpNorm_min_abs_le hp hk hmeasU hP1 hroot
 
-/-- **The `Lᵖ` bound for the Dirichlet problem with a zero-order term bounded below.** Let `a` be
-measurable and uniformly elliptic on an open set `Ω ⊆ ℝⁿ` with lower constant `λ`, not
-necessarily symmetric, let `c` be measurable and bounded with `c ≥ κ > 0` a.e. on `Ω`, and let
-`u ∈ H¹₀(Ω)` be a weak solution of
+/-- *The $`L^p` bound for the Dirichlet problem with a zero-order term bounded below.* Let {lean}`a`
+be measurable and uniformly elliptic on an open set $`\Omega \subseteq \mathbb{R}^n` with lower
+constant $`\lambda`, not necessarily symmetric, let {lean}`c` be measurable and bounded with
+$`c \ge \kappa > 0` a.e. on $`\Omega`, and let $`u \in H^1_0(\Omega)` be a weak solution of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + c u = f + div F` in `Ω`, `u = 0` on `∂Ω`,
+$`-\partial_i(a^{ij} \partial_j u) + c u = f + \operatorname{div} F` in $`\Omega`, $`u = 0` on
+$`\partial\Omega`,
 
-with `f ∈ L²(Ω)` and `F ∈ L²(Ω; ℝⁿ)`. Then for every `2 ≤ p < ∞`
+with $`f \in L^2(\Omega)` and $`F \in L^2(\Omega; \mathbb{R}^n)`. Then for every $`2 \le p < \infty`
 
-`‖u‖_{Lᵖ(Ω)} ≤ κ⁻¹ ‖f‖_{Lᵖ(Ω)} + √((p - 1) / (4λκ)) ‖F‖_{Lᵖ(Ω)}`.
+$`\|u\|_{L^p(\Omega)} \le \kappa^{-1} \|f\|_{L^p(\Omega)} + \sqrt{(p - 1) / (4\lambda\kappa)} \|F\|_{L^p(\Omega)}`.
 
-No a priori integrability of `u` beyond `L²` is assumed, no regularity or boundedness of `Ω` and
-no regularity of `a`; the right side is infinite unless `f, F ∈ Lᵖ`. For a constant shift
-`c = κ` this is `√κ ‖u‖_p ≤ κ^{-1/2} ‖f‖_p + √((p - 1) / (4λ)) ‖F‖_p`, the zero-order part of
-Krylov's whole-space estimate for divergence-form equations. -/
+No a priori integrability of {lean}`u` beyond $`L^2` is assumed, no regularity or boundedness of
+$`\Omega` and no regularity of {lean}`a`; the right side is infinite unless $`f, F \in L^p`. For a
+constant shift $`c = \kappa` this is
+$`\sqrt{\kappa} \|u\|_p \le \kappa^{-1/2} \|f\|_p + \sqrt{(p - 1) / (4\lambda)} \|F\|_p`, the
+zero-order part of Krylov's whole-space estimate for divergence-form equations. -/
 theorem UniformlyEllipticOn.eLpNorm_value_le_of_forall_energyFormH1_eq
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))
@@ -683,10 +706,11 @@ theorem UniformlyEllipticOn.eLpNorm_value_le_of_forall_energyFormH1_eq
         (integral_nonneg fun x => Real.rpow_nonneg (norm_nonneg _) _) _))]
   simp only [Real.norm_eq_abs]
 
-/-- **The `Lᵖ` bound for the Dirichlet problem without divergence datum.** Under the hypotheses
-of `TauCeti.PDE.UniformlyEllipticOn.eLpNorm_value_le_of_forall_energyFormH1_eq`, a weak solution
-`u ∈ H¹₀(Ω)` of `-∂ᵢ(aⁱʲ ∂ⱼu) + c u = f` with `c ≥ κ > 0` satisfies
-`‖u‖_{Lᵖ(Ω)} ≤ κ⁻¹ ‖f‖_{Lᵖ(Ω)}` for every `2 ≤ p < ∞`. -/
+/-- *The $`L^p` bound for the Dirichlet problem without divergence datum.* Under the hypotheses of
+{name}`TauCeti.PDE.UniformlyEllipticOn.eLpNorm_value_le_of_forall_energyFormH1_eq`, a weak solution
+$`u \in H^1_0(\Omega)` of $`-\partial_i(a^{ij} \partial_j u) + c u = f` with $`c \ge \kappa > 0`
+satisfies $`\|u\|_{L^p(\Omega)} \le \kappa^{-1} \|f\|_{L^p(\Omega)}` for every $`2 \le p < \infty`.
+-/
 theorem UniformlyEllipticOn.eLpNorm_value_le_of_isWeakSolutionDirichlet
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega))

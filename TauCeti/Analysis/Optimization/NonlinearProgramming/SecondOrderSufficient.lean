@@ -8,43 +8,48 @@ module
 public import Mathlib.Analysis.Calculus.ContDiff.Defs
 public import TauCeti.Analysis.Optimization.NonlinearProgramming.Lagrangian
 import TauCeti.Analysis.Calculus.LocalExtr.QuadraticGrowth
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic growth on the feasible set of a nonlinear program
 
-For a nonlinear program with objective `f`, inequality constraints `g i ≤ 0` and equality
-constraints `h j = 0` in a proper real normed space, this file states the second-order sufficient
-condition on the critical cone `criticalCone f g h x`. Let `L` be `C²` at `x`, stationary at `x`,
-and with increments at most those of `f` on the feasible set, `L y - L x ≤ f y - f x`. If the
-Hessian of `L` at `x` is positive on the nonzero critical directions, then `f` grows at least
-quadratically on the feasible set near `x`; in particular, if `x` is feasible, it is a strict
-local minimizer of `f` on the feasible set. No constraint qualification is needed.
+For a nonlinear program with objective $`f`, inequality constraints $`g i \le 0` and equality
+constraints $`h j = 0` in a proper real normed space, this file states the second-order sufficient
+condition on the critical cone $`\operatorname{criticalCone}(f, g, h, x)`. Let $`L` be $`C^2` at
+$`x`, stationary at $`x`, and with increments at most those of $`f` on the feasible set,
+$`L y - L x \le f y - f x`. If the Hessian of $`L` at $`x` is positive on the nonzero critical
+directions, then $`f` grows at least quadratically on the feasible set near $`x`; in particular, if
+$`x` is feasible, it is a strict local minimizer of $`f` on the feasible set. No constraint
+qualification is needed.
 
 The statement follows from the condition on the tangent cone of the feasible set
-(`TauCeti.exists_quadratic_growth_of_fderiv_fderiv_pos`), since tangent directions lie in the
-linearized cone (`TauCeti.NonlinearProgramming.posTangentConeAt_feasibleSet_subset_linearizedCone`).
+({name}`TauCeti.exists_quadratic_growth_of_fderiv_fderiv_pos`), since tangent directions lie in the
+linearized cone
+({name}`TauCeti.NonlinearProgramming.posTangentConeAt_feasibleSet_subset_linearizedCone`).
 
-The intended `L` is the Lagrangian `TauCeti.NonlinearProgramming.lagrangian f g h μ ν` of a
-Karush–Kuhn–Tucker multiplier `(μ, ν)`, which is at most `f` on the feasible set, agrees with `f`
-at `x` by complementary slackness, and is stationary at `x`; its Hessian is
-`TauCeti.NonlinearProgramming.lagrangianHessian f g h x μ ν`. This gives the second-order
-sufficient condition in its usual form: if the objective and the constraints with a nonzero
-multiplier are `C²` at `x` and the Hessian of the Lagrangian is positive on the nonzero critical
-directions, then `f` grows at least quadratically on the feasible set near `x`.
+The intended $`L` is the Lagrangian $`\operatorname{lagrangian}(f, g, h, \mu, \nu)` of a
+Karush–Kuhn–Tucker multiplier $`(\mu, \nu)`, which is at most $`f` on the feasible set, agrees with
+$`f` at $`x` by complementary slackness, and is stationary at $`x`; its Hessian is
+$`\operatorname{lagrangianHessian}(f, g, h, x, \mu, \nu)`. This gives the second-order sufficient
+condition in its usual form: if the objective and the constraints with a nonzero multiplier are
+$`C^2` at $`x` and the Hessian of the Lagrangian is positive on the nonzero critical directions,
+then $`f` grows at least quadratically on the feasible set near $`x`.
 
 ## Main statements
 
-* `TauCeti.NonlinearProgramming.exists_quadratic_growth_of_fderiv_fderiv_pos_on_criticalCone`:
-  positivity of the Hessian of `L` on the nonzero critical directions gives quadratic growth of
-  `f` on the feasible set.
-* `TauCeti.NonlinearProgramming.exists_quadratic_growth_of_lagrangianHessian_pos`: the
+* {forward}`TauCeti.NonlinearProgramming.exists_quadratic_growth_of_fderiv_fderiv_pos_on_criticalCone`:
+  positivity of the Hessian of $`L` on the nonzero critical directions gives quadratic growth of
+  $`f` on the feasible set.
+* {forward}`TauCeti.NonlinearProgramming.exists_quadratic_growth_of_lagrangianHessian_pos`: the
   second-order sufficient condition for a Karush–Kuhn–Tucker multiplier.
 
 ## References
 
-* F. Pacaud, *Sensitivity analysis for parametric nonlinear programming: a tutorial*,
+* F. Pacaud, _Sensitivity analysis for parametric nonlinear programming: a tutorial_,
   arXiv:2504.15851, Definition 2.1, Definition 2.11 and Proposition 2.12.
-* A. Nemirovski, *Optimization II: Numerical Methods for Nonlinear Continuous Optimization*,
+* A. Nemirovski, _Optimization II: Numerical Methods for Nonlinear Continuous Optimization_,
   lecture notes, Technion, 1999, Theorem 8.2.7, p. 167 (under LICQ, with positivity on a larger
   subspace).
 -/
@@ -59,10 +64,11 @@ namespace TauCeti.NonlinearProgramming
 variable {E ι κ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [ProperSpace E]
   {f L : E → ℝ} {g : ι → E → ℝ} {h : κ → E → ℝ} {x : E}
 
-/-- **Second-order sufficient condition on the critical cone.** In a proper real normed space, let
-`L` be `C²` at `x`, stationary at `x`, and with increments at most those of `f` on the feasible
-set near `x`. If the Hessian of `L` at `x` is positive on every nonzero direction of the critical
-cone, then there is `σ > 0` with `f x + σ * ‖y - x‖ ^ 2 ≤ f y` for all feasible `y` near `x`. -/
+/-- *Second-order sufficient condition on the critical cone.* In a proper real normed space, let
+{lean}`L` be $`C^2` at {lean}`x`, stationary at {lean}`x`, and with increments at most those of
+{lean}`f` on the feasible set near {lean}`x`. If the Hessian of {lean}`L` at {lean}`x` is positive
+on every nonzero direction of the critical cone, then there is $`\sigma > 0` with
+$`f(x) + \sigma \|y - x\|^2 \le f(y)` for all feasible $`y` near {lean}`x`. -/
 theorem exists_quadratic_growth_of_fderiv_fderiv_pos_on_criticalCone
     (hL : ContDiffAt ℝ 2 L x) (hLx : fderiv ℝ L x = 0)
     (hLf : ∀ᶠ y in 𝓝[feasibleSet g h] x, L y - L x ≤ f y - f x)
@@ -71,13 +77,13 @@ theorem exists_quadratic_growth_of_fderiv_fderiv_pos_on_criticalCone
   exists_quadratic_growth_of_fderiv_fderiv_pos hL hLx hLf fun d hd hd0 hfd ↦
     hpos d (mem_criticalCone_of_mem_posTangentConeAt hd hfd) hd0
 
-/-- **Second-order sufficient condition.** In a proper real normed space, let `(μ, ν)` be a
-Karush–Kuhn–Tucker multiplier at `x`, and let the objective and the constraints with a nonzero
-multiplier be `C²` at `x` (for instance `f`, the active inequality constraints and the equality
-constraints). If the Hessian of the Lagrangian is positive on every nonzero direction of the
-critical cone, then there is `σ > 0` with `f x + σ * ‖y - x‖ ^ 2 ≤ f y` for all feasible `y` near
-`x`; in particular, if `x` is feasible, it is a strict local minimizer of `f` on the feasible set.
-No constraint qualification is assumed. -/
+/-- *Second-order sufficient condition.* In a proper real normed space, let $`(\mu, \nu)` be a
+Karush–Kuhn–Tucker multiplier at {lean}`x`, and let the objective and the constraints with a nonzero
+multiplier be $`C^2` at {lean}`x` (for instance {lean}`f`, the active inequality constraints and the
+equality constraints). If the Hessian of the Lagrangian is positive on every nonzero direction of
+the critical cone, then there is $`\sigma > 0` with $`f(x) + \sigma \|y - x\|^2 \le f(y)` for all
+feasible $`y` near {lean}`x`; in particular, if {lean}`x` is feasible, it is a strict local
+minimizer of {lean}`f` on the feasible set. No constraint qualification is assumed. -/
 theorem exists_quadratic_growth_of_lagrangianHessian_pos [Fintype ι] [Fintype κ]
     {μ : ι → ℝ} {ν : κ → ℝ} (hkkt : IsKKTMultiplier f g h x μ ν) (hf : ContDiffAt ℝ 2 f x)
     (hg : ∀ i, μ i ≠ 0 → ContDiffAt ℝ 2 (g i) x) (hh : ∀ j, ν j ≠ 0 → ContDiffAt ℝ 2 (h j) x)

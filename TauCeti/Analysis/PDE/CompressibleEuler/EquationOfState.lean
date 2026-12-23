@@ -14,6 +14,8 @@ public import Mathlib.Analysis.SpecialFunctions.Sqrt
 import TauCeti.Analysis.Calculus.ContDiff.Prod
 import TauCeti.Analysis.Calculus.FDeriv.Prod
 
+set_option doc.verso true
+
 /-!
 # Equations of state for compressible Euler
 
@@ -25,9 +27,9 @@ pressure there; conversely, a pressure formula on a domain gives a law by extend
 Barotropic laws extend independently of entropy, and restricting a general law
 to an admissible open density interval at fixed entropy gives a barotropic law.
 
-See Demetrios Christodoulou and Shuang Miao, *Compressible Flow and Euler's Equations*,
+See Demetrios Christodoulou and Shuang Miao, _Compressible Flow and Euler's Equations_,
 equation (1.24), and Leonardo Abbrescia and Jared Speck,
-*The emergence of the singular boundary from the crease in 3D compressible Euler flow*,
+_The emergence of the singular boundary from the crease in 3D compressible Euler flow_,
 equations (1.1)–(1.3).
 -/
 
@@ -321,13 +323,13 @@ theorem BarotropicEquationOfState.soundSpeed_toEquationOfState
 
 namespace BarotropicEquationOfState
 
-/-- The derivative of the power law `k ρ ^ γ`. -/
+/-- The derivative of the power law $`k \rho^{\gamma}`. -/
 private theorem deriv_const_mul_rpow (k γ ρ : ℝ) :
     deriv (fun r ↦ k * r ^ γ) ρ = k * γ * ρ ^ (γ - 1) := by
   rw [deriv_const_mul_field, Real.deriv_rpow_const, ← mul_assoc]
 
-/-- The polytropic law `k ρ ^ γ` on positive densities with positive coefficient and exponent.
-The pressure vanishes at nonpositive densities. -/
+/-- The polytropic law $`k \rho^{\gamma}` on positive densities with positive coefficient and
+exponent. The pressure vanishes at nonpositive densities. -/
 noncomputable def polytropic (k γ : ℝ) (hk : 0 < k) (hγ : 0 < γ) : BarotropicEquationOfState :=
   .ofPressureOn (Ioi 0) isOpen_Ioi ordConnected_Ioi Subset.rfl (fun ρ ↦ k * ρ ^ γ)
     (contDiffOn_const.mul (contDiffOn_id.rpow_const_of_ne fun _ (h : _ ∈ Ioi (0 : ℝ)) ↦ h.ne'))
@@ -356,8 +358,8 @@ end BarotropicEquationOfState
 
 namespace EquationOfState
 
-/-- The ideal-gas law `k exp s ρ ^ γ` on positive densities: at entropy `s` it is the polytropic
-law with coefficient `k exp s`. The pressure vanishes at nonpositive densities. -/
+/-- The ideal-gas law $`k \exp s \rho^{\gamma}` on positive densities: at entropy $`s` it is the
+polytropic law with coefficient $`k \exp s`. The pressure vanishes at nonpositive densities. -/
 noncomputable def idealGas (k γ : ℝ) (hk : 0 < k) (hγ : 0 < γ) : EquationOfState where
   domain := Ioi 0 ×ˢ univ
   isOpen_domain := isOpen_Ioi.prod isOpen_univ
@@ -383,8 +385,8 @@ theorem soundSpeed_idealGas_sq {k γ : ℝ} (hk : 0 < k) (hγ : 0 < γ)
   -- Holding entropy fixed gives the polytrope with coefficient `k * exp s`.
   BarotropicEquationOfState.soundSpeed_polytropic_sq (mul_pos hk (Real.exp_pos _)) hγ hz
 
-/-- Where the pressure at entropy `s` is `k ρ ^ γ` for every positive density, the density
-derivative at a positive density `ρ` is `k γ ρ ^ (γ - 1)`. -/
+/-- Where the pressure at entropy {lean}`s` is $`k \rho^{\gamma}` for every positive density, the
+density derivative at a positive density {lean}`ρ` is $`k \gamma \rho^{\gamma - 1}`. -/
 theorem densityDerivative_of_pressure_eq (e : EquationOfState) {k γ s : ℝ}
     (hP : ∀ ρ, 0 < ρ → e.pressure (ρ, s) = k * ρ ^ γ) {ρ : ℝ} (hρ : 0 < ρ) :
     e.densityDerivative (ρ, s) = k * γ * ρ ^ (γ - 1) := by
@@ -392,8 +394,8 @@ theorem densityDerivative_of_pressure_eq (e : EquationOfState) {k γ s : ℝ}
     (by filter_upwards [Ioi_mem_nhds hρ] with r hr using hP r hr),
     BarotropicEquationOfState.deriv_const_mul_rpow]
 
-/-- A pressure law `k ρ ^ γ` at entropy `s` with every positive density admissible has
-`k γ > 0`. -/
+/-- A pressure law $`k \rho^{\gamma}` at entropy {lean}`s` with every positive density admissible
+has $`k \gamma > 0`. -/
 theorem mul_pos_of_pressure_eq (e : EquationOfState) {k γ s : ℝ}
     (hdom : ∀ ρ, 0 < ρ → (ρ, s) ∈ e.domain) (hP : ∀ ρ, 0 < ρ → e.pressure (ρ, s) = k * ρ ^ γ) :
     0 < k * γ := by
@@ -438,8 +440,8 @@ entropy. -/
     (idealGas k γ hk hγ).pressure z = k * Real.exp z.2 * z.1 ^ γ :=
   BarotropicEquationOfState.polytropic_pressure _ γ (mul_pos hk (Real.exp_pos _)) hγ hz
 
-/-- On positive densities, the ideal-gas law at entropy `s` is the polytropic law with
-coefficient `k exp s`. -/
+/-- On positive densities, the ideal-gas law at entropy {lean}`s` is the polytropic law with
+coefficient $`k \exp s`. -/
 @[simp] theorem entropySlice_idealGas (k γ : ℝ) (hk : 0 < k) (hγ : 0 < γ) (s : ℝ)
     (hsub : Ioi 0 ×ˢ {s} ⊆ (idealGas k γ hk hγ).domain) :
     (idealGas k γ hk hγ).entropySlice s (Ioi 0) isOpen_Ioi ordConnected_Ioi hsub =

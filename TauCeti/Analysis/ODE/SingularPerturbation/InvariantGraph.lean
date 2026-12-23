@@ -6,25 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.ODE.InvariantGraph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariance equation of a singularly perturbed system
 
-For the singularly perturbed system `x' = f (x, y, ε)`, `ε y' = g (x, y, ε)` with `ε ≠ 0`, whose
-field is `slowFastField f g ε`, the tangency condition of `LocallyLipschitz.isInvariantGraph_iff`
-for a graph `y = k x` is the invariance equation `ε Dk(x) f (x, k x, ε) = g (x, k x, ε)`
-(Shchepakina–Sobolev–Mortell, Definition 4 and (2.4), §2.1, pp. 25–26). So, for complete spaces
-`E` and `F`, locally Lipschitz `f` and `g` and a `C¹` map `k`, the graph of `k` is invariant
-exactly when `k` solves the invariance equation.
+For the singularly perturbed system $`x' = f (x, y, \varepsilon)`,
+$`\varepsilon y' = g (x, y, \varepsilon)` with $`\varepsilon \ne 0`, whose field is
+{forward_lean (ns := TauCeti)}`slowFastField f g ε`, the tangency condition of
+{name}`LocallyLipschitz.isInvariantGraph_iff` for a graph $`y = k(x)` is the invariance equation
+$`\varepsilon \, Dk(x) f(x, k(x), \varepsilon) = g(x, k(x), \varepsilon)`
+(Shchepakina–Sobolev–Mortell, Definition 4 and (2.4), §2.1, pp. 25–26). So, for complete spaces $`E`
+and $`F`, locally Lipschitz $`f` and $`g` and a $`C^1` map $`k`, the graph of $`k` is invariant
+exactly when $`k` solves the invariance equation.
 
 ## Main definitions
 
-* `TauCeti.slowFastField f g ε`: the field `(x, y) ↦ (f (x, y, ε), ε⁻¹ • g (x, y, ε))`.
+* {forward_lean}`TauCeti.slowFastField f g ε`: the field
+  $`(x, y) \mapsto (f (x, y, \varepsilon), \varepsilon^{-1} \cdot g (x, y, \varepsilon))`.
 
 ## Main results
 
-* `LocallyLipschitz.slowFastField`: the field of locally Lipschitz data is locally Lipschitz.
-* `LocallyLipschitz.isInvariantGraph_slowFastField_iff`: the invariance equation for `ε ≠ 0`.
+* {forward}`LocallyLipschitz.slowFastField`: the field of locally Lipschitz data is locally
+  Lipschitz.
+* {forward}`LocallyLipschitz.isInvariantGraph_slowFastField_iff`: the invariance equation for
+  $`\varepsilon \ne 0`.
 
 ## References
 
@@ -42,9 +50,11 @@ section Definitions
 
 variable {E F : Type*}
 
-/-- The singularly perturbed vector field `(x, y) ↦ (f (x, y, ε), ε⁻¹ • g (x, y, ε))` of the
-system `x' = f (x, y, ε)`, `ε y' = g (x, y, ε)`. At `ε = 0` its second component is
-`0 • g (x, y, 0)`, since `0⁻¹ = 0` in `ℝ`. -/
+/-- The singularly perturbed vector field
+$`(x, y) \mapsto (f (x, y, \varepsilon), \varepsilon^{-1} \cdot g (x, y, \varepsilon))` of the
+system $`x' = f (x, y, \varepsilon)`, $`\varepsilon y' = g (x, y, \varepsilon)`. At
+$`\varepsilon = 0` its second component is $`0 \cdot g (x, y, 0)`, since $`0^{-1} = 0` in
+$`\mathbb{R}`. -/
 def slowFastField [SMul ℝ F] (f : E × F × ℝ → E) (g : E × F × ℝ → F) (ε : ℝ) (p : E × F) :
     E × F :=
   (f (p.1, p.2, ε), ε⁻¹ • g (p.1, p.2, ε))
@@ -69,7 +79,7 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
   [NormedSpace ℝ F] {k : E → F}
 
 omit [NormedSpace ℝ E] in
-/-- The field `slowFastField f g ε` is locally Lipschitz when `f` and `g` are. -/
+/-- The field {lean}`slowFastField f g ε` is locally Lipschitz when {lean}`f` and {lean}`g` are. -/
 theorem _root_.LocallyLipschitz.slowFastField {f : E × F × ℝ → E} {g : E × F × ℝ → F}
     (hf : LocallyLipschitz f) (hg : LocallyLipschitz g) (ε : ℝ) :
     LocallyLipschitz (slowFastField f g ε) := by
@@ -78,10 +88,11 @@ theorem _root_.LocallyLipschitz.slowFastField {f : E × F × ℝ → E} {g : E �
       ((LipschitzWith.prod_snd.locallyLipschitz).prodMk (LocallyLipschitz.const ε))
   exact (hf.comp hι).prodMk ((lipschitzWith_smul ε⁻¹).locallyLipschitz.comp (hg.comp hι))
 
-/-- **The invariance equation.** For complete spaces `E` and `F`, locally Lipschitz `f` and `g`, a
-`C¹` map `k` and `ε ≠ 0`, the graph `y = k x` is invariant under the singularly perturbed system
-`x' = f (x, y, ε)`, `ε y' = g (x, y, ε)` if and only if `ε Dk(x) f (x, k x, ε) = g (x, k x, ε)`
-for every `x`
+/-- *The invariance equation.* For complete spaces {lean}`E` and {lean}`F`, locally Lipschitz
+{lean}`f` and {lean}`g`, a $`C^1` map {lean}`k` and $`\varepsilon \ne 0`, the graph $`y = k(x)` is
+invariant under the singularly perturbed system $`x' = f (x, y, \varepsilon)`,
+$`\varepsilon y' = g (x, y, \varepsilon)` if and only if
+$`\varepsilon \, Dk(x) f(x, k(x), \varepsilon) = g(x, k(x), \varepsilon)` for every $`x`
 (Shchepakina–Sobolev–Mortell, Definition 4 and (2.4), §2.1). -/
 theorem _root_.LocallyLipschitz.isInvariantGraph_slowFastField_iff [CompleteSpace E]
     [CompleteSpace F] {f : E × F × ℝ → E} {g : E × F × ℝ → F} {ε : ℝ} (hf : LocallyLipschitz f)

@@ -6,32 +6,38 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.EnergyForm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linearity of pointwise PDE energy integrands
 
-The divergence-form energy integrand
-`energyIntegrand A b c` is linear in the coefficient triple `(A, b, c)`.  This file records
-that bookkeeping as bundled continuous-bilinear-map equalities and as pointwise evaluation
-lemmas.
+The divergence-form energy integrand $`\operatorname{energyIntegrand}(A, b, c)` is linear in the
+coefficient triple $`(A, b, c)`. This file records that bookkeeping as bundled
+continuous-bilinear-map equalities and as pointwise evaluation lemmas.
 
-The weak energy form is an integral of `energyIntegrand (a x) (b x) (c x)`, so this API lets
-bounded perturbations and decompositions into principal, drift, and mass pieces be rewritten
-before applying the boundedness and Gårding estimates.
+The weak energy form is an integral of $`\operatorname{energyIntegrand}(a(x), b(x), c(x))`, so this
+API lets bounded perturbations and decompositions into principal, drift, and mass pieces be
+rewritten before applying the boundedness and Gårding estimates.
 
 ## Main declarations
 
-* `TauCeti.PDE.energyIntegrand_add`, `TauCeti.PDE.energyIntegrand_smul`,
-  `TauCeti.PDE.energyIntegrand_neg`, and `TauCeti.PDE.energyIntegrand_sub`: bundled
-  coefficient-linearity of the pointwise energy integrand.
-* `TauCeti.PDE.energyIntegrand_principal_add_lowerOrder` and
-  `TauCeti.PDE.energyIntegrand_principal_drift_mass`: decomposition into the principal,
+* {forward}`TauCeti.PDE.energyIntegrand_add`, {forward}`TauCeti.PDE.energyIntegrand_smul`,
+  {forward}`TauCeti.PDE.energyIntegrand_neg`, and {forward}`TauCeti.PDE.energyIntegrand_sub`:
+  bundled coefficient-linearity of the pointwise energy integrand.
+* {forward}`TauCeti.PDE.energyIntegrand_principal_add_lowerOrder` and
+  {forward}`TauCeti.PDE.energyIntegrand_principal_drift_mass`: decomposition into the principal,
   drift, and mass pieces.
-* `TauCeti.PDE.energyIntegrand_add_apply`, `TauCeti.PDE.energyIntegrand_neg_apply`,
-  `TauCeti.PDE.energyIntegrand_sub_apply`, and `TauCeti.PDE.energyIntegrand_smul_apply`:
-  pointwise evaluation forms of coefficient linearity.
-* `TauCeti.PDE.energyIntegrand_eq_one_zero_baseMass_add_perturbation` and its `_apply`
-  form: shifted-Laplacian-plus-residual decomposition with a chosen base mass.
+* {forward}`TauCeti.PDE.energyIntegrand_add_apply`,
+  {forward}`TauCeti.PDE.energyIntegrand_neg_apply`,
+  {forward}`TauCeti.PDE.energyIntegrand_sub_apply`, and
+  {forward}`TauCeti.PDE.energyIntegrand_smul_apply`: pointwise evaluation forms of coefficient
+  linearity.
+* {forward}`TauCeti.PDE.energyIntegrand_eq_one_zero_baseMass_add_perturbation` and its
+  pointwise form
+  {forward}`TauCeti.PDE.energyIntegrand_eq_one_zero_baseMass_add_perturbation_apply`:
+  shifted-Laplacian-plus-residual decomposition with a chosen base mass.
 -/
 
 public section
@@ -69,7 +75,7 @@ lemma energyIntegrand_add :
   simp [energyIntegrand_apply, driftForm_apply, massForm_apply, inner_add_left]
   ring_nf
 
-/-- Pointwise evaluation form of `energyIntegrand_add`. -/
+/-- Pointwise evaluation form of {name}`energyIntegrand_add`. -/
 lemma energyIntegrand_add_apply :
     energyIntegrand (A + B) (b + d) (c + e) U V =
       energyIntegrand A b c U V + energyIntegrand B d e U V := by
@@ -87,7 +93,7 @@ lemma energyIntegrand_neg :
     driftForm_apply, massForm_apply, inner_neg_left]
   ring_nf
 
-/-- Pointwise evaluation form of `energyIntegrand_neg`. -/
+/-- Pointwise evaluation form of {name}`energyIntegrand_neg`. -/
 lemma energyIntegrand_neg_apply :
     energyIntegrand (-A) (-b) (-c) U V = -energyIntegrand A b c U V := by
   simp
@@ -103,7 +109,7 @@ lemma energyIntegrand_sub :
   intro V
   simp [sub_eq_add_neg]
 
-/-- Pointwise evaluation form of `energyIntegrand_sub`. -/
+/-- Pointwise evaluation form of {name}`energyIntegrand_sub`. -/
 lemma energyIntegrand_sub_apply :
     energyIntegrand (A - B) (b - d) (c - e) U V =
       energyIntegrand A b c U V - energyIntegrand B d e U V := by
@@ -120,7 +126,7 @@ lemma energyIntegrand_smul :
   simp [energyIntegrand_apply, driftForm_apply, massForm_apply, inner_smul_left, smul_eq_mul]
   ring
 
-/-- Pointwise evaluation form of `energyIntegrand_smul`. -/
+/-- Pointwise evaluation form of {name}`energyIntegrand_smul`. -/
 lemma energyIntegrand_smul_apply :
     energyIntegrand (r • A) (r • b) (r * c) U V = r * energyIntegrand A b c U V := by
   simp [smul_eq_mul]

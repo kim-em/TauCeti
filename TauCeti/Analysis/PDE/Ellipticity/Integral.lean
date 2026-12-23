@@ -14,31 +14,35 @@ import Mathlib.MeasureTheory.Measure.OpenPos
 import TauCeti.Analysis.Matrix.EuclideanLin
 import TauCeti.Analysis.Matrix.EuclideanLin.Measurable
 import TauCeti.MeasureTheory.Integral.Average
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability and averages of uniformly elliptic coefficient fields
 
-A measurable coefficient field which is uniformly elliptic with constants `λ, Λ` has operators
-bounded by `Λ`, so they are essentially bounded and locally integrable. Since the elliptic operators
-form a closed convex set, the average of these operators over a set of positive finite measure is
-again elliptic: freezing the field at this average gives a constant elliptic field, whose mean
-deviation from the field is the mean oscillation of the operators.
+A measurable coefficient field which is uniformly elliptic with constants $`\lambda`, $`\Lambda` has
+operators bounded by $`\Lambda`, so they are essentially bounded and locally integrable. Since the
+elliptic operators form a closed convex set, the average of these operators over a set of positive
+finite measure is again elliptic: freezing the field at this average gives a constant elliptic
+field, whose mean deviation from the field is the mean oscillation of the operators.
 
 ## Main declarations
 
-* `TauCeti.PDE.UniformlyEllipticOn.memLp_top_toEuclideanCLM`: the operators of a measurable field,
-  uniformly elliptic on a measurable set, are essentially bounded there.
-* `TauCeti.PDE.UniformlyEllipticOn.memLp_toEuclideanCLM_apply`: such a field applied to an `Lʳ`
-  vector field gives an `Lʳ` vector field.
-* `TauCeti.PDE.UniformlyEllipticOn.locallyIntegrable_toEuclideanCLM`: the operators of a
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.memLp_top_toEuclideanCLM`: the operators of a measurable
+  field, uniformly elliptic on a measurable set, are essentially bounded there.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.memLp_toEuclideanCLM_apply`: such a field applied to an
+  $`L^r` vector field gives an $`L^r` vector field.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.locallyIntegrable_toEuclideanCLM`: the operators of a
   measurable, uniformly elliptic field are locally integrable.
-* `TauCeti.PDE.UniformlyEllipticOn.exists_uniformlyEllipticOn_const_and_setAverage_le`: freezing
-  a uniformly elliptic field at the average of its operators over a set gives an elliptic constant
-  matrix, whose mean deviation from the field is bounded by the mean oscillation of the operators.
-* `TauCeti.PDE.UniformlyEllipticOn.of_ae_eq_of_continuousOn`: a field continuous on an open set
-  and almost everywhere equal there to a uniformly elliptic field is uniformly elliptic on it, with
-  the same constants. This is what lets a continuous representative of a coefficient field, such
-  as the precise representative of a Sobolev field, replace the field.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.exists_uniformlyEllipticOn_const_and_setAverage_le`:
+  freezing a uniformly elliptic field at the average of its operators over a set gives an elliptic
+  constant matrix, whose mean deviation from the field is bounded by the mean oscillation of the
+  operators.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.of_ae_eq_of_continuousOn`: a field continuous on an open
+  set and almost everywhere equal there to a uniformly elliptic field is uniformly elliptic on it,
+  with the same constants. This is what lets a continuous representative of a coefficient field,
+  such as the precise representative of a Sobolev field, replace the field.
 -/
 
 public section
@@ -55,8 +59,8 @@ namespace UniformlyEllipticOn
 variable {X n : Type*} [Fintype n] [DecidableEq n] [MeasurableSpace X] {μ : Measure X}
   {s : Set X} {a : X → Matrix n n ℝ} {lam Lam : ℝ}
 
-/-- The operators of a measurable coefficient field, uniformly elliptic on a measurable set `s`
-with upper constant `Λ`, are essentially bounded on `s`. -/
+/-- The operators of a measurable coefficient field, uniformly elliptic on a measurable set
+{lean}`s` with upper constant $`\Lambda`, are essentially bounded on {lean}`s`. -/
 theorem memLp_top_toEuclideanCLM (hell : UniformlyEllipticOn s a lam Lam) (hs : MeasurableSet s)
     (ha : AEStronglyMeasurable a (μ.restrict s)) :
     MemLp (fun x => toEuclideanCLM (𝕜 := ℝ) (a x)) ⊤ (μ.restrict s) :=
@@ -65,8 +69,8 @@ theorem memLp_top_toEuclideanCLM (hell : UniformlyEllipticOn s a lam Lam) (hs : 
       rw [← norm_matrixBilinearForm_eq_norm_toEuclideanCLM]
       exact hell.opNorm_matrixBilinearForm_le hx)
 
-/-- A measurable field, uniformly elliptic on a measurable set, applied to an `Lʳ` vector field
-gives an `Lʳ` vector field there. -/
+/-- A measurable field, uniformly elliptic on a measurable set, applied to an $`L^r` vector field
+gives an $`L^r` vector field there. -/
 theorem memLp_toEuclideanCLM_apply (hell : UniformlyEllipticOn s a lam Lam) (hs : MeasurableSet s)
     (ha : AEStronglyMeasurable a (μ.restrict s)) {r : ℝ≥0∞} {g : X → EuclideanSpace ℝ n}
     (hg : MemLp g r (μ.restrict s)) :
@@ -86,11 +90,12 @@ theorem locallyIntegrable_toEuclideanCLM [TopologicalSpace X] [IsLocallyFiniteMe
   rw [Measure.restrict_univ] at h
   exact h.locallyIntegrable le_top
 
-/-- **Freezing at the average.** Let `a` be measurable and uniformly elliptic with constants
-`λ, Λ` on a measurable set `s` of positive finite measure. If the mean oscillation of the operators
-of `a` on `s` is at most `δ ≥ 0`, then there is a constant matrix `A`, elliptic with the same
-constants, from which `a` deviates in mean on `s` by at most `δ`: the average of the operators
-over `s`, which is elliptic since the elliptic operators form a closed convex set. -/
+/-- *Freezing at the average.* Let {lean}`a` be measurable and uniformly elliptic with constants
+$`\lambda`, $`\Lambda` on a measurable set {lean}`s` of positive finite measure. If the mean
+oscillation of the operators of {lean}`a` on {lean}`s` is at most $`\delta \ge 0`, then there is a
+constant matrix $`A`, elliptic with the same constants, from which {lean}`a` deviates in mean on
+{lean}`s` by at most {lean}`δ`: the average of the operators over {lean}`s`, which is elliptic since
+the elliptic operators form a closed convex set. -/
 theorem exists_uniformlyEllipticOn_const_and_setAverage_le
     (hell : UniformlyEllipticOn s a lam Lam) (hs : MeasurableSet s)
     (ha : AEStronglyMeasurable a (μ.restrict s)) (h0 : μ s ≠ 0) (hfin : μ s ≠ ∞) {δ : ℝ}
@@ -116,11 +121,12 @@ theorem exists_uniformlyEllipticOn_const_and_setAverage_le
   simpa only [norm_matrixBilinearForm_sub_eq_norm_toEuclideanCLM_sub,
     StarAlgEquiv.apply_symm_apply] using hosc
 
-/-- **Uniform ellipticity passes to a continuous representative.** Let `a` be uniformly elliptic
-with constants `λ, Λ` on an open set `s`, and let `a'` be continuous on `s` and equal to `a`
-almost everywhere on `s`, for a measure positive on nonempty open sets. Then `a'` is uniformly
-elliptic on `s` with the same constants: the points of `s` where the operator of `a'` leaves the
-closed set of elliptic operators form an open set, which is null, hence empty. -/
+/-- *Uniform ellipticity passes to a continuous representative.* Let {lean}`a` be uniformly elliptic
+with constants $`\lambda`, $`\Lambda` on an open set {lean}`s`, and let {lean}`a'` be continuous on
+{lean}`s` and equal to {lean}`a` almost everywhere on {lean}`s`, for a measure positive on nonempty
+open sets. Then {lean}`a'` is uniformly elliptic on {lean}`s` with the same constants: the points of
+{lean}`s` where the operator of {lean}`a'` leaves the closed set of elliptic operators form an open
+set, which is null, hence empty. -/
 theorem of_ae_eq_of_continuousOn [TopologicalSpace X] [OpensMeasurableSpace X]
     [μ.IsOpenPosMeasure] {a' : X → Matrix n n ℝ} (hell : UniformlyEllipticOn s a lam Lam)
     (hs : IsOpen s) (ha' : ContinuousOn a' s) (h : a' =ᵐ[μ.restrict s] a) :

@@ -7,38 +7,43 @@ module
 
 public import TauCeti.Analysis.ODE.VariationOfConstants
 import TauCeti.Analysis.ODE.Gronwall.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential bounds under bounded perturbations
 
-Let `A` be a bounded operator on a Banach space whose flow decays exponentially,
-`‖exp (σ A)‖ ≤ C e^{-γ σ}` for `σ ≥ 0`. A perturbation of size at most `δ` reduces the decay
-rate by at most `C δ`, with the same constant `C`:
+Let $`A` be a bounded operator on a Banach space whose flow decays exponentially,
+$`\|\exp(\sigma A)\| \le C e^{-\gamma \sigma}` for $`\sigma \ge 0`. A perturbation of size at most
+$`\delta` reduces the decay rate by at most $`C \delta`, with the same constant $`C`:
 
-* `TauCeti.norm_propagator_add_le`: if `‖D r‖ ≤ δ` for almost every `r ∈ [s, t]`, the
-  propagator of `z' = (A + D(r)) z` satisfies `‖N(t, s)‖ ≤ C e^{(-γ + C δ) (t - s)}`;
-* `TauCeti.norm_exp_add_le`: for a constant perturbation `D`,
-  `‖exp (s (A + D))‖ ≤ C e^{(-γ + C ‖D‖) s}` for `s ≥ 0`.
+* {forward}`TauCeti.norm_propagator_add_le`: if $`\|D r\| \le \delta` for almost every
+  $`r \in [s, t]`, the propagator of $`z' = (A + D(r)) z` satisfies
+  $`\|N(t, s)\| \le C e^{(-\gamma + C \delta) (t - s)}`;
+* {forward}`TauCeti.norm_exp_add_le`: for a constant perturbation $`D`,
+  $`\|\exp (s (A + D))\| \le C e^{(-\gamma + C \|D\|) s}` for $`s \ge 0`.
 
-When `C δ < γ` the perturbed system is still exponentially stable, with an explicit rate and
-constant. The time-dependent form applies to a linear equation `z' = (A + D(r)) z` whose
-coefficient stays within `δ` of a fixed exponentially stable operator `A`, as for the
+When $`C \delta < \gamma` the perturbed system is still exponentially stable, with an explicit rate
+and constant. The time-dependent form applies to a linear equation $`z' = (A + D(r)) z` whose
+coefficient stays within $`\delta` of a fixed exponentially stable operator $`A`, as for the
 linearisation along a trajectory that stays near a stable equilibrium.
 
 The proof is by variation of constants: Duhamel's formula
-(`TauCeti.propagator_sub_propagator_eq_integral`) writes
-`N(t, s) = exp ((t - s) A) + ∫ₛᵗ exp ((t - r) A) D(r) N(r, s) dr`, so
-`φ r = e^{γ (r - s)} ‖N(r, s)‖` satisfies `φ r ≤ C + C δ ∫ₛʳ φ`, and Grönwall's inequality
-(`TauCeti.le_mul_exp_of_le_add_mul_integral`) gives `φ t ≤ C e^{C δ (t - s)}`.
+({name}`TauCeti.propagator_sub_propagator_eq_integral`) writes
+$`N(t, s) = \exp((t - s) A) + \int_s^t \exp((t - r) A) D(r) N(r, s) \, dr`, so
+$`\varphi r = e^{\gamma (r - s)} \|N(r, s)\|` satisfies
+$`\varphi r \le C + C \delta \int_s^r \varphi`, and Grönwall's inequality
+({name}`TauCeti.le_mul_exp_of_le_add_mul_integral`) gives $`\varphi t \le C e^{C \delta (t - s)}`.
 
 For a constant perturbation of the generator of a strongly continuous semigroup, the same growth
 bound is part of the bounded perturbation theorem
-(`TauCeti.Semigroups.StronglyContinuousSemigroup.exists_generator_eq_vadd`); the estimate here
-also covers time-dependent perturbations, which do not generate semigroups.
+({name (scope := "TauCeti.Analysis.Semigroups.Generation.BoundedPerturbation")}`TauCeti.Semigroups.StronglyContinuousSemigroup.exists_generator_eq_vadd`);
+the estimate here also covers time-dependent perturbations, which do not generate semigroups.
 
 ## References
 
-* K.-J. Engel, R. Nagel, *One-Parameter Semigroups for Linear Evolution Equations*,
+* K.-J. Engel, R. Nagel, _One-Parameter Semigroups for Linear Evolution Equations_,
   Theorem III.1.3, for the constant case.
 -/
 
@@ -54,13 +59,13 @@ variable {𝕜 : Type*} [RCLike 𝕜] {E : Type*}
 
 variable {A : E →L[𝕜] E} {D : ℝ → E →L[𝕜] E} {C γ δ s t : ℝ}
 
-/-- The exponential weights `e^{γ x}` and `e^{-γ x}` cancel. -/
+/-- The exponential weights $`e^{\gamma x}` and $`e^{-\gamma x}` cancel. -/
 private theorem exp_mul_mul_exp_neg_mul (γ x : ℝ) : exp (γ * x) * exp (-γ * x) = 1 := by
   rw [← exp_add]
   simp
 
-/-- The weighted norm `r ↦ e^{γ (r - s)} ‖N(r, s)‖` of the perturbed propagator is continuous
-on `[s, t]`. -/
+/-- The weighted norm $`r \mapsto e^{\gamma (r - s)} \|N(r, s)\|` of the perturbed propagator is
+continuous on $`[s, t]`. -/
 private theorem continuousOn_exp_mul_norm_propagator_add (hD : IntegrableOn D (Icc s t))
     (hst : s ≤ t) :
     ContinuousOn (fun r ↦ exp (γ * (r - s)) * ‖propagator (fun u ↦ A + D u) r s‖) (Icc s t) :=
@@ -68,9 +73,9 @@ private theorem continuousOn_exp_mul_norm_propagator_add (hD : IntegrableOn D (I
     (continuousOn_propagator_left (continuousOn_const.integrableOn_Icc.add hD)
       ⟨le_rfl, hst⟩).norm
 
-/-- The weighted norm `φ r = e^{γ (r - s)} ‖N(r, s)‖` of the perturbed propagator satisfies the
-integral inequality `φ r ≤ C + C δ ∫ₛʳ φ` on `[s, t]`, by Duhamel's formula
-`N(r, s) = exp ((r - s) A) + ∫ₛʳ exp ((r - u) A) D(u) N(u, s) du`. -/
+/-- The weighted norm $`\varphi r = e^{\gamma (r - s)} \|N(r, s)\|` of the perturbed propagator
+satisfies the integral inequality $`\varphi r \le C + C \delta \int_s^r \varphi` on $`[s, t]`, by
+Duhamel's formula $`N(r, s) = \exp((r - s) A) + \int_s^r \exp((r - u) A) D(u) N(u, s) \, du`. -/
 private theorem exp_mul_norm_propagator_add_le
     (hA : ∀ σ ∈ Icc 0 (t - s), ‖NormedSpace.exp (σ • A)‖ ≤ C * exp (-γ * σ))
     (hD : IntegrableOn D (Icc s t)) (hδ : ∀ᵐ r ∂volume.restrict (Icc s t), ‖D r‖ ≤ δ)
@@ -120,10 +125,10 @@ private theorem exp_mul_norm_propagator_add_le
     _ = C + C * δ * ∫ u in s..r, φ u := by
         linear_combination (C + C * δ * ∫ u in s..r, φ u) * exp_mul_mul_exp_neg_mul γ (r - s)
 
-/-- **Exponential bounds survive bounded time-dependent perturbations.** Let
-`‖exp (σ A)‖ ≤ C e^{-γ σ}` for `σ ∈ [0, t - s]`, and let `D` be integrable on `[s, t]` with
-`‖D r‖ ≤ δ` for almost every `r` there. Then the propagator of `z' = (A + D(r)) z` satisfies
-`‖N(t, s)‖ ≤ C e^{(-γ + C δ) (t - s)}`. -/
+/-- *Exponential bounds survive bounded time-dependent perturbations.* Let
+$`\|\exp(\sigma A)\| \le C e^{-\gamma \sigma}` for $`\sigma \in [0, t - s]`, and let {lean}`D` be
+integrable on $`[s, t]` with $`\|D r\| \le \delta` for almost every $`r` there. Then the propagator
+of $`z' = (A + D(r)) z` satisfies $`\|N(t, s)\| \le C e^{(-\gamma + C \delta) (t - s)}`. -/
 theorem norm_propagator_add_le (hst : s ≤ t)
     (hA : ∀ σ ∈ Icc 0 (t - s), ‖NormedSpace.exp (σ • A)‖ ≤ C * exp (-γ * σ))
     (hD : IntegrableOn D (Icc s t)) (hδ : ∀ᵐ r ∂volume.restrict (Icc s t), ‖D r‖ ≤ δ) :
@@ -152,9 +157,10 @@ theorem norm_propagator_add_le (hst : s ≤ t)
     _ = C * exp ((-γ + C * δ) * (t - s)) := by
         rw [mul_left_comm, ← exp_add, ← add_mul]
 
-/-- **Exponential bounds survive bounded perturbations.** If `‖exp (σ A)‖ ≤ C e^{-γ σ}` for all
-`σ ≥ 0`, then `‖exp (s (A + D))‖ ≤ C e^{(-γ + C ‖D‖) s}` for `s ≥ 0`. In particular the
-perturbed flow still decays when `C ‖D‖ < γ`. -/
+/-- *Exponential bounds survive bounded perturbations.* If
+$`\|\exp(\sigma A)\| \le C e^{-\gamma \sigma}` for all $`\sigma \ge 0`, then
+$`\|\exp (s (A + D))\| \le C e^{(-\gamma + C \|D\|) s}` for $`s \ge 0`. In particular the perturbed
+flow still decays when $`C \|D\| < \gamma`. -/
 theorem norm_exp_add_le {D : E →L[𝕜] E}
     (hA : ∀ σ : ℝ, 0 ≤ σ → ‖NormedSpace.exp (σ • A)‖ ≤ C * exp (-γ * σ))
     (hs : 0 ≤ s) :

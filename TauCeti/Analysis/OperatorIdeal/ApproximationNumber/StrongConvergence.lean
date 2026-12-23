@@ -9,32 +9,36 @@ public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.MinMax
 public import Mathlib.Order.LiminfLimsup
 import Mathlib.Topology.Instances.ENNReal.Lemmas
 import TauCeti.Analysis.Normed.Operator.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation numbers under strong convergence
 
-Let `X : E → F` be a bounded operator from a Hilbert space to an inner product space, and let
-operators `T_i : E → F` converge strongly to `X` along a filter. Then every approximation number
-of `X` is at most the lower limit of the approximation numbers of the `T_i`
-(`TauCeti.singularValue_le_liminf_singularValue_of_tendsto`). For instance the `T_i` can be the
-compressions `Q_i X P_i`, where `P_i` and eventually uniformly bounded `Q_i` converge strongly to
-the identities (`ContinuousLinearMap.tendsto_comp_apply_of_eventually_norm_le`).
+Let $`X : E \to F` be a bounded operator from a Hilbert space to an inner product space, and let
+operators $`T_i : E \to F` converge strongly to $`X` along a filter. Then every approximation number
+of $`X` is at most the lower limit of the approximation numbers of the $`T_i`
+({forward}`TauCeti.singularValue_le_liminf_singularValue_of_tendsto`). For instance the $`T_i` can
+be the compressions $`Q_i X P_i`, where $`P_i` and eventually uniformly bounded $`Q_i` converge
+strongly to the identities
+({name (scope := "TauCeti.Analysis.LocallyConvex.StrongOperatorTopology.Basic")}`ContinuousLinearMap.tendsto_comp_apply_of_eventually_norm_le`).
 
-For `r < aₙ(X)` the operator `X` is `s`-coercive, for some `s > r`, on an `(n + 1)`-dimensional
-subspace `V` (`TauCeti.HasMinMaxLowerBound.of_completeSpace`). On the finite-dimensional `V` the
-strong convergence `T_i → X` holds in operator norm
-(`ContinuousLinearMap.tendsto_opNorm_zero_of_forall_tendsto_zero`), so the `T_i` are eventually
-`(s + r)/2`-coercive on `V`, and `r < aₙ(T_i)` eventually
-(`TauCeti.eventually_lt_singularValue_of_tendsto`).
+For $`r < a_n(X)` the operator $`X` is $`s`-coercive, for some $`s > r`, on an
+$`(n + 1)`-dimensional subspace $`V` ({name}`TauCeti.HasMinMaxLowerBound.of_completeSpace`). On the
+finite-dimensional $`V` the strong convergence $`T_i \to X` holds in operator norm
+({name}`ContinuousLinearMap.tendsto_opNorm_zero_of_forall_tendsto_zero`), so the $`T_i` are
+eventually $`(s + r)/2`-coercive on $`V`, and $`r < a_n(T_i)` eventually
+({forward}`TauCeti.eventually_lt_singularValue_of_tendsto`).
 
-The case `n = 0` is the lower semicontinuity of the operator norm under strong convergence,
-`‖X‖ ≤ liminf ‖T_i‖`, which holds between any seminormed spaces
-(`ContinuousLinearMap.enorm_le_liminf_enorm_of_tendsto`).
+The case $`n = 0` is the lower semicontinuity of the operator norm under strong convergence,
+$`\|X\| \le \liminf \|T_i\|`, which holds between any seminormed spaces
+({name (scope := "TauCeti.Analysis.LocallyConvex.StrongOperatorTopology.Basic")}`ContinuousLinearMap.enorm_le_liminf_enorm_of_tendsto`).
 
 ## References
 
-* B. Simon, *Trace Ideals and Their Applications*, second edition, AMS, 2005, Chapter 2.
-* I. C. Gohberg, M. G. Krein, *Introduction to the Theory of Linear Nonselfadjoint Operators*,
+* B. Simon, _Trace Ideals and Their Applications_, second edition, AMS, 2005, Chapter 2.
+* I. C. Gohberg, M. G. Krein, _Introduction to the Theory of Linear Nonselfadjoint Operators_,
   Translations of Mathematical Monographs 18, AMS, 1969, Chapter II.
 -/
 
@@ -52,8 +56,8 @@ variable {𝕜 : Type*} [RCLike 𝕜] {E F : Type*}
   [NormedAddCommGroup F] [InnerProductSpace 𝕜 F]
   {ι : Type*} {l : Filter ι} {T : ι → E →L[𝕜] F} {X : E →L[𝕜] F}
 
-/-- **Approximation numbers under strong convergence.** If `T_i` converges strongly to `X` and
-`r < aₙ(X)`, then eventually `r < aₙ(T_i)`. -/
+/-- *Approximation numbers under strong convergence.* If $`T_i` converges strongly to {lean}`X` and
+$`r < a_n(X)`, then eventually $`r < a_n(T_i)`. -/
 theorem eventually_lt_singularValue_of_tendsto (hT : ∀ x, Tendsto (fun i ↦ T i x) l (𝓝 (X x)))
     (n : ℕ) {r : ℝ} (hr : r < X.singularValue n) :
     ∀ᶠ i in l, r < (T i).singularValue n := by
@@ -79,8 +83,8 @@ theorem eventually_lt_singularValue_of_tendsto (hT : ∀ x, Tendsto (fun i ↦ T
     nlinarith [norm_nonneg x]
   linarith
 
-/-- **Approximation numbers are lower semicontinuous under strong convergence.** If `T_i`
-converges strongly to `X`, then `aₙ(X) ≤ liminf_i aₙ(T_i)`. -/
+/-- *Approximation numbers are lower semicontinuous under strong convergence.* If $`T_i`
+converges strongly to {lean}`X`, then $`a_n(X) \le \liminf_i a_n(T_i)`. -/
 theorem singularValue_le_liminf_singularValue_of_tendsto
     (hT : ∀ x, Tendsto (fun i ↦ T i x) l (𝓝 (X x))) (n : ℕ) :
     (X.singularValue n : ℝ≥0∞) ≤ liminf (fun i ↦ ((T i).singularValue n : ℝ≥0∞)) l := by

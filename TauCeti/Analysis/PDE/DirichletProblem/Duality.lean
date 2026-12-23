@@ -7,39 +7,45 @@ module
 
 public import TauCeti.Analysis.PDE.DirichletProblem
 import TauCeti.MeasureTheory.Function.Lp.Duality.Norming
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of the Dirichlet problem by duality
 
-Let `a` be measurable and uniformly elliptic on an open set `Ω ⊆ ℝⁿ` of finite measure, not
-necessarily symmetric, and let `p ≤ 2` and `q ≥ 2` be conjugate exponents. This file shows that an
-`Lᵖ` estimate for the gradient of the solutions of the Dirichlet problem for the transposed field
-`aᵀ` is an `L^q` estimate for the gradient of the solutions for `a`:
+Let $`a` be measurable and uniformly elliptic on an open set $`\Omega \subseteq \mathbb{R}^n` of
+finite measure, not necessarily symmetric, and let $`p \le 2` and $`q \ge 2` be conjugate exponents.
+This file shows that an $`L^p` estimate for the gradient of the solutions of the Dirichlet problem
+for the transposed field $`a^T` is an $`L^q` estimate for the gradient of the solutions for $`a`:
 
-`‖∇u‖_{Lᵖ(Ω)} ≤ C ‖F‖_{Lᵖ(Ω)}` for the `H¹₀(Ω)` solutions of `-∂ⱼ(aⁱʲ ∂ᵢu) = ∂ᵢFⁱ`
+$`\|\nabla u\|_{L^p(\Omega)} \le C \|F\|_{L^p(\Omega)}` for the $`H^1_0(\Omega)` solutions of
+$`-\partial_j(a^{ij} \partial_i u) = \partial_i F^i`
 
-implies, for every `v ∈ H¹₀(Ω)` solving `-∂ᵢ(aⁱʲ ∂ⱼv) = f - ∂ᵢGⁱ`,
+implies, for every $`v \in H^1_0(\Omega)` solving
+$`-\partial_i(a^{ij} \partial_j v) = f - \partial_i G^i`,
 
-`‖∇v‖_{L^q(Ω)} ≤ C (P ‖f‖_{L^q(Ω)} + ‖G‖_{L^q(Ω)})`,
+$`\|\nabla v\|_{L^q(\Omega)} \le C (P \|f\|_{L^q(\Omega)} + \|G\|_{L^q(\Omega)})`,
 
-with `P` the constant of Poincaré's inequality in `W^{1,p}_0(Ω)`
-(`TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_eLpNorm_gradient_le_transpose`). In particular a
-failure of `L^q` regularity above `2` for `a` is a failure of the `Lᵖ` estimate below `2` for
-`aᵀ`, which is how the range of exponents in Meyers' theorem below `2` is bounded.
+with $`P` the constant of Poincaré's inequality in $`W^{1,p}_0(\Omega)`
+({forward}`TauCeti.PDE.exists_eLpNorm_gradient_le_of_forall_eLpNorm_gradient_le_transpose`). In
+particular a failure of $`L^q` regularity above $`2` for $`a` is a failure of the $`L^p` estimate
+below $`2` for $`a^T`, which is how the range of exponents in Meyers' theorem below $`2` is bounded.
 
 ## The argument
 
-The `L^q` norm of `∇v` is the supremum of `|∫ ⟪∇v, g⟫|` over bounded fields `g` with support of
-finite measure and `‖g‖_{Lᵖ} ≤ 1`
-(`MeasureTheory.AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_inner_le`).
-Let `u ∈ H¹₀(Ω)` solve the adjoint problem `-∂ⱼ(aⁱʲ ∂ᵢu) = ∂ᵢgⁱ`. Testing its equation with `v`
-and the equation of `v` with `u` gives
+The $`L^q` norm of $`\nabla v` is the supremum of $`\left|\int \langle \nabla v, g \rangle\right|`
+over bounded fields $`g` with support of finite measure and $`\|g\|_{L^p} \le 1`
+({name}`MeasureTheory.AEStronglyMeasurable.eLpNorm_le_of_forall_enorm_integral_inner_le`). Let
+$`u \in H^1_0(\Omega)` solve the adjoint problem
+$`-\partial_j(a^{ij} \partial_i u) = \partial_i g^i`. Testing its equation with $`v` and the
+equation of $`v` with $`u` gives
 
-`∫ ⟪∇v, g⟫ = -(∫ f u + ∫ ⟪G, ∇u⟫)`,
+$`\int \langle \nabla v, g \rangle = -\left(\int f u + \int \langle G, \nabla u \rangle\right)`,
 
-which Hölder's inequality bounds by `‖f‖_q ‖u‖_p + ‖G‖_q ‖∇u‖_p`. Poincaré's inequality in
-`W^{1,p}_0(Ω)`, which contains `H¹₀(Ω)` since `p ≤ 2` and `Ω` has finite measure, and the
-hypothesis bound both by `‖g‖_p`.
+which Hölder's inequality bounds by $`\|f\|_q \|u\|_p + \|G\|_q \|\nabla u\|_p`. Poincaré's
+inequality in $`W^{1,p}_0(\Omega)`, which contains $`H^1_0(\Omega)` since $`p \le 2` and $`\Omega`
+has finite measure, and the hypothesis bound both by $`\|g\|_p`.
 -/
 
 public section
@@ -56,18 +62,19 @@ namespace PDE
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpace ℝ ι)}
   [mu.IsAddHaarMeasure]
 
-/-- **Regularity by duality.** Let `Ω ⊆ ℝⁿ` be open of finite measure, let `p ≤ 2` and `q` be
-conjugate exponents, and let `a` be measurable and uniformly elliptic on `Ω`. Suppose that the
-`H¹₀(Ω)` solutions of the Dirichlet problem for the transposed field,
-`-∂ⱼ(aⁱʲ ∂ᵢu) = ∂ᵢFⁱ` with `F ∈ L²(Ω)`, satisfy the a priori estimate
-`‖∇u‖_{Lᵖ(Ω)} ≤ C ‖F‖_{Lᵖ(Ω)}`. Then every `v ∈ H¹₀(Ω)` solving
-`-∂ᵢ(aⁱʲ ∂ⱼv) = f - ∂ᵢGⁱ`, that is `a(v, w) = ∫_Ω f w + ∫_Ω ⟪G, ∇w⟫` for every `w ∈ H¹₀(Ω)`,
-satisfies
+/-- *Regularity by duality.* Let $`\Omega \subseteq \mathbb{R}^n` be open of finite measure, let
+$`p \le 2` and {lean}`q` be conjugate exponents, and let $`a` be measurable and uniformly elliptic
+on $`\Omega`. Suppose that the $`H^1_0(\Omega)` solutions of the Dirichlet problem for the
+transposed field, $`-\partial_j(a^{ij} \partial_i u) = \partial_i F^i` with $`F \in L^2(\Omega)`,
+satisfy the a priori estimate $`\|\nabla u\|_{L^p(\Omega)} \le C \|F\|_{L^p(\Omega)}`. Then every
+$`v \in H^1_0(\Omega)` solving $`-\partial_i(a^{ij} \partial_j v) = f - \partial_i G^i`, that is
+$`a(v, w) = \int_\Omega f w + \int_\Omega \langle G, \nabla w \rangle` for every
+$`w \in H^1_0(\Omega)`, satisfies
 
-`‖∇v‖_{L^q(Ω)} ≤ C (P ‖f‖_{L^q(Ω)} + ‖G‖_{L^q(Ω)})`,
+$`\|\nabla v\|_{L^q(\Omega)} \le C (P \|f\|_{L^q(\Omega)} + \|G\|_{L^q(\Omega)})`,
 
-where `P` is the constant of Poincaré's inequality in `W^{1,p}_0(Ω)`, depending only on `Ω` and
-`p`. So an estimate below `2` for `aᵀ` is regularity above `2` for `a`. -/
+where $`P` is the constant of Poincaré's inequality in $`W^{1,p}_0(\Omega)`, depending only on
+$`\Omega` and {lean}`p`. So an estimate below $`2` for $`a^T` is regularity above $`2` for $`a`. -/
 theorem exists_eLpNorm_gradient_le_of_forall_eLpNorm_gradient_le_transpose [Nonempty ι]
     {p q : ℝ≥0∞} [Fact (1 ≤ p)] [p.HolderConjugate q] (hp2 : p ≤ 2)
     {Omega : Opens (EuclideanSpace ℝ ι)} (hfin : mu Omega ≠ ∞) :

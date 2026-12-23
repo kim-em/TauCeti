@@ -7,17 +7,21 @@ module
 
 public import TauCeti.Analysis.ODE.Propagator
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translating and dilating the time variable of a propagator
 
-For a coefficient `P` integrable on `[a, b]` and a real `c`:
+For a coefficient $`P` integrable on $`[a, b]` and a real $`c`:
 
-* `TauCeti.propagator_comp_add_right`: the propagator of the translated coefficient
-  `u ↦ P (u + c)` is the translate of the propagator of `P`,
-  `N_{P(· + c)}(t, s) = N_P(t + c, s + c)` for `s, t ∈ [a - c, b - c]`;
-* `TauCeti.propagator_smul_comp_mul_left`: the propagator of the dilated coefficient
-  `u ↦ c • P (c * u)` is `N_{c P(c ·)}(t, s) = N_P(c t, c s)` for `c s, c t ∈ [a, b]`.
+* {forward}`TauCeti.propagator_comp_add_right`: the propagator of the translated coefficient
+  $`u \mapsto P (u + c)` is the translate of the propagator of $`P`,
+  $`N_{P(\cdot + c)}(t, s) = N_P(t + c, s + c)` for $`s, t \in [a - c, b - c]`;
+* {forward}`TauCeti.propagator_smul_comp_mul_left`: the propagator of the dilated coefficient
+  $`u \mapsto c \cdot P(c u)` is $`N_{c P(c \cdot)}(t, s) = N_P(c t, c s)` for
+  $`c s, c t \in [a, b]`.
 
 In each case both sides solve the same operator equation, after a change of variables in its
 integral.
@@ -33,8 +37,8 @@ variable {𝕜 : Type*} [RCLike 𝕜] {E : Type*}
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [NormedSpace ℝ E] [IsScalarTower ℝ 𝕜 E]
   [CompleteSpace E] {P : ℝ → E →L[𝕜] E} {a b s t : ℝ}
 
-/-- **Translating time.** If `P` is integrable on `[a, b]` and `s, t ∈ [a - c, b - c]`, then the
-propagator of `u ↦ P (u + c)` is `N_{P(· + c)}(t, s) = N_P(t + c, s + c)`. -/
+/-- *Translating time.* If {lean}`P` is integrable on $`[a, b]` and $`s, t \in [a - c, b - c]`, then
+the propagator of $`u \mapsto P (u + c)` is $`N_{P(\cdot + c)}(t, s) = N_P(t + c, s + c)`. -/
 theorem propagator_comp_add_right (hP : IntegrableOn P (Icc a b)) {c : ℝ}
     (hs : s ∈ Icc (a - c) (b - c)) (ht : t ∈ Icc (a - c) (b - c)) :
     propagator (fun u ↦ P (u + c)) t s = propagator P (t + c) (s + c) := by
@@ -47,8 +51,10 @@ theorem propagator_comp_add_right (hP : IntegrableOn P (Icc a b)) {c : ℝ}
   · rw [propagator_eq_one_add_integral hP (hmem hs) (hmem hr),
       ← intervalIntegral.integral_comp_add_right (fun u ↦ P u ∘L propagator P u (s + c)) c]
 
-/-- **Dilating time.** If `P` is integrable on `[a, b]` and `c s, c t ∈ [a, b]` for a real `c`,
-then the propagator of `u ↦ c • P (c * u)` is `N_{c P(c ·)}(t, s) = N_P(c t, c s)`. -/
+/-- *Dilating time.* If {lean}`P` is integrable on $`[a, b]` and $`c s, c t \in [a, b]` for a real
+{lean}`c`, then the propagator of $`u \mapsto c \cdot P(c u)` is
+$`N_{c P(c \cdot)}(t, s) = N_P(c t, c s)`.
+-/
 theorem propagator_smul_comp_mul_left (hP : IntegrableOn P (Icc a b)) (c : ℝ)
     (hs : c * s ∈ Icc a b) (ht : c * t ∈ Icc a b) :
     propagator (fun u ↦ (c : 𝕜) • P (c * u)) t s = propagator P (c * t) (c * s) := by

@@ -10,39 +10,43 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.Probability.Independence.Basic
 public import TauCeti.Analysis.Optimization.Online.Regret
 import TauCeti.Probability.Independence.CondExp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Online-to-batch conversion
 
-An online learner that sees independent samples one at a time can be turned into a batch
-learner: the weighted average of its plays has small expected risk. Let `f : V → Ξ → ℝ` be a
-loss, convex in the point, and let `F y = ∫ z, f y z ∂μ` be the risk of `y` for samples of law
-`μ`. At round `t` the learner plays the random point `x t`, then the sample `ξ t` of law `μ` is
-revealed and the learner pays `f (x t) (ξ t)`. If the sample `ξ t` is independent of the
-information `𝓕 t` on which the play `x t` depends, the expected loss of round `t` is the expected
-risk of `x t`, so the expected regret is a weighted sum of expected excess risks. Jensen's
-inequality for the convex risk `F` then bounds the expected risk of the weighted average of the
-plays by the risk of any comparator plus the expected regret divided by the total weight.
+An online learner that sees independent samples one at a time can be turned into a batch learner:
+the weighted average of its plays has small expected risk. Let $`f : V \to \Xi \to \mathbb{R}` be a
+loss, convex in the point, and let $`F(y) = \int f(y, z) \, d\mu(z)` be the risk of $`y` for samples
+of law $`\mu`. At round $`t` the learner plays the random point $`x t`, then the sample $`\xi t` of
+law $`\mu` is revealed and the learner pays $`f(x(t), \xi(t))`. If the sample $`\xi t` is
+independent of the information $`\mathcal{F} t` on which the play $`x t` depends, the expected loss
+of round $`t` is the expected risk of $`x t`, so the expected regret is a weighted sum of expected
+excess risks. Jensen's inequality for the convex risk $`F` then bounds the expected risk of the
+weighted average of the plays by the risk of any comparator plus the expected regret divided by the
+total weight.
 
-The hypothesis on the information covers i.i.d. samples with `x t` a measurable function of
-`ξ 0, …, ξ (t - 1)` and of randomness independent of the samples: take for `𝓕 t` the σ-algebra
-these generate. The weights `α t` give the plain average of the plays for `α = 1`; the losses of
-round `t` are weighted by `α t` in the regret as well.
+The hypothesis on the information covers i.i.d. samples with $`x t` a measurable function of
+$`\xi 0, \ldots, \xi (t - 1)` and of randomness independent of the samples: take for
+$`\mathcal{F} t` the σ-algebra these generate. The weights $`\alpha t` give the plain average of the
+plays for $`\alpha = 1`; the losses of round $`t` are weighted by $`\alpha t` in the regret as well.
 
 ## Main results
 
-* `TauCeti.OnlineConvexOptimization.integral_regret_eq_sum_mul_sub`: the expected weighted
-  regret is `∑_{t < T} α t (E[F (x t)] - F u)`.
-* `TauCeti.OnlineConvexOptimization.integral_risk_weightedAverage_le`: the
-  **online-to-batch conversion**, the expected risk of the weighted average
-  `(range T).centerMass α x` of the plays is at most `F u` plus the expected weighted regret
-  divided by `∑_{t < T} α t`.
+* {forward}`TauCeti.OnlineConvexOptimization.integral_regret_eq_sum_mul_sub`: the expected weighted
+  regret is $`\sum_{t < T} \alpha(t) \left(\mathbb{E}[F(x(t))] - F(u)\right)`.
+* {forward}`TauCeti.OnlineConvexOptimization.integral_risk_weightedAverage_le`: the *online-to-batch
+  conversion*, the expected risk of the weighted average
+  $`\operatorname{centerMass}(\operatorname{range}(T), \alpha, x)` of the plays is at most $`F(u)`
+  plus the expected weighted regret divided by $`\sum_{t < T} \alpha t`.
 
 ## References
 
-* F. Orabona, *A modern introduction to online learning*, arXiv:1912.13213, Theorem 3.1.
+* F. Orabona, _A modern introduction to online learning_, arXiv:1912.13213, Theorem 3.1.
 * N. Cesa-Bianchi, A. Conconi and C. Gentile, *On the generalization ability of on-line learning
-  algorithms*, IEEE Trans. Inform. Theory **50** (2004), 2050–2057.
+  algorithms*, IEEE Trans. Inform. Theory *50* (2004), 2050–2057.
 -/
 
 public section
@@ -55,11 +59,12 @@ variable {Ω Ξ V : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
   [MeasurableSpace Ξ] {μ : Measure Ξ} [MeasurableSpace V] {K : Set V} {f : V → Ξ → ℝ} {M : ℝ}
   {ξ : ℕ → Ω → Ξ} {x : ℕ → Ω → V} {𝓕 : ℕ → MeasurableSpace Ω} {α : ℕ → ℝ} {T : ℕ} {u : V}
 
-/-- **The expected regret as a sum of excess risks.** If the sample `ξ t` has law `μ` and is
-independent of the information `𝓕 t` that determines the play `x t`, the expected regret on the
-losses `α t * f · (ξ t)` is `∑_{t < T} α t (E[F (x t)] - F u)`, where `F y = ∫ z, f y z ∂μ` is the
-risk. The loss `f` is jointly measurable and bounded on `K`, where the plays and the comparator
-lie. -/
+/-- *The expected regret as a sum of excess risks.* If the sample $`\xi t` has law {lean}`μ` and is
+independent of the information $`\mathcal{F} t` that determines the play $`x t`, the expected regret
+on the losses $`\alpha(t) \cdot f \cdot (\xi(t))` is
+$`\sum_{t < T} \alpha(t) \left(\mathbb{E}[F(x(t))] - F(u)\right)`, where
+$`F(y) = \int f(y, z) \, d\mu(z)` is the risk. The loss {lean}`f` is jointly measurable and bounded
+on {lean}`K`, where the plays and the comparator lie. -/
 theorem integral_regret_eq_sum_mul_sub [IsFiniteMeasure P] (hf : Measurable (Function.uncurry f))
     (hfM : ∀ y ∈ K, ∀ z, |f y z| ≤ M) (hξ : ∀ t < T, Measurable (ξ t))
     (hlaw : ∀ t < T, P.map (ξ t) = μ) (h𝓕 : ∀ t < T, 𝓕 t ≤ mΩ)
@@ -92,15 +97,17 @@ theorem integral_regret_eq_sum_mul_sub [IsFiniteMeasure P] (hf : Measurable (Fun
     rw [← hlaw t ht, integral_map (hξ t ht).aemeasurable hf.of_uncurry_left.aestronglyMeasurable]
   rw [hplay, hcomp]
 
-/-- **Online-to-batch conversion.** Let `f` be a jointly measurable loss, bounded on `K` and
-convex on `K` in the point, with risk `F y = ∫ z, f y z ∂μ`. If at each round `t < T` the
-sample `ξ t` has law `μ` and is independent of the information `𝓕 t` that determines the play
-`x t ∈ K`, then for nonnegative weights `α` of positive total and every comparator `u ∈ K`, the
-expected risk of the weighted average `(range T).centerMass α x` of the plays, which is
-`(∑_{t < T} α t)⁻¹ • ∑_{t < T} α t • x t`, is at most `F u` plus the expected regret on the
-losses `α t * f · (ξ t)` divided by `∑_{t < T} α t`.
+/-- *Online-to-batch conversion.* Let {lean}`f` be a jointly measurable loss, bounded on {lean}`K`
+and convex on {lean}`K` in the point, with risk $`F(y) = \int f(y, z) \, d\mu(z)`. If at each round
+$`t < T` the sample $`\xi t` has law {lean}`μ` and is independent of the information
+$`\mathcal{F} t` that determines the play $`x t \in K`, then for nonnegative weights {lean}`α` of
+positive total and every comparator $`u \in K`, the expected risk of the weighted average
+{lean}`(range T).centerMass α x` of the plays, which is
+$`(\sum_{t < T} \alpha t)^{-1} \cdot \sum_{t < T} \alpha t \cdot x t`, is at most $`F(u)` plus the
+expected regret on the losses $`\alpha(t) \cdot f \cdot (\xi(t))` divided by
+$`\sum_{t < T} \alpha t`.
 
-Positive weights and `T ≥ 1` give a positive total. -/
+Positive weights and $`T \ge 1` give a positive total. -/
 theorem integral_risk_weightedAverage_le [IsProbabilityMeasure P] [NormedAddCommGroup V]
     [NormedSpace ℝ V] [BorelSpace V] [SecondCountableTopology V]
     (hf : Measurable (Function.uncurry f)) (hfM : ∀ y ∈ K, ∀ z, |f y z| ≤ M)

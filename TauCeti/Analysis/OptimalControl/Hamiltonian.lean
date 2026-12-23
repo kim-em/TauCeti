@@ -8,45 +8,53 @@ module
 public import TauCeti.Analysis.OptimalControl.Basic
 import TauCeti.Data.Real.Supremum
 import Mathlib.Topology.Order.Compact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hamiltonian of a control problem
 
-The Hamiltonian of a control problem `P` is `H(x, p) = sup_{u ∈ U} (-p(f(x, u)) - L(x, u))` for a
-state `x ∈ ℝⁿ` and a continuous linear form `p` on `ℝⁿ`. We prove the Hamiltonian estimates: the
-supremum is attained when `U` is compact and nonempty and `f(x, ·)` and `L(x, ·)` are continuous
-on `U`; `|H(x, p) - H(x, q)| ≤ M_f ‖p - q‖` when `U` is nonempty and `‖f(x, ·)‖ ≤ M_f` on `U`; and
-`|H(x, p) - H(y, p)| ≤ (K_f ‖p‖ + K_L) ‖x - y‖ ≤ max(K_f, K_L) ‖x - y‖ (1 + ‖p‖)` when `f(·, u)`
-and `L(·, u)` are `K_f`- and `K_L`-Lipschitz for every `u ∈ U`.
+The Hamiltonian of a control problem $`P` is $`H(x, p) = \sup_{u \in U} (-p(f(x, u)) - L(x, u))` for
+a state $`x \in \mathbb{R}^n` and a continuous linear form $`p` on $`\mathbb{R}^n`. We prove the
+Hamiltonian estimates: the supremum is attained when $`U` is compact and nonempty and $`f(x, \cdot)`
+and $`L(x, \cdot)` are continuous on $`U`; $`|H(x, p) - H(x, q)| \le M_f \|p - q\|` when $`U` is
+nonempty and $`\|f(x, \cdot)\| \le M_f` on $`U`; and
+$`|H(x, p) - H(y, p)| \le (K_f \|p\| + K_L) \|x - y\| \le \max(K_f, K_L) \|x - y\| (1 + \|p\|)` when
+$`f(\cdot, u)` and $`L(\cdot, u)` are $`K_f`- and $`K_L`-Lipschitz for every $`u \in U`.
 
 The two estimates hold without any boundedness of the set whose supremum is taken: the sets for
-`p` and `q`, or for `x` and `y`, are then unbounded above together, and both suprema are `0`.
+$`p` and $`q`, or for $`x` and $`y`, are then unbounded above together, and both suprema are $`0`.
 
 ## Main definitions
 
-* `TauCeti.ControlProblem.hamiltonian`: the Hamiltonian `H(x, p)`.
+* {forward}`TauCeti.ControlProblem.hamiltonian`: the Hamiltonian $`H(x, p)`.
 
 ## Main results
 
-* `TauCeti.ControlProblem.isGreatest_hamiltonian`: the supremum is attained.
-* `TauCeti.ControlProblem.abs_hamiltonian_sub_hamiltonian_le_mul_norm_sub`:
-  `|H(x, p) - H(x, q)| ≤ M_f ‖p - q‖` if `U` is nonempty and `‖f(x, ·)‖ ≤ M_f` on `U`.
-* `TauCeti.ControlProblem.abs_hamiltonian_sub_hamiltonian_le` and
-  `TauCeti.ControlProblem.abs_hamiltonian_sub_hamiltonian_le_max_mul`:
-  `|H(x, p) - H(y, p)| ≤ (K_f ‖p‖ + K_L) ‖x - y‖ ≤ max(K_f, K_L) ‖x - y‖ (1 + ‖p‖)`.
-* `TauCeti.ControlProblem.abs_apply_f_add_L_sub_le`: the pointwise form of the last estimate,
-  `|p(f(x, u)) + L(x, u) - (p(f(y, u)) + L(y, u))| ≤ (K_f ‖p‖ + K_L) ‖x - y‖`.
+* {forward}`TauCeti.ControlProblem.isGreatest_hamiltonian`: the supremum is attained.
+* {forward}`TauCeti.ControlProblem.abs_hamiltonian_sub_hamiltonian_le_mul_norm_sub`:
+  $`|H(x, p) - H(x, q)| \le M_f \|p - q\|` if $`U` is nonempty and $`\|f(x, \cdot)\| \le M_f` on
+  $`U`.
+* {forward}`TauCeti.ControlProblem.abs_hamiltonian_sub_hamiltonian_le` and
+  {forward}`TauCeti.ControlProblem.abs_hamiltonian_sub_hamiltonian_le_max_mul`:
+  $`|H(x, p) - H(y, p)| \le (K_f \|p\| + K_L) \|x - y\| \le \max(K_f, K_L) \|x - y\| (1 + \|p\|)`.
+* {forward}`TauCeti.ControlProblem.abs_apply_f_add_L_sub_le`: the pointwise form of the last
+  estimate, $`|p(f(x, u)) + L(x, u) - (p(f(y, u)) + L(y, u))| \le (K_f \|p\| + K_L) \|x - y\|`.
 
 ## Provenance
 
 Adapted to the terminal-value convention from PDEAtlas (https://github.com/lean-dojo/PDEAtlas),
-commit `69b65dd`, `PDE/Hyperbolic/HamiltonJacobi/Control/Hamiltonian.lean`,
-Apache-2.0.
+commit [69b65dd][PDEAtlas-69b65dd],
+[PDE/Hyperbolic/HamiltonJacobi/Control/Hamiltonian.lean][Hamiltonian], Apache-2.0.
 
 ## References
 
-* D. Liberzon, *Calculus of Variations and Optimal Control Theory: A Concise Introduction*,
+* D. Liberzon, _Calculus of Variations and Optimal Control Theory: A Concise Introduction_,
   Princeton University Press, 2012, §5.1.3.
+
+[PDEAtlas-69b65dd]: https://github.com/lean-dojo/PDEAtlas/tree/69b65dd04186182aa355898ce14a82f2ba3a8834
+[Hamiltonian]: https://github.com/lean-dojo/PDEAtlas/blob/69b65dd04186182aa355898ce14a82f2ba3a8834/PDE/Hyperbolic/HamiltonJacobi/Control/Hamiltonian.lean
 -/
 
 public section
@@ -58,31 +66,32 @@ namespace TauCeti.ControlProblem
 
 variable {n m : ℕ} (P : ControlProblem n m)
 
-/-- The Hamiltonian of a control problem, `H(x, p) = sup_{u ∈ U} (-p(f(x, u)) - L(x, u))`. -/
+/-- The Hamiltonian of a control problem, $`H(x, p) = \sup_{u \in U} (-p(f(x, u)) - L(x, u))`. -/
 noncomputable def hamiltonian (x : EuclideanSpace ℝ (Fin n))
     (p : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ) : ℝ :=
   sSup ((fun u ↦ -p (P.f x u) - P.L x u) '' P.U)
 
 variable {P} {x : EuclideanSpace ℝ (Fin n)} {Mf : ℝ} {Kf KL : ℝ≥0}
 
-/-- `H(x, p)` is the supremum of `-p(f(x, u)) - L(x, u)` over `u ∈ U`. -/
+/-- $`H(x, p)` is the supremum of $`-p(f(x, u)) - L(x, u)` over $`u \in U`. -/
 theorem hamiltonian_def (p : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ) :
     P.hamiltonian x p = sSup ((fun u ↦ -p (P.f x u) - P.L x u) '' P.U) := (rfl)
 
-/-- If `U` is nonempty and `-p(f(x, u)) - L(x, u) ≤ c` for every `u ∈ U`, then `H(x, p) ≤ c`. -/
+/-- If {name}`U` is nonempty and $`-p(f(x, u)) - L(x, u) \le c` for every $`u \in U`, then
+$`H(x, p) \le c`. -/
 theorem hamiltonian_le {p : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ} {c : ℝ} (hne : P.U.Nonempty)
     (hc : ∀ u ∈ P.U, -p (P.f x u) - P.L x u ≤ c) : P.hamiltonian x p ≤ c :=
   csSup_le (hne.image _) (forall_mem_image.2 hc)
 
-/-- If the quantities `-p(f(x, u)) - L(x, u)` for `u ∈ U` are bounded above, each is at most
-`H(x, p)`. -/
+/-- If the quantities $`-p(f(x, u)) - L(x, u)` for $`u \in U` are bounded above, each is at most
+$`H(x, p)`. -/
 theorem le_hamiltonian {p : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ}
     (hb : BddAbove ((fun u ↦ -p (P.f x u) - P.L x u) '' P.U))
     {u : EuclideanSpace ℝ (Fin m)} (hu : u ∈ P.U) : -p (P.f x u) - P.L x u ≤ P.hamiltonian x p :=
   le_csSup hb ⟨u, hu, rfl⟩
 
-/-- If `U` is compact and nonempty and `f(x, ·)` and `L(x, ·)` are continuous on `U`, the
-supremum defining the Hamiltonian at `x` is attained. -/
+/-- If {name}`U` is compact and nonempty and $`f(x, \cdot)` and $`L(x, \cdot)` are continuous on
+{name}`U`, the supremum defining the Hamiltonian at {lean}`x` is attained. -/
 theorem isGreatest_hamiltonian (hU : IsCompact P.U) (hne : P.U.Nonempty)
     (hf : ContinuousOn (P.f x) P.U) (hL : ContinuousOn (P.L x) P.U)
     (p : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ) :
@@ -90,8 +99,8 @@ theorem isGreatest_hamiltonian (hU : IsCompact P.U) (hne : P.U.Nonempty)
   (hU.image_of_continuousOn ((p.continuous.comp_continuousOn hf).neg.sub hL)).isGreatest_sSup
     (hne.image _)
 
-/-- If `U` is nonempty and `‖f(x, u)‖ ≤ M_f` for `u ∈ U`, then
-`|H(x, p) - H(x, q)| ≤ M_f ‖p - q‖`. -/
+/-- If {name}`U` is nonempty and $`\|f(x, u)\| \le M_f` for $`u \in U`, then
+$`|H(x, p) - H(x, q)| \le M_f \|p - q\|`. -/
 theorem abs_hamiltonian_sub_hamiltonian_le_mul_norm_sub (hne : P.U.Nonempty)
     (hMf : ∀ u ∈ P.U, ‖P.f x u‖ ≤ Mf) (p q : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ) :
     |P.hamiltonian x p - P.hamiltonian x q| ≤ Mf * ‖p - q‖ := by
@@ -103,8 +112,8 @@ theorem abs_hamiltonian_sub_hamiltonian_le_mul_norm_sub (hne : P.U.Nonempty)
     (norm_nonneg _)) (fun u hu ↦ by linarith [(abs_le.1 (hpq hu)).1])
     fun u hu ↦ by linarith [(abs_le.1 (hpq hu)).2]
 
-/-- If `f(·, u)` and `L(·, u)` are `K_f`- and `K_L`-Lipschitz, then
-`|p(f(x, u)) + L(x, u) - (p(f(y, u)) + L(y, u))| ≤ (K_f ‖p‖ + K_L) ‖x - y‖`. -/
+/-- If $`f(\cdot, u)` and $`L(\cdot, u)` are $`K_f`- and $`K_L`-Lipschitz, then
+$`|p(f(x, u)) + L(x, u) - (p(f(y, u)) + L(y, u))| \le (K_f \|p\| + K_L) \|x - y\|`. -/
 theorem abs_apply_f_add_L_sub_le (hKf : ∀ u ∈ P.U, LipschitzWith Kf (fun x ↦ P.f x u))
     (hKL : ∀ u ∈ P.U, LipschitzWith KL (fun x ↦ P.L x u)) (p : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ)
     {u : EuclideanSpace ℝ (Fin m)} (hu : u ∈ P.U) (x y : EuclideanSpace ℝ (Fin n)) :
@@ -119,8 +128,8 @@ theorem abs_apply_f_add_L_sub_le (hKf : ∀ u ∈ P.U, LipschitzWith Kf (fun x �
     _ ≤ ‖p‖ * (Kf * ‖x - y‖) + KL * ‖x - y‖ := (abs_add_le _ _).trans (add_le_add h₁ h₂)
     _ = _ := by ring
 
-/-- If `f(·, u)` and `L(·, u)` are `K_f`- and `K_L`-Lipschitz for every `u ∈ U`, then
-`|H(x, p) - H(y, p)| ≤ (K_f ‖p‖ + K_L) ‖x - y‖`. -/
+/-- If $`f(\cdot, u)` and $`L(\cdot, u)` are $`K_f`- and $`K_L`-Lipschitz for every $`u \in U`, then
+$`|H(x, p) - H(y, p)| \le (K_f \|p\| + K_L) \|x - y\|`. -/
 theorem abs_hamiltonian_sub_hamiltonian_le (hKf : ∀ u ∈ P.U, LipschitzWith Kf (fun x ↦ P.f x u))
     (hKL : ∀ u ∈ P.U, LipschitzWith KL (fun x ↦ P.L x u)) (p : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ)
     (x y : EuclideanSpace ℝ (Fin n)) :
@@ -129,8 +138,8 @@ theorem abs_hamiltonian_sub_hamiltonian_le (hKf : ∀ u ∈ P.U, LipschitzWith K
     (fun _ hu ↦ by linarith [(abs_le.1 (abs_apply_f_add_L_sub_le hKf hKL p hu x y)).1])
     fun _ hu ↦ by linarith [(abs_le.1 (abs_apply_f_add_L_sub_le hKf hKL p hu x y)).2]
 
-/-- If `f(·, u)` and `L(·, u)` are `K_f`- and `K_L`-Lipschitz for every `u ∈ U`, then
-`|H(x, p) - H(y, p)| ≤ max(K_f, K_L) ‖x - y‖ (1 + ‖p‖)`. -/
+/-- If $`f(\cdot, u)` and $`L(\cdot, u)` are $`K_f`- and $`K_L`-Lipschitz for every $`u \in U`, then
+$`|H(x, p) - H(y, p)| \le \max(K_f, K_L) \|x - y\| (1 + \|p\|)`. -/
 theorem abs_hamiltonian_sub_hamiltonian_le_max_mul
     (hKf : ∀ u ∈ P.U, LipschitzWith Kf (fun x ↦ P.f x u))
     (hKL : ∀ u ∈ P.U, LipschitzWith KL (fun x ↦ P.L x u)) (p : EuclideanSpace ℝ (Fin n) →L[ℝ] ℝ)

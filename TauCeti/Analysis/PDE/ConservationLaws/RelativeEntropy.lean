@@ -11,55 +11,64 @@ import Mathlib.Analysis.Calculus.ContDiff.RCLike
 import Mathlib.Analysis.Calculus.Deriv.Pow
 import Mathlib.Analysis.Calculus.MeanValue
 import TauCeti.Analysis.Calculus.FDeriv.Remainder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative entropy of systems of conservation laws
 
-Let `(η, q)` be an entropy pair of the flux `f = (fⱼ)ⱼ` of the system `∂ₜu + Σⱼ ∂ⱼfⱼ(u) = 0`
-(`TauCeti.IsEntropyPair`). The *relative entropy* of a state `a` with respect to a state `b` is
-the Bregman divergence of `η`,
-`η(a | b) = η(a) - η(b) - Dη(b)(a - b)` (`TauCeti.bregmanDiv η a b`), and the *relative entropy
-fluxes* are `qⱼ(a | b) = qⱼ(a) - qⱼ(b) - Dη(b)(fⱼ(a) - fⱼ(b))`
-(`TauCeti.relativeEntropyFlux (f j) η (q j) a b`). For a strongly convex entropy `η(a | b)`
-measures the distance from `a` to `b`, and Dafermos and DiPerna's relative entropy method compares
-an entropy solution `u` with a classical solution `ū` through the evolution of `η(u | ū)`: the
-quantity `∂ₜη(u | ū) + Σⱼ ∂ⱼqⱼ(u | ū)` contains no first-order terms in `u - ū`, only
-`-Σⱼ D²η(ū)(∂ⱼū, fⱼ(u | ū))`, where `fⱼ(a | b) = fⱼ(a) - fⱼ(b) - Dfⱼ(b)(a - b)` has no
-first-order term in `a - b`. This file proves the identity for two classical solutions, together
-with the quadratic bounds on compact convex sets of states that make it useful for `C²` data: the
-relative fluxes `qⱼ(u | ū)` and `fⱼ(u | ū)` are at most constant multiples of `η(u | ū)`. The
-first bound gives the finite speed `s` of the cones on which the relative entropy is controlled,
-the second the Grönwall constant.
+Let $`(\eta, q)` be an entropy pair of the flux $`f = (f_j)_j` of the system
+$`\partial_t u + \sum_j \partial_j f_j(u) = 0` ({name}`TauCeti.IsEntropyPair`). The _relative
+entropy_ of a state $`a` with respect to a state $`b` is the Bregman divergence of $`\eta`,
+$`\eta(a \mid b) = \eta(a) - \eta(b) - D\eta(b)(a - b)` ({name}`TauCeti.bregmanDiv` applied to
+η, a and b), and the *relative entropy fluxes* are
+$`q_j(a \mid b) = q_j(a) - q_j(b) - D\eta(b)(f_j(a) - f_j(b))`
+({forward}`TauCeti.relativeEntropyFlux` applied to f j, η, q j, a and b). For a strongly convex
+entropy $`\eta(a | b)` measures the distance from $`a` to $`b`, and Dafermos and DiPerna's relative
+entropy method compares an entropy solution $`u` with a classical solution {forward_lean}`ū` through
+the evolution of $`\eta(u \mid \bar{u})`: the quantity
+$`\partial_t \eta(u \mid \bar{u}) + \sum_j \partial_j q_j(u \mid \bar{u})` contains no first-order
+terms in $`u - \bar{u}`, only $`-\sum_j D^2\eta(\bar{u})(\partial_j \bar{u}, f_j(u \mid \bar{u}))`,
+where $`f_j(a \mid b) = f_j(a) - f_j(b) - Df_j(b)(a - b)` has no first-order term in $`a - b`. This
+file proves the identity for two classical solutions, together with the quadratic bounds on compact
+convex sets of states that make it useful for $`C^2` data: the relative fluxes
+$`q_j(u \mid \bar{u})` and $`f_j(u \mid \bar{u})` are at most constant multiples of
+$`\eta(u \mid \bar{u})`. The first bound gives the finite speed $`s` of the cones on which the
+relative entropy is controlled, the second the Grönwall constant.
 
 ## Main definitions
 
-* `TauCeti.relativeEntropyFlux f η q a b`: the relative entropy flux
-  `q(a | b) = q(a) - q(b) - Dη(b)(f(a) - f(b))`. For the identity flux and `q = η` it is the
-  relative entropy `TauCeti.bregmanDiv η a b` (`TauCeti.relativeEntropyFlux_id`).
+* {forward}`TauCeti.relativeEntropyFlux` applied to f, η, q, a and b: the relative entropy flux
+  $`q(a \mid b) = q(a) - q(b) - D\eta(b)(f(a) - f(b))`. For the identity flux and $`q = \eta` it is
+  the relative entropy {name}`TauCeti.bregmanDiv` of η, a and b
+  ({forward}`TauCeti.relativeEntropyFlux_id`).
 
 ## Main results
 
-* `HasFDerivAt.relativeEntropyFlux`: the derivative of `x ↦ q(u(x) | ū(x))` along two
-  differentiable maps.
-* `TauCeti.IsEntropyPair.fderiv_bregmanDiv_add_sum_fderiv_relativeEntropyFlux`: **the relative
-  entropy identity**, `∂_τ η(u | ū) + Σⱼ ∂_{ξⱼ} qⱼ(u | ū) = -Σⱼ D²η(ū)(∂_{ξⱼ}ū, fⱼ(u | ū))` at a
-  point where two maps `u`, `ū` solve the system.
-* `TauCeti.IsEntropyPair.abs_relativeEntropyFlux_le`: `|qⱼ(a | b)| ≤ L M ‖a - b‖²` on a convex
-  set on which `Dη` is `L`-Lipschitz and `‖Dfⱼ‖ ≤ M`;
-  `TauCeti.IsEntropyPair.exists_abs_relativeEntropyFlux_le` gives such a constant on a compact
-  convex set for `C²` data.
-* `TauCeti.IsEntropyPair.exists_abs_relativeEntropyFlux_le_mul_bregmanDiv`: for an entropy that
-  is `α`-strongly convex on a compact convex set `K`, `|qⱼ(a | b)| ≤ s η(a | b)` on `K`, the
-  finiteness of the speed `s`; `TauCeti.exists_norm_sub_sub_fderiv_le_mul_bregmanDiv` is the bound
-  `‖fⱼ(a | b)‖ ≤ c η(a | b)`.
+* {forward}`HasFDerivAt.relativeEntropyFlux`: the derivative of $`x \mapsto q(u(x) \mid \bar{u}(x))`
+  along two differentiable maps.
+* {forward}`TauCeti.IsEntropyPair.fderiv_bregmanDiv_add_sum_fderiv_relativeEntropyFlux`: *the
+  relative entropy identity*,
+  $`\partial_\tau \eta(u \mid \bar{u}) + \sum_j \partial_{\xi_j} q_j(u \mid \bar{u}) = -\sum_j D^2\eta(\bar{u})(\partial_{\xi_j}\bar{u}, f_j(u \mid \bar{u}))`
+  at a point where two maps $`u`, {forward_lean}`ū` solve the system.
+* {forward}`TauCeti.IsEntropyPair.abs_relativeEntropyFlux_le`:
+  $`|q_j(a \mid b)| \le L M \|a - b\|^2` on a convex set on which $`D\eta` is $`L`-Lipschitz and
+  $`\|Df_j\| \le M`; {forward}`TauCeti.IsEntropyPair.exists_abs_relativeEntropyFlux_le` gives such a
+  constant on a compact convex set for $`C^2` data.
+* {forward}`TauCeti.IsEntropyPair.exists_abs_relativeEntropyFlux_le_mul_bregmanDiv`: for an entropy
+  that is $`\alpha`-strongly convex on a compact convex set $`K`, $`|q_j(a | b)| \le s \eta(a | b)`
+  on $`K`, the finiteness of the speed $`s`;
+  {forward}`TauCeti.exists_norm_sub_sub_fderiv_le_mul_bregmanDiv` is the bound
+  $`\|f_j(a | b)\| \le c \eta(a | b)`.
 
 ## References
 
-* C. M. Dafermos, *The second law of thermodynamics and stability*, Arch. Rational Mech. Anal. 70
+* C. M. Dafermos, _The second law of thermodynamics and stability_, Arch. Rational Mech. Anal. 70
   (1979), 167–179.
-* R. J. DiPerna, *Uniqueness of solutions to hyperbolic conservation laws*, Indiana Univ. Math. J.
+* R. J. DiPerna, _Uniqueness of solutions to hyperbolic conservation laws_, Indiana Univ. Math. J.
   28 (1979), 137–188.
-* C. M. Dafermos, *Hyperbolic Conservation Laws in Continuum Physics*, 4th ed., Springer, 2016,
+* C. M. Dafermos, _Hyperbolic Conservation Laws in Continuum Physics_, 4th ed., Springer, 2016,
   Section 5.3.
 -/
 
@@ -73,10 +82,10 @@ variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
 
 namespace TauCeti
 
-/-- The **relative entropy flux** `q(a | b) = q(a) - q(b) - Dη(b)(f(a) - f(b))` of the entropy
-flux `q` of `η` for the flux `f`, at the state `a` relative to the state `b`. With the identity
-flux and `q = η` it is the relative entropy `η(a | b)`, the Bregman divergence
-`TauCeti.bregmanDiv η a b`. -/
+/-- The *relative entropy flux* $`q(a \mid b) = q(a) - q(b) - D\eta(b)(f(a) - f(b))` of the entropy
+flux {lean}`q` of {lean}`η` for the flux {lean}`f`, at the state {lean}`a` relative to the state
+{lean}`b`. With the identity flux and $`q = \eta` it is the relative entropy $`\eta(a | b)`, the
+Bregman divergence {lean}`TauCeti.bregmanDiv η a b`. -/
 noncomputable def relativeEntropyFlux (f : E → E) (η q : E → ℝ) (a b : E) : ℝ :=
   q a - q b - fderiv ℝ η b (f a - f b)
 
@@ -89,8 +98,8 @@ theorem relativeEntropyFlux_self (f : E → E) (η q : E → ℝ) (a : E) :
     relativeEntropyFlux f η q a a = 0 := by
   simp [relativeEntropyFlux_def]
 
-/-- The relative entropy flux of the identity flux with `q = η` is the relative entropy, the
-Bregman divergence of `η`. -/
+/-- The relative entropy flux of the identity flux with $`q = \eta` is the relative entropy, the
+Bregman divergence of {lean}`η`. -/
 @[simp]
 theorem relativeEntropyFlux_id (η : E → ℝ) (a b : E) :
     relativeEntropyFlux id η η a b = bregmanDiv η a b := by
@@ -100,10 +109,12 @@ end TauCeti
 
 open TauCeti
 
-/-- **The derivative of a relative entropy flux along two maps.** If `u` and `ū` have derivatives
-`u'` and `ū'` at `p`, `Dη` is differentiable at `ū(p)`, and `f` and `q` are differentiable at
-`u(p)` and `ū(p)`, then `x ↦ q(u(x) | ū(x))` has derivative
-`Dq(u) u' - Dq(ū) ū' - D²η(ū)(ū' ·, f(u) - f(ū)) - Dη(ū)(Df(u) u' - Df(ū) ū')` at `p`. -/
+/-- *The derivative of a relative entropy flux along two maps.* If {lean}`u` and {lean}`ū` have
+derivatives {lean}`u'` and {lean}`ū'` at {lean}`p`, $`D\eta` is differentiable at {lean}`ū p`, and
+{lean}`f` and {lean}`q` are differentiable at $`u(p)` and {lean}`ū p`, then
+$`x \mapsto q(u(x) \mid \bar{u}(x))` has derivative
+$`Dq(u)\, u' - Dq(\bar{u})\, \bar{u}' - D^2\eta(\bar{u})(\bar{u}' \cdot, f(u) - f(\bar{u})) - D\eta(\bar{u})(Df(u)\, u' - Df(\bar{u})\, \bar{u}')`
+at {lean}`p`. -/
 theorem HasFDerivAt.relativeEntropyFlux {f : E → E} {η q : E → ℝ} {u ū : F → E}
     {u' ū' : F →L[ℝ] E} {p : F} (hu : HasFDerivAt u u' p) (hū : HasFDerivAt ū ū' p)
     (hη : DifferentiableAt ℝ (fderiv ℝ η) (ū p)) (hf : DifferentiableAt ℝ f (u p))
@@ -128,15 +139,17 @@ namespace IsEntropyPair
 
 variable {ι : Type*} {f : ι → E → E} {U K : Set E} {η : E → ℝ} {q : ι → E → ℝ}
 
-/-- **The relative entropy identity.** Let `(η, q)` be an entropy pair of `f`, and let
-`u, ū : F → E` be differentiable at `p`, with `u(p) ∈ U`, `U` a neighbourhood of `ū(p)`, `Dη`
-differentiable and every `Dfⱼ` continuous at `ū(p)`. If both maps solve
-`∂_τ u + Σⱼ ∂_{ξⱼ} fⱼ(u) = 0` at `p`, for a time direction `τ` and space directions `ξⱼ`, then the
-relative entropy `η(u | ū)` and the relative entropy fluxes `qⱼ(u | ū)` satisfy
-`∂_τ η(u | ū) + Σⱼ ∂_{ξⱼ} qⱼ(u | ū) = -Σⱼ D²η(ū)(∂_{ξⱼ} ū, fⱼ(u) - fⱼ(ū) - Dfⱼ(ū)(u - ū))`
-at `p`. The right side has no first-order terms in `u - ū`; when the `fⱼ` are `C²`, it is bounded
-on a compact convex set of states by a multiple of `‖u - ū‖²`, and of `η(u | ū)` for a strongly
-convex `η` (`TauCeti.exists_norm_sub_sub_fderiv_le_mul_bregmanDiv`). -/
+/-- *The relative entropy identity.* Let $`(\eta, q)` be an entropy pair of {lean}`f`, and let
+{lean}`u`, {lean}`ū` (maps {lean}`F → E`) be differentiable at {lean}`p`, with $`u(p) \in U`,
+{lean}`U` a neighbourhood of {lean}`ū p`, $`D\eta` differentiable and every $`Df_j` continuous at
+{lean}`ū p`. If both maps solve $`\partial_\tau u + \sum_j \partial_{\xi_j} f_j(u) = 0` at
+{lean}`p`, for a time direction {lean}`τ` and space directions $`\xi_j`, then the relative entropy
+$`\eta(u \mid \bar{u})` and the relative entropy fluxes $`q_j(u \mid \bar{u})` satisfy
+$`\partial_\tau \eta(u \mid \bar{u}) + \sum_j \partial_{\xi_j} q_j(u \mid \bar{u}) = -\sum_j D^2\eta(\bar{u})(\partial_{\xi_j} \bar{u}, f_j(u) - f_j(\bar{u}) - Df_j(\bar{u})(u - \bar{u}))`
+at {lean}`p`. The right side has no first-order terms in {lean}`u - ū`; when the $`f_j` are $`C^2`,
+it is bounded on a compact convex set of states by a multiple of $`\|u - \bar{u}\|^2`, and of
+$`\eta(u \mid \bar{u})` for a strongly convex {lean}`η`
+({forward}`TauCeti.exists_norm_sub_sub_fderiv_le_mul_bregmanDiv`). -/
 theorem fderiv_bregmanDiv_add_sum_fderiv_relativeEntropyFlux [Fintype ι]
     (h : IsEntropyPair f U η q) {u ū : F → E} {p : F} (hu : DifferentiableAt ℝ u p)
     (hū : DifferentiableAt ℝ ū p) (hup : u p ∈ U) (hU : U ∈ 𝓝 (ū p))
@@ -170,9 +183,9 @@ theorem fderiv_bregmanDiv_add_sum_fderiv_relativeEntropyFlux [Fintype ι]
   simp only [ContinuousLinearMap.id_apply, map_sub, Finset.sum_sub_distrib] at h₃ ⊢
   linear_combination h₁ - h₂ - h₃
 
-/-- **The relative entropy flux is quadratic.** Let `(η, q)` be an entropy pair of `f` on a convex
-set `K`, with `Dη` `L`-Lipschitz on `K` and `‖Dfⱼ‖ ≤ M` on `K`. Then
-`|qⱼ(a | b)| ≤ L M ‖a - b‖²` for `a, b ∈ K`. -/
+/-- *The relative entropy flux is quadratic.* Let $`(\eta, q)` be an entropy pair of {lean}`f` on a
+convex set {lean}`K`, with $`D\eta` {lean}`L`-Lipschitz on {lean}`K` and $`\|Df_j\| \le M` on
+{lean}`K`. Then $`|q_j(a \mid b)| \le L M \|a - b\|^2` for $`a, b \in K`. -/
 theorem abs_relativeEntropyFlux_le (h : IsEntropyPair f K η q) (hK : Convex ℝ K)
     {L : ℝ≥0} (hL : LipschitzOnWith L (fderiv ℝ η) K) {j : ι} {M : ℝ}
     (hM : ∀ x ∈ K, ‖fderiv ℝ (f j) x‖ ≤ M) {a b : E} (ha : a ∈ K) (hb : b ∈ K) :
@@ -207,9 +220,10 @@ theorem abs_relativeEntropyFlux_le (h : IsEntropyPair f K η q) (hK : Convex ℝ
   rw [map_sub]
   ring
 
-/-- **The relative entropy flux is quadratic on compact convex sets.** Let `(η, q)` be an entropy
-pair of `f` on an open set `U`, with `η` of class `C²` and `fⱼ` of class `C¹` on `U`. On a compact
-convex `K ⊆ U` there is a constant `C` with `|qⱼ(a | b)| ≤ C ‖a - b‖²` for all `a, b ∈ K`. -/
+/-- *The relative entropy flux is quadratic on compact convex sets.* Let $`(\eta, q)` be an entropy
+pair of {lean}`f` on an open set {lean}`U`, with {lean}`η` of class $`C^2` and $`f_j` of class
+$`C^1` on {lean}`U`. On a compact convex $`K \subseteq U` there is a constant $`C` with
+$`|q_j(a \mid b)| \le C \|a - b\|^2` for all $`a, b \in K`. -/
 theorem exists_abs_relativeEntropyFlux_le (h : IsEntropyPair f U η q) (hU : IsOpen U)
     (hK : IsCompact K) (hKc : Convex ℝ K) (hKU : K ⊆ U) (hη : ContDiffOn ℝ 2 η U) {j : ι}
     (hf : ContDiffOn ℝ 1 (f j) U) :
@@ -220,11 +234,12 @@ theorem exists_abs_relativeEntropyFlux_le (h : IsEntropyPair f U η q) (hU : IsO
     ((hf.continuousOn_fderiv_of_isOpen hU le_rfl).mono hKU)
   exact ⟨L * M, fun a ha b hb ↦ (h.mono hKU).abs_relativeEntropyFlux_le hKc hL hM ha hb⟩
 
-/-- **The relative entropy controls the relative entropy flux.** Let `(η, q)` be an entropy pair
-of `f` on an open set `U`, with `η` of class `C²` and `fⱼ` of class `C¹` on `U`, and let `η` be
-`α`-strongly convex, `α > 0`, on a compact convex `K ⊆ U`. Then there is `s` with
-`|qⱼ(a | b)| ≤ s η(a | b)` for all `a, b ∈ K`: the speed `sup |qⱼ(a | b)| / η(a | b)` over
-`a ≠ b` in `K`, with which the relative entropy method shrinks its cones, is finite. -/
+/-- *The relative entropy controls the relative entropy flux.* Let $`(\eta, q)` be an entropy pair
+of {lean}`f` on an open set {lean}`U`, with {lean}`η` of class $`C^2` and $`f_j` of class $`C^1` on
+{lean}`U`, and let {lean}`η` be {lean}`α`-strongly convex, $`\alpha > 0`, on a compact convex
+$`K \subseteq U`. Then there is $`s` with $`|q_j(a | b)| \le s \eta(a | b)` for all $`a, b \in K`:
+the speed $`\sup |q_j(a | b)| / \eta(a | b)` over $`a \ne b` in {lean}`K`, with which the relative
+entropy method shrinks its cones, is finite. -/
 theorem exists_abs_relativeEntropyFlux_le_mul_bregmanDiv (h : IsEntropyPair f U η q)
     (hU : IsOpen U) (hK : IsCompact K) (hKc : Convex ℝ K) (hKU : K ⊆ U) (hη : ContDiffOn ℝ 2 η U)
     {j : ι} (hf : ContDiffOn ℝ 1 (f j) U) {α : ℝ} (hα : 0 < α) (hconv : StrongConvexOn K α η) :
@@ -239,10 +254,10 @@ theorem exists_abs_relativeEntropyFlux_le_mul_bregmanDiv (h : IsEntropyPair f U 
 
 end IsEntropyPair
 
-/-- **The relative entropy controls the relative flux.** Let `f` be of class `C²` on an open set
-`U`, and let `K ⊆ U` be compact and convex, with `η` differentiable at every point of `K` and
-`α`-strongly convex on `K`, `α > 0`. Then there is `c` with
-`‖f(a) - f(b) - Df(b)(a - b)‖ ≤ c η(a | b)` for all `a, b ∈ K`. -/
+/-- *The relative entropy controls the relative flux.* Let {lean}`f` be of class $`C^2` on an open
+set {lean}`U`, and let $`K \subseteq U` be compact and convex, with {lean}`η` differentiable at
+every point of {lean}`K` and {lean}`α`-strongly convex on {lean}`K`, $`\alpha > 0`. Then there is
+$`c` with $`\|f(a) - f(b) - Df(b)(a - b)\| \le c\, \eta(a \mid b)` for all $`a, b \in K`. -/
 theorem exists_norm_sub_sub_fderiv_le_mul_bregmanDiv {f : E → F} {η : E → ℝ} {U K : Set E}
     (hU : IsOpen U) (hK : IsCompact K) (hKc : Convex ℝ K) (hKU : K ⊆ U) (hf : ContDiffOn ℝ 2 f U)
     (hη : ∀ b ∈ K, DifferentiableAt ℝ η b) {α : ℝ} (hα : 0 < α) (hconv : StrongConvexOn K α η) :

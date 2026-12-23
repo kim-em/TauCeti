@@ -7,22 +7,25 @@ module
 
 public import TauCeti.Analysis.ODE.SecondOrder.Operator
 import TauCeti.Analysis.InnerProductSpace.Laplacian.LowerOrderMaximumPrinciple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Comparison and stability for second-order boundary value problems
 
-For `L u = ε u'' + a u' + b u` with `ε > 0`, we prove comparison and stability on compact
-intervals; these are the estimates used for singularly perturbed boundary value problems.
-The weak comparison principle assumes bounded drift; the convection and dissipative
-estimates use strict barriers and need no upper drift bound. The small-parameter estimate
-allows a zeroth-order coefficient bounded above by an exponential change of variable.
+For $`L u = \varepsilon u'' + a u' + b u` with $`\varepsilon > 0`, we prove comparison and stability
+on compact intervals; these are the estimates used for singularly perturbed boundary value problems.
+The weak comparison principle assumes bounded drift; the convection and dissipative estimates use
+strict barriers and need no upper drift bound. The small-parameter estimate allows a zeroth-order
+coefficient bounded above by an exponential change of variable.
 
 ## Main results
 
-* `TauCeti.le_of_bvpOperator_le_bvpOperator`: the weak comparison principle.
-* `TauCeti.nonneg_of_bvpOperator_neg`: strict comparison, for an arbitrary drift.
-* `TauCeti.abs_le_of_convection`, `TauCeti.abs_le_of_dissipative`,
-  `TauCeti.abs_le_of_convection_of_small`: stability estimates.
+* {forward}`TauCeti.le_of_bvpOperator_le_bvpOperator`: the weak comparison principle.
+* {forward}`TauCeti.nonneg_of_bvpOperator_neg`: strict comparison, for an arbitrary drift.
+* {forward}`TauCeti.abs_le_of_convection`, {forward}`TauCeti.abs_le_of_dissipative`,
+  {forward}`TauCeti.abs_le_of_convection_of_small`: stability estimates.
 
 ## References
 
@@ -49,11 +52,11 @@ private theorem bvpOperator_div (hε : ε ≠ 0) {v : ℝ → ℝ} {x : ℝ} :
   field_simp
   ring
 
-/-- **The comparison principle.** For `ε > 0`, bounded `a` on `(l, r)` and `b ≤ 0` on `(l, r)`,
-let `v` and `ψ` be continuous on `[l, r]` and `C²` on `(l, r)`. If
-`bvpOperator ε a b ψ ≤ bvpOperator ε a b v` on `(l, r)`, `v l ≤ ψ l` and `v r ≤ ψ r`, then
-`v ≤ ψ` on `[l, r]`. This is the weak comparison principle for `Δ + (a / ε) ∇ - (-b / ε)` on
-the interval. -/
+/-- *The comparison principle.* For $`\varepsilon > 0`, bounded {lean}`a` on $`(l, r)` and
+$`b \le 0` on $`(l, r)`, let {lean}`v` and {lean}`ψ` be continuous on $`[l, r]` and $`C^2` on
+$`(l, r)`. If {lean}`bvpOperator ε a b ψ ≤ bvpOperator ε a b v` on $`(l, r)`, {lean}`v l ≤ ψ l` and
+{lean}`v r ≤ ψ r`, then $`v \le \psi` on $`[l, r]`. This is the weak comparison principle for
+$`\Delta + (a / \varepsilon) \nabla - (-b / \varepsilon)` on the interval. -/
 theorem le_of_bvpOperator_le_bvpOperator {v ψ : ℝ → ℝ} (hε : 0 < ε)
     (ha : ∃ A, ∀ x ∈ Ioo l r, |a x| ≤ A)
     (hb0 : ∀ x ∈ Ioo l r, b x ≤ 0) (hv : ContinuousOn v (Icc l r))
@@ -77,9 +80,10 @@ theorem le_of_bvpOperator_le_bvpOperator {v ψ : ℝ → ℝ} (hε : 0 < ε)
     rcases hy with rfl | rfl
     exacts [hvl, hvr]
 
-/-- **The minimum principle.** For `ε > 0`, bounded `a` on `(l, r)` and `b ≤ 0` on `(l, r)`, a
-function `u` continuous on `[l, r]` and `C²` on `(l, r)` with `bvpOperator ε a b u ≤ 0` there,
-`u l ≥ 0` and `u r ≥ 0` is nonnegative on `[l, r]`. -/
+/-- *The minimum principle.* For $`\varepsilon > 0`, bounded {lean}`a` on $`(l, r)` and $`b \le 0`
+on $`(l, r)`, a function {lean}`u` continuous on $`[l, r]` and $`C^2` on $`(l, r)` with
+{lean}`bvpOperator ε a b u ≤ 0` there, {lean}`u l ≥ 0` and {lean}`u r ≥ 0` is nonnegative on
+$`[l, r]`. -/
 theorem nonneg_of_bvpOperator_nonpos (hε : 0 < ε)
     (ha : ∃ A, ∀ x ∈ Ioo l r, |a x| ≤ A)
     (hb0 : ∀ x ∈ Ioo l r, b x ≤ 0) (hu : ContinuousOn u (Icc l r))
@@ -90,8 +94,9 @@ theorem nonneg_of_bvpOperator_nonpos (hε : 0 < ε)
     (fun _ _ ↦ contDiffAt_const) hu hu' (fun x hx ↦ by rw [bvpOperator_zero]; exact hL x hx)
     h0 h1
 
-/-- A comparison with `ψ` for every function whose operator is at least `-R` on `(l, r)` gives
-`|w| ≤ ψ` on `[l, r]` for `|bvpOperator ε a b w| ≤ R`, applied to `w` and to `-w`. -/
+/-- A comparison with {lean}`ψ` for every function whose operator is at least $`-R` on $`(l, r)`
+gives $`|w| \le \psi` on $`[l, r]` for {forward_lean}`|bvpOperator ε a b w| ≤ R`, applied to
+{lean}`w` and to $`-w`. -/
 private theorem abs_le_of_forall_le {R : ℝ} {w ψ : ℝ → ℝ}
     (hbound : ∀ v : ℝ → ℝ, ContinuousOn v (Icc l r) → (∀ x ∈ Ioo l r, ContDiffAt ℝ 2 v x) →
       (∀ x ∈ Ioo l r, -R ≤ bvpOperator ε a b v x) → v l ≤ ψ l → v r ≤ ψ r →
@@ -108,9 +113,9 @@ private theorem abs_le_of_forall_le {R : ℝ} {w ψ : ℝ → ℝ}
     simpa using neg_le_neg h
   · linarith [hR y hy, neg_abs_le (bvpOperator ε a b w y)]
 
-/-- **Comparison with a barrier.** If `bvpOperator ε a b ψ ≤ -R` and `|bvpOperator ε a b w| ≤ R` on
-`(l, r)`, with `a` bounded there and `b ≤ 0` there, and `|w| ≤ ψ` at `l` and `r`, then `|w| ≤ ψ` on
-`[l, r]`. -/
+/-- *Comparison with a barrier.* If {forward_lean}`bvpOperator ε a b ψ ≤ -R` and
+{forward_lean}`|bvpOperator ε a b w| ≤ R` on $`(l, r)`, with {lean}`a` bounded there and $`b \le 0`
+there, and $`|w| \le \psi` at {lean}`l` and {lean}`r`, then $`|w| \le \psi` on $`[l, r]`. -/
 theorem abs_le_of_bvpOperator_le_neg {R : ℝ} {w ψ : ℝ → ℝ} (hε : 0 < ε)
     (ha : ∃ A, ∀ x ∈ Ioo l r, |a x| ≤ A)
     (hb0 : ∀ x ∈ Ioo l r, b x ≤ 0) (hw : ContinuousOn w (Icc l r))
@@ -122,9 +127,9 @@ theorem abs_le_of_bvpOperator_le_neg {R : ℝ} {w ψ : ℝ → ℝ} (hε : 0 < �
   abs_le_of_forall_le (fun _ hv hv' hvL ↦ le_of_bvpOperator_le_bvpOperator hε ha hb0 hv hv' hψ hψ'
     fun y hy ↦ (hψR y hy).trans (hvL y hy)) hw hw' hR h0 h1
 
-/-- Strict comparison: a continuous function on `[l, r]`, `C²` on `(l, r)`, with
-strictly negative operator and nonnegative endpoint values is nonnegative when `ε > 0`
-and `b ≤ 0`. No boundedness hypothesis on the drift is needed. -/
+/-- Strict comparison: a continuous function on $`[l, r]`, $`C^2` on $`(l, r)`, with
+strictly negative operator and nonnegative endpoint values is nonnegative when $`\varepsilon > 0`
+and $`b \le 0`. No boundedness hypothesis on the drift is needed. -/
 theorem nonneg_of_bvpOperator_neg (hε : 0 < ε)
     (hb0 : ∀ x ∈ Ioo l r, b x ≤ 0) (hu : ContinuousOn u (Icc l r))
     (hu' : ∀ x ∈ Ioo l r, ContDiffAt ℝ 2 u x)
@@ -145,8 +150,9 @@ theorem nonneg_of_bvpOperator_neg (hε : 0 < ε)
     mul_nonpos_of_nonneg_of_nonpos (div_nonneg (neg_nonneg.mpr (hb0 z hzi)) hε.le) huz.le
   linarith
 
-/-- If `|L w| ≤ R` and `L ψ < -R` in the interior, and `|w| ≤ ψ` at the endpoints,
-then `|w| ≤ ψ` on the closed interval, for `ε > 0` and `b ≤ 0`. The drift is arbitrary. -/
+/-- If $`|L w| \le R` and $`L \psi < -R` in the interior, and $`|w| \le \psi` at the endpoints, then
+$`|w| \le \psi` on the closed interval, for $`\varepsilon > 0` and $`b \le 0`. The drift is
+arbitrary. -/
 theorem abs_le_of_bvpOperator_lt_neg {R : ℝ} {w ψ : ℝ → ℝ} (hε : 0 < ε)
     (hb0 : ∀ x ∈ Ioo l r, b x ≤ 0) (hw : ContinuousOn w (Icc l r))
     (hw' : ∀ x ∈ Ioo l r, ContDiffAt ℝ 2 w x) (hψ : ContinuousOn ψ (Icc l r))
@@ -161,9 +167,10 @@ theorem abs_le_of_bvpOperator_lt_neg {R : ℝ} {w ψ : ℝ → ℝ} (hε : 0 < �
       linarith [hψR y hy, hvL y hy]) (sub_nonneg.mpr hvl) (sub_nonneg.mpr hvr)
   exact fun x hx ↦ sub_nonneg.mp (h x hx)
 
-/-- **Stability for a convection term** `a ≥ α > 0` and `b ≤ 0`, for every `ε > 0`: if
-`|bvpOperator ε a b w| ≤ R` on `(l, r)`, then `|w x| ≤ max (|w l|, |w r|) + R (r - x) / α`
-on `[l, r]`. The barrier is the right side. -/
+/-- *Stability for a convection term* $`a \ge \alpha > 0` and $`b \le 0`, for every
+$`\varepsilon > 0`: if {forward_lean}`|bvpOperator ε a b w| ≤ R` on $`(l, r)`, then
+$`|w x| \le \max (|w l|, |w r|) + R (r - x) / \alpha` on $`[l, r]`. The barrier is the right side.
+-/
 theorem abs_le_of_convection {α R : ℝ} {w : ℝ → ℝ} (hε : 0 < ε) (hα : 0 < α)
     (haα : ∀ x ∈ Ioo l r, α ≤ a x)
     (hb0 : ∀ x ∈ Ioo l r, b x ≤ 0) (hw : ContinuousOn w (Icc l r))
@@ -206,9 +213,10 @@ theorem abs_le_of_convection {α R : ℝ} {w : ℝ → ℝ} (hε : 0 < ε) (hα 
     linarith [le_max_left |w l| |w r|]
   · simpa using (le_max_right |w l| |w r|).trans (le_add_of_nonneg_right hη.le)
 
-/-- **Stability for a dissipative zeroth-order term** `b ≤ -β < 0`, for every `ε > 0` and every
-drift `a`: if `|bvpOperator ε a b w| ≤ R` on `(l, r)`, then
-`|w x| ≤ max (|w l|, |w r|) + R / β` on `[l, r]`. The barrier is the constant on the right. -/
+/-- *Stability for a dissipative zeroth-order term* $`b \le -\beta < 0`, for every
+$`\varepsilon > 0` and every drift {lean}`a`: if {forward_lean}`|bvpOperator ε a b w| ≤ R` on
+$`(l, r)`, then $`|w x| \le \max (|w l|, |w r|) + R / \beta` on $`[l, r]`. The barrier is the
+constant on the right. -/
 theorem abs_le_of_dissipative {β R : ℝ} {w : ℝ → ℝ} (hlr : l < r) (hε : 0 < ε) (hβ : 0 < β)
     (hbβ : ∀ x ∈ Ioo l r, b x ≤ -β)
     (hw : ContinuousOn w (Icc l r))
@@ -231,9 +239,9 @@ theorem abs_le_of_dissipative {β R : ℝ} {w : ℝ → ℝ} (hlr : l < r) (hε 
   have h₃ : 0 < β * δ := mul_pos hβ hδ
   nlinarith
 
-/-- Stability for `a ≥ α > 0` and `b ≤ B`, with `B ≥ 0`, on `(l, r)` when
-`ε ≤ α² / (2 (B + 1)²)`. The exponential weight is normalized at `l`, and the bound
-is `exp ((B + 1) / α * (r - l))` times the boundary and residual bound. -/
+/-- Stability for $`a \ge \alpha > 0` and $`b \le B`, with $`B \ge 0`, on $`(l, r)` when
+$`\varepsilon \le \alpha^2 / (2 (B + 1)^2)`. The exponential weight is normalized at {lean}`l`, and
+the bound is $`\exp ((B + 1) / \alpha \cdot (r - l))` times the boundary and residual bound. -/
 theorem abs_le_of_convection_of_small {α B R : ℝ} {w : ℝ → ℝ}
     (hlr : l < r) (hε : 0 < ε) (hα : 0 < α) (haα : ∀ x ∈ Ioo l r, α ≤ a x)
     (hB : 0 ≤ B) (hbB : ∀ x ∈ Ioo l r, b x ≤ B)

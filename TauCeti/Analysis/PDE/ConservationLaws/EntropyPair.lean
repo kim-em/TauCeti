@@ -14,59 +14,65 @@ import Mathlib.Analysis.Calculus.FDeriv.Mul
 import Mathlib.Analysis.Calculus.FDeriv.Prod
 import TauCeti.Analysis.Calculus.Bilinear
 import TauCeti.Analysis.Calculus.FDeriv.ExactPullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Entropy pairs of systems of conservation laws
 
-A system of conservation laws `∂ₜu + Σⱼ ∂ⱼfⱼ(u) = 0` has states in a real normed space `E` and a
-flux `f = (fⱼ)ⱼ`, a family of maps `E → E`. An *entropy pair* on a set of states `U` is a scalar
-function `η`, the entropy, with scalar functions `qⱼ`, the entropy fluxes, such that
-`Dqⱼ(u) = Dη(u) ∘ Dfⱼ(u)` at every `u ∈ U`; in coordinates this is `∇qⱼ = Dfⱼᵀ∇η`. Along classical
-solutions an entropy pair is itself conserved, `∂ₜη(u) + Σⱼ ∂ⱼqⱼ(u) = 0`. For a convex entropy
-`η` (or for every pair in a family of convex entropy pairs), the inequality
-`∂ₜη(u) + Σⱼ ∂ⱼqⱼ(u) ≤ 0` in the sense of distributions is the admissibility criterion for weak
-solutions; the predicate defined here imposes no convexity. The compatibility of `η` with `f`
-forces a symmetry: by the Friedrichs–Lax theorem the bilinear form `D²η(u)(Dfⱼ(u) ·, ·)` is
-symmetric, so an entropy with positive definite Hessian `D²η(u)` symmetrizes the system.
+A system of conservation laws $`\partial_t u + \sum_j \partial_j f_j(u) = 0` has states in a real
+normed space $`E` and a flux $`f = (f_j)_j`, a family of maps $`E \to E`. An _entropy pair_ on a set
+of states $`U` is a scalar function $`\eta`, the entropy, with scalar functions $`q_j`, the entropy
+fluxes, such that $`Dq_j(u) = D\eta(u) \circ Df_j(u)` at every $`u \in U`; in coordinates this is
+$`\nabla q_j = Df_j^{T} \nabla \eta`. Along classical solutions an entropy pair is itself conserved,
+$`\partial_t \eta(u) + \sum_j \partial_j q_j(u) = 0`. For a convex entropy $`\eta` (or for every
+pair in a family of convex entropy pairs), the inequality
+$`\partial_t \eta(u) + \sum_j \partial_j q_j(u) \le 0` in the sense of distributions is the
+admissibility criterion for weak solutions; the predicate defined here imposes no convexity. The
+compatibility of $`\eta` with $`f` forces a symmetry: by the Friedrichs–Lax theorem the bilinear
+form $`D^2\eta(u)(Df_j(u)\,\cdot, \cdot)` is symmetric, so an entropy with positive definite Hessian
+$`D^2\eta(u)` symmetrizes the system.
 
 ## Main definitions
 
-* `TauCeti.IsEntropyPair f U η q`: `(η, q)` is an entropy pair of the flux `f` on `U`, unfolded
-  by `TauCeti.isEntropyPair_iff`.
+* {forward_lean}`TauCeti.IsEntropyPair f U η q`: $`(\eta, q)` is an entropy pair of the flux $`f` on
+  $`U`, unfolded by {forward}`TauCeti.isEntropyPair_iff`.
 
 ## Main results
 
-* `TauCeti.IsEntropyPair.fderiv_comp_add_sum_eq_zero`: along a solution differentiable at a point,
-  `∂ₜη(u) + Σⱼ ∂ⱼqⱼ(u) = 0` there; `TauCeti.IsEntropyPair.deriv_comp_add_deriv_comp_eq_zero` is
-  the one-dimensional form with partial derivatives only.
-* `TauCeti.IsEntropyPair.add`, `TauCeti.IsEntropyPair.const_smul`: the entropy pairs of a flux
-  form a vector space, containing the linear entropies `(ℓ, ℓ ∘ fⱼ)`
-  (`TauCeti.isEntropyPair_continuousLinearMap`).
-* `TauCeti.IsEntropyPair.exists_eqOn_entropyFlux_add`: on a connected open set the entropy fluxes
-  of an entropy are unique up to additive constants.
-* `TauCeti.IsEntropyPair.fderiv_fderiv_entropyFlux_apply`: the second derivative of an entropy
-  flux, `D²qⱼ(v, w) = D²η(v, Dfⱼ w) + Dη(D²fⱼ(v, w))`.
-* `TauCeti.IsEntropyPair.isSymm_hessian_comp_fderiv`: **Friedrichs–Lax**, the symmetry
-  `D²η(u)(Dfⱼ(u) v, w) = D²η(u)(Dfⱼ(u) w, v)`. Only the continuity of `Dfⱼ` at `u` is assumed,
-  and no convexity. `TauCeti.IsEntropyPair.hessian_apply_fderiv_apply` restates it as the
-  self-adjointness `D²η(u)(v, Dfⱼ(u) w) = D²η(u)(Dfⱼ(u) v, w)`.
-* `TauCeti.exists_isEntropyPair_quadratic_iff`: for a linear flux `fⱼ = Aⱼ` and a symmetric
-  bilinear form `S`, the quadratic function `u ↦ S(u, u)/2` is an entropy exactly when every
-  `S(Aⱼ ·, ·)` is symmetric, with entropy fluxes `u ↦ S(u, Aⱼu)/2`
-  (`TauCeti.isEntropyPair_quadratic`). So a quadratic entropy with positive definite `S` is a
-  symmetrizer.
-* `TauCeti.isEntropyPair_pSystem`: the mechanical energy `u²/2 + P(v)` with `P′ = -p` and the flux
-  `p(v)u` form an entropy pair of the p-system `v_t - u_x = 0`, `u_t + p(v)_x = 0`.
-* `TauCeti.isEntropyPair_shallowWater`: the energy `m²/(2h) + gh²/2` and the flux
-  `m³/(2h²) + ghm` form an entropy pair of the shallow water equations.
+* {forward}`TauCeti.IsEntropyPair.fderiv_comp_add_sum_eq_zero`: along a solution differentiable at a
+  point, $`\partial_t \eta(u) + \sum_j \partial_j q_j(u) = 0` there;
+  {forward}`TauCeti.IsEntropyPair.deriv_comp_add_deriv_comp_eq_zero` is the one-dimensional form
+  with partial derivatives only.
+* {forward}`TauCeti.IsEntropyPair.add`, {forward}`TauCeti.IsEntropyPair.const_smul`: the entropy
+  pairs of a flux form a vector space, containing the linear entropies
+  $`(\mathcal{l}, \mathcal{l} \circ f_j)` ({forward}`TauCeti.isEntropyPair_continuousLinearMap`).
+* {forward}`TauCeti.IsEntropyPair.exists_eqOn_entropyFlux_add`: on a connected open set the entropy
+  fluxes of an entropy are unique up to additive constants.
+* {forward}`TauCeti.IsEntropyPair.fderiv_fderiv_entropyFlux_apply`: the second derivative of an
+  entropy flux, $`D^2 q_j(v, w) = D^2\eta(v, Df_j w) + D\eta(D^2 f_j(v, w))`.
+* {forward}`TauCeti.IsEntropyPair.isSymm_hessian_comp_fderiv`: *Friedrichs–Lax*, the symmetry
+  $`D^2\eta(u)(Df_j(u) v, w) = D^2\eta(u)(Df_j(u) w, v)`. Only the continuity of $`Df_j` at $`u` is
+  assumed, and no convexity. {forward}`TauCeti.IsEntropyPair.hessian_apply_fderiv_apply` restates it
+  as the self-adjointness $`D^2\eta(u)(v, Df_j(u) w) = D^2\eta(u)(Df_j(u) v, w)`.
+* {forward}`TauCeti.exists_isEntropyPair_quadratic_iff`: for a linear flux $`f_j = A_j` and a
+  symmetric bilinear form $`S`, the quadratic function $`u \mapsto S(u, u)/2` is an entropy exactly
+  when every $`S(A_j \cdot, \cdot)` is symmetric, with entropy fluxes $`u \mapsto S(u, A_ju)/2`
+  ({forward}`TauCeti.isEntropyPair_quadratic`). So a quadratic entropy with positive definite $`S`
+  is a symmetrizer.
+* {forward}`TauCeti.isEntropyPair_pSystem`: the mechanical energy $`u^2/2 + P(v)` with $`P' = -p`
+  and the flux $`p(v)u` form an entropy pair of the p-system $`v_t - u_x = 0`, $`u_t + p(v)_x = 0`.
+* {forward}`TauCeti.isEntropyPair_shallowWater`: the energy $`m^2/(2h) + gh^2/2` and the flux
+  $`m^3/(2h^2) + ghm` form an entropy pair of the shallow water equations.
 
 ## References
 
-* K. O. Friedrichs, P. D. Lax, *Systems of conservation equations with a convex extension*,
+* K. O. Friedrichs, P. D. Lax, _Systems of conservation equations with a convex extension_,
   Proc. Nat. Acad. Sci. U.S.A. 68 (1971), 1686–1688.
-* C. M. Dafermos, *Hyperbolic Conservation Laws in Continuum Physics*, 4th ed., Springer, 2016,
+* C. M. Dafermos, _Hyperbolic Conservation Laws in Continuum Physics_, 4th ed., Springer, 2016,
   Chapters 1 and 3.
-* D. Serre, *Systems of Conservation Laws*, volume 1, Cambridge University Press, 1999.
+* D. Serre, _Systems of Conservation Laws_, volume 1, Cambridge University Press, 1999.
 -/
 
 public section
@@ -77,16 +83,17 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {ι : Type*}
 
-/-- `(η, q)` is an **entropy pair** of the flux `f = (fⱼ)ⱼ` on the set of states `U`: at every
-`u ∈ U` the entropy `η` and every component `fⱼ` are differentiable, and the entropy flux `qⱼ` has
-derivative `Dη(u) ∘ Dfⱼ(u)`, the coordinate-free form of `∇qⱼ = Dfⱼᵀ∇η`. -/
+/-- $`(\eta, q)` is an *entropy pair* of the flux $`f = (f_j)_j` on the set of states {lean}`U`: at
+every $`u \in U` the entropy {lean}`η` and every component $`f_j` are differentiable, and the
+entropy flux $`q_j` has derivative $`D\eta(u) \circ Df_j(u)`, the coordinate-free form of
+$`\nabla q_j = Df_j^{T} \nabla \eta`. -/
 def IsEntropyPair (f : ι → E → E) (U : Set E) (η : E → ℝ) (q : ι → E → ℝ) : Prop :=
   ∀ u ∈ U, DifferentiableAt ℝ η u ∧ ∀ j, DifferentiableAt ℝ (f j) u ∧
     HasFDerivAt (q j) ((fderiv ℝ η u).comp (fderiv ℝ (f j) u)) u
 
-/-- The defining condition of an entropy pair: `(η, q)` is an entropy pair of `f` on `U` exactly
-when at every `u ∈ U` the entropy and every flux component are differentiable and
-`Dqⱼ(u) = Dη(u) ∘ Dfⱼ(u)`. -/
+/-- The defining condition of an entropy pair: $`(\eta, q)` is an entropy pair of {lean}`f` on
+{lean}`U` exactly when at every $`u \in U` the entropy and every flux component are differentiable
+and $`Dq_j(u) = D\eta(u) \circ Df_j(u)`. -/
 theorem isEntropyPair_iff {f : ι → E → E} {U : Set E} {η : E → ℝ} {q : ι → E → ℝ} :
     IsEntropyPair f U η q ↔ ∀ u ∈ U, DifferentiableAt ℝ η u ∧ ∀ j, DifferentiableAt ℝ (f j) u ∧
       HasFDerivAt (q j) ((fderiv ℝ η u).comp (fderiv ℝ (f j) u)) u :=
@@ -96,9 +103,9 @@ namespace IsEntropyPair
 
 variable {f : ι → E → E} {U V : Set E} {η η' : E → ℝ} {q q' : ι → E → ℝ} {u : E}
 
-/-- An entropy pair from given derivatives: if `η` has derivative `η'(u)`, every `fⱼ` has
-derivative `f'ⱼ(u)` and every `qⱼ` has derivative `η'(u) ∘ f'ⱼ(u)` at each `u ∈ U`, then `(η, q)`
-is an entropy pair of `f` on `U`. -/
+/-- An entropy pair from given derivatives: if {lean}`η` has derivative $`\eta'(u)`, every $`f_j`
+has derivative $`f'_j(u)` and every $`q_j` has derivative $`\eta'(u) \circ f'_j(u)` at each
+$`u \in U`, then $`(\eta, q)` is an entropy pair of {lean}`f` on {lean}`U`. -/
 theorem of_hasFDerivAt {η' : E → E →L[ℝ] ℝ} {f' : ι → E → E →L[ℝ] E}
     (hη : ∀ u ∈ U, HasFDerivAt η (η' u) u) (hf : ∀ j, ∀ u ∈ U, HasFDerivAt (f j) (f' j u) u)
     (hq : ∀ j, ∀ u ∈ U, HasFDerivAt (q j) ((η' u).comp (f' j u)) u) :
@@ -106,32 +113,32 @@ theorem of_hasFDerivAt {η' : E → E →L[ℝ] ℝ} {f' : ι → E → E →L[�
   ⟨(hη u hu).differentiableAt, fun j ↦ ⟨(hf j u hu).differentiableAt, by
     rw [(hη u hu).fderiv, (hf j u hu).fderiv]; exact hq j u hu⟩⟩
 
-/-- The entropy of an entropy pair on `U` is differentiable at every point of `U`. -/
+/-- The entropy of an entropy pair on {lean}`U` is differentiable at every point of {lean}`U`. -/
 theorem differentiableAt (h : IsEntropyPair f U η q) (hu : u ∈ U) :
     DifferentiableAt ℝ η u :=
   (h u hu).1
 
-/-- Every component of the flux is differentiable at every point of `U`. -/
+/-- Every component of the flux is differentiable at every point of {lean}`U`. -/
 theorem differentiableAt_flux (h : IsEntropyPair f U η q) (hu : u ∈ U) (j : ι) :
     DifferentiableAt ℝ (f j) u :=
   ((h u hu).2 j).1
 
-/-- The entropy flux `qⱼ` has derivative `Dη(u) ∘ Dfⱼ(u)` at every `u ∈ U`. -/
+/-- The entropy flux $`q_j` has derivative $`D\eta(u) \circ Df_j(u)` at every $`u \in U`. -/
 theorem hasFDerivAt (h : IsEntropyPair f U η q) (hu : u ∈ U) (j : ι) :
     HasFDerivAt (q j) ((fderiv ℝ η u).comp (fderiv ℝ (f j) u)) u :=
   ((h u hu).2 j).2
 
-/-- Every entropy flux is differentiable at every point of `U`. -/
+/-- Every entropy flux is differentiable at every point of {lean}`U`. -/
 theorem differentiableAt_entropyFlux (h : IsEntropyPair f U η q) (hu : u ∈ U) (j : ι) :
     DifferentiableAt ℝ (q j) u :=
   (h.hasFDerivAt hu j).differentiableAt
 
-/-- The derivative of an entropy flux is `Dqⱼ(u) = Dη(u) ∘ Dfⱼ(u)`. -/
+/-- The derivative of an entropy flux is $`Dq_j(u) = D\eta(u) \circ Df_j(u)`. -/
 theorem fderiv_entropyFlux (h : IsEntropyPair f U η q) (hu : u ∈ U) (j : ι) :
     fderiv ℝ (q j) u = (fderiv ℝ η u).comp (fderiv ℝ (f j) u) :=
   (h.hasFDerivAt hu j).fderiv
 
-/-- An entropy pair on `U` is an entropy pair on every subset of `U`. -/
+/-- An entropy pair on {lean}`U` is an entropy pair on every subset of {lean}`U`. -/
 theorem mono (h : IsEntropyPair f U η q) (hVU : V ⊆ U) : IsEntropyPair f V η q :=
   fun u hu ↦ h u (hVU hu)
 
@@ -154,7 +161,7 @@ theorem const_smul (h : IsEntropyPair f U η q) (c : ℝ) : IsEntropyPair f U (c
   rw [ContinuousLinearMap.smul_comp]
   exact (h.hasFDerivAt hu j).const_smul c
 
-/-- **Uniqueness of entropy fluxes.** On a connected open set, two families of entropy fluxes of
+/-- *Uniqueness of entropy fluxes.* On a connected open set, two families of entropy fluxes of
 the same entropy differ by constants. -/
 theorem exists_eqOn_entropyFlux_add (h : IsEntropyPair f U η q) (h' : IsEntropyPair f U η q')
     (hU : IsOpen U) (hU' : IsPreconnected U) (j : ι) : ∃ c, EqOn (q' j) (q j · + c) U :=
@@ -165,17 +172,19 @@ theorem exists_eqOn_entropyFlux_add (h : IsEntropyPair f U η q) (h' : IsEntropy
 
 /-! ### Conservation of entropy along classical solutions -/
 
-/-- The pointwise entropy identity: for all `a` and `bⱼ`,
-`Dη(u) a + Σⱼ Dqⱼ(u) bⱼ = Dη(u) (a + Σⱼ Dfⱼ(u) bⱼ)`. -/
+/-- The pointwise entropy identity: for all {lean}`a` and $`b_j`,
+$`D\eta(u) a + \sum_j Dq_j(u) b_j = D\eta(u)(a + \sum_j Df_j(u) b_j)`. -/
 theorem fderiv_entropy_add_sum [Fintype ι] (h : IsEntropyPair f U η q) (hu : u ∈ U) (a : E)
     (b : ι → E) :
     fderiv ℝ η u a + ∑ j, fderiv ℝ (q j) u (b j) =
       fderiv ℝ η u (a + ∑ j, fderiv ℝ (f j) u (b j)) := by
   simp [h.fderiv_entropyFlux hu, map_sum]
 
-/-- **Conservation of entropy along classical solutions.** Let `u : F → E` be differentiable at
-`p` with `u p ∈ U`, and let `τ` and `ξⱼ` be the time and space directions of the space-time `F`.
-If `u` solves `∂_τ u + Σⱼ ∂_{ξⱼ} fⱼ(u) = 0` at `p`, then `∂_τ η(u) + Σⱼ ∂_{ξⱼ} qⱼ(u) = 0` at `p`. -/
+/-- *Conservation of entropy along classical solutions.* Let $`u : F \to E` be differentiable at
+{lean}`p` with {lean}`u p ∈ U`, and let {lean}`τ` and $`\xi_j` be the time and space directions of
+the space-time {lean}`F`. If {lean}`u` solves
+$`\partial_\tau u + \sum_j \partial_{\xi_j} f_j(u) = 0` at {lean}`p`, then
+$`\partial_\tau \eta(u) + \sum_j \partial_{\xi_j} q_j(u) = 0` at {lean}`p`. -/
 theorem fderiv_comp_add_sum_eq_zero [Fintype ι] {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] (h : IsEntropyPair f U η q) {u : F → E} {p : F}
     (hu : DifferentiableAt ℝ u p) (hup : u p ∈ U) (τ : F) (ξ : ι → F)
@@ -187,9 +196,9 @@ theorem fderiv_comp_add_sum_eq_zero [Fintype ι] {F : Type*} [NormedAddCommGroup
     ContinuousLinearMap.comp_apply] at hsol ⊢
   rw [h.fderiv_entropy_add_sum hup, hsol, map_zero]
 
-/-- **Conservation of entropy along classical solutions, in one space dimension.** If at `(t, x)`
-the partial derivatives of `u : ℝ → ℝ → E` exist and `u_t + Df(u) u_x = 0`, then
-`η(u)_t + q(u)_x = 0` at `(t, x)`. Only partial derivatives are used. -/
+/-- *Conservation of entropy along classical solutions, in one space dimension.* If at $`(t, x)` the
+partial derivatives of $`u : \mathbb{R} \to \mathbb{R} \to E` exist and $`u_t + Df(u) u_x = 0`, then
+$`\eta(u)_t + q(u)_x = 0` at $`(t, x)`. Only partial derivatives are used. -/
 theorem deriv_comp_add_deriv_comp_eq_zero {f : E → E} {q : E → ℝ}
     (h : IsEntropyPair (fun _ : Fin 1 ↦ f) U η fun _ ↦ q) {u : ℝ → ℝ → E} {t x : ℝ}
     (hut : DifferentiableAt ℝ (fun s ↦ u s x) t) (hux : DifferentiableAt ℝ (fun y ↦ u t y) x)
@@ -203,22 +212,22 @@ theorem deriv_comp_add_deriv_comp_eq_zero {f : E → E} {q : E → ℝ}
 
 /-! ### The Friedrichs–Lax symmetry -/
 
-/-- On a neighbourhood of `u`, the derivative of an entropy flux is the map
-`y ↦ Dη(y) ∘ Dfⱼ(y)`. -/
+/-- On a neighbourhood of {lean}`u`, the derivative of an entropy flux is the map
+$`y \mapsto D\eta(y) \circ Df_j(y)`. -/
 theorem fderiv_entropyFlux_eventuallyEq (h : IsEntropyPair f U η q) (hU : U ∈ 𝓝 u) (j : ι) :
     fderiv ℝ (q j) =ᶠ[𝓝 u] fun y ↦ (fderiv ℝ η y).comp (fderiv ℝ (f j) y) :=
   Filter.mem_of_superset hU fun _ hy ↦ h.fderiv_entropyFlux hy j
 
-/-- On a neighbourhood of `u` on which `(η, q)` is an entropy pair, the derivative of an entropy
-flux is differentiable at `u` if those of `η` and `fⱼ` are. -/
+/-- On a neighbourhood of {lean}`u` on which $`(\eta, q)` is an entropy pair, the derivative of an
+entropy flux is differentiable at {lean}`u` if those of {lean}`η` and $`f_j` are. -/
 theorem differentiableAt_fderiv_entropyFlux (h : IsEntropyPair f U η q) (hU : U ∈ 𝓝 u) (j : ι)
     (hη : DifferentiableAt ℝ (fderiv ℝ η) u) (hf : DifferentiableAt ℝ (fderiv ℝ (f j)) u) :
     DifferentiableAt ℝ (fderiv ℝ (q j)) u :=
   (hη.clm_comp hf).congr_of_eventuallyEq (h.fderiv_entropyFlux_eventuallyEq hU j)
 
-/-- **The second derivative of an entropy flux.** On a neighbourhood of `u` on which `(η, q)` is
-an entropy pair, if `Dη` and `Dfⱼ` are differentiable at `u`, then
-`D²qⱼ(u)(v, w) = D²η(u)(v, Dfⱼ(u) w) + Dη(u)(D²fⱼ(u)(v, w))`. -/
+/-- *The second derivative of an entropy flux.* On a neighbourhood of {lean}`u` on which
+$`(\eta, q)` is an entropy pair, if $`D\eta` and $`Df_j` are differentiable at {lean}`u`, then
+$`D^2 q_j(u)(v, w) = D^2\eta(u)(v, Df_j(u) w) + D\eta(u)(D^2 f_j(u)(v, w))`. -/
 theorem fderiv_fderiv_entropyFlux_apply (h : IsEntropyPair f U η q) (hU : U ∈ 𝓝 u) (j : ι)
     (hη : DifferentiableAt ℝ (fderiv ℝ η) u) (hf : DifferentiableAt ℝ (fderiv ℝ (f j)) u)
     (v w : E) :
@@ -228,11 +237,13 @@ theorem fderiv_fderiv_entropyFlux_apply (h : IsEntropyPair f U η q) (hU : U ∈
   rw [(h.fderiv_entropyFlux_eventuallyEq hU j).fderiv_eq, fderiv_clm_comp hη hf]
   simp [add_comm]
 
-/-- **Friedrichs–Lax.** If `(η, q)` is an entropy pair of `f` on a neighbourhood of `u` and `Dfⱼ`
-is continuous at `u`, then the bilinear form `D²η(u)(Dfⱼ(u) ·, ·)` is symmetric:
-`D²η(u)(Dfⱼ(u) v, w) = D²η(u)(Dfⱼ(u) w, v)`. No convexity is needed; when `D²η(u)` is positive
-definite this says that `D²η(u)` symmetrizes the system at `u`. (Where `Dη` is not
-differentiable at `u`, both sides are `0` by the convention for `fderiv`.) -/
+/-- *Friedrichs–Lax.* If $`(\eta, q)` is an entropy pair of {lean}`f` on a neighbourhood of
+{lean}`u` and $`Df_j` is continuous at {lean}`u`, then the bilinear form
+$`D^2\eta(u)(Df_j(u)\,\cdot, \cdot)` is symmetric:
+$`D^2\eta(u)(Df_j(u) v, w) = D^2\eta(u)(Df_j(u) w, v)`. No convexity is needed; when $`D^2\eta(u)`
+is positive definite this says that $`D^2\eta(u)` symmetrizes the system at {lean}`u`. (Where
+$`D\eta` is not differentiable at {lean}`u`, both sides are $`0` by the convention for
+{name}`fderiv`.) -/
 theorem isSymm_hessian_comp_fderiv (h : IsEntropyPair f U η q) (hU : U ∈ 𝓝 u)
     {j : ι} (hf : ContinuousAt (fderiv ℝ (f j)) u) (v w : E) :
     fderiv ℝ (fderiv ℝ η) u (fderiv ℝ (f j) u v) w =
@@ -250,10 +261,11 @@ theorem isSymm_hessian_comp_fderiv (h : IsEntropyPair f U η q) (hU : U ∈ 𝓝
   simp only [zero_apply, sub_self, sub_eq_zero] at hq
   exact (hsymm_η _ _).trans (hq.trans (hsymm_η _ _))
 
-/-- **The flux Jacobian is self-adjoint for the Hessian of the entropy.** If `(η, q)` is an
-entropy pair of `f` on a neighbourhood of `u` and `Dfⱼ` is continuous at `u`, then
-`D²η(u)(v, Dfⱼ(u) w) = D²η(u)(Dfⱼ(u) v, w)`. This is the Friedrichs–Lax symmetry
-`TauCeti.IsEntropyPair.isSymm_hessian_comp_fderiv` combined with the symmetry of `D²η(u)`. -/
+/-- *The flux Jacobian is self-adjoint for the Hessian of the entropy.* If $`(\eta, q)` is an
+entropy pair of {lean}`f` on a neighbourhood of {lean}`u` and $`Df_j` is continuous at {lean}`u`,
+then $`D^2\eta(u)(v, Df_j(u) w) = D^2\eta(u)(Df_j(u) v, w)`. This is the Friedrichs–Lax symmetry
+{name}`TauCeti.IsEntropyPair.isSymm_hessian_comp_fderiv` combined with the symmetry of
+$`D^2\eta(u)`. -/
 theorem hessian_apply_fderiv_apply (h : IsEntropyPair f U η q) (hU : U ∈ 𝓝 u) {j : ι}
     (hf : ContinuousAt (fderiv ℝ (f j)) u) (v w : E) :
     fderiv ℝ (fderiv ℝ η) u v (fderiv ℝ (f j) u w) =
@@ -267,8 +279,9 @@ theorem hessian_apply_fderiv_apply (h : IsEntropyPair f U η q) (hU : U ∈ 𝓝
 
 end IsEntropyPair
 
-/-- **Linear entropies.** For a continuous linear functional `ℓ`, the pair `(ℓ, ℓ ∘ fⱼ)` is an
-entropy pair of every flux differentiable on `U`. Its entropy is not strictly convex. -/
+/-- *Linear entropies.* For a continuous linear functional {lean}`ℓ`, the pair
+$`(\mathcal{l}, \mathcal{l} \circ f_j)` is an entropy pair of every flux differentiable on
+{lean}`U`. Its entropy is not strictly convex. -/
 theorem isEntropyPair_continuousLinearMap {f : ι → E → E} {U : Set E}
     (hf : ∀ j, ∀ u ∈ U, DifferentiableAt ℝ (f j) u) (ℓ : E →L[ℝ] ℝ) :
     IsEntropyPair f U ℓ fun j ↦ ℓ ∘ f j :=
@@ -282,9 +295,9 @@ section Linear
 
 variable {S : E →L[ℝ] E →L[ℝ] ℝ}
 
-/-- **Quadratic entropies of linear systems.** If `S` is a symmetric bilinear form and every
-`S(Aⱼ ·, ·)` is symmetric, then `u ↦ S(u, u)/2` is an entropy of the linear flux `fⱼ = Aⱼ`, with
-entropy fluxes `u ↦ S(u, Aⱼu)/2`. -/
+/-- *Quadratic entropies of linear systems.* If {lean}`S` is a symmetric bilinear form and every
+$`S(A_j \cdot, \cdot)` is symmetric, then $`u \mapsto S(u, u)/2` is an entropy of the linear flux
+$`f_j = A_j`, with entropy fluxes $`u \mapsto S(u, A_ju)/2`. -/
 theorem isEntropyPair_quadratic (hS : ∀ v w, S v w = S w v) {A : ι → E →L[ℝ] E}
     (hSA : ∀ j v w, S (A j v) w = S (A j w) v) (U : Set E) :
     IsEntropyPair (fun j ↦ A j) U (fun u ↦ S u u / 2) fun j u ↦ S u (A j u) / 2 := by
@@ -300,10 +313,10 @@ theorem isEntropyPair_quadratic (hS : ∀ v w, S v w = S w v) {A : ι → E →L
     rw [hS v (A j u), hSA j u v, hS (A j v) u]
     ring
 
-/-- **Quadratic entropies and symmetrizers.** On a set of states with nonempty interior, the
-quadratic function `u ↦ S(u, u)/2` of a symmetric bilinear form `S` is an entropy of the linear
-flux `fⱼ = Aⱼ` exactly when every `S(Aⱼ ·, ·)` is symmetric; so when `S` is positive definite,
-it is an entropy exactly when `S` symmetrizes the system. -/
+/-- *Quadratic entropies and symmetrizers.* On a set of states with nonempty interior, the quadratic
+function $`u \mapsto S(u, u)/2` of a symmetric bilinear form {lean}`S` is an entropy of the linear
+flux $`f_j = A_j` exactly when every $`S(A_j \cdot, \cdot)` is symmetric; so when {lean}`S` is
+positive definite, it is an entropy exactly when {lean}`S` symmetrizes the system. -/
 theorem exists_isEntropyPair_quadratic_iff (hS : ∀ v w, S v w = S w v) {A : ι → E →L[ℝ] E}
     {U : Set E} (hU : (interior U).Nonempty) :
     (∃ q, IsEntropyPair (fun j ↦ A j) U (fun u ↦ S u u / 2) q) ↔
@@ -320,10 +333,11 @@ end Linear
 
 /-! ### The p-system -/
 
-/-- **The mechanical energy of the p-system.** Let `p` be differentiable on a set `I` and let `P`
-satisfy `P′ = -p` on `I`. On the states `(v, u)` with `v ∈ I`, the mechanical energy
-`η(v, u) = u²/2 + P(v)` and the flux `q(v, u) = p(v) u` form an entropy pair of the p-system
-`v_t - u_x = 0`, `u_t + p(v)_x = 0`, whose flux is `(v, u) ↦ (-u, p(v))`. -/
+/-- *The mechanical energy of the p-system.* Let {lean}`p` be differentiable on a set {lean}`I` and
+let {lean}`P` satisfy $`P' = -p` on {lean}`I`. On the states $`(v, u)` with $`v \in I`, the
+mechanical energy $`\eta(v, u) = u^2/2 + P(v)` and the flux $`q(v, u) = p(v) u` form an entropy pair
+of the p-system $`v_t - u_x = 0`, $`u_t + p(v)_x = 0`, whose flux is $`(v, u) \mapsto (-u, p(v))`.
+-/
 theorem isEntropyPair_pSystem {p P : ℝ → ℝ} {I : Set ℝ} (hp : ∀ v ∈ I, DifferentiableAt ℝ p v)
     (hP : ∀ v ∈ I, HasDerivAt P (-p v) v) :
     IsEntropyPair (fun _ : Fin 1 ↦ fun z : ℝ × ℝ ↦ (-z.2, p z.1)) (Prod.fst ⁻¹' I)
@@ -345,10 +359,10 @@ theorem isEntropyPair_pSystem {p P : ℝ → ℝ} {I : Set ℝ} (hp : ∀ v ∈ 
       (hasFDerivAt_snd (𝕜 := ℝ) (p := z)))
     convert h using 1 <;> ext <;> simp
 
-/-- **The energy of shallow water.** For the gravity constant `g`, on the states `(h, m)` with
-depth `h > 0` and discharge `m`, the energy `η(h, m) = m²/(2h) + gh²/2` and the flux
-`q(h, m) = m³/(2h²) + ghm` form an entropy pair of the shallow water equations
-`h_t + m_x = 0`, `m_t + (m²/h + gh²/2)_x = 0`. -/
+/-- *The energy of shallow water.* For the gravity constant {lean}`g`, on the states $`(h, m)` with
+depth $`h > 0` and discharge $`m`, the energy $`\eta(h, m) = m^2/(2h) + gh^2/2` and the flux
+$`q(h, m) = m^3/(2h^2) + ghm` form an entropy pair of the shallow water equations
+$`h_t + m_x = 0`, $`m_t + (m^2/h + gh^2/2)_x = 0`. -/
 theorem isEntropyPair_shallowWater (g : ℝ) :
     IsEntropyPair (fun _ : Fin 1 ↦ fun z : ℝ × ℝ ↦ (z.2, z.2 ^ 2 / z.1 + g * z.1 ^ 2 / 2))
       {z | 0 < z.1} (fun z ↦ z.2 ^ 2 / (2 * z.1) + g * z.1 ^ 2 / 2)

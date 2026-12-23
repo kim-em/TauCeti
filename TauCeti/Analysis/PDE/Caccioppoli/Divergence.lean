@@ -10,63 +10,73 @@ import TauCeti.Analysis.PDE.EnergyForm.Restriction
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Caccioppoli inequality for a right-hand side in divergence form
 
-Let `u ∈ H¹(Ω)` be a weak solution of the divergence-form equation
+Let $`u \in H^1(\Omega)` be a weak solution of the divergence-form equation
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in `Ω`, with `F ∈ L²(Ω; ℝⁿ)`,
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in $`\Omega`, with
+$`F \in L^2(\Omega; \mathbb{R}^n)`,
 
-meaning `∫_Ω ⟨a ∇u, ∇v⟩ = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`; no boundary condition is imposed
-on `u`. If the coefficient `a` is measurable and uniformly elliptic with constants `0 < λ ≤ Λ`,
-then for every smooth cutoff `ψ` compactly supported in `Ω`,
+meaning
+$`\int_\Omega \langle a \nabla u, \nabla v\rangle = -\int_\Omega \langle\langle F, \nabla v\rangle\rangle`
+for every $`v \in H^1_0(\Omega)`; no boundary condition is imposed on $`u`. If the coefficient $`a`
+is measurable and uniformly elliptic with constants $`0 < \lambda \le \Lambda`, then for every
+smooth cutoff $`\psi` compactly supported in $`\Omega`,
 
-`∫_Ω ψ² ‖∇u‖² ≤ 2 ((2Λ/λ)² + 1) ∫_Ω ‖∇ψ‖² u² + (12/λ²) ∫_Ω ψ² ‖F‖²`.
+$`\int_\Omega \psi^2 \|\nabla u\|^2 \le 2 ((2\Lambda/\lambda)^2 + 1) \int_\Omega \|\nabla\psi\|^2 u^2 + (12/\lambda^2) \int_\Omega \psi^2 \|F\|^2`.
 
-When `u ∈ H¹₀(Ω)` the support of `ψ` may meet `∂Ω`, which gives the inequality up to the boundary.
+When $`u \in H^1_0(\Omega)` the support of $`\psi` may meet $`\partial\Omega`, which gives the
+inequality up to the boundary.
 
-Unlike the forcing term `∫ ψ² f u` of the scalar right-hand side
-(`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le`), the divergence datum
-pairs with `∇(ψ² u)`, which contains `∇u`; Young's inequality absorbs that part into the
-left-hand side, so the datum enters only through `‖F‖²`. On concentric balls
-`B(x₀, r) ⊆ B(x₀, R) ⊆ Ω` this gives
+Unlike the forcing term $`\int \psi^2 f u` of the scalar right-hand side
+({name}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le`), the divergence
+datum pairs with $`\nabla(\psi^2 u)`, which contains $`\nabla u`; Young's inequality absorbs that
+part into the left-hand side, so the datum enters only through $`\|F\|^2`. On concentric balls
+$`B(x_0, r) \subseteq B(x_0, R) \subseteq \Omega` this gives
 
-`∫_{B(x₀, r)} ‖∇u‖² ≤ 2 ((2Λ/λ)² + 1) (C / (R - r))² ∫_{B(x₀, R)} u² + (12/λ²) ∫_{B(x₀, R)} ‖F‖²`,
+$`\int_{B(x_0, r)} \|\nabla u\|^2 \le 2 ((2\Lambda/\lambda)^2 + 1) (C / (R - r))^2 \int_{B(x_0, R)} u^2 + (12/\lambda^2) \int_{B(x_0, R)} \|F\|^2`,
 
-with `C` depending only on the dimension. Combined with a Sobolev–Poincaré inequality, this is the
-reverse Hölder inequality for `‖∇u‖` behind Meyers' higher integrability theorem; the datum
-`F` enters there at the integrability that one wants for `∇u`.
+with $`C` depending only on the dimension. Combined with a Sobolev–Poincaré inequality, this is the
+reverse Hölder inequality for $`\|\nabla u\|` behind Meyers' higher integrability theorem; the datum
+$`F` enters there at the integrability that one wants for $`\nabla u`.
 
-A scalar datum `f` as well, in the equation `-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ`, adds the term
-`(4/λ) ∫_Ω ψ² f u`, and `(4/λ) ∫_{B(x₀, R)} |f u|` on balls. This is the form needed for the
-interior Schauder estimate of divergence-form equations, whose datum has both parts.
+A scalar datum $`f` as well, in the equation
+$`-\partial_i(a^{ij} \partial_j u) = f + \partial_i F^i`, adds the term
+$`(4/\lambda) \int_\Omega \psi^2 f u`, and $`(4/\lambda) \int_{B(x_0, R)} |f u|` on balls. This is
+the form needed for the interior Schauder estimate of divergence-form equations, whose datum has
+both parts.
 
 ## Main declarations
 
-* `TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le_add_divergence`: the
-  Caccioppoli inequality for a right-hand side `f + div F`.
-* `TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_add_divergence`: its form on
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le_add_divergence`:
+  the Caccioppoli inequality for a right-hand side $`f + \operatorname{div}(F)`.
+* {forward}`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_add_divergence`: its form on
   concentric balls.
-* `TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le_divergence`: the
-  Caccioppoli inequality for a datum in divergence form, the case `f = 0`.
-* `TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_divergence`: its form on concentric
-  balls.
-* `TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_of_forall_testFunction`: the same for
-  a solution tested against test functions, with `a` and the datum controlled only on the larger
-  ball.
-* `TauCeti.PDE.exists_eLpNorm_gradient_ball_le_of_forall_testFunction`: its form in `L²` norms.
-* `TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_sub_setAverage_divergence`: the form
-  on concentric balls with the mean of `u` over the larger ball subtracted.
-* `TauCeti.PDE.exists_setIntegral_ball_norm_indicator_gradient_sq_le_divergence`: the form on
-  concentric balls up to the boundary, for the zero extension of `u ∈ H¹₀(Ω)`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le_divergence`: the
+  Caccioppoli inequality for a datum in divergence form, the case $`f = 0`.
+* {forward}`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_divergence`: its form on
+  concentric balls.
+* {forward}`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_of_forall_testFunction`: the
+  same for a solution tested against test functions, with $`a` and the datum controlled only on the
+  larger ball.
+* {forward}`TauCeti.PDE.exists_eLpNorm_gradient_ball_le_of_forall_testFunction`: its form in $`L^2`
+  norms.
+* {forward}`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_sub_setAverage_divergence`: the
+  form on concentric balls with the mean of $`u` over the larger ball subtracted.
+* {forward}`TauCeti.PDE.exists_setIntegral_ball_norm_indicator_gradient_sq_le_divergence`: the form
+  on concentric balls up to the boundary, for the zero extension of $`u \in H^1_0(\Omega)`.
 
 ## References
 
 * M. Giaquinta, L. Martinazzi, *An Introduction to the Regularity Theory for Elliptic Systems,
   Harmonic Maps and Minimal Graphs*, Theorem 4.4.
-* N. G. Meyers, *An `Lᵖ`-estimate for the gradient of solutions of second order elliptic
-  divergence equations*, Ann. Scuola Norm. Sup. Pisa **17** (1963), 189–206.
+* N. G. Meyers, *An $`L^p`-estimate for the gradient of solutions of second order elliptic
+  divergence equations*, Ann. Scuola Norm. Sup. Pisa *17* (1963), 189–206.
 -/
 
 public section
@@ -85,10 +95,11 @@ variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)}
   {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
   {F : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
 
-/-- The pointwise Young bound on the divergence datum paired with `∇(ψ² u)`: at a point where
-`ψ = z`, `u = w`, `∇u = g`, `∇ψ = q` and `F = f`, the gradient of `ψ² u` is
-`z (z g + w q) + z w q`, and `-(2/λ) ⟪f, ∇(ψ² u)⟫` is at most half the energy density
-`z² ‖g‖²`, plus `‖q‖² w²`, plus `(6/λ²) z² ‖f‖²`. -/
+/-- The pointwise Young bound on the divergence datum paired with $`\nabla(\psi^2 u)`: at a point
+where $`\psi = z`, $`u = w`, $`\nabla u = g`, $`\nabla\psi = q` and $`F = f`, the gradient of
+$`\psi^2 u` is $`z (z g + w q) + z w q`, and
+$`-(2/\lambda) \langle\langle f, \nabla(\psi^2 u)\rangle\rangle` is at most half the energy density
+$`z^2 \|g\|^2`, plus $`\|q\|^2 w^2`, plus $`(6/\lambda^2) z^2 \|f\|^2`. -/
 private theorem two_div_mul_neg_inner_le (hlam : 0 < lam) (z w : ℝ)
     (f g q : EuclideanSpace ℝ ι) :
     2 / lam * -⟪f, z • (z • g + w • q) + (z * w) • q⟫_ℝ ≤
@@ -128,14 +139,16 @@ private theorem two_div_mul_neg_inner_le (hlam : 0 < lam) (z w : ℝ)
 
 variable [DecidableEq ι]
 
-/-- **The Caccioppoli inequality for a right-hand side `f + div F`.** Let `a` be measurable and
-uniformly elliptic on `Ω` with constants `0 < λ ≤ Λ`, let `f ∈ L²(Ω)` and `F ∈ L²(Ω; ℝⁿ)`, and let
-`u ∈ H¹(Ω)` be a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = f + ∂ᵢFⁱ` in `Ω`, in the sense that
-`a(u, v) = ∫_Ω f v - ∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`, with no boundary condition on `u`. Then
-for every smooth `ψ` with compact support, either contained in `Ω` or arbitrary when
-`u ∈ H¹₀(Ω)`,
+/-- *The Caccioppoli inequality for a right-hand side $`f + \operatorname{div}(F)`.* Let {lean}`a`
+be measurable and uniformly elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda`, let
+$`f \in L^2(\Omega)` and $`F \in L^2(\Omega; \mathbb{R}^n)`, and let $`u \in H^1(\Omega)` be a weak
+solution of $`-\partial_i(a^{ij} \partial_j u) = f + \partial_i F^i` in $`\Omega`, in the sense that
+$`a(u, v) = \int_\Omega f v - \int_\Omega \langle\langle F, \nabla v\rangle\rangle` for every
+$`v \in H^1_0(\Omega)`, with no boundary condition on {lean}`u`. Then for every smooth {lean}`ψ`
+with compact support, either contained in $`\Omega` or arbitrary when $`u \in H^1_0(\Omega)`,
 
-`∫_Ω ψ² ‖∇u‖² ≤ 2 ((2Λ/λ)² + 1) ∫_Ω ‖∇ψ‖² u² + (12/λ²) ∫_Ω ψ² ‖F‖² + (4/λ) ∫_Ω ψ² f u`. -/
+$`\int_\Omega \psi^2 \|\nabla u\|^2 \le 2 ((2\Lambda/\lambda)^2 + 1) \int_\Omega \|\nabla\psi\|^2 u^2 + (12/\lambda^2) \int_\Omega \psi^2 \|F\|^2 + (4/\lambda) \int_\Omega \psi^2 f u`.
+-/
 theorem UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le_add_divergence
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) {f : EuclideanSpace ℝ ι → ℝ}
@@ -196,16 +209,18 @@ theorem UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le_add_divergenc
   · linear_combination 2 * hstep + 2 * hGle
   · exact (hI1.const_mul _).add hI2
 
-/-- **The Caccioppoli inequality for a datum in divergence form.** Let `a` be measurable and
-uniformly elliptic on `Ω` with constants `0 < λ ≤ Λ`, let `F ∈ L²(Ω; ℝⁿ)`, and let `u ∈ H¹(Ω)` be
-a weak solution of `-∂ᵢ(aⁱʲ ∂ⱼu) = ∂ᵢFⁱ` in `Ω`, in the sense that `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for
-every `v ∈ H¹₀(Ω)`, with no boundary condition on `u`. Then for every smooth `ψ` with compact
-support, either contained in `Ω` or arbitrary when `u ∈ H¹₀(Ω)`,
+/-- *The Caccioppoli inequality for a datum in divergence form.* Let {lean}`a` be measurable and
+uniformly elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda`, let
+$`F \in L^2(\Omega; \mathbb{R}^n)`, and let $`u \in H^1(\Omega)` be a weak solution of
+$`-\partial_i(a^{ij} \partial_j u) = \partial_i F^i` in $`\Omega`, in the sense that
+$`a(u, v) = -\int_\Omega \langle\langle F, \nabla v\rangle\rangle` for every $`v \in H^1_0(\Omega)`,
+with no boundary condition on {lean}`u`. Then for every smooth {lean}`ψ` with compact support,
+either contained in $`\Omega` or arbitrary when $`u \in H^1_0(\Omega)`,
 
-`∫_Ω ψ² ‖∇u‖² ≤ 2 ((2Λ/λ)² + 1) ∫_Ω ‖∇ψ‖² u² + (12/λ²) ∫_Ω ψ² ‖F‖²`.
+$`\int_\Omega \psi^2 \|\nabla u\|^2 \le 2 ((2\Lambda/\lambda)^2 + 1) \int_\Omega \|\nabla\psi\|^2 u^2 + (12/\lambda^2) \int_\Omega \psi^2 \|F\|^2`.
 
-This is the case `f = 0` of
-`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le_add_divergence`. -/
+This is the case $`f = 0` of
+{name}`TauCeti.PDE.UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le_add_divergence`. -/
 theorem UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le_divergence
     (h : UniformlyEllipticOn (Omega : Set (EuclideanSpace ℝ ι)) a lam Lam)
     (ha : AEStronglyMeasurable a (mu.restrict Omega)) (hF : MemLp F 2 (mu.restrict Omega))
@@ -221,15 +236,17 @@ theorem UniformlyEllipticOn.setIntegral_sq_mul_norm_gradient_sq_le_divergence
     (fun v => by simp [hu v]) hψ hcpt hts
 
 open Filter Metric in
-/-- **The Caccioppoli inequality for a right-hand side `f + div F`, on concentric balls.** There
-is a constant `C > 0`, depending only on the dimension, such that the following holds for every
-additive Haar measure `μ`. Let `a` be measurable and uniformly elliptic on `Ω` with constants
-`0 < λ ≤ Λ`, let `f ∈ L²(Ω)` and `F ∈ L²(Ω; ℝⁿ)`, and let `u ∈ H¹(Ω)` satisfy
-`a(u, v) = ∫_Ω f v - ∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`. For every pair of balls
-`B(x₀, r) ⊆ B(x₀, R) ⊆ Ω` with `r < R`,
+/-- *The Caccioppoli inequality for a right-hand side $`f + \operatorname{div}(F)`, on concentric
+balls.* There is a constant $`C > 0`, depending only on the dimension, such that the following holds
+for every additive Haar measure $`\mu`. Let $`a` be measurable and uniformly elliptic on $`\Omega`
+with constants $`0 < \lambda \le \Lambda`, let $`f \in L^2(\Omega)` and
+$`F \in L^2(\Omega; \mathbb{R}^n)`, and let $`u \in H^1(\Omega)` satisfy
+$`a(u, v) = \int_\Omega f v - \int_\Omega \langle\langle F, \nabla v\rangle\rangle` for every
+$`v \in H^1_0(\Omega)`. For every pair of balls $`B(x_0, r) \subseteq B(x_0, R) \subseteq \Omega`
+with $`r < R`,
 
-`∫_{B(x₀, r)} ‖∇u‖² ≤ 2 ((2Λ/λ)² + 1) (C / (R - r))² ∫_{B(x₀, R)} u²`
-`  + (12/λ²) ∫_{B(x₀, R)} ‖F‖² + (4/λ) ∫_{B(x₀, R)} |f u|`. -/
+$`\int_{B(x_0, r)} \|\nabla u\|^2 \le 2 ((2\Lambda/\lambda)^2 + 1) (C / (R - r))^2 \int_{B(x_0, R)} u^2`
+$`\quad + (12/\lambda^2) \int_{B(x_0, R)} \|F\|^2 + (4/\lambda) \int_{B(x_0, R)} |f u|`. -/
 theorem exists_setIntegral_ball_norm_gradient_sq_le_add_divergence :
     ∃ C : ℝ, 0 < C ∧ ∀ {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
       {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
@@ -289,16 +306,18 @@ theorem exists_setIntegral_ball_norm_gradient_sq_le_add_divergence :
   rwa [integral_add hFB hfuB, integral_const_mul, integral_const_mul, ← add_assoc] at hloc
 
 open Filter Metric in
-/-- **The Caccioppoli inequality for a datum in divergence form, on concentric balls.** There is
-a constant `C > 0`, depending only on the dimension, such that the following holds for every
-additive Haar measure `μ`. Let `a` be measurable and uniformly elliptic on `Ω` with constants
-`0 < λ ≤ Λ`, let `F ∈ L²(Ω; ℝⁿ)`, and let `u ∈ H¹(Ω)` satisfy `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every
-`v ∈ H¹₀(Ω)`. For every pair of balls `B(x₀, r) ⊆ B(x₀, R) ⊆ Ω` with `r < R`,
+/-- *The Caccioppoli inequality for a datum in divergence form, on concentric balls.* There is a
+constant $`C > 0`, depending only on the dimension, such that the following holds for every additive
+Haar measure $`\mu`. Let $`a` be measurable and uniformly elliptic on $`\Omega` with constants
+$`0 < \lambda \le \Lambda`, let $`F \in L^2(\Omega; \mathbb{R}^n)`, and let $`u \in H^1(\Omega)`
+satisfy $`a(u, v) = -\int_\Omega \langle\langle F, \nabla v\rangle\rangle` for every
+$`v \in H^1_0(\Omega)`. For every pair of balls $`B(x_0, r) \subseteq B(x_0, R) \subseteq \Omega`
+with $`r < R`,
 
-`∫_{B(x₀, r)} ‖∇u‖² ≤ 2 ((2Λ/λ)² + 1) (C / (R - r))² ∫_{B(x₀, R)} u² + (12/λ²) ∫_{B(x₀, R)} ‖F‖²`.
+$`\int_{B(x_0, r)} \|\nabla u\|^2 \le 2 ((2\Lambda/\lambda)^2 + 1) (C / (R - r))^2 \int_{B(x_0, R)} u^2 + (12/\lambda^2) \int_{B(x_0, R)} \|F\|^2`.
 
-This is the case `f = 0` of
-`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_add_divergence`. -/
+This is the case $`f = 0` of
+{name}`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_add_divergence`. -/
 theorem exists_setIntegral_ball_norm_gradient_sq_le_divergence :
     ∃ C : ℝ, 0 < C ∧ ∀ {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
       {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
@@ -318,19 +337,21 @@ theorem exists_setIntegral_ball_norm_gradient_sq_le_divergence :
   simpa using hC h ha (f := 0) MemLp.zero hF (fun v => by simp [hu v]) hrR hball
 
 open Metric Distributions in
-/-- **The Caccioppoli inequality for a datum in divergence form, tested against test functions.**
-There is a constant `C > 0`, depending only on the dimension, such that the following holds for
-every additive Haar measure `μ`. Let `u ∈ H¹(Ω)` solve `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` in `Ω` against
-test functions, `a(u, φ) = ∫_Ω ⟪G, ∇φ⟫` for every `φ ∈ 𝓓(Ω)`. Let `B(x₀, r) ⊆ B(x₀, R) ⊆ Ω` with
-`r < R`, let `a` be measurable and uniformly elliptic with constants `0 < λ ≤ Λ` on `B(x₀, R)`,
-and let `G ∈ L²(B(x₀, R))`. Then
+/-- *The Caccioppoli inequality for a datum in divergence form, tested against test functions.*
+There is a constant $`C > 0`, depending only on the dimension, such that the following holds for
+every additive Haar measure $`\mu`. Let $`u \in H^1(\Omega)` solve
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div} G` in $`\Omega` against test functions,
+$`a(u, \varphi) = \int_\Omega \langle\langle G, \nabla\varphi\rangle\rangle` for every
+$`\varphi \in \mathcal{D}(\Omega)`. Let $`B(x_0, r) \subseteq B(x_0, R) \subseteq \Omega` with
+$`r < R`, let $`a` be measurable and uniformly elliptic with constants $`0 < \lambda \le \Lambda` on
+$`B(x_0, R)`, and let $`G \in L^2(B(x_0, R))`. Then
 
-`∫_{B(x₀, r)} ‖∇u‖² ≤ 2 ((2Λ/λ)² + 1) (C / (R - r))² ∫_{B(x₀, R)} u² + (12/λ²) ∫_{B(x₀, R)} ‖G‖²`.
+$`\int_{B(x_0, r)} \|\nabla u\|^2 \le 2 ((2\Lambda/\lambda)^2 + 1) (C / (R - r))^2 \int_{B(x_0, R)} u^2 + (12/\lambda^2) \int_{B(x_0, R)} \|G\|^2`.
 
-Unlike `TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_divergence`, nothing is assumed of
-`a` and `G` outside `B(x₀, R)`: the equation is restricted to that ball, where it holds against
-`H¹₀(B(x₀, R))`, by
-`TauCeti.PDE.forall_energyFormH1_restrictL_eq_setIntegral_sub_setIntegral_neg_inner`. -/
+Unlike {name}`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_divergence`, nothing is
+assumed of $`a` and $`G` outside $`B(x_0, R)`: the equation is restricted to that ball, where it
+holds against $`H^1_0(B(x_0, R))`, by
+{name}`TauCeti.PDE.forall_energyFormH1_restrictL_eq_setIntegral_sub_setIntegral_neg_inner`. -/
 theorem exists_setIntegral_ball_norm_gradient_sq_le_of_forall_testFunction :
     ∃ C : ℝ, 0 < C ∧ ∀ {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
       {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
@@ -376,11 +397,12 @@ theorem exists_setIntegral_ball_norm_gradient_sq_le_of_forall_testFunction :
   rwa [e1, e2] at hcacc
 
 open Metric Distributions in
-/-- **The Caccioppoli inequality in `L²` norms, tested against test functions.** There are
-constants `α` and `β`, depending only on the dimension, `λ` and `Λ`, such that under the
-hypotheses of `TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_of_forall_testFunction`
+/-- *The Caccioppoli inequality in $`L^2` norms, tested against test functions.* There are constants
+$`\alpha` and $`\beta`, depending only on the dimension, $`\lambda` and $`\Lambda`, such that under
+the hypotheses of
+{name}`TauCeti.PDE.exists_setIntegral_ball_norm_gradient_sq_le_of_forall_testFunction`
 
-`‖∇u‖_{L²(B(x₀, r))} ≤ α (R - r)⁻¹ ‖u‖_{L²(B(x₀, R))} + β ‖G‖_{L²(B(x₀, R))}`.
+$`\|\nabla u\|_{L^2(B(x_0, r))} \le \alpha (R - r)^{-1} \|u\|_{L^2(B(x_0, R))} + \beta \|G\|_{L^2(B(x_0, R))}`.
 
 This is that inequality after taking square roots. -/
 theorem exists_eLpNorm_gradient_ball_le_of_forall_testFunction (lam Lam : ℝ) :
@@ -430,18 +452,19 @@ theorem exists_eLpNorm_gradient_ball_le_of_forall_testFunction (lam Lam : ℝ) :
   nlinarith [hA, hB, hcross]
 
 open Filter Metric in
-/-- **The Caccioppoli inequality for a datum in divergence form, with the mean subtracted.**
-There is a constant `C > 0`, depending only on the dimension, such that the following holds for
-every additive Haar measure `μ`. Let `a` be measurable and uniformly elliptic on `Ω` with constants
-`0 < λ ≤ Λ`, let `F ∈ L²(Ω; ℝⁿ)`, and let `u ∈ H¹(Ω)` satisfy `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every
-`v ∈ H¹₀(Ω)`. For every pair of balls `B(y, r) ⊆ B(y, R) ⊆ Ω` with `r < R`, writing `m` for the
-mean of `u` over `B(y, R)`,
+/-- *The Caccioppoli inequality for a datum in divergence form, with the mean subtracted.* There is
+a constant $`C > 0`, depending only on the dimension, such that the following holds for every
+additive Haar measure $`\mu`. Let $`a` be measurable and uniformly elliptic on $`\Omega` with
+constants $`0 < \lambda \le \Lambda`, let $`F \in L^2(\Omega; \mathbb{R}^n)`, and let
+$`u \in H^1(\Omega)` satisfy $`a(u, v) = -\int_\Omega \langle\langle F, \nabla v\rangle\rangle` for
+every $`v \in H^1_0(\Omega)`. For every pair of balls $`B(y, r) \subseteq B(y, R) \subseteq \Omega`
+with $`r < R`, writing $`m` for the mean of $`u` over $`B(y, R)`,
 
-`∫_{B(y, r)} ‖∇u‖² ≤ 2 ((2Λ/λ)² + 1) (C / (R - r))² ∫_{B(y, R)} |u - m|²`
-`  + (12/λ²) ∫_{B(y, R)} ‖F‖²`.
+$`\int_{B(y, r)} \|\nabla u\|^2 \le 2 ((2\Lambda/\lambda)^2 + 1) (C / (R - r))^2 \int_{B(y, R)} |u - m|^2`
+$`\quad + (12/\lambda^2) \int_{B(y, R)} \|F\|^2`.
 
-Constants are not Sobolev functions on `Ω` unless `Ω` has finite measure, so `u - m` is formed on
-the ball, where it is again a weak solution of the same equation. -/
+Constants are not Sobolev functions on $`\Omega` unless $`\Omega` has finite measure, so $`u - m` is
+formed on the ball, where it is again a weak solution of the same equation. -/
 theorem exists_setIntegral_ball_norm_gradient_sq_le_sub_setAverage_divergence :
     ∃ C : ℝ, 0 < C ∧ ∀ {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
       {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {lam Lam : ℝ}
@@ -491,15 +514,17 @@ theorem exists_setIntegral_ball_norm_gradient_sq_le_sub_setAverage_divergence :
   rwa [e1, e2] at hcacc
 
 open Filter Metric in
-/-- **The Caccioppoli inequality up to the boundary.** There is `C > 0`, depending only on the
-dimension, such that the following holds for every additive Haar measure `μ`. Let `a` be
-measurable and uniformly elliptic on `Ω` with constants `0 < λ ≤ Λ`, let `F ∈ L²(Ω; ℝⁿ)`, and let
-`u ∈ H¹₀(Ω)` satisfy `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`. Then the zero
-extensions `1_Ω u` and `1_Ω ∇u` of `u` and of its gradient satisfy, on every pair of concentric
-balls `B(y, r) ⊆ B(y, R)` with `r < R`, which need not lie in `Ω`,
+/-- *The Caccioppoli inequality up to the boundary.* There is $`C > 0`, depending only on the
+dimension, such that the following holds for every additive Haar measure $`\mu`. Let $`a` be
+measurable and uniformly elliptic on $`\Omega` with constants $`0 < \lambda \le \Lambda`, let
+$`F \in L^2(\Omega; \mathbb{R}^n)`, and let $`u \in H^1_0(\Omega)` satisfy
+$`a(u, v) = -\int_\Omega \langle\langle F, \nabla v\rangle\rangle` for every $`v \in H^1_0(\Omega)`.
+Then the zero extensions $`1_{\Omega} u` and $`1_{\Omega} \nabla u` of $`u` and of its gradient
+satisfy, on every pair of concentric balls $`B(y, r) \subseteq B(y, R)` with $`r < R`, which need
+not lie in $`\Omega`,
 
-`∫_{B(y, r)} ‖1_Ω ∇u‖² ≤ 2 ((2Λ/λ)² + 1) (C / (R - r))² ∫_{B(y, R)} (1_Ω u)²`
-`  + (12/λ²) ∫_{B(y, R)} ‖1_Ω F‖²`. -/
+$`\int_{B(y, r)} \|1_{\Omega} \nabla u\|^2 \le 2 ((2\Lambda/\lambda)^2 + 1) (C / (R - r))^2 \int_{B(y, R)} (1_{\Omega} u)^2`
+$`\quad + (12/\lambda^2) \int_{B(y, R)} \|1_{\Omega} F\|^2`. -/
 theorem exists_setIntegral_ball_norm_indicator_gradient_sq_le_divergence :
     ∃ C : ℝ, 0 < C ∧ ∀ {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
       {Omega : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}

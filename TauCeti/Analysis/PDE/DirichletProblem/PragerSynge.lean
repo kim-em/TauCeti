@@ -6,32 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.DirichletProblem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Prager–Synge identity
 
-Let `u ∈ H¹₀(Ω)` be the weak solution of `-Δu = f` with `f ∈ L²(Ω)`. A flux `σ ∈ L²(Ω)ᵈ` is
-*equilibrated* if `div σ = f` in the weak sense on `H¹₀(Ω)`:
-`⟪σ, ∇v⟫ = -⟪f, v⟫` for every `v ∈ H¹₀(Ω)`. For every equilibrated flux `σ` and every
-`u_h ∈ H¹₀(Ω)`, the Prager–Synge identity
+Let $`u \in H^1_0(\Omega)` be the weak solution of $`-\Delta u = f` with $`f \in L^2(\Omega)`. A
+flux $`\sigma \in L^2(\Omega)^d` is _equilibrated_ if $`\operatorname{div}(\sigma) = f` in the weak
+sense on $`H^1_0(\Omega)`: $`\langle \sigma, \nabla v \rangle = -\langle f, v \rangle` for every
+$`v \in H^1_0(\Omega)`. For every equilibrated flux $`\sigma` and every $`u_h \in H^1_0(\Omega)`,
+the Prager–Synge identity
 
-`‖∇u - ∇u_h‖² + ‖∇u + σ‖² = ‖∇u_h + σ‖²`
+$`\|\nabla u - \nabla u_h\|^2 + \|\nabla u + \sigma\|^2 = \|\nabla u_h + \sigma\|^2`
 
-holds, because `∇u + σ` is orthogonal to the gradients of `H¹₀(Ω)`. Hence `‖∇u_h + σ‖` is a
-guaranteed upper bound for the energy error `‖∇u - ∇u_h‖`, and since `σ = -∇u` is equilibrated
-by the weak equation, the energy error is the least of these bounds.
+holds, because $`\nabla u + \sigma` is orthogonal to the gradients of $`H^1_0(\Omega)`. Hence
+$`\|\nabla u_h + \sigma\|` is a guaranteed upper bound for the energy error
+$`\|\nabla u - \nabla u_h\|`, and since $`\sigma = -\nabla u` is equilibrated by the weak equation,
+the energy error is the least of these bounds.
 
 ## Main results
 
-* `TauCeti.PDE.norm_sub_sq_add_norm_add_sq_eq_of_equilibrated`: the Prager–Synge identity.
-* `TauCeti.PDE.norm_gradient_sub_le_of_equilibrated`: the guaranteed upper bound
-  `‖∇u - ∇u_h‖ ≤ ‖∇u_h + σ‖`.
-* `TauCeti.PDE.isLeast_norm_gradient_add_of_equilibrated`: the energy error is the least value
-  of `‖∇u_h + σ‖` over the equilibrated fluxes `σ`.
+* {forward}`TauCeti.PDE.norm_sub_sq_add_norm_add_sq_eq_of_equilibrated`: the Prager–Synge identity.
+* {forward}`TauCeti.PDE.norm_gradient_sub_le_of_equilibrated`: the guaranteed upper bound
+  $`\|\nabla u - \nabla u_h\| \le \|\nabla u_h + \sigma\|`.
+* {forward}`TauCeti.PDE.isLeast_norm_gradient_add_of_equilibrated`: the energy error is the least
+  value of $`\|\nabla u_h + \sigma\|` over the equilibrated fluxes $`\sigma`.
 
 ## References
 
-* R. Verfürth, *A Posteriori Error Estimation Techniques for Finite Element Methods*, Oxford
+* R. Verfürth, _A Posteriori Error Estimation Techniques for Finite Element Methods_, Oxford
   University Press, 2013, Proposition 1.40, p. 48.
 * A. Ern and J.-L. Guermond, *Finite Elements II: Galerkin Approximation, Elliptic and Mixed
   PDEs*, Texts in Applied Mathematics 73, Springer, 2021, Exercise 52.6, p. 404.
@@ -51,9 +56,11 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {mu : Measure (EuclideanSpac
 
 attribute [local instance] W1p0.instNormedAddCommGroup W1p0.instInnerProductSpace
 
-/-- **The Prager–Synge identity.** Let `u ∈ H¹₀(Ω)` be the weak solution of `-Δu = f` and let `σ`
-be an `L²` flux with `div σ = f` in the weak sense, `⟪σ, ∇v⟫ = -⟪f, v⟫` for every `v ∈ H¹₀(Ω)`.
-Then `‖∇u - ∇u_h‖² + ‖∇u + σ‖² = ‖∇u_h + σ‖²` for every `u_h ∈ H¹₀(Ω)`. -/
+/-- *The Prager–Synge identity.* Let $`u \in H^1_0(\Omega)` be the weak solution of $`-\Delta u = f`
+and let {lean}`σ` be an $`L^2` flux with $`\operatorname{div}(\sigma) = f` in the weak sense,
+$`\langle \sigma, \nabla v \rangle = -\langle f, v \rangle` for every $`v \in H^1_0(\Omega)`. Then
+$`\|\nabla u - \nabla u_h\|^2 + \|\nabla u + \sigma\|^2 = \|\nabla u_h + \sigma\|^2` for every
+$`u_h \in H^1_0(\Omega)`. -/
 theorem norm_sub_sq_add_norm_add_sq_eq_of_equilibrated {f : Lp ℝ 2 (mu.restrict Omega)}
     {u : W1p0 mu Omega 2} (uh : W1p0 mu Omega 2) (σ : Lp (EuclideanSpace ℝ ι) 2 (mu.restrict Omega))
     (hu : IsWeakSolutionDirichlet (fun _ ↦ 1) 0 0 f u)
@@ -75,8 +82,9 @@ theorem norm_sub_sq_add_norm_add_sq_eq_of_equilibrated {f : Lp ℝ 2 (mu.restric
         simpa only [pow_two] using (norm_add_sq_eq_norm_sq_add_norm_sq_real horth).symm
     _ = ‖guh + σ‖ ^ 2 := by congr 2; abel
 
-/-- **Guaranteed upper bound.** For the weak solution `u` of `-Δu = f`, every equilibrated flux
-`σ` and every `u_h ∈ H¹₀(Ω)`, the energy error is at most `‖∇u_h + σ‖`. -/
+/-- *Guaranteed upper bound.* For the weak solution {lean}`u` of $`-\Delta u = f`, every
+equilibrated flux {lean}`σ` and every $`u_h \in H^1_0(\Omega)`, the energy error is at most
+$`\|\nabla u_h + \sigma\|`. -/
 theorem norm_gradient_sub_le_of_equilibrated {f : Lp ℝ 2 (mu.restrict Omega)}
     {u : W1p0 mu Omega 2} (uh : W1p0 mu Omega 2) (σ : Lp (EuclideanSpace ℝ ι) 2 (mu.restrict Omega))
     (hu : IsWeakSolutionDirichlet (fun _ ↦ 1) 0 0 f u)
@@ -88,9 +96,10 @@ theorem norm_gradient_sub_le_of_equilibrated {f : Lp ℝ 2 (mu.restrict Omega)}
   exact pow_le_pow_iff_left₀ (norm_nonneg _) (norm_nonneg _) two_ne_zero |>.mp
     (h ▸ le_add_of_nonneg_right (sq_nonneg _))
 
-/-- **The energy error is the least equilibrated bound.** For the weak solution `u` of `-Δu = f`
-and every `u_h ∈ H¹₀(Ω)`, the energy error `‖∇u - ∇u_h‖` is the least value of `‖∇u_h + σ‖` over
-the fluxes `σ` with `div σ = f` in the weak sense; it is attained at `σ = -∇u`. -/
+/-- *The energy error is the least equilibrated bound.* For the weak solution {lean}`u` of
+$`-\Delta u = f` and every $`u_h \in H^1_0(\Omega)`, the energy error $`\|\nabla u - \nabla u_h\|`
+is the least value of $`\|\nabla u_h + \sigma\|` over the fluxes $`\sigma` with
+$`\operatorname{div}(\sigma) = f` in the weak sense; it is attained at $`\sigma = -\nabla u`. -/
 theorem isLeast_norm_gradient_add_of_equilibrated {f : Lp ℝ 2 (mu.restrict Omega)}
     {u : W1p0 mu Omega 2} (uh : W1p0 mu Omega 2)
     (hu : IsWeakSolutionDirichlet (fun _ ↦ 1) 0 0 f u) :

@@ -12,44 +12,54 @@ import TauCeti.Analysis.PDE.EnergyForm.SmallDrift
 import TauCeti.Analysis.PDE.SymmetricEnergy
 import TauCeti.Analysis.Sobolev.W1p.Density
 import TauCeti.MeasureTheory.Function.Lp.Duality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The whole-space equation with a zero-order shift
 
-Let `ι` be a finite index type and write `ℝ^ι` for `EuclideanSpace ℝ ι`. Let `a` be a
-measurable coefficient matrix on `ℝ^ι`, uniformly elliptic with constants
-`λ, Λ`, not necessarily symmetric, and let `κ > 0`. This file treats the weak formulation of
+Let $`\iota` be a finite index type and write $`\mathbb{R}^{\iota}` for
+{forward_lean}`EuclideanSpace ℝ ι`. Let $`a` be a measurable coefficient matrix on
+$`\mathbb{R}^{\iota}`, uniformly elliptic with constants $`\lambda, \Lambda`, not necessarily
+symmetric, and let $`\kappa > 0`. This file treats the weak formulation of
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + κ u = f - div G` in `ℝ^ι`,
+$`-\partial_i(a^{ij} \partial_j u) + \kappa u = f - \operatorname{div} G` in $`\mathbb{R}^{\iota}`,
 
-namely `∫ ⟨a ∇u, ∇φ⟩ + κ ∫ u φ = ∫ f φ + ∫ ⟨G, ∇φ⟩` for every test function `φ`, with
-`f, G ∈ L²`.
+namely
+$`\int \langle a \nabla u, \nabla \varphi \rangle + \kappa \int u \varphi = \int f \varphi + \int \langle G, \nabla \varphi \rangle`
+for every test function $`\varphi`, with $`f, G \in L^2`.
 
-* `TauCeti.PDE.UniformlyEllipticOn.existsUnique_forall_energyFormH1_eq_of_pos`: the equation has
-  exactly one solution in `H¹(ℝ^ι)`. The zero-order term makes the energy form coercive on
-  `H¹(ℝ^ι)`, so this is Lax–Milgram. It is the whole-space counterpart of
-  `TauCeti.PDE.UniformlyEllipticOn.existsUnique_forall_energyFormH1_eq_of_measure_ne_top`.
-* `TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_integral`: against a test function `φ`, the shifted
-  energy form is `∫ ⟨∇φ, a ∇u⟩ + κ u φ`.
-* `TauCeti.PDE.forall_energyFormH1_zero_zero_eq_of_shift`: tested against test functions, the
-  shifted equation is the unshifted one with the scalar datum `f - κ u`.
-* `TauCeti.PDE.forall_energyFormH1_eq_dirichletForcing_add_divergenceForcing`: a solution against
-  test functions solves the equation against all of `H¹(ℝ^ι)`, with the right side written
-  as `TauCeti.PDE.dirichletForcing` plus `TauCeti.PDE.divergenceForcing`;
-  `TauCeti.PDE.forall_energyFormH1_eq_integral_mul_add_integral_inner` writes it as the integrals
-  `∫ f v + ∫ ⟨G, ∇v⟩`.
-* `TauCeti.PDE.integral_mul_add_integral_inner_eq_of_forall_transpose`: reciprocity between a
-  solution and a solution of the adjoint equation, whose principal coefficient is `aᵀ`. Testing
-  each equation with the other solution gives `∫ g u + ∫ ⟨H, ∇u⟩ = ∫ f w + ∫ ⟨G, ∇w⟩`, so bounds
-  on adjoint solutions bound the solutions by duality.
-* `TauCeti.PDE.UniformlyEllipticOn.mul_norm_gradient_sq_add_mul_norm_value_sq_le_of_shift` and
-  `TauCeti.PDE.UniformlyEllipticOn.eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_two_le`: the energy
-  inequality and the energy estimate
-  `‖∇u‖_{L²} + √κ ‖u‖_{L²} ≤ 2 / min λ 1 · (‖G‖_{L²} + κ^{-1/2} ‖f‖_{L²})`, for every `κ > 0`.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.existsUnique_forall_energyFormH1_eq_of_pos`: the
+  equation has exactly one solution in $`H^1(\mathbb{R}^{\iota})`. The zero-order term makes the
+  energy form coercive on $`H^1(\mathbb{R}^{\iota})`, so this is Lax–Milgram. It is the whole-space
+  counterpart of
+  {name}`TauCeti.PDE.UniformlyEllipticOn.existsUnique_forall_energyFormH1_eq_of_measure_ne_top`.
+* {forward}`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_integral`: against a test function
+  $`\varphi`, the shifted energy form is
+  $`\int \langle \nabla \varphi, a \nabla u \rangle + \kappa u \varphi`.
+* {forward}`TauCeti.PDE.forall_energyFormH1_zero_zero_eq_of_shift`: tested against test functions,
+  the shifted equation is the unshifted one with the scalar datum $`f - \kappa u`.
+* {forward}`TauCeti.PDE.forall_energyFormH1_eq_dirichletForcing_add_divergenceForcing`: a solution
+  against test functions solves the equation against all of $`H^1(\mathbb{R}^{\iota})`, with the
+  right side written as {name}`TauCeti.PDE.dirichletForcing` plus
+  {name}`TauCeti.PDE.divergenceForcing`;
+  {forward}`TauCeti.PDE.forall_energyFormH1_eq_integral_mul_add_integral_inner` writes it as the
+  integrals $`\int f v + \int \langle G, \nabla v \rangle`.
+* {forward}`TauCeti.PDE.integral_mul_add_integral_inner_eq_of_forall_transpose`: reciprocity between
+  a solution and a solution of the adjoint equation, whose principal coefficient is $`a^T`. Testing
+  each equation with the other solution gives
+  $`\int g u + \int \langle H, \nabla u \rangle = \int f w + \int \langle G, \nabla w \rangle`, so
+  bounds on adjoint solutions bound the solutions by duality.
+* {forward}`TauCeti.PDE.UniformlyEllipticOn.mul_norm_gradient_sq_add_mul_norm_value_sq_le_of_shift`
+  and {forward}`TauCeti.PDE.UniformlyEllipticOn.eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_two_le`:
+  the energy inequality and the energy estimate
+  $`\|\nabla u\|_{L^2} + \sqrt{\kappa} \|u\|_{L^2} \le \frac{2}{\min(\lambda, 1)} \cdot (\|G\|_{L^2} + \kappa^{-1/2} \|f\|_{L^2})`,
+  for every $`\kappa > 0`.
 
-Regularity of the solution on `ℝ^{n+1}`, for coefficients of small mean oscillation and data
-also in `Lᵖ`, is in
-`TauCeti/Analysis/PDE/Regularity/VanishingMeanOscillation/ZeroOrderShift/Basic.lean`.
+Regularity of the solution on $`\mathbb{R}^{n+1}`, for coefficients of small mean oscillation and
+data also in $`L^p`, is in
+{module -checked}`TauCeti.Analysis.PDE.Regularity.VanishingMeanOscillation.ZeroOrderShift.Basic`.
 -/
 
 public section
@@ -65,8 +75,8 @@ namespace PDE
 
 variable {ι : Type*} [Fintype ι]
 
-/-- On the whole space, the shifted energy form of `w ∈ H¹(ℝ^ι)` against a test function `φ` is
-`∫ ⟨∇φ, a ∇w⟩ + κ w φ`. -/
+/-- On the whole space, the shifted energy form of $`w \in H^1(\mathbb{R}^{\iota})` against a test
+function {lean}`φ` is $`\int \langle \nabla \varphi, a \nabla w \rangle + \kappa w \varphi`. -/
 theorem energyFormH1_ofTestFunctionₗ_eq_integral (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ) (κ : ℝ)
     (w : W1p volume (⊤ : Opens (EuclideanSpace ℝ ι)) 2)
     (φ : 𝓓((⊤ : Opens (EuclideanSpace ℝ ι)), ℝ)) :
@@ -80,8 +90,9 @@ theorem energyFormH1_ofTestFunctionₗ_eq_integral (a : EuclideanSpace ℝ ι �
     W1p.gradient_ofTestFunctionₗ_top_ae (mu := volume) (p := 2) φ] with x h1 h2
   simp [energyIntegrand_apply, jetField_apply, massForm_apply, h1, h2]
 
-/-- The shifted equation `-∂ᵢ(aⁱʲ ∂ⱼu) + κ u = f - div G` on `ℝ^ι`, tested against test
-functions, is the unshifted equation with the scalar datum `f - κ u`. -/
+/-- The shifted equation $`-\partial_i(a^{ij} \partial_j u) + \kappa u = f - \operatorname{div} G`
+on $`\mathbb{R}^{\iota}`, tested against test functions, is the unshifted equation with the scalar
+datum $`f - \kappa u`. -/
 theorem forall_energyFormH1_zero_zero_eq_of_shift
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {κ : ℝ}
     (hcoeff : MemLp (fun x => energyIntegrand (a x) 0 0) ⊤
@@ -120,8 +131,10 @@ theorem forall_energyFormH1_zero_zero_eq_of_shift
   rw [hsub]
   linarith
 
-/-- The shifted equation tested against test functions holds against all of `H¹(ℝ^ι)`, in
-the form of `TauCeti.PDE.UniformlyEllipticOn.eLpNorm_value_le_of_forall_energyFormH1_eq`. -/
+/-- The shifted equation tested against test functions holds against all of
+$`H^1(\mathbb{R}^{\iota})`, in the form of
+{name (scope := "TauCeti.Analysis.PDE.DirichletProblem.LpEstimate")}`TauCeti.PDE.UniformlyEllipticOn.eLpNorm_value_le_of_forall_energyFormH1_eq`.
+-/
 theorem forall_energyFormH1_eq_dirichletForcing_add_divergenceForcing
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {κ : ℝ}
     (hcoeff : MemLp (fun x => energyIntegrand (a x) 0 0) ⊤
@@ -167,10 +180,12 @@ theorem forall_energyFormH1_eq_dirichletForcing_add_divergenceForcing
     inner_sub_left, hκint]
   ring
 
-/-- A solution of the shifted equation `-∂ᵢ(aⁱʲ ∂ⱼu) + κ u = f - div G` on `ℝ^ι` against test
-functions solves it against every `v ∈ H¹(ℝ^ι)`:
+/-- A solution of the shifted equation
+$`-\partial_i(a^{ij} \partial_j u) + \kappa u = f - \operatorname{div} G` on $`\mathbb{R}^{\iota}`
+against test functions solves it against every $`v \in H^1(\mathbb{R}^{\iota})`:
 
-`∫ ⟨a ∇u, ∇v⟩ + κ ∫ u v = ∫ f v + ∫ ⟨G, ∇v⟩`. -/
+$`\int \langle a \nabla u, \nabla v \rangle + \kappa \int u v = \int f v + \int \langle G, \nabla v \rangle`.
+-/
 theorem forall_energyFormH1_eq_integral_mul_add_integral_inner
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {κ : ℝ}
     (hcoeff : MemLp (fun x => energyIntegrand (a x) 0 0) ⊤
@@ -205,15 +220,17 @@ theorem forall_energyFormH1_eq_integral_mul_add_integral_inner
       simp only [hx, Pi.neg_apply, inner_neg_left, neg_neg])
 
 open Matrix in
-/-- **Reciprocity for the whole-space equation with a zero-order shift.** Let `u ∈ H¹(ℝ^ι)` solve
-`-∂ᵢ(aⁱʲ ∂ⱼu) + κ u = f - div G` and let `w ∈ H¹(ℝ^ι)` solve the adjoint equation
-`-∂ᵢ((aᵀ)ⁱʲ ∂ⱼw) + κ w = g - div H`, both weakly, with data in `L²(ℝ^ι)` and essentially bounded
-coefficients. Then
+/-- *Reciprocity for the whole-space equation with a zero-order shift.* Let
+$`u \in H^1(\mathbb{R}^{\iota})` solve
+$`-\partial_i(a^{ij} \partial_j u) + \kappa u = f - \operatorname{div} G` and let
+$`w \in H^1(\mathbb{R}^{\iota})` solve the adjoint equation
+$`-\partial_i((a^T)^{ij} \partial_j w) + \kappa w = g - \operatorname{div} H`, both weakly, with
+data in $`L^2(\mathbb{R}^{\iota})` and essentially bounded coefficients. Then
 
-`∫ g u + ∫ ⟨H, ∇u⟩ = ∫ f w + ∫ ⟨G, ∇w⟩`,
+$`\int g u + \int \langle H, \nabla u \rangle = \int f w + \int \langle G, \nabla w \rangle`,
 
-both sides being `∫ ⟨a ∇u, ∇w⟩ + κ ∫ u w`. Bounds on adjoint solutions in terms of `(g, H)` thus
-bound the pairings of `u` and `∇u` by duality. -/
+both sides being $`\int \langle a \nabla u, \nabla w \rangle + \kappa \int u w`. Bounds on adjoint
+solutions in terms of $`(g, H)` thus bound the pairings of {lean}`u` and $`\nabla u` by duality. -/
 theorem integral_mul_add_integral_inner_eq_of_forall_transpose
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {κ : ℝ}
     (hcoeff : MemLp (fun x => energyIntegrand (a x) 0 0) ⊤
@@ -243,10 +260,11 @@ theorem integral_mul_add_integral_inner_eq_of_forall_transpose
       (jetField w x) (jetField u x))
 
 attribute [local instance] W1p0.instNormedAddCommGroup W1p0.instInnerProductSpace in
-/-- On a test function `φ`, the functional `v ↦ ∫ f v + ∫ ⟪G, ∇v⟫` of the shifted equation on
-`ℝ^ι`, in the form of
-`TauCeti.PDE.UniformlyEllipticOn.eLpNorm_value_le_of_forall_energyFormH1_eq`, is
-`∫ f φ + ∫ ⟪G, ∇φ⟫`. -/
+/-- On a test function {lean}`φ`, the functional
+$`v \mapsto \int f v + \int \langle G, \nabla v \rangle` of the shifted equation on
+$`\mathbb{R}^{\iota}`, in the form of
+{name (scope := "TauCeti.Analysis.PDE.DirichletProblem.LpEstimate")}`TauCeti.PDE.UniformlyEllipticOn.eLpNorm_value_le_of_forall_energyFormH1_eq`,
+is $`\int f \varphi + \int \langle G, \nabla \varphi \rangle`. -/
 private theorem dirichletForcing_add_divergenceForcing_ofTestFunctionₗ
     {G : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {f : EuclideanSpace ℝ ι → ℝ}
@@ -277,18 +295,22 @@ private theorem dirichletForcing_add_divergenceForcing_ofTestFunctionₗ
     rw [hx, hgx, Pi.neg_apply, inner_neg_left, neg_neg]
 
 attribute [local instance] W1p0.instNormedAddCommGroup W1p0.instInnerProductSpace in
-/-- **Existence and uniqueness for the whole-space equation with a zero-order shift.** Let `a` be
-a measurable coefficient matrix on `ℝ^ι = EuclideanSpace ℝ ι`, uniformly elliptic with constants
-`λ, Λ`, not necessarily symmetric, and let `κ > 0`. For all `f ∈ L²(ℝ^ι)` and `G ∈ L²(ℝ^ι; ℝ^ι)`
-there is exactly one `u ∈ H¹(ℝ^ι)` solving
+/-- *Existence and uniqueness for the whole-space equation with a zero-order shift.* Let {lean}`a`
+be a measurable coefficient matrix on $`\mathbb{R}^{\iota}` = {lean}`EuclideanSpace ℝ ι`, uniformly
+elliptic with constants $`\lambda, \Lambda`, not necessarily symmetric, and let $`\kappa > 0`. For
+all $`f \in L^2(\mathbb{R}^{\iota})` and $`G \in L^2(\mathbb{R}^{\iota}; \mathbb{R}^{\iota})` there
+is exactly one $`u \in H^1(\mathbb{R}^{\iota})` solving
 
-`-∂ᵢ(aⁱʲ ∂ⱼu) + κ u = f - div G`
+$`-\partial_i(a^{ij} \partial_j u) + \kappa u = f - \operatorname{div} G`
 
-weakly, that is `∫ ⟨a ∇u, ∇φ⟩ + κ ∫ u φ = ∫ f φ + ∫ ⟨G, ∇φ⟩` for every test function `φ`. The
-zero-order term makes the energy form coercive on `H¹(ℝ^ι)`, so this is Lax–Milgram. On
-`ℝ^{n+1}`, for coefficients of small mean oscillation and data also in `Lᵖ`, `2 < p < ∞`, the
-solution lies in `W^{1,p}(ℝ^{n+1})`
-(`TauCeti.PDE.exists_memLp_gradient_and_memLp_value_of_vmoModulus_le`). -/
+weakly, that is
+$`\int \langle a \nabla u, \nabla \varphi \rangle + \kappa \int u \varphi = \int f \varphi + \int \langle G, \nabla \varphi \rangle`
+for every test function $`\varphi`. The zero-order term makes the energy form coercive on
+$`H^1(\mathbb{R}^{\iota})`, so this is Lax–Milgram. On $`\mathbb{R}^{n+1}`, for coefficients of
+small mean oscillation and data also in $`L^p`, $`2 < p < \infty`, the solution lies in
+$`W^{1,p}(\mathbb{R}^{n+1})`
+({name (scope := "TauCeti.Analysis.PDE.Regularity.VanishingMeanOscillation.ZeroOrderShift.Basic")}`TauCeti.PDE.exists_memLp_gradient_and_memLp_value_of_vmoModulus_le`).
+-/
 theorem UniformlyEllipticOn.existsUnique_forall_energyFormH1_eq_of_pos [DecidableEq ι]
     {lam Lam κ : ℝ}
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
@@ -335,8 +357,8 @@ theorem UniformlyEllipticOn.existsUnique_forall_energyFormH1_eq_of_pos [Decidabl
     exact congrArg Subtype.val (hwu ⟨u, W1p.mem_w1p0Submodule_top (by norm_num) u⟩ fun v => by
       rw [h v, add_apply])
 
-/-- On `ℝ^ι`, the `L²` seminorm of the gradient of `u ∈ H¹(ℝ^ι)` is the `ENNReal` form of its
-norm in `L²`. -/
+/-- On $`\mathbb{R}^{\iota}`, the $`L^2` seminorm of the gradient of
+$`u \in H^1(\mathbb{R}^{\iota})` is the {name}`ENNReal` form of its norm in $`L^2`. -/
 private theorem eLpNorm_gradient_eq_ofReal_norm_of_top
     (u : W1p volume (⊤ : Opens (EuclideanSpace ℝ ι)) 2) :
     eLpNorm (W1p.gradient u : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) 2 volume =
@@ -344,20 +366,23 @@ private theorem eLpNorm_gradient_eq_ofReal_norm_of_top
   simpa only [Opens.coe_top, Measure.restrict_univ] using
     (Lp.eNorm_def (W1p.gradient u)).symm.trans (ofReal_norm (W1p.gradient u)).symm
 
-/-- On `ℝ^ι`, the `L²` seminorm of `u ∈ H¹(ℝ^ι)` is the `ENNReal` form of its norm in `L²`. -/
+/-- On $`\mathbb{R}^{\iota}`, the $`L^2` seminorm of $`u \in H^1(\mathbb{R}^{\iota})` is the
+{name}`ENNReal` form of its norm in $`L^2`. -/
 private theorem eLpNorm_value_eq_ofReal_norm_of_top
     (u : W1p volume (⊤ : Opens (EuclideanSpace ℝ ι)) 2) :
     eLpNorm (W1p.value u : EuclideanSpace ℝ ι → ℝ) 2 volume = ENNReal.ofReal ‖W1p.value u‖ := by
   simpa only [Opens.coe_top, Measure.restrict_univ] using
     (Lp.eNorm_def (W1p.value u)).symm.trans (ofReal_norm (W1p.value u)).symm
 
-/-- **The energy inequality for the whole-space equation with a zero-order shift.** Let `a` be
-measurable and uniformly elliptic with constants `λ, Λ` on `ℝ^ι`. Testing the shifted equation
-`-∂ᵢ(aⁱʲ ∂ⱼu) + κ u = f - div G` with its solution `u ∈ H¹(ℝ^ι)` gives
+/-- *The energy inequality for the whole-space equation with a zero-order shift.* Let {lean}`a` be
+measurable and uniformly elliptic with constants $`\lambda, \Lambda` on $`\mathbb{R}^{\iota}`.
+Testing the shifted equation
+$`-\partial_i(a^{ij} \partial_j u) + \kappa u = f - \operatorname{div} G` with its solution
+$`u \in H^1(\mathbb{R}^{\iota})` gives
 
-`λ ‖∇u‖² + κ ‖u‖² ≤ ‖f‖ ‖u‖ + ‖G‖ ‖∇u‖`,
+$`\lambda \|\nabla u\|^2 + \kappa \|u\|^2 \le \|f\| \|u\| + \|G\| \|\nabla u\|`,
 
-all norms in `L²(ℝ^ι)`. -/
+all norms in $`L^2(\mathbb{R}^{\iota})`. -/
 theorem UniformlyEllipticOn.mul_norm_gradient_sq_add_mul_norm_value_sq_le_of_shift [DecidableEq ι]
     {lam Lam κ : ℝ} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     (hell : UniformlyEllipticOn univ a lam Lam) (ham : AEStronglyMeasurable a volume)
@@ -401,15 +426,17 @@ theorem UniformlyEllipticOn.mul_norm_gradient_sq_add_mul_norm_value_sq_le_of_shi
   have := forall_energyFormH1_eq_integral_mul_add_integral_inner hcoeff hf hG hu u
   linarith
 
-/-- **The energy estimate for the whole-space equation with a zero-order shift.** Let `a` be
-measurable and uniformly elliptic with constants `λ, Λ` on `ℝ^ι` and let `κ > 0`. Every solution
-`u ∈ H¹(ℝ^ι)` of `-∂ᵢ(aⁱʲ ∂ⱼu) + κ u = f - div G`, with `f, G ∈ L²`, satisfies
+/-- *The energy estimate for the whole-space equation with a zero-order shift.* Let {lean}`a` be
+measurable and uniformly elliptic with constants $`\lambda, \Lambda` on $`\mathbb{R}^{\iota}` and
+let $`\kappa > 0`. Every solution $`u \in H^1(\mathbb{R}^{\iota})` of
+$`-\partial_i(a^{ij} \partial_j u) + \kappa u = f - \operatorname{div} G`, with $`f, G \in L^2`,
+satisfies
 
-`‖∇u‖_{L²} + √κ ‖u‖_{L²} ≤ 2 / min λ 1 · (‖G‖_{L²} + κ^{-1/2} ‖f‖_{L²})`.
+$`\|\nabla u\|_{L^2} + \sqrt{\kappa} \|u\|_{L^2} \le \frac{2}{\min(\lambda, 1)} \cdot (\|G\|_{L^2} + \kappa^{-1/2} \|f\|_{L^2})`.
 
-This is the case `p = 2` of
-`TauCeti.PDE.exists_memLp_and_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_vmoModulus_le`,
-which needs no condition on the oscillation of `a` or on the size of `κ`. -/
+This is the case $`p = 2` of
+{name (scope := "TauCeti.Analysis.PDE.Regularity.VanishingMeanOscillation.ZeroOrderShift.Basic")}`TauCeti.PDE.exists_memLp_and_eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_le_of_vmoModulus_le`,
+which needs no condition on the oscillation of {lean}`a` or on the size of {lean}`κ`. -/
 theorem UniformlyEllipticOn.eLpNorm_gradient_add_sqrt_mul_eLpNorm_value_two_le [DecidableEq ι]
     {lam Lam κ : ℝ} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     (hell : UniformlyEllipticOn univ a lam Lam) (ham : AEStronglyMeasurable a volume)

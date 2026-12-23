@@ -11,74 +11,80 @@ public import TauCeti.Analysis.OperatorIdeal.Family.Lorentz
 import TauCeti.Analysis.InnerProductSpace.ContinuousFunctionalCalculus
 import TauCeti.Analysis.Normed.Operator.FiniteDimensional
 import TauCeti.Analysis.OperatorIdeal.Family.Compression
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Voiculescu's quasicentral modulus
 
-Let `Φ` be an operator-ideal family and `t = (t_j)` a family of bounded operators on a Hilbert
-space `H`. The finite-rank positive contractions `0 ≤ B ≤ 1` on `H` form a directed set for the
-Loewner order: two of them lie below the orthogonal projection onto the sum of their ranges. The
-**quasicentral modulus** of `t` with respect to `Φ` is the liminf, along this directed set,
+Let $`\Phi` be an operator-ideal family and $`t = (t_j)` a family of bounded operators on a Hilbert
+space $`H`. The finite-rank positive contractions $`0 \le B \le 1` on $`H` form a directed set for
+the Loewner order: two of them lie below the orthogonal projection onto the sum of their ranges. The
+*quasicentral modulus* of $`t` with respect to $`\Phi` is the liminf, along this directed set,
 
-`k_Φ(t) = liminf_B sup_j Φ([B, t_j])`.
+$`k_{\Phi}(t) = \liminf_B \sup_j \Phi([B, t_j])`.
 
-For the Lorentz ideal `Φ = L^(p,1)` and a finite tuple of self-adjoint operators this is
-Voiculescu's modulus `k_(p,1)(t)`, which measures the obstruction to diagonalizing `t` modulo
-`L^(p,1)`: his multiplicity formula expresses `k_(p,1)(t)^p` through the absolutely continuous
+For the Lorentz ideal $`\Phi = L^{p,1}` and a finite tuple of self-adjoint operators this is
+Voiculescu's modulus $`k_{p,1}(t)`, which measures the obstruction to diagonalizing $`t` modulo
+$`L^{p,1}`: his multiplicity formula expresses $`k_{p,1}(t)^p` through the absolutely continuous
 part of the joint spectral measure of a commuting tuple, and Connes uses it to bound spectral
 multiplicities in the reconstruction of a manifold from a commutative spectral triple. The
 liminf is taken along the order filter, not as an infimum: the infimum over all cutoffs would be
-`0` for every tuple, attained at `B = 0`.
+$`0` for every tuple, attained at $`B = 0`.
 
 ## Main definitions
 
-* `TauCeti.finiteRankPositiveContractions 𝕜 H`: the finite-rank `B` with `0 ≤ B ≤ 1`.
-* `TauCeti.finiteRankCutoffFilter 𝕜 H`: the order filter of the finite-rank positive
-  contractions, the image of `atTop` on the directed set.
-* `TauCeti.quasicentralModulus Φ t`: the quasicentral modulus `k_Φ(t)`.
+* {forward}`TauCeti.finiteRankPositiveContractions` 𝕜 H: the finite-rank $`B` with $`0 \le B \le 1`.
+* {forward}`TauCeti.finiteRankCutoffFilter` 𝕜 H: the order filter of the finite-rank positive
+  contractions, the image of {name}`Filter.atTop` on the directed set.
+* {forward}`TauCeti.quasicentralModulus` Φ t: the quasicentral modulus $`k_{\Phi}(t)`.
 
 ## Main results
 
-* `TauCeti.directedOn_finiteRankPositiveContractions`: the finite-rank positive contractions are
-  directed, with the orthogonal projections onto finite-dimensional subspaces cofinal
-  (`Submodule.starProjection_mem_finiteRankPositiveContractions`).
-* `TauCeti.mem_finiteRankCutoffFilter_iff`: the sets of the order filter are those containing
-  every cutoff above some cutoff `B₀`.
-* `TauCeti.quasicentralModulus_le_of_forall_exists`,
-  `TauCeti.le_quasicentralModulus_of_exists_forall`: upper and lower bounds for `k_Φ(t)` from
-  estimates on the cutoffs above a given cutoff; conversely
-  `TauCeti.exists_le_lt_of_quasicentralModulus_lt` finds, above every cutoff, a cutoff whose
-  estimate is below any `b > k_Φ(t)`.
-* `TauCeti.quasicentralModulus_eq_zero_of_finiteDimensional`: on a finite-dimensional space the
-  cutoff `1` is admissible and `k_Φ(t) = 0`.
-* `TauCeti.quasicentralModulus_conjStarAlgEquiv`: unitary invariance, `k_Φ(U t U⁻¹) = k_Φ(t)` for
-  every isometric isomorphism `U` of Hilbert spaces.
-* `TauCeti.quasicentralModulus_mono`: a larger gauge gives a larger modulus.
-* `TauCeti.quasicentralModulus_le_liminf_of_tendsto`: if `Φ` is finite on finite-rank operators
-  and finite-rank positive contractions `R_a` converge strongly to `1` along any filter, then
-  `k_Φ(t) ≤ liminf_a sup_j Φ([R_a, t_j])` for a finite family `t`. Strong convergence alone does
-  not make `R_a` cofinal in the order filter; the proof replaces `R_a` by
-  `P + (1 - P) R_a (1 - P)`, which lies above a given finite-rank projection `P` and differs
-  from `R_a` by an operator of gauge at most `2 Φ(P) ‖(1 - R_a) P‖ → 0`.
-* `TauCeti.quasicentralModulus_lorentz_le_liminf_of_tendsto`: the same bound for `k_(p,1)`.
-* `TauCeti.quasicentralModulus_orthogonalProjectionOnto_comp_comp_subtypeL_le`: if a complete
-  subspace `U` reduces every `t_j`, that is, every `t_j` commutes with the orthogonal projection
-  onto `U`, then the restrictions `t_j|_U = U.orthogonalProjectionOnto ∘L t_j ∘L U.subtypeL`
-  satisfy `k_Φ(t|_U) ≤ k_Φ(t)`. A cutoff on `U` extends by zero to a cutoff on `H`, and a cutoff
-  on `H` compresses to a cutoff on `U` with no larger commutator gauges.
-* `TauCeti.quasicentralModulus_le_orthogonalProjectionOnto_comp_comp_subtypeL_add_orthogonal`:
-  for such `U`, the direct sum `t = t|_U ⊕ t|_Uᗮ` satisfies
-  `k_Φ(t) ≤ k_Φ(t|_U) + k_Φ(t|_Uᗮ)`. The cutoffs that are block diagonal for `H = U ⊕ Uᗮ` are
-  cofinal: a cutoff lies below the sum of the projections onto the images of its range in `U` and
-  in `Uᗮ` (`Submodule.exists_le_extendByZero_add_extendByZero_orthogonal`).
-* `quasicentralModulus_orthogonalProjectionOnto_comp_comp_subtypeL_of_finiteDimensional_orthogonal`:
+* {forward}`TauCeti.directedOn_finiteRankPositiveContractions`: the finite-rank positive
+  contractions are directed, with the orthogonal projections onto finite-dimensional subspaces
+  cofinal ({forward}`Submodule.starProjection_mem_finiteRankPositiveContractions`).
+* {forward}`TauCeti.mem_finiteRankCutoffFilter_iff`: the sets of the order filter are those
+  containing every cutoff above some cutoff $`B_0`.
+* {forward}`TauCeti.quasicentralModulus_le_of_forall_exists`,
+  {forward}`TauCeti.le_quasicentralModulus_of_exists_forall`: upper and lower bounds for
+  $`k_{\Phi}(t)` from estimates on the cutoffs above a given cutoff; conversely
+  {forward}`TauCeti.exists_le_lt_of_quasicentralModulus_lt` finds, above every cutoff, a cutoff
+  whose estimate is below any $`b > k_{\Phi}(t)`.
+* {forward}`TauCeti.quasicentralModulus_eq_zero_of_finiteDimensional`: on a finite-dimensional space
+  the cutoff $`1` is admissible and $`k_{\Phi}(t) = 0`.
+* {forward}`TauCeti.quasicentralModulus_conjStarAlgEquiv`: unitary invariance,
+  $`k_{\Phi}(U t U^{-1}) = k_{\Phi}(t)` for every isometric isomorphism $`U` of Hilbert spaces.
+* {forward}`TauCeti.quasicentralModulus_mono`: a larger gauge gives a larger modulus.
+* {forward}`TauCeti.quasicentralModulus_le_liminf_of_tendsto`: if $`\Phi` is finite on finite-rank
+  operators and finite-rank positive contractions $`R_a` converge strongly to $`1` along any filter,
+  then $`k_{\Phi}(t) \le \liminf_a \sup_j \Phi([R_a, t_j])` for a finite family $`t`. Strong
+  convergence alone does not make $`R_a` cofinal in the order filter; the proof replaces $`R_a` by
+  $`P + (1 - P) R_a (1 - P)`, which lies above a given finite-rank projection $`P` and differs from
+  $`R_a` by an operator of gauge at most $`2 \Phi(P) \|(1 - R_a) P\| \to 0`.
+* {forward}`TauCeti.quasicentralModulus_lorentz_le_liminf_of_tendsto`: the same bound for
+  $`k_{p,1}`.
+* {forward}`TauCeti.quasicentralModulus_orthogonalProjectionOnto_comp_comp_subtypeL_le`: if a
+  complete subspace $`U` reduces every $`t_j`, that is, every $`t_j` commutes with the orthogonal
+  projection onto $`U`, then the restrictions
+  $`t_j|_U = \operatorname{orthogonalProjectionOnto}_U \circ t_j \circ \operatorname{subtypeL}_U`
+  satisfy $`k_{\Phi}(t|_U) \le k_{\Phi}(t)`. A cutoff on $`U` extends by zero to a cutoff on $`H`,
+  and a cutoff on $`H` compresses to a cutoff on $`U` with no larger commutator gauges.
+* {forward}`TauCeti.quasicentralModulus_le_orthogonalProjectionOnto_comp_comp_subtypeL_add_orthogonal`:
+  for such $`U`, the direct sum $`t = t|_U \oplus t|_{U^\perp}` satisfies
+  $`k_{\Phi}(t) \le k_{\Phi}(t|_U) + k_{\Phi}(t|_{U^\perp})`. The cutoffs that are block diagonal
+  for $`H = U \oplus U^\perp` are cofinal: a cutoff lies below the sum of the projections onto the
+  images of its range in $`U` and in $`U^\perp`
+  ({forward}`Submodule.exists_le_extendByZero_add_extendByZero_orthogonal`).
+* {forward (full := TauCeti.quasicentralModulus_orthogonalProjectionOnto_comp_comp_subtypeL_of_finiteDimensional_orthogonal)}`quasicentralModulus_orthogonalProjectionOnto_comp_comp_subtypeL_of_finiteDimensional_orthogonal`:
   a finite-dimensional reducing summand does not change the modulus.
 
 ## References
 
-* D. Voiculescu, *Some results on norm-ideal perturbations of Hilbert space operators*,
+* D. Voiculescu, _Some results on norm-ideal perturbations of Hilbert space operators_,
   J. Operator Theory 2 (1979), §1.
-* A. Connes, *On the spectral characterization of manifolds*, J. Noncommut. Geom. 7 (2013), §9.
+* A. Connes, _On the spectral characterization of manifolds_, J. Noncommut. Geom. 7 (2013), §9.
 -/
 
 public section
@@ -94,8 +100,8 @@ variable {𝕜 : Type u} [RCLike 𝕜]
 variable {H : Type v} [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [CompleteSpace H]
 
 variable (𝕜 H) in
-/-- The finite-rank positive contractions `0 ≤ B ≤ 1` (in the Loewner order) on a Hilbert
-space `H`. -/
+/-- The finite-rank positive contractions $`0 \le B \le 1` (in the Loewner order) on a Hilbert
+space {lean}`H`. -/
 def finiteRankPositiveContractions : Set (H →L[𝕜] H) :=
   {B | B ∈ finiteRankOperators 𝕜 H ∧ 0 ≤ B ∧ B ≤ 1}
 
@@ -122,7 +128,7 @@ theorem _root_.Submodule.starProjection_mem_finiteRankPositiveContractions
   · simpa [Submodule.starProjection_top'] using
       (Submodule.starProjection_le_starProjection_iff (U := K) (V := ⊤)).2 le_top
 
-/-- **Directedness of the cutoffs.** Two finite-rank positive contractions lie below the orthogonal
+/-- *Directedness of the cutoffs.* Two finite-rank positive contractions lie below the orthogonal
 projection onto the sum of their ranges. -/
 theorem directedOn_finiteRankPositiveContractions :
     DirectedOn (· ≤ ·) (finiteRankPositiveContractions 𝕜 H) := by
@@ -144,14 +150,15 @@ instance : IsDirectedOrder (finiteRankPositiveContractions 𝕜 H) where
     ⟨⟨B, hB⟩, h₁, h₂⟩
 
 variable (𝕜 H) in
-/-- The order filter of the finite-rank positive contractions on `H`: the image of `atTop` on
-the directed set `TauCeti.finiteRankPositiveContractions 𝕜 H`. Its sets are those containing every
-cutoff above some cutoff (`TauCeti.mem_finiteRankCutoffFilter_iff`). -/
+/-- The order filter of the finite-rank positive contractions on {lean}`H`: the image of
+{name}`atTop` on the directed set {lean}`TauCeti.finiteRankPositiveContractions 𝕜 H`. Its sets are
+those containing every cutoff above some cutoff ({forward}`TauCeti.mem_finiteRankCutoffFilter_iff`).
+-/
 def finiteRankCutoffFilter : Filter (H →L[𝕜] H) :=
   map Subtype.val (atTop : Filter (finiteRankPositiveContractions 𝕜 H))
 
 /-- A set belongs to the order filter of cutoffs exactly when it contains every finite-rank positive
-contraction above some finite-rank positive contraction `B₀`. -/
+contraction above some finite-rank positive contraction $`B_0`. -/
 theorem mem_finiteRankCutoffFilter_iff {s : Set (H →L[𝕜] H)} :
     s ∈ finiteRankCutoffFilter 𝕜 H ↔ ∃ B₀ ∈ finiteRankPositiveContractions 𝕜 H,
       ∀ B ∈ finiteRankPositiveContractions 𝕜 H, B₀ ≤ B → B ∈ s := by
@@ -161,7 +168,7 @@ instance : (finiteRankCutoffFilter 𝕜 H).NeBot :=
   map_neBot
 
 /-- On a finite-dimensional space the identity is the largest cutoff, so the order filter is the
-principal filter at `1`. -/
+principal filter at $`1`. -/
 theorem finiteRankCutoffFilter_eq_pure_one [FiniteDimensional 𝕜 H] :
     finiteRankCutoffFilter 𝕜 H = pure 1 := by
   have h1 : (1 : H →L[𝕜] H) ∈ finiteRankPositiveContractions 𝕜 H :=
@@ -171,23 +178,24 @@ theorem finiteRankCutoffFilter_eq_pure_one [FiniteDimensional 𝕜 H] :
   exact ⟨fun ⟨B₀, hB₀, h⟩ ↦ h 1 h1 hB₀.2.2,
     fun hs ↦ ⟨1, h1, fun B hB h1B ↦ le_antisymm hB.2.2 h1B ▸ hs⟩⟩
 
-/-- The **quasicentral modulus** `k_Φ(t) = liminf_B sup_j Φ([B, t_j])` of a family `t` of bounded
-operators on `H`, for an operator-ideal family `Φ`, where `B` runs through the finite-rank positive
-contractions ordered by the Loewner order (`TauCeti.finiteRankCutoffFilter`). For the Lorentz
-family `L^(p,1)` and a finite tuple of self-adjoint operators this is Voiculescu's `k_(p,1)(t)`. -/
+/-- The *quasicentral modulus* $`k_{\Phi}(t) = \liminf_B \sup_j \Phi([B, t_j])` of a family
+{lean}`t` of bounded operators on {lean}`H`, for an operator-ideal family {lean}`Φ`, where $`B` runs
+through the finite-rank positive contractions ordered by the Loewner order
+({name}`TauCeti.finiteRankCutoffFilter`). For the Lorentz family $`L^{p,1}` and a finite tuple of
+self-adjoint operators this is Voiculescu's $`k_{p,1}(t)`. -/
 noncomputable def quasicentralModulus (Φ : OperatorIdealFamily.{u, v, v} 𝕜) {ι : Type*}
     (t : ι → H →L[𝕜] H) : ℝ≥0∞ :=
   liminf (fun B ↦ ⨆ j, Φ.gauge ⁅B, t j⁆) (finiteRankCutoffFilter 𝕜 H)
 
-/-- Unfolding lemma for `TauCeti.quasicentralModulus`. -/
+/-- Unfolding lemma for {name}`TauCeti.quasicentralModulus`. -/
 theorem quasicentralModulus_def (Φ : OperatorIdealFamily.{u, v, v} 𝕜) {ι : Type*}
     (t : ι → H →L[𝕜] H) :
     quasicentralModulus Φ t =
       liminf (fun B ↦ ⨆ j, Φ.gauge ⁅B, t j⁆) (finiteRankCutoffFilter 𝕜 H) :=
   (rfl)
 
-/-- **Upper bound from cutoff estimates.** If above every cutoff `B₀` there is a cutoff `B` with
-`sup_j Φ([B, t_j]) ≤ c`, then `k_Φ(t) ≤ c`. -/
+/-- *Upper bound from cutoff estimates.* If above every cutoff $`B_0` there is a cutoff $`B` with
+$`\sup_j \Phi([B, t_j]) \le c`, then $`k_{\Phi}(t) \le c`. -/
 theorem quasicentralModulus_le_of_forall_exists {Φ : OperatorIdealFamily.{u, v, v} 𝕜} {ι : Type*}
     {t : ι → H →L[𝕜] H} {c : ℝ≥0∞}
     (h : ∀ B₀ ∈ finiteRankPositiveContractions 𝕜 H, ∃ B ∈ finiteRankPositiveContractions 𝕜 H,
@@ -198,8 +206,8 @@ theorem quasicentralModulus_le_of_forall_exists {Φ : OperatorIdealFamily.{u, v,
   obtain ⟨B, hB, hB₀B, hBc⟩ := h B₀ hB₀
   exact ⟨B, hU B hB hB₀B, hBc⟩
 
-/-- **Lower bound from cutoff estimates.** If `c ≤ sup_j Φ([B, t_j])` for every cutoff `B` above
-some cutoff `B₀`, then `c ≤ k_Φ(t)`. -/
+/-- *Lower bound from cutoff estimates.* If $`c \le \sup_j \Phi([B, t_j])` for every cutoff $`B`
+above some cutoff $`B_0`, then $`c \le k_{\Phi}(t)`. -/
 theorem le_quasicentralModulus_of_exists_forall {Φ : OperatorIdealFamily.{u, v, v} 𝕜} {ι : Type*}
     {t : ι → H →L[𝕜] H} {c : ℝ≥0∞}
     (h : ∃ B₀ ∈ finiteRankPositiveContractions 𝕜 H, ∀ B ∈ finiteRankPositiveContractions 𝕜 H,
@@ -207,8 +215,8 @@ theorem le_quasicentralModulus_of_exists_forall {Φ : OperatorIdealFamily.{u, v,
     c ≤ quasicentralModulus Φ t :=
   le_liminf_of_le (by isBoundedDefault) (mem_finiteRankCutoffFilter_iff.2 h)
 
-/-- If `k_Φ(t) < b`, then above every cutoff `B₀` lies a cutoff `B` with
-`sup_j Φ([B, t_j]) < b`. -/
+/-- If $`k_{\Phi}(t) < b`, then above every cutoff {lean}`B₀` lies a cutoff $`B` with
+$`\sup_j \Phi([B, t_j]) < b`. -/
 theorem exists_le_lt_of_quasicentralModulus_lt {Φ : OperatorIdealFamily.{u, v, v} 𝕜} {ι : Type*}
     {t : ι → H →L[𝕜] H} {b : ℝ≥0∞} (h : quasicentralModulus Φ t < b) {B₀ : H →L[𝕜] H}
     (hB₀ : B₀ ∈ finiteRankPositiveContractions 𝕜 H) :
@@ -220,7 +228,7 @@ theorem exists_le_lt_of_quasicentralModulus_lt {Φ : OperatorIdealFamily.{u, v, 
       ⟨B₀, hB₀, fun B hB h ↦ ⟨hB, h⟩⟩)
   exact ⟨B, hB, hB₀B, hBb⟩
 
-/-- On a finite-dimensional space the cutoff `1` is admissible and commutes with everything, so
+/-- On a finite-dimensional space the cutoff $`1` is admissible and commutes with everything, so
 the quasicentral modulus vanishes. -/
 @[simp]
 theorem quasicentralModulus_eq_zero_of_finiteDimensional [FiniteDimensional 𝕜 H]
@@ -253,7 +261,7 @@ theorem _root_.LinearIsometryEquiv.conjStarAlgEquiv_mem_finiteRankPositiveContra
     e.conjStarAlgEquiv_le_conjStarAlgEquiv_iff, e.conjStarAlgEquiv_le_conjStarAlgEquiv_iff]
 
 /-- Conjugation by an isometric isomorphism of Hilbert spaces carries the order filter of cutoffs
-on `H` to the order filter of cutoffs on `K`. -/
+on {lean}`H` to the order filter of cutoffs on {lean}`K`. -/
 theorem _root_.LinearIsometryEquiv.map_conjStarAlgEquiv_finiteRankCutoffFilter
     (e : H ≃ₗᵢ[𝕜] K) :
     map e.conjStarAlgEquiv (finiteRankCutoffFilter 𝕜 H) = finiteRankCutoffFilter 𝕜 K := by
@@ -272,7 +280,7 @@ theorem _root_.LinearIsometryEquiv.map_conjStarAlgEquiv_finiteRankCutoffFilter
       fun B hB hB₀ ↦ h _ (e.conjStarAlgEquiv_mem_finiteRankPositiveContractions_iff.2 hB)
         (e.conjStarAlgEquiv_le_conjStarAlgEquiv_iff.2 hB₀)⟩
 
-/-- **Unitary invariance.** Conjugating every operator of the family by an isometric isomorphism
+/-- *Unitary invariance.* Conjugating every operator of the family by an isometric isomorphism
 of Hilbert spaces does not change the quasicentral modulus. -/
 @[simp]
 theorem quasicentralModulus_conjStarAlgEquiv (Φ : OperatorIdealFamily.{u, v, v} 𝕜)
@@ -290,7 +298,7 @@ section Cutoff
 
 variable (K : Submodule 𝕜 H) [FiniteDimensional 𝕜 K] {R : H →L[𝕜] H}
 
-/-- The modified cutoff `P + (1 - P) R (1 - P)` is again a finite-rank positive contraction. -/
+/-- The modified cutoff $`P + (1 - P) R (1 - P)` is again a finite-rank positive contraction. -/
 private theorem starProjection_add_mem_finiteRankPositiveContractions
     (hR : R ∈ finiteRankPositiveContractions 𝕜 H) :
     K.starProjection + (1 - K.starProjection) * R * (1 - K.starProjection) ∈
@@ -315,8 +323,8 @@ private theorem starProjection_le_starProjection_add
     K.starProjection ≤ K.starProjection + (1 - K.starProjection) * R * (1 - K.starProjection) :=
   le_add_of_nonneg_right (one_sub_starProjection_mul_mul_nonneg K hR.2.1)
 
-/-- Replacing `R` by `P + (1 - P) R (1 - P)` changes the gauge by at most
-`2 Φ(P) ‖(1 - R) P‖`. -/
+/-- Replacing {lean}`R` by $`P + (1 - P) R (1 - P)` changes the gauge by at most
+$`2 \Phi(P) \|(1 - R) P\|`. -/
 private theorem gauge_starProjection_add_sub_le (Φ : OperatorIdealFamily.{u, v, v} 𝕜)
     (hR : R ∈ finiteRankPositiveContractions 𝕜 H) :
     Φ.gauge (K.starProjection + (1 - K.starProjection) * R * (1 - K.starProjection) - R) ≤
@@ -350,10 +358,10 @@ private theorem gauge_starProjection_add_sub_le (Φ : OperatorIdealFamily.{u, v,
 
 end Cutoff
 
-/-- **Upper bound from strongly convergent cutoffs.** Let `Φ` be finite on finite-rank operators
-and `t` a finite family. If finite-rank positive contractions `R a` converge strongly to `1` along
-a filter `l`, then `k_Φ(t) ≤ liminf_a sup_j Φ([R a, t_j])`, although strong convergence does not
-make the `R a` cofinal among the cutoffs. -/
+/-- *Upper bound from strongly convergent cutoffs.* Let {lean}`Φ` be finite on finite-rank operators
+and {lean}`t` a finite family. If finite-rank positive contractions $`R(a)` converge strongly to
+$`1` along a filter {lean}`l`, then $`k_{\Phi}(t) \le \liminf_a \sup_j \Phi([R a, t_j])`, although
+strong convergence does not make the $`R(a)` cofinal among the cutoffs. -/
 theorem quasicentralModulus_le_liminf_of_tendsto {Φ : OperatorIdealFamily.{u, v, v} 𝕜}
     (hΦ : ∀ T ∈ finiteRankOperators 𝕜 H, Φ.gauge T ≠ ∞) {ι : Type*} [Finite ι]
     (t : ι → H →L[𝕜] H) {α : Type*} {l : Filter α} {R : α → H →L[𝕜] H}
@@ -410,9 +418,9 @@ theorem quasicentralModulus_le_liminf_of_tendsto {Φ : OperatorIdealFamily.{u, v
             (Finset.mem_univ j)
     _ = b' + c * ‖(1 - R a) * P‖ₑ := by rw [hc_def]; ring
 
-/-- **Upper bound for `k_(p,1)` from strongly convergent cutoffs.** If finite-rank positive
-contractions `R a` converge strongly to `1`, then for a finite family `t`,
-`k_(p,1)(t) ≤ liminf_a sup_j ‖[R a, t_j]‖_(p,1)`. -/
+/-- *Upper bound for $`k_{p,1}` from strongly convergent cutoffs.* If finite-rank positive
+contractions $`R(a)` converge strongly to $`1`, then for a finite family {lean}`t`,
+$`k_{p,1}(t) \le \liminf_a \sup_j \|[R a, t_j]\|_{p,1}`. -/
 theorem quasicentralModulus_lorentz_le_liminf_of_tendsto (p : ℝ) (hp : 1 ≤ p) {ι : Type*}
     [Finite ι] (t : ι → H →L[𝕜] H) {α : Type*} {l : Filter α} {R : α → H →L[𝕜] H}
     (hR : ∀ᶠ a in l, R a ∈ finiteRankPositiveContractions 𝕜 H)
@@ -428,8 +436,8 @@ section Reducing
 variable (Φ : OperatorIdealFamily.{u, v, v} 𝕜) {ι : Type*} {t : ι → H →L[𝕜] H}
 variable {U : Submodule 𝕜 H} [CompleteSpace U]
 
-/-- Extending a finite-rank positive contraction on a complete subspace `U` by zero on `Uᗮ` gives
-a finite-rank positive contraction. -/
+/-- Extending a finite-rank positive contraction on a complete subspace {lean}`U` by zero on
+{lean}`Uᗮ` gives a finite-rank positive contraction. -/
 theorem _root_.Submodule.extendByZero_mem_finiteRankPositiveContractions {S : U →L[𝕜] U}
     (hS : S ∈ finiteRankPositiveContractions 𝕜 U) :
     U.extendByZero S ∈ finiteRankPositiveContractions 𝕜 H := by
@@ -443,8 +451,8 @@ theorem _root_.Submodule.extendByZero_mem_finiteRankPositiveContractions {S : U 
         simpa [Submodule.starProjection_top'] using
           (Submodule.starProjection_le_starProjection_iff (U := U) (V := ⊤)).2 le_top
 
-/-- The compression of a finite-rank positive contraction to a complete subspace `U` is a
-finite-rank positive contraction on `U`. -/
+/-- The compression of a finite-rank positive contraction to a complete subspace {lean}`U` is a
+finite-rank positive contraction on {lean}`U`. -/
 theorem
     _root_.Submodule.orthogonalProjectionOnto_comp_comp_subtypeL_mem_finiteRankPositiveContractions
     {B : H →L[𝕜] H} (hB : B ∈ finiteRankPositiveContractions 𝕜 H) :
@@ -456,9 +464,9 @@ theorem
     Submodule.orthogonalProjectionOnto_comp_comp_subtypeL_mono (U := U) hB1
 
 variable (U) in
-/-- **Cofinality of block-diagonal cutoffs.** Every finite-rank positive contraction on `H` lies
-below the sum of the zero extensions of a finite-rank positive contraction on `U` and one on
-`Uᗮ`: the cutoffs that are block diagonal for `H = U ⊕ Uᗮ` are cofinal. -/
+/-- *Cofinality of block-diagonal cutoffs.* Every finite-rank positive contraction on {lean}`H` lies
+below the sum of the zero extensions of a finite-rank positive contraction on {lean}`U` and one on
+{lean}`Uᗮ`: the cutoffs that are block diagonal for $`H = U \oplus U^\perp` are cofinal. -/
 theorem _root_.Submodule.exists_le_extendByZero_add_extendByZero_orthogonal {B₀ : H →L[𝕜] H}
     (hB₀ : B₀ ∈ finiteRankPositiveContractions 𝕜 H) :
     ∃ S₁ ∈ finiteRankPositiveContractions 𝕜 U, ∃ S₂ ∈ finiteRankPositiveContractions 𝕜 Uᗮ,
@@ -490,9 +498,10 @@ theorem _root_.Submodule.exists_le_extendByZero_add_extendByZero_orthogonal {B�
   simp [R, L₁.starProjection_eq_self_iff.2 h₁, L₂.starProjection_eq_self_iff.2 h₂]
 
 variable (U) in
-/-- **Restriction to a reducing subspace.** If every `t_j` commutes with the orthogonal projection
-onto a complete subspace `U`, the compressions `t_j|_U` have quasicentral modulus at most that of
-`t`. Applied to `Uᗮ`, the same bound holds for the restriction to the orthogonal complement. -/
+/-- *Restriction to a reducing subspace.* If every $`t_j` commutes with the orthogonal projection
+onto a complete subspace {lean}`U`, the compressions $`t_j|_U` have quasicentral modulus at most
+that of {lean}`t`. Applied to {lean}`Uᗮ`, the same bound holds for the restriction to the orthogonal
+complement. -/
 theorem quasicentralModulus_orthogonalProjectionOnto_comp_comp_subtypeL_le
     (ht : ∀ j, Commute U.starProjection (t j)) :
     quasicentralModulus Φ (fun j ↦ U.orthogonalProjectionOnto ∘L t j ∘L U.subtypeL) ≤
@@ -510,8 +519,9 @@ theorem quasicentralModulus_orthogonalProjectionOnto_comp_comp_subtypeL_le
   exact Φ.gauge_orthogonalProjectionOnto_comp_comp_subtypeL_le U U _
 
 variable (U) in
-/-- Block-diagonal cutoffs `S₁ ⊕ S₂` for `H = U ⊕ Uᗮ` with `sup_j Φ([S₁, t_j|_U]) < a` and
-`sup_j Φ([S₂, t_j|_Uᗮ]) < b` above any given cutoff give `k_Φ(t) ≤ a + b`. -/
+/-- Block-diagonal cutoffs $`S_1 \oplus S_2` for $`H = U \oplus U^\perp` with
+$`\sup_j \Phi([S_1, t_j|_U]) < a` and $`\sup_j \Phi([S_2, t_j|_{U^\perp}]) < b` above any given
+cutoff give $`k_{\Phi}(t) \le a + b`. -/
 private theorem quasicentralModulus_le_add_of_lt (ht : ∀ j, Commute U.starProjection (t j))
     {a b : ℝ≥0∞}
     (ha : quasicentralModulus Φ (fun j ↦ U.orthogonalProjectionOnto ∘L t j ∘L U.subtypeL) < a)
@@ -540,9 +550,9 @@ private theorem quasicentralModulus_le_add_of_lt (ht : ∀ j, Commute U.starProj
       ((Φ.gauge_extendByZero Uᗮ _).trans_le ((le_iSup_of_le j le_rfl).trans h₂b.le)))
 
 variable (U) in
-/-- **Reducing direct sums.** If every `t_j` commutes with the orthogonal projection onto a
-complete subspace `U`, so that `t_j = t_j|_U ⊕ t_j|_Uᗮ` for `H = U ⊕ Uᗮ`, then
-`k_Φ(t) ≤ k_Φ(t|_U) + k_Φ(t|_Uᗮ)`. -/
+/-- *Reducing direct sums.* If every $`t_j` commutes with the orthogonal projection onto a complete
+subspace {lean}`U`, so that $`t_j = t_j|_U \oplus t_j|_{U^\perp}` for $`H = U \oplus U^\perp`, then
+$`k_{\Phi}(t) \le k_{\Phi}(t|_U) + k_{\Phi}(t|_{U^\perp})`. -/
 theorem quasicentralModulus_le_orthogonalProjectionOnto_comp_comp_subtypeL_add_orthogonal
     (ht : ∀ j, Commute U.starProjection (t j)) :
     quasicentralModulus Φ t ≤
@@ -561,8 +571,8 @@ theorem quasicentralModulus_le_orthogonalProjectionOnto_comp_comp_subtypeL_add_o
 
 variable (U) in
 /-- Discarding a finite-dimensional reducing summand does not change the quasicentral modulus: if
-every `t_j` commutes with the orthogonal projection onto `U` and `Uᗮ` is finite-dimensional, then
-`k_Φ(t|_U) = k_Φ(t)`. -/
+every $`t_j` commutes with the orthogonal projection onto {lean}`U` and {lean}`Uᗮ` is
+finite-dimensional, then $`k_{\Phi}(t|_U) = k_{\Phi}(t)`. -/
 theorem
     quasicentralModulus_orthogonalProjectionOnto_comp_comp_subtypeL_of_finiteDimensional_orthogonal
     [FiniteDimensional 𝕜 Uᗮ] (ht : ∀ j, Commute U.starProjection (t j)) :

@@ -10,26 +10,33 @@ public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Analysis.Normed.Module.Basic
 public import Mathlib.Analysis.Calculus.Deriv.Basic
 import TauCeti.Analysis.ODE.ScalarLinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Solutions of `b' = μ b` that do not decay vanish
+# Solutions of $`b' = \mu b` that do not decay vanish
 
-A solution of the scalar linear equation `b' = μ(s) b` on `ℝ`, with values in a real normed space
-and a continuous real coefficient `μ`, is `b(s) = exp (∫_{s₀}^s μ) b(s₀)`
-(`TauCeti.eq_exp_integral_smul_of_hasDerivWithinAt_smul`). So its size is
-`‖b(s)‖ = ‖b(s₀)‖ exp ∫_{s₀}^s μ` (`TauCeti.norm_eq_mul_exp_integral_of_hasDerivAt`), it vanishes
-everywhere as soon as it vanishes at one point (`TauCeti.eq_zero_of_hasDerivAt_of_eq_zero`), and its
-size is monotone on every interval where `μ` has a sign. This file records two consequences, the
-decay alternatives that decide the kernels of the operators `d/ds - μ(s)` on half-lines:
+A solution of the scalar linear equation $`b' = \mu(s) b` on $`\mathbb{R}`, with values in a real
+normed space and a continuous real coefficient $`\mu`, is
+$`b(s) = \exp\left(\int_{s_0}^s \mu\right) b(s_0)`
+({name}`TauCeti.eq_exp_integral_smul_of_hasDerivWithinAt_smul`). So its size is
+$`\|b(s)\| = \|b(s_0)\| \exp \int_{s_0}^s \mu`
+({forward}`TauCeti.norm_eq_mul_exp_integral_of_hasDerivAt`), it vanishes everywhere as soon as it
+vanishes at one point ({forward}`TauCeti.eq_zero_of_hasDerivAt_of_eq_zero`), and its size is
+monotone on every interval where $`\mu` has a sign. This file records two consequences, the decay
+alternatives that decide the kernels of the operators $`d/ds - \mu(s)` on half-lines:
 
-* if `μ ≥ 0` on `[s₀, ∞)`, then `‖b‖` cannot decrease there, so a solution with `‖b‖²` integrable
-  on `(s₀, ∞)` vanishes (`TauCeti.eq_zero_of_hasDerivAt_of_integrableOn_Ioi`);
-* if `μ ≤ -δ < 0` on `(-∞, s₀]`, then `‖b‖` grows like `e^{δ (s₀ - s)}` going left, so a solution
-  bounded on `(-∞, s₀]` vanishes (`TauCeti.eq_zero_of_hasDerivAt_of_bounded_Iic`).
+* if $`\mu \ge 0` on $`[s_0, \infty)`, then $`\|b\|` cannot decrease there, so a solution with
+  $`\|b\|^2` integrable on $`(s_0, \infty)` vanishes
+  ({forward}`TauCeti.eq_zero_of_hasDerivAt_of_integrableOn_Ioi`);
+* if $`\mu \le -\delta < 0` on $`(-\infty, s_0]`, then $`\|b\|` grows like $`e^{\delta (s_0 - s)}`
+  going left, so a solution bounded on $`(-\infty, s_0]` vanishes
+  ({forward}`TauCeti.eq_zero_of_hasDerivAt_of_bounded_Iic`).
 
 These are the one-dimensional statements behind the vanishing of the Fourier modes of solutions of
-`∂s f + i ∂t f = ν(s) f` on the cylinder, in
-`TauCeti.Analysis.Complex.CauchyRiemann.CylinderModes`.
+$`\partial s f + i \partial t f = \nu(s) f` on the cylinder, in
+{module -checked}`TauCeti.Analysis.Complex.CauchyRiemann.CylinderModes`.
 -/
 
 public section
@@ -40,8 +47,8 @@ namespace TauCeti
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {b : ℝ → V} {μ : ℝ → ℝ}
 
-/-- The size of a solution of `b' = μ b` is `‖b(s)‖ = ‖b(s₀)‖ exp ∫_{s₀}^s μ`, by the
-integrating factor (`TauCeti.eq_exp_integral_smul_of_hasDerivWithinAt_smul`). -/
+/-- The size of a solution of $`b' = \mu b` is $`\|b(s)\| = \|b(s_0)\| \exp \int_{s_0}^s \mu`, by
+the integrating factor ({name}`TauCeti.eq_exp_integral_smul_of_hasDerivWithinAt_smul`). -/
 theorem norm_eq_mul_exp_integral_of_hasDerivAt (hμ : Continuous μ)
     (hb : ∀ s, HasDerivAt b (μ s • b s) s) (s₀ s : ℝ) :
     ‖b s‖ = ‖b s₀‖ * Real.exp (∫ r in s₀..s, μ r) := by
@@ -49,15 +56,16 @@ theorem norm_eq_mul_exp_integral_of_hasDerivAt (hμ : Continuous μ)
     (fun u _ ↦ (hb u).hasDerivWithinAt) (mem_univ s₀) (mem_univ s), norm_smul,
     Real.norm_of_nonneg (Real.exp_nonneg _), mul_comm]
 
-/-- A solution of `b' = μ b` vanishing at one point vanishes everywhere. -/
+/-- A solution of $`b' = \mu b` vanishing at one point vanishes everywhere. -/
 theorem eq_zero_of_hasDerivAt_of_eq_zero (hμ : Continuous μ)
     (hb : ∀ s, HasDerivAt b (μ s • b s) s) {s₀ : ℝ} (h₀ : b s₀ = 0) : b = 0 := by
   funext s
   rw [Pi.zero_apply, ← norm_eq_zero, norm_eq_mul_exp_integral_of_hasDerivAt hμ hb s₀ s, h₀,
     norm_zero, zero_mul]
 
-/-- **A square integrable solution that cannot decay at `+∞` vanishes.** If `b' = μ b` on `ℝ` with
-`μ` continuous and `μ ≥ 0` on `[s₀, ∞)`, and `‖b‖²` is integrable on `(s₀, ∞)`, then `b = 0`. -/
+/-- *A square integrable solution that cannot decay at $`+\infty` vanishes.* If $`b' = \mu b` on
+$`\mathbb{R}` with {lean}`μ` continuous and $`\mu \ge 0` on $`[s_0, \infty)`, and $`\|b\|^2` is
+integrable on $`(s_0, \infty)`, then $`b = 0`. -/
 theorem eq_zero_of_hasDerivAt_of_integrableOn_Ioi (hμ : Continuous μ)
     (hb : ∀ s, HasDerivAt b (μ s • b s) s) {s₀ : ℝ} (hμ₀ : ∀ s, s₀ ≤ s → 0 ≤ μ s)
     (hi : IntegrableOn (fun s ↦ ‖b s‖ ^ 2) (Ioi s₀)) : b = 0 := by
@@ -74,9 +82,10 @@ theorem eq_zero_of_hasDerivAt_of_integrableOn_Ioi (hμ : Continuous μ)
   rw [inter_eq_right.2 hsub, Real.volume_Ioi] at hlt
   exact hlt.ne rfl
 
-/-- **A bounded solution that must grow at `-∞` vanishes.** If `b' = μ b` on `ℝ` with `μ`
-continuous and `μ ≤ -δ < 0` on `(-∞, s₀]`, and `b` is bounded on `(-∞, s₀]`, then `b = 0`: going
-left from `s₀`, the size of `b` grows like `e^{δ (s₀ - s)}`. -/
+/-- *A bounded solution that must grow at $`-\infty` vanishes.* If $`b' = \mu b` on $`\mathbb{R}`
+with {lean}`μ` continuous and $`\mu \le -\delta < 0` on $`(-\infty, s_0]`, and {lean}`b` is bounded
+on $`(-\infty, s_0]`, then $`b = 0`: going left from {lean}`s₀`, the size of {lean}`b` grows like
+$`e^{\delta (s_0 - s)}`. -/
 theorem eq_zero_of_hasDerivAt_of_bounded_Iic (hμ : Continuous μ)
     (hb : ∀ s, HasDerivAt b (μ s • b s) s) {s₀ δ : ℝ} (hδ : 0 < δ) (hμ₀ : ∀ s ≤ s₀, μ s ≤ -δ)
     {C : ℝ} (hC : ∀ s ≤ s₀, ‖b s‖ ≤ C) : b = 0 := by

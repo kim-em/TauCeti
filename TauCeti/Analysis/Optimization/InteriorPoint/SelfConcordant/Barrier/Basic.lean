@@ -9,45 +9,51 @@ public import TauCeti.Analysis.Optimization.InteriorPoint.SelfConcordant.Basic
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.ODE.Gronwall.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Self-concordant barriers
 
-A *`ν`-self-concordant barrier* for an open convex set `U` of a real normed space is a
-self-concordant function `F` on `U` whose first derivative is controlled by its second:
+A _$`\nu`-self-concordant barrier_ for an open convex set $`U` of a real normed space is a
+self-concordant function $`F` on $`U` whose first derivative is controlled by its second:
 
-`DF(x)[v] ^ 2 ≤ ν * D²F(x)[v, v]` for every `x ∈ U` and every `v`.
+$`DF(x)[v]^2 \le \nu \cdot D^2F(x)[v, v]` for every $`x \in U` and every $`v`.
 
-The parameter `ν` governs the complexity of path-following methods. As for
-`TauCeti.SelfConcordantOn`, the blow-up of `F` at the frontier of `U` is not part of the
+The parameter $`\nu` governs the complexity of path-following methods. As for
+{name}`TauCeti.SelfConcordantOn`, the blow-up of $`F` at the frontier of $`U` is not part of the
 definition; results that need it assume it separately.
 
-The main result is the *barrier inequality*: for `ν > 0` and `x, y ∈ U`,
-`DF(x)[y - x] < ν`. Along the segment from `x` to `y` the function `φ s = DF(x + s (y - x))[y - x]`
-satisfies `φ ^ 2 ≤ ν * φ'`, and a function with this property on `[0, 1]` has `φ 0 < ν`
-(`TauCeti.mul_sub_lt_of_sq_le_mul_hasDerivAt`).
+The main result is the _barrier inequality_: for $`\nu > 0` and $`x, y \in U`,
+$`DF(x)[y - x] < \nu`. Along the segment from $`x` to $`y` the function
+$`\varphi(s) = DF(x + s(y - x))[y - x]` satisfies $`\varphi^2 \le \nu \cdot \varphi'`, and a
+function with this property on $`[0, 1]` has $`\varphi 0 < \nu`
+({name}`TauCeti.mul_sub_lt_of_sq_le_mul_hasDerivAt`).
 
 ## Main definitions
 
-* `TauCeti.IsSelfConcordantBarrier F U ν`: `F` is a `ν`-self-concordant barrier for `U`.
+* {forward_lean}`TauCeti.IsSelfConcordantBarrier F U ν`: $`F` is a $`\nu`-self-concordant
+  barrier for $`U`.
 
 ## Main results
 
-* `TauCeti.IsSelfConcordantBarrier.fderiv_sub_lt`: the barrier inequality
-  `DF(x)[y - x] < ν` for `ν > 0` and `x, y ∈ U`.
-* `TauCeti.isSelfConcordantBarrier_iff_sq_deriv_le`: on the real line the barrier condition is
-  `F' x ^ 2 ≤ ν * F'' x`.
-* `TauCeti.isSelfConcordantBarrier_neg_log`: `-log` is a `1`-self-concordant barrier for
-  `(0, ∞)`.
-* `TauCeti.IsSelfConcordantBarrier.fderiv_apply_eq_zero`: the first derivative of a barrier
+* {forward}`TauCeti.IsSelfConcordantBarrier.fderiv_sub_lt`: the barrier inequality
+  $`DF(x)[y - x] < \nu` for $`\nu > 0` and $`x, y \in U`.
+* {forward}`TauCeti.isSelfConcordantBarrier_iff_sq_deriv_le`: on the real line the barrier condition
+  is $`F'(x)^2 \le \nu \cdot F''(x)`.
+* {forward}`TauCeti.isSelfConcordantBarrier_neg_log`: $`-\log` is a $`1`-self-concordant barrier for
+  $`(0, \infty)`.
+* {forward}`TauCeti.IsSelfConcordantBarrier.fderiv_apply_eq_zero`: the first derivative of a barrier
   vanishes in every direction in which the second derivative vanishes; in particular the identity
-  of `ℝ` is a barrier for no `ν` (`TauCeti.not_isSelfConcordantBarrier_id`).
-* `TauCeti.IsSelfConcordantBarrier.mono_param`, `TauCeti.IsSelfConcordantBarrier.mono`: the
-  parameter may be increased, and the set may be shrunk to an open convex subset.
+  of $`\mathbb{R}` is a barrier for no $`\nu` ({forward}`TauCeti.not_isSelfConcordantBarrier_id`).
+* {forward}`TauCeti.IsSelfConcordantBarrier.mono_param`,
+  {forward}`TauCeti.IsSelfConcordantBarrier.mono`: the parameter may be increased, and the set may
+  be shrunk to an open convex subset.
 
 ## References
 
-* Yu. Nesterov, *Lectures on Convex Optimization*, 2nd ed., Springer Optimization and Its
+* Yu. Nesterov, _Lectures on Convex Optimization_, 2nd ed., Springer Optimization and Its
   Applications 137, Springer, 2018: Definition 5.3.2, p. 369, in the form (5.3.6), Example 5.3.1,
   p. 370, and Theorem 5.3.7, (5.3.10), p. 375.
 -/
@@ -61,10 +67,10 @@ namespace TauCeti
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {F : E → ℝ} {U : Set E} {ν : ℝ}
 
-/-- `F` is a *`ν`-self-concordant barrier* for `U`: it is self-concordant on `U`, and
-`DF(x)[v] ^ 2 ≤ ν * D²F(x)[v, v]` for every `x ∈ U` and every direction `v` (Nesterov,
-Definition 5.3.2 in the form (5.3.6)). The blow-up at the frontier of `U` is not part of the
-definition. -/
+/-- {lean}`F` is a _{lean}`ν`-self-concordant barrier_ for {lean}`U`: it is self-concordant on
+{lean}`U`, and $`DF(x)[v]^2 \le \nu \cdot D^2F(x)[v, v]` for every $`x \in U` and every direction
+$`v` (Nesterov, Definition 5.3.2 in the form (5.3.6)). The blow-up at the frontier of {lean}`U` is
+not part of the definition. -/
 structure IsSelfConcordantBarrier (F : E → ℝ) (U : Set E) (ν : ℝ) : Prop
     extends SelfConcordantOn F U where
   sq_fderiv_le : ∀ x ∈ U, ∀ v : E, fderiv ℝ F x v ^ 2 ≤ ν * fderiv ℝ (fderiv ℝ F) x v v
@@ -75,14 +81,15 @@ theorem isSelfConcordantBarrier_iff : IsSelfConcordantBarrier F U ν ↔ SelfCon
 
 namespace IsSelfConcordantBarrier
 
-/-- A `ν`-self-concordant barrier is a `ν'`-self-concordant barrier for every `ν' ≥ ν`. -/
+/-- A {lean}`ν`-self-concordant barrier is a {lean}`ν'`-self-concordant barrier for every
+$`\nu' \ge \nu`. -/
 theorem mono_param {ν' : ℝ} (h : IsSelfConcordantBarrier F U ν) (hν : ν ≤ ν') :
     IsSelfConcordantBarrier F U ν' :=
   ⟨h.toSelfConcordantOn, fun x hx v ↦ (h.sq_fderiv_le x hx v).trans
     (mul_le_mul_of_nonneg_right hν (h.fderiv_fderiv_self_nonneg hx v))⟩
 
-/-- A self-concordant barrier for `U` is one, with the same parameter, for every open convex
-subset of `U`. -/
+/-- A self-concordant barrier for {lean}`U` is one, with the same parameter, for every open convex
+subset of {lean}`U`. -/
 theorem mono {V : Set E} (h : IsSelfConcordantBarrier F U ν) (hV : IsOpen V) (hVc : Convex ℝ V)
     (hVU : V ⊆ U) : IsSelfConcordantBarrier F V ν :=
   ⟨h.toSelfConcordantOn.mono hV hVc hVU, fun x hx v ↦ h.sq_fderiv_le x (hVU hx) v⟩
@@ -95,8 +102,9 @@ theorem fderiv_apply_eq_zero (h : IsSelfConcordantBarrier F U ν) {x : E} (hx : 
   rw [hv, mul_zero] at h2
   exact pow_eq_zero_iff two_ne_zero |>.1 (le_antisymm h2 (sq_nonneg _))
 
-/-- **The barrier inequality.** For a `ν`-self-concordant barrier `F` for `U` with `ν > 0`, and
-`x, y ∈ U`, the derivative of `F` at `x` in the direction `y - x` is less than `ν`. -/
+/-- *The barrier inequality.* For a {lean}`ν`-self-concordant barrier {lean}`F` for {lean}`U` with
+$`\nu > 0`, and $`x, y \in U`, the derivative of {lean}`F` at {lean}`x` in the direction $`y - x` is
+less than {lean}`ν`. -/
 theorem fderiv_sub_lt (h : IsSelfConcordantBarrier F U ν) (hν : 0 < ν) {x y : E} (hx : x ∈ U)
     (hy : y ∈ U) : fderiv ℝ F x (y - x) < ν := by
   have hmem : ∀ s ∈ Icc (0 : ℝ) 1, x + s • (y - x) ∈ U := fun s hs ↦
@@ -117,9 +125,9 @@ theorem fderiv_sub_lt (h : IsSelfConcordantBarrier F U ν) (hν : 0 < ν) {x y :
 
 end IsSelfConcordantBarrier
 
-/-- **Self-concordant barriers on the real line.** A function `f` on `U ⊆ ℝ` is a
-`ν`-self-concordant barrier for `U` exactly when it is self-concordant on `U` and
-`f' x ^ 2 ≤ ν * f'' x` for every `x ∈ U`. -/
+/-- *Self-concordant barriers on the real line.* A function {lean}`f` on $`U \subseteq \mathbb{R}`
+is a {lean}`ν`-self-concordant barrier for {lean}`U` exactly when it is self-concordant on {lean}`U`
+and $`f'(x)^2 \le \nu \cdot f''(x)` for every $`x \in U`. -/
 theorem isSelfConcordantBarrier_iff_sq_deriv_le {f : ℝ → ℝ} {U : Set ℝ} :
     IsSelfConcordantBarrier f U ν ↔
       SelfConcordantOn f U ∧ ∀ x ∈ U, deriv f x ^ 2 ≤ ν * deriv (deriv f) x := by
@@ -131,8 +139,8 @@ theorem isSelfConcordantBarrier_iff_sq_deriv_le {f : ℝ → ℝ} {U : Set ℝ} 
     simp only [fderiv_eq_smul_deriv, iteratedDeriv_succ, iteratedDeriv_zero, smul_eq_mul]
     nlinarith [mul_nonneg (sq_nonneg v) (sub_nonneg.mpr h)]
 
-/-- **`-log` is a `1`-self-concordant barrier** for `(0, ∞)`, with equality in the barrier
-condition: its first and second derivatives are `-1 / x` and `1 / x ^ 2` (Nesterov,
+/-- *$`-\log` is a $`1`-self-concordant barrier* for $`(0, \infty)`, with equality in the barrier
+condition: its first and second derivatives are $`-1 / x` and $`1 / x^2` (Nesterov,
 Example 5.3.1). -/
 theorem isSelfConcordantBarrier_neg_log :
     IsSelfConcordantBarrier (fun x : ℝ ↦ -Real.log x) (Ioi 0) 1 := by
@@ -141,9 +149,9 @@ theorem isSelfConcordantBarrier_neg_log :
     funext fun x ↦ by rw [deriv.fun_neg, Real.deriv_log']
   simp [h1, deriv.fun_neg, deriv_inv, inv_pow]
 
-/-- The identity of `ℝ` is a self-concordant barrier for no parameter `ν`: a nonconstant linear
-function has vanishing second derivative and nonvanishing first derivative (Nesterov,
-Example 5.3.1). -/
+/-- The identity of $`\mathbb{R}` is a self-concordant barrier for no parameter {lean}`ν`: a
+nonconstant linear function has vanishing second derivative and nonvanishing first derivative
+(Nesterov, Example 5.3.1). -/
 theorem not_isSelfConcordantBarrier_id (ν : ℝ) :
     ¬IsSelfConcordantBarrier (fun x : ℝ ↦ x) univ ν := by
   intro h

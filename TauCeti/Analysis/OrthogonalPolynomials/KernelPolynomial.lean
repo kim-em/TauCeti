@@ -7,45 +7,54 @@ module
 
 public import TauCeti.Analysis.OrthogonalPolynomials.ChristoffelDarboux
 import TauCeti.Analysis.OrthogonalPolynomials.Zeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernel polynomials and the Christoffel function
 
-For a sequence `p` of real polynomials and a measure `μ` on `ℝ`, with squared norms
-`h_ℓ = ⟨p_ℓ, p_ℓ⟩`, the *kernel polynomial* of degree index `n` at `y` is
-`q_n = ∑_{ℓ ≤ n} (p_ℓ(y) / h_ℓ) p_ℓ`, the Christoffel–Darboux kernel `K_n(·, y)` as a polynomial in
-its first variable (DLMF 18.2.14).
+For a sequence $`p` of real polynomials and a measure $`\mu` on $`\mathbb{R}`, with squared norms
+$`h_{\mathcal{l}} = \langle p_{\mathcal{l}}, p_{\mathcal{l}}\rangle`, the _kernel polynomial_ of
+degree index $`n` at $`y` is
+$`q_n = \sum_{\mathcal{l} \le n} (p_{\mathcal{l}}(y) / h_{\mathcal{l}}) p_{\mathcal{l}}`, the
+Christoffel–Darboux kernel $`K_n(\cdot, y)` as a polynomial in its first variable (DLMF 18.2.14).
 
-For an orthogonal system of an orthogonality measure, pairing with `q_n` evaluates polynomials of
-degree at most `n` at `y`. This gives the bound `q(y)² ≤ K_n(y, y) ∫ q² dμ` for `deg q ≤ n`, with
-equality exactly for the multiples of `q_n`, so that `1 / K_n(y, y)`, the *Christoffel function*, is
-the minimum of `∫ q² dμ` over the `q` with `q(y) = 1`.
+For an orthogonal system of an orthogonality measure, pairing with $`q_n` evaluates polynomials of
+degree at most $`n` at $`y`. This gives the bound $`q(y)^2 \le K_n(y, y) \int q^2 \, d\mu` for
+$`\deg q \le n`, with equality exactly for the multiples of $`q_n`, so that $`1 / K_n(y, y)`, the
+_Christoffel function_, is the minimum of $`\int q^2 \, d\mu` over the $`q` with $`q(y) = 1`.
 
-If `μ` is concentrated on one side of `y`, the kernel polynomials at `y` are an orthogonal system
-for the measure `|y - x| dμ(x)`, the *Christoffel transform* of `μ` (DLMF 18.2.15). The degree of
-`q_n` is then `n` because `p_n(y) ≠ 0`.
+If $`\mu` is concentrated on one side of $`y`, the kernel polynomials at $`y` are an orthogonal
+system for the measure $`|y - x| \, d\mu(x)`, the _Christoffel transform_ of $`\mu` (DLMF 18.2.15).
+The degree of $`q_n` is then $`n` because $`p_n(y) \ne 0`.
 
 ## Main results
 
-* `kernelPolynomial_succ`: DLMF 18.2.16.
-* `pairing_kernelPolynomial_of_natDegree_le`: the reproducing property.
-* `sq_eval_le_cdKernel_self_mul_pairing`, `sq_eval_eq_cdKernel_self_mul_pairing_iff`: the bound on
-  `q(y)²` and its equality case.
-* `inv_cdKernel_self_le`, `isGreatest_sq_eval`: the extremal property of the Christoffel function,
-  as a minimum and as a maximum.
-* `isOrthogonal_kernelPolynomial`: the Christoffel transformation, DLMF 18.2.15.
+* {forward (full := TauCeti.OrthogonalPolynomials.kernelPolynomial_succ)}`kernelPolynomial_succ`:
+  DLMF 18.2.16.
+* {forward (full := TauCeti.OrthogonalPolynomials.pairing_kernelPolynomial_of_natDegree_le)}`pairing_kernelPolynomial_of_natDegree_le`:
+  the reproducing property.
+* {forward (full := TauCeti.OrthogonalPolynomials.sq_eval_le_cdKernel_self_mul_pairing)}`sq_eval_le_cdKernel_self_mul_pairing`,
+  {forward (full := TauCeti.OrthogonalPolynomials.sq_eval_eq_cdKernel_self_mul_pairing_iff)}`sq_eval_eq_cdKernel_self_mul_pairing_iff`:
+  the bound on $`q(y)^2` and its equality case.
+* {forward (full := TauCeti.OrthogonalPolynomials.inv_cdKernel_self_le)}`inv_cdKernel_self_le`,
+  {forward (full := TauCeti.OrthogonalPolynomials.isGreatest_sq_eval)}`isGreatest_sq_eval`: the
+  extremal property of the Christoffel function, as a minimum and as a maximum.
+* {forward (full := TauCeti.OrthogonalPolynomials.isOrthogonal_kernelPolynomial)}`isOrthogonal_kernelPolynomial`:
+  the Christoffel transformation, DLMF 18.2.15.
 
 ## References
 
-* T. S. Chihara, *An Introduction to Orthogonal Polynomials*, Gordon and Breach, 1978, Ch. I,
+* T. S. Chihara, _An Introduction to Orthogonal Polynomials_, Gordon and Breach, 1978, Ch. I,
   Theorem 7.1, p. 36, and Theorem 7.3, p. 38.
-* G. E. Andrews, R. Askey, R. Roy, *Special Functions*, Cambridge University Press, 1999,
+* G. E. Andrews, R. Askey, R. Roy, _Special Functions_, Cambridge University Press, 1999,
   Theorem 5.6.3, p. 260, and Theorem 5.6.5, p. 262.
-* NIST Digital Library of Mathematical Functions, §18.2(v), <https://dlmf.nist.gov/18.2.v>.
+* NIST Digital Library of Mathematical Functions, §18.2(v), {url}`https://dlmf.nist.gov/18.2.v`.
 
-The extremal property is adapted from B. Braams, `lean-DLMF`
-(<https://github.com/bjbraams/lean-DLMF>), file
-`DLMF/OrthogonalPolynomials/QuadratureAndKernels.lean`.
+The extremal property is adapted from B. Braams, lean-DLMF
+({url}`https://github.com/bjbraams/lean-DLMF`), file
+DLMF/OrthogonalPolynomials/QuadratureAndKernels.lean.
 -/
 
 public section
@@ -58,26 +67,26 @@ variable {μ : Measure ℝ} {p : ℕ → ℝ[X]} {q : ℝ[X]} {n : ℕ}
 
 /-! ### The kernel polynomial -/
 
-/-- `q_0 = (p_0(y) / h_0) p_0`. -/
+/-- $`q_0 = (p_0(y) / h_0) p_0`. -/
 @[simp]
 theorem kernelPolynomial_zero (μ : Measure ℝ) (p : ℕ → ℝ[X]) (y : ℝ) :
     kernelPolynomial μ p y 0 = C ((p 0).eval y / normSq μ p 0) * p 0 := by
   rw [kernelPolynomial_def, sum_range_one]
 
-/-- `q_{n+1} = q_n + (p_{n+1}(y) / h_{n+1}) p_{n+1}` (DLMF 18.2.16). -/
+/-- $`q_{n+1} = q_n + (p_{n+1}(y) / h_{n+1}) p_{n+1}` (DLMF 18.2.16). -/
 theorem kernelPolynomial_succ (μ : Measure ℝ) (p : ℕ → ℝ[X]) (y : ℝ) (n : ℕ) :
     kernelPolynomial μ p y (n + 1) = kernelPolynomial μ p y n +
       C ((p (n + 1)).eval y / normSq μ p (n + 1)) * p (n + 1) := by
   rw [kernelPolynomial_def, sum_range_succ, ← kernelPolynomial_def]
 
-/-- The kernel polynomials do not depend on the standardization of `p`. -/
+/-- The kernel polynomials do not depend on the standardization of {lean}`p`. -/
 theorem kernelPolynomial_C_mul (μ : Measure ℝ) (p : ℕ → ℝ[X]) {c : ℕ → ℝ}
     (hc : ∀ ℓ ≤ n, c ℓ ≠ 0) (y : ℝ) :
     kernelPolynomial μ (fun ℓ ↦ C (c ℓ) * p ℓ) y n = kernelPolynomial μ p y n :=
   Polynomial.funext fun x ↦ by simp only [eval_kernelPolynomial, cdKernel_C_mul μ p hc]
 
-/-- The kernel polynomial `q_n` has degree at most `n` if `p_ℓ` has degree at most `ℓ` for every
-`ℓ ≤ n`. -/
+/-- The kernel polynomial $`q_n` has degree at most {lean}`n` if $`p_{\mathcal{l}}` has degree at
+most $`\mathcal{l}` for every $`\mathcal{l} \le n`. -/
 theorem natDegree_kernelPolynomial_le (μ : Measure ℝ) (hp : ∀ ℓ ≤ n, (p ℓ).natDegree ≤ ℓ) (y : ℝ) :
     (kernelPolynomial μ p y n).natDegree ≤ n := by
   rw [kernelPolynomial_def]
@@ -85,8 +94,9 @@ theorem natDegree_kernelPolynomial_le (μ : Measure ℝ) (hp : ∀ ℓ ≤ n, (p
   have hℓn := mem_range_succ_iff.1 hℓ
   exact (natDegree_C_mul_le _ _).trans ((hp ℓ hℓn).trans hℓn)
 
-/-- The coefficient of `xⁿ` in the kernel polynomial `q_n` is `p_n(y) k_n / h_n`, where `k_n` is the
-leading coefficient of `p_n`, if `p_ℓ` has degree `ℓ` for every `ℓ ≤ n`. -/
+/-- The coefficient of $`x^n` in the kernel polynomial $`q_n` is $`p_n(y) k_n / h_n`, where $`k_n`
+is the leading coefficient of $`p_n`, if $`p_{\mathcal{l}}` has degree $`\mathcal{l}` for every
+$`\mathcal{l} \le n`. -/
 theorem coeff_kernelPolynomial (μ : Measure ℝ) (hp : ∀ ℓ ≤ n, (p ℓ).natDegree = ℓ) (y : ℝ) :
     (kernelPolynomial μ p y n).coeff n =
       (p n).eval y / normSq μ p n * (p n).leadingCoeff := by
@@ -101,8 +111,8 @@ theorem coeff_kernelPolynomial (μ : Measure ℝ) (hp : ∀ ℓ ≤ n, (p ℓ).n
 
 /-! ### The extremal property of the Christoffel function -/
 
-/-- **Reproducing property.** Pairing a polynomial of degree at most `n` with the kernel polynomial
-`q_n` at `y` evaluates it at `y`. -/
+/-- *Reproducing property.* Pairing a polynomial of degree at most {lean}`n` with the kernel
+polynomial $`q_n` at {lean}`y` evaluates it at {lean}`y`. -/
 theorem pairing_kernelPolynomial_of_natDegree_le (hμ : IsOrthogonalityMeasure μ)
     (hp : IsOrthogonal μ p) (hq : q.natDegree ≤ n) (y : ℝ) :
     pairing μ q (kernelPolynomial μ p y n) = q.eval y := by
@@ -110,8 +120,8 @@ theorem pairing_kernelPolynomial_of_natDegree_le (hμ : IsOrthogonalityMeasure �
   simp only [eval_kernelPolynomial, cdKernel_comm μ p n _ y]
   exact integral_mul_cdKernel_of_natDegree_le hμ hp hq y
 
-/-- The squared norm of the kernel polynomial at `y` is `K_n(y, y)`, for an orthogonal system of
-a measure with finite moments. -/
+/-- The squared norm of the kernel polynomial at {lean}`y` is $`K_n(y, y)`, for an orthogonal system
+of a measure with finite moments. -/
 theorem pairing_kernelPolynomial_self (hint : ∀ k : ℕ, Integrable (fun x : ℝ ↦ x ^ k) μ)
     (hp : IsOrthogonal μ p) (y : ℝ) (n : ℕ) :
     pairing μ (kernelPolynomial μ p y n) (kernelPolynomial μ p y n) = cdKernel μ p n y y := by
@@ -124,8 +134,8 @@ theorem pairing_kernelPolynomial_self (hint : ∀ k : ℕ, Integrable (fun x : �
   · simp [h0]
   · field_simp
 
-/-- The squared distance of `K_n(y, y) q` from `q(y) q_n`, where `q_n` is the kernel polynomial
-at `y`. -/
+/-- The squared distance of $`K_n(y, y) q` from $`q(y) q_n`, where $`q_n` is the kernel polynomial
+at {lean}`y`. -/
 private theorem pairing_self_sub_kernelPolynomial (hμ : IsOrthogonalityMeasure μ)
     (hp : IsOrthogonal μ p) (hq : q.natDegree ≤ n) (y : ℝ) :
     pairing μ (C (cdKernel μ p n y y) * q - C (q.eval y) * kernelPolynomial μ p y n)
@@ -137,16 +147,16 @@ private theorem pairing_self_sub_kernelPolynomial (hμ : IsOrthogonalityMeasure 
     pairing_kernelPolynomial_self hμ.integrable_pow hp]
   ring
 
-/-- **The Christoffel bound**: `q(y)² ≤ K_n(y, y) ∫ q² dμ` for every polynomial `q` of degree at
-most `n` and every real `y`. -/
+/-- *The Christoffel bound*: $`q(y)^2 \le K_n(y, y) \int q^2 \, d\mu` for every polynomial {lean}`q`
+of degree at most {lean}`n` and every real {lean}`y`. -/
 theorem sq_eval_le_cdKernel_self_mul_pairing (hμ : IsOrthogonalityMeasure μ)
     (hp : IsOrthogonal μ p) (hq : q.natDegree ≤ n) (y : ℝ) :
     q.eval y ^ 2 ≤ cdKernel μ p n y y * pairing μ q q := by
   have h := pairing_self_sub_kernelPolynomial hμ hp hq y ▸ pairing_self_nonneg μ _
   exact sub_nonneg.1 (nonneg_of_mul_nonneg_right h (hμ.cdKernel_self_pos hp n y))
 
-/-- **Equality in the Christoffel bound** holds exactly when `q` is the multiple
-`(q(y) / K_n(y, y)) q_n` of the kernel polynomial `q_n` at `y`. -/
+/-- *Equality in the Christoffel bound* holds exactly when {lean}`q` is the multiple
+$`(q(y) / K_n(y, y)) q_n` of the kernel polynomial $`q_n` at {lean}`y`. -/
 theorem sq_eval_eq_cdKernel_self_mul_pairing_iff (hμ : IsOrthogonalityMeasure μ)
     (hp : IsOrthogonal μ p) (hq : q.natDegree ≤ n) (y : ℝ) :
     q.eval y ^ 2 = cdKernel μ p n y y * pairing μ q q ↔
@@ -167,10 +177,11 @@ theorem sq_eval_eq_cdKernel_self_mul_pairing_iff (hμ : IsOrthogonalityMeasure �
       field_simp
     rw [he', mul_div_cancel₀ _ hK]
 
-/-- **The extremal property of the Christoffel function** (Chihara, Ch. I, Theorem 7.3;
-Andrews–Askey–Roy, Theorem 5.6.5): `1 / K_n(y, y)` is the minimum of `∫ q² dμ` over the polynomials
-`q` of degree at most `n` with `q(y) = 1`, attained at `K_n(·, y) / K_n(y, y)`. By
-`sq_eval_eq_cdKernel_self_mul_pairing_iff` this is the only minimizer. -/
+/-- *The extremal property of the Christoffel function* (Chihara, Ch. I, Theorem 7.3;
+Andrews–Askey–Roy, Theorem 5.6.5): $`1 / K_n(y, y)` is the minimum of $`\int q^2 \, d\mu` over the
+polynomials $`q` of degree at most {lean}`n` with $`q(y) = 1`, attained at
+$`K_n(\cdot, y) / K_n(y, y)`. By {name}`sq_eval_eq_cdKernel_self_mul_pairing_iff` this is the only
+minimizer. -/
 theorem inv_cdKernel_self_le (hμ : IsOrthogonalityMeasure μ) (hp : IsOrthogonal μ p) (n : ℕ)
     (y : ℝ) :
     (∀ q : ℝ[X], q.natDegree ≤ n → q.eval y = 1 → (cdKernel μ p n y y)⁻¹ ≤ pairing μ q q) ∧
@@ -185,8 +196,8 @@ theorem inv_cdKernel_self_le (hμ : IsOrthogonalityMeasure μ) (hp : IsOrthogona
   · rw [pairing_C_mul_left, pairing_C_mul_right,
       pairing_kernelPolynomial_self hμ.integrable_pow hp, inv_mul_cancel₀ hK.ne', mul_one]
 
-/-- `K_n(y, y)` is the maximum of `q(y)²` over the polynomials `q` of degree at most `n` with
-`∫ q² dμ = 1`. -/
+/-- $`K_n(y, y)` is the maximum of $`q(y)^2` over the polynomials $`q` of degree at most {lean}`n`
+with $`\int q^2 \, d\mu = 1`. -/
 theorem isGreatest_sq_eval (hμ : IsOrthogonalityMeasure μ) (hp : IsOrthogonal μ p) (n : ℕ)
     (y : ℝ) :
     IsGreatest ((fun q : ℝ[X] ↦ q.eval y ^ 2) '' {q | q.natDegree ≤ n ∧ pairing μ q q = 1})
@@ -206,8 +217,8 @@ theorem isGreatest_sq_eval (hμ : IsOrthogonalityMeasure μ) (hp : IsOrthogonal 
 
 /-! ### The Christoffel transformation -/
 
-/-- For `m ≠ n` the kernel polynomials `q_m` and `q_n` at `y` satisfy
-`∫ (x - y) q_m(x) q_n(x) dμ(x) = 0`, for every real `y`. -/
+/-- For $`m \ne n` the kernel polynomials $`q_m` and $`q_n` at {lean}`y` satisfy
+$`\int (x - y) q_m(x) q_n(x) \, d\mu(x) = 0`, for every real {lean}`y`. -/
 theorem pairing_X_sub_C_mul_kernelPolynomial_eq_zero (hμ : IsOrthogonalityMeasure μ)
     (hp : IsOrthogonal μ p) (y : ℝ) {m n : ℕ} (hmn : m ≠ n) :
     pairing μ ((X - C y) * kernelPolynomial μ p y m) (kernelPolynomial μ p y n) = 0 := by
@@ -223,10 +234,10 @@ theorem pairing_X_sub_C_mul_kernelPolynomial_eq_zero (hμ : IsOrthogonalityMeasu
     rw [natDegree_X_sub_C]
     omega
 
-/-- **The Christoffel transformation** (DLMF 18.2.15; Chihara, Ch. I, Theorem 7.1). Let `p` be an
-orthogonal system of an orthogonality measure `μ` that is concentrated on `(-∞, y]` or on
-`[y, ∞)`. Then `|y - x| dμ(x)` is an orthogonality measure and the kernel polynomials at `y` are an
-orthogonal system for it. -/
+/-- *The Christoffel transformation* (DLMF 18.2.15; Chihara, Ch. I, Theorem 7.1). Let {lean}`p` be
+an orthogonal system of an orthogonality measure {lean}`μ` that is concentrated on $`(-\infty, y]`
+or on $`[y, \infty)`. Then $`|y - x| \, d\mu(x)` is an orthogonality measure and the kernel
+polynomials at {lean}`y` are an orthogonal system for it. -/
 theorem isOrthogonal_kernelPolynomial (hμ : IsOrthogonalityMeasure μ) (hp : IsOrthogonal μ p)
     {y : ℝ} (hy : (∀ᵐ x ∂μ, x ≤ y) ∨ ∀ᵐ x ∂μ, y ≤ x) :
     IsOrthogonalityMeasure (μ.withDensity fun x ↦ ENNReal.ofReal |y - x|) ∧

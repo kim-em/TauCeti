@@ -11,45 +11,53 @@ import TauCeti.Analysis.Normed.Operator.Compact.Interpolation
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Adjoint
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.Compact
 import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.MinMax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideal property and invariances of the extended Schatten gauge
 
-For `1 ≤ p ≤ ∞`, the extended Schatten gauge `‖X‖_p` (`TauCeti.schattenGauge`) depends only on
-the approximation numbers `aₙ(X)` and is monotone in them: if `aₙ(Y) ≤ c aₙ(X)` for every `n`,
-then `‖Y‖_p ≤ c ‖X‖_p` (`TauCeti.schattenGauge_le_of_singularValue_le`). For `p < ∞` this is
-monotonicity of `(Σ' aₙ^p)^(1/p)`; at `p = ∞`, `Y` is compact when `X` is, its approximation
-numbers tending to zero, and `‖Y‖ = a₀(Y) ≤ c a₀(X) = c‖X‖`.
+For $`1 \le p \le \infty`, the extended Schatten gauge $`\|X\|_p` ({name}`TauCeti.schattenGauge`)
+depends only on the approximation numbers $`a_n(X)` and is monotone in them: if
+$`a_n(Y) \le c a_n(X)` for every $`n`, then $`\|Y\|_p \le c \|X\|_p`
+({forward}`TauCeti.schattenGauge_le_of_singularValue_le`). For $`p < \infty` this is monotonicity of
+$`(\Sigma' a_n^p)^{1/p}`; at $`p = \infty`, $`Y` is compact when $`X` is, its approximation numbers
+tending to zero, and $`\|Y\| = a_0(Y) \le c a_0(X) = c\|X\|`.
 
-Together with the inequality `aₙ(V X W) ≤ ‖V‖ aₙ(X) ‖W‖` and the adjoint invariance
-`aₙ(X†) = aₙ(X)`, this gives, for bounded operators between Hilbert spaces in any universes:
+Together with the inequality $`a_n(V X W) \le \|V\| a_n(X) \|W\|` and the adjoint invariance
+$`a_n(X^\dagger) = a_n(X)`, this gives, for bounded operators between Hilbert spaces in any
+universes:
 
-* `‖V X W‖_p ≤ ‖V‖ ‖X‖_p ‖W‖` (`TauCeti.schattenGauge_comp_comp_le`), and its one-sided forms
-  `‖V X‖_p ≤ ‖V‖ ‖X‖_p` (`TauCeti.schattenGauge_comp_le_left`) and `‖X W‖_p ≤ ‖X‖_p ‖W‖`
-  (`TauCeti.schattenGauge_comp_le_right`);
-* `‖A X B‖_p ≤ ‖X‖_p` for contractions `A`, `B`
-  (`TauCeti.schattenGauge_comp_comp_le_of_norm_le_one`);
-* `‖X†‖_p = ‖X‖_p` (`TauCeti.schattenGauge_adjoint`);
-* `‖U X W†‖_p = ‖X‖_p` for isometries `U`, `W`, in particular `‖U X U†‖_p = ‖X‖_p`
-  (`TauCeti.schattenGauge_linearIsometry_comp_comp_adjoint`): `X = U†(U X W†)W`;
-* finite-rank operators lie in every `S_p` (`TauCeti.schattenGauge_lt_top_of_rank_le`), their
-  approximation numbers vanishing from the rank on;
-* if the Gram operator `X† X` lies in `S_p`, then `X` lies in `S_q` for every `q ≥ 2p`
-  (`TauCeti.mem_finiteSubmodule_schattenOperatorGauge_of_adjoint_comp_self_mem`), since
-  `aₙ(X)² ≤ aₙ(X† X)`.
+* $`\|V X W\|_p \le \|V\| \|X\|_p \|W\|` ({forward}`TauCeti.schattenGauge_comp_comp_le`), and its
+  one-sided forms $`\|V X\|_p \le \|V\| \|X\|_p` ({forward}`TauCeti.schattenGauge_comp_le_left`) and
+  $`\|X W\|_p \le \|X\|_p \|W\|` ({forward}`TauCeti.schattenGauge_comp_le_right`);
+* $`\|A X B\|_p \le \|X\|_p` for contractions $`A`, $`B`
+  ({forward}`TauCeti.schattenGauge_comp_comp_le_of_norm_le_one`);
+* $`\|X^\dagger\|_p = \|X\|_p` ({forward}`TauCeti.schattenGauge_adjoint`);
+* $`\|U X W^\dagger\|_p = \|X\|_p` for isometries $`U`, $`W`, in particular
+  $`\|U X U^\dagger\|_p = \|X\|_p`
+  ({forward}`TauCeti.schattenGauge_linearIsometry_comp_comp_adjoint`):
+  $`X = U^\dagger (U X W^\dagger) W`;
+* finite-rank operators lie in every $`S_p` ({forward}`TauCeti.schattenGauge_lt_top_of_rank_le`),
+  their approximation numbers vanishing from the rank on;
+* if the Gram operator $`X^\dagger X` lies in $`S_p`, then $`X` lies in $`S_q` for every $`q \ge 2p`
+  ({forward}`TauCeti.mem_finiteSubmodule_schattenOperatorGauge_of_adjoint_comp_self_mem`), since
+  $`a_n(X)^2 \le a_n(X^\dagger X)`.
 
 The corresponding statements for the Schatten classes are
-`TauCeti.comp_comp_mem_finiteSubmodule_schattenOperatorGauge`,
-`TauCeti.adjoint_mem_finiteSubmodule_schattenOperatorGauge_iff` and
-`TauCeti.mem_finiteSubmodule_schattenOperatorGauge_of_rank_le`. The ideal property packages as
-the two-sided multiplication `A ↦ V A W : S_p(E, F) → S_p(E', F')`
-(`TauCeti.SchattenClass.compCompₗ`); for isometries `U`, `U'` the map `A ↦ U A U'†` has the
-contraction `B ↦ U† B U'` as a left inverse (`TauCeti.SchattenClass.compCompₗ_adjoint_compCompₗ`).
+{forward}`TauCeti.comp_comp_mem_finiteSubmodule_schattenOperatorGauge`,
+{forward}`TauCeti.adjoint_mem_finiteSubmodule_schattenOperatorGauge_iff` and
+{forward}`TauCeti.mem_finiteSubmodule_schattenOperatorGauge_of_rank_le`. The ideal property packages
+as the two-sided multiplication $`A \mapsto V A W : S_p(E, F) \to S_p(E', F')`
+({forward}`TauCeti.SchattenClass.compCompₗ`); for isometries $`U`, $`U'` the map
+$`A \mapsto U A U'^\dagger` has the contraction $`B \mapsto U^\dagger B U'` as a left inverse
+({forward}`TauCeti.SchattenClass.compCompₗ_adjoint_compCompₗ`).
 
 ## References
 
-* B. Simon, *Trace Ideals and Their Applications*, second edition, AMS, 2005, Chapter 2.
-* I. C. Gohberg, M. G. Krein, *Introduction to the Theory of Linear Nonselfadjoint Operators*,
+* B. Simon, _Trace Ideals and Their Applications_, second edition, AMS, 2005, Chapter 2.
+* I. C. Gohberg, M. G. Krein, _Introduction to the Theory of Linear Nonselfadjoint Operators_,
   Translations of Mathematical Monographs 18, AMS, 1969, Chapter III.
 -/
 
@@ -69,7 +77,7 @@ variable {𝕜 : Type*} [RCLike 𝕜] (p : ℝ≥0∞) [Fact (1 ≤ p)]
   [NormedAddCommGroup E'] [InnerProductSpace 𝕜 E'] [CompleteSpace E']
   [NormedAddCommGroup F'] [InnerProductSpace 𝕜 F'] [CompleteSpace F']
 
-/-- The `∞` case of `schattenGauge_le_of_singularValue_le`. -/
+/-- The $`\infty` case of {forward}`schattenGauge_le_of_singularValue_le`. -/
 private theorem schattenGauge_top_le_of_singularValue_le {X : E →L[𝕜] F} {Y : E' →L[𝕜] F'}
     {c : ℝ≥0} (h : ∀ n, Y.singularValue n ≤ c * X.singularValue n) :
     schattenGauge ∞ Y ≤ c * schattenGauge ∞ X := by
@@ -92,8 +100,8 @@ private theorem schattenGauge_top_le_of_singularValue_le {X : E →L[𝕜] F} {Y
     · rw [ENNReal.mul_top (ENNReal.coe_ne_zero.2 hc)]
       exact le_top
 
-/-- **Monotonicity in the approximation numbers.** If `aₙ(Y) ≤ c aₙ(X)` for every `n`, then
-`‖Y‖_p ≤ c ‖X‖_p`. -/
+/-- *Monotonicity in the approximation numbers.* If $`a_n(Y) \le c a_n(X)` for every $`n`, then
+$`\|Y\|_p \le c \|X\|_p`. -/
 theorem schattenGauge_le_of_singularValue_le {X : E →L[𝕜] F} {Y : E' →L[𝕜] F'} {c : ℝ≥0}
     (h : ∀ n, Y.singularValue n ≤ c * X.singularValue n) :
     schattenGauge p Y ≤ c * schattenGauge p X := by
@@ -112,7 +120,7 @@ theorem schattenGauge_eq_of_sameSingularValues {X : E →L[𝕜] F} {Y : E' →L
   · simpa using schattenGauge_le_of_singularValue_le p (c := 1) fun n ↦ by simp [h n]
   · simpa using schattenGauge_le_of_singularValue_le p (c := 1) fun n ↦ by simp [h n]
 
-/-- **Ideal property.** `‖V X W‖_p ≤ ‖V‖ ‖X‖_p ‖W‖` for bounded `V` and `W`. -/
+/-- *Ideal property.* $`\|V X W\|_p \le \|V\| \|X\|_p \|W\|` for bounded {lean}`V` and {lean}`W`. -/
 theorem schattenGauge_comp_comp_le (V : F →L[𝕜] F') (X : E →L[𝕜] F) (W : E' →L[𝕜] E) :
     schattenGauge p (V ∘L X ∘L W) ≤ ‖V‖ₑ * schattenGauge p X * ‖W‖ₑ := by
   have := schattenGauge_le_of_singularValue_le p (X := X) (Y := V ∘L X ∘L W)
@@ -121,35 +129,35 @@ theorem schattenGauge_comp_comp_le (V : F →L[𝕜] F') (X : E →L[𝕜] F) (W
   calc _ ≤ _ := this
     _ = _ := by push_cast; ring
 
-/-- **Left ideal property.** `‖V X‖_p ≤ ‖V‖ ‖X‖_p` for bounded `V`. -/
+/-- *Left ideal property.* $`\|V X\|_p \le \|V\| \|X\|_p` for bounded {lean}`V`. -/
 theorem schattenGauge_comp_le_left (V : F →L[𝕜] F') (X : E →L[𝕜] F) :
     schattenGauge p (V ∘L X) ≤ ‖V‖ₑ * schattenGauge p X := by
   rw [eNorm_eq_nnNorm]
   exact schattenGauge_le_of_singularValue_le p (V.singularValue_comp_le_left X)
 
-/-- **Right ideal property.** `‖X W‖_p ≤ ‖X‖_p ‖W‖` for bounded `W`. -/
+/-- *Right ideal property.* $`\|X W\|_p \le \|X\|_p \|W\|` for bounded {lean}`W`. -/
 theorem schattenGauge_comp_le_right (X : E →L[𝕜] F) (W : E' →L[𝕜] E) :
     schattenGauge p (X ∘L W) ≤ schattenGauge p X * ‖W‖ₑ := by
   rw [eNorm_eq_nnNorm, mul_comm]
   exact schattenGauge_le_of_singularValue_le p fun n ↦
     (X.singularValue_comp_le_right W n).trans_eq (mul_comm _ _)
 
-/-- **Adjoint invariance.** `‖X†‖_p = ‖X‖_p`. -/
+/-- *Adjoint invariance.* $`\|X^\dagger\|_p = \|X\|_p`. -/
 @[simp]
 theorem schattenGauge_adjoint (X : E →L[𝕜] F) : schattenGauge p (X†) = schattenGauge p X :=
   schattenGauge_eq_of_sameSingularValues p <|
     (sameSingularValues_iff _ _).2 (singularValue_adjoint X)
 
 /-- Composition on both sides by contractions does not increase the extended Schatten gauge:
-`‖A X B‖_p ≤ ‖X‖_p` when `‖A‖ ≤ 1` and `‖B‖ ≤ 1`. -/
+$`\|A X B\|_p \le \|X\|_p` when $`\|A\| \le 1` and $`\|B\| \le 1`. -/
 theorem schattenGauge_comp_comp_le_of_norm_le_one {A : F →L[𝕜] F'} {B : E' →L[𝕜] E}
     (hA : ‖A‖ ≤ 1) (hB : ‖B‖ ≤ 1) (X : E →L[𝕜] F) :
     schattenGauge p (A ∘L X ∘L B) ≤ schattenGauge p X := by
   simpa using schattenGauge_le_of_singularValue_le p (c := 1) fun n ↦ by
     simpa using singularValue_comp_comp_le_of_norm_le_one hA hB X n
 
-/-- **Isometry invariance.** For isometries `U` and `W`, `‖U X W†‖_p = ‖X‖_p`; in particular
-`‖U X U†‖_p = ‖X‖_p`. -/
+/-- *Isometry invariance.* For isometries {lean}`U` and {lean}`W`, $`\|U X W^\dagger\|_p = \|X\|_p`;
+in particular $`\|U X U^\dagger\|_p = \|X\|_p`. -/
 theorem schattenGauge_linearIsometry_comp_comp_adjoint (U : F →ₗᵢ[𝕜] F') (X : E →L[𝕜] F)
     (W : E →ₗᵢ[𝕜] E') :
     schattenGauge p (U.toContinuousLinearMap ∘L X ∘L W.toContinuousLinearMap†) =
@@ -170,7 +178,7 @@ theorem schattenGauge_linearIsometry_comp_comp_adjoint (U : F →ₗᵢ[𝕜] F'
     _ ≤ _ := schattenGauge_comp_comp_le_of_norm_le_one p U.norm_adjoint_toContinuousLinearMap_le
         W.norm_toContinuousLinearMap_le _
 
-/-- **Finite-rank operators lie in every Schatten class.** -/
+/-- *Finite-rank operators lie in every Schatten class.* -/
 theorem schattenGauge_lt_top_of_rank_le {X : E →L[𝕜] F} {k : ℕ} (hX : X.rank ≤ k) :
     schattenGauge p X < ∞ := by
   by_cases hp' : p = ∞
@@ -186,14 +194,14 @@ theorem schattenGauge_lt_top_of_rank_le {X : E →L[𝕜] F} {k : ℕ} (hX : X.r
   simpa only [OperatorGauge.mem_finiteSubmodule, schattenOperatorGauge_apply] using
     (mem_finiteSubmodule_schattenOperatorGauge_iff p hp' X).2 hsum
 
-/-- Finite-rank operators lie in every Schatten class `S_p`. -/
+/-- Finite-rank operators lie in every Schatten class $`S_p`. -/
 theorem mem_finiteSubmodule_schattenOperatorGauge_of_rank_le {X : E →L[𝕜] F} {k : ℕ}
     (hX : X.rank ≤ k) : X ∈ (schattenOperatorGauge p E F).finiteSubmodule :=
   OperatorGauge.mem_finiteSubmodule.2 <| by
     simpa only [schattenOperatorGauge_apply] using schattenGauge_lt_top_of_rank_le p hX
 
-/-- The canonical embedding of finite-rank operators from `E` to `F` in `S_p(E, F)`,
-for `1 ≤ p ≤ ∞`. -/
+/-- The canonical embedding of finite-rank operators from {lean}`E` to {lean}`F` in $`S_p(E, F)`,
+for $`1 \le p \le \infty`. -/
 def finiteRankToSchatten : ContinuousLinearMap.finiteRange 𝕜 E F →ₗ[𝕜] SchattenClass 𝕜 p E F :=
   (ContinuousLinearMap.finiteRange 𝕜 E F).subtype.liftOperatorGaugeCarrier fun A ↦ by
     obtain ⟨k, hk⟩ := (mem_finiteRange_iff_exists_rank_le ..).mp A.property
@@ -232,7 +240,7 @@ theorem inclusion_finiteRankToSchatten {p q : ℝ≥0∞} [Fact (1 ≤ p)] [Fact
     SchattenClass.inclusion hpq (finiteRankToSchatten p A) = finiteRankToSchatten q A :=
   OperatorGauge.Carrier.ext (by simp)
 
-/-- The Schatten classes form a two-sided ideal: `X ∈ S_p` implies `V X W ∈ S_p`. -/
+/-- The Schatten classes form a two-sided ideal: $`X \in S_p` implies $`V X W \in S_p`. -/
 theorem comp_comp_mem_finiteSubmodule_schattenOperatorGauge (V : F →L[𝕜] F') {X : E →L[𝕜] F}
     (hX : X ∈ (schattenOperatorGauge p E F).finiteSubmodule) (W : E' →L[𝕜] E) :
     V ∘L X ∘L W ∈ (schattenOperatorGauge p E' F').finiteSubmodule := by
@@ -240,15 +248,15 @@ theorem comp_comp_mem_finiteSubmodule_schattenOperatorGauge (V : F →L[𝕜] F'
   refine (schattenGauge_comp_comp_le p V X W).trans_lt ?_
   exact ENNReal.mul_lt_top (ENNReal.mul_lt_top eNorm_lt_top hX) eNorm_lt_top
 
-/-- An operator lies in `S_p` exactly when its adjoint does. -/
+/-- An operator lies in $`S_p` exactly when its adjoint does. -/
 theorem adjoint_mem_finiteSubmodule_schattenOperatorGauge_iff (X : E →L[𝕜] F) :
     X† ∈ (schattenOperatorGauge p F E).finiteSubmodule ↔
       X ∈ (schattenOperatorGauge p E F).finiteSubmodule := by
   simp only [OperatorGauge.mem_finiteSubmodule, schattenOperatorGauge_apply,
     schattenGauge_adjoint]
 
-/-- **Square-root estimate.** If the Gram operator `X† X` lies in `S_p`, then `X` lies in `S_q`
-for every `q ≥ 2p`. -/
+/-- *Square-root estimate.* If the Gram operator $`X^\dagger X` lies in $`S_p`, then {lean}`X` lies
+in $`S_q` for every $`q \ge 2p`. -/
 theorem mem_finiteSubmodule_schattenOperatorGauge_of_adjoint_comp_self_mem {q : ℝ≥0∞}
     [Fact (1 ≤ q)] (hpq : 2 * p ≤ q) {X : E →L[𝕜] F}
     (hX : X† ∘L X ∈ (schattenOperatorGauge p E E).finiteSubmodule) :
@@ -276,8 +284,8 @@ namespace SchattenClass
 
 variable {p}
 
-/-- Two-sided multiplication `A ↦ V A W : S_p(E, F) → S_p(E', F')` by bounded operators
-`V : F → F'` and `W : E' → E`. -/
+/-- Two-sided multiplication $`A \mapsto V A W : S_p(E, F) \to S_p(E', F')` by bounded operators
+$`V : F \to F'` and $`W : E' \to E`. -/
 def compCompₗ (V : F →L[𝕜] F') (W : E' →L[𝕜] E) :
     SchattenClass 𝕜 p E F →ₗ[𝕜] SchattenClass 𝕜 p E' F' where
   toFun A := ⟨V ∘L A.toContinuousLinearMap ∘L W,
@@ -293,8 +301,8 @@ theorem toContinuousLinearMap_compCompₗ (V : F →L[𝕜] F') (W : E' →L[�
     (compCompₗ V W A).toContinuousLinearMap = V ∘L A.toContinuousLinearMap ∘L W :=
   (rfl)
 
-/-- For isometries `U : F → F'` and `U' : E → E'`, `B ↦ U† B U'` is a left inverse of
-`A ↦ U A U'†`. -/
+/-- For isometries $`U : F \to F'` and $`U' : E \to E'`, $`B \mapsto U^\dagger B U'` is a left
+inverse of $`A \mapsto U A U'^\dagger`. -/
 @[simp]
 theorem compCompₗ_adjoint_compCompₗ (U : F →ₗᵢ[𝕜] F') (U' : E →ₗᵢ[𝕜] E')
     (A : SchattenClass 𝕜 p E F) :

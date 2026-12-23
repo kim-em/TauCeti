@@ -10,45 +10,52 @@ public import TauCeti.Analysis.OperatorIdeal.ApproximationNumber.HilbertSchmidt
 
 import TauCeti.Analysis.OperatorIdeal.Family.Modulus
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hilbert–Schmidt operator-ideal family
 
-The Hilbert–Schmidt family assigns to a bounded operator `T` between real or complex Hilbert spaces
-the square root `E_b(T)^(1/2)` of its Hilbert–Schmidt energy `E_b(T) = ∑' i, ‖T bᵢ‖ₑ²`, computed in
-any Hilbert basis `(bᵢ)` of the source. The four operator-ideal laws come directly from the geometry
-of the energy, without approximation numbers: subadditivity is Minkowski's inequality for
-unconditional sums in `ℝ≥0∞`, homogeneity is the scaling of the energy, domination of the operator
-norm and the two-sided ideal inequality are the energy bounds `‖T‖ₑ² ≤ E_b(T)` and
-`E(A T B) ≤ ‖A‖ₑ² E(T) ‖B‖ₑ²`. Like every operator-ideal family in one universe, the diagonal family
-is adjoint invariant (`OperatorIdealFamily.gauge_adjoint`), so it is symmetric.
+The Hilbert–Schmidt family assigns to a bounded operator $`T` between real or complex Hilbert spaces
+the square root $`E_b(T)^{1/2}` of its Hilbert–Schmidt energy $`E_b(T) = \sum_i \|T b_i\|_e^2`,
+computed in any Hilbert basis $`(b_i)` of the source. The four operator-ideal laws come directly
+from the geometry of the energy, without approximation numbers: subadditivity is Minkowski's
+inequality for unconditional sums in $`\mathbb{R}\ge0\infty`, homogeneity is the scaling of the
+energy, domination of the operator norm and the two-sided ideal inequality are the energy bounds
+$`\|T\|_e^2 \le E_b(T)` and $`E(A T B) \le \|A\|_e^2 E(T) \|B\|_e^2`. Like every operator-ideal
+family in one universe, the diagonal family is adjoint invariant
+({name (full := TauCeti.OperatorIdealFamily.gauge_adjoint)}`OperatorIdealFamily.gauge_adjoint`), so
+it is symmetric.
 
 An operator lies in the ideal exactly when its energy is finite, and there the ideal norm is the
-Hilbert–Schmidt norm `ContinuousLinearMap.hilbertSchmidtNorm`. The energy is the sum of the squared
-approximation numbers, so the Hilbert–Schmidt family is the `p = 2` member of the Schatten scale;
-in particular its normed carriers are complete.
+Hilbert–Schmidt norm {name}`ContinuousLinearMap.hilbertSchmidtNorm`. The energy is the sum of the
+squared approximation numbers, so the Hilbert–Schmidt family is the $`p = 2` member of the Schatten
+scale; in particular its normed carriers are complete.
 
 ## Main declarations
 
-* `TauCeti.OperatorIdealFamily.hilbertSchmidt`: the Hilbert–Schmidt operator-ideal family.
-* `TauCeti.OperatorIdealFamily.gauge_hilbertSchmidt`: its gauge is `E_b(T)^(1/2)` for every
-  Hilbert basis `b` of the source.
-* `TauCeti.OperatorIdealFamily.mem_finiteSubmodule_hilbertSchmidt_iff`: membership in the ideal is
-  finiteness of the energy.
-* `TauCeti.OperatorIdealFamily.adjoint_mem_hilbertSchmidt`: the adjoint of a Hilbert–Schmidt
-  operator is Hilbert–Schmidt.
-* `TauCeti.OperatorIdealFamily.toReal_gauge_hilbertSchmidt`: the ideal norm is the Hilbert–Schmidt
-  norm.
-* `TauCeti.OperatorIdealFamily.schatten_two`: the Schatten family at `p = 2` is the
+* {forward}`TauCeti.OperatorIdealFamily.hilbertSchmidt`: the Hilbert–Schmidt operator-ideal family.
+* {forward}`TauCeti.OperatorIdealFamily.gauge_hilbertSchmidt`: its gauge is $`E_b(T)^{1/2}` for
+  every Hilbert basis $`b` of the source.
+* {forward}`TauCeti.OperatorIdealFamily.mem_finiteSubmodule_hilbertSchmidt_iff`: membership in the
+  ideal is finiteness of the energy.
+* {forward}`TauCeti.OperatorIdealFamily.adjoint_mem_hilbertSchmidt`: the adjoint of a
+  Hilbert–Schmidt operator is Hilbert–Schmidt.
+* {forward}`TauCeti.OperatorIdealFamily.toReal_gauge_hilbertSchmidt`: the ideal norm is the
+  Hilbert–Schmidt norm.
+* {forward}`TauCeti.OperatorIdealFamily.schatten_two`: the Schatten family at $`p = 2` is the
   Hilbert–Schmidt family.
-* `TauCeti.OperatorIdealFamily.hilbertSchmidt_isComplete`: its normed carriers are complete.
-* `TauCeti.SymmetricOperatorIdealFamily.hilbertSchmidt`: the adjoint-invariant diagonal family.
+* {forward}`TauCeti.OperatorIdealFamily.hilbertSchmidt_isComplete`: its normed carriers are
+  complete.
+* {forward}`TauCeti.SymmetricOperatorIdealFamily.hilbertSchmidt`: the adjoint-invariant diagonal
+  family.
 
 ## References
 
-* M. Reed and B. Simon, *Methods of Modern Mathematical Physics I: Functional Analysis*, revised
+* M. Reed and B. Simon, _Methods of Modern Mathematical Physics I: Functional Analysis_, revised
   edition, Academic Press, 1980, Section VI.6.
-* B. Simon, *Trace Ideals and Their Applications*, second edition, AMS, 2005, Chapter 2.
+* B. Simon, _Trace Ideals and Their Applications_, second edition, AMS, 2005, Chapter 2.
 -/
 
 public section
@@ -63,9 +70,9 @@ namespace OperatorIdealFamily
 
 variable (𝕜 : Type u) [RCLike 𝕜]
 
-/-- The **Hilbert–Schmidt operator-ideal family**. Its gauge is the square root
-`E_b(T)^(1/2)` of the Hilbert–Schmidt energy, computed in a Hilbert basis `b` of the source chosen
-once and for all; by `gauge_hilbertSchmidt` every Hilbert basis gives the same value. -/
+/-- The *Hilbert–Schmidt operator-ideal family*. Its gauge is the square root
+$`E_b(T)^{1/2}` of the Hilbert–Schmidt energy, computed in a Hilbert basis $`b` of the source chosen
+once and for all; by {forward}`gauge_hilbertSchmidt` every Hilbert basis gives the same value. -/
 noncomputable def hilbertSchmidt : OperatorIdealFamily.{u, v, w} 𝕜 where
   gauge T := T.hilbertSchmidtEnergy (exists_hilbertBasis 𝕜 _).choose_spec.choose ^ (1 / 2 : ℝ)
   gauge_add_le S T := S.rpow_hilbertSchmidtEnergy_add_le T _
@@ -120,7 +127,7 @@ theorem toReal_gauge_hilbertSchmidt (T : E →L[𝕜] F) :
   obtain ⟨_, b, -⟩ := exists_hilbertBasis 𝕜 E
   rw [gauge_hilbertSchmidt T b, T.hilbertSchmidtNorm_eq_toReal_rpow b]
 
-/-- **The Hilbert–Schmidt endpoint of the Schatten scale.** The Schatten family at `p = 2` is the
+/-- *The Hilbert–Schmidt endpoint of the Schatten scale.* The Schatten family at $`p = 2` is the
 Hilbert–Schmidt family: the sum of the squared approximation numbers is the Hilbert–Schmidt
 energy. -/
 theorem schatten_two : schatten.{u, v, w} 𝕜 2 one_le_two = hilbertSchmidt 𝕜 := by
@@ -151,7 +158,7 @@ theorem hilbertSchmidt_toOperatorIdealFamily (𝕜 : Type u) [RCLike 𝕜] :
       OperatorIdealFamily.hilbertSchmidt.{u, v, v} 𝕜 :=
   (rfl)
 
-/-- The symmetric Schatten family at `p = 2` is the symmetric Hilbert–Schmidt family. -/
+/-- The symmetric Schatten family at $`p = 2` is the symmetric Hilbert–Schmidt family. -/
 theorem schatten_two (𝕜 : Type u) [RCLike 𝕜] :
     schatten.{u, v} 𝕜 2 one_le_two = hilbertSchmidt 𝕜 := by
   ext E F _ _ _ _ _ _ T

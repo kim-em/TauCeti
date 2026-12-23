@@ -13,102 +13,122 @@ import TauCeti.Analysis.Distribution.TestFunction.Integral
 import TauCeti.Analysis.PDE.DirichletProblem
 import TauCeti.Analysis.PDE.EnergyForm.SmallDrift
 import TauCeti.MeasureTheory.Function.Lp.Restriction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The energy form under restriction to a smaller domain
 
-Let `U ⊆ Ω` be open sets. Testing the restriction `u|_U ∈ H¹(U)` of `u ∈ H¹(Ω)` against
-`v ∈ H¹₀(U)` is the same as testing `u` against the zero extension of `v` to `Ω`: both jets of
-the extension vanish off `U`, and on `U` the jets of `u` and `u|_U` agree. Consequently a weak
-subsolution or supersolution on `Ω` restricts to one on `U`, and a weak solution of `L u = f` on
-`Ω` restricts to a weak solution of `L u = f` on `U`. This lets local estimates for weak
-subsolutions and supersolutions be proved on a ball, which has finite measure, without global
-integrability hypotheses on `Ω`.
+Let $`U \subseteq \Omega` be open sets. Testing the restriction $`u|_U \in H^1(U)` of
+$`u \in H^1(\Omega)` against $`v \in H^1_0(U)` is the same as testing $`u` against the zero
+extension of $`v` to $`\Omega`: both jets of the extension vanish off $`U`, and on $`U` the jets of
+$`u` and $`u|_U` agree. Consequently a weak subsolution or supersolution on $`\Omega` restricts to
+one on $`U`, and a weak solution of $`L(u) = f` on $`\Omega` restricts to a weak solution of
+$`L(u) = f` on $`U`. This lets local estimates for weak subsolutions and supersolutions be proved on
+a ball, which has finite measure, without global integrability hypotheses on $`\Omega`.
 
 ## Main declarations
 
-* `TauCeti.PDE.energyFormH1_restrictL`: `a(u|_U, v) = a(u, v₀)` for `v ∈ H¹₀(U)` with zero
-  extension `v₀ ∈ H¹₀(Ω)`.
-* `TauCeti.PDE.energyFormH1_extendByZeroL`: `a(u₀, v₀) = a(u, v)` for `u, v ∈ H¹₀(U)` with zero
-  extensions `u₀, v₀ ∈ H¹₀(Ω)`.
-* `TauCeti.PDE.energyFormH1_extendByZeroL_left`: `a(u₀, w) = a(u, w|_U)` for `u ∈ H¹₀(U)` with
-  zero extension `u₀ ∈ H¹₀(Ω)` and any `w ∈ H¹(Ω)`.
-* `TauCeti.PDE.isCoercive_energyFormH1L0_of_domain_le`: coercivity passes to smaller domains.
-* `TauCeti.PDE.energyFormH1_restrictL_nonpos`: weak subsolutions restrict to weak subsolutions.
-* `TauCeti.PDE.energyFormH1_restrictL_nonneg`: weak supersolutions restrict to weak
+* {forward}`TauCeti.PDE.energyFormH1_restrictL`: $`a(u|_U, v) = a(u, v_0)` for $`v \in H^1_0(U)`
+  with zero extension $`v_0 \in H^1_0(\Omega)`.
+* {forward}`TauCeti.PDE.energyFormH1_extendByZeroL`: $`a(u_0, v_0) = a(u, v)` for
+  $`u, v \in H^1_0(U)` with zero extensions $`u_0, v_0 \in H^1_0(\Omega)`.
+* {forward}`TauCeti.PDE.energyFormH1_extendByZeroL_left`: $`a(u_0, w) = a(u, w|_U)` for
+  $`u \in H^1_0(U)` with zero extension $`u_0 \in H^1_0(\Omega)` and any $`w \in H^1(\Omega)`.
+* {forward}`TauCeti.PDE.isCoercive_energyFormH1L0_of_domain_le`: coercivity passes to smaller
+  domains.
+* {forward}`TauCeti.PDE.energyFormH1_restrictL_nonpos`: weak subsolutions restrict to weak
+  subsolutions.
+* {forward}`TauCeti.PDE.energyFormH1_restrictL_nonneg`: weak supersolutions restrict to weak
   supersolutions.
-* `TauCeti.PDE.energyFormH1_restrictL_add_setIntegral_flux_nonneg`: the same for weak
-  supersolutions of an equation with a flux term `-∂ᵢ(eⁱ u)` inside the divergence.
-* `TauCeti.PDE.energyFormH1_restrictL_max_nonneg`: a weak supersolution that is nonnegative on
-  `U` restricts to a weak supersolution with the mass coefficient `c` replaced by `max c 0`.
-* `TauCeti.PDE.energyFormH1_restrictL_add_const_nonpos`,
-  `TauCeti.PDE.energyFormH1_restrictL_add_const_nonneg`: the restriction of a weak subsolution
-  or supersolution with no mass term, shifted by a constant, is again one.
-* `TauCeti.PDE.energyFormH1_restrictL_add_const_nonneg_of_mul_nonneg`: with a mass term `c`, the
-  same for a weak supersolution and a shift `δ` with `c δ ≥ 0`.
-* `TauCeti.PDE.energyFormH1_restrictL_add_const_nonneg_mass`: with a mass term, the restriction
-  of a nonnegative weak supersolution shifted by `δ > 0` is a weak supersolution of the equation
-  with the modified mass coefficient `c u⁺ / (u⁺ + δ)`, still bounded by `|c|`.
-* `TauCeti.PDE.aestronglyMeasurable_mass_add_const`, `TauCeti.PDE.norm_mass_add_const_le`: that
-  mass coefficient is measurable, and bounded by `|c|`.
-* `TauCeti.PDE.exists_energyFormH1_restrictL_add_const_nonneg`: the same shift with the mass
-  coefficient packaged existentially, as a measurable coefficient bounded by `|c|`.
-* `TauCeti.PDE.energyFormH1_restrictL_eq_setIntegral`: weak solutions restrict to weak solutions.
-* `TauCeti.PDE.energyFormH1_restrictL_eq_setIntegral_restrictL`: the same for data in `W^{k,2}(Ω)`,
-  restricted with it.
-* `TauCeti.PDE.energyFormH1_restrictL_eq_setIntegral_of_eqOn`: the same after replacing the
+* {forward}`TauCeti.PDE.energyFormH1_restrictL_add_setIntegral_flux_nonneg`: the same for weak
+  supersolutions of an equation with a flux term $`-\partial_i(e^i u)` inside the divergence.
+* {forward}`TauCeti.PDE.energyFormH1_restrictL_max_nonneg`: a weak supersolution that is nonnegative
+  on $`U` restricts to a weak supersolution with the mass coefficient $`c` replaced by
+  {forward_lean}`max c 0`.
+* {forward}`TauCeti.PDE.energyFormH1_restrictL_add_const_nonpos`,
+  {forward}`TauCeti.PDE.energyFormH1_restrictL_add_const_nonneg`: the restriction of a weak
+  subsolution or supersolution with no mass term, shifted by a constant, is again one.
+* {forward}`TauCeti.PDE.energyFormH1_restrictL_add_const_nonneg_of_mul_nonneg`: with a mass term
+  $`c`, the same for a weak supersolution and a shift $`\delta` with $`c \delta \ge 0`.
+* {forward}`TauCeti.PDE.energyFormH1_restrictL_add_const_nonneg_mass`: with a mass term, the
+  restriction of a nonnegative weak supersolution shifted by $`\delta > 0` is a weak supersolution
+  of the equation with the modified mass coefficient $`c u^+ / (u^+ + \delta)`, still bounded by
+  $`|c|`.
+* {forward}`TauCeti.PDE.aestronglyMeasurable_mass_add_const`,
+  {forward}`TauCeti.PDE.norm_mass_add_const_le`: that mass coefficient is measurable, and bounded by
+  $`|c|`.
+* {forward}`TauCeti.PDE.exists_energyFormH1_restrictL_add_const_nonneg`: the same shift with the
+  mass coefficient packaged existentially, as a measurable coefficient bounded by $`|c|`.
+* {forward}`TauCeti.PDE.energyFormH1_restrictL_eq_setIntegral`: weak solutions restrict to weak
+  solutions.
+* {forward}`TauCeti.PDE.energyFormH1_restrictL_eq_setIntegral_restrictL`: the same for data in
+  $`W^{k,2}(\Omega)`, restricted with it.
+* {forward}`TauCeti.PDE.energyFormH1_restrictL_eq_setIntegral_of_eqOn`: the same after replacing the
   principal coefficient by one that agrees with it on the subdomain.
-* `TauCeti.PDE.exists_energyFormH1_restrictL_eq_setIntegral`: a weak solution with data in
-  `W^{k,2}(Ω)` restricts to a weak solution on an open set between a compactly contained `V` and
-  `Ω`, with compact closure in `Ω`.
-* `TauCeti.PDE.exists_forcing_restrictL_of_eqOn`: for `b, c ∈ L∞(Ω)`, the restriction of a weak
-  solution to a set where the principal coefficient is replaced by an essentially bounded one
-  solves the equation without lower-order terms, with an `L²` forcing bounded by
-  `‖f‖₂ + ‖b‖_∞ ‖∇u‖₂ + ‖c‖_∞ ‖u‖₂` (`TauCeti.PDE.eLpNorm_sub_inner_gradient_sub_mul_value_le`).
-* `TauCeti.PDE.energyFormH1_restrictL_eq_neg_setIntegral_inner`: weak solutions of `L u = div F`
-  restrict to weak solutions of the same equation.
-* `TauCeti.PDE.energyFormH1_restrictL_eq_setIntegral_sub_setIntegral_inner`: weak solutions of
-  `L u = f + div F` restrict to weak solutions of the same equation.
-* `TauCeti.PDE.setIntegral_sub_setIntegral_inner_le_energyFormH1_restrictL`: weak supersolutions
-  of `L u ≥ f + div F` restrict to weak supersolutions of the same inequality.
-* `TauCeti.PDE.energyFormH1_restrictL_eq_of_forall_testFunction`: if a continuous functional
-  `ℓ` on `H¹(B)` agrees with `a(u, ·)` on test functions on `B ⊆ Ω`, then `a(u|_B, v) = ℓ(v)`
-  for every `v ∈ H¹₀(B)`.
-* `TauCeti.PDE.forall_energyFormH1_restrictL_eq_inner`: if `u` solves `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G`
-  weakly on `Ω`, tested against test functions, then on every open `B ⊆ Ω` on which `a` is
-  essentially bounded it satisfies `a(u, v) = ⟪G - c, ∇v⟫_{L²(B)}` for every `v ∈ H¹₀(B)` and
-  every constant `c` with `G - c ∈ L²(B)`, since constants have zero divergence. This is the
+* {forward}`TauCeti.PDE.exists_energyFormH1_restrictL_eq_setIntegral`: a weak solution with data in
+  $`W^{k,2}(\Omega)` restricts to a weak solution on an open set between a compactly contained $`V`
+  and $`\Omega`, with compact closure in $`\Omega`.
+* {forward}`TauCeti.PDE.exists_forcing_restrictL_of_eqOn`: for $`b, c \in L^\infty(\Omega)`, the
+  restriction of a weak solution to a set where the principal coefficient is replaced by an
+  essentially bounded one solves the equation without lower-order terms, with an $`L^2` forcing
+  bounded by $`\|f\|_2 + \|b\|_\infty \|\nabla u\|_2 + \|c\|_\infty \|u\|_2`
+  ({name}`TauCeti.PDE.eLpNorm_sub_inner_gradient_sub_mul_value_le`).
+* {forward}`TauCeti.PDE.energyFormH1_restrictL_eq_neg_setIntegral_inner`: weak solutions of
+  $`L(u) = \operatorname{div}(F)` restrict to weak solutions of the same equation.
+* {forward}`TauCeti.PDE.energyFormH1_restrictL_eq_setIntegral_sub_setIntegral_inner`: weak solutions
+  of $`L(u) = f + \operatorname{div}(F)` restrict to weak solutions of the same equation.
+* {forward}`TauCeti.PDE.setIntegral_sub_setIntegral_inner_le_energyFormH1_restrictL`: weak
+  supersolutions of $`L(u) \ge f + \operatorname{div}(F)` restrict to weak supersolutions of the
+  same inequality.
+* {forward}`TauCeti.PDE.energyFormH1_restrictL_eq_of_forall_testFunction`: if a continuous
+  functional $`\mathcal{l}` on $`H^1(B)` agrees with $`a(u, \cdot)` on test functions on
+  $`B \subseteq \Omega`, then $`a(u|_B, v) = \mathcal{l}(v)` for every $`v \in H^1_0(B)`.
+* {forward}`TauCeti.PDE.forall_energyFormH1_restrictL_eq_inner`: if $`u` solves
+  $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div}(G)` weakly on $`\Omega`, tested against
+  test functions, then on every open $`B \subseteq \Omega` on which $`a` is essentially bounded it
+  satisfies $`a(u, v) = \langle G - c, \nabla v\rangle_{L^2(B)}` for every $`v \in H^1_0(B)` and
+  every constant $`c` with $`G - c \in L^2(B)`, since constants have zero divergence. This is the
   hypothesis of the energy estimate for the replacement on a ball.
-* `TauCeti.PDE.forall_energyFormH1_restrictL_eq_inner_add_inner`: the same for
-  `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` with `f ∈ L²(B)`, which gives
-  `a(u, v) = ⟪G - c, ∇v⟫_{L²(B)} + ⟪f, v⟫_{L²(B)}`.
-* `TauCeti.PDE.energyFormH1_restrictL_ofTestFunctionₗ_eq_setIntegral_inner_add_setIntegral`: the
-  same equation for the restriction of `u` to `B`, tested against test functions on `B`.
-* `energyFormH1_restrictL_extendByZeroL_ofTestFunctionₗ_eq_setIntegral_inner_add_setIntegral`:
-  the zero extension of a weak solution `u ∈ H¹₀(Ω)` of `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` to an open
-  `W ⊇ Ω`, restricted to `W ∩ Ω`, solves the same equation there, tested against test functions.
-* `TauCeti.PDE.forall_energyFormH1_restrictL_eq_setIntegral`: if `u` solves `-∂ᵢ(aⁱʲ ∂ⱼu) = f`
-  weakly on `Ω`, tested against test functions, then on every open `B ⊆ Ω` on which `a` is
-  essentially bounded and `f` is square integrable it satisfies `a(u, v) = ∫_B f v` for every
-  `v ∈ H¹₀(B)`, with no integrability of `f` on all of `Ω`.
-* `TauCeti.PDE.forall_energyFormH1_restrictL_eq_setIntegral_sub_setIntegral_neg_inner`: the
-  same for `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` with `f, G - c ∈ L²(B)` for a constant `c`, in the integral
-  form `a(u, v) = ∫_B f v - ∫_B ⟪-(G - c), ∇v⟫`.
-* `TauCeti.PDE.forall_energyFormH1_restrictL_eq_of_eqOn`: if `u` solves `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G`
-  on `Ω`, tested against test functions, then `u|_B` solves `-∂ᵢ(a'ⁱʲ ∂ⱼu) = -div G` on an open
-  `B ⊆ Ω`, tested against test functions, for every `a'` equal to `a` on `B`.
-* `TauCeti.PDE.inner_toLp_gradient_ofTestFunctionₗ`: the test-function case,
-  `⟪G - c, ∇φ⟫_{L²(B)} = ∫_B ⟨G, ∇φ⟩`.
-* `TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_setIntegral_inner_of_forall_w1p0`: an equation
-  `a(u, v) = ∫_B ⟨G, ∇v⟩` tested against `H¹₀(B)` holds for test functions on `B`.
-* `TauCeti.PDE.setIntegral_matrixBilinearForm_eq_of_energyFormH1_eq`: an equation
-  `a(u, φ) = ∫_Ω ⟨G, ∇φ⟩ + ∫_Ω f φ` at a test function `φ`, in the integral form
-  `∫_Ω ⟨∇φ, a ∇u⟩ = ∫_Ω f φ + ∫_Ω ⟨G, ∇φ⟩`.
-* `TauCeti.PDE.forall_energyFormH1_restrictL_top_eq_setIntegral`: if `v ∈ H¹(ℝⁿ)` solves `Δv = G`
-  weakly, tested against compactly supported smooth functions, and `G = -F` on an open `Ω` with
-  `F ∈ L²(Ω)`, then `v|_Ω` solves `-Δv = F` weakly on `Ω`, tested against `H¹₀(Ω)`.
-* `TauCeti.PDE.energyFormH1_one_zero_zero_restrictL_eq_restrictL`: the Dirichlet forms of the
-  restrictions of two functions whose weak gradients agree almost everywhere on `U` coincide.
+* {forward}`TauCeti.PDE.forall_energyFormH1_restrictL_eq_inner_add_inner`: the same for
+  $`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div}(G)` with $`f \in L^2(B)`, which gives
+  $`a(u, v) = \langle G - c, \nabla v\rangle_{L^2(B)} + \langle f, v\rangle_{L^2(B)}`.
+* {forward}`TauCeti.PDE.energyFormH1_restrictL_ofTestFunctionₗ_eq_setIntegral_inner_add_setIntegral`:
+  the same equation for the restriction of $`u` to $`B`, tested against test functions on $`B`.
+* {forward (full := TauCeti.PDE.energyFormH1_restrictL_extendByZeroL_ofTestFunctionₗ_eq_setIntegral_inner_add_setIntegral)}`energyFormH1_restrictL_extendByZeroL_ofTestFunctionₗ_eq_setIntegral_inner_add_setIntegral`:
+  the zero extension of a weak solution $`u \in H^1_0(\Omega)` of
+  $`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div}(G)` to an open $`W \supseteq \Omega`,
+  restricted to $`W \cap \Omega`, solves the same equation there, tested against test functions.
+* {forward}`TauCeti.PDE.forall_energyFormH1_restrictL_eq_setIntegral`: if $`u` solves
+  $`-\partial_i(a^{ij} \partial_j u) = f` weakly on $`\Omega`, tested against test functions, then
+  on every open $`B \subseteq \Omega` on which $`a` is essentially bounded and $`f` is square
+  integrable it satisfies $`a(u, v) = \int_B f v` for every $`v \in H^1_0(B)`, with no integrability
+  of $`f` on all of $`\Omega`.
+* {forward}`TauCeti.PDE.forall_energyFormH1_restrictL_eq_setIntegral_sub_setIntegral_neg_inner`: the
+  same for $`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div}(G)` with
+  $`f, G - c \in L^2(B)` for a constant $`c`, in the integral form
+  $`a(u, v) = \int_B f v - \int_B \langle -(G - c), \nabla v\rangle`.
+* {forward}`TauCeti.PDE.forall_energyFormH1_restrictL_eq_of_eqOn`: if $`u` solves
+  $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div}(G)` on $`\Omega`, tested against test
+  functions, then $`u|_B` solves $`-\partial_i({a'}^{ij} \partial_j u) = -\operatorname{div}(G)` on
+  an open $`B \subseteq \Omega`, tested against test functions, for every $`a'` equal to $`a` on
+  $`B`.
+* {forward}`TauCeti.PDE.inner_toLp_gradient_ofTestFunctionₗ`: the test-function case,
+  $`\langle G - c, \nabla\varphi\rangle_{L^2(B)} = \int_B \langle G, \nabla\varphi\rangle`.
+* {forward}`TauCeti.PDE.energyFormH1_ofTestFunctionₗ_eq_setIntegral_inner_of_forall_w1p0`: an
+  equation $`a(u, v) = \int_B \langle G, \nabla v\rangle` tested against $`H^1_0(B)` holds for test
+  functions on $`B`.
+* {forward}`TauCeti.PDE.setIntegral_matrixBilinearForm_eq_of_energyFormH1_eq`: an equation
+  $`a(u, \varphi) = \int_{\Omega} \langle G, \nabla\varphi\rangle + \int_{\Omega} f \varphi` at a
+  test function $`\varphi`, in the integral form
+  $`\int_{\Omega} \langle\nabla\varphi, a \nabla u\rangle = \int_{\Omega} f \varphi + \int_{\Omega} \langle G, \nabla\varphi\rangle`.
+* {forward}`TauCeti.PDE.forall_energyFormH1_restrictL_top_eq_setIntegral`: if
+  $`v \in H^1(\mathbb{R}^n)` solves $`\Delta v = G` weakly, tested against compactly supported
+  smooth functions, and $`G = -F` on an open $`\Omega` with $`F \in L^2(\Omega)`, then
+  $`v|_{\Omega}` solves $`-\Delta v = F` weakly on $`\Omega`, tested against $`H^1_0(\Omega)`.
+* {forward}`TauCeti.PDE.energyFormH1_one_zero_zero_restrictL_eq_restrictL`: the Dirichlet forms of
+  the restrictions of two functions whose weak gradients agree almost everywhere on $`U` coincide.
 -/
 
 public section
@@ -124,8 +144,8 @@ namespace PDE
 variable {ι : Type*} [Fintype ι] {mu : Measure (EuclideanSpace ℝ ι)} [mu.IsAddHaarMeasure]
   {Omega U : Opens (EuclideanSpace ℝ ι)}
 
-/-- The jet field of the zero extension of `v ∈ H¹₀(U)` to `Ω ⊇ U` is the zero extension of the
-jet field of `v`. -/
+/-- The jet field of the zero extension of $`v \in H^1_0(U)` to $`\Omega \supseteq U` is the zero
+extension of the jet field of {lean}`v`. -/
 private theorem jetField_extendByZeroL_ae (hU : U ≤ Omega) (v : W1p0 mu U 2) :
     jetField (W1p0.extendByZeroL hU v : W1p mu Omega 2) =ᵐ[mu.restrict Omega]
       (U : Set (EuclideanSpace ℝ ι)).indicator (jetField (v : W1p mu U 2)) := by
@@ -139,15 +159,16 @@ private theorem jetField_extendByZeroL_ae (hU : U ≤ Omega) (v : W1p0 mu U 2) :
   · rw [indicator_of_notMem hxU, indicator_of_notMem hxU, indicator_of_notMem hxU]
     rfl
 
-/-- On `U ⊆ Ω`, the jet field of the restriction `w|_U` of `w ∈ H¹(Ω)` is that of `w`. -/
+/-- On $`U \subseteq \Omega`, the jet field of the restriction $`w|_U` of $`w \in H^1(\Omega)` is
+that of {lean}`w`. -/
 private theorem jetField_restrictL_ae (hU : U ≤ Omega) (w : W1p mu Omega 2) :
     jetField (W1p.restrictL hU w) =ᵐ[mu.restrict U] jetField w := by
   filter_upwards [W1p.value_restrictL_ae hU w, W1p.gradient_restrictL_ae hU w] with x hx hy
   rw [jetField_apply, jetField_apply, hx, hy]
 
-/-- **The energy form of a restriction.** For open sets `U ⊆ Ω`, `u ∈ H¹(Ω)` and `v ∈ H¹₀(U)`,
-the energy form on `U` of the restriction `u|_U` against `v` equals the energy form on `Ω` of `u`
-against the zero extension of `v`. -/
+/-- *The energy form of a restriction.* For open sets $`U \subseteq \Omega`, $`u \in H^1(\Omega)`
+and $`v \in H^1_0(U)`, the energy form on {lean}`U` of the restriction $`u|_U` against {lean}`v`
+equals the energy form on $`\Omega` of {lean}`u` against the zero extension of {lean}`v`. -/
 theorem energyFormH1_restrictL (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
     (b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) (c : EuclideanSpace ℝ ι → ℝ) (hU : U ≤ Omega)
     (u : W1p mu Omega 2) (v : W1p0 mu U 2) :
@@ -174,8 +195,9 @@ theorem energyFormH1_restrictL (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
         · rw [hx, indicator_of_mem hxU, indicator_of_mem hxU]
         · rw [hx, indicator_of_notMem hxU, indicator_of_notMem hxU, map_zero]
 
-/-- **The energy form of zero extensions.** For open sets `U ⊆ Ω` and `u, v ∈ H¹₀(U)`, the energy
-form on `Ω` of the zero-extensions of `u` and `v` equals the energy form of `u` and `v` on `U`. -/
+/-- *The energy form of zero extensions.* For open sets $`U \subseteq \Omega` and
+$`u, v \in H^1_0(U)`, the energy form on $`\Omega` of the zero-extensions of {lean}`u` and {lean}`v`
+equals the energy form of {lean}`u` and {lean}`v` on {lean}`U`. -/
 theorem energyFormH1_extendByZeroL (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
     (b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) (c : EuclideanSpace ℝ ι → ℝ) (hU : U ≤ Omega)
     (u v : W1p0 mu U 2) :
@@ -186,10 +208,11 @@ theorem energyFormH1_extendByZeroL (a : EuclideanSpace ℝ ι → Matrix ι ι �
   rw [W1p0.restrictL_extendByZeroL] at h
   exact h.symm
 
-/-- **The energy form of a zero extension against an arbitrary function.** For open sets
-`U ⊆ Ω`, `u ∈ H¹₀(U)` and `w ∈ H¹(Ω)`, the energy form on `Ω` of the zero extension of `u`
-against `w` equals the energy form on `U` of `u` against the restriction `w|_U`: the jet of the
-extension vanishes off `U`, and the energy density is linear in it. -/
+/-- *The energy form of a zero extension against an arbitrary function.* For open sets
+$`U \subseteq \Omega`, $`u \in H^1_0(U)` and $`w \in H^1(\Omega)`, the energy form on $`\Omega` of
+the zero extension of {lean}`u` against {lean}`w` equals the energy form on {lean}`U` of {lean}`u`
+against the restriction $`w|_U`: the jet of the extension vanishes off {lean}`U`, and the energy
+density is linear in it. -/
 theorem energyFormH1_extendByZeroL_left (a : EuclideanSpace ℝ ι → Matrix ι ι ℝ)
     (b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι) (c : EuclideanSpace ℝ ι → ℝ) (hU : U ≤ Omega)
     (u : W1p0 mu U 2) (w : W1p mu Omega 2) :
@@ -216,7 +239,7 @@ theorem energyFormH1_extendByZeroL_left (a : EuclideanSpace ℝ ι → Matrix ι
           (jetField (W1p.restrictL hU w) x) ∂mu :=
         integral_congr_ae (by filter_upwards [hjetU] with x hx; rw [hx])
 
-/-- **Coercivity passes to smaller domains.** Zero extension preserves both the Sobolev norm
+/-- *Coercivity passes to smaller domains.* Zero extension preserves both the Sobolev norm
 and the energy, so the same coercivity constant works on every smaller open set. -/
 theorem isCoercive_energyFormH1L0_of_domain_le {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ}
@@ -230,9 +253,10 @@ theorem isCoercive_energyFormH1L0_of_domain_le {a : EuclideanSpace ℝ ι → Ma
   simpa only [W1p0.norm_extendByZeroL, energyFormH1L0_apply, energyFormH1_extendByZeroL]
     using hbound (W1p0.extendByZeroL hU u)
 
-/-- **Weak subsolutions restrict to weak subsolutions.** If `u ∈ H¹(Ω)` satisfies `a(u, v) ≤ 0`
-for every nonnegative `v ∈ H¹₀(Ω)`, then for every open `U ⊆ Ω` its restriction `u|_U` satisfies
-`a(u|_U, v) ≤ 0` for every nonnegative `v ∈ H¹₀(U)`. -/
+/-- *Weak subsolutions restrict to weak subsolutions.* If $`u \in H^1(\Omega)` satisfies
+$`a(u, v) \le 0` for every nonnegative $`v \in H^1_0(\Omega)`, then for every open
+$`U \subseteq \Omega` its restriction $`u|_U` satisfies $`a(u|_U, v) \le 0` for every nonnegative
+$`v \in H^1_0(U)`. -/
 theorem energyFormH1_restrictL_nonpos {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ} (hU : U ≤ Omega)
     {u : W1p mu Omega 2}
@@ -244,9 +268,10 @@ theorem energyFormH1_restrictL_nonpos {a : EuclideanSpace ℝ ι → Matrix ι �
   rw [energyFormH1_restrictL]
   exact hu _ (W1p0.ae_nonneg_value_extendByZeroL hU hv)
 
-/-- **Weak supersolutions restrict to weak supersolutions.** If `u ∈ H¹(Ω)` satisfies
-`a(u, v) ≥ 0` for every nonnegative `v ∈ H¹₀(Ω)`, then for every open `U ⊆ Ω` its restriction
-`u|_U` satisfies `a(u|_U, v) ≥ 0` for every nonnegative `v ∈ H¹₀(U)`. -/
+/-- *Weak supersolutions restrict to weak supersolutions.* If $`u \in H^1(\Omega)` satisfies
+$`a(u, v) \ge 0` for every nonnegative $`v \in H^1_0(\Omega)`, then for every open
+$`U \subseteq \Omega` its restriction $`u|_U` satisfies $`a(u|_U, v) \ge 0` for every nonnegative
+$`v \in H^1_0(U)`. -/
 theorem energyFormH1_restrictL_nonneg {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ} (hU : U ≤ Omega)
     {u : W1p mu Omega 2}
@@ -261,11 +286,11 @@ theorem energyFormH1_restrictL_nonneg {a : EuclideanSpace ℝ ι → Matrix ι �
   linarith
 
 open scoped InnerProductSpace in
-/-- **Weak supersolutions with a flux term restrict.** If `u ∈ H¹(Ω)` is a weak supersolution of
-`-∂ᵢ(aⁱʲ ∂ⱼu + eⁱ u) + bⁱ ∂ᵢu + c u ≥ 0` on `Ω`, that is,
-`a(u, v) + ∫_Ω u ⟪e, ∇v⟫ ≥ 0` for every nonnegative `v ∈ H¹₀(Ω)`, then for every open `U ⊆ Ω` its
-restriction `u|_U` is one on `U`: a nonnegative `v ∈ H¹₀(U)` is tested through its zero extension
-to `Ω`. -/
+/-- *Weak supersolutions with a flux term restrict.* If $`u \in H^1(\Omega)` is a weak supersolution
+of $`-\partial_i(a^{ij} \partial_j u + e^i u) + b^i \partial_i u + c u \ge 0` on $`\Omega`, that is,
+$`a(u, v) + \int_\Omega u \langle e, \nabla v\rangle \ge 0` for every nonnegative
+$`v \in H^1_0(\Omega)`, then for every open $`U \subseteq \Omega` its restriction $`u|_U` is one on
+{lean}`U`: a nonnegative $`v \in H^1_0(U)` is tested through its zero extension to $`\Omega`. -/
 theorem energyFormH1_restrictL_add_setIntegral_flux_nonneg
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b e : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {c : EuclideanSpace ℝ ι → ℝ} (hU : U ≤ Omega) {u : W1p mu Omega 2}
@@ -300,11 +325,12 @@ theorem energyFormH1_restrictL_add_setIntegral_flux_nonneg
   rw [energyFormH1_restrictL a b c hU u v, ← hflux]
   exact hu _ hv₀
 
-/-- **Dropping the negative part of the mass coefficient.** Let `u ∈ H¹(Ω)` be a weak
-supersolution, `a(u, v) ≥ 0` for every nonnegative `v ∈ H¹₀(Ω)`, with an essentially bounded
-energy density for the principal and drift coefficients and an essentially bounded mass
-coefficient `c` on an open `U ⊆ Ω`. If `u ≥ 0` almost everywhere on `U`, then the restriction
-`u|_U` is a weak supersolution in `U` of the equation with mass coefficient `c⁺ = max c 0`. -/
+/-- *Dropping the negative part of the mass coefficient.* Let $`u \in H^1(\Omega)` be a weak
+supersolution, $`a(u, v) \ge 0` for every nonnegative $`v \in H^1_0(\Omega)`, with an essentially
+bounded energy density for the principal and drift coefficients and an essentially bounded mass
+coefficient {lean}`c` on an open $`U \subseteq \Omega`. If $`u \ge 0` almost everywhere on
+{lean}`U`, then the restriction $`u|_U` is a weak supersolution in {lean}`U` of the equation with
+mass coefficient {lean}`c⁺ = max c 0`. -/
 theorem energyFormH1_restrictL_max_nonneg {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ} (hU : U ≤ Omega)
     (hab : MemLp (fun x => energyIntegrand (a x) (b x) 0) ⊤ (mu.restrict U))
@@ -332,10 +358,11 @@ theorem energyFormH1_restrictL_max_nonneg {a : EuclideanSpace ℝ ι → Matrix 
   rw [h1]
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_left _ _) h2) h3
 
-/-- **Shifted weak subsolutions.** If `u ∈ H¹(Ω)` satisfies `a(u, v) ≤ 0` for every nonnegative
-`v ∈ H¹₀(Ω)`, for an energy form with no mass term, then for every open `U ⊆ Ω` of finite measure
-and every constant `δ`, the shifted restriction `u|_U + δ ∈ H¹(U)` satisfies `a(u|_U + δ, v) ≤ 0`
-for every nonnegative `v ∈ H¹₀(U)`. -/
+/-- *Shifted weak subsolutions.* If $`u \in H^1(\Omega)` satisfies $`a(u, v) \le 0` for every
+nonnegative $`v \in H^1_0(\Omega)`, for an energy form with no mass term, then for every open
+$`U \subseteq \Omega` of finite measure and every constant {lean}`δ`, the shifted restriction
+$`u|_U + \delta \in H^1(U)` satisfies $`a(u|_U + \delta, v) \le 0` for every nonnegative
+$`v \in H^1_0(U)`. -/
 theorem energyFormH1_restrictL_add_const_nonpos {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} (hU : U ≤ Omega)
     [IsFiniteMeasure (mu.restrict U)] {u : W1p mu Omega 2}
@@ -347,10 +374,11 @@ theorem energyFormH1_restrictL_add_const_nonpos {a : EuclideanSpace ℝ ι → M
   rw [energyFormH1_add_const_left]
   exact energyFormH1_restrictL_nonpos hU hu v hv
 
-/-- **Shifted weak supersolutions.** If `u ∈ H¹(Ω)` satisfies `a(u, v) ≥ 0` for every nonnegative
-`v ∈ H¹₀(Ω)`, for an energy form with no mass term, then for every open `U ⊆ Ω` of finite measure
-and every constant `δ`, the shifted restriction `u|_U + δ ∈ H¹(U)` satisfies `a(u|_U + δ, v) ≥ 0`
-for every nonnegative `v ∈ H¹₀(U)`. -/
+/-- *Shifted weak supersolutions.* If $`u \in H^1(\Omega)` satisfies $`a(u, v) \ge 0` for every
+nonnegative $`v \in H^1_0(\Omega)`, for an energy form with no mass term, then for every open
+$`U \subseteq \Omega` of finite measure and every constant {lean}`δ`, the shifted restriction
+$`u|_U + \delta \in H^1(U)` satisfies $`a(u|_U + \delta, v) \ge 0` for every nonnegative
+$`v \in H^1_0(U)`. -/
 theorem energyFormH1_restrictL_add_const_nonneg {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} (hU : U ≤ Omega)
     [IsFiniteMeasure (mu.restrict U)] {u : W1p mu Omega 2}
@@ -362,13 +390,15 @@ theorem energyFormH1_restrictL_add_const_nonneg {a : EuclideanSpace ℝ ι → M
   rw [energyFormH1_add_const_left]
   exact energyFormH1_restrictL_nonneg hU hu v hv
 
-/-- **Shifted weak supersolutions with a mass term.** Let `u ∈ H¹(Ω)` satisfy `a(u, v) ≥ 0` for
-every nonnegative `v ∈ H¹₀(Ω)`, for an energy form with drift `b` and mass coefficient `c`, and let
-`U ⊆ Ω` be open of finite measure, with an essentially bounded energy density for `a` and `b` and a
-bounded `c` on `U`. Then for every constant `δ` with `c δ ≥ 0` almost everywhere on `U`, the
-shifted restriction `u|_U + δ ∈ H¹(U)` satisfies `a(u|_U + δ, v) ≥ 0` for every nonnegative
-`v ∈ H¹₀(U)`, since `a(u|_U + δ, v) = a(u|_U, v) + ∫_U c δ v`. Without a mass term this is
-`TauCeti.PDE.energyFormH1_restrictL_add_const_nonneg`, for every `δ`. -/
+/-- *Shifted weak supersolutions with a mass term.* Let $`u \in H^1(\Omega)` satisfy
+$`a(u, v) \ge 0` for every nonnegative $`v \in H^1_0(\Omega)`, for an energy form with drift
+{lean}`b` and mass coefficient {lean}`c`, and let $`U \subseteq \Omega` be open of finite measure,
+with an essentially bounded energy density for {lean}`a` and {lean}`b` and a bounded {lean}`c` on
+{lean}`U`. Then for every constant {lean}`δ` with $`c \delta \ge 0` almost everywhere on {lean}`U`,
+the shifted restriction $`u|_U + \delta \in H^1(U)` satisfies $`a(u|_U + \delta, v) \ge 0` for every
+nonnegative $`v \in H^1_0(U)`, since $`a(u|_U + \delta, v) = a(u|_U, v) + \int_U c \delta v`.
+Without a mass term this is {name}`TauCeti.PDE.energyFormH1_restrictL_add_const_nonneg`, for every
+{lean}`δ`. -/
 theorem energyFormH1_restrictL_add_const_nonneg_of_mul_nonneg
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {c : EuclideanSpace ℝ ι → ℝ} (hU : U ≤ Omega) [IsFiniteMeasure (mu.restrict U)]
@@ -385,11 +415,12 @@ theorem energyFormH1_restrictL_add_const_nonneg_of_mul_nonneg
   filter_upwards [hcδ, hv] with x hxc hx
   exact mul_nonneg hxc hx
 
-/-- **Shifted nonnegative supersolutions with a mass coefficient.** Let `u` be a weak
-supersolution of `-∂ᵢ(aⁱʲ ∂ⱼu) + bⁱ ∂ᵢu + c u ≥ 0` on `Ω`, let `U ⊆ Ω` be open of finite measure
-with `u ≥ 0` almost everywhere on `U`, and let `δ > 0`. Then `u|_U + δ` is a weak supersolution
-on `U` of the equation with the mass coefficient `c u⁺ / (u⁺ + δ)`, whose product with `u + δ` is
-`c u`. Unlike `c`, this coefficient depends on `u`, but it is bounded by `|c|`. -/
+/-- *Shifted nonnegative supersolutions with a mass coefficient.* Let {lean}`u` be a weak
+supersolution of $`-\partial_i(a^{ij} \partial_j u) + b^i \partial_i u + c u \ge 0` on $`\Omega`,
+let $`U \subseteq \Omega` be open of finite measure with $`u \ge 0` almost everywhere on {lean}`U`,
+and let $`\delta > 0`. Then $`u|_U + \delta` is a weak supersolution on {lean}`U` of the equation
+with the mass coefficient $`c u^+ / (u^+ + \delta)`, whose product with $`u + \delta` is $`c u`.
+Unlike {lean}`c`, this coefficient depends on {lean}`u`, but it is bounded by $`|c|`. -/
 theorem energyFormH1_restrictL_add_const_nonneg_mass
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {c : EuclideanSpace ℝ ι → ℝ} (hU : U ≤ Omega)
@@ -408,8 +439,9 @@ theorem energyFormH1_restrictL_add_const_nonneg_mass
   rw [h2, max_eq_left h3]
   field_simp
 
-/-- The mass coefficient `c u⁺ / (u⁺ + δ)` of `energyFormH1_restrictL_add_const_nonneg_mass` is
-almost everywhere strongly measurable on every open `U ⊆ Ω` when `c` is on `Ω`. -/
+/-- The mass coefficient $`c u^+ / (u^+ + \delta)` of
+{name}`energyFormH1_restrictL_add_const_nonneg_mass` is almost everywhere strongly measurable on
+every open $`U \subseteq \Omega` when {lean}`c` is on $`\Omega`. -/
 theorem aestronglyMeasurable_mass_add_const {c : EuclideanSpace ℝ ι → ℝ} (hU : U ≤ Omega)
     (u : W1p mu Omega 2) (hc : AEStronglyMeasurable c (mu.restrict Omega)) (δ : ℝ) :
     AEStronglyMeasurable (fun x => c x * (max (W1p.value u x) 0 / (max (W1p.value u x) 0 + δ)))
@@ -419,8 +451,9 @@ theorem aestronglyMeasurable_mass_add_const {c : EuclideanSpace ℝ ι → ℝ} 
   exact (hc.mul ((hum.max aemeasurable_const).div ((hum.max aemeasurable_const).add_const δ)
     ).aestronglyMeasurable).mono_measure (Measure.restrict_mono hU le_rfl)
 
-/-- The mass coefficient `c u⁺ / (u⁺ + δ)` of `energyFormH1_restrictL_add_const_nonneg_mass`,
-`δ ≥ 0`, is bounded by `|c|` everywhere. -/
+/-- The mass coefficient $`c u^+ / (u^+ + \delta)` of
+{name}`energyFormH1_restrictL_add_const_nonneg_mass`, $`\delta \ge 0`, is bounded by $`|c|`
+everywhere. -/
 theorem norm_mass_add_const_le (c : EuclideanSpace ℝ ι → ℝ) (u : W1p mu Omega 2) {δ : ℝ}
     (hδ : 0 ≤ δ) (x : EuclideanSpace ℝ ι) :
     ‖c x * (max (W1p.value u x) 0 / (max (W1p.value u x) 0 + δ))‖ ≤ ‖c x‖ := by
@@ -430,13 +463,13 @@ theorem norm_mass_add_const_le (c : EuclideanSpace ℝ ι → ℝ) (u : W1p mu O
   rw [norm_mul]
   exact mul_le_of_le_one_right (norm_nonneg _) hq
 
-/-- **Shifted nonnegative weak supersolutions with a mass term.** Let `u ∈ H¹(Ω)` satisfy
-`a(u, v) ≥ 0` for every nonnegative `v ∈ H¹₀(Ω)`, for an energy form with drift `b` and a
-measurable mass coefficient `c` of either sign, and let `U ⊆ Ω` be open of finite measure with
-`u ≥ 0` almost everywhere on `U`. Then for every `δ > 0` the shifted restriction
-`u|_U + δ ∈ H¹(U)` is again a weak supersolution on `U`, for the same `a` and `b` and a measurable
-mass coefficient `c'` with `|c'| ≤ |c|` everywhere
-(`energyFormH1_restrictL_add_const_nonneg_mass` names `c'`). -/
+/-- *Shifted nonnegative weak supersolutions with a mass term.* Let $`u \in H^1(\Omega)` satisfy
+$`a(u, v) \ge 0` for every nonnegative $`v \in H^1_0(\Omega)`, for an energy form with drift
+{lean}`b` and a measurable mass coefficient {lean}`c` of either sign, and let $`U \subseteq \Omega`
+be open of finite measure with $`u \ge 0` almost everywhere on {lean}`U`. Then for every
+$`\delta > 0` the shifted restriction $`u|_U + \delta \in H^1(U)` is again a weak supersolution on
+{lean}`U`, for the same {lean}`a` and {lean}`b` and a measurable mass coefficient $`c'` with
+$`|c'| \le |c|` everywhere ({name}`energyFormH1_restrictL_add_const_nonneg_mass` names $`c'`). -/
 theorem exists_energyFormH1_restrictL_add_const_nonneg {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ} (hU : U ≤ Omega)
     [IsFiniteMeasure (mu.restrict U)] (hc : AEStronglyMeasurable c (mu.restrict Omega))
@@ -452,9 +485,10 @@ theorem exists_energyFormH1_restrictL_add_const_nonneg {a : EuclideanSpace ℝ �
   ⟨_, aestronglyMeasurable_mass_add_const hU u hc δ, norm_mass_add_const_le c u hδ.le,
     energyFormH1_restrictL_add_const_nonneg_mass hU hu hu0 hδ⟩
 
-/-- **Weak solutions restrict to weak solutions.** If `u ∈ H¹(Ω)` satisfies
-`a(u, v) = ∫_Ω f v` for every `v ∈ H¹₀(Ω)`, then for every open `U ⊆ Ω` its restriction `u|_U`
-satisfies `a(u|_U, v) = ∫_U f v` for every `v ∈ H¹₀(U)`. -/
+/-- *Weak solutions restrict to weak solutions.* If $`u \in H^1(\Omega)` satisfies
+$`a(u, v) = \int_{\Omega} f v` for every $`v \in H^1_0(\Omega)`, then for every open
+$`U \subseteq \Omega` its restriction $`u|_U` satisfies $`a(u|_U, v) = \int_U f v` for every
+$`v \in H^1_0(U)`. -/
 theorem energyFormH1_restrictL_eq_setIntegral {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ} (hU : U ≤ Omega)
     {u : W1p mu Omega 2} {f : EuclideanSpace ℝ ι → ℝ}
@@ -466,10 +500,11 @@ theorem energyFormH1_restrictL_eq_setIntegral {a : EuclideanSpace ℝ ι → Mat
   rw [energyFormH1_restrictL, hu, W1p0.value_extendByZeroL]
   exact setIntegral_extendByZeroLpₗᵢ ℝ _ _ (fun x y => f x * y) (fun _ => mul_zero _) _
 
-/-- **Weak solutions restrict to weak solutions for a coefficient field agreeing on the
-subdomain.** If `u ∈ H¹(Ω)` satisfies `a(u, v) = ∫_Ω f v` for every `v ∈ H¹₀(Ω)` and `a'` agrees
-with `a` on an open `U ⊆ Ω`, then `a'(u|_U, v) = ∫_U f v` for every `v ∈ H¹₀(U)`, where `a'(·, ·)`
-is the energy form with principal coefficient `a'` and the same lower-order coefficients. -/
+/-- *Weak solutions restrict to weak solutions for a coefficient field agreeing on the subdomain.*
+If $`u \in H^1(\Omega)` satisfies $`a(u, v) = \int_{\Omega} f v` for every $`v \in H^1_0(\Omega)`
+and {lean}`a'` agrees with {lean}`a` on an open $`U \subseteq \Omega`, then
+$`a'(u|_U, v) = \int_U f v` for every $`v \in H^1_0(U)`, where $`a'(\cdot, \cdot)` is the energy
+form with principal coefficient {lean}`a'` and the same lower-order coefficients. -/
 theorem energyFormH1_restrictL_eq_setIntegral_of_eqOn {a a' : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ} (hU : U ≤ Omega)
     (haa' : EqOn a' a U) {u : W1p mu Omega 2} {f : EuclideanSpace ℝ ι → ℝ}
@@ -501,10 +536,10 @@ theorem exists_forcing_restrictL_and_norm_le_of_eqOn {W : Opens (EuclideanSpace 
   · rw [energyFormH1_restrictL_eq_setIntegral_of_eqOn hW haa' hu v]
     exact integral_congr_ae (hf.mono fun x hx => congrArg (· * _) hx.symm)
 
-/-- **Weak solutions with Sobolev data restrict to weak solutions.** If `u ∈ H¹(Ω)` satisfies
-`a(u, v) = ∫_Ω F v` for every `v ∈ H¹₀(Ω)`, with `F ∈ W^{k,2}(Ω)`, then for every open `U ⊆ Ω`
-its restriction `u|_U` satisfies `a(u|_U, v) = ∫_U F|_U v` for every `v ∈ H¹₀(U)`, with the
-restricted datum `F|_U ∈ W^{k,2}(U)`. -/
+/-- *Weak solutions with Sobolev data restrict to weak solutions.* If $`u \in H^1(\Omega)` satisfies
+$`a(u, v) = \int_{\Omega} F v` for every $`v \in H^1_0(\Omega)`, with $`F \in W^{k,2}(\Omega)`, then
+for every open $`U \subseteq \Omega` its restriction $`u|_U` satisfies $`a(u|_U, v) = \int_U F|_U v`
+for every $`v \in H^1_0(U)`, with the restricted datum $`F|_U \in W^{k,2}(U)`. -/
 theorem energyFormH1_restrictL_eq_setIntegral_restrictL {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ} (hU : U ≤ Omega)
     {k : ℕ} {F : Wkp mu Omega 2 k} {u : W1p mu Omega 2}
@@ -518,9 +553,10 @@ theorem energyFormH1_restrictL_eq_setIntegral_restrictL {a : EuclideanSpace ℝ 
   filter_upwards [Wkp.value_restrictL_ae hU k F] with x hx
   rw [hx]
 
-/-- A weak solution restricts to an intermediate open set: for `V` with compact closure inside
-`Ω` there is an open `W` with `closure V ⊆ W`, `closure W` compact and contained in `Ω`, on which
-the restriction of `u` solves the same equation with the restricted data. -/
+/-- A weak solution restricts to an intermediate open set: for {lean}`V` with compact closure inside
+$`\Omega` there is an open $`W` with $`\operatorname{closure}(V) \subseteq W`,
+$`\operatorname{closure}(W)` compact and contained in $`\Omega`, on which the restriction of
+{lean}`u` solves the same equation with the restricted data. -/
 theorem exists_energyFormH1_restrictL_eq_setIntegral
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {c : EuclideanSpace ℝ ι → ℝ} {k : ℕ} {F : Wkp mu Omega 2 k} {u : W1p mu Omega 2}
@@ -540,14 +576,15 @@ theorem exists_energyFormH1_restrictL_eq_setIntegral
     SetLike.coe_subset_coe.mp (subset_closure.trans hWΩ₀)
   exact ⟨⟨W₀, hW₀⟩, hWΩ, hVW₀, hWΩ₀, hWc, energyFormH1_restrictL_eq_setIntegral_restrictL hWΩ hu⟩
 
-/-- If `a'` agrees with `a` on an open `U ≤ Ω`, is essentially bounded on `U`, `b, c ∈ L∞(Ω)`, and
-`u ∈ H¹(Ω)` solves the equation with coefficients `a, b, c` and right-hand side `f`, then the
-restriction of `u` to `U` solves the equation with principal part `a'` and no lower-order terms,
-with a forcing `g ∈ L²(U)` bounded by
+/-- If {lean}`a'` agrees with {lean}`a` on an open $`U \le \Omega`, is essentially bounded on
+{lean}`U`, $`b, c \in L^\infty(\Omega)`, and $`u \in H^1(\Omega)` solves the equation with
+coefficients $`a, b, c` and right-hand side {lean}`f`, then the restriction of {lean}`u` to
+{lean}`U` solves the equation with principal part {lean}`a'` and no lower-order terms, with a
+forcing $`g \in L^2(U)` bounded by
 
-`‖g‖_{L²(U)} ≤ ‖f‖_{L²(U)} + ‖b‖_{L∞(U)} ‖∇u‖_{L²(U)} + ‖c‖_{L∞(U)} ‖u‖_{L²(U)}`.
+$`\|g\|_{L^2(U)} \le \|f\|_{L^2(U)} + \|b\|_{L^\infty(U)} \|\nabla u\|_{L^2(U)} + \|c\|_{L^\infty(U)} \|u\|_{L^2(U)}`.
 
-The forcing is `f - ⟪b, ∇u⟫ - c u`. -/
+The forcing is $`f - \langle b, \nabla u\rangle - c u`. -/
 theorem exists_forcing_restrictL_of_eqOn {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {a' : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ}
@@ -573,10 +610,11 @@ theorem exists_forcing_restrictL_of_eqOn {a : EuclideanSpace ℝ ι → Matrix �
   exact ⟨g, hg, hgle.trans_eq (by rw [Lp.norm_def, eLpNorm_congr_ae hf'])⟩
 
 open scoped InnerProductSpace in
-/-- **Weak solutions with a datum in divergence form restrict to weak solutions.** If
-`u ∈ H¹(Ω)` satisfies `a(u, v) = -∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`, that is, `u` solves
-`L u = div F` weakly, then for every open `U ⊆ Ω` its restriction `u|_U` satisfies
-`a(u|_U, v) = -∫_U ⟪F, ∇v⟫` for every `v ∈ H¹₀(U)`. -/
+/-- *Weak solutions with a datum in divergence form restrict to weak solutions.* If
+$`u \in H^1(\Omega)` satisfies $`a(u, v) = -\int_\Omega \langle F, \nabla v\rangle` for every
+$`v \in H^1_0(\Omega)`, that is, {lean}`u` solves $`L(u) = \operatorname{div}(F)` weakly, then for
+every open $`U \subseteq \Omega` its restriction $`u|_U` satisfies
+$`a(u|_U, v) = -\int_U \langle F, \nabla v\rangle` for every $`v \in H^1_0(U)`. -/
 theorem energyFormH1_restrictL_eq_neg_setIntegral_inner {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ} (hU : U ≤ Omega)
     {u : W1p mu Omega 2} {F : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -589,10 +627,11 @@ theorem energyFormH1_restrictL_eq_neg_setIntegral_inner {a : EuclideanSpace ℝ 
   exact setIntegral_extendByZeroLpₗᵢ ℝ _ _ (fun x y => ⟪F x, y⟫_ℝ) (fun _ => inner_zero_right _) _
 
 open scoped InnerProductSpace in
-/-- **Weak solutions with a datum `f + div F` restrict to weak solutions.** If `u ∈ H¹(Ω)`
-satisfies `a(u, v) = ∫_Ω f v - ∫_Ω ⟪F, ∇v⟫` for every `v ∈ H¹₀(Ω)`, that is, `u` solves
-`L u = f + div F` weakly, then for every open `U ⊆ Ω` its restriction `u|_U` satisfies
-`a(u|_U, v) = ∫_U f v - ∫_U ⟪F, ∇v⟫` for every `v ∈ H¹₀(U)`. -/
+/-- *Weak solutions with a datum $`f + \operatorname{div}(F)` restrict to weak solutions.* If
+$`u \in H^1(\Omega)` satisfies $`a(u, v) = \int_\Omega f v - \int_\Omega \langle F, \nabla v\rangle`
+for every $`v \in H^1_0(\Omega)`, that is, {lean}`u` solves $`L(u) = f + \operatorname{div}(F)`
+weakly, then for every open $`U \subseteq \Omega` its restriction $`u|_U` satisfies
+$`a(u|_U, v) = \int_U f v - \int_U \langle F, \nabla v\rangle` for every $`v \in H^1_0(U)`. -/
 theorem energyFormH1_restrictL_eq_setIntegral_sub_setIntegral_inner
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {c : EuclideanSpace ℝ ι → ℝ} (hU : U ≤ Omega) {u : W1p mu Omega 2}
@@ -609,10 +648,13 @@ theorem energyFormH1_restrictL_eq_setIntegral_sub_setIntegral_inner
     setIntegral_extendByZeroLpₗᵢ ℝ _ _ (fun x y => ⟪F x, y⟫_ℝ) (fun _ => inner_zero_right _)]
 
 open scoped InnerProductSpace in
-/-- **Weak supersolutions with a datum `f + div F` restrict to weak supersolutions.** If
-`u ∈ H¹(Ω)` satisfies `∫_Ω f v - ∫_Ω ⟪F, ∇v⟫ ≤ a(u, v)` for every nonnegative `v ∈ H¹₀(Ω)`, that
-is, `L u ≥ f + div F` weakly, then for every open `U ⊆ Ω` its restriction `u|_U` satisfies
-`∫_U f v - ∫_U ⟪F, ∇v⟫ ≤ a(u|_U, v)` for every nonnegative `v ∈ H¹₀(U)`. -/
+/-- *Weak supersolutions with a datum $`f + \operatorname{div}(F)` restrict to weak supersolutions.*
+If $`u \in H^1(\Omega)` satisfies
+$`\int_\Omega f v - \int_\Omega \langle F, \nabla v\rangle \le a(u, v)` for every nonnegative
+$`v \in H^1_0(\Omega)`, that is, $`L(u) \ge f + \operatorname{div}(F)` weakly, then for every open
+$`U \subseteq \Omega` its restriction $`u|_U` satisfies
+$`\int_U f v - \int_U \langle F, \nabla v\rangle \le a(u|_U, v)` for every nonnegative
+$`v \in H^1_0(U)`. -/
 theorem setIntegral_sub_setIntegral_inner_le_energyFormH1_restrictL
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {c : EuclideanSpace ℝ ι → ℝ} (hU : U ≤ Omega) {u : W1p mu Omega 2}
@@ -632,10 +674,10 @@ theorem setIntegral_sub_setIntegral_inner_le_energyFormH1_restrictL
     setIntegral_extendByZeroLpₗᵢ ℝ _ _ (fun x y => ⟪F x, y⟫_ℝ) (fun _ => inner_zero_right _),
     ← energyFormH1_restrictL] at h
 
-/-- **The Dirichlet form of restrictions only sees the gradients.** If `f ∈ H¹(Ω)` and
-`g ∈ H¹(Ω')` have weak gradients agreeing almost everywhere on an open set `U` contained in both,
-then their restrictions to `U` have the same Dirichlet form `∫_U ⟨∇·, ∇v⟩` against every
-`v ∈ H¹(U)`. -/
+/-- *The Dirichlet form of restrictions only sees the gradients.* If $`f \in H^1(\Omega)` and
+$`g \in H^1(\Omega')` have weak gradients agreeing almost everywhere on an open set {lean}`U`
+contained in both, then their restrictions to {lean}`U` have the same Dirichlet form
+$`\int_U \langle\nabla\cdot, \nabla v\rangle` against every $`v \in H^1(U)`. -/
 theorem energyFormH1_one_zero_zero_restrictL_eq_restrictL [DecidableEq ι]
     {Omega' : Opens (EuclideanSpace ℝ ι)} (hU : U ≤ Omega) (hU' : U ≤ Omega')
     {f : W1p mu Omega 2} {g : W1p mu Omega' 2}
@@ -653,8 +695,8 @@ section Transfer
 open InnerProductSpace
 open scoped ContDiff Distributions Gradient InnerProductSpace
 
-/-- Subtracting a constant `c` from a square-integrable field `G` on `B` does not change its
-pairing with gradients of test functions on `B`. -/
+/-- Subtracting a constant {lean}`c` from a square-integrable field {lean}`G` on {lean}`B` does not
+change its pairing with gradients of test functions on {lean}`B`. -/
 theorem inner_toLp_gradient_ofTestFunctionₗ {B : Opens (EuclideanSpace ℝ ι)}
     {G : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι}
     (hGc : MemLp (fun x => G x - c) 2 (mu.restrict B)) (φ : 𝓓(B, ℝ)) :
@@ -689,8 +731,9 @@ theorem inner_toLp_gradient_ofTestFunctionₗ {B : Opens (EuclideanSpace ℝ ι)
         rw [integral_sub ((hGint.add hcint).congr (ae_of_all _ fun x => by simp)) hcint, hc,
           sub_zero]
 
-/-- An equation `a(u, v) = ∫_B ⟨G, ∇v⟩` tested against `v ∈ H¹₀(B)` holds in particular for test
-functions `φ` on `B`, with the classical gradient `∇φ`. -/
+/-- An equation $`a(u, v) = \int_B \langle G, \nabla v\rangle` tested against $`v \in H^1_0(B)`
+holds in particular for test functions {lean}`φ` on {lean}`B`, with the classical gradient
+$`\nabla\varphi`. -/
 theorem energyFormH1_ofTestFunctionₗ_eq_setIntegral_inner_of_forall_w1p0
     {B : Opens (EuclideanSpace ℝ ι)} {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {b : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι} {c : EuclideanSpace ℝ ι → ℝ}
@@ -704,9 +747,12 @@ theorem energyFormH1_ofTestFunctionₗ_eq_setIntegral_inner_of_forall_w1p0
   filter_upwards [gradientTestFunctionLp_apply_ae (mu := mu) (Omega := B) 2 φ] with x hx
   rw [W1p.gradient_ofTestFunctionₗ, hx]
 
-/-- An equation `a(u, φ) = ∫_Ω ⟨G, ∇φ⟩ + ∫_Ω f φ` for the drift- and mass-free energy form at a
-test function `φ` on `Ω`, written as integrals over `Ω` with the classical gradient `∇φ`:
-`∫_Ω ⟨∇φ, a ∇u⟩ = ∫_Ω f φ + ∫_Ω ⟨G, ∇φ⟩`. -/
+/-- An equation
+$`a(u, \varphi) = \int_{\Omega} \langle G, \nabla\varphi\rangle + \int_{\Omega} f \varphi` for the
+drift- and mass-free energy form at a test function {lean}`φ` on $`\Omega`, written as integrals
+over $`\Omega` with the classical gradient $`\nabla\varphi`:
+$`\int_{\Omega} \langle\nabla\varphi, a \nabla u\rangle = \int_{\Omega} f \varphi + \int_{\Omega} \langle G, \nabla\varphi\rangle`.
+-/
 theorem setIntegral_matrixBilinearForm_eq_of_energyFormH1_eq
     {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ} {G : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
     {f : EuclideanSpace ℝ ι → ℝ} {u : W1p mu Omega 2} {φ : 𝓓(Omega, ℝ)}
@@ -719,8 +765,8 @@ theorem setIntegral_matrixBilinearForm_eq_of_energyFormH1_eq
   filter_upwards [gradientTestFunctionLp_apply_ae (mu := mu) 2 φ] with x hx
   rw [W1p.gradient_ofTestFunctionₗ, hx]
 
-/-- The `L²` pairing on `B` of a square-integrable `f` with a test function `φ` on `B` is
-`∫_B f φ`. -/
+/-- The $`L^2` pairing on {lean}`B` of a square-integrable {lean}`f` with a test function {lean}`φ`
+on {lean}`B` is $`\int_B f \varphi`. -/
 private theorem inner_toLp_value_ofTestFunctionₗ {B : Opens (EuclideanSpace ℝ ι)}
     {f : EuclideanSpace ℝ ι → ℝ} (hf : MemLp f 2 (mu.restrict B)) (φ : 𝓓(B, ℝ)) :
     ⟪hf.toLp, W1p.value (W1p.ofTestFunctionₗ mu B 2 φ)⟫_ℝ = ∫ x in B, f x * φ x ∂mu := by
@@ -731,10 +777,11 @@ private theorem inner_toLp_value_ofTestFunctionₗ {B : Opens (EuclideanSpace �
   rw [hx, hφx]
   simp [mul_comm]
 
-/-- **Weak equations restrict to smaller domains.** Let `B ⊆ Ω` be open, let the coefficients
-be essentially bounded on `B`, and let `ℓ` be a continuous linear functional on `H¹(B)`. If
-`a(u, ψ) = ℓ(φ)` whenever the test function `ψ` on `Ω` is a test function `φ` on `B`, then
-`a(u|_B, v) = ℓ(v)` for every `v ∈ H¹₀(B)`. -/
+/-- *Weak equations restrict to smaller domains.* Let $`B \subseteq \Omega` be open, let the
+coefficients be essentially bounded on {lean}`B`, and let {lean}`ℓ` be a continuous linear
+functional on $`H^1(B)`. If $`a(u, \psi) = \mathcal{l}(\varphi)` whenever the test function $`\psi`
+on $`\Omega` is a test function $`\varphi` on {lean}`B`, then $`a(u|_B, v) = \mathcal{l}(v)` for
+every $`v \in H^1_0(B)`. -/
 theorem energyFormH1_restrictL_eq_of_forall_testFunction {B : Opens (EuclideanSpace ℝ ι)}
     (hB : B ≤ Omega) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     (ha : MemLp (fun x => energyIntegrand (a x) 0 0) ⊤ (mu.restrict B)) {u : W1p mu Omega 2}
@@ -766,10 +813,12 @@ theorem energyFormH1_restrictL_eq_of_forall_testFunction {B : Opens (EuclideanSp
   rw [hφ]
   exact hℓ φ _ (by rw [TestFunction.monoCLM_apply]; simp [hB])
 
-/-- The weak equation `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` on `Ω`, tested against test functions, holds on
-every open `B ⊆ Ω` against all of `H¹₀(B)` once `G` is replaced by `G - c` for a constant `c`,
-provided `G - c` and `f` are square integrable on `B` and the coefficients are essentially bounded
-on `B`: constants have zero divergence. -/
+/-- The weak equation $`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div}(G)` on $`\Omega`,
+tested against test functions, holds on every open $`B \subseteq \Omega` against all of $`H^1_0(B)`
+once {lean}`G` is replaced by $`G - c` for a constant {lean}`c`, provided $`G - c` and {lean}`f` are
+square integrable on {lean}`B` and the coefficients are essentially bounded on {lean}`B`: constants
+have zero divergence.
+-/
 theorem forall_energyFormH1_restrictL_eq_inner_add_inner {B : Opens (EuclideanSpace ℝ ι)}
     (hB : B ≤ Omega) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     (ha : MemLp (fun x => energyIntegrand (a x) 0 0) ⊤ (mu.restrict B)) {u : W1p mu Omega 2}
@@ -796,10 +845,11 @@ theorem forall_energyFormH1_restrictL_eq_inner_add_inner {B : Opens (EuclideanSp
     (φ.tsupport_subset.trans hB),
     φ.setIntegral_inner_gradient_eq_integral_inner_gradient G φ.tsupport_subset]
 
-/-- **Restricting a weak solution, tested against test functions.** The weak equation
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` on `Ω`, tested against test functions, holds for the restriction of `u`
-to every open `B ⊆ Ω`, tested against test functions on `B`, provided `G - c` (for some constant
-`c`) and `f` are square integrable on `B` and the coefficients are essentially bounded on `B`. -/
+/-- *Restricting a weak solution, tested against test functions.* The weak equation
+$`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div}(G)` on $`\Omega`, tested against test
+functions, holds for the restriction of {lean}`u` to every open $`B \subseteq \Omega`, tested
+against test functions on {lean}`B`, provided $`G - c` (for some constant {lean}`c`) and {lean}`f`
+are square integrable on {lean}`B` and the coefficients are essentially bounded on {lean}`B`. -/
 theorem energyFormH1_restrictL_ofTestFunctionₗ_eq_setIntegral_inner_add_setIntegral
     {B : Opens (EuclideanSpace ℝ ι)} (hB : B ≤ Omega) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     (ha : MemLp (fun x => energyIntegrand (a x) 0 0) ⊤ (mu.restrict B)) {u : W1p mu Omega 2}
@@ -814,12 +864,13 @@ theorem energyFormH1_restrictL_ofTestFunctionₗ_eq_setIntegral_inner_add_setInt
   exact forall_energyFormH1_restrictL_eq_inner_add_inner hB ha hu hGc hf
     ⟨_, W1p.ofTestFunctionₗ_mem_w1p0Submodule φ⟩
 
-/-- **Zero extensions of weak solutions.** The zero extension of a weak solution `u ∈ H¹₀(Ω)` of
-`-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` to an open `W ⊇ Ω`, restricted to `W ∩ Ω`, solves the same equation
-there, tested against test functions: it is the restriction of `u` itself. Only the integrability
-of the coefficients, of `G - c` (for some constant `c`) and of `f` on `W ∩ Ω` is assumed. This is
-the form of a zero boundary condition, a function vanishing off `Ω` and solving the equation on
-`Ω`, that boundary regularity estimates take. -/
+/-- *Zero extensions of weak solutions.* The zero extension of a weak solution
+$`u \in H^1_0(\Omega)` of $`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div}(G)` to an open
+$`W \supseteq \Omega`, restricted to $`W \cap \Omega`, solves the same equation there, tested
+against test functions: it is the restriction of {lean}`u` itself. Only the integrability of the
+coefficients, of $`G - c` (for some constant {lean}`c`) and of {lean}`f` on $`W \cap \Omega` is
+assumed. This is the form of a zero boundary condition, a function vanishing off $`\Omega` and
+solving the equation on $`\Omega`, that boundary regularity estimates take. -/
 theorem energyFormH1_restrictL_extendByZeroL_ofTestFunctionₗ_eq_setIntegral_inner_add_setIntegral
     {W : Opens (EuclideanSpace ℝ ι)} (hΩW : Omega ≤ W) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     {G : EuclideanSpace ℝ ι → EuclideanSpace ℝ ι}
@@ -845,11 +896,12 @@ theorem energyFormH1_restrictL_extendByZeroL_ofTestFunctionₗ_eq_setIntegral_in
   exact energyFormH1_restrictL_ofTestFunctionₗ_eq_setIntegral_inner_add_setIntegral inf_le_right
     ha hu hGc hf φ
 
-/-- The weak equation `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G` on `Ω`, tested against test functions, holds on
-every open `B ⊆ Ω` against all of `H¹₀(B)` once `G` is replaced by `G - c` for a constant `c`,
-provided `G - c` is square integrable on `B` and the coefficients are essentially bounded on `B`:
-constants have zero divergence. This is the case `f = 0` of
-`forall_energyFormH1_restrictL_eq_inner_add_inner`. -/
+/-- The weak equation $`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div}(G)` on $`\Omega`,
+tested against test functions, holds on every open $`B \subseteq \Omega` against all of $`H^1_0(B)`
+once {lean}`G` is replaced by $`G - c` for a constant {lean}`c`, provided $`G - c` is square
+integrable on {lean}`B` and the coefficients are essentially bounded on {lean}`B`: constants have
+zero divergence. This is the case $`f = 0` of
+{name}`forall_energyFormH1_restrictL_eq_inner_add_inner`. -/
 theorem forall_energyFormH1_restrictL_eq_inner {B : Opens (EuclideanSpace ℝ ι)}
     (hB : B ≤ Omega) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     (ha : MemLp (fun x => energyIntegrand (a x) 0 0) ⊤ (mu.restrict B)) {u : W1p mu Omega 2}
@@ -863,11 +915,12 @@ theorem forall_energyFormH1_restrictL_eq_inner {B : Opens (EuclideanSpace ℝ ι
   simpa [MemLp.toLp_zero] using forall_energyFormH1_restrictL_eq_inner_add_inner hB ha (f := 0)
     (fun φ => by simp [hu φ]) hGc MemLp.zero v
 
-/-- The weak equation `-∂ᵢ(aⁱʲ ∂ⱼu) = f` on `Ω`, tested against test functions, holds on every
-open `B ⊆ Ω` against all of `H¹₀(B)`, provided `f` is square integrable on `B` and the
-coefficients are essentially bounded on `B`. Nothing is assumed about `f` outside `B`, so this
-applies to right-hand sides that are only locally integrable on `Ω`. This is the case `G = 0` of
-`forall_energyFormH1_restrictL_eq_inner_add_inner`. -/
+/-- The weak equation $`-\partial_i(a^{ij} \partial_j u) = f` on $`\Omega`, tested against test
+functions, holds on every open $`B \subseteq \Omega` against all of $`H^1_0(B)`, provided {lean}`f`
+is square integrable on {lean}`B` and the coefficients are essentially bounded on {lean}`B`. Nothing
+is assumed about {lean}`f` outside {lean}`B`, so this applies to right-hand sides that are only
+locally integrable on $`\Omega`. This is the case $`G = 0` of
+{name}`forall_energyFormH1_restrictL_eq_inner_add_inner`. -/
 theorem forall_energyFormH1_restrictL_eq_setIntegral {B : Opens (EuclideanSpace ℝ ι)}
     (hB : B ≤ Omega) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     (ha : MemLp (fun x => energyIntegrand (a x) 0 0) ⊤ (mu.restrict B)) {u : W1p mu Omega 2}
@@ -887,12 +940,13 @@ theorem forall_energyFormH1_restrictL_eq_setIntegral {B : Opens (EuclideanSpace 
   exact integral_congr_ae (hf.coeFn_toLp.mono fun x hx => by
     simp [hx, RCLike.inner_apply, mul_comm])
 
-/-- The weak equation `-∂ᵢ(aⁱʲ ∂ⱼu) = f - div G` on `Ω`, tested against test functions, holds on
-every open `B ⊆ Ω` against all of `H¹₀(B)` in integral form, with `G` shifted by any constant `c`:
-`a(u, v) = ∫_B f v - ∫_B ⟪-(G - c), ∇v⟫`, provided `G - c` and `f` are square integrable on `B` and
-the coefficients are essentially bounded on `B`. This is the equation `L u = f + div (-(G - c))`
-(constants have zero divergence), and `forall_energyFormH1_restrictL_eq_inner_add_inner` written
-with integrals. -/
+/-- The weak equation $`-\partial_i(a^{ij} \partial_j u) = f - \operatorname{div}(G)` on $`\Omega`,
+tested against test functions, holds on every open $`B \subseteq \Omega` against all of $`H^1_0(B)`
+in integral form, with {lean}`G` shifted by any constant {lean}`c`:
+$`a(u, v) = \int_B f v - \int_B \langle -(G - c), \nabla v\rangle`, provided $`G - c` and {lean}`f`
+are square integrable on {lean}`B` and the coefficients are essentially bounded on {lean}`B`. This
+is the equation $`L(u) = f + \operatorname{div}(-(G - c))` (constants have zero divergence), and
+{name}`forall_energyFormH1_restrictL_eq_inner_add_inner` written with integrals. -/
 theorem forall_energyFormH1_restrictL_eq_setIntegral_sub_setIntegral_neg_inner
     {B : Opens (EuclideanSpace ℝ ι)} (hB : B ≤ Omega) {a : EuclideanSpace ℝ ι → Matrix ι ι ℝ}
     (ha : MemLp (fun x => energyIntegrand (a x) 0 0) ⊤ (mu.restrict B)) {u : W1p mu Omega 2}
@@ -914,9 +968,11 @@ theorem forall_energyFormH1_restrictL_eq_setIntegral_sub_setIntegral_neg_inner
     filter_upwards [hGc.coeFn_toLp] with x hx
     rw [hx, inner_neg_left, neg_neg]
 
-/-- On an open `B ⊆ Ω`, the restriction of a weak solution `u ∈ H¹(Ω)` of `-∂ᵢ(aⁱʲ ∂ⱼu) = -div G`
-in `Ω` solves `-∂ᵢ(a'ⁱʲ ∂ⱼu) = -div G` weakly in `B` for every coefficient `a'` equal to `a` on
-`B`, provided `a` is bounded on `B` and `G ∈ L²(B)`. -/
+/-- On an open $`B \subseteq \Omega`, the restriction of a weak solution $`u \in H^1(\Omega)` of
+$`-\partial_i(a^{ij} \partial_j u) = -\operatorname{div}(G)` in $`\Omega` solves
+$`-\partial_i({a'}^{ij} \partial_j u) = -\operatorname{div}(G)` weakly in {lean}`B` for every
+coefficient {lean}`a'` equal to {lean}`a` on {lean}`B`, provided {lean}`a` is bounded on {lean}`B`
+and $`G \in L^2(B)`. -/
 theorem forall_energyFormH1_restrictL_eq_of_eqOn {B : Opens (EuclideanSpace ℝ ι)} (hB : B ≤ Omega)
     {a a' : EuclideanSpace ℝ ι → Matrix ι ι ℝ} (haa' : EqOn a' a B) {M : ℝ} (hM : 0 ≤ M)
     (ha : AEStronglyMeasurable a (mu.restrict B))
@@ -938,10 +994,11 @@ theorem forall_energyFormH1_restrictL_eq_of_eqOn {B : Opens (EuclideanSpace ℝ 
   filter_upwards [gradientTestFunctionLp_apply_ae (mu := mu) (Omega := B) 2 φ] with x hx
   rw [W1p.gradient_ofTestFunctionₗ, hx]
 
-/-- **Global weak solutions of Poisson's equation restrict to weak solutions.** If `v ∈ H¹(ℝⁿ)`
-solves `Δv = G` weakly, tested against compactly supported smooth functions, and `G` agrees on an
-open set `Ω` with `-F` for some `F ∈ L²(Ω)`, then the restriction of `v` to `Ω` is a weak solution
-of `-Δv = F` on `Ω`, tested against `H¹₀(Ω)`. -/
+/-- *Global weak solutions of Poisson's equation restrict to weak solutions.* If
+$`v \in H^1(\mathbb{R}^n)` solves $`\Delta v = G` weakly, tested against compactly supported smooth
+functions, and {lean}`G` agrees on an open set $`\Omega` with $`-F` for some $`F \in L^2(\Omega)`,
+then the restriction of {lean}`v` to $`\Omega` is a weak solution of $`-\Delta v = F` on $`\Omega`,
+tested against $`H^1_0(\Omega)`. -/
 theorem forall_energyFormH1_restrictL_top_eq_setIntegral [DecidableEq ι] {v : W1p mu ⊤ 2}
     {G F : EuclideanSpace ℝ ι → ℝ} (hF : MemLp F 2 (mu.restrict Omega))
     (hGF : G =ᵐ[mu.restrict Omega] fun x => -F x)

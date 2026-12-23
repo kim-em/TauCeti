@@ -17,56 +17,65 @@ public import TauCeti.LinearAlgebra.Matrix.ToQuadraticForm
 import Mathlib.Analysis.InnerProductSpace.Dual
 import Mathlib.Tactic.Positivity.Finset
 import TauCeti.Analysis.InnerProductSpace.PiL2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matrix bilinear form on Euclidean space
 
-This file attaches to each real square matrix `A : Matrix n n ℝ` the continuous bilinear form
-`TauCeti.PDE.matrixBilinearForm A : EuclideanSpace ℝ n →L[ℝ] EuclideanSpace ℝ n →L[ℝ] ℝ` given by
-`(η, ξ) ↦ ηᵀ A ξ`, and collects its algebraic, topological, operator-norm, orthonormal-basis, and
-pointwise quadratic-form / coercivity inequalities.
+This file attaches to each real square matrix {forward_lean (ns := TauCeti.PDE)}`(A : Matrix n n ℝ)`
+the continuous bilinear form
+{forward_lean (ns := TauCeti.PDE)}`(matrixBilinearForm A : EuclideanSpace ℝ n →L[ℝ] EuclideanSpace ℝ n →L[ℝ] ℝ)`
+given by
+$`(\eta, \xi) \mapsto \eta^T A \xi`, and collects its algebraic, topological, operator-norm,
+orthonormal-basis, and pointwise quadratic-form / coercivity inequalities.
 
-The uniform ellipticity predicate `TauCeti.PDE.UniformlyEllipticOn` built on top of this API lives
-in `TauCeti.Analysis.PDE.Ellipticity.Basic`.
+The uniform ellipticity predicate
+{name (scope := "TauCeti.Analysis.PDE.Ellipticity.Basic")}`TauCeti.PDE.UniformlyEllipticOn` built on
+top of this API lives in {module -checked}`TauCeti.Analysis.PDE.Ellipticity.Basic`.
 
 ## Main declarations
 
-* `TauCeti.PDE.matrixBilinearForm`: the bounded bilinear form `η, ξ ↦ ηᵀ A ξ` attached to
-  a coefficient matrix.
-* `TauCeti.PDE.norm_matrixBilinearForm_transpose`: transposing the coefficient matrix does not
-  change the operator norm of the attached bilinear form.
-* `TauCeti.PDE.matrixBilinearFormLinear`: the coefficient matrix-to-bilinear-form map as a
+* {forward}`TauCeti.PDE.matrixBilinearForm`: the bounded bilinear form
+  $`\eta, \xi \mapsto \eta^T A \xi` attached to a coefficient matrix.
+* {forward}`TauCeti.PDE.norm_matrixBilinearForm_transpose`: transposing the coefficient matrix does
+  not change the operator norm of the attached bilinear form.
+* {forward}`TauCeti.PDE.matrixBilinearFormLinear`: the coefficient matrix-to-bilinear-form map as a
   continuous linear map.
-* `TauCeti.PDE.aestronglyMeasurable_norm_matrixBilinearForm_sub`: the deviation
-  `x ↦ ‖a(x) - A‖` of a measurable coefficient field from a constant matrix is measurable.
-* `TauCeti.PDE.continuousOn_of_continuousOn_matrixBilinearForm` and
-  `TauCeti.PDE.continuous_of_continuous_matrixBilinearForm`: a coefficient field whose
+* {forward}`TauCeti.PDE.aestronglyMeasurable_norm_matrixBilinearForm_sub`: the deviation
+  $`x \mapsto \|a(x) - A\|` of a measurable coefficient field from a constant matrix is measurable.
+* {forward}`TauCeti.PDE.continuousOn_of_continuousOn_matrixBilinearForm` and
+  {forward}`TauCeti.PDE.continuous_of_continuous_matrixBilinearForm`: a coefficient field whose
   bilinear forms vary continuously is continuous.
-* `TauCeti.PDE.matrixBilinearForm_opNorm_le_of_upper_bound`: a pointwise bilinear upper
+* {forward}`TauCeti.PDE.matrixBilinearForm_opNorm_le_of_upper_bound`: a pointwise bilinear upper
   bound controls the operator norm of the attached matrix bilinear form.
-* `TauCeti.PDE.norm_matrixBilinearForm_le_sum_abs`: the operator norm of the attached bilinear
-  form is at most the sum of the absolute values of the entries.
-* `TauCeti.PDE.norm_matrixBilinearForm_eq_norm_toEuclideanCLM`: the operator norm of the attached
-  bilinear form is the operator norm of the matrix on Euclidean space;
-  `TauCeti.PDE.norm_matrixBilinearForm_sub_eq_norm_toEuclideanCLM_sub` is its form for differences.
-* `TauCeti.PDE.norm_toEuclideanCLM_apply_le`: the operator norm of the attached bilinear form
-  bounds the action of the matrix on Euclidean space.
-* `TauCeti.PDE.abs_sum_mul_apply_single_mul_apply_single_le`: a bilinear upper bound controls
-  the pairing of the matrix with the coordinates of two continuous linear functionals.
-* `TauCeti.PDE.sum_inner_mul_matrixBilinearForm`: expansion of the first argument in the
+* {forward}`TauCeti.PDE.norm_matrixBilinearForm_le_sum_abs`: the operator norm of the attached
+  bilinear form is at most the sum of the absolute values of the entries.
+* {forward}`TauCeti.PDE.norm_matrixBilinearForm_eq_norm_toEuclideanCLM`: the operator norm of the
+  attached bilinear form is the operator norm of the matrix on Euclidean space;
+  {forward}`TauCeti.PDE.norm_matrixBilinearForm_sub_eq_norm_toEuclideanCLM_sub` is its form for
+  differences.
+* {forward}`TauCeti.PDE.norm_toEuclideanCLM_apply_le`: the operator norm of the attached bilinear
+  form bounds the action of the matrix on Euclidean space.
+* {forward}`TauCeti.PDE.abs_sum_mul_apply_single_mul_apply_single_le`: a bilinear upper bound
+  controls the pairing of the matrix with the coordinates of two continuous linear functionals.
+* {forward}`TauCeti.PDE.sum_inner_mul_matrixBilinearForm`: expansion of the first argument in the
   standard orthonormal basis.
-* `TauCeti.PDE.matrixBilinearForm_eq_sum_inner_transpose`: expansion of the second argument,
-  `ηᵀ A ξ = ∑ⱼ ⟪η, cⱼ⟫ ξⱼ` with `cⱼ` the columns of `A`.
-* `TauCeti.PDE.le_of_mul_norm_sq_le_toQuadraticForm'_le`: two-sided bounds
-  `λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` force `λ ≤ Λ`.
-* `TauCeti.PDE.mul_sq_mul_norm_sq_le_matrixBilinearForm_add`: the pointwise absorption
+* {forward}`TauCeti.PDE.matrixBilinearForm_eq_sum_inner_transpose`: expansion of the second
+  argument, $`\eta^T A \xi = \sum_j \langle \eta, c_j \rangle \xi_j` with $`c_j` the columns of
+  $`A`.
+* {forward}`TauCeti.PDE.le_of_mul_norm_sq_le_toQuadraticForm'_le`: two-sided bounds
+  $`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2` force $`\lambda \le \Lambda`.
+* {forward}`TauCeti.PDE.mul_sq_mul_norm_sq_le_matrixBilinearForm_add`: the pointwise absorption
   estimate used in Caccioppoli inequalities.
-* `TauCeti.PDE.norm_matrixBilinearForm_smul`: the operator norm is absolutely homogeneous in
-  the coefficient matrix; `TauCeti.PDE.norm_matrixBilinearForm_inv_smul_le_of_le_mul` divides a
-  matrix bounded by `ratio · λ` by `λ`, and `TauCeti.PDE.norm_matrixBilinearForm_inv_smul_le`
-  divides a coefficient field bounded by `Λ ≤ ratio · λ` by `λ`.
-* `TauCeti.PDE.opNorm_matrixBilinearForm_smul_one_le`: the bilinear form of `c • 1` has
-  operator norm at most any bound for `|c|`.
+* {forward}`TauCeti.PDE.norm_matrixBilinearForm_smul`: the operator norm is absolutely homogeneous
+  in the coefficient matrix; {forward}`TauCeti.PDE.norm_matrixBilinearForm_inv_smul_le_of_le_mul`
+  divides a matrix bounded by $`\operatorname{ratio} \cdot \lambda` by $`\lambda`, and
+  {forward}`TauCeti.PDE.norm_matrixBilinearForm_inv_smul_le` divides a coefficient field bounded by
+  $`\Lambda \le \operatorname{ratio} \cdot \lambda` by $`\lambda`.
+* {forward}`TauCeti.PDE.opNorm_matrixBilinearForm_smul_one_le`: the bilinear form of $`c \cdot 1`
+  has operator norm at most any bound for $`|c|`.
 -/
 
 public section
@@ -85,17 +94,17 @@ variable {n : Type*} [Fintype n]
 
 /-- The continuous bilinear form attached to a real matrix on Euclidean space.
 
-For a coefficient matrix `A`, this is the pointwise weak-form integrand
-`(η, ξ) ↦ ηᵀ A ξ`. It is bundled as a continuous bilinear map so it can feed directly into
-Mathlib's bounded-bilinear-form and Lax--Milgram APIs once the corresponding Sobolev spaces
-are available. -/
+For a coefficient matrix {lean}`A`, this is the pointwise weak-form integrand
+$`(\eta, \xi) \mapsto \eta^T A \xi`. It is bundled as a continuous bilinear map so it can feed
+directly into Mathlib's bounded-bilinear-form and Lax--Milgram APIs once the corresponding Sobolev
+spaces are available. -/
 noncomputable def matrixBilinearForm (A : Matrix n n ℝ) :
     EuclideanSpace ℝ n →L[ℝ] EuclideanSpace ℝ n →L[ℝ] ℝ :=
   LinearMap.toContinuousBilinearMap
     ((Matrix.toBilin'Aux A).comp (EuclideanSpace.equiv n ℝ).toLinearEquiv.toLinearMap
       (EuclideanSpace.equiv n ℝ).toLinearEquiv.toLinearMap)
 
-/-- The matrix bilinear form is the dot-product expression `ηᵀ A ξ`. -/
+/-- The matrix bilinear form is the dot-product expression $`\eta^T A \xi`. -/
 @[simp]
 lemma matrixBilinearForm_apply (A : Matrix n n ℝ) (η ξ : EuclideanSpace ℝ n) :
     matrixBilinearForm A η ξ = η ⬝ᵥ (A *ᵥ ξ) := by
@@ -103,8 +112,8 @@ lemma matrixBilinearForm_apply (A : Matrix n n ℝ) (η ξ : EuclideanSpace ℝ 
   simp [Matrix.toBilin'Aux, Matrix.toLinearMap₂'Aux, Matrix.mulVec, dotProduct, Finset.mul_sum,
     mul_left_comm, mul_comm]
 
-/-- On the line, the bilinear form of a `1 × 1` matrix is the product of the two coordinates with
-its single entry. -/
+/-- On the line, the bilinear form of a $`1 \times 1` matrix is the product of the two coordinates
+with its single entry. -/
 lemma matrixBilinearForm_fin_one_apply (A : Matrix (Fin 1) (Fin 1) ℝ)
     (η ξ : EuclideanSpace ℝ (Fin 1)) : matrixBilinearForm A η ξ = η 0 * A 0 0 * ξ 0 := by
   simp [matrixBilinearForm_apply, dotProduct, Matrix.mulVec, mul_assoc]
@@ -128,7 +137,7 @@ lemma matrixBilinearForm_transpose_apply (A : Matrix n n ℝ) (η ξ : Euclidean
   rw [matrixBilinearForm_apply, matrixBilinearForm_apply, Matrix.dotProduct_transpose_mulVec]
 
 /-- Transposing the coefficient matrix does not change the operator norm of the bundled matrix
-bilinear form: the form of `Aᵀ` is the flip of that of `A`. -/
+bilinear form: the form of $`A^T` is the flip of that of {lean}`A`. -/
 @[simp]
 lemma norm_matrixBilinearForm_transpose (A : Matrix n n ℝ) :
     ‖matrixBilinearForm Aᵀ‖ = ‖matrixBilinearForm A‖ := by
@@ -162,7 +171,7 @@ noncomputable def matrixBilinearFormLinear :
         ext η ξ
         exact matrixBilinearForm_smul_apply r A η ξ }
 
-/-- Applying `matrixBilinearFormLinear` recovers `matrixBilinearForm`. -/
+/-- Applying {name}`matrixBilinearFormLinear` recovers {name}`matrixBilinearForm`. -/
 @[simp]
 lemma matrixBilinearFormLinear_apply (A : Matrix n n ℝ) :
     matrixBilinearFormLinear (n := n) A = matrixBilinearForm A :=
@@ -197,15 +206,16 @@ lemma norm_matrixBilinearForm_smul (c : ℝ) (A : Matrix n n ℝ) :
   -- explicitly.
   exact @norm_smul _ _ _ _ _ NormedSpace.toNormSMulClass c (matrixBilinearForm A)
 
-/-- **Normalizing a bound on a coefficient matrix.** If the bilinear form of `A` has operator norm
-at most `ratio · λ`, with `λ > 0`, then that of `λ⁻¹ A` has operator norm at most `ratio`. -/
+/-- *Normalizing a bound on a coefficient matrix.* If the bilinear form of {lean}`A` has operator
+norm at most $`\operatorname{ratio} \cdot \lambda`, with $`\lambda > 0`, then that of
+$`\lambda^{-1} A` has operator norm at most {lean}`ratio`. -/
 lemma norm_matrixBilinearForm_inv_smul_le_of_le_mul {A : Matrix n n ℝ} {lam ratio : ℝ}
     (hlam : 0 < lam) (hA : ‖matrixBilinearForm A‖ ≤ ratio * lam) :
     ‖matrixBilinearForm (lam⁻¹ • A)‖ ≤ ratio := by
   rwa [norm_matrixBilinearForm_smul, abs_of_pos (inv_pos.2 hlam), inv_mul_le_iff₀ hlam, mul_comm]
 
-/-- Dividing a coefficient field bounded by `Λ ≤ ratio · λ` by `λ > 0` gives one bounded by
-`ratio`. -/
+/-- Dividing a coefficient field bounded by $`\Lambda \le \operatorname{ratio} \cdot \lambda` by
+$`\lambda > 0` gives one bounded by {lean}`ratio`. -/
 lemma norm_matrixBilinearForm_inv_smul_le {X : Type*} {lam Lam ratio : ℝ} {a : X → Matrix n n ℝ}
     (hlam : 0 < lam) (hratio : Lam ≤ ratio * lam) (hbd : ∀ x, ‖matrixBilinearForm (a x)‖ ≤ Lam)
     (x : X) : ‖matrixBilinearForm ((lam⁻¹ • a) x)‖ ≤ ratio :=
@@ -222,8 +232,9 @@ lemma continuous_matrixBilinearForm :
   (matrixBilinearFormLinear (n := n)).continuous.congr fun A =>
     matrixBilinearFormLinear_apply A
 
-/-- The deviation `x ↦ ‖a(x) - A‖` of an a.e. strongly measurable coefficient field from a constant
-matrix, in the operator norm of the attached bilinear forms, is a.e. strongly measurable. -/
+/-- The deviation $`x \mapsto \|a(x) - A\|` of an a.e. strongly measurable coefficient field from a
+constant matrix, in the operator norm of the attached bilinear forms, is a.e. strongly measurable.
+-/
 theorem aestronglyMeasurable_norm_matrixBilinearForm_sub {X : Type*} [MeasurableSpace X]
     {μ : MeasureTheory.Measure X} {a : X → Matrix n n ℝ}
     (ha : MeasureTheory.AEStronglyMeasurable a μ) (A : Matrix n n ℝ) :
@@ -240,8 +251,8 @@ section Continuity
 variable {X : Type*} [TopologicalSpace X]
 
 /-- A coefficient field is continuous on a set as soon as its matrix bilinear forms vary
-continuously there: the entry `aⁱʲ(x)` is the value of `matrixBilinearForm (a x)` on the `i`-th
-and `j`-th standard basis vectors. -/
+continuously there: the entry $`a^{ij}(x)` is the value of {lean}`matrixBilinearForm (a x)` on the
+$`i`-th and $`j`-th standard basis vectors. -/
 lemma continuousOn_of_continuousOn_matrixBilinearForm {s : Set X} {a : X → Matrix n n ℝ}
     (ha : ContinuousOn (fun x => matrixBilinearForm (a x)) s) : ContinuousOn a s := by
   classical
@@ -273,7 +284,7 @@ lemma norm_matrixBilinearForm_le_of_upper_bound (A : Matrix n n ℝ) {Lam : ℝ}
 bilinear form.
 
 This is the matrix-coefficient specialization of Mathlib's
-`ContinuousLinearMap.opNorm_le_bound₂`. -/
+{name}`ContinuousLinearMap.opNorm_le_bound₂`. -/
 lemma matrixBilinearForm_opNorm_le_of_upper_bound (A : Matrix n n ℝ) {Lam : ℝ}
     (hLam_nonneg : 0 ≤ Lam) (hA : ∀ η ξ : EuclideanSpace ℝ n, |η ⬝ᵥ (A *ᵥ ξ)| ≤ Lam * ‖η‖ * ‖ξ‖) :
     ‖matrixBilinearForm A‖ ≤ Lam := by
@@ -281,9 +292,9 @@ lemma matrixBilinearForm_opNorm_le_of_upper_bound (A : Matrix n n ℝ) {Lam : �
   intro η ξ
   exact norm_matrixBilinearForm_le_of_upper_bound A hA η ξ
 
-/-- Young's inequality for a matrix bilinear form: for `C > 0`,
-`ηᵀ A ξ ≤ C ‖η‖² / 2 + ‖A‖² ‖ξ‖² / (2 C)`, where `‖A‖` is the operator norm of the attached
-bilinear form. -/
+/-- Young's inequality for a matrix bilinear form: for $`C > 0`,
+$`\eta^T A \xi \le C \|\eta\|^2 / 2 + \|A\|^2 \|\xi\|^2 / (2 C)`, where $`\|A\|` is the operator
+norm of the attached bilinear form. -/
 lemma matrixBilinearForm_apply_le_young (A : Matrix n n ℝ) {C : ℝ} (hC : 0 < C)
     (η ξ : EuclideanSpace ℝ n) :
     matrixBilinearForm A η ξ ≤
@@ -313,7 +324,7 @@ lemma norm_matrixBilinearForm_le_sum_abs (A : Matrix n n ℝ) :
     (abs_nonneg _)
 
 /-- The action of a matrix on Euclidean space is bounded by the operator norm of its bilinear
-form: `‖A ξ‖² = (A ξ)ᵀ A ξ ≤ ‖A‖ ‖A ξ‖ ‖ξ‖`. -/
+form: $`\|A \xi\|^2 = (A \xi)^T A \xi \le \|A\| \|A \xi\| \|\xi\|`. -/
 lemma norm_toEuclideanCLM_apply_le [DecidableEq n] (A : Matrix n n ℝ) (ξ : EuclideanSpace ℝ n) :
     ‖toEuclideanCLM (n := n) (𝕜 := ℝ) A ξ‖ ≤ ‖matrixBilinearForm A‖ * ‖ξ‖ := by
   set y := toEuclideanCLM (n := n) (𝕜 := ℝ) A ξ
@@ -400,15 +411,16 @@ lemma abs_dotProduct_coefficientSymmetricPart_mulVec_le {A : Matrix n n ℝ} {La
   exact (div_le_iff₀' two_pos).2 (by
     simpa [Real.norm_eq_abs] using hsum)
 
-/-- A matrix bilinear form in coordinates: `ηᵀ A ξ = ∑ᵢⱼ ηᵢ ξⱼ Aᵢⱼ`. -/
+/-- A matrix bilinear form in coordinates: $`\eta^T A \xi = \sum_{ij} \eta_i \xi_j A_{ij}`. -/
 lemma matrixBilinearForm_apply_eq_sum (A : Matrix n n ℝ) (η ξ : EuclideanSpace ℝ n) :
     matrixBilinearForm A η ξ = ∑ i, ∑ j, η i * ξ j * A i j := by
   classical
   rw [matrixBilinearForm_apply, ← toLinearMap₂'_apply', toLinearMap₂'_apply]; simp [mul_assoc]
 
-/-- If the bilinear form of `A` is bounded, `|ηᵀ A ξ| ≤ Λ ‖η‖ ‖ξ‖`, then so is its pairing with
-the coordinates of two linear functionals: `|∑ᵢⱼ Aᵢⱼ L₁(eᵢ) L₂(eⱼ)| ≤ Λ ‖L₁‖ ‖L₂‖`. This bounds
-the first-order cross term `∑ᵢⱼ Aᵢⱼ ∂ᵢη ∂ⱼu` of the principal part of a product. -/
+/-- If the bilinear form of {lean}`A` is bounded, $`|\eta^T A \xi| \le \Lambda \|\eta\| \|\xi\|`,
+then so is its pairing with the coordinates of two linear functionals:
+$`|\sum_{ij} A_{ij} L_1(e_i) L_2(e_j)| \le \Lambda \|L_1\| \|L_2\|`. This bounds the first-order
+cross term $`\sum_{ij} A_{ij} \partial_i \eta \partial_j u` of the principal part of a product. -/
 lemma abs_sum_mul_apply_single_mul_apply_single_le [DecidableEq n] {A : Matrix n n ℝ} {Lam : ℝ}
     (hA : ∀ η ξ : EuclideanSpace ℝ n, |η ⬝ᵥ (A *ᵥ ξ)| ≤ Lam * ‖η‖ * ‖ξ‖)
     (L₁ L₂ : EuclideanSpace ℝ n →L[ℝ] ℝ) :
@@ -430,8 +442,8 @@ section OrthonormalBasis
 
 open scoped InnerProductSpace
 
-/-- A matrix bilinear form evaluated at the `i`-th standard basis vector in its first argument
-is the contraction of the `i`-th row with the second argument. -/
+/-- A matrix bilinear form evaluated at the {lean}`i`-th standard basis vector in its first argument
+is the contraction of the {lean}`i`-th row with the second argument. -/
 theorem matrixBilinearForm_basisFun_left {A : Matrix n n ℝ} (i : n)
     (ξ : EuclideanSpace ℝ n) :
     matrixBilinearForm A (EuclideanSpace.basisFun n ℝ i) ξ =
@@ -449,7 +461,8 @@ theorem sum_inner_mul_matrixBilinearForm {A : Matrix n n ℝ} (ξ η : Euclidean
   simp [map_sum, map_smul]
 
 /-- Expanding the second argument of a matrix bilinear form in the standard basis:
-`ηᵀ A ξ = ∑ⱼ ⟪η, cⱼ⟫ ξⱼ`, where `cⱼ = Aᵀ j` is the `j`-th column of `A`. -/
+$`\eta^T A \xi = \sum_j \langle \eta, c_j \rangle \xi_j`, where $`c_j = A^T j` is the $`j`-th column
+of {lean}`A`. -/
 theorem matrixBilinearForm_eq_sum_inner_transpose (A : Matrix n n ℝ) (η ξ : EuclideanSpace ℝ n) :
     matrixBilinearForm A η ξ =
       ∑ j, ⟪η, WithLp.toLp 2 (Aᵀ j)⟫_ℝ * ⟪ξ, EuclideanSpace.basisFun n ℝ j⟫_ℝ := by
@@ -470,15 +483,15 @@ section QuadraticForm
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The identity matrix has quadratic form `‖ξ‖²`. -/
+/-- The identity matrix has quadratic form $`\|\xi\|^2`. -/
 @[simp]
 lemma toQuadraticForm'_one (ξ : EuclideanSpace ℝ n) :
     (1 : Matrix n n ℝ).toQuadraticForm' ξ = ‖ξ‖ ^ 2 := by
   rw [Matrix.toQuadraticForm'_apply, one_mulVec]
   simpa [dotProduct, sq] using (EuclideanSpace.real_norm_sq_eq ξ).symm
 
-/-- Two-sided bounds `λ ‖ξ‖² ≤ ξᵀ A ξ ≤ Λ ‖ξ‖²` on the quadratic form of a square matrix over a
-nonempty index type force `λ ≤ Λ`. -/
+/-- Two-sided bounds $`\lambda \|\xi\|^2 \le \xi^T A \xi \le \Lambda \|\xi\|^2` on the quadratic
+form of a square matrix over a nonempty index type force $`\lambda \le \Lambda`. -/
 theorem le_of_mul_norm_sq_le_toQuadraticForm'_le [Nonempty n] {A : Matrix n n ℝ} {lam Lam : ℝ}
     (hA : ∀ ξ : EuclideanSpace ℝ n, lam * ‖ξ‖ ^ 2 ≤ A.toQuadraticForm' ξ)
     (hA' : ∀ ξ : EuclideanSpace ℝ n, A.toQuadraticForm' ξ ≤ Lam * ‖ξ‖ ^ 2) : lam ≤ Lam := by
@@ -489,12 +502,13 @@ lemma matrixBilinearForm_one_apply (η ξ : EuclideanSpace ℝ n) :
     matrixBilinearForm (1 : Matrix n n ℝ) η ξ = η ⬝ᵥ ξ := by
   rw [matrixBilinearForm_apply, one_mulVec]
 
-/-- The scalar identity matrix has quadratic form `c ‖ξ‖²`. -/
+/-- The scalar identity matrix has quadratic form $`c \|\xi\|^2`. -/
 lemma toQuadraticForm'_smul_one (c : ℝ) (ξ : EuclideanSpace ℝ n) :
     (c • (1 : Matrix n n ℝ)).toQuadraticForm' ξ = c * ‖ξ‖ ^ 2 := by
   rw [toQuadraticForm'_smul, _root_.smul_apply, smul_eq_mul, toQuadraticForm'_one]
 
-/-- The matrix bilinear form associated to `c • 1` is `c` times the Euclidean dot product. -/
+/-- The matrix bilinear form associated to $`c \cdot 1` is {lean}`c` times the Euclidean dot
+product. -/
 lemma matrixBilinearForm_smul_one_apply (c : ℝ) (η ξ : EuclideanSpace ℝ n) :
     matrixBilinearForm (c • (1 : Matrix n n ℝ)) η ξ = c * (η ⬝ᵥ ξ) := by
   rw [matrixBilinearForm_smul_apply, matrixBilinearForm_one_apply]
@@ -504,10 +518,10 @@ lemma matrixBilinearForm_self (A : Matrix n n ℝ) (ξ : EuclideanSpace ℝ n) :
     matrixBilinearForm A ξ ξ = A.toQuadraticForm' ξ := by
   rw [matrixBilinearForm_apply, Matrix.toQuadraticForm'_apply]
 
-/-- The difference of two matrix bilinear forms with the same first argument `g` splits as
-`gᵀ M (g + h) - gᵀ N h = gᵀ M g + gᵀ (M - N) h`. With `M` and `N` a coefficient frozen at two
-functions, this is the identity behind comparison and monotonicity estimates for quasilinear
-operators. -/
+/-- The difference of two matrix bilinear forms with the same first argument {lean}`g` splits as
+$`g^T M (g + h) - g^T N h = g^T M g + g^T (M - N) h`. With {lean}`M` and {lean}`N` a coefficient
+frozen at two functions, this is the identity behind comparison and monotonicity estimates for
+quasilinear operators. -/
 lemma matrixBilinearForm_add_sub_matrixBilinearForm (M N : Matrix n n ℝ)
     (g h : EuclideanSpace ℝ n) :
     matrixBilinearForm M g (g + h) - matrixBilinearForm N g h =
@@ -517,7 +531,7 @@ lemma matrixBilinearForm_add_sub_matrixBilinearForm (M N : Matrix n n ℝ)
   ring
 
 /-- Every matrix quadratic form is bounded above by the operator norm of the matrix bilinear form
-times `‖ξ‖²`. -/
+times $`\|\xi\|^2`. -/
 lemma toQuadraticForm'_le_norm_matrixBilinearForm_mul_sq (A : Matrix n n ℝ)
     (ξ : EuclideanSpace ℝ n) : A.toQuadraticForm' ξ ≤ ‖matrixBilinearForm A‖ * ‖ξ‖ ^ 2 := by
   rw [← matrixBilinearForm_self, sq, ← mul_assoc]
@@ -530,9 +544,9 @@ lemma toQuadraticForm'_coefficientSymmetricPart (A : Matrix n n ℝ) (ξ : Eucli
   rw [toQuadraticForm'_apply, toQuadraticForm'_apply, dotProduct_coefficientSymmetricPart_mulVec]
 
 /-- A pointwise absorption estimate for matrix bilinear forms. If the quadratic form is
-bounded below at `g` by `λ ‖g‖²` and the bilinear form at `(q, g)` is bounded by
-`Λ ‖q‖ ‖g‖`, then the cross term in `A(g, z²g + 2zwq)` is absorbed by half of the
-elliptic term and a multiple of `w²‖q‖²`. -/
+bounded below at {lean}`g` by $`\lambda \|g\|^2` and the bilinear form at $`(q, g)` is bounded by
+$`\Lambda \|q\| \|g\|`, then the cross term in $`A(g, z^2 g + 2 z w q)` is absorbed by half of the
+elliptic term and a multiple of $`w^2 \|q\|^2`. -/
 theorem mul_sq_mul_norm_sq_le_matrixBilinearForm_add {A : Matrix n n ℝ} {lam Lam : ℝ}
     (hlam : 0 < lam) (z w : ℝ) (g q : EuclideanSpace ℝ n)
     (hlower : lam * ‖g‖ ^ 2 ≤ A.toQuadraticForm' g)
@@ -636,7 +650,7 @@ lemma isCoercive_matrixBilinearForm_of_lower_bound (A : Matrix n n ℝ) {lam : �
   rw [matrixBilinearForm_self]
   simpa [sq, pow_two, mul_assoc] using hA ξ
 
-/-- The identity matrix bilinear form is coercive with constant `1`. -/
+/-- The identity matrix bilinear form is coercive with constant $`1`. -/
 lemma isCoercive_matrixBilinearForm_one :
     IsCoercive (matrixBilinearForm (1 : Matrix n n ℝ)) := by
   refine isCoercive_matrixBilinearForm_of_lower_bound (1 : Matrix n n ℝ) zero_lt_one ?_

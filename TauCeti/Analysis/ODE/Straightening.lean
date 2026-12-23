@@ -10,50 +10,55 @@ public import TauCeti.Analysis.ODE.InitialCondition
 public import TauCeti.Analysis.Calculus.InverseFunctionTheorem
 public import TauCeti.Dynamics.Flow.LieBracket
 import TauCeti.Analysis.Calculus.LineDeriv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The straightening theorem for vector fields on a normed space
 
-Near a point where a `C^n` vector field `w` on a finite-dimensional real normed space `E` does not
-vanish, some `C^n` change of coordinates carries `w` to a constant field. Precisely, there is an
-open partial homeomorphism `φ` of `E`, `C^n` with `C^n` inverse, whose domain contains the point
-`a` and whose derivative sends `w y` to `w a` at every point `y` of its domain
-(`TauCeti.exists_openPartialHomeomorph_fderiv_eq_const`). This is the flow-box theorem: in the
-coordinates `φ`, the integral curves of `w` become parallel straight lines traversed with constant
-velocity `w a`.
+Near a point where a $`C^n` vector field $`w` on a finite-dimensional real normed space $`E` does
+not vanish, some $`C^n` change of coordinates carries $`w` to a constant field. Precisely, there is
+an open partial homeomorphism $`\varphi` of $`E`, $`C^n` with $`C^n` inverse, whose domain contains
+the point $`a` and whose derivative sends $`w(y)` to $`w(a)` at every point $`y` of its domain
+({forward}`TauCeti.exists_openPartialHomeomorph_fderiv_eq_const`). This is the flow-box theorem: in
+the coordinates $`\varphi`, the integral curves of $`w` become parallel straight lines traversed
+with constant velocity $`w(a)`.
 
-More generally, finitely many fields `w i` with linearly independent values at `a` and pairwise
-vanishing Lie brackets near `a` are straightened simultaneously: one `C^n` change of coordinates
-`φ` sends every `w i y` to `w i a`
-(`TauCeti.exists_openPartialHomeomorph_fderiv_eq_const_of_lieBracket_eventuallyEq_zero`); a
+More generally, finitely many fields $`w_i` with linearly independent values at $`a` and pairwise
+vanishing Lie brackets near $`a` are straightened simultaneously: one $`C^n` change of coordinates
+$`\varphi` sends every $`w_i(y)` to $`w_i(a)`
+({forward}`TauCeti.exists_openPartialHomeomorph_fderiv_eq_const_of_lieBracket_eventuallyEq_zero`); a
 single nonvanishing field is the case of a one-element index set.
 
-Cut each field off to a globally Lipschitz `C^n` field `g i` that agrees with `w i` near `a`, and
-let `Φ i` be the global flow of `g i`, which is `C^n` jointly in the initial condition and time.
-Choose continuous linear functionals `ℓ i` with `ℓ i (w j a) = δ i j` and compose the flows,
+Cut each field off to a globally Lipschitz $`C^n` field $`g_i` that agrees with $`w_i` near $`a`,
+and let $`\Phi i` be the global flow of $`g_i`, which is $`C^n` jointly in the initial condition and
+time. Choose continuous linear functionals $`\mathcal{l} i` with $`\ell_i(w_j(a)) = \delta_{ij}` and
+compose the flows,
 
-`ψ z = Φ i₁ (ℓ i₁ z) (⋯ (Φ iₖ (ℓ iₖ z) (a + (z - ∑ i, ℓ i z • w i a))))`.
+$`\psi(z) = \Phi_{i_1}(\ell_{i_1}(z), \cdots \Phi_{i_k}(\ell_{i_k}(z), a + (z - \sum_i \ell_i(z) \cdot w_i(a))) \cdots)`.
 
-The brackets of the `g i` vanish near `a`, so their flows commute for short times near `a`
-(`TauCeti.eventually_flowOfLipschitz_comm_of_lieBracket_eventuallyEq_zero`). Each flow can
-therefore be moved to the outside of the composite, so that `ψ (z + s • w i a) = Φ i s (ψ z)`, and
-differentiating in `s` shows that `dψ z` sends `w i a` to `g i (ψ z)` for `z` near `0`. At `z = 0`
-the derivative of `ψ` is the identity, so by the inverse function theorem with `C^n` inverse
-(`ContDiffOn.exists_openPartialHomeomorph_fderiv_symm_apply_eq`) `ψ` is a local diffeomorphism
-near `0` whose inverse sends each `g i` to `w i a`; restricted to where `g i = w i`, that inverse
-is the required `φ`.
+The brackets of the $`g_i` vanish near $`a`, so their flows commute for short times near $`a`
+({name}`TauCeti.eventually_flowOfLipschitz_comm_of_lieBracket_eventuallyEq_zero`). Each flow can
+therefore be moved to the outside of the composite, so that
+$`\psi(z + s \cdot w_i(a)) = \Phi_i(s, \psi(z))`, and differentiating in $`s` shows that $`d\psi_z`
+sends $`w_i(a)` to $`g_i(\psi(z))` for $`z` near $`0`. At $`z = 0` the derivative of $`\psi` is the
+identity, so by the inverse function theorem with $`C^n` inverse
+({name}`ContDiffOn.exists_openPartialHomeomorph_fderiv_symm_apply_eq`) $`\psi` is a local
+diffeomorphism near $`0` whose inverse sends each $`g_i` to $`w_i(a)`; restricted to where
+$`g_i = w_i`, that inverse is the required $`\varphi`.
 
 ## Main results
 
-* `TauCeti.exists_openPartialHomeomorph_fderiv_eq_const`: a nonvanishing `C^n` vector field is
-  constant in suitable `C^n` local coordinates.
-* `TauCeti.exists_openPartialHomeomorph_fderiv_eq_const_of_lieBracket_eventuallyEq_zero`:
-  finitely many `C^n` vector fields with linearly independent values and vanishing brackets are
-  simultaneously constant in suitable `C^n` local coordinates.
+* {forward}`TauCeti.exists_openPartialHomeomorph_fderiv_eq_const`: a nonvanishing $`C^n` vector
+  field is constant in suitable $`C^n` local coordinates.
+* {forward}`TauCeti.exists_openPartialHomeomorph_fderiv_eq_const_of_lieBracket_eventuallyEq_zero`:
+  finitely many $`C^n` vector fields with linearly independent values and vanishing brackets are
+  simultaneously constant in suitable $`C^n` local coordinates.
 
 ## References
 
-* John M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Graduate Texts in Mathematics 218,
+* John M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Graduate Texts in Mathematics 218,
   Springer, 2013, Theorem 9.22 (canonical form near a regular point) and Theorem 9.46 (canonical
   form for commuting vector fields).
 -/
@@ -75,8 +80,8 @@ section CommutingFlows
 
 variable {ι X : Type*} [TopologicalSpace X]
 
-/-- The composite `Φ_{i₁}^{t i₁} ∘ ⋯ ∘ Φ_{iₖ}^{t iₖ}` of the time maps of a family of flows, along
-the list of indices `[i₁, …, iₖ]`. -/
+/-- The composite $`\Phi_{i_1}^{t i_1} \circ \cdots \circ \Phi_{i_k}^{t i_k}` of the time maps of a
+family of flows, along the list of indices $`[i_1, \ldots, i_k]`. -/
 private def flowComp (Φ : ι → Flow ℝ X) : List ι → (ι → ℝ) → X → X
   | [], _, x => x
   | i :: l, t, x => Φ i (t i) (flowComp Φ l t x)
@@ -112,9 +117,9 @@ private theorem flowComp_add_smul_single_of_notMem (Φ : ι → Flow ℝ X) {i :
     obtain ⟨hij, hil⟩ := hi
     simp [flowComp, ih hil, Ne.symm hij]
 
-/-- If the flow of `i` commutes near `a` with every other flow of the family, then moving the
-time of `i` in the composite along a list containing `i` once is flowing along `Φ i`, near
-`(0, 0, a)`. -/
+/-- If the flow of {lean}`i` commutes near {lean}`a` with every other flow of the family, then
+moving the time of {lean}`i` in the composite along a list containing {lean}`i` once is flowing
+along {lean}`Φ i`, near $`(0, 0, a)`. -/
 private theorem eventually_flowComp_add_smul_single (Φ : ι → Flow ℝ X) {a : X} {i : ι}
     (hcomm : ∀ j, j ≠ i → ∀ᶠ q : ℝ × ℝ × X in 𝓝 (0, 0, a),
       Φ j q.1 (Φ i q.2.1 q.2.2) = Φ i q.2.1 (Φ j q.1 q.2.2))
@@ -147,8 +152,8 @@ private theorem eventually_flowComp_add_smul_single (Φ : ι → Flow ℝ X) {a 
 
 end CommutingFlows
 
-/-- A map whose translates along `u` follow the flow of `g` for short times, at `z`, has
-derivative `g (ψ z)` in the direction `u` at `z`. -/
+/-- A map whose translates along {lean}`u` follow the flow of {lean}`g` for short times, at
+{lean}`z`, has derivative {lean}`g (ψ z)` in the direction {lean}`u` at {lean}`z`. -/
 private theorem fderiv_apply_eq_of_eventually_add_smul_eq [CompleteSpace E] {g : E → E}
     {K : NNReal} (hg : LipschitzWith K g) {ψ : E → E} {z u : E} (hd : DifferentiableAt ℝ ψ z)
     (h : ∀ᶠ r in 𝓝 (0 : ℝ), ψ (z + r • u) = flowOfLipschitz g hg r (ψ z)) :
@@ -161,9 +166,9 @@ section FlowBox
 
 variable {ι : Type*} [Fintype ι]
 
-/-- The flow-box coordinates of a finite family of flows `Φ i` at `a`, along vectors `u i` with
-dual coordinates `P`: flow for the times `P z` from the point `a + (z - ∑ i, P z i • u i)` of the
-affine complement of the `u i` through `a`. -/
+/-- The flow-box coordinates of a finite family of flows $`\Phi i` at {lean}`a`, along vectors
+$`u_i` with dual coordinates {lean}`P`: flow for the times {lean}`P z` from the point
+{lean}`a + (z - ∑ i, P z i • u i)` of the affine complement of the $`u_i` through {lean}`a`. -/
 private def flowBox (Φ : ι → Flow ℝ E) (a : E) (u : ι → E) (P : E →L[ℝ] ι → ℝ) (z : E) : E :=
   flowComp Φ (Finset.univ : Finset ι).toList (P z) (a + (z - ∑ i, P z i • u i))
 
@@ -179,9 +184,9 @@ private theorem contDiff_flowBox {n : WithTop ℕ∞} (Φ : ι → Flow ℝ E)
 
 variable [DecidableEq ι] {Φ : ι → Flow ℝ E} {a : E} {u : ι → E} {P : E →L[ℝ] ι → ℝ}
 
-/-- If `P` is dual to the `u i` and the flow of `i` commutes near `a` with the other flows, then
-translating `z` along `u i` flows the flow-box coordinates along `Φ i`, for `(z, r)` near
-`(0, 0)`. -/
+/-- If {lean}`P` is dual to the {lean}`u i` and the flow of {lean}`i` commutes near {lean}`a` with
+the other flows, then translating $`z` along {lean}`u i` flows the flow-box coordinates along
+{lean}`Φ i`, for $`(z, r)` near $`(0, 0)`. -/
 private theorem eventually_flowBox_add_smul (hP : ∀ i, P (u i) = Pi.single i 1) {i : ι}
     (hcomm : ∀ j, j ≠ i → ∀ᶠ q : ℝ × ℝ × E in 𝓝 (0, 0, a),
       Φ j q.1 (Φ i q.2.1 q.2.2) = Φ i q.2.1 (Φ j q.1 q.2.2)) :
@@ -210,8 +215,8 @@ private theorem eventually_flowBox_add_smul (hP : ∀ i, P (u i) = Pi.single i 1
   rw [hPu, hbase]
   exact hr
 
-/-- If `P` is dual to the `u i`, and the derivative of the flow-box coordinates at `0` fixes
-each `u i`, then it is the identity. -/
+/-- If {lean}`P` is dual to the $`u_i`, and the derivative of the flow-box coordinates at $`0` fixes
+each $`u_i`, then it is the identity. -/
 private theorem fderiv_flowBox_zero (hP : ∀ i, P (u i) = Pi.single i 1)
     (hd : DifferentiableAt ℝ (flowBox Φ a u P) 0)
     (hu : ∀ i, fderiv ℝ (flowBox Φ a u P) 0 (u i) = u i) :
@@ -246,13 +251,13 @@ section Commuting
 
 variable {ι : Type*}
 
-/-- **The canonical form for commuting vector fields** (simultaneous flow-box theorem). Let
-`w i` be `C^n` vector fields, `1 ≤ n`, defined near a point `a` of a finite-dimensional real
-normed space, with linearly independent values `w i a` (so the index type is finite), and whose
-pairwise Lie brackets vanish near `a`. Then the fields are simultaneously constant in suitable
-`C^n` coordinates: there is an open partial homeomorphism `φ`, `C^n` on its source with `C^n`
-inverse on its target, such that `a ∈ φ.source` and `dφ_y (w i y) = w i a` for every
-`y ∈ φ.source` and every `i`. -/
+/-- *The canonical form for commuting vector fields* (simultaneous flow-box theorem). Let $`w_i` be
+$`C^n` vector fields, $`1 \le n`, defined near a point {lean}`a` of a finite-dimensional real normed
+space, with linearly independent values $`w_i(a)` (so the index type is finite), and whose pairwise
+Lie brackets vanish near {lean}`a`. Then the fields are simultaneously constant in suitable $`C^n`
+coordinates: there is an open partial homeomorphism $`\varphi`, $`C^n` on its source with $`C^n`
+inverse on its target, such that $`a` lies in the source of $`\varphi` and
+$`d\varphi_y(w_i(y)) = w_i(a)` for every $`y` in the source of $`\varphi` and every $`i`. -/
 theorem exists_openPartialHomeomorph_fderiv_eq_const_of_lieBracket_eventuallyEq_zero {n : ℕ∞}
     (hn : 1 ≤ n) {w : ι → E → E} {s : Set E} {a : E} (hw : ∀ i, ContDiffOn ℝ n (w i) s)
     (hs : s ∈ 𝓝 a)
@@ -329,12 +334,13 @@ theorem exists_openPartialHomeomorph_fderiv_eq_const_of_lieBracket_eventuallyEq_
 
 end Commuting
 
-/-- **The straightening theorem** (flow-box theorem). A `C^n` vector field `w`, `1 ≤ n`, defined
-near a point `a` of a finite-dimensional real normed space, with `w a ≠ 0`, is constant in suitable
-`C^n` coordinates: there is an open partial homeomorphism `φ`, `C^n` on its source with `C^n`
-inverse on its target, such that `a ∈ φ.source` and `dφ_y (w y) = w a` for every `y ∈ φ.source`.
-This is the case of a single field in
-`TauCeti.exists_openPartialHomeomorph_fderiv_eq_const_of_lieBracket_eventuallyEq_zero`. -/
+/-- *The straightening theorem* (flow-box theorem). A $`C^n` vector field {lean}`w`, $`1 \le n`,
+defined near a point {lean}`a` of a finite-dimensional real normed space, with {lean}`w a ≠ 0`, is
+constant in suitable $`C^n` coordinates: there is an open partial homeomorphism $`\varphi`, $`C^n`
+on its source with $`C^n` inverse on its target, such that $`a` lies in the source of $`\varphi` and
+$`d\varphi_y(w(y)) = w(a)` for every $`y` in the source of $`\varphi`. This is the case of a single
+field in
+{name}`TauCeti.exists_openPartialHomeomorph_fderiv_eq_const_of_lieBracket_eventuallyEq_zero`. -/
 theorem exists_openPartialHomeomorph_fderiv_eq_const {n : ℕ∞} (hn : 1 ≤ n) {w : E → E}
     {s : Set E} {a : E} (hw : ContDiffOn ℝ n w s) (hs : s ∈ 𝓝 a) (ha : w a ≠ 0) :
     ∃ φ : OpenPartialHomeomorph E E, a ∈ φ.source ∧ (∀ y ∈ φ.source, ContDiffAt ℝ n φ y) ∧

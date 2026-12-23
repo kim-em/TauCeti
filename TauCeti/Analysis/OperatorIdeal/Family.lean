@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Analysis.InnerProductSpace.Adjoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Families of operator ideals
@@ -13,23 +16,23 @@ public import Mathlib.Analysis.InnerProductSpace.Adjoint
 An operator-ideal family assigns an extended nonnegative gauge to every bounded operator between
 Hilbert spaces. The gauge is subadditive, absolutely homogeneous, dominates the operator norm, and
 satisfies the two-sided ideal inequality. Its finite locus therefore selects a rectangular operator
-ideal, while the extended value `∞` allows one family to describe both members and nonmembers.
+ideal, while the extended value $`\infty` allows one family to describe both members and nonmembers.
 
-A symmetric operator-ideal family additionally identifies the gauges of an operator and its
-adjoint. This requires source and target to live in the same universe, since taking adjoints swaps
-them. In that setting every operator-ideal family is already adjoint invariant
-(`OperatorIdealFamily.gauge_adjoint`), so the symmetric variant is a bundled form rather than an
-extra condition.
+A symmetric operator-ideal family additionally identifies the gauges of an operator and its adjoint.
+This requires source and target to live in the same universe, since taking adjoints swaps them. In
+that setting every operator-ideal family is already adjoint invariant
+({name (scope := "TauCeti.Analysis.OperatorIdeal.Family.Modulus")}`TauCeti.OperatorIdealFamily.gauge_adjoint`),
+so the symmetric variant is a bundled form rather than an extra condition.
 
-This file provides the common algebraic API of these families: zero and negation laws,
-definiteness, finite-sum subadditivity, one-sided ideal inequalities, contraction bounds,
-extensionality, invariance under unitary conjugation, and the commutator bound
-`Φ(⁅A, T⁆) ≤ 2 ‖T‖ Φ(A)`. Concrete trace-class, Hilbert--Schmidt, Ky Fan, and Schatten families
-can use these results without repeating their ideal calculus.
+This file provides the common algebraic API of these families: zero and negation laws, definiteness,
+finite-sum subadditivity, one-sided ideal inequalities, contraction bounds, extensionality,
+invariance under unitary conjugation, and the commutator bound $`\Phi([A, T]) \le 2 \|T\| \Phi(A)`.
+Concrete trace-class, Hilbert--Schmidt, Ky Fan, and Schatten families can use these results without
+repeating their ideal calculus.
 
 ## References
 
-* B. Simon, *Trace Ideals and Their Applications*, second edition, AMS, 2005, Chapter 2.
+* B. Simon, _Trace Ideals and Their Applications_, second edition, AMS, 2005, Chapter 2.
 -/
 
 public section
@@ -80,11 +83,14 @@ attribute [simp] OperatorIdealFamily.gauge_smul
 /-- A symmetric operator-ideal family is an operator-ideal family whose diagonal-universe gauge
 is invariant under adjoints.
 
-Adjoint invariance is automatic here: `OperatorIdealFamily.gauge_adjoint`, proved in
-`TauCeti.Analysis.OperatorIdeal.Family.Modulus`, shows it for every `OperatorIdealFamily.{u, v, v}`
-over any `RCLike` field and every pair of Hilbert spaces in universe `v`. The `gauge_adjoint` field
-therefore adds no condition beyond the underlying family; the structure is kept as the bundled
-form that records adjoint invariance alongside the gauge. -/
+Adjoint invariance is automatic here:
+{name (scope := "TauCeti.Analysis.OperatorIdeal.Family.Modulus")}`TauCeti.OperatorIdealFamily.gauge_adjoint`,
+proved in {module -checked}`TauCeti.Analysis.OperatorIdeal.Family.Modulus`, shows it for every
+{lean}`OperatorIdealFamily.{u, v, v}` over any {name}`RCLike` field and every pair of Hilbert spaces
+in universe $`v`. The
+{forward (full := TauCeti.SymmetricOperatorIdealFamily.gauge_adjoint)}`gauge_adjoint` field
+therefore adds no condition beyond the underlying family; the structure is kept as the bundled form
+that records adjoint invariance alongside the gauge. -/
 structure SymmetricOperatorIdealFamily (𝕜 : Type u) [RCLike 𝕜]
     extends OperatorIdealFamily.{u, v, v} 𝕜 where
   /-- Taking the adjoint preserves the gauge. -/
@@ -195,8 +201,8 @@ private theorem gauge_conjStarAlgEquiv_le (Φ : OperatorIdealFamily.{u, v, v} �
   exact (Φ.gauge_comp_left_le_self e.toLinearIsometry.norm_toContinuousLinearMap_le _).trans
     (Φ.gauge_comp_right_le_self T e.symm.toLinearIsometry.norm_toContinuousLinearMap_le)
 
-/-- An operator-ideal gauge is invariant under conjugation `T ↦ e T e⁻¹` by a linear isometric
-equivalence of Hilbert spaces, in particular under unitary conjugation. -/
+/-- An operator-ideal gauge is invariant under conjugation $`T \mapsto e T e^{-1}` by a linear
+isometric equivalence of Hilbert spaces, in particular under unitary conjugation. -/
 @[simp]
 theorem gauge_conjStarAlgEquiv (Φ : OperatorIdealFamily.{u, v, v} 𝕜) (e : E ≃ₗᵢ[𝕜] F)
     (T : E →L[𝕜] E) : Φ.gauge (e.conjStarAlgEquiv T) = Φ.gauge T :=
@@ -205,7 +211,7 @@ theorem gauge_conjStarAlgEquiv (Φ : OperatorIdealFamily.{u, v, v} 𝕜) (e : E 
       gauge_conjStarAlgEquiv_le Φ e.symm (e.conjStarAlgEquiv T))
 
 /-- The gauge of a commutator is at most twice the operator norm of one entry times the gauge of
-the other: `Φ(⁅A, T⁆) ≤ 2 ‖T‖ Φ(A)`. -/
+the other: $`\Phi([A, T]) \le 2 \|T\| \Phi(A)`. -/
 theorem gauge_lie_le (Φ : OperatorIdealFamily.{u, v, v} 𝕜) (A T : E →L[𝕜] E) :
     Φ.gauge ⁅A, T⁆ ≤ 2 * ‖T‖ₑ * Φ.gauge A := by
   rw [Ring.lie_def, sub_eq_add_neg]

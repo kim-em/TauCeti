@@ -10,34 +10,39 @@ public import TauCeti.Analysis.Optimization.InteriorPoint.SelfConcordant.Barrier
 import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.Optimization.InteriorPoint.SelfConcordant.Affine
 import TauCeti.Analysis.Optimization.InteriorPoint.SelfConcordant.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Calculus of self-concordant barriers
 
 Self-concordant barriers are closed under sums, with addition of the parameters, and under affine
-substitution, with the same parameter. Since `-log` is a `1`-self-concordant barrier for `(0, ∞)`,
-it follows that the logarithmic barrier `x ↦ -∑ i, log (b i - a i x)` of `m` strict linear
-inequalities `a i x < b i` is an `m`-self-concordant barrier for their solution set.
+substitution, with the same parameter. Since $`-\log` is a $`1`-self-concordant barrier for
+$`(0, \infty)`, it follows that the logarithmic barrier $`x \mapsto -\sum_i \log(b(i) - a(i, x))` of
+$`m` strict linear inequalities $`a(i, x) < b(i)` is an $`m`-self-concordant barrier for their
+solution set.
 
-For the sum, if `p ^ 2 ≤ ν₁ * A` and `q ^ 2 ≤ ν₂ * B` with nonnegative `ν₁, ν₂, A, B`, then
-`(p + q) ^ 2 ≤ (ν₁ + ν₂) * (A + B)` by the Cauchy–Schwarz inequality. The hypotheses `0 ≤ ν₁` and
-`0 ≤ ν₂` are needed: the constant `0` on `ℝ` is a barrier with parameter `-1`, while `0 + (-log)` is
-not a barrier with parameter `0`.
+For the sum, if $`p^2 \le \nu_1 \cdot A` and $`q^2 \le \nu_2 \cdot B` with nonnegative
+$`\nu_1, \nu_2, A, B`, then $`(p + q)^2 \le (\nu_1 + \nu_2) \cdot (A + B)` by the Cauchy–Schwarz
+inequality. The hypotheses $`0 \le \nu_1` and $`0 \le \nu_2` are needed: the constant $`0` on
+$`\mathbb{R}` is a barrier with parameter $`-1`, while $`0 + (-\log)` is not a barrier with
+parameter $`0`.
 
 ## Main results
 
-* `TauCeti.IsSelfConcordantBarrier.add`: if `F₁` is a `ν₁`-barrier for `U₁` and `F₂` is a
-  `ν₂`-barrier for `U₂`, with `0 ≤ ν₁` and `0 ≤ ν₂`, then `F₁ + F₂` is a `(ν₁ + ν₂)`-barrier for
-  `U₁ ∩ U₂`.
-* `TauCeti.IsSelfConcordantBarrier.sum`: the same for finite sums.
-* `TauCeti.IsSelfConcordantBarrier.comp_affine`: if `F` is a `ν`-barrier for `U`, then
-  `y ↦ F (A y + b)` is a `ν`-barrier for `{y | A y + b ∈ U}`.
-* `TauCeti.isSelfConcordantBarrier_logBarrier`: the logarithmic barrier of `m` strict linear
-  inequalities is an `m`-barrier for their solution set.
+* {forward}`TauCeti.IsSelfConcordantBarrier.add`: if $`F_1` is a $`\nu_1`-barrier for $`U_1` and
+  $`F_2` is a $`\nu_2`-barrier for $`U_2`, with $`0 \le \nu_1` and $`0 \le \nu_2`, then $`F_1 + F_2`
+  is a $`(\nu_1 + \nu_2)`-barrier for $`U_1 \cap U_2`.
+* {forward}`TauCeti.IsSelfConcordantBarrier.sum`: the same for finite sums.
+* {forward}`TauCeti.IsSelfConcordantBarrier.comp_affine`: if $`F` is a $`\nu`-barrier for $`U`, then
+  $`y \mapsto F(A(y) + b)` is a $`\nu`-barrier for $`\{y \mid A(y) + b \in U\}`.
+* {forward}`TauCeti.isSelfConcordantBarrier_logBarrier`: the logarithmic barrier of $`m` strict
+  linear inequalities is an $`m`-barrier for their solution set.
 
 ## References
 
-* Yu. Nesterov, *Lectures on Convex Optimization*, 2nd ed., Springer Optimization and Its
+* Yu. Nesterov, _Lectures on Convex Optimization_, 2nd ed., Springer Optimization and Its
   Applications 137, Springer, 2018: Example 5.3.1, p. 370, and Theorems 5.3.2 and 5.3.3, p. 371.
 -/
 
@@ -51,9 +56,10 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 namespace IsSelfConcordantBarrier
 
-/-- **Sums of barriers** (Nesterov, Theorem 5.3.2): the parameters add. The sum of a
-`ν₁`-self-concordant barrier for `U₁` and a `ν₂`-self-concordant barrier for `U₂`, with `0 ≤ ν₁` and
-`0 ≤ ν₂`, is a `(ν₁ + ν₂)`-self-concordant barrier for `U₁ ∩ U₂`. -/
+/-- *Sums of barriers* (Nesterov, Theorem 5.3.2): the parameters add. The sum of a
+{lean}`ν₁`-self-concordant barrier for {lean}`U₁` and a {lean}`ν₂`-self-concordant barrier for
+{lean}`U₂`, with $`0 \le \nu_1` and $`0 \le \nu_2`, is a $`(\nu_1 + \nu_2)`-self-concordant barrier
+for $`U_1 \cap U_2`. -/
 theorem add {F₁ F₂ : E → ℝ} {U₁ U₂ : Set E} {ν₁ ν₂ : ℝ} (h₁ : IsSelfConcordantBarrier F₁ U₁ ν₁)
     (h₂ : IsSelfConcordantBarrier F₂ U₂ ν₂) (hν₁ : 0 ≤ ν₁) (hν₂ : 0 ≤ ν₂) :
     IsSelfConcordantBarrier (fun x ↦ F₁ x + F₂ x) (U₁ ∩ U₂) (ν₁ + ν₂) := by
@@ -73,10 +79,10 @@ theorem add {F₁ F₂ : E → ℝ} {U₁ U₂ : Set E} {ν₁ ν₂ : ℝ} (h�
     (by simp [Fin.forall_fin_two, hν₁, hν₂]) (by simp [Fin.forall_fin_two, hA, hB])
     (by simp [Fin.forall_fin_two, h₁.sq_fderiv_le x hx.1 v, h₂.sq_fderiv_le x hx.2 v])
 
-/-- **Finite sums of barriers**: if `F i` is a `ν i`-self-concordant barrier for `U i` and
-`0 ≤ ν i` for every `i ∈ s`, then `x ↦ ∑ i ∈ s, F i x` is a `(∑ i ∈ s, ν i)`-self-concordant barrier
-for `⋂ i ∈ s, U i`. For `s = ∅` this is the zero function on the whole space, with parameter
-`0`. -/
+/-- *Finite sums of barriers*: if $`F(i)` is a $`\nu i`-self-concordant barrier for $`U(i)` and
+$`0 \le \nu i` for every $`i \in s`, then {lean}`fun x ↦ ∑ i ∈ s, F i x` is a
+{lean}`(∑ i ∈ s, ν i)`-self-concordant barrier for {lean}`⋂ i ∈ s, U i`. For $`s = \emptyset` this
+is the zero function on the whole space, with parameter $`0`. -/
 theorem sum {κ : Type*} (s : Finset κ) {F : κ → E → ℝ} {U : κ → Set E} {ν : κ → ℝ}
     (hF : ∀ i ∈ s, IsSelfConcordantBarrier (F i) (U i) (ν i)) (hν : ∀ i ∈ s, 0 ≤ ν i) :
     IsSelfConcordantBarrier (fun x ↦ ∑ i ∈ s, F i x) (⋂ i ∈ s, U i) (∑ i ∈ s, ν i) := by
@@ -91,8 +97,9 @@ theorem sum {κ : Type*} (s : Finset κ) {F : κ → E → ℝ} {U : κ → Set 
     rw [Finset.forall_mem_insert] at hF hν
     exact hF.1.add (ih hF.2 hν.2) hν.1 (Finset.sum_nonneg hν.2)
 
-/-- **Affine substitution** (Nesterov, Theorem 5.3.3): if `F` is a `ν`-self-concordant barrier for
-`U`, then `y ↦ F (A y + b)` is a `ν`-self-concordant barrier for `{y | A y + b ∈ U}`. -/
+/-- *Affine substitution* (Nesterov, Theorem 5.3.3): if {lean}`F` is a {lean}`ν`-self-concordant
+barrier for {lean}`U`, then $`y \mapsto F(A(y) + b)` is a {lean}`ν`-self-concordant barrier for
+{lean}`{y | A y + b ∈ U}`. -/
 theorem comp_affine {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] {F : E → ℝ} {U : Set E}
     {ν : ℝ} (h : IsSelfConcordantBarrier F U ν) (A : G →L[ℝ] E) (b : E) :
     IsSelfConcordantBarrier (fun y ↦ F (A y + b)) {y | A y + b ∈ U} ν := by
@@ -111,10 +118,10 @@ theorem comp_affine {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G] {F : 
 
 end IsSelfConcordantBarrier
 
-/-- **The logarithmic barrier of a polyhedron** (Nesterov, Example 5.3.1 with Theorems 5.3.2 and
-5.3.3): the logarithmic barrier `x ↦ -∑ i, log (b i - a i x)` of `m` strict linear inequalities
-`a i x < b i` is an `m`-self-concordant barrier for their solution set. For `m = 0` it is the zero
-function on the whole space. -/
+/-- *The logarithmic barrier of a polyhedron* (Nesterov, Example 5.3.1 with Theorems 5.3.2 and
+5.3.3): the logarithmic barrier $`x \mapsto -\sum_i \log(b(i) - a(i, x))` of $`m` strict linear
+inequalities $`a(i, x) < b(i)` is an $`m`-self-concordant barrier for their solution set. For
+$`m = 0` it is the zero function on the whole space. -/
 theorem isSelfConcordantBarrier_logBarrier {ι : Type*} [Fintype ι] (a : ι → E →L[ℝ] ℝ)
     (b : ι → ℝ) :
     IsSelfConcordantBarrier (logBarrier fun i x ↦ a i x - b i)

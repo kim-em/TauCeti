@@ -19,51 +19,61 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Deriv
 import Mathlib.Analysis.SpecialFunctions.Sqrt
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Langer variable of a simple turning point
 
-Let `I` be an open interval of `ℝ`, `x₀ ∈ I`, and `f(x) = (x - x₀) p(x)` with `p` positive and
-continuous on `I`, so that `f` has a simple zero at `x₀`: a simple *turning point* of the equation
-`w'' = (u² f + g) w`. The *Langer variable* `ζ = langerZeta f x₀` is defined by
+Let $`I` be an open interval of $`\mathbb{R}`, $`x_0 \in I`, and $`f(x) = (x - x_0) p(x)` with $`p`
+positive and continuous on $`I`, so that $`f` has a simple zero at $`x_0`: a simple _turning point_
+of the equation $`w'' = (u^2 f + g) w`. The _Langer variable_
+{forward_lean (ns := TauCeti)}`ζ = langerZeta f x₀` is defined by
 
-* `(2/3) ζ^{3/2} = ∫_{x₀}^x f^{1/2}` for `x ≥ x₀`, and
-* `(2/3) (-ζ)^{3/2} = ∫_x^{x₀} (-f)^{1/2}` for `x < x₀`.
+* $`(2/3) \zeta^{3/2} = \int_{x_0}^x f^{1/2}` for $`x \ge x_0`, and
+* $`(2/3) (-\zeta)^{3/2} = \int_x^{x_0} (-f)^{1/2}` for $`x < x_0`.
 
-It is the change of independent variable that carries `w'' = (u² f + g) w` to an equation of
-Airy type `d²W/dζ² = (u² ζ + ψ(ζ)) W`, whose solutions are approximated uniformly through the
-turning point by the Airy functions `Ai(u^{2/3} ζ)` and `Bi(u^{2/3} ζ)`.
+It is the change of independent variable that carries $`w'' = (u^2 f + g) w` to an equation of Airy
+type $`\frac{d^2 W}{d\zeta^2} = (u^2 \zeta + \psi(\zeta)) W`, whose solutions are approximated
+uniformly through the turning point by the Airy functions $`\operatorname{Ai}(u^{2/3} \zeta)` and
+$`\operatorname{Bi}(u^{2/3} \zeta)`.
 
 ## Main results
 
-* `TauCeti.langerZeta_of_le`, `TauCeti.langerZeta_of_lt`, and their inverse forms
-  `TauCeti.integral_sqrt_eq_langerZeta_rpow` and `TauCeti.integral_sqrt_neg_eq_neg_langerZeta_rpow`:
-  the defining equations, which relate `ζ` to `∫_{x₀}^x f^{1/2}` and `∫_x^{x₀} (-f)^{1/2}`;
-* `TauCeti.langerZeta_mul_deriv_sq`: `ζ (dζ/dx)² = f` on `I`;
-* `TauCeti.deriv_langerZeta_pos` and `TauCeti.strictMonoOn_langerZeta`: `dζ/dx > 0` on `I`, and
-  `ζ` is strictly increasing there, with `ζ(x₀) = 0` (`TauCeti.langerZeta_self`);
-* `TauCeti.exists_langerZeta_eq_mul`: Olver's Lemma 3.1, `ζ(x) = (x - x₀) h(x)` with `h` positive
-  on `I`, and `Cⁿ` there when `p` is;
-* `TauCeti.contDiffOn_langerZeta`: `ζ` is `C^{n+1}` on `I` when `p` is `Cⁿ`; in particular `ζ` is
-  `C³` when `p` is `C²`, as in Olver's lemma;
-* `TauCeti.langerZeta_const_mul_sub`: for a linear `f(x) = c (x - x₀)`, `ζ(x) = c^{1/3} (x - x₀)`.
+* {forward}`TauCeti.langerZeta_of_le`, {forward}`TauCeti.langerZeta_of_lt`, and their inverse forms
+  {forward}`TauCeti.integral_sqrt_eq_langerZeta_rpow` and
+  {forward}`TauCeti.integral_sqrt_neg_eq_neg_langerZeta_rpow`: the defining equations, which relate
+  $`\zeta` to $`\int_{x_0}^x f^{1/2}` and $`\int_x^{x_0} (-f)^{1/2}`;
+* {forward}`TauCeti.langerZeta_mul_deriv_sq`: $`\zeta \left(\frac{d\zeta}{dx}\right)^2 = f` on $`I`;
+* {forward}`TauCeti.deriv_langerZeta_pos` and {forward}`TauCeti.strictMonoOn_langerZeta`:
+  $`\frac{d\zeta}{dx} > 0` on $`I`, and $`\zeta` is strictly increasing there, with
+  $`\zeta(x_0) = 0` ({forward}`TauCeti.langerZeta_self`);
+* {forward}`TauCeti.exists_langerZeta_eq_mul`: Olver's Lemma 3.1, $`\zeta(x) = (x - x_0) h(x)` with
+  $`h` positive on $`I`, and $`C^n` there when $`p` is;
+* {forward}`TauCeti.contDiffOn_langerZeta`: $`\zeta` is $`C^{n+1}` on $`I` when $`p` is $`C^n`; in
+  particular $`\zeta` is $`C^3` when $`p` is $`C^2`, as in Olver's lemma;
+* {forward}`TauCeti.langerZeta_const_mul_sub`: for a linear $`f(x) = c (x - x_0)`,
+  $`\zeta(x) = c^{1/3} (x - x_0)`.
 
-The interval is given as an open, order-connected set `I`, as in
-`TauCeti.exists_liouvilleGreen_right`; infinite endpoints are allowed.
+The interval is given as an open, order-connected set $`I`, as in
+{name (scope := "TauCeti.Analysis.ODE.Liouville.Interval")}`TauCeti.exists_liouvilleGreen_right`;
+infinite endpoints are allowed.
 
 ## Proof
 
-The substitution `t = x₀ + v² (x - x₀)` writes both defining integrals as
-`2 |x - x₀|^{3/2} q(x)` with `q(x) = ∫₀¹ v² p(x₀ + v² (x - x₀))^{1/2} dv`. The quadratic
-substitution, unlike the linear one, leaves an integrand that is jointly as smooth as `p`, so `q`
-is a positive `Cⁿ` function by differentiation under the integral sign, and
-`ζ = (x - x₀) h` with `h = (3 q)^{2/3}`. Off `x₀` the fundamental theorem of calculus gives
-`ζ (dζ/dx)² = f`, hence `dζ/dx = (p/h)^{1/2}`; at `x₀` the same value comes from
-`ζ = (x - x₀) h` and `h(x₀)³ = p(x₀)`. Since `(p/h)^{1/2}` is `Cⁿ`, `ζ` is `C^{n+1}`.
+The substitution $`t = x_0 + v^2 (x - x_0)` writes both defining integrals as
+$`2 |x - x_0|^{3/2} q(x)` with $`q(x) = \int_0^1 v^2 p(x_0 + v^2 (x - x_0))^{1/2} \, dv`. The
+quadratic substitution, unlike the linear one, leaves an integrand that is jointly as smooth as
+$`p`, so $`q` is a positive $`C^n` function by differentiation under the integral sign, and
+$`\zeta = (x - x_0) h` with $`h = (3 q)^{2/3}`. Off $`x_0` the fundamental theorem of calculus gives
+$`\zeta \left(\frac{d\zeta}{dx}\right)^2 = f`, hence $`\frac{d\zeta}{dx} = (p/h)^{1/2}`; at $`x_0`
+the same value comes from $`\zeta = (x - x_0) h` and $`h(x_0)^3 = p(x_0)`. Since $`(p/h)^{1/2}` is
+$`C^n`, $`\zeta` is $`C^{n+1}`.
 
 ## References
 
-* F. W. J. Olver, *Asymptotics and Special Functions*, Academic Press, 1974; reprinted
+* F. W. J. Olver, _Asymptotics and Special Functions_, Academic Press, 1974; reprinted
   A K Peters, 1997. Chapter 11, §3.1, (3.02)–(3.03), p. 398, and Lemma 3.1, p. 399.
 -/
 
@@ -74,9 +84,10 @@ open scoped Interval
 
 namespace TauCeti
 
-/-- The Langer variable `ζ(x)` of a function `f` with a simple zero at `x₀`:
-`(2/3) ζ^{3/2} = ∫_{x₀}^x f^{1/2}` for `x ≥ x₀` and `(2/3) (-ζ)^{3/2} = ∫_x^{x₀} (-f)^{1/2}` for
-`x < x₀` (Olver, *Asymptotics and Special Functions*, Ch. 11, (3.03)). -/
+/-- The Langer variable $`\zeta(x)` of a function {lean}`f` with a simple zero at {lean}`x₀`:
+$`(2/3) \zeta^{3/2} = \int_{x_0}^x f^{1/2}` for $`x \ge x_0` and
+$`(2/3) (-\zeta)^{3/2} = \int_x^{x_0} (-f)^{1/2}` for $`x < x_0` (Olver, _Asymptotics and Special
+Functions_, Ch. 11, (3.03)). -/
 noncomputable def langerZeta (f : ℝ → ℝ) (x₀ x : ℝ) : ℝ :=
   if x₀ ≤ x then (3 / 2 * ∫ t in x₀..x, √(f t)) ^ (2 / 3 : ℝ)
   else -((3 / 2 * ∫ t in x..x₀, √(-f t)) ^ (2 / 3 : ℝ))
@@ -98,8 +109,8 @@ theorem langerZeta_of_lt (h : x < x₀) :
     langerZeta f x₀ x = -((3 / 2 * ∫ t in x..x₀, √(-f t)) ^ (2 / 3 : ℝ)) := by
   simp [langerZeta, not_le.2 h]
 
-/-- To the right of the turning point, `∫_{x₀}^x f^{1/2} = (2/3) ζ^{3/2}` (Olver, *Asymptotics and
-Special Functions*, Ch. 11, (3.03)). -/
+/-- To the right of the turning point, $`\int_{x_0}^x f^{1/2} = (2/3) \zeta^{3/2}` (Olver,
+*Asymptotics and Special Functions*, Ch. 11, (3.03)). -/
 theorem integral_sqrt_eq_langerZeta_rpow (h : x₀ ≤ x) :
     ∫ t in x₀..x, √(f t) = 2 / 3 * langerZeta f x₀ x ^ (3 / 2 : ℝ) := by
   have h0 : 0 ≤ ∫ t in x₀..x, √(f t) := integral_nonneg h fun _ _ ↦ Real.sqrt_nonneg _
@@ -107,8 +118,8 @@ theorem integral_sqrt_eq_langerZeta_rpow (h : x₀ ≤ x) :
   norm_num
   ring
 
-/-- To the left of the turning point, `∫_x^{x₀} (-f)^{1/2} = (2/3) (-ζ)^{3/2}` (Olver,
-*Asymptotics and Special Functions*, Ch. 11, (3.03)). -/
+/-- To the left of the turning point, $`\int_x^{x_0} (-f)^{1/2} = (2/3) (-\zeta)^{3/2}` (Olver,
+_Asymptotics and Special Functions_, Ch. 11, (3.03)). -/
 theorem integral_sqrt_neg_eq_neg_langerZeta_rpow (h : x ≤ x₀) :
     ∫ t in x..x₀, √(-f t) = 2 / 3 * (-langerZeta f x₀ x) ^ (3 / 2 : ℝ) := by
   rcases h.lt_or_eq with hlt | rfl
@@ -118,14 +129,15 @@ theorem integral_sqrt_neg_eq_neg_langerZeta_rpow (h : x ≤ x₀) :
     ring
   · simp
 
-/-! ### The amplitude `q` and the quotient `h = ζ / (x - x₀)` -/
+/-! ### The amplitude $`q` and the quotient $`h = \zeta / (x - x_0)` -/
 
-/-- The amplitude `q(x) = ∫₀¹ v² p(x₀ + v² (x - x₀))^{1/2} dv`, for which both defining
-integrals of the Langer variable equal `2 |x - x₀|^{3/2} q(x)`. -/
+/-- The amplitude $`q(x) = \int_0^1 v^2 p(x_0 + v^2 (x - x_0))^{1/2} \, dv`, for which both defining
+integrals of the Langer variable equal $`2 |x - x_0|^{3/2} q(x)`. -/
 private noncomputable def langerAmp (p : ℝ → ℝ) (x₀ x : ℝ) : ℝ :=
   ∫ v in (0 : ℝ)..1, v ^ 2 * √(p (x₀ + v ^ 2 * (x - x₀)))
 
-/-- The quotient `h(x) = (3 q(x))^{2/3}`, equal to `ζ(x) / (x - x₀)` off the turning point. -/
+/-- The quotient $`h(x) = (3 q(x))^{2/3}`, equal to $`\zeta(x) / (x - x_0)` off the turning point.
+-/
 private noncomputable def langerQuot (p : ℝ → ℝ) (x₀ x : ℝ) : ℝ :=
   (3 * langerAmp p x₀ x) ^ (2 / 3 : ℝ)
 
@@ -155,7 +167,8 @@ private lemma langerAmp_pos (hI : I.OrdConnected) (hx₀ : x₀ ∈ I) (hp : Con
   exact mul_pos (pow_pos hv.1 2)
     (Real.sqrt_pos.2 (hp0 _ (add_sq_mul_sub_mem hI hx₀ hx (Ioo_subset_Icc_self hv))))
 
-/-- The amplitude is `c^{1/2}/3` when `p` is constant, equal to `c`, along the segment. -/
+/-- The amplitude is $`c^{1/2}/3` when {lean}`p` is constant, equal to {lean}`c`, along the segment.
+-/
 private lemma langerAmp_eq_of_forall {c : ℝ} (h : ∀ v, p (x₀ + v ^ 2 * (x - x₀)) = c) :
     langerAmp p x₀ x = √c / 3 := by
   simp [langerAmp, h, integral_mul_const]
@@ -176,7 +189,7 @@ private lemma contDiffOn_langerQuot {n : ℕ∞} (hI : IsOpen I) (hI' : I.OrdCon
   (contDiffOn_const.mul (contDiffOn_langerAmp hI hI' hx₀ hp hp0)).rpow_const_of_ne fun _ hx ↦
     (mul_pos three_pos (langerAmp_pos hI' hx₀ hp.continuousOn hp0 hx)).ne'
 
-/-- At the turning point, `h(x₀) = (p/h)^{1/2}(x₀)`, since `h(x₀)³ = p(x₀)`. -/
+/-- At the turning point, $`h(x_0) = (p/h)^{1/2}(x_0)`, since $`h(x_0)^3 = p(x_0)`. -/
 private lemma sqrt_div_langerQuot_self (hp : 0 < p x₀) :
     √(p x₀ / langerQuot p x₀ x₀) = langerQuot p x₀ x₀ := by
   have h3 : langerQuot p x₀ x₀ ^ 3 = p x₀ := by
@@ -191,7 +204,7 @@ private lemma sqrt_div_langerQuot_self (hp : 0 < p x₀) :
 
 /-! ### The defining integrals -/
 
-/-- The substitution `t = x₀ + v² (x - x₀)`. -/
+/-- The substitution $`t = x_0 + v^2 (x - x_0)`. -/
 private lemma integral_eq_integral_sq {g : ℝ → ℝ} (hI : I.OrdConnected) (hx₀ : x₀ ∈ I)
     (hx : x ∈ I) (hg : ContinuousOn g I) :
     ∫ t in x₀..x, g t = ∫ v in (0 : ℝ)..1, g (x₀ + v ^ 2 * (x - x₀)) * (2 * v * (x - x₀)) := by
@@ -208,7 +221,7 @@ private lemma continuousOn_of_eq_mul (hp : ContinuousOn p I)
     (hf : ∀ x ∈ I, f x = (x - x₀) * p x) : ContinuousOn f I :=
   ((continuousOn_id.sub continuousOn_const).mul hp).congr hf
 
-/-- To the right of the turning point, `∫_{x₀}^x f^{1/2} = 2 (x - x₀)^{3/2} q(x)`. -/
+/-- To the right of the turning point, $`\int_{x_0}^x f^{1/2} = 2 (x - x_0)^{3/2} q(x)`. -/
 private lemma integral_sqrt_right (hI : I.OrdConnected) (hx₀ : x₀ ∈ I) (hp : ContinuousOn p I)
     (hf : ∀ x ∈ I, f x = (x - x₀) * p x) (hx : x ∈ I) (hxx : x₀ ≤ x) :
     ∫ t in x₀..x, √(f t) = 2 * (x - x₀) * √(x - x₀) * langerAmp p x₀ x := by
@@ -221,7 +234,7 @@ private lemma integral_sqrt_right (hI : I.OrdConnected) (hx₀ : x₀ ∈ I) (hp
     Real.sqrt_sq hv.1]
   ring
 
-/-- To the left of the turning point, `∫_x^{x₀} (-f)^{1/2} = 2 (x₀ - x)^{3/2} q(x)`. -/
+/-- To the left of the turning point, $`\int_x^{x_0} (-f)^{1/2} = 2 (x_0 - x)^{3/2} q(x)`. -/
 private lemma integral_sqrt_left (hI : I.OrdConnected) (hx₀ : x₀ ∈ I) (hp : ContinuousOn p I)
     (hf : ∀ x ∈ I, f x = (x - x₀) * p x) (hx : x ∈ I) (hxx : x ≤ x₀) :
     ∫ t in x..x₀, √(-f t) = 2 * (x₀ - x) * √(x₀ - x) * langerAmp p x₀ x := by
@@ -265,7 +278,9 @@ private lemma rpow_two_thirds_mul_sq {A : ℝ} (hA : 0 < A) (s : ℝ) :
     ← Real.rpow_add hA]
   norm_num
 
-/-- Off the turning point, `dζ/dx = (p/h)^{1/2}`: it is the nonnegative square root of `f/ζ`. -/
+/-- Off the turning point, $`\frac{d\zeta}{dx} = (p/h)^{1/2}`: it is the nonnegative square root of
+$`f/\zeta`.
+-/
 private lemma sqrt_div_eq_of_mul_sq {q v : ℝ} (hx : x ≠ x₀) (hq : 0 < q) (hv : 0 ≤ v)
     (h : (x - x₀) * q * v ^ 2 = (x - x₀) * p x) : √(p x / q) = v := by
   rw [mul_assoc] at h
@@ -325,7 +340,7 @@ private lemma exists_hasDerivAt_left (hI : IsOpen I) (hI' : I.OrdConnected) (hx�
     rw [← hB_def, neg_mul, rpow_two_thirds_mul_sq hB,
       Real.sq_sqrt hfx, neg_neg]
 
-/-- The derivative of the Langer variable is `(p/h)^{1/2}`, with `h = ζ / (x - x₀)`. -/
+/-- The derivative of the Langer variable is $`(p/h)^{1/2}`, with $`h = \zeta / (x - x_0)`. -/
 private lemma hasDerivAt_langerZeta (hI : IsOpen I) (hI' : I.OrdConnected) (hx₀ : x₀ ∈ I)
     (hp : ContinuousOn p I) (hp0 : ∀ x ∈ I, 0 < p x) (hf : ∀ x ∈ I, f x = (x - x₀) * p x)
     (hx : x ∈ I) : HasDerivAt (langerZeta f x₀) (√(p x / langerQuot p x₀ x)) x := by
@@ -352,8 +367,9 @@ private lemma hasDerivAt_langerZeta (hI : IsOpen I) (hI' : I.OrdConnected) (hx�
 
 /-! ### Main results -/
 
-/-- **Olver's Lemma 3.1.** The Langer variable is `ζ(x) = (x - x₀) h(x)` with `h` positive on `I`,
-and `Cⁿ` there when `p` is (Olver, *Asymptotics and Special Functions*, Ch. 11, Lemma 3.1). -/
+/-- *Olver's Lemma 3.1.* The Langer variable is $`\zeta(x) = (x - x_0) h(x)` with $`h` positive on
+{lean}`I`, and $`C^n` there when {lean}`p` is (Olver, _Asymptotics and Special Functions_, Ch. 11,
+Lemma 3.1). -/
 theorem exists_langerZeta_eq_mul {n : ℕ∞} (hI : IsOpen I) (hI' : I.OrdConnected) (hx₀ : x₀ ∈ I)
     (hp : ContDiffOn ℝ n p I) (hp0 : ∀ x ∈ I, 0 < p x) (hf : ∀ x ∈ I, f x = (x - x₀) * p x) :
     ∃ h : ℝ → ℝ, ContDiffOn ℝ n h I ∧ (∀ x ∈ I, 0 < h x) ∧
@@ -362,15 +378,15 @@ theorem exists_langerZeta_eq_mul {n : ℕ∞} (hI : IsOpen I) (hI' : I.OrdConnec
     fun _ hx ↦ langerQuot_pos hI' hx₀ hp.continuousOn hp0 hx,
     fun _ hx ↦ langerZeta_eq_mul_langerQuot hI' hx₀ hp.continuousOn hp0 hf hx⟩
 
-/-- The derivative of the Langer variable is positive on `I`. -/
+/-- The derivative of the Langer variable is positive on {lean}`I`. -/
 theorem deriv_langerZeta_pos (hI : IsOpen I) (hI' : I.OrdConnected) (hx₀ : x₀ ∈ I)
     (hp : ContinuousOn p I) (hp0 : ∀ x ∈ I, 0 < p x) (hf : ∀ x ∈ I, f x = (x - x₀) * p x)
     (hx : x ∈ I) : 0 < deriv (langerZeta f x₀) x := by
   rw [(hasDerivAt_langerZeta hI hI' hx₀ hp hp0 hf hx).deriv]
   exact Real.sqrt_pos.2 (div_pos (hp0 x hx) (langerQuot_pos hI' hx₀ hp hp0 hx))
 
-/-- The Langer variable solves `ζ (dζ/dx)² = f` on `I` (Olver, *Asymptotics and Special
-Functions*, Ch. 11, (3.02)). -/
+/-- The Langer variable solves $`\zeta \left(\frac{d\zeta}{dx}\right)^2 = f` on {lean}`I` (Olver,
+*Asymptotics and Special Functions*, Ch. 11, (3.02)). -/
 theorem langerZeta_mul_deriv_sq (hI : IsOpen I) (hI' : I.OrdConnected) (hx₀ : x₀ ∈ I)
     (hp : ContinuousOn p I) (hp0 : ∀ x ∈ I, 0 < p x) (hf : ∀ x ∈ I, f x = (x - x₀) * p x)
     (hx : x ∈ I) : langerZeta f x₀ x * deriv (langerZeta f x₀) x ^ 2 = f x := by
@@ -380,7 +396,7 @@ theorem langerZeta_mul_deriv_sq (hI : IsOpen I) (hI' : I.OrdConnected) (hx₀ : 
     hf x hx]
   field_simp
 
-/-- The Langer variable is strictly increasing on `I`. -/
+/-- The Langer variable is strictly increasing on {lean}`I`. -/
 theorem strictMonoOn_langerZeta (hI : IsOpen I) (hI' : I.OrdConnected) (hx₀ : x₀ ∈ I)
     (hp : ContinuousOn p I) (hp0 : ∀ x ∈ I, 0 < p x) (hf : ∀ x ∈ I, f x = (x - x₀) * p x) :
     StrictMonoOn (langerZeta f x₀) I :=
@@ -388,8 +404,8 @@ theorem strictMonoOn_langerZeta (hI : IsOpen I) (hI' : I.OrdConnected) (hx₀ : 
     (fun _ hx ↦ (hasDerivAt_langerZeta hI hI' hx₀ hp hp0 hf hx).continuousAt.continuousWithinAt)
     fun _ hx ↦ deriv_langerZeta_pos hI hI' hx₀ hp hp0 hf (interior_subset hx)
 
-/-- The Langer variable is `C^{n+1}` on `I` when `p` is `Cⁿ`; in particular it is `C³` when `p`
-is `C²` (Olver, *Asymptotics and Special Functions*, Ch. 11, Lemma 3.1). -/
+/-- The Langer variable is $`C^{n+1}` on {lean}`I` when {lean}`p` is $`C^n`; in particular it is
+$`C^3` when {lean}`p` is $`C^2` (Olver, _Asymptotics and Special Functions_, Ch. 11, Lemma 3.1). -/
 theorem contDiffOn_langerZeta {n : ℕ∞} (hI : IsOpen I) (hI' : I.OrdConnected) (hx₀ : x₀ ∈ I)
     (hp : ContDiffOn ℝ n p I) (hp0 : ∀ x ∈ I, 0 < p x) (hf : ∀ x ∈ I, f x = (x - x₀) * p x) :
     ContDiffOn ℝ (n + 1) (langerZeta f x₀) I := by
@@ -401,8 +417,8 @@ theorem contDiffOn_langerZeta {n : ℕ∞} (hI : IsOpen I) (hI' : I.OrdConnected
   refine ((hp.div hq fun x hx ↦ (hq0 x hx).ne').sqrt fun x hx ↦
     (div_pos (hp0 x hx) (hq0 x hx)).ne').congr fun x hx ↦ (hd x hx).deriv
 
-/-- For a linear `f(x) = c (x - x₀)` with `c ≥ 0` the Langer variable is `ζ(x) = c^{1/3} (x - x₀)`;
-for `c = 1` it is `x - x₀` itself. -/
+/-- For a linear $`f(x) = c (x - x_0)` with $`c \ge 0` the Langer variable is
+$`\zeta(x) = c^{1/3} (x - x_0)`; for $`c = 1` it is $`x - x_0` itself. -/
 theorem langerZeta_const_mul_sub {c : ℝ} (hc : 0 ≤ c) (x₀ x : ℝ) :
     langerZeta (fun t ↦ c * (t - x₀)) x₀ x = c ^ (1 / 3 : ℝ) * (x - x₀) := by
   rcases hc.eq_or_lt with rfl | hc

@@ -19,79 +19,88 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.ContinuousOn
 import TauCeti.Order.Filter.AtTopBot.Prod
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Invertible
 import TauCeti.Topology.LocallyConstant.Preconnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The index of the trajectory operator of a continuous path is its spectral flow
 
-Let `ι : D →L[ℝ] H` be a compact operator from a Banach space into a real Hilbert space, and let
-`A` be a continuous path of operators `D → H` which are symmetric through `ι`,
-`⟪A s x, ι y⟫ = ⟪ι x, A s y⟫`, each with some invertible shift `c ι - A s`, converging to
-invertible operators at `±∞` and differing from the limit at `∞` on every bounded interval by
-operators bounded through `ι`. This is how a path of self-adjoint operators with common domain
-`range ι` and compact resolvent, such as the asymptotic operators `J₀ ∂ₜ + S(s)` of the Floer
-equation with `D = H¹` and `H = L²`, is given by bounded operators. The operator
-`D_A u = (ι ∘ u)' + A u` from `L²(ℝ, D) ∩ W^{1,2}(ℝ, H)` to `L²(ℝ, H)`
-(`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`) is then Fredholm
-(`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`).
+Let $`\iota`, a continuous $`\mathbb{R}`-linear map from $`D` to $`H`, be a compact operator from a
+Banach space into a real Hilbert space, and let $`A` be a continuous path of operators $`D \to H`
+which are symmetric through $`\iota`,
+$`\langle A(s)(x), \iota(y) \rangle = \langle \iota(x), A(s)(y) \rangle`, each with some invertible
+shift $`c \iota - A s`, converging to invertible operators at $`\pm\infty` and differing from the
+limit at $`\infty` on every bounded interval by operators bounded through $`\iota`. This is how a
+path of self-adjoint operators with common domain $`\operatorname{range}(\iota)` and compact
+resolvent, such as the asymptotic operators $`J_0 \partial_t + S(s)` of the Floer equation with
+$`D = H^1` and $`H = L^2`, is given by bounded operators. The operator
+$`D_A u = (\iota \circ u)' + A u` from $`L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)` to
+$`L^2(\mathbb{R}, H)` ({name}`TauCeti.WeakDerivStep.familyDomainTrajectoryOperator`) is then
+Fredholm ({name}`TauCeti.WeakDerivStep.isFredholm_familyDomainTrajectoryOperator`).
 
-This file proves the index formula of Robbin and Salamon for every such path: if `A s` is
-invertible for every `s` outside `(a, b)`, the index of `D_A` is the spectral flow
-`TauCeti.domainSpectralFlow ι A a b` of `A` from `a` to `b`
-(`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_domainSpectralFlow`), so it is the
-spectral flow over `[a, b]` for every `a` far enough to the left and every `b` far enough to the
-right
-(`TauCeti.WeakDerivStep.eventually_index_familyDomainTrajectoryOperator_eq_domainSpectralFlow`).
-In the convention of `∂ₛ - A`, whose coefficient is `-A`, this is `ind (∂ₛ - A) = -SF(A)`
-(`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_neg_eq_neg_domainSpectralFlow`).
-No differentiability of `A` and no regularity of its crossings is assumed.
+This file proves the index formula of Robbin and Salamon for every such path: if $`A(s)` is
+invertible for every $`s` outside $`(a, b)`, the index of $`D_A` is the spectral flow
+$`\operatorname{domainSpectralFlow}(\iota, A, a, b)` of $`A` from $`a` to $`b`
+({forward}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_domainSpectralFlow`), so it
+is the spectral flow over $`[a, b]` for every $`a` far enough to the left and every $`b` far enough
+to the right
+({forward}`TauCeti.WeakDerivStep.eventually_index_familyDomainTrajectoryOperator_eq_domainSpectralFlow`).
+In the convention of $`\partial_s - A`, whose coefficient is $`-A`, this is
+$`\operatorname{ind}(\partial_s - A) = -\operatorname{SF}(A)`
+({forward}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_neg_eq_neg_domainSpectralFlow`).
+No differentiability of $`A` and no regularity of its crossings is assumed.
 
-**Proof.** By the localization of the index
-(`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_of_ae_eq_IccExtend`), and since
-the index depends only on the limits
-(`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq`), the index of `D_A` is the
-index `[a, 0; b, 0]` of a *segment family*, where `[μ₁, c₁; μ₂, c₂]` denotes the index of the path
-`s ↦ A(μ(s)) - c(s) ι` along the smooth segment from `(μ₁, c₁)` to `(μ₂, c₂)` in the plane of
-times and shifts. These indices are
+*Proof.* By the localization of the index
+({name}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_of_ae_eq_IccExtend`), and
+since the index depends only on the limits
+({name}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq`), the index of $`D_A` is the
+index $`[a, 0; b, 0]` of a _segment family_, where $`[\mu_1, c_1; \mu_2, c_2]` denotes the index of
+the path $`s \mapsto A(\mu(s)) - c(s) \iota` along the smooth segment from $`(\mu_1, c_1)` to
+$`(\mu_2, c_2)` in the plane of times and shifts. These indices are
 
 * additive under catenation at invertible operators
-  (`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_add`);
-* zero over `[p, q]` at a shift `c` with `A μ - c ι` invertible for all `μ ∈ [p, q]`
-  (`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_zero_of_forall_isInvertible`);
+  ({name}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_add`);
+* zero over $`[p, q]` at a shift $`c` with $`A \mu - c \iota` invertible for all $`\mu \in [p, q]`
+  ({name}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_zero_of_forall_isInvertible`);
 * between two shifts of one operator, the spectral flow of the shifts
-  (`eventually_index_familyDomainTrajectoryOperator_sub_smul_eq_domainSpectralFlow` in the
-  namespace `TauCeti.WeakDerivStep`).
+  ({name (full := TauCeti.WeakDerivStep.eventually_index_familyDomainTrajectoryOperator_sub_smul_eq_domainSpectralFlow)}`eventually_index_familyDomainTrajectoryOperator_sub_smul_eq_domainSpectralFlow`
+  in the namespace {name}`TauCeti.WeakDerivStep`).
 
-On the other side, over `[p, q]` with such a shift `c ≥ 0`, the spectral flow around the rectangle
-`(ε, μ) ↦ A μ - ε ι`, `ε ∈ [0, c]`, vanishes and its top side is invertible
-(`TauCeti.domainSpectralFlow_eq_sub_of_forall_isInvertible_sub_smul`).
-Admissible shifts exist near every time, within a uniform radius `δ`
-(`ContinuousLinearMap.exists_pos_exists_forall_mem_Ioo_isInvertible_sub_smul`), so
-`[a, 0; μ, c μ] - SF(A; a, μ) - SF(A μ - · ι; 0, c μ)` is unchanged over intervals of length less
-than `δ`, hence over `[a, b]` (`TauCeti.apply_eq_of_forall_sub_lt`). Its values at `a` and `b`
-give the formula. This adapts the telescoping argument of
-`TauCeti.Floer.domainSpectralFlow_I_smul_loopOperator_eq_conleyZehnderIndex_sub`, with the spectral
-flow of the shifts in place of the Conley–Zehnder indices of the shifted propagators. The index
-formula for paths of asymptotic operators of the Floer equation,
-`TauCeti.Floer.index_familyDomainTrajectoryOperator_eq_conleyZehnderIndex_sub`, follows from the
-results here.
+On the other side, over $`[p, q]` with such a shift $`c \ge 0`, the spectral flow around the
+rectangle $`(\varepsilon, \mu) \mapsto A \mu - \varepsilon \iota`, $`\varepsilon \in [0, c]`,
+vanishes and its top side is invertible
+({name}`TauCeti.domainSpectralFlow_eq_sub_of_forall_isInvertible_sub_smul`). Admissible shifts exist
+near every time, within a uniform radius $`\delta`
+({name}`ContinuousLinearMap.exists_pos_exists_forall_mem_Ioo_isInvertible_sub_smul`), so
+$`[a, 0; \mu, c(\mu)] - \operatorname{SF}(A; a, \mu) - \operatorname{SF}(A \mu - \cdot\, \iota; 0, c(\mu))`
+is unchanged over intervals of length less than $`\delta`, hence over $`[a, b]`
+({name}`TauCeti.apply_eq_of_forall_sub_lt`). Its values at $`a` and $`b` give the formula. This
+adapts the telescoping argument of
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.ContinuousPath")}`TauCeti.Floer.domainSpectralFlow_I_smul_loopOperator_eq_conleyZehnderIndex_sub`,
+with the spectral flow of the shifts in place of the Conley–Zehnder indices of the shifted
+propagators. The index formula for paths of asymptotic operators of the Floer equation,
+{name (scope := "TauCeti.Geometry.Symplectic.Floer.AsymptoticOperator.ContinuousPath")}`TauCeti.Floer.index_familyDomainTrajectoryOperator_eq_conleyZehnderIndex_sub`,
+follows from the results here.
 
 ## Main results
 
-In the namespace `TauCeti.WeakDerivStep`:
+In the namespace {name}`TauCeti.WeakDerivStep`:
 
-* `index_familyDomainTrajectoryOperator_eq_domainSpectralFlow`: the index of `D_A` is the spectral
-  flow of `A` over any interval outside which `A` is invertible.
-* `eventually_index_familyDomainTrajectoryOperator_eq_domainSpectralFlow`: the index of `D_A` is
-  the spectral flow of `A` over `[a, b]` for `a` far enough to the left and `b` far enough to the
-  right.
-* `index_familyDomainTrajectoryOperator_neg_eq_neg_domainSpectralFlow`,
-  `eventually_index_familyDomainTrajectoryOperator_neg_eq_neg_domainSpectralFlow`:
-  `ind (∂ₛ - A) = -SF(A)`.
+* {forward (full := TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_domainSpectralFlow)}`index_familyDomainTrajectoryOperator_eq_domainSpectralFlow`:
+  the index of $`D_A` is the spectral flow of $`A` over any interval outside which $`A` is
+  invertible.
+* {forward (full := TauCeti.WeakDerivStep.eventually_index_familyDomainTrajectoryOperator_eq_domainSpectralFlow)}`eventually_index_familyDomainTrajectoryOperator_eq_domainSpectralFlow`:
+  the index of $`D_A` is the spectral flow of $`A` over $`[a, b]` for $`a` far enough to the left
+  and $`b` far enough to the right.
+* {forward (full := TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_neg_eq_neg_domainSpectralFlow)}`index_familyDomainTrajectoryOperator_neg_eq_neg_domainSpectralFlow`,
+  {forward (full := TauCeti.WeakDerivStep.eventually_index_familyDomainTrajectoryOperator_neg_eq_neg_domainSpectralFlow)}`eventually_index_familyDomainTrajectoryOperator_neg_eq_neg_domainSpectralFlow`:
+  $`\operatorname{ind}(\partial_s - A) = -\operatorname{SF}(A)`.
 
 ## References
 
-* J. Robbin and D. Salamon, *The spectral flow and the Maslov index*, Bull. London Math. Soc.
-  **27** (1995), 1--33, Theorem 4.21.
+* J. Robbin and D. Salamon, _The spectral flow and the Maslov index_, Bull. London Math. Soc.
+  *27* (1995), 1--33, Theorem 4.21.
 -/
 
 public section
@@ -110,8 +119,9 @@ variable {D H : Type*} [NormedAddCommGroup D] [NormedSpace ℝ D] [NormedAddComm
 
 /-! ### Segment families -/
 
-/-- Two shifts `A μ - d ι` and `A ν - d' ι` at times in `[-R, R]` differ by an operator bounded
-through `ι`, given a bound through `ι` of `A r - B` for `r ∈ [-R, R]`. -/
+/-- Two shifts $`A \mu - d \iota` and $`A \nu - d' \iota` at times in $`[-R, R]` differ by an
+operator bounded through {lean}`ι`, given a bound through {lean}`ι` of $`A(r) - B` for
+$`r \in [-R, R]`. -/
 private theorem norm_sub_sub_apply_le {B : D →L[ℝ] H} {R c : ℝ}
     (hc : ∀ r ∈ Icc (-R) R, ∀ x, ‖(A r - B) x‖ ≤ c * ‖ι x‖) {μ ν : ℝ} (hμ : μ ∈ Icc (-R) R)
     (hν : ν ∈ Icc (-R) R) (d d' : ℝ) (x : D) :
@@ -125,10 +135,10 @@ private theorem norm_sub_sub_apply_le {B : D →L[ℝ] H} {R c : ℝ}
   rw [norm_smul, Real.norm_eq_abs]
 
 variable (ι A) in
-/-- The path of shifted operators `A(μ(s)) - c(s) ι` along the smooth segment
-`(μ(s), c(s)) = (μ₁, c₁) + ψ(s) ((μ₂, c₂) - (μ₁, c₁))` of times and shifts, where `ψ` is
-`Real.smoothTransition` (`TauCeti.smoothSegmentPath`). It is `A μ₁ - c₁ ι` for `s ≤ 0` and
-`A μ₂ - c₂ ι` for `s ≥ 1`. -/
+/-- The path of shifted operators $`A(\mu(s)) - c(s) \iota` along the smooth segment
+$`(\mu(s), c(s)) = (\mu_1, c_1) + \psi(s) ((\mu_2, c_2) - (\mu_1, c_1))` of times and shifts, where
+$`\psi` is {name}`Real.smoothTransition` ({name}`TauCeti.smoothSegmentPath`). It is
+$`A \mu_1 - c_1 \iota` for $`s \le 0` and $`A \mu_2 - c_2 \iota` for $`s \ge 1`. -/
 private def segmentFamily (μ₁ c₁ μ₂ c₂ s : ℝ) : D →L[ℝ] H :=
   A (smoothSegmentPath μ₁ μ₂ s) - smoothSegmentPath c₁ c₂ s • ι
 
@@ -154,8 +164,8 @@ private theorem memLp_segmentFamily (hA : Continuous A) (μ₁ c₁ μ₂ c₂ :
   (continuous_segmentFamily hA μ₁ c₁ μ₂ c₂).memLp_top_of_tendsto
     (tendsto_segmentFamily_atBot μ₁ c₁ μ₂ c₂) (tendsto_segmentFamily_atTop μ₁ c₁ μ₂ c₂) μ₀
 
-/-- Along a segment family, the difference from its limit at `∞` is bounded through `ι`,
-uniformly in `s`. -/
+/-- Along a segment family, the difference from its limit at $`\infty` is bounded through {lean}`ι`,
+uniformly in $`s`. -/
 private theorem exists_forall_norm_segmentFamily_sub_apply_le {B : D →L[ℝ] H}
     (hb : ∀ R, ∃ c, ∀ r ∈ Icc (-R) R, ∀ x, ‖(A r - B) x‖ ≤ c * ‖ι x‖) (μ₁ c₁ μ₂ c₂ : ℝ) :
     ∃ C, ∀ s x, ‖(segmentFamily ι A μ₁ c₁ μ₂ c₂ s - (A μ₂ - c₂ • ι)) x‖ ≤ C * ‖ι x‖ := by
@@ -170,7 +180,7 @@ private theorem exists_forall_norm_segmentFamily_sub_apply_le {B : D →L[ℝ] H
     abs_sub_left_of_mem_uIcc (uIcc_comm c₁ c₂ ▸ hc')
   exact mul_le_mul_of_nonneg_right (by linarith) (norm_nonneg _)
 
-/-- The bound of `exists_forall_norm_segmentFamily_sub_apply_le` on bounded windows, almost
+/-- The bound of {name}`exists_forall_norm_segmentFamily_sub_apply_le` on bounded windows, almost
 everywhere, as the Fredholm theorem takes it. -/
 private theorem exists_ae_norm_segmentFamily_sub_apply_le {B : D →L[ℝ] H}
     (hb : ∀ R, ∃ c, ∀ r ∈ Icc (-R) R, ∀ x, ‖(A r - B) x‖ ≤ c * ‖ι x‖) (μ₁ c₁ μ₂ c₂ T : ℝ) :
@@ -182,13 +192,14 @@ private theorem exists_ae_norm_segmentFamily_sub_apply_le {B : D →L[ℝ] H}
 variable [CompleteSpace D] [CompleteSpace H]
 
 variable (ι) in
-/-- The index `[μ₁, c₁; μ₂, c₂]` of the trajectory operator of the segment family. -/
+/-- The index $`[\mu_1, c_1; \mu_2, c_2]` of the trajectory operator of the segment family. -/
 private def segmentIndex (hA : Continuous A) (μ₁ c₁ μ₂ c₂ : ℝ) : ℤ :=
   (familyDomainTrajectoryOperator (p := 2) ι
     ((memLp_segmentFamily (ι := ι) hA μ₁ c₁ μ₂ c₂).toLp _)).index
 
-/-- **Catenation of segment families.** If the shifts `A a₀ - c₀ ι`, `A a₁ - c₁ ι` and
-`A a₂ - c₂ ι` are invertible, `[a₀, c₀; a₂, c₂] = [a₀, c₀; a₁, c₁] + [a₁, c₁; a₂, c₂]`. -/
+/-- *Catenation of segment families.* If the shifts $`A a_0 - c_0 \iota`, $`A a_1 - c_1 \iota` and
+$`A a_2 - c_2 \iota` are invertible,
+$`[a_0, c_0; a_2, c_2] = [a_0, c_0; a_1, c_1] + [a_1, c_1; a_2, c_2]`. -/
 private theorem segmentIndex_add_segmentIndex (hι : IsCompactOperator ι) (hA : Continuous A)
     (hSymm : ∀ s x y, ⟪A s x, ι y⟫_ℝ = ⟪ι x, A s y⟫_ℝ) {B : D →L[ℝ] H}
     (hb : ∀ R, ∃ c, ∀ r ∈ Icc (-R) R, ∀ x, ‖(A r - B) x‖ ≤ c * ‖ι x‖)
@@ -211,8 +222,8 @@ private theorem segmentIndex_add_segmentIndex (hι : IsCompactOperator ι) (hA :
     (tendsto_segmentFamily_atTop _ _ _ _)
     (exists_ae_norm_segmentFamily_sub_apply_le hb a₀ c₀ a₂ c₂)).symm
 
-/-- **Invertible pieces.** If `A μ - c ι` is invertible for every `μ ∈ [p, q]`, then
-`[p, c; q, c] = 0`. -/
+/-- *Invertible pieces.* If $`A \mu - c \iota` is invertible for every $`\mu \in [p, q]`, then
+$`[p, c; q, c] = 0`. -/
 private theorem segmentIndex_eq_zero (hι : IsCompactOperator ι) (hA : Continuous A)
     (hSymm : ∀ s x y, ⟪A s x, ι y⟫_ℝ = ⟪ι x, A s y⟫_ℝ) {B : D →L[ℝ] H}
     (hb : ∀ R, ∃ c, ∀ r ∈ Icc (-R) R, ∀ x, ‖(A r - B) x‖ ≤ c * ‖ι x‖) {p q c : ℝ} (hpq : p ≤ q)
@@ -228,9 +239,10 @@ private theorem segmentIndex_eq_zero (hι : IsCompactOperator ι) (hA : Continuo
   · exact inner_sub_smul_apply_comm (hSymm _) c
   · exact hinv _ (segment_eq_Icc hpq ▸ smoothSegmentPath_mem_segment p q s)
 
-/-- **Shift pieces.** Between two invertible shifts `A μ - c₁ ι` and `A μ - c₂ ι` with
-`c₁, c₂ ≥ 0`, the index `[μ, c₁; μ, c₂]` is the difference of the spectral flows of the shifts
-`ε ↦ A μ - ε ι` from `0` to `c₂` and from `0` to `c₁`. -/
+/-- *Shift pieces.* Between two invertible shifts $`A \mu - c_1 \iota` and $`A \mu - c_2 \iota` with
+$`c_1, c_2 \ge 0`, the index $`[\mu, c_1; \mu, c_2]` is the difference of the spectral flows of the
+shifts $`\varepsilon \mapsto A \mu - \varepsilon \iota` from $`0` to {lean}`c₂` and from $`0` to
+{lean}`c₁`. -/
 private theorem segmentIndex_eq_sub (hι : IsCompactOperator ι) (hA : Continuous A)
     (hSymm : ∀ s x y, ⟪A s x, ι y⟫_ℝ = ⟪ι x, A s y⟫_ℝ) {μ c₁ c₂ : ℝ} (hc₁ : 0 ≤ c₁)
     (hc₂ : 0 ≤ c₂) (h₁ : (A μ - c₁ • ι).IsInvertible) (h₂ : (A μ - c₂ • ι).IsInvertible) :
@@ -272,10 +284,10 @@ private theorem segmentIndex_eq_sub (hι : IsCompactOperator ι) (hA : Continuou
 
 /-! ### Short intervals -/
 
-/-- **The step over a short interval.** Let `p ≤ q` with `A μ - c ι` invertible for every
-`μ ∈ [p, q]` and some `c ≥ 0`, and `A q - c' ι` invertible for some `c' ≥ 0`. Then
-`[a, 0; μ, cμ] - SF(A; a, μ) - SF(A μ - · ι; 0, cμ)` takes the same value at `(μ, cμ) = (p, c)`
-and at `(μ, cμ) = (q, c')`. -/
+/-- *The step over a short interval.* Let $`p \le q` with $`A \mu - c \iota` invertible for every
+$`\mu \in [p, q]` and some $`c \ge 0`, and $`A q - c' \iota` invertible for some $`c' \ge 0`. Then
+$`[a, 0; \mu, c_\mu] - \operatorname{SF}(A; a, \mu) - \operatorname{SF}(A \mu - \cdot\, \iota; 0, c_\mu)`
+takes the same value at $`(\mu, c_\mu) = (p, c)` and at $`(\mu, c_\mu) = (q, c')`. -/
 private theorem segmentIndex_sub_sub_eq (hι : IsCompactOperator ι) (hA : Continuous A)
     (hSymm : ∀ s x y, ⟪A s x, ι y⟫_ℝ = ⟪ι x, A s y⟫_ℝ)
     (h₀ : ∀ s, ∃ c₀ : ℝ, (c₀ • ι - A s).IsInvertible) {B : D →L[ℝ] H}
@@ -302,8 +314,9 @@ private theorem segmentIndex_sub_sub_eq (hι : IsCompactOperator ι) (hA : Conti
 
 /-! ### The index formula -/
 
-/-- **The index of a segment family is the spectral flow.** If `A a` and `A b` are invertible,
-with `a ≤ b`, the index `[a, 0; b, 0]` is the spectral flow of `A` from `a` to `b`. -/
+/-- *The index of a segment family is the spectral flow.* If {lean}`A a` and {lean}`A b` are
+invertible, with $`a \le b`, the index $`[a, 0; b, 0]` is the spectral flow of {lean}`A` from
+{lean}`a` to {lean}`b`. -/
 private theorem segmentIndex_eq_domainSpectralFlow (hι : IsCompactOperator ι) (hA : Continuous A)
     (hSymm : ∀ s x y, ⟪A s x, ι y⟫_ℝ = ⟪ι x, A s y⟫_ℝ)
     (h₀ : ∀ s, ∃ c₀ : ℝ, (c₀ • ι - A s).IsInvertible) {B : D →L[ℝ] H}
@@ -337,13 +350,14 @@ private theorem segmentIndex_eq_domainSpectralFlow (hι : IsCompactOperator ι) 
   simp only [domainSpectralFlow_self] at key hend hend'
   omega
 
-/-- **The index is the spectral flow.** Let `ι : D → H` be a compact operator from a Banach space
-into a real Hilbert space, and `A` a continuous path of operators `D → H`, each symmetric through
-`ι` and with some invertible shift `c ι - A s`, converging to invertible operators `Bbot` at `-∞`
-and `Btop` at `∞`, and differing from `Btop` on every bounded interval by operators bounded through
-`ι`. If `A s` is invertible for every `s` outside `(a, b)`, then the index of
-`u ↦ (ι ∘ u)' + A u` from `L²(ℝ, D) ∩ W^{1,2}(ℝ, H)` to `L²(ℝ, H)` is the spectral flow of `A`
-from `a` to `b`. -/
+/-- *The index is the spectral flow.* Let $`\iota : D \to H` be a compact operator from a Banach
+space into a real Hilbert space, and {lean}`A` a continuous path of operators $`D \to H`, each
+symmetric through {lean}`ι` and with some invertible shift $`c \iota - A s`, converging to
+invertible operators {lean}`Bbot` at $`-\infty` and {lean}`Btop` at $`\infty`, and differing from
+{lean}`Btop` on every bounded interval by operators bounded through {lean}`ι`. If $`A(s)` is
+invertible for every $`s` outside $`(a, b)`, then the index of $`u \mapsto (\iota \circ u)' + A u`
+from $`L^2(\mathbb{R}, D) \cap W^{1,2}(\mathbb{R}, H)` to $`L^2(\mathbb{R}, H)` is the spectral flow
+of {lean}`A` from {lean}`a` to {lean}`b`. -/
 theorem index_familyDomainTrajectoryOperator_eq_domainSpectralFlow (hι : IsCompactOperator ι)
     (hA : Continuous A) (hSymm : ∀ s x y, ⟪A s x, ι y⟫_ℝ = ⟪ι x, A s y⟫_ℝ)
     (h₀ : ∀ s, ∃ c₀ : ℝ, (c₀ • ι - A s).IsInvertible) {Bbot Btop : D →L[ℝ] H}
@@ -378,10 +392,11 @@ theorem index_familyDomainTrajectoryOperator_eq_domainSpectralFlow (hι : IsComp
       (by simpa using exists_ae_norm_segmentFamily_sub_apply_le hb a 0 b 0)]
   exact segmentIndex_eq_domainSpectralFlow hι hA hSymm h₀ hb hab ha hb'
 
-/-- **The index is the spectral flow, eventually.** Under the hypotheses of
-`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_domainSpectralFlow`, without a
-choice of interval, the index of `u ↦ (ι ∘ u)' + A u` is the spectral flow of `A` from `a` to `b`
-for every `a` far enough to the left and every `b` far enough to the right. -/
+/-- *The index is the spectral flow, eventually.* Under the hypotheses of
+{name}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_domainSpectralFlow`, without a
+choice of interval, the index of $`u \mapsto (\iota \circ u)' + A u` is the spectral flow of
+{lean}`A` from $`a` to $`b` for every $`a` far enough to the left and every $`b` far enough to the
+right. -/
 theorem eventually_index_familyDomainTrajectoryOperator_eq_domainSpectralFlow
     (hι : IsCompactOperator ι) (hA : Continuous A)
     (hSymm : ∀ s x y, ⟪A s x, ι y⟫_ℝ = ⟪ι x, A s y⟫_ℝ)
@@ -396,10 +411,11 @@ theorem eventually_index_familyDomainTrajectoryOperator_eq_domainSpectralFlow
   exact index_familyDomainTrajectoryOperator_eq_domainSpectralFlow hι hA hSymm h₀ hBbot hBtop hAL
     hbot htop hc hab hInv
 
-/-- **The index of `∂ₛ - A` is minus the spectral flow of `A`.** Under the hypotheses of
-`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_domainSpectralFlow`, if `A s` is
-invertible for every `s` outside `(a, b)`, the index of `u ↦ (ι ∘ u)' - A u`, whose coefficient is
-`-A`, is minus the spectral flow of `A` from `a` to `b`. -/
+/-- *The index of $`\partial_s - A` is minus the spectral flow of {lean}`A`.* Under the hypotheses
+of {name}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_eq_domainSpectralFlow`, if
+$`A(s)` is invertible for every $`s` outside $`(a, b)`, the index of
+$`u \mapsto (\iota \circ u)' - A u`, whose coefficient is $`-A`, is minus the spectral flow of
+{lean}`A` from {lean}`a` to {lean}`b`. -/
 theorem index_familyDomainTrajectoryOperator_neg_eq_neg_domainSpectralFlow
     (hι : IsCompactOperator ι) (hA : Continuous A)
     (hSymm : ∀ s x y, ⟪A s x, ι y⟫_ℝ = ⟪ι x, A s y⟫_ℝ)
@@ -427,10 +443,12 @@ theorem index_familyDomainTrajectoryOperator_neg_eq_neg_domainSpectralFlow
       (fun s _ ↦ h₀ s) (LinearMap.ker_eq_bot.2 (hInv a fun h ↦ lt_irrefl a h.1).injective)
       (LinearMap.ker_eq_bot.2 (hInv b fun h ↦ lt_irrefl b h.2).injective)]
 
-/-- **The index of `∂ₛ - A` is minus the spectral flow of `A`, eventually.** Under the hypotheses
-of `TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_neg_eq_neg_domainSpectralFlow`,
-without a choice of interval, the index of `u ↦ (ι ∘ u)' - A u` is minus the spectral flow of `A`
-from `a` to `b` for every `a` far enough to the left and every `b` far enough to the right. -/
+/-- *The index of $`\partial_s - A` is minus the spectral flow of {lean}`A`, eventually.* Under the
+hypotheses of
+{name}`TauCeti.WeakDerivStep.index_familyDomainTrajectoryOperator_neg_eq_neg_domainSpectralFlow`,
+without a choice of interval, the index of $`u \mapsto (\iota \circ u)' - A u` is minus the spectral
+flow of {lean}`A` from $`a` to $`b` for every $`a` far enough to the left and every $`b` far enough
+to the right. -/
 theorem eventually_index_familyDomainTrajectoryOperator_neg_eq_neg_domainSpectralFlow
     (hι : IsCompactOperator ι) (hA : Continuous A)
     (hSymm : ∀ s x y, ⟪A s x, ι y⟫_ℝ = ⟪ι x, A s y⟫_ℝ)

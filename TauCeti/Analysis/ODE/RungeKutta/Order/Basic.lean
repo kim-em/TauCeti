@@ -12,61 +12,67 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Shift
 import TauCeti.Analysis.Asymptotics.Lemmas
 import TauCeti.Analysis.Calculus.Taylor.LipschitzDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order of a Runge–Kutta method
 
-A Runge–Kutta method has order `p` when one step of it reproduces the exact solution up to an
-error `O(h ^ (p + 1))`. This file states that notion for an arbitrary Butcher tableau, explicit
+A Runge–Kutta method has order $`p` when one step of it reproduces the exact solution up to an
+error $`O(h^{p + 1})`. This file states that notion for an arbitrary Butcher tableau, explicit
 or implicit, in the two forms used by the order theory of Runge–Kutta methods:
 
-* `TauCeti.ButcherTableau.HasAutonomousOrder p`: for every smooth autonomous field `f` on
-  `ℝ^d`, of any dimension `d`, every solution `u` of `u' = f(u)` near `0` and every *stage
-  branch* `k`, a family of stage vectors `k h` for the steps `h` near `0` that is continuous at
-  `h = 0`, the local error `u h - (u 0 + h • ∑ i, b i • k h i)` is `O(h ^ (p + 1))`;
-* `TauCeti.ButcherTableau.HasLocalOrder p`: the same for every smooth non-autonomous field
-  `f t y`, at every initial time `t₀`.
+* {forward_lean}`TauCeti.ButcherTableau.HasAutonomousOrder p`: for every smooth autonomous field
+  $`f` on $`\mathbb{R}^d`, of any dimension $`d`, every solution $`u` of $`u' = f(u)` near $`0` and
+  every *stage branch* $`k`, a family of stage vectors $`k(h)` for the steps $`h` near $`0` that is
+  continuous at $`h = 0`, the local error
+  $`u(h) - \left(u(0) + h \cdot \sum_i b(i) \cdot k(h, i)\right)` is $`O(h^{p + 1})`;
+* {forward_lean}`TauCeti.ButcherTableau.HasLocalOrder p`: the same for every smooth non-autonomous
+  field $`f(t, y)`, at every initial time $`t_0`.
 
 The stage equations of an implicit tableau may have several solutions, or none, for a given
 step; quantifying over continuous stage branches avoids any choice of solution. A branch that is
-continuous at `h = 0` takes the value `f(t₀, u t₀)` there in every stage, and the branch through
+continuous at $`h = 0` takes the value $`f(t_0, u t_0)` there in every stage, and the branch through
 that point is the one along which the order is meant. The dimension is arbitrary, since for
 scalar equations some order conditions coincide, from order four on for autonomous ones.
 
-The two notions are related through the row-sum condition `c i = ∑ j, A i j`: under it, a
-non-autonomous equation `y' = f(t, y)` becomes the autonomous system `(t, y)' = (1, f(t, y))`,
+The two notions are related through the row-sum condition
+{forward_lean (ns := TauCeti.ButcherTableau.HasAutonomousOrder)}`c i = ∑ j, A i j`: under it, a
+non-autonomous equation $`y' = f(t, y)` becomes the autonomous system $`(t, y)' = (1, f(t, y))`,
 whose Runge–Kutta step reproduces the non-autonomous one, so the local and the autonomous orders
 coincide.
 
 ## Main declarations
 
-* `TauCeti.ButcherTableau.HasAutonomousOrder`: order `p` on smooth autonomous systems.
-* `TauCeti.ButcherTableau.HasLocalOrder`: order `p` on smooth non-autonomous systems.
+* {forward}`TauCeti.ButcherTableau.HasAutonomousOrder`: order $`p` on smooth autonomous systems.
+* {forward}`TauCeti.ButcherTableau.HasLocalOrder`: order $`p` on smooth non-autonomous systems.
 
 ## Main results
 
-* `TauCeti.ButcherTableau.HasAutonomousOrder.mono`, `TauCeti.ButcherTableau.HasLocalOrder.mono`:
-  both orders are antitone in `p`.
-* `TauCeti.ButcherTableau.hasAutonomousOrder_zero`, `TauCeti.ButcherTableau.hasLocalOrder_zero`:
-  every tableau has order `0`.
-* `TauCeti.ButcherTableau.HasAutonomousOrder.isBigO`: autonomous order `p` gives the local error
-  bound `O(h ^ (p + 1))` for smooth autonomous fields on every finite-dimensional real normed
-  space, not only on `ℝ^d`.
-* `TauCeti.ButcherTableau.HasLocalOrder.hasAutonomousOrder`: local order implies autonomous
+* {forward}`TauCeti.ButcherTableau.HasAutonomousOrder.mono`,
+  {forward}`TauCeti.ButcherTableau.HasLocalOrder.mono`: both orders are antitone in $`p`.
+* {forward}`TauCeti.ButcherTableau.hasAutonomousOrder_zero`,
+  {forward}`TauCeti.ButcherTableau.hasLocalOrder_zero`: every tableau has order $`0`.
+* {forward}`TauCeti.ButcherTableau.HasAutonomousOrder.isBigO`: autonomous order $`p` gives the local
+  error bound $`O(h^{p + 1})` for smooth autonomous fields on every finite-dimensional real normed
+  space, not only on $`\mathbb{R}^d`.
+* {forward}`TauCeti.ButcherTableau.HasLocalOrder.hasAutonomousOrder`: local order implies autonomous
   order.
-* `TauCeti.ButcherTableau.hasLocalOrder_iff_hasAutonomousOrder`: under `c i = ∑ j, A i j` the
-  local and the autonomous order coincide.
-* `TauCeti.ButcherTableau.hasLocalOrder_one_iff`,
-  `TauCeti.ButcherTableau.hasAutonomousOrder_one_iff`: a tableau has order `1`, in either sense,
-  exactly when its weights sum to `1`, whatever its nodes.
+* {forward}`TauCeti.ButcherTableau.hasLocalOrder_iff_hasAutonomousOrder`: under
+  {forward_lean (ns := TauCeti.ButcherTableau.HasAutonomousOrder)}`c i = ∑ j, A i j` the local and
+  the autonomous order coincide.
+* {forward}`TauCeti.ButcherTableau.hasLocalOrder_one_iff`,
+  {forward}`TauCeti.ButcherTableau.hasAutonomousOrder_one_iff`: a tableau has order $`1`, in either
+  sense, exactly when its weights sum to $`1`, whatever its nodes.
 
 ## References
 
 * E. Hairer, S. P. Nørsett and G. Wanner, *Solving Ordinary Differential Equations I: Nonstiff
   Problems*, 2nd ed., Springer, 1993, Section II.1, (1.9), p. 134, for the autonomous form of a
-  non-autonomous system and the condition `c = A 𝟙`; Section II.7, p. 207, for the order of
-  implicit methods.
-* E. Hairer, C. Lubich and G. Wanner, *Geometric Numerical Integration*, 2nd ed., Springer, 2006,
+  non-autonomous system and the condition $`c = A \mathbb{1}`; Section II.7, p. 207, for the order
+  of implicit methods.
+* E. Hairer, C. Lubich and G. Wanner, _Geometric Numerical Integration_, 2nd ed., Springer, 2006,
   Section III.1.1, p. 51.
 -/
 
@@ -81,10 +87,11 @@ namespace ButcherTableau
 
 variable {s : ℕ} (T : ButcherTableau s)
 
-/-- A tableau has **autonomous order** at least `p` when, for every smooth autonomous field `f`
-on `ℝ^d`, of any dimension `d`, every solution `u` of `u' = f(u)` near `0` and every stage branch
-`k`, continuous at `h = 0` and solving the stage equations from `u 0` for the steps `h` near `0`,
-the local error `u h - (u 0 + h • ∑ i, b i • k h i)` is `O(h ^ (p + 1))` as `h → 0`. -/
+/-- A tableau has *autonomous order* at least {lean}`p` when, for every smooth autonomous field $`f`
+on $`\mathbb{R}^d`, of any dimension $`d`, every solution $`u` of $`u' = f(u)` near $`0` and every
+stage branch $`k`, continuous at $`h = 0` and solving the stage equations from $`u(0)` for the steps
+$`h` near $`0`, the local error $`u(h) - \left(u(0) + h \cdot \sum_i b(i) \cdot k(h, i)\right)` is
+$`O(h^{p + 1})` as $`h \to 0`. -/
 def HasAutonomousOrder (p : ℕ) : Prop :=
   ∀ (d : ℕ) (f : EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
     (u : ℝ → EuclideanSpace ℝ (Fin d)) (k : ℝ → Fin s → EuclideanSpace ℝ (Fin d)),
@@ -92,11 +99,12 @@ def HasAutonomousOrder (p : ℕ) : Prop :=
     (∀ᶠ h in 𝓝 0, T.IsStage (fun _ ↦ f) 0 (u 0) h (k h)) →
     (fun h ↦ u h - (u 0 + h • ∑ i, T.b i • k h i)) =O[𝓝 0] fun h ↦ h ^ (p + 1)
 
-/-- A tableau has **local order** at least `p` when, for every smooth non-autonomous field `f`
-on `ℝ^d`, of any dimension `d`, every initial time `t₀`, every solution `u` of
-`u' = f(t, u)` near `t₀` and every stage branch `k`, continuous at `h = 0` and solving the stage
-equations from `(t₀, u t₀)` for the steps `h` near `0`, the local error
-`u (t₀ + h) - (u t₀ + h • ∑ i, b i • k h i)` is `O(h ^ (p + 1))` as `h → 0`. -/
+/-- A tableau has *local order* at least {lean}`p` when, for every smooth non-autonomous field $`f`
+on $`\mathbb{R}^d`, of any dimension $`d`, every initial time $`t_0`, every solution $`u` of
+$`u' = f(t, u)` near $`t_0` and every stage branch $`k`, continuous at $`h = 0` and solving the
+stage equations from $`(t_0, u t_0)` for the steps $`h` near $`0`, the local error
+$`u(t_0 + h) - \left(u(t_0) + h \cdot \sum_i b(i) \cdot k(h, i)\right)` is $`O(h^{p + 1})` as
+$`h \to 0`. -/
 def HasLocalOrder (p : ℕ) : Prop :=
   ∀ (d : ℕ) (f : ℝ → EuclideanSpace ℝ (Fin d) → EuclideanSpace ℝ (Fin d))
     (u : ℝ → EuclideanSpace ℝ (Fin d)) (k : ℝ → Fin s → EuclideanSpace ℝ (Fin d)) (t₀ : ℝ),
@@ -126,19 +134,19 @@ theorem hasLocalOrder_iff {p : ℕ} :
 
 /-! ### Monotonicity and order zero -/
 
-/-- Autonomous order is antitone in `p`. -/
+/-- Autonomous order is antitone in {lean}`p`. -/
 theorem HasAutonomousOrder.mono {p q : ℕ} (hT : T.HasAutonomousOrder p) (hqp : q ≤ p) :
     T.HasAutonomousOrder q := fun d f u k hf hu hk hstage ↦
   (hT d f u k hf hu hk hstage).trans <| isBigO_norm_norm.1 <| by
     simpa only [norm_pow] using isBigO_norm_pow_norm_pow_nhds_zero_of_le (E := ℝ) (by omega)
 
-/-- Local order is antitone in `p`. -/
+/-- Local order is antitone in {lean}`p`. -/
 theorem HasLocalOrder.mono {p q : ℕ} (hT : T.HasLocalOrder p) (hqp : q ≤ p) :
     T.HasLocalOrder q := fun d f u k t₀ hf hu hk hstage ↦
   (hT d f u k t₀ hf hu hk hstage).trans <| isBigO_norm_norm.1 <| by
     simpa only [norm_pow] using isBigO_norm_pow_norm_pow_nhds_zero_of_le (E := ℝ) (by omega)
 
-/-- **Local order implies autonomous order**: an autonomous field is a non-autonomous one that
+/-- *Local order implies autonomous order*: an autonomous field is a non-autonomous one that
 does not depend on time, with the same solutions and stage equations. -/
 theorem HasLocalOrder.hasAutonomousOrder {p : ℕ} (hT : T.HasLocalOrder p) :
     T.HasAutonomousOrder p := by
@@ -147,21 +155,22 @@ theorem HasLocalOrder.hasAutonomousOrder {p : ℕ} (hT : T.HasLocalOrder p) :
     simpa [uncurry_def, comp_def] using hf.comp contDiff_snd
   simpa using hT d (fun _ ↦ f) u k 0 hf' hu hk hstage
 
-/-- A weighted sum `∑ i, a i • k h i` of the stages of a branch continuous at `h = 0` tends to
-its value at `h = 0`. -/
+/-- A weighted sum $`\sum_i a(i) \cdot k(h, i)` of the stages of a branch continuous at $`h = 0`
+tends to its value at $`h = 0`. -/
 private theorem tendsto_sum_smul_of_continuousAt {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {k : ℝ → Fin s → E} (hk : ContinuousAt k 0) (a : Fin s → ℝ) :
     Tendsto (fun h ↦ ∑ i, a i • k h i) (𝓝 0) (𝓝 (∑ i, a i • k 0 i)) :=
   tendsto_finsetSum _ fun i _ ↦ (continuousAt_pi.1 hk i).tendsto.const_smul (a i)
 
-/-- For a branch continuous at `h = 0`, the increment `h • ∑ i, a i • k h i` is `O(h)`. -/
+/-- For a branch continuous at $`h = 0`, the increment $`h \cdot \sum_i a(i) \cdot k(h, i)` is
+$`O(h)`. -/
 private theorem isBigO_smul_sum_smul_of_continuousAt {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] {k : ℝ → Fin s → E} (hk : ContinuousAt k 0) (a : Fin s → ℝ) :
     (fun h ↦ h • ∑ i, a i • k h i) =O[𝓝 0] fun h ↦ h := by
   simpa using (isBigO_refl (fun h : ℝ ↦ h) (𝓝 0)).smul
     ((tendsto_sum_smul_of_continuousAt hk a).isBigO_one ℝ)
 
-/-- Every tableau has local order `0`: the solution and the step both move by `O(h)`. -/
+/-- Every tableau has local order $`0`: the solution and the step both move by $`O(h)`. -/
 @[simp]
 theorem hasLocalOrder_zero : T.HasLocalOrder 0 := by
   intro d f u k t₀ _ hu hk _
@@ -170,18 +179,18 @@ theorem hasLocalOrder_zero : T.HasLocalOrder 0 := by
       ((continuous_const_add t₀).tendsto' 0 t₀ (add_zero t₀))
   simpa [sub_add_eq_sub_sub] using hsol.sub (isBigO_smul_sum_smul_of_continuousAt hk T.b)
 
-/-- Every tableau has autonomous order `0`. -/
+/-- Every tableau has autonomous order $`0`. -/
 @[simp]
 theorem hasAutonomousOrder_zero : T.HasAutonomousOrder 0 :=
   hasLocalOrder_zero.hasAutonomousOrder
 
 /-! ### Autonomous order on finite-dimensional spaces -/
 
-/-- **Autonomous order on any finite-dimensional space.** If a tableau has autonomous order `p`,
-then for every smooth autonomous field `f` on a finite-dimensional real normed space, every
-solution `u` near `0` and every stage branch `k` continuous at `0`, the local error is
-`O(h ^ (p + 1))`. The space is identified with `ℝ^d` by a continuous linear equivalence, which
-carries fields, solutions and stage branches to fields, solutions and stage branches. -/
+/-- *Autonomous order on any finite-dimensional space.* If a tableau has autonomous order {lean}`p`,
+then for every smooth autonomous field {lean}`f` on a finite-dimensional real normed space, every
+solution {lean}`u` near $`0` and every stage branch {lean}`k` continuous at $`0`, the local error is
+$`O(h^{p + 1})`. The space is identified with $`\mathbb{R}^d` by a continuous linear equivalence,
+which carries fields, solutions and stage branches to fields, solutions and stage branches. -/
 theorem HasAutonomousOrder.isBigO {p : ℕ} (hT : T.HasAutonomousOrder p) {F : Type*}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F] {f : F → F} {u : ℝ → F}
     {k : ℝ → Fin s → F} (hf : ContDiff ℝ ∞ f) (hu : ∀ᶠ t in 𝓝 0, HasDerivAt u (f (u t)) t)
@@ -205,9 +214,10 @@ theorem HasAutonomousOrder.isBigO {p : ℕ} (hT : T.HasAutonomousOrder p) {F : T
 
 /-! ### Local and autonomous order -/
 
-/-- **Autonomous order implies local order under the row-sum condition.** If `c i = ∑ j, A i j`
-for every stage, the non-autonomous equation `y' = f(t, y)` becomes the autonomous system
-`(t, y)' = (1, f(t, y))`, whose Runge–Kutta step reproduces the non-autonomous step. -/
+/-- *Autonomous order implies local order under the row-sum condition.* If
+{forward_lean}`c i = ∑ j, A i j` for every stage, the non-autonomous equation $`y' = f(t, y)`
+becomes the autonomous system $`(t, y)' = (1, f(t, y))`, whose Runge–Kutta step reproduces the
+non-autonomous step. -/
 theorem HasAutonomousOrder.hasLocalOrder (hc : ∀ i, T.c i = ∑ j, T.A i j) {p : ℕ}
     (hT : T.HasAutonomousOrder p) : T.HasLocalOrder p := by
   intro d f u k t₀ hf hu hk hstage
@@ -227,16 +237,18 @@ theorem HasAutonomousOrder.hasLocalOrder (hc : ∀ i, T.c i = ∑ j, T.A i j) {p
   simpa [Prod.snd_sum] using
     (ContinuousLinearMap.snd ℝ ℝ (EuclideanSpace ℝ (Fin d))).isBigO_comp _ _ |>.trans H
 
-/-- **Local and autonomous order coincide under the row-sum condition** `c i = ∑ j, A i j`.
-Without it, local order still implies autonomous order (`HasLocalOrder.hasAutonomousOrder`). -/
+/-- *Local and autonomous order coincide under the row-sum condition*
+{forward_lean}`c i = ∑ j, A i j`. Without it, local order still implies autonomous order
+({name}`HasLocalOrder.hasAutonomousOrder`). -/
 theorem hasLocalOrder_iff_hasAutonomousOrder (hc : ∀ i, T.c i = ∑ j, T.A i j) (p : ℕ) :
     T.HasLocalOrder p ↔ T.HasAutonomousOrder p :=
   ⟨HasLocalOrder.hasAutonomousOrder, HasAutonomousOrder.hasLocalOrder hc⟩
 
 /-! ### Order one -/
 
-/-- If the weights sum to `1`, the tableau has local order `1`. The solution moves by
-`h • f(t₀, u t₀) + O(h ^ 2)`, and each stage of a continuous branch is `f(t₀, u t₀) + O(h)`. -/
+/-- If the weights sum to $`1`, the tableau has local order $`1`. The solution moves by
+$`h \cdot f(t_0, u t_0) + O(h^2)`, and each stage of a continuous branch is $`f(t_0, u t_0) + O(h)`.
+-/
 private theorem hasLocalOrder_one_of_sum_eq_one (hb : ∑ i, T.b i = 1) : T.HasLocalOrder 1 := by
   intro d f u k t₀ hf hu hk hstage
   set z₀ : ℝ × EuclideanSpace ℝ (Fin d) := (t₀, u t₀)
@@ -276,8 +288,9 @@ private theorem hasLocalOrder_one_of_sum_eq_one (hb : ∑ i, T.b i = 1) : T.HasL
   simp only [smul_sub, Finset.sum_sub_distrib, ← Finset.sum_smul, hb, one_smul]
   abel
 
-/-- If a tableau has autonomous order `1`, its weights sum to `1`: on the constant field `1` on
-`ℝ`, with the solution `u t = t`, the local error is `h (1 - ∑ i, b i)`. -/
+/-- If a tableau has autonomous order $`1`, its weights sum to $`1`: on the constant field $`1` on
+$`\mathbb{R}`, with the solution $`u(t) = t`, the local error is $`h \left(1 - \sum_i b(i)\right)`.
+-/
 private theorem sum_eq_one_of_hasAutonomousOrder_one (hT : T.HasAutonomousOrder 1) :
     ∑ i, T.b i = 1 := by
   have H := hT.isBigO (f := fun _ : ℝ ↦ (1 : ℝ)) (u := id) (k := fun _ _ ↦ 1) contDiff_const
@@ -291,13 +304,13 @@ private theorem sum_eq_one_of_hasAutonomousOrder_one (hT : T.HasAutonomousOrder 
   exact (eventually_mem_nhdsWithin.frequently (f := 𝓝[≠] (0 : ℝ))).filter_mono
     nhdsWithin_le_nhds
 
-/-- **Order one.** A tableau has local order `1` exactly when its weights sum to `1`, whatever its
+/-- *Order one.* A tableau has local order $`1` exactly when its weights sum to $`1`, whatever its
 nodes. -/
 theorem hasLocalOrder_one_iff : T.HasLocalOrder 1 ↔ ∑ i, T.b i = 1 :=
   ⟨fun hT ↦ sum_eq_one_of_hasAutonomousOrder_one hT.hasAutonomousOrder,
     hasLocalOrder_one_of_sum_eq_one⟩
 
-/-- **Order one.** A tableau has autonomous order `1` exactly when its weights sum to `1`. -/
+/-- *Order one.* A tableau has autonomous order $`1` exactly when its weights sum to $`1`. -/
 theorem hasAutonomousOrder_one_iff : T.HasAutonomousOrder 1 ↔ ∑ i, T.b i = 1 :=
   ⟨sum_eq_one_of_hasAutonomousOrder_one, fun hb ↦
     (hasLocalOrder_one_of_sum_eq_one hb).hasAutonomousOrder⟩

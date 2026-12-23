@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.PDE.Ellipticity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform ellipticity under a scalar weight
 
-Multiplying a uniformly elliptic coefficient field `a` by a scalar weight `s` with values in
-`[m, M]`, `0 < m ≤ M`, gives a uniformly elliptic field `s a` with constants `m λ` and `M Λ`
-(`TauCeti.PDE.UniformlyEllipticOn.smul`). Such weights arise from a change of unknown
-`v = e^H u`, which turns the principal part `aⁱʲ` into `e^{-H} aⁱʲ`.
+Multiplying a uniformly elliptic coefficient field $`a` by a scalar weight $`s` with values in
+$`[m, M]`, $`0 < m \le M`, gives a uniformly elliptic field $`s a` with constants $`m \lambda` and
+$`M \Lambda` ({forward}`TauCeti.PDE.UniformlyEllipticOn.smul`). Such weights arise from a change of
+unknown $`v = e^H u`, which turns the principal part $`a^{ij}` into $`e^{-H} a^{ij}`.
 
-The weights `t` and `1 - t`, `t ∈ [0, 1]`, interpolate between a field `a` uniformly elliptic on
-the whole space and the identity: `t a + (1 - t) I` is uniformly elliptic with the constants
-`min λ 1` and `max Λ 1` (`TauCeti.PDE.UniformlyEllipticOn.smul_add_one_sub_smul_one`). This is the
-segment along which the method of continuity deforms `Δ` into `∑ᵢⱼ aᵢⱼ ∂ᵢ∂ⱼ`.
+The weights $`t` and $`1 - t`, $`t \in [0, 1]`, interpolate between a field $`a` uniformly elliptic
+on the whole space and the identity: $`t a + (1 - t) I` is uniformly elliptic with the constants
+$`\min \lambda 1` and $`\max \Lambda 1`
+({forward}`TauCeti.PDE.UniformlyEllipticOn.smul_add_one_sub_smul_one`). This is the segment along
+which the method of continuity deforms $`\Delta` into $`\sum_{ij} a_{ij} \partial_i \partial_j`.
 -/
 
 public section
@@ -32,9 +36,9 @@ open Matrix
 variable {X n : Type*} [Fintype n] [DecidableEq n] {Ω : Set X} {a : X → Matrix n n ℝ}
   {lam Lam : ℝ}
 
-/-- **A scalar weight.** A coefficient field uniformly elliptic on `Ω` with constants `λ, Λ`,
-multiplied by a scalar weight with values in `[m, M]` on `Ω`, `0 < m ≤ M`, is uniformly elliptic
-on `Ω` with constants `m λ` and `M Λ`. -/
+/-- *A scalar weight.* A coefficient field uniformly elliptic on {lean}`Ω` with constants
+$`\lambda, \Lambda`, multiplied by a scalar weight with values in $`[m, M]` on {lean}`Ω`,
+$`0 < m \le M`, is uniformly elliptic on {lean}`Ω` with constants $`m \lambda` and $`M \Lambda`. -/
 lemma UniformlyEllipticOn.smul (ha : UniformlyEllipticOn Ω a lam Lam) {s : X → ℝ} {m M : ℝ}
     (hm : 0 < m) (hmM : m ≤ M) (hs : ∀ x ∈ Ω, m ≤ s x ∧ s x ≤ M) :
     UniformlyEllipticOn Ω (fun x => s x • a x) (m * lam) (M * Lam) := by
@@ -48,9 +52,9 @@ lemma UniformlyEllipticOn.smul (ha : UniformlyEllipticOn Ω a lam Lam) {s : X �
           mul_le_mul (hs x hx).2 (ha.upper_bound hx η ξ) (abs_nonneg _) (hm.le.trans hmM)
       _ = M * Lam * ‖η‖ * ‖ξ‖ := by ring
 
-/-- **The segment to the identity.** If `a` is uniformly elliptic on the whole space with constants
-`λ, Λ`, then for `t ∈ [0, 1]` the coefficients `t a + (1 - t) I` are uniformly elliptic on the whole
-space with the constants `min λ 1` and `max Λ 1`. -/
+/-- *The segment to the identity.* If {lean}`a` is uniformly elliptic on the whole space with
+constants $`\lambda, \Lambda`, then for $`t \in [0, 1]` the coefficients $`t a + (1 - t) I` are
+uniformly elliptic on the whole space with the constants $`\min \lambda 1` and $`\max \Lambda 1`. -/
 lemma UniformlyEllipticOn.smul_add_one_sub_smul_one (ha : UniformlyEllipticOn Set.univ a lam Lam)
     {t : ℝ} (ht : t ∈ Set.Icc (0 : ℝ) 1) :
     UniformlyEllipticOn Set.univ (fun x => t • a x + (1 - t) • (1 : Matrix n n ℝ)) (min lam 1)

@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Analysis.PDE.EnergyForm.Sobolev
 
+set_option doc.verso true
+
 /-!
 # The Sobolev energy form against test functions
 

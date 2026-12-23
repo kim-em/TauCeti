@@ -9,65 +9,74 @@ public import Mathlib.Data.Finsupp.Indicator
 public import Mathlib.Data.Finsupp.Order
 public import Mathlib.Topology.Algebra.InfiniteSum.ENNReal
 public import TauCeti.Analysis.Convex.Majorization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric gauges on sequences
 
-A *symmetric gauge* (a *symmetric norming function* in the terminology of Gohberg and Krein) is a
-function `Φ` on finitely supported nonnegative sequences `a : ℕ →₀ ℝ≥0` that is subadditive,
-positively homogeneous, invariant under permutations of the indices, monotone in the termwise
-order, and normalized by `Φ (single 0 1) = 1`. Applied to the sequence of approximation numbers
-of an operator, a symmetric gauge produces the norm of a symmetric operator ideal; the `ℓᵖ`
-gauges produce the Schatten classes.
+A _symmetric gauge_ (a _symmetric norming function_ in the terminology of Gohberg and Krein) is a
+function $`\Phi` on finitely supported nonnegative sequences $`a` of type {lean}`ℕ →₀ NNReal` that
+is subadditive, positively homogeneous, invariant under permutations of the indices, monotone in the
+termwise order, and normalized by $`\Phi(\operatorname{single}(0, 1)) = 1`. Applied to the sequence
+of approximation numbers of an operator, a symmetric gauge produces the norm of a symmetric operator
+ideal; the $`\mathcal{l}^p` gauges produce the Schatten classes.
 
 Every symmetric gauge lies between the supremum and the sum of the sequence,
-`⨆ n, a n ≤ Φ a ≤ ∑ n, a n`. It extends to arbitrary sequences `a : ℕ → ℝ≥0∞` as the supremum of
-`Φ b` over the finitely supported `b` dominated by `a`. The extension is total, lies between the
-supremum and the sum of the sequence, and keeps the monotonicity, homogeneity and subadditivity
-of `Φ`, as well as its permutation invariance. These laws feed the ideal-norm properties of the
-induced gauge on operators. For a finite-valued sequence the extension is the supremum of `Φ`
-along the initial truncations of the sequence, with no monotonicity hypothesis on the sequence.
+$`\sup_n a(n) \le \Phi(a) \le \sum_n a(n)`. It extends to arbitrary sequences
+$`a : \mathbb{N} \to \mathbb{R}\ge0\infty` as the supremum of $`\Phi b` over the finitely supported
+$`b` dominated by $`a`. The extension is total, lies between the supremum and the sum of the
+sequence, and keeps the monotonicity, homogeneity and subadditivity of $`\Phi`, as well as its
+permutation invariance. These laws feed the ideal-norm properties of the induced gauge on operators.
+For a finite-valued sequence the extension is the supremum of $`\Phi` along the initial truncations
+of the sequence, with no monotonicity hypothesis on the sequence.
 
-The finite counterpart, a permutation- and sign-invariant seminorm on `ι → ℝ`, is
-`Seminorm.IsSymmetricGauge` in `TauCeti.Analysis.Convex.Majorization`. Restricting `Φ` to the
-first `n` coordinates gives such a seminorm on `Fin n → ℝ`, so the transfer descent proved there
-applies: symmetric gauges are monotone for weak majorization. If `a` is antitone and every partial
-sum of `a` is at most the corresponding partial sum of `b`, then `Φ∞ a ≤ Φ∞ b`. Applied to
-approximation numbers, this turns Ky Fan dominance into domination for every induced gauge.
+The finite counterpart, a permutation- and sign-invariant seminorm on $`\iota \to \mathbb{R}`, is
+{name}`Seminorm.IsSymmetricGauge` in {module}`TauCeti.Analysis.Convex.Majorization`. Restricting
+$`\Phi` to the first $`n` coordinates gives such a seminorm on {forward_lean}`Fin n → ℝ`, so the
+transfer descent proved there applies: symmetric gauges are monotone for weak majorization. If $`a`
+is antitone and every partial sum of $`a` is at most the corresponding partial sum of $`b`, then
+$`\Phi_\infty(a) \le \Phi_\infty(b)`. Applied to approximation numbers, this turns Ky Fan dominance
+into domination for every induced gauge.
 
 ## Main definitions
 
-* `TauCeti.SymmetricGauge`: symmetric gauges on finitely supported nonnegative sequences.
-* `TauCeti.SymmetricGauge.extend`: the extension `Φ∞` of a symmetric gauge to `ℕ → ℝ≥0∞`.
-* `TauCeti.SymmetricGauge.supGauge`: the supremum `⨆ n, a n`, the least symmetric gauge.
-* `TauCeti.SymmetricGauge.finSeminorm`: the restriction of a symmetric gauge to the first `n`
-  coordinates, as a seminorm on `Fin n → ℝ`.
+* {forward}`TauCeti.SymmetricGauge`: symmetric gauges on finitely supported nonnegative sequences.
+* {forward}`TauCeti.SymmetricGauge.extend`: the extension $`\Phi_\infty` of a symmetric gauge to
+  $`\mathbb{N} \to \mathbb{R}\ge0\infty`.
+* {forward}`TauCeti.SymmetricGauge.supGauge`: the supremum $`\sup_n a(n)`, the least symmetric
+  gauge.
+* {forward}`TauCeti.SymmetricGauge.finSeminorm`: the restriction of a symmetric gauge to the first
+  $`n` coordinates, as a seminorm on {forward_lean}`Fin n → ℝ`.
 
 ## Main results
 
-* `TauCeti.SymmetricGauge.iSup_le_apply`, `TauCeti.SymmetricGauge.apply_le_sum`:
-  `⨆ n, a n ≤ Φ a ≤ ∑ n, a n`.
-* `TauCeti.SymmetricGauge.extend_coe`: the extension agrees with `Φ` on finitely supported
-  sequences.
-* `TauCeti.SymmetricGauge.iSup_le_extend`, `TauCeti.SymmetricGauge.extend_le_tsum`:
-  `⨆ n, a n ≤ Φ∞ a ≤ ∑' n, a n`.
-* `TauCeti.SymmetricGauge.extend_coe_eq_iSup_indicator`: the truncation formula for finite-valued
-  sequences.
-* `TauCeti.SymmetricGauge.extend_mono`, `TauCeti.SymmetricGauge.extend_smul`,
-  `TauCeti.SymmetricGauge.extend_add_le`, `TauCeti.SymmetricGauge.extend_comp_perm`: the extension
-  is monotone, homogeneous, subadditive and permutation invariant.
-* `TauCeti.SymmetricGauge.isSymmetricGauge_finSeminorm`: the restriction to `n` coordinates is a
-  symmetric gauge on `Fin n → ℝ`.
-* `TauCeti.SymmetricGauge.apply_le_apply_of_forall_sum_le`,
-  `TauCeti.SymmetricGauge.extend_le_extend_of_forall_sum_le`: symmetric gauges and their
+* {forward}`TauCeti.SymmetricGauge.iSup_le_apply`, {forward}`TauCeti.SymmetricGauge.apply_le_sum`:
+  $`\sup_n a(n) \le \Phi(a) \le \sum_n a(n)`.
+* {forward}`TauCeti.SymmetricGauge.extend_coe`: the extension agrees with $`\Phi` on finitely
+  supported sequences.
+* {forward}`TauCeti.SymmetricGauge.iSup_le_extend`,
+  {forward}`TauCeti.SymmetricGauge.extend_le_tsum`:
+  $`\sup_n a(n) \le \Phi_\infty(a) \le \sum_n a(n)`.
+* {forward}`TauCeti.SymmetricGauge.extend_coe_eq_iSup_indicator`: the truncation formula for
+  finite-valued sequences.
+* {forward}`TauCeti.SymmetricGauge.extend_mono`, {forward}`TauCeti.SymmetricGauge.extend_smul`,
+  {forward}`TauCeti.SymmetricGauge.extend_add_le`,
+  {forward}`TauCeti.SymmetricGauge.extend_comp_perm`: the extension is monotone, homogeneous,
+  subadditive and permutation invariant.
+* {forward}`TauCeti.SymmetricGauge.isSymmetricGauge_finSeminorm`: the restriction to $`n`
+  coordinates is a symmetric gauge on {forward_lean}`Fin n → ℝ`.
+* {forward}`TauCeti.SymmetricGauge.apply_le_apply_of_forall_sum_le`,
+  {forward}`TauCeti.SymmetricGauge.extend_le_extend_of_forall_sum_le`: symmetric gauges and their
   extensions are monotone for weak majorization.
 
 ## References
 
 * I. C. Gohberg, M. G. Krein, *Introduction to the Theory of Linear Nonselfadjoint Operators in
   Hilbert Space*, Translations of Mathematical Monographs 18, AMS (1969), Chapter III.
-* R. Bhatia, *Matrix Analysis*, Graduate Texts in Mathematics 169, Springer (1997), §IV.1.
-* B. Simon, *Trace Ideals and Their Applications*, 2nd ed., Mathematical Surveys and Monographs
+* R. Bhatia, _Matrix Analysis_, Graduate Texts in Mathematics 169, Springer (1997), §IV.1.
+* B. Simon, _Trace Ideals and Their Applications_, 2nd ed., Mathematical Surveys and Monographs
   120, AMS (2005).
 -/
 
@@ -78,9 +87,9 @@ open scoped NNReal ENNReal
 
 namespace TauCeti
 
-/-- A **symmetric gauge** (symmetric norming function): a subadditive, positively homogeneous,
+/-- A *symmetric gauge* (symmetric norming function): a subadditive, positively homogeneous,
 permutation-invariant and monotone function on finitely supported nonnegative sequences, normalized
-by taking the value `1` on the first basis vector. -/
+by taking the value $`1` on the first basis vector. -/
 structure SymmetricGauge where
   /-- The underlying function on finitely supported nonnegative sequences. -/
   toFun : (ℕ →₀ ℝ≥0) → ℝ≥0
@@ -140,7 +149,8 @@ theorem map_single_zero_one : Φ (Finsupp.single 0 1) = 1 :=
 theorem map_zero : Φ 0 = 0 := by
   simpa using Φ.map_smul 0 0
 
-/-- A symmetric gauge takes the value `c` on every sequence with a single nonzero term `c`. -/
+/-- A symmetric gauge takes the value {lean}`c` on every sequence with a single nonzero term
+{lean}`c`. -/
 @[simp]
 theorem map_single (n : ℕ) (c : ℝ≥0) : Φ (Finsupp.single n c) = c := by
   have : Finsupp.single n c = c • (Finsupp.single 0 1).equivMapDomain (Equiv.swap 0 n) := by
@@ -159,8 +169,8 @@ theorem apply_le_sum (a : ℕ →₀ ℝ≥0) : Φ a ≤ ∑ n ∈ a.support, a 
 
 /-! ### The extension to arbitrary sequences -/
 
-/-- The extension `Φ∞` of a symmetric gauge to sequences in `ℝ≥0∞`: the supremum of `Φ b` over
-the finitely supported sequences `b` dominated termwise by `a`. -/
+/-- The extension $`\Phi_\infty` of a symmetric gauge to sequences in $`\mathbb{R}\ge0\infty`: the
+supremum of $`\Phi b` over the finitely supported sequences $`b` dominated termwise by {lean}`a`. -/
 noncomputable def extend (a : ℕ → ℝ≥0∞) : ℝ≥0∞ :=
   ⨆ (b : ℕ →₀ ℝ≥0) (_ : ∀ n, (b n : ℝ≥0∞) ≤ a n), (Φ b : ℝ≥0∞)
 
@@ -228,8 +238,8 @@ theorem extend_comp_perm (σ : Equiv.Perm ℕ) (a : ℕ → ℝ≥0∞) : Φ.ext
   le_antisymm (Φ.extend_comp_perm_le σ a) <| by
     simpa [Function.comp_assoc] using Φ.extend_comp_perm_le σ.symm (a ∘ σ)
 
-/-- The **truncation formula**: on a finite-valued sequence, the extension is the supremum of the
-gauge along the initial truncations `a^{<N}` of the sequence. -/
+/-- The *truncation formula*: on a finite-valued sequence, the extension is the supremum of the
+gauge along the initial truncations $`a^{<N}` of the sequence. -/
 theorem extend_coe_eq_iSup_indicator (a : ℕ → ℝ≥0) :
     Φ.extend (fun n => a n) =
       ⨆ N, (Φ (Finsupp.indicator (range N) fun n _ => a n) : ℝ≥0∞) := by
@@ -245,7 +255,7 @@ theorem extend_coe_eq_iSup_indicator (a : ℕ → ℝ≥0) :
     rw [Finsupp.indicator_apply]
     split_ifs <;> simp
 
-/-- Scaling by a finite constant: `r Φ∞(a) ≤ Φ∞(r a)`. -/
+/-- Scaling by a finite constant: {lean}`r * Φ.extend a ≤ Φ.extend ((r : ℝ≥0∞) • a)`. -/
 private theorem coe_mul_extend_le (r : ℝ≥0) (a : ℕ → ℝ≥0∞) :
     r * Φ.extend a ≤ Φ.extend ((r : ℝ≥0∞) • a) := by
   rw [extend_def, ENNReal.mul_iSup]
@@ -255,7 +265,8 @@ private theorem coe_mul_extend_le (r : ℝ≥0) (a : ℕ → ℝ≥0∞) :
   simpa using Φ.apply_le_extend (a := (r : ℝ≥0∞) • a) (b := r • b) fun n => by
     simpa using mul_le_mul_right (hb n) (r : ℝ≥0∞)
 
-/-- The extension is homogeneous: `Φ∞(c a) = c Φ∞(a)` for every `c : ℝ≥0∞`. -/
+/-- The extension is homogeneous: {lean}`Φ.extend (c • a) = c * Φ.extend a` for every
+$`c : \mathbb{R}\ge0\infty`. -/
 @[simp]
 theorem extend_smul (c : ℝ≥0∞) (a : ℕ → ℝ≥0∞) : Φ.extend (c • a) = c * Φ.extend a := by
   induction c with
@@ -280,7 +291,7 @@ theorem extend_smul (c : ℝ≥0∞) (a : ℕ → ℝ≥0∞) : Φ.extend (c •
           (ENNReal.mul_inv_cancel_left hr' ENNReal.coe_ne_top).symm
       _ ≤ r * Φ.extend a := by gcongr
 
-/-- The extension is subadditive: `Φ∞(a + b) ≤ Φ∞(a) + Φ∞(b)`. -/
+/-- The extension is subadditive: {lean}`Φ.extend (a + b) ≤ Φ.extend a + Φ.extend b`. -/
 theorem extend_add_le (a b : ℕ → ℝ≥0∞) : Φ.extend (a + b) ≤ Φ.extend a + Φ.extend b := by
   refine (Φ.extend_le_iff).2 fun d hd => ?_
   -- Split `d` as `d₁ + (d - d₁)` with `d₁ = min d a` dominated by `a` and `d - d₁` by `b`.
@@ -300,9 +311,9 @@ theorem extend_add_le (a b : ℕ → ℝ≥0∞) : Φ.extend (a + b) ≤ Φ.exte
 
 /-! ### The supremum gauge -/
 
-/-- The supremum `⨆ n, a n` of a finitely supported sequence, as a symmetric gauge. It is the
-least symmetric gauge (`TauCeti.SymmetricGauge.iSup_le_apply`), and its extension is the supremum
-of an arbitrary sequence (`TauCeti.SymmetricGauge.extend_supGauge`). -/
+/-- The supremum $`\sup_n a(n)` of a finitely supported sequence, as a symmetric gauge. It is the
+least symmetric gauge ({name}`TauCeti.SymmetricGauge.iSup_le_apply`), and its extension is the
+supremum of an arbitrary sequence ({forward}`TauCeti.SymmetricGauge.extend_supGauge`). -/
 noncomputable def supGauge : SymmetricGauge where
   toFun a := ⨆ n, a n
   map_add_le' a b := ciSup_le fun n =>
@@ -327,9 +338,9 @@ theorem extend_supGauge (a : ℕ → ℝ≥0∞) : supGauge.extend a = ⨆ n, a 
 
 /-! ### Restriction to finitely many coordinates and weak majorization -/
 
-/-- The restriction of a symmetric gauge to the first `n` coordinates, as a seminorm on real
-`n`-tuples: `x ↦ Φ (|x 0|, …, |x (n - 1)|, 0, 0, …)`. It is a symmetric gauge on `Fin n → ℝ`
-(`TauCeti.SymmetricGauge.isSymmetricGauge_finSeminorm`). -/
+/-- The restriction of a symmetric gauge to the first {lean}`n` coordinates, as a seminorm on real
+{lean}`n`-tuples: $`x \mapsto \Phi (|x 0|, \ldots, |x (n - 1)|, 0, 0, \ldots)`. It is a symmetric
+gauge on {lean}`Fin n → ℝ` ({forward}`TauCeti.SymmetricGauge.isSymmetricGauge_finSeminorm`). -/
 noncomputable def finSeminorm (n : ℕ) : Seminorm ℝ (Fin n → ℝ) where
   toFun x := Φ (Finsupp.indicator (range n) fun k hk => ‖x ⟨k, mem_range.1 hk⟩‖₊)
   map_zero' := by
@@ -359,8 +370,8 @@ theorem finSeminorm_apply (n : ℕ) (x : Fin n → ℝ) :
       Φ (Finsupp.indicator (range n) fun k hk => ‖x ⟨k, mem_range.1 hk⟩‖₊) :=
   (rfl)
 
-/-- The restriction of a symmetric gauge to the first `n` coordinates is a symmetric gauge on
-real `n`-tuples. -/
+/-- The restriction of a symmetric gauge to the first {lean}`n` coordinates is a symmetric gauge on
+real {lean}`n`-tuples. -/
 theorem isSymmetricGauge_finSeminorm (n : ℕ) : (Φ.finSeminorm n).IsSymmetricGauge where
   map_comp_perm σ x := by
     -- Extend `σ` to a permutation of `ℕ` fixing every `k ≥ n`.
@@ -383,9 +394,9 @@ theorem isSymmetricGauge_finSeminorm (n : ℕ) : (Φ.finSeminorm n).IsSymmetricG
     · simp [h]
     · simp [Function.update_of_ne h]
 
-/-- **Symmetric gauges are monotone for weak majorization**, finitely supported form: if `a` is
-antitone and every partial sum of `a` is at most the corresponding partial sum of `b`, then
-`Φ a ≤ Φ b`. No order condition is needed on `b`. -/
+/-- *Symmetric gauges are monotone for weak majorization*, finitely supported form: if {lean}`a` is
+antitone and every partial sum of {lean}`a` is at most the corresponding partial sum of {lean}`b`,
+then {lean}`Φ a ≤ Φ b`. No order condition is needed on {lean}`b`. -/
 theorem apply_le_apply_of_forall_sum_le {a b : ℕ →₀ ℝ≥0} (ha : Antitone a)
     (h : ∀ k, ∑ n ∈ range k, a n ≤ ∑ n ∈ range k, b n) : Φ a ≤ Φ b := by
   classical
@@ -404,9 +415,10 @@ theorem apply_le_apply_of_forall_sum_le {a b : ℕ →₀ ℝ≥0} (ha : Antiton
   rwa [hrestrict a (subset_union_left.trans hN), hrestrict b (subset_union_right.trans hN),
     NNReal.coe_le_coe] at hle
 
-/-- **Symmetric gauges are monotone for weak majorization.** If `a` is antitone and every partial
-sum of `a` is at most the corresponding partial sum of `b`, then `Φ∞ a ≤ Φ∞ b`. No order condition
-is needed on `b`, and the sequences may take the value `∞`. -/
+/-- *Symmetric gauges are monotone for weak majorization.* If {lean}`a` is antitone and every
+partial sum of {lean}`a` is at most the corresponding partial sum of {lean}`b`, then
+$`\Phi_\infty(a) \le \Phi_\infty(b)`. No order condition is needed on {lean}`b`, and the sequences
+may take the value $`\infty`. -/
 theorem extend_le_extend_of_forall_sum_le {a b : ℕ → ℝ≥0∞} (ha : Antitone a)
     (h : ∀ k, ∑ n ∈ range k, a n ≤ ∑ n ∈ range k, b n) : Φ.extend a ≤ Φ.extend b := by
   classical

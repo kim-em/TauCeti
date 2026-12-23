@@ -8,36 +8,45 @@ module
 public import Mathlib.Analysis.Calculus.LogDeriv
 public import Mathlib.Analysis.Complex.Basic
 import Mathlib.Analysis.Complex.CauchyIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal form of a second-order linear equation
 
-Multiplying the unknown of a second-order linear equation by a nowhere-vanishing factor `φ` with
-logarithmic derivative `L` changes the coefficients of the equation: if `φ' = L φ`, then
+Multiplying the unknown of a second-order linear equation by a nowhere-vanishing factor $`\varphi`
+with logarithmic derivative $`L` changes the coefficients of the equation: if
+$`\varphi' = L \varphi`, then
 
-`(φ W)'' = φ (W'' + 2 L W' + (L² + L') W)`.
+$`(\varphi W)'' = \varphi (W'' + 2 L W' + (L^2 + L') W)`.
 
-For `L = -f / 2` this removes the first-derivative term of `w'' + f w' + g w = 0`: on an open
-set of `ℂ` on which `φ` vanishes nowhere, `w = φ W` solves `w'' + f w' + g w = 0` if and only if
-`W'' = (f' / 2 + f² / 4 - g) W`. This is the *normal form* of the equation (DLMF 31.2.2 for
-Heun's equation, 31.14.3 for the general Fuchsian equation). The factor `φ` is any function with
-logarithmic derivative `-f / 2` on the set, for instance a product of principal powers.
+For $`L = -f / 2` this removes the first-derivative term of $`w'' + f w' + g w = 0`: on an open set
+of $`\mathbb{C}` on which $`\varphi` vanishes nowhere, $`w = \varphi W` solves
+$`w'' + f w' + g w = 0` if and only if $`W'' = (f' / 2 + f^2 / 4 - g) W`. This is the _normal form_
+of the equation (DLMF 31.2.2 for Heun's equation, 31.14.3 for the general Fuchsian equation). The
+factor $`\varphi` is any function with logarithmic derivative $`-f / 2` on the set, for instance a
+product of principal powers.
 
 ## Main results
 
-* `TauCeti.deriv_deriv_mul_of_hasDerivAt_mul`: the second derivative of `φ W` when `φ' = L φ`
-  near the point.
-* `TauCeti.secondOrder_normalForm_iff`: the normal form of `w'' + f w' + g w = 0` on an open
-  subset of `ℂ`.
+* {forward}`TauCeti.deriv_deriv_mul_of_hasDerivAt_mul`: the second derivative of $`\varphi W` when
+  $`\varphi' = L \varphi` near the point.
+* {forward}`TauCeti.secondOrder_normalForm_iff`: the normal form of $`w'' + f w' + g w = 0` on an
+  open subset of $`\mathbb{C}`.
 
 ## References
 
-* *NIST Digital Library of Mathematical Functions*, equations 31.2.2 and 31.14.3.
-* E. L. Ince, *Ordinary Differential Equations*, Longmans, Green and Co., 1926, §5.32.
+* _NIST Digital Library of Mathematical Functions_, equations 31.2.2 and 31.14.3.
+* E. L. Ince, _Ordinary Differential Equations_, Longmans, Green and Co., 1926, §5.32.
 
-The proofs of `deriv_deriv_mul_of_hasDerivAt_mul` and `secondOrder_normalForm_iff` are adapted
-from `DLMF.Heun.isLinearODE2On_gauge_mul` in `DLMF/Heun/Basic/Equation.lean` of B. Braams,
-`lean-DLMF` (<https://github.com/bjbraams/lean-DLMF>).
+The proofs of
+{forward (full := TauCeti.deriv_deriv_mul_of_hasDerivAt_mul)}`deriv_deriv_mul_of_hasDerivAt_mul` and
+{forward (full := TauCeti.secondOrder_normalForm_iff)}`secondOrder_normalForm_iff` are adapted from
+the gauge-multiplication lemma for Heun's equation in
+[DLMF/Heun/Basic/Equation.lean](https://github.com/bjbraams/lean-DLMF/blob/main/DLMF/Heun/Basic/Equation.lean)
+of B. Braams, [lean-DLMF](https://github.com/bjbraams/lean-DLMF)
+({url}`https://github.com/bjbraams/lean-DLMF`).
 -/
 
 public section
@@ -47,8 +56,9 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- If `φ' = L φ` near `z`, `L` has derivative `L'` at `z`, `W` is differentiable near `z` and
-`W'` is differentiable at `z`, then `(φ W)''(z) = φ(z) (W''(z) + 2 L(z) W'(z) + (L(z)² + L') W(z))`.
+/-- If $`\varphi' = L \varphi` near {lean}`z`, {lean}`L` has derivative {lean}`L'` at {lean}`z`,
+{lean}`W` is differentiable near {lean}`z` and $`W'` is differentiable at {lean}`z`, then
+$`(\varphi W)''(z) = \varphi(z) (W''(z) + 2 L(z) W'(z) + (L(z)^2 + L') W(z))`.
 -/
 theorem deriv_deriv_mul_of_hasDerivAt_mul {𝕜 : Type*} [NontriviallyNormedField 𝕜]
     {φ W L : 𝕜 → 𝕜} {L' z : 𝕜} (hφ : ∀ᶠ y in 𝓝 z, HasDerivAt φ (L y * φ y) y)
@@ -63,11 +73,12 @@ theorem deriv_deriv_mul_of_hasDerivAt_mul {𝕜 : Type*} [NontriviallyNormedFiel
     (hφ.self_of_nhds.fun_mul hW'.hasDerivAt)).deriv]
   ring
 
-/-- **The normal form of a second-order linear equation.** Let `U ⊆ ℂ` be open, `f` have
-derivative `f'` on `U`, and `φ` be differentiable and nowhere zero on `U` with logarithmic
-derivative `-f / 2` there. Then `w = φ W` solves `w'' + f w' + g w = 0` on `U` if and only if `W`
-solves `W'' = (f' / 2 + f² / 4 - g) W` there, both functions being asked to be differentiable on
-`U`. -/
+/-- *The normal form of a second-order linear equation.* Let $`U \subseteq \mathbb{C}` be open,
+{lean}`f` have derivative {lean}`f'` on {lean}`U`, and {lean}`φ` be differentiable and nowhere zero
+on {lean}`U` with logarithmic derivative $`-f / 2` there. Then $`w = \varphi W` solves
+$`w'' + f w' + g w = 0` on {lean}`U` if and only if {lean}`W` solves
+$`W'' = (f' / 2 + f^2 / 4 - g) W` there, both functions being asked to be differentiable on
+{lean}`U`. -/
 theorem secondOrder_normalForm_iff {U : Set ℂ} (hU : IsOpen U) {φ f f' g W : ℂ → ℂ}
     (hφ : DifferentiableOn ℂ φ U) (hφ₀ : ∀ z ∈ U, φ z ≠ 0)
     (hφf : ∀ z ∈ U, logDeriv φ z = -(f z / 2)) (hf : ∀ z ∈ U, HasDerivAt f (f' z) z) :

@@ -8,17 +8,20 @@ module
 public import Mathlib.Topology.Algebra.ContinuousAffineMap
 public import TauCeti.Analysis.Optimization.InteriorPoint.SelfConcordant.Basic
 import TauCeti.Analysis.Calculus.IteratedFDeriv.CompLinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine substitution for self-concordant functions
 
-`TauCeti.SelfConcordantOn.comp_continuousAffineMap` shows that if `f` is self-concordant on
-`U`, then `f ∘ g` is self-concordant on `g ⁻¹' U` for any continuous affine map `g`.
-`TauCeti.SelfConcordantOn.comp_affine` gives the form `y ↦ A y + b`. This lets one restrict
-self-concordant functions to affine subspaces or lines.
+{forward}`TauCeti.SelfConcordantOn.comp_continuousAffineMap` shows that if $`f` is self-concordant
+on $`U`, then $`f \circ g` is self-concordant on {forward_lean}`g ⁻¹' U` for any continuous affine
+map $`g`. {forward}`TauCeti.SelfConcordantOn.comp_affine` gives the form $`y \mapsto A y + b`. This
+lets one restrict self-concordant functions to affine subspaces or lines.
 
-This is the affine substitution rule of Boyd–Vandenberghe, *Convex Optimization*, §9.6.2,
-p. 499, and Nemirovski, *Interior Point Polynomial Time Methods in Convex Programming*,
+This is the affine substitution rule of Boyd–Vandenberghe, _Convex Optimization_, §9.6.2,
+p. 499, and Nemirovski, _Interior Point Polynomial Time Methods in Convex Programming_,
 Proposition 2.1.1 (i), p. 18. The preimage may be empty here.
 -/
 
@@ -53,7 +56,7 @@ theorem SelfConcordantOn.comp_continuousAffineMap {f : E → ℝ} {U : Set E}
   rw [hderiv 3 le_rfl, hderiv 2 (by decide)]
   exact hf.abs_third_le (g y) hy (g.contLinear v)
 
-/-- Substitution by `y ↦ A y + b` preserves self-concordance on the preimage. -/
+/-- Substitution by $`y \mapsto A y + b` preserves self-concordance on the preimage. -/
 theorem SelfConcordantOn.comp_affine {f : E → ℝ} {U : Set E}
     (hf : SelfConcordantOn f U) (A : F →L[ℝ] E) (b : E) :
     SelfConcordantOn (fun y ↦ f (A y + b)) {y | A y + b ∈ U} := by
